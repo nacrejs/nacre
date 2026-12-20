@@ -14,7 +14,6 @@
     define,
     disown,
     dispatchEventOn,
-    nativeClassObject,
     internalEventHandlers,
     own,
     ownAll,
@@ -32,6 +31,8 @@
   }
 
   let allowConstruct = false;
+  const fsDefaultDesc = Object.getOwnPropertyDescriptor(globalThis.FileSystem, '__default');
+  delete globalThis.FileSystem.__default;
   let infoCache = null;
 
   // Live environment values. Every read asks native for a fresh snapshot and parses the JSON once:
@@ -92,11 +93,11 @@
      * freeze the UI
      */
     get fileSystem() {
-      return own(this, 'fileSystem', nativeClassObject('FileSystem', 'default'));
+      return own(this, 'fileSystem', fsDefaultDesc.get.call(globalThis.FileSystem));
     }
     /** Local storage. The standard instance of NSUserDefaults, an app-level singleton */
     get storage() {
-      return own(this, 'storage', nativeClassObject('NSUserDefaults', 'standardUserDefaults'));
+      return own(this, 'storage', NSUserDefaults.standardUserDefaults);
     }
     get scenes() { return ownAll(this, 'scenes', native.scenes()); }
 

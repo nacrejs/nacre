@@ -1,0 +1,16 @@
+{
+  "classes": ["UIResponder"],
+  "include": {
+    "UIResponder": [
+      "becomeFirstResponder",
+      "resignFirstResponder",
+      "isFirstResponder",
+      "canBecomeFirstResponder"
+    ]
+  },
+  "preambleDts": [
+    "declare class NSObject extends EventTarget {",
+    "  protected constructor();",
+    "}"
+  ]
+}

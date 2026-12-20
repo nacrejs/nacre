@@ -62,6 +62,7 @@ import { stepFeedback } from './steps/feedback.js';
 import { stepAutolayout } from './steps/autolayout.js';  // includes CALayer
 import { stepControl } from './steps/control.js';
 import { stepButton } from './steps/button.js';
+import { stepHelloWorld } from './steps/hello-world.js';
 import { stepScroll } from './steps/scroll.js';
 import { stepStack } from './steps/stack.js';
 import { stepTransform } from './steps/transform.js';
@@ -301,6 +302,7 @@ application.addEventListener('sceneconnect', (e) => {
   /** @type {[string, () => unknown][]} */
   const later = [
     ['stepValueControls', () => stepValueControls(ctx)],
+    ['stepHelloWorld', () => stepHelloWorld(ctx)],
     ['stepIndicators', () => stepIndicators(ctx)],
     ['stepSystemControls', () => stepSystemControls(ctx)],
     ['stepViewAdditions', () => stepViewAdditions(ctx)],

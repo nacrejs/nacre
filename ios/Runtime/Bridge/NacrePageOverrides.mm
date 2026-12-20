@@ -442,8 +442,7 @@ NACRE_PAGE_OVERRIDES
   nacre_bridge::PatchDeclaredDelegates();
   nacre_bridge::NacreDomain d;
   d.name = "page-overrides";
-  d.classes = {UIViewController.class, UIWindowScene.class, UIWindowSceneGeometry.class, UIStatusBarManager.class,
-               UIWindowSceneGeometryPreferencesIOS.class};
+  d.classes = {UIViewController.class, UIWindowScene.class};
   d.read = nacre_bridge::ReadPageProperty;
   d.write = nacre_bridge::WritePageProperty;
   d.readObject = nacre_bridge::ReadPageObjectProperty;

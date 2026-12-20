@@ -314,7 +314,7 @@ export function stepPropertyAnimator(ctx) {
   const square = (x) => {
     const box = new UIView();
     box.frame = { x, y: 10, width: 40, height: 40 };
-    box.backgroundColor = 'systemOrange';
+    box.backgroundColor = UIColor.systemOrangeColor;
     host.addSubview(box);
     return box;
   };
@@ -530,8 +530,8 @@ export function stepPropertyAnimator(ctx) {
     (() => {
       const orphan = new UIViewPropertyAnimator(3, { animations() { box12.alpha = 0.5; } });
       /** @type {any} */ (orphan).probe = '挂在包装上';
-      orphan.addEventListener('finish', function () {
-        orphanFinished.push(/** @type {any} */ (this).probe);
+      orphan.addEventListener('finish', (e) => {
+        orphanFinished.push(/** @type {any} */ (e.currentTarget).probe);
       });
       // Observed (runningchange) while it is freed: covers the observer's teardown too
       orphan.addEventListener('runningchange', () => {});

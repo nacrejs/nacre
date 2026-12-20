@@ -15,7 +15,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -74,7 +74,7 @@ class Card extends UIView {
   /** @param {string} title */
   constructor(title) {
     super();
-    this.backgroundColor = 'secondarySystemBackground';
+    this.backgroundColor = UIColor.secondarySystemBackgroundColor;
     this.layer.cornerRadius = 12;
     this.heading = new UILabel();
     this.heading.frame = { x: 16, y: 12, width: 200, height: 24 };
@@ -401,7 +401,7 @@ JS 对象背后没有对应的系统对象时，报错按原因分成几种。�
 | ObjC | JS |
 | --- | --- |
 | `[[UILabel alloc] init]` | `new UILabel()` |
-| `[UIColor redColor]` | `UIColor.redColor`，或直接写字符串 `'red'` |
+| `[UIColor redColor]` | `UIColor.redColor` |
 | `[UIFont systemFontOfSize:17]` | `UIFont.systemFontOfSize(17)` |
 | `[view insertSubview:box atIndex:0]` | `view.insertSubview(box, { atIndex: 0 })` |
 | `[view isKindOfClass:UIView.class]` | `view instanceof UIView` |
@@ -409,10 +409,14 @@ JS 对象背后没有对应的系统对象时，报错按原因分成几种。�
 
 方法名的对应规则：ObjC 方法名的第一段是 JS 的方法名，其余各段是 options 对象的键。
 
+## 系统版本可用性
+
+对于高版本 iOS 才引入的类或成员（例如 iOS 26 的 `UIGlassEffect` 或 `UIViewPropertyAnimator.prototype.flushUpdates`），在较低版本 iOS 上运行时会直接返回 `undefined`，不会抛错。使用这类 API 前应先判空（或配合 TypeScript 的可选 / `| undefined` 类型检查）。
+
 ## 参见
 
 - [枚举](enums.md)：枚举取值的写法，写错时的警告和报错。
 - [结构体](structs.md)：`CGRect` 等值的写法，字段只读。
-- [颜色](ui-color.md)：颜色写成字符串，写错时只警告。
+- [颜色](ui-color.md)：`UIColor` 对象用法，传非 `UIColor` 直接抛 `TypeError`。
 - [`UIWindowScene`](ui-window-scene.md)：场景被销毁时界面对象的回收，以及为什么不要把界面对象保存到回调外面。
 - [建一个自己的 App](../guides/your-own-app.md)：怎么配置类型检查。

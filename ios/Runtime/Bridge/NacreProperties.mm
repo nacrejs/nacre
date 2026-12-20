@@ -18,23 +18,19 @@
 namespace nacre_bridge {
 
 std::string ReadNativeProperty(id object, const std::string& name) {
-  NSString* key = @(name.c_str());
-  id value = NacreDomainRead(object, key);
-  if (value == nil) value = ReadFileSystemProperty(object, key);
-  if (value == nil) value = ReadSceneProperty(object, key);
-  if (value == nil) value = ReadControlProperty(object, key);
-  if (value == nil) value = ReadLayoutProperty(object, key);
-  if (value == nil) value = ReadLayerProperty(object, key);
-  if (value == nil) value = ReadPathProperty(object, key);
-  if (value == nil) value = ReadAnimationProperty(object, key);
-  if (value == nil) value = ReadDisplayLinkProperty(object, key);
-  if (value == nil) value = ReadWebSocketProperty(object, key);
-  if (value == nil) value = ReadTraitProperty(object, key);
-  if (value == nil) value = ReadDeviceProperty(object, key);
-  if (value == nil) value = ReadScrollProperty(object, key);
-  if (value == nil) value = ReadViewProperty(object, key);
-  if (value == nil) value = ReadResourceProperty(object, key);
-  return EncodeJSON(value);
+  @autoreleasepool {
+    NSString* key = @(name.c_str());
+    id value = NacreDomainRead(object, key);
+    if (value == nil) value = ReadSceneProperty(object, key);
+    if (value == nil) value = ReadControlProperty(object, key);
+    if (value == nil) value = ReadLayoutProperty(object, key);
+    if (value == nil) value = ReadLayerProperty(object, key);
+    if (value == nil) value = ReadWebSocketProperty(object, key);
+    if (value == nil) value = ReadTraitProperty(object, key);
+    if (value == nil) value = ReadViewProperty(object, key);
+    if (value == nil) value = ReadResourceProperty(object, key);
+    return EncodeJSON(value);
+  }
 }
 
 // When a write fails, put a message in error and the engine throws a TypeError: a write that fails
@@ -51,13 +47,9 @@ static void DispatchWrite(id object, NSString* key, id value, std::string* error
   if (WriteControlProperty(object, key, value, error)) return;
   if (WriteLayoutProperty(object, key, value, error)) return;
   if (WriteLayerProperty(object, key, value, error)) return;
-  if (WritePathProperty(object, key, value, error)) return;
-  if (WriteAnimationProperty(object, key, value, error)) return;
-  if (WriteDisplayLinkProperty(object, key, value, error)) return;
   if (WriteWebSocketProperty(object, key, value, error)) return;
   if (WriteResourceProperty(object, key, value, error)) return;
   if (WriteTraitProperty(object, key, value, error)) return;
-  if (WriteScrollProperty(object, key, value, error)) return;
   if (WriteViewProperty(object, key, value, error)) return;
   // Note: the normal JS path never reaches here. JS-side properties are accessors defined one by
   // one, so assignments to unknown names never cross the bridge; they attach an ordinary property
@@ -70,19 +62,21 @@ static void DispatchWrite(id object, NSString* key, id value, std::string* error
 
 void WriteNativeProperty(id object, const std::string& name, const std::string& json,
                          std::string* error, std::string* warning) {
-  NSString* key = @(name.c_str());
-  id value = DecodeJSON(json);
-  NacreClearUnknownEnumValue();
-  DispatchWrite(object, key, value, error);
-  // An enum property written with an unknown value: no throw, the value stays unchanged, and the
-  // message goes out through warning instead, which JS prints as a warning. This applies only to
-  // properties: enums in method arguments, options and constructor arguments do not come through
-  // here and still throw.
-  // The handlers all look the name up first and fill in error and return if it is not found, so the
-  // value has not been touched by the time we get here
-  if (!error->empty() && NacreSawUnknownEnumValue() && warning != nullptr) {
-    *warning = *error;
-    error->clear();
+  @autoreleasepool {
+    NSString* key = @(name.c_str());
+    id value = DecodeJSON(json);
+    NacreClearUnknownEnumValue();
+    DispatchWrite(object, key, value, error);
+    // An enum property written with an unknown value: no throw, the value stays unchanged, and the
+    // message goes out through warning instead, which JS prints as a warning. This applies only to
+    // properties: enums in method arguments, options and constructor arguments do not come through
+    // here and still throw.
+    // The handlers all look the name up first and fill in error and return if it is not found, so the
+    // value has not been touched by the time we get here
+    if (!error->empty() && NacreSawUnknownEnumValue() && warning != nullptr) {
+      *warning = *error;
+      error->clear();
+    }
   }
 }
 
@@ -108,19 +102,7 @@ nacre::NativeObjectRef ReadNativeObjectProperty(id object, const std::string& na
     if (!ref.class_name.empty()) return ref;
   }
   {
-    nacre::NativeObjectRef ref = ReadAnimationObjectProperty(object, name);
-    if (!ref.class_name.empty()) return ref;
-  }
-  {
     nacre::NativeObjectRef ref = ReadTraitObjectProperty(object, name);
-    if (!ref.class_name.empty()) return ref;
-  }
-  {
-    nacre::NativeObjectRef ref = ReadWebViewObjectProperty(object, name);
-    if (!ref.class_name.empty()) return ref;
-  }
-  {
-    nacre::NativeObjectRef ref = ReadScrollObjectProperty(object, name);
     if (!ref.class_name.empty()) return ref;
   }
   {
@@ -138,8 +120,6 @@ std::vector<nacre::NativeObjectRef> ReadNativeObjectArrayProperty(
   NacreDomainReadObjectArray(object, name, refs);
   ReadSceneObjectArray(object, name, refs);
   ReadLayerObjectArray(object, name, refs);
-  ReadAnimationObjectArray(object, name, refs);
-  ReadScrollObjectArray(object, name, refs);
   ReadViewObjectArray(object, name, refs);
   ReadResourceObjectArray(object, name, refs);
   return refs;
@@ -155,7 +135,6 @@ void WriteNativeObjectProperty(id object, const std::string& name, void* valuePt
   WriteSceneObjectProperty(object, name, value, error);
   WriteControlObjectProperty(object, name, value, error);
   WriteLayerObjectProperty(object, name, value, error);
-  WriteAnimationObjectProperty(object, name, value, error);
   WriteViewObjectProperty(object, name, value, error);
 }
 
@@ -168,7 +147,6 @@ void WriteNativeObjectArrayProperty(id object, const std::string& name,
   if (NacreDomainWriteObjectArray(object, name, values, error)) return;
   if (WriteSceneObjectArray(object, name, values, error)) return;
   if (WriteLayerObjectArray(object, name, values, error)) return;
-  if (WriteAnimationObjectArray(object, name, values, error)) return;
   *error = [NSString stringWithFormat:@"%@ has no writable object array property %s",
                                       NSStringFromClass([object class]), name.c_str()]
                .UTF8String;

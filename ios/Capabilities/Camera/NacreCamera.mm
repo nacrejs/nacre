@@ -127,24 +127,11 @@ static BOOL IsAppearanceEventName(NSString* type) {
 // A boolean from JS. Conversion was done on the JS side (toBoolean); this only validates: it
 // crosses the bridge as JSON, true / false decode to those two singletons, and anything else
 // isn't a boolean
-static bool BoolFromJS(id value, NSString* what, BOOL* out, std::string* error) {
-  if (value == (__bridge id)kCFBooleanTrue) {
-    *out = YES;
-    return true;
-  }
-  if (value == (__bridge id)kCFBooleanFalse) {
-    *out = NO;
-    return true;
-  }
-  *error = [NSString stringWithFormat:@"%@ must be a boolean", what].UTF8String;
-  return false;
+static bool ReadBoolStrict(nacre::NativeCall& call, bool* out) {
+  if (call.ArgCount() < 1) { *out = false; return true; }
+  return call.AsBool(0, out);
 }
 
-// The system threw an ObjC exception while reading or writing a property. The core's entry point
-// has a safety net, but the read channel has no error outlet (after the safety net JS gets an
-// empty value); and which hardware states make these properties throw hasn't been fully
-// measured: in the simulator the camera source is available but there isn't a single camera. So
-// catch it right here and turn it into an error carrying the system's own message
 static NSString* SystemRefusal(NSString* key, NSException* e) {
   return [NSString stringWithFormat:@"%@: the system refused (%@: %@)", key, e.name,
                                     e.reason ?: @"no reason given"];
@@ -157,248 +144,271 @@ static std::string CameraOnlyError(NSString* key) {
       .UTF8String;
 }
 
-// ---- Class methods: what this device can do ----
-static bool CameraClassCall(const std::string& className, NSString* sel, const NacreArgs& args,
-                            std::string* out, std::string* error) {
-  if (className != "UIImagePickerController") return false;
-  if ([sel isEqualToString:@"isSourceTypeAvailable:"]) {
-    UIImagePickerControllerSourceType type;
-    if (!ImagePickerSourceTypeFromName(args.value(0), &type)) {
-      *error = EnumError(@"isSourceTypeAvailable", args.value(0),
-                         NamesForImagePickerSourceType());
-      return true;
-    }
-    *out = [UIImagePickerController isSourceTypeAvailable:type] ? "true" : "false";
-    return true;
+static bool ReadStringArgRequired(nacre::NativeCall& call, const char* what,
+                                  NSString* choices, NSString** outStr) {
+  if (call.ArgCount() < 1 || !call.IsStringValue(call.Arg(0))) {
+    call.ThrowTypeError(EnumError(
+        @(what), call.ArgCount() > 0 ? @(call.DescribeValue(call.Arg(0)).c_str()) : nil, choices));
+    return false;
   }
-  if ([sel isEqualToString:@"isCameraDeviceAvailable:"]) {
-    UIImagePickerControllerCameraDevice device;
-    if (!ImagePickerCameraDeviceFromName(args.value(0), &device)) {
-      *error = EnumError(@"isCameraDeviceAvailable", args.value(0),
-                         NamesForImagePickerCameraDevice());
-      return true;
-    }
-    *out = [UIImagePickerController isCameraDeviceAvailable:device] ? "true" : "false";
-    return true;
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return false;
+  *outStr = NSStringFromUtf16(u16);
+  return true;
+}
+
+// ---- Static methods ----
+
+static void Camera_Static_isSourceTypeAvailable(nacre::NativeCall& call, void*) {
+  NSString* s = nil;
+  if (!ReadStringArgRequired(call, "isSourceTypeAvailable", NamesForImagePickerSourceType(), &s)) {
+    return;
   }
-  if ([sel isEqualToString:@"isFlashAvailableForCameraDevice:"]) {
-    UIImagePickerControllerCameraDevice device;
-    if (!ImagePickerCameraDeviceFromName(args.value(0), &device)) {
-      *error = EnumError(@"isFlashAvailableForCameraDevice", args.value(0),
-                         NamesForImagePickerCameraDevice());
-      return true;
-    }
-    *out = [UIImagePickerController isFlashAvailableForCameraDevice:device] ? "true" : "false";
-    return true;
+  UIImagePickerControllerSourceType type;
+  if (!ImagePickerSourceTypeFromName(s, &type)) {
+    call.ThrowTypeError(EnumError(@"isSourceTypeAvailable", s, NamesForImagePickerSourceType()));
+    return;
   }
-  return false;
+  call.ReturnBool([UIImagePickerController isSourceTypeAvailable:type]);
+}
+
+static void Camera_Static_isCameraDeviceAvailable(nacre::NativeCall& call, void*) {
+  NSString* s = nil;
+  if (!ReadStringArgRequired(call, "isCameraDeviceAvailable", NamesForImagePickerCameraDevice(),
+                             &s)) {
+    return;
+  }
+  UIImagePickerControllerCameraDevice device;
+  if (!ImagePickerCameraDeviceFromName(s, &device)) {
+    call.ThrowTypeError(
+        EnumError(@"isCameraDeviceAvailable", s, NamesForImagePickerCameraDevice()));
+    return;
+  }
+  call.ReturnBool([UIImagePickerController isCameraDeviceAvailable:device]);
+}
+
+static void Camera_Static_isFlashAvailableForCameraDevice(nacre::NativeCall& call, void*) {
+  NSString* s = nil;
+  if (!ReadStringArgRequired(call, "isFlashAvailableForCameraDevice",
+                             NamesForImagePickerCameraDevice(), &s)) {
+    return;
+  }
+  UIImagePickerControllerCameraDevice device;
+  if (!ImagePickerCameraDeviceFromName(s, &device)) {
+    call.ThrowTypeError(
+        EnumError(@"isFlashAvailableForCameraDevice", s, NamesForImagePickerCameraDevice()));
+    return;
+  }
+  call.ReturnBool([UIImagePickerController isFlashAvailableForCameraDevice:device]);
 }
 
 // ---- Construction ----
-// = [[UIImagePickerController alloc] init]. Independent of hardware, it can be created on any
-// device: the source is then the system default photoLibrary, and it becomes the camera UI only
-// after switching to the camera
-static bool CameraConstruct(const std::string& className, const NacreArgs& args,
-                            nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "UIImagePickerController") return false;
+
+static void Camera_Ctor(nacre::NativeCall& call, void*) {
   UIImagePickerController* picker = [[UIImagePickerController alloc] init];
   NacreImagePickerDelegate* hop = [NacreImagePickerDelegate new];
   objc_setAssociatedObject(picker, kNacreImagePickerDelegateKey, hop,
                            OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   picker.delegate = hop;
-  *out = {NacreKeep(picker), className};
-  return true;
+  call.BindSelf({NacreKeep(picker), "UIImagePickerController"});
 }
 
 // ---- Properties ----
-// cameraDevice and cameraFlashMode mean something only when the source is the camera (the header:
-// camera additions available only if sourceType is …Camera). The read channel has no error
-// outlet, so the return value carries it and the JS side throws accordingly: null when the source
-// isn't the camera; { error } when the system threw
-static id ReadCameraProperty(id object, NSString* key) {
-  if (![object isKindOfClass:UIImagePickerController.class]) return nil;
-  UIImagePickerController* picker = (UIImagePickerController*)object;
-  if ([key isEqualToString:@"sourceType"]) {
-    return NameForImagePickerSourceType(picker.sourceType) ?: NSNull.null;
-  }
-  if ([key isEqualToString:@"allowsEditing"]) return @(picker.allowsEditing);
-  const BOOL isCamera = picker.sourceType == UIImagePickerControllerSourceTypeCamera;
-  if ([key isEqualToString:@"cameraDevice"]) {
-    if (!isCamera) return NSNull.null;
-    @try {
-      return NameForImagePickerCameraDevice(picker.cameraDevice) ?: NSNull.null;
-    } @catch (NSException* e) {
-      return @{@"error": SystemRefusal(key, e)};
-    }
-  }
-  if ([key isEqualToString:@"cameraFlashMode"]) {
-    if (!isCamera) return NSNull.null;
-    @try {
-      return NameForImagePickerCameraFlashMode(picker.cameraFlashMode) ?: NSNull.null;
-    } @catch (NSException* e) {
-      return @{@"error": SystemRefusal(key, e)};
-    }
-  }
-  return nil;
+
+static void Camera_sourceType_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("sourceType: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  NSString* name = NameForImagePickerSourceType(picker.sourceType);
+  if (name == nil) call.ReturnNull();
+  else call.ReturnString(name.UTF8String);
 }
 
-static BOOL WriteCameraProperty(id object, NSString* key, id value, std::string* error) {
-  if (![object isKindOfClass:UIImagePickerController.class]) return NO;
-  UIImagePickerController* picker = (UIImagePickerController*)object;
-  if ([key isEqualToString:@"sourceType"]) {
-    UIImagePickerControllerSourceType type;
-    // Only camera can be written, so that's the only one listed on a wrong write
-    if (!ImagePickerSourceTypeFromName(value, &type)) {
-      *error = EnumError(key, value, @"camera");
-      return YES;
-    }
-    // The other two pick from the photo library. That's another package's job; the system has also
-    // marked these two values as deprecated (the header: Will be removed in a future release, use
-    // PHPicker)
-    if (type != UIImagePickerControllerSourceTypeCamera) {
-      *error = [NSString stringWithFormat:
-                             @"sourceType \"%@\" is not supported: @nacrejs/camera only takes "
-                             @"photos with the camera (sourceType \"camera\"). Picking from the "
-                             @"photo library is a separate package, @nacrejs/photos",
-                             value]
-                   .UTF8String;
-      return YES;
-    }
-    // When the source is unavailable the system throws NSInvalidArgumentException on this line
-    // (according to Apple's documentation, not measured: in the simulator the camera source is
-    // available even though there isn't a single camera). Check first and give a message that
-    // explains the reason; if the system still throws after the check, catch it right here
-    if (![UIImagePickerController isSourceTypeAvailable:type]) {
-      *error = "sourceType \"camera\" is not available on this device. Check "
-               "UIImagePickerController.isSourceTypeAvailable(\"camera\") first";
-      return YES;
-    }
-    @try {
-      picker.sourceType = type;
-    } @catch (NSException* e) {
-      *error = SystemRefusal(key, e).UTF8String;
-    }
-    return YES;
+static bool ReadEnumStringForSetter(nacre::NativeCall& call, const char* what,
+                                     NSString* choices, NSString** outStr) {
+  if (call.ArgCount() < 1 || !call.IsStringValue(call.Arg(0))) {
+    id bad = call.ArgCount() > 0 ? @(call.DescribeValue(call.Arg(0)).c_str()) : NSNull.null;
+    call.Warn(EnumError(@(what), bad, choices));
+    return false;
   }
-  if ([key isEqualToString:@"allowsEditing"]) {
-    BOOL allows = NO;
-    if (BoolFromJS(value, key, &allows, error)) picker.allowsEditing = allows;
-    return YES;
-  }
-  if ([key isEqualToString:@"cameraDevice"]) {
-    if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
-      *error = CameraOnlyError(key);
-      return YES;
-    }
-    UIImagePickerControllerCameraDevice device;
-    if (!ImagePickerCameraDeviceFromName(value, &device)) {
-      *error = EnumError(key, value, NamesForImagePickerCameraDevice());
-      return YES;
-    }
-    if (![UIImagePickerController isCameraDeviceAvailable:device]) {
-      *error = [NSString stringWithFormat:
-                             @"cameraDevice \"%@\" is not available on this device. Check "
-                             @"UIImagePickerController.isCameraDeviceAvailable(\"%@\") first",
-                             value, value]
-                   .UTF8String;
-      return YES;
-    }
-    @try {
-      picker.cameraDevice = device;
-    } @catch (NSException* e) {
-      *error = SystemRefusal(key, e).UTF8String;
-    }
-    return YES;
-  }
-  if ([key isEqualToString:@"cameraFlashMode"]) {
-    if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
-      *error = CameraOnlyError(key);
-      return YES;
-    }
-    UIImagePickerControllerCameraFlashMode mode;
-    if (!ImagePickerCameraFlashModeFromName(value, &mode)) {
-      *error = EnumError(key, value, NamesForImagePickerCameraFlashMode());
-      return YES;
-    }
-    @try {
-      picker.cameraFlashMode = mode;
-    } @catch (NSException* e) {
-      *error = SystemRefusal(key, e).UTF8String;
-    }
-    return YES;
-  }
-  return NO;
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return false;
+  *outStr = NSStringFromUtf16(u16);
+  return true;
 }
 
-// ---- Two methods for the runtime's own use: JS fetches the photo taken ----
-//
-// After a photo is taken, the image stays in the delegate object's pending (see above), and the
-// event carries only a number. On receiving the internal event, the JS side fetches by number:
-// the original and the edited image once each, then deletes the entry.
-static NSDictionary* PendingResult(id object, id token) {
-  if (![token isKindOfClass:NSNumber.class]) return nil;
+static void Camera_sourceType_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("sourceType: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  NSString* s = nil;
+  if (!ReadEnumStringForSetter(call, "sourceType", @"camera", &s)) return;
+  UIImagePickerControllerSourceType type;
+  if (!ImagePickerSourceTypeFromName(s, &type)) {
+    call.Warn(EnumError(@"sourceType", s, @"camera"));
+    return;
+  }
+  if (type != UIImagePickerControllerSourceTypeCamera) {
+    call.ThrowTypeError([NSString stringWithFormat:
+                                      @"sourceType \"%@\" is not supported: @nacrejs/camera only takes "
+                                      @"photos with the camera (sourceType \"camera\"). Picking from the "
+                                      @"photo library is a separate package, @nacrejs/photos",
+                                      s]
+                            .UTF8String);
+    return;
+  }
+  if (![UIImagePickerController isSourceTypeAvailable:type]) {
+    call.ThrowTypeError(
+        "sourceType \"camera\" is not available on this device. Check "
+        "UIImagePickerController.isSourceTypeAvailable(\"camera\") first");
+    return;
+  }
+  @try {
+    picker.sourceType = type;
+  } @catch (NSException* e) {
+    call.ThrowTypeError(SystemRefusal(@"sourceType", e).UTF8String);
+  }
+}
+
+static void Camera_allowsEditing_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("allowsEditing: Illegal invocation"); return; }
+  call.ReturnBool(((__bridge UIImagePickerController*)raw).allowsEditing);
+}
+
+static void Camera_allowsEditing_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("allowsEditing: Illegal invocation"); return; }
+  bool allows = false;
+  if (!ReadBoolStrict(call, &allows)) return;
+  ((__bridge UIImagePickerController*)raw).allowsEditing = allows;
+}
+
+static void Camera_cameraDevice_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("cameraDevice: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
+    call.ThrowTypeError(CameraOnlyError(@"cameraDevice"));
+    return;
+  }
+  @try {
+    NSString* name = NameForImagePickerCameraDevice(picker.cameraDevice);
+    if (name == nil) call.ReturnNull();
+    else call.ReturnString(name.UTF8String);
+  } @catch (NSException* e) {
+    call.ThrowTypeError(SystemRefusal(@"cameraDevice", e).UTF8String);
+  }
+}
+
+static void Camera_cameraDevice_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("cameraDevice: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
+    call.ThrowTypeError(CameraOnlyError(@"cameraDevice"));
+    return;
+  }
+  NSString* s = nil;
+  if (!ReadEnumStringForSetter(call, "cameraDevice", NamesForImagePickerCameraDevice(), &s)) return;
+  UIImagePickerControllerCameraDevice device;
+  if (!ImagePickerCameraDeviceFromName(s, &device)) {
+    call.Warn(EnumError(@"cameraDevice", s, NamesForImagePickerCameraDevice()));
+    return;
+  }
+  if (![UIImagePickerController isCameraDeviceAvailable:device]) {
+    call.ThrowTypeError([NSString stringWithFormat:
+                                      @"cameraDevice \"%@\" is not available on this device. Check "
+                                      @"UIImagePickerController.isCameraDeviceAvailable(\"%@\") first",
+                                      s, s]
+                            .UTF8String);
+    return;
+  }
+  @try {
+    picker.cameraDevice = device;
+  } @catch (NSException* e) {
+    call.ThrowTypeError(SystemRefusal(@"cameraDevice", e).UTF8String);
+  }
+}
+
+static void Camera_cameraFlashMode_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("cameraFlashMode: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
+    call.ThrowTypeError(CameraOnlyError(@"cameraFlashMode"));
+    return;
+  }
+  @try {
+    NSString* name = NameForImagePickerCameraFlashMode(picker.cameraFlashMode);
+    if (name == nil) call.ReturnNull();
+    else call.ReturnString(name.UTF8String);
+  } @catch (NSException* e) {
+    call.ThrowTypeError(SystemRefusal(@"cameraFlashMode", e).UTF8String);
+  }
+}
+
+static void Camera_cameraFlashMode_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("cameraFlashMode: Illegal invocation"); return; }
+  UIImagePickerController* picker = (__bridge UIImagePickerController*)raw;
+  if (picker.sourceType != UIImagePickerControllerSourceTypeCamera) {
+    call.ThrowTypeError(CameraOnlyError(@"cameraFlashMode"));
+    return;
+  }
+  NSString* s = nil;
+  if (!ReadEnumStringForSetter(call, "cameraFlashMode", NamesForImagePickerCameraFlashMode(), &s)) {
+    return;
+  }
+  UIImagePickerControllerCameraFlashMode mode;
+  if (!ImagePickerCameraFlashModeFromName(s, &mode)) {
+    call.Warn(EnumError(@"cameraFlashMode", s, NamesForImagePickerCameraFlashMode()));
+    return;
+  }
+  @try {
+    picker.cameraFlashMode = mode;
+  } @catch (NSException* e) {
+    call.ThrowTypeError(SystemRefusal(@"cameraFlashMode", e).UTF8String);
+  }
+}
+
+// ---- Internal result methods ----
+
+static NSDictionary* PendingResult(id object, int64_t token) {
   NacreImagePickerDelegate* hop = objc_getAssociatedObject(object, kNacreImagePickerDelegateKey);
-  return hop.pending[(NSNumber*)token];
+  return hop.pending[@(token)];
 }
 
-// [number, 'original' | 'edited'] -> UIImage, or null if none
-static bool CameraCallObject(id object, NSString* sel, const NacreArgs& args,
-                             nacre::NativeObjectRef* out, std::string* error) {
-  if (![object isKindOfClass:UIImagePickerController.class]) return false;
-  if ([sel isEqualToString:@"nacre:takeImage:"]) {
-    NSDictionary* info = PendingResult(object, args.value(0));
-    id which = args.value(1);
-    id image = nil;
-    if ([which isEqual:@"original"]) image = info[UIImagePickerControllerOriginalImage];
-    if ([which isEqual:@"edited"]) image = info[UIImagePickerControllerEditedImage];
-    if (![image isKindOfClass:UIImage.class]) image = nil;
-    *out = {NacreKeep(image), "UIImage"};
-    return true;
-  }
-  return false;
+static void Camera_takeImage(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ReturnNull(); return; }
+  int64_t token = 0;
+  std::string which;
+  if (!call.AsInt64(0, "token", &token) || !call.AsString(1, &which)) return;
+  NSDictionary* info = PendingResult((__bridge id)raw, token);
+  id image = nil;
+  if (which == "original") image = info[UIImagePickerControllerOriginalImage];
+  else if (which == "edited") image = info[UIImagePickerControllerEditedImage];
+  if (![image isKindOfClass:UIImage.class]) image = nil;
+  call.ReturnNative({NacreKeep(image), "UIImage"});
 }
 
-// [number]: this entry has been fetched; release its two images
-static bool CameraCallMethod(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                             std::string* error) {
-  if (![object isKindOfClass:UIImagePickerController.class]) return false;
-  if ([sel isEqualToString:@"nacre:dropResult:"]) {
-    *out = "null";
-    id token = args.value(0);
-    if ([token isKindOfClass:NSNumber.class]) {
-      NacreImagePickerDelegate* hop =
-          objc_getAssociatedObject(object, kNacreImagePickerDelegateKey);
-      [hop.pending removeObjectForKey:(NSNumber*)token];
-    }
-    return true;
-  }
-  return false;
+static void Camera_dropResult(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ReturnUndefined(); return; }
+  int64_t token = 0;
+  if (!call.AsInt64(0, "token", &token)) return;
+  NacreImagePickerDelegate* hop =
+      objc_getAssociatedObject((__bridge id)raw, kNacreImagePickerDelegateKey);
+  [hop.pending removeObjectForKey:@(token)];
+  call.ReturnUndefined();
 }
 
 // ---- Subscriptions ----
-//
-// Subscriptions on the camera UI are **all claimed here**; only the four page appear / disappear
-// names fall through to the core. The reason is that in ObjC it is a subclass of
-// UINavigationController, and the core recognizes it by its native class:
-//
-//   - The core would handle navigation events (beforeshow / show) by setting nav.delegate to its
-//     own object. But the camera UI's delegate is the same slot as the navigation one, so that
-//     write would push out the delegate installed above, and photos taken and cancellations
-//     would no longer reach JS. So these two names are rejected here
-//   - The core handles the three modal events (beforedismiss / dismiss / dismissattempt) and the
-//     runtime's own @dismissed subscription by attaching a delegate to this page's
-//     presentationController. System pages don't necessarily allow touching this delegate (alerts
-//     don't: touching it throws); whether the camera UI allows it hasn't been measured.
-//     So it isn't touched: @dismissed is claimed and does nothing, and those three names are
-//     rejected.
-//     Not needing them makes sense too: the system never dismisses the camera UI by itself (see
-//     the delegate's comment above); it is dismissed only by JS's dismissViewController(), and on
-//     that path the core itself releases the "presenter holds it" edge according to the native
-//     truth
-static NacreSubscribed CameraSetSubscription(id object, NSString* type, BOOL on, std::string* error) {
+
+static NacreSubscribed CameraSetSubscription(id object, NSString* type, BOOL on,
+                                             std::string* error) {
   if (![object isKindOfClass:UIImagePickerController.class]) return false;
-  // The delegate was installed at construction and is always sending; there's nothing to switch
-  // here
   if ([type isEqualToString:kNacreCameraFinishEvent] ||
       [type isEqualToString:kNacreCameraCancelEvent]) {
     return true;
@@ -410,29 +420,39 @@ static NacreSubscribed CameraSetSubscription(id object, NSString* type, BOOL on,
 
 }  // namespace nacre_bridge
 
-// ---- Registration ----
-//
-// +load is called automatically when the class is loaded: it is always reached once the framework
-// is embedded in the app, with no code needed in the host. It sits at the end of the file because
-// it takes the addresses of the functions above
 @interface NacreCameraRegistration : NSObject
 @end
 
 @implementation NacreCameraRegistration
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "UIImagePickerController";
+  def.super_name = "UIViewController";
+  def.constructable = true;
+  def.ctor = Camera_Ctor;
+  def.properties = {
+      {"sourceType", Camera_sourceType_Get, Camera_sourceType_Set, nullptr},
+      {"allowsEditing", Camera_allowsEditing_Get, Camera_allowsEditing_Set, nullptr},
+      {"cameraDevice", Camera_cameraDevice_Get, Camera_cameraDevice_Set, nullptr},
+      {"cameraFlashMode", Camera_cameraFlashMode_Get, Camera_cameraFlashMode_Set, nullptr},
+  };
+  def.methods = {
+      {"__takeImage", Camera_takeImage, nullptr},
+      {"__dropResult", Camera_dropResult, nullptr},
+  };
+  def.static_methods = {
+      {"isSourceTypeAvailable", Camera_Static_isSourceTypeAvailable, nullptr},
+      {"isCameraDeviceAvailable", Camera_Static_isCameraDeviceAvailable, nullptr},
+      {"isFlashAvailableForCameraDevice", Camera_Static_isFlashAvailableForCameraDevice, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "camera";
   d.classes = {UIImagePickerController.class};
-  d.read = nacre_bridge::ReadCameraProperty;
-  d.write = nacre_bridge::WriteCameraProperty;
-  d.call = nacre_bridge::CameraCallMethod;
-  d.callObject = nacre_bridge::CameraCallObject;
-  d.construct = nacre_bridge::CameraConstruct;
-  d.classCall = nacre_bridge::CameraClassCall;
-  d.subscribe = nacre_bridge::CameraSetSubscription;
-  nacre_bridge::NacreRegisterDomain(d);
-  // The JS half (the UIImagePickerController class) is under this framework's own
-  // Builtin/parts/
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  d.subscribe = CameraSetSubscription;
+  NacreRegisterDomain(d);
+  NacreRegisterBuiltinParts(self);
 }
 @end

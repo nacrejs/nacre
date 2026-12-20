@@ -6,7 +6,7 @@ status: partial
 
 # `UIGlassEffect`
 
-**`UIGlassEffect`** represents a glass effect, a new material in iOS 26. Given to an [effect view](ui-visual-effect-view.md), it renders that area as glass, which can be tinted and can respond to touches.
+**`UIGlassEffect`** represents a glass effect, a new material in iOS 26 (it is `undefined` below iOS 26; check before using). Given to an [effect view](ui-visual-effect-view.md), it renders that area as glass, which can be tinted and can respond to touches.
 
 **The effect view stores a copy taken at the moment of assignment.** Changing this object after handing it to an effect view doesn't change the effect view; you need to assign it again. What you read back from the effect view is also a copy, not the object you wrote. So set the properties first, then hand it to the effect view.
 
@@ -36,11 +36,13 @@ Makes a glass effect with the style `'regular'` or `'clear'`.
 ## Examples
 
 ```js
-const glass = UIGlassEffect.effectWithStyle('clear');
-glass.tintColor = 'rgba(255, 45, 85, 0.35)';
-glass.isInteractive = true;
-const chip = new UIVisualEffectView(glass);
-chip.frame = new CGRect(60, 360, 120, 44);
+if (UIGlassEffect) {
+  const glass = UIGlassEffect.effectWithStyle('clear');
+  glass.tintColor = UIColor.colorWithRed(1, { green: 45 / 255, blue: 85 / 255, alpha: 0.35 });
+  glass.isInteractive = true;
+  const chip = new UIVisualEffectView(glass);
+  chip.frame = new CGRect(60, 360, 120, 44);
+}
 ```
 
 **Effect**: a 120 × 44 pt piece of clear glass with a pink tint that reacts when a finger presses on it. **Not verified in the simulator.**
@@ -51,7 +53,7 @@ chip.frame = new CGRect(60, 360, 120, 44);
 | --- | --- |
 | `[UIGlassEffect effectWithStyle:UIGlassEffectStyleRegular]` | `UIGlassEffect.effectWithStyle('regular')` |
 | `glass.interactive = YES` | `glass.isInteractive = true` |
-| `glass.tintColor = color` | `glass.tintColor = '#FF2D55'` |
+| `glass.tintColor = color` | `glass.tintColor = UIColor.systemPinkColor` |
 
 ## See also
 

@@ -200,9 +200,6 @@
   define(UIView.prototype, 'setNeedsUpdateProperties', function setNeedsUpdateProperties() {
     nativeCall(this, 'setNeedsUpdateProperties', []);
   });
-  define(UIView.prototype, 'updatePropertiesIfNeeded', function updatePropertiesIfNeeded() {
-    nativeCall(this, 'updatePropertiesIfNeeded', []);
-  });
   define(UIView.prototype, 'setNeedsDisplayInRect', function setNeedsDisplayInRect(rect) {
     nativeCall(this, 'setNeedsDisplayInRect:', [structArg(rect, RECT_FIELDS, 'setNeedsDisplayInRect')]);
   });
@@ -235,121 +232,6 @@
   });
   define(UIView.prototype, 'effectiveRadiusForCorner', function effectiveRadiusForCorner(corner) {
     return nativeCall(this, 'effectiveRadiusForCorner:', [corner]);
-  });
-
-  // ---- UIScrollView: a hand-written class; only the members it lacks are added here ----
-  Object.defineProperty(UIScrollView.prototype, 'contentAlignmentPoint', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'contentAlignmentPoint'); return toPoint(nativeGet(this, 'contentAlignmentPoint')); },
-    set(value) { requireNative(this, 'contentAlignmentPoint'); nativeSet(this, 'contentAlignmentPoint', structArg(value, POINT_FIELDS, 'contentAlignmentPoint')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesHorizontally', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesHorizontally'); return nativeGet(this, 'bouncesHorizontally'); },
-    set(value) { requireNative(this, 'bouncesHorizontally'); nativeSet(this, 'bouncesHorizontally', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesVertically', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesVertically'); return nativeGet(this, 'bouncesVertically'); },
-    set(value) { requireNative(this, 'bouncesVertically'); nativeSet(this, 'bouncesVertically', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'transfersHorizontalScrollingToParent', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'transfersHorizontalScrollingToParent'); return nativeGet(this, 'transfersHorizontalScrollingToParent'); },
-    set(value) { requireNative(this, 'transfersHorizontalScrollingToParent'); nativeSet(this, 'transfersHorizontalScrollingToParent', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'transfersVerticalScrollingToParent', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'transfersVerticalScrollingToParent'); return nativeGet(this, 'transfersVerticalScrollingToParent'); },
-    set(value) { requireNative(this, 'transfersVerticalScrollingToParent'); nativeSet(this, 'transfersVerticalScrollingToParent', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'scrollIndicatorInsets', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'scrollIndicatorInsets'); return toInsets(nativeGet(this, 'scrollIndicatorInsets')); },
-    set(value) { requireNative(this, 'scrollIndicatorInsets'); nativeSet(this, 'scrollIndicatorInsets', structArg(value, INSETS_FIELDS, 'scrollIndicatorInsets')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'indexDisplayMode', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'indexDisplayMode'); return nativeGet(this, 'indexDisplayMode'); },
-    set(value) { requireNative(this, 'indexDisplayMode'); nativeSet(this, 'indexDisplayMode', value); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'minimumZoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'minimumZoomScale'); return nativeGet(this, 'minimumZoomScale'); },
-    set(value) { requireNative(this, 'minimumZoomScale'); nativeSet(this, 'minimumZoomScale', toNumber(value, 'minimumZoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'maximumZoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'maximumZoomScale'); return nativeGet(this, 'maximumZoomScale'); },
-    set(value) { requireNative(this, 'maximumZoomScale'); nativeSet(this, 'maximumZoomScale', toNumber(value, 'maximumZoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'zoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'zoomScale'); return nativeGet(this, 'zoomScale'); },
-    set(value) { requireNative(this, 'zoomScale'); nativeSet(this, 'zoomScale', toNumber(value, 'zoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesZoom', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesZoom'); return nativeGet(this, 'bouncesZoom'); },
-    set(value) { requireNative(this, 'bouncesZoom'); nativeSet(this, 'bouncesZoom', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZooming', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZooming'); return nativeGet(this, 'isZooming'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZoomBouncing', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZoomBouncing'); return nativeGet(this, 'isZoomBouncing'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZoomAnimating', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZoomAnimating'); return nativeGet(this, 'isZoomAnimating'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'panGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'panGestureRecognizer'); return nativeGetOwned(this, 'panGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'pinchGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'pinchGestureRecognizer'); return nativeGetOwned(this, 'pinchGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'directionalPressGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'directionalPressGestureRecognizer'); return nativeGetOwned(this, 'directionalPressGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'allowsKeyboardScrolling', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsKeyboardScrolling'); return nativeGet(this, 'allowsKeyboardScrolling'); },
-    set(value) { requireNative(this, 'allowsKeyboardScrolling'); nativeSet(this, 'allowsKeyboardScrolling', toBoolean(value)); },
-  });
-  define(UIScrollView.prototype, 'setZoomScale', function setZoomScale(scale, options) {
-    const o = options == null ? {} : options;
-    nativeCall(this, 'setZoomScale:animated:', [toNumber(scale, 'setZoomScale'), toBoolean(o.animated)]);
-  });
-  define(UIScrollView.prototype, 'zoomToRect', function zoomToRect(rect, options) {
-    const o = options == null ? {} : options;
-    nativeCall(this, 'zoomToRect:animated:', [structArg(rect, RECT_FIELDS, 'zoomToRect'), toBoolean(o.animated)]);
-  });
-  define(UIScrollView.prototype, 'stopScrollingAndZooming', function stopScrollingAndZooming() {
-    nativeCall(this, 'stopScrollingAndZooming', []);
   });
 
   // ---- UITextField: a hand-written class; only the members it lacks are added here ----

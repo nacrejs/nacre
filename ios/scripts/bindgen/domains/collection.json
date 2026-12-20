@@ -1,0 +1,176 @@
+{
+  "classes": [
+    "UICollectionViewLayout",
+    "UICollectionViewCompositionalLayout",
+    "UICollectionLayoutListConfiguration",
+    "UICollectionReusableView",
+    "UICollectionViewCell",
+    "UICollectionViewListCell",
+    "UIListContentConfiguration",
+    "UICollectionView",
+    "NSDiffableDataSourceSnapshot",
+    "UICollectionViewDiffableDataSource"
+  ],
+  "include": {
+    "UICollectionViewLayout": [],
+    "UICollectionViewCompositionalLayout": [
+      "layoutWithListConfiguration"
+    ],
+    "UICollectionLayoutListConfiguration": [
+      "appearance",
+      "showsSeparators",
+      "backgroundColor"
+    ],
+    "UICollectionReusableView": [
+      "reuseIdentifier"
+    ],
+    "UICollectionViewCell": [
+      "contentView",
+      "isSelected",
+      "isHighlighted"
+    ],
+    "UICollectionViewListCell": [
+      "defaultContentConfiguration"
+    ],
+    "UIListContentConfiguration": [
+      "cellConfiguration",
+      "subtitleCellConfiguration",
+      "valueCellConfiguration",
+      "text",
+      "secondaryText",
+      "image"
+    ],
+    "UICollectionView": [
+      "allowsSelection",
+      "allowsMultipleSelection",
+      "numberOfSections"
+    ],
+    "NSDiffableDataSourceSnapshot": [
+      "numberOfItems",
+      "numberOfSections",
+      "deleteAllItems"
+    ],
+    "UICollectionViewDiffableDataSource": []
+  },
+  "customCtor": {
+    "UICollectionLayoutListConfiguration": "NacreCollection_UICollectionLayoutListConfiguration_Ctor",
+    "UICollectionView": "NacreCollection_UICollectionView_Ctor",
+    "UICollectionViewDiffableDataSource": "NacreCollection_UICollectionViewDiffableDataSource_Ctor"
+  },
+  "overrides": {
+    "nonConstructable": [
+      "UICollectionViewLayout",
+      "UICollectionViewCompositionalLayout",
+      "UICollectionReusableView",
+      "UICollectionViewCell",
+      "UICollectionViewListCell",
+      "UIListContentConfiguration"
+    ],
+    "protectedCtor": [
+      "UICollectionViewListCell"
+    ],
+    "unconstructableHint": {
+      "UICollectionViewLayout": "cannot be constructed; use UICollectionViewCompositionalLayout.layoutWithListConfiguration()",
+      "UICollectionViewCompositionalLayout": "cannot be constructed; use UICollectionViewCompositionalLayout.layoutWithListConfiguration()",
+      "UICollectionReusableView": "is created by the collection view; get one with dequeueReusableCellWithReuseIdentifier() inside cellProvider",
+      "UICollectionViewCell": "is created by the collection view; get one with dequeueReusableCellWithReuseIdentifier() inside cellProvider",
+      "UICollectionViewListCell": "is created by the collection view; get one with dequeueReusableCellWithReuseIdentifier() inside cellProvider",
+      "UIListContentConfiguration": "has no public initializer; use UIListContentConfiguration.cellConfiguration() or cell.defaultContentConfiguration()"
+    }
+  },
+  "preambleDts": [
+    "declare class NSIndexPath {",
+    "  constructor(section: number, item: number);",
+    "  readonly section: number;",
+    "  readonly item: number;",
+    "  readonly row: number;",
+    "  static indexPathForItem(item: number, options: { inSection: number }): NSIndexPath;",
+    "  static indexPathForRow(row: number, options: { inSection: number }): NSIndexPath;",
+    "}",
+    "",
+    "type NSIndexPathLike = NSIndexPath | { section: number; item: number };",
+    "",
+    "type DiffableIdentifier = string | number;",
+    "",
+    "type UICollectionLayoutListHeaderMode = 'none' | 'firstItemInSection';",
+    "",
+    "type UICollectionViewScrollPosition =",
+    "  | 'top' | 'centeredVertically' | 'bottom'",
+    "  | 'left' | 'centeredHorizontally' | 'right';",
+    "",
+    "type UICollectionViewEventType =",
+    "  | 'itemselect' | 'itemdeselect' | 'beforedisplay' | 'displayend';",
+    "",
+    "declare class UICollectionViewItemEvent extends Event {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UICollectionViewItemEvent, 'indexPath'>>);",
+    "  readonly indexPath: NSIndexPath;",
+    "}",
+    "",
+    "interface UICollectionViewEventMap extends UIScrollViewEventMap {",
+    "  'itemselect': UICollectionViewItemEvent;",
+    "  'itemdeselect': UICollectionViewItemEvent;",
+    "  'beforedisplay': UICollectionViewItemEvent;",
+    "  'displayend': UICollectionViewItemEvent;",
+    "}"
+  ],
+  "extraDts": {
+    "UICollectionLayoutListConfiguration": [
+      "constructor(appearance: UICollectionLayoutListAppearance);",
+      "headerMode: UICollectionLayoutListHeaderMode;"
+    ],
+    "UICollectionViewCell": [
+      "contentConfiguration: UIListContentConfiguration | null;"
+    ],
+    "UICollectionView": [
+      "constructor(layout: UICollectionViewLayout);",
+      "readonly collectionViewLayout: UICollectionViewLayout;",
+      "readonly dataSource: UICollectionViewDiffableDataSource | null;",
+      "readonly visibleCells: UICollectionViewCell[];",
+      "readonly indexPathsForVisibleItems: NSIndexPath[];",
+      "readonly indexPathsForSelectedItems: NSIndexPath[];",
+      "registerClass(cellClass: typeof UICollectionViewCell, options: { forCellWithReuseIdentifier: string }): void;",
+      "dequeueReusableCellWithReuseIdentifier<Cell extends UICollectionViewCell = UICollectionViewListCell>(identifier: string, options: { forIndexPath: NSIndexPathLike }): Cell;",
+      "numberOfItemsInSection(section: number): number;",
+      "cellForItemAtIndexPath(indexPath: NSIndexPathLike): UICollectionViewCell | null;",
+      "indexPathForCell(cell: UICollectionViewCell): NSIndexPath | null;",
+      "indexPathForItemAtPoint(point: CGPointLike): NSIndexPath | null;",
+      "selectItemAtIndexPath(indexPath: NSIndexPathLike | null, options?: { animated?: boolean; scrollPosition?: readonly UICollectionViewScrollPosition[] }): void;",
+      "deselectItemAtIndexPath(indexPath: NSIndexPathLike, options?: { animated?: boolean }): void;",
+      "scrollToItemAtIndexPath(indexPath: NSIndexPathLike, options: { atScrollPosition: readonly UICollectionViewScrollPosition[]; animated?: boolean }): void;",
+      "addEventListener<K extends keyof UICollectionViewEventMap>(type: K, callback: ((event: UICollectionViewEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UICollectionViewEventMap>(type: K, callback: ((event: UICollectionViewEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "NSDiffableDataSourceSnapshot": [
+      "readonly sectionIdentifiers: DiffableIdentifier[];",
+      "readonly itemIdentifiers: DiffableIdentifier[];",
+      "numberOfItemsInSection(sectionIdentifier: DiffableIdentifier): number;",
+      "itemIdentifiersInSectionWithIdentifier(sectionIdentifier: DiffableIdentifier): DiffableIdentifier[];",
+      "sectionIdentifierForSectionContainingItemIdentifier(itemIdentifier: DiffableIdentifier): DiffableIdentifier | null;",
+      "indexOfItemIdentifier(itemIdentifier: DiffableIdentifier): number;",
+      "indexOfSectionIdentifier(sectionIdentifier: DiffableIdentifier): number;",
+      "appendSectionsWithIdentifiers(sectionIdentifiers: readonly DiffableIdentifier[]): void;",
+      "insertSectionsWithIdentifiers(sectionIdentifiers: readonly DiffableIdentifier[], options: { beforeSectionWithIdentifier: DiffableIdentifier } | { afterSectionWithIdentifier: DiffableIdentifier }): void;",
+      "deleteSectionsWithIdentifiers(sectionIdentifiers: readonly DiffableIdentifier[]): void;",
+      "moveSectionWithIdentifier(sectionIdentifier: DiffableIdentifier, options: { beforeSectionWithIdentifier: DiffableIdentifier } | { afterSectionWithIdentifier: DiffableIdentifier }): void;",
+      "reloadSectionsWithIdentifiers(sectionIdentifiers: readonly DiffableIdentifier[]): void;",
+      "appendItemsWithIdentifiers(itemIdentifiers: readonly DiffableIdentifier[], options?: { intoSectionWithIdentifier?: DiffableIdentifier }): void;",
+      "insertItemsWithIdentifiers(itemIdentifiers: readonly DiffableIdentifier[], options: { beforeItemWithIdentifier: DiffableIdentifier } | { afterItemWithIdentifier: DiffableIdentifier }): void;",
+      "deleteItemsWithIdentifiers(itemIdentifiers: readonly DiffableIdentifier[]): void;",
+      "moveItemWithIdentifier(itemIdentifier: DiffableIdentifier, options: { beforeItemWithIdentifier: DiffableIdentifier } | { afterItemWithIdentifier: DiffableIdentifier }): void;",
+      "reloadItemsWithIdentifiers(itemIdentifiers: readonly DiffableIdentifier[]): void;",
+      "reconfigureItemsWithIdentifiers(itemIdentifiers: readonly DiffableIdentifier[]): void;"
+    ],
+    "UICollectionViewDiffableDataSource": [
+      "constructor(collectionView: UICollectionView, options: { cellProvider: (collectionView: UICollectionView, indexPath: NSIndexPath, itemIdentifier: DiffableIdentifier) => UICollectionViewCell });",
+      "snapshot(): NSDiffableDataSourceSnapshot;",
+      "applySnapshot(snapshot: NSDiffableDataSourceSnapshot, options?: { animatingDifferences?: boolean }): Promise<void>;",
+      "applySnapshotUsingReloadData(snapshot: NSDiffableDataSourceSnapshot): Promise<void>;",
+      "itemIdentifierForIndexPath(indexPath: NSIndexPathLike): DiffableIdentifier | null;",
+      "indexPathForItemIdentifier(itemIdentifier: DiffableIdentifier): NSIndexPath | null;",
+      "sectionIdentifierForIndex(index: number): DiffableIdentifier | null;",
+      "indexForSectionIdentifier(sectionIdentifier: DiffableIdentifier): number;"
+    ]
+  }
+}

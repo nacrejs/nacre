@@ -38,6 +38,7 @@ targets:
       - path: ../core/engine
         excludes:
           - "NativeObjectRef.h"
+          - "NativeBinding.h"
         headerVisibility: project
       - path: Runtime/Nacre.h
         headerVisibility: public
@@ -54,8 +55,10 @@ targets:
       # headers containing C++) do not see it.
       - path: Runtime/NacreExtension.h
         headerVisibility: private
-      # The struct NacreExtension.h uses. It is pure C++; the engine takes it from here too
+      # The structs NacreExtension.h uses. Pure C++; the engine takes them from here too
       - path: ../core/engine/NativeObjectRef.h
+        headerVisibility: private
+      - path: ../core/engine/NativeBinding.h
         headerVisibility: private
       # Built-in scripts, run before main.js. Bundled into the framework's own bundle; the runtime
       # finds it with bundleForClass:

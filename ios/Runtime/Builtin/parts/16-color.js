@@ -7,28 +7,22 @@
   'use strict';
 
   const {
-    defineNativeClass,
     nativeCall,
     nativeClassCall,
-    nativeClassObject,
-    nativeOnly,
   } = ctx;
 
-  const UIColor = defineNativeClass('UIColor', class UIColor extends NSObject {
-    constructor() { nativeOnly(new.target); }
-  });
+  // UIColor itself is now registered natively in NacreColorGen.mm / NacreBatch1BBridge.mm.
+  // Keep colorArg / colorString temporarily for unmigrated controls until Batch 2.
+  const UIColor = globalThis.UIColor;
   const COLOR_CONSTANTS = [
-    // UIColor.h: basic colors
     'blackColor', 'darkGrayColor', 'lightGrayColor', 'whiteColor', 'grayColor',
     'redColor', 'greenColor', 'blueColor', 'cyanColor', 'yellowColor',
     'magentaColor', 'orangeColor', 'purpleColor', 'brownColor', 'clearColor',
-    // UIInterface.h: system colors
     'systemRedColor', 'systemGreenColor', 'systemBlueColor', 'systemOrangeColor',
     'systemYellowColor', 'systemPinkColor', 'systemPurpleColor', 'systemTealColor',
     'systemIndigoColor', 'systemBrownColor', 'systemMintColor', 'systemCyanColor',
     'systemGrayColor', 'systemGray2Color', 'systemGray3Color', 'systemGray4Color',
     'systemGray5Color', 'systemGray6Color',
-    // UIInterface.h: semantic colors
     'labelColor', 'secondaryLabelColor', 'tertiaryLabelColor', 'quaternaryLabelColor',
     'placeholderTextColor', 'separatorColor', 'opaqueSeparatorColor', 'linkColor',
     'systemBackgroundColor', 'secondarySystemBackgroundColor',
@@ -38,13 +32,6 @@
     'systemFillColor', 'secondarySystemFillColor', 'tertiarySystemFillColor',
     'quaternarySystemFillColor',
   ];
-  for (const name of COLOR_CONSTANTS) {
-    Object.defineProperty(UIColor, name, {
-      configurable: true,
-      enumerable: false,
-      get: () => nativeClassObject('UIColor', name),
-    });
-  }
 
 
   // ---------- Colors: strings in the upper layer ----------

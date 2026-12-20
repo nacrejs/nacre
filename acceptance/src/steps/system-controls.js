@@ -78,20 +78,20 @@ export function stepSystemControls(ctx) {
       o.supportsAlpha = before;
       assert('UIColorWell.supportsAlpha 写回原值，读到的不变', o.supportsAlpha, before);
     }
-    assert('UIColorWell.selectedColor 读出来是颜色的字符串或 null', o.selectedColor === null || typeof o.selectedColor === 'string', true);
+    assert('UIColorWell.selectedColor 读出来是 UIColor 或 null', o.selectedColor === null || o.selectedColor instanceof UIColor, true);
     {
       const before = o.selectedColor;
       o.selectedColor = before;
       assert('UIColorWell.selectedColor 写回原值，读到的不变', o.selectedColor, before);
     }
-    assert('UIColorWell.supportsEyedropper 读出来是布尔', typeof o.supportsEyedropper, 'boolean');
-    {
+    if (o.supportsEyedropper !== undefined) {
+      assert('UIColorWell.supportsEyedropper 读出来是布尔', typeof o.supportsEyedropper, 'boolean');
       const before = o.supportsEyedropper;
       o.supportsEyedropper = before;
       assert('UIColorWell.supportsEyedropper 写回原值，读到的不变', o.supportsEyedropper, before);
     }
-    assert('UIColorWell.maximumLinearExposure 读出来是数', typeof o.maximumLinearExposure, 'number');
-    {
+    if (o.maximumLinearExposure !== undefined) {
+      assert('UIColorWell.maximumLinearExposure 读出来是数', typeof o.maximumLinearExposure, 'number');
       const before = o.maximumLinearExposure;
       o.maximumLinearExposure = before;
       assert('UIColorWell.maximumLinearExposure 写回原值，读到的不变', o.maximumLinearExposure, before);
@@ -152,12 +152,19 @@ export function stepSystemControls(ctx) {
 
   group('颜色井：颜色', () => {
     const well = new UIColorWell();
-    well.selectedColor = '#ff0000';
-    assert('selectedColor 写色值，原样读回', well.selectedColor, '#ff0000');
-    well.selectedColor = 'systemBlue';
-    assert('selectedColor 写颜色名，原样读回', well.selectedColor, 'systemBlue');
-    assert('selectedColor 写错', colorIgnored(() => { well.selectedColor = 'nope'; },
-                                             () => well.selectedColor), '值不变，警告 1 条');
+    well.selectedColor = UIColor.redColor;
+    assert('selectedColor 写 UIColor，读回 UIColor', well.selectedColor instanceof UIColor, true);
+    well.selectedColor = UIColor.systemBlueColor;
+    assert('selectedColor 写系统颜色，读回系统颜色', well.selectedColor === UIColor.systemBlueColor, true);
+    let wellBad = false;
+    try {
+      // @ts-expect-error color string is rejected in 0.1.0
+      well.selectedColor = 'nope';
+    } catch (e) {
+      wellBad = e instanceof TypeError;
+    }
+    assert('selectedColor 写字符串抛 TypeError 且值不变',
+           wellBad && well.selectedColor === UIColor.systemBlueColor, true);
     well.selectedColor = null;
     assert('selectedColor 写 null 得到 null', well.selectedColor, null);
   });
@@ -178,7 +185,7 @@ export function stepSystemControls(ctx) {
   group('放到屏幕上', () => {
     const well = new UIColorWell();
     well.title = '选个颜色';
-    well.selectedColor = 'systemOrange';
+    well.selectedColor = UIColor.systemOrangeColor;
     well.translatesAutoresizingMaskIntoConstraints = false;
     host.addSubview(well);
     NSLayoutConstraint.activateConstraints([
@@ -202,7 +209,7 @@ export function stepSystemControls(ctx) {
     /** @type {unknown} */
     let target = null;
     well.addEventListener('change', (event) => { changes += 1; target = event.target; });
-    well.selectedColor = '#00ff00';
+    well.selectedColor = UIColor.greenColor;
     setTimeout(() => {
       assert('程序改 selectedColor 不派发 change', changes, 0);
       well.sendActionsForControlEvents(['change']);

@@ -17,7 +17,7 @@ A [color](../ui-color.md) string.
 
 ### Invalid values
 
-Writing an unrecognized color string does not throw: the console prints a warning and the previous color is kept; see [Colors](../ui-color.md#invalid-values-warn-instead-of-throwing).
+Writing a non-`UIColor` value (such as a color string) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 

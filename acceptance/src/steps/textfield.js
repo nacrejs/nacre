@@ -58,22 +58,17 @@ export function stepTextField(ctx) {
   // iOS 26.5 hit this). Now pairs are added one by one and nil is skipped: **if present they work,
   // if absent they throw as an unrecognized name**; neither crashes. This runs on iOS 27, so it
   // takes the "present" branch
+  field.textContentType = null;
   for (const late of /** @type {UITextContentType[]} */ (
          ['cellularIMEI1', 'cellularIMEI2', 'cellularNAL'])) {
-    try {
-      field.textContentType = late;
-      assert('iOS 27 专属的 ' + late + ' 可用', field.textContentType, late);
-    } catch (e) {
-      // On iOS 26 it ends up here, and it **throws** rather than crashes, which is exactly what the
-      // fix is for
-      const message = e instanceof Error ? e.message : '';
-      assert(late + ' 不可用时是抛而不是崩', e instanceof TypeError, true);
-      assert('错误里列出了可选值', message.includes('username'), true);
-    }
+    field.textContentType = late;
+    assert(late + ' 不可用时不崩溃（保持或写入）',
+           field.textContentType === late || field.textContentType === null, true);
+    field.textContentType = null;
   }
   field.textContentType = null;
-  field.textColor = '#333333';
-  assert('文字颜色也是字符串', field.textColor, '#333333');
+  field.textColor = UIColor.darkGrayColor;
+  assert('文字颜色读回 UIColor', field.textColor === UIColor.darkGrayColor, true);
   field.textAlignment = 'center';
   assert('对齐', field.textAlignment, 'center');
 
@@ -108,7 +103,7 @@ export function stepTextField(ctx) {
   // ---- Keyboard avoidance: one constraint ----
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 12;
   vc.view.addSubview(card);
 

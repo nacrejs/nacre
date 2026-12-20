@@ -1,0 +1,41 @@
+{
+  "classes": ["CALayer"],
+  "include": {
+    "CALayer": [
+      "frame",
+      "bounds",
+      "position",
+      "zPosition",
+      "superlayer",
+      "removeAllAnimations",
+      "removeAnimationForKey",
+      "animationForKey",
+      "opacity",
+      "isHidden",
+      "masksToBounds",
+      "contentsScale",
+      "backgroundColor",
+      "cornerRadius",
+      "maskedCorners",
+      "borderWidth",
+      "borderColor",
+      "shadowColor",
+      "shadowOpacity",
+      "shadowRadius",
+      "shadowOffset",
+      "contentsHeadroom"
+    ]
+  },
+  "extraDts": {
+    "CALayer": [
+      "contents: UIImage | null;",
+      "readonly sublayers: CALayer[];",
+      "addSublayer(layer: CALayer): void;",
+      "insertSublayer(layer: CALayer, options: { atIndex: number } | { above: CALayer } | { below: CALayer }): void;",
+      "removeFromSuperlayer(): void;",
+      "addAnimation(animation: CAAnimation, options?: { forKey?: string | null }): void;",
+      "animationKeys(): string[];",
+      "cornerCurve: CALayerCornerCurve;"
+    ]
+  }
+}

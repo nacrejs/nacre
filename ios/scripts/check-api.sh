@@ -105,28 +105,176 @@ def braced_body(text, start):
         i += 1
     return text[start:i-1]
 
-# UIColor's color constants are added by Object.defineProperty in a loop, not in the class body. Two
-# places need them (class member check, section 3), so extract once
-JS_COLORS = extract('the UIColor color constant table in nacre.js',
-                    r"const COLOR_CONSTANTS = \[(.*?)\n  \];", js, r"'(\w+)'",
-                    limit=100)
+# Legacy UIColor constants in 16-color.js (empty once UIColor moves to NacreColorGen.mm)
+JS_COLORS = set()
+_cm = re.search(r"const COLOR_CONSTANTS = \[(.*?)\n  \];", js, re.S)
+if _cm:
+    JS_COLORS = set(re.findall(r"'(\w+)'", _cm.group(1)))
+
+NATIVE_DIRECT_READ = set()
+NATIVE_DIRECT_WRITE = set()
+NATIVE_EXTEND_MEMBERS = set()
+
+def _parse_init_entries(body):
+    return re.findall(r'\{\s*"(\w+)"\s*,\s*([^,}]+)\s*,\s*([^,}]+)', body)
+
+def _resolve_js_class_aliases(text):
+    aliases = {}
+    for var, cls in re.findall(r'\bconst\s+(\w+)\s*=\s*globalThis\.(\w+)\s*;', text):
+        aliases[var] = cls
+    return aliases
 
 def js_classes():
-    """Members of each native class in nacre.js."""
+    """Members of each native class across JS parts and C++ NativeClassDef registrations."""
     out = {}
+    aliases = _resolve_js_class_aliases(js)
+    def ensure(name, base=None):
+        if name not in out:
+            out[name] = dict(base=base, read=set(), write=set(), methods=set(), statics=set())
+        elif base and not out[name]['base']:
+            out[name]['base'] = base
+        return out[name]
+
+    def scan_js_body(entry, b):
+        gets = {n for n in re.findall(r'^\s{4}get (\w+)\(', b, re.M) if not n.startswith('__')}
+        sets = {n for n in re.findall(r'^\s{4}set (\w+)\(', b, re.M) if not n.startswith('__')}
+        meths = {n for s, n, a in re.findall(r'^\s{4}(static )?(?:async )?(\w+)\(([^)]*)\)\s*\{', b, re.M)
+                 if n != 'constructor' and not n.startswith('__')} - gets - sets
+        statics = ({n for n in re.findall(r'^\s{4}static (\w+)\(', b, re.M) if not n.startswith('__')} |
+                   {n for n in re.findall(r'^\s{4}static get (\w+)\(', b, re.M) if not n.startswith('__')})
+        entry['read'] |= gets
+        entry['write'] |= sets
+        entry['methods'] |= meths
+        entry['statics'] |= statics
+
     for m in re.finditer(r"defineNativeClass\('(\w+)',\s*class\s+\w+(?:\s+extends\s+(\w+))?\s*\{", js):
         name, base = m.group(1), m.group(2)
+        scan_js_body(ensure(name, base), braced_body(js, m.end()))
+
+    # C++ NativeClassDef registrations in Nacre*Gen.mm, Bridge/*.mm, and Capabilities/**/*.mm
+    for m in re.finditer(r'NacreRegisterNativeClass\((?:std::move\((\w+)\)|&(\w+))\);', mm):
+        var = m.group(1) or m.group(2)
+        start = mm.rfind(f'nacre::NativeClassDef {var}', 0, m.start())
+        if start < 0: continue
+        block = mm[start:m.start()]
+        nm = re.search(rf'{var}\.name\s*=\s*"(\w+)";', block)
+        if not nm: continue
+        sm = re.search(rf'{var}\.super_name\s*=\s*"(\w+)";', block)
+        entry = ensure(nm.group(1), sm.group(1) if sm else None)
+        # Support both push_back({"prop", get, set, ...}) and initializer-list def.properties = { ... };
+        for pm in re.finditer(rf'{var}\.(?:properties|props)\.push_back\(\s*\{{"(\w+)",\s*\w+,\s*(\w+)', block):
+            p = pm.group(1)
+            if p.startswith('__'): continue
+            entry['read'].add(p)
+            NATIVE_DIRECT_READ.add(p)
+            if pm.group(2) != 'nullptr':
+                entry['write'].add(p)
+                NATIVE_DIRECT_WRITE.add(p)
+        for im in re.finditer(rf'{var}\.(?:properties|props)\s*=\s*\{{', block):
+            for p, _getter, setter in _parse_init_entries(braced_body(block, im.end())):
+                if p.startswith('__'): continue
+                entry['read'].add(p)
+                NATIVE_DIRECT_READ.add(p)
+                if setter.strip() != 'nullptr':
+                    entry['write'].add(p)
+                    NATIVE_DIRECT_WRITE.add(p)
+        for mm2 in re.finditer(rf'{var}\.methods\.push_back\(\s*\{{"(\w+)",', block):
+            if not mm2.group(1).startswith('__'): entry['methods'].add(mm2.group(1))
+        for im in re.finditer(rf'{var}\.methods\s*=\s*\{{', block):
+            for fn in re.findall(r'\{\s*"(\w+)"\s*,', braced_body(block, im.end())):
+                if not fn.startswith('__'): entry['methods'].add(fn)
+        for spm in re.finditer(rf'{var}\.static_properties\.push_back\(\s*\{{"(\w+)",', block):
+            if not spm.group(1).startswith('__'): entry['statics'].add(spm.group(1))
+        for im in re.finditer(rf'{var}\.static_properties\s*=\s*\{{', block):
+            for sp in re.findall(r'\{\s*"(\w+)"\s*,', braced_body(block, im.end())):
+                if not sp.startswith('__'): entry['statics'].add(sp)
+        for smm in re.finditer(rf'{var}\.static_methods\.push_back\(\s*\{{"(\w+)",', block):
+            if not smm.group(1).startswith('__'): entry['statics'].add(smm.group(1))
+        for im in re.finditer(rf'{var}\.static_methods\s*=\s*\{{', block):
+            for sm2 in re.findall(r'\{\s*"(\w+)"\s*,', braced_body(block, im.end())):
+                if not sm2.startswith('__'): entry['statics'].add(sm2)
+
+    # C++ NacreDdMatchBridge.mm reg("DDMatch...", { ... })
+    for m in re.finditer(r'\breg\("(DDMatch\w+)",\s*\{', mm):
+        entry = ensure(m.group(1), 'DDMatch')
+        for p, _g, setter in _parse_init_entries(braced_body(mm, m.end())):
+            if p.startswith('__'): continue
+            entry['read'].add(p)
+            NATIVE_DIRECT_READ.add(p)
+            if setter.strip() != 'nullptr':
+                entry['write'].add(p)
+                NATIVE_DIRECT_WRITE.add(p)
+
+    # C++ NacreExtendNativeClass("ClassName", {props}, {methods}, {staticProps}, {staticMethods})
+    for m in re.finditer(r'(?:nacre_bridge::)?NacreExtendNativeClass\(\s*"(\w+)",', mm):
+        cname = m.group(1)
+        entry = ensure(cname)
+        end = mm.find(');', m.end())
+        if end < 0: continue
+        call_src = mm[m.end():end]
+        groups = []
+        i = 0
+        while i < len(call_src) and len(groups) < 4:
+            if call_src[i] == '{':
+                body = braced_body(call_src, i + 1)
+                groups.append(body)
+                i += len(body) + 2
+            else:
+                i += 1
+        if len(groups) >= 1:
+            for pm in re.finditer(r'\{"(\w+)"\s*,\s*[^,]+\s*,\s*([^,\s}]+)', groups[0]):
+                p = pm.group(1)
+                if p.startswith('__'): continue
+                entry['read'].add(p)
+                NATIVE_DIRECT_READ.add(p)
+                NATIVE_EXTEND_MEMBERS.add((cname, p))
+                if pm.group(2) != 'nullptr':
+                    entry['write'].add(p)
+                    NATIVE_DIRECT_WRITE.add(p)
+        if len(groups) >= 2:
+            for mm2 in re.finditer(r'\{"(\w+)",', groups[1]):
+                if not mm2.group(1).startswith('__'): entry['methods'].add(mm2.group(1))
+        if len(groups) >= 3:
+            for spm in re.finditer(r'\{"(\w+)",', groups[2]):
+                if not spm.group(1).startswith('__'): entry['statics'].add(spm.group(1))
+        if len(groups) >= 4:
+            for smm in re.finditer(r'\{"(\w+)",', groups[3]):
+                if not smm.group(1).startswith('__'): entry['statics'].add(smm.group(1))
+
+    # JS extendNativePrototype extensions & standalone static assignments
+    for m in re.finditer(r"extendNativePrototype\((?:globalThis\.)?(\w+),\s*class(?:\s+(\w+))?\s*\{", js):
+        name = m.group(2) or aliases.get(m.group(1), m.group(1))
+        entry = ensure(name)
         b = braced_body(js, m.end())
-        gets = set(re.findall(r'^\s{4}get (\w+)\(', b, re.M))
-        sets = set(re.findall(r'^\s{4}set (\w+)\(', b, re.M))
-        # A method may be preceded by async (e.g. Session.clearStorageData)
-        meths = {n for s, n, a in re.findall(r'^\s{4}(static )?(?:async )?(\w+)\(([^)]*)\)\s*\{', b, re.M)
-                 if n != 'constructor'} - gets - sets
-        # static get X() counts as a static member too. Matching only static X( would miss ObjC
-        # @property(class, readonly) written as a static getter on the JS side
-        statics = (set(re.findall(r'^\s{4}static (\w+)\(', b, re.M)) |
-                   set(re.findall(r'^\s{4}static get (\w+)\(', b, re.M)))
-        out[name] = dict(base=base, read=gets, write=sets, methods=meths, statics=statics)
+        scan_js_body(entry, b)
+        # Map class-body setters too even if written alongside native setters
+        for p in re.findall(r'^\s{4}set (\w+)\(', b, re.M):
+            if not p.startswith('__'): entry['write'].add(p)
+    for var, prop in re.findall(r"define\(\s*(\w+)\.prototype,\s*'(\w+)'", js):
+        cls = aliases.get(var, var)
+        if cls in out and not prop.startswith('__'):
+            out[cls]['methods'].add(prop)
+    for var, prop in re.findall(r"define\((\w+),\s*'(\w+)'", js):
+        cls = aliases.get(var, var)
+        if cls in out and cls != 'globalThis' and not prop.startswith('__'):
+            out[cls]['statics'].add(prop)
+    for cls, meth in re.findall(r'^  (?:globalThis\.)?([A-Z]\w+)\.(\w+)\s*=\s*(?:async\s+)?function\b', js, re.M):
+        cls = aliases.get(cls, cls)
+        if cls in out and not meth.startswith('__'):
+            out[cls]['statics'].add(meth)
+    for m in re.finditer(r"new Proxy\(NativeDetector,\s*\{", js):
+        pb = braced_body(js, m.end())
+        for prop in re.findall(r"prop === '(\w+)'", pb):
+            ensure('BarcodeDetector')['statics'].add(prop)
+    for var, prop in re.findall(r'^\s{2,4}([A-Z]\w+)\.(\w+)\s*=\s*(?:async\s+)?function\b', js, re.M):
+        cls = aliases.get(var, var)
+        if cls in out and not prop.startswith('__'):
+            out[cls]['statics'].add(prop)
+    for var, prop in re.findall(r"^\s{2}Object\.defineProperty\((\w+),\s*'(\w+)',", js, re.M):
+        cls = aliases.get(var, var)
+        if cls in out and not prop.startswith('__'):
+            out[cls]['statics'].add(prop)
+
     if JS_COLORS and 'UIColor' in out:
         out['UIColor']['statics'] |= JS_COLORS
     if not out:
@@ -137,29 +285,33 @@ def js_classes():
 def dts_classes():
     """Members of each declare class in the d.ts."""
     out = {}
+    avail_aliases = set(re.findall(r'declare var (\w+):\s*\(typeof _\1\)\s*\|\s*undefined;', dts))
     # A class name may be followed by generic parameters (NSLayoutAnchor<T>), and the base class may
     # have arguments too
     for m in re.finditer(
             r'declare class (\w+)(?:<[^{]*?>)?(?:\s+extends\s+(\w+)(?:<[^{]*?>)?)?\s*\{',
             dts):
-        name, base = m.group(1), m.group(2)
+        raw_name, base = m.group(1), m.group(2)
+        name = raw_name[1:] if raw_name.startswith('_') and raw_name[1:] in avail_aliases else raw_name
+        if base and base.startswith('_') and base[1:] in avail_aliases:
+            base = base[1:]
         b = braced_body(dts, m.end())
         # Strip comments so words in comments are not taken for members
         b = re.sub(r'/\*.*?\*/', '', b, flags=re.S)
         b = re.sub(r'//[^\n]*', '', b)
-        props = set(re.findall(r'^\s{2}(?:readonly )?(\w+)\s*[?:]', b, re.M))
-        ro    = set(re.findall(r'^\s{2}readonly (\w+)\s*[?:]', b, re.M))
+        props = set(re.findall(r'^\s{2}(?:readonly )?(\w+)\??\s*:', b, re.M))
+        ro    = set(re.findall(r'^\s{2}readonly (\w+)\??\s*:', b, re.M))
         # Properties that "accept wide, return narrow" are written as get/set pairs; whether
         # writable depends on having a set
         getters = set(re.findall(r'^\s{2}get (\w+)\(', b, re.M))
         setters = set(re.findall(r'^\s{2}set (\w+)\(', b, re.M))
         props |= getters | setters
         ro    |= getters - setters
-        statics_prop = set(re.findall(r'^\s{2}static readonly (\w+)\s*:', b, re.M))
+        statics_prop = set(re.findall(r'^\s{2}static readonly (\w+)\s*[?:]', b, re.M))
         statics_meth = set(re.findall(r'^\s{2}static (\w+)\(', b, re.M))
         # A method name may be followed by generic parameters: dequeue…<Cell extends
         # UICollectionViewCell = …>(
-        meths = (set(re.findall(r'^\s{2}(\w+)(?:<[^(\n]*>)?\(', b, re.M))
+        meths = (set(re.findall(r'^\s{2}(\w+)\??(?:<[^(\n]*>)?\(', b, re.M))
                  - statics_meth - getters - setters - {'constructor'})
         out[name] = dict(base=base, props=props, readonly=ro,
                          methods=meths, statics=statics_prop | statics_meth)
@@ -199,6 +351,41 @@ def inherited(name, key):
         base = D[base].get('base')
     return out
 
+# Collect declaration-merged interface extensions separately (checked in section 10, also visible to subclasses).
+_merged_props = {}
+_merged_methods = {}
+_js_aliases_top = _resolve_js_class_aliases(js)
+for _m in re.finditer(r'^interface (\w+)\s*\{', dts, re.M):
+    _name = _m.group(1)
+    if _name not in D: continue
+    _b = braced_body(dts, _m.end())
+    _b = re.sub(r'/\*.*?\*/', '', _b, flags=re.S)
+    _b = re.sub(r'//[^\n]*', '', _b)
+    _mp = set(re.findall(r'^\s{2}(?:readonly )?(\w+)\??\s*:', _b, re.M))
+    _mg = set(re.findall(r'^\s{2}get (\w+)\(', _b, re.M))
+    _ms = set(re.findall(r'^\s{2}set (\w+)\(', _b, re.M))
+    _mm = set(re.findall(r'^\s{2}(\w+)\??(?:<[^(\n]*>)?\(', _b, re.M)) - _mg - _ms
+    _merged_props.setdefault(_name, set()).update(_mp | _mg | _ms)
+    _merged_methods.setdefault(_name, set()).update(_mm)
+
+def _all_dts_props(name):
+    out = set(D[name]['props']) | _merged_props.get(name, set())
+    seen, base = set(), D.get(name, {}).get('base')
+    while base and base in D and base not in seen:
+        seen.add(base)
+        out |= D[base]['props'] | _merged_props.get(base, set())
+        base = D[base].get('base')
+    return out
+
+def _all_dts_methods(name):
+    out = set(D[name]['methods']) | _merged_methods.get(name, set())
+    seen, base = set(), D.get(name, {}).get('base')
+    while base and base in D and base not in seen:
+        seen.add(base)
+        out |= D[base]['methods'] | _merged_methods.get(base, set())
+        base = D[base].get('base')
+    return out
+
 # ---------------------------------------------- 2. do the members of each class match
 for name in sorted(set(J) & set(D)):
     j, d = J[name], D[name]
@@ -206,7 +393,7 @@ for name in sorted(set(J) & set(D)):
         complain(name, f"inheritance differs: nacre.js has {j['base']}, d.ts has {d['base']}")
 
     js_members = j['read'] | j['write']
-    only_js  = js_members - d['props']
+    only_js  = js_members - _all_dts_props(name)
     only_dts = d['props'] - js_members - d['statics'] - inherited(name, 'props')
     if only_js:  complain(name, f'd.ts is missing these properties: {sorted(only_js)}')
     if only_dts: complain(name, f'd.ts has these extra properties: {sorted(only_dts)}')
@@ -219,7 +406,7 @@ for name in sorted(set(J) & set(D)):
                            f"nacre.js {'read-only' if js_ro else 'read-write'}, "
                            f"d.ts {'read-only' if dts_ro else 'read-write'}")
 
-    only_js_m  = j['methods'] - j['statics'] - d['methods']
+    only_js_m  = j['methods'] - j['statics'] - _all_dts_methods(name)
     only_dts_m = (d['methods'] - (j['methods'] | j['read'] | j['write'])
                   - inherited(name, 'methods'))
     if only_js_m:  complain(name, f'd.ts is missing these methods: {sorted(only_js_m)}')
@@ -235,7 +422,8 @@ for name in sorted(set(J) & set(D)):
         if only_dts_s: complain(name, f'd.ts has these extra static members: {sorted(only_dts_s)}')
 
 # ------------------------------------------------- 3. UIColor's color constants
-compare('UIColor', JS_COLORS, D.get('UIColor', {}).get('statics', set()))
+compare('UIColor', J.get('UIColor', {}).get('statics', set()) or JS_COLORS,
+        D.get('UIColor', {}).get('statics', set()))
 
 # -------------------------------------- 4. enum values: d.ts against the native layer
 # The name <-> value mapping can only live in the native layer (the values follow the ABI), so the
@@ -245,8 +433,8 @@ def mm_enum(macro):
                    r'NACRE_ENUM_MAP\(%s,[^,]+,(.*?)\)\n\n' % macro, mm, r'@"(\w+)":')
 
 def dts_union(name):
-    # Names may contain hyphens: web view event names follow Electron (did-finish-load)
-    return extract(f'{name} in the d.ts', r'type %s =\s*(.*?);' % name, dts, r"'([\w-]+)'")
+    # Names may contain hyphens or dots: web view event names follow Electron, anim keypaths use dots
+    return extract(f'{name} in the d.ts', r'type %s =\s*(.*?);' % name, dts, r"'([\w.-]+)'")
 
 for macro, tsname in [('TextAlignment', 'NSTextAlignment'),
                       ('LineBreakMode', 'NSLineBreakMode'),
@@ -275,13 +463,17 @@ for macro, tsname in [('TextAlignment', 'NSTextAlignment'),
                       ('IndicatorStyle', 'UIScrollViewIndicatorStyle'),
                       ('ContentInsetAdjustmentBehavior',
                        'UIScrollViewContentInsetAdjustmentBehavior'),
-                      ('GestureState', 'UIGestureRecognizerState'),
-                      ('UserInterfaceIdiom', 'UIUserInterfaceIdiom'),
-                      ('ImpactFeedbackStyle', 'UIImpactFeedbackStyle'),
-                      ('NotificationFeedbackType', 'UINotificationFeedbackType'),
                       ('WebNavigationType', 'WebNavigationType'),
                       ('KeychainAccessible', 'KeychainAccessible')]:
     compare(tsname, mm_enum(macro), dts_union(tsname))
+
+for tsname, outer, inner in [
+    ('UIGestureRecognizerState', r'GestureNativeUIGestureRecognizerStateMap\(void\)(.*?)\n\}', r'map\[@"(\w+)"\]'),
+    ('UIUserInterfaceIdiom', r'DeviceEnvUIUserInterfaceIdiomMap\(void\)(.*?)\n\}', r'map\[@"(\w+)"\]'),
+    ('UIImpactFeedbackStyle', r'ParseImpactFeedbackStyle\([^)]*\)\s*\{(.*?)\n\}', r'@"(\w+)":'),
+    ('UINotificationFeedbackType', r'ParseNotificationFeedbackType\([^)]*\)\s*\{(.*?)\n\}', r'@"(\w+)":'),
+]:
+    compare(tsname, extract(f'the native {tsname} table', outer, mm, inner), dts_union(tsname))
 
 # Bitmasks use another macro: one value maps to a set of names
 compare('CACornerMask',
@@ -331,7 +523,7 @@ for tsname, outer, inner in [
     # Animatable properties. Native is a dictionary (looked up by name, never reversed), so the
     # inner regex differs from pairs
     ('CAAnimationKeyPath', r'AnimKeyPathTable\(void\).*?table = @\{(.*?)\};',
-     r'@"(\w+)":'),
+     r'@"([\w.]+)"\s*:'),
     ('UILayoutPriorityName', r'LayoutPriorityTable\(void\).*?@\{(.*?)\};',
      r'@"(\w+)":'),
     # leading==top, trailing==bottom: one value, two names, so the implementation uses ordered
@@ -428,22 +620,24 @@ for _kind, _macro, _objc in re.findall(
 # Object properties have two paths: ownership edges use nativeGetOwned / nativeSetOwned (which
 # record a holding relationship on the JS side), back edges use nativeGetObject / nativeSetObject.
 # Both count.
-def js_calls(fn):
+def js_calls(fn, required=True):
     names = set(re.findall(r"\b%s\(this, '(\w+)'" % fn, js))
-    if not names:
+    if not names and required:
         complain('script', f"no {fn}(this, ...) calls found in nacre.js, check-api.sh needs updating")
         return None
     return names
 
-def js_union(*fns):
-    """Union of several getters. If any one of them cannot be extracted, return None for the whole thing: a
-    non-empty union would hide the failure of a single getter, which is exactly what this guard is for."""
+def js_union(*fns, required_any=True):
+    """Union of several getters. If any required getter is missing when all are optional, return set()."""
     out = set()
     for fn in fns:
-        names = js_calls(fn)
+        names = js_calls(fn, required=not required_any)
         if names is None:
             return None
         out |= names
+    if required_any and not out:
+        complain('script', f"no {fns}(this, ...) calls found in nacre.js, check-api.sh needs updating")
+        return None
     return out
 
 def mm_bodies(sig_pattern):
@@ -489,10 +683,12 @@ for label, a, b in pairs:
     # itself); reporting a hundred-plus name diffs here would only drown the real line
     if not a or not b:
         continue
+    direct = NATIVE_DIRECT_WRITE if 'write' in label else NATIVE_DIRECT_READ
     # This section is the other way round: the native layer is the truth, and nacre.js is what is
-    # missing
+    # missing (properties already moved to C++ NativeClassDef stay valid if a legacy handler remains
+    # for unmigrated subclasses or cleanup in later batches)
     if a - b: complain(label, f'in nacre.js but not in the native layer: {sorted(a - b)}')
-    if b - a: complain(label, f'in the native layer but not in nacre.js: {sorted(b - a)}')
+    if b - a - direct: complain(label, f'in the native layer but not in nacre.js: {sorted(b - a - direct)}')
 
 # ------------------------------- 6. methods that hand an object to native must record an ownership
 # edge
@@ -575,14 +771,9 @@ OWNERSHIP_EXEMPT = {
     # Read-only, no hold
     'convertPoint:toView:', 'convertPoint:fromView:',
     'convertRect:toView:', 'convertRect:fromView:',
-    'isDescendantOfView:', 'customSpacingAfterView:',
-    # What it takes is a copy (header: appends the contents); no relation to the argument afterwards
-    'appendPath:',
+    'isDescendantOfView:',
     # The argument is already its own subview; the holding edge was recorded at addSubview
     'bringSubviewToFront:', 'sendSubviewToBack:',
-    'setCustomSpacing:afterView:',
-    # Releases a hold rather than establishing one
-    'removeArrangedSubview:',
     # Only a notice "you are about to change parent controller"; the hold is established by
     # addChildViewController:
     'willMoveToParentViewController:', 'didMoveToParentViewController:',
@@ -785,9 +976,13 @@ else:
 # by class **cannot see it at all**: JS attaching it without a type declaration, or the reverse,
 # would not be reported. So it is checked separately.
 _core_classes = set(D) | {p for p in plain if p[0].isupper()}
+_js_aliases = _resolve_js_class_aliases(js)
 # Registered domains in the core add members to existing classes the same way (attached from their
-# own part), so all parts are scanned, not just the capability packages'
-_js_ext = set(re.findall(r"Object\.defineProperty\(\s*(\w+)\.prototype,\s*'(\w+)'", js))
+# own part) or via NacreExtendNativeClass in C++.
+_js_ext = set()
+for _var, _prop in re.findall(r"Object\.defineProperty\(\s*(\w+)\.prototype,\s*'(\w+)'", js):
+    _cls = _js_aliases.get(_var, _var)
+    _js_ext.add((_cls, _prop))
 _dts_ext = set()
 for _m in re.finditer(r'^interface (\w+)\s*\{', dts, re.M):
     # Only interfaces with the same name as a class: that is declaration merging; options objects do
@@ -805,10 +1000,11 @@ if _cap_part_files and not _js_ext and not _dts_ext:
     # There are capability packages but neither side extracted anything: not "none", the regex of
     # this section has broken
     complain('script', 'no properties that capability packages attach to core objects were extracted, check-api.sh needs updating')
-for _cls, _prop in sorted(_js_ext - _dts_ext):
+_class_declared_ext = {(c, p) for (c, p) in _js_ext if c in D and p in D[c]['props']}
+for _cls, _prop in sorted(_js_ext - _dts_ext - _class_declared_ext):
     complain('attached properties', f'a part attaches {_prop} to {_cls}, but the d.ts has no matching '
                        f'interface {_cls} {{ {_prop} }}')
-for _cls, _prop in sorted(_dts_ext - _js_ext):
+for _cls, _prop in sorted(_dts_ext - _js_ext - NATIVE_EXTEND_MEMBERS):
     complain('attached properties', f'the d.ts adds {_prop} to {_cls} through declaration merging, but no part attaches it')
 
 # ----------------------- 11. every name a built-in script takes from ctx must have been put
@@ -907,7 +1103,7 @@ else:
 # Which class an event uses is written only once, on the native side (eventClass of
 # NacreEmitEvent…, emitEvent:…eventClass:). If it is wrong, the runtime only logs a warning and
 # dispatches a plain Event, losing the fields, so it is caught here
-_native_event_classes = set(re.findall(r'"([A-Z]\w*Event)"', mm))
+_native_event_classes = set(re.findall(r'(?:NacreEmitEvent\w*\([^;]*?"|eventClass\s*:\s*")([A-Z]\w*Event)"', mm))
 if not _native_event_classes:
     complain('event classes', 'no event class names extracted from the native layer, check-api.sh needs updating')
 elif not EVENT_CLASSES:

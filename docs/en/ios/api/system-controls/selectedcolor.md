@@ -21,7 +21,7 @@ A [color](../ui-color.md) string, or `null`.
 
 ### Invalid values
 
-Writing an invalid color doesn't throw: the console prints a warning, and the color keeps its previous value. See [Colors](../ui-color.md#invalid-values-warn-instead-of-throwing).
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 

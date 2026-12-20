@@ -26,11 +26,11 @@
 // result with the reason; those are left to a person.
 import { enumValues, lowerFirst, methodShape, propertyName, typeKind } from './rules.mjs';
 
-const HEADER = 'First drafted by bindgen; now an ordinary handwritten file. Edit it directly; bindgen will not touch it again.';
+export const HEADER = 'First drafted by bindgen; now an ordinary handwritten file. Edit it directly; bindgen will not touch it again.';
 // The member list goes into docs/ios/api/, whose pages are written in Chinese, so its header stays Chinese
 const DOCS_HEADER = '初稿是 bindgen 生成的。之后它是普通的手写文件：直接改，bindgen 不会再碰它。';
-const pascal = (domain) => domain.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('');
-const INTEGERS = /^(unsigned |signed )?(char|short|int|long|long long)$/;
+export const pascal = (domain) => domain.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('');
+export const INTEGERS = /^(unsigned |signed )?(char|short|int|long|long long)$/;
 const SKIP_REASON = { object: 'object', array: 'array', block: 'callback',
                       delegate: 'delegate', stringEnum: 'string constant', unmapped: 'unrecognized type', void: 'unrecognized type',
                       errorOut: 'unrecognized type' };
@@ -42,7 +42,7 @@ const METHOD_KINDS = new Set(['boolean', 'number', 'string', 'enum', 'options', 
 // side uses to check fields, a function wrapping the plain object read back into the class, and the
 // two native conversion functions; plus the type the type definitions accept on write (an instance
 // or a plain object with the same fields)
-const STRUCTS = {
+export const STRUCTS = {
   CGRect: { fields: 'RECT_FIELDS', wrap: 'toRect', toJSON: 'RectToJSON', fromJSON: 'JSONToRect', like: 'CGRectLike',
             names: ['x', 'y', 'width', 'height'] },
   CGPoint: { fields: 'POINT_FIELDS', wrap: 'toPoint', toJSON: 'PointToJSON', fromJSON: 'JSONToPoint', like: 'CGPointLike',
@@ -61,7 +61,7 @@ const STRUCTS = {
                       names: ['minimum', 'maximum', 'preferred'] },
 };
 // Which JS class a struct type maps to. Returns { name, known: false } when there is none
-function structOf(type, ctx) {
+export function structOf(type, ctx) {
   const actual = ((ctx.typedefs.get(type) || '').match(/^struct (\w+)$/) || [])[1];
   const name = STRUCTS[type] ? type : STRUCTS[actual] ? actual : type;
   return STRUCTS[name] ? { name, known: true, ...STRUCTS[name] } : { name, known: false };
@@ -70,13 +70,13 @@ const noStruct = (name) => 'struct ' + name + ' has no class in JS';
 const NO_READER = 'the overrides do not say how to read this type';
 const UNKNOWN_OWNERSHIP = 'takes an object, and how to record ownership cannot be worked out (add it to the overrides)';
 // Methods that only look at the argument and do not keep it
-const QUERY = /^(is|can|should|has|contains|does|index|convert|compare)([A-Z]|$)/;
-const upperFirst = (text) => text[0].toUpperCase() + text.slice(1);
-const classOf = (type) => (type.match(/^(\w+) \*$/) || [])[1] || null;
-const RESERVED = new Set(['default', 'class', 'new', 'delete', 'function', 'var', 'in', 'this', 'switch', 'case',
+export const QUERY = /^(is|can|should|has|contains|does|index|convert|compare)([A-Z]|$)/;
+export const upperFirst = (text) => text[0].toUpperCase() + text.slice(1);
+export const classOf = (type) => (type.match(/^(\w+) \*$/) || [])[1] || null;
+export const RESERVED = new Set(['default', 'class', 'new', 'delete', 'function', 'var', 'in', 'this', 'switch', 'case',
                           'for', 'while', 'do', 'if', 'else', 'return', 'typeof', 'void', 'with', 'options', 'o']);
 
-const newerThan = (version, target) => {
+export const newerThan = (version, target) => {
   const a = version.split('.').map(Number);
   const b = target.split('.').map(Number);
   for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
@@ -369,7 +369,7 @@ function planMethods(cls, plan, entry, env) {
 // extra record only keeps one more reference, but records must not grow without bound: add / insert
 // is only recorded when the class has an object-taking remove to pair with it, otherwise what is
 // added could never be removed.
-function decideOwnership(cls, m, shape, objectAt, returnsObject, env) {
+export function decideOwnership(cls, m, shape, objectAt, returnsObject, env) {
   const where = '-[' + cls.name + ' ' + m.selector + ']';
   const override = ((env.overrides.methods || {})[cls.name] || {})[m.selector];
   if (override) {
@@ -404,7 +404,7 @@ function decideOwnership(cls, m, shape, objectAt, returnsObject, env) {
 }
 
 // A property's type may be an alias of an enum; find the enum's real name
-function enumTypeName(type, ctx) {
+export function enumTypeName(type, ctx) {
   if (ctx.enums.has(type)) return type;
   const actual = (ctx.typedefs.get(type) || '').match(/^enum (\w+)$/);
   return actual ? actual[1] : type;
@@ -415,11 +415,12 @@ function enumTypeName(type, ctx) {
 // for one value it is unpredictable which one reads back). If the hand-written type definitions
 // already declare this enum, the names must match it: when the mechanical rules disagree, stop with
 // an error instead of generating a table inconsistent with the type definitions.
-function enumTable(typeName, enumDecls, hand) {
+export function enumTable(typeName, enumDecls, hand) {
   const generated = enumValues(enumDecls.get(typeName));
   // Values unavailable on this platform are left out too: referencing them does not even compile
   const usable = generated.values.filter((v) => !v.deprecated && !v.unavailable && v.aliasOf === null);
-  if (!hand.enums.has(typeName)) return { declared: false, values: usable.map((v) => ({ js: v.js, objc: v.objc })) };
+  const pack = (v) => ({ js: v.js, objc: v.objc, ...(v.introduced ? { introduced: v.introduced } : {}) });
+  if (!hand.enums.has(typeName)) return { declared: false, values: usable.map(pack) };
   const values = [];
   for (const js of hand.enums.get(typeName)) {
     const found = generated.values.find((v) => v.js === js);
@@ -427,7 +428,7 @@ function enumTable(typeName, enumDecls, hand) {
       throw new Error(typeName + ': the type definitions declare ' + js + ', but the mechanical rules find no matching value in the headers. ' +
                       'Either change the rules or add it to the overrides');
     }
-    values.push({ js, objc: found.objc });
+    values.push(pack(found));
   }
   return { declared: true, values };
 }
@@ -436,7 +437,7 @@ function enumTable(typeName, enumDecls, hand) {
 // holds values that are a single bit: 0 is the empty array, not a name; combined bits (All = Top |
 // Left) are not a name either. Deprecated values and aliases are left out as well. When the
 // supplementary table has this type, no table is built and the hand-written functions are used.
-function maskTable(typeName, enumDecls, hand, override, domain) {
+export function maskTable(typeName, enumDecls, hand, override, domain) {
   if (override) {
     return { override: true, ts: override.ts, from: override.fromNames, names: override.names + '()',
              namesIn: override.namesIn || null, declared: true, values: [] };
@@ -450,7 +451,8 @@ function maskTable(typeName, enumDecls, hand, override, domain) {
     return n > 0n && (n & (n - 1n)) === 0n;
   };
   const usable = generated.values.filter((v) => !v.deprecated && !v.unavailable && v.aliasOf === null && singleBit(v));
-  if (!hand.enums.has(typeName)) return { ...fn, declared: false, values: usable.map((v) => ({ js: v.js, objc: v.objc })) };
+  const pack = (v) => ({ js: v.js, objc: v.objc, ...(v.introduced ? { introduced: v.introduced } : {}) });
+  if (!hand.enums.has(typeName)) return { ...fn, declared: false, values: usable.map(pack) };
   const values = [];
   for (const js of hand.enums.get(typeName)) {
     const found = generated.values.find((v) => v.js === js);
@@ -458,7 +460,7 @@ function maskTable(typeName, enumDecls, hand, override, domain) {
       throw new Error(typeName + ': the type definitions declare ' + js + ', but the mechanical rules find no matching value in the headers. ' +
                       'Either change the rules or add it to the overrides');
     }
-    values.push({ js, objc: found.objc });
+    values.push(pack(found));
   }
   return { ...fn, declared: true, values };
 }

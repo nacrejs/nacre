@@ -85,13 +85,13 @@ export function stepDisplayLink(ctx) {
   // when the main thread is blocked.
   const card = new UIView();
   card.frame = new CGRect(16, 0, 150, 60);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   ctx.section('CADisplayLink：每帧走一步', 60).addSubview(card);
 
   const dot = new UIView();
   dot.frame = new CGRect(0, 22, 16, 16);
-  dot.backgroundColor = 'systemTeal';
+  dot.backgroundColor = UIColor.systemTealColor;
   dot.layer.cornerRadius = 8;
   card.addSubview(dot);
 

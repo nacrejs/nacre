@@ -1,0 +1,95 @@
+{
+  "classes": ["UIControl", "UIButton", "UILabel"],
+  "include": {
+    "UIControl": [
+      "isEnabled",
+      "isSelected",
+      "isHighlighted",
+      "isTracking",
+      "isTouchInside",
+      "contentHorizontalAlignment",
+      "contentVerticalAlignment"
+    ],
+    "UIButton": [
+      "buttonType",
+      "role",
+      "currentTitle",
+      "currentTitleColor",
+      "currentImage",
+      "currentBackgroundImage",
+      "titleLabel",
+      "imageView"
+    ],
+    "UILabel": [
+      "text",
+      "font",
+      "textColor",
+      "textAlignment",
+      "lineBreakMode",
+      "numberOfLines",
+      "adjustsFontSizeToFitWidth",
+      "minimumScaleFactor",
+      "baselineAdjustment",
+      "isHighlighted",
+      "highlightedTextColor",
+      "isEnabled",
+      "shadowColor",
+      "shadowOffset",
+      "preferredMaxLayoutWidth"
+    ]
+  },
+  "preambleDts": [
+    "type UIControlEventType =",
+    "  | 'touchdown' | 'touchdownrepeat'",
+    "  | 'touchdraginside' | 'touchdragoutside' | 'touchdragenter' | 'touchdragexit'",
+    "  | 'touchupinside' | 'touchupoutside' | 'touchcancel'",
+    "  | 'change'",
+    "  | 'click'",
+    "  | 'menuaction'",
+    "  | 'focus' | 'input' | 'blur' | 'return';",
+    "declare class UIControlTouchEvent extends Event {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIControlTouchEvent, 'location' | 'tapCount'>>);",
+    "  readonly location: CGPoint | null;",
+    "  readonly tapCount: number;",
+    "}",
+    "interface UIControlEventMap extends UIViewEventMap {",
+    "  'touchdown': UIControlTouchEvent;",
+    "  'touchdownrepeat': UIControlTouchEvent;",
+    "  'touchdraginside': UIControlTouchEvent;",
+    "  'touchdragoutside': UIControlTouchEvent;",
+    "  'touchdragenter': UIControlTouchEvent;",
+    "  'touchdragexit': UIControlTouchEvent;",
+    "  'touchupinside': UIControlTouchEvent;",
+    "  'touchupoutside': UIControlTouchEvent;",
+    "  'touchcancel': UIControlTouchEvent;",
+    "  'change': Event;",
+    "  'click': Event;",
+    "  'menuaction': Event;",
+    "  'focus': Event;",
+    "  'input': Event;",
+    "  'blur': Event;",
+    "  'return': Event;",
+    "}"
+  ],
+  "extraDts": {
+    "UIControl": [
+      "readonly state: readonly UIControlStateName[];",
+      "sendActionsForControlEvents(types: readonly UIControlEventType[]): void;",
+      "addEventListener<K extends keyof UIControlEventMap>(type: K, callback: ((event: UIControlEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIControlEventMap>(type: K, callback: ((event: UIControlEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UIButton": [
+      "static buttonWithType(type: UIButtonType): UIButton;",
+      "setTitle(title: string | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "setTitleColor(color: UIColor | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "setImage(image: UIImage | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "setBackgroundImage(image: UIImage | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "titleForState(state: UIControlStateName): string | null;",
+      "titleColorForState(state: UIControlStateName): UIColor | null;",
+      "imageForState(state: UIControlStateName): UIImage | null;",
+      "backgroundImageForState(state: UIControlStateName): UIImage | null;"
+    ]
+  }
+}

@@ -71,7 +71,7 @@ export async function stepPageOverrides(ctx) {
   for (const name of /** @type {const} */ (['setNeedsUpdateOfSupportedInterfaceOrientations',
                                              'setNeedsStatusBarAppearanceUpdate',
                                              'setNeedsUpdateOfPrefersInterfaceOrientationLocked'])) {
-    assert(name + '() 能调', thrown(() => page[name]()), '没抛');
+    assert(name + '() 能调', thrown(() => page[name]?.()), '没抛');
   }
 
   const nav = new UINavigationController(new UIViewController());

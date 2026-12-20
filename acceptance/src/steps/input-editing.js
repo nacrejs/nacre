@@ -69,7 +69,7 @@ export async function stepInputEditing(ctx) {
   other.placeholder = '另一个单行，共用同一个工具条';
   const area = new UITextView();
   area.font = UIFont.systemFontOfSize(15);
-  area.backgroundColor = 'secondarySystemBackground';
+  area.backgroundColor = UIColor.secondarySystemBackgroundColor;
   area.layer.cornerRadius = 8;
   area.text = '多行，键盘上方有「收起」';
 

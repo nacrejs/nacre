@@ -1,16 +1,6 @@
-// The pasteboard: UIPasteboard (the system one and the app's own named ones), its change event,
-// and the DDMatch family that pattern detection hands back.
-//
-// Reading the content (string, strings, URL, URLs, image, images, color, colors, items, the value,
-// values and data of a type, detected values) really fetches it: when it comes from another app,
-// the system may ask the user first and the call waits for the answer. The queries (has…,
-// numberOfItems, pasteboardTypes, changeCount, the item-set queries) and detectPatternsForPatterns
-// do not fetch it.
-//
-// Values of an item cross the bridge as tagged trees; see NacrePasteboard.mm for the format. The
-// check here is the pasteboard's own rather than checkPlainData: a pasteboard also holds Dates,
-// binary data (Blob), URLs, images, colors and rich text, and the last four only as the whole value
-// of a type. The errors are the same kind: DataCloneError with the path in the message.
+// Thin JS wrapper for UIPasteboard URL validation, tagged items/values serialization, and pattern
+// detection async resolution. Native class & properties live in NacrePasteboardGen.mm /
+// NacrePasteboardBridge.mm.
 //
 // This is one part of the built-in script: the whole file is a single function expression. The
 // runtime compiles and runs the parts in file-name order, then calls each resulting function once
@@ -21,33 +11,13 @@
   const {
     DOMException,
     Event,
-    colorArg,
-    colorString,
     defineEventClass,
-    defineNativeClass,
     describeValue,
-    kSubscribe,
-    nativeCall,
+    extendNativePrototype,
     nativeCallAsync,
-    nativeCallObject,
-    nativeCallObjectArray,
-    nativeClassCall,
-    nativeClassCallValue,
-    nativeClassObject,
-    nativeGet,
-    nativeGetObject,
-    nativeGetObjectArray,
-    nativeOnly,
-    nativeSet,
-    nativeSetObject,
-    nativeSetObjectArray,
-    own,
-    requireNative,
-    subscribeNative,
     toBoolean,
     toInteger,
     toText,
-    toTextOrNull,
   } = ctx;
 
   defineEventClass('UIPasteboardChangeEvent', Event, {
@@ -55,22 +25,12 @@
     typesRemoved: ['frozenArray', () => Object.freeze([])],
   });
 
-  // ---- Arguments ----
   function optionsOf(options) { return options == null ? {} : options; }
 
   function isIterableObject(value) {
     return value !== null && typeof value === 'object' && typeof value[Symbol.iterator] === 'function';
   }
 
-  // A list of strings (types, strings). Elements are converted like non-nullable strings
-  function textList(value, what) {
-    if (!isIterableObject(value)) {
-      throw new TypeError(what + ' must be an array of strings, got ' + describeValue(value));
-    }
-    return Array.from(value, (item) => toText(item));
-  }
-
-  // An absolute URL: a URL object, or a string URL can parse. Normalized the way URL normalizes it
   function urlText(value, what) {
     if (value instanceof URL) return value.href;
     const text = toText(value);
@@ -81,8 +41,6 @@
     }
   }
 
-  // An item set: null (or no value) is every item; otherwise indexes, converted like integers.
-  // Whether they are in range is native's call (RangeError there)
   function itemSetArg(value, what) {
     if (value == null) return null;
     if (!isIterableObject(value)) {
@@ -92,7 +50,6 @@
     return Array.from(value, (item, i) => toInteger(item, what + '[' + i + ']'));
   }
 
-  // Like the Web's input.valueAsDate: only a Date. Date.prototype.getTime has its own type check
   const dateTime = Date.prototype.getTime;
   function isDate(value) {
     try {
@@ -123,7 +80,6 @@
     return Array.from(value);
   }
 
-  // Own data properties even for the key __proto__
   function setMember(target, key, value) {
     Object.defineProperty(target, key, { value, writable: true, enumerable: true, configurable: true });
   }
@@ -132,7 +88,6 @@
     return /^[A-Za-z_$][\w$]*$/.test(key) ? at + '.' + key : at + '[' + JSON.stringify(key) + ']';
   }
 
-  // ---- Writing values ----
   const ALLOWED = 'a pasteboard holds strings, finite numbers, booleans, Dates, Blobs, and arrays ' +
                   'and plain objects of those';
 
@@ -140,12 +95,6 @@
     throw new DOMException(at + ': ' + why, 'DataCloneError');
   }
 
-  /**
-   * One value to a tree. objects collects the native objects; base is the argument position of the
-   * first one.
-   * @param {'item' | 'value' | false} top 'item' at the top of an item (URL, UIImage, UIColor,
-   *   NSAttributedString allowed), 'value' at the top of setValue (URL allowed), false when nested
-   */
   function encodeValue(value, at, top, slots, ancestors) {
     switch (typeof value) {
       case 'string':
@@ -209,7 +158,6 @@
       for (const key of Object.keys(value)) {
         if (!key.isWellFormed()) fail(at, 'strings with an unpaired surrogate cannot be put on the pasteboard');
         const member = value[key];
-        // Following the conversion rules: a member that is undefined counts as not written
         if (member === undefined) continue;
         setMember(map, key, encodeValue(member, memberPath(at, key), false, slots, ancestors));
       }
@@ -219,8 +167,6 @@
     return tree;
   }
 
-  // Items: an array of objects whose keys are types. The key 'automatic' lets the system pick the
-  // types from the value
   function encodeItems(items, slots) {
     if (!isIterableObject(items)) {
       throw new TypeError('items must be an array of objects whose keys are types, got ' +
@@ -244,7 +190,6 @@
     });
   }
 
-  // ---- Reading values ----
   const SKIP = Symbol('skip');
 
   function decodeTree(tree, objects) {
@@ -253,7 +198,6 @@
       case 'b':
         return tree[1];
       case 'n':
-        // Non-finite numbers come as their names: Number('NaN'), Number('-Infinity')…
         return typeof tree[1] === 'number' ? tree[1] : Number(tree[1]);
       case 'd':
         return new Date(tree[1]);
@@ -289,301 +233,119 @@
     }
   }
 
-  // One read: {tree, stash}. The native objects are taken from the stash right away
+  const PB = globalThis.UIPasteboard;
+  const proto = PB.prototype;
+  const urlDesc = Object.getOwnPropertyDescriptor(proto, 'URL');
+  const urlsDesc = Object.getOwnPropertyDescriptor(proto, 'URLs');
+
+  const nativeTakeStash = proto.__takeStash;
+  const nativeItemsGet = proto.__itemsGet;
+  const nativeItemsSet = proto.__itemsSet;
+  const nativeSetItemsWithOptions = proto.__setItemsWithOptions;
+  const nativeAddItems = proto.__addItems;
+  const nativeSetValue = proto.__setValue;
+  const nativeValueForType = proto.__valueForPasteboardType;
+  const nativeValuesForType = proto.__valuesForPasteboardType;
+  const nativeDataForTypeOne = proto.__dataForPasteboardTypeOne;
+  const nativeDataForTypeSet = proto.__dataForPasteboardTypeSet;
+  const nativeContains = proto.__containsPasteboardTypes;
+  const nativeContainsInSet = proto.__containsPasteboardTypesInSet;
+  const nativeCheckPatterns = proto.__checkPatterns;
+
+  for (const k of [
+    '__takeStash', '__itemsGet', '__itemsSet', '__setItemsWithOptions', '__addItems',
+    '__setValue', '__valueForPasteboardType', '__valuesForPasteboardType',
+    '__dataForPasteboardTypeOne', '__dataForPasteboardTypeSet',
+    '__containsPasteboardTypes', '__containsPasteboardTypesInSet', '__checkPatterns',
+  ]) {
+    delete proto[k];
+  }
+
   function decodeRead(pasteboard, result) {
-    const objects = result.stash === null ? [] : nativeCallObjectArray(pasteboard, 'nacreTakeStash:', [result.stash]);
+    const objects = result.stash === null ? [] : nativeTakeStash.call(pasteboard, result.stash);
     const value = decodeTree(result.tree, objects);
     return value === SKIP ? null : value;
   }
 
-  defineNativeClass('UIPasteboard', class UIPasteboard extends NSObject {
-    constructor() { nativeOnly(new.target); }
-    // The system singleton is always alive, so the class itself holds on to its wrapper
-    static get generalPasteboard() {
-      return own(this, 'generalPasteboard',
-                 nativeClassObject('UIPasteboard', 'generalPasteboard'));
-    }
-    static pasteboardWithName(name, options) {
-      return nativeClassCall('UIPasteboard', 'pasteboardWithName:create:',
-                             [toText(name), toBoolean(optionsOf(options).create)]);
-    }
-    static pasteboardWithUniqueName() {
-      return nativeClassCall('UIPasteboard', 'pasteboardWithUniqueName', []);
-    }
-    static removePasteboardWithName(name) {
-      nativeClassCallValue('UIPasteboard', 'removePasteboardWithName:', [toText(name)]);
-    }
-
-    [kSubscribe](type, on) { subscribeNative(this, type, on); }
-
-    get name() { requireNative(this, 'name'); return nativeGet(this, 'name'); }
-    get isPersistent() { requireNative(this, 'isPersistent'); return nativeGet(this, 'isPersistent'); }
-    get changeCount() { requireNative(this, 'changeCount'); return nativeGet(this, 'changeCount'); }
-    get numberOfItems() { requireNative(this, 'numberOfItems'); return nativeGet(this, 'numberOfItems'); }
-    get pasteboardTypes() {
-      requireNative(this, 'pasteboardTypes');
-      return nativeGet(this, 'pasteboardTypes');
-    }
-
-    get string() { requireNative(this, 'string'); return nativeGet(this, 'string'); }
-    set string(value) { requireNative(this, 'string'); nativeSet(this, 'string', toTextOrNull(value)); }
-    // An empty pasteboard gives an empty list; null like images and colors, nil and empty mean the
-    // same in ObjC
-    get strings() {
-      requireNative(this, 'strings');
-      const list = nativeGet(this, 'strings');
-      return Array.isArray(list) && list.length === 0 ? null : list;
-    }
-    set strings(value) {
-      requireNative(this, 'strings');
-      nativeSet(this, 'strings', value == null ? null : textList(value, 'strings'));
-    }
-    get hasStrings() { requireNative(this, 'hasStrings'); return nativeGet(this, 'hasStrings'); }
-
-    get URL() { requireNative(this, 'URL'); return nativeGet(this, 'URL'); }
-    set URL(value) {
-      requireNative(this, 'URL');
-      nativeSet(this, 'URL', value == null ? null : urlText(value, 'URL'));
-    }
-    get URLs() {
-      requireNative(this, 'URLs');
-      const list = nativeGet(this, 'URLs');
-      return Array.isArray(list) && list.length === 0 ? null : list;
-    }
+  extendNativePrototype(PB, class {
+    get URL() { return urlDesc.get.call(this); }
+    set URL(value) { urlDesc.set.call(this, value == null ? null : urlText(value, 'URL')); }
+    get URLs() { return urlsDesc.get.call(this); }
     set URLs(value) {
-      requireNative(this, 'URLs');
       if (value == null) {
-        nativeSet(this, 'URLs', null);
+        urlsDesc.set.call(this, null);
         return;
       }
       if (!isIterableObject(value)) {
         throw new TypeError('URLs must be an array of URLs or null, got ' + describeValue(value));
       }
-      nativeSet(this, 'URLs', Array.from(value, (item, i) => urlText(item, 'URLs[' + i + ']')));
+      urlsDesc.set.call(this, Array.from(value, (item, i) => urlText(item, 'URLs[' + i + ']')));
     }
-    get hasURLs() { requireNative(this, 'hasURLs'); return nativeGet(this, 'hasURLs'); }
 
-    // Images read back are new objects decoded from the pasteboard, not the ones written
-    get image() { requireNative(this, 'image'); return nativeGetObject(this, 'image'); }
-    set image(value) {
-      requireNative(this, 'image');
-      if (value != null && !(value instanceof UIImage)) {
-        throw new TypeError('image must be a UIImage or null, got ' + describeValue(value));
-      }
-      nativeSetObject(this, 'image', value);
-    }
-    get images() {
-      requireNative(this, 'images');
-      const list = nativeGetObjectArray(this, 'images');
-      return list.length === 0 ? null : list;
-    }
-    set images(value) {
-      requireNative(this, 'images');
-      let list = [];
-      if (value != null) {
-        if (!isIterableObject(value)) {
-          throw new TypeError('images must be an array of UIImage or null, got ' + describeValue(value));
-        }
-        list = Array.from(value, (item, i) => {
-          if (!(item instanceof UIImage)) {
-            throw new TypeError('images[' + i + '] must be a UIImage, got ' + describeValue(item));
-          }
-          return item;
-        });
-      }
-      nativeSetObjectArray(this, 'images', list);
-    }
-    get hasImages() { requireNative(this, 'hasImages'); return nativeGet(this, 'hasImages'); }
-
-    // Colors read and write as strings, like everywhere else. A wrong color is a warning and the
-    // value stays; one wrong color in colors and the whole write is skipped
-    get color() { requireNative(this, 'color'); return colorString(nativeGetObject(this, 'color')); }
-    set color(value) {
-      requireNative(this, 'color');
-      const color = colorArg(value, 'color');
-      if (color !== undefined) nativeSetObject(this, 'color', color);
-    }
-    get colors() {
-      requireNative(this, 'colors');
-      const list = nativeGetObjectArray(this, 'colors');
-      return list.length === 0 ? null : list.map(colorString);
-    }
-    set colors(value) {
-      requireNative(this, 'colors');
-      const list = [];
-      if (value != null) {
-        if (!isIterableObject(value)) {
-          throw new TypeError('colors must be an array of colors or null, got ' + describeValue(value));
-        }
-        for (const item of value) {
-          if (item == null) {
-            console.warn('[Nacre] colors: ' + String(item) + ' is not a valid color, ignored');
-            return;
-          }
-          const color = colorArg(item, 'colors');
-          if (color === undefined) return;   // invalid, already warned; write nothing at all
-          list.push(color);
-        }
-      }
-      nativeSetObjectArray(this, 'colors', list);
-    }
-    get hasColors() { requireNative(this, 'hasColors'); return nativeGet(this, 'hasColors'); }
-
-    get items() {
-      requireNative(this, 'items');
-      return decodeRead(this, nativeCall(this, 'nacreItems', []));
-    }
+    get items() { return decodeRead(this, nativeItemsGet.call(this)); }
     set items(value) {
-      requireNative(this, 'items');
-      const slots = { base: 1, objects: [] };
+      const slots = { base: 0, objects: [] };
       const tree = encodeItems(value, slots);
-      nativeCall(this, 'setItems:', [tree, ...slots.objects]);
+      nativeItemsSet.call(this, tree, ...slots.objects);
     }
     setItems(items, options) {
-      requireNative(this, 'setItems');
       const o = optionsOf(options);
       const expiration = o.expirationDate == null ? null
         : dateArg(o.expirationDate, 'setItems: options.expirationDate');
-      const slots = { base: 3, objects: [] };
+      const slots = { base: 0, objects: [] };
       const tree = encodeItems(items, slots);
-      nativeCall(this, 'setItems:options:', [tree, expiration, toBoolean(o.localOnly), ...slots.objects]);
+      nativeSetItemsWithOptions.call(this, tree, expiration, toBoolean(o.localOnly), ...slots.objects);
     }
     addItems(items) {
-      requireNative(this, 'addItems');
-      const slots = { base: 1, objects: [] };
+      const slots = { base: 0, objects: [] };
       const tree = encodeItems(items, slots);
-      nativeCall(this, 'addItems:', [tree, ...slots.objects]);
+      nativeAddItems.call(this, tree, ...slots.objects);
     }
-
     setValue(value, options) {
-      requireNative(this, 'setValue');
       const type = requiredType(options, 'setValue');
-      const slots = { base: 2, objects: [] };
+      const slots = { base: 0, objects: [] };
       const tree = encodeValue(value, 'setValue: value', 'value', slots, new Set());
-      nativeCall(this, 'setValue:forPasteboardType:', [tree, type, ...slots.objects]);
-    }
-    setData(data, options) {
-      requireNative(this, 'setData');
-      if (!(data instanceof Blob)) {
-        throw new TypeError('setData needs a Blob, got ' + describeValue(data));
-      }
-      nativeCall(this, 'setData:forPasteboardType:', [data, requiredType(options, 'setData')]);
+      nativeSetValue.call(this, tree, type, ...slots.objects);
     }
     valueForPasteboardType(type) {
-      requireNative(this, 'valueForPasteboardType');
-      return decodeRead(this, nativeCall(this, 'valueForPasteboardType:', [toText(type)]));
+      return decodeRead(this, nativeValueForType.call(this, toText(type)));
     }
     valuesForPasteboardType(type, options) {
-      requireNative(this, 'valuesForPasteboardType');
       const set = itemSetArg(optionsOf(options).inItemSet, 'valuesForPasteboardType: inItemSet');
-      return decodeRead(this, nativeCall(this, 'valuesForPasteboardType:inItemSet:', [toText(type), set]));
+      return decodeRead(this, nativeValuesForType.call(this, toText(type), set));
     }
-    // Without inItemSet: the first item, one Blob. With it (null is every item): an array
     dataForPasteboardType(type, options) {
-      requireNative(this, 'dataForPasteboardType');
       const inItemSet = optionsOf(options).inItemSet;
-      if (inItemSet === undefined) return nativeCallObject(this, 'dataForPasteboardType:', [toText(type)]);
+      if (inItemSet === undefined) return nativeDataForTypeOne.call(this, toText(type));
       const set = itemSetArg(inItemSet, 'dataForPasteboardType: inItemSet');
-      return decodeRead(this, nativeCall(this, 'dataForPasteboardType:inItemSet:', [toText(type), set]));
+      return decodeRead(this, nativeDataForTypeSet.call(this, toText(type), set));
     }
     containsPasteboardTypes(types, options) {
-      requireNative(this, 'containsPasteboardTypes');
-      const list = textList(types, 'containsPasteboardTypes: types');
       const inItemSet = optionsOf(options).inItemSet;
-      if (inItemSet === undefined) return nativeCall(this, 'containsPasteboardTypes:', [list]);
+      if (inItemSet === undefined) return nativeContains.call(this, types);
       const set = itemSetArg(inItemSet, 'containsPasteboardTypes: inItemSet');
-      return nativeCall(this, 'containsPasteboardTypes:inItemSet:', [list, set]);
+      return nativeContainsInSet.call(this, types, set);
     }
-    pasteboardTypesForItemSet(itemSet) {
-      requireNative(this, 'pasteboardTypesForItemSet');
-      return nativeCall(this, 'pasteboardTypesForItemSet:',
-                        [itemSetArg(itemSet, 'pasteboardTypesForItemSet: itemSet')]);
-    }
-    itemSetWithPasteboardTypes(types) {
-      requireNative(this, 'itemSetWithPasteboardTypes');
-      return nativeCall(this, 'itemSetWithPasteboardTypes:',
-                        [textList(types, 'itemSetWithPasteboardTypes: types')]);
-    }
-
-    // Detection. A misspelled pattern or an index out of range throws on the spot; the detection
-    // itself is a promise. Without inItemSet: the first item; with it (null is every item): one
-    // answer per item
     detectPatternsForPatterns(patterns, options) {
-      requireNative(this, 'detectPatternsForPatterns');
       const list = patternList(patterns, 'detectPatternsForPatterns');
       const inItemSet = optionsOf(options).inItemSet;
       const set = inItemSet === undefined ? null
         : itemSetArg(inItemSet, 'detectPatternsForPatterns: inItemSet');
-      nativeCall(this, 'nacreCheckPatterns:inItemSet:', [list, set]);
+      nativeCheckPatterns.call(this, list, set);
       return inItemSet === undefined
         ? nativeCallAsync(this, 'detectPatternsForPatterns:', [list])
         : nativeCallAsync(this, 'detectPatternsForPatterns:inItemSet:', [list, set]);
     }
     detectValuesForPatterns(patterns, options) {
-      requireNative(this, 'detectValuesForPatterns');
       const list = patternList(patterns, 'detectValuesForPatterns');
       const inItemSet = optionsOf(options).inItemSet;
       const set = inItemSet === undefined ? null
         : itemSetArg(inItemSet, 'detectValuesForPatterns: inItemSet');
-      nativeCall(this, 'nacreCheckPatterns:inItemSet:', [list, set]);
+      nativeCheckPatterns.call(this, list, set);
       const pending = inItemSet === undefined
         ? nativeCallAsync(this, 'detectValuesForPatterns:', [list])
         : nativeCallAsync(this, 'detectValuesForPatterns:inItemSet:', [list, set]);
       return pending.then((result) => decodeRead(this, result));
     }
-  });
-
-  // ---- What detection finds ----
-  // Only the system makes them: detectValuesForPatterns hands them out
-  defineNativeClass('DDMatch', class DDMatch extends NSObject {
-    constructor() { nativeOnly(new.target); }
-    get matchedString() { requireNative(this, 'matchedString'); return nativeGet(this, 'matchedString'); }
-  });
-
-  defineNativeClass('DDMatchLink', class DDMatchLink extends DDMatch {
-    get URL() { requireNative(this, 'URL'); return nativeGet(this, 'URL'); }
-  });
-
-  defineNativeClass('DDMatchPhoneNumber', class DDMatchPhoneNumber extends DDMatch {
-    get phoneNumber() { requireNative(this, 'phoneNumber'); return nativeGet(this, 'phoneNumber'); }
-    get label() { requireNative(this, 'label'); return nativeGet(this, 'label'); }
-  });
-
-  defineNativeClass('DDMatchEmailAddress', class DDMatchEmailAddress extends DDMatch {
-    get emailAddress() { requireNative(this, 'emailAddress'); return nativeGet(this, 'emailAddress'); }
-    get label() { requireNative(this, 'label'); return nativeGet(this, 'label'); }
-  });
-
-  defineNativeClass('DDMatchPostalAddress', class DDMatchPostalAddress extends DDMatch {
-    get street() { requireNative(this, 'street'); return nativeGet(this, 'street'); }
-    get city() { requireNative(this, 'city'); return nativeGet(this, 'city'); }
-    get state() { requireNative(this, 'state'); return nativeGet(this, 'state'); }
-    get postalCode() { requireNative(this, 'postalCode'); return nativeGet(this, 'postalCode'); }
-    get country() { requireNative(this, 'country'); return nativeGet(this, 'country'); }
-  });
-
-  // Dates cross as milliseconds, time zones as their identifiers ('America/Los_Angeles')
-  const toDate = (ms) => (ms === null ? null : new Date(ms));
-  defineNativeClass('DDMatchCalendarEvent', class DDMatchCalendarEvent extends DDMatch {
-    get isAllDay() { requireNative(this, 'isAllDay'); return nativeGet(this, 'isAllDay'); }
-    get startDate() { requireNative(this, 'startDate'); return toDate(nativeGet(this, 'startDate')); }
-    get startTimeZone() { requireNative(this, 'startTimeZone'); return nativeGet(this, 'startTimeZone'); }
-    get endDate() { requireNative(this, 'endDate'); return toDate(nativeGet(this, 'endDate')); }
-    get endTimeZone() { requireNative(this, 'endTimeZone'); return nativeGet(this, 'endTimeZone'); }
-  });
-
-  defineNativeClass('DDMatchShipmentTrackingNumber', class DDMatchShipmentTrackingNumber extends DDMatch {
-    get carrier() { requireNative(this, 'carrier'); return nativeGet(this, 'carrier'); }
-    get trackingNumber() { requireNative(this, 'trackingNumber'); return nativeGet(this, 'trackingNumber'); }
-  });
-
-  defineNativeClass('DDMatchFlightNumber', class DDMatchFlightNumber extends DDMatch {
-    get airline() { requireNative(this, 'airline'); return nativeGet(this, 'airline'); }
-    get flightNumber() { requireNative(this, 'flightNumber'); return nativeGet(this, 'flightNumber'); }
-  });
-
-  defineNativeClass('DDMatchMoneyAmount', class DDMatchMoneyAmount extends DDMatch {
-    get currency() { requireNative(this, 'currency'); return nativeGet(this, 'currency'); }
-    get amount() { requireNative(this, 'amount'); return nativeGet(this, 'amount'); }
   });
 })

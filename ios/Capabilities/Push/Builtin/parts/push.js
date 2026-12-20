@@ -1,58 +1,37 @@
-// The JS half of remote notifications: application.remoteNotifications (the RemoteNotifications
-// class). The native half is in NacrePush.mm.
-//
-// This is the capability package's own part: it ships with NacrePush.framework, and the runtime
-// calls it once with the same ctx after all of the core parts have run.
-//
-//   register()      registers with Apple and resolves with the device token (hex)
-//   unregister()
-//   isRegistered    whether this device is registered right now
-//   token           the most recent token obtained since this launch, null if none yet
-//   tokenchange     the token changed (including the first time it is obtained). Dispatched on
-//                   the next turn, not cancelable
-//   push            a silent push arrived. PushEvent: data is the push payload; waitUntil(promise)
-//                   makes the system wait for that work to finish (after the Web Push push event)
+// The JS half of remote notifications: application.remoteNotifications.
+// Native class is registered in NacrePush.mm.
 (function (ctx) {
   'use strict';
 
   const {
-    EventTarget,
+    Application,
     define,
-    defineNativeClass,
     dispatchEventOn,
+    extendNativePrototype,
     internalEventHandlers,
-    kSubscribe,
-    nativeCall,
+    native,
     nativeCallAsync,
-    nativeClassObject,
-    nativeGet,
-    nativeOnly,
     own,
-    requireNative,
-    subscribeNative,
   } = ctx;
 
-  defineNativeClass('RemoteNotifications', class RemoteNotifications extends EventTarget {
-    constructor() { nativeOnly(new.target); }
-    /**
-     * Registers with Apple for push and resolves with the device token (lowercase hex). Rejects
-     * when the system refuses, with the reason the system gives
-     */
+  const PushClass = globalThis.RemoteNotifications;
+  const finishPush = PushClass.prototype.__finishPush;
+  const sharedDesc = Object.getOwnPropertyDescriptor(PushClass, '__shared');
+  delete PushClass.prototype.__finishPush;
+  delete PushClass.__shared;
+
+  extendNativePrototype(PushClass, class {
     register() {
-      requireNative(this, 'register');
+      if (this == null || native.handleOf(this) === undefined) {
+        throw new TypeError('register: Illegal invocation');
+      }
       return nativeCallAsync(this, 'registerForRemoteNotifications', []);
     }
-    unregister() { nativeCall(this, 'unregisterForRemoteNotifications', []); }
-    get isRegistered() { requireNative(this, 'isRegistered'); return nativeGet(this, 'isRegistered'); }
-    get token() { requireNative(this, 'token'); return nativeGet(this, 'token'); }
-    // tokenchange, push
-    [kSubscribe](type, on) { subscribeNative(this, type, on); }
   });
 
   const kDispatching = Symbol('push.dispatching');
   const kPromises = Symbol('push.promises');
 
-  // The Web Push push event is an ExtendableEvent: waitUntil can be called only during dispatch
   const PushEvent = ctx.defineEventClass('PushEvent', Event, { data: ['any', () => ({})] });
   define(PushEvent.prototype, 'waitUntil', function waitUntil(promise) {
     if (this[kDispatching] !== true) {
@@ -63,10 +42,6 @@
     this[kPromises].push(Promise.resolve(promise));
   });
 
-  // Native code dispatches a silent push as the internal event @push on RemoteNotifications,
-  // carrying a number and the payload. Here a PushEvent is built and dispatched, and once all the
-  // Promises waitUntil received have settled, the result goes back to native code: newData if all
-  // fulfilled, failed if any rejected, noData if there were none
   internalEventHandlers.set('@push', (target, payload) => {
     const event = new PushEvent('push', { data: payload.data });
     event[kDispatching] = true;
@@ -76,7 +51,7 @@
       event[kDispatching] = false;
     }
     const promises = event[kPromises] || [];
-    const finish = (result) => nativeCall(target, 'nacre:finishPush', [payload.id, result]);
+    const finish = (result) => finishPush.call(target, payload.id, result);
     if (promises.length === 0) {
       finish('noData');
       return;
@@ -86,10 +61,9 @@
     });
   });
 
-  // An app-level singleton; application holds its wrapper
   Object.defineProperty(Application.prototype, 'remoteNotifications', {
     configurable: true,
     enumerable: false,
-    get() { return own(this, 'remoteNotifications', nativeClassObject('RemoteNotifications', 'shared')); },
+    get() { return own(this, 'remoteNotifications', sharedDesc.get.call(PushClass)); },
   });
 })

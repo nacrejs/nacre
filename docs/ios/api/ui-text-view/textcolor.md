@@ -19,7 +19,7 @@ native: UITextView.textColor
 
 ### 写错时
 
-写入不认识的颜色字符串：不抛异常，控制台输出一条警告，保留原来的颜色，见[颜色](../ui-color.md#写错不抛打警告)。
+写入非 `UIColor`（如颜色字符串）：抛 `TypeError`，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 

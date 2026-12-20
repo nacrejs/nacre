@@ -84,16 +84,23 @@ export function stepValueControls(ctx) {
     assert('animated 是 undefined 视为没带', sw.isOn, true);
     sw.setOn(false, {});
 
-    sw.onTintColor = '#34c759';
-    assert('onTintColor 写字符串，读回原样', sw.onTintColor, '#34c759');
+    sw.onTintColor = UIColor.systemGreenColor;
+    assert('onTintColor 读回 UIColor', sw.onTintColor === UIColor.systemGreenColor, true);
     sw.onTintColor = UIColor.systemRedColor;
-    assert('onTintColor 写 UIColor，读回名字', sw.onTintColor, 'systemRed');
-    sw.onTintColor = 'not-a-color';
-    assert('onTintColor 写了不合法的颜色：警告，保留旧值', sw.onTintColor, 'systemRed');
+    assert('onTintColor 可改 UIColor', sw.onTintColor === UIColor.systemRedColor, true);
+    let swBadColor = false;
+    try {
+      // @ts-expect-error color string is rejected in 0.1.0
+      sw.onTintColor = 'not-a-color';
+    } catch (e) {
+      swBadColor = e instanceof TypeError;
+    }
+    assert('onTintColor 写字符串抛 TypeError，保留旧值',
+           swBadColor && sw.onTintColor === UIColor.systemRedColor, true);
     sw.onTintColor = null;
     assert('onTintColor 写 null：回到系统默认', sw.onTintColor, null);
-    sw.thumbTintColor = 'rgba(255, 255, 255, 0.5)';
-    assert('thumbTintColor 可写', sw.thumbTintColor, 'rgba(255, 255, 255, 0.5)');
+    sw.thumbTintColor = UIColor.colorWithRed(1, { green: 1, blue: 1, alpha: 0.5 });
+    assert('thumbTintColor 可写', sw.thumbTintColor instanceof UIColor, true);
     sw.thumbTintColor = null;
     assert('thumbTintColor 写 null', sw.thumbTintColor, null);
 
@@ -181,12 +188,12 @@ export function stepValueControls(ctx) {
     assert('isContinuous 可写', slider.isContinuous, false);
     slider.isContinuous = true;
 
-    slider.minimumTrackTintColor = '#ff9500';
-    assert('minimumTrackTintColor 可写', slider.minimumTrackTintColor, '#ff9500');
-    slider.maximumTrackTintColor = 'systemGray';
-    assert('maximumTrackTintColor 可写', slider.maximumTrackTintColor, 'systemGray');
-    slider.thumbTintColor = '#ffffff';
-    assert('thumbTintColor 可写', slider.thumbTintColor, '#ffffff');
+    slider.minimumTrackTintColor = UIColor.systemOrangeColor;
+    assert('minimumTrackTintColor 可写', slider.minimumTrackTintColor === UIColor.systemOrangeColor, true);
+    slider.maximumTrackTintColor = UIColor.systemGrayColor;
+    assert('maximumTrackTintColor 可写', slider.maximumTrackTintColor === UIColor.systemGrayColor, true);
+    slider.thumbTintColor = UIColor.whiteColor;
+    assert('thumbTintColor 可写', slider.thumbTintColor === UIColor.whiteColor, true);
     slider.minimumTrackTintColor = null;
     slider.maximumTrackTintColor = null;
     slider.thumbTintColor = null;
@@ -543,8 +550,8 @@ export function stepValueControls(ctx) {
     seg.isMomentary = false;
     seg.apportionsSegmentWidthsByContent = true;
     assert('apportionsSegmentWidthsByContent 可写', seg.apportionsSegmentWidthsByContent, true);
-    seg.selectedSegmentTintColor = '#007aff';
-    assert('selectedSegmentTintColor 可写', seg.selectedSegmentTintColor, '#007aff');
+    seg.selectedSegmentTintColor = UIColor.systemBlueColor;
+    assert('selectedSegmentTintColor 可写', seg.selectedSegmentTintColor === UIColor.systemBlueColor, true);
     seg.selectedSegmentTintColor = null;
     assert('selectedSegmentTintColor 写 null', seg.selectedSegmentTintColor, null);
 
@@ -635,10 +642,10 @@ export function stepValueControls(ctx) {
       pages.interactionState = 'discrete';
     });
 
-    pages.pageIndicatorTintColor = 'secondaryLabel';
-    assert('pageIndicatorTintColor 可写', pages.pageIndicatorTintColor, 'secondaryLabel');
-    pages.currentPageIndicatorTintColor = '#ff3b30';
-    assert('currentPageIndicatorTintColor 可写', pages.currentPageIndicatorTintColor, '#ff3b30');
+    pages.pageIndicatorTintColor = UIColor.secondaryLabelColor;
+    assert('pageIndicatorTintColor 可写', pages.pageIndicatorTintColor === UIColor.secondaryLabelColor, true);
+    pages.currentPageIndicatorTintColor = UIColor.systemRedColor;
+    assert('currentPageIndicatorTintColor 可写', pages.currentPageIndicatorTintColor === UIColor.systemRedColor, true);
     pages.pageIndicatorTintColor = null;
     pages.currentPageIndicatorTintColor = null;
     assert('两个颜色都能写回 null',

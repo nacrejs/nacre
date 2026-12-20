@@ -66,14 +66,14 @@ export async function stepScrollZoom(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   page.modalPresentationStyle = 'fullScreen';
   const scroller = new UIScrollView();
   scroller.frame = new CGRect(0, 100, 300, 400);
   scroller.contentSize = new CGSize(300, 400);
   const content = new UIView();
   content.frame = new CGRect(0, 0, 300, 400);
-  content.backgroundColor = 'systemBlue';
+  content.backgroundColor = UIColor.systemBlueColor;
   scroller.addSubview(content);
   page.view.addSubview(scroller);
   await host.presentViewController(page, { animated: false });

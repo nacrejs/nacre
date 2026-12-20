@@ -115,7 +115,7 @@ console.log('第', launches, '次启动');
 
 | ObjC | JS |
 | --- | --- |
-| `[NSUserDefaults standardUserDefaults]` | `application.storage` |
+| `[NSUserDefaults standardUserDefaults]` | `application.storage` / `NSUserDefaults.standardUserDefaults` |
 | `[d objectForKey:@"k"]` | `storage.get('k')` |
 | `[d setObject:v forKey:@"k"]` | `storage.set('k', v)` |
 | `[d removeObjectForKey:@"k"]` | `storage.remove('k')` 或 `storage.set('k', null)` |

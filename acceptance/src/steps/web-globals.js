@@ -25,7 +25,7 @@ export function stepWebGlobals(ctx) {
   const status = new UILabel();
   status.frame = new CGRect(16, 8, 340, 28);
   status.font = UIFont.systemFontOfSize(13);
-  status.textColor = 'secondaryLabel';
+  status.textColor = UIColor.secondaryLabelColor;
   status.text = '还没开始比对';
   host.addSubview(status);
 

@@ -109,38 +109,6 @@ static id TakeParcel(id token) {
   return object;
 }
 
-// ---- Arguments ----
-// Type conversion is all done on the JS side; this only validates. The core's NACRE_INT that does
-// this is in the internal header, unavailable to capability packages, so this file brings its own
-// integer one
-
-// true / false from JSON also decode to NSNumber and must be told apart from numbers
-static bool IsBoolean(id value) {
-  return [value isKindOfClass:NSNumber.class] &&
-         CFGetTypeID((__bridge CFTypeRef)value) == CFBooleanGetTypeID();
-}
-
-// An integer not less than 0. Otherwise fill in the error and return false
-static bool NonNegativeInteger(id value, NSString* what, NSInteger* out, std::string* error) {
-  if (![value isKindOfClass:NSNumber.class] || IsBoolean(value)) {
-    *error = [NSString stringWithFormat:@"%@ must be an integer", what].UTF8String;
-    return false;
-  }
-  NSNumber* number = (NSNumber*)value;
-  const double asDouble = number.doubleValue;
-  if (asDouble != (double)(NSInteger)asDouble) {
-    *error = [NSString stringWithFormat:@"%@ must be an integer", what].UTF8String;
-    return false;
-  }
-  if (asDouble < 0) {
-    *error = [NSString stringWithFormat:@"%@ must not be negative, got %@", what, number]
-                 .UTF8String;
-    return false;
-  }
-  *out = (NSInteger)asDouble;
-  return true;
-}
-
 // ---- Async results ----
 
 static NacreAsyncResult* Failure(NSString* name, NSString* message, NSInteger code,
@@ -217,181 +185,410 @@ static NacreAsyncResult* PhotosFailure(NSError* error, NSString* what) {
 
 namespace nacre_bridge {
 
-// ---- Properties ----
-
-static id ReadPhotosProperty(id object, NSString* key) {
-  if ([object isKindOfClass:PHPickerConfiguration.class]) {
-    PHPickerConfiguration* config = (PHPickerConfiguration*)object;
-    if ([key isEqualToString:@"selectionLimit"]) return @(config.selectionLimit);
-    if ([key isEqualToString:@"preferredAssetRepresentationMode"]) {
-      return NameForPickerAssetRepresentationMode(config.preferredAssetRepresentationMode);
-    }
-    if ([key isEqualToString:@"selection"]) return NameForPickerSelection(config.selection);
-    if ([key isEqualToString:@"mode"]) return NameForPickerMode(config.mode);
+template <typename T>
+static T* SelfPhotosAs(nacre::NativeCall& call, Class cls, const char* what) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
     return nil;
   }
-  if ([object isKindOfClass:NSItemProvider.class]) {
-    NSItemProvider* provider = (NSItemProvider*)object;
-    if ([key isEqualToString:@"registeredTypeIdentifiers"]) {
-      return provider.registeredTypeIdentifiers ?: @[];
-    }
-    if ([key isEqualToString:@"suggestedName"]) return provider.suggestedName ?: NSNull.null;
+  id obj = (__bridge id)raw;
+  if (![obj isKindOfClass:cls]) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
     return nil;
   }
-  return nil;
+  return (T*)obj;
 }
 
-static BOOL WritePhotosProperty(id object, NSString* key, id value, std::string* error) {
-  if (![object isKindOfClass:PHPickerConfiguration.class]) return NO;
-  PHPickerConfiguration* config = (PHPickerConfiguration*)object;
-  if ([key isEqualToString:@"selectionLimit"]) {
-    // A negative number can be stored in the configuration, but creating a picker with it terminates
-    // the process, so reject it here
-    NSInteger limit = 0;
-    if (NonNegativeInteger(value, key, &limit, error)) config.selectionLimit = limit;
-    return YES;
-  }
-  if ([key isEqualToString:@"preferredAssetRepresentationMode"]) {
-    PHPickerConfigurationAssetRepresentationMode mode;
-    if (!PickerAssetRepresentationModeFromName(value, &mode)) {
-      *error = EnumError(key, value, NamesForPickerAssetRepresentationMode());
-      return YES;
-    }
-    config.preferredAssetRepresentationMode = mode;
-    return YES;
-  }
-  if ([key isEqualToString:@"selection"]) {
-    PHPickerConfigurationSelection selection;
-    if (!PickerSelectionFromName(value, &selection)) {
-      *error = EnumError(key, value, NamesForPickerSelection());
-      return YES;
-    }
-    config.selection = selection;
-    return YES;
-  }
-  if ([key isEqualToString:@"mode"]) {
-    PHPickerMode mode;
-    if (!PickerModeFromName(value, &mode)) {
-      *error = EnumError(key, value, NamesForPickerMode());
-      return YES;
-    }
-    config.mode = mode;
-    return YES;
-  }
-  return NO;
-}
-
-static nacre::NativeObjectRef ReadPhotosObjectProperty(id object, const std::string& name) {
-  if ([object isKindOfClass:PHPickerConfiguration.class]) {
-    // A copy property: what reads back isn't the object written but the copy the system stores
-    if (name == "filter") {
-      return {NacreKeep(((PHPickerConfiguration*)object).filter), "PHPickerFilter"};
-    }
-    return {};
-  }
-  if ([object isKindOfClass:PHPickerViewController.class]) {
-    // The copy made at construction. Measured: two reads give the same object
-    if (name == "configuration") {
-      return {NacreKeep(((PHPickerViewController*)object).configuration),
-              "PHPickerConfiguration"};
-    }
-    return {};
-  }
-  if ([object isKindOfClass:PHPickerResult.class]) {
-    if (name == "itemProvider") {
-      return {NacreKeep(((PHPickerResult*)object).itemProvider), "NSItemProvider"};
-    }
-    return {};
-  }
-  return {};
-}
-
-static bool WritePhotosObjectProperty(id object, const std::string& name, id value,
-                                      std::string* error) {
-  if (![object isKindOfClass:PHPickerConfiguration.class]) return false;
-  if (name == "filter") {
-    // nil means "show all types"
-    if (value != nil && ![value isKindOfClass:PHPickerFilter.class]) {
-      *error = "filter needs a PHPickerFilter or null";
-      return true;
-    }
-    ((PHPickerConfiguration*)object).filter = (PHPickerFilter*)value;
-    return true;
-  }
-  return false;
-}
-
-// ---- Methods: returning scalars ----
-static bool PhotosCallMethod(id object, NSString* sel, const NacreArgs& args,
-                             std::string* out, std::string* error) {
-  if ([object isKindOfClass:PHPickerFilter.class]) {
-    // The system gives a new filter object every time, so this is the only way to compare
-    // nacre:ownership-exempt isEqual: —— only compares; doesn't hold
-    if ([sel isEqualToString:@"isEqual:"]) {
-      *out = [object isEqual:args.object(0)] ? "true" : "false";
-      return true;
-    }
+static bool ReadPhotosEnumString(nacre::NativeCall& call, const char* what,
+                                 NSString* choices, NSString** outStr) {
+  if (call.ArgCount() < 1 || !call.IsStringValue(call.Arg(0))) {
+    id bad = call.ArgCount() > 0 ? @(call.DescribeValue(call.Arg(0)).c_str()) : NSNull.null;
+    call.Warn(EnumError(@(what), bad, choices));
     return false;
   }
-  if ([object isKindOfClass:NSItemProvider.class]) {
-    NSItemProvider* provider = (NSItemProvider*)object;
-    if ([sel isEqualToString:@"hasItemConformingToTypeIdentifier:"]) {
-      id type = args.value(0);
-      if (![type isKindOfClass:NSString.class]) {
-        *error = "hasItemConformingToTypeIdentifier needs a string";
-        return true;
-      }
-      *out = [provider hasItemConformingToTypeIdentifier:type] ? "true" : "false";
-      return true;
-    }
-    if ([sel isEqualToString:@"canLoadObjectOfClass:"]) {
-      // Only UIImage for now. The JS side already checked; this is the native layer's own validation
-      if (![args.value(0) isEqual:@"UIImage"]) {
-        *error = "canLoadObjectOfClass supports only UIImage for now";
-        return true;
-      }
-      *out = [provider canLoadObjectOfClass:UIImage.class] ? "true" : "false";
-      return true;
-    }
-    return false;
-  }
-  return false;
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return false;
+  *outStr = NSStringFromUtf16(u16);
+  return true;
 }
 
-// ---- Methods: returning native objects ----
-// For the runtime's own use: after an image fetch resolves, the part takes the image by number
-static bool PhotosCallObject(id object, NSString* sel, const NacreArgs& args,
-                             nacre::NativeObjectRef* out, std::string* error) {
-  if (![object isKindOfClass:NSItemProvider.class]) return false;
-  if ([sel isEqualToString:@"nacre:takeLoadedObject"]) {
-    id loaded = TakeParcel(args.value(0));
-    if (![loaded isKindOfClass:UIImage.class]) {
-      *error = "the loaded object is gone";
-      return true;
-    }
-    *out = {NacreKeep(loaded), "UIImage"};
-    return true;
+// Each read of PHPickerFilter.<kind>Filter gives a new object from the system (isEqual: is true,
+// pointers differ); keeping one ObjC instance per name guarantees === in JS.
+static void ReturnFilterConstant(nacre::NativeCall& call, const char* slot,
+                                 PHPickerFilter* (^make)(void)) {
+  static NSMutableDictionary<NSString*, PHPickerFilter*>* cache;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{ cache = [NSMutableDictionary dictionary]; });
+  NSString* key = @(slot);
+  PHPickerFilter* filter = cache[key];
+  if (filter == nil) {
+    filter = make();
+    if (filter != nil) cache[key] = filter;
   }
-  return false;
+  call.ReturnOwnedNative(slot, {NacreKeep(filter), "PHPickerFilter"});
 }
 
-// ---- Methods: returning arrays of native objects ----
-// For the runtime's own use: after picking finishes, the part takes the list of results by number
-static bool PhotosCallObjectArray(id object, NSString* sel, const NacreArgs& args,
-                                  std::vector<nacre::NativeObjectRef>* out,
-                                  std::string* error) {
-  if (![object isKindOfClass:PHPickerViewController.class]) return false;
-  if ([sel isEqualToString:@"nacre:takeResults"]) {
-    id results = TakeParcel(args.value(0));
-    if (![results isKindOfClass:NSArray.class]) return true;   // Missing means an empty array
-    for (id result in (NSArray*)results) {
-      if ([result isKindOfClass:PHPickerResult.class]) {
-        out->push_back({NacreKeep(result), "PHPickerResult"});
-      }
-    }
-    return true;
+// ---- PHPickerFilter ----
+#define NACRE_FILTER_GETTER(name, prop)                                                     \
+  static void PickerFilter_##name##_Get(nacre::NativeCall& call, void*) {                   \
+    ReturnFilterConstant(call, #name, ^{ return PHPickerFilter.prop; });                     \
   }
-  return false;
+
+NACRE_FILTER_GETTER(imagesFilter, imagesFilter)
+NACRE_FILTER_GETTER(videosFilter, videosFilter)
+NACRE_FILTER_GETTER(livePhotosFilter, livePhotosFilter)
+NACRE_FILTER_GETTER(depthEffectPhotosFilter, depthEffectPhotosFilter)
+NACRE_FILTER_GETTER(burstsFilter, burstsFilter)
+NACRE_FILTER_GETTER(panoramasFilter, panoramasFilter)
+NACRE_FILTER_GETTER(screenshotsFilter, screenshotsFilter)
+NACRE_FILTER_GETTER(screenRecordingsFilter, screenRecordingsFilter)
+NACRE_FILTER_GETTER(cinematicVideosFilter, cinematicVideosFilter)
+NACRE_FILTER_GETTER(slomoVideosFilter, slomoVideosFilter)
+NACRE_FILTER_GETTER(timelapseVideosFilter, timelapseVideosFilter)
+#undef NACRE_FILTER_GETTER
+
+static void PickerFilter_spatialMediaFilter_Get(nacre::NativeCall& call, void*) {
+  if (@available(iOS 18.0, *)) {
+    ReturnFilterConstant(call, "spatialMediaFilter", ^{ return PHPickerFilter.spatialMediaFilter; });
+  } else {
+    call.ReturnUndefined();
+  }
+}
+
+static void PickerFilter_CombineSubfilters(nacre::NativeCall& call, const char* what, BOOL any) {
+  std::vector<nacre::JsValue> items;
+  if (!call.AsJsArray(0,
+                      any ? "anyFilterMatchingSubfilters needs an array of PHPickerFilter"
+                          : "allFilterMatchingSubfilters needs an array of PHPickerFilter",
+                      false, nullptr, &items)) {
+    return;
+  }
+  if (items.empty()) {
+    call.ThrowTypeError(std::string(what) + " needs at least one PHPickerFilter");
+    return;
+  }
+  NSMutableArray<PHPickerFilter*>* subfilters = [NSMutableArray arrayWithCapacity:items.size()];
+  for (size_t i = 0; i < items.size(); i++) {
+    void* ptr = nullptr;
+    std::string elemWhat = std::string(what) + ": subfilters[" + std::to_string(i) + "]";
+    if (!call.AsNativeValue(items[i], "PHPickerFilter", false, elemWhat.c_str(), &ptr)) return;
+    [subfilters addObject:(__bridge PHPickerFilter*)ptr];
+  }
+  PHPickerFilter* filter = any ? [PHPickerFilter anyFilterMatchingSubfilters:subfilters]
+                               : [PHPickerFilter allFilterMatchingSubfilters:subfilters];
+  call.ReturnNative({NacreKeep(filter), "PHPickerFilter"});
+}
+
+static void PickerFilter_Static_anyFilterMatchingSubfilters(nacre::NativeCall& call, void*) {
+  PickerFilter_CombineSubfilters(call, "anyFilterMatchingSubfilters", YES);
+}
+
+static void PickerFilter_Static_allFilterMatchingSubfilters(nacre::NativeCall& call, void*) {
+  PickerFilter_CombineSubfilters(call, "allFilterMatchingSubfilters", NO);
+}
+
+static void PickerFilter_Static_notFilterOfSubfilter(nacre::NativeCall& call, void*) {
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "PHPickerFilter", false, "notFilterOfSubfilter", &ptr)) return;
+  PHPickerFilter* result = [PHPickerFilter notFilterOfSubfilter:(__bridge PHPickerFilter*)ptr];
+  call.ReturnNative({NacreKeep(result), "PHPickerFilter"});
+}
+
+static void PickerFilter_isEqual(nacre::NativeCall& call, void*) {
+  PHPickerFilter* selfFilter = SelfPhotosAs<PHPickerFilter>(call, PHPickerFilter.class, "isEqual");
+  if (!selfFilter) return;
+  if (call.ArgCount() < 1) {
+    call.ReturnBool(false);
+    return;
+  }
+  void* otherPtr = call.RawNativePtr(call.Arg(0));
+  if (!otherPtr) {
+    call.ReturnBool(false);
+    return;
+  }
+  id otherObj = (__bridge id)otherPtr;
+  if (![otherObj isKindOfClass:PHPickerFilter.class]) {
+    call.ReturnBool(false);
+    return;
+  }
+  call.ReturnBool([selfFilter isEqual:otherObj] ? true : false);
+}
+
+// ---- PHPickerConfiguration ----
+static void PickerConfig_Ctor(nacre::NativeCall& call, void*) {
+  // init: uses the system photo library, and results don't carry library identifiers.
+  // initWithPhotoLibrary: isn't bound: the identifiers it gives are useful only with full library
+  // permission.
+  call.BindSelf({NacreKeep([[PHPickerConfiguration alloc] init]), "PHPickerConfiguration"});
+}
+
+static void PickerConfig_selectionLimit_Get(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "selectionLimit");
+  if (!cfg) return;
+  call.ReturnNumber((double)cfg.selectionLimit);
+}
+
+static void PickerConfig_selectionLimit_Set(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "selectionLimit");
+  if (!cfg) return;
+  double d = 0;
+  if (!call.AsDouble(0, "selectionLimit", &d)) return;
+  NSInteger limit = (NSInteger)std::trunc(d);
+  if (limit < 0) {
+    call.ThrowTypeError("selectionLimit must not be negative, got " + std::to_string(limit));
+    return;
+  }
+  cfg.selectionLimit = limit;
+}
+
+static void PickerConfig_filter_Get(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "filter");
+  if (!cfg) return;
+  call.ReturnOwnedNative("filter", {NacreKeep(cfg.filter), "PHPickerFilter"});
+}
+
+static void PickerConfig_filter_Set(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "filter");
+  if (!cfg) return;
+  void* ptr = nullptr;
+  if (!call.AsNativeSetter(0, "PHPickerFilter", true, "filter", &ptr)) return;
+  cfg.filter = (__bridge PHPickerFilter*)ptr;
+}
+
+static void PickerConfig_preferredAssetRepresentationMode_Get(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg = SelfPhotosAs<PHPickerConfiguration>(
+      call, PHPickerConfiguration.class, "preferredAssetRepresentationMode");
+  if (!cfg) return;
+  NSString* name = NameForPickerAssetRepresentationMode(cfg.preferredAssetRepresentationMode);
+  if (name == nil) call.ReturnNull();
+  else call.ReturnString(name.UTF8String);
+}
+
+static void PickerConfig_preferredAssetRepresentationMode_Set(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg = SelfPhotosAs<PHPickerConfiguration>(
+      call, PHPickerConfiguration.class, "preferredAssetRepresentationMode");
+  if (!cfg) return;
+  NSString* s = nil;
+  if (!ReadPhotosEnumString(call, "preferredAssetRepresentationMode",
+                            NamesForPickerAssetRepresentationMode(), &s)) {
+    return;
+  }
+  PHPickerConfigurationAssetRepresentationMode mode;
+  if (!PickerAssetRepresentationModeFromName(s, &mode)) {
+    call.Warn(EnumError(@"preferredAssetRepresentationMode", s,
+                        NamesForPickerAssetRepresentationMode()));
+    return;
+  }
+  cfg.preferredAssetRepresentationMode = mode;
+}
+
+static void PickerConfig_selection_Get(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "selection");
+  if (!cfg) return;
+  NSString* name = NameForPickerSelection(cfg.selection);
+  if (name == nil) call.ReturnNull();
+  else call.ReturnString(name.UTF8String);
+}
+
+static void PickerConfig_selection_Set(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "selection");
+  if (!cfg) return;
+  NSString* s = nil;
+  if (!ReadPhotosEnumString(call, "selection", NamesForPickerSelection(), &s)) return;
+  PHPickerConfigurationSelection sel;
+  if (!PickerSelectionFromName(s, &sel)) {
+    call.Warn(EnumError(@"selection", s, NamesForPickerSelection()));
+    return;
+  }
+  cfg.selection = sel;
+}
+
+static void PickerConfig_mode_Get(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "mode");
+  if (!cfg) return;
+  NSString* name = NameForPickerMode(cfg.mode);
+  if (name == nil) call.ReturnNull();
+  else call.ReturnString(name.UTF8String);
+}
+
+static void PickerConfig_mode_Set(nacre::NativeCall& call, void*) {
+  PHPickerConfiguration* cfg =
+      SelfPhotosAs<PHPickerConfiguration>(call, PHPickerConfiguration.class, "mode");
+  if (!cfg) return;
+  NSString* s = nil;
+  if (!ReadPhotosEnumString(call, "mode", NamesForPickerMode(), &s)) return;
+  PHPickerMode mode;
+  if (!PickerModeFromName(s, &mode)) {
+    call.Warn(EnumError(@"mode", s, NamesForPickerMode()));
+    return;
+  }
+  cfg.mode = mode;
+}
+
+// ---- PHPickerResult ----
+static void PickerResult_itemProvider_Get(nacre::NativeCall& call, void*) {
+  PHPickerResult* result =
+      SelfPhotosAs<PHPickerResult>(call, PHPickerResult.class, "itemProvider");
+  if (!result) return;
+  call.ReturnOwnedNative("itemProvider", {NacreKeep(result.itemProvider), "NSItemProvider"});
+}
+
+// ---- NSItemProvider ----
+static void ItemProvider_Ctor(nacre::NativeCall& call, void*) {
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "UIImage", false, "new NSItemProvider", &ptr)) return;
+  NSItemProvider* provider = [[NSItemProvider alloc] initWithObject:(__bridge UIImage*)ptr];
+  call.BindSelf({NacreKeep(provider), "NSItemProvider"});
+  call.Own("object", call.Arg(0));
+}
+
+static void ItemProvider_registeredTypeIdentifiers_Get(nacre::NativeCall& call, void*) {
+  NSItemProvider* provider =
+      SelfPhotosAs<NSItemProvider>(call, NSItemProvider.class, "registeredTypeIdentifiers");
+  if (!provider) return;
+  NSArray<NSString*>* types = provider.registeredTypeIdentifiers ?: @[];
+  std::vector<std::string> out;
+  out.reserve(types.count);
+  for (NSString* t in types) out.push_back(t.UTF8String ?: "");
+  call.ReturnStringArray(out);
+}
+
+static void ItemProvider_suggestedName_Get(nacre::NativeCall& call, void*) {
+  NSItemProvider* provider =
+      SelfPhotosAs<NSItemProvider>(call, NSItemProvider.class, "suggestedName");
+  if (!provider) return;
+  NSString* name = provider.suggestedName;
+  if (name == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(name));
+}
+
+static void ItemProvider_hasItemConformingToTypeIdentifier(nacre::NativeCall& call, void*) {
+  NSItemProvider* provider = SelfPhotosAs<NSItemProvider>(call, NSItemProvider.class,
+                                                          "hasItemConformingToTypeIdentifier");
+  if (!provider) return;
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return;
+  call.ReturnBool(
+      [provider hasItemConformingToTypeIdentifier:NSStringFromUtf16(u16)] ? true : false);
+}
+
+static void ItemProvider_canLoadObjectOfClass(nacre::NativeCall& call, void*) {
+  NSItemProvider* provider =
+      SelfPhotosAs<NSItemProvider>(call, NSItemProvider.class, "canLoadObjectOfClass");
+  if (!provider) return;
+  std::string name;
+  if (call.ArgCount() > 0 && call.IsStringValue(call.Arg(0))) {
+    if (!call.AsString(0, &name)) return;
+  }
+  if (name != "UIImage") {
+    call.ThrowTypeError("canLoadObjectOfClass supports only UIImage for now");
+    return;
+  }
+  call.ReturnBool([provider canLoadObjectOfClass:UIImage.class] ? true : false);
+}
+
+static void ItemProvider_takeLoadedObject(nacre::NativeCall& call, void*) {
+  if (!SelfPhotosAs<NSItemProvider>(call, NSItemProvider.class, "__takeLoadedObject")) return;
+  double num = 0;
+  if (!call.AsDouble(0, "token", &num)) return;
+  id loaded = TakeParcel(@((NSInteger)num));
+  if (![loaded isKindOfClass:UIImage.class]) {
+    call.ThrowTypeError("the loaded object is gone");
+    return;
+  }
+  call.ReturnNative({NacreKeep(loaded), "UIImage"});
+}
+
+// ---- PHPickerViewController ----
+static void PickerVC_Ctor(nacre::NativeCall& call, void*) {
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "PHPickerConfiguration", false, "new PHPickerViewController", &ptr)) return;
+  PHPickerConfiguration* config = (__bridge PHPickerConfiguration*)ptr;
+  if (config.selectionLimit < 0) {
+    call.ThrowTypeError("new PHPickerViewController: selectionLimit must not be negative");
+    return;
+  }
+  PHPickerViewController* picker = [[PHPickerViewController alloc] initWithConfiguration:config];
+  NacrePhotosPickerDelegate* delegate = [NacrePhotosPickerDelegate new];
+  objc_setAssociatedObject(picker, kNacrePhotosPickerDelegateKey, delegate,
+                           OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+  picker.delegate = delegate;
+  call.BindSelf({NacreKeep(picker), "PHPickerViewController"});
+}
+
+static void PickerVC_configuration_Get(nacre::NativeCall& call, void*) {
+  PHPickerViewController* picker =
+      SelfPhotosAs<PHPickerViewController>(call, PHPickerViewController.class, "configuration");
+  if (!picker) return;
+  call.ReturnOwnedNative("configuration",
+                         {NacreKeep(picker.configuration), "PHPickerConfiguration"});
+}
+
+static void PickerVC_takeResults(nacre::NativeCall& call, void*) {
+  if (!SelfPhotosAs<PHPickerViewController>(call, PHPickerViewController.class, "__takeResults")) {
+    return;
+  }
+  if (call.ArgCount() < 1 || call.IsNullOrUndefined(0)) {
+    call.ReturnNativeArray({});
+    return;
+  }
+  double num = 0;
+  if (!call.AsDouble(0, "token", &num)) return;
+  id results = TakeParcel(@((NSInteger)num));
+  if (![results isKindOfClass:NSArray.class]) {
+    call.ReturnNativeArray({});
+    return;
+  }
+  std::vector<nacre::NativeObjectRef> refs;
+  for (id result in (NSArray*)results) {
+    if ([result isKindOfClass:PHPickerResult.class]) {
+      refs.push_back({NacreKeep(result), "PHPickerResult"});
+    }
+  }
+  call.ReturnNativeArray(refs);
+}
+
+// ---- PHPhotoLibrary ----
+static void PhotoLibrary_Static_sharedPhotoLibrary_Get(nacre::NativeCall& call, void*) {
+  call.ReturnOwnedNative("sharedPhotoLibrary",
+                         {NacreKeep(PHPhotoLibrary.sharedPhotoLibrary), "PHPhotoLibrary"});
+}
+
+static void PhotoLibrary_Static_authorizationStatusForAccessLevel(nacre::NativeCall& call, void*) {
+  id name = NSNull.null;
+  if (call.ArgCount() > 0 && !call.IsNullOrUndefined(0)) {
+    if (call.IsStringValue(call.Arg(0))) {
+      std::u16string u16;
+      if (!call.AsUtf16(0, &u16)) return;
+      name = NSStringFromUtf16(u16);
+    } else {
+      name = @(call.DescribeValue(call.Arg(0)).c_str());
+    }
+  }
+  PHAccessLevel level;
+  if (!PhotoAccessLevelFromName(name, &level)) {
+    if ([name isEqual:@"readWrite"]) {
+      call.ThrowTypeError(
+          "accessLevel \"readWrite\" is not supported: reading the photo library needs "
+          "a different usage description; expected one of: addOnly. To let the user "
+          "choose photos, use PHPickerViewController, which needs no permission");
+    } else {
+      call.ThrowTypeError(EnumError(@"accessLevel", name, NamesForPhotoAccessLevel()));
+    }
+    return;
+  }
+  NSString* status =
+      NameForPhotoAuthorizationStatus([PHPhotoLibrary authorizationStatusForAccessLevel:level]);
+  if (status == nil) call.ReturnNull();
+  else call.ReturnString(status.UTF8String);
 }
 
 // ---- Methods: async ----
@@ -504,162 +701,128 @@ static bool PhotosCallAsync(id object, const std::string& name, const std::strin
   return false;
 }
 
-// ---- Construction ----
-static bool PhotosConstruct(const std::string& className, const NacreArgs& args,
-                            nacre::NativeObjectRef* out, std::string* error) {
-  if (className == "PHPickerConfiguration") {
-    // init: uses the system photo library, and results don't carry library identifiers.
-    // initWithPhotoLibrary: isn't bound: the identifiers it gives are useful only with full library
-    // permission
-    *out = {NacreKeep([[PHPickerConfiguration alloc] init]), className};
-    return true;
-  }
-  if (className == "PHPickerViewController") {
-    id given = args.object(0);
-    if (![given isKindOfClass:PHPickerConfiguration.class]) {
-      *error = "new PHPickerViewController needs a PHPickerConfiguration";
-      return true;
-    }
-    PHPickerConfiguration* config = (PHPickerConfiguration*)given;
-    // The property side already rejects negative numbers; check again here: creating a picker with a
-    // negative limit terminates the process
-    if (config.selectionLimit < 0) {
-      *error = "new PHPickerViewController: selectionLimit must not be negative";
-      return true;
-    }
-    // The picker copies the configuration and doesn't hold the one passed in, so the JS side records
-    // no ownership edge
-    PHPickerViewController* picker =
-        [[PHPickerViewController alloc] initWithConfiguration:config];
-    NacrePhotosPickerDelegate* delegate = [NacrePhotosPickerDelegate new];
-    objc_setAssociatedObject(picker, kNacrePhotosPickerDelegateKey, delegate,
-                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    picker.delegate = delegate;
-    *out = {NacreKeep(picker), className};
-    return true;
-  }
-  if (className == "NSItemProvider") {
-    // initWithObject:. Accepts only UIImage for now
-    id given = args.object(0);
-    if (![given isKindOfClass:UIImage.class]) {
-      *error = "new NSItemProvider supports only a UIImage for now";
-      return true;
-    }
-    *out = {NacreKeep([[NSItemProvider alloc] initWithObject:(UIImage*)given]), className};
-    return true;
-  }
-  return false;
-}
-
-// ---- Class methods: returning scalars ----
-static bool PhotosClassCall(const std::string& className, NSString* sel, const NacreArgs& args,
-                            std::string* out, std::string* error) {
-  if (className != "PHPhotoLibrary") return false;
-  if ([sel isEqualToString:@"authorizationStatusForAccessLevel:"]) {
-    PHAccessLevel level;
-    id name = args.value(0);
-    if (!PhotoAccessLevelFromName(name, &level)) {
-      if ([name isEqual:@"readWrite"]) {
-        *error = "accessLevel \"readWrite\" is not supported: reading the photo library needs "
-                 "a different usage description; expected one of: addOnly. To let the user "
-                 "choose photos, use PHPickerViewController, which needs no permission";
-      } else {
-        *error = EnumError(@"accessLevel", name, NamesForPhotoAccessLevel());
-      }
-      return true;
-    }
-    // Only reads the status; never shows the prompt
-    NSString* status =
-        NameForPhotoAuthorizationStatus([PHPhotoLibrary authorizationStatusForAccessLevel:level]);
-    *out = status != nil ? std::string("\"") + status.UTF8String + "\"" : "null";
-    return true;
-  }
-  return false;
-}
-
-// ---- Class methods: returning native objects ----
-static bool PhotosClassCallObject(const std::string& className, NSString* sel,
-                                  const NacreArgs& args, nacre::NativeObjectRef* out,
-                                  std::string* error) {
-  if (className != "PHPickerFilter") return false;
-  const BOOL any = [sel isEqualToString:@"anyFilterMatchingSubfilters:"];
-  const BOOL all = [sel isEqualToString:@"allFilterMatchingSubfilters:"];
-  if (any || all) {
-    // One argument per subfilter
-    NSMutableArray<PHPickerFilter*>* subfilters = [NSMutableArray array];
-    const NSUInteger count = args.values.count;
-    for (NSUInteger i = 0; i < count; i++) {
-      id given = args.object(i);
-      if (![given isKindOfClass:PHPickerFilter.class]) {
-        *error = [NSString stringWithFormat:@"subfilters[%lu] must be a PHPickerFilter",
-                                            (unsigned long)i]
-                     .UTF8String;
-        return true;
-      }
-      [subfilters addObject:given];
-    }
-    // An empty array fails an assertion in the system and terminates the process, which can't be
-    // caught
-    if (subfilters.count == 0) {
-      *error = "subfilters needs at least one PHPickerFilter";
-      return true;
-    }
-    // nacre:ownership-exempt anyFilterMatchingSubfilters: —— returns a new filter; subfilters not held
-    // nacre:ownership-exempt allFilterMatchingSubfilters: —— same as above
-    PHPickerFilter* filter = any ? [PHPickerFilter anyFilterMatchingSubfilters:subfilters]
-                                 : [PHPickerFilter allFilterMatchingSubfilters:subfilters];
-    *out = {NacreKeep(filter), "PHPickerFilter"};
-    return true;
-  }
-  if ([sel isEqualToString:@"notFilterOfSubfilter:"]) {
-    id given = args.object(0);
-    if (![given isKindOfClass:PHPickerFilter.class]) {
-      *error = "notFilterOfSubfilter needs a PHPickerFilter";
-      return true;
-    }
-    // nacre:ownership-exempt notFilterOfSubfilter: —— returns a new filter; subfilter not held
-    *out = {NacreKeep([PHPickerFilter notFilterOfSubfilter:(PHPickerFilter*)given]),
-            "PHPickerFilter"};
-    return true;
-  }
-  return false;
-}
-
-// ---- Class-level properties ----
-static nacre::NativeObjectRef PhotosClassObject(const std::string& className,
-                                                const std::string& name) {
-  if (className == "PHPhotoLibrary") {
-    if (name == "sharedPhotoLibrary") {
-      return {NacreKeep(PHPhotoLibrary.sharedPhotoLibrary), "PHPhotoLibrary"};
-    }
-    return {};
-  }
-  if (className != "PHPickerFilter") return {};
-  PHPickerFilter* filter = nil;
-  if (name == "imagesFilter") filter = PHPickerFilter.imagesFilter;
-  else if (name == "videosFilter") filter = PHPickerFilter.videosFilter;
-  else if (name == "livePhotosFilter") filter = PHPickerFilter.livePhotosFilter;
-  else if (name == "depthEffectPhotosFilter") filter = PHPickerFilter.depthEffectPhotosFilter;
-  else if (name == "burstsFilter") filter = PHPickerFilter.burstsFilter;
-  else if (name == "panoramasFilter") filter = PHPickerFilter.panoramasFilter;
-  else if (name == "screenshotsFilter") filter = PHPickerFilter.screenshotsFilter;
-  else if (name == "screenRecordingsFilter") filter = PHPickerFilter.screenRecordingsFilter;
-  else if (name == "cinematicVideosFilter") filter = PHPickerFilter.cinematicVideosFilter;
-  else if (name == "slomoVideosFilter") filter = PHPickerFilter.slomoVideosFilter;
-  else if (name == "timelapseVideosFilter") filter = PHPickerFilter.timelapseVideosFilter;
-  else if (name == "spatialMediaFilter") filter = PHPickerFilter.spatialMediaFilter;
-  if (filter == nil) return {};
-  return {NacreKeep(filter), "PHPickerFilter"};
-}
-
 // ---- Subscriptions ----
 // Only the picker's own event is claimed. The delegate is installed from construction, so there's
 // nothing to switch here.
 // Other names (the page's dismiss events, appear and disappear, the runtime's own @dismissed) are
 // never claimed and are left to the core and other domains: the picker is an ordinary page
-static NacreSubscribed PhotosSetSubscription(id object, NSString* type, BOOL on, std::string* error) {
+static NacreSubscribed PhotosSetSubscription(id object, NSString* type, BOOL on,
+                                             std::string* error) {
   if (![object isKindOfClass:PHPickerViewController.class]) return false;
   return [type isEqualToString:kPickedEventName];
+}
+
+static void RegisterPhotosClasses() {
+  {
+    nacre::NativeClassDef def;
+    def.name = "PHPickerFilter";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint =
+        "is returned by PHPickerFilter static properties and combinators, not by new";
+    def.static_properties = {
+        {"imagesFilter", PickerFilter_imagesFilter_Get, nullptr, nullptr},
+        {"videosFilter", PickerFilter_videosFilter_Get, nullptr, nullptr},
+        {"livePhotosFilter", PickerFilter_livePhotosFilter_Get, nullptr, nullptr},
+        {"depthEffectPhotosFilter", PickerFilter_depthEffectPhotosFilter_Get, nullptr, nullptr},
+        {"burstsFilter", PickerFilter_burstsFilter_Get, nullptr, nullptr},
+        {"panoramasFilter", PickerFilter_panoramasFilter_Get, nullptr, nullptr},
+        {"screenshotsFilter", PickerFilter_screenshotsFilter_Get, nullptr, nullptr},
+        {"screenRecordingsFilter", PickerFilter_screenRecordingsFilter_Get, nullptr, nullptr},
+        {"cinematicVideosFilter", PickerFilter_cinematicVideosFilter_Get, nullptr, nullptr},
+        {"slomoVideosFilter", PickerFilter_slomoVideosFilter_Get, nullptr, nullptr},
+        {"timelapseVideosFilter", PickerFilter_timelapseVideosFilter_Get, nullptr, nullptr},
+    };
+    if (@available(iOS 18.0, *)) {
+      def.static_properties.push_back(
+          {"spatialMediaFilter", PickerFilter_spatialMediaFilter_Get, nullptr, nullptr});
+    }
+    def.static_methods = {
+        {"anyFilterMatchingSubfilters", PickerFilter_Static_anyFilterMatchingSubfilters, nullptr},
+        {"allFilterMatchingSubfilters", PickerFilter_Static_allFilterMatchingSubfilters, nullptr},
+        {"notFilterOfSubfilter", PickerFilter_Static_notFilterOfSubfilter, nullptr},
+    };
+    def.methods = {
+        {"isEqual", PickerFilter_isEqual, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "PHPickerConfiguration";
+    def.super_name = "NSObject";
+    def.constructable = true;
+    def.ctor = PickerConfig_Ctor;
+    def.properties = {
+        {"selectionLimit", PickerConfig_selectionLimit_Get, PickerConfig_selectionLimit_Set,
+         nullptr},
+        {"filter", PickerConfig_filter_Get, PickerConfig_filter_Set, nullptr},
+        {"preferredAssetRepresentationMode", PickerConfig_preferredAssetRepresentationMode_Get,
+         PickerConfig_preferredAssetRepresentationMode_Set, nullptr},
+        {"selection", PickerConfig_selection_Get, PickerConfig_selection_Set, nullptr},
+        {"mode", PickerConfig_mode_Get, PickerConfig_mode_Set, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "PHPickerResult";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is returned by PHPickerViewController, not by new";
+    def.properties = {
+        {"itemProvider", PickerResult_itemProvider_Get, nullptr, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "NSItemProvider";
+    def.super_name = "NSObject";
+    def.constructable = true;
+    def.ctor = ItemProvider_Ctor;
+    def.properties = {
+        {"registeredTypeIdentifiers", ItemProvider_registeredTypeIdentifiers_Get, nullptr,
+         nullptr},
+        {"suggestedName", ItemProvider_suggestedName_Get, nullptr, nullptr},
+    };
+    def.methods = {
+        {"hasItemConformingToTypeIdentifier", ItemProvider_hasItemConformingToTypeIdentifier,
+         nullptr},
+        {"canLoadObjectOfClass", ItemProvider_canLoadObjectOfClass, nullptr},
+        {"__takeLoadedObject", ItemProvider_takeLoadedObject, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "PHPickerViewController";
+    def.super_name = "UIViewController";
+    def.constructable = true;
+    def.ctor = PickerVC_Ctor;
+    def.properties = {
+        {"configuration", PickerVC_configuration_Get, nullptr, nullptr},
+    };
+    def.methods = {
+        {"__takeResults", PickerVC_takeResults, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "PHPhotoLibrary";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "uses PHPhotoLibrary.sharedPhotoLibrary, not new";
+    def.static_properties = {
+        {"sharedPhotoLibrary", PhotoLibrary_Static_sharedPhotoLibrary_Get, nullptr, nullptr},
+    };
+    def.static_methods = {
+        {"authorizationStatusForAccessLevel", PhotoLibrary_Static_authorizationStatusForAccessLevel,
+         nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
 }
 
 }  // namespace nacre_bridge
@@ -673,26 +836,15 @@ static NacreSubscribed PhotosSetSubscription(id object, NSString* type, BOOL on,
 
 @implementation NacrePhotosRegistration
 + (void)load {
+  nacre_bridge::RegisterPhotosClasses();
   nacre_bridge::NacreDomain d;
   d.name = "photos";
-  d.classes = {PHPickerFilter.class,   PHPickerConfiguration.class,
-               PHPickerViewController.class, PHPickerResult.class,
-               NSItemProvider.class,   PHPhotoLibrary.class};
-  d.read = nacre_bridge::ReadPhotosProperty;
-  d.write = nacre_bridge::WritePhotosProperty;
-  d.readObject = nacre_bridge::ReadPhotosObjectProperty;
-  d.writeObject = nacre_bridge::WritePhotosObjectProperty;
-  d.call = nacre_bridge::PhotosCallMethod;
-  d.callObject = nacre_bridge::PhotosCallObject;
-  d.callObjectArray = nacre_bridge::PhotosCallObjectArray;
+  d.classes = {PHPickerViewController.class, NSItemProvider.class, PHPhotoLibrary.class};
   d.callAsync = nacre_bridge::PhotosCallAsync;
-  d.construct = nacre_bridge::PhotosConstruct;
-  d.classCall = nacre_bridge::PhotosClassCall;
-  d.classCallObject = nacre_bridge::PhotosClassCallObject;
-  d.classObject = nacre_bridge::PhotosClassObject;
   d.subscribe = nacre_bridge::PhotosSetSubscription;
   nacre_bridge::NacreRegisterDomain(d);
-  // The JS half (six classes) is under this framework's own Builtin/parts/
+  // The JS half (JS wrappers, async Promise helpers, pick event) is under this framework's own
+  // Builtin/parts/
   nacre_bridge::NacreRegisterBuiltinParts(self);
 }
 @end

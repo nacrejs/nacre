@@ -131,7 +131,7 @@ export function stepNavigationAdditions(ctx) {
     assert('sender 是 null 也照常 push', nav.topViewController === fourth, true);
     assert('第一个参数不是页面抛 TypeError',
            thrown(() => nav.showViewController(/** @type {any} */ ('home'))),
-           'TypeError: showViewController: expects a UIViewController');
+           'TypeError: showViewController needs a UIViewController');
     assert('抛了之后栈没变', nav.viewControllers.length, 4);
   });
 

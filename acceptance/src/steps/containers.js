@@ -90,7 +90,7 @@ export function stepContainers(ctx) {
   const shell = new UIViewController();
   ctx.vc.addChildViewController(shell);
   shell.view.translatesAutoresizingMaskIntoConstraints = false;
-  shell.view.backgroundColor = 'secondarySystemBackground';
+  shell.view.backgroundColor = UIColor.secondarySystemBackgroundColor;
   shell.view.layer.cornerRadius = 12;
   shell.view.clipsToBounds = true;
   host.addSubview(shell.view);
@@ -107,7 +107,7 @@ export function stepContainers(ctx) {
   bar.translatesAutoresizingMaskIntoConstraints = false;
   bar.axis = 'horizontal';
   bar.distribution = 'fillEqually';
-  bar.backgroundColor = 'systemBackground';
+  bar.backgroundColor = UIColor.systemBackgroundColor;
   shell.view.addSubview(bar);
   NSLayoutConstraint.activateConstraints([
     bar.leadingAnchor.constraintEqualToAnchor(shell.view.leadingAnchor),
@@ -116,8 +116,8 @@ export function stepContainers(ctx) {
     bar.heightAnchor.constraintEqualToConstant(barHeight),
   ]);
 
-  /** @type {[string, string][]} */
-  const specs = [['首页', 'systemIndigo'], ['行情', 'systemTeal'], ['我的', 'systemOrange']];
+  /** @type {[string, UIColor][]} */
+  const specs = [['首页', UIColor.systemIndigoColor], ['行情', UIColor.systemTealColor], ['我的', UIColor.systemOrangeColor]];
   const pages = specs.map(([name, color]) => {
     const page = new UIViewController();
     page.view.backgroundColor = color;
@@ -127,7 +127,7 @@ export function stepContainers(ctx) {
     const label = new UILabel();
     label.translatesAutoresizingMaskIntoConstraints = false;
     label.text = name + '（这行字贴着安全区的底边）';
-    label.textColor = 'white';
+    label.textColor = UIColor.whiteColor;
     label.font = UIFont.systemFontOfSize(14, { weight: 'semibold' });
     page.view.addSubview(label);
     const safe = page.view.safeAreaLayoutGuide;
@@ -285,8 +285,8 @@ export function stepContainers(ctx) {
   item.badgeValue = null;
   assert('badgeValue 写 null 是去掉角标', item.badgeValue, null);
   assert('badgeColor 默认是 null（系统的红色）', item.badgeColor, null);
-  item.badgeColor = 'systemIndigo';
-  assert('badgeColor 写得进去', item.badgeColor, 'systemIndigo');
+  item.badgeColor = UIColor.systemIndigoColor;
+  assert('badgeColor 写得进去', item.badgeColor === UIColor.systemIndigoColor, true);
   item.isEnabled = false;
   assert('isEnabled 写得进去', item.isEnabled, false);
   item.isEnabled = true;
@@ -307,12 +307,12 @@ export function stepContainers(ctx) {
   // @ts-expect-error the constructor is private
   assert('UITabBar 不能自己建', thrown(() => new UITabBar()),
          'TypeError: Illegal constructor: UITabBar is created by the runtime, not by new');
-  assert('tabBar.tintColor 默认', tabBar.tintColor, 'systemBlue');
+  assert('tabBar.tintColor 默认是 systemBlueColor', /** @type {any} */ (tabBar.tintColor) === UIColor.systemBlueColor, true);
   assert('tabBar.unselectedItemTintColor 默认', tabBar.unselectedItemTintColor, null);
-  tabBar.tintColor = 'systemPink';
-  assert('tabBar.tintColor 写得进去', tabBar.tintColor, 'systemPink');
-  tabBar.unselectedItemTintColor = 'systemGray';
-  assert('tabBar.unselectedItemTintColor 写得进去', tabBar.unselectedItemTintColor, 'systemGray');
+  tabBar.tintColor = UIColor.systemPinkColor;
+  assert('tabBar.tintColor 写得进去', /** @type {any} */ (tabBar.tintColor) === UIColor.systemPinkColor, true);
+  tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
+  assert('tabBar.unselectedItemTintColor 写得进去', tabBar.unselectedItemTintColor === UIColor.systemGrayColor, true);
 
   assert('isTabBarHidden 默认', tabs.isTabBarHidden, false);
   tabs.isTabBarHidden = true;
@@ -352,11 +352,11 @@ export function stepContainers(ctx) {
   tabHost.addSubview(openTabs);
   openTabs.addEventListener('click', () => {
     const screen = new UITabBarController();
-    /** @type {[string, string, string, string | null][]} */
+    /** @type {[string, string, UIColor, string | null][]} */
     const cells = [
-      ['首页', 'house', 'systemIndigo', null],
-      ['行情', 'chart.line.uptrend.xyaxis', 'systemTeal', '3'],
-      ['我的', 'person', 'systemOrange', null],
+      ['首页', 'house', UIColor.systemIndigoColor, null],
+      ['行情', 'chart.line.uptrend.xyaxis', UIColor.systemTealColor, '3'],
+      ['我的', 'person', UIColor.systemOrangeColor, null],
     ];
     screen.viewControllers = cells.map(([title, symbol, color, badge], index) => {
       const page = new UIViewController();
@@ -380,7 +380,7 @@ export function stepContainers(ctx) {
       nav.tabBarItem = page.tabBarItem;
       return nav;
     });
-    screen.tabBar.tintColor = 'systemPink';
+    screen.tabBar.tintColor = UIColor.systemPinkColor;
     screen.modalPresentationStyle = 'fullScreen';
     screen.addEventListener('tabselect', (e) => {
       const picked = /** @type {UITabBarControllerEvent} */ (e).viewController;

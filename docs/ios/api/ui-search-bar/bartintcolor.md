@@ -18,7 +18,7 @@ native: UISearchBar.barTintColor
 
 ### 写错时
 
-写了不合法的颜色：不抛异常，控制台输出一条警告，原值不变，见[颜色](../ui-color.md#写错不抛打警告)。
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 

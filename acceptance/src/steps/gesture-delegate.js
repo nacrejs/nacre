@@ -31,7 +31,7 @@ export async function stepGestureDelegate(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   page.modalPresentationStyle = 'fullScreen';
   const padA = new UIView();
   padA.frame = new CGRect(20, 120, 150, 150);

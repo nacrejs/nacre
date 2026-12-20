@@ -165,26 +165,26 @@ NacreAsyncResult* Detect(CGImageRef image, CGImagePropertyOrientation orientatio
 
 namespace nacre_bridge {
 
-// new BarcodeDetector({ formats }): the JS side has already checked the names and emptiness of
-// formats. null means not given: look for everything this device recognizes
-static bool BarcodeDetectorConstruct(const std::string& className, const NacreArgs& args,
-                                     nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "BarcodeDetector") return false;
-  id formats = args.value(0);
+static void BarcodeDetector_Ctor(nacre::NativeCall& call, void*) {
   NSMutableOrderedSet<VNBarcodeSymbology>* wanted = [NSMutableOrderedSet orderedSet];
-  NSArray<NSString*>* names = [formats isKindOfClass:NSArray.class] ? formats : FormatTable().allKeys;
-  if (formats != nil && formats != NSNull.null && ![formats isKindOfClass:NSArray.class]) {
-    *error = "BarcodeDetector formats must be an array";
-    return true;
+  NSArray<NSString*>* names = nil;
+  if (call.ArgCount() == 0 || call.IsNullOrUndefined(0)) {
+    names = FormatTable().allKeys;
+  } else {
+    std::vector<std::string> requested;
+    if (!call.AsStringArray(0, "BarcodeDetector formats", &requested)) return;
+    NSMutableArray<NSString*>* arr = [NSMutableArray arrayWithCapacity:requested.size()];
+    for (const auto& s : requested) [arr addObject:@(s.c_str())];
+    names = arr;
   }
-  for (id name in names) {
-    NSArray<VNBarcodeSymbology>* list =
-        [name isKindOfClass:NSString.class] ? FormatTable()[name] : nil;
+  for (NSString* name in names) {
+    NSArray<VNBarcodeSymbology>* list = FormatTable()[name];
     if (list == nil) {
-      *error = EnumError(@"BarcodeDetector formats", name,
-                         [[FormatTable().allKeys sortedArrayUsingSelector:@selector(compare:)]
-                             componentsJoinedByString:@", "]);
-      return true;
+      call.ThrowTypeError(EnumError(
+          @"BarcodeDetector formats", name,
+          [[FormatTable().allKeys sortedArrayUsingSelector:@selector(compare:)]
+              componentsJoinedByString:@", "]));
+      return;
     }
     for (VNBarcodeSymbology s in list) {
       if ([SupportedSymbologies() containsObject:s]) [wanted addObject:s];
@@ -192,29 +192,21 @@ static bool BarcodeDetectorConstruct(const std::string& className, const NacreAr
   }
   NacreBarcodeDetector* detector = [NacreBarcodeDetector new];
   detector.symbologies = wanted.array;
-  *out = {NacreKeep(detector), className};
-  return true;
+  call.BindSelf({NacreKeep(detector), "BarcodeDetector"});
 }
 
-// The synchronous half of BarcodeDetector.getSupportedFormats(): the JS side wraps it in a Promise
-static bool BarcodeDetectorClassCall(const std::string& className, NSString* sel,
-                                     const NacreArgs& args, std::string* out, std::string* error) {
-  if (className != "BarcodeDetector") return false;
-  if ([sel isEqualToString:@"supportedFormats"]) {
-    NSMutableArray<NSString*>* formats = [NSMutableArray array];
-    NSDictionary<NSString*, NSArray<VNBarcodeSymbology>*>* table = FormatTable();
-    for (NSString* name in [table.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
-      for (VNBarcodeSymbology s in table[name]) {
-        if ([SupportedSymbologies() containsObject:s]) {
-          [formats addObject:name];
-          break;
-        }
+static void BarcodeDetector_Static_supportedFormats(nacre::NativeCall& call, void*) {
+  NSMutableArray<NSString*>* formats = [NSMutableArray array];
+  NSDictionary<NSString*, NSArray<VNBarcodeSymbology>*>* table = FormatTable();
+  for (NSString* name in [table.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
+    for (VNBarcodeSymbology s in table[name]) {
+      if ([SupportedSymbologies() containsObject:s]) {
+        [formats addObject:name];
+        break;
       }
     }
-    *out = EncodeJSON(formats);
-    return true;
   }
-  return false;
+  call.ReturnJson(EncodeJSON(formats));
 }
 
 // detect(image): image is a UIImage or a Blob (the bytes of an image file)
@@ -285,12 +277,21 @@ static bool BarcodeDetectorCallAsync(id object, const std::string& name, const s
 @end
 @implementation NacreBarcodeDetectorDomain
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "BarcodeDetector";
+  def.super_name = nullptr;
+  def.constructable = true;
+  def.ctor = BarcodeDetector_Ctor;
+  def.static_methods = {
+      {"__supportedFormats", BarcodeDetector_Static_supportedFormats, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "barcode-detector";
   d.classes = {NacreBarcodeDetector.class};
-  d.construct = nacre_bridge::BarcodeDetectorConstruct;
-  d.classCall = nacre_bridge::BarcodeDetectorClassCall;
-  d.callAsync = nacre_bridge::BarcodeDetectorCallAsync;
-  nacre_bridge::NacreRegisterDomain(d);
+  d.callAsync = BarcodeDetectorCallAsync;
+  NacreRegisterDomain(d);
 }
 @end

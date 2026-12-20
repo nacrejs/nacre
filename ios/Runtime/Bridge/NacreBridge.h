@@ -43,24 +43,12 @@ typedef void (^NacreWebContentsAsk)(id contents, NSString* type, NSString* json,
                                     const char* eventClass, void (^answer)(BOOL prevented));
 
 // So it provides a singleton itself as the native pointer in the wrapper table.
-// CADisplayLink's trampoline.
-//
-// On the ObjC side it is target-action, and target and selector have no counterpart in JS (same as
-// control events), so the runtime acts as the target itself and JS only sees events.
-//
-// **The link holds its target strongly** (the header says invalidate releases the target), so this
-// side may only hold it weakly, or there is a cycle. runtime is filled in only once JS subscribes.
 @interface NacreDisplayLinkTarget : NSObject
 @property(nonatomic, weak) id runtime;
 @property(nonatomic, weak) CADisplayLink* link;
 @property(nonatomic, assign) BOOL subscribed;
 - (void)tick:(CADisplayLink*)sender;
 @end
-
-// Associated-object key: CADisplayLink -> NacreDisplayLinkTarget.
-// The link already holds the target strongly, but CADisplayLink **has no public target property**,
-// so subscribing relies on this association to find the trampoline again
-extern const void* kNacreDisplayLinkTargetKey;
 
 // Outlet for trait collection changes: whose traits changed, and what they were before
 typedef void (^NacreTraitEmit)(id environment, UITraitCollection* previous);
@@ -460,12 +448,6 @@ BOOL WriteLayerObjectArray(id object, const std::string& name, const std::vector
 // forever be a CALayer.
 const char* LayerClassName(CALayer* layer);
 
-// ---- Device ----
-NACRE_ENUM_DECL(UserInterfaceIdiom, UIUserInterfaceIdiom)
-nacre::NativeObjectRef DeviceClassObject(const std::string& className,
-                                         const std::string& name);
-id ReadDeviceProperty(id object, NSString* key);
-
 // The haptic feedback, pasteboard and gesture domains are registered (the +load at the end of each
 // file), so they are not declared here: the core does not know about them. Newly bound domains all
 // do the same.
@@ -494,34 +476,7 @@ BOOL WriteWebSocketProperty(id object, NSString* key, id value, std::string* err
 bool WebSocketCallAsync(id object, const std::string& name, const std::string& argsJSON,
                         const std::vector<void*>& argPtrs, NacreAsyncDone done);
 
-// ---- Paths ----
-// UIBezierPath is a value object and a separate domain from layers: paths only deal with shape,
-// layers with how it is drawn.
-// The two method-channel entry points need NacreArgs, so they are declared after its definition,
-// together with the layer domain.
-id ReadPathProperty(id object, NSString* key);
-BOOL WritePathProperty(id object, NSString* key, id value, std::string* error);
-
-// ---- Animation ----
-// The method-channel entry point needs NacreArgs, so it is declared after its definition, together
-// with the layer domain.
-id ReadDisplayLinkProperty(id object, NSString* key);
-BOOL WriteDisplayLinkProperty(id object, NSString* key, id value, std::string* error);
-id ReadAnimationProperty(id object, NSString* key);
-BOOL WriteAnimationProperty(id object, NSString* key, id value, std::string* error);
-nacre::NativeObjectRef ReadAnimationObjectProperty(id object, const std::string& name);
-void WriteAnimationObjectProperty(id object, const std::string& name, id value,
-                                  std::string* error);
-void ReadAnimationObjectArray(id object, const std::string& name,
-                              std::vector<nacre::NativeObjectRef>& refs);
-BOOL WriteAnimationObjectArray(id object, const std::string& name,
-                               const std::vector<void*>& values, std::string* error);
 const char* AnimationClassName(CAAnimation* anim);
-
-id ReadScrollProperty(id object, NSString* key);
-BOOL WriteScrollProperty(id object, NSString* key, id value, std::string* error);
-nacre::NativeObjectRef ReadScrollObjectProperty(id object, const std::string& name);
-void ReadScrollObjectArray(id object, const std::string& name, std::vector<nacre::NativeObjectRef>& refs);
 
 id ReadViewProperty(id object, NSString* key);
 BOOL WriteViewProperty(id object, NSString* key, id value, std::string* error);
@@ -596,17 +551,10 @@ nacre::NativeObjectRef ConstructNative(const std::string& className,
 // One domain per file, holding its branches on every channel; each entry point returns whether it
 // claims the call
 bool NavCallVoidMethod(id object, const std::string& name);
-bool NavCallMethod(id object, NSString* sel, const NacreArgs& args,
-                   std::string* out, std::string* error);
 // The parent/child controller group (addChildViewController: etc.), accepted for any
 // UIViewController
 bool ContainerCallMethod(id object, NSString* sel, const NacreArgs& args,
                          std::string* out, std::string* error);
-bool NavCallObjectMethod(id object, const std::string& name, const NacreArgs& args,
-                         nacre::NativeObjectRef* out, std::string* error);
-bool NavCallObjectArrayMethod(id object, const std::string& name, const NacreArgs& args,
-                              std::vector<nacre::NativeObjectRef>* out,
-                              std::string* error);
 
 // ---- Layers ----
 // Same shape as navigation: one domain per file, each entry point returns whether it claims the
@@ -615,56 +563,19 @@ bool LayerCallMethod(id object, NSString* sel, const NacreArgs& args,
                      std::string* out, std::string* error);
 
 // ---- WebView ----
-// One domain per file (NacreWebView.mm), each entry point returns whether it claims the call
 void WebViewSetEmitter(NacreWebContentsEmit emit);
 void WebViewSetAsker(NacreWebContentsAsk ask);
-nacre::NativeObjectRef WebViewConstruct(id options);
-nacre::NativeObjectRef ReadWebViewObjectProperty(id object, const std::string& name);
-NacreSubscribed WebContentsSetSubscription(id object, NSString* type, BOOL on, std::string* error);
-bool WebViewCallMethod(id object, NSString* sel, const NacreArgs& args,
-                       std::string* out, std::string* error);
-bool WebViewCallAsync(id object, const std::string& name, const std::string& argsJSON,
-                      const std::vector<void*>& argPtrs, NacreAsyncDone done);
-// Run a piece of code in the web page (NacreWebScript.mm). isExpression decides which system API is
-// used; see the notes there
 void WebExecuteJavaScript(WKWebView* webView, NSString* code, BOOL isExpression,
                           NacreAsyncDone done);
-// Branch on the "class methods whose return value is not a native object" channel: read a preload
-// script's source
-bool WebViewCallClassMethod(const std::string& className, NSString* sel,
-                            const NacreArgs& args, std::string* out, std::string* error);
 
 // ---- Session (NacreWebSession.mm): partitions, cookies, clearing data ----
-// Partition name -> data store. WebView creating a page and Session use the same mapping
 WKWebsiteDataStore* WebStoreForPartition(NSString* partition);
 void WebSessionSetEmitter(NacreWebContentsEmit emit);
-bool WebSessionClassCall(const std::string& className, NSString* sel, NSArray* args,
-                         nacre::NativeObjectRef* out, std::string* error);
-bool WebSessionCallMethod(id object, NSString* sel, const NacreArgs& args,
-                          std::string* out, std::string* error);
-bool WebSessionCallAsync(id object, const std::string& name, const std::string& argsJSON,
-                         const std::vector<void*>& argPtrs, NacreAsyncDone done);
-
-// ---- Paths ----
-bool PathCallMethod(id object, NSString* sel, const NacreArgs& args,
-                    std::string* out, std::string* error);
-bool PathCallObjectMethod(id object, const std::string& name, const NacreArgs& args,
-                          nacre::NativeObjectRef* out, std::string* error);
 
 // ---- WebSocket ----
 bool WebSocketCallMethod(id object, NSString* sel, const NacreArgs& args,
                          std::string* out, std::string* error);
 
-// ---- Animation ----
-bool AnimationCallMethod(id object, NSString* sel, const NacreArgs& args,
-                         std::string* out, std::string* error);
-bool AnimationCallObjectMethod(id object, const std::string& name, const NacreArgs& args,
-                               nacre::NativeObjectRef* out, std::string* error);
-// CATransaction is all class methods and goes through the newer "class methods whose return value
-// is not a native object" channel
-bool TransactionCallClassMethod(const std::string& className, NSString* sel,
-                                const NacreArgs& args, std::string* out,
-                                std::string* error);
 // Intl: the classes are all in built-in scripts; the native side only has a few class-level calls
 // (NacreIntl.mm)
 bool IntlCallClassMethod(const std::string& className, NSString* sel, const NacreArgs& args,
@@ -729,6 +640,10 @@ bool NacreDomainClassCallObject(const std::string& className, NSString* sel,
                                 std::string* error);
 NacreSubscribed NacreDomainSubscribe(id object, NSString* type, BOOL on, std::string* error);
 
+// Installs all native classes and extensions registered via NacreRegisterNativeClass /
+// NacreExtendNativeClass into the newly constructed JS engine.
+void NacreInstallNativeClasses(nacre::Engine* engine);
+
 /// The other end of the event outlet: NacreRuntime plugs its own dispatch in at startup, and
 /// registered domains reach it when they call NacreEmitEvent.... At most one of json and payload is
 /// given.
@@ -765,17 +680,6 @@ void InstallOpenURLForwarding(void);
 /// caller's job, since this file does not know NacreRuntime.
 bool FileSystemCallAsync(id object, const std::string& name, const std::string& argsJSON,
                          const std::vector<void*>& argPtrs, NacreAsyncDone done);
-id ReadFileSystemProperty(id object, NSString* key);
-nacre::NativeObjectRef FileSystemClassObject(const std::string& className,
-                                             const std::string& name);
-
-// ---- Local storage ----
-// Newly written dispatch chains return whether they claim the call, per the established rule,
-// rather than falling through within one function.
-bool StorageCallMethod(id object, const std::string& name, const std::string& argsJSON,
-                       std::string* out, std::string* error);
-nacre::NativeObjectRef StorageClassObject(const std::string& className,
-                                          const std::string& name);
 
 // ---- URL ----
 // Normalization is done entirely in the native layer (NSURLComponents + standardizedURL); the JS

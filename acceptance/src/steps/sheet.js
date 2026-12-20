@@ -131,7 +131,7 @@ export async function stepSheet(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
 
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   sheet.detents = [dyn, lrg];
   sheet.selectedDetentIdentifier = 'dynamicHeight';
 

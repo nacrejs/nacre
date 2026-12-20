@@ -16,79 +16,19 @@
     addEventListenerOn,
     constructNative,
     define,
-    defineNativeClass,
     kSubscribe,
     nativeCall,
     nativeCallVoid,
-    nativeGet,
     nativeGetObject,
     nativeGetOwned,
-    nativeOnly,
-    nativeSet,
     removeEventListenerOn,
     requireNative,
     subscribeNative,
     toBoolean,
-    toRect,
   } = ctx;
 
-  // ---- Pages: five override points and three methods that "tell the system to ask again" ----
-  // The orientation array, orientation names and status bar style are handed to native as is: a
-  // wrong value makes it print a warning, and the value stays unchanged
-  Object.defineProperty(UIViewController.prototype, 'supportedInterfaceOrientations', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'supportedInterfaceOrientations'); return nativeGet(this, 'supportedInterfaceOrientations'); },
-    set(value) { requireNative(this, 'supportedInterfaceOrientations'); nativeSet(this, 'supportedInterfaceOrientations', value); },
-  });
-  Object.defineProperty(UIViewController.prototype, 'preferredInterfaceOrientationForPresentation', {
-    configurable: true,
-    enumerable: false,
-    get() {
-      requireNative(this, 'preferredInterfaceOrientationForPresentation');
-      return nativeGet(this, 'preferredInterfaceOrientationForPresentation');
-    },
-    set(value) {
-      requireNative(this, 'preferredInterfaceOrientationForPresentation');
-      nativeSet(this, 'preferredInterfaceOrientationForPresentation', value);
-    },
-  });
-  Object.defineProperty(UIViewController.prototype, 'prefersInterfaceOrientationLocked', {
-    configurable: true,
-    enumerable: false,
-    get() {
-      requireNative(this, 'prefersInterfaceOrientationLocked');
-      return nativeGet(this, 'prefersInterfaceOrientationLocked');
-    },
-    set(value) {
-      requireNative(this, 'prefersInterfaceOrientationLocked');
-      nativeSet(this, 'prefersInterfaceOrientationLocked', toBoolean(value));
-    },
-  });
-  Object.defineProperty(UIViewController.prototype, 'prefersStatusBarHidden', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'prefersStatusBarHidden'); return nativeGet(this, 'prefersStatusBarHidden'); },
-    set(value) { requireNative(this, 'prefersStatusBarHidden'); nativeSet(this, 'prefersStatusBarHidden', toBoolean(value)); },
-  });
-  Object.defineProperty(UIViewController.prototype, 'preferredStatusBarStyle', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'preferredStatusBarStyle'); return nativeGet(this, 'preferredStatusBarStyle'); },
-    set(value) { requireNative(this, 'preferredStatusBarStyle'); nativeSet(this, 'preferredStatusBarStyle', value); },
-  });
-  define(UIViewController.prototype, 'setNeedsUpdateOfSupportedInterfaceOrientations', function setNeedsUpdateOfSupportedInterfaceOrientations() {
-    requireNative(this, 'setNeedsUpdateOfSupportedInterfaceOrientations');
-    nativeCallVoid(this, 'setNeedsUpdateOfSupportedInterfaceOrientations');
-  });
-  define(UIViewController.prototype, 'setNeedsStatusBarAppearanceUpdate', function setNeedsStatusBarAppearanceUpdate() {
-    requireNative(this, 'setNeedsStatusBarAppearanceUpdate');
-    nativeCallVoid(this, 'setNeedsStatusBarAppearanceUpdate');
-  });
-  define(UIViewController.prototype, 'setNeedsUpdateOfPrefersInterfaceOrientationLocked', function setNeedsUpdateOfPrefersInterfaceOrientationLocked() {
-    requireNative(this, 'setNeedsUpdateOfPrefersInterfaceOrientationLocked');
-    nativeCallVoid(this, 'setNeedsUpdateOfPrefersInterfaceOrientationLocked');
-  });
+  // UIViewController override points are registered natively in NacreControllerBridge.mm /
+  // NacreControllerGen.mm. Keep UIWindowScene geometry and UIStatusBarManager below.
 
   // ---- Scenes: geometry, the current status bar state, requesting rotation, geometrychange ----
   Object.defineProperty(UIWindowScene.prototype, 'effectiveGeometry', {
@@ -140,45 +80,7 @@
       subscribeNative(this, type, on);
       return;
     }
-    sceneSubscribe.call(this, type, on);
+    if (typeof sceneSubscribe === 'function') sceneSubscribe.call(this, type, on);
   });
 
-  defineNativeClass('UIWindowSceneGeometry', class UIWindowSceneGeometry extends NSObject {
-    constructor() { nativeOnly(new.target); }
-    get interfaceOrientation() { requireNative(this, 'interfaceOrientation'); return nativeGet(this, 'interfaceOrientation'); }
-    get isInterfaceOrientationLocked() {
-      requireNative(this, 'isInterfaceOrientationLocked');
-      return nativeGet(this, 'isInterfaceOrientationLocked');
-    }
-    get isInteractivelyResizing() {
-      requireNative(this, 'isInteractivelyResizing');
-      return nativeGet(this, 'isInteractivelyResizing');
-    }
-  });
-
-  defineNativeClass('UIStatusBarManager', class UIStatusBarManager extends NSObject {
-    constructor() { nativeOnly(new.target); }
-    get isStatusBarHidden() { requireNative(this, 'isStatusBarHidden'); return nativeGet(this, 'isStatusBarHidden'); }
-    get statusBarStyle() { requireNative(this, 'statusBarStyle'); return nativeGet(this, 'statusBarStyle'); }
-    get statusBarFrame() { requireNative(this, 'statusBarFrame'); return toRect(nativeGet(this, 'statusBarFrame')); }
-  });
-
-  defineNativeClass('UIWindowSceneGeometryPreferencesIOS',
-                    class UIWindowSceneGeometryPreferencesIOS extends NSObject {
-    // An array of orientation names; omitted means "no preference". Wrong names throw here (a
-    // constructor argument)
-    constructor(interfaceOrientations) {
-      super();
-      constructNative(this, new.target, 'UIWindowSceneGeometryPreferencesIOS',
-                      [interfaceOrientations === undefined ? null : interfaceOrientations]);
-    }
-    get interfaceOrientations() {
-      requireNative(this, 'interfaceOrientations');
-      return nativeGet(this, 'interfaceOrientations');
-    }
-    set interfaceOrientations(value) {
-      requireNative(this, 'interfaceOrientations');
-      nativeSet(this, 'interfaceOrientations', value);
-    }
-  });
 })

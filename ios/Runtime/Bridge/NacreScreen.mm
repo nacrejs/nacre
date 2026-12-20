@@ -73,12 +73,6 @@ static const void* kNacreScreenObserverKey = &kNacreScreenObserverKey;
 
 namespace nacre_bridge {
 
-NACRE_ENUM_MAP(ScreenUIScreenReferenceDisplayModeStatus, UIScreenReferenceDisplayModeStatus,
-               @"notSupported": @(UIScreenReferenceDisplayModeStatusNotSupported),
-               @"notEnabled": @(UIScreenReferenceDisplayModeStatusNotEnabled),
-               @"limited": @(UIScreenReferenceDisplayModeStatusLimited),
-               @"enabled": @(UIScreenReferenceDisplayModeStatusEnabled))
-
 static bool ScreenObject(id value, Class cls, const char* className, bool nullable,
                     const std::string& name, std::string* error) {
   if ([value isKindOfClass:cls] || (nullable && value == nil)) return true;
@@ -100,7 +94,6 @@ static id ReadScreenProperty(id object, NSString* key) {
     if ([key isEqualToString:@"nativeScale"]) return @(o.nativeScale);
     if ([key isEqualToString:@"maximumFramesPerSecond"]) return @(o.maximumFramesPerSecond);
     if ([key isEqualToString:@"calibratedLatency"]) return @(o.calibratedLatency);
-    if ([key isEqualToString:@"referenceDisplayModeStatus"]) return NameForScreenUIScreenReferenceDisplayModeStatus(o.referenceDisplayModeStatus) ?: NSNull.null;
     if ([key isEqualToString:@"currentEDRHeadroom"]) return @(o.currentEDRHeadroom);
     if ([key isEqualToString:@"potentialEDRHeadroom"]) return @(o.potentialEDRHeadroom);
   }

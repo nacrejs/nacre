@@ -1,0 +1,32 @@
+{
+  "classes": ["UIFont"],
+  "include": {
+    "UIFont": [
+      "boldSystemFontOfSize",
+      "italicSystemFontOfSize",
+      "fontWithName",
+      "familyName",
+      "fontName",
+      "pointSize",
+      "ascender",
+      "descender",
+      "capHeight",
+      "xHeight",
+      "lineHeight",
+      "leading"
+    ]
+  },
+  "overrides": {
+    "nonConstructable": ["UIFont"]
+  },
+  "extraDts": {
+    "UIFont": [
+      "static systemFontOfSize(size: number, options?: { weight?: UIFontWeight }): UIFont;",
+      "static monospacedSystemFontOfSize(size: number, options?: { weight?: UIFontWeight }): UIFont;",
+      "static monospacedDigitSystemFontOfSize(size: number, options?: { weight?: UIFontWeight }): UIFont;",
+      "static readonly familyNames: readonly string[];",
+      "static fontNamesForFamilyName(familyName: string): string[];",
+      "static preferredFontForTextStyle(style: UIFontTextStyle): UIFont;"
+    ]
+  }
+}

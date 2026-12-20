@@ -22,6 +22,9 @@
   // Native classes override this to learn "the listeners for a type went from none to some / from
   // some to none". By default it does nothing - a pure JS EventTarget does not need to tell anyone.
   const kSubscribe = Symbol('subscribe');
+  if (typeof native.setSubscribeSymbol === 'function') native.setSubscribeSymbol(kSubscribe);
+  const hasNativeEvent = typeof globalThis.Event === 'function' &&
+                         typeof globalThis.EventTarget === 'function';
   // The Symbol on wrapper objects that holds the native handle. The platform's bridge uses it to
   // match wrappers with native objects; 28-web-globals.js uses it to recognize wrapper objects
   // (structuredClone does not clone them).
@@ -30,6 +33,7 @@
   // objects would have to be created bypassing the JS constructor, and the EventTarget listener
   // table could not be initialized.
   const kHandle = Symbol('nativeHandle');
+  if (typeof native.setHandleSymbol === 'function') native.setHandleSymbol(kHandle);
   // **Adding a listener does not change an object's lifetime.** Whether an object stays alive is
   // managed by the platform's bridge (ownership), regardless of whether it has listeners. A global
   // set of strong references, holding every object with a listener until all its listeners are
@@ -56,7 +60,7 @@
 
   // ---------- Event ----------
 
-  class Event {
+  class JsEvent {
     constructor(type, options) {
       if (arguments.length < 1) {
         throw new TypeError("Failed to construct 'Event': 1 argument required, but only 0 present.");
@@ -80,6 +84,7 @@
     stopPropagation() {}
     stopImmediatePropagation() { this[kStopImmediate] = true; }
   }
+  const Event = hasNativeEvent ? globalThis.Event : JsEvent;
 
   // ---------- EventTarget ----------
 
@@ -87,13 +92,16 @@
   // platform bridge share this code so the two do not drift apart - the factory does not go through
   // the constructor when it builds wrappers.
   function initWrapper(obj) {
+    if (typeof native.isPlatformObject === 'function' && native.isPlatformObject(obj)) {
+      return obj;
+    }
     Object.defineProperty(obj, kListeners, {
       value: new Map(), writable: false, enumerable: false, configurable: false,
     });
     return obj;
   }
 
-  class EventTarget {
+  class JsEventTarget {
     constructor() {
       initWrapper(this);
     }
@@ -186,6 +194,7 @@
       return !event[kDefaultPrevented];
     }
   }
+  const EventTarget = hasNativeEvent ? globalThis.EventTarget : JsEventTarget;
 
   // The runtime's own dispatches and listeners go through these, not through the methods on the
   // object, the same as in browsers: an event the browser delivers never calls a dispatchEvent that
@@ -215,8 +224,10 @@
   // Event classes with fields (ErrorEvent, CustomEvent...) and the helper that defines event
   // classes are in 05-events.js
 
-  define(globalThis, 'Event', Event);
-  define(globalThis, 'EventTarget', EventTarget);
+  if (!hasNativeEvent) {
+    define(globalThis, 'Event', Event);
+    define(globalThis, 'EventTarget', EventTarget);
+  }
 
   // What this part provides
   Object.assign(ctx, {

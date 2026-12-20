@@ -92,6 +92,26 @@ type NSDirectionalEdgeInsetsLike =
   | { top: number; leading: number; bottom: number; trailing: number };
 
 /**
+ * A 2D vector. Fields are read-only; writing one throws `TypeError`.
+ *
+ * When writing, a plain object with both fields also works: `{ dx: 0, dy: 2 }`.
+ */
+declare class CGVector {
+  /** Omitted fields are 0. */
+  constructor(dx?: number, dy?: number);
+  readonly dx: number;
+  readonly dy: number;
+}
+type CGVectorLike = CGVector | { dx: number; dy: number };
+
+declare class NSRange {
+  constructor(location: number, length: number);
+  readonly location: number;
+  readonly length: number;
+}
+type NSRangeLike = NSRange | { location: number; length: number };
+
+/**
  * A 2×3 affine matrix.
  *
  * ```

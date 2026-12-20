@@ -149,32 +149,4 @@ void WebExecuteJavaScript(WKWebView* webView, NSString* code, BOOL isExpression,
   }
 }
 
-// WebView.readPreload(path): read a preload script's source. Synchronous: new WebView is
-// synchronous, and the script must be configured at the moment the page is created; the file is
-// small. Path rules are the same as loadFile: a relative path is relative to the app bundle, an
-// absolute path is used as is
-bool WebViewCallClassMethod(const std::string& className, NSString* sel,
-                            const NacreArgs& args, std::string* out, std::string* error) {
-  if (className != "WebView" || ![sel isEqualToString:@"readPreload:"]) return false;
-  id text = args.value(0);
-  if (![text isKindOfClass:NSString.class] || [text length] == 0) {
-    *error = "preload: the path is empty";
-    return true;
-  }
-  NSString* path = text;
-  if (![path hasPrefix:@"/"]) {
-    path = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:path];
-  }
-  NSString* source = [NSString stringWithContentsOfFile:path
-                                               encoding:NSUTF8StringEncoding
-                                                  error:nil];
-  if (source == nil) {
-    *error = [NSString stringWithFormat:@"preload: cannot read %@ as UTF-8 text", text]
-                 .UTF8String;
-    return true;
-  }
-  *out = EncodeJSON(source);
-  return true;
-}
-
 }  // namespace nacre_bridge

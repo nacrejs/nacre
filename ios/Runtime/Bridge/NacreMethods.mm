@@ -20,9 +20,6 @@ void CallVoidMethod(id object, const std::string& name) {
 // down first and will be used once NSLayoutConstraint and UIControlEvents arrive.
 std::string CallMethod(id object, const std::string& name, const std::string& argsJSON,
                        const std::vector<void*>& argPtrs, std::string* error) {
-  // Local storage is in NacreStorage.mm, which says itself whether it claims the call
-  std::string storageResult;
-  if (StorageCallMethod(object, name, argsJSON, &storageResult, error)) return storageResult;
   // Color -> spec is in NacrePropsResource.mm, same rules
   std::string colorResult;
   if (ColorCallMethod(object, name, &colorResult)) return colorResult;
@@ -140,20 +137,6 @@ std::string CallMethod(id object, const std::string& name, const std::string& ar
   }
 
   {
-    std::string pathResult;
-    if (PathCallMethod(object, sel, NacreArgs{args, &argPtrs}, &pathResult, error)) {
-      return pathResult;
-    }
-  }
-
-  {
-    std::string animResult;
-    if (AnimationCallMethod(object, sel, NacreArgs{args, &argPtrs}, &animResult, error)) {
-      return animResult;
-    }
-  }
-
-  {
     std::string wsResult;
     if (WebSocketCallMethod(object, sel, NacreArgs{args, &argPtrs}, &wsResult, error)) {
       return wsResult;
@@ -161,94 +144,23 @@ std::string CallMethod(id object, const std::string& name, const std::string& ar
   }
 
   {
-    std::string webResult;
-    if (WebViewCallMethod(object, sel, NacreArgs{args, &argPtrs}, &webResult, error)) {
-      return webResult;
-    }
-  }
-
-  {
-    std::string sessionResult;
-    if (WebSessionCallMethod(object, sel, NacreArgs{args, &argPtrs}, &sessionResult, error)) {
-      return sessionResult;
-    }
-  }
-
-  {
     std::string navResult;
-    if (NavCallMethod(object, sel, NacreArgs{args, &argPtrs}, &navResult, error)) {
-      return navResult;
-    }
-    // After navigation: a navigation controller is also a UIViewController, and its own methods are
-    // claimed first
     if (ContainerCallMethod(object, sel, NacreArgs{args, &argPtrs}, &navResult, error)) {
       return navResult;
     }
   }
 
-  if ([object isKindOfClass:UIScrollView.class]) {
-    UIScrollView* sv = (UIScrollView*)object;
-    if ([sel isEqualToString:@"setContentOffset:animated:"]) {
-      [sv setContentOffset:JSONToPoint(valueArg(0))
-                  animated:NACRE_BOOL(valueArg(1), sel)];
-      return "null";
-    }
-    if ([sel isEqualToString:@"scrollRectToVisible:animated:"]) {
-      [sv scrollRectToVisible:JSONToRect(valueArg(0))
-                     animated:NACRE_BOOL(valueArg(1), sel)];
-      return "null";
-    }
-    if ([sel isEqualToString:@"flashScrollIndicators"]) {
-      [sv flashScrollIndicators];
-      return "null";
-    }
-  }
-
-  if ([object isKindOfClass:UIStackView.class]) {
-    UIStackView* stack = (UIStackView*)object;
-    if ([sel isEqualToString:@"addArrangedSubview:"]) {
-      if (UIView* child = viewArg(0)) [stack addArrangedSubview:child];
-      return "null";
-    }
-    if ([sel isEqualToString:@"removeArrangedSubview:"]) {
-      // Only removed from the arrangement, not from subviews; the header says so explicitly. To
-      // take it away entirely, call removeFromSuperview (the stack then drops it from the
-      // arrangement automatically)
-      if (UIView* child = viewArg(0)) [stack removeArrangedSubview:child];
-      return "null";
-    }
-    if ([sel isEqualToString:@"insertArrangedSubview:atIndex:"]) {
-      if (UIView* child = viewArg(0)) {
-        NSInteger index = NACRE_INT(valueArg(1), sel);
-        if (index < 0 || (NSUInteger)index > stack.arrangedSubviews.count) {
-          *error = [NSString stringWithFormat:
-                       @"insertArrangedSubview: atIndex %ld is out of range (0...%lu)",
-                       (long)index, (unsigned long)stack.arrangedSubviews.count].UTF8String;
-          return "null";
-        }
-        [stack insertArrangedSubview:child atIndex:(NSUInteger)index];
-      }
-      return "null";
-    }
-    if ([sel isEqualToString:@"setCustomSpacing:afterView:"]) {
-      CGFloat spacing;
-      if (!StackSpacingFromValue(valueArg(0), &spacing, YES)) {
-        *error = EnumError(@"setCustomSpacing", valueArg(0), NamesForStackSpacing(YES));
-        return "null";
-      }
-      if (UIView* child = viewArg(1)) [stack setCustomSpacing:spacing afterView:child];
-      return "null";
-    }
-    if ([sel isEqualToString:@"customSpacingAfterView:"]) {
-      if (UIView* child = viewArg(0)) {
-        return EncodeJSON(ValueForStackSpacing([stack customSpacingAfterView:child]));
-      }
-      return "null";
-    }
-  }
-
   if ([object isKindOfClass:UIView.class]) {
     UIView* view = (UIView*)object;
+    if ([view isKindOfClass:UIVisualEffectView.class] &&
+        ([sel isEqualToString:@"addSubview:"] ||
+         [sel isEqualToString:@"insertSubview:atIndex:"] ||
+         [sel isEqualToString:@"insertSubview:belowSubview:"] ||
+         [sel isEqualToString:@"insertSubview:aboveSubview:"])) {
+      *error = std::string(head.UTF8String) +
+               ": cannot add subviews to UIVisualEffectView; add them to its contentView";
+      return "null";
+    }
     if ([sel isEqualToString:@"addSubview:"]) {
       if (UIView* child = viewArg(0)) [view addSubview:child];
     } else if ([sel isEqualToString:@"insertSubview:atIndex:"]) {
@@ -390,33 +302,6 @@ nacre::NativeObjectRef CallObjectMethod(id object, const std::string& name,
     if (NacreDomainCallObject(object, @(name.c_str()), NacreArgs{domainArgs, &argPtrs},
                               &domainResult, error)) {
       return domainResult;
-    }
-  }
-  {
-    id navDecoded = DecodeJSON(argsJSON);
-    NSArray* navArgs = [navDecoded isKindOfClass:NSArray.class] ? navDecoded : @[];
-    nacre::NativeObjectRef navResult;
-    if (NavCallObjectMethod(object, name, NacreArgs{navArgs, &argPtrs},
-                            &navResult, error)) {
-      return navResult;
-    }
-  }
-  {
-    id pathDecoded = DecodeJSON(argsJSON);
-    NSArray* pathArgs = [pathDecoded isKindOfClass:NSArray.class] ? pathDecoded : @[];
-    nacre::NativeObjectRef pathResult;
-    if (PathCallObjectMethod(object, name, NacreArgs{pathArgs, &argPtrs},
-                             &pathResult, error)) {
-      return pathResult;
-    }
-  }
-  {
-    id animDecoded = DecodeJSON(argsJSON);
-    NSArray* animArgs = [animDecoded isKindOfClass:NSArray.class] ? animDecoded : @[];
-    nacre::NativeObjectRef animResult;
-    if (AnimationCallObjectMethod(object, name, NacreArgs{animArgs, &argPtrs},
-                                  &animResult, error)) {
-      return animResult;
     }
   }
   NSString* sel = @(name.c_str());
@@ -585,59 +470,6 @@ nacre::NativeObjectRef CallObjectMethod(id object, const std::string& name,
     if (made != nil) return {NacreKeep(made), "NSLayoutConstraint"};
   }
 
-  // UIImage is immutable: these methods all return a new image and leave the original unchanged.
-  if ([object isKindOfClass:UIImage.class]) {
-    UIImage* image = (UIImage*)object;
-    auto arg = [&](NSUInteger i) -> id { return i < args.count ? args[i] : nil; };
-    if ([sel isEqualToString:@"resizableImageWithCapInsets:"]) {
-      return {NacreKeep([image resizableImageWithCapInsets:JSONToInsets(arg(0))]),
-              "UIImage"};
-    }
-    if ([sel isEqualToString:@"resizableImageWithCapInsets:resizingMode:"]) {
-      UIImageResizingMode mode;
-      if (!ImageResizingModeFromName(arg(1), &mode)) {
-        *error = EnumError(@"resizingMode", arg(1), NamesForImageResizingMode());
-        return {};
-      }
-      return {NacreKeep([image resizableImageWithCapInsets:JSONToInsets(arg(0))
-                                                    resizingMode:mode]),
-              "UIImage"};
-    }
-    if ([sel isEqualToString:@"imageWithRenderingMode:"]) {
-      UIImageRenderingMode mode;
-      if (!ImageRenderingModeFromName(arg(0), &mode)) {
-        *error = EnumError(@"renderingMode", arg(0), NamesForImageRenderingMode());
-        return {};
-      }
-      return {NacreKeep([image imageWithRenderingMode:mode]), "UIImage"};
-    }
-    if ([sel isEqualToString:@"pngData"]) {
-      NSData* data = UIImagePNGRepresentation(image);
-      if (data == nil) return {};
-      NacreBlob* blob = [NacreBlob new];
-      blob.data = data;
-      blob.type = @"image/png";
-      return {NacreKeep(blob), "Blob"};
-    }
-    if ([sel isEqualToString:@"jpegData:"]) {
-      id rawQuality = arg(0);
-      if (![rawQuality isKindOfClass:NSNumber.class]) {
-        *error = "compressionQuality must be a number";
-        return {};
-      }
-      double quality = SafeNumber(rawQuality);
-      if (!std::isfinite(quality) || quality < 0.0 || quality > 1.0) {
-        *error = NacreNamedError(@"RangeError", @"compressionQuality must be between 0 and 1");
-        return {};
-      }
-      NSData* data = UIImageJPEGRepresentation(image, (CGFloat)quality);
-      if (data == nil) return {};
-      NacreBlob* blob = [NacreBlob new];
-      blob.data = data;
-      blob.type = @"image/jpeg";
-      return {NacreKeep(blob), "Blob"};
-    }
-  }
   return {};
 }
 
@@ -655,15 +487,6 @@ std::vector<nacre::NativeObjectRef> CallObjectArrayMethod(
     if (NacreDomainCallObjectArray(object, @(name.c_str()),
                                    NacreArgs{domainArgs, &argPtrs}, &domainResult, error)) {
       return domainResult;
-    }
-  }
-  {
-    id navDecoded = DecodeJSON(argsJSON);
-    NSArray* navArgs = [navDecoded isKindOfClass:NSArray.class] ? navDecoded : @[];
-    std::vector<nacre::NativeObjectRef> navResult;
-    if (NavCallObjectArrayMethod(object, name, NacreArgs{navArgs, &argPtrs},
-                                 &navResult, error)) {
-      return navResult;
     }
   }
   std::vector<nacre::NativeObjectRef> refs;
@@ -698,12 +521,6 @@ std::string CallClassMethod(const std::string& className, const std::string& nam
   NSArray* args = [decoded isKindOfClass:NSArray.class] ? decoded : @[];
   std::string out;
   if (NacreDomainClassCall(className, sel, NacreArgs{args, &argPtrs}, &out, error)) {
-    return out;
-  }
-  if (TransactionCallClassMethod(className, sel, NacreArgs{args, &argPtrs}, &out, error)) {
-    return out;
-  }
-  if (WebViewCallClassMethod(className, sel, NacreArgs{args, &argPtrs}, &out, error)) {
     return out;
   }
   if (IntlCallClassMethod(className, sel, NacreArgs{args, &argPtrs}, &out, error)) {

@@ -8,23 +8,13 @@
 
   const {
     EventTarget,
-    constructNative,
     define,
-    defineNativeClass,
     describeValue,
+    extendNativePrototype,
     has,
-    kHandle,
     kSubscribe,
-    nativeCall,
+    native,
     nativeCallAsync,
-    nativeClassCall,
-    nativeClassCallValue,
-    nativeGetObject,
-    nativeGetOwned,
-    nativeOnly,
-    own,
-    requireNative,
-    subscribeNative,
     toBoolean,
     toNumber,
     toText,
@@ -272,9 +262,25 @@
 
   // webContents.ipc. In Electron it is an IpcMain scoped to this page; here there is only the
   // request-response half (handle). One-way messages go through the ipc-message event
+  const NativeWebContents = globalThis.WebContents;
+  const wcProto = NativeWebContents.prototype;
+  const wcGetPartition = wcProto.__getPartition;
+  const wcIpcReply = wcProto.__ipcReply;
+  const wcCanGoBack = wcProto.__canGoBack;
+  const wcCanGoForward = wcProto.__canGoForward;
+  const wcGoBack = wcProto.__goBack;
+  const wcGoForward = wcProto.__goForward;
+  const wcSend = wcProto.__send;
+  for (const k of [
+    '__getPartition', '__ipcReply', '__canGoBack', '__canGoForward', '__goBack', '__goForward',
+    '__send',
+  ]) {
+    delete wcProto[k];
+  }
+
   class WebContentsIPC {
     constructor(contents) {
-      if (contents === undefined || contents[kHandle] === undefined) {
+      if (contents === undefined || native.handleOf(contents) === undefined) {
         throw new TypeError('Illegal constructor: this object is created by the runtime, not by new');
       }
       ipcOwners.set(this, contents);
@@ -310,7 +316,7 @@
     const reply = (ok, value) => {
       // The page may have been destroyed while waiting for the result; then the reply has nowhere
       // to go, ignore it
-      try { nativeCall(contents, 'ipcReply', [id, ok, value]); } catch (err) { /* destroyed */ }
+      try { wcIpcReply.call(contents, id, ok, value); } catch (err) { /* destroyed */ }
     };
     const fail = (err) => reply(false, "Error invoking remote method '" + channel + "': " + err);
     const table = ipcHandlers.get(contents);
@@ -330,50 +336,29 @@
   const historyContents = new WeakMap();   // NavigationHistory -> WebContents
   class NavigationHistory {
     constructor(contents) {
-      if (contents === undefined || contents[kHandle] === undefined) {
+      if (contents === undefined || native.handleOf(contents) === undefined) {
         throw new TypeError('Illegal constructor: NavigationHistory is created ' +
                             'by the runtime, not by new');
       }
       historyContents.set(this, contents);
     }
-    canGoBack() { return nativeCall(historyContents.get(this), 'canGoBack', []); }
-    canGoForward() { return nativeCall(historyContents.get(this), 'canGoForward', []); }
+    canGoBack() { return wcCanGoBack.call(historyContents.get(this)); }
+    canGoForward() { return wcCanGoForward.call(historyContents.get(this)); }
     /** A no-op when it can't go back */
-    goBack() { nativeCall(historyContents.get(this), 'goBack', []); }
-    goForward() { nativeCall(historyContents.get(this), 'goForward', []); }
+    goBack() { wcGoBack.call(historyContents.get(this)); }
+    goForward() { wcGoForward.call(historyContents.get(this)); }
   }
   const contentsHistory = new WeakMap();   // WebContents -> NavigationHistory
 
-  const WebContentsClass = defineNativeClass('WebContents', class WebContents extends EventTarget {
-    constructor() { nativeOnly(new.target); }
-
-    // Native always fires the events; subscribing only makes native validate the name, so a typo is
-    // reported right away
-    [kSubscribe](type, on) { subscribeNative(this, type, on); }
-
-    /**
-     * Loads an address. Resolves when loaded; rejects on failure, when stopped by stop(), or when
-     * superseded by another navigation.
-     *
-     * Like Electron, an empty rejection handler is already attached: plenty of code doesn't await
-     * this Promise and only listens to events, and a failure shouldn't produce an extra "unhandled
-     * rejection" because of that. Code that awaits it or calls .catch still gets the error
-     */
+  const WebContentsClass = NativeWebContents;
+  extendNativePrototype(NativeWebContents, class {
     loadURL(url, options) {
-      // options follow Electron; for now only baseURLForDataURL is recognized: relative paths
-      // inside a data: address are resolved against it
       const o = options == null ? {} : options;
       const base = has(o, 'baseURLForDataURL') ? toText(o.baseURLForDataURL) : null;
       const loading = nativeCallAsync(this, 'loadURL', [toText(url), base]).then(() => undefined);
       loading.catch(() => {});
       return loading;
     }
-    /**
-     * Loads a local web page file. Relative paths are relative to the app bundle; absolute paths
-     * are used as is.
-     * options follow Electron: query (object), search (string), hash. When both are given, search
-     * wins. The Promise behaves like loadURL's
-     */
     loadFile(filePath, options) {
       const o = options == null ? {} : options;
       let search = '';
@@ -390,35 +375,18 @@
       loading.catch(() => {});
       return loading;
     }
-    /**
-     * Runs code in the web page and resolves with its result.
-     *
-     * When the code is one single expression and the result is a Promise, it is awaited; with
-     * several statements the last value is taken without awaiting. The result comes back as JSON.
-     * Rejects if the page throws
-     */
     executeJavaScript(code) {
       const text = toText(code);
       const expression = asExpression(text);
       return nativeCallAsync(this, 'executeJavaScript',
                              expression === null ? [text, false] : [expression, true])
-        // The expression form brings back JSON text (member order preserved); the statement form
-        // brings back a value the system has already converted. Neither key means undefined
         .then((result) => (typeof result.json === 'string' ? JSON.parse(result.json) : result.value));
     }
-    /**
-     * Sends a message to the web page, received by ipcRenderer.on(channel, …) in the page's preload
-     * script.
-     * Arguments are passed as JSON; if nobody receives it (no preload script configured, or the
-     * page hasn't started loading) it is dropped
-     */
     send(channel, ...args) {
       checkSendArgs(args);
-      nativeCall(this, 'send', [toText(channel), JSON.stringify(args)]);
+      wcSend.call(this, toText(channel), JSON.stringify(args));
     }
-    /** The Session this page's data is stored in. Pages in the same partition get the same one */
-    get session() { return sessionFor(nativeCall(this, 'getPartition', [])); }
-    /** The request-response half: ipc.handle(channel, fn) */
+    get session() { return sessionFor(wcGetPartition.call(this)); }
     get ipc() {
       let ipc = ipcObjects.get(this);
       if (ipc === undefined) {
@@ -427,23 +395,6 @@
       }
       return ipc;
     }
-    /** The current page address. Empty string if nothing has loaded yet */
-    getURL() { return nativeCall(this, 'getURL', []); }
-    /** The page title. Empty string if there is none */
-    getTitle() { return nativeCall(this, 'getTitle', []); }
-    isLoading() { return nativeCall(this, 'isLoading', []); }
-    /** Stops the load in progress */
-    stop() { nativeCall(this, 'stop', []); }
-    reload() { nativeCall(this, 'reload', []); }
-    /**
-     * Destroys this web page, and its process exits with it. After that every method except
-     * isDestroyed() and close() throws. The WebView itself remains, as an empty view
-     */
-    close() { nativeCall(this, 'close', []); }
-    isDestroyed() { return nativeCall(this, 'isDestroyed', []); }
-    /** Whether the page's process is gone. Back to false after reloading */
-    isCrashed() { return nativeCall(this, 'isCrashed', []); }
-
     get navigationHistory() {
       let history = contentsHistory.get(this);
       if (history === undefined) {
@@ -454,12 +405,13 @@
     }
   });
 
-  defineNativeClass('WebView', class WebView extends UIView {
-    constructor(options) {
-      super();
-      // Per Web IDL: a dictionary argument of null / undefined counts as empty, and members that
-      // are undefined count as absent; values are converted to the right types here and native only
-      // validates
+  const NativeWebView = globalThis.WebView;
+  const nativeReadPreload = NativeWebView.__readPreload;
+  delete NativeWebView.__readPreload;
+
+  const ProxiedWebView = new Proxy(NativeWebView, {
+    construct(target, args, newTarget) {
+      const options = args[0];
       const prefs = (options == null || options.webPreferences == null)
         ? {} : options.webPreferences;
       const checked = {};
@@ -468,12 +420,8 @@
       checked.consoleScript = CONSOLE_SCRIPT;
       let preloadPath = null;
       if (has(prefs, 'preload')) {
-        // Read it, check the syntax, assemble it, then hand it to native. The syntax is checked
-        // here (build a function with the runtime's own engine, parse only, no run): the injected
-        // part is one whole script, and if the preload script has a syntax error none of it runs,
-        // with **no error reported at all**
         preloadPath = toText(prefs.preload);
-        const source = nativeClassCallValue('WebView', 'readPreload:', [preloadPath]);
+        const source = nativeReadPreload.call(NativeWebView, preloadPath);
         try {
           new Function('ipcRenderer', 'contextBridge', source);
         } catch (err) {
@@ -481,23 +429,12 @@
         }
         checked.preloadScript = IPC_BOOTSTRAP_HEAD + source + IPC_BOOTSTRAP_TAIL;
       }
-      constructNative(this, new.target, 'WebView', [checked]);
-      // Build the webContents wrapper right now and record the ownership. Native starts firing
-      // events as soon as the page is created, and events are dispatched to the webContents
-      // wrapper; if it were built only on the first read of .webContents, events would land on a
-      // wrapper nobody has seen
-      if (this[kHandle] !== undefined) {
-        const contents = own(this, 'webContents', nativeGetObject(this, 'webContents'));
-        if (preloadPath !== null) preloadPaths.set(contents, preloadPath);
-      }
-    }
-
-    /** The web page inside. Every read returns the same object */
-    get webContents() {
-      requireNative(this, 'webContents');
-      return nativeGetOwned(this, 'webContents');
-    }
+      const view = Reflect.construct(target, [checked], newTarget);
+      if (preloadPath !== null) preloadPaths.set(view.webContents, preloadPath);
+      return view;
+    },
   });
+  define(globalThis, 'WebView', ProxiedWebView);
 
   // ---------- Session: cookies and clearing data ----------
   //
@@ -511,16 +448,21 @@
   //
   // The same partition is always the same Session object (in Electron too), so comparing them with
   // === works. The objects live until the process ends.
+  const NativeSession = globalThis.Session;
+  const sessionFromPartition = NativeSession.__fromPartition;
+  const sessionObserveCookies = NativeSession.prototype.__observeCookies;
+  delete NativeSession.__fromPartition;
+  delete NativeSession.prototype.__observeCookies;
+
   const sessionCache = new Map();          // partition name -> Session
   const sessionCookies = new WeakMap();    // Session -> its Cookies
   const cookiesOwner = new WeakMap();      // Cookies -> Session
   function sessionFor(partition) {
-    // 'persist:' with nothing after it equals the default one (native counts it the same way)
     let key = toText(partition);
     if (key === 'persist:') key = '';
     let found = sessionCache.get(key);
     if (found === undefined) {
-      found = nativeClassCall('Session', 'fromPartition:', [key]);
+      found = sessionFromPartition.call(NativeSession, key);
       sessionCache.set(key, found);
     }
     return found;
@@ -571,18 +513,14 @@
   class Cookies extends EventTarget {
     constructor(owner) {
       super();
-      if (owner === undefined || owner[kHandle] === undefined) {
+      if (owner === undefined || native.handleOf(owner) === undefined) {
         throw new TypeError('Illegal constructor: Cookies is created by the runtime, not by new');
       }
       cookiesOwner.set(this, owner);
     }
-    // Native subscribes to the system notification only when someone first listens, and
-    // unsubscribes when the last one leaves
     [kSubscribe](type, on) {
-      // Other names aren't rejected; they count as custom events with nothing to subscribe to on
-      // the native side
       if (type !== 'changed') return;
-      nativeCall(cookiesOwner.get(this), 'observeCookies', [on]);
+      sessionObserveCookies.call(cookiesOwner.get(this), on);
     }
     /**
      * Reads. The system only offers "read everything", so the conditions in filter are applied
@@ -672,9 +610,7 @@
     }
   }
 
-  defineNativeClass('Session', class Session {
-    constructor() { nativeOnly(new.target); }
-
+  extendNativePrototype(NativeSession, class {
     /** This partition's cookies. Every read returns the same object */
     get cookies() {
       let jar = sessionCookies.get(this);
@@ -684,10 +620,6 @@
       }
       return jar;
     }
-    /**
-     * Whether this partition is persisted to disk. Partitions without persist: live only in memory
-     */
-    isPersistent() { return nativeCall(this, 'isPersistent', []); }
     /**
      * Clears data. With nothing given, the whole partition is cleared (caches included).
      *   storages   only clear these kinds: cookies, localstorage, indexdb…

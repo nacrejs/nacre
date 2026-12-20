@@ -123,7 +123,7 @@ export function stepBars(ctx) {
     assert('默认 barStyle', bar.barStyle, 'default');
     assert('默认半透明', bar.isTranslucent, true);
     assert('默认没有 barTintColor', bar.barTintColor, null);
-    assert('tintColor 读出来永远有值', typeof bar.tintColor, 'string');
+    assert('tintColor 读出来是 UIColor', /** @type {any} */ (bar.tintColor) instanceof UIColor, true);
     assert('默认 frame 是 0×0', sizeText(bar.frame.size), '0×0');
     // A width of -1 means "no intrinsic size in this direction" (UIViewNoIntrinsicMetric).
     //
@@ -155,7 +155,7 @@ export function stepBars(ctx) {
            bar.items[0] === a && bar.items[1] === space && bar.items[2] === trash, true);
     assert('每次读是一个新数组', bar.items !== bar.items, true);
     // The array read out is a snapshot: changing it doesn't affect the toolbar
-    bar.items.pop();
+    /** @type {UIBarButtonItem[]} */ (bar.items).pop();
     assert('改读出来的数组不影响工具条', bar.items.length, 3);
 
     bar.items = [];
@@ -255,22 +255,25 @@ export function stepBars(ctx) {
   group('工具条：颜色', () => {
     const bar = new UIToolbar();
     const initialTint = bar.tintColor;
-    bar.barTintColor = '#ff0000';
-    assert('barTintColor 写得进去，读回原来的写法', bar.barTintColor, '#ff0000');
-    bar.barTintColor = 'systemIndigo';
-    assert('barTintColor 写颜色名', bar.barTintColor, 'systemIndigo');
-    // An invalid color doesn't throw: it logs a warning and keeps the old value (the same rule as
-    // backgroundColor)
-    bar.barTintColor = 'no-such-color';
-    assert('不认识的颜色：保留旧值', bar.barTintColor, 'systemIndigo');
-    // @ts-expect-error the color is a string
-    bar.barTintColor = 5;
-    assert('颜色给数字：保留旧值', bar.barTintColor, 'systemIndigo');
+    bar.barTintColor = UIColor.redColor;
+    assert('barTintColor 写得进去，读回 UIColor', bar.barTintColor === UIColor.redColor, true);
+    bar.barTintColor = UIColor.systemIndigoColor;
+    assert('barTintColor 写系统颜色', bar.barTintColor === UIColor.systemIndigoColor, true);
+    throws('不认识的颜色：抛 TypeError', () => {
+      // @ts-expect-error colors are UIColor
+      bar.barTintColor = 'no-such-color';
+    }, 'needs a native object or null');
+    assert('抛错后保留旧值', bar.barTintColor === UIColor.systemIndigoColor, true);
+    throws('颜色给数字：抛 TypeError', () => {
+      // @ts-expect-error colors are UIColor
+      bar.barTintColor = 5;
+    }, 'needs a native object or null');
+    assert('抛错后保留旧值（数字）', bar.barTintColor === UIColor.systemIndigoColor, true);
     bar.barTintColor = null;
     assert('barTintColor 写 null：清掉', bar.barTintColor, null);
 
-    bar.tintColor = 'systemGreen';
-    assert('tintColor 写得进去', bar.tintColor, 'systemGreen');
+    bar.tintColor = UIColor.systemGreenColor;
+    assert('tintColor 写得进去', /** @type {any} */ (bar.tintColor) === UIColor.systemGreenColor, true);
     bar.tintColor = null;
     assert('tintColor 写 null：退回原来的颜色', bar.tintColor, initialTint);
   });
@@ -298,7 +301,7 @@ export function stepBars(ctx) {
     assert('默认不显示范围条', bar.showsScopeBar, false);
     assert('默认可用', bar.isEnabled, true);
     assert('默认没有 barTintColor', bar.barTintColor, null);
-    assert('tintColor 读出来永远有值', typeof bar.tintColor, 'string');
+    assert('tintColor 读出来是 UIColor', /** @type {any} */ (bar.tintColor) instanceof UIColor, true);
     assert('默认没有 inputAccessoryView', bar.inputAccessoryView, null);
     assert('不在窗口里：不是 first responder', bar.isFirstResponder, false);
     assert('默认 frame 是 0×0', sizeText(bar.frame.size), '0×0');
@@ -536,14 +539,18 @@ export function stepBars(ctx) {
   group('搜索框：颜色', () => {
     const bar = new UISearchBar();
     const initialTint = bar.tintColor;
-    bar.barTintColor = 'rgb(10, 20, 30)';
-    assert('barTintColor 写得进去，读回原来的写法', bar.barTintColor, 'rgb(10, 20, 30)');
-    bar.barTintColor = 'not-a-color';
-    assert('不认识的颜色：保留旧值', bar.barTintColor, 'rgb(10, 20, 30)');
+    const customBlue = UIColor.colorWithRed(10 / 255, { green: 20 / 255, blue: 30 / 255, alpha: 1 });
+    bar.barTintColor = customBlue;
+    assert('barTintColor 写得进去，读回 UIColor', bar.barTintColor === customBlue, true);
+    throws('不认识的颜色：抛 TypeError', () => {
+      // @ts-expect-error colors are UIColor
+      bar.barTintColor = 'not-a-color';
+    }, 'needs a native object or null');
+    assert('抛错后保留旧值', bar.barTintColor === customBlue, true);
     bar.barTintColor = null;
     assert('barTintColor 写 null：清掉', bar.barTintColor, null);
-    bar.tintColor = 'systemOrange';
-    assert('tintColor 写得进去', bar.tintColor, 'systemOrange');
+    bar.tintColor = UIColor.systemOrangeColor;
+    assert('tintColor 写得进去', /** @type {any} */ (bar.tintColor) === UIColor.systemOrangeColor, true);
     bar.tintColor = null;
     assert('tintColor 写 null：退回原来的颜色', bar.tintColor, initialTint);
   });

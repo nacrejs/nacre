@@ -665,23 +665,26 @@ namespace nacre_bridge {
 void WebViewSetEmitter(NacreWebContentsEmit emit) { g_webContentsEmit = [emit copy]; }
 void WebViewSetAsker(NacreWebContentsAsk ask) { g_webContentsAsk = [ask copy]; }
 
-// new WebView({ webPreferences: { partition, preload } })
-//
-// What arrives here is the webPreferences level, with values already type-converted on the JS side.
-// A wrong type means it cannot be built (returns nothing); no guessing
-nacre::NativeObjectRef WebViewConstruct(id options) {
-  NSDictionary* prefs = [options isKindOfClass:NSDictionary.class] ? options : @{};
+static void WebView_Ctor(nacre::NativeCall& call, void*) {
+  NSDictionary* prefs = @{};
+  if (call.ArgCount() > 0 && !call.IsNullOrUndefined(0)) {
+    std::string packed;
+    if (!call.AsPacked(0, &packed)) return;
+    id decoded = DecodeJSON(packed);
+    if ([decoded isKindOfClass:NSDictionary.class]) prefs = decoded;
+  }
   id partitionValue = prefs[@"partition"];
-  if (partitionValue != nil && ![partitionValue isKindOfClass:NSString.class]) return {};
+  if (partitionValue != nil && ![partitionValue isKindOfClass:NSString.class]) {
+    call.ThrowTypeError("WebView: partition must be a string");
+    return;
+  }
   NSString* partition = partitionValue ?: @"";
-
-  // Whether the page's own scripts run. Absent means they run. It only governs the page's scripts:
-  // what we inject (preload, console) and executeJavaScript are not affected
   id javascript = prefs[@"javascript"];
-  if (javascript != nil && ![javascript isKindOfClass:NSNumber.class]) return {};
-
+  if (javascript != nil && ![javascript isKindOfClass:NSNumber.class]) {
+    call.ThrowTypeError("WebView: javascript must be a boolean");
+    return;
+  }
   WKWebViewConfiguration* config = [WKWebViewConfiguration new];
-  // The partition name -> data store mapping is in NacreWebSession.mm; Session uses the same one
   config.websiteDataStore = WebStoreForPartition(partition);
   if (javascript != nil) {
     config.defaultWebpagePreferences.allowsContentJavaScript = [javascript boolValue];
@@ -689,27 +692,60 @@ nacre::NativeObjectRef WebViewConstruct(id options) {
   WKWebView* webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:config];
   NacreWebContents* contents = [[NacreWebContents alloc] initWithWebView:webView];
   contents.partition = partition;
-  // preloadScript is one whole piece the JS side read from the file, syntax-checked and assembled
   id preloadScript = prefs[@"preloadScript"];
-  if (preloadScript != nil && ![preloadScript isKindOfClass:NSString.class]) return {};
+  if (preloadScript != nil && ![preloadScript isKindOfClass:NSString.class]) {
+    call.ThrowTypeError("WebView: preloadScript must be a string");
+    return;
+  }
   if ([preloadScript length] > 0) [contents installPreloadScript:preloadScript];
   id consoleScript = prefs[@"consoleScript"];
-  if (consoleScript != nil && ![consoleScript isKindOfClass:NSString.class]) return {};
+  if (consoleScript != nil && ![consoleScript isKindOfClass:NSString.class]) {
+    call.ThrowTypeError("WebView: consoleScript must be a string");
+    return;
+  }
   if ([consoleScript length] > 0) [contents installConsoleScript:consoleScript];
   NacreWebView* view = [[NacreWebView alloc] initWithContents:contents];
-  return {(void*)CFAutorelease(CFBridgingRetain(view)), "WebView"};
+  call.BindSelf({NacreKeep(view), "WebView"});
+  call.Own("webContents", call.WrapObject({NacreKeep(contents), "WebContents"}));
 }
 
-nacre::NativeObjectRef ReadWebViewObjectProperty(id object, const std::string& name) {
-  if ([object isKindOfClass:NacreWebView.class] && name == "webContents") {
-    return {NacreKeep(((NacreWebView*)object).contents), "WebContents"};
+static void WebView_webContents_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(call.IsInstance()
+                            ? "webContents: this object is not connected to a scene yet"
+                            : "webContents: Illegal invocation");
+    return;
   }
-  return {};
+  NacreWebView* view = (__bridge NacreWebView*)raw;
+  call.ReturnOwnedNative("webContents", {NacreKeep(view.contents), "WebContents"});
 }
 
-// Only the name is validated. The delegate keeps firing regardless; with nobody listening, dispatch
-// is naturally a no-op
-NacreSubscribed WebContentsSetSubscription(id object, NSString* type, BOOL on, std::string* error) {
+static void WebView_Static_readPreload(nacre::NativeCall& call, void*) {
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return;
+  NSString* text = NSStringFromUtf16(u16);
+  if (text.length == 0) {
+    call.ThrowTypeError("preload: the path is empty");
+    return;
+  }
+  NSString* path = text;
+  if (![path hasPrefix:@"/"]) {
+    path = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:path];
+  }
+  NSString* source = [NSString stringWithContentsOfFile:path
+                                               encoding:NSUTF8StringEncoding
+                                                  error:nil];
+  if (source == nil) {
+    call.ThrowTypeError(
+        [NSString stringWithFormat:@"preload: cannot read %@ as UTF-8 text", text].UTF8String);
+    return;
+  }
+  call.ReturnUtf16(Utf16FromNSString(source));
+}
+
+static NacreSubscribed WebContentsSetSubscription(id object, NSString* type, BOOL on,
+                                                  std::string* error) {
   if (![object isKindOfClass:NacreWebContents.class]) return false;
   NSArray<NSString*>* names = WebContentsEventNamesList();
   if (![names containsObject:type]) {
@@ -718,100 +754,145 @@ NacreSubscribed WebContentsSetSubscription(id object, NSString* type, BOOL on, s
   return true;
 }
 
-bool WebViewCallMethod(id object, NSString* sel, const NacreArgs& args,
-                       std::string* out, std::string* error) {
-  if (![object isKindOfClass:NacreWebContents.class]) return false;
-  NacreWebContents* contents = (NacreWebContents*)object;
-  WKWebView* webView = contents.webView;
-
-  // These two can be called even after destruction
-  if ([sel isEqualToString:@"isDestroyed"]) {
-    *out = webView == nil ? "true" : "false";
-    return true;
+static NacreWebContents* RequireWebContents(nacre::NativeCall& call, const char* what,
+                                              WKWebView** outWebView) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
+    return nil;
   }
-  if ([sel isEqualToString:@"close"]) {
-    [contents close];
-    *out = "null";
-    return true;
-  }
-  // Which partition this page uses. contents.session relies on it to find the matching Session
-  if ([sel isEqualToString:@"getPartition"]) {
-    *out = EncodeJSON(contents.partition ?: @"");
-    return true;
-  }
-  // Answer the page's invoke. Does nothing if the page is already destroyed (those requests were
-  // all answered with failure at destruction), so it belongs to the "callable after destruction"
-  // group
-  if ([sel isEqualToString:@"ipcReply"]) {
-    NSInteger replyId = NACRE_INT(args.value(0), @"id");
-    BOOL ok = NACRE_BOOL(args.value(1), @"ok");
-    [contents answerInvoke:replyId ok:ok payload:args.value(2)];
-    *out = "null";
-    return true;
-  }
-
-  static NSSet<NSString*>* known;
-  static dispatch_once_t once;
-  dispatch_once(&once, ^{
-    known = [NSSet setWithArray:@[
-      @"getURL", @"getTitle", @"isLoading", @"stop", @"reload", @"isCrashed",
-      @"canGoBack", @"canGoForward", @"goBack", @"goForward", @"send"
-    ]];
-  });
-  if (![known containsObject:sel]) return false;
-  if (webView == nil) {
-    // The same message as Electron
-    *error = "Object has been destroyed";
-    return true;
-  }
-
-  *out = "null";
-  if ([sel isEqualToString:@"getURL"]) {
-    *out = EncodeJSON(webView.URL.absoluteString ?: @"");
-  } else if ([sel isEqualToString:@"getTitle"]) {
-    *out = EncodeJSON(webView.title ?: @"");
-  } else if ([sel isEqualToString:@"isLoading"]) {
-    *out = webView.isLoading ? "true" : "false";
-  } else if ([sel isEqualToString:@"isCrashed"]) {
-    *out = contents.crashed ? "true" : "false";
-  } else if ([sel isEqualToString:@"canGoBack"]) {
-    *out = webView.canGoBack ? "true" : "false";
-  } else if ([sel isEqualToString:@"canGoForward"]) {
-    *out = webView.canGoForward ? "true" : "false";
-  } else if ([sel isEqualToString:@"send"]) {
-    // contents.send(channel, ...args). The arguments are already JSON text, handed to the page-side
-    // end for dispatch. A call with arguments is used rather than splicing a piece of code: neither
-    // the channel name nor the content can be executed as code. If the page has no such end (no
-    // preload script configured, or the document has not started yet), the message is lost, as in
-    // Electron
-    id channel = args.value(0);
-    id text = args.value(1);
-    if (![channel isKindOfClass:NSString.class] || ![text isKindOfClass:NSString.class]) {
-      *error = "send needs a channel name and JSON text";
-      return true;
+  NacreWebContents* contents = (__bridge NacreWebContents*)raw;
+  if (outWebView != nullptr) {
+    WKWebView* wv = contents.webView;
+    if (wv == nil) {
+      call.ThrowTypeError("Object has been destroyed");
+      return nil;
     }
-    [webView callAsyncJavaScript:@"if (window.__nacreIPCDeliver) window.__nacreIPCDeliver(channel, args);"
-                       arguments:@{@"channel" : channel, @"args" : text}
-                         inFrame:nil
-                  inContentWorld:WKContentWorld.pageWorld
-               completionHandler:nil];
-  } else if ([sel isEqualToString:@"stop"]) {
-    [webView stopLoading];
-    contents.apiNavigationPending = NO;
-    // Measured: calling stop() right after loadURL, before that navigation has really started, the
-    // system does **not** report it as failed: there is no callback at all, and its Promise would
-    // hang forever. So it is rejected here ourselves
-    [contents rejectPendingExcept:nil name:@"AbortError" message:@"the load was stopped"];
-  } else if ([sel isEqualToString:@"reload"]) {
-    // A navigation was really started only if a navigation object was returned (reload on a blank
-    // page does nothing)
-    if ([webView reload] != nil) contents.apiNavigationPending = YES;
-  } else if ([sel isEqualToString:@"goBack"]) {
-    if ([webView goBack] != nil) contents.apiNavigationPending = YES;
-  } else if ([sel isEqualToString:@"goForward"]) {
-    if ([webView goForward] != nil) contents.apiNavigationPending = YES;
+    *outWebView = wv;
   }
-  return true;
+  return contents;
+}
+
+static void WebContents_isDestroyed(nacre::NativeCall& call, void*) {
+  NacreWebContents* contents = RequireWebContents(call, "isDestroyed", nullptr);
+  if (!contents) return;
+  call.ReturnBool(contents.webView == nil);
+}
+
+static void WebContents_close(nacre::NativeCall& call, void*) {
+  NacreWebContents* contents = RequireWebContents(call, "close", nullptr);
+  if (!contents) return;
+  [contents close];
+  call.ReturnUndefined();
+}
+
+static void WebContents_getPartition(nacre::NativeCall& call, void*) {
+  NacreWebContents* contents = RequireWebContents(call, "getPartition", nullptr);
+  if (!contents) return;
+  call.ReturnUtf16(Utf16FromNSString(contents.partition ?: @""));
+}
+
+static void WebContents_ipcReply(nacre::NativeCall& call, void*) {
+  NacreWebContents* contents = RequireWebContents(call, "ipcReply", nullptr);
+  if (!contents) return;
+  int64_t replyId = 0;
+  bool ok = false;
+  if (!call.AsInt64(0, "id", &replyId) || !call.AsBool(1, &ok)) return;
+  id payload = nil;
+  if (call.ArgCount() >= 3 && !call.IsNullOrUndefined(2)) {
+    std::string packed;
+    if (!call.AsPacked(2, &packed)) return;
+    payload = DecodeJSON(packed);
+  }
+  [contents answerInvoke:(NSInteger)replyId ok:ok payload:payload];
+  call.ReturnUndefined();
+}
+
+static void WebContents_getURL(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "getURL", &wv)) return;
+  call.ReturnUtf16(Utf16FromNSString(wv.URL.absoluteString ?: @""));
+}
+
+static void WebContents_getTitle(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "getTitle", &wv)) return;
+  call.ReturnUtf16(Utf16FromNSString(wv.title ?: @""));
+}
+
+static void WebContents_isLoading(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "isLoading", &wv)) return;
+  call.ReturnBool(wv.isLoading);
+}
+
+static void WebContents_isCrashed(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  NacreWebContents* contents = RequireWebContents(call, "isCrashed", &wv);
+  if (!contents) return;
+  call.ReturnBool(contents.crashed);
+}
+
+static void WebContents_canGoBack(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "canGoBack", &wv)) return;
+  call.ReturnBool(wv.canGoBack);
+}
+
+static void WebContents_canGoForward(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "canGoForward", &wv)) return;
+  call.ReturnBool(wv.canGoForward);
+}
+
+static void WebContents_send(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  if (!RequireWebContents(call, "send", &wv)) return;
+  std::u16string chanU16, textU16;
+  if (!call.AsUtf16(0, &chanU16) || !call.AsUtf16(1, &textU16)) return;
+  [wv callAsyncJavaScript:@"if (window.__nacreIPCDeliver) window.__nacreIPCDeliver(channel, args);"
+                arguments:@{
+                  @"channel": NSStringFromUtf16(chanU16),
+                  @"args": NSStringFromUtf16(textU16),
+                }
+                  inFrame:nil
+           inContentWorld:WKContentWorld.pageWorld
+        completionHandler:nil];
+  call.ReturnUndefined();
+}
+
+static void WebContents_stop(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  NacreWebContents* contents = RequireWebContents(call, "stop", &wv);
+  if (!contents) return;
+  [wv stopLoading];
+  contents.apiNavigationPending = NO;
+  [contents rejectPendingExcept:nil name:@"AbortError" message:@"the load was stopped"];
+  call.ReturnUndefined();
+}
+
+static void WebContents_reload(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  NacreWebContents* contents = RequireWebContents(call, "reload", &wv);
+  if (!contents) return;
+  if ([wv reload] != nil) contents.apiNavigationPending = YES;
+  call.ReturnUndefined();
+}
+
+static void WebContents_goBack(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  NacreWebContents* contents = RequireWebContents(call, "goBack", &wv);
+  if (!contents) return;
+  if ([wv goBack] != nil) contents.apiNavigationPending = YES;
+  call.ReturnUndefined();
+}
+
+static void WebContents_goForward(nacre::NativeCall& call, void*) {
+  WKWebView* wv = nil;
+  NacreWebContents* contents = RequireWebContents(call, "goForward", &wv);
+  if (!contents) return;
+  if ([wv goForward] != nil) contents.apiNavigationPending = YES;
+  call.ReturnUndefined();
 }
 
 // Which directory a local page may read. When loading a local file the system requires this to be
@@ -970,3 +1051,57 @@ bool WebViewCallAsync(id object, const std::string& name, const std::string& arg
 }
 
 }  // namespace nacre_bridge
+
+@interface NacreWebViewDomain : NSObject
+@end
+@implementation NacreWebViewDomain
++ (void)load {
+  using namespace nacre_bridge;
+  {
+    nacre::NativeClassDef def;
+    def.name = "WebContents";
+    def.super_name = "EventTarget";
+    def.constructable = false;
+    def.unconstructable_hint = "is created by the runtime, not by new";
+    def.methods = {
+        {"isDestroyed", WebContents_isDestroyed, nullptr},
+        {"close", WebContents_close, nullptr},
+        {"__getPartition", WebContents_getPartition, nullptr},
+        {"__ipcReply", WebContents_ipcReply, nullptr},
+        {"getURL", WebContents_getURL, nullptr},
+        {"getTitle", WebContents_getTitle, nullptr},
+        {"isLoading", WebContents_isLoading, nullptr},
+        {"stop", WebContents_stop, nullptr},
+        {"reload", WebContents_reload, nullptr},
+        {"isCrashed", WebContents_isCrashed, nullptr},
+        {"__canGoBack", WebContents_canGoBack, nullptr},
+        {"__canGoForward", WebContents_canGoForward, nullptr},
+        {"__goBack", WebContents_goBack, nullptr},
+        {"__goForward", WebContents_goForward, nullptr},
+        {"__send", WebContents_send, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "WebView";
+    def.super_name = "UIView";
+    def.constructable = true;
+    def.ctor = WebView_Ctor;
+    def.properties = {
+        {"webContents", WebView_webContents_Get, nullptr, nullptr},
+    };
+    def.static_methods = {
+        {"__readPreload", WebView_Static_readPreload, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+
+  NacreDomain d;
+  d.name = "web-view";
+  d.classes = {NacreWebContents.class, NacreWebView.class};
+  d.subscribe = WebContentsSetSubscription;
+  d.callAsync = WebViewCallAsync;
+  NacreRegisterDomain(d);
+}
+@end

@@ -26,6 +26,7 @@ import { extractFramework } from './extract.mjs';
 import { readHandwritten } from './handwritten.mjs';
 import { compare, coverage } from './compare.mjs';
 import { generate } from './generate.mjs';
+import { generateNative } from './native.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const OUT = path.join(REPO, 'ios', 'build', 'bindgen');
@@ -40,8 +41,9 @@ const [command, ...rest] = process.argv.slice(2);
 if (command === 'extract') await runExtract(rest.length > 0 ? rest : FRAMEWORKS);
 else if (command === 'report') runReport();
 else if (command === 'scaffold') runScaffold(rest);
+else if (command === 'native') runNative(rest);
 else {
-  console.error('usage: bindgen.mjs extract [framework...] | report | scaffold <domain> <class...> [--force]');
+  console.error('usage: bindgen.mjs extract [framework...] | report | scaffold <domain> <class...> [--force] | native <domain> <class...> [--target=18.0] [--sdk-max=26.6] [--include=file.json] [--force]');
   process.exit(2);
 }
 
@@ -69,6 +71,106 @@ function handwrittenFiles() {
   return files;
 }
 
+function loadApiBundle(primaryClass, includeOtherClasses = false) {
+  if (!fs.existsSync(OUT)) { console.error('no extraction results yet; run extract first'); process.exit(1); }
+  const apis = fs.readdirSync(OUT).filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')));
+  const owner = apis.find((a) => a.classes.some((c) => c.name === primaryClass));
+  if (!owner) {
+    console.error(primaryClass + ': not in any extracted framework. Run extract on the framework that has it first');
+    process.exit(1);
+  }
+  const api = {
+    ...owner,
+    classes: [...owner.classes],
+    protocols: [...owner.protocols],
+    enums: [...owner.enums],
+    structs: [...owner.structs],
+    typedStrings: [...owner.typedStrings],
+    typedefs: { ...owner.typedefs },
+  };
+  for (const other of apis) {
+    if (other === owner) continue;
+    if (includeOtherClasses) {
+      api.classes.push(...other.classes.filter((c) => !api.classes.some((x) => x.name === c.name)));
+      api.protocols.push(...other.protocols.filter((p) => !api.protocols.some((x) => x.name === p.name)));
+    }
+    api.enums.push(...other.enums.filter((e) => e.name && !api.enums.some((x) => x.name === e.name)));
+    api.structs.push(...other.structs);
+    api.typedStrings.push(...other.typedStrings);
+    for (const [name, actual] of Object.entries(other.typedefs || {})) if (!(name in api.typedefs)) api.typedefs[name] = actual;
+  }
+  return { owner, api };
+}
+
+function runNative(args) {
+  const force = args.includes('--force');
+  const flag = (prefix, fallback) => {
+    const found = args.find((a) => a.startsWith(prefix));
+    return found ? found.slice(prefix.length) : fallback;
+  };
+  const deploymentTarget = flag('--target=', '18.0');
+  const sdkMaxVersion = flag('--sdk-max=', '26.6');
+  const includePath = flag('--include=', null);
+  const manifest = includePath ? JSON.parse(fs.readFileSync(path.resolve(includePath), 'utf8')) : null;
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const domain = positional[0];
+  const classes = positional.length > 1 ? positional.slice(1) : (manifest && Array.isArray(manifest.classes) ? manifest.classes : []);
+  if (!domain || classes.length === 0) {
+    console.error('usage: bindgen.mjs native <domain> <class...> [--target=18.0] [--sdk-max=26.6] [--include=file.json] [--force]');
+    process.exit(2);
+  }
+  const { api } = loadApiBundle(classes[0], true);
+  const here = path.join(REPO, 'ios', 'scripts', 'bindgen');
+  const baseOverrides = JSON.parse(fs.readFileSync(path.join(here, 'overrides.json'), 'utf8'));
+  const mo = (manifest && manifest.overrides) || {};
+  const overrides = {
+    ...baseOverrides,
+    types: { ...(baseOverrides.types || {}), ...(mo.types || {}) },
+    protocols: { ...(baseOverrides.protocols || {}), ...(mo.protocols || {}) },
+    exclude: { ...(baseOverrides.exclude || {}), ...(mo.exclude || {}) },
+    methods: { ...(baseOverrides.methods || {}), ...(mo.methods || {}) },
+    classResolvers: { ...(baseOverrides.classResolvers || {}), ...(mo.classResolvers || {}) },
+    backOwnSlots: { ...(baseOverrides.backOwnSlots || {}), ...(mo.backOwnSlots || {}) },
+    super: { ...(baseOverrides.super || {}), ...(mo.super || {}) },
+    nonConstructable: [...new Set([...(baseOverrides.nonConstructable || []), ...(mo.nonConstructable || [])])],
+    protectedCtor: [...new Set([...(baseOverrides.protectedCtor || []), ...(mo.protectedCtor || [])])],
+    unconstructableHint: { ...(baseOverrides.unconstructableHint || {}), ...(mo.unconstructableHint || {}) },
+  };
+  const isManifest = manifest && (manifest.include || manifest.extraDts || manifest.customCtor || manifest.preambleDts || manifest.classes || manifest.overrides);
+  const include = isManifest ? (manifest.include || null) : manifest;
+  const outDts = path.join(REPO, 'packages', 'types', 'ios', domain + '.d.ts');
+  const hand = readHandwritten(handwrittenFiles().filter((f) => path.resolve(f) !== outDts));
+
+  const { files, report } = generateNative({
+    api,
+    domain,
+    classes,
+    hand,
+    deploymentTarget,
+    sdkMaxVersion,
+    overrides,
+    include,
+    extraDts: (isManifest && manifest.extraDts) || {},
+    customCtor: (isManifest && manifest.customCtor) || {},
+    preambleDts: (isManifest && manifest.preambleDts) || [],
+  });
+  const existing = Object.keys(files).filter((relative) => fs.existsSync(path.join(REPO, relative)));
+  if (existing.length > 0 && !force) {
+    console.error('These files already exist:\n  ' + existing.join('\n  ') + '\nPass --force to overwrite generated *Gen.mm / .d.ts files.');
+    process.exit(1);
+  }
+  for (const [relative, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(REPO, relative)), { recursive: true });
+    fs.writeFileSync(path.join(REPO, relative), text);
+    console.log('wrote  ' + relative);
+  }
+  for (const entry of report) {
+    console.log('\n' + entry.class + ': ' + entry.generated.length + ' properties, ' + entry.methods.length + ' methods');
+    for (const s of entry.skipped) console.log('  skipped: ' + s.kind + ' ' + s.name + ': ' + s.reason);
+  }
+}
+
 function runScaffold(args) {
   const force = args.includes('--force');
   const [domain, ...classes] = args.filter((a) => !a.startsWith('--'));
@@ -76,22 +178,7 @@ function runScaffold(args) {
     console.error('usage: bindgen.mjs scaffold <domain> <class...> [--force]\nexample: bindgen.mjs scaffold refresh-control UIRefreshControl');
     process.exit(2);
   }
-  if (!fs.existsSync(OUT)) { console.error('no extraction results yet; run extract first'); process.exit(1); }
-  const apis = fs.readdirSync(OUT).filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')));
-  const owner = apis.find((a) => a.classes.some((c) => c.name === classes[0]));
-  if (!owner) { console.error(classes[0] + ': not in any extracted framework. Run extract on the framework that has it first'); process.exit(1); }
-  // Classes and protocols come from their own framework; enums, structs and aliases from every
-  // framework must be recognized (UIKit properties use Foundation's NSTextAlignment)
-  const api = { ...owner, enums: [...owner.enums], structs: [...owner.structs], typedStrings: [...owner.typedStrings],
-                typedefs: { ...owner.typedefs } };
-  for (const other of apis) {
-    if (other === owner) continue;
-    api.enums.push(...other.enums.filter((e) => e.name && !api.enums.some((x) => x.name === e.name)));
-    api.structs.push(...other.structs);
-    api.typedStrings.push(...other.typedStrings);
-    for (const [name, actual] of Object.entries(other.typedefs || {})) if (!(name in api.typedefs)) api.typedefs[name] = actual;
-  }
+  const { owner, api } = loadApiBundle(classes[0], false);
   const here = path.join(REPO, 'ios', 'scripts', 'bindgen');
   const overrides = JSON.parse(fs.readFileSync(path.join(here, 'overrides.json'), 'utf8'));
   const hand = readHandwritten(handwrittenFiles());

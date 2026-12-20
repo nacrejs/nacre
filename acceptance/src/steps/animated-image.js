@@ -9,7 +9,7 @@ export function stepAnimatedImage(ctx) {
   console.log('  --- 动图 ---');
 
   const FRAMES_KEY = 'nacreImageFrames';
-  /** @param {number[] | null} list */
+  /** @param {readonly number[] | null} list */
   const rounded = (list) => (list === null ? 'null' : list.map((n) => n.toFixed(3)).join(','));
   /** @param {UIView} view */
   const isPlaying = (view) => (view.layer.animationKeys() || []).includes(FRAMES_KEY);

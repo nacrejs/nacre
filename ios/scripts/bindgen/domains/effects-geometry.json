@@ -1,0 +1,100 @@
+{
+  "classes": [
+    "UIVisualEffect",
+    "UIBlurEffect",
+    "UIVibrancyEffect",
+    "UIGlassEffect",
+    "UIGlassContainerEffect",
+    "UIVisualEffectView",
+    "UIWindowSceneGeometry",
+    "UIStatusBarManager",
+    "UIWindowSceneGeometryPreferencesIOS"
+  ],
+  "include": {
+    "UIVisualEffect": [],
+    "UIBlurEffect": [],
+    "UIVibrancyEffect": [],
+    "UIGlassEffect": [
+      "isInteractive",
+      "tintColor"
+    ],
+    "UIGlassContainerEffect": [],
+    "UIVisualEffectView": [
+      "contentView"
+    ],
+    "UIWindowSceneGeometry": [
+      "interfaceOrientation",
+      "isInterfaceOrientationLocked",
+      "isInteractivelyResizing"
+    ],
+    "UIStatusBarManager": [
+      "isStatusBarHidden",
+      "statusBarStyle",
+      "statusBarFrame"
+    ],
+    "UIWindowSceneGeometryPreferencesIOS": []
+  },
+  "customCtor": {
+    "UIVisualEffectView": "NacreEffectsGeometry_UIVisualEffectView_Ctor",
+    "UIWindowSceneGeometryPreferencesIOS": "NacreEffectsGeometry_UIWindowSceneGeometryPreferencesIOS_Ctor"
+  },
+  "overrides": {
+    "super": {
+      "UIWindowSceneGeometryPreferencesIOS": "NSObject"
+    },
+    "nonConstructable": [
+      "UIVisualEffect",
+      "UIBlurEffect",
+      "UIVibrancyEffect",
+      "UIGlassEffect",
+      "UIWindowSceneGeometry",
+      "UIStatusBarManager"
+    ],
+    "unconstructableHint": {
+      "UIBlurEffect": "is created by the runtime, not by new; use UIBlurEffect.effectWithStyle()",
+      "UIVibrancyEffect": "is created by the runtime, not by new; use UIVibrancyEffect.effectForBlurEffect()",
+      "UIGlassEffect": "is created by the runtime, not by new; use UIGlassEffect.effectWithStyle()"
+    }
+  },
+  "preambleDts": [
+    "type UIBlurEffectStyle =",
+    "  | 'extraLight' | 'light' | 'dark' | 'regular' | 'prominent'",
+    "  | 'systemUltraThinMaterial' | 'systemThinMaterial' | 'systemMaterial'",
+    "  | 'systemThickMaterial' | 'systemChromeMaterial'",
+    "  | 'systemUltraThinMaterialLight' | 'systemThinMaterialLight' | 'systemMaterialLight'",
+    "  | 'systemThickMaterialLight' | 'systemChromeMaterialLight'",
+    "  | 'systemUltraThinMaterialDark' | 'systemThinMaterialDark' | 'systemMaterialDark'",
+    "  | 'systemThickMaterialDark' | 'systemChromeMaterialDark';",
+    "type UIVibrancyEffectStyle =",
+    "  | 'label' | 'secondaryLabel' | 'tertiaryLabel' | 'quaternaryLabel'",
+    "  | 'fill' | 'secondaryFill' | 'tertiaryFill' | 'separator';",
+    "type UIGlassEffectStyle = 'regular' | 'clear';"
+  ],
+  "extraDts": {
+    "UIVisualEffect": [
+      "private readonly __visualEffect: void;"
+    ],
+    "UIBlurEffect": [
+      "private readonly __blurEffect: void;",
+      "static effectWithStyle(style: UIBlurEffectStyle): UIBlurEffect;"
+    ],
+    "UIVibrancyEffect": [
+      "static effectForBlurEffect(blurEffect: UIBlurEffect, options?: { style?: UIVibrancyEffectStyle }): UIVibrancyEffect;"
+    ],
+    "UIGlassEffect": [
+      "static effectWithStyle(style: UIGlassEffectStyle): UIGlassEffect;"
+    ],
+    "UIGlassContainerEffect": [
+      "spacing: number;"
+    ],
+    "UIVisualEffectView": [
+      "constructor(effect?: UIVisualEffect | null);",
+      "effect: UIVisualEffect | null;"
+    ],
+    "UIWindowSceneGeometryPreferencesIOS": [
+      "constructor(interfaceOrientations?: readonly UIInterfaceOrientationMaskName[]);",
+      "get interfaceOrientations(): UIInterfaceOrientation[];",
+      "set interfaceOrientations(value: readonly UIInterfaceOrientationMaskName[]);"
+    ]
+  }
+}

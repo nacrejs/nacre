@@ -72,7 +72,7 @@ export function stepPopover(ctx) {
   rejects('UIPopoverPresentationController 不能 new',
           // @ts-expect-error the constructor isn't public
           () => new UIPopoverPresentationController(),
-          'popoverPresentationController');
+          'UIPopoverPresentationController');
   rejects('UIPresentationController 不能 new',
           // @ts-expect-error the constructor isn't public
           () => new UIPresentationController(),
@@ -287,17 +287,20 @@ export function stepPopover(ctx) {
 
   // ===== backgroundColor =====
 
-  popover.backgroundColor = '#ff0000';
-  assert('backgroundColor 写得进去，读回原来的写法', popover.backgroundColor, '#ff0000');
-  popover.backgroundColor = 'systemIndigo';
-  assert('backgroundColor 写颜色名', popover.backgroundColor, 'systemIndigo');
-  // An invalid color doesn't throw: a warning is logged and the old value is kept (the same rule as
-  // backgroundColor)
-  popover.backgroundColor = 'no-such-color';
-  assert('不认识的颜色：保留旧值', popover.backgroundColor, 'systemIndigo');
-  // @ts-expect-error colors are strings
-  popover.backgroundColor = 5;
-  assert('颜色给数字：保留旧值', popover.backgroundColor, 'systemIndigo');
+  popover.backgroundColor = UIColor.redColor;
+  assert('backgroundColor 写得进去，读回同一个 UIColor', popover.backgroundColor === UIColor.redColor, true);
+  popover.backgroundColor = UIColor.systemIndigoColor;
+  assert('backgroundColor 写系统颜色', popover.backgroundColor === UIColor.systemIndigoColor, true);
+  rejects('非 UIColor：抛 TypeError',
+          // @ts-expect-error colors are UIColor
+          () => { popover.backgroundColor = '#ff0000'; },
+          'needs a native object or null');
+  assert('抛错后保留旧值', popover.backgroundColor === UIColor.systemIndigoColor, true);
+  rejects('颜色给数字：抛 TypeError',
+          // @ts-expect-error colors are UIColor
+          () => { popover.backgroundColor = 5; },
+          'needs a native object or null');
+  assert('抛错后保留旧值（数字）', popover.backgroundColor === UIColor.systemIndigoColor, true);
   popover.backgroundColor = null;
   assert('backgroundColor 写 null：回到系统的底色', popover.backgroundColor, null);
 

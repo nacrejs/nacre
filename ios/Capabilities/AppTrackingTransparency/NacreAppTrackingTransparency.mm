@@ -40,110 +40,93 @@ static BOOL HasUsageDescription() {
   return [text isKindOfClass:NSString.class] && ((NSString*)text).length > 0;
 }
 
-// ---- ATTrackingManager: the two class-level members ----
-static bool AppTrackingClassCall(const std::string& className, NSString* sel,
-                                 const NacreArgs& args, std::string* out,
-                                 std::string* error) {
-  if (className != "ATTrackingManager") return false;
+static void ATTrackingManager_Static_status_Get(nacre::NativeCall& call, void*) {
+  const ATTrackingManagerAuthorizationStatus status =
+      ATTrackingManager.trackingAuthorizationStatus;
+  NSString* name = NameForTrackingAuthorizationStatus(status);
+  if (name == nil) {
+    call.ThrowTypeError("trackingAuthorizationStatus has a value this runtime does not know (" +
+                        std::to_string((unsigned long)status) + ")");
+    return;
+  }
+  call.ReturnString(name.UTF8String);
+}
 
-  // @property(class, readonly) trackingAuthorizationStatus
-  if ([sel isEqualToString:@"trackingAuthorizationStatus"]) {
-    const ATTrackingManagerAuthorizationStatus status =
-        ATTrackingManager.trackingAuthorizationStatus;
+static void ATTrackingManager_Static_request(nacre::NativeCall& call, void*) {
+  double blockId = 0;
+  if (!call.AsDouble(0, "completion", &blockId)) return;
+  const NSInteger completion = static_cast<NSInteger>(blockId);
+  if (!HasUsageDescription()) {
+    call.ThrowTypeError("requestTrackingAuthorization needs NSUserTrackingUsageDescription in "
+                        "Info.plist; without it the system terminates the app");
+    return;
+  }
+  [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(
+                         ATTrackingManagerAuthorizationStatus status) {
     NSString* name = NameForTrackingAuthorizationStatus(status);
-    if (name == nil) {
-      // A value not in the table: a status added by a future system. Don't invent a name for it
-      *error = "trackingAuthorizationStatus has a value this runtime does not know (" +
-               std::to_string((unsigned long)status) + ")";
-      return true;
-    }
-    // Names are only ASCII letters, so they are concatenated straight into a JSON string
-    *out = std::string("\"") + name.UTF8String + "\"";
-    return true;
-  }
-
-  // +requestTrackingAuthorizationWithCompletionHandler:
-  // The argument is the number of the block registered on the JS side; after the system answers,
-  // it is called back by that number
-  if ([sel isEqualToString:@"requestTrackingAuthorizationWithCompletionHandler:"]) {
-    id given = args.value(0);
-    if (![given isKindOfClass:NSNumber.class]) {
-      *error = "requestTrackingAuthorization: completion must be a block id";
-      return true;
-    }
-    const NSInteger completion = ((NSNumber*)given).integerValue;
-    if (!HasUsageDescription()) {
-      *error = "requestTrackingAuthorization needs NSUserTrackingUsageDescription in "
-               "Info.plist; without it the system terminates the app";
-      return true;
-    }
-    [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(
-                           ATTrackingManagerAuthorizationStatus status) {
-      NSString* name = NameForTrackingAuthorizationStatus(status);
-      // An unrecognized value passes null and the raw value; the JS side rejects the Promise
-      NSString* json = name != nil
-                           ? [NSString stringWithFormat:@"[\"%@\"]", name]
-                           : [NSString stringWithFormat:@"[null,%lu]", (unsigned long)status];
-      // The header doesn't say which thread this callback comes on, so go back to the main thread
-      // first. NacreCallBlockLater then defers one more turn: when the status is already decided, the
-      // system may answer inside the call above, while JS is still midway through calling native code
-      dispatch_async(dispatch_get_main_queue(), ^{
-        NacreCallBlockLater(completion, json);
-      });
-    }];
-    *out = "null";
-    return true;
-  }
-  return false;
+    NSString* json = name != nil
+                         ? [NSString stringWithFormat:@"[\"%@\"]", name]
+                         : [NSString stringWithFormat:@"[null,%lu]", (unsigned long)status];
+    dispatch_async(dispatch_get_main_queue(), ^{
+      NacreCallBlockLater(completion, json);
+    });
+  }];
+  call.ReturnUndefined();
 }
 
-// ---- ASIdentifierManager ----
-// +sharedManager. In the header it is a class method, not a class property. The JS side calls
-// it only once
-static bool AppTrackingClassCallObject(const std::string& className, NSString* sel,
-                                       const NacreArgs& args, nacre::NativeObjectRef* out,
-                                       std::string* error) {
-  if (className != "ASIdentifierManager") return false;
-  if ([sel isEqualToString:@"sharedManager"]) {
-    *out = {NacreKeep([ASIdentifierManager sharedManager]), "ASIdentifierManager"};
-    return true;
-  }
-  return false;
+static void ASIdentifierManager_Static_shared(nacre::NativeCall& call, void*) {
+  call.ReturnNative({NacreKeep([ASIdentifierManager sharedManager]), "ASIdentifierManager"});
 }
 
-static id ReadAppTrackingProperty(id object, NSString* key) {
-  if (![object isKindOfClass:ASIdentifierManager.class]) return nil;
-  ASIdentifierManager* manager = (ASIdentifierManager*)object;
-  // NSUUID can't cross the bridge, so give its string form (uppercase, with hyphens). Without
-  // authorization the system gives the all-zero value, which is passed on as is, not turned into
-  // null
-  if ([key isEqualToString:@"advertisingIdentifier"]) {
-    return manager.advertisingIdentifier.UUIDString ?: (id)NSNull.null;
+static void ASIdentifierManager_advertisingIdentifier_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError("advertisingIdentifier: Illegal invocation");
+    return;
   }
-  // advertisingTrackingEnabled isn't bound: deprecated since iOS 14, replaced by
-  // trackingAuthorizationStatus above
-  return nil;
+  ASIdentifierManager* manager = (__bridge ASIdentifierManager*)raw;
+  NSString* uuid = manager.advertisingIdentifier.UUIDString;
+  if (uuid == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(uuid));
 }
 
 }  // namespace nacre_bridge
 
-// ---- Registration ----
-//
-// +load is called automatically when the class is loaded: it is always reached once the framework
-// is embedded in the app, with no code needed in the host. It sits at the end of the file because
-// it takes the addresses of the functions above.
 @interface NacreAppTrackingTransparencyDomain : NSObject
 @end
 @implementation NacreAppTrackingTransparencyDomain
 + (void)load {
-  nacre_bridge::NacreDomain d;
-  d.name = "app-tracking-transparency";
-  d.classes = {ASIdentifierManager.class};
-  d.read = nacre_bridge::ReadAppTrackingProperty;
-  d.classCall = nacre_bridge::AppTrackingClassCall;
-  d.classCallObject = nacre_bridge::AppTrackingClassCallObject;
-  nacre_bridge::NacreRegisterDomain(d);
-  // The JS half (the definitions of the two classes) is under this framework's own Builtin/parts/
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  using namespace nacre_bridge;
+  {
+    nacre::NativeClassDef def;
+    def.name = "ATTrackingManager";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint =
+        "has no instances; use ATTrackingManager.trackingAuthorizationStatus and "
+        "ATTrackingManager.requestTrackingAuthorization()";
+    def.static_properties = {
+        {"trackingAuthorizationStatus", ATTrackingManager_Static_status_Get, nullptr, nullptr},
+    };
+    def.static_methods = {
+        {"__requestTrackingAuthorization", ATTrackingManager_Static_request, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "ASIdentifierManager";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is created by the runtime, not by new";
+    def.properties = {
+        {"advertisingIdentifier", ASIdentifierManager_advertisingIdentifier_Get, nullptr, nullptr},
+    };
+    def.static_methods = {
+        {"__sharedManager", ASIdentifierManager_Static_shared, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  NacreRegisterBuiltinParts(self);
 }
 @end

@@ -251,249 +251,341 @@ static NSString* NamesForContactKey(void) {
   return [names componentsJoinedByString:@" / "];
 }
 
-// Scalar results cross the bridge as JSON text. A lone string has to be encoded too (quotes,
-// escaping)
-static std::string JSONText(id value) {
-  if (value == nil || value == NSNull.null) return "null";
-  NSData* data = [NSJSONSerialization dataWithJSONObject:value
-                                                 options:NSJSONWritingFragmentsAllowed
-                                                   error:nil];
-  if (data == nil) return "null";
-  return std::string((const char*)data.bytes, data.length);
+static CNContact* SelfContact(nacre::NativeCall& call, const char* what) {
+  void* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
+    return nil;
+  }
+  id obj = (__bridge id)raw;
+  return [obj isKindOfClass:CNContact.class] ? (CNContact*)obj : nil;
 }
 
-// A string field on a contact. A contact the system returns doesn't necessarily carry every
-// field, and reading one that wasn't fetched makes the system throw
-// CNContactPropertyNotFetchedException; ask first, give null when not fetched, and the JS side
-// reports it as TypeError
-static id ContactText(CNContact* contact, NSString* key) {
-  if (![contact isKeyAvailable:key]) return NSNull.null;
+template <typename T>
+static T* SelfAs(nacre::NativeCall& call, Class cls, const char* what) {
+  void* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
+    return nil;
+  }
+  id obj = (__bridge id)raw;
+  if (![obj isKindOfClass:cls]) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
+    return nil;
+  }
+  return (T*)obj;
+}
+
+static void ReturnContactText(nacre::NativeCall& call, CNContact* contact, NSString* key) {
+  if (!contact) return;
+  if (![contact isKeyAvailable:key]) {
+    call.ThrowTypeError("CNContact: this contact does not carry the requested field");
+    return;
+  }
   id value = [contact valueForKey:key];
-  return [value isKindOfClass:NSString.class] ? value : @"";
+  call.ReturnUtf16(Utf16FromNSString([value isKindOfClass:NSString.class] ? value : @""));
 }
 
-// Only string "values" can cross the bridge directly (email); a phone number is a CNPhoneNumber
-// and goes through the object channel; other types (addresses, dates) aren't exposed yet, and
-// both channels give null
-static id TextValueOrNull(id value) {
-  return [value isKindOfClass:NSString.class] ? value : NSNull.null;
-}
-static nacre::NativeObjectRef PhoneNumberOrNull(id value) {
-  return {NacreKeep([value isKindOfClass:CNPhoneNumber.class] ? value : nil), "CNPhoneNumber"};
-}
-
-// ---- Properties ----
-static id ReadContactsProperty(id object, NSString* key) {
-  if ([object isKindOfClass:CNContactPickerViewController.class]) {
-    CNContactPickerViewController* picker = (CNContactPickerViewController*)object;
-    if ([key isEqualToString:@"displayedPropertyKeys"]) {
-      NSArray<NSString*>* keys = picker.displayedPropertyKeys;
-      if (keys == nil) return NSNull.null;
-      NSMutableArray<NSString*>* names = [NSMutableArray array];
-      for (NSString* k in keys) [names addObject:NameForContactKey(k)];
-      return names;
-    }
-    // Other names (title, modalPresentationStyle…) belong to the page, handled by the core
-    return nil;
+static void ReturnContactLabeledArray(nacre::NativeCall& call, CNContact* contact, NSString* key,
+                                      const char* slot) {
+  if (!contact) return;
+  if (![contact isKeyAvailable:key]) {
+    call.ReturnNativeArray({});
+    return;
   }
-  if ([object isKindOfClass:CNContact.class]) {
-    CNContact* contact = (CNContact*)object;
-    if ([key isEqualToString:@"identifier"]) return contact.identifier ?: @"";
-    if ([key isEqualToString:@"givenName"]) return ContactText(contact, CNContactGivenNameKey);
-    if ([key isEqualToString:@"familyName"]) return ContactText(contact, CNContactFamilyNameKey);
-    if ([key isEqualToString:@"organizationName"]) {
-      return ContactText(contact, CNContactOrganizationNameKey);
-    }
-    return nil;
+  NSArray<CNLabeledValue*>* items = [contact valueForKey:key];
+  std::vector<nacre::NativeObjectRef> refs;
+  std::vector<nacre::JsValue> owned;
+  refs.reserve(items.count);
+  owned.reserve(items.count);
+  for (CNLabeledValue* item in items) {
+    nacre::NativeObjectRef ref{NacreKeep(item), "CNLabeledValue"};
+    refs.push_back(ref);
+    owned.push_back(call.WrapObject(ref));
   }
-  if ([object isKindOfClass:CNLabeledValue.class]) {
-    CNLabeledValue* item = (CNLabeledValue*)object;
-    if ([key isEqualToString:@"identifier"]) return item.identifier ?: @"";
-    if ([key isEqualToString:@"label"]) return item.label ?: NSNull.null;
-    if ([key isEqualToString:@"value"]) return TextValueOrNull(item.value);
-    return nil;
-  }
-  if ([object isKindOfClass:CNPhoneNumber.class]) {
-    if ([key isEqualToString:@"stringValue"]) {
-      return ((CNPhoneNumber*)object).stringValue ?: @"";
-    }
-    return nil;
-  }
-  if ([object isKindOfClass:CNContactProperty.class]) {
-    CNContactProperty* property = (CNContactProperty*)object;
-    if ([key isEqualToString:@"key"]) return NameForContactKey(property.key ?: @"");
-    if ([key isEqualToString:@"identifier"]) return property.identifier ?: NSNull.null;
-    if ([key isEqualToString:@"label"]) return property.label ?: NSNull.null;
-    if ([key isEqualToString:@"value"]) return TextValueOrNull(property.value);
-    return nil;
-  }
-  return nil;
+  call.OwnAll(slot, owned);
+  call.ReturnNativeArray(refs);
 }
 
-static BOOL WriteContactsProperty(id object, NSString* key, id value, std::string* error) {
-  if (![object isKindOfClass:CNContactPickerViewController.class]) return NO;
-  CNContactPickerViewController* picker = (CNContactPickerViewController*)object;
-  if ([key isEqualToString:@"displayedPropertyKeys"]) {
-    if (value == nil || value == NSNull.null) {
-      picker.displayedPropertyKeys = nil;
-      return YES;
-    }
-    if (![value isKindOfClass:NSArray.class]) {
-      *error = "displayedPropertyKeys must be an array of contact key names or null";
-      return YES;
-    }
-    NSMutableArray<NSString*>* keys = [NSMutableArray array];
-    for (id name in (NSArray*)value) {
-      NSString* k = ContactKeyFromName(name);
-      if (k == nil) {
-        *error = EnumError(key, name, NamesForContactKey());
-        return YES;
-      }
-      [keys addObject:k];
-    }
-    picker.displayedPropertyKeys = keys;
-    return YES;
+static void ReturnContactValue(nacre::NativeCall& call, const char* slot, id value) {
+  if ([value isKindOfClass:NSString.class]) {
+    call.Own(slot, {nullptr});
+    call.ReturnUtf16(Utf16FromNSString(value));
+    return;
   }
-  return NO;
+  if ([value isKindOfClass:CNPhoneNumber.class]) {
+    call.ReturnOwnedNative(slot, {NacreKeep(value), "CNPhoneNumber"});
+    return;
+  }
+  call.Own(slot, {nullptr});
+  call.ReturnNull();
 }
 
-static nacre::NativeObjectRef ReadContactsObjectProperty(id object, const std::string& name) {
-  if ([object isKindOfClass:CNLabeledValue.class]) {
-    if (name == "value") return PhoneNumberOrNull(((CNLabeledValue*)object).value);
-    return {};
-  }
-  if ([object isKindOfClass:CNContactProperty.class]) {
-    CNContactProperty* property = (CNContactProperty*)object;
-    if (name == "value") return PhoneNumberOrNull(property.value);
-    if (name == "contact") return {NacreKeep(property.contact), "CNContact"};
-    return {};
-  }
-  return {};
+// ---- CNPhoneNumber ----
+static void PhoneNumber_GetStringValue(nacre::NativeCall& call, void*) {
+  CNPhoneNumber* phone = SelfAs<CNPhoneNumber>(call, CNPhoneNumber.class, "stringValue");
+  if (!phone) return;
+  call.ReturnUtf16(Utf16FromNSString(phone.stringValue ?: @""));
 }
 
-static void ReadContactsObjectArray(id object, const std::string& name,
-                                    std::vector<nacre::NativeObjectRef>& refs) {
-  if (![object isKindOfClass:CNContact.class]) return;
-  CNContact* contact = (CNContact*)object;
-  // Fields that weren't fetched aren't read (reading makes the system throw). The JS side has
-  // already asked isKeyAvailable before reading
-  if (name == "phoneNumbers" && [contact isKeyAvailable:CNContactPhoneNumbersKey]) {
-    for (CNLabeledValue* item in contact.phoneNumbers) {
-      refs.push_back({NacreKeep(item), "CNLabeledValue"});
-    }
-  } else if (name == "emailAddresses" && [contact isKeyAvailable:CNContactEmailAddressesKey]) {
-    for (CNLabeledValue* item in contact.emailAddresses) {
-      refs.push_back({NacreKeep(item), "CNLabeledValue"});
-    }
-  }
+// ---- CNLabeledValue ----
+static void LabeledValue_GetIdentifier(nacre::NativeCall& call, void*) {
+  CNLabeledValue* item = SelfAs<CNLabeledValue>(call, CNLabeledValue.class, "identifier");
+  if (!item) return;
+  call.ReturnUtf16(Utf16FromNSString(item.identifier ?: @""));
 }
 
-// ---- Methods ----
-static bool ContactsCallMethod(id object, NSString* sel, const NacreArgs& args,
-                               std::string* out, std::string* error) {
-  if (![object isKindOfClass:CNContact.class]) return false;
-  if ([sel isEqualToString:@"isKeyAvailable:"]) {
-    *out = "null";
-    NSString* key = ContactKeyFromName(args.value(0));
-    if (key == nil) {
-      *error = EnumError(@"isKeyAvailable", args.value(0), NamesForContactKey());
-      return true;
-    }
-    *out = [(CNContact*)object isKeyAvailable:key] ? "true" : "false";
-    return true;
+static void LabeledValue_GetLabel(nacre::NativeCall& call, void*) {
+  CNLabeledValue* item = SelfAs<CNLabeledValue>(call, CNLabeledValue.class, "label");
+  if (!item) return;
+  if (item.label == nil) {
+    call.ReturnNull();
+    return;
   }
-  return false;
+  call.ReturnUtf16(Utf16FromNSString(item.label));
 }
 
-static bool ContactsCallObjectArray(id object, NSString* sel, const NacreArgs& args,
-                                    std::vector<nacre::NativeObjectRef>* out,
-                                    std::string* error) {
-  if (![object isKindOfClass:CNContactPickerViewController.class]) return false;
-  // For the runtime's own use: takes the list of contacts returned by multiple selection. Gone after
-  // one fetch
-  if ([sel isEqualToString:@"nacre:takeSelectedContacts"]) {
-    NacreContactPickerDelegate* d =
-        objc_getAssociatedObject(object, kNacreContactPickerDelegateKey);
-    NSArray<CNContact*>* contacts = d.pendingContacts.firstObject;
-    if (contacts != nil) [d.pendingContacts removeObjectAtIndex:0];
-    for (CNContact* contact in contacts) {
-      out->push_back({NacreKeep(contact), "CNContact"});
-    }
-    return true;
-  }
-  return false;
+static void LabeledValue_GetValue(nacre::NativeCall& call, void*) {
+  CNLabeledValue* item = SelfAs<CNLabeledValue>(call, CNLabeledValue.class, "value");
+  if (!item) return;
+  ReturnContactValue(call, "value", item.value);
 }
 
-// ---- Class methods ----
-static bool ContactsClassCall(const std::string& className, NSString* sel,
-                              const NacreArgs& args, std::string* out, std::string* error) {
-  if (className == "CNLabeledValue" && [sel isEqualToString:@"localizedStringForLabel:"]) {
-    *out = "null";
-    id label = args.value(0);
-    if (![label isKindOfClass:NSString.class]) {
-      *error = "localizedStringForLabel needs a string label";
-      return true;
-    }
-    *out = JSONText([CNLabeledValue localizedStringForLabel:label] ?: label);
-    return true;
-  }
-  // nacre:ownership-exempt stringFromContact:style: —— only reads fields on the contact; doesn't hold it
-  if (className == "CNContactFormatter" && [sel isEqualToString:@"stringFromContact:style:"]) {
-    *out = "null";
-    // Validate the style before the contact: a wrong style has nothing to do with the contact, and
-    // each error is reported on its own
-    CNContactFormatterStyle style;
-    if (!ContactFormatterStyleFromName(args.value(1), &style)) {
-      *error = EnumError(@"style", args.value(1), NamesForContactFormatterStyle());
-      return true;
-    }
-    id given = args.object(0);
-    if (![given isKindOfClass:CNContact.class]) {
-      *error = "stringFromContact needs a CNContact";
-      return true;
-    }
-    CNContact* contact = (CNContact*)given;
-    // When the fields needed to join the name weren't fetched, the system throws. Ask first
-    id<CNKeyDescriptor> required = [CNContactFormatter descriptorForRequiredKeysForStyle:style];
-    if (![contact areKeysAvailable:@[required]]) {
-      *error = "stringFromContact: this contact does not carry the name fields this style needs";
-      return true;
-    }
-    *out = JSONText([CNContactFormatter stringFromContact:contact style:style]);
-    return true;
-  }
-  return false;
+static void LabeledValue_LocalizedStringForLabel(nacre::NativeCall& call, void*) {
+  bool isNull = false;
+  std::u16string u16;
+  if (!call.AsUtf16OrNull(0, &isNull, &u16)) return;
+  NSString* label = isNull ? @"" : NSStringFromUtf16(u16);
+  NSString* localized = [CNLabeledValue localizedStringForLabel:label] ?: label;
+  call.ReturnUtf16(Utf16FromNSString(localized));
 }
 
-// ---- Construction ----
-static bool ContactsConstruct(const std::string& className, const NacreArgs& args,
-                              nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "CNContactPickerViewController") return false;
+// ---- CNContact ----
+static void Contact_GetIdentifier(nacre::NativeCall& call, void*) {
+  CNContact* contact = SelfContact(call, "identifier");
+  if (!contact) return;
+  call.ReturnUtf16(Utf16FromNSString(contact.identifier ?: @""));
+}
+
+static void Contact_GetGivenName(nacre::NativeCall& call, void*) {
+  ReturnContactText(call, SelfContact(call, "givenName"), CNContactGivenNameKey);
+}
+
+static void Contact_GetFamilyName(nacre::NativeCall& call, void*) {
+  ReturnContactText(call, SelfContact(call, "familyName"), CNContactFamilyNameKey);
+}
+
+static void Contact_GetOrganizationName(nacre::NativeCall& call, void*) {
+  ReturnContactText(call, SelfContact(call, "organizationName"), CNContactOrganizationNameKey);
+}
+
+static void Contact_GetPhoneNumbers(nacre::NativeCall& call, void*) {
+  ReturnContactLabeledArray(call, SelfContact(call, "phoneNumbers"), CNContactPhoneNumbersKey,
+                            "phoneNumbers");
+}
+
+static void Contact_GetEmailAddresses(nacre::NativeCall& call, void*) {
+  ReturnContactLabeledArray(call, SelfContact(call, "emailAddresses"), CNContactEmailAddressesKey,
+                            "emailAddresses");
+}
+
+static void Contact_IsKeyAvailable(nacre::NativeCall& call, void*) {
+  CNContact* contact = SelfContact(call, "isKeyAvailable");
+  if (!contact) return;
+  id keyVal = NSNull.null;
+  if (call.ArgCount() > 0 && !call.IsNullOrUndefined(0)) {
+    if (call.IsStringValue(call.Arg(0))) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(call.Arg(0), &u16)) return;
+      keyVal = NSStringFromUtf16(u16);
+    } else if (call.IsNumberValue(call.Arg(0))) {
+      double num = 0;
+      if (call.AsDoubleValue(call.Arg(0), "key", &num)) keyVal = @(num);
+    }
+  }
+  NSString* key = ContactKeyFromName(keyVal);
+  if (key == nil) {
+    call.ThrowTypeError(EnumError(@"isKeyAvailable", keyVal, NamesForContactKey()));
+    return;
+  }
+  call.ReturnBool([contact isKeyAvailable:key] ? true : false);
+}
+
+// ---- CNContactProperty ----
+static void ContactProperty_GetContact(nacre::NativeCall& call, void*) {
+  CNContactProperty* prop =
+      SelfAs<CNContactProperty>(call, CNContactProperty.class, "contact");
+  if (!prop) return;
+  call.ReturnOwnedNative("contact", {NacreKeep(prop.contact), "CNContact"});
+}
+
+static void ContactProperty_GetKey(nacre::NativeCall& call, void*) {
+  CNContactProperty* prop = SelfAs<CNContactProperty>(call, CNContactProperty.class, "key");
+  if (!prop) return;
+  call.ReturnUtf16(Utf16FromNSString(NameForContactKey(prop.key ?: @"")));
+}
+
+static void ContactProperty_GetValue(nacre::NativeCall& call, void*) {
+  CNContactProperty* prop = SelfAs<CNContactProperty>(call, CNContactProperty.class, "value");
+  if (!prop) return;
+  ReturnContactValue(call, "value", prop.value);
+}
+
+static void ContactProperty_GetIdentifier(nacre::NativeCall& call, void*) {
+  CNContactProperty* prop =
+      SelfAs<CNContactProperty>(call, CNContactProperty.class, "identifier");
+  if (!prop) return;
+  if (prop.identifier == nil) {
+    call.ReturnNull();
+    return;
+  }
+  call.ReturnUtf16(Utf16FromNSString(prop.identifier));
+}
+
+static void ContactProperty_GetLabel(nacre::NativeCall& call, void*) {
+  CNContactProperty* prop = SelfAs<CNContactProperty>(call, CNContactProperty.class, "label");
+  if (!prop) return;
+  if (prop.label == nil) {
+    call.ReturnNull();
+    return;
+  }
+  call.ReturnUtf16(Utf16FromNSString(prop.label));
+}
+
+// ---- CNContactFormatter ----
+static void ContactFormatter_StringFromContact(nacre::NativeCall& call, void*) {
+  // Validate the style before the contact: a wrong style has nothing to do with the contact, and
+  // each error is reported on its own.
+  id styleVal = NSNull.null;
+  if (call.HasField(1, "style")) {
+    nacre::JsValue f = call.Field(call.Arg(1), "style");
+    if (call.IsStringValue(f)) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(f, &u16)) return;
+      styleVal = NSStringFromUtf16(u16);
+    } else if (call.IsNumberValue(f)) {
+      double num = 0;
+      if (call.AsDoubleValue(f, "style", &num)) styleVal = @(num);
+    } else {
+      styleVal = @"(invalid)";
+    }
+  }
+  CNContactFormatterStyle style;
+  if (!ContactFormatterStyleFromName(styleVal, &style)) {
+    call.ThrowTypeError(EnumError(@"style", styleVal, NamesForContactFormatterStyle()));
+    return;
+  }
+  void* raw = nullptr;
+  if (!call.AsNative(0, "CNContact", false, "stringFromContact", &raw)) return;
+  CNContact* contact = (__bridge CNContact*)raw;
+  id<CNKeyDescriptor> required = [CNContactFormatter descriptorForRequiredKeysForStyle:style];
+  if (![contact areKeysAvailable:@[required]]) {
+    call.ThrowTypeError(
+        "stringFromContact: this contact does not carry the name fields this style needs");
+    return;
+  }
+  NSString* result = [CNContactFormatter stringFromContact:contact style:style];
+  if (result == nil) {
+    call.ReturnNull();
+    return;
+  }
+  call.ReturnUtf16(Utf16FromNSString(result));
+}
+
+// ---- CNContactPickerViewController ----
+static void Picker_Ctor(nacre::NativeCall& call, void*) {
   CNContactPickerViewController* picker = [[CNContactPickerViewController alloc] init];
   NacreContactPickerDelegate* d = [NacreContactPickerDelegate new];
   objc_setAssociatedObject(picker, kNacreContactPickerDelegateKey, d,
                            OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   picker.delegate = d;
-  *out = {NacreKeep(picker), className};
-  return true;
+  call.BindSelf({NacreKeep(picker), "CNContactPickerViewController"});
+}
+
+static void Picker_GetDisplayedPropertyKeys(nacre::NativeCall& call, void*) {
+  CNContactPickerViewController* picker =
+      SelfAs<CNContactPickerViewController>(call, CNContactPickerViewController.class,
+                                            "displayedPropertyKeys");
+  if (!picker) return;
+  NSArray<NSString*>* keys = picker.displayedPropertyKeys;
+  if (keys == nil) {
+    call.ReturnNull();
+    return;
+  }
+  std::vector<std::string> names;
+  names.reserve(keys.count);
+  for (NSString* k in keys) {
+    names.push_back([NameForContactKey(k) UTF8String] ?: "");
+  }
+  call.ReturnStringArray(names);
+}
+
+static void Picker_SetDisplayedPropertyKeys(nacre::NativeCall& call, void*) {
+  CNContactPickerViewController* picker =
+      SelfAs<CNContactPickerViewController>(call, CNContactPickerViewController.class,
+                                            "displayedPropertyKeys");
+  if (!picker) return;
+  bool isNull = false;
+  std::vector<nacre::JsValue> items;
+  if (!call.AsJsArray(0, "displayedPropertyKeys must be an array of contact key names or null",
+                      true, &isNull, &items)) {
+    return;
+  }
+  if (isNull) {
+    picker.displayedPropertyKeys = nil;
+    return;
+  }
+  NSMutableArray<NSString*>* keys = [NSMutableArray arrayWithCapacity:items.size()];
+  for (nacre::JsValue item : items) {
+    id badVal = NSNull.null;
+    if (call.IsStringValue(item)) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(item, &u16)) return;
+      NSString* name = NSStringFromUtf16(u16);
+      NSString* k = ContactKeyFromName(name);
+      if (k != nil) {
+        [keys addObject:k];
+        continue;
+      }
+      badVal = name;
+    } else if (call.IsNumberValue(item)) {
+      double num = 0;
+      if (call.AsDoubleValue(item, "displayedPropertyKeys", &num)) badVal = @(num);
+    }
+    call.Warn(EnumError(@"displayedPropertyKeys", badVal, NamesForContactKey()));
+    return;
+  }
+  picker.displayedPropertyKeys = keys;
+}
+
+static void Picker_TakeSelectedContacts(nacre::NativeCall& call, void*) {
+  CNContactPickerViewController* picker =
+      SelfAs<CNContactPickerViewController>(call, CNContactPickerViewController.class,
+                                            "__takeSelectedContacts");
+  if (!picker) return;
+  NacreContactPickerDelegate* d = objc_getAssociatedObject(picker, kNacreContactPickerDelegateKey);
+  NSArray<CNContact*>* contacts = d.pendingContacts.firstObject;
+  if (contacts != nil) [d.pendingContacts removeObjectAtIndex:0];
+  std::vector<nacre::NativeObjectRef> refs;
+  refs.reserve(contacts.count);
+  for (CNContact* contact in contacts) {
+    refs.push_back({NacreKeep(contact), "CNContact"});
+  }
+  call.ReturnNativeArray(refs);
 }
 
 // ---- Subscriptions ----
-static NacreSubscribed ContactsSetSubscription(id object, NSString* type, BOOL on, std::string* error) {
+static NacreSubscribed ContactsSetSubscription(id object, NSString* type, BOOL on,
+                                               std::string* error) {
   if (![object isKindOfClass:CNContactPickerViewController.class]) return false;
   BOOL mine = [type isEqualToString:kNacrePickerCancel] ||
               [type isEqualToString:kNacrePickerContact] ||
               [type isEqualToString:kNacrePickerContacts] ||
               [type isEqualToString:kNacrePickerProperty];
-  // Other names aren't claimed: it is a page, and the three modal events, the four appear and
-  // disappear events, appearance changes and the runtime's own @dismissed subscription all belong
-  // to the core and other domains. Names neither side knows are reported as errors by the core, and
-  // the JS side adds these four names to the error (see contacts.js)
   if (!mine) return false;
   CNContactPickerViewController* picker = (CNContactPickerViewController*)object;
   NacreContactPickerDelegate* d = objc_getAssociatedObject(picker, kNacreContactPickerDelegateKey);
   if (d == nil) {
-    // Not a picker created by the constructor above; the delegate isn't ours and events can't be sent
     *error = "addEventListener: this CNContactPickerViewController was not created by "
              "new CNContactPickerViewController(), so it cannot report selections";
     return true;
@@ -511,6 +603,96 @@ static NacreSubscribed ContactsSetSubscription(id object, NSString* type, BOOL o
   return true;
 }
 
+static void RegisterContactsClasses() {
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNPhoneNumber";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is returned by the picker, not by new";
+    def.properties = {
+        {"stringValue", PhoneNumber_GetStringValue, nullptr, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNLabeledValue";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is returned by the picker, not by new";
+    def.properties = {
+        {"identifier", LabeledValue_GetIdentifier, nullptr, nullptr},
+        {"label", LabeledValue_GetLabel, nullptr, nullptr},
+        {"value", LabeledValue_GetValue, nullptr, nullptr},
+    };
+    def.static_methods = {
+        {"localizedStringForLabel", LabeledValue_LocalizedStringForLabel, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNContact";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is returned by the picker, not by new";
+    def.properties = {
+        {"identifier", Contact_GetIdentifier, nullptr, nullptr},
+        {"givenName", Contact_GetGivenName, nullptr, nullptr},
+        {"familyName", Contact_GetFamilyName, nullptr, nullptr},
+        {"organizationName", Contact_GetOrganizationName, nullptr, nullptr},
+        {"phoneNumbers", Contact_GetPhoneNumbers, nullptr, nullptr},
+        {"emailAddresses", Contact_GetEmailAddresses, nullptr, nullptr},
+    };
+    def.methods = {
+        {"isKeyAvailable", Contact_IsKeyAvailable, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNContactProperty";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is returned by the picker, not by new";
+    def.properties = {
+        {"contact", ContactProperty_GetContact, nullptr, nullptr},
+        {"key", ContactProperty_GetKey, nullptr, nullptr},
+        {"value", ContactProperty_GetValue, nullptr, nullptr},
+        {"identifier", ContactProperty_GetIdentifier, nullptr, nullptr},
+        {"label", ContactProperty_GetLabel, nullptr, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNContactFormatter";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "has no instances here";
+    def.static_methods = {
+        {"stringFromContact", ContactFormatter_StringFromContact, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "CNContactPickerViewController";
+    def.super_name = "UIViewController";
+    def.constructable = true;
+    def.ctor = Picker_Ctor;
+    def.properties = {
+        {"displayedPropertyKeys", Picker_GetDisplayedPropertyKeys,
+         Picker_SetDisplayedPropertyKeys, nullptr},
+    };
+    def.methods = {
+        {"__takeSelectedContacts", Picker_TakeSelectedContacts, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+}
+
 }  // namespace nacre_bridge
 
 // ---- Registration ----
@@ -522,21 +704,14 @@ static NacreSubscribed ContactsSetSubscription(id object, NSString* type, BOOL o
 
 @implementation NacreContactsDomain
 + (void)load {
+  nacre_bridge::RegisterContactsClasses();
   nacre_bridge::NacreDomain d;
   d.name = "contacts";
-  d.classes = {CNContactPickerViewController.class, CNContact.class, CNLabeledValue.class,
-               CNPhoneNumber.class, CNContactProperty.class};
-  d.read = nacre_bridge::ReadContactsProperty;
-  d.write = nacre_bridge::WriteContactsProperty;
-  d.readObject = nacre_bridge::ReadContactsObjectProperty;
-  d.readObjectArray = nacre_bridge::ReadContactsObjectArray;
-  d.call = nacre_bridge::ContactsCallMethod;
-  d.callObjectArray = nacre_bridge::ContactsCallObjectArray;
-  d.construct = nacre_bridge::ContactsConstruct;
-  d.classCall = nacre_bridge::ContactsClassCall;
+  d.classes = {CNContactPickerViewController.class};
   d.subscribe = nacre_bridge::ContactsSetSubscription;
   nacre_bridge::NacreRegisterDomain(d);
-  // The JS half (six classes) is under this framework's own Builtin/parts/
+  // The JS half (event classes & internal selection events) is under this framework's own
+  // Builtin/parts/
   nacre_bridge::NacreRegisterBuiltinParts(self);
 }
 @end

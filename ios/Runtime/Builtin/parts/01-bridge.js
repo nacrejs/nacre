@@ -14,7 +14,21 @@
   // being `new`ed is one of the runtime's own
   const nativeClassNames = new WeakMap();
 
+  function handleOf(obj) {
+    if (obj == null) return undefined;
+    const h = obj[kHandle];
+    if (h !== undefined) return h;
+    return typeof native.handleOf === 'function' ? native.handleOf(obj) : undefined;
+  }
+
+  function extendNativePrototype(Cls, Extension) {
+    const descs = Object.getOwnPropertyDescriptors(Extension.prototype);
+    delete descs.constructor;
+    Object.defineProperties(Cls.prototype, descs);
+  }
+
   function defineNativeClass(name, cls) {
+    if (typeof native.markLegacyClass === 'function') native.markLegacyClass(cls);
     nativeClasses[name] = cls;
     nativeClassNames.set(cls, name);
     define(globalThis, name, cls);
@@ -26,7 +40,7 @@
   // That way adding a property doesn't touch C++; it only takes one more line in the iOS dispatch
   // table.
   function nativeGet(obj, name) {
-    return JSON.parse(native.getProp(obj[kHandle], name));
+    return JSON.parse(native.getProp(handleOf(obj), name));
   }
   // When a write fails, the native layer throws by itself; nothing to do here. The native layer
   // also builds the error message: the list of allowed values lives in its table, and it knows
@@ -38,30 +52,31 @@
     // Other errors are still thrown by setProp itself.
     // The value is passed as is and the engine reads it (not JSON.stringify: that path drops a
     // leading U+FEFF, and a lone surrogate makes the whole parse fail)
-    const warning = native.setProp(obj[kHandle], name, value);
+    const warning = native.setProp(handleOf(obj), name, value);
     if (warning !== undefined) console.warn('[Nacre] ' + warning + ', ignored');
   }
   function nativeGetObject(obj, name) {
-    const result = native.getObjProp(obj[kHandle], name);
+    const result = native.getObjProp(handleOf(obj), name);
     return result === undefined ? null : result;
   }
   function nativeCallAsync(obj, name, args) {
     const { values, handles } = splitArgs(args, name);
-    return native.callAsync(obj[kHandle], name, values, handles);
+    return native.callAsync(handleOf(obj), name, values, handles);
   }
   // A property whose value is a native object. Per Web IDL, objects are not converted. null /
   // undefined mean "none"; any other value must be a native object. Otherwise strings, numbers and
   // the like would be taken as handle 0, native would receive nil and silently clear the property
   // (label.font = 'Helvetica')
   function nativeSetObject(obj, name, value) {
-    if (value != null && value[kHandle] === undefined) {
+    const h = handleOf(value);
+    if (value != null && h === undefined) {
       rejectUnbacked(value, name);
       throw new TypeError(name + ' needs a native object or null, got ' + describeValue(value));
     }
-    native.setObjProp(obj[kHandle], name, value == null ? 0 : value[kHandle]);
+    native.setObjProp(handleOf(obj), name, value == null ? 0 : h);
   }
   function nativeCallVoid(obj, name) {
-    native.callVoid(obj[kHandle], name);
+    native.callVoid(handleOf(obj), name);
   }
 
   // ---- Ownership mirror ----
@@ -155,7 +170,7 @@
       throw new TypeError('addEventListener has no value "' + type +
                           '"; names starting with @ are reserved for the runtime');
     }
-    native.subscribe(target[kHandle], type, on);
+    native.subscribe(handleOf(target), type, on);
   }
   function nativeSetOwned(obj, name, value) {
     nativeSetObject(obj, name, value);
@@ -245,17 +260,17 @@
   }
 
   function superviewOf(view) {
-    if (view == null || view[kHandle] === undefined) return null;
+    if (handleOf(view) === undefined) return null;
     return nativeGetObject(view, 'superview');
   }
   // The same thing on the page side: which controller is its parent now
   function parentControllerOf(vc) {
-    if (vc == null || vc[kHandle] === undefined) return null;
+    if (handleOf(vc) === undefined) return null;
     return nativeGetObject(vc, 'parentViewController');
   }
   // The same thing on the gesture recognizer side: which view it is attached to now
   function gestureViewOf(recognizer) {
-    if (recognizer == null || recognizer[kHandle] === undefined) return null;
+    if (handleOf(recognizer) === undefined) return null;
     return nativeGetObject(recognizer, 'view');
   }
   // Methods with arguments. selector is the full ObjC selector; each method rebuilds it from the JS
@@ -276,6 +291,8 @@
   // go through NSObject
   function isNativeClassInstance(value) {
     if (value === null || typeof value !== 'object') return false;
+    if (typeof native.isPlatformObject === 'function' && native.isPlatformObject(value)) return true;
+    if (typeof ctx.EventTarget === 'function' && value instanceof ctx.EventTarget) return true;
     for (let p = Object.getPrototypeOf(value); p !== null; p = Object.getPrototypeOf(p)) {
       if (nativeClassNames.has(p.constructor)) return true;
     }
@@ -293,10 +310,11 @@
     const values = [];
     const handles = [];
     for (const a of list) {
-      const isObject = a != null && a[kHandle] !== undefined;
+      const h = handleOf(a);
+      const isObject = h !== undefined;
       if (!isObject) rejectUnbacked(a, where || 'call');
       values.push(isObject ? null : a);
-      handles.push(isObject ? a[kHandle] : 0);
+      handles.push(isObject ? h : 0);
     }
     return { values, handles };
   }
@@ -304,13 +322,13 @@
     requireNative(obj, selector);
     const { values, handles } = splitArgs(args, selector);
     return JSON.parse(
-      native.call(obj[kHandle], selector, values, handles));
+      native.call(handleOf(obj), selector, values, handles));
   }
   function nativeCallObject(obj, selector, args) {
     requireNative(obj, selector);
     const { values, handles } = splitArgs(args, selector);
     const result =
-      native.callObj(obj[kHandle], selector, values, handles);
+      native.callObj(handleOf(obj), selector, values, handles);
     return result === undefined ? null : result;
   }
   // Writable property holding an array of native objects. The value is passed as one handle per
@@ -319,21 +337,22 @@
     requireNative(obj, name);
     const list = Array.from(values || []);
     const handles = list.map((v) => {
+      const h = handleOf(v);
       if (v == null) return 0;
-      if (v[kHandle] === undefined) rejectUnbacked(v, name);
-      return v[kHandle] || 0;
+      if (h === undefined) rejectUnbacked(v, name);
+      return h || 0;
     });
-    native.setObjArray(obj[kHandle], name, handles);
+    native.setObjArray(handleOf(obj), name, handles);
   }
   function nativeGetObjectArray(obj, name) {
     requireNative(obj, name);
-    return native.getObjArray(obj[kHandle], name);
+    return native.getObjArray(handleOf(obj), name);
   }
   // Methods that return an array of native objects. Argument rules are the same as nativeCall
   function nativeCallObjectArray(obj, selector, args) {
     requireNative(obj, selector);
     const { values, handles } = splitArgs(args, selector);
-    return native.callObjArray(obj[kHandle], selector, values, handles);
+    return native.callObjArray(handleOf(obj), selector, values, handles);
   }
   // Class methods with arguments, such as UIFont.systemFontOfSize(17)
   function nativeClassCall(className, selector, args) {
@@ -394,8 +413,9 @@
   // The test is kListeners: it is installed by EventTarget's constructor (and by the wrapper
   // factory) and is missing on objects that bypassed construction.
   function requireNative(obj, what) {
-    if (obj[kHandle] !== undefined) return;
-    if (obj[kListeners] === undefined) {
+    if (handleOf(obj) !== undefined) return;
+    if (obj[kListeners] === undefined &&
+        !(typeof native.isPlatformObject === 'function' && native.isPlatformObject(obj))) {
       throw new TypeError(what + ': Illegal invocation');
     }
     throw new TypeError(
@@ -502,7 +522,9 @@
     defineNativeClass,
     describeValue,
     disown,
+    extendNativePrototype,
     gestureViewOf,
+    handleOf,
     nativeCall,
     nativeCallAsync,
     nativeCallObject,

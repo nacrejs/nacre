@@ -4,9 +4,6 @@
 // something to an existing thing". The unit of change differs too: adding a new class touches this
 // file, adding methods to an existing class does not.
 #import "NacreBridge.h"
-#import <objc/runtime.h>
-
-const void* kNacreDisplayLinkTargetKey = &kNacreDisplayLinkTargetKey;
 
 namespace nacre_bridge {
 
@@ -38,12 +35,6 @@ nacre::NativeObjectRef CallClassObjectMethod(const std::string& className,
       return made;
     }
   }
-  // Session.fromPartition is in NacreWebSession.mm
-  {
-    nacre::NativeObjectRef made;
-    if (WebSessionClassCall(className, sel, args, &made, error)) return made;
-  }
-
   // Build a color from a spec. The spec has already been normalized by the JS-side parser
   if (className == "UIColor" && [sel isEqualToString:@"nacreFromSpec"]) {
     UIColor* color = ColorFromSpec(arg(0));
@@ -83,36 +74,6 @@ nacre::NativeObjectRef CallClassObjectMethod(const std::string& className,
         *error = [NSString stringWithFormat:@"failed to activate constraint: %@", e.reason].UTF8String;
       }
       return {};
-    }
-  }
-
-  // systemItem can only be given in init (there is no matching writable property), so it goes
-  // through the class-method path.
-  // target/action are left empty: the subscription channel takes them over when the first listener
-  // is attached
-  if (className == "UIBarButtonItem") {
-    if ([sel isEqualToString:@"systemItemWithName:"]) {
-      UIBarButtonSystemItem systemItem;
-      if (!BarButtonSystemItemFromName(arg(0), &systemItem)) {
-        *error = EnumError(@"systemItem", arg(0), NamesForBarButtonSystemItem());
-        return {};
-      }
-      UIBarButtonItem* made =
-          [[UIBarButtonItem alloc] initWithBarButtonSystemItem:systemItem
-                                                        target:nil
-                                                        action:nil];
-      // Objects we alloc ourselves need CFAutorelease, otherwise ARC releases them at the end of
-      // this statement and WrapNative's retain hits a dangling pointer. What UIKit's class methods
-      // return is already in the autorelease pool, so a plain __bridge is fine for them
-      return {(void*)CFAutorelease(CFBridgingRetain(made)), "UIBarButtonItem"};
-    }
-    if ([sel isEqualToString:@"flexibleSpaceItem"]) {
-      return {NacreKeep([UIBarButtonItem flexibleSpaceItem]), "UIBarButtonItem"};
-    }
-    if ([sel isEqualToString:@"fixedSpaceItemOfWidth:"]) {
-      return {NacreKeep([UIBarButtonItem
-                  fixedSpaceItemOfWidth:NACRE_NUM(arg(0), sel)]),
-              "UIBarButtonItem"};
     }
   }
 
@@ -161,159 +122,6 @@ nacre::NativeObjectRef CallClassObjectMethod(const std::string& className,
     return {NacreKeep(font), "UIFont"};
   }
 
-  // UIImage's four ways to get an image. Returning nil is a **valid answer** (the name does not
-  // exist, the file cannot be read, the bytes cannot be decoded), so error is filled in only when
-  // an argument has the wrong type.
-  if (className == "UIImage") {
-    UIImage* image = nil;
-    NSString* text = [arg(0) isKindOfClass:NSString.class] ? arg(0) : nil;
-    if ([sel isEqualToString:@"imageNamed:"]) {
-      // Both Asset Catalogs and plain files in the bundle can match, and subdirectory paths are
-      // accepted (measured: 'assets/logo' works, but there is no recursive search)
-      if (text == nil) {
-        *error = "imageNamed needs a string name";
-        return {};
-      }
-      image = [UIImage imageNamed:text];
-      // Animated images: find that file again by imageNamed's rules and read its frames
-      image = NacreAttachFrames(image, NacreDataForNamedImage(text, image));
-    } else if ([sel isEqualToString:@"systemImageNamed:"]) {
-      if (text == nil) {
-        *error = "systemImageNamed needs a string name";
-        return {};
-      }
-      image = [UIImage systemImageNamed:text];
-    } else if ([sel isEqualToString:@"imageWithContentsOfFile:"] ||
-               [sel isEqualToString:@"imageWithContentsOfFile:maxPixelSize:"]) {
-      if (text == nil) {
-        *error = "imageWithContentsOfFile needs a string path";
-        return {};
-      }
-      CGFloat maxPixelSize =
-          [sel isEqualToString:@"imageWithContentsOfFile:maxPixelSize:"] ? NACRE_NUM(arg(1), sel)
-                                                                         : 0;
-      image = NacreImageFromFile(text, maxPixelSize);
-    } else if ([sel isEqualToString:@"imageWithData:"] ||
-               [sel isEqualToString:@"imageWithData:scale:"] ||
-               [sel isEqualToString:@"imageWithData:scale:maxPixelSize:"]) {
-      // The bytes come from a Blob and never enter the V8 heap: an image fetched with fetch goes
-      // straight to the screen this way
-      id source = argPtrs.empty() ? nil : (__bridge id)argPtrs[0];
-      if (![source isKindOfClass:NacreBlob.class]) {
-        *error = "imageWithData needs a Blob";
-        return {};
-      }
-      NSData* data = ((NacreBlob*)source).data;
-      CGFloat scale = 1.0;
-      CGFloat maxPixelSize = 0;
-      if ([sel isEqualToString:@"imageWithData:scale:"]) {
-        scale = NACRE_NUM(arg(1), sel);
-      } else if ([sel isEqualToString:@"imageWithData:scale:maxPixelSize:"]) {
-        id scaleArg = arg(1);
-        if (scaleArg != nil && ![scaleArg isKindOfClass:NSNull.class]) {
-          scale = NACRE_NUM(scaleArg, sel);
-        }
-        maxPixelSize = NACRE_NUM(arg(2), sel);
-      }
-      image = NacreImageFromData(data, scale, maxPixelSize);
-    }
-    if (image == nil) return {};
-    return {NacreKeep(image), "UIImage"};
-  }
-
-  // Timing functions. Two sources: the five built-in names, or four control points. There is no
-  // `new`: JS gets one from these two class methods
-  if (className == "CAMediaTimingFunction") {
-    if ([sel isEqualToString:@"functionWithName:"]) {
-      NSString* name = TimingFunctionNameFromName(arg(0));
-      if (name == nil) {
-        *error = EnumError(@"functionWithName", arg(0), NamesForTimingFunctionName());
-        return {};
-      }
-      return {NacreKeep([CAMediaTimingFunction functionWithName:name]),
-              "CAMediaTimingFunction"};
-    }
-    if ([sel isEqualToString:@"functionWithControlPoints:"]) {
-      return {NacreKeep([CAMediaTimingFunction
-                  functionWithControlPoints:NACRE_NUM(arg(0), sel)
-                                           :NACRE_NUM(arg(1), sel)
-                                           :NACRE_NUM(arg(2), sel)
-                                           :NACRE_NUM(arg(3), sel)]),
-              "CAMediaTimingFunction"};
-    }
-  }
-
-  // Animations. keyPath is looked up in the table right here, so a mistake is reported on the spot
-  // instead of when toValue is set
-  if ([sel isEqualToString:@"animationWithKeyPath:"] &&
-      (className == "CABasicAnimation" || className == "CAKeyframeAnimation" ||
-       className == "CASpringAnimation")) {
-    NacreAnimValueKind kind;
-    if (!AnimValueKindForKeyPath(arg(0), &kind)) {
-      *error = EnumError(@"keyPath", arg(0), NamesForAnimationKeyPath());
-      return {};
-    }
-    if (className == "CAKeyframeAnimation") {
-      return {NacreKeep([CAKeyframeAnimation animationWithKeyPath:arg(0)]),
-              "CAKeyframeAnimation"};
-    }
-    if (className == "CASpringAnimation") {
-      return {NacreKeep([CASpringAnimation animationWithKeyPath:arg(0)]),
-              "CASpringAnimation"};
-    }
-    return {NacreKeep([CABasicAnimation animationWithKeyPath:arg(0)]),
-            "CABasicAnimation"};
-  }
-
-  if (className == "CATransaction" && [sel isEqualToString:@"animationTimingFunction"]) {
-    CAMediaTimingFunction* fn = [CATransaction animationTimingFunction];
-    if (fn == nil) return {nullptr, "CAMediaTimingFunction"};
-    return {NacreKeep(fn), "CAMediaTimingFunction"};
-  }
-
-  // Class factories for paths. Angles are in radians; UIKit's y axis points down, so 0 is due right
-  // and increasing angles go clockwise.
-  // bezierPathWithCGPath: is not accepted: CGPathRef has no wrapper yet and, like CGColorRef, needs
-  // its own decision.
-  if (className == "UIBezierPath") {
-    if ([sel isEqualToString:@"bezierPathWithRect:"]) {
-      return {NacreKeep([UIBezierPath bezierPathWithRect:JSONToRect(arg(0))]),
-              "UIBezierPath"};
-    }
-    if ([sel isEqualToString:@"bezierPathWithOvalInRect:"]) {
-      return {NacreKeep([UIBezierPath bezierPathWithOvalInRect:JSONToRect(arg(0))]),
-              "UIBezierPath"};
-    }
-    if ([sel isEqualToString:@"bezierPathWithRoundedRect:cornerRadius:"]) {
-      return {NacreKeep([UIBezierPath bezierPathWithRoundedRect:JSONToRect(arg(0))
-                                                         cornerRadius:NACRE_NUM(arg(1), sel)]),
-              "UIBezierPath"};
-    }
-    if ([sel isEqualToString:@"bezierPathWithRoundedRect:byRoundingCorners:cornerRadii:"]) {
-      UIRectCorner corners;
-      id bad = nil;
-      if (!RectCornerFromNames(arg(1), &corners, &bad)) {
-        *error = bad != nil
-                     ? EnumError(@"byRoundingCorners", bad, NamesForRectCorner())
-                     : [NSString stringWithFormat:
-                           @"byRoundingCorners needs an array of names; expected any of: %@",
-                           NamesForRectCorner()].UTF8String;
-        return {};
-      }
-      return {NacreKeep([UIBezierPath bezierPathWithRoundedRect:JSONToRect(arg(0))
-                                                    byRoundingCorners:corners
-                                                          cornerRadii:JSONToSize(arg(2))]),
-              "UIBezierPath"};
-    }
-    if ([sel isEqualToString:@"bezierPathWithArcCenter:radius:startAngle:endAngle:clockwise:"]) {
-      return {NacreKeep([UIBezierPath bezierPathWithArcCenter:JSONToPoint(arg(0))
-                                                             radius:NACRE_NUM(arg(1), sel)
-                                                         startAngle:NACRE_NUM(arg(2), sel)
-                                                           endAngle:NACRE_NUM(arg(3), sel)
-                                                          clockwise:NACRE_BOOL(arg(4), sel)]),
-              "UIBezierPath"};
-    }
-  }
   return {};
 }
 
@@ -348,90 +156,19 @@ nacre::NativeObjectRef ConstructNative(const std::string& className,
     object = [[UIViewController alloc] init];
   } else if (className == "UIView") {
     object = [[UIView alloc] init];
-  } else if (className == "UITextField") {
-    object = [[UITextField alloc] init];
   } else if (className == "UILabel") {
     object = [[UILabel alloc] init];
-  } else if (className == "UIImageView") {
-    object = [[UIImageView alloc] init];
   } else if (className == "UIButton") {
     object = [[UIButton alloc] init];
   } else if (className == "UIControl") {
     object = [[UIControl alloc] init];
-  } else if (className == "UIBarButtonItem") {
-    // Three flavors: { title }, { systemItem }, { customView }. target/action are not wired here
-    // but left to the subscription channel (see setSubscription:): the JS side always goes through
-    // addEventListener
-    id first = args.empty() ? nil : (__bridge id)args[0];
-    if ([first isKindOfClass:UIView.class]) {
-      object = [[UIBarButtonItem alloc] initWithCustomView:(UIView*)first];
-    } else {
-      object = [[UIBarButtonItem alloc] init];
-    }
-  } else if (className == "UITabBarController") {
-    object = [[UITabBarController alloc] init];
-  } else if (className == "UITabBarItem") {
-    object = [[UITabBarItem alloc] init];
-  } else if (className == "UINavigationController") {
-    id root = args.empty() ? nil : (__bridge id)args[0];
-    if ([root isKindOfClass:UIViewController.class]) {
-      // Same as above: if the root page is currently some window's root, UIKit throws. The
-      // constructor channel has no error out-parameter, so all we can do is catch it and return
-      // nothing; the JS side throws because it gets no handle
-      @try {
-        object = [[UINavigationController alloc] initWithRootViewController:root];
-      } @catch (NSException* e) {
-        object = nil;
-      }
-    } else {
-      object = [[UINavigationController alloc] init];
-    }
-  } else if (className == "UIScrollView") {
-    object = [[UIScrollView alloc] init];
-  } else if (className == "UIStackView") {
-    // initWithArrangedSubviews:'s array arrives as "one handle per argument", like
-    // activateConstraints:, so no separate channel is needed for array arguments
-    NSMutableArray<UIView*>* views = [NSMutableArray array];
-    for (void* ptr : args) {
-      id v = (__bridge id)ptr;
-      if ([v isKindOfClass:UIView.class]) [views addObject:v];
-    }
-    object = [[UIStackView alloc] initWithArrangedSubviews:views];
   } else if (className == "UILayoutGuide") {
     object = [[UILayoutGuide alloc] init];
   } else if (className == "CALayer") {
     object = [CALayer layer];
-  } else if (className == "CAGradientLayer") {
-    object = [CAGradientLayer layer];
-  } else if (className == "CAShapeLayer") {
-    object = [CAShapeLayer layer];
-  } else if (className == "UIBezierPath") {
-    object = [UIBezierPath bezierPath];
-  } else if (className == "CABasicAnimation") {
-    object = [CABasicAnimation animation];
-  } else if (className == "CAKeyframeAnimation") {
-    object = [CAKeyframeAnimation animation];
-  } else if (className == "CASpringAnimation") {
-    object = [CASpringAnimation animation];
-  } else if (className == "CAAnimationGroup") {
-    object = [CAAnimationGroup animation];
   } else if (className == "WebSocket") {
     // The first class to use argsJSON: url is a string, options is a dictionary
     return WebSocketConstruct(scalar(0), scalar(1));
-  } else if (className == "WebView") {
-    return WebViewConstruct(scalar(0));
-  } else if (className == "CADisplayLink") {
-    // ObjC only has +displayLinkWithTarget:selector:, and target / selector have no counterpart in
-    // JS, so the runtime acts as the target itself, the same approach as control events.
-    // The link holds the target strongly and the trampoline only holds the link weakly, so there is
-    // no cycle
-    NacreDisplayLinkTarget* hop = [NacreDisplayLinkTarget new];
-    CADisplayLink* link = [CADisplayLink displayLinkWithTarget:hop
-                                                      selector:@selector(tick:)];
-    hop.link = link;
-    objc_setAssociatedObject(link, kNacreDisplayLinkTargetKey, hop,
-                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    object = link;
   }
   if (object == nil) return {};
   return {(void*)CFAutorelease(CFBridgingRetain(object)), className};

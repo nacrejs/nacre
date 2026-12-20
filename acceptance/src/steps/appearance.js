@@ -46,7 +46,7 @@ function watch(page, name, log) {
     page.addEventListener(type, () => { log.push(name + SHORT[type]); });
   }
 }
-/** @param {string} title @param {string} color */
+/** @param {string} title @param {UIColor} color */
 function makePage(title, color) {
   const page = new UIViewController();
   page.title = title;
@@ -109,7 +109,7 @@ export function stepAppearance(ctx) {
     const log = [];
     /** @type {UIViewControllerAppearanceEvent[]} */
     const events = [];
-    const sheet = makePage('模态页', 'systemTeal');
+    const sheet = makePage('模态页', UIColor.systemTealColor);
     watch(sheet, '模态', log);
     for (const type of NAMES) {
       sheet.addEventListener(type, (e) => {
@@ -154,7 +154,7 @@ export function stepAppearance(ctx) {
     await until(() => log.includes('模态已消失'));
 
     // ===== 4. Focusing in the appear callback (the real usage) =====
-    const form = makePage('表单页', 'systemBackground');
+    const form = makePage('表单页', UIColor.systemBackgroundColor);
     const input = new UITextField();
     input.frame = new CGRect(20, 80, 200, 36);
     input.borderStyle = 'roundedRect';
@@ -171,7 +171,7 @@ export function stepAppearance(ctx) {
     await sleep(100);
 
     // ===== 5. No more dispatching after the listeners are removed =====
-    const quiet = makePage('安静的页', 'systemGray');
+    const quiet = makePage('安静的页', UIColor.systemGrayColor);
     let heard = 0;
     const count = () => { heard++; };
     for (const type of NAMES) quiet.addEventListener(type, count);
@@ -185,8 +185,8 @@ export function stepAppearance(ctx) {
 
     // ===== 6. Navigation: push, back =====
     console.log('  --- 页面的出现和消失：导航 ---');
-    const first = makePage('第一页', 'systemBackground');
-    const second = makePage('第二页', 'systemBackground');
+    const first = makePage('第一页', UIColor.systemBackgroundColor);
+    const second = makePage('第二页', UIColor.systemBackgroundColor);
     const nav = new UINavigationController();
     nav.viewControllers = [first];
     /** @type {string[]} */
@@ -228,8 +228,8 @@ export function stepAppearance(ctx) {
 
     // ===== 7. Tab bar: switching =====
     console.log('  --- 页面的出现和消失：标签栏 ---');
-    const home = makePage('首页', 'systemBackground');
-    const mine = makePage('我的', 'systemBackground');
+    const home = makePage('首页', UIColor.systemBackgroundColor);
+    const mine = makePage('我的', UIColor.systemBackgroundColor);
     const tabs = new UITabBarController();
     tabs.viewControllers = [home, mine];
     /** @type {string[]} */
@@ -252,10 +252,10 @@ export function stepAppearance(ctx) {
     // ===== 8. Covered and uncovered: whether the presenting page "disappears" depends on the
     // presentation style =====
     console.log('  --- 页面的出现和消失：被盖住 ---');
-    const base = makePage('底下的页', 'systemBackground');
-    const cover = makePage('全屏盖上来的', 'systemIndigo');
+    const base = makePage('底下的页', UIColor.systemBackgroundColor);
+    const cover = makePage('全屏盖上来的', UIColor.systemIndigoColor);
     cover.modalPresentationStyle = 'fullScreen';
-    const card = makePage('卡片', 'systemOrange');
+    const card = makePage('卡片', UIColor.systemOrangeColor);
     /** @type {string[]} */
     const coverLog = [];
     watch(base, '底', coverLog);
@@ -284,8 +284,8 @@ export function stepAppearance(ctx) {
     // ===== 9. Parent and child pages: the child page's view is added to a parent page that is on
     // screen =====
     console.log('  --- 页面的出现和消失：父子页面 ---');
-    const parent = makePage('父页面', 'systemBackground');
-    const child = makePage('子页面', 'systemYellow');
+    const parent = makePage('父页面', UIColor.systemBackgroundColor);
+    const child = makePage('子页面', UIColor.systemYellowColor);
     /** @type {string[]} */
     const childLog = [];
     watch(child, '子', childLog);

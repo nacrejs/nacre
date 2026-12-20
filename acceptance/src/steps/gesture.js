@@ -149,17 +149,17 @@ export function stepGesture(ctx) {
   //   long-press the container  → began, then ended on release
   const pad = new UIView();
   pad.frame = new CGRect(16, 0, 140, 56);
-  pad.backgroundColor = 'systemIndigo';
+  pad.backgroundColor = UIColor.systemIndigoColor;
   pad.layer.cornerRadius = 10;
   const chip = new UIView();
   chip.frame = new CGRect(8, 8, 40, 40);
-  chip.backgroundColor = 'systemOrange';
+  chip.backgroundColor = UIColor.systemOrangeColor;
   chip.layer.cornerRadius = 6;
   pad.addSubview(chip);
   const button = UIButton.buttonWithType('system');
   button.frame = new CGRect(60, 8, 72, 40);
   button.setTitle('按钮', { forState: ['normal'] });
-  button.setTitleColor('white', { forState: ['normal'] });
+  button.setTitleColor(UIColor.whiteColor, { forState: ['normal'] });
   pad.addSubview(button);
   ctx.section('手势：点按、长按（点它、按住它）', 56).addSubview(pad);
 

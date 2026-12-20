@@ -47,8 +47,8 @@ export function stepGradient(ctx) {
   assert('masksToBounds 写得进去', plain.masksToBounds, true);
   plain.contentsScale = 3;
   assert('contentsScale 写得进去', plain.contentsScale, 3);
-  plain.backgroundColor = '#FF2D55';
-  assert('图层背景色读回来是原样', plain.backgroundColor, '#FF2D55');
+  plain.backgroundColor = UIColor.systemPinkColor;
+  assert('图层背景色读回来是 UIColor 对象', plain.backgroundColor instanceof UIColor, true);
   plain.backgroundColor = null;
   assert('背景色可以清掉', plain.backgroundColor, null);
 
@@ -97,12 +97,12 @@ export function stepGradient(ctx) {
   assert('渐变层也是 CALayer', g instanceof CALayer, true);
   assert('默认 type 是 axial', g.type, 'axial');
   assert('默认从上到下', g.startPoint.y + '→' + g.endPoint.y, '0→1');
-  assert('默认没有颜色', g.colors.length, 0);
+  assert('默认没有颜色', g.colors, null);
   assert('默认 locations 是 null', g.locations, null);
 
-  g.colors = ['#5856D6', '#FF2D55'];
-  assert('colors 读回来两个', g.colors.length, 2);
-  assert('colors 读回来是字符串，而且是原样', g.colors[0], '#5856D6');
+  g.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
+  assert('colors 读回来两个', g.colors?.length, 2);
+  assert('colors 读回来是 UIColor', g.colors?.[0] instanceof UIColor, true);
   g.locations = [0, 1];
   assert('locations 写得进去', '' + g.locations, '0,1');
   g.locations = null;
@@ -138,7 +138,7 @@ export function stepGradient(ctx) {
   ctx.section('CAGradientLayer：渐变', 52).addSubview(card);
 
   const bg = new CAGradientLayer();
-  bg.colors = ['#5856D6', '#FF2D55'];
+  bg.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
   bg.startPoint = new CGPoint(0, 0);
   bg.endPoint = new CGPoint(1, 1);
   bg.frame = card.bounds;            // ← set by hand; it won't follow when the view grows

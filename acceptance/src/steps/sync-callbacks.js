@@ -28,7 +28,7 @@ export function stepSyncCallbacks(ctx) {
   const makeBox = () => {
     const box = new UIView();
     box.frame = new CGRect(-200, -200, 40, 40);   // off screen, not blocking other sections
-    box.backgroundColor = 'systemBlue';
+    box.backgroundColor = UIColor.systemBlueColor;
     win.addSubview(box);
     return box;
   };
@@ -249,7 +249,7 @@ export function stepSyncCallbacks(ctx) {
   hint.frame = new CGRect(16, 52, 340, 36);
   hint.numberOfLines = 2;
   hint.font = UIFont.systemFontOfSize(12);
-  hint.textColor = 'secondaryLabel';
+  hint.textColor = UIColor.secondaryLabelColor;
   hint.text = '点上面的框打字：字母会被拦掉，数字能进去；点清除按钮清不掉；回车收键盘';
   host.addSubview(hint);
 

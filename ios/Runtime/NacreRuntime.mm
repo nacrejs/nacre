@@ -258,6 +258,7 @@ nacre::NativeObjectRef CreateBlob(
     double t1 = NowMs();
 
     nacre::EngineHost host;
+    host.use_native_event_target = true;
     host.log = WriteJSLog;
     host.app_info_json = [snapshot]() { return snapshot->infoJSON; };
     host.app_environment_json = [snapshot]() {
@@ -666,11 +667,6 @@ nacre::NativeObjectRef CreateBlob(
         // WebSocket send / ping. The call completes on the **main thread**, but the reply arrives
         // on NSURLSession's queue, so it too has to settle back on the main thread
         if (WebSocketCallAsync(object, name, argsJSON, argPtrs, settle)) return;
-        // The web view's loadURL. The result arrives on the main thread and settles through the
-        // same code
-        if (WebViewCallAsync(object, name, argsJSON, argPtrs, settle)) return;
-        // Session's cookie reads/writes and data clearing
-        if (WebSessionCallAsync(object, name, argsJSON, argPtrs, settle)) return;
       }
       if ([object isKindOfClass:UIViewController.class] &&
           name == "presentViewController") {
@@ -784,6 +780,7 @@ nacre::NativeObjectRef CreateBlob(
       }
     };
     *engine = std::make_unique<nacre::Engine>(std::move(host));
+    nacre_bridge::NacreInstallNativeClasses(engine->get());
     double t2 = NowMs();
 
     // The first line carries Nacre's own version: reading logs and crash reports requires knowing
@@ -1276,11 +1273,6 @@ nacre::NativeObjectRef CreateBlob(
     NacreSubscribed answer = NacreDomainSubscribe(object, @(type.c_str()), on, error);
     if (answer.kind != NacreSubscribed::NotMine) return answer;
   }
-  // Web views. Native always emits the events; only the name is validated here
-  {
-    NacreSubscribed answer = WebContentsSetSubscription(object, @(type.c_str()), on, error);
-    if (answer.kind != NacreSubscribed::NotMine) return answer;
-  }
   if ([object isKindOfClass:NSUserDefaults.class]) {
     NSUserDefaults* defaults = (NSUserDefaults*)object;
     if (type != "change") {
@@ -1354,116 +1346,7 @@ nacre::NativeObjectRef CreateBlob(
     }
     return true;
   }
-  if ([object isKindOfClass:CADisplayLink.class]) {
-    CADisplayLink* link = (CADisplayLink*)object;
-    NSString* name = @(type.c_str());
-    if (!IsDisplayLinkEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-    // The trampoline was attached when the object was created and is found again through the
-    // associated object (CADisplayLink has no public target property)
-    NacreDisplayLinkTarget* hop =
-        objc_getAssociatedObject(link, kNacreDisplayLinkTargetKey);
-    if (hop != nil) {
-      hop.runtime = self;
-      hop.subscribed = on;
-    }
-    return true;
-  }
-  if ([object isKindOfClass:CAAnimation.class]) {
-    CAAnimation* anim = (CAAnimation*)object;
-    NSString* name = @(type.c_str());
-    if (!IsAnimationEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-    NacreAnimationDelegate* d =
-        objc_getAssociatedObject(anim, kNacreAnimationDelegateKey);
-    if (on) {
-      if (d == nil) {
-        d = [NacreAnimationDelegate new];
-        d.runtime = self;
-        d.origin = anim;
-        d.types = [NSMutableSet set];
-        objc_setAssociatedObject(anim, kNacreAnimationDelegateKey, d,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        anim.delegate = d;
-      }
-      [d.types addObject:name];
-    } else if (d != nil) {
-      [d.types removeObject:name];
-    }
-    return true;
-  }
-  // Tab controller: its own events are matched here. It is also a page and can be presented
-  // modally, so other names are not rejected here but fall through to the modal branch; the error
-  // message must still list the names from both sides
-  if ([object isKindOfClass:UITabBarController.class]) {
-    UITabBarController* tabs = (UITabBarController*)object;
-    NSString* name = @(type.c_str());
-    if (IsTabEventName(name)) {
-      NacreTabDelegate* d = objc_getAssociatedObject(tabs, kNacreTabDelegateKey);
-      if (on) {
-        if (d == nil) {
-          d = [NacreTabDelegate new];
-          d.runtime = self;
-          d.types = [NSMutableSet set];
-          objc_setAssociatedObject(tabs, kNacreTabDelegateKey, d,
-                                   OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-          tabs.delegate = d;
-        }
-        [d.types addObject:name];
-      } else if (d != nil) {
-        [d.types removeObject:name];
-        if (d.types.count == 0) {
-          tabs.delegate = nil;
-          objc_setAssociatedObject(tabs, kNacreTabDelegateKey, nil,
-                                   OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        }
-      }
-      return true;
-    }
-    if (![name isEqualToString:@"@dismissed"] && !IsPresentationEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-  }
-  if ([object isKindOfClass:UINavigationController.class]) {
-    UINavigationController* nav = (UINavigationController*)object;
-    NSString* name = @(type.c_str());
-    // The two names starting with @ are subscribed by the runtime itself and are not in the public
-    // event name table. The three modal ones (and the runtime's own @dismissed) concern "the page
-    // being presented modally"; a navigation controller can be presented too, so they are not
-    // handled here but fall through to the modal branch
-    const BOOL internalStack = [name isEqualToString:@"@stack"];
-    const BOOL presentation =
-        [name isEqualToString:@"@dismissed"] || IsPresentationEventName(name);
-    if (!internalStack && !presentation && !IsNavEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-    NacreNavDelegate* d = objc_getAssociatedObject(nav, kNacreNavDelegateKey);
-    if (presentation) {
-      // Hand it to the modal branch below
-    } else if (on) {
-      if (d == nil) {
-        d = [NacreNavDelegate new];
-        d.runtime = self;
-        d.types = [NSMutableSet set];
-        objc_setAssociatedObject(nav, kNacreNavDelegateKey, d,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        nav.delegate = d;
-      }
-      [d.types addObject:name];
-    } else if (d != nil) {
-      [d.types removeObject:name];
-      if (d.types.count == 0) {
-        nav.delegate = nil;
-        objc_setAssociatedObject(nav, kNacreNavDelegateKey, nil,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-      }
-    }
-    if (!presentation) return true;
-  }
-  // Placed after UINavigationController: it is a subclass of UIViewController, so navigation events
-  // are matched first and only the rest go to modal events
+  // Placed after UINavigationController (migrated): UIViewController handles modal presentation events
   if ([object isKindOfClass:UIViewController.class]) {
     UIViewController* vc = (UIViewController*)object;
     NSString* name = @(type.c_str());
@@ -1529,8 +1412,7 @@ nacre::NativeObjectRef CreateBlob(
     return true;
   }
   if (![object isKindOfClass:UIControl.class]) {
-    *error = "this object does not support event subscription";
-    return true;
+    return NacreSubscribed::UnknownEvent;
   }
   UIControl* control = (UIControl*)object;
   NSString* name = @(type.c_str());

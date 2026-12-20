@@ -4,6 +4,8 @@
 // Member names were derived from the headers following the established naming rules; for members
 // without a comment, see Apple's documentation for usage.
 
+type ColorValue = string | UIColor;
+
 type UISemanticContentAttribute = 'unspecified' | 'playback' | 'spatial' | 'forceLeftToRight' | 'forceRightToLeft';
 
 type UIUserInterfaceLayoutDirection = 'leftToRight' | 'rightToLeft';
@@ -63,7 +65,6 @@ interface UIView {
 
   exchangeSubviewAtIndex(index1: number, options: { withSubviewAtIndex: number }): void;
   setNeedsUpdateProperties(): void;
-  updatePropertiesIfNeeded(): void;
   setNeedsDisplayInRect(rect: CGRectLike): void;
   updateConstraintsIfNeeded(): void;
   needsUpdateConstraints(): boolean;
@@ -74,33 +75,6 @@ interface UIView {
   resizableSnapshotViewFromRect(rect: CGRectLike, options: { afterScreenUpdates: boolean; withCapInsets: UIEdgeInsetsLike }): UIView | null;
   updateTraitsIfNeeded(): void;
   effectiveRadiusForCorner(corner: UIRectCorner[]): number;
-}
-
-interface UIScrollView {
-  get contentAlignmentPoint(): CGPoint;
-  set contentAlignmentPoint(value: CGPointLike);
-  bouncesHorizontally: boolean;
-  bouncesVertically: boolean;
-  transfersHorizontalScrollingToParent: boolean;
-  transfersVerticalScrollingToParent: boolean;
-  get scrollIndicatorInsets(): UIEdgeInsets;
-  set scrollIndicatorInsets(value: UIEdgeInsetsLike);
-  indexDisplayMode: UIScrollViewIndexDisplayMode;
-  minimumZoomScale: number;
-  maximumZoomScale: number;
-  zoomScale: number;
-  bouncesZoom: boolean;
-  readonly isZooming: boolean;
-  readonly isZoomBouncing: boolean;
-  readonly isZoomAnimating: boolean;
-  readonly panGestureRecognizer: UIPanGestureRecognizer | null;
-  readonly pinchGestureRecognizer: UIPinchGestureRecognizer | null;
-  readonly directionalPressGestureRecognizer: UIGestureRecognizer | null;
-  allowsKeyboardScrolling: boolean;
-
-  setZoomScale(scale: number, options?: { animated?: boolean }): void;
-  zoomToRect(rect: CGRectLike, options?: { animated?: boolean }): void;
-  stopScrollingAndZooming(): void;
 }
 
 interface UITextField {

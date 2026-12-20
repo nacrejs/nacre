@@ -105,7 +105,8 @@ export function enumValues(decl) {
       else main.set(c.value, js);
     }
     return { objc: c.name, js, value: c.value, aliasOf, zero: decl.options === true && c.value === '0',
-             deprecated: c.deprecated === true, unavailable: c.unavailable === true };
+             deprecated: c.deprecated === true, unavailable: c.unavailable === true,
+             ...(c.introduced ? { introduced: c.introduced } : {}) };
   });
   return { prefixIsTypeName, values };
 }

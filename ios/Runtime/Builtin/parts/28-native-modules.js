@@ -19,14 +19,11 @@
     Event,
     EventTarget,
     define,
-    defineNativeClass,
     dispatchEventOn,
+    extendNativePrototype,
     internalEventHandlers,
     kSubscribe,
-    nativeCall,
     nativeCallAsync,
-    nativeClassObject,
-    nativeOnly,
     own,
   } = ctx;
 
@@ -254,8 +251,8 @@
       const name = methodName(arguments, where);
       checkMethod(state, name, false, where);
       const { tree, bytes } = encodeArguments(args, state.name + '.' + name);
-      return open(nativeCall(state.hub, 'call:method:arguments:bytes:',
-                             [state.name, name, tree, bytes]), state.name + '.' + name);
+      return open(nativeCallSync.call(state.hub, state.name, name, tree, bytes),
+                  state.name + '.' + name);
     }
 
     /**
@@ -291,7 +288,7 @@
                             '"; names starting with @ are reserved for the runtime');
       }
       if (!state.eventSet.has(type)) return;
-      nativeCall(state.hub, 'listen:type:on:', [state.name, type, on]);
+      nativeListen.call(state.hub, state.name, type, on);
     }
   }
   define(globalThis, 'NativeModule', NativeModule);
@@ -320,33 +317,35 @@
   }
 
   // ---------- NativeModules ----------
-  // application.nativeModules. It wraps the single object on the native side
+  const NativeModulesClass = globalThis.NativeModules;
+  const nativeNamesDesc = Object.getOwnPropertyDescriptor(NativeModulesClass.prototype, 'names');
+  const nativeDescribe = NativeModulesClass.prototype.__describe;
+  const nativeCallSync = NativeModulesClass.prototype.__callSync;
+  const nativeListen = NativeModulesClass.prototype.__listen;
+  const nativeSharedDesc = Object.getOwnPropertyDescriptor(NativeModulesClass, '__shared');
+  delete NativeModulesClass.prototype.__describe;
+  delete NativeModulesClass.prototype.__callSync;
+  delete NativeModulesClass.prototype.__listen;
+  delete NativeModulesClass.__shared;
 
-  defineNativeClass('NativeModules', class NativeModules {
-    constructor() { nativeOnly(new.target); }
-
-    /** The registered modules, sorted. Every read asks native: modules may be registered late */
+  extendNativePrototype(NativeModulesClass, class {
     get names() {
-      return Object.freeze(nativeCall(this, 'names', []));
+      return Object.freeze(nativeNamesDesc.get.call(this));
     }
 
     has(name) {
-      return nativeCall(this, 'describe:', [String(name)]) !== null;
+      return nativeDescribe.call(this, String(name)) !== null;
     }
 
-    /**
-     * The same name always gives the same object; an unregistered name throws and lists the
-     * registered ones
-     */
     get(name) {
       const key = String(name);
       const known = modules.get(key);
       if (known !== undefined) return known;
-      const info = nativeCall(this, 'describe:', [key]);
+      const info = nativeDescribe.call(this, key);
       if (info === null) {
         throw new TypeError(
           'nativeModules.get: no native module named "' + key + '"; registered modules: ' +
-          list(nativeCall(this, 'names', [])));
+          list(nativeNamesDesc.get.call(this)));
       }
       const module = createModule(this, key, info);
       modules.set(key, module);
@@ -354,9 +353,6 @@
     }
   });
 
-  // Events fired by native modules. Native fires them on the hub under the name @nativemodule
-  // (names starting with @ are internal events not dispatched to listeners), and they are forwarded
-  // to the matching module object here
   internalEventHandlers.set('@nativemodule', (hub, payload) => {
     if (payload === null || typeof payload !== 'object') return;
     const module = modules.get(payload.module);
@@ -366,15 +362,11 @@
     }));
   });
 
-  // application.nativeModules. Installed the same way capability packages add properties to
-  // Application, except this one is in the core, so it is always there. The descriptor matches a
-  // getter written in a class body: not enumerable, configurable, no setter
   Object.defineProperty(Application.prototype, 'nativeModules', {
     configurable: true,
     enumerable: false,
-    /** The app's own and third-party native modules */
     get() {
-      return own(this, 'nativeModules', nativeClassObject('NativeModules', 'shared'));
+      return own(this, 'nativeModules', nativeSharedDesc.get.call(NativeModulesClass));
     },
   });
 })

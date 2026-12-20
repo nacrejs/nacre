@@ -22,7 +22,7 @@ export function stepKeyframe(ctx) {
   assert('默认没有 keyTimes', frames.keyTimes, null);
   assert('默认插值方式', frames.calculationMode, 'linear');
   assert('默认不跟着转向', frames.rotationMode, null);
-  assert('默认没有分段曲线', frames.timingFunctions.length, 0);
+  assert('默认没有分段曲线', frames.timingFunctions?.length ?? 0, 0);
 
   // ---- Numeric values go through the scalar channel ----
   frames.values = [0, 1, 0.3, 1];
@@ -41,18 +41,16 @@ export function stepKeyframe(ctx) {
 
   // ---- Color values go through the object-array channel ----
   const flash = CAKeyframeAnimation.animationWithKeyPath('fillColor');
-  flash.values = ['systemRed', '#FFCC00', 'systemGreen'];
+  flash.values = [UIColor.systemRedColor, UIColor.systemYellowColor, UIColor.systemGreenColor];
   const colors = flash.values || [];
   assert('颜色 values 的个数', colors.length, 3);
-  // They go through CGColor, so what's read back is the resolved concrete color, not the string
-  // that was written
-  console.log('  实测：颜色 values 读回来 = ' + colors.join(' '));
+  console.log('  实测：颜色 values 读回来 =', colors.length, '个 UIColor');
 
   try {
     // There is **no @ts-expect-error** here: the type of values is declared as the union of all
     // possible types, and the type layer can't express "which one is decided by keyPath". So only
     // the runtime can stop this one
-    frames.values = ['systemRed'];
+    frames.values = [UIColor.systemRedColor];
     console.log('  ✗ opacity 的 values 收了颜色');
   } catch (e) {
     assert('values 配不上 keyPath 就抛', e instanceof TypeError, true);
@@ -134,7 +132,7 @@ export function stepKeyframe(ctx) {
   const group = new CAAnimationGroup();
   assert('动画组建得出来', group instanceof CAAnimationGroup, true);
   assert('是个 CAAnimation', group instanceof CAAnimation, true);
-  assert('默认是空的', group.animations.length, 0);
+  assert('默认是空的', group.animations?.length ?? 0, 0);
   const fade = CABasicAnimation.animationWithKeyPath('opacity');
   fade.fromValue = 1;
   fade.toValue = 0.2;
@@ -157,14 +155,14 @@ export function stepKeyframe(ctx) {
   // ---- On screen: following a path + color jumps + springing in ----
   const card = new UIView();
   card.frame = new CGRect(16, 0, 150, 90);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   ctx.section('关键帧、动画组、弹簧', 90).addSubview(card);
 
   // A dot moves back and forth along a curve, rotating with the tangent
   const dot = new CAShapeLayer();
   dot.path = UIBezierPath.bezierPathWithOvalInRect(new CGRect(-5, -3, 10, 6));
-  dot.fillColor = 'systemBlue';
+  dot.fillColor = UIColor.systemBlueColor;
   dot.frame = card.bounds;
   card.layer.addSublayer(dot);
 
@@ -181,12 +179,12 @@ export function stepKeyframe(ctx) {
   const chip = new CAShapeLayer();
   chip.path = UIBezierPath.bezierPathWithRoundedRect(
     new CGRect(16, 16, 22, 22), { cornerRadius: 5 });
-  chip.fillColor = 'systemRed';
+  chip.fillColor = UIColor.systemRedColor;
   chip.frame = card.bounds;
   card.layer.addSublayer(chip);
 
   const jump = CAKeyframeAnimation.animationWithKeyPath('fillColor');
-  jump.values = ['systemRed', '#FFCC00', 'systemGreen'];
+  jump.values = [UIColor.systemRedColor, UIColor.systemYellowColor, UIColor.systemGreenColor];
   jump.calculationMode = 'discrete';
   jump.duration = 1.8;
   jump.repeatCount = Infinity;
@@ -195,7 +193,7 @@ export function stepKeyframe(ctx) {
   // A square springs in while its corners round (an animation group)
   const box = new UIView();
   box.frame = new CGRect(100, 24, 40, 40);
-  box.backgroundColor = 'systemIndigo';
+  box.backgroundColor = UIColor.systemIndigoColor;
   card.addSubview(box);
 
   const bounceIn = CASpringAnimation.animationWithKeyPath('position');

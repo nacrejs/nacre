@@ -8,6 +8,12 @@
     }
   },
   "protocols": {
+    "UIView": [
+      "UITraitEnvironment"
+    ],
+    "UIScreen": [
+      "UITraitEnvironment"
+    ],
     "UITextField": [
       "UITextInputTraits"
     ],
@@ -49,5 +55,44 @@
       "overscanCompensationInsets"
     ]
   },
+  "methods": {
+    "UIView": {
+      "bringSubviewToFront:": {
+        "owns": "none",
+        "why": "reorders an already-owned subview within superview"
+      },
+      "sendSubviewToBack:": {
+        "owns": "none",
+        "why": "reorders an already-owned subview within superview"
+      }
+    }
+  },
+  "classResolvers": {
+    "CAAnimation": "AnimationClassName",
+    "CALayer": "LayerClassName"
+  },
+  "backOwnSlots": {
+    "UIView": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    },
+    "UILayoutGuide": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    }
+  },
+  "nonConstructable": [
+    "UIResponder",
+    "UIScene",
+    "UIColor",
+    "UISceneSession",
+    "UIWindowScene",
+    "UIScreen",
+    "UIScreenMode"
+  ],
   "exclude_why": "These three are for subclasses to override; Apple's documentation says not to call them directly (call setNeedsLayout / layoutIfNeeded to lay out again, setNeedsUpdateConstraints to update constraints). Their names don't show that, so they are excluded here. UITextView.borderStyle has only one value on iOS, none (the other is for visionOS), so generating it is useless. UINavigationController.navigationBar is not bound for now: it returns UINavigationBar, which isn't bound, and binding it would only serve to restyle the system navigation bar; the title and buttons can already be set through navigationItem, so it waits until someone needs to change the appearance. The two callbacks of UINavigationController.delegate are already the events beforeshow and show. NSLocale.countryCode is an old name Apple plans to deprecate, with the same value as regionCode; exemplarCharacterSet returns NSCharacterSet, which isn't bound; objectForKey / displayNameForKey look values up by NSLocaleKey constants and duplicate the properties and the localizedStringFor… methods; componentsFromLocaleIdentifier / localeIdentifierFromComponents use a set of string constants as keys, and the same can be done with the properties of new NSLocale(id) for splitting and canonicalLocaleIdentifierFromString for joining; apps don't need the pair for Windows locale codes; supportsSecureCoding, encodeWithCoder and copyWithZone are archiving and copying protocol members that JS doesn't need. UIScreen.coordinateSpace / fixedCoordinateSpace return UICoordinateSpace protocol objects, and that protocol isn't bound; use the convert methods on views for coordinate conversion. UIScreen.overscanCompensation / overscanCompensationInsets are for external displays with overscan such as TVs; iPhone screens have no overscan, so apps don't need them."
 }
