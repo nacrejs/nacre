@@ -16,7 +16,6 @@
 
   const {
     Application,
-    Event,
     EventTarget,
     define,
     dispatchEventOn,

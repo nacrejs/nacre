@@ -56,6 +56,6 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'mask'); return nativeGetOwned(this, 'mask'); },
-    set(value) { requireNative(this, 'mask'); nativeSetOwned(this, 'mask', value); },
+    set(value) { requireNative(this, 'mask'); nativeSetOwned(this, 'mask', value, 'CALayer'); },
   });
 })

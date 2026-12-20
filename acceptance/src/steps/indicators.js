@@ -346,11 +346,11 @@ export function stepIndicators(ctx) {
     throws('图片给颜色对象被拒', () => {
       // @ts-expect-error requires a UIImage
       bar.progressImage = UIColor.redColor;
-    }, 'progressImage needs a UIImage or null');
+    }, 'UIProgressView.progressImage needs a UIImage or null, got UIColor');
     throws('图片给字符串被拒', () => {
       // @ts-expect-error requires a UIImage
       bar.trackImage = 'star.fill';
-    }, 'trackImage needs a native object or null');
+    }, 'UIProgressView.trackImage needs a UIImage or null, got "star.fill"');
     assert('被拒之后原值没动（已完成部分）', bar.progressImage === star, true);
     assert('被拒之后原值没动（未完成部分）', bar.trackImage === circle, true);
 

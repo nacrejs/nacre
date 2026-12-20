@@ -7,38 +7,20 @@
   'use strict';
 
   const {
-    POINT_FIELDS,
-    RECT_FIELDS,
-    SIZE_FIELDS,
-    constructNative,
-    defineNativeClass,
     disown,
     extendNativePrototype,
-    handleOf,
     has,
     nativeCall,
-    nativeCallObject,
     nativeGet,
     nativeGetObject,
     nativeGetObjectArray,
-    nativeGetOwned,
     nativeSet,
-    nativeSetObjectArray,
     nativeSetOwned,
     ownAll,
     ownOne,
     ownedValue,
     requireNative,
-    structArg,
-    toBoolean,
     toInteger,
-    toNumber,
-    toNumbersOrNull,
-    toPoint,
-    toRect,
-    toSize,
-    toText,
-    toTextOrNull,
   } = ctx;
 
   // CALayer itself is registered natively in NacreCaLayerGen.mm.
@@ -51,7 +33,7 @@
       return mine === undefined ? nativeGetObject(this, 'contents') : mine;
     }
     set contents(value) {
-      nativeSetOwned(this, 'contents', value);
+      nativeSetOwned(this, 'contents', value, 'UIImage');
     }
 
     get sublayers() {

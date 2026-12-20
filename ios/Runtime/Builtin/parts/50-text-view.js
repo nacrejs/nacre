@@ -6,21 +6,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, toNumber } = ctx;
-
-  function defineStructFields(target, fields) {
-    for (const [name, value] of fields) {
-      Object.defineProperty(target, name, {
-        enumerable: true,
-        get: () => value,
-        set() {
-          throw new TypeError(
-            name + ' is read-only: structs are values, assign a whole new one instead');
-        },
-      });
-    }
-    Object.preventExtensions(target);
-  }
+  const { define, defineStructFields, toNumber } = ctx;
 
   function nonNegativeInt(name, v) {
     const raw = v === undefined ? 0 : toNumber(v, 'a struct field');

@@ -5,7 +5,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, has, native } = ctx;
+  const { define, native } = ctx;
 
   const kReparse = Symbol('url.reparse');
 

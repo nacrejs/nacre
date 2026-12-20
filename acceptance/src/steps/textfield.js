@@ -423,11 +423,11 @@ export function stepTextField(ctx) {
     assert('单行输入框：inputAccessoryView 给别的原生对象被拒',
            // @ts-expect-error expects a view
            thrown(() => { idle.inputAccessoryView = UIColor.redColor; }),
-           'inputAccessoryView needs a UIView or null');
+           'UITextField.inputAccessoryView needs a UIView or null, got UIColor');
     assert('单行输入框：inputAccessoryView 给数字被拒',
            // @ts-expect-error expects a view
            thrown(() => { idle.inputAccessoryView = 5; }),
-           'inputAccessoryView needs a native object or null, got 5');
+           'UITextField.inputAccessoryView needs a UIView or null, got 5');
     assert('单行输入框：inputAccessoryView 给字符串被拒',
            // @ts-expect-error expects a view
            thrown(() => { idle.inputAccessoryView = 'toolbar'; }).includes('inputAccessoryView'),

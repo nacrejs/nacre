@@ -153,7 +153,7 @@ void WidgetSetChild(nacre::NativeCall& call, void*) {
   auto* self = RequireSelf(call, "child");
   if (!self) return;
   void* ptr = nullptr;
-  if (!call.AsNative(0, "Widget", true, &ptr)) return;
+  if (!call.AsNativeSetter(0, "Widget", true, "child", &ptr)) return;
   self->child = static_cast<TestNativeObject*>(ptr);
   call.Own("child", call.Arg(0));
 }
@@ -655,10 +655,21 @@ int main() {
       throw new Error('SealedItem.make failed');
     }
 
-    // Wrong native class in AsNative
-    let wrongClass = false;
-    try { w.child = sealed; } catch (e) { wrongClass = e instanceof TypeError; }
-    if (!wrongClass) throw new Error('AsNative type check failed');
+    // Wrong native class / non-object in AsNativeSetter
+    const assertSetterErr = (fn, expectedMsg) => {
+      let msg = '';
+      try { fn(); } catch (e) {
+        if (!(e instanceof TypeError)) throw new Error('Expected TypeError, got ' + e);
+        msg = e.message;
+      }
+      if (msg !== expectedMsg) {
+        throw new Error('Expected "' + expectedMsg + '", got "' + msg + '"');
+      }
+    };
+    assertSetterErr(() => { w.child = 'bad'; }, 'Widget.child needs a Widget or null, got "bad"');
+    assertSetterErr(() => { w.child = 5; }, 'Widget.child needs a Widget or null, got 5');
+    assertSetterErr(() => { w.child = sealed; }, 'Widget.child needs a Widget or null, got SealedItem');
+    assertSetterErr(() => { mb.child = 'bad'; }, 'MyButton.child needs a Widget or null, got "bad"');
     w.child = mb;
     if (w.child !== mb || !w.hasOwnedSlot()) throw new Error('WrapNative/Own identity failed');
     if (w.getOwnedRet() !== mb) throw new Error('ReturnOwnedNative failed');

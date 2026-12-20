@@ -78,8 +78,4 @@
         .then(() => undefined);
     }
   });
-
-
-  // What this part provides to the others
-  Object.assign(ctx, { filePath });
 })

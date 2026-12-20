@@ -9,55 +9,31 @@
   const {
     Event,
     EventTarget,
-    INSETS_FIELDS,
     WebSocketClass,
     answerInvoke,
-    constructNative,
-    defineNativeClass,
     disown,
     dispatchEventOn,
     extendNativePrototype,
     handleOf,
-    has,
     initWrapper,
     kHandle,
-    kSubscribe,
     nativeCall,
     nativeCallAsync,
-    nativeCallObject,
-    nativeCallObjectArray,
-    nativeCallVoid,
-    nativeClassCall,
     nativeClassNames,
     nativeClasses,
     nativeGet,
-    nativeGetObject,
     nativeGetObjectArray,
     nativeGetOwned,
-    nativeOnly,
     nativeSet,
-    nativeSetObject,
-    nativeSetObjectArray,
-    nativeSetOwned,
     own,
     ownAll,
     ownOne,
     parentControllerOf,
     preloadPaths,
-    requireNative,
     sessionCookies,
-    structArg,
-    subscribeNative,
-    toBoolean,
-    toInsets,
-    toInteger,
-    toNumber,
     toPoint,
     toRect,
-    toText,
-    toTextOrNull,
     native,
-    nearestNative,
   } = ctx;
 
   // UISceneSession, UIWindowScene, and UIWindow are registered natively in NacreSceneGen.mm /
@@ -80,7 +56,7 @@
     openURL(url, options) { return nativeCallAsync(this, 'openURL', [String(url)]); }
   });
 
-  // Pages. Constructible: we create them, the system doesn't hand them out.
+  // Pages and view controllers.
   // Presented page -> the page presenting it. Native's presentingViewController is a weak back
   // edge, and here it is only used to find "whose ownership edge to release", hence a WeakMap
   const presenterOf = new WeakMap();

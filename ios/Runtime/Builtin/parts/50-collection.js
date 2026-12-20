@@ -10,6 +10,7 @@
 
   const {
     define,
+    defineStructFields,
     describeValue,
     eventFieldConverters,
     extendNativePrototype,
@@ -28,24 +29,11 @@
     if (n < 0) throw new TypeError(what + ' must be a non-negative integer, got ' + n);
     return n;
   }
-  function readOnlyField(target, name, value, enumerable) {
-    Object.defineProperty(target, name, {
-      enumerable,
-      get: () => value,
-      set() {
-        throw new TypeError(
-          name + ' is read-only: structs are values, assign a whole new one instead');
-      },
-    });
-  }
   const NSIndexPath = define(globalThis, 'NSIndexPath', class NSIndexPath {
     constructor(section, item) {
       const s = count(section, 'NSIndexPath section');
       const i = count(item, 'NSIndexPath item');
-      readOnlyField(this, 'section', s, true);
-      readOnlyField(this, 'item', i, true);
-      readOnlyField(this, 'row', i, false);
-      Object.preventExtensions(this);
+      defineStructFields(this, [['section', s], ['item', i], ['row', i, false]]);
     }
     static indexPathForItem(item, options) {
       if (options == null || !has(options, 'inSection')) {

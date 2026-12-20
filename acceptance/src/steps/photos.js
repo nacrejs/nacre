@@ -169,7 +169,7 @@ export function stepPhotos(ctx) {
   rejects('filter 写字符串',
           // @ts-expect-error requires a PHPickerFilter
           () => { config.filter = 'images'; },
-          'native object');
+          'PHPickerConfiguration.filter needs a PHPickerFilter or null, got "images"');
   rejects('filter 写别的原生对象',
           // @ts-expect-error requires a PHPickerFilter
           () => { config.filter = UIDevice.currentDevice; },

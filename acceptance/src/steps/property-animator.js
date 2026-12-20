@@ -77,7 +77,8 @@ export function stepPropertyAnimator(ctx) {
     assert('CGVector 的两个分量', v.dx + ',' + v.dy, '3,4');
     assert('CGVector 的 toString', String(v), 'CGVector(3, 4)');
     assert('不给的分量是 0', String(new CGVector()), 'CGVector(0, 0)');
-    rejects('CGVector 的字段只读', () => { /** @type {any} */ (v).dx = 1; }, 'TypeError');
+    rejects('CGVector 的字段只读', () => { /** @type {any} */ (v).dx = 1; }, 'TypeError', ['is read-only']);
+    assert('CGVector 不可扩展', Object.isExtensible(v), false);
     rejects('CGVector 的分量要是有限数', () => new CGVector(Number.NaN, 0), 'TypeError');
   }
 

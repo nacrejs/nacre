@@ -2592,17 +2592,31 @@ struct Engine::Impl {
   bool AsNativeWithWhat(int index, const char* expected_class, bool allow_null, const char* what,
                         bool is_setter, void** out_ptr) const {
     const std::string cls = expected_class ? expected_class : "native object";
+    std::string label = what ? std::string(what) : std::string();
+    if (is_setter && what != nullptr) {
+      std::string owner;
+      if (!info_.This().IsEmpty() && info_.This()->IsObject()) {
+        std::string ctor = ToUtf8(isolate_, info_.This().As<v8::Object>()->GetConstructorName());
+        if (!ctor.empty() && ctor != "Object") owner = std::move(ctor);
+      }
+      if (owner.empty() && target_cls_ != nullptr && target_cls_->def.name) {
+        owner = target_cls_->def.name;
+      }
+      if (!owner.empty()) label = owner + "." + label;
+    }
     if (IsNullOrUndefined(index)) {
       if (allow_null) {
         *out_ptr = nullptr;
         return true;
       }
+      v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
+                                     ? info_[index]
+                                     : v8::Undefined(isolate_).As<v8::Value>();
       if (what != nullptr) {
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError(std::string(what) + " needs a " + cls);
+        std::string msg = label + " needs a " + cls;
+        if (is_setter) msg += ", got " + DescribeJsValue(isolate_, val);
+        const_cast<NativeCallImpl*>(this)->ThrowTypeError(msg);
       } else {
-        v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
-                                       ? info_[index]
-                                       : v8::Undefined(isolate_).As<v8::Value>();
         const_cast<NativeCallImpl*>(this)->ThrowTypeError(
             "needs a " + cls + ", got " + DescribeJsValue(isolate_, val));
       }
@@ -2612,12 +2626,17 @@ struct Engine::Impl {
     void* ptr = impl_->RawPtrFromValue(ctx_, info_[index], expected_class, &err);
     if (!ptr) {
       if (what != nullptr) {
-        v8::Local<v8::Value> val = info_[index];
-        if (is_setter && allow_null && (!val->IsObject() || val->IsNull())) {
-          err = std::string(what) + " needs a native object or null, got " +
-                DescribeJsValue(isolate_, val);
+        if (is_setter) {
+          v8::Local<v8::Value> val = info_[index];
+          std::string got;
+          if (val->IsObject() && !val->IsNull() && !val->IsArray() && !val->IsFunction()) {
+            std::string ctor = ToUtf8(isolate_, val.As<v8::Object>()->GetConstructorName());
+            if (!ctor.empty() && ctor != "Object") got = std::move(ctor);
+          }
+          if (got.empty()) got = DescribeJsValue(isolate_, val);
+          err = label + " needs a " + cls + (allow_null ? " or null" : "") + ", got " + got;
         } else {
-          err = std::string(what) + " needs a " + cls + (allow_null ? " or null" : "");
+          err = label + " needs a " + cls + (allow_null ? " or null" : "");
         }
       }
       const_cast<NativeCallImpl*>(this)->ThrowTypeError(err);

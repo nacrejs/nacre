@@ -11,7 +11,6 @@
     Event,
     EventTarget,
     PromiseRejectionEvent,
-    define,
     disown,
     dispatchEventOn,
     internalEventHandlers,

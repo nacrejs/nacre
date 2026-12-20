@@ -122,10 +122,10 @@ export async function stepScrollZoom(ctx) {
 
   assert('缩放视图：写字符串抛 TypeError',
          thrown(() => { /** @type {any} */ (scroller).viewForZooming = 'content'; }),
-         'TypeError: viewForZooming needs a native object or null, got "content"');
+         'TypeError: UIScrollView.viewForZooming needs a UIView or null, got "content"');
   assert('缩放视图：写不是视图的原生对象抛 TypeError',
          thrown(() => { /** @type {any} */ (scroller).viewForZooming = new UIViewController(); }),
-         'TypeError: viewForZooming needs a UIView or null');
+         'TypeError: UIScrollView.viewForZooming needs a UIView or null, got UIViewController');
   assert('缩放视图：写错之后值不变', scroller.viewForZooming, content);
   scroller.viewForZooming = /** @type {any} */ (undefined);
   assert('缩放视图：写 undefined 等于写 null', scroller.viewForZooming, null);

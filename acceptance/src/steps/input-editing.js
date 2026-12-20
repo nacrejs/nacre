@@ -185,7 +185,7 @@ export async function stepInputEditing(ctx) {
       rejected = err instanceof TypeError ? err.message : '抛的不是 TypeError：' + String(err);
     }
     assert('键盘上方：正在编辑时写了不是视图的对象，照旧抛', rejected,
-           'inputAccessoryView needs a UIView or null');
+           'UITextField.inputAccessoryView needs a UIView or null, got UIColor');
     assert('键盘上方：被拒之后还是原来那个', field.inputAccessoryView === first, true);
     assert('键盘上方：正在编辑时从没有到有，也当场进了窗口',
            await until(() => first.window !== null), true);

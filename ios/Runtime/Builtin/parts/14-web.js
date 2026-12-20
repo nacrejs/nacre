@@ -20,10 +20,6 @@
     toText,
   } = ctx;
 
-  // These are defined in later parts, so forward to them (the original was one big IIFE relying on
-  // function hoisting)
-  const filePath = (...a) => ctx.filePath(...a);
-
   // ---------- WebView ----------
   //
   // An upper-layer standard, in the same position as fetch and WebSocket: underneath is WKWebView,
@@ -350,7 +346,6 @@
   }
   const contentsHistory = new WeakMap();   // WebContents -> NavigationHistory
 
-  const WebContentsClass = NativeWebContents;
   extendNativePrototype(NativeWebContents, class {
     loadURL(url, options) {
       const o = options == null ? {} : options;
@@ -661,5 +656,5 @@
 
 
   // What this part provides to the others
-  Object.assign(ctx, { WebContentsClass, answerInvoke, preloadPaths, sessionCookies });
+  Object.assign(ctx, { answerInvoke, preloadPaths, sessionCookies });
 })

@@ -262,12 +262,12 @@ export function stepBars(ctx) {
     throws('不认识的颜色：抛 TypeError', () => {
       // @ts-expect-error colors are UIColor
       bar.barTintColor = 'no-such-color';
-    }, 'needs a native object or null');
+    }, 'UIToolbar.barTintColor needs a UIColor or null');
     assert('抛错后保留旧值', bar.barTintColor === UIColor.systemIndigoColor, true);
     throws('颜色给数字：抛 TypeError', () => {
       // @ts-expect-error colors are UIColor
       bar.barTintColor = 5;
-    }, 'needs a native object or null');
+    }, 'UIToolbar.barTintColor needs a UIColor or null');
     assert('抛错后保留旧值（数字）', bar.barTintColor === UIColor.systemIndigoColor, true);
     bar.barTintColor = null;
     assert('barTintColor 写 null：清掉', bar.barTintColor, null);
@@ -545,7 +545,7 @@ export function stepBars(ctx) {
     throws('不认识的颜色：抛 TypeError', () => {
       // @ts-expect-error colors are UIColor
       bar.barTintColor = 'not-a-color';
-    }, 'needs a native object or null');
+    }, 'UISearchBar.barTintColor needs a UIColor or null');
     assert('抛错后保留旧值', bar.barTintColor === customBlue, true);
     bar.barTintColor = null;
     assert('barTintColor 写 null：清掉', bar.barTintColor, null);

@@ -36,14 +36,9 @@
     const out = { ...init };
     if (out.activityError != null && typeof out.activityError === 'object' &&
         !(out.activityError instanceof Error) && has(out.activityError, 'message')) {
-      const e = new NSError(out.activityError.message, {
+      out.activityError = new NSError(out.activityError.message, {
         domain: out.activityError.domain, code: out.activityError.code,
       });
-      if (controller && controller.constructor && controller.constructor.name) {
-        out.activityError = e;
-      } else {
-        out.activityError = e;
-      }
     }
     return out;
   });

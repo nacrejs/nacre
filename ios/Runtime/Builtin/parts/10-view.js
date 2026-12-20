@@ -10,7 +10,6 @@
     callWithBlock,
     disown,
     extendNativePrototype,
-    gestureViewOf,
     has,
     nativeCall,
     nativeCallObject,

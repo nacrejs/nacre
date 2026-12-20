@@ -501,11 +501,11 @@ export function stepTextView(ctx) {
     throws('多行输入：inputAccessoryView 给别的原生对象被拒',
            // @ts-expect-error expects a view
            () => { tv.inputAccessoryView = UIFont.systemFontOfSize(12); },
-           'inputAccessoryView needs a UIView or null');
+           'UITextView.inputAccessoryView needs a UIView or null, got UIFont');
     throws('多行输入：inputAccessoryView 给数字被拒',
            // @ts-expect-error expects a view
            () => { tv.inputAccessoryView = 5; },
-           'inputAccessoryView needs a native object or null, got 5');
+           'UITextView.inputAccessoryView needs a UIView or null, got 5');
     assert('多行输入：inputAccessoryView 被拒之后原值没动',
            tv.inputAccessoryView === toolbar, true);
     // One toolbar given to a single-line and a multi-line input: each holds it independently

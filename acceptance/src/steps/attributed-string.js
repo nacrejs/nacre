@@ -570,7 +570,8 @@ export function stepAttributedString(ctx) {
     assert('shadowColor 读写', shadow.shadowColor === customColor, true);
     throws('shadowColor 给字符串：抛 TypeError',
            // @ts-expect-error colors must be UIColor
-           () => { shadow.shadowColor = 'notacolor'; }, 'needs a native object or null');
+           () => { shadow.shadowColor = 'notacolor'; },
+           'NSShadow.shadowColor needs a UIColor or null, got "notacolor"');
     assert('抛错后保留原值', shadow.shadowColor === customColor, true);
     shadow.shadowColor = null;
     assert('shadowColor 写 null', shadow.shadowColor, null);

@@ -67,16 +67,19 @@
   // undefined mean "none"; any other value must be a native object. Otherwise strings, numbers and
   // the like would be taken as handle 0, native would receive nil and silently clear the property
   // (label.font = 'Helvetica')
-  function nativeSetObject(obj, name, value) {
+  function nativeSetObject(obj, name, value, expectedClass) {
     const h = handleOf(value);
     if (value != null && h === undefined) {
-      rejectUnbacked(value, name);
-      throw new TypeError(name + ' needs a native object or null, got ' + describeValue(value));
+      const owner = obj && obj.constructor && obj.constructor.name &&
+                    obj.constructor.name !== 'Object'
+        ? obj.constructor.name + '.' : '';
+      const label = owner + name;
+      rejectUnbacked(value, label);
+      throw new TypeError(
+        label + ' needs a ' + (expectedClass || 'native object') + ' or null, got ' +
+        describeValue(value));
     }
     native.setObjProp(handleOf(obj), name, value == null ? 0 : h);
-  }
-  function nativeCallVoid(obj, name) {
-    native.callVoid(handleOf(obj), name);
   }
 
   // ---- Ownership mirror ----
@@ -172,8 +175,8 @@
     }
     native.subscribe(handleOf(target), type, on);
   }
-  function nativeSetOwned(obj, name, value) {
-    nativeSetObject(obj, name, value);
+  function nativeSetOwned(obj, name, value, expectedClass) {
+    nativeSetObject(obj, name, value, expectedClass);
     own(obj, name, value);
   }
   // Anchors. On the native side NSLayoutAnchor holds its item **weakly**, and on iOS it can't even
@@ -186,14 +189,6 @@
     const anchor = nativeGetObject(owner, name);
     own(anchor, 'item', owner);
     return anchor;
-  }
-  // A constraint strongly holds the anchors at both ends (native copies them; measured: an
-  // immutable anchor returns itself), and each anchor holds its view, so one constraint keeps both
-  // views alive.
-  function constraintOf(result, first, second) {
-    own(result, 'firstAnchor', first);
-    own(result, 'secondAnchor', second);
-    return result;
   }
 
   // When the parent changes, native automatically detaches the view from the old parent, and the
@@ -250,14 +245,6 @@
     }
     return toNumber(v, what);
   }
-  // Nullable array of numbers
-  function toNumbersOrNull(v, what) {
-    if (v == null) return null;
-    if (typeof v !== 'object' || typeof v[Symbol.iterator] !== 'function') {
-      throw new TypeError(what + ' must be an array of numbers or null, got ' + describeValue(v));
-    }
-    return Array.from(v, (item, i) => toNumber(item, what + '[' + i + ']'));
-  }
 
   function superviewOf(view) {
     if (handleOf(view) === undefined) return null;
@@ -267,11 +254,6 @@
   function parentControllerOf(vc) {
     if (handleOf(vc) === undefined) return null;
     return nativeGetObject(vc, 'parentViewController');
-  }
-  // The same thing on the gesture recognizer side: which view it is attached to now
-  function gestureViewOf(recognizer) {
-    if (handleOf(recognizer) === undefined) return null;
-    return nativeGetObject(recognizer, 'view');
   }
   // Methods with arguments. selector is the full ObjC selector; each method rebuilds it from the JS
   // form "first part + options".
@@ -333,17 +315,6 @@
   }
   // Writable property holding an array of native objects. The value is passed as one handle per
   // element, the same path as array arguments to methods
-  function nativeSetObjectArray(obj, name, values) {
-    requireNative(obj, name);
-    const list = Array.from(values || []);
-    const handles = list.map((v) => {
-      const h = handleOf(v);
-      if (v == null) return 0;
-      if (h === undefined) rejectUnbacked(v, name);
-      return h || 0;
-    });
-    native.setObjArray(handleOf(obj), name, handles);
-  }
   function nativeGetObjectArray(obj, name) {
     requireNative(obj, name);
     return native.getObjArray(handleOf(obj), name);
@@ -366,12 +337,6 @@
     const { values, handles } = splitArgs(args, className + '.' + selector);
     return JSON.parse(
       native.classCallValue(className, selector, values, handles));
-  }
-  // Class-level properties (ObjC's @property(class, readonly)). There is no instance; the class
-  // name locates it.
-  function nativeClassObject(className, name) {
-    const result = native.classObjProp(className, name);
-    return result === undefined ? null : result;
   }
   // Constructing a native object from JS: `this` exists first, then native creates the object and
   // binds it to `this`. The opposite direction from the wrapper factory, where the native object
@@ -434,28 +399,6 @@
     while (typeof c === 'function' && !nativeClassNames.has(c)) c = Object.getPrototypeOf(c);
     return typeof c === 'function' ? c : undefined;
   }
-  // The name of that class, for error messages: a subclass of a class that can't be new'd is
-  // reported under the native class's name
-  function nativeNameOf(newTarget) {
-    return nativeClassNames.get(nearestNative(newTarget)) || 'this class';
-  }
-
-  // Classes that only the runtime's wrapper factory can build (UIColor, CALayer, scenes…). The
-  // factory doesn't go through the constructor, so this throws unconditionally.
-  function nativeOnly(newTarget) {
-    throw new TypeError(
-      'Illegal constructor: ' + nativeNameOf(newTarget) + ' is created by the runtime, not by new');
-  }
-
-  // Empty shells in the inheritance chain: there is no usable init on the ObjC side, so they can't
-  // be constructed directly, but they must not block constructible subclasses. Inside a subclass's
-  // super(), new.target is the subclass; a JS subclass of the shell itself has nothing to build
-  // either.
-  function shellOnly(newTarget, cls, name) {
-    if (nearestNative(newTarget) === cls) {
-      throw new TypeError('Illegal constructor: ' + name + ' cannot be constructed');
-    }
-  }
 
   // ---- Structs ----
   // In ObjC structs are passed by value, and `view.frame.x = 10` is a compile error (it would
@@ -517,34 +460,25 @@
   Object.assign(ctx, {
     anchorOf,
     callWithBlock,
-    constraintOf,
     constructNative,
     defineNativeClass,
     describeValue,
     disown,
     extendNativePrototype,
-    gestureViewOf,
     handleOf,
     nativeCall,
     nativeCallAsync,
     nativeCallObject,
     nativeCallObjectArray,
-    nativeCallVoid,
     nativeClassCall,
     nativeClassCallValue,
     nativeClassNames,
-    nativeClassObject,
     nativeClasses,
     nativeGet,
     nativeGetObject,
     nativeGetObjectArray,
     nativeGetOwned,
-    nearestNative,
-    nativeNameOf,
-    nativeOnly,
     nativeSet,
-    nativeSetObject,
-    nativeSetObjectArray,
     registerBlock,
     releaseBlock,
     nativeSetOwned,
@@ -554,14 +488,12 @@
     ownedValue,
     parentControllerOf,
     requireNative,
-    shellOnly,
     subscribeNative,
     superviewOf,
     toBoolean,
     toInteger,
     toNumber,
     toNumberOrName,
-    toNumbersOrNull,
     toText,
     toTextOrNull,
   });

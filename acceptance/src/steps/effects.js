@@ -303,14 +303,16 @@ export function stepEffects(ctx) {
   plain.effect = blur;
   throws('effect 写视图被拒',
          // @ts-expect-error requires an effect
-         () => { plain.effect = new UIView(); }, 'effect needs a UIVisualEffect or null');
+         () => { plain.effect = new UIView(); },
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got UIView');
   throws('effect 写颜色对象被拒',
          // @ts-expect-error requires an effect
          () => { plain.effect = UIColor.systemBlueColor; },
-         'effect needs a UIVisualEffect or null');
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got UIColor');
   throws('effect 写样式名被拒（要的是效果对象）',
          // @ts-expect-error requires an effect
-         () => { plain.effect = 'systemMaterial'; }, 'effect needs a native object or null');
+         () => { plain.effect = 'systemMaterial'; },
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got "systemMaterial"');
   assert('被拒之后 effect 还是原来那个', plain.effect === blur, true);
 
   // ---- Giving an effect at construction ----

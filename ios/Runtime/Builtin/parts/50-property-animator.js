@@ -12,6 +12,7 @@
     callWithBlock,
     define,
     defineEventClass,
+    defineStructFields,
     describeValue,
     disown,
     extendNativePrototype,
@@ -21,14 +22,6 @@
     registerBlock,
     toNumber,
   } = ctx;
-
-  function defineStructFields(target, fields) {
-    for (const [k, v] of fields) {
-      Object.defineProperty(target, k, {
-        value: v, enumerable: true, writable: false, configurable: false,
-      });
-    }
-  }
 
   const num = (v) => (v === undefined ? 0 : toNumber(v, 'a struct field'));
   define(globalThis, 'CGVector', class CGVector {

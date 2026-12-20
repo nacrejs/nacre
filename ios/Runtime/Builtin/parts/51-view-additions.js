@@ -106,13 +106,13 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'maskView'); return nativeGetOwned(this, 'maskView'); },
-    set(value) { requireNative(this, 'maskView'); nativeSetOwned(this, 'maskView', value); },
+    set(value) { requireNative(this, 'maskView'); nativeSetOwned(this, 'maskView', value, 'UIView'); },
   });
   Object.defineProperty(UIView.prototype, 'tintColor', {
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'tintColor'); return nativeGetOwned(this, 'tintColor'); },
-    set(value) { requireNative(this, 'tintColor'); nativeSetOwned(this, 'tintColor', value); },
+    set(value) { requireNative(this, 'tintColor'); nativeSetOwned(this, 'tintColor', value, 'UIColor'); },
   });
   Object.defineProperty(UIView.prototype, 'tintAdjustmentMode', {
     configurable: true,
@@ -168,7 +168,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'largeContentImage'); return nativeGetOwned(this, 'largeContentImage'); },
-    set(value) { requireNative(this, 'largeContentImage'); nativeSetOwned(this, 'largeContentImage', value); },
+    set(value) { requireNative(this, 'largeContentImage'); nativeSetOwned(this, 'largeContentImage', value, 'UIImage'); },
   });
   Object.defineProperty(UIView.prototype, 'scalesLargeContentImage', {
     configurable: true,
@@ -229,13 +229,13 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'background'); return nativeGetOwned(this, 'background'); },
-    set(value) { requireNative(this, 'background'); nativeSetOwned(this, 'background', value); },
+    set(value) { requireNative(this, 'background'); nativeSetOwned(this, 'background', value, 'UIImage'); },
   });
   Object.defineProperty(UITextField.prototype, 'disabledBackground', {
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'disabledBackground'); return nativeGetOwned(this, 'disabledBackground'); },
-    set(value) { requireNative(this, 'disabledBackground'); nativeSetOwned(this, 'disabledBackground', value); },
+    set(value) { requireNative(this, 'disabledBackground'); nativeSetOwned(this, 'disabledBackground', value, 'UIImage'); },
   });
   Object.defineProperty(UITextField.prototype, 'allowsEditingTextAttributes', {
     configurable: true,
@@ -247,7 +247,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'leftView'); return nativeGetOwned(this, 'leftView'); },
-    set(value) { requireNative(this, 'leftView'); nativeSetOwned(this, 'leftView', value); },
+    set(value) { requireNative(this, 'leftView'); nativeSetOwned(this, 'leftView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'leftViewMode', {
     configurable: true,
@@ -259,7 +259,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'rightView'); return nativeGetOwned(this, 'rightView'); },
-    set(value) { requireNative(this, 'rightView'); nativeSetOwned(this, 'rightView', value); },
+    set(value) { requireNative(this, 'rightView'); nativeSetOwned(this, 'rightView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'rightViewMode', {
     configurable: true,
@@ -271,7 +271,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'inputView'); return nativeGetOwned(this, 'inputView'); },
-    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value); },
+    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'clearsOnInsertion', {
     configurable: true,
@@ -366,7 +366,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'inputView'); return nativeGetOwned(this, 'inputView'); },
-    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value); },
+    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value, 'UIView'); },
   });
   Object.defineProperty(UITextView.prototype, 'clearsOnInsertion', {
     configurable: true,

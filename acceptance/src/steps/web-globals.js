@@ -572,6 +572,8 @@ export function stepWebGlobals(ctx) {
   literal('克隆 Headers：抛 DataCloneError', () => structuredClone(new Headers()), '抛 DataCloneError');
   literal('克隆 Response：抛 DataCloneError', () => structuredClone(new Response('x')), '抛 DataCloneError');
   literal('克隆结构体（CGRect）：抛 DataCloneError', () => structuredClone(new CGRect(0, 0, 1, 1)), '抛 DataCloneError');
+  literal('克隆结构体（CATransform3D）：抛 DataCloneError', () => structuredClone(CATransform3D.identity), '抛 DataCloneError');
+  literal('克隆结构体（CGVector）：抛 DataCloneError', () => structuredClone(new CGVector(1, 2)), '抛 DataCloneError');
   literal('克隆 TextEncoder：抛 DataCloneError', () => structuredClone(new TextEncoder()), '抛 DataCloneError');
   literal('克隆 TextDecoder：抛 DataCloneError', () => structuredClone(new TextDecoder()), '抛 DataCloneError');
   assert('克隆原生对象的包装：报错里写了类名',
