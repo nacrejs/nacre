@@ -38,8 +38,8 @@ echo "Smoke test directory: $WORK"
 
 step() { echo; echo "== $1"; }
 
-step "Check the packages (without Android's maven/)"
-node "$ROOT/scripts/release.mjs" check-ios
+step "Check the iOS/shared packages"
+node "$ROOT/scripts/release.mjs" check-ios --ios-only
 
 step "Pack the tarballs"
 PACKAGES="ios cli types keychain local-authentication"
@@ -69,7 +69,7 @@ cat > main.js <<'EOF'
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

@@ -2,18 +2,22 @@
 // Script for publishing the npm packages. The packages live as-is in packages/<dir>/; all packages
 // share one version and are published together.
 //
-//   node scripts/release.mjs version <version>    change the version: every package, the
+//   node scripts/release.mjs version <version> [--ios-only]
+//                                                 change the version: every package, the
 //                                                 dependencies between packages, the version
-//                                                 written into the frameworks
+//                                                 written into the frameworks (--ios-only leaves
+//                                                 Android packages and examples untouched)
 //   node scripts/release.mjs check                check that every package is complete, and that
 //                                                 the examples type-check and bundle against them
 //                                                 (installs their other dependencies from npm into
 //                                                 a temporary directory); changes nothing
 //   node scripts/release.mjs check-examples       only the examples part of check
-//   node scripts/release.mjs check-ios            the same, without what Android builds
+//   node scripts/release.mjs check-ios [--ios-only]
+//                                                 the same, without what Android builds
 //                                                 (maven/): for the macOS job, which doesn't
 //                                                 build it. check-android checks that part
-//   node scripts/release.mjs pack [dir]           check, then pack each package to publish
+//   node scripts/release.mjs pack [--ios-only] [dir]
+//                                                 check, then pack each package to publish
 //                                                 into a tarball (default build/npm)
 //   node scripts/release.mjs pending              list the packages whose version is not on
 //                                                 npm yet, one per line
@@ -79,9 +83,16 @@ function readPackages(root) {
     });
 }
 
+/** Whether a package directory belongs to Android rather than iOS/shared deliverables */
+function isAndroidPackage(root, dir) {
+  return dir === ANDROID_DIR || fs.existsSync(path.join(root, 'packages', dir, 'nacre-android.json'));
+}
+
 /** The packages to publish, in publishing order */
-export function publishOrder(root) {
-  const publishable = readPackages(root).filter((p) => p.pkg.private !== true);
+export function publishOrder(root, { iosOnly = false } = {}) {
+  const publishable = readPackages(root).filter(
+    (p) => p.pkg.private !== true && (!iosOnly || !isAndroidPackage(root, p.dir)),
+  );
   const rank = (p) => (FIRST.includes(p.name) ? FIRST.indexOf(p.name) : FIRST.length);
   return publishable.sort((a, b) => rank(a) - rank(b) || (a.name < b.name ? -1 : 1));
 }
@@ -170,10 +181,10 @@ function isPublishedOnNpm(name, version) {
  * Whether the version written into the prebuilt framework is right: it will not match if the
  * version was changed without rebuilding
  */
-function checkFrameworkVersions(root, version) {
+function checkFrameworkVersions(root, version, { iosOnly = false } = {}) {
   const want = frameworkVersion(version);
   const problems = [];
-  for (const p of publishOrder(root)) {
+  for (const p of publishOrder(root, { iosOnly })) {
     for (const file of (p.pkg.files || []).filter((f) => f.endsWith('.xcframework'))) {
       const name = path.basename(file, '.xcframework');
       const plist = path.join(p.at, file, 'ios-arm64', name + '.framework', 'Info.plist');
@@ -558,10 +569,11 @@ function runExampleChecks(root) {
  * Change the version. Everything is read and computed first, then written together, so an error
  * midway does not leave a half-changed state
  */
-export function setVersion(root, version) {
+export function setVersion(root, version, { iosOnly = false } = {}) {
   const core = frameworkVersion(version);
   const writes = [];
   for (const p of readPackages(root)) {
+    if (iosOnly && (p.pkg.private === true || isAndroidPackage(root, p.dir))) continue;
     p.pkg.version = version;
     for (const section of ['dependencies', 'peerDependencies']) {
       for (const name of Object.keys(p.pkg[section] || {})) {
@@ -577,45 +589,47 @@ export function setVersion(root, version) {
   writes.push([project, fs.readFileSync(project, 'utf8')
     .replace(/(MARKETING_VERSION: )"[^"]*"/g, '$1"' + core + '"')
     .replace(/(NACRE_VERSION: )"[^"]*"/g, '$1"' + version + '"')]);
-  // The runtime version in the Android manifest. The manifest has comments and blank lines, so only
-  // this one value is replaced
-  const androidManifest = path.join(root, 'packages', ANDROID_DIR, 'nacre-android.json');
-  if (fs.existsSync(androidManifest)) {
-    const text = fs.readFileSync(androidManifest, 'utf8');
-    if (!RUNTIME_VERSION.test(text)) throw new Error(androidManifest + ' has no runtimeVersion');
-    writes.push([androidManifest, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
-  }
-  // The runtime version each Android module package is compiled against: the only runtimeVersion in
-  // its manifest, inside requires
-  for (const p of androidModulePackages(root)) {
-    const file = path.join(p.at, 'nacre-android.json');
-    const text = fs.readFileSync(file, 'utf8');
-    if (!RUNTIME_VERSION.test(text)) throw new Error(file + ' has no requires.runtimeVersion');
-    writes.push([file, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
-  }
-  // The examples install the published packages by exact version: every @nacrejs dependency in every
-  // package.json of theirs (the example projects, and native module packages inside them)
-  for (const file of exampleFiles(root, 'package.json')) {
-    const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
-    let changed = false;
-    for (const section of DEPENDENCY_SECTIONS) {
-      for (const name of Object.keys(pkg[section] || {})) {
-        if (name.startsWith(SCOPE)) { pkg[section][name] = version; changed = true; }
-      }
+  if (!iosOnly) {
+    // The runtime version in the Android manifest. The manifest has comments and blank lines, so only
+    // this one value is replaced
+    const androidManifest = path.join(root, 'packages', ANDROID_DIR, 'nacre-android.json');
+    if (fs.existsSync(androidManifest)) {
+      const text = fs.readFileSync(androidManifest, 'utf8');
+      if (!RUNTIME_VERSION.test(text)) throw new Error(androidManifest + ' has no runtimeVersion');
+      writes.push([androidManifest, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
     }
-    if (changed) writes.push([file, JSON.stringify(pkg, null, 2) + '\n']);
-  }
-  // A native module package inside an example is compiled against the runtime of this version
-  for (const file of exampleFiles(root, 'nacre-android.json')) {
-    const text = fs.readFileSync(file, 'utf8');
-    if (RUNTIME_VERSION.test(text)) writes.push([file, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
+    // The runtime version each Android module package is compiled against: the only runtimeVersion in
+    // its manifest, inside requires
+    for (const p of androidModulePackages(root)) {
+      const file = path.join(p.at, 'nacre-android.json');
+      const text = fs.readFileSync(file, 'utf8');
+      if (!RUNTIME_VERSION.test(text)) throw new Error(file + ' has no requires.runtimeVersion');
+      writes.push([file, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
+    }
+    // The examples install the published packages by exact version: every @nacrejs dependency in every
+    // package.json of theirs (the example projects, and native module packages inside them)
+    for (const file of exampleFiles(root, 'package.json')) {
+      const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+      let changed = false;
+      for (const section of DEPENDENCY_SECTIONS) {
+        for (const name of Object.keys(pkg[section] || {})) {
+          if (name.startsWith(SCOPE)) { pkg[section][name] = version; changed = true; }
+        }
+      }
+      if (changed) writes.push([file, JSON.stringify(pkg, null, 2) + '\n']);
+    }
+    // A native module package inside an example is compiled against the runtime of this version
+    for (const file of exampleFiles(root, 'nacre-android.json')) {
+      const text = fs.readFileSync(file, 'utf8');
+      if (RUNTIME_VERSION.test(text)) writes.push([file, text.replace(RUNTIME_VERSION, '$1' + JSON.stringify(version))]);
+    }
   }
   for (const [file, text] of writes) fs.writeFileSync(file, text);
   return writes.length;
 }
 
-function currentVersion(root) {
-  const first = publishOrder(root)[0];
+function currentVersion(root, { iosOnly = false } = {}) {
+  const first = publishOrder(root, { iosOnly })[0];
   if (!first) throw new Error('no packages to publish under packages/');
   return first.pkg.version;
 }
@@ -623,25 +637,27 @@ function currentVersion(root) {
 /**
  * Whether the whole repository is ready to publish. Returns a list of problems.
  * @param {string} root repository root
- * @param {{ androidBuilt?: boolean, examples?: boolean }} [options] androidBuilt: false leaves out
- *   what Android builds (maven/ of @nacrejs/android), for where it isn't built; check-android checks
- *   it where it is. examples: also check the examples (without installing anything); only check
- *   does, not check-ios, which runs on pull requests
+ * @param {{ androidBuilt?: boolean, examples?: boolean, iosOnly?: boolean }} [options] androidBuilt:
+ *   false leaves out what Android builds (maven/ of @nacrejs/android), for where it isn't built;
+ *   check-android checks it where it is. examples: also check the examples (without installing
+ *   anything); only check does, not check-ios, which runs on pull requests. iosOnly: only check
+ *   iOS/shared packages, ignoring Android package versions and manifests.
  */
-export function checkAll(root, { androidBuilt = true, examples = false } = {}) {
-  const version = currentVersion(root);
+export function checkAll(root, { androidBuilt = true, examples = false, iosOnly = false } = {}) {
+  const version = currentVersion(root, { iosOnly });
   parseVersion(version);
   // Only check what @nacrejs/android has built when it is to be published; otherwise only check the
   // manifest's version
-  const android = readPackages(root).find((p) => p.dir === ANDROID_DIR);
+  const android = iosOnly ? null : readPackages(root).find((p) => p.dir === ANDROID_DIR);
   const androidModules = new Set(androidModulePackages(root).map((p) => p.dir));
   const unbuilt = (dir) => ((dir === ANDROID_DIR || androidModules.has(dir)) && !androidBuilt ? ['maven'] : []);
+  const packages = readPackages(root).filter((p) => !iosOnly || !isAndroidPackage(root, p.dir));
   return [
-    ...readPackages(root).flatMap((p) => checkPackage(root, p.dir, version, { unbuilt: unbuilt(p.dir) })),
-    ...checkFrameworkVersions(root, version),
+    ...packages.flatMap((p) => checkPackage(root, p.dir, version, { unbuilt: unbuilt(p.dir) })),
+    ...checkFrameworkVersions(root, version, { iosOnly }),
     ...(android ? checkAndroid(root, version, { built: androidBuilt && android.pkg.private !== true }) : []),
-    ...checkAndroidModules(root, version),
-    ...(examples ? checkExamples(root, version) : []),
+    ...(iosOnly ? [] : checkAndroidModules(root, version)),
+    ...(examples && !iosOnly ? checkExamples(root, version) : []),
   ];
 }
 
@@ -651,8 +667,8 @@ function annotate(text) {
   if (process.env.GITHUB_ACTIONS === 'true') console.log('::error::' + text.replace(/\r?\n/g, ' '));
 }
 
-function requireClean(root) {
-  const problems = checkAll(root);
+function requireClean(root, { iosOnly = false } = {}) {
+  const problems = checkAll(root, { androidBuilt: !iosOnly, examples: false, iosOnly });
   if (problems.length > 0) {
     console.error('Found ' + problems.length + ' problem(s); fix them first:');
     for (const problem of problems) { console.error('  - ' + problem); annotate(problem); }
@@ -665,22 +681,32 @@ function main(argv) {
   const [command, ...rest] = argv;
 
   if (command === 'version') {
-    if (rest.length !== 1) { console.error('usage: release.mjs version <version>'); process.exit(1); }
-    const count = setVersion(root, rest[0]);
-    console.log('Version set to ' + rest[0] + ' (frameworks get ' + frameworkVersion(rest[0]) + '), ' + count + ' files changed');
-    console.log('If the framework version changed, rerun ios/scripts/build-xcframework.sh; for Android, rerun android/scripts/build-maven.sh');
+    const iosOnly = rest.includes('--ios-only');
+    const args = rest.filter((arg) => arg !== '--ios-only');
+    if (args.length !== 1) { console.error('usage: release.mjs version <version> [--ios-only]'); process.exit(1); }
+    const count = setVersion(root, args[0], { iosOnly });
+    console.log('Version set to ' + args[0] + ' (frameworks get ' + frameworkVersion(args[0]) + '), ' + count + ' files changed' +
+                (iosOnly ? ' (iOS/shared only)' : ''));
+    console.log('If the framework version changed, rerun ios/scripts/build-xcframework.sh' +
+                (iosOnly ? '' : '; for Android, rerun android/scripts/build-maven.sh'));
     return;
   }
 
   if (command === 'check' || command === 'check-ios') {
-    const version = currentVersion(root);
+    const iosOnly = command === 'check-ios' && rest.includes('--ios-only');
+    const extra = rest.filter((arg) => !(command === 'check-ios' && arg === '--ios-only'));
+    if (extra.length > 0) {
+      console.error('usage: release.mjs ' + command + (command === 'check-ios' ? ' [--ios-only]' : ''));
+      process.exit(1);
+    }
+    const version = currentVersion(root, { iosOnly });
     const full = command === 'check';
-    const problems = checkAll(root, { androidBuilt: full, examples: full });
+    const problems = checkAll(root, { androidBuilt: full, examples: full, iosOnly });
     if (full) problems.push(...runExampleChecks(root));
     for (const problem of problems) { console.log('  - ' + problem); annotate(problem); }
     console.log(problems.length === 0
-      ? 'Complete' + (full ? '' : ' (without Android\'s maven/ and the examples)') + ': ' +
-        publishOrder(root).length + ' packages' + (full ? ', ' + findExamples(root).length + ' examples' : '') +
+      ? 'Complete' + (iosOnly ? ' (iOS/shared only)' : full ? '' : ' (without Android\'s maven/ and the examples)') + ': ' +
+        publishOrder(root, { iosOnly }).length + ' packages' + (full ? ', ' + findExamples(root).length + ' examples' : '') +
         ', version ' + version + ', dist-tag ' + tagFor(version)
       : 'Found ' + problems.length + ' problem(s)');
     process.exit(problems.length === 0 ? 0 : 1);
@@ -706,11 +732,14 @@ function main(argv) {
   }
 
   if (command === 'pack') {
-    requireClean(root);
-    const out = path.resolve(rest[0] || path.join(root, 'build', 'npm'));
+    const iosOnly = rest.includes('--ios-only');
+    const args = rest.filter((arg) => arg !== '--ios-only');
+    if (args.length > 1) { console.error('usage: release.mjs pack [--ios-only] [dir]'); process.exit(1); }
+    requireClean(root, { iosOnly });
+    const out = path.resolve(args[0] || path.join(root, 'build', 'npm'));
     fs.rmSync(out, { recursive: true, force: true });
     fs.mkdirSync(out, { recursive: true });
-    for (const p of publishOrder(root)) {
+    for (const p of publishOrder(root, { iosOnly })) {
       const result = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', out],
                                              { cwd: p.at, encoding: 'utf8' }))[0];
       console.log(p.name.padEnd(36) + (result.size / 1048576).toFixed(2).padStart(6) + ' MB  ' +
@@ -755,7 +784,7 @@ function main(argv) {
     return;
   }
 
-  console.error('usage: release.mjs version <version> | check | check-ios | check-android | check-examples | pack [dir] | pending | publish [--dry-run]');
+  console.error('usage: release.mjs version <version> [--ios-only] | check | check-ios [--ios-only] | check-android | check-examples | pack [--ios-only] [dir] | pending | publish [--dry-run]');
   process.exit(1);
 }
 

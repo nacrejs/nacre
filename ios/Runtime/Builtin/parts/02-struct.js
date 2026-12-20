@@ -84,7 +84,7 @@
   // Directional edge insets. The only difference from UIEdgeInsets is left/right: leading is the
   // side where text starts (left in left-to-right languages), trailing the side where it ends
   const NSDirectionalEdgeInsets = define(globalThis, 'NSDirectionalEdgeInsets',
-                                         class NSDirectionalEdgeInsets {
+    class NSDirectionalEdgeInsets {
     constructor(top, leading, bottom, trailing) {
       defineStructFields(this, [['top', num(top)], ['leading', num(leading)],
                                 ['bottom', num(bottom)], ['trailing', num(trailing)]]);
@@ -107,11 +107,11 @@
   // them itself, and only the six numbers cross the bridge. This sidesteps the question of how to
   // expose C functions.
   const CGAffineTransform = define(globalThis, 'CGAffineTransform',
-                                   class CGAffineTransform {
-    constructor(a, b, c, d, tx, ty) {
-      defineStructFields(this, [['a', num(a)], ['b', num(b)], ['c', num(c)],
-                                ['d', num(d)], ['tx', num(tx)], ['ty', num(ty)]]);
-    }
+    class CGAffineTransform {
+      constructor(a, b, c, d, tx, ty) {
+        defineStructFields(this, [['a', num(a)], ['b', num(b)], ['c', num(c)],
+                                  ['d', num(d)], ['tx', num(tx)], ['ty', num(ty)]]);
+      }
 
     /** Identity matrix: changes nothing */
     static get identity() { return new CGAffineTransform(1, 0, 0, 1, 0, 0); }

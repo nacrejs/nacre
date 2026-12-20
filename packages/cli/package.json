@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/cli",
-  "version": "0.0.6-rc.2",
+  "version": "0.1.0-beta.1",
   "description": "Nacre's command-line tool: creates a project, generates its native project, and builds and runs the app",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",
