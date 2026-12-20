@@ -48,6 +48,8 @@ export function readSurface(repo, { capabilities = false } = {}) {
     construct: () => nextHandle++,
     timeOrigin: () => 0,
     now: () => 0,
+    eventListenerTypes: () => [],
+    hasEventListener: () => false,
   };
   const native = new Proxy({}, {
     get: (_, key) => (...args) => (answers[key] ? answers[key](...args) : undefined),
@@ -62,6 +64,17 @@ export function readSurface(repo, { capabilities = false } = {}) {
   ctx = vm.runInContext('({})', sandbox);
 
   const before = new Set(vm.runInContext('Object.getOwnPropertyNames(globalThis)', sandbox));
+  // Native Event and EventTarget are installed by C++ Engine before 00-core.js runs.
+  vm.runInContext(
+    'globalThis.Event = class Event {' +
+    '  constructor(type, options) { this.type = String(type); this.cancelable = Boolean(options && options.cancelable); }' +
+    '  get target() { return null; } get currentTarget() { return null; } get defaultPrevented() { return false; }' +
+    '  preventDefault() {} stopPropagation() {} stopImmediatePropagation() {}' +
+    '};' +
+    'globalThis.EventTarget = class EventTarget {' +
+    '  addEventListener() {} removeEventListener() {} dispatchEvent() { return true; }' +
+    '};',
+    sandbox);
   const registered = new Map(); // JS class name -> class
   const failures = [];
   for (const [name, file] of parts) {

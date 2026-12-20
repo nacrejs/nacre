@@ -7,7 +7,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, kHandle, kListeners, native } = ctx;
+  const { define, kHandle, native } = ctx;
 
   const nativeClasses = Object.create(null);
   // Reverse lookup: class -> native class name. Construction uses it to tell whether the class
@@ -375,12 +375,11 @@
   //                                                 prototype chain, no internal state at all.
   //                                                 Chrome reports Illegal invocation for this,
   //                                                 and we match it
-  // The test is kListeners: it is installed by EventTarget's constructor (and by the wrapper
-  // factory) and is missing on objects that bypassed construction.
+  // The test is isPlatformObject: native classes and EventTarget instances carry V8 internal
+  // fields, whereas objects created by Object.create(X.prototype) have none.
   function requireNative(obj, what) {
     if (handleOf(obj) !== undefined) return;
-    if (obj[kListeners] === undefined &&
-        !(typeof native.isPlatformObject === 'function' && native.isPlatformObject(obj))) {
+    if (!(typeof native.isPlatformObject === 'function' && native.isPlatformObject(obj))) {
       throw new TypeError(what + ': Illegal invocation');
     }
     throw new TypeError(

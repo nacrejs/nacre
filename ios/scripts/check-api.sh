@@ -328,7 +328,15 @@ plain = set(re.findall(r"define\(globalThis,\s*'(\w+)'", js))
 # Event classes are defined with ctx.defineEventClass('name', …), which attaches them to the
 # global itself
 EVENT_CLASSES = set(re.findall(r"defineEventClass\(\s*'(\w+)'", js))
-js_all = set(J) | {p for p in plain if p[0].isupper()} | EVENT_CLASSES
+# Event and EventTarget are installed directly by C++ Engine::InstallNativeEventAndTarget
+_engine_cpp = open('core/engine/Engine.cpp').read()
+_et_match = re.search(r'void InstallNativeEventAndTarget\([^)]*\)\s*\{', _engine_cpp)
+ENGINE_CLASSES = (set(re.findall(r'ctx->Global\(\)->DefineOwnProperty\(\s*ctx,\s*V8Str\(\s*isolate,\s*"(\w+)"',
+                                 braced_body(_engine_cpp, _et_match.end())))
+                  if _et_match else set())
+if not ENGINE_CLASSES:
+    complain('script', 'no Event / EventTarget extracted from core/engine/Engine.cpp, check-api.sh needs updating')
+js_all = set(J) | {p for p in plain if p[0].isupper()} | EVENT_CLASSES | ENGINE_CLASSES
 # If either parser came back empty the class comparison is meaningless; they have already reported
 # their own failure
 if J and D:

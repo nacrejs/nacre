@@ -1691,6 +1691,8 @@ struct Engine::Impl {
         {"subscribe", NativeSubscribe},
         {"callAsync", NativeCallAsync},
         {"isPlatformObject", NativeIsPlatformObject},
+        {"eventListenerTypes", NativeEventListenerTypes},
+        {"hasEventListener", NativeHasEventListener},
         {"handleOf", NativeHandleOf},
         {"markLegacyClass", NativeMarkLegacyClass},
         {"setSubscribeSymbol", NativeSetSubscribeSymbol},
@@ -1711,6 +1713,65 @@ struct Engine::Impl {
         info.Length() > 0 && info[0]->IsObject() &&
         info[0].As<v8::Object>()->InternalFieldCount() > 0;
     info.GetReturnValue().Set(is_platform);
+  }
+
+  static void NativeEventListenerTypes(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    v8::Isolate* isolate = info.GetIsolate();
+    Impl* self = From(isolate);
+    v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+    if (info.Length() < 1 || !info[0]->IsObject()) {
+      info.GetReturnValue().Set(v8::Array::New(isolate, 0));
+      return;
+    }
+    v8::Local<v8::Object> target = info[0].As<v8::Object>();
+    if (target->InternalFieldCount() < kObjSlotCount || self->event_target_template.IsEmpty() ||
+        !self->event_target_template.Get(isolate)->HasInstance(target)) {
+      info.GetReturnValue().Set(v8::Array::New(isolate, 0));
+      return;
+    }
+    v8::Local<v8::Value> slot2 = GetFieldSafe(target, 2);
+    if (!slot2->IsMap()) {
+      info.GetReturnValue().Set(v8::Array::New(isolate, 0));
+      return;
+    }
+    v8::Local<v8::Array> pairs = slot2.As<v8::Map>()->AsArray();
+    uint32_t pair_len = pairs->Length();
+    v8::Local<v8::Array> keys = v8::Array::New(isolate, pair_len / 2);
+    for (uint32_t i = 0; i < pair_len; i += 2) {
+      v8::Local<v8::Value> k;
+      if (pairs->Get(ctx, i).ToLocal(&k)) {
+        (void)keys->Set(ctx, i / 2, k);
+      }
+    }
+    info.GetReturnValue().Set(keys);
+  }
+
+  static void NativeHasEventListener(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    v8::Isolate* isolate = info.GetIsolate();
+    Impl* self = From(isolate);
+    v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
+    if (info.Length() < 2 || !info[0]->IsObject()) {
+      info.GetReturnValue().Set(false);
+      return;
+    }
+    v8::Local<v8::Object> target = info[0].As<v8::Object>();
+    if (target->InternalFieldCount() < kObjSlotCount || self->event_target_template.IsEmpty() ||
+        !self->event_target_template.Get(isolate)->HasInstance(target)) {
+      info.GetReturnValue().Set(false);
+      return;
+    }
+    v8::Local<v8::Value> slot2 = GetFieldSafe(target, 2);
+    if (!slot2->IsMap()) {
+      info.GetReturnValue().Set(false);
+      return;
+    }
+    v8::TryCatch try_catch(isolate);
+    v8::Local<v8::String> type_str;
+    if (!info[1]->ToString(ctx).ToLocal(&type_str)) {
+      try_catch.ReThrow();
+      return;
+    }
+    info.GetReturnValue().Set(slot2.As<v8::Map>()->Has(ctx, type_str).FromMaybe(false));
   }
 
   static void NativeHandleOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -3363,7 +3424,7 @@ Engine::Engine(EngineHost host) : impl_(std::make_unique<Impl>()) {
   v8::Context::Scope context_scope(ctx);
 
   impl_->InstallConsole(ctx);
-  if (impl_->host.use_native_event_target) impl_->InstallNativeEventAndTarget(ctx);
+  impl_->InstallNativeEventAndTarget(ctx);
   impl_->InstallNativeBridge(ctx);
   impl_->context.Reset(impl_->isolate, ctx);
 }
@@ -3709,8 +3770,7 @@ void Engine::EmitObjectEvent(const NativeObjectRef& target, const std::string& t
   v8::Context::Scope context_scope(ctx);
 
   if (impl_->object_event_sink.IsEmpty()) {
-    if (!impl_->host.use_native_event_target || impl_->event_template.IsEmpty() ||
-        !impl_->HasWrapper(target.ptr)) {
+    if (impl_->event_template.IsEmpty() || !impl_->HasWrapper(target.ptr)) {
       return;
     }
     v8::Local<v8::Object> wrapper = impl_->WrapNative(ctx, target);

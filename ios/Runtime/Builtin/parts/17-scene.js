@@ -15,7 +15,6 @@
     dispatchEventOn,
     extendNativePrototype,
     handleOf,
-    initWrapper,
     kHandle,
     nativeCall,
     nativeCallAsync,
@@ -290,7 +289,7 @@
     }
     const wrapper = Cls.prototype instanceof EventTarget
       ? Reflect.construct(typeof Base === 'function' ? Base : EventTarget, [], Cls)
-      : initWrapper(Object.create(Cls.prototype));
+      : Object.create(Cls.prototype);
     Object.defineProperty(wrapper, kHandle, { value: handle });
     return wrapper;
   });

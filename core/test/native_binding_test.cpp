@@ -386,7 +386,6 @@ int main() {
   TestTracker tracker;
 
   nacre::EngineHost host;
-  host.use_native_event_target = true;
   host.log = [&tracker](nacre::LogLevel lvl, const std::string& msg) {
     tracker.logs.push_back(msg);
     if (lvl == nacre::LogLevel::Error) std::fprintf(stderr, "LOG[ERR]: %s\n", msg.c_str());
@@ -532,6 +531,32 @@ int main() {
     try { Object.create(EventTarget.prototype).addEventListener('a', () => {}); }
     catch (e) { illegal = e instanceof TypeError && e.message.includes('Illegal invocation'); }
     if (!illegal) throw new Error('Object.create(EventTarget) must throw Illegal invocation');
+
+    // eventListenerTypes / hasEventListener helpers & isPlatformObject on Event/EventTarget
+    if (__nacre_native.isPlatformObject(ev) !== true || __nacre_native.isPlatformObject(et) !== true) {
+      throw new Error('isPlatformObject must be true for Event and EventTarget');
+    }
+    const lt = new EventTarget();
+    const ltFn = () => {};
+    if (__nacre_native.eventListenerTypes(lt).length !== 0 ||
+        __nacre_native.hasEventListener(lt, 'tap') !== false) {
+      throw new Error('fresh EventTarget should report no listeners');
+    }
+    lt.addEventListener('tap', ltFn);
+    lt.addEventListener('press', ltFn);
+    if (__nacre_native.hasEventListener(lt, 'tap') !== true ||
+        __nacre_native.eventListenerTypes(lt).join(',') !== 'tap,press') {
+      throw new Error('eventListenerTypes mismatch: ' + __nacre_native.eventListenerTypes(lt));
+    }
+    lt.removeEventListener('tap', ltFn);
+    if (__nacre_native.hasEventListener(lt, 'tap') !== false ||
+        __nacre_native.eventListenerTypes(lt).join(',') !== 'press') {
+      throw new Error('eventListenerTypes after remove mismatch');
+    }
+    if (__nacre_native.eventListenerTypes({}).length !== 0 ||
+        __nacre_native.hasEventListener({}, 'tap') !== false) {
+      throw new Error('non-EventTarget should safely report empty listeners');
+    }
   )JS"}), "Event & EventTarget tests");
 
   // 2. Class inheritance, @available -> undefined, properties, methods, conversions, errors.

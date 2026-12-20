@@ -38,12 +38,8 @@ struct CryptoRequest {
   std::vector<std::vector<uint8_t>> inputs;
 };
 
-// Capabilities the engine needs from the host (the iOS layer)
+// Capabilities the engine needs from the host
 struct EngineHost {
-  // Installs native C++ Event / EventTarget templates at engine startup (replacing JS ones in
-  // 00-core.js when enabled).
-  bool use_native_event_target = false;
-
   // Output of console.*
   std::function<void(LogLevel level, const std::string& message)> log;
 

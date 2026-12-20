@@ -258,7 +258,6 @@ nacre::NativeObjectRef CreateBlob(
     double t1 = NowMs();
 
     nacre::EngineHost host;
-    host.use_native_event_target = true;
     host.log = WriteJSLog;
     host.app_info_json = [snapshot]() { return snapshot->infoJSON; };
     host.app_environment_json = [snapshot]() {

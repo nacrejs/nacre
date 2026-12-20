@@ -47,7 +47,6 @@
     enumArgument,
     eventClasses,
     kHandle,
-    kListeners,
     kOwner,
     kSubscribe,
     kView,
@@ -289,7 +288,7 @@
     if (standIn === null) return;
     nativeSet(standIn, name, clickableOut(view, name, listening));
   }
-  const listens = (view, type) => view[kListeners].has(type);
+  const listens = (view, type) => native.hasEventListener(view, type);
 
   // Order on attach: after the text group's isTextSelectable (580)
   const plainState = (name, initial, order) => defineViewState(View, name, {
@@ -407,7 +406,7 @@
     Object.defineProperty(standIn, kHandle, { value: handle });
     rec.standIn = standIn;
     for (const [name, value] of rec.values) nativeSet(standIn, name, value);
-    for (const type of detector[kListeners].keys()) {
+    for (const type of native.eventListenerTypes(detector)) {
       if (rec.types.has(type)) native.subscribe(handle, type, true);
     }
   }

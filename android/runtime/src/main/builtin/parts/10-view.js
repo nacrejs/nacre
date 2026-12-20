@@ -40,7 +40,6 @@
     describeValue,
     enumProperty,
     kHandle,
-    kListeners,
     kOwner,
     kSubscribe,
     kView,
@@ -477,7 +476,7 @@
   // Install the listeners recorded in JS on native (on), or remove them. Each group's [kSubscribe]
   // calls subscribeNative, which subscribes on the stand-in when the view has one
   function listen(view, on) {
-    for (const type of view[kListeners].keys()) {
+    for (const type of native.eventListenerTypes(view)) {
       try {
         view[kSubscribe](type, on);
       } catch (err) {
