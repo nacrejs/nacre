@@ -171,8 +171,8 @@ tabs.viewControllers = [home, nav, profile];
 ## Changing the color of the selected tab
 
 ```js
-tabs.tabBar.tintColor = 'systemPink';
-tabs.tabBar.unselectedItemTintColor = 'systemGray';
+tabs.tabBar.tintColor = UIColor.systemPinkColor;
+tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 ```
 
 **Effect**: the selected tab (icon and text) is pink, and the others are gray. **The actual color effect is not verified in the simulator**; reading and writing the two properties have been checked.

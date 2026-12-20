@@ -22,7 +22,7 @@ Nacre 是 iOS 上的 JavaScript 运行时。App 的全部逻辑和界面由一�
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 });
@@ -190,11 +190,10 @@ button.addEventListener('click', (e) => {
 - 系统不接受的调用也抛 `TypeError`，不会让 App 退出。比如把一个视图加成它自己的子视图，报错是 `addSubview: raised NSInvalidArgumentException: Can't add self as subview`，冒号后面是系统给的原因。这类错误出现时，系统那一侧的状态可能已经不一致，应当修掉引起它的代码，不要靠 `try` / `catch` 继续运行。
 - 没被捕获的异常和没被处理的 `Promise` 拒绝不会让 App 退出。运行时把它们输出到控制台，App 继续运行。要统一处理，在 [`application`](application.md) 上监听 `error` 和 `unhandledrejection`。
 
-有三处不抛：
+有两处不抛：
 
-- 颜色字符串写错只输出警告，保留原来的颜色。见[颜色](ui-color.md)。
 - 给枚举属性写了不认识的值（`label.textAlignment = 'centre'`）只输出警告，属性保持原来的值。警告里列出全部可用的值。见[枚举](enums.md)。
-- 属性名拼错不报错。`view.backgroundColour = 'red'` 只是在这个 JS 对象上多加了一个普通属性，界面不变。这类错误由类型检查发现：装上 `@nacrejs/types` 之后，编辑器会在这一行报错并提示正确的名字。
+- 属性名拼错不报错。`view.backgroundColour = UIColor.redColor` 只是在这个 JS 对象上多加了一个普通属性，界面不变。这类错误由类型检查发现：装上 `@nacrejs/types` 之后，编辑器会在这一行报错并提示正确的名字。
 
 ## 传进来的值怎么转换
 

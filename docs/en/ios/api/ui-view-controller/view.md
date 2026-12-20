@@ -23,7 +23,7 @@ A [`UIView`](../ui-view.md).
 
 ```js
 const page = new UIViewController();
-page.view.backgroundColor = 'systemBackground';
+page.view.backgroundColor = UIColor.systemBackgroundColor;
 
 const label = new UILabel();
 label.text = 'Hello';

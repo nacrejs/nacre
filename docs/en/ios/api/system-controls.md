@@ -31,8 +31,8 @@ Also inherits properties from [`UIControl`](ui-control.md) and [`UIView`](ui-vie
 | [`selectedColor`](system-controls/selectedcolor.md) | The selected color |
 | [`title`](system-controls/title.md) | The title of the color picker panel |
 | [`supportsAlpha`](system-controls/supportsalpha.md) | Whether opacity can be adjusted in the panel |
-| [`supportsEyedropper`](system-controls/supportseyedropper.md) | Whether the panel has an eyedropper |
-| [`maximumLinearExposure`](system-controls/maximumlinearexposure.md) | The maximum linear exposure of colors selectable in the panel |
+| [`supportsEyedropper`](system-controls/supportseyedropper.md) | Whether the panel has an eyedropper (`@since iOS 26.0`; returns `undefined` on older iOS) |
+| [`maximumLinearExposure`](system-controls/maximumlinearexposure.md) | The maximum linear exposure of colors selectable in the panel (`@since iOS 26.0`; returns `undefined` on older iOS) |
 
 ## Instance methods
 
@@ -56,13 +56,13 @@ Starting from a blank app, place a color well in the center of the screen.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const well = new UIColorWell();
   well.title = 'Pick a color';
-  well.selectedColor = 'systemOrange';
+  well.selectedColor = UIColor.systemOrangeColor;
   well.addEventListener('change', () => {
     console.log('Picked', well.selectedColor);
   });
@@ -92,7 +92,7 @@ This code hasn't been run as a whole in the simulator. Placing it on screen and 
 | --- | --- |
 | `[[UIColorWell alloc] init]` | `new UIColorWell()` |
 | `well.title = @"Pick a color"` | `well.title = 'Pick a color'` |
-| `well.selectedColor = UIColor.systemOrangeColor` | `well.selectedColor = 'systemOrange'` |
+| `well.selectedColor = UIColor.systemOrangeColor` | `well.selectedColor = UIColor.systemOrangeColor` |
 | `well.supportsAlpha = NO` | `well.supportsAlpha = false` |
 | `well.supportsEyedropper = NO` | `well.supportsEyedropper = false` |
 | `well.maximumLinearExposure = 2` | `well.maximumLinearExposure = 2` |
@@ -101,4 +101,4 @@ This code hasn't been run as a whole in the simulator. Placing it on screen and 
 ## See also
 
 - [`UIControl`](ui-control.md): the parent class; the `change` event and disabling
-- [Colors](ui-color.md): the color strings `selectedColor` reads and writes
+- [Colors](ui-color.md): the `UIColor` objects `selectedColor` reads and writes

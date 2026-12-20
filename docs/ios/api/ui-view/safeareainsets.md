@@ -26,7 +26,7 @@ const insets = page.view.safeAreaInsets;
 
 const bar = new UIView();
 bar.frame = new CGRect(0, insets.top, page.view.bounds.width, 44);
-bar.backgroundColor = 'systemTeal';
+bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 

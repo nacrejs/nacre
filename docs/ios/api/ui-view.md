@@ -201,7 +201,7 @@ status: partial
 | [`updateConstraintsIfNeeded()`](ui-view/updateconstraintsifneeded.md) | 有待处理的约束更新时立刻完成 |
 | [`needsUpdateConstraints()`](ui-view/needsupdateconstraints.md) | 有没有待处理的约束更新 |
 | [`setNeedsUpdateProperties()`](ui-view/setneedsupdateproperties.md) | 标记需要更新属性 |
-| [`updatePropertiesIfNeeded()`](ui-view/updatepropertiesifneeded.md) | 有待处理的属性更新时立刻完成 |
+| [`updatePropertiesIfNeeded()`](ui-view/updatepropertiesifneeded.md) | 有待处理的属性更新时立刻完成（iOS 26 起） |
 | [`updateTraitsIfNeeded()`](ui-view/updatetraitsifneeded.md) | 有待处理的外观特征更新时立刻完成 |
 
 约束（Auto Layout）：
@@ -402,11 +402,11 @@ box.frame.width;     // 65.57，等于 40 × (|a| + |c|)，a 和 c 是变换矩�
 | 数值属性给了别的类型（`view.alpha = '0.5'`） | 按 `Number()` 转换，`'0.5'` 得到 `0.5`，`null` 得到 `0`。转不出有限的数时抛 `TypeError`，原值不变 |
 | 布尔属性给了别的类型（`view.isHidden = 'false'`） | 按 `Boolean()` 转换。非空字符串都是 `true`，所以 `'false'` 得到 `true` |
 | 该传视图的地方传了别的值（`view.addSubview(5)`） | 抛 `TypeError`，视图树不变。不做转换 |
-| 颜色写错（`view.backgroundColor = '#GGG'`） | 不抛错。控制台输出一条警告，颜色保持原值 |
+| 颜色写错（`view.backgroundColor = 'red'`） | 抛 `TypeError`，颜色保持原值 |
 | 枚举属性写错（`view.contentMode = 'cover'`） | 不抛错。控制台输出一条警告，警告里列出全部可用的值，属性保持原值 |
 | 方法参数里的枚举写错（`view.setContentHuggingPriority('defaultHigh', { forAxis: 'diagonal' })`） | 抛 `TypeError`，报错里列出全部可用的值 |
 | 写只读属性（`view.superview = null`） | 抛 `TypeError` |
-| 属性名拼错（`view.backgroundColour = 'red'`） | **不报错**，视图不变。类型检查能发现 |
+| 属性名拼错（`view.backgroundColour = UIColor.redColor`） | **不报错**，视图不变。类型检查能发现 |
 | 把视图加成它自己的子视图 | 抛 `TypeError`，视图树不变 |
 
 
@@ -438,7 +438,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -449,7 +449,7 @@ application.addEventListener('sceneconnect', (e) => {
   card.frame = new CGRect(40, 120, 200, 120);
 
   // 3. 设置底色
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
 
   // 4. 放到页面上。page.view 是页面自带的根视图
   page.view.addSubview(card);
@@ -457,7 +457,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 5. 在 card 里面再放一个子视图。它的坐标相对 card 的左上角
   const dot = new UIView();
   dot.frame = new CGRect(16, 16, 40, 40);
-  dot.backgroundColor = 'systemOrange';
+  dot.backgroundColor = UIColor.systemOrangeColor;
   card.addSubview(dot);
 
   // 6. 把 dot 的左上角换算成页面坐标
@@ -487,7 +487,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `view.frame = CGRectMake(40, 120, 200, 120)` | `view.frame = new CGRect(40, 120, 200, 120)` |
 | `view.center = CGPointMake(100, 100)` | `view.center = new CGPoint(100, 100)` |
 | `view.transform = CGAffineTransformMakeRotation(a)` | `view.transform = CGAffineTransform.rotation(a)` |
-| `view.backgroundColor = UIColor.systemIndigoColor` | `view.backgroundColor = 'systemIndigo'` |
+| `view.backgroundColor = UIColor.systemIndigoColor` | `view.backgroundColor = UIColor.systemIndigoColor` |
 | `[view addSubview:box]` | `view.addSubview(box)` |
 | `[view insertSubview:box atIndex:0]` | `view.insertSubview(box, { atIndex: 0 })` |
 | `[view insertSubview:box belowSubview:other]` | `view.insertSubview(box, { belowSubview: other })` |

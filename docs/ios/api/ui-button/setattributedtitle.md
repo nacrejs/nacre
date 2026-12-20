@@ -41,9 +41,9 @@ setAttributedTitle(value, { forState })
 ```js
 const button = UIButton.buttonWithType('system');
 const bold = UIFont.boldSystemFontOfSize(20);
-button.setAttributedTitle(new NSAttributedString('提交', { font: bold, foregroundColor: 'systemBlue' }),
+button.setAttributedTitle(new NSAttributedString('提交', { font: bold, foregroundColor: UIColor.systemBlueColor }),
                           { forState: ['normal'] });
-button.setAttributedTitle(new NSAttributedString('提交', { font: bold, foregroundColor: 'systemGray' }),
+button.setAttributedTitle(new NSAttributedString('提交', { font: bold, foregroundColor: UIColor.systemGrayColor }),
                           { forState: ['highlighted'] });
 ```
 

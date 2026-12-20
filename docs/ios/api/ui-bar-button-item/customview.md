@@ -27,7 +27,7 @@ native: UIBarButtonItem.customView
 const page = new UIViewController();
 const badge = new UILabel();
 badge.text = '草稿';
-badge.textColor = 'systemOrange';
+badge.textColor = UIColor.systemOrangeColor;
 
 const item = new UIBarButtonItem({ customView: badge });
 page.navigationItem.rightBarButtonItems = [item];

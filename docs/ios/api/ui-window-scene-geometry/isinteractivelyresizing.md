@@ -9,7 +9,7 @@ native: UIWindowSceneGeometry.isInteractivelyResizing
 
 ## 值
 
-布尔值。
+`boolean | undefined`。在 iOS 26 及以上系统为布尔值；低于 iOS 26 时为 `undefined`。
 
 - 只读。
 - iPhone 上场景占满屏幕，一般是 `false`（实测）。

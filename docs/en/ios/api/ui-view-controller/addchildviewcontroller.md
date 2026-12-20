@@ -47,7 +47,7 @@ After adding, the parent keeps the child; you do not need to store the `child` v
 ```js
 const page = new UIViewController();
 const panel = new UIViewController();
-panel.view.backgroundColor = 'systemTeal';
+panel.view.backgroundColor = UIColor.systemTealColor;
 
 page.addChildViewController(panel);
 panel.view.frame = new CGRect(20, 120, 280, 160);

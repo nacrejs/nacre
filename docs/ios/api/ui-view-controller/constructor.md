@@ -39,7 +39,7 @@ new UIViewController()
 function makeSettingsPage() {
   const page = new UIViewController();
   page.title = '设置';
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 

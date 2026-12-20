@@ -51,7 +51,7 @@ Inherits [`start`](ca-animation/start-event.md) and [`stop`](ca-animation/stop-e
 ```js
 const layer = new CALayer();
 layer.frame = new CGRect(20, 70, 20, 20);
-layer.backgroundColor = 'systemBlue';
+layer.backgroundColor = UIColor.systemBlueColor;
 
 const blink = CAKeyframeAnimation.animationWithKeyPath('opacity');
 blink.values = [1, 0.2, 1, 0.2, 1];

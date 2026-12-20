@@ -9,46 +9,41 @@ The **`textColor`** property is the color of the label's text.
 
 ## Value
 
-A [color](../ui-color.md) string.
+A [`UIColor`](../ui-color.md) object (accepts `null` on write).
 
 - Readable and writable.
-- The default is the semantic color `'label'`: black in light mode, white in dark mode, switching automatically.
-- Accepts a color string or a `UIColor` object on write.
-- The string read back is the same as the one written: write `'#336699'`, read back `'#336699'`.
+- The default is the semantic color `UIColor.labelColor`: black in light mode, white in dark mode, switching automatically.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object.
 - Writing `null` restores the default (**not verified in the simulator**). It never reads as `null`.
-- System color names (`'systemRed'`, `'label'`, and the like) change automatically with dark mode.
+- System and semantic colors (`UIColor.systemRedColor`, `UIColor.labelColor`, and the like) change automatically with dark mode.
 
 ### Invalid values
 
-Writing an invalid color does not throw. The console prints a warning and the color keeps its previous value:
-
-```
-[Nacre] textColor: "#GGG" is not a valid color, ignored
-```
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the color keeps its previous value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const label = new UILabel();
 label.text = 'Warning';
-label.textColor = '#FF3B30';
+label.textColor = UIColor.systemRedColor;
 ```
 
 **Effect**: The text turns red.
 
 ```js
 const label = new UILabel();
-label.textColor = '#336699';
-console.log(label.textColor);
+label.textColor = UIColor.systemBlueColor;
+console.log(label.textColor === UIColor.systemBlueColor);
 ```
 
-**Result**: The console prints `#336699`.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 
-`UILabel.textColor`. In ObjC it is a `UIColor` object; here it is written as a string.
+`UILabel.textColor`.
 
 ## See also
 
-- [`UIColor`](../ui-color.md): every way to write a color string
+- [`UIColor`](../ui-color.md): available colors and type validation
 - [`highlightedTextColor`](highlightedtextcolor.md): the text color when highlighted

@@ -9,12 +9,12 @@ The **`interactiveContentPopGestureRecognizer`** property is another back gestur
 
 ## Value
 
-A [`UIGestureRecognizer`](../ui-gesture-recognizer.md), or `null`.
+A [`UIGestureRecognizer`](../ui-gesture-recognizer.md), `null`, or `undefined`. Returns a gesture recognizer or `null` on iOS 26 and later, and `undefined` below iOS 26.
 
 - Read-only; assigning to it throws `TypeError`.
 - Every read returns the same object. It and [`interactivePopGestureRecognizer`](interactivepopgesturerecognizer.md) are two different recognizers.
 - It has a value only after the navigation controller's view has been created; see [`interactivePopGestureRecognizer`](interactivepopgesturerecognizer.md).
-- Its type allows `null`; check before using it.
+- Its type allows `null` or `undefined`; check before using it.
 
 To turn swipe back off completely, set `isEnabled` to `false` on both recognizers.
 
@@ -24,7 +24,7 @@ To turn swipe back off completely, set `isEnabled` to `false` on both recognizer
 const nav = new UINavigationController(new UIViewController());
 void nav.view;
 for (const recognizer of [nav.interactivePopGestureRecognizer, nav.interactiveContentPopGestureRecognizer]) {
-  if (recognizer !== null) {
+  if (recognizer) {
     recognizer.isEnabled = false;
   }
 }

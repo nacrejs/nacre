@@ -152,7 +152,8 @@ To make a label respond to taps, set it to `true` and add a [gesture recognizer]
 ## Errors
 
 - A misspelled property name does not throw at runtime (type checking reports it). Calling on an object not created by the constructor throws `Illegal invocation`. These are the same for all views; see [`UIView`](ui-view.md).
-- Invalid values for enum properties (`textAlignment`, `lineBreakMode`, `baselineAdjustment`) and color properties do not throw; the console prints a warning and the property keeps its value. The exact warning text is on each member page.
+- Invalid values for enum properties (`textAlignment`, `lineBreakMode`, `baselineAdjustment`) do not throw; the console prints a warning and the property keeps its value. The exact warning text is on each member page.
+- Color properties (`textColor`, `highlightedTextColor`, `shadowColor`) throw `TypeError` when given anything other than a `UIColor` or `null`; see [`UIColor`](ui-color.md#type-validation).
 
 ## Examples
 
@@ -164,7 +165,7 @@ Starting from a blank app, put a title near the top of the screen and a descript
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -177,7 +178,7 @@ application.addEventListener('sceneconnect', (e) => {
   body.text = 'This description is deliberately long, to demonstrate multi-line layout, a line limit, and ' +
               'truncation at the end. Whatever does not fit in two lines is not shown, and the second line ends with an ellipsis.';
   body.font = UIFont.systemFontOfSize(15);
-  body.textColor = 'secondaryLabel';
+  body.textColor = UIColor.secondaryLabelColor;
   body.numberOfLines = 2;
 
   title.translatesAutoresizingMaskIntoConstraints = false;
@@ -218,7 +219,7 @@ For more patterns, see the guide [Displaying text](../guides/labels.md).
 | `[[UILabel alloc] init]` | `new UILabel()` |
 | `label.text = @"Hello"` | `label.text = 'Hello'` |
 | `label.font = [UIFont systemFontOfSize:34 weight:UIFontWeightBold]` | `label.font = UIFont.systemFontOfSize(34, { weight: 'bold' })` |
-| `label.textColor = UIColor.labelColor` | `label.textColor = 'label'` |
+| `label.textColor = UIColor.labelColor` | `label.textColor = UIColor.labelColor` |
 | `label.textAlignment = NSTextAlignmentCenter` | `label.textAlignment = 'center'` |
 | `label.lineBreakMode = NSLineBreakByTruncatingTail` | `label.lineBreakMode = 'byTruncatingTail'` |
 | `label.numberOfLines = 0` | `label.numberOfLines = 0` |
@@ -233,7 +234,7 @@ For more patterns, see the guide [Displaying text](../guides/labels.md).
 There are three rules:
 
 - Enums are written as strings: drop the type prefix from the ObjC constant and lowercase the first letter. `NSTextAlignmentCenter` is `'center'`, and `NSLineBreakByTruncatingTail` is `'byTruncatingTail'`. See [Enums](enums.md).
-- Colors are written as strings, not `UIColor` constants.
+- Colors are passed directly as `UIColor` objects (such as `UIColor.labelColor` or `UIColor.colorWithRed()`), matching ObjC.
 - Boolean properties declared in ObjC with `getter=isXxx` are read and written in JS by the name `isXxx`.
 
 ### Comparison with the browser
@@ -256,7 +257,7 @@ There are three rules:
 - [Displaying text](../guides/labels.md): multi-line, truncation, automatic shrinking, measuring, and shadows
 - [`UIView`](ui-view.md): the label's superclass; position, size, background color, and constraints are all there
 - [`UIFont`](ui-font.md): the value of `font`
-- [`UIColor`](ui-color.md): every way to write a color string, and what happens with invalid ones
+- [`UIColor`](ui-color.md): available colors and type validation rules
 - [`NSAttributedString`](ns-attributed-string.md): the value of `attributedText`
 - [Auto Layout](auto-layout.md): how the intrinsic size works in constraints
 - [`UIButton`](ui-button.md): the text on a button is shown by a `UILabel`, available through `titleLabel`

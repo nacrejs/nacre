@@ -156,13 +156,13 @@ Starting from a blank app, rotate a card 45° around its vertical center line, w
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIView();
   card.frame = new CGRect(60, 160, 200, 120);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   card.layer.cornerRadius = 16;
   page.view.addSubview(card);
 

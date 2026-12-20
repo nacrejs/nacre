@@ -61,7 +61,7 @@ const card = new UIView();
 card.frame = new CGRect(20, 100, 300, 160);
 
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55'];
+gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient.startPoint = new CGPoint(0, 0);
 gradient.endPoint = new CGPoint(1, 1);
 gradient.frame = card.bounds;
@@ -75,7 +75,7 @@ card.layer.addSublayer(gradient);
 | ObjC | JS |
 | --- | --- |
 | `[CAGradientLayer layer]` | `new CAGradientLayer()` |
-| `gradient.colors = @[(id)a.CGColor, (id)b.CGColor]` | `gradient.colors = ['#000', '#fff']` |
+| `gradient.colors = @[(id)a.CGColor, (id)b.CGColor]` | `gradient.colors = [a, b]`（[`UIColor`](ui-color.md) 数组） |
 | `gradient.locations = @[@0, @0.3, @1]` | `gradient.locations = [0, 0.3, 1]` |
 | `gradient.type = kCAGradientLayerRadial` | `gradient.type = 'radial'` |
 
@@ -83,4 +83,4 @@ card.layer.addSublayer(gradient);
 
 - [`CALayer`](ca-layer.md)：父类，子图层的大小、图层上的颜色
 - [用图层画圆角、阴影、渐变和形状](../guides/layers.md)
-- [`UIColor`](ui-color.md)：颜色字符串的写法
+- [`UIColor`](ui-color.md)：颜色对象与用法

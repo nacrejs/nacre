@@ -41,7 +41,7 @@ dot.tag = 42;
 
 const found = page.viewWithTag(42);
 if (found) {
-  found.backgroundColor = 'systemRed';
+  found.backgroundColor = UIColor.systemRedColor;
 }
 ```
 

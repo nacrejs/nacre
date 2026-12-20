@@ -37,7 +37,7 @@ attributedTitleForState(state)
 
 ```js
 const button = UIButton.buttonWithType('system');
-const title = new NSAttributedString('提交', { foregroundColor: 'systemBlue' });
+const title = new NSAttributedString('提交', { foregroundColor: UIColor.systemBlueColor });
 button.setAttributedTitle(title, { forState: ['normal'] });
 
 const got = button.attributedTitleForState('disabled');

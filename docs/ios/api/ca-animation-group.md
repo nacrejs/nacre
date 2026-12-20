@@ -42,7 +42,7 @@ status: partial
 ```js
 const dot = new CALayer();
 dot.frame = new CGRect(20, 70, 20, 20);
-dot.backgroundColor = 'systemBlue';
+dot.backgroundColor = UIColor.systemBlueColor;
 
 const radius = CABasicAnimation.animationWithKeyPath('cornerRadius');
 radius.fromValue = 0;

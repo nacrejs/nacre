@@ -22,7 +22,7 @@ What follows applies to every API and isn't repeated on each page.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 });
@@ -190,11 +190,10 @@ Incorrect code gets a clear error rather than silently doing nothing.
 - Calls the system doesn't accept also throw `TypeError` rather than making the app exit. For example, adding a view as its own subview gives `addSubview: raised NSInvalidArgumentException: Can't add self as subview`; what follows the colon is the reason given by the system. When this kind of error occurs, the system side's state may already be inconsistent; fix the code that caused it rather than relying on `try` / `catch` to keep running.
 - Uncaught exceptions and unhandled `Promise` rejections don't make the app exit. The runtime prints them to the console and the app keeps running. To handle them in one place, listen for `error` and `unhandledrejection` on [`application`](application.md).
 
-Three cases don't throw:
+Two cases don't throw:
 
-- An invalid color string only prints a warning and keeps the previous color. See [colors](ui-color.md).
 - Writing an unknown value to an enum property (`label.textAlignment = 'centre'`) only prints a warning, and the property keeps its old value. The warning lists all valid values. See [enums](enums.md).
-- A misspelled property name doesn't throw. `view.backgroundColour = 'red'` just adds an ordinary property to this JS object, and the interface doesn't change. Type checking catches this kind of error: with `@nacrejs/types` installed, the editor flags that line and suggests the correct name.
+- A misspelled property name doesn't throw. `view.backgroundColour = UIColor.redColor` just adds an ordinary property to this JS object, and the interface doesn't change. Type checking catches this kind of error: with `@nacrejs/types` installed, the editor flags that line and suggests the correct name.
 
 ## How passed-in values are converted
 

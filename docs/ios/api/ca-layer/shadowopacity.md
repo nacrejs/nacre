@@ -24,7 +24,7 @@ native: CALayer.shadowOpacity
 
 ```js
 const card = new UIView();
-card.backgroundColor = 'systemBackground';
+card.backgroundColor = UIColor.systemBackgroundColor;
 card.layer.shadowOpacity = 0.25;
 card.layer.shadowRadius = 8;
 card.layer.shadowOffset = new CGSize(0, 4);

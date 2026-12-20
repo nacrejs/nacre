@@ -12,8 +12,6 @@
     INSETS_FIELDS,
     POINT_FIELDS,
     RECT_FIELDS,
-    colorArg,
-    colorString,
     has,
     nativeCall,
     nativeCallObject,
@@ -113,16 +111,8 @@
   Object.defineProperty(UIView.prototype, 'tintColor', {
     configurable: true,
     enumerable: false,
-    get() {
-      requireNative(this, 'tintColor');
-      return colorString(nativeGetOwned(this, 'tintColor'));
-    },
-    set(value) {
-      requireNative(this, 'tintColor');
-      const color = colorArg(value, 'tintColor');
-      if (color === undefined) return;
-      nativeSetOwned(this, 'tintColor', color);
-    },
+    get() { requireNative(this, 'tintColor'); return nativeGetOwned(this, 'tintColor'); },
+    set(value) { requireNative(this, 'tintColor'); nativeSetOwned(this, 'tintColor', value); },
   });
   Object.defineProperty(UIView.prototype, 'tintAdjustmentMode', {
     configurable: true,

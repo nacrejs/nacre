@@ -144,7 +144,7 @@ Starting from a blank app, put a search bar at the top of the view controller, w
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -217,7 +217,7 @@ This code has not been run as a whole in the simulator.
 | `bar.scopeButtonTitles = @[@"All", @"Mine"]` | `bar.scopeButtonTitles = ['All', 'Mine']` |
 | `bar.selectedScopeButtonIndex = 1` | `bar.selectedScopeButtonIndex = 1` |
 | `[bar setShowsScopeBar:YES animated:YES]` | `bar.setShowsScopeBar(true, { animated: true })` |
-| `bar.tintColor = UIColor.systemOrangeColor` | `bar.tintColor = 'systemOrange'` |
+| `bar.tintColor = UIColor.systemOrangeColor` | `bar.tintColor = UIColor.systemOrangeColor` |
 | `bar.barTintColor = nil` | `bar.barTintColor = null` |
 | `bar.inputAccessoryView = toolbar` | `bar.inputAccessoryView = toolbar` |
 | `[bar becomeFirstResponder]` | `bar.becomeFirstResponder()` |

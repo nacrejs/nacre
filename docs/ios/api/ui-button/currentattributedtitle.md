@@ -21,7 +21,7 @@ native: UIButton.currentAttributedTitle
 ```js
 const button = UIButton.buttonWithType('system');
 console.log(button.currentAttributedTitle);
-button.setAttributedTitle(new NSAttributedString('提交', { foregroundColor: 'systemBlue' }),
+button.setAttributedTitle(new NSAttributedString('提交', { foregroundColor: UIColor.systemBlueColor }),
                           { forState: ['normal'] });
 console.log(button.currentAttributedTitle !== null);
 ```

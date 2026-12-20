@@ -29,7 +29,7 @@ native: UIControl.selected
 
 ```js
 const card = new UIControl();
-card.backgroundColor = 'systemGreen';
+card.backgroundColor = UIColor.systemGreenColor;
 card.addEventListener('touchupinside', () => {
   card.isSelected = !card.isSelected;
   card.backgroundColor = card.isSelected ? 'systemGray' : 'systemGreen';

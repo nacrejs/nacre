@@ -5,11 +5,11 @@ native: UIViewPropertyAnimator.flushUpdates
 
 # `UIViewPropertyAnimator`: `flushUpdates` property
 
-The **`flushUpdates`** property determines whether, when the animation starts and ends, the system first applies changes that haven't taken effect yet: layout (such as constraints you just changed) and trait changes.
+The **`flushUpdates`** property determines whether, when the animation starts and ends, the system first applies changes that haven't taken effect yet: layout (such as constraints you just changed) and trait changes (iOS 26 and later).
 
 ## Value
 
-A boolean.
+`boolean | undefined`. A boolean on iOS 26 and later; below iOS 26, reading returns `undefined` (and writing has no native effect).
 
 | Value | Effect |
 | --- | --- |
@@ -34,7 +34,7 @@ console.log(animator.flushUpdates);
 
 ## Corresponding iOS API
 
-`UIViewPropertyAnimator.flushUpdates`.
+`UIViewPropertyAnimator.flushUpdates` (iOS 26 and later).
 
 ## See also
 

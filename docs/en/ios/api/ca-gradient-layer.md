@@ -61,7 +61,7 @@ const card = new UIView();
 card.frame = new CGRect(20, 100, 300, 160);
 
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55'];
+gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient.startPoint = new CGPoint(0, 0);
 gradient.endPoint = new CGPoint(1, 1);
 gradient.frame = card.bounds;
@@ -75,7 +75,7 @@ card.layer.addSublayer(gradient);
 | ObjC | JS |
 | --- | --- |
 | `[CAGradientLayer layer]` | `new CAGradientLayer()` |
-| `gradient.colors = @[(id)a.CGColor, (id)b.CGColor]` | `gradient.colors = ['#000', '#fff']` |
+| `gradient.colors = @[(id)a.CGColor, (id)b.CGColor]` | `gradient.colors = [a, b]` (array of [`UIColor`](ui-color.md)) |
 | `gradient.locations = @[@0, @0.3, @1]` | `gradient.locations = [0, 0.3, 1]` |
 | `gradient.type = kCAGradientLayerRadial` | `gradient.type = 'radial'` |
 
@@ -83,4 +83,4 @@ card.layer.addSublayer(gradient);
 
 - [`CALayer`](ca-layer.md): the parent class; sublayer sizes, colors on layers
 - [Drawing rounded corners, shadows, gradients, and shapes with layers](../guides/layers.md)
-- [`UIColor`](ui-color.md): how to write color strings
+- [`UIColor`](ui-color.md): `UIColor` objects and usage

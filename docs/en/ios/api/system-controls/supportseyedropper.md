@@ -5,11 +5,11 @@ native: UIColorWell.supportsEyedropper
 
 # `UIColorWell`: `supportsEyedropper` property
 
-The **`supportsEyedropper`** property determines whether the color picker panel has an eyedropper. An eyedropper is a tool for picking a color from the screen.
+The **`supportsEyedropper`** property determines whether the color picker panel has an eyedropper (`@since iOS 26.0`; reading returns `undefined` on older iOS versions). An eyedropper is a tool for picking a color from the screen.
 
 ## Value
 
-A boolean.
+A boolean (starting in iOS 26.0), or `undefined` when read on older iOS versions.
 
 | Value | Effect |
 | --- | --- |
@@ -33,7 +33,7 @@ console.log(well.supportsEyedropper);
 
 ## Corresponding iOS API
 
-`UIColorWell.supportsEyedropper`.
+`UIColorWell.supportsEyedropper` (`@since iOS 26.0`, available starting in iOS 26.0).
 
 ## See also
 

@@ -22,7 +22,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -522,7 +522,7 @@ field.isEnabled = false;
 
 ```js
 const box = new UIView();
-box.backgroundColor = 'secondarySystemBackground';
+box.backgroundColor = UIColor.secondarySystemBackgroundColor;
 box.layer.cornerRadius = 12;
 box.translatesAutoresizingMaskIntoConstraints = false;
 page.view.addSubview(box);
@@ -553,7 +553,7 @@ The text field itself has no padding property. When `borderStyle` is `'none'`, t
 
 ```js
 field.font = UIFont.systemFontOfSize(20);
-field.textColor = 'systemBlue';
+field.textColor = UIColor.systemBlueColor;
 field.textAlignment = 'center';
 ```
 

@@ -45,7 +45,7 @@ Give a rounded card a shadow of the same shape:
 ```js
 const card = new UIView();
 card.frame = new CGRect(20, 120, 280, 120);
-card.backgroundColor = 'systemBackground';
+card.backgroundColor = UIColor.systemBackgroundColor;
 card.layer.cornerRadius = 16;
 card.layer.shadowOpacity = 0.2;
 card.layer.shadowRadius = 10;

@@ -14,42 +14,41 @@ The type depends on [`keyPath`](../ca-property-animation/keypath.md); see [Anima
 - Readable and writable.
 - Defaults to `null`.
 - When it is not given, the animation ends at the property's value; when only `fromValue` and `byValue` are given, the end value is their sum. **Not verified in the simulator.**
-- Values read back: numbers are numbers; `CGPoint`, `CGSize`, and `CGRect` are the corresponding structs; colors are strings; paths and images are objects.
-- Colors read back as strings. A color that varies with light and dark mode (such as `'systemBlue'`) reads back as the resolved fixed color, by the same rules as [Colors on layers](../ca-layer.md#colors-on-layers).
-- Numbers must be written as numbers. Strings are always treated as colors; `'0.5'` is not treated as 0.5.
-- Writing `null` or `undefined` clears the value.
+- Values read back: numbers are numbers; `CGPoint`, `CGSize`, `CGRect`, and `CATransform3D` are the corresponding structs; colors are [`UIColor`](../ui-color.md) instances; paths and images are objects.
+- Colors only accept `UIColor` instances (strings are no longer parsed). A dynamic color written here is stored as a `CGColor` snapshot at assignment time and reads back as a fixed `UIColor` wrapped from that `CGColor`, by the same rules as [Colors on layers](../ca-layer.md#colors-on-layers).
+- Numeric `keyPath`s convert with `Number()`, throwing `TypeError` on non-finite values.
+- Writing `null` clears the value; writing `undefined` throws `TypeError`.
 
 ### Invalid values
 
-An invalid color does not throw: the console logs a warning and the previous value is kept.
+All of the following throw `TypeError`:
 
-Other cases throw `TypeError`:
-
+- Writing `undefined`: `toValue: expected a value or null, got undefined`
 - No `keyPath` yet: `set keyPath before toValue; the value's type depends on it`
-- The type does not match `keyPath`: `toValue does not fit keyPath "position"`
-- `keyPath` needs a color and the value is not one: `toValue for keyPath "strokeColor" needs a color`
-- `keyPath` needs a path and the value is not one: `toValue for keyPath "path" needs a UIBezierPath`
-- `keyPath` needs an image and the value is not one: `toValue for keyPath "contents" needs a UIImage`
-- The value is none of a number, struct, color, path, or image: `toValue needs a number, a CGPoint / CGSize / CGRect, a color, a UIBezierPath, or a UIImage`
+- `keyPath` is not animatable: `this keyPath cannot be animated`
+- A number or struct does not match `keyPath`: for example, `toValue (position) must be a CGPoint`, `toValue (opacity) must be a finite number, got …`
+- `keyPath` needs a color and the value is not a `UIColor` (including strings and numbers): `toValue (strokeColor) color needs a UIColor`
+- `keyPath` needs a path and the value is not one: `toValue (path) needs a UIBezierPath`
+- `keyPath` needs an image and the value is not one: `toValue (contents) needs a UIImage` (or `toValue (contents): UIImage has no backing CGImage` if the image has no backing bitmap)
 
 ## Examples
 
 ```js
 const stroke = CABasicAnimation.animationWithKeyPath('strokeColor');
-stroke.fromValue = 'systemBlue';
-stroke.toValue = '#FF2D55';
+stroke.fromValue = UIColor.systemBlueColor;
+stroke.toValue = UIColor.systemPinkColor;
 stroke.duration = 1;
-console.log(stroke.toValue);
+console.log(stroke.toValue instanceof UIColor);
 ```
 
-**Effect**: once added to a shape layer, the stroke color fades from blue to pink over 1 second (**what appears on screen is not verified in the simulator**). The console logs `#FF2D55`: a color written in hex reads back unchanged.
+**Effect**: once added to a shape layer, the stroke color fades from blue to pink over 1 second (**what appears on screen is not verified in the simulator**). The console logs `true`: reading it back gives a fixed `UIColor` snapshot.
 
 ## Corresponding iOS API
 
-`CABasicAnimation.toValue`. Values that ObjC wraps as `NSNumber`, `NSValue`, `CGColorRef`, or `CGPathRef` are written here directly as numbers, structs, color strings, and `UIBezierPath`.
+`CABasicAnimation.toValue`. Values that ObjC wraps as `NSNumber`, `NSValue`, `CGColorRef`, or `CGPathRef` are written here directly as numbers, structs, `UIColor` objects, and `UIBezierPath`.
 
 ## See also
 
 - [`fromValue`](fromvalue.md): start value
 - [`byValue`](byvalue.md): amount of change
-- [Colors](../ui-color.md): how to write color values
+- [`UIColor`](../ui-color.md): `UIColor` objects and usage

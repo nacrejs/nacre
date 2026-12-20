@@ -7,7 +7,6 @@ native: UIColor.linkColor
 
 The **`UIColor.linkColor`** static property is a semantic color: the color of link text. Semantic colors are named by purpose; their values are determined by the system and change with Light Mode, Dark Mode, and the Increase Contrast setting.
 
-You don't need it in everyday code: write the string `'link'` directly to a color property for the same effect.
 
 ## Value
 
@@ -15,7 +14,7 @@ You don't need it in everyday code: write the string `'link'` directly to a colo
 
 - Read-only. Assigning to it throws `TypeError`.
 - Reading it always returns the same object: `UIColor.linkColor === UIColor.linkColor` is `true`.
-- Assigning it to a color property has the same effect as writing `'link'`. It reads back as the string `'link'`, not a `UIColor` object. Reading back `'link'` after writing it to a color property goes through the same code as the other color names and is **not individually verified in the simulator**.
+- Assigning it to a color property and reading it back returns a `UIColor` object (shared path with other system colors, **not individually verified in the simulator**).
 - The exact value has not been measured.
 
 ## Examples
@@ -23,16 +22,15 @@ You don't need it in everyday code: write the string `'link'` directly to a colo
 ```js
 const box = new UIView();
 box.backgroundColor = UIColor.linkColor;
-console.log(box.backgroundColor);
+console.log(box.backgroundColor === UIColor.linkColor);
 ```
 
-**Result**: The console prints `link`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
 
 ## Corresponding iOS API
 
-`UIColor.linkColor`. In Swift the name is `UIColor.link`, which matches the color name string here.
+`UIColor.linkColor`. In Swift the name is `UIColor.link`.
 
 ## See also
 
 - [Color names you can use](../ui-color.md#color-names-you-can-use)
-- [When you need a `UIColor` object](../ui-color.md#when-you-need-a-uicolor-object)

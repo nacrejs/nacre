@@ -60,7 +60,7 @@ const item = new UITabBarItem({
   selectedImage: UIImage.systemImageNamed('house.fill'),
   tag: 7,
   badgeValue: '3',
-  badgeColor: 'systemIndigo',
+  badgeColor: UIColor.systemIndigoColor,
 });
 console.log(empty.title, item.title, item.tag, item.badgeValue, item.badgeColor);
 ```

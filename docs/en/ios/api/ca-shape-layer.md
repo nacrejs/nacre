@@ -73,7 +73,7 @@ path.addLineToPoint(new CGPoint(168, 96));
 const line = new CAShapeLayer();
 line.path = path;
 line.fillColor = null;
-line.strokeColor = 'systemBlue';
+line.strokeColor = UIColor.systemBlueColor;
 line.lineWidth = 3;
 line.frame = card.bounds;
 card.layer.addSublayer(line);

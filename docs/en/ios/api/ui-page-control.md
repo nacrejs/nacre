@@ -86,11 +86,11 @@ Starting from a blank app, build three horizontally paged pages with a page cont
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
-  const colors = ['systemRed', 'systemGreen', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemGreenColor, UIColor.systemBlueColor];
   const width = 300;
   const height = 200;
 
@@ -110,8 +110,8 @@ application.addEventListener('sceneconnect', (e) => {
   // Page control: three pages, dark dots
   const pages = new UIPageControl();
   pages.numberOfPages = colors.length;
-  pages.pageIndicatorTintColor = 'tertiaryLabel';
-  pages.currentPageIndicatorTintColor = 'label';
+  pages.pageIndicatorTintColor = UIColor.tertiaryLabelColor;
+  pages.currentPageIndicatorTintColor = UIColor.labelColor;
   const size = pages.sizeForNumberOfPages(colors.length);
   pages.frame = new CGRect(40 + (width - size.width) / 2, 310, size.width, size.height);
   page.view.addSubview(pages);
@@ -159,4 +159,4 @@ One difference from native: native treats a negative `numberOfPages` as 0; here 
 - [`UIScrollView`](ui-scroll-view.md): horizontally paged content, `isPagingEnabled`, the `scroll` event
 - [`UIControl`](ui-control.md): all control events
 - [`UIImage`](ui-image.md): getting SF Symbols and your own images
-- [Colors](ui-color.md): how to write color strings
+- [Colors](ui-color.md): available colors and type validation

@@ -32,7 +32,7 @@ native: UIView.accessibilityViewIsModal
 ```js
 const page = new UIViewController();
 const sheet = new UIView();
-sheet.backgroundColor = 'systemBackground';
+sheet.backgroundColor = UIColor.systemBackgroundColor;
 sheet.accessibilityViewIsModal = true;
 page.view.addSubview(sheet);
 console.log(sheet.accessibilityViewIsModal);

@@ -9,23 +9,26 @@ native: UITabBar.tintColor
 
 ## 值
 
-颜色字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象（可写 `null`）。
 
-- 可读，可写。写入时可以是颜色字符串或 `UIColor`，读出来是字符串。
-- 默认值是 `'systemBlue'`。
-- 颜色的写法和写错时的行为见[颜色](../ui-color.md)。
+- 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。
+- 默认值是 `UIColor.systemBlueColor`。
+- 写 `null` 恢复默认值。
 - 变化时不派发事件：它只会被代码改变。
+
+### 写错时
+
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const tabs = new UITabBarController();
-console.log(tabs.tabBar.tintColor);
-tabs.tabBar.tintColor = 'systemPink';
-console.log(tabs.tabBar.tintColor);
+tabs.tabBar.tintColor = UIColor.systemPinkColor;
+console.log(tabs.tabBar.tintColor === UIColor.systemPinkColor);
 ```
 
-**结果**：先输出 `systemBlue`，再输出 `systemPink`。选中的标签变成粉色，**颜色的实际效果未在模拟器验证**。
+**结果**：控制台输出 `true`。选中的标签变成粉色，**颜色的实际效果未在模拟器验证**。
 
 ## 对应的 iOS API
 

@@ -35,12 +35,12 @@ On error, the property keeps its value.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const next = new UIViewController();
-  next.view.backgroundColor = 'systemBlue';
+  next.view.backgroundColor = UIColor.systemBlueColor;
   win.rootViewController = next;
   console.log(win.rootViewController === next);
 });

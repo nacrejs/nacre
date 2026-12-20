@@ -9,10 +9,10 @@ native: UIPasteboard.colors
 
 ## 值
 
-读出来是颜色字符串的数组或 `null`；写的时候收颜色字符串和 [`UIColor`](../ui-color.md) 的数组，或者 `null`。
+[`UIColor`](../ui-color.md)[] | `null`。
 
 - 可读，可写。
-- 读：每条有颜色的条目给一个元素，字符串的规则和 [`color`](color.md) 一样。剪贴板里没有颜色时是 `null`。
+- 读：每条有颜色的条目给一个 `UIColor` 对象；剪贴板里没有颜色时是 `null`。
 - 写一个数组：替换剪贴板里原有的全部内容，一个颜色放成一条。
 - 写 `null`、`undefined` 或空数组 `[]`：清空剪贴板。
 - 每次读得到一个新数组，改它不影响剪贴板。
@@ -21,23 +21,23 @@ native: UIPasteboard.colors
 
 ### 写错时
 
-- 有一个元素不是合法的颜色（包括 `null`）：不抛异常，控制台打一条警告，整次写入不生效，剪贴板不变。比如 `['#000000', 'nope']` 打出 `[Nacre] colors: "nope" is not a valid color, ignored`。
-- 写的不是数组（也不是 `null`）抛 `TypeError`：`colors must be an array of colors or null, got …`。
+- 写的不是数组（也不是 `null` / `undefined`）抛 `TypeError`：`colors must be an array of UIColor or null, got …`。
+- 数组里有一个元素不是 `UIColor`（包括字符串、数字或 `null`）：抛 `TypeError`（例如 `colors[1] needs a UIColor`），整次写入不生效，剪贴板不变，详见 [`UIColor`](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const scratch = UIPasteboard.pasteboardWithUniqueName();
-scratch.colors = ['#112233', '#445566'];
-console.log(scratch.numberOfItems, scratch.colors);
+scratch.colors = [UIColor.blueColor, UIColor.greenColor];
+console.log(scratch.numberOfItems, scratch.colors?.length);
 UIPasteboard.removePasteboardWithName(scratch.name);
 ```
 
-**结果**：输出 `2 ["#112233", "#445566"]`。
+**结果**：输出 `2 2`。
 
 ## 对应的 iOS API
 
-`UIPasteboard.colors`。ObjC 里是 `UIColor` 的数组，这里读出来是颜色字符串的数组。
+`UIPasteboard.colors`。ObjC 里和 JS 里都是 `UIColor` 的数组（或 `null`）。
 
 ## 参见
 

@@ -16,7 +16,7 @@ Each scene has a session, a [`UISceneSession`](ui-scene-session.md), read from [
 
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → `UIScene` → `UIWindowScene`
 
-`UIScene` is the base class of scenes. It has no usable members of its own and can't be constructed: `new UIScene()` throws `TypeError: Illegal constructor: UIScene cannot be constructed`.
+`UIScene` is the base class of scenes; [`activationState`](ui-window-scene/activationstate.md), [`session`](ui-window-scene/session.md), [`title`](ui-window-scene/title.md), and [`subtitle`](ui-window-scene/subtitle.md) are defined on `UIScene` and inherited by `UIWindowScene`. `UIScene` itself can't be constructed: `new UIScene()` throws `TypeError: Illegal constructor: UIScene cannot be constructed`.
 
 For how to rebuild the UI after a scene is destroyed and where to store data, see the guide [Creating windows and handling scenes](../guides/scenes-and-windows.md).
 
@@ -37,6 +37,7 @@ Can't be created with `new`. `new UIWindowScene()` throws `TypeError: Illegal co
 | [`statusBarManager`](ui-window-scene/statusbarmanager.md) <small>read-only</small> | What the status bar looks like right now |
 | [`title`](ui-window-scene/title.md) | The title shown on the card in the app switcher |
 | [`subtitle`](ui-window-scene/subtitle.md) | The subtitle shown on the card in the app switcher |
+| [`closureConfirmation`](ui-window-scene/closureconfirmation.md) <small>read-only</small> | Window closure confirmation (iOS 27 and later; `undefined` below iOS 27) |
 
 ## Instance methods
 
@@ -135,7 +136,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

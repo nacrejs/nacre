@@ -35,7 +35,7 @@ Also inherits the properties of [`UIViewController`](ui-view-controller.md).
 | [`selectedViewController`](ui-tab-bar-controller/selectedviewcontroller.md) | The selected view controller |
 | [`tabBar`](ui-tab-bar-controller/tabbar.md) <small>read-only</small> | The row of tabs |
 | [`isTabBarHidden`](ui-tab-bar-controller/istabbarhidden.md) | Whether the tab bar is hidden |
-| [`tabBarMinimizeBehavior`](ui-tab-bar-controller/tabbarminimizebehavior.md) | Whether the tab bar shrinks to a small strip when content scrolls |
+| [`tabBarMinimizeBehavior`](ui-tab-bar-controller/tabbarminimizebehavior.md) | Whether the tab bar shrinks to a small strip when content scrolls (iOS 26 and later) |
 
 ## Instance methods
 
@@ -147,7 +147,7 @@ This code has not been run as a whole in the simulator. How the tab bar looks is
 | `tabs.selectedIndex = 1` | `tabs.selectedIndex = 1` |
 | `tabs.selectedIndex == NSNotFound` | `tabs.selectedIndex === -1` |
 | `tabs.selectedViewController` | `tabs.selectedViewController` |
-| `tabs.tabBar.tintColor = UIColor.systemPinkColor` | `tabs.tabBar.tintColor = 'systemPink'` |
+| `tabs.tabBar.tintColor = UIColor.systemPinkColor` | `tabs.tabBar.tintColor = UIColor.systemPinkColor` |
 | `tabs.tabBarHidden = YES` | `tabs.isTabBarHidden = true` |
 | `[tabs setTabBarHidden:YES animated:YES]` | `tabs.setTabBarHidden(true, { animated: true })` |
 | `tabs.tabBarMinimizeBehavior = UITabBarMinimizeBehaviorOnScrollDown` | `tabs.tabBarMinimizeBehavior = 'onScrollDown'` |

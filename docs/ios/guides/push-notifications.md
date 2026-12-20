@@ -27,7 +27,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

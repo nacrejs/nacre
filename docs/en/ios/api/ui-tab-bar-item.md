@@ -51,7 +51,7 @@ console.log(home.tabBarItem.title, home.tabBarItem.badgeValue);
 | --- | --- |
 | `[[UITabBarItem alloc] initWithTitle:@"Home" image:img selectedImage:sel]` | `new UITabBarItem({ title: 'Home', image: img, selectedImage: sel })` |
 | `item.badgeValue = @"3"` | `item.badgeValue = '3'` |
-| `item.badgeColor = UIColor.systemIndigoColor` | `item.badgeColor = 'systemIndigo'` |
+| `item.badgeColor = UIColor.systemIndigoColor` | `item.badgeColor = UIColor.systemIndigoColor` |
 
 ## See also
 

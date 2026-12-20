@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -225,7 +225,7 @@ orange.isHidden = false;
 
 ```js
 const purple = new UIView();
-purple.backgroundColor = 'systemPurple';
+purple.backgroundColor = UIColor.systemPurpleColor;
 
 row.insertArrangedSubview(purple, { atIndex: 1 });
 ```
@@ -301,9 +301,9 @@ row.setCustomSpacing('system', { afterView: red });
 
 ```js
 const top = new UIView();
-top.backgroundColor = 'systemIndigo';
+top.backgroundColor = UIColor.systemIndigoColor;
 const bottom = new UIView();
-bottom.backgroundColor = 'systemPink';
+bottom.backgroundColor = UIColor.systemPinkColor;
 
 const stacked = new UIStackView([top, bottom]);
 stacked.axis = 'vertical';
@@ -358,7 +358,7 @@ column.addArrangedSubview(padded);
 
 ```js
 const card = new UIView();
-card.backgroundColor = 'secondarySystemBackground';
+card.backgroundColor = UIColor.secondarySystemBackgroundColor;
 card.layer.cornerRadius = 12;
 
 const content = new UIStackView();

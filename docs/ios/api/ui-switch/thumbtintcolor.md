@@ -9,29 +9,24 @@ native: UISwitch.thumbTintColor
 
 ## 值
 
-颜色字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。
 - 默认值是 `null`，表示使用系统默认的颜色。
-- 写入颜色字符串，读回的是原样的字符串，比如写 `'rgba(255, 255, 255, 0.5)'` 读回同样的字符串。写法见[颜色](../ui-color.md)。
-- 写入 `UIColor` 对象也可以，读回的是颜色名。
+- 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 回到系统默认的颜色。
 
 这个属性没有变化通知，只有你的代码会改它。
 
 ### 写错时
 
-写入不合法的颜色：不抛异常，控制台输出一条警告，属性保持原来的值。
-
-```
-[Nacre] thumbTintColor: "not-a-color" is not a valid color, ignored
-```
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，属性保持原来的值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const sw = new UISwitch();
-sw.thumbTintColor = '#FFCC00';
+sw.thumbTintColor = UIColor.systemYellowColor;
 ```
 
 **效果**：圆钮是黄色。**未在模拟器验证。**

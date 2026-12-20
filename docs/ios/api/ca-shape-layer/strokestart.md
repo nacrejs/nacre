@@ -25,7 +25,7 @@ native: CAShapeLayer.strokeStart
 const shape = new CAShapeLayer();
 shape.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 shape.fillColor = null;
-shape.strokeColor = 'systemBlue';
+shape.strokeColor = UIColor.systemBlueColor;
 shape.strokeStart = 0.25;
 ```
 

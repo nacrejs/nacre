@@ -30,12 +30,12 @@ For each class's constructor and fields, see its own page. This page covers the 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const box = new UIView();
-  box.backgroundColor = 'systemIndigo';
+  box.backgroundColor = UIColor.systemIndigoColor;
   page.view.addSubview(box);
 
   // 1. Write with a struct instance

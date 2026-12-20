@@ -9,28 +9,24 @@ The **`shadowColor`** property is the color of the text shadow. A text shadow is
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - The default is `null`, meaning no shadow.
-- Accepts a color string or a `UIColor` object on write. The string read back is the same as the one written.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - The shadow's position is set by [`shadowOffset`](shadowoffset.md).
 - Text shadows have no blur radius. For a shadow with a blurred edge, use the layer's shadow properties; see [`CALayer`](../ca-layer.md).
 
 ### Invalid values
 
-Writing an invalid color does not throw. The console prints a warning and the color keeps its previous value:
-
-```
-[Nacre] shadowColor: "#GGG" is not a valid color, ignored
-```
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the color keeps its previous value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const label = new UILabel();
 label.text = 'Title';
-label.shadowColor = 'rgba(0,0,0,.25)';
+label.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 label.shadowOffset = new CGSize(0, 2);
 ```
 
@@ -38,7 +34,7 @@ label.shadowOffset = new CGSize(0, 2);
 
 ## Corresponding iOS API
 
-`UILabel.shadowColor`. In ObjC it is a `UIColor` object; here it is written as a string.
+`UILabel.shadowColor`.
 
 ## See also
 

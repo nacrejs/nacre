@@ -31,8 +31,6 @@ Required. The range to change: an [`NSRange`](../ns-attributed-string.md#how-ran
 
 None (`undefined`).
 
-An invalid color string does not throw: a warning is logged, and nothing is added.
-
 ### Exceptions
 
 **`TypeError`**
@@ -40,7 +38,7 @@ An invalid color string does not throw: a warning is logged, and nothing is adde
 - `range` is missing: `addAttribute needs { range }`.
 - `value` is missing: `addAttribute needs { value }`.
 - The attribute name is misspelled: `NSAttributedString has no attribute "colour"; expected one of: …`.
-- The value has the wrong type, for example `font must be a UIFont, got "Helvetica"`; a color given as `null` also throws.
+- The value has the wrong type, for example `font must be a UIFont, got "Helvetica"`; passing a non-[`UIColor`](../ui-color.md) value (including a string or `null`) for a color attribute also throws (such as `foregroundColor needs a UIColor`).
 - `range` is out of bounds: `addAttributes range {8, 9} is out of bounds; the string length is 10`.
 
 ## Examples

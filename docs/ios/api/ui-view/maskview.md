@@ -25,7 +25,7 @@ photo.frame = new CGRect(0, 0, 120, 120);
 
 const circle = new UIView();
 circle.frame = new CGRect(0, 0, 120, 120);
-circle.backgroundColor = 'black';
+circle.backgroundColor = UIColor.blackColor;
 circle.layer.cornerRadius = 60;
 
 photo.maskView = circle;

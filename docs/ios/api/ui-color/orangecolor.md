@@ -7,7 +7,6 @@ native: UIColor.orangeColor
 
 **`UIColor.orangeColor`** 静态属性是一个固定色：`rgb(255, 128, 0)`，橙色。色值不随浅色、深色模式变化。
 
-日常不需要用它：颜色属性直接写字符串 `'orange'`，效果相同。
 
 ## 值
 
@@ -15,7 +14,7 @@ native: UIColor.orangeColor
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次取到的是同一个对象：`UIColor.orangeColor === UIColor.orangeColor` 是 `true`。
-- 赋给颜色属性的效果和写 `'orange'` 相同。读回来的是字符串 `'orange'`，不是 `UIColor` 对象。写入颜色属性后读出 `'orange'`，这一点走和其他颜色名同一段代码，**未在模拟器逐个验证**。
+- 写入颜色属性后再读回，得到的是 `UIColor` 对象（同组通用路径，**未在模拟器逐个单独验证**）。
 - 色值来自 Apple 的定义，换算成 0–255 并四舍五入。这个色值和 CSS 的 `orange`（`#ffa500`）不同。
 
 ## 示例
@@ -23,16 +22,15 @@ native: UIColor.orangeColor
 ```js
 const box = new UIView();
 box.backgroundColor = UIColor.orangeColor;
-console.log(box.backgroundColor);
+console.log(box.backgroundColor === UIColor.orangeColor);
 ```
 
-**结果**：控制台输出 `orange`。屏幕上的颜色**未在模拟器验证**。
+**结果**：控制台输出 `true`。屏幕上的颜色**未在模拟器验证**。
 
 ## 对应的 iOS API
 
-`UIColor.orangeColor`。Swift 里的名字是 `UIColor.orange`，和这里的颜色名字符串相同。
+`UIColor.orangeColor`。Swift 里的名字是 `UIColor.orange`。
 
 ## 参见
 
 - [能用的颜色名](../ui-color.md#能用的颜色名)
-- [什么时候需要 `UIColor` 对象](../ui-color.md#什么时候需要-uicolor-对象)

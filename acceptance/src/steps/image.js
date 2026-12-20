@@ -228,7 +228,14 @@ export function stepImage(ctx) {
     tintedView.contentMode = 'scaleAspectFit';
     tintedView.frame = new CGRect(16, 70, 60, 40);
     host.addSubview(tintedView);
-    assert('tintColor 读回来是语义色的名字', tintedView.tintColor, 'systemPink');
+    assert('tintColor 读回来是同一个 UIColor 对象', tintedView.tintColor === UIColor.systemPinkColor, true);
+    let imageTintError = '没抛';
+    try {
+      tintedView.tintColor = /** @type {any} */ ('systemPink');
+    } catch (err) {
+      imageTintError = err instanceof Error ? err.name : String(err);
+    }
+    assert('UIImageView.tintColor 传字符串抛 TypeError', imageTintError, 'TypeError');
 
     // Background decoding: decoding normally happens at draw time (on the main thread); this moves
     // it to the background

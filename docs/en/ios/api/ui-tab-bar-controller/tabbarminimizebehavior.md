@@ -5,11 +5,11 @@ native: UITabBarController.tabBarMinimizeBehavior
 
 # `UITabBarController`: `tabBarMinimizeBehavior` property
 
-The **`tabBarMinimizeBehavior`** property determines whether the tab bar shrinks to a small strip when the view controller's content scrolls, making room for the content.
+The **`tabBarMinimizeBehavior`** property determines whether the tab bar shrinks to a small strip when the view controller's content scrolls, making room for the content (iOS 26 and later).
 
 ## Value
 
-A string. None of the four effects is **verified in the simulator**; the descriptions come from Apple's documentation:
+`UITabBarMinimizeBehavior | undefined`. One of the four strings below on iOS 26 and later; below iOS 26, reading returns `undefined` (and writing has no native effect). None of the four effects is **verified in the simulator**; the descriptions come from Apple's documentation:
 
 | Value | Effect |
 | --- | --- |
@@ -38,7 +38,7 @@ console.log(tabs.tabBarMinimizeBehavior);
 
 ## Corresponding iOS API
 
-`UITabBarController.tabBarMinimizeBehavior`. `UITabBarMinimizeBehaviorOnScrollDown` is written `'onScrollDown'`, and likewise for the others.
+`UITabBarController.tabBarMinimizeBehavior` (iOS 26 and later). `UITabBarMinimizeBehaviorOnScrollDown` is written `'onScrollDown'`, and likewise for the others.
 
 ## See also
 

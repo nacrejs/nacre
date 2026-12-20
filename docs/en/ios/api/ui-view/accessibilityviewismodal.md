@@ -32,7 +32,7 @@ The effects of both values come from Apple's documentation and are **not verifie
 ```js
 const page = new UIViewController();
 const sheet = new UIView();
-sheet.backgroundColor = 'systemBackground';
+sheet.backgroundColor = UIColor.systemBackgroundColor;
 sheet.accessibilityViewIsModal = true;
 page.view.addSubview(sheet);
 console.log(sheet.accessibilityViewIsModal);

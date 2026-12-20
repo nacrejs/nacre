@@ -31,13 +31,13 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const label = new UILabel();
   label.frame = new CGRect(40, 120, 300, 30);
-  label.textColor = 'label';
+  label.textColor = UIColor.labelColor;
   page.view.addSubview(label);
 
   // 1. 读当前是深色还是浅色
@@ -151,7 +151,7 @@ setTheme('dark');
 ```js
 const panel = new UIView();
 panel.frame = new CGRect(20, 240, 280, 120);
-panel.backgroundColor = 'systemBackground';
+panel.backgroundColor = UIColor.systemBackgroundColor;
 panel.overrideUserInterfaceStyle = 'dark';
 page.view.addSubview(panel);
 ```
@@ -225,11 +225,11 @@ body.addEventListener('traitchange', applyFont);
 const card = new UIView();
 card.frame = new CGRect(20, 380, 280, 80);
 card.layer.borderWidth = 1;
-card.layer.borderColor = 'separator';
+card.layer.borderColor = UIColor.separatorColor;
 page.view.addSubview(card);
 
 card.addEventListener('traitchange', () => {
-  card.layer.borderColor = 'separator';
+  card.layer.borderColor = UIColor.separatorColor;
 });
 ```
 

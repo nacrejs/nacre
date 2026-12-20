@@ -26,7 +26,7 @@ An array of numbers, or `null`. Each item is a fraction from 0 to 1: 0 is the st
 
 ```js
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55', '#FF9500'];
+gradient.colors = [UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 1 }), UIColor.colorWithRed(1, { green: 0.176, blue: 0.333, alpha: 1 }), UIColor.colorWithRed(1, { green: 0.584, blue: 0, alpha: 1 })];
 gradient.locations = [0, 0.3, 1];
 ```
 

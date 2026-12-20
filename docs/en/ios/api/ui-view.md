@@ -201,7 +201,7 @@ Layout, redrawing, and updates. The system doesn't lay out again immediately aft
 | [`updateConstraintsIfNeeded()`](ui-view/updateconstraintsifneeded.md) | Completes any pending constraint update immediately |
 | [`needsUpdateConstraints()`](ui-view/needsupdateconstraints.md) | Whether a constraint update is pending |
 | [`setNeedsUpdateProperties()`](ui-view/setneedsupdateproperties.md) | Marks the properties as needing an update |
-| [`updatePropertiesIfNeeded()`](ui-view/updatepropertiesifneeded.md) | Completes any pending property update immediately |
+| [`updatePropertiesIfNeeded()`](ui-view/updatepropertiesifneeded.md) | Completes any pending property update immediately (iOS 26 and later) |
 | [`updateTraitsIfNeeded()`](ui-view/updatetraitsifneeded.md) | Completes any pending trait update immediately |
 
 Constraints (Auto Layout):
@@ -402,11 +402,11 @@ The result depends on where the mistake is.
 | A numeric property gets another type (`view.alpha = '0.5'`) | Converted with `Number()`: `'0.5'` becomes `0.5`, `null` becomes `0`. If it doesn't convert to a finite number, throws `TypeError` and the value stays unchanged |
 | A boolean property gets another type (`view.isHidden = 'false'`) | Converted with `Boolean()`. Every non-empty string is `true`, so `'false'` becomes `true` |
 | Something other than a view is passed where a view is expected (`view.addSubview(5)`) | Throws `TypeError`; the view hierarchy is unchanged. No conversion happens |
-| An invalid color (`view.backgroundColor = '#GGG'`) | Doesn't throw. The console prints a warning and the color keeps its previous value |
+| An invalid color (`view.backgroundColor = 'red'`) | Throws `TypeError` and the color keeps its previous value |
 | An invalid enum property value (`view.contentMode = 'cover'`) | Doesn't throw. The console prints a warning listing all valid values, and the property keeps its previous value |
 | An invalid enum in a method argument (`view.setContentHuggingPriority('defaultHigh', { forAxis: 'diagonal' })`) | Throws `TypeError`; the message lists all valid values |
 | Writing a read-only property (`view.superview = null`) | Throws `TypeError` |
-| A misspelled property name (`view.backgroundColour = 'red'`) | **No error**; the view doesn't change. Type checking catches it |
+| A misspelled property name (`view.backgroundColour = UIColor.redColor`) | **No error**; the view doesn't change. Type checking catches it |
 | Adding a view as its own subview | Throws `TypeError`; the view hierarchy is unchanged |
 
 
@@ -438,7 +438,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -449,7 +449,7 @@ application.addEventListener('sceneconnect', (e) => {
   card.frame = new CGRect(40, 120, 200, 120);
 
   // 3. Set the background color
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
 
   // 4. Put it on the view controller. page.view is the view controller's built-in root view
   page.view.addSubview(card);
@@ -457,7 +457,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 5. Put another subview inside card. Its coordinates are relative to card's top-left corner
   const dot = new UIView();
   dot.frame = new CGRect(16, 16, 40, 40);
-  dot.backgroundColor = 'systemOrange';
+  dot.backgroundColor = UIColor.systemOrangeColor;
   card.addSubview(dot);
 
   // 6. Convert dot's top-left corner to the view controller's coordinates
@@ -487,7 +487,7 @@ If you are reading Apple's documentation or iOS sample code, use this table to c
 | `view.frame = CGRectMake(40, 120, 200, 120)` | `view.frame = new CGRect(40, 120, 200, 120)` |
 | `view.center = CGPointMake(100, 100)` | `view.center = new CGPoint(100, 100)` |
 | `view.transform = CGAffineTransformMakeRotation(a)` | `view.transform = CGAffineTransform.rotation(a)` |
-| `view.backgroundColor = UIColor.systemIndigoColor` | `view.backgroundColor = 'systemIndigo'` |
+| `view.backgroundColor = UIColor.systemIndigoColor` | `view.backgroundColor = UIColor.systemIndigoColor` |
 | `[view addSubview:box]` | `view.addSubview(box)` |
 | `[view insertSubview:box atIndex:0]` | `view.insertSubview(box, { atIndex: 0 })` |
 | `[view insertSubview:box belowSubview:other]` | `view.insertSubview(box, { belowSubview: other })` |

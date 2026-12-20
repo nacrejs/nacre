@@ -29,6 +29,7 @@ Creates a `CADisplayLink` that isn't running yet.
 | Property | Description |
 | --- | --- |
 | [`isPaused`](ca-display-link/ispaused.md) | Whether firing `tick` is paused |
+| [`preferredFramesPerSecond`](ca-display-link/preferredframespersecond.md) | Desired callbacks per second (older property; `preferredFrameRateRange` is preferred) |
 | [`preferredFrameRateRange`](ca-display-link/preferredframeraterange.md) | How many callbacks per second you'd like |
 | [`timestamp`](ca-display-link/timestamp.md) <small>read-only</small> | The time of the most recent frame |
 | [`duration`](ca-display-link/duration.md) <small>read-only</small> | The interval between two frames |
@@ -70,6 +71,7 @@ link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 | `[CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)]` | `new CADisplayLink()`, then `addEventListener('tick', …)` |
 | `[link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes]` | `link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' })` |
 | `link.paused = YES` | `link.isPaused = true` |
+| `link.preferredFramesPerSecond = 30` | `link.preferredFramesPerSecond = 30` |
 | `link.preferredFrameRateRange = CAFrameRateRangeMake(30, 60, 30)` | `link.preferredFrameRateRange = new CAFrameRateRange(30, 60, 30)` |
 
 ## See also

@@ -13,7 +13,7 @@ This guide covers how to use the navigation controller [`UINavigationController`
 function makeDetail(id) {
   const page = new UIViewController();
   page.title = 'Order ' + id;
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 
@@ -38,7 +38,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = 'Home';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 2. Create the navigation controller with home at the bottom of the stack, and make it the window's root view controller
   const nav = new UINavigationController(home);
@@ -58,7 +58,7 @@ application.addEventListener('sceneconnect', (e) => {
   button.addEventListener('click', () => {
     const detail = new UIViewController();
     detail.title = 'Details';
-    detail.view.backgroundColor = 'systemTeal';
+    detail.view.backgroundColor = UIColor.systemTealColor;
     nav.pushViewController(detail, { animated: true });
   });
 
@@ -138,7 +138,7 @@ nav.addEventListener('show', () => {
 function openTicker() {
   const page = new UIViewController();
   page.title = 'Quotes';
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   const timer = setInterval(() => console.log('refreshing quotes'), 1000);
   cleanups.set(page, () => clearInterval(timer));
   nav.pushViewController(page, { animated: true });
@@ -164,13 +164,13 @@ const routes = {
   '/settings': () => {
     const page = new UIViewController();
     page.title = 'Settings';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     return page;
   },
   '/about': () => {
     const page = new UIViewController();
     page.title = 'About';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     return page;
   },
 };
@@ -207,7 +207,7 @@ A view controller that is currently a window's root view controller can't be han
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const shown = new UIViewController();
-  shown.view.backgroundColor = 'systemBackground';
+  shown.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = shown;
   win.makeKeyAndVisible();
 

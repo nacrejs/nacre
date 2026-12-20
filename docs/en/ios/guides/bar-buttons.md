@@ -18,7 +18,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = 'Home';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
   const nav = new UINavigationController(home);
   win.rootViewController = nav;
   win.makeKeyAndVisible();
@@ -27,7 +27,7 @@ application.addEventListener('sceneconnect', (e) => {
     const page = new UIViewController();
     // 1. Title: the text in the middle of the navigation bar
     page.title = 'Edit';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
 
     // 2. Create a button
     const save = new UIBarButtonItem({ title: 'Save', style: 'prominent' });
@@ -222,7 +222,7 @@ page.navigationItem.titleView = logo;
 ```js
 const badge = new UILabel();
 badge.text = 'Draft';
-badge.textColor = 'systemOrange';
+badge.textColor = UIColor.systemOrangeColor;
 
 const draft = new UIBarButtonItem({ customView: badge });
 page.navigationItem.rightBarButtonItems = [draft];

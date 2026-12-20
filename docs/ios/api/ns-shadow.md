@@ -40,7 +40,7 @@ status: partial
 const shadow = new NSShadow();
 shadow.shadowOffset = new CGSize(0, 1);
 shadow.shadowBlurRadius = 2;
-shadow.shadowColor = 'rgba(0, 0, 0, 0.4)';
+shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.4 });
 
 const label = new UILabel();
 label.attributedText = new NSAttributedString('带阴影', { shadow });
@@ -54,7 +54,7 @@ label.attributedText = new NSAttributedString('带阴影', { shadow });
 | --- | --- |
 | `[[NSShadow alloc] init]` | `new NSShadow()` |
 | `shadow.shadowOffset = CGSizeMake(0, 1)` | `shadow.shadowOffset = new CGSize(0, 1)` |
-| `shadow.shadowColor = [UIColor colorWithWhite:0 alpha:0.4]` | `shadow.shadowColor = 'rgba(0, 0, 0, 0.4)'` |
+| `shadow.shadowColor = [UIColor colorWithWhite:0 alpha:0.4]` | `shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.4 })` |
 | `NSShadowAttributeName: shadow` | `{ shadow }` |
 
 ## 参见

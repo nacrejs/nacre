@@ -160,7 +160,7 @@ public.jpeg-xl              com.microsoft.bmp    com.microsoft.ico
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -169,7 +169,7 @@ application.addEventListener('sceneconnect', (e) => {
   const iv = new UIImageView();
   iv.image = star;
   iv.contentMode = 'scaleAspectFit';
-  iv.tintColor = 'systemPink';
+  iv.tintColor = UIColor.systemPinkColor;
 
   iv.translatesAutoresizingMaskIntoConstraints = false;
   page.view.addSubview(iv);

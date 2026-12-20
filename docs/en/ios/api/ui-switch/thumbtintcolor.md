@@ -9,29 +9,24 @@ The **`thumbTintColor`** property is the color of the switch's thumb.
 
 ## Value
 
-A color string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - The default is `null`, meaning the system default color.
-- Writing a color string reads back the same string, for example writing `'rgba(255, 255, 255, 0.5)'` reads back the same string. For how to write colors, see [colors](../ui-color.md).
-- Writing a `UIColor` object also works; it reads back as the color name.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
 
 This property has no change notification; only your code changes it.
 
 ### Invalid values
 
-Writing an invalid color doesn't throw. The console prints a warning, and the property keeps its old value.
-
-```
-[Nacre] thumbTintColor: "not-a-color" is not a valid color, ignored
-```
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the property keeps its old value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const sw = new UISwitch();
-sw.thumbTintColor = '#FFCC00';
+sw.thumbTintColor = UIColor.systemYellowColor;
 ```
 
 **Effect**: The thumb is yellow. **Not verified in the simulator.**

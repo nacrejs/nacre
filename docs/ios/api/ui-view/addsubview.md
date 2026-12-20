@@ -45,11 +45,11 @@ addSubview(view)
 ```js
 const card = new UIView();
 card.frame = new CGRect(40, 120, 200, 120);
-card.backgroundColor = 'systemIndigo';
+card.backgroundColor = UIColor.systemIndigoColor;
 
 const dot = new UIView();
 dot.frame = new CGRect(16, 16, 40, 40);
-dot.backgroundColor = 'systemOrange';
+dot.backgroundColor = UIColor.systemOrangeColor;
 card.addSubview(dot);
 ```
 

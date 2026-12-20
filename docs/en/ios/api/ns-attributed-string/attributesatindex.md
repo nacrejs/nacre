@@ -23,7 +23,7 @@ The position, as a UTF-16 code unit index. Converted to an integer.
 
 An object whose keys are attribute names; see [Attributed string attributes](../ns-attributed-string.md#attributed-string-attributes). Attributes that aren't present don't appear in it; with no attributes at all it is `{}`.
 
-Values read back: colors are strings; fonts and attachments are the objects you wrote; paragraph styles and shadows are copies.
+Values read back: colors, fonts, and attachments are the objects you wrote; paragraph styles and shadows are copies.
 
 ### Exceptions
 

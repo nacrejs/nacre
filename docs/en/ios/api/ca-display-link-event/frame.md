@@ -25,7 +25,7 @@ const link = new CADisplayLink();
 let first = 0;
 link.addEventListener('tick', (e) => {
   if (first === 0) first = e.frame.targetTimestamp;
-  console.log('过了', (e.frame.targetTimestamp - first).toFixed(3), '秒');
+  console.log('Elapsed', (e.frame.targetTimestamp - first).toFixed(3), 's');
 });
 link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 ```

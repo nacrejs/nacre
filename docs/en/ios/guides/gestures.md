@@ -21,14 +21,14 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. An ordinary view. It isn't a control and doesn't respond to taps by itself
   const card = new UIView();
   card.frame = new CGRect(40, 120, 200, 120);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   card.layer.cornerRadius = 16;
   page.view.addSubview(card);
 
@@ -352,7 +352,7 @@ A recognizer receives touches on all subviews of its view. So add a single recog
 ```js
 const badge = new UIView();
 badge.frame = new CGRect(16, 16, 40, 40);
-badge.backgroundColor = 'systemOrange';
+badge.backgroundColor = UIColor.systemOrangeColor;
 card.addSubview(badge);
 
 const cardTap = new UITapGestureRecognizer();

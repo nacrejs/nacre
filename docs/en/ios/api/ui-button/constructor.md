@@ -34,7 +34,7 @@ None.
 ```js
 const button = new UIButton();
 button.setTitle('Custom', { forState: ['normal'] });
-button.setTitleColor('#007AFF', { forState: ['normal'] });
+button.setTitleColor(UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 }), { forState: ['normal'] });
 ```
 
 **Effect**: You get a button with the blue title "Custom". Its appearance doesn't change while a finger presses it. **Not verified in the simulator.**

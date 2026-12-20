@@ -43,7 +43,7 @@ status: partial
 
 | 属性 | 说明 |
 | --- | --- |
-| [`sliderStyle`](ui-slider/sliderstyle.md) | 有没有圆钮 |
+| [`sliderStyle`](ui-slider/sliderstyle.md) | 有没有圆钮（iOS 26 起） |
 | [`minimumTrackTintColor`](ui-slider/minimumtracktintcolor.md) | 圆钮左边那一段轨道的颜色 |
 | [`maximumTrackTintColor`](ui-slider/maximumtracktintcolor.md) | 圆钮右边那一段轨道的颜色 |
 | [`thumbTintColor`](ui-slider/thumbtintcolor.md) | 圆钮的颜色 |
@@ -101,7 +101,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -146,7 +146,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `slider.value = 0.5f` | `slider.value = 0.5` |
 | `[slider setValue:0.5f animated:YES]` | `slider.setValue(0.5, { animated: true })` |
 | `slider.continuous = NO` | `slider.isContinuous = false` |
-| `slider.minimumTrackTintColor = UIColor.orangeColor` | `slider.minimumTrackTintColor = 'orange'` |
+| `slider.minimumTrackTintColor = UIColor.orangeColor` | `slider.minimumTrackTintColor = UIColor.orangeColor` |
 | `[slider setThumbImage:image forState:UIControlStateNormal]` | `slider.setThumbImage(image, { forState: ['normal'] })` |
 | `[slider thumbImageForState:UIControlStateNormal]` | `slider.thumbImageForState('normal')` |
 | `[slider thumbRectForBounds:b trackRect:t value:v]` | `slider.thumbRectForBounds(b, { trackRect: t, value: v })` |
@@ -165,5 +165,5 @@ application.addEventListener('sceneconnect', (e) => {
 - [做开关、滑块和步进器](../guides/switches-sliders-steppers.md)：只在松手时处理、按档位取值、跟着圆钮走的气泡
 - [`UIControl`](ui-control.md)：控件状态、全部控件事件
 - [`UIImage`](ui-image.md)：取 SF Symbols 和自己的图
-- [颜色](ui-color.md)：颜色字符串的写法
+- [颜色](ui-color.md)：可用颜色与类型校验
 - [结构体](structs.md)：`CGRect`

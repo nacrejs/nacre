@@ -135,7 +135,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = 'Home';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
 
   const nav = new UINavigationController(home);
   win.rootViewController = nav;
@@ -153,7 +153,7 @@ application.addEventListener('sceneconnect', (e) => {
   button.addEventListener('click', () => {
     const detail = new UIViewController();
     detail.title = 'Details';
-    detail.view.backgroundColor = 'systemTeal';
+    detail.view.backgroundColor = UIColor.systemTealColor;
     nav.pushViewController(detail, { animated: true });
   });
 

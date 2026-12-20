@@ -37,7 +37,7 @@ It can be subclassed with `class … extends UIControl`; the system doesn't call
 
 ```js
 const card = new UIControl();
-card.backgroundColor = 'systemGreen';
+card.backgroundColor = UIColor.systemGreenColor;
 card.frame = { x: 20, y: 100, width: 200, height: 52 };
 card.addEventListener('touchupinside', () => {
   console.log('Tapped card');

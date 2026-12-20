@@ -20,14 +20,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 一块固定大小的区域
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 12;
   page.view.addSubview(card);
 
@@ -41,7 +41,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;
-  line.strokeColor = 'systemGreen';
+  line.strokeColor = UIColor.systemGreenColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';
@@ -81,12 +81,12 @@ application.addEventListener('sceneconnect', (e) => {
 ```js
 const card = new UIView();
 card.frame = new CGRect(20, 100, 300, 160);
-card.backgroundColor = 'secondarySystemBackground';
+card.backgroundColor = UIColor.secondarySystemBackgroundColor;
 // ……card 已经加到页面上
 
 const dot = new CALayer();
 dot.frame = new CGRect(20, 70, 20, 20);
-dot.backgroundColor = 'systemBlue';
+dot.backgroundColor = UIColor.systemBlueColor;
 dot.cornerRadius = 10;
 card.layer.addSublayer(dot);
 ```
@@ -172,7 +172,7 @@ dot.addAnimation(move, { forKey: 'move' });
 ```js
 const box = new UIView();
 box.frame = new CGRect(200, 40, 80, 80);
-box.backgroundColor = 'systemIndigo';
+box.backgroundColor = UIColor.systemIndigoColor;
 card.addSubview(box);
 
 const appear = CABasicAnimation.animationWithKeyPath('opacity');
@@ -292,12 +292,12 @@ dot.addAnimation(blink, { forKey: 'blink' });
 const chip = new CAShapeLayer();
 chip.path = UIBezierPath.bezierPathWithRoundedRect(
   new CGRect(0, 0, 24, 24), { cornerRadius: 5 });
-chip.fillColor = 'systemRed';
+chip.fillColor = UIColor.systemRedColor;
 chip.frame = new CGRect(60, 20, 24, 24);
 card.layer.addSublayer(chip);
 
 const jump = CAKeyframeAnimation.animationWithKeyPath('fillColor');
-jump.values = ['systemRed', '#FFCC00', 'systemGreen'];
+jump.values = [UIColor.systemRedColor, UIColor.systemYellowColor, UIColor.systemGreenColor];
 jump.calculationMode = 'discrete';
 jump.duration = 1.8;
 jump.repeatCount = Infinity;

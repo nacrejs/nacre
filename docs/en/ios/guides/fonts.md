@@ -17,7 +17,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Build the window and view controller. Every App needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

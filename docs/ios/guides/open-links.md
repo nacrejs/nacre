@@ -48,7 +48,7 @@ const navigators = new Map();
 application.addEventListener('sceneconnect', (e) => {
   const home = new UIViewController();
   home.title = '首页';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
   const nav = new UINavigationController(home);
   const win = new UIWindow(e.scene);
   win.rootViewController = nav;
@@ -67,7 +67,7 @@ application.addEventListener('openurl', (e) => {
   if (url.hostname !== 'orders') return;   // 不认识的地址不处理
   const page = new UIViewController();
   page.title = '订单 ' + url.pathname.slice(1);
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   nav.pushViewController(page, { animated: true });
 });
 ```

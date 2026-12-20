@@ -9,28 +9,24 @@ native: UILabel.shadowColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。
 - 默认值是 `null`，表示没有阴影。
-- 写入时接受颜色字符串，也接受 `UIColor` 对象。读出来的字符串和写入的相同。
+- 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 阴影的位置由 [`shadowOffset`](shadowoffset.md) 决定。
 - 文字阴影没有模糊半径。要边缘模糊的阴影，用图层的阴影属性，见 [`CALayer`](../ca-layer.md)。
 
 ### 写错时
 
-写入不合法的颜色时不抛异常。控制台输出一条警告，颜色保持原值：
-
-```
-[Nacre] shadowColor: "#GGG" is not a valid color, ignored
-```
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，颜色保持原值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const label = new UILabel();
 label.text = '标题';
-label.shadowColor = 'rgba(0,0,0,.25)';
+label.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 label.shadowOffset = new CGSize(0, 2);
 ```
 
@@ -38,7 +34,7 @@ label.shadowOffset = new CGSize(0, 2);
 
 ## 对应的 iOS API
 
-`UILabel.shadowColor`。ObjC 里是 `UIColor` 对象，这里写成字符串。
+`UILabel.shadowColor`。
 
 ## 参见
 

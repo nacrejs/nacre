@@ -36,7 +36,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // A layer over the content, shown while recording
   const cover = new UIView();
-  cover.backgroundColor = 'systemBackground';
+  cover.backgroundColor = UIColor.systemBackgroundColor;
   cover.frame = screen.bounds;
   cover.isHidden = !screen.isCaptured;
   page.view.addSubview(cover);

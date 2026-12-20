@@ -9,31 +9,31 @@ native: UIPageControl.currentPageIndicatorTintColor
 
 ## 值
 
-颜色字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。
 - 默认值是 `null`：系统默认的颜色。
-- 写入颜色字符串（`'#ff3b30'`、`'secondaryLabel'`）或 `UIColor` 对象；写入的字符串原样读回。
+- 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 回到系统默认的颜色。
 - 颜色在屏幕上的效果**未在模拟器验证**。
 
 ### 写错时
 
-写入认不出的颜色：不抛异常，控制台输出一条警告，属性保持原来的值。颜色的写法见[颜色](../ui-color.md)。
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，颜色保持原值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const pages = new UIPageControl();
 pages.numberOfPages = 3;
-pages.currentPageIndicatorTintColor = '#007AFF';
+pages.currentPageIndicatorTintColor = UIColor.systemBlueColor;
 ```
 
 **效果**：当前页的点是蓝色。**未在模拟器验证。**
 
 ## 对应的 iOS API
 
-`UIPageControl.currentPageIndicatorTintColor`，原生的类型是 `UIColor`。
+`UIPageControl.currentPageIndicatorTintColor`。
 
 ## 参见
 

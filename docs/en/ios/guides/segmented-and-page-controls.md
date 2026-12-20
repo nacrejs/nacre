@@ -17,7 +17,7 @@ Starting from a blank app, place a "Day / Week / Month" segmented control, with 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -155,11 +155,11 @@ Starting from a blank app, build three horizontally paged pages with a page cont
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
-  const colors = ['systemRed', 'systemGreen', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemGreenColor, UIColor.systemBlueColor];
   const width = 300;
   const height = 200;
 
@@ -179,8 +179,8 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. Page control: three pages, dark dots
   const dots = new UIPageControl();
   dots.numberOfPages = colors.length;
-  dots.pageIndicatorTintColor = 'tertiaryLabel';
-  dots.currentPageIndicatorTintColor = 'label';
+  dots.pageIndicatorTintColor = UIColor.tertiaryLabelColor;
+  dots.currentPageIndicatorTintColor = UIColor.labelColor;
   const size = dots.sizeForNumberOfPages(colors.length);
   dots.frame = new CGRect(40 + (width - size.width) / 2, 310, size.width, size.height);
   page.view.addSubview(dots);
@@ -220,8 +220,8 @@ pages.numberOfPages = 5;
 The dots are light by default and hard to see on a white background.
 
 ```js
-pages.pageIndicatorTintColor = '#C7C7CC';
-pages.currentPageIndicatorTintColor = '#007AFF';
+pages.pageIndicatorTintColor = UIColor.colorWithRed(0.78, { green: 0.78, blue: 0.8, alpha: 1 });
+pages.currentPageIndicatorTintColor = UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 });
 ```
 
 **Effect** (not verified in the simulator): The dots that aren't the current page are light gray, and the current page's dot is blue.

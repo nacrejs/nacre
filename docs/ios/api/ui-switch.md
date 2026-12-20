@@ -60,7 +60,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -101,7 +101,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `[[UISwitch alloc] init]` | `new UISwitch()` |
 | `sw.on` / `sw.isOn` | `sw.isOn` |
 | `[sw setOn:YES animated:YES]` | `sw.setOn(true, { animated: true })` |
-| `sw.onTintColor = UIColor.systemPurpleColor` | `sw.onTintColor = 'systemPurple'` |
+| `sw.onTintColor = UIColor.systemPurpleColor` | `sw.onTintColor = UIColor.systemPurpleColor` |
 | `[sw addTarget:self action:@selector(changed:) forControlEvents:UIControlEventValueChanged]` | `sw.addEventListener('change', fn)` |
 
 ## 参见
@@ -109,4 +109,4 @@ application.addEventListener('sceneconnect', (e) => {
 - [做开关、滑块和步进器](../guides/switches-sliders-steppers.md)：带动画切换、禁用、保存失败时改回去
 - [`UIControl`](ui-control.md)：`isEnabled`、全部控件事件
 - [`UIStackView`](ui-stack-view.md)：把文字和开关排成一行
-- [颜色](ui-color.md)：颜色字符串的写法
+- [颜色](ui-color.md)：可用颜色与类型校验

@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -235,7 +235,7 @@ search.spellCheckingType = 'no';
 
 ```js
 search.searchTextField.font = UIFont.systemFontOfSize(18);
-search.searchTextField.textColor = 'systemBlue';
+search.searchTextField.textColor = UIColor.systemBlueColor;
 ```
 
 **效果**：搜索词变成 18 pt、蓝色。**未在模拟器验证。**
@@ -245,7 +245,7 @@ search.searchTextField.textColor = 'systemBlue';
 ## 改光标和按钮的颜色
 
 ```js
-search.tintColor = 'systemOrange';
+search.tintColor = UIColor.systemOrangeColor;
 ```
 
 **效果**：光标、取消按钮变成橙色。

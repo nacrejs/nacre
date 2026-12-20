@@ -57,6 +57,7 @@ Appearance:
 | [`masksToBounds`](ca-layer/maskstobounds.md) | Whether sublayers outside its bounds are clipped |
 | [`backgroundColor`](ca-layer/backgroundcolor.md) | Background color |
 | [`contentsScale`](ca-layer/contentsscale.md) | How many pixels are used per 1 pt |
+| [`contentsHeadroom`](ca-layer/contentsheadroom.md) | Dynamic range headroom for HDR content (available starting in iOS 26.0) |
 
 Rounded corners and border:
 
@@ -140,7 +141,7 @@ Background color, opacity, hiding, clipping, and position and size each have a p
 For a view's own layer, use the view properties for these five. There are two reasons:
 
 - A view's position and size are managed by Auto Layout. If you change `view.layer.frame` directly, the next layout pass overwrites it with the result computed from constraints. **This is not verified in the simulator.**
-- When `view.backgroundColor` is set to a color that changes with light and dark mode, such as `'label'`, the background follows automatically when the system switches modes. `layer.backgroundColor` doesn't; see [Colors on layers](#colors-on-layers).
+- When `view.backgroundColor` is set to a color that changes with light and dark mode, such as `UIColor.labelColor`, the background follows automatically when the system switches modes. `layer.backgroundColor` doesn't; see [Colors on layers](#colors-on-layers).
 
 For things the view has no property for, write to `view.layer` directly: rounded corners (`cornerRadius`, `cornerCurve`, `maskedCorners`), border (`borderWidth`, `borderColor`), and shadow (the five `shadowColor` and related properties).
 
@@ -170,20 +171,11 @@ For how to keep a sublayer's size in line with the view, see the guide [Drawing 
 
 ## Colors on layers
 
-Six layer properties accept colors: `backgroundColor`, `borderColor`, `shadowColor`, `fillColor` and `strokeColor` on `CAShapeLayer`, and `colors` on `CAGradientLayer`. They are written the same way as colors on views: you write a [color string](ui-color.md) and read back a string.
+Six layer properties accept colors: `backgroundColor`, `borderColor`, `shadowColor`, `fillColor` and `strokeColor` on `CAShapeLayer`, and `colors` on `CAGradientLayer`. They take [`UIColor`](ui-color.md) instances directly (or `null` when nullable) and read back as `UIColor` instances (or `UIColor[]`, or `null`).
 
-**Invalid values don't throw.** The console prints a warning, and the property keeps its previous value:
+**Passing a non-`UIColor` value throws `TypeError`.** Color strings are no longer parsed; see [`UIColor`](ui-color.md#type-validation). If even one entry in the `colors` array is not a `UIColor`, `TypeError` is thrown and the existing gradient stays unchanged.
 
-```
-[Nacre] borderColor: "sytemBlue" is not a valid color, ignored; expected a color name, one of: …
-```
-
-If even one entry in the `colors` array is invalid, the whole array isn't written, and the existing gradient stays unchanged.
-
-**Colors on layers don't change with light and dark mode.** Colors such as `'label'`, `'systemBackground'`, and `'light-dark(#fff, #000)'` have two different values in light mode and dark mode. When written to a layer, such a color is resolved on the spot into one concrete color, and the layer keeps only that result. When the system switches modes later, the layer's color doesn't change.
-
-- **Which mode is used for resolving**: the mode of the view the layer belongs to at that moment. A view's own layer uses that view; a layer created with `new` walks up its superlayers and uses the first view it finds. A layer not yet added under any view uses the system's current mode.
-- **What you read back**: a fixed color reads back as a string for the same color — in the acceptance tests, writing `'#FF2D55'` reads back `'#FF2D55'` — but case and notation aren't guaranteed to match what was written. A mode-dependent color reads back as the resolved `'#rrggbb'`; for example, writing `'label'` in light mode reads `'#000000'`.
+**Colors on layers don't change with light and dark mode.** Dynamic colors such as `UIColor.labelColor` and `UIColor.systemBackgroundColor` store the resolved `CGColor` snapshot at assignment time. When the system switches modes later, the layer's color doesn't update automatically; reading it back returns a fixed `UIColor` wrapped from that `CGColor`.
 
 To make a layer's colors follow mode switches, listen for the `traitchange` event on the view it belongs to (see [`UITraitCollection`](ui-trait-collection.md#the-traitchange-event)) and write the colors again in the callback. For how, see the guide [Drawing rounded corners, shadows, gradients, and shapes with layers](../guides/layers.md#updating-layer-colors-after-switching-light-and-dark-mode). When all you need is a background color, prefer `view.backgroundColor`; no listening needed.
 
@@ -268,7 +260,7 @@ Starting from a blank app, build a fixed-size card: rounded corners, a gradient 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -281,7 +273,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. Gradient layer: purple at the top left to pink at the bottom right
   const gradient = new CAGradientLayer();
-  gradient.colors = ['#5856D6', '#FF2D55'];
+  gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
   gradient.startPoint = new CGPoint(0, 0);
   gradient.endPoint = new CGPoint(1, 1);
   gradient.frame = card.bounds;       // You set a sublayer's size yourself
@@ -298,7 +290,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;              // Fills with black by default; remove it when you want only the line
-  line.strokeColor = 'white';
+  line.strokeColor = UIColor.whiteColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';
@@ -331,12 +323,12 @@ For more patterns, see the guide [Drawing rounded corners, shadows, gradients, a
 | `layer.frame = CGRectMake(1, 2, 3, 4)` | `layer.frame = new CGRect(1, 2, 3, 4)` |
 | `layer.position = CGPointMake(10, 10)` | `layer.position = new CGPoint(10, 10)` |
 | `layer.hidden = YES` | `layer.isHidden = true` |
-| `layer.backgroundColor = color.CGColor` | `layer.backgroundColor = '#5856D6'` |
+| `layer.backgroundColor = color.CGColor` | `layer.backgroundColor = color` (`UIColor` instance) |
 | `layer.cornerRadius = 14` | `layer.cornerRadius = 14` |
 | `layer.cornerCurve = kCACornerCurveContinuous` | `layer.cornerCurve = 'continuous'` |
 | `layer.maskedCorners = kCALayerMinXMinYCorner \| kCALayerMaxXMinYCorner` | `layer.maskedCorners = ['minXMinY', 'maxXMinY']` |
-| `layer.borderColor = UIColor.systemBlueColor.CGColor` | `layer.borderColor = 'systemBlue'` |
-| `[UIColor colorWithCGColor:layer.borderColor]` | `layer.borderColor` (reads a string) |
+| `layer.borderColor = UIColor.systemBlueColor.CGColor` | `layer.borderColor = UIColor.systemBlueColor` |
+| `[UIColor colorWithCGColor:layer.borderColor]` | `layer.borderColor` (reads a fixed `UIColor`) |
 | `layer.shadowOffset = CGSizeMake(0, 4)` | `layer.shadowOffset = new CGSize(0, 4)` |
 | `layer.shadowPath = path.CGPath` | `layer.shadowPath = path` |
 | `layer.contentsScale = view.traitCollection.displayScale` | `layer.contentsScale = view.traitCollection.displayScale` |
@@ -353,7 +345,7 @@ For more patterns, see the guide [Drawing rounded corners, shadows, gradients, a
 - [`CAAnimation`](ca-animation.md): animating layer properties
 - [`CATransaction`](ca-transaction.md): turning off implicit animations
 - [`UIView`](ui-view.md): where `view.layer` comes from, and the view properties that overlap with the layer
-- [`UIColor`](ui-color.md): how to write color strings
+- [`UIColor`](ui-color.md): `UIColor` objects and usage
 - [`UIImage`](ui-image.md): the type of `contents`
 - [`UITraitCollection`](ui-trait-collection.md): the `traitchange` event and `displayScale`
 - [Structs](structs.md): `CGRect`, `CGPoint`, `CGSize`

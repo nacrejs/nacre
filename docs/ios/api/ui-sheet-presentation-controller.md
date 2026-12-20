@@ -59,7 +59,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const root = new UIViewController();
-  root.view.backgroundColor = 'systemBackground';
+  root.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = root;
   win.makeKeyAndVisible();
 
@@ -70,7 +70,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   openBtn.addEventListener('click', () => {
     const modal = new UIViewController();
-    modal.view.backgroundColor = 'secondarySystemBackground';
+    modal.view.backgroundColor = UIColor.secondarySystemBackgroundColor;
     const sheet = modal.sheetPresentationController;
     if (sheet) {
       sheet.detents = [

@@ -17,7 +17,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -104,21 +104,21 @@ button.addEventListener('click', () => {
 ## 改文字颜色
 
 ```js
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
 ```
 
 **效果**：文字变成红色。按住时仍然自动变淡。
 
-颜色可以写 `'#RRGGBB'`，也可以写 `'systemRed'` 这类系统颜色名，见[颜色](../api/ui-color.md)。
+颜色传 [`UIColor`](../api/ui-color.md) 对象，例如 `UIColor.systemRedColor` 或 `UIColor.colorWithRed(1, { green: 0.23, blue: 0.19, alpha: 1 })`，见 [`UIColor`](../api/ui-color.md)。
 
 ## 加底色和圆角
 
 底色和圆角是按钮作为视图的属性。
 
 ```js
-button.backgroundColor = '#007AFF';
+button.backgroundColor = UIColor.systemBlueColor;
 button.layer.cornerRadius = 10;
-button.setTitleColor('white', { forState: ['normal'] });
+button.setTitleColor(UIColor.whiteColor, { forState: ['normal'] });
 
 NSLayoutConstraint.activateConstraints([
   button.widthAnchor.constraintEqualToConstant(200),
@@ -165,7 +165,7 @@ if (label) {
 ```js
 button.setTitle('点我', { forState: ['normal'] });
 button.setTitle('松手！', { forState: ['highlighted'] });
-button.setTitleColor('#FF3B30', { forState: ['highlighted'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['highlighted'] });
 ```
 
 **效果**：平常显示「点我」。手指按住期间显示红色的「松手！」，松开变回「点我」。
@@ -205,7 +205,7 @@ button.setImage(UIImage.systemImageNamed('heart.fill'), { forState: ['normal'] }
 const follow = UIButton.buttonWithType('system');
 follow.setTitle('关注', { forState: ['normal'] });
 follow.setTitle('已关注', { forState: ['selected'] });
-follow.setTitleColor('#8E8E93', { forState: ['selected'] });
+follow.setTitleColor(UIColor.systemGrayColor, { forState: ['selected'] });
 
 follow.addEventListener('click', () => {
   follow.isSelected = !follow.isSelected;

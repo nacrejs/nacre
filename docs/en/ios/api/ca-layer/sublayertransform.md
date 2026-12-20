@@ -37,13 +37,13 @@ stage.sublayerTransform = { ...CATransform3D.identity, m34: -1 / 500 };
 
 const left = new CALayer();
 left.frame = new CGRect(20, 40, 120, 120);
-left.backgroundColor = 'systemBlue';
+left.backgroundColor = UIColor.systemBlueColor;
 left.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0);
 stage.addSublayer(left);
 
 const right = new CALayer();
 right.frame = new CGRect(180, 40, 120, 120);
-right.backgroundColor = 'systemOrange';
+right.backgroundColor = UIColor.systemOrangeColor;
 right.transform = CATransform3D.rotation(-Math.PI / 4, 0, 1, 0);
 stage.addSublayer(right);
 

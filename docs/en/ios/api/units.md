@@ -22,7 +22,7 @@ The screen scale is how many pixels 1 pt spans in each direction. With a scale o
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -58,7 +58,7 @@ view.layer.addSublayer(layer);
 const line = new UIView();
 const hairline = 1 / line.traitCollection.displayScale;
 line.frame = { x: 0, y: 100, width: 300, height: hairline };
-line.backgroundColor = 'separator';
+line.backgroundColor = UIColor.separatorColor;
 ```
 
 **Effect**

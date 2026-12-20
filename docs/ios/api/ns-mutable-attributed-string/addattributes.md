@@ -27,8 +27,6 @@ addAttributes(attributes, { range })
 
 无（`undefined`）。
 
-颜色字符串写错时不抛：打一条警告，这个键不生效，其他键照常。
-
 ### 异常
 
 **`TypeError`**
@@ -44,7 +42,7 @@ const text = new NSMutableAttributedString('实线 双线 虚线', {
   font: UIFont.systemFontOfSize(17),
 });
 text.addAttributes(
-  { underlineStyle: ['single', 'patternDash'], underlineColor: 'systemRed' },
+  { underlineStyle: ['single', 'patternDash'], underlineColor: UIColor.systemRedColor },
   { range: new NSRange(6, 2) },
 );
 ```

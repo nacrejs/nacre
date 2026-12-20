@@ -9,9 +9,9 @@ The **`tintColor`** property is the color of the cursor and buttons in the searc
 
 ## Value
 
-A [color](../ui-color.md) string.
+A [`UIColor`](../ui-color.md) object.
 
-- Readable and writable.
+- Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object.
 - Reading it always returns a value. If it was never set, it is the color inherited from the enclosing views.
 - Writing `null` restores the inherited color.
 - There is no change event: only the app's own code changes it.
@@ -24,7 +24,7 @@ Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Color
 
 ```js
 const search = new UISearchBar();
-search.tintColor = 'systemOrange';
+search.tintColor = UIColor.systemOrangeColor;
 ```
 
 **Effect**: The cursor and the cancel button turn orange. **Not verified in the simulator.**

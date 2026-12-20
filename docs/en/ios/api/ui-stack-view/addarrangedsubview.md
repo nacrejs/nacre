@@ -43,7 +43,7 @@ When it throws, the arrangement is unchanged.
 ```js
 const row = new UIStackView();
 const gray = new UIView();
-gray.backgroundColor = 'systemGray';
+gray.backgroundColor = UIColor.systemGrayColor;
 row.addArrangedSubview(gray);
 
 console.log(gray.superview === row);

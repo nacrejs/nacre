@@ -39,7 +39,7 @@ new CALayer()
 const card = new UIView();
 const badge = new CALayer();
 badge.frame = new CGRect(20, 20, 40, 40);
-badge.backgroundColor = 'systemRed';
+badge.backgroundColor = UIColor.systemRedColor;
 card.layer.addSublayer(badge);
 console.log(badge.superlayer === card.layer);
 ```

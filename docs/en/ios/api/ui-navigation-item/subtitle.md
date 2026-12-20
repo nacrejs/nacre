@@ -5,11 +5,11 @@ native: UINavigationItem.subtitle
 
 # `UINavigationItem`: `subtitle` property
 
-The **`subtitle`** property is a line of small text below the navigation bar's title.
+The **`subtitle`** property is a line of small text below the navigation bar's title (iOS 26 and later).
 
 ## Value
 
-A string, or `null`.
+`string | null | undefined`. A string or `null` on iOS 26 and later; below iOS 26, reading returns `undefined` (and writing has no native effect).
 
 - Readable and writable.
 - The default is `null`: no subtitle.

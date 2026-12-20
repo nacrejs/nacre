@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 1. 造页面，设底色
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 2. 往根视图里放内容，贴着安全区定位
   const label = new UILabel();
@@ -131,7 +131,7 @@ if (stack) {
 
 ```js
 const panel = new UIViewController();
-panel.view.backgroundColor = 'systemTeal';
+panel.view.backgroundColor = UIColor.systemTealColor;
 
 page.addChildViewController(panel);                 // 1. 建立父子关系
 panel.view.frame = new CGRect(20, 120, 280, 160);

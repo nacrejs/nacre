@@ -31,7 +31,7 @@ Writing a value not in the table does not throw. The console prints a warning li
 
 ```js
 const jump = CAKeyframeAnimation.animationWithKeyPath('fillColor');
-jump.values = ['systemRed', '#FFCC00', 'systemGreen'];
+jump.values = [UIColor.systemRedColor, UIColor.colorWithRed(1, { green: 0.8, blue: 0, alpha: 1 }), UIColor.systemGreenColor];
 jump.calculationMode = 'discrete';
 jump.duration = 1.8;
 ```

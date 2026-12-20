@@ -27,7 +27,7 @@ None of these properties fires an event when it changes: only code changes them.
 | Property | Description |
 | --- | --- |
 | [`title`](ui-navigation-item/title.md) | The text in the center of the navigation bar |
-| [`subtitle`](ui-navigation-item/subtitle.md) | A line of small text below the title |
+| [`subtitle`](ui-navigation-item/subtitle.md) | A line of small text below the title (iOS 26 and later) |
 | [`backButtonTitle`](ui-navigation-item/backbuttontitle.md) | The text on the **next** view controller's back button |
 | [`hidesBackButton`](ui-navigation-item/hidesbackbutton.md) | Hides the back button while this view controller is at the top of the stack |
 | [`titleView`](ui-navigation-item/titleview.md) | A view shown in the center of the navigation bar in place of the title text |

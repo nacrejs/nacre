@@ -29,7 +29,7 @@ No event fires when it changes. Only the app's code changes it, so no notificati
 
 ```js
 const card = new UIControl();
-card.backgroundColor = 'systemGreen';
+card.backgroundColor = UIColor.systemGreenColor;
 card.addEventListener('touchupinside', () => {
   card.isSelected = !card.isSelected;
   card.backgroundColor = card.isSelected ? 'systemGray' : 'systemGreen';

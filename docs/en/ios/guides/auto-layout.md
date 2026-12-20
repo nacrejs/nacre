@@ -32,7 +32,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -42,14 +42,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. Create the card. Every view positioned with constraints must turn this property off first
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 3. Create three colored blocks and put them in the card
   const left = new UIView();
   const middle = new UIView();
   const right = new UIView();
-  const colors = ['systemRed', 'systemOrange', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemBlueColor];
   [left, middle, right].forEach((v, i) => {
     v.translatesAutoresizingMaskIntoConstraints = false;
     v.backgroundColor = colors[i];
@@ -98,7 +98,7 @@ application.addEventListener('sceneconnect', (e) => {
 - The three blocks are 44 pt tall (60 minus 8 above and 8 below).
 - The console prints two lines of numbers, which are the values above.
 
-This example's layout is the same as in the acceptance tests, and all the sizes above have been asserted in the simulator. The acceptance tests use `UIColor` objects for the colors; here they are strings.
+This example's layout is the same as in the acceptance tests, and all the sizes above have been asserted in the simulator.
 
 Key points about constraints in this example:
 
@@ -144,7 +144,7 @@ for (const v of [left, middle, right]) {
 const cardHeight = card.heightAnchor.constraintEqualToConstant(60);
 cardHeight.isActive = true;
 
-/** @param {string} color */
+/** @param {UIColor} color */
 function addBox(color) {
   const v = new UIView();
   v.translatesAutoresizingMaskIntoConstraints = false;
@@ -159,7 +159,7 @@ function addBox(color) {
 ## Fixed width and height
 
 ```js
-const box = addBox('systemGreen');
+const box = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   box.widthAnchor.constraintEqualToConstant(120),
   box.heightAnchor.constraintEqualToConstant(80),
@@ -173,7 +173,7 @@ These two only determine the size. The position needs two more constraints; see 
 ## Centering
 
 ```js
-const centerBox = addBox('systemGreen');
+const centerBox = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   centerBox.centerXAnchor.constraintEqualToAnchor(page.view.centerXAnchor),
   centerBox.centerYAnchor.constraintEqualToAnchor(page.view.centerYAnchor),
@@ -199,7 +199,7 @@ To center only horizontally, write only the `centerXAnchor` constraint and deter
 ## Pinning to edges with margins
 
 ```js
-const topBar = addBox('systemGreen');
+const topBar = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   topBar.topAnchor.constraintEqualToAnchor(safe.topAnchor, { constant: 12 }),
   topBar.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
@@ -217,7 +217,7 @@ The sign of `constant` follows the coordinate directions: right and down are pos
 Align all four edges with the superview.
 
 ```js
-const overlay = addBox('systemGreen');
+const overlay = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   overlay.topAnchor.constraintEqualToAnchor(page.view.topAnchor),
   overlay.bottomAnchor.constraintEqualToAnchor(page.view.bottomAnchor),
@@ -235,7 +235,7 @@ No width or height is needed. The left and right edges determine x and the width
 The safe area is the region of a view not covered by the notch, the status bar, the rounded screen corners, or the home indicator. Align to `safe`'s anchors, not `page.view`'s.
 
 ```js
-const content = addBox('systemGreen');
+const content = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   content.topAnchor.constraintEqualToAnchor(safe.topAnchor),
   content.bottomAnchor.constraintEqualToAnchor(safe.bottomAnchor),
@@ -253,8 +253,8 @@ The usual approach: the background color fills the whole view controller, and te
 Constrain the lower view's `topAnchor` to the upper view's `bottomAnchor`.
 
 ```js
-const first = addBox('systemRed');
-const second = addBox('systemBlue');
+const first = addBox(UIColor.systemRedColor);
+const second = addBox(UIColor.systemBlueColor);
 NSLayoutConstraint.activateConstraints([
   first.topAnchor.constraintEqualToAnchor(safe.topAnchor, { constant: 12 }),
   first.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
@@ -288,8 +288,8 @@ If you later change `first`'s height, `second` moves along automatically. Write 
 Constrain one view's `widthAnchor` to another's `widthAnchor`. The two views need not be adjacent or share a superview; they only need to be in the same window's view hierarchy.
 
 ```js
-const a = addBox('systemRed');
-const b = addBox('systemBlue');
+const a = addBox(UIColor.systemRedColor);
+const b = addBox(UIColor.systemBlueColor);
 NSLayoutConstraint.activateConstraints([
   a.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   b.leadingAnchor.constraintEqualToAnchor(a.trailingAnchor, { constant: 8 }),
@@ -313,7 +313,7 @@ No one wrote a specific width. The system computes it from the relationships "th
 Constraints between size anchors can take a `multiplier`.
 
 ```js
-const half = addBox('systemGreen');
+const half = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   // half's width = the view controller's width × 0.5
   half.widthAnchor.constraintEqualToAnchor(page.view.widthAnchor, { multiplier: 0.5 }),
@@ -334,7 +334,7 @@ Only size anchors (`widthAnchor`, `heightAnchor`) can use `multiplier`. In the t
 Constrain a view's `heightAnchor` to its own `widthAnchor`.
 
 ```js
-const cover = addBox('systemGreen');
+const cover = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   cover.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   cover.trailingAnchor.constraintEqualToAnchor(safe.trailingAnchor, { constant: -16 }),
@@ -351,7 +351,7 @@ NSLayoutConstraint.activateConstraints([
 Constraints can be inequalities. Replace `Equal` in the method name with `GreaterThanOrEqual` (≥) or `LessThanOrEqual` (≤).
 
 ```js
-const bubble = addBox('systemGreen');
+const bubble = addBox(UIColor.systemGreenColor);
 const preferred = bubble.widthAnchor.constraintEqualToAnchor(
   page.view.widthAnchor, { multiplier: 0.5 });
 preferred.priority = 'defaultHigh';   // this one can be overridden by the two below
@@ -417,7 +417,7 @@ A deactivated constraint object still exists and can be activated again later: `
 Two text labels side by side: the title on the left fills the remaining width, and the value on the right takes only the width its text needs.
 
 ```js
-const row = addBox('secondarySystemBackground');
+const row = addBox(UIColor.secondarySystemBackgroundColor);
 const title = new UILabel();
 const value = new UILabel();
 title.text = 'Balance';
@@ -480,7 +480,7 @@ Other views can align to `spacer`'s anchors, written the same way as aligning to
 Every view has a `keyboardLayoutGuide`. When the keyboard is hidden, its top is at the bottom edge of the safe area. When the keyboard appears, its top is at the top edge of the keyboard. Constrain the bottom of your content to its `topAnchor`.
 
 ```js
-const bar = addBox('systemGreen');
+const bar = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   bar.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   bar.trailingAnchor.constraintEqualToAnchor(safe.trailingAnchor, { constant: -16 }),

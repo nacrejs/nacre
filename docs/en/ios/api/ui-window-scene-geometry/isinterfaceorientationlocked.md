@@ -9,7 +9,7 @@ The **`isInterfaceOrientationLocked`** property indicates whether the interface 
 
 ## Value
 
-A boolean.
+`boolean | undefined`. A boolean on iOS 26 and later, and `undefined` below iOS 26.
 
 - Read-only.
 - `true` when the view controller's [`prefersInterfaceOrientationLocked`](../ui-view-controller/prefersinterfaceorientationlocked.md) is `true` and the system agrees. The locked case is **not verified in the simulator**.

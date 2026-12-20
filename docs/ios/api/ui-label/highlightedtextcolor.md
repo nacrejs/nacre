@@ -9,34 +9,30 @@ native: UILabel.highlightedTextColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。
 - 默认值是 `null`，表示高亮时颜色不变。
-- 写入时接受颜色字符串，也接受 `UIColor` 对象。读出来的字符串和写入的相同。
+- 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 只在 [`isHighlighted`](ishighlighted.md) 是 `true` 时起作用。
 
 ### 写错时
 
-写入不合法的颜色时不抛异常。控制台输出一条警告，颜色保持原值：
-
-```
-[Nacre] highlightedTextColor: "#GGG" is not a valid color, ignored
-```
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，颜色保持原值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const label = new UILabel();
-label.highlightedTextColor = 'systemYellow';
-console.log(label.highlightedTextColor);
+label.highlightedTextColor = UIColor.systemYellowColor;
+console.log(label.highlightedTextColor === UIColor.systemYellowColor);
 ```
 
-**结果**：控制台输出 `systemYellow`。
+**结果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 
-`UILabel.highlightedTextColor`。ObjC 里是 `UIColor` 对象，这里写成字符串。
+`UILabel.highlightedTextColor`。
 
 ## 参见
 

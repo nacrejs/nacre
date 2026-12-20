@@ -6,7 +6,7 @@ status: partial
 
 # `UIGlassContainerEffect`
 
-**`UIGlassContainerEffect`** 表示一个玻璃容器效果（iOS 26）：把几块玻璃合成一组来画，靠得够近的会融在一起。
+**`UIGlassContainerEffect`** 表示一个玻璃容器效果，是 iOS 26 的新类（低于 iOS 26 时全局为 `undefined`，使用前先判空）：把几块玻璃合成一组来画，靠得够近的会融在一起。
 
 用法是把它交给一个[效果视图](ui-visual-effect-view.md)，再把几个用 [`UIGlassEffect`](ui-glass-effect.md) 的效果视图放进这个效果视图的 `contentView`。
 
@@ -29,15 +29,17 @@ status: partial
 ## 示例
 
 ```js
-const group = new UIGlassContainerEffect();
-group.spacing = 16;
-const groupView = new UIVisualEffectView(group);
-groupView.frame = new CGRect(40, 420, 300, 60);
+if (UIGlassContainerEffect && UIGlassEffect) {
+  const group = new UIGlassContainerEffect();
+  group.spacing = 16;
+  const groupView = new UIVisualEffectView(group);
+  groupView.frame = new CGRect(40, 420, 300, 60);
 
-for (let i = 0; i < 2; i++) {
-  const piece = new UIVisualEffectView(UIGlassEffect.effectWithStyle('regular'));
-  piece.frame = new CGRect(i * 70, 8, 60, 44);
-  groupView.contentView.addSubview(piece);
+  for (let i = 0; i < 2; i++) {
+    const piece = new UIVisualEffectView(UIGlassEffect.effectWithStyle('regular'));
+    piece.frame = new CGRect(i * 70, 8, 60, 44);
+    groupView.contentView.addSubview(piece);
+  }
 }
 ```
 

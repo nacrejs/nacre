@@ -15,13 +15,13 @@ This guide covers how to use [`UIView.animateWithDuration()`](../api/ui-view/ani
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const dot = new UIView();
   dot.frame = new CGRect(56, 136, 40, 40);
-  dot.backgroundColor = 'systemOrange';
+  dot.backgroundColor = UIColor.systemOrangeColor;
   page.view.addSubview(dot);
 
   UIView.animateWithDuration(0.3, {

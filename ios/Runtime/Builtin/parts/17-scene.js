@@ -12,8 +12,6 @@
     INSETS_FIELDS,
     WebSocketClass,
     answerInvoke,
-    colorArg,
-    colorString,
     constructNative,
     defineNativeClass,
     disown,

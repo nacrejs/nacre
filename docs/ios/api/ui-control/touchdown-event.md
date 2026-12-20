@@ -56,7 +56,7 @@ touchdown
 
 ```js
 const card = new UIControl();
-card.backgroundColor = 'systemGreen';
+card.backgroundColor = UIColor.systemGreenColor;
 card.addEventListener('touchdown', (e) => {
   const { location } = e;
   card.alpha = 0.6;

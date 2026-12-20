@@ -184,7 +184,7 @@ The following code starts from a blank app and puts a button on screen. Tapping 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -221,7 +221,7 @@ This code has not been run as a whole in the simulator. "Reading back what was w
 | `[UIPasteboard pasteboardWithName:name create:YES]` | `UIPasteboard.pasteboardWithName(name, { create: true })` |
 | `pasteboard.string = @"text"` | `pasteboard.string = 'text'` |
 | `pasteboard.URL = [NSURL URLWithString:…]` | `pasteboard.URL = 'https://…'`, reads as a string |
-| `pasteboard.color = UIColor.redColor` | `pasteboard.color = 'red'`, reads as a color string |
+| `pasteboard.color = UIColor.redColor` | `pasteboard.color = UIColor.redColor` |
 | `pasteboard.items = @[@{…}]` | `pasteboard.items = [{ … }]` |
 | `[pasteboard setItems:items options:@{UIPasteboardOptionLocalOnly: @YES}]` | `pasteboard.setItems(items, { localOnly: true })` |
 | `NSIndexSet` | An array of indexes, such as `[0, 2]` |

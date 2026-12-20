@@ -29,7 +29,7 @@ native: UILabel.shadowOffset
 
 ```js
 const label = new UILabel();
-label.shadowColor = 'rgba(0,0,0,.25)';
+label.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 label.shadowOffset = { width: 1, height: 2 };
 console.log(label.shadowOffset.width, label.shadowOffset.height);
 ```

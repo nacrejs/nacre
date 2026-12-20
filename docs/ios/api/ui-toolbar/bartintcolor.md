@@ -9,9 +9,9 @@ native: UIToolbar.barTintColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
-- 可读，可写。
+- 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 默认值是 `null`，表示用系统的背景。
 - 写 `null` 恢复成系统的背景。
 - 没有变化事件：改它的只有 App 自己的代码。
@@ -24,7 +24,7 @@ native: UIToolbar.barTintColor
 
 ```js
 const toolbar = new UIToolbar();
-toolbar.barTintColor = '#1C1C1E';
+toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.12, alpha: 1 });
 ```
 
 **效果**：横条的底色变成深灰。**在 iOS 26 的界面风格下这个属性是否还改变画面，未在模拟器验证。**

@@ -9,34 +9,29 @@ native: NSShadow.shadowColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串，或者 `null`。
+[`UIColor`](../ui-color.md) | `null`。
 
 - 可读，可写。
-- 默认值是三分之一不透明的黑色。读出来的字符串形式**未在模拟器验证**。
+- 默认值是三分之一不透明的黑色 `UIColor`（验收用例验证过读回来是 `UIColor` 对象）。
 - 写 `null` 之后不画阴影。
-- 写入时接受颜色字符串，也接受 `UIColor` 对象。
 
 ### 写错时
 
-写入不合法的颜色时不抛异常。控制台输出一条警告，颜色保持原值：
-
-```
-[Nacre] shadowColor: "#GGG" is not a valid color, ignored
-```
+传入非 `UIColor` 值（如字符串、数字或其他原生对象）直接抛 `TypeError`（例如 `shadowColor needs a native object or null, got "notacolor"`），颜色保持原值，详见 [`UIColor`](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const shadow = new NSShadow();
-shadow.shadowColor = 'rgba(0, 0, 0, 0.4)';
-console.log(shadow.shadowColor);
+shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.4 });
+console.log(shadow.shadowColor instanceof UIColor);
 ```
 
-**结果**：控制台输出 `rgba(0, 0, 0, 0.4)`。
+**结果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 
-`NSShadow.shadowColor`。ObjC 里是 `UIColor` 对象，这里写成字符串。
+`NSShadow.shadowColor`。ObjC 里和 JS 里都是 `UIColor` 对象（或 `null`）。
 
 ## 参见
 

@@ -95,7 +95,7 @@ Starting from a blank app, place a progress bar on the page that advances one st
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -142,7 +142,7 @@ For more patterns, see the guide [Showing loading and progress](../guides/loadin
 | `bar.progress = 0.5f` | `bar.progress = 0.5` |
 | `[bar setProgress:0.8f animated:YES]` | `bar.setProgress(0.8, { animated: true })` |
 | `bar.progressViewStyle = UIProgressViewStyleBar` | `bar.progressViewStyle = 'bar'` |
-| `bar.progressTintColor = UIColor.systemGreenColor` | `bar.progressTintColor = 'systemGreen'` |
+| `bar.progressTintColor = UIColor.systemGreenColor` | `bar.progressTintColor = UIColor.systemGreenColor` |
 | `bar.trackTintColor = nil` | `bar.trackTintColor = null` |
 | `bar.progressImage = image` | `bar.progressImage = image` |
 | `bar.trackImage = image` | `bar.trackImage = image` |

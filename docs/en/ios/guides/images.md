@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -34,7 +34,7 @@ application.addEventListener('sceneconnect', (e) => {
   iv.contentMode = 'scaleAspectFit';
 
   // 4. Tint the icon
-  iv.tintColor = 'systemPink';
+  iv.tintColor = UIColor.systemPinkColor;
 
   // 5. Put it in the view controller: centered, 120 pt wide and tall
   iv.translatesAutoresizingMaskIntoConstraints = false;
@@ -94,14 +94,14 @@ All icon names can be looked up in the SF Symbols app provided by Apple. A name 
 
 ```js
 iv.image = UIImage.systemImageNamed('star.fill');
-iv.tintColor = '#FF3B30';
-console.log(iv.tintColor);
+iv.tintColor = UIColor.systemRedColor;
+console.log(iv.tintColor === UIColor.systemRedColor);
 ```
 
 **Effect**
 
 - The star is displayed in red. **Not verified in the simulator.**
-- The console prints `#FF3B30`. The color string written reads back unchanged.
+- The console prints `true`. The `UIColor` instance written reads back as the same object.
 
 `tintColor` affects only template images: all the opaque parts of the image are shown in `tintColor`. SF Symbols icons are treated as template images in an image view. Your own images display their original colors by default; to tint them with `tintColor` too, first convert them to template images:
 
@@ -109,7 +109,7 @@ console.log(iv.tintColor);
 const mark = UIImage.imageNamed('JS/assets/dot');
 if (mark) {
   iv.image = mark.imageWithRenderingMode('alwaysTemplate');
-  iv.tintColor = 'systemGreen';
+  iv.tintColor = UIColor.systemGreenColor;
 }
 ```
 
@@ -311,7 +311,7 @@ This is the recommended way to use an image view with constraints: the position 
 const cover = new UIImageView();
 cover.contentMode = 'scaleAspectFill';
 cover.clipsToBounds = true;
-cover.backgroundColor = 'secondarySystemBackground';   // placeholder background until the image arrives
+cover.backgroundColor = UIColor.secondarySystemBackgroundColor;   // placeholder background until the image arrives
 cover.translatesAutoresizingMaskIntoConstraints = false;
 page.view.addSubview(cover);
 

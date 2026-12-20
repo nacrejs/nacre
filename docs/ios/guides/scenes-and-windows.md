@@ -17,7 +17,7 @@ const state = { title: '首页', visits: 0 };
 function buildPage(s) {
   const page = new UIViewController();
   page.title = s.title;
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 
@@ -47,7 +47,7 @@ application.addEventListener('sceneconnect', (e) => {
   const page = new UIViewController();
 
   // 4. 给页面设底色
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 5. 把页面设为窗口的根页面
   win.rootViewController = page;
@@ -215,7 +215,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 登录完成之后
   const main = new UIViewController();
-  main.view.backgroundColor = 'systemBlue';
+  main.view.backgroundColor = UIColor.systemBlueColor;
   win.rootViewController = main;
 });
 ```

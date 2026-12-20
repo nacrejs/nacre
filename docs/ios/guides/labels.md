@@ -25,7 +25,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -35,7 +35,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. 设字体、颜色、对齐
   title.font = UIFont.systemFontOfSize(34, { weight: 'bold' });   // 34 pt，粗体
-  title.textColor = 'label';
+  title.textColor = UIColor.labelColor;
   title.textAlignment = 'center';
 
   // 3. 创建说明文字，最多显示两行
@@ -43,7 +43,7 @@ application.addEventListener('sceneconnect', (e) => {
   body.text = '这是一段刻意写得很长的说明文字，用来演示多行排版、行数限制和' +
               '尾部截断。两行放不下的部分不显示，第二行的末尾是省略号。';
   body.font = UIFont.systemFontOfSize(15);
-  body.textColor = 'secondaryLabel';
+  body.textColor = UIColor.secondaryLabelColor;
   body.numberOfLines = 2;
 
   // 4. 放到页面上。只约束位置和左右边距，不约束高度
@@ -131,21 +131,22 @@ title.font = UIFont.monospacedSystemFontOfSize(20, { weight: 'medium' });
 ## 改颜色
 
 ```js
-title.textColor = '#FF3B30';
+title.textColor = UIColor.systemRedColor;
 ```
 
 **效果**：文字变成红色。
 
-颜色写成字符串。可以用 `'#RRGGBB'`，也可以用 `'systemRed'`、`'label'` 这类系统颜色名。系统颜色名会随深色模式自动变化。读出来的也是字符串：
+颜色传 [`UIColor`](../api/ui-color.md) 对象。系统色和语义色（如 `UIColor.systemRedColor`、`UIColor.labelColor`）会随深色模式自动变化；固定颜色可用 `UIColor.colorWithRed()` 创建。读出来的也是 `UIColor` 对象：
 
 ```js
-title.textColor = '#336699';
-console.log(title.textColor);
+const custom = UIColor.colorWithRed(0.2, { green: 0.4, blue: 0.6, alpha: 1 });
+title.textColor = custom;
+console.log(title.textColor === custom);
 ```
 
-**效果**：控制台输出 `#336699`。
+**效果**：控制台输出 `true`。
 
-颜色写错时不抛异常，只在控制台输出一条警告，文字保持原来的颜色。全部写法见[设置颜色](colors.md)。
+传入非 `UIColor` 值（如字符串或数字）会直接抛 `TypeError`。全部写法见[设置颜色](colors.md)。
 
 ## 对齐
 
@@ -315,7 +316,7 @@ console.log(body.intrinsicContentSize.height);
 ## 加文字阴影
 
 ```js
-title.shadowColor = 'rgba(0,0,0,.25)';
+title.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 title.shadowOffset = new CGSize(0, 2);
 ```
 
@@ -336,7 +337,7 @@ title.isEnabled = false;
 [`highlightedTextColor`](../api/ui-label/highlightedtextcolor.md) 是标签处于高亮状态时的文字颜色。高亮状态由 `isHighlighted` 控制，系统不会自动切换它。
 
 ```js
-title.highlightedTextColor = 'systemYellow';
+title.highlightedTextColor = UIColor.systemYellowColor;
 title.isHighlighted = true;
 ```
 
@@ -348,7 +349,7 @@ title.isHighlighted = true;
 
 ## 深色模式下的文字颜色
 
-默认的文字颜色是语义色 `label`，浅色模式下是黑色，深色模式下是白色，自动切换。自己设颜色时用语义色或 `light-dark()`，同样自动切换，见[设置颜色](colors.md)。
+默认的文字颜色是语义色 `UIColor.labelColor`，浅色模式下是黑色，深色模式下是白色，自动切换。自己设颜色时也优先用语义色，同样自动切换，见[设置颜色](colors.md)。
 
 ## 让标签响应点按
 

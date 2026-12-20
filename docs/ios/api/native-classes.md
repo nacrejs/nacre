@@ -297,10 +297,9 @@ console.log(UIColor.systemRedColor === UIColor.systemRedColor);
 
 事件对象的 `target` 也是同一个对象，所以在事件回调里可以读到之前挂在它上面的自定义属性。
 
-两类值不是这样：
+一类值不是这样：
 
 - [结构体](structs.md)每次读出来是新的实例，不能用 `===` 比较。
-- [颜色](ui-color.md)属性读出来是字符串。
 
 ## 参数传错了会怎样
 
@@ -315,7 +314,7 @@ console.log(UIColor.systemRedColor === UIColor.systemRedColor);
 | 原生对象 | 不转换 | 不是要求的那个类。属性和可选参数可以给 `null` |
 | [枚举](enums.md) | 不转换 | 方法参数、options 的成员、构造参数不在取值表里。属性不抛：写错时输出警告，属性保持原值 |
 | [结构体](structs.md) | 实例或带同名字段的普通对象 | 少字段，或字段不是有限的数 |
-| [颜色](ui-color.md) | 字符串或 `UIColor` 对象 | 不抛。写错时输出警告，属性保持原值 |
+| [颜色](ui-color.md) | 不转换，只收 `UIColor` 对象 | 传入字符串、数字或其它非 `UIColor` 对象。允许置空的属性可以给 `null` |
 | options 对象的成员 | 值是 `undefined` 的成员视为没有给。整个 options 给 `null` 或 `undefined` 视为空对象 | 必填的成员没有给 |
 
 ```js

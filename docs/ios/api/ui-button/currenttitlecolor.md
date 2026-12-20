@@ -9,7 +9,7 @@ native: UIButton.currentTitleColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串。
+[`UIColor`](../ui-color.md) 对象。
 
 - 只读。给它赋值抛 `TypeError`。
 - 当前状态没有单独设过时，读出的是 `normal` 状态的那一个。
@@ -20,11 +20,11 @@ native: UIButton.currentTitleColor
 
 ```js
 const button = UIButton.buttonWithType('system');
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
-console.log(button.currentTitleColor);
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
+console.log(button.currentTitleColor === UIColor.systemRedColor);
 ```
 
-**结果**：输出 `#FF3B30`。写进去的颜色字符串原样读回。
+**结果**：输出 `true`。
 
 ## 对应的 iOS API
 

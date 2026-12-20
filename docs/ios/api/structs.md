@@ -30,12 +30,12 @@ type: reference
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const box = new UIView();
-  box.backgroundColor = 'systemIndigo';
+  box.backgroundColor = UIColor.systemIndigoColor;
   page.view.addSubview(box);
 
   // 1. 用结构体的实例写入

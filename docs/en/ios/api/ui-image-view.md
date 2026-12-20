@@ -96,7 +96,7 @@ Starting from a blank app, show the `dot` image from the project's `assets/` in 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -126,7 +126,7 @@ For more approaches, see the guide [Displaying images](../guides/images.md).
 | `[[UIImageView alloc] init]` | `new UIImageView()` |
 | `iv.image = img` | `iv.image = img` |
 | `iv.highlighted = YES` | `iv.isHighlighted = true` |
-| `iv.tintColor = UIColor.systemPinkColor` | `iv.tintColor = 'systemPink'` |
+| `iv.tintColor = UIColor.systemPinkColor` | `iv.tintColor = UIColor.systemPinkColor` |
 | `iv.contentMode = UIViewContentModeScaleAspectFill` | `iv.contentMode = 'scaleAspectFill'` |
 
 ### Comparison with the browser

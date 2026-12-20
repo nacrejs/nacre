@@ -29,19 +29,19 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. Create the control. It displays nothing by itself; set the background color and corner radius with view properties
   const card = new UIControl();
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
   card.layer.cornerRadius = 10;
 
   // 2. Put a line of text in the control. The text doesn't receive touches; card handles them
   const label = new UILabel();
   label.text = 'Tapped 0 times';
-  label.textColor = 'white';
+  label.textColor = UIColor.whiteColor;
   label.isUserInteractionEnabled = false;
   card.addSubview(label);
 
@@ -134,10 +134,10 @@ card.addEventListener('touchupinside', () => {
 
 ```js
 card.addEventListener('touchdown', () => {
-  card.backgroundColor = 'systemTeal';
+  card.backgroundColor = UIColor.systemTealColor;
 });
 card.addEventListener('touchupinside', () => {
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
 });
 ```
 
@@ -380,7 +380,7 @@ function makeTappable(onTap) {
 const row = makeTappable(() => {
   console.log('Tapped this row');
 });
-row.backgroundColor = 'secondarySystemBackground';
+row.backgroundColor = UIColor.secondarySystemBackgroundColor;
 row.translatesAutoresizingMaskIntoConstraints = false;
 page.view.addSubview(row);
 NSLayoutConstraint.activateConstraints([

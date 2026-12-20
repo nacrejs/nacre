@@ -7,7 +7,6 @@ native: UIColor.quaternarySystemFillColor
 
 The **`UIColor.quaternarySystemFillColor`** static property is a semantic color: a fill color for large areas that contain complex content. Translucent. Semantic colors are named by purpose; their values are determined by the system and change with Light Mode, Dark Mode, and the Increase Contrast setting.
 
-You don't need it in everyday code: write the string `'quaternarySystemFill'` directly to a color property for the same effect.
 
 ## Value
 
@@ -15,7 +14,7 @@ You don't need it in everyday code: write the string `'quaternarySystemFill'` di
 
 - Read-only. Assigning to it throws `TypeError`.
 - Reading it always returns the same object: `UIColor.quaternarySystemFillColor === UIColor.quaternarySystemFillColor` is `true`.
-- Assigning it to a color property has the same effect as writing `'quaternarySystemFill'`. It reads back as the string `'quaternarySystemFill'`, not a `UIColor` object (verified by testing).
+- Assigning it to a color property such as `UIView.backgroundColor` and reading it back returns the same `UIColor` object (`===`).
 - The exact value has not been measured.
 
 ## Examples
@@ -23,16 +22,15 @@ You don't need it in everyday code: write the string `'quaternarySystemFill'` di
 ```js
 const box = new UIView();
 box.backgroundColor = UIColor.quaternarySystemFillColor;
-console.log(box.backgroundColor);
+console.log(box.backgroundColor === UIColor.quaternarySystemFillColor);
 ```
 
-**Result**: The console prints `quaternarySystemFill`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
 
 ## Corresponding iOS API
 
-`UIColor.quaternarySystemFillColor`. In Swift the name is `UIColor.quaternarySystemFill`, which matches the color name string here.
+`UIColor.quaternarySystemFillColor`. In Swift the name is `UIColor.quaternarySystemFill`.
 
 ## See also
 
 - [Color names you can use](../ui-color.md#color-names-you-can-use)
-- [When you need a `UIColor` object](../ui-color.md#when-you-need-a-uicolor-object)

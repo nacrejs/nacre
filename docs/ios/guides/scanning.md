@@ -28,14 +28,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 显示画面的区域，和显示结果的一行字
   const box = new UIView();
   box.frame = new CGRect(20, 120, 320, 320);
-  box.backgroundColor = 'black';
+  box.backgroundColor = UIColor.blackColor;
   page.view.addSubview(box);
 
   const result = new UILabel();
@@ -173,7 +173,7 @@ cameraAccess().then((status) => {
 // 1. 画框：一个带边框的视图，叠在取景图层上面
 const scanFrame = new UIView();
 scanFrame.frame = new CGRect(50, 50, 220, 220);
-scanFrame.layer.borderColor = 'systemYellow';
+scanFrame.layer.borderColor = UIColor.systemYellowColor;
 scanFrame.layer.borderWidth = 2;
 scanFrame.layer.cornerRadius = 12;
 box.addSubview(scanFrame);
@@ -206,7 +206,7 @@ session.startRunning().then(() => {
 
 ```js
 const outline = new CAShapeLayer();
-outline.strokeColor = 'systemGreen';
+outline.strokeColor = UIColor.systemGreenColor;
 outline.fillColor = null;
 outline.lineWidth = 3;
 outline.frame = preview.bounds;
@@ -269,7 +269,7 @@ output.addEventListener('detect', (e) => {
     let choice = choices.get(value);
     if (choice === undefined) {
       const button = UIButton.buttonWithType('custom');
-      button.layer.borderColor = 'systemGreen';
+      button.layer.borderColor = UIColor.systemGreenColor;
       button.layer.borderWidth = 3;
       button.addEventListener('click', () => {
         console.log('选了 ' + value);

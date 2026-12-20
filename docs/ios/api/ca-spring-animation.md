@@ -62,7 +62,7 @@ status: partial
 ```js
 const dot = new CALayer();
 dot.frame = new CGRect(20, 70, 20, 20);
-dot.backgroundColor = 'systemBlue';
+dot.backgroundColor = UIColor.systemBlueColor;
 
 const spring = CASpringAnimation.animationWithKeyPath('position');
 spring.fromValue = new CGPoint(dot.position.x, -40);

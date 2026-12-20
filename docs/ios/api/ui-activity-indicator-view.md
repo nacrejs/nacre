@@ -88,7 +88,7 @@ status: done
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -147,7 +147,7 @@ load();
 | `[[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleLarge]` | `const s = new UIActivityIndicatorView(); s.activityIndicatorViewStyle = 'large'; s.sizeToFit();` |
 | `s.activityIndicatorViewStyle = UIActivityIndicatorViewStyleMedium` | `s.activityIndicatorViewStyle = 'medium'` |
 | `s.hidesWhenStopped = NO` | `s.hidesWhenStopped = false` |
-| `s.color = UIColor.whiteColor` | `s.color = 'white'` |
+| `s.color = UIColor.whiteColor` | `s.color = UIColor.whiteColor` |
 | `[s startAnimating]` | `s.startAnimating()` |
 | `[s stopAnimating]` | `s.stopAnimating()` |
 | `s.isAnimating` | `s.isAnimating` |

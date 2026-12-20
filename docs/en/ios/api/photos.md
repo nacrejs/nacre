@@ -117,14 +117,14 @@ Starting from a blank app: the page has an image view and a button; tapping the 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const imageView = new UIImageView();
   imageView.frame = new CGRect(40, 100, 240, 240);
   imageView.contentMode = 'scaleAspectFit';
-  imageView.backgroundColor = 'secondarySystemBackground';
+  imageView.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(imageView);
 
   const pickButton = UIButton.buttonWithType('system');

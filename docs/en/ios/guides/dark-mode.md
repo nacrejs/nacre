@@ -31,13 +31,13 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const label = new UILabel();
   label.frame = new CGRect(40, 120, 300, 30);
-  label.textColor = 'label';
+  label.textColor = UIColor.labelColor;
   page.view.addSubview(label);
 
   // 1. Read whether it is dark or light right now
@@ -151,7 +151,7 @@ The switch's three options map to three values: "Dark" writes `'dark'`, "Light" 
 ```js
 const panel = new UIView();
 panel.frame = new CGRect(20, 240, 280, 120);
-panel.backgroundColor = 'systemBackground';
+panel.backgroundColor = UIColor.systemBackgroundColor;
 panel.overrideUserInterfaceStyle = 'dark';
 page.view.addSubview(panel);
 ```
@@ -225,11 +225,11 @@ Colors on a [layer](../api/ca-layer.md) are fixed at the moment they are written
 const card = new UIView();
 card.frame = new CGRect(20, 380, 280, 80);
 card.layer.borderWidth = 1;
-card.layer.borderColor = 'separator';
+card.layer.borderColor = UIColor.separatorColor;
 page.view.addSubview(card);
 
 card.addEventListener('traitchange', () => {
-  card.layer.borderColor = 'separator';
+  card.layer.borderColor = UIColor.separatorColor;
 });
 ```
 

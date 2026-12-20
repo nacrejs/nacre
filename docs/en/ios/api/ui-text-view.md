@@ -187,19 +187,19 @@ Starting from a blank app, place a text view at the top of the screen with a lin
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const input = new UITextView();
   input.font = UIFont.systemFontOfSize(17);
-  input.backgroundColor = 'secondarySystemBackground';
+  input.backgroundColor = UIColor.secondarySystemBackgroundColor;
   input.layer.cornerRadius = 10;
   input.keyboardDismissMode = 'onDrag';
 
   const counter = new UILabel();
   counter.text = 'Length 0';
-  counter.textColor = 'secondaryLabel';
+  counter.textColor = UIColor.secondaryLabelColor;
 
   input.addEventListener('input', () => {
     counter.text = 'Length ' + input.text.length;
@@ -246,7 +246,7 @@ This code hasn't been run as a whole in the simulator; the five points above are
 | `[view insertText:@"你好"]` | `input.insertText('你好')` |
 | `[view deleteBackward]` | `input.deleteBackward()` |
 | `view.font = [UIFont systemFontOfSize:17]` | `input.font = UIFont.systemFontOfSize(17)` |
-| `view.textColor = UIColor.labelColor` | `input.textColor = 'label'` |
+| `view.textColor = UIColor.labelColor` | `input.textColor = UIColor.labelColor` |
 | `view.textAlignment = NSTextAlignmentCenter` | `input.textAlignment = 'center'` |
 | `view.textContainerInset = UIEdgeInsetsMake(12, 12, 12, 12)` | `input.textContainerInset = new UIEdgeInsets(12, 12, 12, 12)` |
 | `view.textContainer.lineFragmentPadding = 0` | `input.textContainer.lineFragmentPadding = 0` |

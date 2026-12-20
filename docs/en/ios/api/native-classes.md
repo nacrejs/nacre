@@ -297,10 +297,9 @@ console.log(UIColor.systemRedColor === UIColor.systemRedColor);
 
 An event object's `target` is the same object too, so in an event callback you can read custom properties attached to it earlier.
 
-Two kinds of values are not like this:
+One kind of value isn't like this:
 
 - [Structs](structs.md) are new instances every time they are read and can't be compared with `===`.
-- [Color](ui-color.md) properties read back as strings.
 
 ## What happens when an argument is wrong
 
@@ -315,7 +314,7 @@ Property values and method arguments are handled according to their declared typ
 | Native object | Not converted | It isn't the required class. Properties and optional arguments accept `null` |
 | [Enum](enums.md) | Not converted | A method argument, options member, or constructor argument isn't in the value table. Properties don't throw: an invalid value prints a warning and the property keeps its value |
 | [Struct](structs.md) | An instance, or a plain object with fields of the same names | A field is missing, or a field isn't a finite number |
-| [Color](ui-color.md) | A string or a `UIColor` object | Never. An invalid value prints a warning and the property keeps its value |
+| [Color](ui-color.md) | Not converted; takes `UIColor` objects only | A string, number, or other non-`UIColor` value is passed. Nullable properties accept `null` |
 | Members of an options object | A member whose value is `undefined` counts as not given. Passing `null` or `undefined` for the whole options object counts as an empty object | A required member isn't given |
 
 ```js

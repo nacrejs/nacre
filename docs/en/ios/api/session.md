@@ -82,7 +82,7 @@ Starting from a blank app: write a cookie first, then open the page, and the pag
 application.addEventListener('sceneconnect', async (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

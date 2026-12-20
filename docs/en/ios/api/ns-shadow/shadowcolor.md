@@ -9,34 +9,29 @@ The **`shadowColor`** property is the shadow's color.
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+[`UIColor`](../ui-color.md) | `null`.
 
 - Readable and writable.
-- The default is black at one-third opacity. The string form it reads back as is **not verified in the simulator**.
+- The default is black at one-third opacity (verified in the acceptance tests to read back as a `UIColor` instance).
 - After writing `null`, no shadow is drawn.
-- Accepts a color string or a `UIColor` object on write.
 
 ### Invalid values
 
-Writing an invalid color does not throw. The console prints a warning and the color keeps its previous value:
-
-```
-[Nacre] shadowColor: "#GGG" is not a valid color, ignored
-```
+Passing a non-`UIColor` value (such as a string, number, or other native object) throws `TypeError` (for example, `shadowColor needs a native object or null, got "notacolor"`), and the color keeps its previous value; see [`UIColor`](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const shadow = new NSShadow();
-shadow.shadowColor = 'rgba(0, 0, 0, 0.4)';
-console.log(shadow.shadowColor);
+shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.4 });
+console.log(shadow.shadowColor instanceof UIColor);
 ```
 
-**Result**: The console prints `rgba(0, 0, 0, 0.4)`.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 
-`NSShadow.shadowColor`. In ObjC it is a `UIColor` object; here it is written as a string.
+`NSShadow.shadowColor`. Both ObjC and JS use a `UIColor` object (or `null`).
 
 ## See also
 

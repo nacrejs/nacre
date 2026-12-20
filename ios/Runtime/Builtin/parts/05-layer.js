@@ -41,11 +41,6 @@
     toTextOrNull,
   } = ctx;
 
-  // These are defined in later parts, so forward to them (the original was one big IIFE relying on
-  // function hoisting)
-  const colorArg = (...a) => ctx.colorArg(...a);
-  const colorString = (...a) => ctx.colorString(...a);
-
   // CALayer itself is registered natively in NacreCaLayerGen.mm.
   // Attach remaining array / typed-string / owned-contents extensions.
   const CALayer = globalThis.CALayer;

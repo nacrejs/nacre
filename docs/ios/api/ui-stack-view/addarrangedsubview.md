@@ -43,7 +43,7 @@ addArrangedSubview(view)
 ```js
 const row = new UIStackView();
 const gray = new UIView();
-gray.backgroundColor = 'systemGray';
+gray.backgroundColor = UIColor.systemGrayColor;
 row.addArrangedSubview(gray);
 
 console.log(gray.superview === row);

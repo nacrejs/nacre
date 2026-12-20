@@ -47,7 +47,7 @@ const scroller = new UIScrollView();
 scroller.frame = new CGRect(0, 100, 300, 400);
 const picture = new UIView();
 picture.frame = new CGRect(0, 0, 300, 400);
-picture.backgroundColor = 'systemBlue';
+picture.backgroundColor = UIColor.systemBlueColor;
 scroller.addSubview(picture);
 scroller.contentSize = new CGSize(300, 400);
 

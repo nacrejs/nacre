@@ -17,7 +17,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and the page. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -104,21 +104,21 @@ You need both. The callback runs only after the tap, so a second tap may already
 ## Changing the title color
 
 ```js
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
 ```
 
 **Effect**: The title turns red. It still fades automatically while pressed.
 
-The color can be written as `'#RRGGBB'` or as a system color name such as `'systemRed'`; see [Colors](../api/ui-color.md).
+Colors are [`UIColor`](../api/ui-color.md) instances, such as `UIColor.systemRedColor` or `UIColor.colorWithRed(1, { green: 0.23, blue: 0.19, alpha: 1 })`; see [`UIColor`](../api/ui-color.md).
 
 ## Adding a background color and rounded corners
 
 The background color and corner radius are properties the button has as a view.
 
 ```js
-button.backgroundColor = '#007AFF';
+button.backgroundColor = UIColor.systemBlueColor;
 button.layer.cornerRadius = 10;
-button.setTitleColor('white', { forState: ['normal'] });
+button.setTitleColor(UIColor.whiteColor, { forState: ['normal'] });
 
 NSLayoutConstraint.activateConstraints([
   button.widthAnchor.constraintEqualToConstant(200),
@@ -165,7 +165,7 @@ Set a separate set for the `highlighted` state.
 ```js
 button.setTitle('Tap me', { forState: ['normal'] });
 button.setTitle('Let go!', { forState: ['highlighted'] });
-button.setTitleColor('#FF3B30', { forState: ['highlighted'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['highlighted'] });
 ```
 
 **Effect**: It normally shows "Tap me". While a finger presses it, it shows a red "Let go!"; on release it goes back to "Tap me".
@@ -205,7 +205,7 @@ For a button that toggles with each tap, like "Follow / Following", use the `sel
 const follow = UIButton.buttonWithType('system');
 follow.setTitle('Follow', { forState: ['normal'] });
 follow.setTitle('Following', { forState: ['selected'] });
-follow.setTitleColor('#8E8E93', { forState: ['selected'] });
+follow.setTitleColor(UIColor.systemGrayColor, { forState: ['selected'] });
 
 follow.addEventListener('click', () => {
   follow.isSelected = !follow.isSelected;

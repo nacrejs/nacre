@@ -26,7 +26,7 @@ The written value is converted to a number with `Number()`. Values that don't co
 ```js
 const card = new UIView();
 card.layer.borderWidth = 2;
-card.layer.borderColor = '#5856D6';
+card.layer.borderColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 1 });
 ```
 
 **Effect**: A 2 pt purple border appears around the card.

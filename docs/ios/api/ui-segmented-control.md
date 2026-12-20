@@ -89,7 +89,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -153,5 +153,5 @@ application.addEventListener('sceneconnect', (e) => {
 - [做分段选择和页码](../guides/segmented-and-page-controls.md)：图标段、取消选中、增删段、当按钮用
 - [`UIControl`](ui-control.md)：`isEnabled`、全部控件事件
 - [`UIImage`](ui-image.md)：取 SF Symbols 和自己的图
-- [颜色](ui-color.md)：颜色字符串的写法
+- [颜色](ui-color.md)：可用颜色与类型校验
 - [`UITabBarController`](ui-tab-bar-controller.md)：在几个整页之间切换时用标签栏，不用分段选择

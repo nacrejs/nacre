@@ -57,6 +57,7 @@ status: partial
 | [`masksToBounds`](ca-layer/maskstobounds.md) | 是否裁掉超出范围的子图层 |
 | [`backgroundColor`](ca-layer/backgroundcolor.md) | 底色 |
 | [`contentsScale`](ca-layer/contentsscale.md) | 每 1 pt 用几个像素画 |
+| [`contentsHeadroom`](ca-layer/contentsheadroom.md) | HDR 内容的动态范围余量（iOS 26.0 起可用） |
 
 圆角和边框：
 
@@ -140,7 +141,7 @@ status: partial
 对视图自己的图层，这五项用视图的属性。理由有两条：
 
 - 视图的位置和大小由 Auto Layout 管。直接改 `view.layer.frame`，下一次布局时会被约束算出的结果覆盖。**这一条未在模拟器验证。**
-- `view.backgroundColor` 写入 `'label'` 这类随深浅色模式变化的颜色时，系统切换模式后底色自动跟着变。`layer.backgroundColor` 不会，见[图层上的颜色](#图层上的颜色)。
+- `view.backgroundColor` 写入 `UIColor.labelColor` 这类随深浅色模式变化的颜色时，系统切换模式后底色自动跟着变。`layer.backgroundColor` 不会，见[图层上的颜色](#图层上的颜色)。
 
 视图没有对应属性的那些，直接写 `view.layer`：圆角（`cornerRadius`、`cornerCurve`、`maskedCorners`）、边框（`borderWidth`、`borderColor`）、阴影（`shadowColor` 等五个）。
 
@@ -170,20 +171,11 @@ console.log(gradient.frame.width);   // 300
 
 ## 图层上的颜色
 
-图层上接受颜色的属性有六个：`backgroundColor`、`borderColor`、`shadowColor`，`CAShapeLayer` 的 `fillColor`、`strokeColor`，`CAGradientLayer` 的 `colors`。写法和视图上的颜色相同：写入[颜色字符串](ui-color.md)，读出来也是字符串。
+图层上接受颜色的属性有六个：`backgroundColor`、`borderColor`、`shadowColor`，`CAShapeLayer` 的 `fillColor`、`strokeColor`，`CAGradientLayer` 的 `colors`。它们直接接收 [`UIColor`](ui-color.md) 对象（可空属性可写入 `null`），读出来也是 `UIColor` 对象（或 `null`）。
 
-**写错了不会抛异常。** 控制台输出一条警告，属性保持原来的值：
+**传非 `UIColor` 值会直接抛 `TypeError`。** 不再解析颜色字符串，详见 [`UIColor`](ui-color.md#类型校验)。`colors` 数组里只要有一项不是 `UIColor`，会抛 `TypeError` 且整次赋值不生效，原来的渐变不变。
 
-```
-[Nacre] borderColor: "sytemBlue" is not a valid color, ignored; expected a color name, one of: …
-```
-
-`colors` 数组里只要有一个写错，整个数组都不写入，原来的渐变不变。
-
-**图层上的颜色不随深浅色模式变化。** `'label'`、`'systemBackground'`、`'light-dark(#fff, #000)'` 这类颜色在浅色模式和深色模式下是两个不同的值。写进图层时，它被当场换算成其中一个具体的颜色，图层只保存这个结果。之后系统切换模式，图层的颜色不变。
-
-- **换算时按哪种模式**：按这个图层所属视图当时的模式。视图自己的图层看这个视图；用 `new` 创建的图层沿父图层往上找，用找到的第一个视图。还没加到任何视图下面的图层，按系统当时的模式。
-- **读出来是什么**：固定颜色读回来是表示同一个颜色的字符串，验收里写入 `'#FF2D55'` 读到的是 `'#FF2D55'`；不保证大小写和写法与写入时完全相同。随模式变化的颜色读回来是换算后的 `'#rrggbb'`，例如浅色模式下写 `'label'`，读到 `'#000000'`。
+**图层上的颜色不随深浅色模式变化。** `UIColor.labelColor`、`UIColor.systemBackgroundColor` 这类动态色在底层接收的是写入那一刻的 `CGColor` 快照，图层只保存这个固定结果。之后系统切换模式，图层的颜色不会自动改变；读回来的是从该 `CGColor` 重新包装的固定 `UIColor` 对象。
 
 要让图层的颜色跟上模式切换，监听所属视图的 `traitchange` 事件（见 [`UITraitCollection`](ui-trait-collection.md#traitchange-事件)），在回调里把颜色再写一遍。写法见指南[用图层画圆角、阴影、渐变和形状](../guides/layers.md#切换深浅色后更新图层的颜色)。只要底色时，优先用 `view.backgroundColor`，不需要监听。
 
@@ -268,7 +260,7 @@ console.log(layer.contentsScale);
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -281,7 +273,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. 渐变图层：从左上角的紫色到右下角的粉红色
   const gradient = new CAGradientLayer();
-  gradient.colors = ['#5856D6', '#FF2D55'];
+  gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
   gradient.startPoint = new CGPoint(0, 0);
   gradient.endPoint = new CGPoint(1, 1);
   gradient.frame = card.bounds;       // 子图层的大小要自己设
@@ -298,7 +290,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;              // 默认会用黑色填充，只要线条时必须去掉
-  line.strokeColor = 'white';
+  line.strokeColor = UIColor.whiteColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';
@@ -331,12 +323,12 @@ application.addEventListener('sceneconnect', (e) => {
 | `layer.frame = CGRectMake(1, 2, 3, 4)` | `layer.frame = new CGRect(1, 2, 3, 4)` |
 | `layer.position = CGPointMake(10, 10)` | `layer.position = new CGPoint(10, 10)` |
 | `layer.hidden = YES` | `layer.isHidden = true` |
-| `layer.backgroundColor = color.CGColor` | `layer.backgroundColor = '#5856D6'` |
+| `layer.backgroundColor = color.CGColor` | `layer.backgroundColor = color`（`UIColor` 对象） |
 | `layer.cornerRadius = 14` | `layer.cornerRadius = 14` |
 | `layer.cornerCurve = kCACornerCurveContinuous` | `layer.cornerCurve = 'continuous'` |
 | `layer.maskedCorners = kCALayerMinXMinYCorner \| kCALayerMaxXMinYCorner` | `layer.maskedCorners = ['minXMinY', 'maxXMinY']` |
-| `layer.borderColor = UIColor.systemBlueColor.CGColor` | `layer.borderColor = 'systemBlue'` |
-| `[UIColor colorWithCGColor:layer.borderColor]` | `layer.borderColor`（读到的是字符串） |
+| `layer.borderColor = UIColor.systemBlueColor.CGColor` | `layer.borderColor = UIColor.systemBlueColor` |
+| `[UIColor colorWithCGColor:layer.borderColor]` | `layer.borderColor`（读到的是固定 `UIColor`） |
 | `layer.shadowOffset = CGSizeMake(0, 4)` | `layer.shadowOffset = new CGSize(0, 4)` |
 | `layer.shadowPath = path.CGPath` | `layer.shadowPath = path` |
 | `layer.contentsScale = view.traitCollection.displayScale` | `layer.contentsScale = view.traitCollection.displayScale` |
@@ -353,7 +345,7 @@ application.addEventListener('sceneconnect', (e) => {
 - [`CAAnimation`](ca-animation.md)：给图层的属性做动画
 - [`CATransaction`](ca-transaction.md)：关闭隐式动画
 - [`UIView`](ui-view.md)：`view.layer` 的来源，视图上和图层重叠的那几个属性
-- [`UIColor`](ui-color.md)：颜色字符串的写法
+- [`UIColor`](ui-color.md)：颜色对象与用法
 - [`UIImage`](ui-image.md)：`contents` 的类型
 - [`UITraitCollection`](ui-trait-collection.md)：`traitchange` 事件和 `displayScale`
 - [结构体](structs.md)：`CGRect`、`CGPoint`、`CGSize`

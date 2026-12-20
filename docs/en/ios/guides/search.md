@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -235,7 +235,7 @@ The search bar itself has no font or text color properties. Set these on the tex
 
 ```js
 search.searchTextField.font = UIFont.systemFontOfSize(18);
-search.searchTextField.textColor = 'systemBlue';
+search.searchTextField.textColor = UIColor.systemBlueColor;
 ```
 
 **Effect**: The search term becomes 18 pt and blue. **Not verified in the simulator.**
@@ -245,7 +245,7 @@ The text, placeholder, and keyboard settings are shared between the search bar a
 ## Changing the color of the cursor and buttons
 
 ```js
-search.tintColor = 'systemOrange';
+search.tintColor = UIColor.systemOrangeColor;
 ```
 
 **Effect**: The cursor and the cancel button turn orange.

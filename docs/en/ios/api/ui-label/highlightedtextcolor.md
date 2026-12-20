@@ -9,34 +9,30 @@ The **`highlightedTextColor`** property is the text color when the label is in t
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - The default is `null`, meaning the color does not change when highlighted.
-- Accepts a color string or a `UIColor` object on write. The string read back is the same as the one written.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Only takes effect when [`isHighlighted`](ishighlighted.md) is `true`.
 
 ### Invalid values
 
-Writing an invalid color does not throw. The console prints a warning and the color keeps its previous value:
-
-```
-[Nacre] highlightedTextColor: "#GGG" is not a valid color, ignored
-```
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the color keeps its previous value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const label = new UILabel();
-label.highlightedTextColor = 'systemYellow';
-console.log(label.highlightedTextColor);
+label.highlightedTextColor = UIColor.systemYellowColor;
+console.log(label.highlightedTextColor === UIColor.systemYellowColor);
 ```
 
-**Result**: The console prints `systemYellow`.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 
-`UILabel.highlightedTextColor`. In ObjC it is a `UIColor` object; here it is written as a string.
+`UILabel.highlightedTextColor`.
 
 ## See also
 

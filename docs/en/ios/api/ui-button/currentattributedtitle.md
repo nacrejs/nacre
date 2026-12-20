@@ -21,7 +21,7 @@ The **`currentAttributedTitle`** property is the styled title the button is disp
 ```js
 const button = UIButton.buttonWithType('system');
 console.log(button.currentAttributedTitle);
-button.setAttributedTitle(new NSAttributedString('Submit', { foregroundColor: 'systemBlue' }),
+button.setAttributedTitle(new NSAttributedString('Submit', { foregroundColor: UIColor.systemBlueColor }),
                           { forState: ['normal'] });
 console.log(button.currentAttributedTitle !== null);
 ```

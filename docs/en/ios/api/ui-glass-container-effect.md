@@ -6,7 +6,7 @@ status: partial
 
 # `UIGlassContainerEffect`
 
-**`UIGlassContainerEffect`** represents a glass container effect (iOS 26): it draws several pieces of glass as a group, and pieces that are close enough merge together.
+**`UIGlassContainerEffect`** represents a glass container effect, a new class in iOS 26 (it is `undefined` below iOS 26; check before using): it draws several pieces of glass as a group, and pieces that are close enough merge together.
 
 To use it, give it to an [effect view](ui-visual-effect-view.md), then put several effect views that use [`UIGlassEffect`](ui-glass-effect.md) into that effect view's `contentView`.
 
@@ -29,15 +29,17 @@ Creates a glass container effect with `spacing` of 0.
 ## Examples
 
 ```js
-const group = new UIGlassContainerEffect();
-group.spacing = 16;
-const groupView = new UIVisualEffectView(group);
-groupView.frame = new CGRect(40, 420, 300, 60);
+if (UIGlassContainerEffect && UIGlassEffect) {
+  const group = new UIGlassContainerEffect();
+  group.spacing = 16;
+  const groupView = new UIVisualEffectView(group);
+  groupView.frame = new CGRect(40, 420, 300, 60);
 
-for (let i = 0; i < 2; i++) {
-  const piece = new UIVisualEffectView(UIGlassEffect.effectWithStyle('regular'));
-  piece.frame = new CGRect(i * 70, 8, 60, 44);
-  groupView.contentView.addSubview(piece);
+  for (let i = 0; i < 2; i++) {
+    const piece = new UIVisualEffectView(UIGlassEffect.effectWithStyle('regular'));
+    piece.frame = new CGRect(i * 70, 8, 60, 44);
+    groupView.contentView.addSubview(piece);
+  }
 }
 ```
 

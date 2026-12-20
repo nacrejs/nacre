@@ -9,9 +9,9 @@ The **`tintColor`** property is the color of the text and icons of the buttons o
 
 ## Value
 
-A [color](../ui-color.md) string.
+A [`UIColor`](../ui-color.md) object.
 
-- Readable and writable.
+- Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object.
 - Always has a value when read. If never set, it's the color inherited from the enclosing view.
 - Writing `null` restores the inherited color.
 - Applies to all buttons on the toolbar.
@@ -26,14 +26,14 @@ Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Color
 ```js
 const toolbar = new UIToolbar();
 toolbar.items = [UIBarButtonItem.systemItem('add')];
-toolbar.tintColor = 'systemRed';
+toolbar.tintColor = UIColor.systemRedColor;
 ```
 
 **Effect**: the plus turns red. **Not verified in the simulator.**
 
 ## Corresponding iOS API
 
-`UIToolbar.tintColor`. Colors are written as strings; see [Colors](../ui-color.md).
+`UIToolbar.tintColor`.
 
 ## See also
 

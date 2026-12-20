@@ -17,7 +17,7 @@ setTitleColor(value, { forState })
 
 **`value`**
 
-[颜色](../ui-color.md)：颜色字符串（`'#FF3B30'`、`'systemRed'`）或 `UIColor` 对象。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。**传 `null` 的效果未在模拟器验证。**
+[`UIColor`](../ui-color.md) 对象，或者 `null`。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。**传 `null` 的效果未在模拟器验证。**
 
 **`options.forState`**
 
@@ -31,18 +31,16 @@ setTitleColor(value, { forState })
 
 **`TypeError`**
 
+- `value` 不是 `UIColor` 且不是 `null`：抛 `TypeError`，见[颜色](../ui-color.md#类型校验)。
 - 没有传 `forState`：`setTitleColor needs { forState }`。
 - `forState` 里有不认识的状态名：`forState has no value "pressed"; expected one of: …`，后面列出全部状态名。
-
-
-颜色字符串写错时不抛异常：控制台输出一条警告，这几个状态的颜色保持不变。
 
 ## 示例
 
 ```js
 const button = UIButton.buttonWithType('system');
 button.setTitle('删除', { forState: ['normal'] });
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
 ```
 
 **效果**：文字变成红色。手指按住时仍然自动变淡。
@@ -54,5 +52,5 @@ button.setTitleColor('#FF3B30', { forState: ['normal'] });
 ## 参见
 
 - [`titleColorForState()`](titlecolorforstate.md)
-- [颜色](../ui-color.md)：颜色的写法
+- [颜色](../ui-color.md)：可用颜色与类型校验
 - [状态](../ui-button.md#状态)

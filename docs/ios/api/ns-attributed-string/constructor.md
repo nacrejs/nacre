@@ -48,10 +48,8 @@ new NSAttributedString(other)
 - `attributes` 不是对象也不是 `null`：`new NSAttributedString: attributes must be an object or null, got …`。
 - 属性名写错：`NSAttributedString has no attribute "colour"; expected one of: font / paragraphStyle / …`。
 - 字体、段落样式、阴影、附件不是对应的类：比如 `font must be a UIFont, got "Helvetica"`。
-- 颜色的值写 `null`：`foregroundColor must be a color string or a UIColor, got null`。
+- 颜色属性不是 [`UIColor`](../ui-color.md)（包括传入字符串或 `null`）：`foregroundColor needs a UIColor`。
 - 线型不是数组，或线型名写错，见[线型](../ns-attributed-string.md#线型)。
-
-颜色字符串写错时不抛：打一条警告，这个键不生效，其他键照常。
 
 ## 说明
 
@@ -62,7 +60,7 @@ new NSAttributedString(other)
 ```js
 const text = new NSAttributedString('重要通知', {
   font: UIFont.boldSystemFontOfSize(17),
-  foregroundColor: '#ff3b30',
+  foregroundColor: UIColor.systemRedColor,
   kern: 2,
 });
 console.log(text.string, text.length);

@@ -229,7 +229,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -303,7 +303,7 @@ secret.returnKeyType = 'done';
 | `field.autocorrectionType = UITextAutocorrectionTypeNo` | `field.autocorrectionType = 'no'` |
 | `field.borderStyle = UITextBorderStyleRoundedRect` | `field.borderStyle = 'roundedRect'` |
 | `field.clearButtonMode = UITextFieldViewModeWhileEditing` | `field.clearButtonMode = 'whileEditing'` |
-| `field.textColor = UIColor.labelColor` | `field.textColor = 'label'` |
+| `field.textColor = UIColor.labelColor` | `field.textColor = UIColor.labelColor` |
 | `field.editing` | `field.isEditing` |
 | `field.hasText` | `field.hasText` |
 | `[field insertText:@"你好"]` | `field.insertText('你好')` |

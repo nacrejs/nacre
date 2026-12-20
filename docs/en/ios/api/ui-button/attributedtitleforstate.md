@@ -37,7 +37,7 @@ When this state hasn't been set separately, it returns the one for the `normal` 
 
 ```js
 const button = UIButton.buttonWithType('system');
-const title = new NSAttributedString('Submit', { foregroundColor: 'systemBlue' });
+const title = new NSAttributedString('Submit', { foregroundColor: UIColor.systemBlueColor });
 button.setAttributedTitle(title, { forState: ['normal'] });
 
 const got = button.attributedTitleForState('disabled');

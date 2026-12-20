@@ -17,7 +17,7 @@
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -155,11 +155,11 @@ seg.setWidth(120, { forSegmentAtIndex: 0 });
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
-  const colors = ['systemRed', 'systemGreen', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemGreenColor, UIColor.systemBlueColor];
   const width = 300;
   const height = 200;
 
@@ -179,8 +179,8 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. 页码：三页，深色的点
   const dots = new UIPageControl();
   dots.numberOfPages = colors.length;
-  dots.pageIndicatorTintColor = 'tertiaryLabel';
-  dots.currentPageIndicatorTintColor = 'label';
+  dots.pageIndicatorTintColor = UIColor.tertiaryLabelColor;
+  dots.currentPageIndicatorTintColor = UIColor.labelColor;
   const size = dots.sizeForNumberOfPages(colors.length);
   dots.frame = new CGRect(40 + (width - size.width) / 2, 310, size.width, size.height);
   page.view.addSubview(dots);
@@ -220,8 +220,8 @@ pages.numberOfPages = 5;
 圆点默认是浅色的，在白色的背景上不容易看见。
 
 ```js
-pages.pageIndicatorTintColor = '#C7C7CC';
-pages.currentPageIndicatorTintColor = '#007AFF';
+pages.pageIndicatorTintColor = UIColor.colorWithRed(0.78, { green: 0.78, blue: 0.8, alpha: 1 });
+pages.currentPageIndicatorTintColor = UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 });
 ```
 
 **效果**（未在模拟器验证）：不是当前页的点是浅灰色，当前页的点是蓝色。

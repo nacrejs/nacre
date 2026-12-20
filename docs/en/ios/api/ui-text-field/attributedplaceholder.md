@@ -26,7 +26,7 @@ Writing a value that is not an `NSAttributedString` (such as a string) throws a 
 ```js
 const field = new UITextField();
 field.attributedPlaceholder = new NSAttributedString('Enter your phone number', {
-  foregroundColor: 'systemOrange',
+  foregroundColor: UIColor.systemOrangeColor,
 });
 console.log(field.placeholder);
 ```

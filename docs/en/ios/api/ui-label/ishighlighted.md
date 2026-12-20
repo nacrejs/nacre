@@ -22,7 +22,7 @@ A boolean.
 ```js
 const label = new UILabel();
 label.text = 'Temporary notice';
-label.highlightedTextColor = 'systemYellow';
+label.highlightedTextColor = UIColor.systemYellowColor;
 label.isHighlighted = true;
 ```
 

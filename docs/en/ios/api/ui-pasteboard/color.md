@@ -9,35 +9,35 @@ The **`color`** property is the first color on the clipboard. Reading it fetches
 
 ## Value
 
-Reads as a color string or `null`; accepts a color string, a [`UIColor`](../ui-color.md), or `null` when written. For how to write color strings, see [`UIColor`](../ui-color.md).
+[`UIColor`](../ui-color.md) | `null`.
 
 - Readable and writable.
-- Reading: the first color. When there is no color on the clipboard, it is `null`. A string that was written reads back unchanged; for example, writing `'#336699'` reads `'#336699'`. When a `UIColor` was written, or the color was put there by another app, it reads as the string the runtime gives that color, the same as reading a view's `backgroundColor`; for example, `UIColor.redColor` reads `'red'`.
-- Writing a color: replaces all the existing content of the clipboard, as one item.
+- Reading: the first color as a `UIColor` instance, or `null` when there is no color on the clipboard.
+- Writing a `UIColor`: replaces all the existing content of the clipboard, as one item.
 - Writing `null` or `undefined`: clears the clipboard.
 
 > **Note:** When the content comes from another app, reading `color` shows a system prompt, and the line does not return until the user responds. See [The system prompt when reading](../ui-pasteboard.md#the-system-prompt-when-reading).
 
 ### Invalid values
 
-Writing something that is not a valid color does not throw; a warning is printed to the console, and the clipboard does not change: `[Nacre] color: "not-a-color" is not a valid color, ignored`.
+Passing a non-`UIColor` value (such as a string, number, or other native object) throws `TypeError` (for example, `color needs a native object or null, got "not-a-color"`), and the clipboard does not change; see [`UIColor`](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const scratch = UIPasteboard.pasteboardWithUniqueName();
-scratch.color = '#336699';
-console.log(scratch.color, scratch.hasColors);
+scratch.color = UIColor.redColor;
+console.log(scratch.color instanceof UIColor, scratch.hasColors);
 UIPasteboard.removePasteboardWithName(scratch.name);
 ```
 
-**Result**: Prints `#336699 true`.
+**Result**: Prints `true true`.
 
 ## Corresponding iOS API
 
-`UIPasteboard.color`. In ObjC it is a `UIColor`; here it reads and writes color strings, and also accepts a `UIColor` when written.
+`UIPasteboard.color`. Both ObjC and JS use `UIColor` objects (or `null`).
 
 ## See also
 
 - [`colors`](colors.md): all the colors
-- [`UIColor`](../ui-color.md): how to write color strings
+- [`UIColor`](../ui-color.md): `UIColor` objects and type validation

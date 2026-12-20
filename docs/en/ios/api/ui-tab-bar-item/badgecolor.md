@@ -9,26 +9,29 @@ The **`badgeColor`** property is the badge's background color.
 
 ## Value
 
-A color string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
-- Readable and writable. Can be written as a color string or a `UIColor`; reads back as a string.
+- Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - The default is `null`: the system's default red.
-- For how to write colors and what happens with invalid ones, see [Colors](../ui-color.md).
 - No event fires when it changes: only code changes it.
+
+### Invalid values
+
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const item = new UITabBarItem({ title: 'Messages', badgeValue: '5' });
-item.badgeColor = 'systemIndigo';
-console.log(item.badgeColor);
+item.badgeColor = UIColor.systemIndigoColor;
+console.log(item.badgeColor === UIColor.systemIndigoColor);
 ```
 
-**Result**: The console prints `systemIndigo`. The badge's background becomes indigo; **how it looks is not verified in the simulator**.
+**Result**: The console prints `true`. The badge's background becomes indigo; **how it looks is not verified in the simulator**.
 
 ## Corresponding iOS API
 
-`UITabBarItem.badgeColor`. `UIColor.systemIndigoColor` is written `'systemIndigo'`.
+`UITabBarItem.badgeColor`.
 
 ## See also
 

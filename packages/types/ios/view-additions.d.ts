@@ -4,8 +4,6 @@
 // Member names were derived from the headers following the established naming rules; for members
 // without a comment, see Apple's documentation for usage.
 
-type ColorValue = string | UIColor;
-
 type UISemanticContentAttribute = 'unspecified' | 'playback' | 'spatial' | 'forceLeftToRight' | 'forceRightToLeft';
 
 type UIUserInterfaceLayoutDirection = 'leftToRight' | 'rightToLeft';
@@ -47,8 +45,7 @@ interface UIView {
   autoresizingMask: UIViewAutoresizing[];
   clearsContextBeforeDrawing: boolean;
   maskView: UIView | null;
-  get tintColor(): string | null;
-  set tintColor(value: ColorValue | null);
+  tintColor: UIColor | null;
   tintAdjustmentMode: UIViewTintAdjustmentMode;
   readonly alignmentRectInsets: UIEdgeInsets;
   readonly viewForFirstBaselineLayout: UIView | null;

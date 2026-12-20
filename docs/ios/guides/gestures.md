@@ -21,14 +21,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 一个普通的视图。它不是控件，自己不会响应点击
   const card = new UIView();
   card.frame = new CGRect(40, 120, 200, 120);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   card.layer.cornerRadius = 16;
   page.view.addSubview(card);
 
@@ -352,7 +352,7 @@ link.addGestureRecognizer(linkTap);
 ```js
 const badge = new UIView();
 badge.frame = new CGRect(16, 16, 40, 40);
-badge.backgroundColor = 'systemOrange';
+badge.backgroundColor = UIColor.systemOrangeColor;
 card.addSubview(badge);
 
 const cardTap = new UITapGestureRecognizer();

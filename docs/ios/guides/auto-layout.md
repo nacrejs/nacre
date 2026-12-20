@@ -32,7 +32,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -42,14 +42,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. 创建卡片。用约束定位的视图都要先关掉这个属性
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 3. 创建三个色块，放进卡片
   const left = new UIView();
   const middle = new UIView();
   const right = new UIView();
-  const colors = ['systemRed', 'systemOrange', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemBlueColor];
   [left, middle, right].forEach((v, i) => {
     v.translatesAutoresizingMaskIntoConstraints = false;
     v.backgroundColor = colors[i];
@@ -98,7 +98,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 三个色块高 44 pt（60 减上下两个 8）。
 - 控制台输出两行数字，就是上面这些值。
 
-这个例子的布局和验收用例相同，上面的尺寸都在模拟器里断言过。验收用例里颜色用的是 `UIColor` 对象，这里换成了字符串。
+这个例子和验收用例相同，上面的尺寸都在模拟器里断言过。
 
 这个例子里有约束的几个要点：
 
@@ -144,7 +144,7 @@ for (const v of [left, middle, right]) {
 const cardHeight = card.heightAnchor.constraintEqualToConstant(60);
 cardHeight.isActive = true;
 
-/** @param {string} color */
+/** @param {UIColor} color */
 function addBox(color) {
   const v = new UIView();
   v.translatesAutoresizingMaskIntoConstraints = false;
@@ -159,7 +159,7 @@ function addBox(color) {
 ## 固定宽高
 
 ```js
-const box = addBox('systemGreen');
+const box = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   box.widthAnchor.constraintEqualToConstant(120),
   box.heightAnchor.constraintEqualToConstant(80),
@@ -173,7 +173,7 @@ NSLayoutConstraint.activateConstraints([
 ## 居中
 
 ```js
-const centerBox = addBox('systemGreen');
+const centerBox = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   centerBox.centerXAnchor.constraintEqualToAnchor(page.view.centerXAnchor),
   centerBox.centerYAnchor.constraintEqualToAnchor(page.view.centerYAnchor),
@@ -199,7 +199,7 @@ NSLayoutConstraint.activateConstraints([
 ## 贴边并留边距
 
 ```js
-const topBar = addBox('systemGreen');
+const topBar = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   topBar.topAnchor.constraintEqualToAnchor(safe.topAnchor, { constant: 12 }),
   topBar.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
@@ -217,7 +217,7 @@ NSLayoutConstraint.activateConstraints([
 四条边都和父视图对齐。
 
 ```js
-const overlay = addBox('systemGreen');
+const overlay = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   overlay.topAnchor.constraintEqualToAnchor(page.view.topAnchor),
   overlay.bottomAnchor.constraintEqualToAnchor(page.view.bottomAnchor),
@@ -235,7 +235,7 @@ NSLayoutConstraint.activateConstraints([
 安全区是视图里不会被刘海、状态栏、屏幕圆角和底部横条遮挡的区域。和 `safe` 的锚点对齐，不和 `page.view` 的锚点对齐。
 
 ```js
-const content = addBox('systemGreen');
+const content = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   content.topAnchor.constraintEqualToAnchor(safe.topAnchor),
   content.bottomAnchor.constraintEqualToAnchor(safe.bottomAnchor),
@@ -253,8 +253,8 @@ NSLayoutConstraint.activateConstraints([
 把下面那个视图的 `topAnchor` 约束到上面那个视图的 `bottomAnchor`。
 
 ```js
-const first = addBox('systemRed');
-const second = addBox('systemBlue');
+const first = addBox(UIColor.systemRedColor);
+const second = addBox(UIColor.systemBlueColor);
 NSLayoutConstraint.activateConstraints([
   first.topAnchor.constraintEqualToAnchor(safe.topAnchor, { constant: 12 }),
   first.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
@@ -288,8 +288,8 @@ NSLayoutConstraint.activateConstraints([
 把一个视图的 `widthAnchor` 约束到另一个的 `widthAnchor`。两个视图不需要相邻，也不需要有同一个父视图，只要在同一个窗口的视图树里。
 
 ```js
-const a = addBox('systemRed');
-const b = addBox('systemBlue');
+const a = addBox(UIColor.systemRedColor);
+const b = addBox(UIColor.systemBlueColor);
 NSLayoutConstraint.activateConstraints([
   a.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   b.leadingAnchor.constraintEqualToAnchor(a.trailingAnchor, { constant: 8 }),
@@ -313,7 +313,7 @@ NSLayoutConstraint.activateConstraints([
 尺寸锚点之间的约束可以带 `multiplier`（倍数）。
 
 ```js
-const half = addBox('systemGreen');
+const half = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   // half 的宽 = 页面的宽 × 0.5
   half.widthAnchor.constraintEqualToAnchor(page.view.widthAnchor, { multiplier: 0.5 }),
@@ -334,7 +334,7 @@ NSLayoutConstraint.activateConstraints([
 把同一个视图的 `heightAnchor` 约束到它自己的 `widthAnchor`。
 
 ```js
-const cover = addBox('systemGreen');
+const cover = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   cover.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   cover.trailingAnchor.constraintEqualToAnchor(safe.trailingAnchor, { constant: -16 }),
@@ -351,7 +351,7 @@ NSLayoutConstraint.activateConstraints([
 约束可以是不等式。把方法名里的 `Equal` 换成 `GreaterThanOrEqual`（≥）或 `LessThanOrEqual`（≤）。
 
 ```js
-const bubble = addBox('systemGreen');
+const bubble = addBox(UIColor.systemGreenColor);
 const preferred = bubble.widthAnchor.constraintEqualToAnchor(
   page.view.widthAnchor, { multiplier: 0.5 });
 preferred.priority = 'defaultHigh';   // 这一条可以被下面两条覆盖
@@ -417,7 +417,7 @@ page.view.layoutIfNeeded();
 两个文字标签并排，左边的标题占满剩余宽度，右边的数值只占文字需要的宽度。
 
 ```js
-const row = addBox('secondarySystemBackground');
+const row = addBox(UIColor.secondarySystemBackgroundColor);
 const title = new UILabel();
 const value = new UILabel();
 title.text = '余额';
@@ -480,7 +480,7 @@ console.log(spacer.layoutFrame.width, spacer.layoutFrame.height);   // 8 4
 每个视图有一个 `keyboardLayoutGuide`。键盘收起时，它的上边在安全区的底边。键盘弹出时，它的上边在键盘的顶边。把内容的底边约束到它的 `topAnchor`。
 
 ```js
-const bar = addBox('systemGreen');
+const bar = addBox(UIColor.systemGreenColor);
 NSLayoutConstraint.activateConstraints([
   bar.leadingAnchor.constraintEqualToAnchor(safe.leadingAnchor, { constant: 16 }),
   bar.trailingAnchor.constraintEqualToAnchor(safe.trailingAnchor, { constant: -16 }),

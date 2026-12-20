@@ -9,23 +9,26 @@ The **`tintColor`** property is the color of the selected tab (icon and text).
 
 ## Value
 
-A color string, or `null`.
+A [`UIColor`](../ui-color.md) object (accepts `null` on write).
 
-- Readable and writable. You can write a color string or a `UIColor`; it reads back as a string.
-- Defaults to `'systemBlue'`.
-- For how to write colors and what happens with invalid values, see [Colors](../ui-color.md).
+- Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object.
+- Defaults to `UIColor.systemBlueColor`.
+- Writing `null` restores the default.
 - No event fires when it changes: only code changes it.
+
+### Invalid values
+
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const tabs = new UITabBarController();
-console.log(tabs.tabBar.tintColor);
-tabs.tabBar.tintColor = 'systemPink';
-console.log(tabs.tabBar.tintColor);
+tabs.tabBar.tintColor = UIColor.systemPinkColor;
+console.log(tabs.tabBar.tintColor === UIColor.systemPinkColor);
 ```
 
-**Result**: It first prints `systemBlue`, then `systemPink`. The selected tab turns pink; **how the color actually looks is not verified in the simulator**.
+**Result**: The console prints `true`. The selected tab turns pink; **how the color actually looks is not verified in the simulator**.
 
 ## Corresponding iOS API
 

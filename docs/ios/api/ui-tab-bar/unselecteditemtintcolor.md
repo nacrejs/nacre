@@ -9,22 +9,25 @@ native: UITabBar.unselectedItemTintColor
 
 ## 值
 
-颜色字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
-- 可读，可写。写入时可以是颜色字符串或 `UIColor`，读出来是字符串。
+- 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 默认值是 `null`：系统默认的灰色。
-- 颜色的写法和写错时的行为见[颜色](../ui-color.md)。
 - 变化时不派发事件：它只会被代码改变。
+
+### 写错时
+
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const tabs = new UITabBarController();
-tabs.tabBar.unselectedItemTintColor = 'systemGray';
-console.log(tabs.tabBar.unselectedItemTintColor);
+tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
+console.log(tabs.tabBar.unselectedItemTintColor === UIColor.systemGrayColor);
 ```
 
-**结果**：控制台输出 `systemGray`。没选中的标签变成灰色，**颜色的实际效果未在模拟器验证**。
+**结果**：控制台输出 `true`。没选中的标签变成灰色，**颜色的实际效果未在模拟器验证**。
 
 ## 对应的 iOS API
 

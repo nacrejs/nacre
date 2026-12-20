@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -157,7 +157,7 @@ trash.isEnabled = false;
 ## 改按钮的颜色
 
 ```js
-toolbar.tintColor = 'systemRed';
+toolbar.tintColor = UIColor.systemRedColor;
 ```
 
 **效果**：工具条上所有按钮的文字和图标变成红色。
@@ -167,7 +167,7 @@ toolbar.tintColor = 'systemRed';
 ## 改工具条的底色
 
 ```js
-toolbar.barTintColor = '#1C1C1E';
+toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.118, alpha: 1 });
 ```
 
 **效果**：横条的底色变成深灰。**在 iOS 26 的界面风格下这个属性是否还改变画面，未在模拟器验证。**

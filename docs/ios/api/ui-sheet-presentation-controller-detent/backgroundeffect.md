@@ -12,7 +12,8 @@ native: UISheetPresentationControllerDetent.backgroundEffect
 [`UIVisualEffect`](../ui-visual-effect.md)（例如 [`UIBlurEffect`](../ui-blur-effect.md) 或 [`UIGlassEffect`](../ui-glass-effect.md)），或者 `null`。
 
 - 可读，可写。
-- 默认值是 `null`（使用系统默认）。
+- 在 iOS 26.1 及以上系统，默认值是 `null`（使用系统默认）。
+- 在低于 iOS 26.1 的系统上，读取返回 `undefined`，写入抛 `NotSupportedError: backgroundEffect requires iOS 26.1+`。
 
 ## 示例
 

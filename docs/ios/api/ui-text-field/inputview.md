@@ -22,7 +22,7 @@ native: UITextField.inputView
 const field = new UITextField();
 const pad = new UIView();
 pad.frame = new CGRect(0, 0, 0, 260);
-pad.backgroundColor = 'secondarySystemBackground';
+pad.backgroundColor = UIColor.secondarySystemBackgroundColor;
 field.inputView = pad;
 ```
 

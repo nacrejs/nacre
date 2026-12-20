@@ -20,13 +20,13 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 创建第二个页面。这时它还没有显示
   const sheet = new UIViewController();
-  sheet.view.backgroundColor = 'systemBackground';
+  sheet.view.backgroundColor = UIColor.systemBackgroundColor;
   sheet.modalPresentationStyle = 'pageSheet';
 
   // 2. 在第二个页面正中放一个「关闭」按钮
@@ -152,7 +152,7 @@ sheet.addEventListener('dismiss', () => {
  */
 function openEditor(host, onClosed) {
   const editor = new UIViewController();
-  editor.view.backgroundColor = 'systemBackground';
+  editor.view.backgroundColor = UIColor.systemBackgroundColor;
   editor.modalPresentationStyle = 'pageSheet';
 
   // 收尾只执行一次，不管页面是怎样关闭的
