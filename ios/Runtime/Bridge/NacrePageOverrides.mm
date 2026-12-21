@@ -427,15 +427,12 @@ static NacreSubscribed SubscribePage(id object, NSString* type, BOOL on, std::st
   return true;
 }
 
-static UIViewController* ContainerStatusBarChild(UIViewController* vc, BOOL forHidden) {
-  UIViewController* child = forHidden ? vc.childViewControllerForStatusBarHidden
-                                      : vc.childViewControllerForStatusBarStyle;
-  if (child == nil) {
-    if ([vc isKindOfClass:UINavigationController.class]) {
-      child = ((UINavigationController*)vc).topViewController;
-    } else if ([vc isKindOfClass:UITabBarController.class]) {
-      child = ((UITabBarController*)vc).selectedViewController;
-    }
+static UIViewController* ContainerStatusBarChild(UIViewController* vc) {
+  UIViewController* child = nil;
+  if ([vc isKindOfClass:UINavigationController.class]) {
+    child = ((UINavigationController*)vc).topViewController;
+  } else if ([vc isKindOfClass:UITabBarController.class]) {
+    child = ((UITabBarController*)vc).selectedViewController;
   }
   return (child != nil && child != vc) ? child : nil;
 }
@@ -465,13 +462,13 @@ static UIViewController* ContainerStatusBarChild(UIViewController* vc, BOOL forH
   -(BOOL)prefersStatusBarHidden {                                                                \
     NSNumber* v = nacre_bridge::PageOverride(self, @"prefersStatusBarHidden");                    \
     if (v != nil) return v.boolValue;                                                              \
-    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self, YES);                    \
+    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self);                         \
     return child != nil ? [child prefersStatusBarHidden] : [super prefersStatusBarHidden];         \
   }                                                                                              \
   -(UIStatusBarStyle)preferredStatusBarStyle {                                                   \
     NSNumber* v = nacre_bridge::PageOverride(self, @"preferredStatusBarStyle");                   \
     if (v != nil) return (UIStatusBarStyle)v.integerValue;                                         \
-    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self, NO);                     \
+    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self);                         \
     return child != nil ? [child preferredStatusBarStyle] : [super preferredStatusBarStyle];       \
   }
 
