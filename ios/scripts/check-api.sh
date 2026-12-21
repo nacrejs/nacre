@@ -1002,7 +1002,7 @@ for _m in re.finditer(r'^interface (\w+)\s*\{', dts, re.M):
     # Two forms: name: T (optionally readonly), and get name(): T / set name(v: U) when read and
     # write types differ (structs and colors are like this: reads give the class itself or a string,
     # writes accept something wider)
-    for _plain, _accessor in re.findall(r'^\s{2}(?:(?:readonly )?(\w+)\s*[?:]|(?:get|set) (\w+)\s*\()', _b, re.M):
+    for _plain, _accessor in re.findall(r'^\s{2}(?:(?:readonly )?(\w+)\??\s*:|(?:get|set) (\w+)\s*\()', _b, re.M):
         _dts_ext.add((_m.group(1), _plain or _accessor))
 if _cap_part_files and not _js_ext and not _dts_ext:
     # There are capability packages but neither side extracted anything: not "none", the regex of

@@ -6,7 +6,7 @@
 // reads/writes, what invalid writes throw. **How it looks on screen (how blurry, the glass's
 // refraction, the vibrancy) can't be checked here**; it can only be looked at.
 
-import { assert } from '../support.js';
+import { assert, iosMajor } from '../support.js';
 
 /**
  * @param {string} label
@@ -55,9 +55,16 @@ export function stepEffects(ctx) {
   throws('UIVibrancyEffect 不能 new，报错里指到工厂方法',
          // @ts-expect-error the constructor is not public
          () => new UIVibrancyEffect(), 'UIVibrancyEffect.effectForBlurEffect');
-  throws('UIGlassEffect 不能 new，报错里指到工厂方法',
-         // @ts-expect-error the constructor is not public
-         () => new UIGlassEffect(), 'UIGlassEffect.effectWithStyle');
+  if (typeof UIGlassEffect === 'function') {
+    const Glass = UIGlassEffect;
+    throws('UIGlassEffect 不能 new，报错里指到工厂方法',
+           // @ts-expect-error the constructor is not public
+           () => new Glass(), 'UIGlassEffect.effectWithStyle');
+  } else if (iosMajor() < 26) {
+    assert('UIGlassEffect 在 iOS 26 以下为 undefined', typeof UIGlassEffect, 'undefined');
+  } else {
+    assert('UIGlassEffect 在 iOS 26+ 上可用', typeof UIGlassEffect, 'function');
+  }
 
   // ===== UIBlurEffect =====
   const blur = UIBlurEffect.effectWithStyle('systemMaterial');
@@ -138,7 +145,7 @@ export function stepEffects(ctx) {
          'effectForBlurEffect needs a UIBlurEffect');
 
   // ===== UIGlassEffect (iOS 26) =====
-  if (UIGlassEffect) {
+  if (typeof UIGlassEffect === 'function') {
     const Glass = UIGlassEffect;
     const glass = Glass.effectWithStyle('regular');
     assert('玻璃：工厂给的是 UIGlassEffect', glass instanceof Glass, true);
@@ -206,7 +213,7 @@ export function stepEffects(ctx) {
   }
 
   // ===== UIGlassContainerEffect (iOS 26) =====
-  if (UIGlassContainerEffect) {
+  if (typeof UIGlassContainerEffect === 'function') {
     const GlassContainer = UIGlassContainerEffect;
     const container = new GlassContainer();
     assert('玻璃容器：new 得出来', container instanceof GlassContainer, true);
@@ -235,6 +242,9 @@ export function stepEffects(ctx) {
     throws('spacing 是负数被拒', () => { container.spacing = -5; },
            'spacing must be a non-negative number');
     assert('被拒之后 spacing 还是原来的值', container.spacing, 12);
+  } else if (iosMajor() < 26) {
+    assert('UIGlassContainerEffect 在 iOS 26 以下为 undefined',
+           typeof UIGlassContainerEffect, 'undefined');
   }
 
   // ===== UIVisualEffectView =====
@@ -435,19 +445,22 @@ export function stepEffects(ctx) {
   caption(vivid.contentView, '模糊');
 
   // Second and third tiles: glass (iOS 26+)
-  if (UIGlassEffect) {
-    const glassTile = tile(1, UIGlassEffect.effectWithStyle('regular'));
+  let hasGlass = false;
+  if (typeof UIGlassEffect === 'function') {
+    hasGlass = true;
+    const Glass = UIGlassEffect;
+    const glassTile = tile(1, Glass.effectWithStyle('regular'));
     caption(glassTile.contentView, '玻璃');
 
-    const lively = UIGlassEffect.effectWithStyle('clear');
+    const lively = Glass.effectWithStyle('clear');
     lively.tintColor = UIColor.colorWithRed(1, { green: 45 / 255, blue: 85 / 255, alpha: 0.35 });
     lively.isInteractive = true;
     const livelyTile = tile(2, lively);
     caption(livelyTile.contentView, '带色玻璃');
   }
 
-  assert('三块效果视图都放上去了',
-         host.subviews.filter((v) => v instanceof UIVisualEffectView).length, 3);
+  assert((hasGlass ? '三' : '一') + '块效果视图都放上去了',
+         host.subviews.filter((v) => v instanceof UIVisualEffectView).length, hasGlass ? 3 : 1);
   assert('鲜明那一层在模糊的 contentView 里', vivid.superview === blurTile.contentView, true);
   console.log('  ✓ 屏幕上：一排彩条，上面三块圆角的效果——模糊（字是鲜明效果）、玻璃、' +
               '带粉色的玻璃。看起来对不对这里验不了');

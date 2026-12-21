@@ -9,6 +9,8 @@
 // handwritten: the defaults were measured on an iPhone Air simulator (iOS 27.2), not copied from
 // the header comments.
 
+import { iosMajor } from '../support.js';
+
 // If a group of assertions throws partway through, only that group is lost; the ones after it
 // are unaffected
 /**
@@ -124,20 +126,28 @@ export function stepSystemControls(ctx) {
     // Booleans follow Web IDL: JS truthiness
     well.supportsAlpha = /** @type {any} */ (0);
     assert('supportsAlpha 写 0 得到 false', well.supportsAlpha, false);
-    well.supportsEyedropper = false;
-    assert('supportsEyedropper 写 false', well.supportsEyedropper, false);
+    if (iosMajor() >= 26) {
+      well.supportsEyedropper = false;
+      assert('supportsEyedropper 写 false', well.supportsEyedropper, false);
+    } else {
+      assert('supportsEyedropper 在 iOS 26 以下为 undefined', well.supportsEyedropper, undefined);
+    }
   });
 
   group('颜色井：数', () => {
     const well = new UIColorWell();
-    assert('maximumLinearExposure 读出来是数', typeof well.maximumLinearExposure, 'number');
-    well.maximumLinearExposure = 2;
-    assert('maximumLinearExposure 写 2', well.maximumLinearExposure, 2);
-    well.maximumLinearExposure = /** @type {any} */ ('4');
-    assert("maximumLinearExposure 写 '4' 得到 4", well.maximumLinearExposure, 4);
-    assert('maximumLinearExposure 写不是数的抛 TypeError',
-           thrown(() => { well.maximumLinearExposure = /** @type {any} */ ('abc'); }), 'TypeError');
-    assert('抛了之后值没变', well.maximumLinearExposure, 4);
+    if (iosMajor() >= 26) {
+      assert('maximumLinearExposure 读出来是数', typeof well.maximumLinearExposure, 'number');
+      well.maximumLinearExposure = 2;
+      assert('maximumLinearExposure 写 2', well.maximumLinearExposure, 2);
+      well.maximumLinearExposure = /** @type {any} */ ('4');
+      assert("maximumLinearExposure 写 '4' 得到 4", well.maximumLinearExposure, 4);
+      assert('maximumLinearExposure 写不是数的抛 TypeError',
+             thrown(() => { well.maximumLinearExposure = /** @type {any} */ ('abc'); }), 'TypeError');
+      assert('抛了之后值没变', well.maximumLinearExposure, 4);
+    } else {
+      assert('maximumLinearExposure 在 iOS 26 以下为 undefined', well.maximumLinearExposure, undefined);
+    }
   });
 
   group('颜色井：字符串', () => {
@@ -177,8 +187,10 @@ export function stepSystemControls(ctx) {
     assert('颜色井默认没有标题', well.title, null);
     assert('颜色井默认可以调透明度', well.supportsAlpha, true);
     assert('颜色井默认没有选中的颜色', well.selectedColor, null);
-    assert('颜色井默认可以用取色器', well.supportsEyedropper, true);
-    assert('颜色井默认的 maximumLinearExposure 是 0', well.maximumLinearExposure, 0);
+    if (iosMajor() >= 26) {
+      assert('颜色井默认可以用取色器', well.supportsEyedropper, true);
+      assert('颜色井默认的 maximumLinearExposure 是 0', well.maximumLinearExposure, 0);
+    }
   });
 
   // Put one on screen: tapping it makes the system show the color picker panel

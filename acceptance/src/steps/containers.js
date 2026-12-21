@@ -1,6 +1,6 @@
 // Container view controllers: the parent/child controller group, and UITabBarController.
 
-import { collectGarbage, customEventWorks, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { collectGarbage, customEventWorks, enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 
 /** @param {import("../main.js").StepContext} ctx */
 export function stepContainers(ctx) {
@@ -319,14 +319,18 @@ export function stepContainers(ctx) {
   assert('isTabBarHidden 写得进去', tabs.isTabBarHidden, true);
   tabs.setTabBarHidden(false, { animated: false });
   assert('setTabBarHidden 改回来', tabs.isTabBarHidden, false);
-  assert('tabBarMinimizeBehavior 默认', tabs.tabBarMinimizeBehavior, 'automatic');
-  tabs.tabBarMinimizeBehavior = 'onScrollDown';
-  assert('tabBarMinimizeBehavior 写得进去', tabs.tabBarMinimizeBehavior, 'onScrollDown');
-  assert('tabBarMinimizeBehavior 写错：不抛、值不变', enumIgnored(() => {
-    // @ts-expect-error only those four
-    tabs.tabBarMinimizeBehavior = 'always';
-  }, () => tabs.tabBarMinimizeBehavior), ENUM_IGNORED);
-  tabs.tabBarMinimizeBehavior = 'automatic';
+  if (iosMajor() >= 26) {
+    assert('tabBarMinimizeBehavior 默认', tabs.tabBarMinimizeBehavior, 'automatic');
+    tabs.tabBarMinimizeBehavior = 'onScrollDown';
+    assert('tabBarMinimizeBehavior 写得进去', tabs.tabBarMinimizeBehavior, 'onScrollDown');
+    assert('tabBarMinimizeBehavior 写错：不抛、值不变', enumIgnored(() => {
+      // @ts-expect-error only those four
+      tabs.tabBarMinimizeBehavior = 'always';
+    }, () => tabs.tabBarMinimizeBehavior), ENUM_IGNORED);
+    tabs.tabBarMinimizeBehavior = 'automatic';
+  } else {
+    assert('tabBarMinimizeBehavior 在 iOS 26 以下为 undefined', tabs.tabBarMinimizeBehavior, undefined);
+  }
 
   // --- Events ---
   assert('标签栏控制器：不认识的事件名当自定义事件', customEventWorks(tabs, 'not-a-real-event'), '收到一次');

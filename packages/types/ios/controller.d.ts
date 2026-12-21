@@ -42,7 +42,8 @@ declare class UIViewController extends UIResponder {
   get supportedInterfaceOrientations(): UIInterfaceOrientation[];
   set supportedInterfaceOrientations(value: readonly UIInterfaceOrientationMaskName[]);
   preferredInterfaceOrientationForPresentation: UIInterfaceOrientation;
-  prefersInterfaceOrientationLocked: boolean;
+  /** @since iOS 26.0 */
+  prefersInterfaceOrientationLocked?: boolean;
   prefersStatusBarHidden: boolean;
   preferredStatusBarStyle: UIStatusBarStyle;
   addEventListener<K extends keyof UIViewControllerEventMap>(type: K, callback: ((event: UIViewControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;

@@ -1,4 +1,4 @@
-import { customEventWorks, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { customEventWorks, enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 // Two bar-shaped views: UIToolbar (toolbar) and UISearchBar (search bar). Both are UIView
 // subclasses, not controls.
 //
@@ -135,13 +135,16 @@ export function stepBars(ctx) {
     //       use it
     // The probe has no UIApplication, so what it measures is not necessarily the App's number; this
     // is one more example. The search bar's 64 / 98 / 111 are the same in both states
-    assert('自己想要的大小：宽不定，高 48', sizeText(bar.intrinsicContentSize), '-1×48');
-    assert('sizeThatFits 给宽 390：390×48',
-           sizeText(bar.sizeThatFits(new CGSize(390, 0))), '390×48');
+    const toolbarHeight = iosMajor() >= 26 ? 48 : 44;
+    assert('自己想要的大小：宽不定，高 ' + toolbarHeight,
+           sizeText(bar.intrinsicContentSize), '-1×' + toolbarHeight);
+    assert('sizeThatFits 给宽 390：390×' + toolbarHeight,
+           sizeText(bar.sizeThatFits(new CGSize(390, 0))), '390×' + toolbarHeight);
     bar.frame = new CGRect(0, 0, 390, 20);
     assert('frame 的高写得进去', bar.frame.height, 20);
     bar.sizeToFit();
-    assert('sizeToFit 之后高回到 48，宽不动', sizeText(bar.frame.size), '390×48');
+    assert('sizeToFit 之后高回到 ' + toolbarHeight + '，宽不动',
+           sizeText(bar.frame.size), '390×' + toolbarHeight);
   });
 
   group('工具条：items', () => {
@@ -305,12 +308,15 @@ export function stepBars(ctx) {
     assert('默认没有 inputAccessoryView', bar.inputAccessoryView, null);
     assert('不在窗口里：不是 first responder', bar.isFirstResponder, false);
     assert('默认 frame 是 0×0', sizeText(bar.frame.size), '0×0');
-    assert('自己想要的大小：宽不定，高 64', sizeText(bar.intrinsicContentSize), '-1×64');
-    assert('sizeThatFits 给宽 390：390×64',
-           sizeText(bar.sizeThatFits(new CGSize(390, 0))), '390×64');
+    const searchHeight = iosMajor() >= 26 ? 64 : 56;
+    assert('自己想要的大小：宽不定，高 ' + searchHeight,
+           sizeText(bar.intrinsicContentSize), '-1×' + searchHeight);
+    assert('sizeThatFits 给宽 390：390×' + searchHeight,
+           sizeText(bar.sizeThatFits(new CGSize(390, 0))), '390×' + searchHeight);
     bar.frame = new CGRect(0, 0, 390, 20);
     bar.sizeToFit();
-    assert('sizeToFit 之后高是 64，宽不动', sizeText(bar.frame.size), '390×64');
+    assert('sizeToFit 之后高是 ' + searchHeight + '，宽不动',
+           sizeText(bar.frame.size), '390×' + searchHeight);
   });
 
   group('搜索框：text / placeholder / prompt', () => {
@@ -348,14 +354,16 @@ export function stepBars(ctx) {
     bar.placeholder = 7;
     assert('placeholder 给数字：转成字符串', bar.placeholder, '7');
 
+    const searchHeight = iosMajor() >= 26 ? 64 : 56;
+    const promptHeight = iosMajor() >= 26 ? 98 : 90;
     bar.prompt = 'Pick a city';
     assert('prompt 写得进去', bar.prompt, 'Pick a city');
     // A search bar with a prompt is taller: one more line of text on top
-    assert('有 prompt 时自己想要的高是 98', bar.intrinsicContentSize.height, 98);
+    assert('有 prompt 时自己想要的高是 ' + promptHeight, bar.intrinsicContentSize.height, promptHeight);
     // Measured: an empty prompt doesn't become null, but the height goes back
     bar.prompt = '';
     assert('prompt 写空串：读回空串', bar.prompt, '');
-    assert('prompt 是空串时高回到 64', bar.intrinsicContentSize.height, 64);
+    assert('prompt 是空串时高回到 ' + searchHeight, bar.intrinsicContentSize.height, searchHeight);
     bar.prompt = null;
     assert('prompt 写 null', bar.prompt, null);
   });
@@ -398,9 +406,11 @@ export function stepBars(ctx) {
     assert('scopeButtonTitles 写得进去', bar.scopeButtonTitles.join(','), 'All,Mine,Shared');
     assert('每次读是一个新数组', bar.scopeButtonTitles !== bar.scopeButtonTitles, true);
     assert('写了标题，选中的还是 0', bar.selectedScopeButtonIndex, 0);
+    const searchHeight = iosMajor() >= 26 ? 64 : 56;
+    const scopeHeight = iosMajor() >= 26 ? 111 : 103;
     // Measured: setting titles doesn't show the scope bar by itself, and the height doesn't change
     assert('写了标题不会自己显示范围条', bar.showsScopeBar, false);
-    assert('没显示范围条时高还是 64', bar.intrinsicContentSize.height, 64);
+    assert('没显示范围条时高还是 ' + searchHeight, bar.intrinsicContentSize.height, searchHeight);
 
     bar.selectedScopeButtonIndex = 2;
     assert('selectedScopeButtonIndex 写得进去', bar.selectedScopeButtonIndex, 2);
@@ -426,7 +436,7 @@ export function stepBars(ctx) {
 
     bar.showsScopeBar = true;
     assert('showsScopeBar 写得进去', bar.showsScopeBar, true);
-    assert('显示范围条时自己想要的高是 111', bar.intrinsicContentSize.height, 111);
+    assert('显示范围条时自己想要的高是 ' + scopeHeight, bar.intrinsicContentSize.height, scopeHeight);
     assert('setShowsScopeBar 没有返回值',
            bar.setShowsScopeBar(false, { animated: true }), undefined);
     assert('setShowsScopeBar 带动画：属性当场就是新值', bar.showsScopeBar, false);
@@ -450,7 +460,7 @@ export function stepBars(ctx) {
     // (there's nothing to show)
     bar.showsScopeBar = true;
     assert('没有标题时 showsScopeBar 也写得进去', bar.showsScopeBar, true);
-    assert('没有标题时显示范围条：高还是 64', bar.intrinsicContentSize.height, 64);
+    assert('没有标题时显示范围条：高还是 ' + searchHeight, bar.intrinsicContentSize.height, searchHeight);
 
     // Elements are converted to strings per Web IDL
     // @ts-expect-error the type requires a string array

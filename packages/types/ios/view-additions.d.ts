@@ -61,7 +61,8 @@ interface UIView {
   set largeContentImageInsets(value: UIEdgeInsetsLike);
 
   exchangeSubviewAtIndex(index1: number, options: { withSubviewAtIndex: number }): void;
-  setNeedsUpdateProperties(): void;
+  /** @since iOS 26.0 */
+  setNeedsUpdateProperties?(): void;
   setNeedsDisplayInRect(rect: CGRectLike): void;
   updateConstraintsIfNeeded(): void;
   needsUpdateConstraints(): boolean;
@@ -91,7 +92,8 @@ interface UITextField {
   mathExpressionCompletionType: UITextMathExpressionCompletionType;
   writingToolsBehavior: UIWritingToolsBehavior;
   allowedWritingToolsResultOptions: UIWritingToolsResultOptions[];
-  allowsNumberPadPopover: boolean;
+  /** @since iOS 26.0 */
+  allowsNumberPadPopover?: boolean;
 
   borderRectForBounds(bounds: CGRectLike): CGRect;
   textRectForBounds(bounds: CGRectLike): CGRect;
@@ -117,5 +119,6 @@ interface UITextView {
   smartInsertDeleteType: UITextSmartInsertDeleteType;
   inlinePredictionType: UITextInlinePredictionType;
   mathExpressionCompletionType: UITextMathExpressionCompletionType;
-  allowsNumberPadPopover: boolean;
+  /** @since iOS 26.0 */
+  allowsNumberPadPopover?: boolean;
 }

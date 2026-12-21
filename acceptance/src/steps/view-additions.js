@@ -10,7 +10,7 @@
 // scroll view zooming, a view's tintColor and maskView, the views on either side of a text field,
 // and the smart quotes group of keyboard settings.
 
-import { enumIgnored, ENUM_IGNORED } from '../support.js';
+import { enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 
 // If a group of assertions throws partway through, only that group is lost; the ones after it
 // are unaffected
@@ -351,11 +351,15 @@ export function stepViewAdditions(ctx) {
       o.allowedWritingToolsResultOptions = before;
       assert('UITextField.allowedWritingToolsResultOptions 写回原值，读到的不变', o.allowedWritingToolsResultOptions.join(','), before.join(','));
     }
-    assert('UITextField.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
-    {
-      const before = o.allowsNumberPadPopover;
-      o.allowsNumberPadPopover = before;
-      assert('UITextField.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+    if (iosMajor() >= 26) {
+      assert('UITextField.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
+      {
+        const before = o.allowsNumberPadPopover;
+        o.allowsNumberPadPopover = before;
+        assert('UITextField.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+      }
+    } else {
+      assert('UITextField.allowsNumberPadPopover 在 iOS 26 以下为 undefined', o.allowsNumberPadPopover, undefined);
     }
   });
 
@@ -440,11 +444,15 @@ export function stepViewAdditions(ctx) {
       o.mathExpressionCompletionType = before;
       assert('UITextView.mathExpressionCompletionType 写回原值，读到的不变', o.mathExpressionCompletionType, before);
     }
-    assert('UITextView.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
-    {
-      const before = o.allowsNumberPadPopover;
-      o.allowsNumberPadPopover = before;
-      assert('UITextView.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+    if (iosMajor() >= 26) {
+      assert('UITextView.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
+      {
+        const before = o.allowsNumberPadPopover;
+        o.allowsNumberPadPopover = before;
+        assert('UITextView.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+      }
+    } else {
+      assert('UITextView.allowsNumberPadPopover 在 iOS 26 以下为 undefined', o.allowsNumberPadPopover, undefined);
     }
   });
 

@@ -15,6 +15,12 @@ let asserted = 0;
 let failed = 0;
 export const assertStats = () => ({ asserts: asserted, failed });
 
+/** Major iOS version of the device currently running the acceptance suite. */
+export const iosMajor = () => Number(UIDevice.currentDevice.systemVersion.split('.')[0]);
+
+/** Whether the acceptance suite is running inside the iOS Simulator. */
+export const isSimulator = () => application.info.DTPlatformName === 'iphonesimulator';
+
 // Assertions must be able to fail: a "case" that only prints values guarantees nothing.
 //
 // The comparison is **strict equality**: different types are not equal, and two objects are equal

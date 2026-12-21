@@ -31,6 +31,8 @@
   } = ctx;
 
   const define = (proto, name, value) => Object.defineProperty(proto, name, { configurable: true, enumerable: false, writable: true, value });
+  // Matches NacreUiViewGen.mm: updatePropertiesIfNeeded is registered only on iOS 26.0+.
+  const supportsUpdateProperties = typeof UIView.prototype.updatePropertiesIfNeeded === 'function';
 
   // ---- UIView: a hand-written class; only the members it lacks are added here ----
   Object.defineProperty(UIView.prototype, 'canBecomeFocused', {
@@ -187,9 +189,11 @@
     if (!has(o, 'withSubviewAtIndex')) throw new TypeError('exchangeSubviewAtIndex needs { withSubviewAtIndex }');
     nativeCall(this, 'exchangeSubviewAtIndex:withSubviewAtIndex:', [toInteger(index1, 'exchangeSubviewAtIndex'), toInteger(o.withSubviewAtIndex, 'withSubviewAtIndex')]);
   });
-  define(UIView.prototype, 'setNeedsUpdateProperties', function setNeedsUpdateProperties() {
-    nativeCall(this, 'setNeedsUpdateProperties', []);
-  });
+  if (supportsUpdateProperties) {
+    define(UIView.prototype, 'setNeedsUpdateProperties', function setNeedsUpdateProperties() {
+      nativeCall(this, 'setNeedsUpdateProperties', []);
+    });
+  }
   define(UIView.prototype, 'setNeedsDisplayInRect', function setNeedsDisplayInRect(rect) {
     nativeCall(this, 'setNeedsDisplayInRect:', [structArg(rect, RECT_FIELDS, 'setNeedsDisplayInRect')]);
   });
@@ -321,12 +325,14 @@
     get() { requireNative(this, 'allowedWritingToolsResultOptions'); return nativeGet(this, 'allowedWritingToolsResultOptions'); },
     set(value) { requireNative(this, 'allowedWritingToolsResultOptions'); nativeSet(this, 'allowedWritingToolsResultOptions', value); },
   });
-  Object.defineProperty(UITextField.prototype, 'allowsNumberPadPopover', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
-    set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
-  });
+  if (supportsUpdateProperties) {
+    Object.defineProperty(UITextField.prototype, 'allowsNumberPadPopover', {
+      configurable: true,
+      enumerable: false,
+      get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
+      set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
+    });
+  }
   define(UITextField.prototype, 'borderRectForBounds', function borderRectForBounds(bounds) {
     return toRect(nativeCall(this, 'borderRectForBounds:', [structArg(bounds, RECT_FIELDS, 'borderRectForBounds')]));
   });
@@ -433,10 +439,12 @@
     get() { requireNative(this, 'mathExpressionCompletionType'); return nativeGet(this, 'mathExpressionCompletionType'); },
     set(value) { requireNative(this, 'mathExpressionCompletionType'); nativeSet(this, 'mathExpressionCompletionType', value); },
   });
-  Object.defineProperty(UITextView.prototype, 'allowsNumberPadPopover', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
-    set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
-  });
+  if (supportsUpdateProperties) {
+    Object.defineProperty(UITextView.prototype, 'allowsNumberPadPopover', {
+      configurable: true,
+      enumerable: false,
+      get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
+      set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
+    });
+  }
 })

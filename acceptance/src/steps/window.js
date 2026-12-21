@@ -1,6 +1,6 @@
 // JS creates the window and root page, then checks UIView geometry, hierarchy, appearance and text.
 
-import { enumIgnored, ENUM_IGNORED } from '../support.js';
+import { enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 import { createWaterfall } from '../waterfall.js';
 
 /** @param {import("../main.js").StepContext} ctx */
@@ -86,14 +86,23 @@ export function stepWindow(ctx) {
   // iOS 27.0 property is omitted on iOS 26.x runtime -> undefined
   assert('UIWindowScene 27.0 属性 closureConfirmation 在 26 平台为 undefined',
          scene.closureConfirmation, undefined);
-  // iOS 26.0 members exist on 26.x runtime
-  assert('UIColor.redColor.standardDynamicRangeColor (26.0) 在 26+ 上可用',
-         UIColor.redColor.standardDynamicRangeColor !== undefined &&
-         UIColor.redColor.standardDynamicRangeColor instanceof UIColor, true);
-  assert('CALayer.contentsHeadroom (26.0) 在 26+ 上可用',
-         win.layer.contentsHeadroom !== undefined, true);
-  assert('UIView.updatePropertiesIfNeeded (26.0) 在 26+ 上可用',
-         typeof win.updatePropertiesIfNeeded, 'function');
+  // iOS 26.0 members exist on 26.x runtime and are undefined below iOS 26
+  if (iosMajor() >= 26) {
+    assert('UIColor.redColor.standardDynamicRangeColor (26.0) 在 26+ 上可用',
+           UIColor.redColor.standardDynamicRangeColor !== undefined &&
+           UIColor.redColor.standardDynamicRangeColor instanceof UIColor, true);
+    assert('CALayer.contentsHeadroom (26.0) 在 26+ 上可用',
+           win.layer.contentsHeadroom !== undefined, true);
+    assert('UIView.updatePropertiesIfNeeded (26.0) 在 26+ 上可用',
+           typeof win.updatePropertiesIfNeeded, 'function');
+  } else {
+    assert('UIColor.redColor.standardDynamicRangeColor (26.0) 在 26 以下为 undefined',
+           UIColor.redColor.standardDynamicRangeColor, undefined);
+    assert('CALayer.contentsHeadroom (26.0) 在 26 以下为 undefined',
+           win.layer.contentsHeadroom, undefined);
+    assert('UIView.updatePropertiesIfNeeded (26.0) 在 26 以下为 undefined',
+           typeof win.updatePropertiesIfNeeded, 'undefined');
+  }
 
   console.log('  --- 结构体 ---');
   const r = new CGRect(10, 20, 100, 50);

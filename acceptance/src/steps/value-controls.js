@@ -1,4 +1,4 @@
-import { customEventWorks, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { customEventWorks, enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 // Value controls: UISwitch, UISlider, UIStepper, UISegmentedControl, UIPageControl, UIDatePicker.
 // All six are subclasses of UIControl; listen to change for "the value changed".
 //
@@ -132,7 +132,11 @@ export function stepValueControls(ctx) {
     assert('默认 minimumTrackTintColor', slider.minimumTrackTintColor, null);
     assert('默认 maximumTrackTintColor', slider.maximumTrackTintColor, null);
     assert('默认 thumbTintColor', slider.thumbTintColor, null);
-    assert('默认 sliderStyle', slider.sliderStyle, 'default');
+    if (iosMajor() >= 26) {
+      assert('默认 sliderStyle', slider.sliderStyle, 'default');
+    } else {
+      assert('sliderStyle 在 iOS 26 以下为 undefined', slider.sliderStyle, undefined);
+    }
     assert('默认没有自定义的滑块图', slider.thumbImageForState('normal'), null);
     assert('默认 currentThumbImage', slider.currentThumbImage, null);
     assert('默认 currentMinimumTrackImage', slider.currentMinimumTrackImage, null);
@@ -201,14 +205,16 @@ export function stepValueControls(ctx) {
            [slider.minimumTrackTintColor, slider.maximumTrackTintColor,
             slider.thumbTintColor].join(','), ',,');
 
-    slider.sliderStyle = 'thumbless';
-    assert('sliderStyle 可写', slider.sliderStyle, 'thumbless');
-    assert('不认识的 sliderStyle：不抛、值不变', enumIgnored(() => {
-      // @ts-expect-error no such style
-      slider.sliderStyle = 'round';
-    }, () => slider.sliderStyle), ENUM_IGNORED);
-    assert('被拒之后 sliderStyle 没动', slider.sliderStyle, 'thumbless');
-    slider.sliderStyle = 'default';
+    if (iosMajor() >= 26) {
+      slider.sliderStyle = 'thumbless';
+      assert('sliderStyle 可写', slider.sliderStyle, 'thumbless');
+      assert('不认识的 sliderStyle：不抛、值不变', enumIgnored(() => {
+        // @ts-expect-error no such style
+        slider.sliderStyle = 'round';
+      }, () => slider.sliderStyle), ENUM_IGNORED);
+      assert('被拒之后 sliderStyle 没动', slider.sliderStyle, 'thumbless');
+      slider.sliderStyle = 'default';
+    }
 
     // ---- Images at both ends ----
     slider.minimumValueImage = star;

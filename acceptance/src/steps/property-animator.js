@@ -1,4 +1,4 @@
-import { collectGarbage, customEventWorks } from '../support.js';
+import { collectGarbage, customEventWorks, iosMajor } from '../support.js';
 // UIViewPropertyAnimator: an animation that can be paused, scrubbed (fractionComplete), reversed
 // and continued, plus the two timing-parameter classes and CGVector.
 //
@@ -202,7 +202,11 @@ export function stepPropertyAnimator(ctx) {
   assert('默认不自己做点中测试', built.isManualHitTestingEnabled, false);
   assert('默认拖动时按直线走', built.scrubsLinearly, true);
   assert('默认跑完不停在终点', built.pausesOnCompletion, false);
-  assert('默认 flushUpdates', built.flushUpdates, false);
+  if (iosMajor() >= 26) {
+    assert('默认 flushUpdates', built.flushUpdates, false);
+  } else {
+    assert('flushUpdates 在 iOS 26 以下为 undefined', built.flushUpdates, undefined);
+  }
   const builtCurve = built.timingParameters;
   assert('按曲线名建：timingParameters 是三次曲线',
          builtCurve instanceof UICubicTimingParameters, true);
@@ -278,9 +282,11 @@ export function stepPropertyAnimator(ctx) {
   built.pausesOnCompletion = true;
   assert('pausesOnCompletion 写得进去', built.pausesOnCompletion, true);
   built.pausesOnCompletion = false;
-  built.flushUpdates = true;
-  assert('flushUpdates 写得进去', built.flushUpdates, true);
-  built.flushUpdates = false;
+  if (iosMajor() >= 26) {
+    built.flushUpdates = true;
+    assert('flushUpdates 写得进去', built.flushUpdates, true);
+    built.flushUpdates = false;
+  }
   built.isReversed = true;
   assert('isReversed 写得进去', built.isReversed, true);
   built.isReversed = false;

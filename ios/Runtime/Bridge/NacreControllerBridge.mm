@@ -212,10 +212,17 @@ static void Controller_preferredStatusBarStyle_Set(nacre::NativeCall& call, void
           {"tabBarItem", nacre_bridge::Controller_tabBarItem_Get, nacre_bridge::Controller_tabBarItem_Set, nullptr},
           {"supportedInterfaceOrientations", nacre_bridge::Controller_supportedInterfaceOrientations_Get, nacre_bridge::Controller_supportedInterfaceOrientations_Set, nullptr},
           {"preferredInterfaceOrientationForPresentation", nacre_bridge::Controller_preferredInterfaceOrientationForPresentation_Get, nacre_bridge::Controller_preferredInterfaceOrientationForPresentation_Set, nullptr},
-          {"prefersInterfaceOrientationLocked", nacre_bridge::Controller_prefersInterfaceOrientationLocked_Get, nacre_bridge::Controller_prefersInterfaceOrientationLocked_Set, nullptr},
           {"prefersStatusBarHidden", nacre_bridge::Controller_prefersStatusBarHidden_Get, nacre_bridge::Controller_prefersStatusBarHidden_Set, nullptr},
           {"preferredStatusBarStyle", nacre_bridge::Controller_preferredStatusBarStyle_Get, nacre_bridge::Controller_preferredStatusBarStyle_Set, nullptr},
       },
       {}, {}, {});
+  if (@available(iOS 26.0, *)) {
+    nacre_bridge::NacreExtendNativeClass(
+        "UIViewController",
+        {
+            {"prefersInterfaceOrientationLocked", nacre_bridge::Controller_prefersInterfaceOrientationLocked_Get, nacre_bridge::Controller_prefersInterfaceOrientationLocked_Set, nullptr},
+        },
+        {}, {}, {});
+  }
 }
 @end

@@ -1,3 +1,5 @@
+import { isSimulator } from '../support.js';
+
 // uname(): a Darwin C function that reads kernel and hardware identifiers.
 //
 // The first C function to cross the bridge: it is attached to the global object under its C name.
@@ -24,8 +26,12 @@ export function stepUname(ctx) {
   assert('uname：version 是字符串', typeof info.version, 'string');
   assert('uname：machine 是字符串', typeof info.machine, 'string');
   assert('uname：sysname 是 Darwin', info.sysname, 'Darwin');
-  assert('uname：machine 是真机的型号标识（iPhone数字,数字）',
-         /^iPhone\d+,\d+$/.test(info.machine), true);
+  if (isSimulator()) {
+    assert('uname：模拟器上 machine 是 arm64', info.machine, 'arm64');
+  } else {
+    assert('uname：machine 是真机的型号标识（iPhone数字,数字）',
+           /^iPhone\d+,\d+$/.test(info.machine), true);
+  }
   assert('uname：release 是点隔开的数字', /^\d+(\.\d+)+$/.test(info.release), true);
   assert('uname：version 以 Darwin Kernel Version 开头',
          info.version.startsWith('Darwin Kernel Version '), true);

@@ -125,13 +125,15 @@ static NSMutableDictionary* Overrides(UIViewController* vc, BOOL create) {
 
 NSNumber* PageOverride(UIViewController* vc, NSString* key) { return Overrides(vc, NO)[key]; }
 
-// ---- Scene geometry changes: add windowScene:didUpdateEffectiveGeometry: to the scene delegate
-// ----
+// ---- Scene geometry changes: add windowScene:didUpdateEffectiveGeometry: (iOS 26+) or
+// windowScene:didUpdateCoordinateSpace:interfaceOrientation:traitCollection: (< iOS 26) to the
+// scene delegate ----
 static const void* kNacreGeometrySubscribedKey = &kNacreGeometrySubscribedKey;
 
-static void EmitGeometryChange(UIWindowScene* scene, UIWindowSceneGeometry* previous) {
+static void EmitGeometryChangeWithOrientation(UIWindowScene* scene,
+                                              UIInterfaceOrientation previousOrientation) {
   if (![objc_getAssociatedObject(scene, kNacreGeometrySubscribedKey) boolValue]) return;
-  NSString* before = NameForPageInterfaceOrientation(previous.interfaceOrientation) ?: @"unknown";
+  NSString* before = NameForPageInterfaceOrientation(previousOrientation) ?: @"unknown";
   NacreEmitEventNow(scene, "UIWindowScene", @"geometrychange",
                     @(EncodeJSON(@{@"previousInterfaceOrientation" : before}).c_str()),
                     "UIWindowSceneGeometryChangeEvent");
@@ -147,14 +149,39 @@ static NSMutableSet<Class>* PatchedDelegates(void) {
 static void PatchDelegateClass(Class cls) {
   if (cls == Nil || [PatchedDelegates() containsObject:cls]) return;
   [PatchedDelegates() addObject:cls];
-  SEL sel = @selector(windowScene:didUpdateEffectiveGeometry:);
-  Method existing = class_getInstanceMethod(cls, sel);
-  IMP original = existing != NULL ? method_getImplementation(existing) : NULL;
-  IMP replacement = imp_implementationWithBlock(^(id self, UIWindowScene* scene, UIWindowSceneGeometry* previous) {
-    if (original != NULL) ((void (*)(id, SEL, id, id))original)(self, sel, scene, previous);
-    if ([scene isKindOfClass:UIWindowScene.class]) EmitGeometryChange(scene, previous);
-  });
-  if (!class_addMethod(cls, sel, replacement, "v@:@@")) method_setImplementation(existing, replacement);
+  if (@available(iOS 26.0, *)) {
+    SEL sel = @selector(windowScene:didUpdateEffectiveGeometry:);
+    Method existing = class_getInstanceMethod(cls, sel);
+    IMP original = existing != NULL ? method_getImplementation(existing) : NULL;
+    IMP replacement = imp_implementationWithBlock(^(id self, UIWindowScene* scene, UIWindowSceneGeometry* previous) {
+      if (original != NULL) ((void (*)(id, SEL, id, id))original)(self, sel, scene, previous);
+      if ([scene isKindOfClass:UIWindowScene.class]) {
+        EmitGeometryChangeWithOrientation(scene, previous.interfaceOrientation);
+      }
+    });
+    if (!class_addMethod(cls, sel, replacement, "v@:@@")) method_setImplementation(existing, replacement);
+  } else {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    SEL sel = @selector(windowScene:didUpdateCoordinateSpace:interfaceOrientation:traitCollection:);
+#pragma clang diagnostic pop
+    Method existing = class_getInstanceMethod(cls, sel);
+    IMP original = existing != NULL ? method_getImplementation(existing) : NULL;
+    IMP replacement = imp_implementationWithBlock(^(id self, UIWindowScene* scene, id previousSpace,
+                                                    UIInterfaceOrientation previousOrientation,
+                                                    UITraitCollection* previousTraitCollection) {
+      if (original != NULL) {
+        ((void (*)(id, SEL, id, id, UIInterfaceOrientation, id))original)(
+            self, sel, scene, previousSpace, previousOrientation, previousTraitCollection);
+      }
+      if ([scene isKindOfClass:UIWindowScene.class]) {
+        EmitGeometryChangeWithOrientation(scene, previousOrientation);
+      }
+    });
+    if (!class_addMethod(cls, sel, replacement, "v@:@@q@")) {
+      method_setImplementation(existing, replacement);
+    }
+  }
 }
 
 // The scene delegate class written in Info.plist. It must be patched before the scene connects:
@@ -400,10 +427,24 @@ static NacreSubscribed SubscribePage(id object, NSString* type, BOOL on, std::st
   return true;
 }
 
+static UIViewController* ContainerStatusBarChild(UIViewController* vc, BOOL forHidden) {
+  UIViewController* child = forHidden ? vc.childViewControllerForStatusBarHidden
+                                      : vc.childViewControllerForStatusBarStyle;
+  if (child == nil) {
+    if ([vc isKindOfClass:UINavigationController.class]) {
+      child = ((UINavigationController*)vc).topViewController;
+    } else if ([vc isKindOfClass:UITabBarController.class]) {
+      child = ((UITabBarController*)vc).selectedViewController;
+    }
+  }
+  return (child != nil && child != vc) ? child : nil;
+}
+
 }  // namespace nacre_bridge
 
-// The three predefined subclasses. Five getters: return the value if one was set, otherwise call
-// the superclass
+// The three predefined subclasses. Five getters: return the value if one was set, otherwise forward
+// container status bar queries to the active child controller (iOS 18 skips childViewControllerForStatusBar*
+// when a container subclass overrides prefersStatusBarHidden / preferredStatusBarStyle) or call super
 #define NACRE_PAGE_OVERRIDES                                                                     \
   -(UIInterfaceOrientationMask)supportedInterfaceOrientations {                                  \
     NSNumber* v = nacre_bridge::PageOverride(self, @"supportedInterfaceOrientations");            \
@@ -423,11 +464,15 @@ static NacreSubscribed SubscribePage(id object, NSString* type, BOOL on, std::st
   }                                                                                              \
   -(BOOL)prefersStatusBarHidden {                                                                \
     NSNumber* v = nacre_bridge::PageOverride(self, @"prefersStatusBarHidden");                    \
-    return v != nil ? v.boolValue : [super prefersStatusBarHidden];                              \
+    if (v != nil) return v.boolValue;                                                              \
+    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self, YES);                    \
+    return child != nil ? [child prefersStatusBarHidden] : [super prefersStatusBarHidden];         \
   }                                                                                              \
   -(UIStatusBarStyle)preferredStatusBarStyle {                                                   \
     NSNumber* v = nacre_bridge::PageOverride(self, @"preferredStatusBarStyle");                   \
-    return v != nil ? (UIStatusBarStyle)v.integerValue : [super preferredStatusBarStyle];         \
+    if (v != nil) return (UIStatusBarStyle)v.integerValue;                                         \
+    UIViewController* child = nacre_bridge::ContainerStatusBarChild(self, NO);                     \
+    return child != nil ? [child preferredStatusBarStyle] : [super preferredStatusBarStyle];       \
   }
 
 @implementation NacreViewController

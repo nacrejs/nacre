@@ -5,7 +5,7 @@ native: UIViewController.prefersInterfaceOrientationLocked
 
 # `UIViewController`: `prefersInterfaceOrientationLocked` property
 
-The **`prefersInterfaceOrientationLocked`** property indicates that this view controller wants the orientation locked (iOS 26 and later).
+The **`prefersInterfaceOrientationLocked`** property indicates that this view controller wants the orientation locked (iOS 26 and later; `undefined` on iOS versions below 26).
 
 ## Value
 
