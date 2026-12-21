@@ -11,14 +11,14 @@
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const title = new UILabel();
   title.text = 'Hello, Nacre';
   title.font = UIFont.systemFontOfSize(28, { weight: 'semibold' });
-  title.textColor = 'label';
+  title.textColor = UIColor.labelColor;
   title.textAlignment = 'center';
   title.translatesAutoresizingMaskIntoConstraints = false;
   page.view.addSubview(title);
