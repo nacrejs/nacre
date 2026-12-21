@@ -867,6 +867,108 @@ int main() {
     if (!unmarkedThrew) throw new Error('Unmarked JS subclass of SealedItem must still throw');
   )JS"}), "Legacy interop tests");
 
+  // Direct native call guard hook test (mirrors iOS @try/@catch wrapper behavior without ObjC).
+  {
+    static bool s_should_fail = false;
+    static std::vector<std::string> s_guard_wheres;
+    s_guard_wheres.clear();
+
+    nacre::EngineHost guarded_host;
+    guarded_host.log = [](nacre::LogLevel, const std::string&) {};
+    guarded_host.retain_native = RetainNative;
+    guarded_host.release_native = [&tracker](void* ptr) { ReleaseNative(&tracker, ptr); };
+    guarded_host.guard_native_call = [](const char* where, void (*invoke)(void* ctx),
+                                        void* ctx) -> std::string {
+      s_guard_wheres.push_back(where ? where : "");
+      if (s_should_fail) {
+        s_should_fail = false;
+        return std::string(where ? where : "native") + " raised NSInvalidArgumentException: boom";
+      }
+      invoke(ctx);
+      return {};
+    };
+
+    nacre::Engine guarded_engine(std::move(guarded_host));
+    guarded_engine.RegisterClass({
+        .name = "GuardedItem",
+        .ctor = [](nacre::NativeCall& call, void* ud) {
+          if (call.ArgCount() > 0) {
+            bool fail = false;
+            if (!call.AsBool(0, &fail)) return;
+            if (fail) {
+              call.ThrowTypeError("manual validation failed");
+              return;
+            }
+          }
+          call.BindSelf(nacre::NativeObjectRef{
+              MakeNative(static_cast<TestTracker*>(ud), "GuardedItem"), "GuardedItem"});
+        },
+        .ctor_data = &tracker,
+        .properties = {{
+            "value",
+            [](nacre::NativeCall& call, void*) { call.ReturnInt(42); },
+            [](nacre::NativeCall& call, void*) { call.ReturnUndefined(); },
+        }},
+        .methods = {{
+            "ping",
+            [](nacre::NativeCall& call, void*) { call.ReturnString("pong"); },
+        }},
+        .static_methods = {{
+            "make",
+            [](nacre::NativeCall& call, void*) { call.ReturnInt(7); },
+        }},
+    });
+    guarded_engine.ExtendClass(
+        "GuardedItem",
+        {},
+        {{"extPing", [](nacre::NativeCall& call, void*) { call.ReturnString("ext"); }}},
+        {},
+        {{"extStatic", [](nacre::NativeCall& call, void*) { call.ReturnInt(9); }}});
+
+    auto toggle_fail = [](nacre::NativeCall& call, void*) {
+      s_should_fail = true;
+      call.ReturnUndefined();
+    };
+    guarded_engine.ExtendClass("GuardedItem", {}, {}, {}, {{"armGuardFailure", toggle_fail}});
+
+    EXPECT(guarded_engine.Evaluate({"guard.js", R"JS(
+      function assertThrowsGuard(fn, expectedWhere) {
+        GuardedItem.armGuardFailure();
+        let caught = null;
+        try { fn(); } catch (e) { caught = e; }
+        if (!(caught instanceof TypeError)) {
+          throw new Error('Expected TypeError for ' + expectedWhere + ', got ' + caught);
+        }
+        if (!caught.message.startsWith(expectedWhere + ' raised NSInvalidArgumentException')) {
+          throw new Error('Unexpected guard message for ' + expectedWhere + ': ' + caught.message);
+        }
+      }
+
+      // 1. Constructor, setter, getter, method, static method, ExtendClass method/static guard
+      assertThrowsGuard(() => new GuardedItem(), 'GuardedItem');
+      const item = new GuardedItem();
+      if (item.value !== 42 || item.ping() !== 'pong' || GuardedItem.make() !== 7 ||
+          item.extPing() !== 'ext' || GuardedItem.extStatic() !== 9) {
+        throw new Error('Normal pass through guard failed');
+      }
+      assertThrowsGuard(() => { item.value = 1; }, 'GuardedItem.value');
+      assertThrowsGuard(() => item.value, 'GuardedItem.value');
+      assertThrowsGuard(() => item.ping(), 'GuardedItem.ping');
+      assertThrowsGuard(() => GuardedItem.make(), 'GuardedItem.make');
+      assertThrowsGuard(() => item.extPing(), 'GuardedItem.extPing');
+      assertThrowsGuard(() => GuardedItem.extStatic(), 'GuardedItem.extStatic');
+
+      // 2. Callback's own ThrowTypeError is preserved when guard returns empty string
+      let manual = null;
+      try { new GuardedItem(true); } catch (e) { manual = e; }
+      if (!(manual instanceof TypeError) || manual.message !== 'manual validation failed') {
+        throw new Error('Manual ThrowTypeError altered: ' + manual);
+      }
+    )JS"}),
+           "guard_native_call unit tests");
+    EXPECT(!s_guard_wheres.empty(), "guard hook invoked for direct bindings");
+  }
+
   if (g_failures > 0) {
     std::fprintf(stderr, "TOTAL FAILURES: %d\n", g_failures);
     return 1;

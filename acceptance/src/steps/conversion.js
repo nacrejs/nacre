@@ -251,6 +251,19 @@ export function stepConversion(ctx) {
   loner.addSubview(after);
   assert('之后照常能用', loner.subviews.length, 1);
 
+  // Direct native bindings (registered via NacreRegisterNativeClass / NacreExtendNativeClass) must
+  // also catch ObjC NSException and convert it to a JS TypeError rather than crashing.
+  const isolatedView = new UIView();
+  const directConstraint = isolatedView.widthAnchor.constraintEqualToConstant(100);
+  const directCaught = thrown(() => { directConstraint.priority = 1001; });
+  console.log('  实测：直绑 NSLayoutConstraint.priority = 1001 → ' + directCaught);
+  assert('直绑路径 UIKit 抛的异常也被接住，变成 TypeError',
+         directCaught !== null && directCaught.startsWith('TypeError: ') &&
+         directCaught.includes('raised NS'), true);
+  assert('原约束优先级没被改坏', directConstraint.priority, 1000);
+  directConstraint.priority = 500;
+  assert('直绑异常之后对象照常能用', directConstraint.priority, 500);
+
   // ===== Step 5: object arguments =====
   //
   // Web IDL's rule for objects is "no conversion": el.appendChild(5) is a TypeError.

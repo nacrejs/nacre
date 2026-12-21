@@ -499,6 +499,7 @@ struct Engine::Impl {
     NativeClassEntry* cls = nullptr;
     void* fn = nullptr;
     void* user_data = nullptr;
+    std::string where;
   };
   struct NativeCallbackEntry {
     v8::Global<v8::Function> fn;
@@ -3337,6 +3338,29 @@ static bool IsLegacySubclass(Impl* impl, v8::Isolate* isolate, v8::Local<v8::Con
   return false;
 }
 
+static void RunNativeCallback(Impl* impl, const char* where, NativeCallImpl& call,
+                              NativeMethodFn fn, void* user_data) {
+  if (auto guard = impl->host.guard_native_call) {
+    struct Ctx {
+      NativeMethodFn fn;
+      NativeCallImpl* call;
+      void* user_data;
+    } ctx{fn, &call, user_data};
+    std::string err = guard(
+        where,
+        [](void* raw) {
+          auto* c = static_cast<Ctx*>(raw);
+          c->fn(*c->call, c->user_data);
+        },
+        &ctx);
+    if (!err.empty()) {
+      call.ThrowTypeError(err);
+    }
+    return;
+  }
+  fn(call, user_data);
+}
+
 static void NativeCtorTrampoline(const v8::FunctionCallbackInfo<v8::Value>& info) {
   v8::Isolate* isolate = info.GetIsolate();
   v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
@@ -3369,7 +3393,8 @@ static void NativeCtorTrampoline(const v8::FunctionCallbackInfo<v8::Value>& info
   info.This()->SetInternalField(2, v8::Undefined(isolate));
   if (cls->def.ctor) {
     NativeCallImpl call(binding->impl, isolate, ctx, info, cls, false);
-    cls->def.ctor(call, binding->user_data);
+    RunNativeCallback(binding->impl, binding->where.c_str(), call, cls->def.ctor,
+                      binding->user_data);
   }
 }
 
@@ -3381,7 +3406,7 @@ static void NativeMemberTrampoline(const v8::FunctionCallbackInfo<v8::Value>& in
   auto fn = reinterpret_cast<NativeMethodFn>(binding->fn);
   NativeCallImpl call(binding->impl, isolate, ctx, info, binding->cls,
                       binding->cls != nullptr && is_method);
-  fn(call, binding->user_data);
+  RunNativeCallback(binding->impl, binding->where.c_str(), call, fn, binding->user_data);
 }
 
 static void NativeInstanceMethodTrampoline(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -3479,9 +3504,10 @@ void Engine::RegisterClass(NativeClassDef def) {
   entry->def = std::move(def);
   Impl::NativeClassEntry* raw_entry = entry.get();
 
+  std::string cls_name = raw_entry->def.name ? raw_entry->def.name : "";
   impl_->callback_bindings.push_back(
       {impl_.get(), raw_entry, reinterpret_cast<void*>(raw_entry->def.ctor),
-       raw_entry->def.ctor_data});
+       raw_entry->def.ctor_data, cls_name});
   v8::Local<v8::External> ctor_data = v8::External::New(
       isolate, &impl_->callback_bindings.back(), v8::kExternalPointerTypeTagDefault);
 
@@ -3506,8 +3532,10 @@ void Engine::RegisterClass(NativeClassDef def) {
   }
 
   v8::Local<v8::ObjectTemplate> proto_tmpl = tmpl->PrototypeTemplate();
-  auto make_tmpl = [&](void* fn_ptr, void* user_data, v8::FunctionCallback cb) {
-    impl_->callback_bindings.push_back({impl_.get(), raw_entry, fn_ptr, user_data});
+  auto make_tmpl = [&](void* fn_ptr, void* user_data, v8::FunctionCallback cb,
+                       const char* member_name) {
+    impl_->callback_bindings.push_back(
+        {impl_.get(), raw_entry, fn_ptr, user_data, cls_name + "." + member_name});
     return v8::FunctionTemplate::New(
         isolate, cb,
         v8::External::New(isolate, &impl_->callback_bindings.back(),
@@ -3518,11 +3546,11 @@ void Engine::RegisterClass(NativeClassDef def) {
     if (!p.name) continue;
     v8::Local<v8::FunctionTemplate> gt =
         p.getter ? make_tmpl(reinterpret_cast<void*>(p.getter), p.user_data,
-                             Impl::NativeInstanceMethodTrampoline)
+                             Impl::NativeInstanceMethodTrampoline, p.name)
                  : v8::Local<v8::FunctionTemplate>();
     v8::Local<v8::FunctionTemplate> st =
         p.setter ? make_tmpl(reinterpret_cast<void*>(p.setter), p.user_data,
-                             Impl::NativeInstanceMethodTrampoline)
+                             Impl::NativeInstanceMethodTrampoline, p.name)
                  : v8::Local<v8::FunctionTemplate>();
     proto_tmpl->SetAccessorProperty(V8Str(isolate, p.name), gt, st, v8::DontEnum);
   }
@@ -3530,25 +3558,27 @@ void Engine::RegisterClass(NativeClassDef def) {
     if (!m.name || !m.fn) continue;
     proto_tmpl->Set(
         V8Str(isolate, m.name),
-        make_tmpl(reinterpret_cast<void*>(m.fn), m.user_data, Impl::NativeInstanceMethodTrampoline),
+        make_tmpl(reinterpret_cast<void*>(m.fn), m.user_data, Impl::NativeInstanceMethodTrampoline,
+                  m.name),
         v8::DontEnum);
   }
   for (const NativePropertyDef& sp : raw_entry->def.static_properties) {
     if (!sp.name) continue;
     v8::Local<v8::FunctionTemplate> gt =
         sp.getter ? make_tmpl(reinterpret_cast<void*>(sp.getter), sp.user_data,
-                              Impl::NativeStaticTrampoline)
+                              Impl::NativeStaticTrampoline, sp.name)
                   : v8::Local<v8::FunctionTemplate>();
     v8::Local<v8::FunctionTemplate> st =
         sp.setter ? make_tmpl(reinterpret_cast<void*>(sp.setter), sp.user_data,
-                              Impl::NativeStaticTrampoline)
+                              Impl::NativeStaticTrampoline, sp.name)
                   : v8::Local<v8::FunctionTemplate>();
     tmpl->SetAccessorProperty(V8Str(isolate, sp.name), gt, st, v8::DontEnum);
   }
   for (const NativeMethodDef& sm : raw_entry->def.static_methods) {
     if (!sm.name || !sm.fn) continue;
     tmpl->Set(V8Str(isolate, sm.name),
-              make_tmpl(reinterpret_cast<void*>(sm.fn), sm.user_data, Impl::NativeStaticTrampoline),
+              make_tmpl(reinterpret_cast<void*>(sm.fn), sm.user_data, Impl::NativeStaticTrampoline,
+                        sm.name),
               v8::DontEnum);
   }
 
@@ -3589,8 +3619,11 @@ void Engine::ExtendClass(const char* class_name,
   }
   v8::Local<v8::Object> proto = proto_val.As<v8::Object>();
 
-  auto make_fn = [&](void* fn_ptr, void* user_data, v8::FunctionCallback cb) {
-    impl_->callback_bindings.push_back({impl_.get(), raw_entry, fn_ptr, user_data});
+  std::string cls_name(class_name);
+  auto make_fn = [&](void* fn_ptr, void* user_data, v8::FunctionCallback cb,
+                     const char* member_name) {
+    impl_->callback_bindings.push_back(
+        {impl_.get(), raw_entry, fn_ptr, user_data, cls_name + "." + member_name});
     return v8::Function::New(
                ctx, cb,
                v8::External::New(isolate, &impl_->callback_bindings.back(),
@@ -3602,36 +3635,38 @@ void Engine::ExtendClass(const char* class_name,
     if (!p.name) continue;
     v8::Local<v8::Function> gf =
         p.getter ? make_fn(reinterpret_cast<void*>(p.getter), p.user_data,
-                           Impl::NativeInstanceMethodTrampoline)
+                           Impl::NativeInstanceMethodTrampoline, p.name)
                  : v8::Local<v8::Function>();
     v8::Local<v8::Function> sf =
         p.setter ? make_fn(reinterpret_cast<void*>(p.setter), p.user_data,
-                           Impl::NativeInstanceMethodTrampoline)
+                           Impl::NativeInstanceMethodTrampoline, p.name)
                  : v8::Local<v8::Function>();
     proto->SetAccessorProperty(V8Str(isolate, p.name), gf, sf, v8::DontEnum);
   }
   for (const NativeMethodDef& m : methods) {
     if (!m.name || !m.fn) continue;
     v8::Local<v8::Function> fn =
-        make_fn(reinterpret_cast<void*>(m.fn), m.user_data, Impl::NativeInstanceMethodTrampoline);
+        make_fn(reinterpret_cast<void*>(m.fn), m.user_data, Impl::NativeInstanceMethodTrampoline,
+                m.name);
     proto->DefineOwnProperty(ctx, V8Str(isolate, m.name), fn, v8::DontEnum).Check();
   }
   for (const NativePropertyDef& sp : static_properties) {
     if (!sp.name) continue;
     v8::Local<v8::Function> gf =
         sp.getter ? make_fn(reinterpret_cast<void*>(sp.getter), sp.user_data,
-                            Impl::NativeStaticTrampoline)
+                            Impl::NativeStaticTrampoline, sp.name)
                   : v8::Local<v8::Function>();
     v8::Local<v8::Function> sf =
         sp.setter ? make_fn(reinterpret_cast<void*>(sp.setter), sp.user_data,
-                            Impl::NativeStaticTrampoline)
+                            Impl::NativeStaticTrampoline, sp.name)
                   : v8::Local<v8::Function>();
     ctor_fn->SetAccessorProperty(V8Str(isolate, sp.name), gf, sf, v8::DontEnum);
   }
   for (const NativeMethodDef& sm : static_methods) {
     if (!sm.name || !sm.fn) continue;
     v8::Local<v8::Function> fn =
-        make_fn(reinterpret_cast<void*>(sm.fn), sm.user_data, Impl::NativeStaticTrampoline);
+        make_fn(reinterpret_cast<void*>(sm.fn), sm.user_data, Impl::NativeStaticTrampoline,
+                sm.name);
     ctor_fn->DefineOwnProperty(ctx, V8Str(isolate, sm.name), fn, v8::DontEnum).Check();
   }
 }

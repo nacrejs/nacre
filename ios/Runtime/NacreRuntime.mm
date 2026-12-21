@@ -37,6 +37,18 @@ static std::string DescribeException(const char* where, NSException* e) {
 
 // `where` is only used in the error message and the log. `error` may be nullptr (that entry point
 // has no error channel, e.g. reading a property); then it only logs and returns an empty value.
+// Safety net for direct native bindings (RegisterClass / ExtendClass). Runs on every direct
+// C++ trampoline invocation so uncaught NSExceptions inside UIKit/Foundation become JS TypeErrors
+// instead of aborting the process.
+static std::string GuardObjCNativeCall(const char* where, void (*invoke)(void* ctx), void* ctx) {
+  @try {
+    invoke(ctx);
+    return {};
+  } @catch (NSException* e) {
+    return DescribeException(where ? where : "native", e);
+  }
+}
+
 template <class Fn>
 static auto Guarded(const char* where, std::string* error, Fn&& fn) -> decltype(fn()) {
   @try {
@@ -258,6 +270,7 @@ nacre::NativeObjectRef CreateBlob(
     double t1 = NowMs();
 
     nacre::EngineHost host;
+    host.guard_native_call = GuardObjCNativeCall;
     host.log = WriteJSLog;
     host.app_info_json = [snapshot]() { return snapshot->infoJSON; };
     host.app_environment_json = [snapshot]() {

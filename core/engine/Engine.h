@@ -237,6 +237,15 @@ struct EngineHost {
   // rejections: it has to run after the tasks already queued, so that a handler attached later is
   // in time to suppress the report (matching Chromium).
   std::function<void(std::function<void()>)> post_task;
+
+  // Optional platform safety wrapper around direct native class constructors and members
+  // registered via RegisterClass / ExtendClass. On iOS this wraps the call in `@try / @catch
+  // (NSException*)` so uncaught native exceptions become JS TypeErrors instead of aborting the
+  // process. When null (default), the engine calls `invoke` directly. Returns an error message on
+  // caught exception, or an empty string on normal return.
+  using NativeCallGuardFn = std::string (*)(const char* where, void (*invoke)(void* ctx),
+                                            void* ctx);
+  NativeCallGuardFn guard_native_call = nullptr;
 };
 
 struct Script {
