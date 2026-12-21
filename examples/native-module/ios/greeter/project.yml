@@ -3,7 +3,7 @@
 name: Greeter
 options:
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "18.0"
 targets:
   GreeterModule:
     type: framework

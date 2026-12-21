@@ -31,7 +31,7 @@ npm start
 
 `npm start` runs `nacre run`: it generates the native project into `ios/` or `android/` next to
 `main.js`, builds it and starts the app, with the JS log in the terminal. iOS needs a Mac with Apple
-Silicon, Xcode and an iPhone simulator on iOS 26 or later; Android needs the Android SDK and an
+Silicon, Xcode and an iPhone simulator on iOS 18 or later; Android needs the Android SDK and an
 arm64 phone or emulator on Android 11 or later.
 
 The native-module example builds its module first; its [README](native-module/README.md) says how.
