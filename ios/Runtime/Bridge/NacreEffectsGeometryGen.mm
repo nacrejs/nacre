@@ -80,8 +80,8 @@ static void EffectsGeometryUIWindowSceneGeometry_interfaceOrientation_Get(nacre:
 static void EffectsGeometryUIWindowSceneGeometry_isInterfaceOrientationLocked_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isInterfaceOrientationLocked: this object is not connected to a scene yet" : "isInterfaceOrientationLocked: Illegal invocation"); return; }
-  UIWindowSceneGeometry* o = (__bridge UIWindowSceneGeometry*)raw;
   if (@available(iOS 26.0, *)) {
+    UIWindowSceneGeometry* o = (__bridge UIWindowSceneGeometry*)raw;
     call.ReturnBool(o.isInterfaceOrientationLocked);
     return;
   }
@@ -91,8 +91,8 @@ static void EffectsGeometryUIWindowSceneGeometry_isInterfaceOrientationLocked_Ge
 static void EffectsGeometryUIWindowSceneGeometry_isInteractivelyResizing_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isInteractivelyResizing: this object is not connected to a scene yet" : "isInteractivelyResizing: Illegal invocation"); return; }
-  UIWindowSceneGeometry* o = (__bridge UIWindowSceneGeometry*)raw;
   if (@available(iOS 26.0, *)) {
+    UIWindowSceneGeometry* o = (__bridge UIWindowSceneGeometry*)raw;
     call.ReturnBool(o.isInteractivelyResizing);
     return;
   }
@@ -128,8 +128,8 @@ extern void NacreEffectsGeometry_UIWindowSceneGeometryPreferencesIOS_Ctor(nacre:
 static void EffectsGeometryUIGlassEffect_isInteractive_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isInteractive: this object is not connected to a scene yet" : "isInteractive: Illegal invocation"); return; }
-  UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
   if (@available(iOS 26.0, *)) {
+    UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
     call.ReturnBool(o.isInteractive);
     return;
   }
@@ -139,8 +139,8 @@ static void EffectsGeometryUIGlassEffect_isInteractive_Get(nacre::NativeCall& ca
 static void EffectsGeometryUIGlassEffect_isInteractive_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isInteractive: this object is not connected to a scene yet" : "isInteractive: Illegal invocation"); return; }
-  UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
   if (@available(iOS 26.0, *)) {
+    UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
     bool val = false;
     if (!call.AsBool(0, &val)) return;
     o.interactive = val;
@@ -150,8 +150,8 @@ static void EffectsGeometryUIGlassEffect_isInteractive_Set(nacre::NativeCall& ca
 static void EffectsGeometryUIGlassEffect_tintColor_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "tintColor: this object is not connected to a scene yet" : "tintColor: Illegal invocation"); return; }
-  UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
   if (@available(iOS 26.0, *)) {
+    UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
     call.ReturnOwnedNative("tintColor", {NacreKeep(o.tintColor), "UIColor"});
     return;
   }
@@ -161,8 +161,8 @@ static void EffectsGeometryUIGlassEffect_tintColor_Get(nacre::NativeCall& call, 
 static void EffectsGeometryUIGlassEffect_tintColor_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "tintColor: this object is not connected to a scene yet" : "tintColor: Illegal invocation"); return; }
-  UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
   if (@available(iOS 26.0, *)) {
+    UIGlassEffect* o = (__bridge UIGlassEffect*)raw;
     void* val_ptr = nullptr;
     if (!call.AsNativeSetter(0, "UIColor", true, "tintColor", &val_ptr)) return;
     UIColor* val = (__bridge UIColor*)val_ptr;
@@ -172,8 +172,10 @@ static void EffectsGeometryUIGlassEffect_tintColor_Set(nacre::NativeCall& call, 
 }
 
 static void EffectsGeometryUIGlassContainerEffect_Ctor(nacre::NativeCall& call, void*) {
-  UIGlassContainerEffect* obj = [[UIGlassContainerEffect alloc] init];
-  call.BindSelf({NacreKeep(obj), "UIGlassContainerEffect"});
+  if (@available(iOS 26.0, *)) {
+    UIGlassContainerEffect* obj = [[UIGlassContainerEffect alloc] init];
+    call.BindSelf({NacreKeep(obj), "UIGlassContainerEffect"});
+  }
 }
 
 extern void NacreEffectsGeometry_UIVisualEffectView_Ctor(nacre::NativeCall& call, void*);

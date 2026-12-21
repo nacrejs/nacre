@@ -32,7 +32,7 @@ status: partial
 
 | 属性 | 说明 |
 | --- | --- |
-| [`text`](text-view/text.md) | 显示的文字 |
+| [`text`](text-view/text.md) | 显示的文字（字符串或 [`SpannableStringBuilder`](spannable-string-builder.md)） |
 
 字体和字号：
 

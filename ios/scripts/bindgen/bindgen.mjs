@@ -32,7 +32,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const OUT = path.join(REPO, 'ios', 'build', 'bindgen');
 // The lowest iOS version we support. Members marked in headers as available only on later versions
 // are left out of the draft
-const DEPLOYMENT_TARGET = '26.0';
+const DEPLOYMENT_TARGET = '18.0';
 const FRAMEWORKS = ['Foundation', 'CoreGraphics', 'QuartzCore', 'UIKit',
                     'LocalAuthentication', 'AppTrackingTransparency', 'AdSupport', 'Photos', 'PhotosUI',
                     'CoreLocation', 'Contacts', 'ContactsUI', 'UserNotifications'];

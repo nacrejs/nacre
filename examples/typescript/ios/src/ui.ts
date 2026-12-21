@@ -1,6 +1,6 @@
 // Typed UIKit helpers over Nacre's global classes.
 
-export function Label(text: string, size = 16, weight: UIFontWeight = 'regular', color: ColorValue = 'label'): UILabel {
+export function Label(text: string, size = 16, weight: UIFontWeight = 'regular', color: UIColor = UIColor.labelColor): UILabel {
   const label = new UILabel();
   label.text = text;
   label.font = UIFont.systemFontOfSize(size, { weight });
@@ -13,7 +13,7 @@ export function Label(text: string, size = 16, weight: UIFontWeight = 'regular',
 export function ActionButton(title: string, onClick: () => void, destructive = false): UIButton {
   const button = UIButton.buttonWithType('system');
   button.setTitle(title, { forState: ['normal'] });
-  button.tintColor = destructive ? 'systemRed' : 'systemBlue';
+  button.tintColor = destructive ? UIColor.systemRedColor : UIColor.systemBlueColor;
   button.translatesAutoresizingMaskIntoConstraints = false;
   button.addEventListener('click', onClick);
   return button;
@@ -35,11 +35,11 @@ export function TextInput(placeholder: string, returnKey: UIReturnKeyType, onSub
 }
 
 export function Section(container: UIStackView, title: string, ...views: UIView[]): void {
-  const heading = Label(title, 14, 'semibold', 'secondaryLabel');
+  const heading = Label(title, 14, 'semibold', UIColor.secondaryLabelColor);
   const card = new UIStackView(views);
   card.axis = 'vertical';
   card.spacing = 10;
-  card.backgroundColor = 'secondarySystemGroupedBackground';
+  card.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
   card.layer.cornerRadius = 12;
   card.isLayoutMarginsRelativeArrangement = true;
   card.directionalLayoutMargins = { top: 12, leading: 14, bottom: 12, trailing: 14 };
@@ -52,7 +52,7 @@ export function Section(container: UIStackView, title: string, ...views: UIView[
 export function layoutPage(scene: UIWindowScene): { win: UIWindow; container: UIStackView } {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemGroupedBackground';
+  page.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

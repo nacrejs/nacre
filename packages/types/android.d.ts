@@ -51,3 +51,5 @@
 /// <reference path="./android/toast.d.ts" />
 /// <reference path="./android/share.d.ts" />
 /// <reference path="./android/keystore.d.ts" />
+/// <reference path="./android/drawing.d.ts" />
+/// <reference path="./android/spannable.d.ts" />

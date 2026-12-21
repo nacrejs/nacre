@@ -29,11 +29,36 @@ NACRE_ENUM_MAP(ModalTransitionStyle, UIModalTransitionStyle,
                @"partialCurl": @(UIModalTransitionStylePartialCurl))
 
 // Whether the tab bar minimizes while scrolling (added in iOS 26)
-NACRE_ENUM_MAP(TabBarMinimizeBehavior, UITabBarMinimizeBehavior,
-               @"automatic": @(UITabBarMinimizeBehaviorAutomatic),
-               @"never": @(UITabBarMinimizeBehaviorNever),
-               @"onScrollDown": @(UITabBarMinimizeBehaviorOnScrollDown),
-               @"onScrollUp": @(UITabBarMinimizeBehaviorOnScrollUp))
+static NSDictionary<NSString*, NSNumber*>* TabBarMinimizeBehaviorTable(void) {
+  static NSDictionary<NSString*, NSNumber*>* table;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* t = [NSMutableDictionary dictionary];
+    if (@available(iOS 26.0, *)) {
+      t[@"automatic"] = @(UITabBarMinimizeBehaviorAutomatic);
+      t[@"never"] = @(UITabBarMinimizeBehaviorNever);
+      t[@"onScrollDown"] = @(UITabBarMinimizeBehaviorOnScrollDown);
+      t[@"onScrollUp"] = @(UITabBarMinimizeBehaviorOnScrollUp);
+    }
+    table = [t copy];
+  });
+  return table;
+}
+BOOL TabBarMinimizeBehaviorFromName(NSString* name, UITabBarMinimizeBehavior* out) {
+  if (![name isKindOfClass:NSString.class]) return NO;
+  NSNumber* v = TabBarMinimizeBehaviorTable()[name];
+  if (v == nil) return NO;
+  *out = (UITabBarMinimizeBehavior)v.integerValue;
+  return YES;
+}
+NSString* NameForTabBarMinimizeBehavior(UITabBarMinimizeBehavior value) {
+  NSDictionary<NSString*, NSNumber*>* table = TabBarMinimizeBehaviorTable();
+  for (NSString* key in table) {
+    if (table[key].integerValue == (NSInteger)value) return key;
+  }
+  return nil;
+}
+NSString* NamesForTabBarMinimizeBehavior(void) { return JoinEnumNames(TabBarMinimizeBehaviorTable()); }
 
 // UITabBarController's event names, also derived from delegate method names
 static NSArray<NSString*>* TabEventNamesList(void) {

@@ -78,6 +78,7 @@ Subclasses and the events that use them:
 | [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | `windowinsetsanimationprogress` of `Activity` |
 | **Touch and input** | |
 | [`MotionEvent`](motion-event.md) | `touchstart`, `touchmove`, `touchend`, and `touchcancel` of `View` |
+| [`TouchInterceptEvent`](touch-intercept-event.md) | `touchintercept` of `ViewGroup` |
 | [`GestureDetectorEvent`](gesture-detector-event.md) | `down`, `showpress`, `singletapup`, `longpress`, `singletapconfirmed`, `doubletap`, and `doubletapevent` of `GestureDetector` |
 | [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | `pan` of `GestureDetector` |
 | [`GestureDetectorFlingEvent`](gesture-detector-fling-event.md) | `fling` of `GestureDetector` |

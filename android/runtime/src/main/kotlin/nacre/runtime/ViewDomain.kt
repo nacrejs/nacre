@@ -48,7 +48,7 @@ internal class ViewDomain(host: DomainHost) : Domain(host) {
             ?: throw NacreTypeError("new $className: argument 1 must be a Context")
         return when (className) {
             "View" -> View(context)
-            "LinearLayout" -> LinearLayout(context)
+            "LinearLayout" -> NacreLinearLayout(context)
             // No system default style (defStyleAttr = 0). The theme's textAppearance still provides
             // a font size and color: the color is a set of state-dependent colors (lighter when
             // disabled), fixed to its normal one, so all defaults are constants

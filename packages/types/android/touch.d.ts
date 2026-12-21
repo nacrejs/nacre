@@ -17,6 +17,14 @@
 type ToolType = 'unknown' | 'finger' | 'stylus' | 'mouse' | 'eraser';
 
 /**
+ * When a `ViewGroup` intercepts touches from its children before they handle the gesture:
+ * `'none'` only checks `touchintercept` listeners; `'always'` intercepts on touch down; `'vertical'`,
+ * `'horizontal'` and `'drag'` intercept once movement crosses the activity's `touchSlop` unless a
+ * descendant sets `disallowsParentIntercept`.
+ */
+type TouchIntercept = 'none' | 'always' | 'vertical' | 'horizontal' | 'drag';
+
+/**
  * A vibration pattern for `view.performHapticFeedback()`, following HapticFeedbackConstants.
  * `noHaptics`, `toggleOn`, `toggleOff`, `gestureThresholdActivate`, `gestureThresholdDeactivate`,
  * `dragStart`, `segmentTick` and `segmentFrequentTick` exist from Android 14; on older systems they
@@ -153,6 +161,22 @@ declare class MotionEvent extends Event {
   readonly history: readonly MotionEventHistoricalSample[];
 }
 
+// ---- TouchInterceptEvent ----
+
+interface TouchInterceptEventInit extends EventInit {
+  motionEvent?: MotionEvent | null;
+}
+
+/**
+ * Synchronous cancelable touch-interception check on a `ViewGroup`. Call `preventDefault()` to
+ * intercept the ongoing gesture and cancel delivery to children.
+ */
+declare class TouchInterceptEvent extends Event {
+  constructor(type: string, init?: TouchInterceptEventInit);
+  /** The touch event being routed through the `ViewGroup`, or `null`. Defaults to `null`. */
+  readonly motionEvent: MotionEvent | null;
+}
+
 // ---- Touch members on View ----
 
 interface ViewEventMap {
@@ -223,6 +247,37 @@ interface View {
       ignoreGlobalSetting?: boolean;
     },
   ): boolean;
+}
+
+// ---- Touch interception on ViewGroup ----
+
+interface ViewGroupEventMap extends ViewEventMap {
+  /**
+   * Synchronous touch interception query before delivering touches to children. Call
+   * `preventDefault()` to intercept the gesture.
+   */
+  'touchintercept': TouchInterceptEvent;
+}
+
+interface ViewGroup {
+  /**
+   * Declarative touch-interception rule for child gestures. Defaults to `'none'`.
+   * Invalid strings log a warning and keep the previous value.
+   */
+  touchIntercept: TouchIntercept;
+
+  addEventListener<K extends keyof ViewGroupEventMap>(
+    type: K,
+    callback: ((event: ViewGroupEventMap[K]) => void) | null,
+    options?: AddEventListenerOptions,
+  ): void;
+  /** Custom events: names the runtime does not know are JS's own events, dispatched with `dispatchEvent`. */
+  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
+  removeEventListener<K extends keyof ViewGroupEventMap>(
+    type: K,
+    callback: ((event: ViewGroupEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: EventListener | null): void;
 }
 
 // ---- GestureDetector ----

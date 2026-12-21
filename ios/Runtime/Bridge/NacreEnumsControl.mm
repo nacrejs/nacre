@@ -76,33 +76,59 @@ NACRE_ENUM_MAP(ButtonRole, UIButtonRole,
                @"cancel": @(UIButtonRoleCancel),
                @"destructive": @(UIButtonRoleDestructive))
 
-NACRE_ENUM_MAP(BarButtonSystemItem, UIBarButtonSystemItem,
-               @"done": @(UIBarButtonSystemItemDone),
-               @"cancel": @(UIBarButtonSystemItemCancel),
-               @"edit": @(UIBarButtonSystemItemEdit),
-               @"save": @(UIBarButtonSystemItemSave),
-               @"add": @(UIBarButtonSystemItemAdd),
-               @"flexibleSpace": @(UIBarButtonSystemItemFlexibleSpace),
-               @"fixedSpace": @(UIBarButtonSystemItemFixedSpace),
-               @"compose": @(UIBarButtonSystemItemCompose),
-               @"reply": @(UIBarButtonSystemItemReply),
-               @"action": @(UIBarButtonSystemItemAction),
-               @"organize": @(UIBarButtonSystemItemOrganize),
-               @"bookmarks": @(UIBarButtonSystemItemBookmarks),
-               @"search": @(UIBarButtonSystemItemSearch),
-               @"refresh": @(UIBarButtonSystemItemRefresh),
-               @"stop": @(UIBarButtonSystemItemStop),
-               @"camera": @(UIBarButtonSystemItemCamera),
-               @"trash": @(UIBarButtonSystemItemTrash),
-               @"play": @(UIBarButtonSystemItemPlay),
-               @"pause": @(UIBarButtonSystemItemPause),
-               @"rewind": @(UIBarButtonSystemItemRewind),
-               @"fastForward": @(UIBarButtonSystemItemFastForward),
-               @"undo": @(UIBarButtonSystemItemUndo),
-               @"redo": @(UIBarButtonSystemItemRedo),
-               @"pageCurl": @(UIBarButtonSystemItemPageCurl),
-               @"close": @(UIBarButtonSystemItemClose),
-               @"writingTools": @(UIBarButtonSystemItemWritingTools))
+static NSDictionary<NSString*, NSNumber*>* BarButtonSystemItemTable(void) {
+  static NSDictionary<NSString*, NSNumber*>* table;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* t = [@{
+      @"done": @(UIBarButtonSystemItemDone),
+      @"cancel": @(UIBarButtonSystemItemCancel),
+      @"edit": @(UIBarButtonSystemItemEdit),
+      @"save": @(UIBarButtonSystemItemSave),
+      @"add": @(UIBarButtonSystemItemAdd),
+      @"flexibleSpace": @(UIBarButtonSystemItemFlexibleSpace),
+      @"fixedSpace": @(UIBarButtonSystemItemFixedSpace),
+      @"compose": @(UIBarButtonSystemItemCompose),
+      @"reply": @(UIBarButtonSystemItemReply),
+      @"action": @(UIBarButtonSystemItemAction),
+      @"organize": @(UIBarButtonSystemItemOrganize),
+      @"bookmarks": @(UIBarButtonSystemItemBookmarks),
+      @"search": @(UIBarButtonSystemItemSearch),
+      @"refresh": @(UIBarButtonSystemItemRefresh),
+      @"stop": @(UIBarButtonSystemItemStop),
+      @"camera": @(UIBarButtonSystemItemCamera),
+      @"trash": @(UIBarButtonSystemItemTrash),
+      @"play": @(UIBarButtonSystemItemPlay),
+      @"pause": @(UIBarButtonSystemItemPause),
+      @"rewind": @(UIBarButtonSystemItemRewind),
+      @"fastForward": @(UIBarButtonSystemItemFastForward),
+      @"undo": @(UIBarButtonSystemItemUndo),
+      @"redo": @(UIBarButtonSystemItemRedo),
+      @"pageCurl": @(UIBarButtonSystemItemPageCurl),
+      @"close": @(UIBarButtonSystemItemClose),
+    } mutableCopy];
+    if (@available(iOS 18.2, *)) {
+      t[@"writingTools"] = @(UIBarButtonSystemItemWritingTools);
+    }
+    table = [t copy];
+  });
+  return table;
+}
+BOOL BarButtonSystemItemFromName(NSString* name, UIBarButtonSystemItem* out) {
+  if (![name isKindOfClass:NSString.class]) return NO;
+  NSNumber* v = BarButtonSystemItemTable()[name];
+  if (v == nil) return NO;
+  *out = (UIBarButtonSystemItem)v.integerValue;
+  return YES;
+}
+NSString* NameForBarButtonSystemItem(UIBarButtonSystemItem value) {
+  NSDictionary<NSString*, NSNumber*>* table = BarButtonSystemItemTable();
+  for (NSString* key in table) {
+    if (table[key].integerValue == (NSInteger)value) return key;
+  }
+  return nil;
+}
+NSString* NamesForBarButtonSystemItem(void) { return JoinEnumNames(BarButtonSystemItemTable()); }
 
 // The second enum with an alias. The iOS 26 header:
 //   UIBarButtonItemStyleProminent = 2
@@ -115,12 +141,13 @@ static NSArray<NSArray*>* BarButtonItemStylePairs(void) {
   static NSArray<NSArray*>* pairs;
   static dispatch_once_t once;
   dispatch_once(&once, ^{
-    pairs = @[
-      @[ @"plain", @(UIBarButtonItemStylePlain) ],
-      @[ @"prominent", @(UIBarButtonItemStyleProminent) ],
-      // Alias: can be written, never read back
-      @[ @"done", @(UIBarButtonItemStyleDone) ],
-    ];
+    NSMutableArray<NSArray*>* p = [NSMutableArray arrayWithObject:@[ @"plain", @(UIBarButtonItemStylePlain) ]];
+    if (@available(iOS 26.0, *)) {
+      [p addObject:@[ @"prominent", @(UIBarButtonItemStyleProminent) ]];
+    }
+    // Alias on iOS 26+ (primary value on < 26)
+    [p addObject:@[ @"done", @(UIBarButtonItemStyleDone) ]];
+    pairs = [p copy];
   });
   return pairs;
 }

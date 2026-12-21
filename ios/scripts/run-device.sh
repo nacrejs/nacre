@@ -69,7 +69,7 @@ AVAILABILITY=$(grep -E '\[-Wunguarded-availability(-new)?\]' "$BUILD/xcodebuild-
                  | sed 's#^.*/ios/##' | sort -u || true)
 if [ -n "$AVAILABILITY" ]; then
   echo
-  echo "⚠️  The APIs below do not exist on iOS 26; guard them with @available before use (otherwise they crash on 26):"
+  echo "⚠️  The APIs below do not exist on iOS 18; guard them with @available before use (otherwise they crash on 18):"
   echo "$AVAILABILITY"
   echo
 fi

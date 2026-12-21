@@ -566,9 +566,20 @@ static void Bundle_localizedStringForKey(nacre::NativeCall& call, void*) {
       return;
     }
   }
-  NSString* res = hasLocs
-      ? [b localizedStringForKey:key value:value table:table localizations:locs]
-      : [b localizedStringForKey:key value:value table:table];
+  NSString* res = nil;
+  if (hasLocs) {
+    if (@available(iOS 18.4, *)) {
+      res = [b localizedStringForKey:key value:value table:table localizations:locs];
+    } else {
+      NSArray<NSString*>* matched = [NSBundle preferredLocalizationsFromArray:b.localizations forPreferences:locs];
+      NSString* lproj = matched.firstObject ? [b pathForResource:matched.firstObject ofType:@"lproj"] : nil;
+      NSBundle* sub = lproj ? [NSBundle bundleWithPath:lproj] : nil;
+      res = sub ? [sub localizedStringForKey:key value:value table:table]
+                : [b localizedStringForKey:key value:value table:table];
+    }
+  } else {
+    res = [b localizedStringForKey:key value:value table:table];
+  }
   call.ReturnUtf16(Utf16FromNSString(res));
 }
 

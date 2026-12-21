@@ -46,7 +46,7 @@ APP_NAME=$(node -p "require('$PROJECT/nacre.config.json').name")
 
 # Defaults to the first available iPhone simulator; NACRE_SIM=<simulator UDID> picks one explicitly
 DEVICE="${NACRE_SIM:-$(xcrun simctl list devices available | awk '/^-- iOS (2[6-9]|[3-9][0-9])/{f=1;next} /^--/{f=0} f && /iPhone/ {match($0,/\([0-9A-F-]+\)/); print substr($0,RSTART+1,RLENGTH-2); exit}')}"
-[ -n "$DEVICE" ] || { echo "No usable iPhone simulator found; install the iOS 26 simulator in Xcode → Settings → Components"; exit 1; }
+[ -n "$DEVICE" ] || { echo "No usable iPhone simulator found; install the iOS 18 simulator in Xcode → Settings → Components"; exit 1; }
 
 command -v xcodegen >/dev/null || { echo "Install XcodeGen first: brew install xcodegen"; exit 1; }
 
@@ -67,7 +67,7 @@ xcodebuild -project "$PROJECT/ios/$APP_NAME.xcodeproj" -scheme App -configuratio
   -sdk iphonesimulator -destination "platform=iOS Simulator,id=$DEVICE" \
   -derivedDataPath "$BUILD" -quiet build 2>&1 | tee "$BUILD/xcodebuild.log"
 
-# Places that use system APIs newer than the minimum supported version (iOS 26) without an
+# Places that use system APIs newer than the minimum supported version (iOS 18) without an
 # @available guard. The compiler only warns about these, and a full build has over twenty thousand
 # other warnings (nullability annotations in the V8 headers), so these few drowned in them and
 # nobody ever saw them. So they are pulled out and put at the end.
@@ -79,7 +79,7 @@ AVAILABILITY=$(grep -E '\[-Wunguarded-availability(-new)?\]' "$BUILD/xcodebuild.
                  | sed 's#^.*/ios/##' | sort -u || true)
 if [ -n "$AVAILABILITY" ]; then
   echo
-  echo "⚠️  The APIs below do not exist on iOS 26; guard them with @available before use (otherwise they crash on 26):"
+  echo "⚠️  The APIs below do not exist on iOS 18; guard them with @available before use (otherwise they crash on 18):"
   echo "$AVAILABILITY"
   echo
 fi

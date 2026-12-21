@@ -68,7 +68,7 @@ const OTHER_PLATFORM_KEYS = {
       applicationId: 'the bundle identifier is "bundleId"',
       versionName: 'the version shown to users is "version"',
       versionCode: 'the build number is "buildNumber", a string',
-      minSdk: 'the lowest supported system is "deploymentTarget", an iOS version such as "26.0"',
+      minSdk: 'the lowest supported system is "deploymentTarget", an iOS version such as "18.0"',
       screenOrientation: 'the allowed orientations are "orientations", a list',
       permissions: 'there is no permission list; usage descriptions for permissions go in "infoPlist"',
       cleartextDomains: 'plain HTTP is allowed per domain with NSAppTransportSecurity in "infoPlist"',

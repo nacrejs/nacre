@@ -13,7 +13,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 1. @nacrejs/photos: system photo picker (no library permission prompt needed)
   const preview = new UIImageView();
   preview.contentMode = 'scaleAspectFit';
-  preview.backgroundColor = 'secondarySystemBackground';
+  preview.backgroundColor = UIColor.secondarySystemBackgroundColor;
   preview.heightAnchor.constraintEqualToConstant(180).isActive = true;
   const pick = () => {
     const config = new PHPickerConfiguration();
@@ -62,7 +62,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 4. Core vector drawing: UIBezierPath shapes drawn and animated by CAShapeLayer
   const canvas = new UIView();
   canvas.heightAnchor.constraintEqualToConstant(140).isActive = true;
-  /** @param {UIBezierPath} path @param {ColorValue} color */
+  /** @param {UIBezierPath} path @param {UIColor} color */
   const shape = (path, color) => {
     const layer = new CAShapeLayer();
     layer.frame = new CGRect(0, 0, 300, 140);
@@ -72,14 +72,14 @@ application.addEventListener('sceneconnect', (e) => {
     layer.lineWidth = 8;
     canvas.layer.addSublayer(layer);
   };
-  shape(UIBezierPath.bezierPathWithRoundedRect(new CGRect(8, 24, 92, 92), { cornerRadius: 20 }), 'systemTeal');
+  shape(UIBezierPath.bezierPathWithRoundedRect(new CGRect(8, 24, 92, 92), { cornerRadius: 20 }), UIColor.systemTealColor);
   shape(UIBezierPath.bezierPathWithArcCenter(new CGPoint(160, 70),
-    { radius: 44, startAngle: -Math.PI / 2, endAngle: Math.PI * 1.5, clockwise: true }), 'systemOrange');
+    { radius: 44, startAngle: -Math.PI / 2, endAngle: Math.PI * 1.5, clockwise: true }), UIColor.systemOrangeColor);
   const wave = new UIBezierPath();
   wave.moveToPoint(new CGPoint(222, 110));
   wave.addCurveToPoint(new CGPoint(292, 30),
     { controlPoint1: new CGPoint(290, 130), controlPoint2: new CGPoint(224, 10) });
-  shape(wave, 'systemPurple');
+  shape(wave, UIColor.systemPurpleColor);
   const replay = () => {
     const draw = CABasicAnimation.animationWithKeyPath('strokeEnd');
     draw.fromValue = 0;
@@ -98,7 +98,7 @@ application.addEventListener('sceneconnect', (e) => {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -112,8 +112,8 @@ function layoutPage(scene) {
       view.trailingAnchor.constraintEqualToAnchor(to.trailingAnchor),
     ]);
   };
-  /** @param {string} text @param {UIFontTextStyle} [style] @param {ColorValue} [color] */
-  const label = (text, style = 'subheadline', color = 'label') => {
+  /** @param {string} text @param {UIFontTextStyle} [style] @param {UIColor} [color] */
+  const label = (text, style = 'subheadline', color = UIColor.labelColor) => {
     const l = new UILabel();
     l.text = text;
     l.numberOfLines = 0;
@@ -143,7 +143,7 @@ function layoutPage(scene) {
       return b;
     }));
     row.distribution = 'fillEqually';
-    const stack = new UIStackView([label(title, 'title3'), label(note, 'footnote', 'secondaryLabel'), ...views, row]);
+    const stack = new UIStackView([label(title, 'title3'), label(note, 'footnote', UIColor.secondaryLabelColor), ...views, row]);
     stack.axis = 'vertical';
     stack.spacing = 10;
     column.addArrangedSubview(stack);

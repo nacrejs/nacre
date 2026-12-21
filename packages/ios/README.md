@@ -28,7 +28,7 @@ For the full walkthrough from an empty folder to the app running in the simulato
 
 | | |
 | --- | --- |
-| Device | iPhone, iOS 26 or later. Real devices and Apple Silicon simulators (arm64) |
+| Device | iPhone, iOS 18 or later. Real devices and Apple Silicon simulators (arm64) |
 | Xcode | 26 or later |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`. Nacre generates a project description, and XcodeGen turns it into an Xcode project |
 | Node | 20 or later |

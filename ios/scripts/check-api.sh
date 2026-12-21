@@ -462,12 +462,10 @@ for macro, tsname in [('TextAlignment', 'NSTextAlignment'),
                       ('StackDistribution', 'UIStackViewDistribution'),
                       ('ModalPresentationStyle', 'UIModalPresentationStyle'),
                       ('ModalTransitionStyle', 'UIModalTransitionStyle'),
-                      ('TabBarMinimizeBehavior', 'UITabBarMinimizeBehavior'),
                       ('UserInterfaceStyle', 'UIUserInterfaceStyle'),
                       ('UserInterfaceSizeClass', 'UIUserInterfaceSizeClass'),
                       ('AccessibilityContrast', 'UIAccessibilityContrast'),
                       ('TraitLayoutDirection', 'UITraitEnvironmentLayoutDirection'),
-                      ('BarButtonSystemItem', 'UIBarButtonSystemItem'),
                       ('IndicatorStyle', 'UIScrollViewIndicatorStyle'),
                       ('ContentInsetAdjustmentBehavior',
                        'UIScrollViewContentInsetAdjustmentBehavior'),
@@ -478,6 +476,8 @@ for macro, tsname in [('TextAlignment', 'NSTextAlignment'),
 for tsname, outer, inner in [
     ('UIGestureRecognizerState', r'GestureNativeUIGestureRecognizerStateMap\(void\)(.*?)\n\}', r'map\[@"(\w+)"\]'),
     ('UIUserInterfaceIdiom', r'DeviceEnvUIUserInterfaceIdiomMap\(void\)(.*?)\n\}', r'map\[@"(\w+)"\]'),
+    ('UITabBarMinimizeBehavior', r'TabBarMinimizeBehaviorTable\(void\)(.*?)\n\}', r't\[@"(\w+)"\]'),
+    ('UIBarButtonSystemItem', r'BarButtonSystemItemTable\(void\)(.*?)\n\}', r'(?<=@")(\w+)(?=":|"\])'),
     ('UIImpactFeedbackStyle', r'ParseImpactFeedbackStyle\([^)]*\)\s*\{(.*?)\n\}', r'@"(\w+)":'),
     ('UINotificationFeedbackType', r'ParseNotificationFeedbackType\([^)]*\)\s*\{(.*?)\n\}', r'@"(\w+)":'),
 ]:
@@ -563,7 +563,7 @@ for tsname, outer, inner in [
     ('WebContentsEventType',
      r'WebContentsEventNamesList\(void\).*?names = @\[(.*?)\];', r'@"([\w-]+)"'),
     ('UIBarButtonItemStyle',
-     r'BarButtonItemStylePairs\(void\).*?pairs = @\[(.*?)\];', r'@\[\s*@"(\w+)"'),
+     r'BarButtonItemStylePairs\(void\)(.*?)\n\}', r'@\[\s*@"(\w+)"'),
 ]:
     compare(tsname, extract(f'the native {tsname} table', outer, mm, inner), dts_union(tsname))
 

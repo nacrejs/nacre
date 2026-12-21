@@ -12,7 +12,7 @@ application.addEventListener('sceneconnect', (e) => {
   const hello = new UILabel();
   hello.text = 'Hello, Nacre';
   hello.font = UIFont.systemFontOfSize(24, { weight: 'bold' });
-  hello.textColor = 'label';
+  hello.textColor = UIColor.labelColor;
   add(container, '1. Simple label', hello);
 
   // 2. Sizes, weights and built-in font families
@@ -27,7 +27,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 3. Multi-line truncation (tap to expand) & ellipsis placement
   const paragraph = Text(PARAGRAPH, { size: 16, lines: 3 });
-  const hint = Text('Tap the paragraph to expand', { size: 13, color: 'systemBlue' });
+  const hint = Text('Tap the paragraph to expand', { size: 13, color: UIColor.systemBlueColor });
   let expanded = false;
   const toggle = () => {
     expanded = !expanded;
@@ -48,32 +48,32 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 4. Shadows, line spacing and attributed strings (multiple styles + inline SF Symbol)
   const heavy = UIFont.systemFontOfSize(26, { weight: 'heavy' });
-  const crisp = Text('Crisp shadow', { font: heavy, color: 'systemOrange' });
-  crisp.shadowColor = 'systemBrown';
+  const crisp = Text('Crisp shadow', { font: heavy, color: UIColor.systemOrangeColor });
+  crisp.shadowColor = UIColor.systemBrownColor;
   crisp.shadowOffset = new CGSize(2, 2);
 
   const soft = new NSShadow();
-  soft.shadowColor = 'rgba(0, 0, 0, 0.45)';
+  soft.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.45 });
   soft.shadowOffset = new CGSize(0, 3);
   soft.shadowBlurRadius = 4;
   const blurred = Text('', { font: heavy });
-  blurred.attributedText = new NSAttributedString('Soft shadow', { font: heavy, foregroundColor: 'label', shadow: soft });
+  blurred.attributedText = new NSAttributedString('Soft shadow', { font: heavy, foregroundColor: UIColor.labelColor, shadow: soft });
 
   const body = UIFont.systemFontOfSize(16);
   const style = new NSMutableParagraphStyle();
   style.lineSpacing = 10;
   const spaced = Text('', { lines: 0 });
   spaced.attributedText = new NSAttributedString('Line spacing 10 pt.\nThe second line sits lower.', {
-    font: body, foregroundColor: 'label', paragraphStyle: style,
+    font: body, foregroundColor: UIColor.labelColor, paragraphStyle: style,
   });
 
   const source = 'Bold, italic, purple, underlined words in one label.';
-  const rich = new NSMutableAttributedString(source, { font: body, foregroundColor: 'label' });
+  const rich = new NSMutableAttributedString(source, { font: body, foregroundColor: UIColor.labelColor });
   /** @param {string} word @param {NSAttributedStringAttributesInit} attrs */
   const mark = (word, attrs) => rich.addAttributes(attrs, { range: new NSRange(source.indexOf(word), word.length) });
   mark('Bold', { font: UIFont.boldSystemFontOfSize(16) });
   mark('italic', { font: UIFont.italicSystemFontOfSize(16) });
-  mark('purple', { foregroundColor: 'systemPurple' });
+  mark('purple', { foregroundColor: UIColor.systemPurpleColor });
   mark('underlined', { underlineStyle: ['single'] });
   const richLabel = Text('', { lines: 0 });
   richLabel.attributedText = rich;
@@ -83,9 +83,9 @@ application.addEventListener('sceneconnect', (e) => {
   if (star) {
     const attachment = NSTextAttachment.textAttachmentWithImage(star);
     attachment.bounds = new CGRect(0, -3, 18, 18);
-    const rating = new NSMutableAttributedString('Rated ', { font: body, foregroundColor: 'label' });
+    const rating = new NSMutableAttributedString('Rated ', { font: body, foregroundColor: UIColor.labelColor });
     rating.appendAttributedString(NSAttributedString.attributedStringWithAttachment(attachment));
-    rating.appendAttributedString(new NSAttributedString(' 4.8 by readers', { font: body, foregroundColor: 'label' }));
+    rating.appendAttributedString(new NSAttributedString(' 4.8 by readers', { font: body, foregroundColor: UIColor.labelColor }));
     const ratingLabel = Text('');
     ratingLabel.attributedText = rating;
     iconViews.push(ratingLabel);
@@ -94,15 +94,15 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 5. Put repeated UILabel configuration behind one small Text() helper
   add(container, '5. Wrapped as Text({ size, weight, color })',
-    Text('One declarative call builds any label above.', { size: 16, weight: 'semibold', color: 'systemTeal', lines: 0 }));
+    Text('One declarative call builds any label above.', { size: 16, weight: 'semibold', color: UIColor.systemTealColor, lines: 0 }));
 
   console.log('text example ready');
 });
 
 /** Small wrapper built on UILabel.
  * @param {string} value
- * @param {{ size?: number, weight?: UIFontWeight, color?: string, lines?: number, font?: UIFont }} [options] */
-function Text(value, { size = 16, weight = 'regular', color = 'label', lines = 1, font } = {}) {
+ * @param {{ size?: number, weight?: UIFontWeight, color?: UIColor, lines?: number, font?: UIFont }} [options] */
+function Text(value, { size = 16, weight = 'regular', color = UIColor.labelColor, lines = 1, font } = {}) {
   const label = new UILabel();
   label.text = value;
   label.font = font ?? UIFont.systemFontOfSize(size, { weight });
@@ -122,7 +122,7 @@ function onTap(view, handler) {
 
 /** @param {UIStackView} container @param {string} title @param {...UIView} views */
 function add(container, title, ...views) {
-  const heading = Text(title.toUpperCase(), { size: 13, weight: 'semibold', color: 'secondaryLabel' });
+  const heading = Text(title.toUpperCase(), { size: 13, weight: 'semibold', color: UIColor.secondaryLabelColor });
   const stack = new UIStackView([heading, ...views]);
   stack.axis = 'vertical';
   stack.spacing = 8;
@@ -133,7 +133,7 @@ function add(container, title, ...views) {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

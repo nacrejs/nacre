@@ -130,7 +130,10 @@ export function generateNative({
   };
   const enumOf = (type) => {
     const name = enumTypeName(type, ctx);
-    if (!usedEnums.has(name)) usedEnums.set(name, enumTable(name, enumDecls, hand));
+    if (!usedEnums.has(name)) {
+      const decl = enumDecls.get(name);
+      usedEnums.set(name, { ...enumTable(name, enumDecls, hand), introduced: (decl && decl.introduced) || null });
+    }
     return name;
   };
   const knownClass = (name) => name !== null && (hand.classes.has(name) || classes.includes(name) || name === 'UIColor');
@@ -364,36 +367,43 @@ function renderEnumHelpers(domain, usedEnums, usedMasks, availOpts) {
   const out = [];
   for (const [typeName, table] of usedEnums) {
     const fn = domain + typeName;
-    out.push('static NSDictionary<NSString*, NSNumber*>* ' + fn + 'Map(void) {',
-             '  static NSDictionary<NSString*, NSNumber*>* result = nil;',
-             '  static dispatch_once_t onceToken;',
-             '  dispatch_once(&onceToken, ^{',
-             '    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];');
+    const enumSince = effectiveSince(table.introduced, availOpts.deploymentTarget);
+    const enumLines = [];
+    const availAttr = enumSince ? ' API_AVAILABLE(ios(' + enumSince + '))' : '';
+    enumLines.push('static NSDictionary<NSString*, NSNumber*>* ' + fn + 'Map(void) {',
+                   '  static NSDictionary<NSString*, NSNumber*>* result = nil;',
+                   '  static dispatch_once_t onceToken;',
+                   '  dispatch_once(&onceToken, ^{',
+                   '    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];');
     for (const v of table.values) {
-      out.push(...wrapAvailability(
+      const itemSince = effectiveSince(v.introduced || table.introduced, availOpts.deploymentTarget);
+      enumLines.push(...wrapAvailability(
         ['map[@"' + v.js + '"] = @(' + v.objc + ');'],
-        v.introduced, { ...availOpts, indent: '    ', singleLine: true }));
+        itemSince, { ...availOpts, indent: '    ', singleLine: true }));
     }
-    out.push('    result = [map copy];',
-             '  });',
-             '  return result;',
-             '}', '');
-    out.push('static bool ' + fn + 'FromName(const std::string& name, ' + typeName + '* out) {',
-             '  NSNumber* num = ' + fn + 'Map()[@(name.c_str())];',
-             '  if (num == nil) return false;',
-             '  *out = (' + typeName + ')[num integerValue];',
-             '  return true;',
-             '}', '');
-    out.push('static std::string NameFor' + fn + '(' + typeName + ' value) {',
-             '  for (NSString* key in ' + fn + 'Map()) {',
-             '    if ([' + fn + 'Map()[key] integerValue] == (NSInteger)value) return key.UTF8String;',
-             '  }',
-             '  return "";',
-             '}', '');
-    out.push('static std::string ExpectedFor' + fn + '(void) {',
-             '  NSArray<NSString*>* keys = [[' + fn + 'Map() allKeys] sortedArrayUsingSelector:@selector(compare:)];',
-             '  return [[keys componentsJoinedByString:@", "] UTF8String];',
-             '}', '');
+    enumLines.push('    result = [map copy];',
+                   '  });',
+                   '  return result;',
+                   '}', '');
+    if (enumSince) enumLines.push('static bool ' + fn + 'FromName(const std::string& name, ' + typeName + '* out)' + availAttr + ';');
+    enumLines.push('static bool ' + fn + 'FromName(const std::string& name, ' + typeName + '* out) {',
+                   '  NSNumber* num = ' + fn + 'Map()[@(name.c_str())];',
+                   '  if (num == nil) return false;',
+                   '  *out = (' + typeName + ')[num integerValue];',
+                   '  return true;',
+                   '}', '');
+    if (enumSince) enumLines.push('static std::string NameFor' + fn + '(' + typeName + ' value)' + availAttr + ';');
+    enumLines.push('static std::string NameFor' + fn + '(' + typeName + ' value) {',
+                   '  for (NSString* key in ' + fn + 'Map()) {',
+                   '    if ([' + fn + 'Map()[key] integerValue] == (NSInteger)value) return key.UTF8String;',
+                   '  }',
+                   '  return "";',
+                   '}', '');
+    enumLines.push('static std::string ExpectedFor' + fn + '(void) {',
+                   '  NSArray<NSString*>* keys = [[' + fn + 'Map() allKeys] sortedArrayUsingSelector:@selector(compare:)];',
+                   '  return [[keys componentsJoinedByString:@", "] UTF8String];',
+                   '}', '');
+    out.push(...wrapCompileGuard(enumLines, enumSince, availOpts));
   }
 
   for (const [typeName, mask] of usedMasks) {
@@ -643,10 +653,16 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
         fnLines.push('extern void ' + c.customCtor + '(nacre::NativeCall& call, void*);', '');
       } else {
         const ctorName = domain + c.name + '_Ctor';
-        fnLines.push('static void ' + ctorName + '(nacre::NativeCall& call, void*) {',
-                     '  ' + c.name + '* obj = [[' + c.name + ' alloc] init];',
-                     '  call.BindSelf({NacreKeep(obj), "' + c.name + '"});',
-                     '}', '');
+        const ctorBody = wrapAvailability(
+          [
+            c.name + '* obj = [[' + c.name + ' alloc] init];',
+            'call.BindSelf({NacreKeep(obj), "' + c.name + '"});',
+          ],
+          c.since,
+          { deploymentTarget: availOpts.deploymentTarget, sdkMaxVersion: null, indent: '  ' },
+        );
+        fnLines.push(...wrapCompileGuard(['static void ' + ctorName + '(nacre::NativeCall& call, void*) {', ...ctorBody, '}'],
+                                         c.since, availOpts), '');
       }
     }
 
@@ -696,8 +712,8 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
       const gBody = [];
       if (!isStatic) {
         gBody.push('auto* raw = call.SelfPtr();',
-                   'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + p.js + ': this object is not connected to a scene yet" : "' + p.js + ': Illegal invocation"); return; }',
-                   c.name + '* o = (__bridge ' + c.name + '*)raw;');
+                   'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + p.js + ': this object is not connected to a scene yet" : "' + p.js + ': Illegal invocation"); return; }');
+        gObjC.unshift(c.name + '* o = (__bridge ' + c.name + '*)raw;');
       }
       if (needAvail) {
         const retBody = [...gObjC, ...(gObjC.some((l) => /\bcall\.Return/.test(l)) ? ['return;'] : [])];
@@ -711,6 +727,7 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
 
       if (!p.readonly) {
         const sObjC = [
+          ...(!isStatic ? [c.name + '* o = (__bridge ' + c.name + '*)raw;'] : []),
           ...renderArgExtraction(p, { idx: 0 }, p.js, 'val', domain, true),
           (isStatic ? c.name : 'o') + '.' + p.objc + ' = val;',
           ...(!isStatic && p.owned ? ['call.Own("' + p.js + '", call.Arg(0));'] : []),
@@ -718,8 +735,7 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
         const sBody = [];
         if (!isStatic) {
           sBody.push('auto* raw = call.SelfPtr();',
-                     'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + p.js + ': this object is not connected to a scene yet" : "' + p.js + ': Illegal invocation"); return; }',
-                     c.name + '* o = (__bridge ' + c.name + '*)raw;');
+                     'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + p.js + ': this object is not connected to a scene yet" : "' + p.js + ': Illegal invocation"); return; }');
         }
         if (needAvail) {
           sBody.push(...wrapAvailability(sObjC, guardSince, { deploymentTarget: availOpts.deploymentTarget, sdkMaxVersion: null, indent: '' }));
@@ -737,14 +753,15 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
       const body = [];
       if (!isStatic) {
         body.push('auto* raw = call.SelfPtr();',
-                  'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + m.name + ': this object is not connected to a scene yet" : "' + m.name + ': Illegal invocation"); return; }',
-                  c.name + '* o = (__bridge ' + c.name + '*)raw;');
+                  'if (!raw) { call.ThrowTypeError(call.IsInstance() ? "' + m.name + ': this object is not connected to a scene yet" : "' + m.name + ': Illegal invocation"); return; }');
       }
-      body.push(...renderMethodArgExtraction(m, domain));
       const segments = m.selector.includes(':') ? m.selector.split(':').slice(0, -1) : [];
       const recv = isStatic ? c.name : 'o';
       const send = '[' + recv + ' ' + (segments.length === 0 ? m.selector : segments.map((seg, i) => seg + ':a' + i).join(' ')) + ']';
-      const mObjC = [];
+      const mObjC = [
+        ...(!isStatic ? [c.name + '* o = (__bridge ' + c.name + '*)raw;'] : []),
+        ...renderMethodArgExtraction(m, domain),
+      ];
       if (m.returns) {
         mObjC.push(...renderReturnStmt(send, m.returns, domain, classResolvers));
       } else {

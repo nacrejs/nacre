@@ -18,7 +18,7 @@ const androidRun = require('./android-run.js');
 // there is no project). All @nacrejs packages are released together at one version, so these are
 // the values in the manifests of that version; a test keeps them equal
 const DEFAULTS = {
-  deploymentTarget: '26.0',
+  deploymentTarget: '18.0',
   sdk: { min: 30, compile: 37 },
   ndkVersion: '29.0.14206865',
   abis: ['arm64-v8a'],

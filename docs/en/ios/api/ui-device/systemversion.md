@@ -13,7 +13,7 @@ A string such as `'26.1'` or `'26.1.2'`, not a number.
 
 - Read-only. Assigning to it throws `TypeError`, and the value is unchanged.
 - It doesn't change while the app is running, so there is no change notification.
-- The major version is never less than 26: the lowest system the runtime supports is iOS 26, and the app can't be installed on lower systems.
+- The major version is never less than 18: the lowest system the runtime supports is iOS 18, and the app can't be installed on lower systems.
 
 > **Note:** Don't compare version strings directly. String comparison starts from the first character, so `'9.0' > '26.0'` is `true`. Convert each part to a number before comparing; for how, see [Comparing system versions](../../guides/device-info.md#doing-something-only-on-a-certain-system-version-or-later).
 

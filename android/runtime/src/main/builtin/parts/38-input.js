@@ -50,6 +50,7 @@
     requireAttached,
     subscribeNative,
     toInteger,
+    toText,
     toTextOrNull,
   } = ctx;
   const { View, TextView } = globalThis;
@@ -123,7 +124,12 @@
 
   // A few inherited states differ on text inputs: the user changes text (read native while
   // attached); clickable and long-clickable by default (measured); focusable by tapping by default
-  refineViewState(EditText, 'text', { read: (standIn) => nativeGet(standIn, 'text') });
+  refineViewState(EditText, 'text', {
+    convert: (v) => toText(v),
+    apply: (standIn, value) => nativeSet(standIn, 'text', value),
+    read: (standIn) => nativeGet(standIn, 'text'),
+    units: undefined,
+  });
   refineViewState(EditText, 'isClickable', { initial: true });
   refineViewState(EditText, 'isLongClickable', { initial: true });
   refineViewState(EditText, 'focusable', { initial: 'focusableInTouchMode' });

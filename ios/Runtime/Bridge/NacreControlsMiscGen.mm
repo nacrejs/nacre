@@ -70,13 +70,14 @@ static NSDictionary<NSString*, NSNumber*>* ControlsMiscUISliderStyleMap(void) {
   static dispatch_once_t onceToken;
   dispatch_once(&onceToken, ^{
     NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
-    map[@"default"] = @(UISliderStyleDefault);
-    map[@"thumbless"] = @(UISliderStyleThumbless);
+    if (@available(iOS 26.0, *)) map[@"default"] = @(UISliderStyleDefault);
+    if (@available(iOS 26.0, *)) map[@"thumbless"] = @(UISliderStyleThumbless);
     result = [map copy];
   });
   return result;
 }
 
+static bool ControlsMiscUISliderStyleFromName(const std::string& name, UISliderStyle* out) API_AVAILABLE(ios(26.0));
 static bool ControlsMiscUISliderStyleFromName(const std::string& name, UISliderStyle* out) {
   NSNumber* num = ControlsMiscUISliderStyleMap()[@(name.c_str())];
   if (num == nil) return false;
@@ -84,6 +85,7 @@ static bool ControlsMiscUISliderStyleFromName(const std::string& name, UISliderS
   return true;
 }
 
+static std::string NameForControlsMiscUISliderStyle(UISliderStyle value) API_AVAILABLE(ios(26.0));
 static std::string NameForControlsMiscUISliderStyle(UISliderStyle value) {
   for (NSString* key in ControlsMiscUISliderStyleMap()) {
     if ([ControlsMiscUISliderStyleMap()[key] integerValue] == (NSInteger)value) return key.UTF8String;
@@ -416,8 +418,8 @@ static void ControlsMiscUIColorWell_selectedColor_Set(nacre::NativeCall& call, v
 static void ControlsMiscUIColorWell_supportsEyedropper_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "supportsEyedropper: this object is not connected to a scene yet" : "supportsEyedropper: Illegal invocation"); return; }
-  UIColorWell* o = (__bridge UIColorWell*)raw;
   if (@available(iOS 26.0, *)) {
+    UIColorWell* o = (__bridge UIColorWell*)raw;
     call.ReturnBool(o.supportsEyedropper);
     return;
   }
@@ -427,8 +429,8 @@ static void ControlsMiscUIColorWell_supportsEyedropper_Get(nacre::NativeCall& ca
 static void ControlsMiscUIColorWell_supportsEyedropper_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "supportsEyedropper: this object is not connected to a scene yet" : "supportsEyedropper: Illegal invocation"); return; }
-  UIColorWell* o = (__bridge UIColorWell*)raw;
   if (@available(iOS 26.0, *)) {
+    UIColorWell* o = (__bridge UIColorWell*)raw;
     bool val = false;
     if (!call.AsBool(0, &val)) return;
     o.supportsEyedropper = val;
@@ -438,8 +440,8 @@ static void ControlsMiscUIColorWell_supportsEyedropper_Set(nacre::NativeCall& ca
 static void ControlsMiscUIColorWell_maximumLinearExposure_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "maximumLinearExposure: this object is not connected to a scene yet" : "maximumLinearExposure: Illegal invocation"); return; }
-  UIColorWell* o = (__bridge UIColorWell*)raw;
   if (@available(iOS 26.0, *)) {
+    UIColorWell* o = (__bridge UIColorWell*)raw;
     call.ReturnNumber(static_cast<double>(o.maximumLinearExposure));
     return;
   }
@@ -449,8 +451,8 @@ static void ControlsMiscUIColorWell_maximumLinearExposure_Get(nacre::NativeCall&
 static void ControlsMiscUIColorWell_maximumLinearExposure_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "maximumLinearExposure: this object is not connected to a scene yet" : "maximumLinearExposure: Illegal invocation"); return; }
-  UIColorWell* o = (__bridge UIColorWell*)raw;
   if (@available(iOS 26.0, *)) {
+    UIColorWell* o = (__bridge UIColorWell*)raw;
     double val_raw = 0.0;
     if (!call.AsDouble(0, "maximumLinearExposure", &val_raw)) return;
     CGFloat val = static_cast<CGFloat>(val_raw);
@@ -575,8 +577,8 @@ static void ControlsMiscUISlider_isContinuous_Set(nacre::NativeCall& call, void*
 static void ControlsMiscUISlider_sliderStyle_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "sliderStyle: this object is not connected to a scene yet" : "sliderStyle: Illegal invocation"); return; }
-  UISlider* o = (__bridge UISlider*)raw;
   if (@available(iOS 26.0, *)) {
+    UISlider* o = (__bridge UISlider*)raw;
     std::string name = NameForControlsMiscUISliderStyle(o.sliderStyle);
     if (name.empty()) call.ReturnNull(); else call.ReturnString(name);
     return;
@@ -587,8 +589,8 @@ static void ControlsMiscUISlider_sliderStyle_Get(nacre::NativeCall& call, void*)
 static void ControlsMiscUISlider_sliderStyle_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "sliderStyle: this object is not connected to a scene yet" : "sliderStyle: Illegal invocation"); return; }
-  UISlider* o = (__bridge UISlider*)raw;
   if (@available(iOS 26.0, *)) {
+    UISlider* o = (__bridge UISlider*)raw;
     std::string val_name;
     if (!call.AsString(0, &val_name)) return;
     UISliderStyle val;

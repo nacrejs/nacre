@@ -111,6 +111,16 @@ API 分两类：
 | --- | --- |
 | [`TextView`](text-view.md) | 显示文字 |
 | [`Typeface`](typeface.md) | 字体 |
+| [`SpannableStringBuilder`](spannable-string-builder.md) | 带样式和可点击区间的富文本缓冲区 |
+| [`ForegroundColorSpan`](foreground-color-span.md) | 区间前景色样式 |
+| [`BackgroundColorSpan`](background-color-span.md) | 区间背景色样式 |
+| [`AbsoluteSizeSpan`](absolute-size-span.md) | 区间绝对字号样式 |
+| [`RelativeSizeSpan`](relative-size-span.md) | 区间相对比例字号样式 |
+| [`StyleSpan`](style-span.md) | 区间粗体 / 斜体样式 |
+| [`UnderlineSpan`](underline-span.md) | 区间下划线样式 |
+| [`StrikethroughSpan`](strikethrough-span.md) | 区间删除线样式 |
+| [`TypefaceSpan`](typeface-span.md) | 区间自定义字体样式 |
+| [`ClickableSpan`](clickable-span.md) | 区间可点击链接与 `click` 事件 |
 | [`ImageView`](image-view.md) | 显示图片 |
 | [`AImageDecoder`](a-image-decoder.md) | 把图片文件解码成位图 |
 | [`Bitmap`](bitmap.md) | 解码好的一张图 |
@@ -121,12 +131,21 @@ API 分两类：
 | [`BitmapDrawable`](bitmap-drawable.md) | 画一张位图 |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | 播放动图 |
 | [`RenderEffect`](render-effect.md) | 模糊等画面效果 |
+| [`Canvas`](canvas.md) | 在可变 `Bitmap` 上做二维矢量与文字绘制 |
+| [`Paint`](paint.md) | 画笔的颜色、描边、渐变与字体设置 |
+| [`Path`](path.md) | 由直线、曲线和几何轮廓组成的矢量路径 |
+| [`Shader`](shader.md) | 填充或描边用的着色器基类 |
+| [`LinearGradient`](linear-gradient.md) | 线性渐变着色器 |
+| [`RadialGradient`](radial-gradient.md) | 径向渐变着色器 |
+| [`SweepGradient`](sweep-gradient.md) | 扫描（角度）渐变着色器 |
+| [`BitmapShader`](bitmap-shader.md) | 位图平铺纹理着色器 |
 
 ### 触摸和输入
 
 | 页面 | 说明 |
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | 触摸事件的事件对象 |
+| [`TouchInterceptEvent`](touch-intercept-event.md) | 父视图拦截触摸询问的事件对象 |
 | [`GestureDetector`](gesture-detector.md) | 认出点按、长按、拖动、快速滑动 |
 | [`GestureDetectorEvent`](gesture-detector-event.md) | 手势事件对象的基类 |
 | [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | 拖动的事件对象 |

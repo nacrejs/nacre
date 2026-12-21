@@ -78,6 +78,7 @@ box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }
 | [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | `Activity` 的 `windowinsetsanimationprogress` |
 | **触摸和输入** | |
 | [`MotionEvent`](motion-event.md) | `View` 的 `touchstart`、`touchmove`、`touchend`、`touchcancel` |
+| [`TouchInterceptEvent`](touch-intercept-event.md) | `ViewGroup` 的 `touchintercept` |
 | [`GestureDetectorEvent`](gesture-detector-event.md) | `GestureDetector` 的 `down`、`showpress`、`singletapup`、`longpress`、`singletapconfirmed`、`doubletap`、`doubletapevent` |
 | [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | `GestureDetector` 的 `pan` |
 | [`GestureDetectorFlingEvent`](gesture-detector-fling-event.md) | `GestureDetector` 的 `fling` |

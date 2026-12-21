@@ -39,15 +39,16 @@ static NSDictionary<NSString*, NSNumber*>* NavBarsUITabBarMinimizeBehaviorMap(vo
   static dispatch_once_t onceToken;
   dispatch_once(&onceToken, ^{
     NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
-    map[@"automatic"] = @(UITabBarMinimizeBehaviorAutomatic);
-    map[@"never"] = @(UITabBarMinimizeBehaviorNever);
-    map[@"onScrollDown"] = @(UITabBarMinimizeBehaviorOnScrollDown);
-    map[@"onScrollUp"] = @(UITabBarMinimizeBehaviorOnScrollUp);
+    if (@available(iOS 26.0, *)) map[@"automatic"] = @(UITabBarMinimizeBehaviorAutomatic);
+    if (@available(iOS 26.0, *)) map[@"never"] = @(UITabBarMinimizeBehaviorNever);
+    if (@available(iOS 26.0, *)) map[@"onScrollDown"] = @(UITabBarMinimizeBehaviorOnScrollDown);
+    if (@available(iOS 26.0, *)) map[@"onScrollUp"] = @(UITabBarMinimizeBehaviorOnScrollUp);
     result = [map copy];
   });
   return result;
 }
 
+static bool NavBarsUITabBarMinimizeBehaviorFromName(const std::string& name, UITabBarMinimizeBehavior* out) API_AVAILABLE(ios(26.0));
 static bool NavBarsUITabBarMinimizeBehaviorFromName(const std::string& name, UITabBarMinimizeBehavior* out) {
   NSNumber* num = NavBarsUITabBarMinimizeBehaviorMap()[@(name.c_str())];
   if (num == nil) return false;
@@ -55,6 +56,7 @@ static bool NavBarsUITabBarMinimizeBehaviorFromName(const std::string& name, UIT
   return true;
 }
 
+static std::string NameForNavBarsUITabBarMinimizeBehavior(UITabBarMinimizeBehavior value) API_AVAILABLE(ios(26.0));
 static std::string NameForNavBarsUITabBarMinimizeBehavior(UITabBarMinimizeBehavior value) {
   for (NSString* key in NavBarsUITabBarMinimizeBehaviorMap()) {
     if ([NavBarsUITabBarMinimizeBehaviorMap()[key] integerValue] == (NSInteger)value) return key.UTF8String;
@@ -389,8 +391,8 @@ static void NavBarsUINavigationItem_titleView_Set(nacre::NativeCall& call, void*
 static void NavBarsUINavigationItem_subtitle_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "subtitle: this object is not connected to a scene yet" : "subtitle: Illegal invocation"); return; }
-  UINavigationItem* o = (__bridge UINavigationItem*)raw;
   if (@available(iOS 26.0, *)) {
+    UINavigationItem* o = (__bridge UINavigationItem*)raw;
     NSString* s = o.subtitle;
     if (s == nil) call.ReturnNull(); else call.ReturnUtf16(Utf16FromNSString(s));
     return;
@@ -401,8 +403,8 @@ static void NavBarsUINavigationItem_subtitle_Get(nacre::NativeCall& call, void*)
 static void NavBarsUINavigationItem_subtitle_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "subtitle: this object is not connected to a scene yet" : "subtitle: Illegal invocation"); return; }
-  UINavigationItem* o = (__bridge UINavigationItem*)raw;
   if (@available(iOS 26.0, *)) {
+    UINavigationItem* o = (__bridge UINavigationItem*)raw;
     bool val_null = false;
     std::u16string val_u16;
     if (!call.AsUtf16OrNull(0, &val_null, &val_u16)) return;
@@ -607,8 +609,8 @@ static void NavBarsUINavigationController_interactivePopGestureRecognizer_Get(na
 static void NavBarsUINavigationController_interactiveContentPopGestureRecognizer_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "interactiveContentPopGestureRecognizer: this object is not connected to a scene yet" : "interactiveContentPopGestureRecognizer: Illegal invocation"); return; }
-  UINavigationController* o = (__bridge UINavigationController*)raw;
   if (@available(iOS 26.0, *)) {
+    UINavigationController* o = (__bridge UINavigationController*)raw;
     call.ReturnOwnedNative("interactiveContentPopGestureRecognizer", {NacreKeep(o.interactiveContentPopGestureRecognizer), "UIGestureRecognizer"});
     return;
   }
@@ -754,8 +756,8 @@ extern void NacreNavBars_UITabBarController_Ctor(nacre::NativeCall& call, void*)
 static void NavBarsUITabBarController_tabBarMinimizeBehavior_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "tabBarMinimizeBehavior: this object is not connected to a scene yet" : "tabBarMinimizeBehavior: Illegal invocation"); return; }
-  UITabBarController* o = (__bridge UITabBarController*)raw;
   if (@available(iOS 26.0, *)) {
+    UITabBarController* o = (__bridge UITabBarController*)raw;
     std::string name = NameForNavBarsUITabBarMinimizeBehavior(o.tabBarMinimizeBehavior);
     if (name.empty()) call.ReturnNull(); else call.ReturnString(name);
     return;
@@ -766,8 +768,8 @@ static void NavBarsUITabBarController_tabBarMinimizeBehavior_Get(nacre::NativeCa
 static void NavBarsUITabBarController_tabBarMinimizeBehavior_Set(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "tabBarMinimizeBehavior: this object is not connected to a scene yet" : "tabBarMinimizeBehavior: Illegal invocation"); return; }
-  UITabBarController* o = (__bridge UITabBarController*)raw;
   if (@available(iOS 26.0, *)) {
+    UITabBarController* o = (__bridge UITabBarController*)raw;
     std::string val_name;
     if (!call.AsString(0, &val_name)) return;
     UITabBarMinimizeBehavior val;

@@ -18,6 +18,7 @@ const IOS_TOOLS = ['xcrun', 'xcodebuild', 'xcodegen', 'xcode-select', 'sysctl', 
 
 const IPHONE_26 = { udid: 'A26', name: 'iPhone 17', runtime: 'iOS-26-0' };
 const IPHONE_18 = { udid: 'A18', name: 'iPhone 16', runtime: 'iOS-18-6' };
+const IPHONE_17 = { udid: 'A17', name: 'iPhone 15', runtime: 'iOS-17-5' };
 const PHONE = { serial: 'PHONE-1', abis: ['arm64-v8a', 'armeabi-v7a'], sdk: 34, model: 'Pixel 6' };
 const X86_EMULATOR = { serial: 'emulator-5560', abis: ['x86_64'], sdk: 35 };
 const AVD = { name: 'Pixel_9_API_37', abi: 'arm64-v8a', sdk: 37 };
@@ -162,10 +163,16 @@ test('no XcodeGen: ✗ with brew install xcodegen', () => {
   assert.match(out.stdout, /brew install xcodegen/);
 });
 
-test('no iPhone simulator with iOS 26 or later: ✗, the older ones are not counted', () => {
-  const out = doctor('ios', { simulators: [IPHONE_18] });
+test('no iPhone simulator with iOS 18 or later: ✗, the older ones are not counted', () => {
+  const out = doctor('ios', { simulators: [IPHONE_17] });
   assert.equal(out.status, 1);
-  missing(out, 'iOS 26');
+  missing(out, 'iOS 18');
+});
+
+test('iPhone simulator on iOS 18 counts as usable', () => {
+  const out = doctor('ios', { simulators: [IPHONE_18] });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  ok(out, 'iPhone 16 (iOS 18.6)');
 });
 
 // ---- Android ----

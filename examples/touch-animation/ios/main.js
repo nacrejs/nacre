@@ -7,8 +7,8 @@ application.addEventListener('sceneconnect', (e) => {
   // 1. Tap: UIButton handles pressed dimming automatically
   const button = center(UIButton.buttonWithType('system'), section(container, '1. Tap', 96), 220, 56);
   button.setTitle('Tap me', { forState: ['normal'] });
-  button.setTitleColor('white', { forState: ['normal'] });
-  button.backgroundColor = 'systemBlue';
+  button.setTitleColor(UIColor.whiteColor, { forState: ['normal'] });
+  button.backgroundColor = UIColor.systemBlueColor;
   let taps = 0;
   button.addEventListener('click', () => {
     taps += 1;
@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. Drag & pinch gestures with a spring return on release
   const stage = section(container, '2. Drag and pinch anywhere in the box', 260);
   const card = center(new UIView(), stage, 120, 120);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   card.layer.cornerRadius = 20;
   let offset = new CGPoint(0, 0), scale = 1, pinchStart = 1;
   const move = (to = offset) => {
@@ -27,7 +27,7 @@ application.addEventListener('sceneconnect', (e) => {
     card.transform = CGAffineTransform.scale(scale).concat(CGAffineTransform.translation(to.x, to.y));
   };
   const drag = new UIPanGestureRecognizer();
-  drag.addEventListener('changed', (ev) => move(ev.translation));
+  drag.addEventListener('changed', (ev) => { if (ev.translation) move(ev.translation); });
   drag.addEventListener('ended', () => UIView.animateWithDuration(0.7, {
     usingSpringWithDamping: 0.5, initialSpringVelocity: 0, animations: () => move(new CGPoint(0, 0)),
   }));
@@ -44,7 +44,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 3. Property animation: UIView.animateWithDuration
   const propArea = section(container, '3. Tap to animate the box', 120);
   const box = center(new UIView(), propArea, 56, 56);
-  box.backgroundColor = 'systemTeal';
+  box.backgroundColor = UIColor.systemTealColor;
   box.transform = CGAffineTransform.translation(-100, 0);
   let moved = false;
   const propTap = new UITapGestureRecognizer();
@@ -56,7 +56,7 @@ application.addEventListener('sceneconnect', (e) => {
         box.transform = moved ? CGAffineTransform.scale(1.6).concat(CGAffineTransform.translation(100, 0))
                               : CGAffineTransform.translation(-100, 0);
         box.alpha = moved ? 0.5 : 1;
-        box.backgroundColor = moved ? 'systemPink' : 'systemTeal';
+        box.backgroundColor = moved ? UIColor.systemPinkColor : UIColor.systemTealColor;
       },
     });
     console.log('property animation ' + (finished ? 'finished' : 'interrupted'));
@@ -68,7 +68,7 @@ application.addEventListener('sceneconnect', (e) => {
   const fpsText = center(new UILabel(), frameArea, 80, 24);
   fpsText.textAlignment = 'center';
   const dot = center(new UIView(), frameArea, 22, 22);
-  dot.backgroundColor = 'systemGreen';
+  dot.backgroundColor = UIColor.systemGreenColor;
   dot.layer.cornerRadius = 11;
   const link = new CADisplayLink();
   let last = 0;
@@ -99,7 +99,7 @@ function section(container, title, height) {
   heading.text = title;
   heading.font = UIFont.preferredFontForTextStyle('headline');
   const area = new UIView();
-  area.backgroundColor = 'secondarySystemBackground';
+  area.backgroundColor = UIColor.secondarySystemBackgroundColor;
   area.layer.cornerRadius = 16;
   area.clipsToBounds = true;
   area.heightAnchor.constraintEqualToConstant(height).isActive = true;
@@ -124,7 +124,7 @@ function center(child, parent, width, height) {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

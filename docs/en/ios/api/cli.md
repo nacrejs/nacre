@@ -125,7 +125,7 @@ After changing `main.js`, press Ctrl+C and run `npm start` again. The JS is buil
 
 ### Which simulator
 
-The app runs only in iPhone simulators whose iOS version is not lower than the app's minimum (`deploymentTarget` in `nacre.config.json`, 26 by default). Among the simulators that fit, one that is already running comes first; when none is running, the first one Xcode lists is used.
+The app runs only in iPhone simulators whose iOS version is not lower than the app's minimum (`deploymentTarget` in `nacre.config.json`, 18 by default). Among the simulators that fit, one that is already running comes first; when none is running, the first one Xcode lists is used.
 
 `--target` picks one, by simulator name or UDID:
 
@@ -136,7 +136,7 @@ npx nacre run --target "iPhone 17 Pro"
 When no simulator fits, the command says where to get one:
 
 ```
-nacre: no iPhone simulator with iOS 26 or later. Add an iPhone simulator in Xcode: install the iOS 26 simulator in Xcode > Settings > Components if it is not there, then add an iPhone in Window > Devices and Simulators
+nacre: no iPhone simulator with iOS 18 or later. Add an iPhone simulator in Xcode: install the iOS 18 simulator in Xcode > Settings > Components if it is not there, then add an iPhone in Window > Devices and Simulators
 ```
 
 ### When ios/ is generated again
@@ -207,8 +207,8 @@ iOS
   ✓ Apple Silicon Mac
   ✓ Xcode 27.2 (/Applications/Xcode.app/Contents/Developer)
   ✓ XcodeGen 2.46.0
-  ✗ No iPhone simulator with iOS 26 or later
-      Install the iOS 26 simulator in Xcode > Settings > Components if it is not there,
+  ✗ No iPhone simulator with iOS 18 or later
+      Install the iOS 18 simulator in Xcode > Settings > Components if it is not there,
       then add an iPhone in Window > Devices and Simulators
 
 1 problem found: see the ✗ lines above.

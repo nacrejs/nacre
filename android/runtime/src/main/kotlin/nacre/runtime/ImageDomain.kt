@@ -43,6 +43,27 @@ import java.util.WeakHashMap
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
+// Shared with DrawingDomain so Canvas edits also invalidate every active BitmapDrawable showing
+// that Bitmap on the main thread.
+internal object BitmapPlaces {
+    private val placesOf = WeakHashMap<Bitmap, MutableList<WeakReference<BitmapDrawable>>>()
+
+    fun remember(bitmap: Bitmap, place: BitmapDrawable) {
+        val places = placesOf.getOrPut(bitmap) { mutableListOf() }
+        places.removeAll { it.get() == null }
+        places.add(WeakReference(place))
+    }
+
+    // invalidateSelf goes up the drawable's callbacks (a RippleDrawable holding it, then the view),
+    // so the place is redrawn wherever it is drawn. A place no view uses any more has no callback,
+    // and nothing happens
+    fun redraw(bitmap: Bitmap) {
+        val places = placesOf[bitmap] ?: return
+        places.removeAll { it.get() == null }
+        for (place in places) place.get()?.invalidateSelf()
+    }
+}
+
 internal class ImageDomain(host: DomainHost) : Domain(host) {
 
     override val classes: Map<Class<*>, String> = mapOf(
@@ -71,25 +92,9 @@ internal class ImageDomain(host: DomainHost) : Domain(host) {
 
     // ---- Redrawing after the pixels change ----
 
-    // Each bitmap -> the places built from it. Both are held weakly: a place that is no longer used
-    // and a bitmap JS let go of are not kept alive. Bitmap does not override equals, so the map
-    // compares by identity. Only touched on the main thread
-    private val placesOf = WeakHashMap<Bitmap, MutableList<WeakReference<BitmapDrawable>>>()
+    private fun remember(bitmap: Bitmap, place: BitmapDrawable) = BitmapPlaces.remember(bitmap, place)
 
-    private fun remember(bitmap: Bitmap, place: BitmapDrawable) {
-        val places = placesOf.getOrPut(bitmap) { mutableListOf() }
-        places.removeAll { it.get() == null }
-        places.add(WeakReference(place))
-    }
-
-    // invalidateSelf goes up the drawable's callbacks (a RippleDrawable holding it, then the view),
-    // so the place is redrawn wherever it is drawn. A place no view uses any more has no callback,
-    // and nothing happens
-    private fun redraw(bitmap: Bitmap) {
-        val places = placesOf[bitmap] ?: return
-        places.removeAll { it.get() == null }
-        for (place in places) place.get()?.invalidateSelf()
-    }
+    private fun redraw(bitmap: Bitmap) = BitmapPlaces.redraw(bitmap)
 
     // ---- Enums ----
 

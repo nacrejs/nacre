@@ -267,7 +267,9 @@ NSString* NamesForTextContentType(void);
 NACRE_ENUM_DECL(StackDistribution, UIStackViewDistribution)
 NACRE_ENUM_DECL(ModalPresentationStyle, UIModalPresentationStyle)
 NACRE_ENUM_DECL(ModalTransitionStyle, UIModalTransitionStyle)
-NACRE_ENUM_DECL(TabBarMinimizeBehavior, UITabBarMinimizeBehavior)
+BOOL TabBarMinimizeBehaviorFromName(NSString* name, UITabBarMinimizeBehavior* out) API_AVAILABLE(ios(26.0));
+NSString* NameForTabBarMinimizeBehavior(UITabBarMinimizeBehavior value) API_AVAILABLE(ios(26.0));
+NSString* NamesForTabBarMinimizeBehavior(void);
 NACRE_ENUM_DECL(BarButtonSystemItem, UIBarButtonSystemItem)
 // The second enum with an alias (done == prominent); it does not go through the macro either, see
 // NacreEnums.mm

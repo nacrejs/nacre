@@ -70,10 +70,13 @@ application.addEventListener('sceneconnect', (e) => {
 // ---- Sample data & page layout ----
 function buildCatalog() {
   const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
-  const colors = ['systemRed', 'systemOrange', 'systemYellow', 'systemGreen', 'systemMint',
-                  'systemTeal', 'systemCyan', 'systemBlue', 'systemIndigo', 'systemPurple'];
+  const colors = [
+    UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemYellowColor, UIColor.systemGreenColor,
+    UIColor.systemMintColor, UIColor.systemTealColor, UIColor.systemCyanColor, UIColor.systemBlueColor,
+    UIColor.systemIndigoColor, UIColor.systemPurpleColor,
+  ];
 
-  /** @type {Map<string, { title: string, color: string }>} */
+  /** @type {Map<string, { title: string, color: UIColor }>} */
   const products = new Map();
   /** @type {Map<string, string[]>} */
   const groups = new Map();
@@ -93,7 +96,7 @@ function buildCatalog() {
 function layoutPage(scene, list) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemGroupedBackground';
+  page.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -102,7 +105,7 @@ function layoutPage(scene, list) {
   title.font = UIFont.boldSystemFontOfSize(28);
   const status = new UILabel();
   status.font = UIFont.systemFontOfSize(15);
-  status.textColor = 'secondaryLabel';
+  status.textColor = UIColor.secondaryLabelColor;
 
   for (const view of [title, status, list]) {
     view.translatesAutoresizingMaskIntoConstraints = false;

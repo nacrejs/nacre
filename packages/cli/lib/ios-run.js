@@ -3,7 +3,7 @@
 //
 //   1. Check the machine: macOS on Apple Silicon. The simulator slice of the prebuilt runtime is
 //      arm64 only (V8's prebuilt simulator library has no x86_64), so an Intel Mac cannot build it.
-//   2. Pick the simulator: --target (name or UDID), else a booted iPhone on iOS 26 or later, else
+//   2. Pick the simulator: --target (name or UDID), else a booted iPhone on iOS 18 or later, else
 //      the first available one. Read only; nothing is written if there is none.
 //   3. Generate ios/ when it is missing or its stamp no longer matches the project; otherwise copy
 //      only the JS entry.
@@ -21,10 +21,10 @@ const {
 } = require('./common.js');
 const ios = require('./ios.js');
 
-const NEEDS_SIMULATOR = 'Add an iPhone simulator in Xcode: install the iOS 26 simulator in Xcode > Settings > ' +
+const NEEDS_SIMULATOR = 'Add an iPhone simulator in Xcode: install the iOS 18 simulator in Xcode > Settings > ' +
                         'Components if it is not there, then add an iPhone in Window > Devices and Simulators';
 
-// "26.0" -> [26, 0]; compares versions part by part
+// "18.0" -> [18, 0]; compares versions part by part
 const parts = (version) => String(version).split('.').map((n) => Number(n) || 0);
 function atLeast(version, minimum) {
   const a = parts(version);

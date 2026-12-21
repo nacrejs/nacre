@@ -32,7 +32,7 @@ Content:
 
 | Property | Description |
 | --- | --- |
-| [`text`](text-view/text.md) | The text displayed |
+| [`text`](text-view/text.md) | The text displayed (a string or [`SpannableStringBuilder`](spannable-string-builder.md)) |
 
 Font and size:
 

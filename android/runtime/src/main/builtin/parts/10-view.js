@@ -240,6 +240,18 @@
     byNameCache.clear();
   }
 
+  // Updates an existing view state entry defined on Cls itself (used when a later part extends a
+  // state such as TextView.text accepting SpannableStringBuilder).
+  function refineOwnState(Cls, name, spec) {
+    const proto = Cls.prototype;
+    const own = ownStates.get(proto);
+    const idx = own ? own.findIndex((e) => e.name === name) : -1;
+    if (idx < 0) throw new TypeError('refineOwnState: ' + Cls.name + ' has no own view state "' + String(name) + '"');
+    own[idx] = Object.assign({}, own[idx], spec);
+    statesCache.clear();
+    byNameCache.clear();
+  }
+
   // Set several states on native again on the spot: used when native changing one state also
   // changes others (switching a text field between single-line and multi-line makes Java change
   // maxLines / minLines). Called inside another state's apply, with the activity that apply
@@ -980,6 +992,7 @@
     px,
     pxFloat,
     reapplyStates,
+    refineOwnState,
     refineViewState,
     releaseActivity,
     requireAttached,

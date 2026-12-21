@@ -12,7 +12,7 @@ application.addEventListener('sceneconnect', (e) => {
     '540×540 transparent PNG at 3× scale (180×180 pt centered on the launch screen).',
     row('Root file', 'launch.png sits next to nacre.config.json, not in assets/'));
 
-  const styleLabel = Label('', 15, 'medium', 'systemBlue');
+  const styleLabel = Label('', 15, 'medium', UIColor.systemBlueColor);
   const updateStyle = () => {
     const dark = page.traitCollection.userInterfaceStyle === 'dark';
     styleLabel.text = dark ? 'Dark appearance -> #101826' : 'Light appearance -> #ffffff';
@@ -27,8 +27,8 @@ application.addEventListener('sceneconnect', (e) => {
 });
 
 // ---- Helpers & page layout ----
-/** @param {string} text @param {number} size @param {UIFontWeight} weight @param {ColorValue} color */
-function Label(text, size, weight = 'regular', color = 'label') {
+/** @param {string} text @param {number} size @param {UIFontWeight} weight @param {UIColor} color */
+function Label(text, size, weight = 'regular', color = UIColor.labelColor) {
   const label = new UILabel();
   label.text = text;
   label.font = UIFont.systemFontOfSize(size, { weight });
@@ -40,7 +40,7 @@ function Label(text, size, weight = 'regular', color = 'label') {
 
 /** @param {string} name @param {string} detail */
 function row(name, detail) {
-  const stack = new UIStackView([Label(name, 14, 'semibold'), Label(detail, 14, 'regular', 'secondaryLabel')]);
+  const stack = new UIStackView([Label(name, 14, 'semibold'), Label(detail, 14, 'regular', UIColor.secondaryLabelColor)]);
   stack.axis = 'vertical';
   stack.spacing = 2;
   return stack;
@@ -49,11 +49,11 @@ function row(name, detail) {
 /** @param {UIStackView} container @param {string} title @param {string} hint @param {...UIView} views */
 function add(container, title, hint, ...views) {
   const heading = Label(title, 17, 'semibold');
-  const caption = Label(hint, 13, 'regular', 'secondaryLabel');
+  const caption = Label(hint, 13, 'regular', UIColor.secondaryLabelColor);
   const card = new UIStackView([caption, ...views]);
   card.axis = 'vertical';
   card.spacing = 8;
-  card.backgroundColor = 'secondarySystemGroupedBackground';
+  card.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
   card.layer.cornerRadius = 12;
   card.isLayoutMarginsRelativeArrangement = true;
   card.directionalLayoutMargins = { top: 12, leading: 14, bottom: 12, trailing: 14 };
@@ -67,7 +67,7 @@ function add(container, title, hint, ...views) {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemGroupedBackground';
+  page.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

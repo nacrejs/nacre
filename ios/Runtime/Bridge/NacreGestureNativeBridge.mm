@@ -123,9 +123,11 @@ static NSString* GestureNativeNumberJSON(CGFloat n) {
 + (BOOL)isNavPopRecognizer:(UIGestureRecognizer*)recognizer forNav:(UINavigationController*)nav {
   if (nav == nil || recognizer == nil) return NO;
   if (recognizer == nav.interactivePopGestureRecognizer) return YES;
-  if ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
-      recognizer == nav.interactiveContentPopGestureRecognizer) {
-    return YES;
+  if (@available(iOS 26.0, *)) {
+    if ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
+        recognizer == nav.interactiveContentPopGestureRecognizer) {
+      return YES;
+    }
   }
   return NO;
 }
@@ -217,11 +219,15 @@ static UINavigationController* OwningNavigationController(UIGestureRecognizer* r
   if (![responder isKindOfClass:UINavigationController.class]) return nil;
   UINavigationController* nav = (UINavigationController*)responder;
   if (recognizer == nav.interactivePopGestureRecognizer ||
-      ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
-       recognizer == nav.interactiveContentPopGestureRecognizer) ||
       recognizer == nav.barHideOnSwipeGestureRecognizer ||
       recognizer == nav.barHideOnTapGestureRecognizer) {
     return nav;
+  }
+  if (@available(iOS 26.0, *)) {
+    if ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
+        recognizer == nav.interactiveContentPopGestureRecognizer) {
+      return nav;
+    }
   }
   return nil;
 }
@@ -272,9 +278,11 @@ void NacreGestureSyncNavProxy(UINavigationController* nav) {
   if (nav.interactivePopGestureRecognizer != nil) {
     [targets addObject:nav.interactivePopGestureRecognizer];
   }
-  if ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
-      nav.interactiveContentPopGestureRecognizer != nil) {
-    [targets addObject:nav.interactiveContentPopGestureRecognizer];
+  if (@available(iOS 26.0, *)) {
+    if ([nav respondsToSelector:@selector(interactiveContentPopGestureRecognizer)] &&
+        nav.interactiveContentPopGestureRecognizer != nil) {
+      [targets addObject:nav.interactiveContentPopGestureRecognizer];
+    }
   }
   for (UIGestureRecognizer* r in targets) {
     if (keeps) {

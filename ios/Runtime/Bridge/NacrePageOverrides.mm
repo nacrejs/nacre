@@ -186,7 +186,10 @@ static id ReadPageProperty(id object, NSString* key) {
     if ([key isEqualToString:@"preferredInterfaceOrientationForPresentation"]) {
       return NameForPageInterfaceOrientation(vc.preferredInterfaceOrientationForPresentation) ?: @"unknown";
     }
-    if ([key isEqualToString:@"prefersInterfaceOrientationLocked"]) return @(vc.prefersInterfaceOrientationLocked);
+    if ([key isEqualToString:@"prefersInterfaceOrientationLocked"]) {
+      if (@available(iOS 26.0, *)) return @(vc.prefersInterfaceOrientationLocked);
+      return nil;
+    }
     if ([key isEqualToString:@"prefersStatusBarHidden"]) return @(vc.prefersStatusBarHidden);
     if ([key isEqualToString:@"preferredStatusBarStyle"]) {
       return NameForPageStatusBarStyle(vc.preferredStatusBarStyle) ?: @"default";
@@ -198,8 +201,14 @@ static id ReadPageProperty(id object, NSString* key) {
     if ([key isEqualToString:@"interfaceOrientation"]) {
       return NameForPageInterfaceOrientation(g.interfaceOrientation) ?: @"unknown";
     }
-    if ([key isEqualToString:@"isInterfaceOrientationLocked"]) return @(g.isInterfaceOrientationLocked);
-    if ([key isEqualToString:@"isInteractivelyResizing"]) return @(g.isInteractivelyResizing);
+    if ([key isEqualToString:@"isInterfaceOrientationLocked"]) {
+      if (@available(iOS 26.0, *)) return @(g.isInterfaceOrientationLocked);
+      return nil;
+    }
+    if ([key isEqualToString:@"isInteractivelyResizing"]) {
+      if (@available(iOS 26.0, *)) return @(g.isInteractivelyResizing);
+      return nil;
+    }
     return nil;
   }
   if ([object isKindOfClass:UIStatusBarManager.class]) {
@@ -258,7 +267,7 @@ static BOOL WritePageProperty(id object, NSString* key, id value, std::string* e
   }
   if ([key isEqualToString:@"prefersInterfaceOrientationLocked"]) {
     Overrides(vc, YES)[key] = @(NACRE_BOOL(value, key));
-    [vc setNeedsUpdateOfPrefersInterfaceOrientationLocked];
+    if (@available(iOS 26.0, *)) [vc setNeedsUpdateOfPrefersInterfaceOrientationLocked];
     return YES;
   }
   if ([key isEqualToString:@"prefersStatusBarHidden"]) {
@@ -300,7 +309,7 @@ static bool CallPageVoid(id object, const std::string& name) {
     return true;
   }
   if (name == "setNeedsUpdateOfPrefersInterfaceOrientationLocked") {
-    [vc setNeedsUpdateOfPrefersInterfaceOrientationLocked];
+    if (@available(iOS 26.0, *)) [vc setNeedsUpdateOfPrefersInterfaceOrientationLocked];
     return true;
   }
   return false;
@@ -408,7 +417,9 @@ static NacreSubscribed SubscribePage(id object, NSString* type, BOOL on, std::st
   }                                                                                              \
   -(BOOL)prefersInterfaceOrientationLocked {                                                     \
     NSNumber* v = nacre_bridge::PageOverride(self, @"prefersInterfaceOrientationLocked");         \
-    return v != nil ? v.boolValue : [super prefersInterfaceOrientationLocked];                   \
+    if (v != nil) return v.boolValue;                                                              \
+    if (@available(iOS 26.0, *)) return [super prefersInterfaceOrientationLocked];                 \
+    return NO;                                                                                     \
   }                                                                                              \
   -(BOOL)prefersStatusBarHidden {                                                                \
     NSNumber* v = nacre_bridge::PageOverride(self, @"prefersStatusBarHidden");                    \

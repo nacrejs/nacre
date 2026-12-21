@@ -79,12 +79,52 @@ NACRE_MASK_MAP(ViewAdditionsUIRectCorner, UIRectCorner,
                @"bottomLeft": @(UIRectCornerBottomLeft),
                @"bottomRight": @(UIRectCornerBottomRight))
 
-NACRE_MASK_MAP(ViewAdditionsUIWritingToolsResultOptions, UIWritingToolsResultOptions,
-               @"plainText": @(UIWritingToolsResultPlainText),
-               @"richText": @(UIWritingToolsResultRichText),
-               @"list": @(UIWritingToolsResultList),
-               @"table": @(UIWritingToolsResultTable),
-               @"presentationIntent": @(UIWritingToolsResultPresentationIntent))
+static NSDictionary<NSString*, NSNumber*>* ViewAdditionsUIWritingToolsResultOptionsTable(void) {
+  static NSDictionary<NSString*, NSNumber*>* table;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* t = [@{
+      @"plainText": @(UIWritingToolsResultPlainText),
+      @"richText": @(UIWritingToolsResultRichText),
+      @"list": @(UIWritingToolsResultList),
+      @"table": @(UIWritingToolsResultTable),
+    } mutableCopy];
+    if (@available(iOS 26.0, *)) {
+      t[@"presentationIntent"] = @(UIWritingToolsResultPresentationIntent);
+    }
+    table = [t copy];
+  });
+  return table;
+}
+static BOOL ViewAdditionsUIWritingToolsResultOptionsFromNames(id value, UIWritingToolsResultOptions* out, id* bad) {
+  *bad = nil;
+  if (![value isKindOfClass:NSArray.class]) return NO;
+  NSDictionary<NSString*, NSNumber*>* table = ViewAdditionsUIWritingToolsResultOptionsTable();
+  UIWritingToolsResultOptions mask = (UIWritingToolsResultOptions)0;
+  for (id name in (NSArray*)value) {
+    NSNumber* bit = [name isKindOfClass:NSString.class] ? table[name] : nil;
+    if (bit == nil) { *bad = name; return NO; }
+    mask = (UIWritingToolsResultOptions)(mask | (UIWritingToolsResultOptions)bit.unsignedIntegerValue);
+  }
+  *out = mask;
+  return YES;
+}
+static NSArray<NSString*>* NamesInViewAdditionsUIWritingToolsResultOptions(UIWritingToolsResultOptions value) {
+  NSDictionary<NSString*, NSNumber*>* table = ViewAdditionsUIWritingToolsResultOptionsTable();
+  NSArray<NSString*>* keys = [table.allKeys
+      sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+        return [table[a] compare:table[b]];
+      }];
+  NSMutableArray<NSString*>* out = [NSMutableArray array];
+  for (NSString* key in keys) {
+    NSUInteger bit = table[key].unsignedIntegerValue;
+    if ((value & bit) == bit) [out addObject:key];
+  }
+  return out;
+}
+static NSString* NamesForViewAdditionsUIWritingToolsResultOptions(void) {
+  return JoinEnumNames(ViewAdditionsUIWritingToolsResultOptionsTable());
+}
 
 NACRE_MASK_MAP(ViewAdditionsUIDataDetectorTypes, UIDataDetectorTypes,
                @"phoneNumber": @(UIDataDetectorTypePhoneNumber),
@@ -173,7 +213,10 @@ static id ReadViewAdditionsProperty(id object, NSString* key) {
     if ([key isEqualToString:@"mathExpressionCompletionType"]) return NameForViewAdditionsUITextMathExpressionCompletionType(o.mathExpressionCompletionType) ?: NSNull.null;
     if ([key isEqualToString:@"writingToolsBehavior"]) return NameForViewAdditionsUIWritingToolsBehavior(o.writingToolsBehavior) ?: NSNull.null;
     if ([key isEqualToString:@"allowedWritingToolsResultOptions"]) return NamesInViewAdditionsUIWritingToolsResultOptions(o.allowedWritingToolsResultOptions);
-    if ([key isEqualToString:@"allowsNumberPadPopover"]) return @(o.allowsNumberPadPopover);
+    if ([key isEqualToString:@"allowsNumberPadPopover"]) {
+      if (@available(iOS 26.0, *)) return @(o.allowsNumberPadPopover);
+      return nil;
+    }
   }
   if ([object isKindOfClass:UITextView.class]) {
     UITextView* o = (UITextView*)object;
@@ -190,7 +233,10 @@ static id ReadViewAdditionsProperty(id object, NSString* key) {
     if ([key isEqualToString:@"smartInsertDeleteType"]) return NameForViewAdditionsUITextSmartInsertDeleteType(o.smartInsertDeleteType) ?: NSNull.null;
     if ([key isEqualToString:@"inlinePredictionType"]) return NameForViewAdditionsUITextInlinePredictionType(o.inlinePredictionType) ?: NSNull.null;
     if ([key isEqualToString:@"mathExpressionCompletionType"]) return NameForViewAdditionsUITextMathExpressionCompletionType(o.mathExpressionCompletionType) ?: NSNull.null;
-    if ([key isEqualToString:@"allowsNumberPadPopover"]) return @(o.allowsNumberPadPopover);
+    if ([key isEqualToString:@"allowsNumberPadPopover"]) {
+      if (@available(iOS 26.0, *)) return @(o.allowsNumberPadPopover);
+      return nil;
+    }
   }
   return nil;
 }
@@ -363,7 +409,11 @@ static BOOL WriteViewAdditionsProperty(id object, NSString* key, id value, std::
       o.allowedWritingToolsResultOptions = v;
       return YES;
     }
-    if ([key isEqualToString:@"allowsNumberPadPopover"]) { o.allowsNumberPadPopover = NACRE_BOOL(value, key); return YES; }
+    if ([key isEqualToString:@"allowsNumberPadPopover"]) {
+      BOOL v = NACRE_BOOL(value, key);
+      if (@available(iOS 26.0, *)) o.allowsNumberPadPopover = v;
+      return YES;
+    }
   }
   if ([object isKindOfClass:UITextView.class]) {
     UITextView* o = (UITextView*)object;
@@ -447,7 +497,11 @@ static BOOL WriteViewAdditionsProperty(id object, NSString* key, id value, std::
       o.mathExpressionCompletionType = v;
       return YES;
     }
-    if ([key isEqualToString:@"allowsNumberPadPopover"]) { o.allowsNumberPadPopover = NACRE_BOOL(value, key); return YES; }
+    if ([key isEqualToString:@"allowsNumberPadPopover"]) {
+      BOOL v = NACRE_BOOL(value, key);
+      if (@available(iOS 26.0, *)) o.allowsNumberPadPopover = v;
+      return YES;
+    }
   }
   return NO;
 }
@@ -544,12 +598,12 @@ static bool CallViewAdditionsMethod(id object, NSString* sel, const NacreArgs& a
       return true;
     }
     if ([sel isEqualToString:@"setNeedsUpdateProperties"]) {
-      [o setNeedsUpdateProperties];
+      if (@available(iOS 26.0, *)) [o setNeedsUpdateProperties];
       *out = "null";
       return true;
     }
     if ([sel isEqualToString:@"updatePropertiesIfNeeded"]) {
-      [o updatePropertiesIfNeeded];
+      if (@available(iOS 26.0, *)) [o updatePropertiesIfNeeded];
       *out = "null";
       return true;
     }

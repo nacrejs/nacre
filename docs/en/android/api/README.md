@@ -111,6 +111,16 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | --- | --- |
 | [`TextView`](text-view.md) | Displays text |
 | [`Typeface`](typeface.md) | A font |
+| [`SpannableStringBuilder`](spannable-string-builder.md) | Mutable rich text buffer with styled and clickable spans |
+| [`ForegroundColorSpan`](foreground-color-span.md) | Text foreground color span |
+| [`BackgroundColorSpan`](background-color-span.md) | Text background highlight span |
+| [`AbsoluteSizeSpan`](absolute-size-span.md) | Absolute font size span |
+| [`RelativeSizeSpan`](relative-size-span.md) | Relative font size multiplier span |
+| [`StyleSpan`](style-span.md) | Bold / italic style span |
+| [`UnderlineSpan`](underline-span.md) | Underline style span |
+| [`StrikethroughSpan`](strikethrough-span.md) | Strikethrough style span |
+| [`TypefaceSpan`](typeface-span.md) | Custom `Typeface` span |
+| [`ClickableSpan`](clickable-span.md) | Clickable span dispatching `click` events |
 | [`ImageView`](image-view.md) | Displays an image |
 | [`AImageDecoder`](a-image-decoder.md) | Decodes an image file into a bitmap |
 | [`Bitmap`](bitmap.md) | A decoded image |
@@ -121,12 +131,21 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`BitmapDrawable`](bitmap-drawable.md) | Draws a bitmap |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | Plays an animated image |
 | [`RenderEffect`](render-effect.md) | Visual effects such as blur |
+| [`Canvas`](canvas.md) | 2D vector, bitmap, and text drawing onto a mutable `Bitmap` |
+| [`Paint`](paint.md) | Color, stroke, shader, blend mode, and font styling for `Canvas` |
+| [`Path`](path.md) | Multi-contour vector path of lines, curves, and geometric shapes |
+| [`Shader`](shader.md) | Abstract base class for paint shaders |
+| [`LinearGradient`](linear-gradient.md) | Linear gradient shader |
+| [`RadialGradient`](radial-gradient.md) | Radial gradient shader |
+| [`SweepGradient`](sweep-gradient.md) | Sweep (angular) gradient shader |
+| [`BitmapShader`](bitmap-shader.md) | Bitmap pattern tiling shader |
 
 ### Touch and input
 
 | Page | Description |
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | The event object of touch events |
+| [`TouchInterceptEvent`](touch-intercept-event.md) | The event object of parent touch interception queries |
 | [`GestureDetector`](gesture-detector.md) | Recognizes tap, long press, drag, and fling |
 | [`GestureDetectorEvent`](gesture-detector-event.md) | The base class of gesture event objects |
 | [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | The event object of a drag |

@@ -45,6 +45,7 @@
     describeValue,
     dispatchEventOn,
     enumArgument,
+    enumProperty,
     eventClasses,
     kHandle,
     kOwner,
@@ -58,11 +59,12 @@
     nativeSet,
     nearestNative,
     onActivityRelease,
+    removeEventListenerOn,
     requireAttached,
     subscribeNative,
     toInteger,
   } = ctx;
-  const { View, TextView } = globalThis;
+  const { View, ViewGroup, TextView } = globalThis;
 
   // ---- Argument conversion ----
 
@@ -167,6 +169,11 @@
     downTime: ['number', 0],
     eventTime: ['number', 0],
     history: [normalizeHistory, () => Object.freeze([])],
+  });
+
+  // Sync cancelable interception query on ViewGroup: carries the underlying MotionEvent
+  const TouchInterceptEvent = defineEventClass('TouchInterceptEvent', Event, {
+    motionEvent: ['MotionEvent?', null],
   });
 
   // A gesture GestureDetector recognized: carries the MotionEvent at that moment
@@ -279,8 +286,15 @@
   // Reads always give the written value
   const clickables = { isClickable: 'click', isLongClickable: 'longclick' };
   function clickableOut(view, name, listening) {
-    return Boolean(view[name]) || listening || (view instanceof TextView && view.isTextSelectable === true);
+    return Boolean(view[name]) || listening ||
+      (view instanceof TextView &&
+        (view.isTextSelectable === true ||
+          (name === 'isClickable' && ctx.hasClickableSpans !== undefined && ctx.hasClickableSpans(view))));
   }
+  ctx.syncTextViewClickable = (view) => {
+    const standIn = view[kView].standIn;
+    if (standIn !== null) nativeSet(standIn, 'isClickable', clickableOut(view, 'isClickable', listens(view, 'click')));
+  };
   // Listeners or selectability changed: if there is a stand-in, reset native to match (a detached
   // stand-in also has listeners installed, so it needs setting too)
   function refreshClickable(view, name, listening) {
@@ -310,6 +324,14 @@
   plainState('isSoundEffectsEnabled', true, 820);
   // On touch down, declare to the parent (and further up) that this gesture must not be taken away
   plainState('disallowsParentIntercept', false, 830);
+  // On ViewGroup: declarative rule for stealing touches from descendants ('none' | 'always' |
+  // 'vertical' | 'horizontal' | 'drag')
+  defineViewState(ViewGroup, 'touchIntercept', {
+    order: 835,
+    initial: 'none',
+    convert: (v, what) => enumProperty('touchIntercept', v, what),
+    apply: (standIn, value) => nativeSet(standIn, 'touchIntercept', value),
+  });
   // Pressed: the system also changes it (finger down, finger up); read native while attached, read
   // back into JS when detached
   defineViewState(View, 'isPressed', {
@@ -349,6 +371,33 @@
     }
     if (type === 'click') refreshClickable(this, 'isClickable', on);
     else if (type === 'longclick') refreshClickable(this, 'isLongClickable', on);
+  });
+
+  // Sync interception queries on ViewGroup: @touchintercept arrives from native jsonNow with the
+  // raw MotionEvent JSON in detail, wrapped here into a cancelable TouchInterceptEvent
+  function relayTouchIntercept(e) {
+    const ev = new TouchInterceptEvent('touchintercept', {
+      cancelable: true,
+      motionEvent: motionEventOf(e.detail),
+    });
+    dispatchEventOn(this, ev);
+    if (ev.defaultPrevented) e.preventDefault();
+  }
+  const viewGroupSubscribeBefore = ViewGroup.prototype[kSubscribe];
+  define(ViewGroup.prototype, kSubscribe, function (type, on) {
+    if (type === 'touchintercept') {
+      if (on) {
+        addEventListenerOn(this, '@touchintercept', relayTouchIntercept);
+        subscribeNative(this, type, true);
+      } else {
+        subscribeNative(this, type, false);
+        if (!native.hasEventListener(this, 'touchintercept')) {
+          removeEventListenerOn(this, '@touchintercept', relayTouchIntercept);
+        }
+      }
+    } else {
+      viewGroupSubscribeBefore.call(this, type, on);
+    }
   });
 
   // ---- Actions on View: check arguments first, then whether it is attached ----

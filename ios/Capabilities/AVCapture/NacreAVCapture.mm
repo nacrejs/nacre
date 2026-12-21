@@ -63,19 +63,37 @@ NACRE_ENUM_MAP(CaptureRangeRestriction, AVCaptureAutoFocusRangeRestriction,
                @"none": @(AVCaptureAutoFocusRangeRestrictionNone),
                @"near": @(AVCaptureAutoFocusRangeRestrictionNear),
                @"far": @(AVCaptureAutoFocusRangeRestrictionFar))
-NACRE_ENUM_MAP(CaptureInterruptionReason, AVCaptureSessionInterruptionReason,
-               @"videoDeviceNotAvailableInBackground":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableInBackground),
-               @"audioDeviceInUseByAnotherClient":
-                   @(AVCaptureSessionInterruptionReasonAudioDeviceInUseByAnotherClient),
-               @"videoDeviceInUseByAnotherClient":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceInUseByAnotherClient),
-               @"videoDeviceNotAvailableWithMultipleForegroundApps":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableWithMultipleForegroundApps),
-               @"videoDeviceNotAvailableDueToSystemPressure":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableDueToSystemPressure),
-               @"sensitiveContentMitigationActivated":
-                   @(AVCaptureSessionInterruptionReasonSensitiveContentMitigationActivated))
+static NSDictionary<NSString*, NSNumber*>* CaptureInterruptionReasonTable(void) {
+  static NSDictionary<NSString*, NSNumber*>* table;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* t = [@{
+      @"videoDeviceNotAvailableInBackground":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableInBackground),
+      @"audioDeviceInUseByAnotherClient":
+          @(AVCaptureSessionInterruptionReasonAudioDeviceInUseByAnotherClient),
+      @"videoDeviceInUseByAnotherClient":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceInUseByAnotherClient),
+      @"videoDeviceNotAvailableWithMultipleForegroundApps":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableWithMultipleForegroundApps),
+      @"videoDeviceNotAvailableDueToSystemPressure":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableDueToSystemPressure),
+    } mutableCopy];
+    if (@available(iOS 26.0, *)) {
+      t[@"sensitiveContentMitigationActivated"] =
+          @(AVCaptureSessionInterruptionReasonSensitiveContentMitigationActivated);
+    }
+    table = [t copy];
+  });
+  return table;
+}
+static NSString* NameForCaptureInterruptionReason(AVCaptureSessionInterruptionReason value) {
+  NSDictionary<NSString*, NSNumber*>* table = CaptureInterruptionReasonTable();
+  for (NSString* key in table) {
+    if (table[key].integerValue == (NSInteger)value) return key;
+  }
+  return nil;
+}
 
 // ---- Enums whose values are NSString constants: JS name <-> system constant ----
 // Names follow the rule: the constant without its type prefix, with the leading abbreviation all
@@ -159,12 +177,14 @@ static NSDictionary<NSString*, NSString*>* MetadataTypeTable(void) {
       @"face": AVMetadataObjectTypeFace,
       @"humanBody": AVMetadataObjectTypeHumanBody,
       @"humanFullBody": AVMetadataObjectTypeHumanFullBody,
-      @"catHead": AVMetadataObjectTypeCatHead,
       @"catBody": AVMetadataObjectTypeCatBody,
-      @"dogHead": AVMetadataObjectTypeDogHead,
       @"dogBody": AVMetadataObjectTypeDogBody,
       @"salientObject": AVMetadataObjectTypeSalientObject,
     } mutableCopy];
+    if (@available(iOS 26.0, *)) {
+      t[@"catHead"] = AVMetadataObjectTypeCatHead;
+      t[@"dogHead"] = AVMetadataObjectTypeDogHead;
+    }
 #if __IPHONE_OS_VERSION_MAX_ALLOWED >= 270000
     if (@available(iOS 27.0, *)) {
       t[@"focusTrackedObject"] = AVMetadataObjectTypeFocusTrackedObject;
