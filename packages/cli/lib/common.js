@@ -409,15 +409,44 @@ function fileStates(projectDir, at, into) {
   return into;
 }
 
-// An installed package as the stamp records it: its version and a hash of its manifest. null when
-// it is listed but not installed
+// An installed package as the stamp records it: its version, manifest hash, and any prebuilt
+// native artifact metadata (file sizes and mtimes) so local rebuilds trigger regeneration.
+// null when it is listed but not installed
 function packageState(dir, platform) {
   if (dir === null) return null;
-  const pkgJson = path.join(dir, 'package.json');
-  const manifest = path.join(dir, 'nacre-' + platform + '.json');
+  const realDir = fs.realpathSync(dir);
+  const pkgJson = path.join(realDir, 'package.json');
+  const manifestPath = path.join(realDir, 'nacre-' + platform + '.json');
+  let manifestHash = null;
+  const artifacts = {};
+  if (fs.existsSync(manifestPath)) {
+    const raw = fs.readFileSync(manifestPath);
+    manifestHash = sha256(raw);
+    if (platform === 'ios') {
+      try {
+        const manifest = JSON.parse(raw.toString('utf8'));
+        const paths = [];
+        if (typeof manifest.xcframework === 'string' && manifest.xcframework !== '') {
+          paths.push(manifest.xcframework);
+        }
+        if (Array.isArray(manifest.vendoredFrameworks)) {
+          for (const item of manifest.vendoredFrameworks) {
+            if (typeof item === 'string' && item !== '') paths.push(item);
+          }
+        }
+        for (const rel of paths.sort()) {
+          if (path.isAbsolute(rel) || path.relative(realDir, path.resolve(realDir, rel)).startsWith('..')) continue;
+          fileStates(realDir, rel, artifacts);
+        }
+      } catch {
+        // Broken manifest: manifest hash mismatch or generate() will report it
+      }
+    }
+  }
   return {
     version: fs.existsSync(pkgJson) ? JSON.parse(fs.readFileSync(pkgJson, 'utf8')).version || null : null,
-    manifest: fs.existsSync(manifest) ? sha256(fs.readFileSync(manifest)) : null,
+    manifest: manifestHash,
+    artifacts,
   };
 }
 

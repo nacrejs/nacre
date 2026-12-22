@@ -194,6 +194,46 @@ test('iOS: a capability package added, updated or removed: generated again each 
   assert.equal(p.regenerations(), 4);
 });
 
+test('iOS: rebuilding @nacrejs/ios xcframework with same version regenerates ios/', () => {
+  const p = iosProject();
+  assert.equal(p.run().status, 0);
+  assert.equal(p.regenerations(), 1);
+  write(path.join(p.pkg, 'Nacre.xcframework', 'Info.plist'), '<plist version="2"/>\n');
+  const rebuilt = p.run();
+  assert.equal(rebuilt.status, 0, rebuilt.stderr);
+  assert.equal(p.regenerations(), 2);
+  assert.match(rebuilt.stdout, /@nacrejs\/ios/);
+});
+
+test('iOS: rebuilding local capability xcframework and vendoredFrameworks with same version copies updated binaries', () => {
+  const p = iosProject();
+  const cap = fakeCapability(p.dir, '@acme/fake');
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="1"/>\n');
+  const capManifest = JSON.parse(fs.readFileSync(path.join(cap, 'nacre-ios.json'), 'utf8'));
+  fs.writeFileSync(path.join(cap, 'nacre-ios.json'),
+                   JSON.stringify({ ...capManifest, vendoredFrameworks: ['vendor/RiskSDK.xcframework'] }));
+
+  assert.equal(p.run().status, 0);
+  assert.equal(p.regenerations(), 1);
+
+  // Rebuild main xcframework in place without changing version or manifest
+  write(path.join(cap, 'NacreFake.xcframework', 'ios-arm64', 'NacreFake.framework', 'NacreFake'), 'binary-v2');
+  const out1 = p.run();
+  assert.equal(out1.status, 0, out1.stderr);
+  assert.equal(p.regenerations(), 2);
+  assert.match(out1.stdout, /@acme\/fake/);
+  assert.equal(fs.readFileSync(path.join(p.dir, 'ios', 'NacreFake.xcframework', 'ios-arm64', 'NacreFake.framework', 'NacreFake'), 'utf8'),
+               'binary-v2');
+
+  // Rebuild vendored xcframework in place without changing version or manifest
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="2-updated"/>\n');
+  const out2 = p.run();
+  assert.equal(out2.status, 0, out2.stderr);
+  assert.equal(p.regenerations(), 3);
+  assert.equal(fs.readFileSync(path.join(p.dir, 'ios', 'RiskSDK.xcframework', 'Info.plist'), 'utf8'),
+               '<plist build="2-updated"/>\n');
+});
+
 test('iOS: ios/ deleted, or the stamp deleted: generated again', () => {
   const p = iosProject();
   assert.equal(p.run().status, 0);
