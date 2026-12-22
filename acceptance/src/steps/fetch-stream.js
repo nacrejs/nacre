@@ -533,6 +533,24 @@ export function stepFetchStream(ctx) {
       assert('body 流：204 的响应 body 是 null', none.body, null);
       assert('body 流：204 的响应 arrayBuffer() 是 0 字节',
              await outcome(async () => (await none.arrayBuffer()).byteLength), 0);
+
+      // Reusing one long-lived signal across bodyless, failed, read, and canceled fetches must still abort active streams cleanly
+      const sharedCtrl = new AbortController();
+      await within(fetch(origin + '/status?code=204', { signal: sharedCtrl.signal }), 5000);
+      await within(fetch(origin + '/chunks?count=1&size=4', { method: 'HEAD', signal: sharedCtrl.signal }), 5000);
+      try {
+        await within(fetch('http://127.0.0.1:1/fail', { signal: sharedCtrl.signal }), 5000);
+      } catch {
+        // Expected network failure
+      }
+      assert('复用 signal 跑完无 body 与失败请求后 text() 照常',
+             await within((await fetch(origin + '/chunks?count=2&size=4', { signal: sharedCtrl.signal })).text(), 5000),
+             'aaaabbbb');
+      const liveStream = await within(fetch(origin + '/endless?size=4096&interval=100', { signal: sharedCtrl.signal }), 5000);
+      const liveReader = bodyOf(liveStream).getReader();
+      assert('复用 signal 在进行中流先读出第一块', (await within(liveReader.read(), 5000)).done, false);
+      sharedCtrl.abort();
+      assert('复用 signal 最后 abort 仍准确中止进行中流', await outcome(() => within(liveReader.read(), 5000)), 'rejected: AbortError');
     });
 
     await group('原来的四种读法', async () => {

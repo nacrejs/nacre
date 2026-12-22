@@ -142,9 +142,37 @@
       .replace(/%20/g, '+')
       .replace(/[!'()~]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
   }
+  const utf8DecodeState = new Uint8Array(5);
+
+  function hexDigit(code) {
+    if (code >= 48 && code <= 57) return code - 48;         // 0-9
+    if (code >= 65 && code <= 70) return code - 55;         // A-F
+    if (code >= 97 && code <= 102) return code - 87;        // a-f
+    return -1;
+  }
+
   function decodeFormComponent(text) {
-    try { return decodeURIComponent(text.replace(/\+/g, ' ')); }
-    catch { return text; }   // malformed percent-encoding is returned as is, consistent with browsers
+    const input = text.replace(/\+/g, ' ');
+    if (!input.includes('%')) return input;
+    const bytes = [];
+    let start = 0;
+    for (let i = 0; i < input.length; i++) {
+      if (input.charCodeAt(i) !== 37 || i + 2 >= input.length) continue;
+      const hi = hexDigit(input.charCodeAt(i + 1));
+      const lo = hexDigit(input.charCodeAt(i + 2));
+      if (hi < 0 || lo < 0) continue;
+      if (i > start) {
+        for (const b of native.utf8Encode(input.slice(start, i))) bytes.push(b);
+      }
+      bytes.push((hi << 4) | lo);
+      i += 2;
+      start = i + 1;
+    }
+    if (start < input.length) {
+      for (const b of native.utf8Encode(input.slice(start))) bytes.push(b);
+    }
+    utf8DecodeState.fill(0);
+    return native.utf8Decode(new Uint8Array(bytes), utf8DecodeState, 2);
   }
   function parsePairs(init) {
     const out = [];
