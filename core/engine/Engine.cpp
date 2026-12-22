@@ -3488,6 +3488,8 @@ Engine::~Engine() {
   impl_->pending_rejections.clear();
   impl_->outstanding_rejections.clear();
   impl_->handled_rejections.clear();
+  impl_->timers.clear();
+  impl_->builtin_ctx.Reset();
   impl_->context.Reset();
   impl_->isolate->Dispose();
 }
