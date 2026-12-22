@@ -48,6 +48,7 @@
     pageOf,
     parseColor,
     px,
+    reapplyStates,
     requireInstance,
     toInteger,
     toText,
@@ -345,6 +346,7 @@
       setTextSize(standIn, view);
       if (view.autoSize !== null) setAutoSize(standIn, view);
       refreshMetrics(standIn, page, view);
+      if (typeof view.text !== 'string') reapplyStates(view, page, ['text']);
     },
   });
 

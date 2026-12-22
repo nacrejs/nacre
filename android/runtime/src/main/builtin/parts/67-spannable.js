@@ -195,9 +195,9 @@
       const endIncl = entry.flags.endsWith('Inclusive');
       let s = entry.start;
       let e = entry.end;
-      if (s > repEnd || (s === repEnd && repEnd > repStart && !startIncl)) {
+      if (s > repEnd) {
         s += delta;
-      } else if (s > repStart || (s === repStart && !startIncl && repLen > 0 && repStart === repEnd)) {
+      } else if (s > repStart || (s === repStart && repStart === repEnd && !startIncl && repLen > 0)) {
         s = repStart + repLen;
       }
       if (e > repEnd || (e === repEnd && endIncl && (repEnd > repStart || repLen > 0))) {
@@ -207,8 +207,8 @@
       }
       s = Math.max(0, s);
       e = Math.max(s, e);
-      // Point spans inside a deleted non-empty range are removed when collapsed and empty
-      if (repEnd > repStart && entry.start >= repStart && entry.end <= repEnd && entry.end > entry.start) continue;
+      // Remove previously non-empty spans that collapsed to empty after deletion/replacement.
+      if (repEnd > repStart && entry.end > entry.start && e === s) continue;
       entry.start = s;
       entry.end = e;
       keep.push(entry);
@@ -384,11 +384,9 @@
 
   function applyRichText(standIn, value, page, view) {
     if (typeof value === 'string') {
-      if (clickableMaps.has(view)) {
-        clickableMaps.delete(view);
-        nativeCall(standIn, '@clearSpanLink', []);
-      }
+      const hadLink = clickableMaps.delete(view);
       nativeSet(standIn, 'text', value);
+      if (hadLink) nativeCall(standIn, '@clearSpanLink', []);
       if (ctx.syncTextViewClickable !== undefined) ctx.syncTextViewClickable(view);
       return;
     }

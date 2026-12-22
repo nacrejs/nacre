@@ -133,7 +133,11 @@ internal class TextDomain(host: DomainHost) : Domain(host) {
             }
             "letterSpacing" -> { target.letterSpacing = number(value, name).toFloat(); return true }
             "includeFontPadding" -> { target.includeFontPadding = bool(value, name); return true }
-            "isTextSelectable" -> { target.setTextIsSelectable(bool(value, name)); return true }
+            "isTextSelectable" -> {
+                target.setTextIsSelectable(bool(value, name))
+                syncTextMovementMethod(target)
+                return true
+            }
             "fontFeatureSettings" -> { target.fontFeatureSettings = stringOrNull(value, name); return true }
             "isUnderlineText" -> { setPaintFlag(target, Paint.UNDERLINE_TEXT_FLAG, bool(value, name)); return true }
             "isStrikeThruText" -> { setPaintFlag(target, Paint.STRIKE_THRU_TEXT_FLAG, bool(value, name)); return true }

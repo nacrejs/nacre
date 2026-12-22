@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.TextPaint
+import android.text.method.ArrowKeyMovementMethod
 import android.text.method.LinkMovementMethod
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.BackgroundColorSpan
@@ -18,7 +19,26 @@ import android.text.style.StyleSpan
 import android.text.style.TypefaceSpan
 import android.text.style.UnderlineSpan
 import android.view.View
+import android.widget.EditText
 import android.widget.TextView
+
+// Reconcile movementMethod between clickable spans and text selectability (shared with TextDomain).
+internal fun syncTextMovementMethod(tv: TextView) {
+    val spanned = tv.text as? Spanned
+    val hasClickable = spanned != null &&
+        spanned.getSpans(0, spanned.length, ClickableSpan::class.java).isNotEmpty()
+    if (hasClickable) {
+        if (tv.movementMethod !is LinkMovementMethod) {
+            tv.movementMethod = LinkMovementMethod.getInstance()
+        }
+    } else if (tv.isTextSelectable) {
+        if (tv.movementMethod !is ArrowKeyMovementMethod) {
+            tv.movementMethod = ArrowKeyMovementMethod.getInstance()
+        }
+    } else if (tv.movementMethod is LinkMovementMethod) {
+        tv.movementMethod = if (tv is EditText) ArrowKeyMovementMethod.getInstance() else null
+    }
+}
 
 internal class SpannableDomain(host: DomainHost) : Domain(host) {
 
@@ -81,16 +101,11 @@ internal class SpannableDomain(host: DomainHost) : Domain(host) {
     override fun call(target: Any, name: String, args: List<*>, objects: List<Any?>): String? {
         val tv = target as? TextView ?: return null
         when (name) {
-            "@clearSpanLink" -> {
-                if (!tv.isTextSelectable && tv.movementMethod is LinkMovementMethod) {
-                    tv.movementMethod = null
-                }
-            }
+            "@clearSpanLink" -> syncTextMovementMethod(tv)
             "@setSpannable" -> {
                 val text = args.getOrNull(0) as? String ?: throw NacreTypeError("@setSpannable: text must be a string")
                 val spans = args.getOrNull(1) as? List<*> ?: throw NacreTypeError("@setSpannable: spans must be an array")
                 val ssb = SpannableStringBuilder(text)
-                var hasClickable = false
                 for (item in spans) {
                     val m = item as? Map<*, *> ?: throw NacreTypeError("@setSpannable: invalid span entry")
                     val start = int(m["start"], "start").coerceIn(0, ssb.length)
@@ -111,7 +126,6 @@ internal class SpannableDomain(host: DomainHost) : Domain(host) {
                             TypefaceSpan(tf)
                         }
                         "clickable" -> {
-                            hasClickable = true
                             val id = int(m["id"], "id")
                             val col = m["color"]?.let { color(it, "color") }
                             val underline = bool(m["underline"], "underline")
@@ -122,11 +136,7 @@ internal class SpannableDomain(host: DomainHost) : Domain(host) {
                     ssb.setSpan(span, start, end, flags)
                 }
                 tv.setText(ssb, TextView.BufferType.SPANNABLE)
-                if (hasClickable) {
-                    tv.movementMethod = LinkMovementMethod.getInstance()
-                } else if (!tv.isTextSelectable && tv.movementMethod is LinkMovementMethod) {
-                    tv.movementMethod = null
-                }
+                syncTextMovementMethod(tv)
             }
             else -> return null
         }

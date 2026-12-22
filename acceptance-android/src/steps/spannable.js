@@ -127,6 +127,55 @@ export async function stepSpannable(ctx) {
   ssb.replace(6, 11, 'Nacre');
   assert('replace 替换指定区间', ssb.toString(), 'Hello Nacre!');
 
+  // replace / delete boundary flags matching android.text.SpannableStringBuilder
+  for (const [flag, expStart, expEnd, expLongEnd] of /** @type {const} */ ([
+    ['inclusiveInclusive', 1, 3, 4],
+    ['exclusiveInclusive', 1, 3, 4],
+    ['inclusiveExclusive', -1, -1, -1],
+    ['exclusiveExclusive', -1, -1, -1],
+  ])) {
+    const b1 = new SpannableStringBuilder('abcd');
+    const sp1 = new StyleSpan('bold');
+    b1.setSpan(sp1, 1, 3, flag);
+    b1.replace(1, 3, 'XY');
+    assert('replace(1,3,"XY") 等长整段替换 [' + flag + ']',
+           b1.getSpanStart(sp1) === expStart && b1.getSpanEnd(sp1) === expEnd, true);
+
+    const b2 = new SpannableStringBuilder('abcd');
+    const sp2 = new StyleSpan('bold');
+    b2.setSpan(sp2, 1, 3, flag);
+    b2.replace(1, 3, 'XYZ');
+    assert('replace(1,3,"XYZ") 不等长整段替换 [' + flag + ']',
+           b2.getSpanStart(sp2) === expStart && b2.getSpanEnd(sp2) === expLongEnd, true);
+  }
+  {
+    const bOverlap = new SpannableStringBuilder('abcd');
+    const inside = new StyleSpan('bold');
+    const left = new StyleSpan('italic');
+    const right = new UnderlineSpan();
+    const wrap = new StrikethroughSpan();
+    bOverlap.setSpan(inside, 1, 2, 'inclusiveInclusive');
+    bOverlap.setSpan(left, 0, 2, 'exclusiveExclusive');
+    bOverlap.setSpan(right, 2, 4, 'exclusiveExclusive');
+    bOverlap.setSpan(wrap, 0, 4, 'exclusiveExclusive');
+    bOverlap.replace(1, 3, 'XYZ');
+    assert('replace 吞并内部非空 span 后移除',
+           bOverlap.getSpanStart(inside) === -1 && bOverlap.getSpanEnd(inside) === -1, true);
+    assert('replace 左跨区间缩回到 repStart',
+           bOverlap.getSpanStart(left) === 0 && bOverlap.getSpanEnd(left) === 1, true);
+    assert('replace 右跨区间退让到 repStart + repLen',
+           bOverlap.getSpanStart(right) === 4 && bOverlap.getSpanEnd(right) === 5, true);
+    assert('replace 包裹外部区间跟随扩容',
+           bOverlap.getSpanStart(wrap) === 0 && bOverlap.getSpanEnd(wrap) === 5, true);
+
+    const bDel = new SpannableStringBuilder('abcd');
+    const gone = new StyleSpan('bold');
+    bDel.setSpan(gone, 1, 3, 'inclusiveInclusive');
+    bDel.delete(1, 3);
+    assert('delete 删空原非空 inclusiveInclusive span 后移除',
+           bDel.getSpanStart(gone) === -1 && bDel.getSpanEnd(gone) === -1, true);
+  }
+
   // removeSpan / clearSpans / clear
   ssb.removeSpan(strike);
   assert('removeSpan 后 getSpanStart=-1, flags=null',
@@ -227,6 +276,85 @@ export async function stepSpannable(ctx) {
     linkOnly.text = '已恢复普通文本';
     await sleep(200);
     assert('切回纯文本后读取为字符串', linkOnly.text, '已恢复普通文本');
+
+    // ClickableSpan must keep working when isTextSelectable is true (attach order & live toggle)
+    const selectableLink = new TextView();
+    const selSpan1 = new ClickableSpan({ color: '#1976d2' });
+    let selHits1 = 0;
+    selSpan1.addEventListener('click', (e) => {
+      if (e.target === selSpan1) selHits1++;
+    });
+    selectableLink.layout = { width: 'wrapContent' };
+    selectableLink.text = new SpannableStringBuilder().append('可选可点链接', selSpan1);
+    selectableLink.isTextSelectable = true;
+    selectableLink.paddingTop = 32;
+    selectableLink.paddingBottom = 32;
+    selectableLink.textSize = 24;
+    box.addView(selectableLink, { index: 0 });
+    await sleep(400);
+
+    console.log('[acceptance] tap 可选可点链接');
+    assert('isTextSelectable=true 后附着：ClickableSpan 点击生效', await waitFor(() => selHits1 > 0, 10000), true);
+
+    // Clear link while still selectable, then set a link again and toggle isTextSelectable live
+    selectableLink.text = '暂存纯文本';
+    await sleep(200);
+    const selSpan2 = new ClickableSpan({ color: '#1976d2' });
+    let selHits2 = 0;
+    selSpan2.addEventListener('click', (e) => {
+      if (e.target === selSpan2) selHits2++;
+    });
+    selectableLink.text = new SpannableStringBuilder().append('动态切回可点链接', selSpan2);
+    selectableLink.isTextSelectable = false;
+    selectableLink.isTextSelectable = true;
+    await sleep(300);
+
+    console.log('[acceptance] tap 动态切回可点链接');
+    assert('已附着 TextView 动态切换 isTextSelectable：ClickableSpan 点击仍生效',
+           await waitFor(() => selHits2 > 0, 10000), true);
+
+    // Changing TextView.fontScaling while attached must recompute AbsoluteSizeSpan pixel sizes
+    const scaledRich = new TextView();
+    scaledRich.layout = { width: 'wrapContent' };
+    scaledRich.text = new SpannableStringBuilder().append('富文本缩放测试', new AbsoluteSizeSpan(28));
+    scaledRich.fontScaling = true;
+
+    const fixedRich = new TextView();
+    fixedRich.layout = { width: 'wrapContent' };
+    fixedRich.text = new SpannableStringBuilder().append('富文本缩放测试', new AbsoluteSizeSpan(28));
+    fixedRich.fontScaling = false;
+
+    box.addView(scaledRich, { index: 0 });
+    box.addView(fixedRich, { index: 1 });
+    await sleep(300);
+
+    console.log('[acceptance] fontscale 2.0');
+    const richScaledUp = await waitFor(() => (
+      (activity.configuration?.fontScale ?? 1) > 1.5 &&
+      /** @type {any} */ (scaledRich).frame.height > /** @type {any} */ (fixedRich).frame.height + 4
+    ), 10000);
+    assert('系统 fontScale=2 时含 AbsoluteSizeSpan 富文本放大', richScaledUp, true);
+
+    const grownHeight = /** @type {number} */ (/** @type {any} */ (scaledRich).frame.height);
+    const fixedHeight = /** @type {number} */ (/** @type {any} */ (fixedRich).frame.height);
+
+    scaledRich.fontScaling = false;
+    const shrank = await waitFor(
+      () => Math.abs(/** @type {number} */ (/** @type {any} */ (scaledRich).frame.height) - fixedHeight) <= 2,
+      3000,
+    );
+    assert('运行时设 fontScaling=false 后 AbsoluteSizeSpan 回退 dp 大小', shrank, true);
+
+    scaledRich.fontScaling = true;
+    const regrew = await waitFor(
+      () => Math.abs(/** @type {number} */ (/** @type {any} */ (scaledRich).frame.height) - grownHeight) <= 2,
+      3000,
+    );
+    assert('运行时设回 fontScaling=true 后 AbsoluteSizeSpan 重新按 fontScale 放大', regrew, true);
+
+    console.log('[acceptance] fontscale restore');
+    const restoredScale = await waitFor(() => (activity.configuration?.fontScale ?? 2) < 1.2, 10000);
+    assert('系统字号恢复正常', restoredScale, true);
 
     activity.contentView = prev;
   }
