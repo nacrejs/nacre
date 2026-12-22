@@ -38,8 +38,8 @@ echo "Smoke test directory: $WORK"
 
 step() { echo; echo "== $1"; }
 
-step "Check the iOS/shared packages"
-node "$ROOT/scripts/release.mjs" check-ios --ios-only
+step "Check the packages"
+node "$ROOT/scripts/release.mjs" check-ios
 
 step "Pack the tarballs"
 PACKAGES="ios cli types keychain local-authentication"

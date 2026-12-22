@@ -3,6 +3,7 @@
 //
 //   node --test scripts/test/*.test.mjs
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -648,66 +649,16 @@ test('check-ios skips unbuilt maven/ on Android capability module packages', () 
   assert.match(checkAll(root, { androidBuilt: true }).join('\n'), /"files" lists maven/);
 });
 
-// ---------------------------------------------------------------- --ios-only temporary pre-releases
+// ---------------------------------------------------------------- --ios-only removed
 
-test('publish order with iosOnly leaves out @nacrejs/android and Android capability packages', () => {
-  const root = repo({
-    types: good('@nacrejs/types', 'types'),
-    ios: good('@nacrejs/ios', 'ios'),
-    cli: good('@nacrejs/cli', 'cli'),
-    camera: good('@nacrejs/camera', 'camera'),
-    android: good('@nacrejs/android', 'android'),
-    'android-push': {
-      pkg: good('@nacrejs/android-push', 'android-push').pkg,
-      files: { 'index.d.ts': 'export {};\n', 'nacre-android.json': MODULE_MANIFEST, 'LICENSE.md': LICENSE, 'README.md': '# p\n' },
-    },
-  });
-  assert.deepEqual(publishOrder(root, { iosOnly: true }).map((p) => p.name),
-                   ['@nacrejs/types', '@nacrejs/ios', '@nacrejs/cli', '@nacrejs/camera']);
-});
-
-test('set version with iosOnly updates iOS and shared packages plus project.yml, leaving Android and examples untouched', () => {
-  const root = addExamples(repo({
-    types: good('@nacrejs/types', 'types'),
-    ios: good('@nacrejs/ios', 'ios'),
-    cli: good('@nacrejs/cli', 'cli'),
-    camera: good('@nacrejs/camera', 'camera',
-                 { peerDependencies: { '@nacrejs/ios': '0.0.1', '@nacrejs/types': '0.0.1' } }),
-    android: { pkg: good('@nacrejs/android', 'android').pkg,
-               files: { 'index.d.ts': 'export {};\n', 'nacre-android.json': ANDROID_MANIFEST, 'LICENSE.md': LICENSE, 'README.md': '# a\n' } },
-    'android-push': {
-      pkg: good('@nacrejs/android-push', 'android-push',
-                { peerDependencies: { '@nacrejs/android': '0.0.1', '@nacrejs/types': '0.0.1' } }).pkg,
-      files: { 'index.d.ts': 'export {};\n', 'nacre-android.json': MODULE_MANIFEST, 'LICENSE.md': LICENSE, 'README.md': '# p\n' },
-    },
-  }), {
-    'hello/ios': example('ios', { deps: { '@nacrejs/ios': '0.0.1' } }),
-  });
-  setVersion(root, '0.1.0-beta.1', { iosOnly: true });
-  const read = (dir) => JSON.parse(fs.readFileSync(path.join(root, 'packages', dir, 'package.json'), 'utf8'));
-  assert.equal(read('types').version, '0.1.0-beta.1');
-  assert.equal(read('ios').version, '0.1.0-beta.1');
-  assert.equal(read('cli').version, '0.1.0-beta.1');
-  assert.deepEqual(read('camera').peerDependencies, { '@nacrejs/ios': '0.1.0-beta.1', '@nacrejs/types': '0.1.0-beta.1' });
-  assert.equal(read('android').version, '0.0.1');
-  assert.equal(read('android-push').version, '0.0.1');
-  assert.deepEqual(read('android-push').peerDependencies, { '@nacrejs/android': '0.0.1', '@nacrejs/types': '0.0.1' });
-  assert.equal(fs.readFileSync(path.join(root, 'packages', 'android', 'nacre-android.json'), 'utf8'), ANDROID_MANIFEST);
-  assert.equal(readJson(path.join(root, 'examples', 'hello', 'ios', 'package.json')).devDependencies['@nacrejs/ios'], '0.0.1');
-  assert.equal(fs.readFileSync(path.join(root, 'ios', 'project.yml'), 'utf8'),
-               'a:\n        MARKETING_VERSION: "0.1.0"\n        NACRE_VERSION: "0.1.0-beta.1"\nb:\n        MARKETING_VERSION: "0.1.0"\n');
-});
-
-test('check-ios with iosOnly ignores Android package version drift while still checking iOS packages', () => {
-  const root = releaseRepo({ androidVersion: '0.0.1' });
-  setVersion(root, '0.1.0-beta.1', { iosOnly: true });
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'packages', 'android', 'package.json'), 'utf8')).version, '0.0.1');
-  assert.deepEqual(checkAll(root, { androidBuilt: false, iosOnly: true }), []);
-
-  const badRoot = releaseRepo({ androidVersion: '0.0.1' });
-  setVersion(badRoot, '0.1.0-beta.1', { iosOnly: true });
-  fs.unlinkSync(path.join(badRoot, 'packages', 'types', 'README.md'));
-  const problems = checkAll(badRoot, { androidBuilt: false, iosOnly: true });
-  assert.equal(problems.length, 1);
-  assert.match(problems[0], /@nacrejs\/types: no README\.md/);
+test('CLI rejects the removed --ios-only flag across commands', () => {
+  const root = fs.realpathSync(releaseRepo());
+  const scriptCopy = path.join(root, 'scripts', 'release.mjs');
+  fs.mkdirSync(path.dirname(scriptCopy), { recursive: true });
+  fs.copyFileSync(path.resolve('scripts/release.mjs'), scriptCopy);
+  for (const args of [['version', '0.1.0', '--ios-only'], ['check-ios', '--ios-only'], ['pack', '--ios-only']]) {
+    const res = spawnSync(process.execPath, [scriptCopy, ...args], { encoding: 'utf8' });
+    assert.equal(res.status, 1, `expected exit 1 for ${args.join(' ')}`);
+    assert.match(res.stderr, /^usage: release\.mjs /);
+  }
 });
