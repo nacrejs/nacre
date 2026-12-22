@@ -79,28 +79,33 @@ internal class WebViewDomain(host: DomainHost) : Domain(host) {
     // Web views created so far; when an activity is destroyed, the ones in it are removed and
     // destroy()ed
     private val views = WeakHashMap<NacreWebView, Unit>()
+    private var closed = false
+
+    private val activityCallbacks = object : Application.ActivityLifecycleCallbacks {
+        override fun onActivityDestroyed(activity: Activity) {
+            if (closed) return
+            for (view in views.keys.toList()) {
+                if (view.context === activity) destroyView(view, "the activity was destroyed")
+            }
+        }
+        override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+        override fun onActivityStarted(activity: Activity) {}
+        override fun onActivityResumed(activity: Activity) {}
+        override fun onActivityPaused(activity: Activity) {}
+        override fun onActivityStopped(activity: Activity) {}
+        override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+    }
 
     init {
-        host.app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityDestroyed(activity: Activity) {
-                for (view in views.keys.toList()) {
-                    if (view.context !== activity) continue
-                    if (!view.closed) {
-                        abort(view, "the activity was destroyed")
-                        view.closed = true
-                    }
-                    (view.parent as? ViewGroup)?.removeView(view)
-                    view.destroy()
-                    views.remove(view)
-                }
-            }
-            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-            override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityResumed(activity: Activity) {}
-            override fun onActivityPaused(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
-            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-        })
+        host.app.registerActivityLifecycleCallbacks(activityCallbacks)
+    }
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        host.app.unregisterActivityLifecycleCallbacks(activityCallbacks)
+        for (view in views.keys.toList()) destroyView(view, "the runtime was closed")
+        views.clear()
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -343,6 +348,16 @@ internal class WebViewDomain(host: DomainHost) : Domain(host) {
         view.staleUrl = view.inFlightUrl?.takeIf { it != url }
         view.stopped = false
         view.httpStatus = null
+    }
+
+    private fun destroyView(view: NacreWebView, why: String) {
+        if (!view.closed) {
+            abort(view, why)
+            view.closed = true
+        }
+        (view.parent as? ViewGroup)?.removeView(view)
+        view.destroy()
+        views.remove(view)
     }
 
     // The pending load ends with AbortError
