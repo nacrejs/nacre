@@ -316,17 +316,6 @@ static const char* ScrollTextViewClassName(UIView* v) {
 
 namespace nacre_bridge {
 
-static void* RequireScrollTextSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool TryParseFiniteNumber(const std::string& raw, double* out) {
   size_t start = 0;
   while (start < raw.size() && (raw[start] == ' ' || raw[start] == '\t' ||
@@ -429,7 +418,7 @@ static void SetTextInputAccessoryView(nacre::NativeCall& call, UIResponder* resp
 // ---- UIScrollView ----
 
 static void ScrollView_scrollIndicatorInsets_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "scrollIndicatorInsets");
+  auto* raw = RequireBridgeSelf(call, "scrollIndicatorInsets");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
 #pragma clang diagnostic push
@@ -441,7 +430,7 @@ static void ScrollView_scrollIndicatorInsets_Get(nacre::NativeCall& call, void*)
 }
 
 static void ScrollView_scrollIndicatorInsets_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "scrollIndicatorInsets");
+  auto* raw = RequireBridgeSelf(call, "scrollIndicatorInsets");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
   nacre::JsValue val_obj = call.Arg(0);
@@ -484,7 +473,7 @@ static void ScrollTextDropZoomPartIfUnused(UIScrollView* sv) {
 }
 
 static void ScrollView_decelerationRate_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "decelerationRate");
+  auto* raw = RequireBridgeSelf(call, "decelerationRate");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
   id val = ValueForDecelerationRate(sv.decelerationRate);
@@ -496,7 +485,7 @@ static void ScrollView_decelerationRate_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ScrollView_decelerationRate_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "decelerationRate");
+  auto* raw = RequireBridgeSelf(call, "decelerationRate");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
   nacre::JsValue arg = call.Arg(0);
@@ -529,7 +518,7 @@ static void ScrollView_decelerationRate_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ScrollView_viewForZooming_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "viewForZooming");
+  auto* raw = RequireBridgeSelf(call, "viewForZooming");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
   UIView* zv = ScrollTextZoomPart(sv).zoomView;
@@ -537,7 +526,7 @@ static void ScrollView_viewForZooming_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ScrollView_viewForZooming_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "viewForZooming");
+  auto* raw = RequireBridgeSelf(call, "viewForZooming");
   if (!raw) return;
   UIScrollView* sv = (__bridge UIScrollView*)raw;
   void* view_ptr = nullptr;
@@ -587,7 +576,7 @@ void NacreScrollText_UIStackView_Ctor(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_alignment_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "alignment");
+  auto* raw = RequireBridgeSelf(call, "alignment");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   NSString* name = NameForStackAlignment(stack.alignment);
@@ -596,7 +585,7 @@ static void StackView_alignment_Get(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_alignment_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "alignment");
+  auto* raw = RequireBridgeSelf(call, "alignment");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   std::string name;
@@ -611,7 +600,7 @@ static void StackView_alignment_Set(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_spacing_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "spacing");
+  auto* raw = RequireBridgeSelf(call, "spacing");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   id val = ValueForStackSpacing(stack.spacing);
@@ -623,7 +612,7 @@ static void StackView_spacing_Get(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_spacing_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "spacing");
+  auto* raw = RequireBridgeSelf(call, "spacing");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   nacre::JsValue arg = call.Arg(0);
@@ -656,7 +645,7 @@ static void StackView_spacing_Set(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_arrangedSubviews_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "arrangedSubviews");
+  auto* raw = RequireBridgeSelf(call, "arrangedSubviews");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   NSArray<UIView*>* views = stack.arrangedSubviews;
@@ -674,7 +663,7 @@ static void StackView_arrangedSubviews_Get(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_addArrangedSubview(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "addArrangedSubview");
+  auto* raw = RequireBridgeSelf(call, "addArrangedSubview");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   void* view_ptr = nullptr;
@@ -693,7 +682,7 @@ static void StackView_addArrangedSubview(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_removeArrangedSubview(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "removeArrangedSubview");
+  auto* raw = RequireBridgeSelf(call, "removeArrangedSubview");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   void* view_ptr = nullptr;
@@ -703,7 +692,7 @@ static void StackView_removeArrangedSubview(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_insertArrangedSubview(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "insertArrangedSubview");
+  auto* raw = RequireBridgeSelf(call, "insertArrangedSubview");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   void* view_ptr = nullptr;
@@ -737,7 +726,7 @@ static void StackView_insertArrangedSubview(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_setCustomSpacing(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "setCustomSpacing");
+  auto* raw = RequireBridgeSelf(call, "setCustomSpacing");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   if (!call.HasField(1, "afterView")) {
@@ -777,7 +766,7 @@ static void StackView_setCustomSpacing(nacre::NativeCall& call, void*) {
 }
 
 static void StackView_customSpacingAfterView(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "customSpacingAfterView");
+  auto* raw = RequireBridgeSelf(call, "customSpacingAfterView");
   if (!raw) return;
   UIStackView* stack = (__bridge UIStackView*)raw;
   void* view_ptr = nullptr;
@@ -794,14 +783,14 @@ static void StackView_customSpacingAfterView(nacre::NativeCall& call, void*) {
 // ---- NSTextContainer ----
 
 static void TextContainer_maximumNumberOfLines_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "maximumNumberOfLines");
+  auto* raw = RequireBridgeSelf(call, "maximumNumberOfLines");
   if (!raw) return;
   NSTextContainer* box = (__bridge NSTextContainer*)raw;
   call.ReturnInt(static_cast<int64_t>(box.maximumNumberOfLines));
 }
 
 static void TextContainer_maximumNumberOfLines_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "maximumNumberOfLines");
+  auto* raw = RequireBridgeSelf(call, "maximumNumberOfLines");
   if (!raw) return;
   NSTextContainer* box = (__bridge NSTextContainer*)raw;
   NSUInteger lines = 0;
@@ -855,14 +844,14 @@ static bool ParseTextContentTypeOrWarn(nacre::NativeCall& call, bool* is_null,
 // ---- UITextView ----
 
 static void TextView_text_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   call.ReturnUtf16(Utf16FromNSString(tv.text ?: @""));
 }
 
 static void TextView_text_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   bool is_null = false;
@@ -872,7 +861,7 @@ static void TextView_text_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_insertText(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "insertText");
+  auto* raw = RequireBridgeSelf(call, "insertText");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   bool is_null = false;
@@ -883,7 +872,7 @@ static void TextView_insertText(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_attributedText_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   NSAttributedString* snap = [tv.attributedText copy];
@@ -891,7 +880,7 @@ static void TextView_attributedText_Get(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_attributedText_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   void* val_ptr = nullptr;
@@ -902,14 +891,14 @@ static void TextView_attributedText_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_selectedRange_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "selectedRange");
+  auto* raw = RequireBridgeSelf(call, "selectedRange");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   ReturnNSRange(call, tv.selectedRange);
 }
 
 static void TextView_selectedRange_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "selectedRange");
+  auto* raw = RequireBridgeSelf(call, "selectedRange");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   NSRange r;
@@ -918,13 +907,13 @@ static void TextView_selectedRange_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_markedTextRange_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "markedTextRange");
+  auto* raw = RequireBridgeSelf(call, "markedTextRange");
   if (!raw) return;
   ReturnMarkedTextRange(call, (__bridge UITextView*)raw);
 }
 
 static void TextView_scrollRangeToVisible(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "scrollRangeToVisible");
+  auto* raw = RequireBridgeSelf(call, "scrollRangeToVisible");
   if (!raw) return;
   UITextView* tv = (__bridge UITextView*)raw;
   NSRange r;
@@ -934,13 +923,13 @@ static void TextView_scrollRangeToVisible(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_keyboardAppearance_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   ReturnKeyboardAppearance(call, ((__bridge UITextView*)raw).keyboardAppearance);
 }
 
 static void TextView_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   UIKeyboardAppearance val;
   if (!ParseKeyboardAppearanceOrWarn(call, &val)) return;
@@ -948,13 +937,13 @@ static void TextView_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_textContentType_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   ReturnTextContentType(call, ((__bridge UITextView*)raw).textContentType);
 }
 
 static void TextView_textContentType_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   bool is_null = false;
   UITextContentType val = nil;
@@ -963,13 +952,13 @@ static void TextView_textContentType_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextView_inputAccessoryView_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   ReturnTextInputAccessoryView(call, (__bridge UITextView*)raw);
 }
 
 static void TextView_inputAccessoryView_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   SetTextInputAccessoryView(call, (__bridge UITextView*)raw);
 }
@@ -977,14 +966,14 @@ static void TextView_inputAccessoryView_Set(nacre::NativeCall& call, void*) {
 // ---- UITextField ----
 
 static void TextField_text_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   call.ReturnUtf16(Utf16FromNSString(field.text ?: @""));
 }
 
 static void TextField_text_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   bool is_null = false;
@@ -994,7 +983,7 @@ static void TextField_text_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_insertText(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "insertText");
+  auto* raw = RequireBridgeSelf(call, "insertText");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   bool is_null = false;
@@ -1005,7 +994,7 @@ static void TextField_insertText(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_attributedText_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   NSAttributedString* snap = [field.attributedText copy];
@@ -1013,7 +1002,7 @@ static void TextField_attributedText_Get(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_attributedText_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   void* val_ptr = nullptr;
@@ -1023,7 +1012,7 @@ static void TextField_attributedText_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_attributedPlaceholder_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedPlaceholder");
+  auto* raw = RequireBridgeSelf(call, "attributedPlaceholder");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   NSAttributedString* snap = [field.attributedPlaceholder copy];
@@ -1031,7 +1020,7 @@ static void TextField_attributedPlaceholder_Get(nacre::NativeCall& call, void*) 
 }
 
 static void TextField_attributedPlaceholder_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "attributedPlaceholder");
+  auto* raw = RequireBridgeSelf(call, "attributedPlaceholder");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   void* val_ptr = nullptr;
@@ -1043,7 +1032,7 @@ static void TextField_attributedPlaceholder_Set(nacre::NativeCall& call, void*) 
 }
 
 static void TextField_selectedRange_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "selectedRange");
+  auto* raw = RequireBridgeSelf(call, "selectedRange");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   UITextRange* selected = field.selectedTextRange;
@@ -1059,7 +1048,7 @@ static void TextField_selectedRange_Get(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_selectedRange_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "selectedRange");
+  auto* raw = RequireBridgeSelf(call, "selectedRange");
   if (!raw) return;
   UITextField* field = (__bridge UITextField*)raw;
   NSRange range;
@@ -1079,19 +1068,19 @@ static void TextField_selectedRange_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_markedTextRange_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "markedTextRange");
+  auto* raw = RequireBridgeSelf(call, "markedTextRange");
   if (!raw) return;
   ReturnMarkedTextRange(call, (__bridge UITextField*)raw);
 }
 
 static void TextField_keyboardAppearance_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   ReturnKeyboardAppearance(call, ((__bridge UITextField*)raw).keyboardAppearance);
 }
 
 static void TextField_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   UIKeyboardAppearance val;
   if (!ParseKeyboardAppearanceOrWarn(call, &val)) return;
@@ -1099,13 +1088,13 @@ static void TextField_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_textContentType_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   ReturnTextContentType(call, ((__bridge UITextField*)raw).textContentType);
 }
 
 static void TextField_textContentType_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   bool is_null = false;
   UITextContentType val = nil;
@@ -1114,13 +1103,13 @@ static void TextField_textContentType_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TextField_inputAccessoryView_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   ReturnTextInputAccessoryView(call, (__bridge UITextField*)raw);
 }
 
 static void TextField_inputAccessoryView_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireScrollTextSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   SetTextInputAccessoryView(call, (__bridge UITextField*)raw);
 }

@@ -211,8 +211,12 @@
   // NSData in memory forever. If the request has not finished downloading, the native layer stops
   // it as well: a stream abandoned halfway through reading ends up here
   const bodyRegistry = new FinalizationRegistry((entry) => {
+    if (typeof entry === 'number') {
+      native.fetchRelease(entry);
+      return;
+    }
     native.fetchRelease(entry.requestId);
-    if (entry.detach !== null) entry.detach();
+    entry.detach();
   });
 
   // Objects whose body is being read. The Promise returned by a read does not hold the Response, so
@@ -805,10 +809,7 @@
         onAbort = null;
         native.fetchCancel(requestId);
         const body = bodyRef === null ? undefined : bodyRef.deref();
-        if (body !== undefined) {
-          body.onSettled = null;
-          abortBody(body);
-        }
+        if (body !== undefined) abortBody(body);
       };
       addEventListenerOn(signal, 'abort', onAbort, { once: true });
       const signalRef = new WeakRef(signal);
@@ -832,11 +833,11 @@
         body.onSettled = detach;
         res[kBody] = body;
         if (signal !== null) bodyRef = new WeakRef(body);
-        bodyRegistry.register(res, { requestId, detach }, res);
-      } else {
-        if (detach !== null) detach();
-        bodyRegistry.register(res, { requestId, detach: null }, res);
+      } else if (detach !== null) {
+        detach();
+        detach = null;
       }
+      bodyRegistry.register(res, detach === null ? requestId : { requestId, detach }, res);
       return res;
     }, (err) => {
       if (detach !== null) detach();

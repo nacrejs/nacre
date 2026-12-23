@@ -203,17 +203,6 @@ static NSString* GestureNativeNumberJSON(CGFloat n) {
 
 namespace nacre_bridge {
 
-static void* RequireSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static UINavigationController* OwningNavigationController(UIGestureRecognizer* recognizer) {
   UIResponder* responder = recognizer.view.nextResponder;
   if (![responder isKindOfClass:UINavigationController.class]) return nil;
@@ -349,7 +338,7 @@ void NacreGestureNative_UIGestureRecognizer_Ctor(nacre::NativeCall& call, void*)
 // ---- UIGestureRecognizer ----
 
 static void GestureNative_view_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "view");
+  auto* raw = RequireBridgeSelf(call, "view");
   if (!raw) return;
   UIGestureRecognizer* r = (__bridge UIGestureRecognizer*)raw;
   // Back edge, not ownership: UIView owns its attached gesture recognizers.
@@ -418,7 +407,7 @@ static void GestureNative_UIView_removeGestureRecognizer(nacre::NativeCall& call
 }
 
 static void GestureNative_recognizesSimultaneouslyWith_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "recognizesSimultaneouslyWith");
+  auto* raw = RequireBridgeSelf(call, "recognizesSimultaneouslyWith");
   if (!raw) return;
   UIGestureRecognizer* r = (__bridge UIGestureRecognizer*)raw;
   NacreGestureNativeDelegate* mine =
@@ -433,7 +422,7 @@ static void GestureNative_recognizesSimultaneouslyWith_Get(nacre::NativeCall& ca
 }
 
 static void GestureNative_recognizesSimultaneouslyWith_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "recognizesSimultaneouslyWith");
+  auto* raw = RequireBridgeSelf(call, "recognizesSimultaneouslyWith");
   if (!raw) return;
   UIGestureRecognizer* r = (__bridge UIGestureRecognizer*)raw;
   std::vector<void*> ptrs;
@@ -485,13 +474,13 @@ static bool ReadNonNegativeAmount(nacre::NativeCall& call, const char* what, dou
 // ---- UITapGestureRecognizer ----
 
 static void GestureNative_Tap_numberOfTapsRequired_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTapsRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTapsRequired");
   if (!raw) return;
   call.ReturnInt(static_cast<int64_t>(((__bridge UITapGestureRecognizer*)raw).numberOfTapsRequired));
 }
 
 static void GestureNative_Tap_numberOfTapsRequired_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTapsRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTapsRequired");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "numberOfTapsRequired", &n)) return;
@@ -499,14 +488,14 @@ static void GestureNative_Tap_numberOfTapsRequired_Set(nacre::NativeCall& call, 
 }
 
 static void GestureNative_Tap_numberOfTouchesRequired_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UITapGestureRecognizer*)raw).numberOfTouchesRequired));
 }
 
 static void GestureNative_Tap_numberOfTouchesRequired_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "numberOfTouchesRequired", &n)) return;
@@ -516,14 +505,14 @@ static void GestureNative_Tap_numberOfTouchesRequired_Set(nacre::NativeCall& cal
 // ---- UILongPressGestureRecognizer ----
 
 static void GestureNative_LongPress_minimumPressDuration_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "minimumPressDuration");
+  auto* raw = RequireBridgeSelf(call, "minimumPressDuration");
   if (!raw) return;
   call.ReturnNumber(
       static_cast<double>(((__bridge UILongPressGestureRecognizer*)raw).minimumPressDuration));
 }
 
 static void GestureNative_LongPress_minimumPressDuration_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "minimumPressDuration");
+  auto* raw = RequireBridgeSelf(call, "minimumPressDuration");
   if (!raw) return;
   double amount = 0.0;
   if (!ReadNonNegativeAmount(call, "minimumPressDuration", &amount)) return;
@@ -531,14 +520,14 @@ static void GestureNative_LongPress_minimumPressDuration_Set(nacre::NativeCall& 
 }
 
 static void GestureNative_LongPress_allowableMovement_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "allowableMovement");
+  auto* raw = RequireBridgeSelf(call, "allowableMovement");
   if (!raw) return;
   call.ReturnNumber(
       static_cast<double>(((__bridge UILongPressGestureRecognizer*)raw).allowableMovement));
 }
 
 static void GestureNative_LongPress_allowableMovement_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "allowableMovement");
+  auto* raw = RequireBridgeSelf(call, "allowableMovement");
   if (!raw) return;
   double amount = 0.0;
   if (!ReadNonNegativeAmount(call, "allowableMovement", &amount)) return;
@@ -546,14 +535,14 @@ static void GestureNative_LongPress_allowableMovement_Set(nacre::NativeCall& cal
 }
 
 static void GestureNative_LongPress_numberOfTapsRequired_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTapsRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTapsRequired");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UILongPressGestureRecognizer*)raw).numberOfTapsRequired));
 }
 
 static void GestureNative_LongPress_numberOfTapsRequired_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTapsRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTapsRequired");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "numberOfTapsRequired", &n)) return;
@@ -561,14 +550,14 @@ static void GestureNative_LongPress_numberOfTapsRequired_Set(nacre::NativeCall& 
 }
 
 static void GestureNative_LongPress_numberOfTouchesRequired_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UILongPressGestureRecognizer*)raw).numberOfTouchesRequired));
 }
 
 static void GestureNative_LongPress_numberOfTouchesRequired_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "numberOfTouchesRequired", &n)) return;
@@ -578,14 +567,14 @@ static void GestureNative_LongPress_numberOfTouchesRequired_Set(nacre::NativeCal
 // ---- UIPanGestureRecognizer ----
 
 static void GestureNative_Pan_minimumNumberOfTouches_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "minimumNumberOfTouches");
+  auto* raw = RequireBridgeSelf(call, "minimumNumberOfTouches");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UIPanGestureRecognizer*)raw).minimumNumberOfTouches));
 }
 
 static void GestureNative_Pan_minimumNumberOfTouches_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "minimumNumberOfTouches");
+  auto* raw = RequireBridgeSelf(call, "minimumNumberOfTouches");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "minimumNumberOfTouches", &n)) return;
@@ -593,14 +582,14 @@ static void GestureNative_Pan_minimumNumberOfTouches_Set(nacre::NativeCall& call
 }
 
 static void GestureNative_Pan_maximumNumberOfTouches_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "maximumNumberOfTouches");
+  auto* raw = RequireBridgeSelf(call, "maximumNumberOfTouches");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UIPanGestureRecognizer*)raw).maximumNumberOfTouches));
 }
 
 static void GestureNative_Pan_maximumNumberOfTouches_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "maximumNumberOfTouches");
+  auto* raw = RequireBridgeSelf(call, "maximumNumberOfTouches");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "maximumNumberOfTouches", &n)) return;
@@ -608,7 +597,7 @@ static void GestureNative_Pan_maximumNumberOfTouches_Set(nacre::NativeCall& call
 }
 
 static void GestureNative_Pan_setTranslation(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "setTranslation");
+  auto* raw = RequireBridgeSelf(call, "setTranslation");
   if (!raw) return;
   UIPanGestureRecognizer* pan = (__bridge UIPanGestureRecognizer*)raw;
   nacre::JsValue pt = call.Arg(0);
@@ -643,14 +632,14 @@ static void GestureNative_Pan_setTranslation(nacre::NativeCall& call, void*) {
 // ---- UISwipeGestureRecognizer ----
 
 static void GestureNative_Swipe_numberOfTouchesRequired_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   call.ReturnInt(
       static_cast<int64_t>(((__bridge UISwipeGestureRecognizer*)raw).numberOfTouchesRequired));
 }
 
 static void GestureNative_Swipe_numberOfTouchesRequired_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "numberOfTouchesRequired");
+  auto* raw = RequireBridgeSelf(call, "numberOfTouchesRequired");
   if (!raw) return;
   NSUInteger n = 0;
   if (!ReadNonNegativeCount(call, "numberOfTouchesRequired", &n)) return;
@@ -674,7 +663,7 @@ static NSDictionary<NSString*, NSNumber*>* GestureNativeUIRectEdgeMaskMap(void) 
 }
 
 static void GestureNative_ScreenEdge_edges_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "edges");
+  auto* raw = RequireBridgeSelf(call, "edges");
   if (!raw) return;
   UIScreenEdgePanGestureRecognizer* edge = (__bridge UIScreenEdgePanGestureRecognizer*)raw;
   NSDictionary<NSString*, NSNumber*>* map = GestureNativeUIRectEdgeMaskMap();
@@ -692,7 +681,7 @@ static void GestureNative_ScreenEdge_edges_Get(nacre::NativeCall& call, void*) {
 }
 
 static void GestureNative_ScreenEdge_edges_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "edges");
+  auto* raw = RequireBridgeSelf(call, "edges");
   if (!raw) return;
   UIScreenEdgePanGestureRecognizer* edge = (__bridge UIScreenEdgePanGestureRecognizer*)raw;
   std::vector<std::string> names;

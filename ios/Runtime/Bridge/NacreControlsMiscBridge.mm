@@ -15,17 +15,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireMiscSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static float ClampFloat(double d) {
   if (d > FLT_MAX) return FLT_MAX;
   if (d < -FLT_MAX) return -FLT_MAX;
@@ -144,7 +133,7 @@ static bool ReadRectFields(nacre::NativeCall& call, nacre::JsValue obj, const ch
 // ---- UIProgressView ----
 
 static void Progress_setProgress(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setProgress");
+  auto* raw = RequireBridgeSelf(call, "setProgress");
   if (!raw) return;
   UIProgressView* pv = (__bridge UIProgressView*)raw;
   double progress = 0.0;
@@ -156,14 +145,14 @@ static void Progress_setProgress(nacre::NativeCall& call, void*) {
 }
 
 static void Progress_progressTintColor_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "progressTintColor");
+  auto* raw = RequireBridgeSelf(call, "progressTintColor");
   if (!raw) return;
   UIColor* c = ((__bridge UIProgressView*)raw).progressTintColor;
   call.ReturnOwnedNative("progressTintColor", {NacreKeep(c), "UIColor"});
 }
 
 static void Progress_progressTintColor_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "progressTintColor");
+  auto* raw = RequireBridgeSelf(call, "progressTintColor");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIColor", true, "progressTintColor", &ptr)) return;
@@ -175,14 +164,14 @@ static void Progress_progressTintColor_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Progress_trackTintColor_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "trackTintColor");
+  auto* raw = RequireBridgeSelf(call, "trackTintColor");
   if (!raw) return;
   UIColor* c = ((__bridge UIProgressView*)raw).trackTintColor;
   call.ReturnOwnedNative("trackTintColor", {NacreKeep(c), "UIColor"});
 }
 
 static void Progress_trackTintColor_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "trackTintColor");
+  auto* raw = RequireBridgeSelf(call, "trackTintColor");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIColor", true, "trackTintColor", &ptr)) return;
@@ -194,14 +183,14 @@ static void Progress_trackTintColor_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Progress_progressImage_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "progressImage");
+  auto* raw = RequireBridgeSelf(call, "progressImage");
   if (!raw) return;
   UIImage* img = ((__bridge UIProgressView*)raw).progressImage;
   call.ReturnOwnedNative("progressImage", {NacreKeep(img), "UIImage"});
 }
 
 static void Progress_progressImage_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "progressImage");
+  auto* raw = RequireBridgeSelf(call, "progressImage");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIImage", true, "progressImage", &ptr)) return;
@@ -213,14 +202,14 @@ static void Progress_progressImage_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Progress_trackImage_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "trackImage");
+  auto* raw = RequireBridgeSelf(call, "trackImage");
   if (!raw) return;
   UIImage* img = ((__bridge UIProgressView*)raw).trackImage;
   call.ReturnOwnedNative("trackImage", {NacreKeep(img), "UIImage"});
 }
 
 static void Progress_trackImage_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "trackImage");
+  auto* raw = RequireBridgeSelf(call, "trackImage");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIImage", true, "trackImage", &ptr)) return;
@@ -234,7 +223,7 @@ static void Progress_trackImage_Set(nacre::NativeCall& call, void*) {
 // ---- UISwitch ----
 
 static void Switch_setOn(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setOn");
+  auto* raw = RequireBridgeSelf(call, "setOn");
   if (!raw) return;
   bool on = false;
   if (!call.AsBool(0, &on)) return;
@@ -247,12 +236,12 @@ static void Switch_setOn(nacre::NativeCall& call, void*) {
 // ---- UISlider ----
 
 static void Slider_value_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "value");
+  auto* raw = RequireBridgeSelf(call, "value");
   if (!raw) return;
   call.ReturnNumber(((__bridge UISlider*)raw).value);
 }
 static void Slider_value_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "value");
+  auto* raw = RequireBridgeSelf(call, "value");
   if (!raw) return;
   double v = 0.0;
   if (!call.AsDouble(0, "value", &v)) return;
@@ -260,12 +249,12 @@ static void Slider_value_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_minimumValue_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minimumValue");
+  auto* raw = RequireBridgeSelf(call, "minimumValue");
   if (!raw) return;
   call.ReturnNumber(((__bridge UISlider*)raw).minimumValue);
 }
 static void Slider_minimumValue_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minimumValue");
+  auto* raw = RequireBridgeSelf(call, "minimumValue");
   if (!raw) return;
   double v = 0.0;
   if (!call.AsDouble(0, "minimumValue", &v)) return;
@@ -273,12 +262,12 @@ static void Slider_minimumValue_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_maximumValue_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "maximumValue");
+  auto* raw = RequireBridgeSelf(call, "maximumValue");
   if (!raw) return;
   call.ReturnNumber(((__bridge UISlider*)raw).maximumValue);
 }
 static void Slider_maximumValue_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "maximumValue");
+  auto* raw = RequireBridgeSelf(call, "maximumValue");
   if (!raw) return;
   double v = 0.0;
   if (!call.AsDouble(0, "maximumValue", &v)) return;
@@ -286,7 +275,7 @@ static void Slider_maximumValue_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_setValue(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setValue");
+  auto* raw = RequireBridgeSelf(call, "setValue");
   if (!raw) return;
   double v = 0.0;
   if (!call.AsDouble(0, "setValue", &v)) return;
@@ -297,7 +286,7 @@ static void Slider_setValue(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_setThumbImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setThumbImage");
+  auto* raw = RequireBridgeSelf(call, "setThumbImage");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -310,7 +299,7 @@ static void Slider_setThumbImage(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_setMinimumTrackImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setMinimumTrackImage");
+  auto* raw = RequireBridgeSelf(call, "setMinimumTrackImage");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -323,7 +312,7 @@ static void Slider_setMinimumTrackImage(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_setMaximumTrackImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setMaximumTrackImage");
+  auto* raw = RequireBridgeSelf(call, "setMaximumTrackImage");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -336,7 +325,7 @@ static void Slider_setMaximumTrackImage(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_thumbImageForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "thumbImageForState");
+  auto* raw = RequireBridgeSelf(call, "thumbImageForState");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -346,7 +335,7 @@ static void Slider_thumbImageForState(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_minimumTrackImageForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minimumTrackImageForState");
+  auto* raw = RequireBridgeSelf(call, "minimumTrackImageForState");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -356,7 +345,7 @@ static void Slider_minimumTrackImageForState(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_maximumTrackImageForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "maximumTrackImageForState");
+  auto* raw = RequireBridgeSelf(call, "maximumTrackImageForState");
   if (!raw) return;
   UIControlState state = UIControlStateNormal;
   std::string key;
@@ -366,7 +355,7 @@ static void Slider_maximumTrackImageForState(nacre::NativeCall& call, void*) {
 }
 
 static void Slider_thumbRectForBounds(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "thumbRectForBounds");
+  auto* raw = RequireBridgeSelf(call, "thumbRectForBounds");
   if (!raw) return;
   CGRect bounds = CGRectZero;
   if (!ReadRectFields(call, call.Arg(0), "thumbRectForBounds", &bounds)) return;
@@ -387,13 +376,13 @@ static void Slider_thumbRectForBounds(nacre::NativeCall& call, void*) {
 // ---- UIStepper ----
 
 static void Stepper_stepValue_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "stepValue");
+  auto* raw = RequireBridgeSelf(call, "stepValue");
   if (!raw) return;
   call.ReturnNumber(((__bridge UIStepper*)raw).stepValue);
 }
 
 static void Stepper_stepValue_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "stepValue");
+  auto* raw = RequireBridgeSelf(call, "stepValue");
   if (!raw) return;
   double step = 0.0;
   if (!call.AsDouble(0, "stepValue", &step)) return;
@@ -439,14 +428,14 @@ void NacreControlsMisc_UISegmentedControl_Ctor(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_selectedSegmentIndex_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "selectedSegmentIndex");
+  auto* raw = RequireBridgeSelf(call, "selectedSegmentIndex");
   if (!raw) return;
   NSInteger idx = ((__bridge UISegmentedControl*)raw).selectedSegmentIndex;
   call.ReturnInt((int64_t)(idx < 0 ? -1 : idx));
 }
 
 static void Segmented_selectedSegmentIndex_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "selectedSegmentIndex");
+  auto* raw = RequireBridgeSelf(call, "selectedSegmentIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t idx = 0;
@@ -467,7 +456,7 @@ static void Segmented_selectedSegmentIndex_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_insertSegmentWithTitle(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "insertSegmentWithTitle");
+  auto* raw = RequireBridgeSelf(call, "insertSegmentWithTitle");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   bool title_null = false;
@@ -485,7 +474,7 @@ static void Segmented_insertSegmentWithTitle(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_insertSegmentWithImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "insertSegmentWithImage");
+  auto* raw = RequireBridgeSelf(call, "insertSegmentWithImage");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   NSInteger raw_idx = 0;
@@ -501,7 +490,7 @@ static void Segmented_insertSegmentWithImage(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_removeSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "removeSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "removeSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -518,7 +507,7 @@ static void Segmented_removeSegmentAtIndex(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_removeAllSegments(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "removeAllSegments");
+  auto* raw = RequireBridgeSelf(call, "removeAllSegments");
   if (!raw) return;
   [(__bridge UISegmentedControl*)raw removeAllSegments];
   call.OwnAll("segmentImages", {});
@@ -526,7 +515,7 @@ static void Segmented_removeAllSegments(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_setTitle(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setTitle");
+  auto* raw = RequireBridgeSelf(call, "setTitle");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   bool title_null = false;
@@ -545,7 +534,7 @@ static void Segmented_setTitle(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_titleForSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "titleForSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "titleForSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -561,7 +550,7 @@ static void Segmented_titleForSegmentAtIndex(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_setImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setImage");
+  auto* raw = RequireBridgeSelf(call, "setImage");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   NSInteger raw_idx = 0;
@@ -579,7 +568,7 @@ static void Segmented_setImage(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_imageForSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "imageForSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "imageForSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -597,7 +586,7 @@ static void Segmented_imageForSegmentAtIndex(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_setWidth(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setWidth");
+  auto* raw = RequireBridgeSelf(call, "setWidth");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   double w = 0.0;
@@ -614,7 +603,7 @@ static void Segmented_setWidth(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_widthForSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "widthForSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "widthForSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -628,7 +617,7 @@ static void Segmented_widthForSegmentAtIndex(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_setContentOffset(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setContentOffset");
+  auto* raw = RequireBridgeSelf(call, "setContentOffset");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   double w = 0.0, h = 0.0;
@@ -646,7 +635,7 @@ static void Segmented_setContentOffset(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_contentOffsetForSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "contentOffsetForSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "contentOffsetForSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -662,7 +651,7 @@ static void Segmented_contentOffsetForSegmentAtIndex(nacre::NativeCall& call, vo
 }
 
 static void Segmented_setEnabled(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setEnabled");
+  auto* raw = RequireBridgeSelf(call, "setEnabled");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   bool enabled = false;
@@ -679,7 +668,7 @@ static void Segmented_setEnabled(nacre::NativeCall& call, void*) {
 }
 
 static void Segmented_isEnabledForSegmentAtIndex(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "isEnabledForSegmentAtIndex");
+  auto* raw = RequireBridgeSelf(call, "isEnabledForSegmentAtIndex");
   if (!raw) return;
   UISegmentedControl* seg = (__bridge UISegmentedControl*)raw;
   int64_t raw_idx = 0;
@@ -695,13 +684,13 @@ static void Segmented_isEnabledForSegmentAtIndex(nacre::NativeCall& call, void*)
 // ---- UIPageControl ----
 
 static void PageControl_numberOfPages_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "numberOfPages");
+  auto* raw = RequireBridgeSelf(call, "numberOfPages");
   if (!raw) return;
   call.ReturnInt((int64_t)((__bridge UIPageControl*)raw).numberOfPages);
 }
 
 static void PageControl_numberOfPages_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "numberOfPages");
+  auto* raw = RequireBridgeSelf(call, "numberOfPages");
   if (!raw) return;
   int64_t val = 0;
   if (!call.AsInt64(0, "numberOfPages", &val)) return;
@@ -711,7 +700,7 @@ static void PageControl_numberOfPages_Set(nacre::NativeCall& call, void*) {
 }
 
 static void PageControl_setIndicatorImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setIndicatorImage");
+  auto* raw = RequireBridgeSelf(call, "setIndicatorImage");
   if (!raw) return;
   UIPageControl* pc = (__bridge UIPageControl*)raw;
   NSInteger raw_page = 0;
@@ -729,7 +718,7 @@ static void PageControl_setIndicatorImage(nacre::NativeCall& call, void*) {
 }
 
 static void PageControl_indicatorImageForPage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "indicatorImageForPage");
+  auto* raw = RequireBridgeSelf(call, "indicatorImageForPage");
   if (!raw) return;
   UIPageControl* pc = (__bridge UIPageControl*)raw;
   int64_t raw_page = 0;
@@ -745,7 +734,7 @@ static void PageControl_indicatorImageForPage(nacre::NativeCall& call, void*) {
 }
 
 static void PageControl_setCurrentPageIndicatorImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setCurrentPageIndicatorImage");
+  auto* raw = RequireBridgeSelf(call, "setCurrentPageIndicatorImage");
   if (!raw) return;
   UIPageControl* pc = (__bridge UIPageControl*)raw;
   NSInteger raw_page = 0;
@@ -763,7 +752,7 @@ static void PageControl_setCurrentPageIndicatorImage(nacre::NativeCall& call, vo
 }
 
 static void PageControl_currentPageIndicatorImageForPage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "currentPageIndicatorImageForPage");
+  auto* raw = RequireBridgeSelf(call, "currentPageIndicatorImageForPage");
   if (!raw) return;
   UIPageControl* pc = (__bridge UIPageControl*)raw;
   int64_t raw_page = 0;
@@ -779,7 +768,7 @@ static void PageControl_currentPageIndicatorImageForPage(nacre::NativeCall& call
 }
 
 static void PageControl_sizeForNumberOfPages(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "sizeForNumberOfPages");
+  auto* raw = RequireBridgeSelf(call, "sizeForNumberOfPages");
   if (!raw) return;
   UIPageControl* pc = (__bridge UIPageControl*)raw;
   int64_t val = 0;
@@ -857,14 +846,14 @@ static bool PickerNotWheels(UIDatePickerStyle style) {
 }
 
 static void DatePicker_date_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "date");
+  auto* raw = RequireBridgeSelf(call, "date");
   if (!raw) return;
   NSDate* d = ((__bridge UIDatePicker*)raw).date;
   call.ReturnDateMs(std::round(d.timeIntervalSince1970 * 1000.0));
 }
 
 static void DatePicker_date_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "date");
+  auto* raw = RequireBridgeSelf(call, "date");
   if (!raw) return;
   bool is_null = false;
   double ms = 0.0;
@@ -873,7 +862,7 @@ static void DatePicker_date_Set(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_setDate(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "setDate");
+  auto* raw = RequireBridgeSelf(call, "setDate");
   if (!raw) return;
   bool is_null = false;
   double ms = 0.0;
@@ -886,7 +875,7 @@ static void DatePicker_setDate(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_minimumDate_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minimumDate");
+  auto* raw = RequireBridgeSelf(call, "minimumDate");
   if (!raw) return;
   NSDate* d = ((__bridge UIDatePicker*)raw).minimumDate;
   if (d == nil) { call.ReturnNull(); return; }
@@ -894,7 +883,7 @@ static void DatePicker_minimumDate_Get(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_minimumDate_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minimumDate");
+  auto* raw = RequireBridgeSelf(call, "minimumDate");
   if (!raw) return;
   bool is_null = false;
   double ms = 0.0;
@@ -904,7 +893,7 @@ static void DatePicker_minimumDate_Set(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_maximumDate_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "maximumDate");
+  auto* raw = RequireBridgeSelf(call, "maximumDate");
   if (!raw) return;
   NSDate* d = ((__bridge UIDatePicker*)raw).maximumDate;
   if (d == nil) { call.ReturnNull(); return; }
@@ -912,7 +901,7 @@ static void DatePicker_maximumDate_Get(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_maximumDate_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "maximumDate");
+  auto* raw = RequireBridgeSelf(call, "maximumDate");
   if (!raw) return;
   bool is_null = false;
   double ms = 0.0;
@@ -922,13 +911,13 @@ static void DatePicker_maximumDate_Set(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_datePickerMode_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "datePickerMode");
+  auto* raw = RequireBridgeSelf(call, "datePickerMode");
   if (!raw) return;
   call.ReturnString(PickerModeToName(((__bridge UIDatePicker*)raw).datePickerMode).UTF8String);
 }
 
 static void DatePicker_datePickerMode_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "datePickerMode");
+  auto* raw = RequireBridgeSelf(call, "datePickerMode");
   if (!raw) return;
   UIDatePicker* picker = (__bridge UIDatePicker*)raw;
   std::string mode_str;
@@ -951,14 +940,14 @@ static void DatePicker_datePickerMode_Set(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_preferredDatePickerStyle_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "preferredDatePickerStyle");
+  auto* raw = RequireBridgeSelf(call, "preferredDatePickerStyle");
   if (!raw) return;
   call.ReturnString(
       PickerStyleToName(((__bridge UIDatePicker*)raw).preferredDatePickerStyle).UTF8String);
 }
 
 static void DatePicker_preferredDatePickerStyle_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "preferredDatePickerStyle");
+  auto* raw = RequireBridgeSelf(call, "preferredDatePickerStyle");
   if (!raw) return;
   UIDatePicker* picker = (__bridge UIDatePicker*)raw;
   std::string style_str;
@@ -981,13 +970,13 @@ static void DatePicker_preferredDatePickerStyle_Set(nacre::NativeCall& call, voi
 }
 
 static void DatePicker_countDownDuration_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "countDownDuration");
+  auto* raw = RequireBridgeSelf(call, "countDownDuration");
   if (!raw) return;
   call.ReturnNumber(((__bridge UIDatePicker*)raw).countDownDuration);
 }
 
 static void DatePicker_countDownDuration_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "countDownDuration");
+  auto* raw = RequireBridgeSelf(call, "countDownDuration");
   if (!raw) return;
   UIDatePicker* picker = (__bridge UIDatePicker*)raw;
   double seconds = 0.0;
@@ -1007,13 +996,13 @@ static void DatePicker_countDownDuration_Set(nacre::NativeCall& call, void*) {
 }
 
 static void DatePicker_minuteInterval_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minuteInterval");
+  auto* raw = RequireBridgeSelf(call, "minuteInterval");
   if (!raw) return;
   call.ReturnInt((int64_t)((__bridge UIDatePicker*)raw).minuteInterval);
 }
 
 static void DatePicker_minuteInterval_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMiscSelf(call, "minuteInterval");
+  auto* raw = RequireBridgeSelf(call, "minuteInterval");
   if (!raw) return;
   int64_t interval = 0;
   if (!call.AsInt64(0, "minuteInterval", &interval)) return;

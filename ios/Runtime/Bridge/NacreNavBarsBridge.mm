@@ -24,17 +24,6 @@ static const void* kNacreNavBarsSearchBarDelegateKey = &kNacreNavBarsSearchBarDe
 
 namespace nacre_bridge {
 
-static const char* NavBarsControllerClassName(UIViewController* vc) {
-  if ([vc isKindOfClass:UINavigationController.class]) return "UINavigationController";
-  if ([vc isKindOfClass:UITabBarController.class]) return "UITabBarController";
-  if ([vc isKindOfClass:UIAlertController.class]) return "UIAlertController";
-  if ([vc isKindOfClass:UIActivityViewController.class]) return "UIActivityViewController";
-  if ([vc isKindOfClass:NSClassFromString(@"UIImagePickerController")]) {
-    return "UIImagePickerController";
-  }
-  return "UIViewController";
-}
-
 static const char* NavBarsAccessoryClassName(UIView* view) {
   if ([view isKindOfClass:UIToolbar.class]) return "UIToolbar";
   if ([view isKindOfClass:UISearchBar.class]) return "UISearchBar";
@@ -69,7 +58,7 @@ static const char* NavBarsAccessoryClassName(UIView* view) {
 - (void)emit:(NSString*)type from:(UINavigationController*)nav with:(UIViewController*)vc {
   if (![self.types containsObject:type]) return;
   nacre_bridge::NacreEmitEventWithObject(nav, "UINavigationController", type, vc,
-                                         nacre_bridge::NavBarsControllerClassName(vc),
+                                         nacre_bridge::BridgeControllerClassName(vc),
                                          "UINavigationControllerEvent");
 }
 
@@ -118,7 +107,7 @@ static const char* NavBarsAccessoryClassName(UIView* view) {
   if (![self.types containsObject:@"tabselect"]) return;
   nacre_bridge::NacreEmitEventWithObject(tabBarController, "UITabBarController", @"tabselect",
                                          viewController,
-                                         nacre_bridge::NavBarsControllerClassName(viewController),
+                                         nacre_bridge::BridgeControllerClassName(viewController),
                                          "UITabBarControllerEvent");
 }
 
@@ -167,17 +156,6 @@ static const char* NavBarsAccessoryClassName(UIView* view) {
 
 namespace nacre_bridge {
 
-static void* RequireNavBarsSelf(nacre::NativeCall& call, const char* what) {
-  void* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool IsJsUndefined(nacre::NativeCall& call, nacre::JsValue v) {
   return !call.IsStringValue(v) && call.DescribeValue(v) == "undefined";
 }
@@ -206,7 +184,7 @@ static std::vector<nacre::NativeObjectRef> SyncNavViewControllersOwnership(
   wrapped.reserve(list.count);
   const bool in_transition = (nav.transitionCoordinator != nil);
   for (UIViewController* vc in list) {
-    nacre::NativeObjectRef ref{NacreKeep(vc), NavBarsControllerClassName(vc)};
+    nacre::NativeObjectRef ref{NacreKeep(vc), BridgeControllerClassName(vc)};
     refs.push_back(ref);
     nacre::JsValue js = call.WrapObject(ref);
     if (in_transition) call.OwnOne("viewControllers", js);
@@ -224,7 +202,7 @@ static std::vector<nacre::NativeObjectRef> SyncTabViewControllersOwnership(
   refs.reserve(list.count);
   wrapped.reserve(list.count);
   for (UIViewController* vc in list) {
-    nacre::NativeObjectRef ref{NacreKeep(vc), NavBarsControllerClassName(vc)};
+    nacre::NativeObjectRef ref{NacreKeep(vc), BridgeControllerClassName(vc)};
     refs.push_back(ref);
     wrapped.push_back(call.WrapObject(ref));
   }
@@ -241,7 +219,7 @@ BOOL NacreNavKeepsPopWhenBarHidden(UINavigationController* nav) {
 
 template <typename T>
 static void Bar_tintColor_Get(nacre::NativeCall& call) {
-  auto* raw = RequireNavBarsSelf(call, "tintColor");
+  auto* raw = RequireBridgeSelf(call, "tintColor");
   if (!raw) return;
   T* bar = (__bridge T*)raw;
   call.ReturnOwnedNative("tintColor", {NacreKeep(bar.tintColor), "UIColor"});
@@ -249,7 +227,7 @@ static void Bar_tintColor_Get(nacre::NativeCall& call) {
 
 template <typename T>
 static void Bar_tintColor_Set(nacre::NativeCall& call) {
-  auto* raw = RequireNavBarsSelf(call, "tintColor");
+  auto* raw = RequireBridgeSelf(call, "tintColor");
   if (!raw) return;
   T* bar = (__bridge T*)raw;
   void* val_ptr = nullptr;
@@ -362,7 +340,7 @@ void NacreNavBars_UIBarButtonItem_Ctor(nacre::NativeCall& call, void*) {
 }
 
 static void BarButtonItem_style_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "style");
+  auto* raw = RequireBridgeSelf(call, "style");
   if (!raw) return;
   UIBarButtonItem* item = (__bridge UIBarButtonItem*)raw;
   NSString* name = NameForBarButtonItemStyle(item.style);
@@ -371,7 +349,7 @@ static void BarButtonItem_style_Get(nacre::NativeCall& call, void*) {
 }
 
 static void BarButtonItem_style_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "style");
+  auto* raw = RequireBridgeSelf(call, "style");
   if (!raw) return;
   UIBarButtonItem* item = (__bridge UIBarButtonItem*)raw;
   std::string name;
@@ -455,14 +433,14 @@ static bool ReadBarButtonItemArray(nacre::NativeCall& call, const char* what,
 }
 
 static void NavItem_leftBarButtonItems_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "leftBarButtonItems");
+  auto* raw = RequireBridgeSelf(call, "leftBarButtonItems");
   if (!raw) return;
   NavItem_barButtonItems_Get(call, "leftBarButtonItems",
                              ((__bridge UINavigationItem*)raw).leftBarButtonItems);
 }
 
 static void NavItem_leftBarButtonItems_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "leftBarButtonItems");
+  auto* raw = RequireBridgeSelf(call, "leftBarButtonItems");
   if (!raw) return;
   NSMutableArray<UIBarButtonItem*>* list = nil;
   std::vector<nacre::JsValue> wrapped;
@@ -472,14 +450,14 @@ static void NavItem_leftBarButtonItems_Set(nacre::NativeCall& call, void*) {
 }
 
 static void NavItem_rightBarButtonItems_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "rightBarButtonItems");
+  auto* raw = RequireBridgeSelf(call, "rightBarButtonItems");
   if (!raw) return;
   NavItem_barButtonItems_Get(call, "rightBarButtonItems",
                              ((__bridge UINavigationItem*)raw).rightBarButtonItems);
 }
 
 static void NavItem_rightBarButtonItems_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "rightBarButtonItems");
+  auto* raw = RequireBridgeSelf(call, "rightBarButtonItems");
   if (!raw) return;
   NSMutableArray<UIBarButtonItem*>* list = nil;
   std::vector<nacre::JsValue> wrapped;
@@ -545,13 +523,13 @@ static bool ReadViewControllerArray(nacre::NativeCall& call, int index, const ch
 }
 
 static void NavController_viewControllers_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "viewControllers");
+  auto* raw = RequireBridgeSelf(call, "viewControllers");
   if (!raw) return;
   call.ReturnNativeArray(SyncNavViewControllersOwnership(call, (__bridge UINavigationController*)raw));
 }
 
 static void NavController_viewControllers_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "viewControllers");
+  auto* raw = RequireBridgeSelf(call, "viewControllers");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   bool is_null = false;
@@ -570,29 +548,29 @@ static void NavController_viewControllers_Set(nacre::NativeCall& call, void*) {
 }
 
 static void NavController_topViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "topViewController");
+  auto* raw = RequireBridgeSelf(call, "topViewController");
   if (!raw) return;
   UIViewController* vc = ((__bridge UINavigationController*)raw).topViewController;
-  call.ReturnOwnedNative("topViewController", {NacreKeep(vc), NavBarsControllerClassName(vc)});
+  call.ReturnOwnedNative("topViewController", {NacreKeep(vc), BridgeControllerClassName(vc)});
 }
 
 static void NavController_visibleViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "visibleViewController");
+  auto* raw = RequireBridgeSelf(call, "visibleViewController");
   if (!raw) return;
   UIViewController* vc = ((__bridge UINavigationController*)raw).visibleViewController;
-  call.ReturnOwnedNative("visibleViewController", {NacreKeep(vc), NavBarsControllerClassName(vc)});
+  call.ReturnOwnedNative("visibleViewController", {NacreKeep(vc), BridgeControllerClassName(vc)});
 }
 
 static void NavController_keepsInteractivePopGestureWhenBarHidden_Get(nacre::NativeCall& call,
                                                                      void*) {
-  auto* raw = RequireNavBarsSelf(call, "keepsInteractivePopGestureWhenBarHidden");
+  auto* raw = RequireBridgeSelf(call, "keepsInteractivePopGestureWhenBarHidden");
   if (!raw) return;
   call.ReturnBool(NacreNavKeepsPopWhenBarHidden((__bridge UINavigationController*)raw));
 }
 
 static void NavController_keepsInteractivePopGestureWhenBarHidden_Set(nacre::NativeCall& call,
                                                                      void*) {
-  auto* raw = RequireNavBarsSelf(call, "keepsInteractivePopGestureWhenBarHidden");
+  auto* raw = RequireBridgeSelf(call, "keepsInteractivePopGestureWhenBarHidden");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   bool keeps = false;
@@ -605,7 +583,7 @@ static void NavController_keepsInteractivePopGestureWhenBarHidden_Set(nacre::Nat
 }
 
 static void NavController_pushViewController(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "pushViewController");
+  auto* raw = RequireBridgeSelf(call, "pushViewController");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   void* vc_ptr = nullptr;
@@ -623,7 +601,7 @@ static void NavController_pushViewController(nacre::NativeCall& call, void*) {
 }
 
 static void NavController_popViewController(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "popViewController");
+  auto* raw = RequireBridgeSelf(call, "popViewController");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   bool animated = false;
@@ -631,20 +609,20 @@ static void NavController_popViewController(nacre::NativeCall& call, void*) {
   UIViewController* popped = [nav popViewControllerAnimated:animated];
   SyncNavViewControllersOwnership(call, nav);
   if (popped == nil) call.ReturnNull();
-  else call.ReturnNative({NacreKeep(popped), NavBarsControllerClassName(popped)});
+  else call.ReturnNative({NacreKeep(popped), BridgeControllerClassName(popped)});
 }
 
 static void ReturnPoppedControllers(nacre::NativeCall& call, NSArray<UIViewController*>* popped) {
   std::vector<nacre::NativeObjectRef> refs;
   refs.reserve(popped.count);
   for (UIViewController* vc in popped) {
-    refs.push_back({NacreKeep(vc), NavBarsControllerClassName(vc)});
+    refs.push_back({NacreKeep(vc), BridgeControllerClassName(vc)});
   }
   call.ReturnNativeArray(refs);
 }
 
 static void NavController_popToViewController(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "popToViewController");
+  auto* raw = RequireBridgeSelf(call, "popToViewController");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   void* vc_ptr = nullptr;
@@ -658,7 +636,7 @@ static void NavController_popToViewController(nacre::NativeCall& call, void*) {
 }
 
 static void NavController_popToRootViewController(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "popToRootViewController");
+  auto* raw = RequireBridgeSelf(call, "popToRootViewController");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   bool animated = false;
@@ -669,7 +647,7 @@ static void NavController_popToRootViewController(nacre::NativeCall& call, void*
 }
 
 static void NavController_setViewControllers(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "setViewControllers");
+  auto* raw = RequireBridgeSelf(call, "setViewControllers");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   bool is_null = false;
@@ -691,7 +669,7 @@ static void NavController_setViewControllers(nacre::NativeCall& call, void*) {
 }
 
 static void NavController_setNavigationBarHidden(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "setNavigationBarHidden");
+  auto* raw = RequireBridgeSelf(call, "setNavigationBarHidden");
   if (!raw) return;
   bool hidden = false;
   if (!call.AsBool(0, &hidden)) return;
@@ -702,7 +680,7 @@ static void NavController_setNavigationBarHidden(nacre::NativeCall& call, void*)
 }
 
 static void NavController_setToolbarHidden(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "setToolbarHidden");
+  auto* raw = RequireBridgeSelf(call, "setToolbarHidden");
   if (!raw) return;
   bool hidden = false;
   if (!call.AsBool(0, &hidden)) return;
@@ -713,7 +691,7 @@ static void NavController_setToolbarHidden(nacre::NativeCall& call, void*) {
 }
 
 static void NavController_showViewController(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "showViewController");
+  auto* raw = RequireBridgeSelf(call, "showViewController");
   if (!raw) return;
   UINavigationController* nav = (__bridge UINavigationController*)raw;
   void* vc_ptr = nullptr;
@@ -874,13 +852,13 @@ void NacreNavBars_UITabBarController_Ctor(nacre::NativeCall& call, void*) {
 }
 
 static void TabController_viewControllers_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "viewControllers");
+  auto* raw = RequireBridgeSelf(call, "viewControllers");
   if (!raw) return;
   call.ReturnNativeArray(SyncTabViewControllersOwnership(call, (__bridge UITabBarController*)raw));
 }
 
 static void TabController_viewControllers_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "viewControllers");
+  auto* raw = RequireBridgeSelf(call, "viewControllers");
   if (!raw) return;
   UITabBarController* tabs = (__bridge UITabBarController*)raw;
   bool is_null = false;
@@ -894,7 +872,7 @@ static void TabController_viewControllers_Set(nacre::NativeCall& call, void*) {
 }
 
 static void TabController_setViewControllers(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "setViewControllers");
+  auto* raw = RequireBridgeSelf(call, "setViewControllers");
   if (!raw) return;
   UITabBarController* tabs = (__bridge UITabBarController*)raw;
   bool is_null = false;
@@ -911,15 +889,15 @@ static void TabController_setViewControllers(nacre::NativeCall& call, void*) {
 }
 
 static void TabController_selectedViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "selectedViewController");
+  auto* raw = RequireBridgeSelf(call, "selectedViewController");
   if (!raw) return;
   UIViewController* vc = ((__bridge UITabBarController*)raw).selectedViewController;
   if (vc == nil) call.ReturnNull();
-  else call.ReturnNative({NacreKeep(vc), NavBarsControllerClassName(vc)});
+  else call.ReturnNative({NacreKeep(vc), BridgeControllerClassName(vc)});
 }
 
 static void TabController_selectedViewController_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "selectedViewController");
+  auto* raw = RequireBridgeSelf(call, "selectedViewController");
   if (!raw) return;
   UITabBarController* tabs = (__bridge UITabBarController*)raw;
   void* ptr = nullptr;
@@ -933,14 +911,14 @@ static void TabController_selectedViewController_Set(nacre::NativeCall& call, vo
 }
 
 static void TabController_selectedIndex_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "selectedIndex");
+  auto* raw = RequireBridgeSelf(call, "selectedIndex");
   if (!raw) return;
   NSUInteger idx = ((__bridge UITabBarController*)raw).selectedIndex;
   call.ReturnInt(idx == NSNotFound ? -1 : static_cast<int64_t>(idx));
 }
 
 static void TabController_selectedIndex_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "selectedIndex");
+  auto* raw = RequireBridgeSelf(call, "selectedIndex");
   if (!raw) return;
   UITabBarController* tabs = (__bridge UITabBarController*)raw;
   int64_t index = 0;
@@ -983,13 +961,13 @@ static bool ReadToolbarItems(nacre::NativeCall& call, const char* what,
 }
 
 static void Toolbar_items_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "items");
+  auto* raw = RequireBridgeSelf(call, "items");
   if (!raw) return;
   NavItem_barButtonItems_Get(call, "items", ((__bridge UIToolbar*)raw).items);
 }
 
 static void Toolbar_items_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "items");
+  auto* raw = RequireBridgeSelf(call, "items");
   if (!raw) return;
   bool is_null = false;
   NSMutableArray<UIBarButtonItem*>* list = nil;
@@ -1000,7 +978,7 @@ static void Toolbar_items_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Toolbar_setItems(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "setItems");
+  auto* raw = RequireBridgeSelf(call, "setItems");
   if (!raw) return;
   bool is_null = false;
   NSMutableArray<UIBarButtonItem*>* list = nil;
@@ -1024,14 +1002,14 @@ static void Toolbar_tintColor_Set(nacre::NativeCall& call, void*) {
 // ---- UISearchBar ----
 
 static void SearchBar_text_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   NSString* s = ((__bridge UISearchBar*)raw).text;
   call.ReturnUtf16(Utf16FromNSString(s ?: @""));
 }
 
 static void SearchBar_text_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "text");
+  auto* raw = RequireBridgeSelf(call, "text");
   if (!raw) return;
   bool is_null = false;
   std::u16string u16;
@@ -1040,7 +1018,7 @@ static void SearchBar_text_Set(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_scopeButtonTitles_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "scopeButtonTitles");
+  auto* raw = RequireBridgeSelf(call, "scopeButtonTitles");
   if (!raw) return;
   NSArray<NSString*>* titles = ((__bridge UISearchBar*)raw).scopeButtonTitles ?: @[];
   std::vector<std::string> out;
@@ -1052,7 +1030,7 @@ static void SearchBar_scopeButtonTitles_Get(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_scopeButtonTitles_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "scopeButtonTitles");
+  auto* raw = RequireBridgeSelf(call, "scopeButtonTitles");
   if (!raw) return;
   UISearchBar* bar = (__bridge UISearchBar*)raw;
   bool is_null = false;
@@ -1076,21 +1054,21 @@ static void SearchBar_scopeButtonTitles_Set(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_searchTextField_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "searchTextField");
+  auto* raw = RequireBridgeSelf(call, "searchTextField");
   if (!raw) return;
   UISearchBar* bar = (__bridge UISearchBar*)raw;
   call.ReturnOwnedNative("searchTextField", {NacreKeep(bar.searchTextField), "UITextField"});
 }
 
 static void SearchBar_inputAccessoryView_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   UIView* acc = ((__bridge UISearchBar*)raw).inputAccessoryView;
   call.ReturnOwnedNative("inputAccessoryView", {NacreKeep(acc), NavBarsAccessoryClassName(acc)});
 }
 
 static void SearchBar_inputAccessoryView_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "inputAccessoryView");
+  auto* raw = RequireBridgeSelf(call, "inputAccessoryView");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIView", true, "inputAccessoryView", &ptr)) return;
@@ -1099,7 +1077,7 @@ static void SearchBar_inputAccessoryView_Set(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_keyboardAppearance_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   NSString* name = NameForKeyboardAppearance(((__bridge UISearchBar*)raw).keyboardAppearance);
   if (name == nil) call.ReturnNull();
@@ -1107,7 +1085,7 @@ static void SearchBar_keyboardAppearance_Get(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "keyboardAppearance");
+  auto* raw = RequireBridgeSelf(call, "keyboardAppearance");
   if (!raw) return;
   std::string name;
   if (!call.AsString(0, &name)) return;
@@ -1121,7 +1099,7 @@ static void SearchBar_keyboardAppearance_Set(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_textContentType_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   NSString* name = NameForTextContentType(((__bridge UISearchBar*)raw).textContentType);
   if (name == nil) call.ReturnNull();
@@ -1129,7 +1107,7 @@ static void SearchBar_textContentType_Get(nacre::NativeCall& call, void*) {
 }
 
 static void SearchBar_textContentType_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireNavBarsSelf(call, "textContentType");
+  auto* raw = RequireBridgeSelf(call, "textContentType");
   if (!raw) return;
   UISearchBar* bar = (__bridge UISearchBar*)raw;
   if (call.IsNullOrUndefined(0)) {

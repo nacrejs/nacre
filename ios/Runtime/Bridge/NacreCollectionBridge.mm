@@ -123,16 +123,7 @@ static NSIndexPath* ReadIndexPathValue(nacre::NativeCall& call, nacre::JsValue v
 
 static bool ReadCGPointValue(nacre::NativeCall& call, nacre::JsValue v, const char* what,
                              CGPoint* out) {
-  if (!call.IsObjectValue(v)) {
-    call.ThrowTypeError(std::string(what) + " must be a CGPoint");
-    return false;
-  }
-  double x = 0;
-  double y = 0;
-  if (!call.ReadDoubleField(v, "x", (std::string(what) + ".x").c_str(), &x)) return false;
-  if (!call.ReadDoubleField(v, "y", (std::string(what) + ".y").c_str(), &y)) return false;
-  *out = CGPointMake(x, y);
-  return true;
+  return ReadBridgeCGPointValue(call, v, what, out, true);
 }
 
 static void ReturnNSIndexPathOrNull(nacre::NativeCall& call, NSIndexPath* path) {

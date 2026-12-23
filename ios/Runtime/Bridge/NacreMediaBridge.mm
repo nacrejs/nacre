@@ -12,17 +12,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireMediaSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool ReadMaxPixelSizePositive(nacre::NativeCall& call, int index, const char* what,
                                      bool allowScale, bool* outHasScale, CGFloat* outScale,
                                      CGFloat* outMaxPixelSize) {
@@ -137,7 +126,7 @@ static void Image_Static_imageWithData(nacre::NativeCall& call, void*) {
 // ---- UIImage animated properties & instance methods ----
 
 static void Image_duration_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "duration");
+  auto* raw = RequireBridgeSelf(call, "duration");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   NacreImageFrames* frames = NacreFramesOfImage(image);
@@ -145,7 +134,7 @@ static void Image_duration_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Image_images_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "images");
+  auto* raw = RequireBridgeSelf(call, "images");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   NSArray<UIImage*>* frames = NacreFramesOfImage(image).images;
@@ -167,7 +156,7 @@ static void Image_images_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Image_frameDurations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "frameDurations");
+  auto* raw = RequireBridgeSelf(call, "frameDurations");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   NacreImageFrames* frames = NacreFramesOfImage(image);
@@ -182,7 +171,7 @@ static void Image_frameDurations_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Image_loopCount_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "loopCount");
+  auto* raw = RequireBridgeSelf(call, "loopCount");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   NacreImageFrames* frames = NacreFramesOfImage(image);
@@ -198,7 +187,7 @@ static void Image_loopCount_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Image_resizableImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "resizableImage");
+  auto* raw = RequireBridgeSelf(call, "resizableImage");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   if (call.ArgCount() == 0 || call.IsNullOrUndefined(0) ||
@@ -234,7 +223,7 @@ static void Image_resizableImage(nacre::NativeCall& call, void*) {
 }
 
 static void Image_imageWithRenderingMode(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "imageWithRenderingMode");
+  auto* raw = RequireBridgeSelf(call, "imageWithRenderingMode");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   std::string mode_str;
@@ -249,7 +238,7 @@ static void Image_imageWithRenderingMode(nacre::NativeCall& call, void*) {
 }
 
 static void Image_pngData(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "pngData");
+  auto* raw = RequireBridgeSelf(call, "pngData");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   NSData* data = UIImagePNGRepresentation(image);
@@ -264,7 +253,7 @@ static void Image_pngData(nacre::NativeCall& call, void*) {
 }
 
 static void Image_jpegData(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "jpegData");
+  auto* raw = RequireBridgeSelf(call, "jpegData");
   if (!raw) return;
   UIImage* image = (__bridge UIImage*)raw;
   double quality = 1.0;
@@ -304,7 +293,7 @@ static void Image_jpegData(nacre::NativeCall& call, void*) {
 // ---- UIImageView ----
 
 static void ImageView_image_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "image");
+  auto* raw = RequireBridgeSelf(call, "image");
   if (!raw) return;
   UIImageView* iv = (__bridge UIImageView*)raw;
   UIImage* image = iv.image;
@@ -316,7 +305,7 @@ static void ImageView_image_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ImageView_image_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "image");
+  auto* raw = RequireBridgeSelf(call, "image");
   if (!raw) return;
   UIImageView* iv = (__bridge UIImageView*)raw;
   void* img_ptr = nullptr;
@@ -327,7 +316,7 @@ static void ImageView_image_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ImageView_highlightedImage_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "highlightedImage");
+  auto* raw = RequireBridgeSelf(call, "highlightedImage");
   if (!raw) return;
   UIImageView* iv = (__bridge UIImageView*)raw;
   UIImage* image = iv.highlightedImage;
@@ -339,7 +328,7 @@ static void ImageView_highlightedImage_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ImageView_highlightedImage_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "highlightedImage");
+  auto* raw = RequireBridgeSelf(call, "highlightedImage");
   if (!raw) return;
   UIImageView* iv = (__bridge UIImageView*)raw;
   void* img_ptr = nullptr;
@@ -350,13 +339,13 @@ static void ImageView_highlightedImage_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ImageView_isHighlighted_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "isHighlighted");
+  auto* raw = RequireBridgeSelf(call, "isHighlighted");
   if (!raw) return;
   call.ReturnBool(((__bridge UIImageView*)raw).isHighlighted);
 }
 
 static void ImageView_isHighlighted_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireMediaSelf(call, "isHighlighted");
+  auto* raw = RequireBridgeSelf(call, "isHighlighted");
   if (!raw) return;
   bool val = false;
   if (!call.AsBool(0, &val)) return;

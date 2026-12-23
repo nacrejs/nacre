@@ -32,7 +32,7 @@ static std::string DescribeException(const char* where, NSException* e) {
   NSString* text = [NSString stringWithFormat:@"%s raised %@: %@", where, e.name,
                                               e.reason ?: @"(no reason)"];
   WriteRuntimeLog([@"native exception caught, " stringByAppendingString:text]);
-  return text.UTF8String;
+  return NacreUTF8(text);
 }
 
 // `where` is only used in the error message and the log. `error` may be nullptr (that entry point
@@ -1315,35 +1315,6 @@ nacre::NativeObjectRef CreateBlob(
     }
     return true;
   }
-  if ([object isKindOfClass:UIBarButtonItem.class]) {
-    UIBarButtonItem* item = (UIBarButtonItem*)object;
-    NSString* name = @(type.c_str());
-    if (!IsBarButtonEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-    NSMutableDictionary<NSString*, NacreControlTarget*>* table =
-        objc_getAssociatedObject(item, kNacreControlTargetsKey);
-    if (table == nil) {
-      table = [NSMutableDictionary dictionary];
-      objc_setAssociatedObject(item, kNacreControlTargetsKey, table,
-                               OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    }
-    if (on) {
-      if (table[name] != nil) return true;
-      NacreControlTarget* target = [NacreControlTarget new];
-      target.runtime = self;
-      target.type = name;
-      table[name] = target;
-      // target is weak, so the trampoline is held by the associated object above
-      item.target = target;
-      item.action = @selector(fireBarButton:);
-    } else if (table[name] != nil) {
-      item.target = nil;
-      item.action = nil;
-      [table removeObjectForKey:name];
-    }
-    return true;
-  }
   if ([object isKindOfClass:NSURLSessionWebSocketTask.class]) {
     // Only validate the name. The delegate always fires; with no listeners dispatchEvent is
     // naturally a no-op
@@ -1386,38 +1357,6 @@ nacre::NativeObjectRef CreateBlob(
           @try { nacre_bridge::NacreRemoveDelegatePart(pc, d); } @catch (NSException*) {}
         }
         objc_setAssociatedObject(vc, kNacrePresentationDelegateKey, nil,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-      }
-    }
-    return true;
-  }
-  if ([object isKindOfClass:UIScrollView.class]) {
-    UIScrollView* sv = (UIScrollView*)object;
-    NSString* name = @(type.c_str());
-    if (!IsScrollEventName(name)) {
-      return NacreSubscribed::UnknownEvent;
-    }
-    NacreScrollDelegate* d =
-        objc_getAssociatedObject(sv, kNacreScrollDelegateKey);
-    if (on) {
-      if (d == nil) {
-        d = [NacreScrollDelegate new];
-        d.runtime = self;
-        d.types = [NSMutableSet set];
-        objc_setAssociatedObject(sv, kNacreScrollDelegateKey, d,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        // Don't assign sv.delegate directly: other domains may need this slot too (list events and
-        // scroll events share the same delegate), so add to it and let the forwarding object
-        // distribute
-        NacreAddDelegatePart(sv, d);
-      }
-      [d.types addObject:name];
-    } else if (d != nil) {
-      [d.types removeObject:name];
-      // When no listener remains, remove the delegate and go back to zero overhead
-      if (d.types.count == 0) {
-        NacreRemoveDelegatePart(sv, d);
-        objc_setAssociatedObject(sv, kNacreScrollDelegateKey, nil,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
       }
     }

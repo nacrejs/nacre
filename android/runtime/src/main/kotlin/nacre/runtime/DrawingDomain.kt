@@ -9,7 +9,6 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.Rect
@@ -17,9 +16,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
 import android.graphics.Typeface
-import android.os.Build
 import org.json.JSONObject
-import java.util.Locale
 
 internal class NacreCanvas(val bitmap: Bitmap) {
     val canvas: Canvas = Canvas(bitmap)
@@ -86,28 +83,8 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
 
     // Reuses the enum names registered by ImageDomain (bitmapTileMode, porterDuffMode) for runtime
     // parsing without double-registering their table names.
-    private val tileModes: EnumTable<Shader.TileMode> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            EnumTable(
-                "clamp" to Shader.TileMode.CLAMP,
-                "repeat" to Shader.TileMode.REPEAT,
-                "mirror" to Shader.TileMode.MIRROR,
-                "decal" to Shader.TileMode.DECAL,
-            )
-        } else {
-            EnumTable(
-                "clamp" to Shader.TileMode.CLAMP,
-                "repeat" to Shader.TileMode.REPEAT,
-                "mirror" to Shader.TileMode.MIRROR,
-            )
-        }
-
-    private fun camel(name: String): String {
-        val parts = name.lowercase(Locale.ROOT).split('_')
-        return parts.first() + parts.drop(1).joinToString("") { it.replaceFirstChar(Char::uppercase) }
-    }
-
-    private val porterDuffModes = EnumTable(*PorterDuff.Mode.values().map { camel(it.name) to it }.toTypedArray())
+    private val tileModes = DrawingEnums.tileModes
+    private val porterDuffModes = DrawingEnums.porterDuffModes
 
     override val enums: Map<String, EnumTable<*>> = mapOf(
         "paintStyle" to paintStyles,
@@ -121,14 +98,9 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
 
     // ---- Validation helpers ----
 
-    private fun float(v: Any?, what: String): Float {
-        val d = v as? Double ?: throw NacreTypeError("$what must be a number")
-        if (!d.isFinite()) throw NacreTypeError("$what must be a finite number")
-        return d.toFloat()
-    }
+    private fun float(v: Any?, what: String): Float = requireFiniteFloat(v, what)
 
-    private fun int(v: Any?, what: String): Int =
-        (v as? Double)?.toInt() ?: throw NacreTypeError("$what must be a number")
+    private fun int(v: Any?, what: String): Int = requireFiniteInt(v, what)
 
     private fun bool(v: Any?, what: String): Boolean =
         v as? Boolean ?: throw NacreTypeError("$what must be a boolean")
@@ -362,67 +334,73 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
             "reset" -> p.reset()
             "rewind" -> p.rewind()
             "close" -> p.close()
-            "moveTo" -> p.moveTo(float(args[0], "x"), float(args[1], "y"))
-            "rMoveTo" -> p.rMoveTo(float(args[0], "dx"), float(args[1], "dy"))
-            "lineTo" -> p.lineTo(float(args[0], "x"), float(args[1], "y"))
-            "rLineTo" -> p.rLineTo(float(args[0], "dx"), float(args[1], "dy"))
-            "quadTo" -> p.quadTo(float(args[0], "x1"), float(args[1], "y1"), float(args[2], "x2"), float(args[3], "y2"))
-            "rQuadTo" -> p.rQuadTo(float(args[0], "dx1"), float(args[1], "dy1"), float(args[2], "dx2"), float(args[3], "dy2"))
+            "moveTo" -> p.moveTo(float(args.getOrNull(0), "x"), float(args.getOrNull(1), "y"))
+            "rMoveTo" -> p.rMoveTo(float(args.getOrNull(0), "dx"), float(args.getOrNull(1), "dy"))
+            "lineTo" -> p.lineTo(float(args.getOrNull(0), "x"), float(args.getOrNull(1), "y"))
+            "rLineTo" -> p.rLineTo(float(args.getOrNull(0), "dx"), float(args.getOrNull(1), "dy"))
+            "quadTo" -> p.quadTo(
+                float(args.getOrNull(0), "x1"), float(args.getOrNull(1), "y1"),
+                float(args.getOrNull(2), "x2"), float(args.getOrNull(3), "y2"),
+            )
+            "rQuadTo" -> p.rQuadTo(
+                float(args.getOrNull(0), "dx1"), float(args.getOrNull(1), "dy1"),
+                float(args.getOrNull(2), "dx2"), float(args.getOrNull(3), "dy2"),
+            )
             "cubicTo" -> p.cubicTo(
-                float(args[0], "x1"), float(args[1], "y1"),
-                float(args[2], "x2"), float(args[3], "y2"),
-                float(args[4], "x3"), float(args[5], "y3"),
+                float(args.getOrNull(0), "x1"), float(args.getOrNull(1), "y1"),
+                float(args.getOrNull(2), "x2"), float(args.getOrNull(3), "y2"),
+                float(args.getOrNull(4), "x3"), float(args.getOrNull(5), "y3"),
             )
             "rCubicTo" -> p.rCubicTo(
-                float(args[0], "dx1"), float(args[1], "dy1"),
-                float(args[2], "dx2"), float(args[3], "dy2"),
-                float(args[4], "dx3"), float(args[5], "dy3"),
+                float(args.getOrNull(0), "dx1"), float(args.getOrNull(1), "dy1"),
+                float(args.getOrNull(2), "dx2"), float(args.getOrNull(3), "dy2"),
+                float(args.getOrNull(4), "dx3"), float(args.getOrNull(5), "dy3"),
             )
             "arcTo" -> p.arcTo(
-                float(args[0], "left"), float(args[1], "top"),
-                float(args[2], "right"), float(args[3], "bottom"),
-                float(args[4], "startAngle"), float(args[5], "sweepAngle"),
-                bool(args[6], "forceMoveTo"),
+                float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                float(args.getOrNull(4), "startAngle"), float(args.getOrNull(5), "sweepAngle"),
+                bool(args.getOrNull(6), "forceMoveTo"),
             )
             "addRect" -> p.addRect(
-                float(args[0], "left"), float(args[1], "top"),
-                float(args[2], "right"), float(args[3], "bottom"),
-                pathDirections.forArgument("direction", args[4]),
+                float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                pathDirections.forArgument("direction", args.getOrNull(4)),
             )
             "addRoundRect" -> {
-                val radii = floatArrayOrNull(args[4], "radii")
+                val radii = floatArrayOrNull(args.getOrNull(4), "radii")
                     ?: throw NacreTypeError("addRoundRect: radii must be an array")
-                val dir = pathDirections.forArgument("direction", args[5])
+                val dir = pathDirections.forArgument("direction", args.getOrNull(5))
                 when (radii.size) {
-                    2 -> p.addRoundRect(float(args[0], "left"), float(args[1], "top"),
-                                        float(args[2], "right"), float(args[3], "bottom"), radii[0], radii[1], dir)
-                    8 -> p.addRoundRect(float(args[0], "left"), float(args[1], "top"),
-                                        float(args[2], "right"), float(args[3], "bottom"), radii, dir)
+                    2 -> p.addRoundRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                                        float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"), radii[0], radii[1], dir)
+                    8 -> p.addRoundRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                                        float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"), radii, dir)
                     else -> throw NacreTypeError("addRoundRect: expected 2 or 8 radii")
                 }
             }
             "addOval" -> p.addOval(
-                float(args[0], "left"), float(args[1], "top"),
-                float(args[2], "right"), float(args[3], "bottom"),
-                pathDirections.forArgument("direction", args[4]),
+                float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                pathDirections.forArgument("direction", args.getOrNull(4)),
             )
             "addCircle" -> p.addCircle(
-                float(args[0], "x"), float(args[1], "y"), float(args[2], "radius"),
-                pathDirections.forArgument("direction", args[3]),
+                float(args.getOrNull(0), "x"), float(args.getOrNull(1), "y"), float(args.getOrNull(2), "radius"),
+                pathDirections.forArgument("direction", args.getOrNull(3)),
             )
             "addArc" -> p.addArc(
-                float(args[0], "left"), float(args[1], "top"),
-                float(args[2], "right"), float(args[3], "bottom"),
-                float(args[4], "startAngle"), float(args[5], "sweepAngle"),
+                float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                float(args.getOrNull(4), "startAngle"), float(args.getOrNull(5), "sweepAngle"),
             )
             "addPath" -> {
                 val src = objects.getOrNull(0) as? Path ?: throw NacreTypeError("addPath: expected a Path")
-                p.addPath(src, float(args[1], "dx"), float(args[2], "dy"))
+                p.addPath(src, float(args.getOrNull(1), "dx"), float(args.getOrNull(2), "dy"))
             }
-            "offset" -> p.offset(float(args[0], "dx"), float(args[1], "dy"))
+            "offset" -> p.offset(float(args.getOrNull(0), "dx"), float(args.getOrNull(1), "dy"))
             "op" -> {
                 val other = objects.getOrNull(0) as? Path ?: throw NacreTypeError("op: expected a Path")
-                return p.op(other, pathOps.forArgument("op", args[1])).toString()
+                return p.op(other, pathOps.forArgument("op", args.getOrNull(1))).toString()
             }
             "computeBounds" -> {
                 val r = RectF()
@@ -455,30 +433,30 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
                 val count = if (args.getOrNull(1) == null) {
                     c.saveLayer(null, paint)
                 } else {
-                    c.saveLayer(float(args[1], "left"), float(args[2], "top"),
-                                float(args[3], "right"), float(args[4], "bottom"), paint)
+                    c.saveLayer(float(args.getOrNull(1), "left"), float(args.getOrNull(2), "top"),
+                                float(args.getOrNull(3), "right"), float(args.getOrNull(4), "bottom"), paint)
                 }
                 return count.toString()
             }
             "restore" -> c.restore()
-            "restoreToCount" -> c.restoreToCount(int(args[0], "saveCount"))
-            "translate" -> c.translate(float(args[0], "dx"), float(args[1], "dy"))
+            "restoreToCount" -> c.restoreToCount(int(args.getOrNull(0), "saveCount"))
+            "translate" -> c.translate(float(args.getOrNull(0), "dx"), float(args.getOrNull(1), "dy"))
             "scale" -> {
-                val sx = float(args[0], "sx")
-                val sy = float(args[1], "sy")
+                val sx = float(args.getOrNull(0), "sx")
+                val sy = float(args.getOrNull(1), "sy")
                 if (args.getOrNull(2) == null) c.scale(sx, sy)
-                else c.scale(sx, sy, float(args[2], "px"), float(args[3], "py"))
+                else c.scale(sx, sy, float(args.getOrNull(2), "px"), float(args.getOrNull(3), "py"))
             }
             "rotate" -> {
-                val deg = float(args[0], "degrees")
+                val deg = float(args.getOrNull(0), "degrees")
                 if (args.getOrNull(1) == null) c.rotate(deg)
-                else c.rotate(deg, float(args[1], "px"), float(args[2], "py"))
+                else c.rotate(deg, float(args.getOrNull(1), "px"), float(args.getOrNull(2), "py"))
             }
-            "skew" -> c.skew(float(args[0], "sx"), float(args[1], "sy"))
-            "clipRect" -> return c.clipRect(float(args[0], "left"), float(args[1], "top"),
-                                           float(args[2], "right"), float(args[3], "bottom")).toString()
-            "clipOutRect" -> return c.clipOutRect(float(args[0], "left"), float(args[1], "top"),
-                                                 float(args[2], "right"), float(args[3], "bottom")).toString()
+            "skew" -> c.skew(float(args.getOrNull(0), "sx"), float(args.getOrNull(1), "sy"))
+            "clipRect" -> return c.clipRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                                           float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom")).toString()
+            "clipOutRect" -> return c.clipOutRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                                                 float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom")).toString()
             "clipPath" -> {
                 val path = objects.getOrNull(0) as? Path ?: throw NacreTypeError("clipPath: expected a Path")
                 @Suppress("DEPRECATION")
@@ -489,45 +467,45 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
                 return c.clipOutPath(path).toString()
             }
             "drawColor" -> {
-                val argb = color(args[0], "color")
-                val mode = porterDuffModes.forArgument("mode", args[1])
+                val argb = color(args.getOrNull(0), "color")
+                val mode = porterDuffModes.forArgument("mode", args.getOrNull(1))
                 c.drawColor(argb, mode)
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawPoint" -> {
-                c.drawPoint(float(args[0], "x"), float(args[1], "y"), paintAt(2))
+                c.drawPoint(float(args.getOrNull(0), "x"), float(args.getOrNull(1), "y"), paintAt(2))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawLine" -> {
-                c.drawLine(float(args[0], "startX"), float(args[1], "startY"),
-                           float(args[2], "stopX"), float(args[3], "stopY"), paintAt(4))
+                c.drawLine(float(args.getOrNull(0), "startX"), float(args.getOrNull(1), "startY"),
+                           float(args.getOrNull(2), "stopX"), float(args.getOrNull(3), "stopY"), paintAt(4))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawRect" -> {
-                c.drawRect(float(args[0], "left"), float(args[1], "top"),
-                           float(args[2], "right"), float(args[3], "bottom"), paintAt(4))
+                c.drawRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                           float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"), paintAt(4))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawRoundRect" -> {
-                c.drawRoundRect(float(args[0], "left"), float(args[1], "top"),
-                                float(args[2], "right"), float(args[3], "bottom"),
-                                float(args[4], "rx"), float(args[5], "ry"), paintAt(6))
+                c.drawRoundRect(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                                float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                                float(args.getOrNull(4), "rx"), float(args.getOrNull(5), "ry"), paintAt(6))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawCircle" -> {
-                c.drawCircle(float(args[0], "cx"), float(args[1], "cy"), float(args[2], "radius"), paintAt(3))
+                c.drawCircle(float(args.getOrNull(0), "cx"), float(args.getOrNull(1), "cy"), float(args.getOrNull(2), "radius"), paintAt(3))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawOval" -> {
-                c.drawOval(float(args[0], "left"), float(args[1], "top"),
-                           float(args[2], "right"), float(args[3], "bottom"), paintAt(4))
+                c.drawOval(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                           float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"), paintAt(4))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawArc" -> {
-                c.drawArc(float(args[0], "left"), float(args[1], "top"),
-                          float(args[2], "right"), float(args[3], "bottom"),
-                          float(args[4], "startAngle"), float(args[5], "sweepAngle"),
-                          bool(args[6], "useCenter"), paintAt(7))
+                c.drawArc(float(args.getOrNull(0), "left"), float(args.getOrNull(1), "top"),
+                          float(args.getOrNull(2), "right"), float(args.getOrNull(3), "bottom"),
+                          float(args.getOrNull(4), "startAngle"), float(args.getOrNull(5), "sweepAngle"),
+                          bool(args.getOrNull(6), "useCenter"), paintAt(7))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawPath" -> {
@@ -537,31 +515,31 @@ internal class DrawingDomain(host: DomainHost) : Domain(host) {
             }
             "drawBitmap" -> {
                 val bmp = requireSourceBitmap(objects.getOrNull(0), "drawBitmap")
-                c.drawBitmap(bmp, float(args[1], "left"), float(args[2], "top"), optPaintAt(3))
+                c.drawBitmap(bmp, float(args.getOrNull(1), "left"), float(args.getOrNull(2), "top"), optPaintAt(3))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawBitmapRect" -> {
                 val bmp = requireSourceBitmap(objects.getOrNull(0), "drawBitmapRect")
-                val src = if (args[1] == null) null else Rect(
-                    int(args[1], "src.left"), int(args[2], "src.top"),
-                    int(args[3], "src.right"), int(args[4], "src.bottom"),
+                val src = if (args.getOrNull(1) == null) null else Rect(
+                    int(args.getOrNull(1), "src.left"), int(args.getOrNull(2), "src.top"),
+                    int(args.getOrNull(3), "src.right"), int(args.getOrNull(4), "src.bottom"),
                 )
                 val dst = RectF(
-                    float(args[5], "dst.left"), float(args[6], "dst.top"),
-                    float(args[7], "dst.right"), float(args[8], "dst.bottom"),
+                    float(args.getOrNull(5), "dst.left"), float(args.getOrNull(6), "dst.top"),
+                    float(args.getOrNull(7), "dst.right"), float(args.getOrNull(8), "dst.bottom"),
                 )
                 c.drawBitmap(bmp, src, dst, optPaintAt(9))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawText" -> {
                 val text = args.getOrNull(0) as? String ?: throw NacreTypeError("drawText: text must be a string")
-                c.drawText(text, float(args[1], "x"), float(args[2], "y"), paintAt(3))
+                c.drawText(text, float(args.getOrNull(1), "x"), float(args.getOrNull(2), "y"), paintAt(3))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             "drawTextOnPath" -> {
                 val text = args.getOrNull(0) as? String ?: throw NacreTypeError("drawTextOnPath: text must be a string")
                 val path = objects.getOrNull(1) as? Path ?: throw NacreTypeError("drawTextOnPath: expected a Path")
-                c.drawTextOnPath(text, path, float(args[2], "hOffset"), float(args[3], "vOffset"), paintAt(4))
+                c.drawTextOnPath(text, path, float(args.getOrNull(2), "hOffset"), float(args.getOrNull(3), "vOffset"), paintAt(4))
                 BitmapPlaces.redraw(nc.bitmap)
             }
             else -> return null

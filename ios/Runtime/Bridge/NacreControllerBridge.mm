@@ -1,29 +1,12 @@
 // Handwritten C++ native bindings and extensions for UIViewController:
 //   - NacreViewController allocation for page override support (orientation / status bar)
-//   - ControllerClassName wrapper dispatch for presentedViewController / presentingViewController / parentViewController
+//   - BridgeControllerClassName wrapper dispatch for presentedViewController / presentingViewController / parentViewController
 //   - view (readonly), tabBarItem (null_resettable ownership refresh)
 //   - Page override properties (supportedInterfaceOrientations, preferredInterfaceOrientationForPresentation,
 //     prefersInterfaceOrientationLocked, prefersStatusBarHidden, preferredStatusBarStyle)
 #import "NacreBridge.h"
 
 namespace nacre_bridge {
-
-static void* RequireSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-      ? std::string(what) + ": this object is not connected to a scene yet"
-      : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
-static const char* ControllerClassName(UIViewController* vc) {
-  if ([vc isKindOfClass:UINavigationController.class]) return "UINavigationController";
-  if ([vc isKindOfClass:UITabBarController.class]) return "UITabBarController";
-  return "UIViewController";
-}
 
 void NacreController_UIViewController_Ctor(nacre::NativeCall& call, void*) {
   // Allocate NacreViewController (defined in NacrePageOverrides.mm) so UIKit invokes our
@@ -34,48 +17,48 @@ void NacreController_UIViewController_Ctor(nacre::NativeCall& call, void*) {
 }
 
 static void Controller_view_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "view");
+  auto* raw = RequireBridgeSelf(call, "view");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   call.ReturnOwnedNative("view", {NacreKeep(vc.view), "UIView"});
 }
 
 static void Controller_presentedViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "presentedViewController");
+  auto* raw = RequireBridgeSelf(call, "presentedViewController");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   UIViewController* presented = vc.presentedViewController;
   call.ReturnOwnedNative("presentedViewController",
-                         {NacreKeep(presented), ControllerClassName(presented)});
+                         {NacreKeep(presented), BridgeControllerClassName(presented)});
 }
 
 static void Controller_presentingViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "presentingViewController");
+  auto* raw = RequireBridgeSelf(call, "presentingViewController");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   UIViewController* presenting = vc.presentingViewController;
   call.ReturnOwnedNative("presentingViewController",
-                         {NacreKeep(presenting), ControllerClassName(presenting)});
+                         {NacreKeep(presenting), BridgeControllerClassName(presenting)});
 }
 
 static void Controller_parentViewController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "parentViewController");
+  auto* raw = RequireBridgeSelf(call, "parentViewController");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   UIViewController* parent = vc.parentViewController;
   call.ReturnOwnedNative("parentViewController",
-                         {NacreKeep(parent), ControllerClassName(parent)});
+                         {NacreKeep(parent), BridgeControllerClassName(parent)});
 }
 
 static void Controller_tabBarItem_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "tabBarItem");
+  auto* raw = RequireBridgeSelf(call, "tabBarItem");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   call.ReturnOwnedNative("tabBarItem", {NacreKeep(vc.tabBarItem), "UITabBarItem"});
 }
 
 static void Controller_tabBarItem_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "tabBarItem");
+  auto* raw = RequireBridgeSelf(call, "tabBarItem");
   if (!raw) return;
   void* item_ptr = nullptr;
   if (!call.AsNative(0, "UITabBarItem", true, "tabBarItem", &item_ptr)) return;
@@ -105,20 +88,20 @@ static void WritePageOverride(nacre::NativeCall& call, UIViewController* vc,
 }
 
 static void Controller_supportedInterfaceOrientations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "supportedInterfaceOrientations");
+  auto* raw = RequireBridgeSelf(call, "supportedInterfaceOrientations");
   if (!raw) return;
   id val = NacreDomainRead((__bridge UIViewController*)raw, @"supportedInterfaceOrientations");
   std::vector<std::string> out;
   if ([val isKindOfClass:NSArray.class]) {
     for (id item in (NSArray*)val) {
-      if ([item isKindOfClass:NSString.class]) out.push_back(((NSString*)item).UTF8String);
+      if ([item isKindOfClass:NSString.class]) out.push_back(NacreUTF8((NSString*)item));
     }
   }
   call.ReturnStringArray(out);
 }
 
 static void Controller_supportedInterfaceOrientations_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "supportedInterfaceOrientations");
+  auto* raw = RequireBridgeSelf(call, "supportedInterfaceOrientations");
   if (!raw) return;
   std::vector<std::string> names;
   if (!call.AsStringArray(0, "supportedInterfaceOrientations", &names)) return;
@@ -130,17 +113,17 @@ static void Controller_supportedInterfaceOrientations_Set(nacre::NativeCall& cal
 
 static void Controller_preferredInterfaceOrientationForPresentation_Get(
     nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "preferredInterfaceOrientationForPresentation");
+  auto* raw = RequireBridgeSelf(call, "preferredInterfaceOrientationForPresentation");
   if (!raw) return;
   id val = NacreDomainRead((__bridge UIViewController*)raw,
                            @"preferredInterfaceOrientationForPresentation");
   NSString* str = [val isKindOfClass:NSString.class] ? (NSString*)val : @"unknown";
-  call.ReturnString(str.UTF8String);
+  call.ReturnString(NacreUTF8(str));
 }
 
 static void Controller_preferredInterfaceOrientationForPresentation_Set(
     nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "preferredInterfaceOrientationForPresentation");
+  auto* raw = RequireBridgeSelf(call, "preferredInterfaceOrientationForPresentation");
   if (!raw) return;
   std::string name;
   if (!call.AsString(0, &name)) return;
@@ -149,14 +132,14 @@ static void Controller_preferredInterfaceOrientationForPresentation_Set(
 }
 
 static void Controller_prefersInterfaceOrientationLocked_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "prefersInterfaceOrientationLocked");
+  auto* raw = RequireBridgeSelf(call, "prefersInterfaceOrientationLocked");
   if (!raw) return;
   id val = NacreDomainRead((__bridge UIViewController*)raw, @"prefersInterfaceOrientationLocked");
   call.ReturnBool([val boolValue]);
 }
 
 static void Controller_prefersInterfaceOrientationLocked_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "prefersInterfaceOrientationLocked");
+  auto* raw = RequireBridgeSelf(call, "prefersInterfaceOrientationLocked");
   if (!raw) return;
   bool b = false;
   if (!call.AsBool(0, &b)) return;
@@ -165,14 +148,14 @@ static void Controller_prefersInterfaceOrientationLocked_Set(nacre::NativeCall& 
 }
 
 static void Controller_prefersStatusBarHidden_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "prefersStatusBarHidden");
+  auto* raw = RequireBridgeSelf(call, "prefersStatusBarHidden");
   if (!raw) return;
   id val = NacreDomainRead((__bridge UIViewController*)raw, @"prefersStatusBarHidden");
   call.ReturnBool([val boolValue]);
 }
 
 static void Controller_prefersStatusBarHidden_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "prefersStatusBarHidden");
+  auto* raw = RequireBridgeSelf(call, "prefersStatusBarHidden");
   if (!raw) return;
   bool b = false;
   if (!call.AsBool(0, &b)) return;
@@ -180,15 +163,15 @@ static void Controller_prefersStatusBarHidden_Set(nacre::NativeCall& call, void*
 }
 
 static void Controller_preferredStatusBarStyle_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "preferredStatusBarStyle");
+  auto* raw = RequireBridgeSelf(call, "preferredStatusBarStyle");
   if (!raw) return;
   id val = NacreDomainRead((__bridge UIViewController*)raw, @"preferredStatusBarStyle");
   NSString* str = [val isKindOfClass:NSString.class] ? (NSString*)val : @"default";
-  call.ReturnString(str.UTF8String);
+  call.ReturnString(NacreUTF8(str));
 }
 
 static void Controller_preferredStatusBarStyle_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "preferredStatusBarStyle");
+  auto* raw = RequireBridgeSelf(call, "preferredStatusBarStyle");
   if (!raw) return;
   std::string name;
   if (!call.AsString(0, &name)) return;

@@ -9,34 +9,38 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.constraintlayout.widget.ConstraintLayout
-import java.util.WeakHashMap
 
 internal fun interface TouchInterceptHandler {
     fun onIntercept(group: ViewGroup, ev: MotionEvent, superIntercept: Boolean): Boolean
 }
 
-internal object TouchInterceptHook {
-    private val handlers = WeakHashMap<ViewGroup, TouchInterceptHandler>()
+internal interface TouchInterceptable {
+    var touchInterceptHandler: TouchInterceptHandler?
+}
 
-    fun set(group: ViewGroup, handler: TouchInterceptHandler?) {
-        if (handler == null) handlers.remove(group) else handlers[group] = handler
+internal class NacreLinearLayout(context: Context) : LinearLayout(context), TouchInterceptable {
+    override var touchInterceptHandler: TouchInterceptHandler? = null
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return touchInterceptHandler?.onIntercept(this, ev, superIntercept) ?: superIntercept
     }
-
-    fun shouldIntercept(group: ViewGroup, ev: MotionEvent, superIntercept: Boolean): Boolean =
-        handlers[group]?.onIntercept(group, ev, superIntercept) ?: superIntercept
 }
 
-internal class NacreLinearLayout(context: Context) : LinearLayout(context) {
-    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean =
-        TouchInterceptHook.shouldIntercept(this, ev, super.onInterceptTouchEvent(ev))
+internal class NacreFrameLayout(context: Context) : FrameLayout(context), TouchInterceptable {
+    override var touchInterceptHandler: TouchInterceptHandler? = null
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return touchInterceptHandler?.onIntercept(this, ev, superIntercept) ?: superIntercept
+    }
 }
 
-internal class NacreFrameLayout(context: Context) : FrameLayout(context) {
-    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean =
-        TouchInterceptHook.shouldIntercept(this, ev, super.onInterceptTouchEvent(ev))
-}
+internal class NacreConstraintLayout(context: Context) : ConstraintLayout(context), TouchInterceptable {
+    override var touchInterceptHandler: TouchInterceptHandler? = null
 
-internal class NacreConstraintLayout(context: Context) : ConstraintLayout(context) {
-    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean =
-        TouchInterceptHook.shouldIntercept(this, ev, super.onInterceptTouchEvent(ev))
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return touchInterceptHandler?.onIntercept(this, ev, superIntercept) ?: superIntercept
+    }
 }

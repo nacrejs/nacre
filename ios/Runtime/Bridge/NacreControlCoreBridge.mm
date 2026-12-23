@@ -8,17 +8,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireControlSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool ParseControlStateNames(nacre::NativeCall& call,
                                    const std::vector<std::string>& names,
                                    NSString* what,
@@ -59,7 +48,7 @@ static bool ReadForStateOption(nacre::NativeCall& call, const char* what,
 // ---- UIControl ----
 
 static void ControlState_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "state");
+  auto* raw = RequireBridgeSelf(call, "state");
   if (!raw) return;
   UIControl* control = (__bridge UIControl*)raw;
   NSArray<NSString*>* names = NamesInControlState(control.state);
@@ -75,7 +64,7 @@ static void ControlState_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ControlSendActionsForControlEvents(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "sendActionsForControlEvents");
+  auto* raw = RequireBridgeSelf(call, "sendActionsForControlEvents");
   if (!raw) return;
   UIControl* control = (__bridge UIControl*)raw;
   std::vector<std::string> names;
@@ -109,7 +98,7 @@ static void ButtonWithType(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonSetTitle(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "setTitle");
+  auto* raw = RequireBridgeSelf(call, "setTitle");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   bool title_null = false;
@@ -124,7 +113,7 @@ static void ButtonSetTitle(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonSetTitleColor(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "setTitleColor");
+  auto* raw = RequireBridgeSelf(call, "setTitleColor");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   UIControlState state = UIControlStateNormal;
@@ -140,7 +129,7 @@ static void ButtonSetTitleColor(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonSetImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "setImage");
+  auto* raw = RequireBridgeSelf(call, "setImage");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   UIControlState state = UIControlStateNormal;
@@ -156,7 +145,7 @@ static void ButtonSetImage(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonSetBackgroundImage(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "setBackgroundImage");
+  auto* raw = RequireBridgeSelf(call, "setBackgroundImage");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   UIControlState state = UIControlStateNormal;
@@ -172,7 +161,7 @@ static void ButtonSetBackgroundImage(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonTitleForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "titleForState");
+  auto* raw = RequireBridgeSelf(call, "titleForState");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   std::string state_name;
@@ -186,7 +175,7 @@ static void ButtonTitleForState(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonTitleColorForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "titleColorForState");
+  auto* raw = RequireBridgeSelf(call, "titleColorForState");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   std::string state_name;
@@ -200,7 +189,7 @@ static void ButtonTitleColorForState(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonImageForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "imageForState");
+  auto* raw = RequireBridgeSelf(call, "imageForState");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   std::string state_name;
@@ -214,7 +203,7 @@ static void ButtonImageForState(nacre::NativeCall& call, void*) {
 }
 
 static void ButtonBackgroundImageForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireControlSelf(call, "backgroundImageForState");
+  auto* raw = RequireBridgeSelf(call, "backgroundImageForState");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   std::string state_name;

@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   fail, isPlainObject, copyDir, loadPlatformPackage, readLanguages, localized, findPackage, relativePath,
-  findEntry, copyIfChanged, projectState, writeStamp, removeStamp, findExecutable, run, shown,
+  findEntry, copyIfChanged, projectState, writeStamp, removeStamp, resolveDeploymentTarget, findExecutable, run, shown,
 } = require('./common.js');
 const { ICON_NAME, LAUNCH_STORYBOARD, findIcon, writeIcon, findLaunchScreen, writeLaunchScreen } =
   require('./ios-icon-launch.js');
@@ -503,7 +503,7 @@ name: ${yamlValue(name)}
 options:
   bundleIdPrefix: ${yamlValue(config.bundleId.split('.').slice(0, -1).join('.') || 'app')}
   deploymentTarget:
-    iOS: ${yamlValue(config.deploymentTarget || MANIFEST.deploymentTarget)}
+    iOS: ${yamlValue(resolveDeploymentTarget(config, MANIFEST).minimum)}
   createIntermediateGroups: true${languageOption}
 
 ${references}targets:
@@ -583,6 +583,7 @@ function generate(projectDir, config, options) {
   // If the config has errors, stop before touching any file
   const capabilities = findCapabilities(projectDir);
   const project = readProjectConfig(config, capabilities);
+  resolveDeploymentTarget(config, MANIFEST);
   const icon = findIcon(projectDir);
   const launch = findLaunchScreen(projectDir, config);
   const entry = findEntry(projectDir, config);
@@ -672,7 +673,7 @@ function generate(projectDir, config, options) {
     if (out.status !== 0) fail('xcodegen generate failed in ' + iosDir + '; its output is above');
   }
   writeStamp(iosDir, 'ios', runtime.mode === 'source' ? { mode: 'source', path: runtime.path } : { mode: 'framework' },
-             projectState(projectDir, 'ios', MANIFEST.js.assets));
+             projectState(projectDir, 'ios', MANIFEST.js.assets, { runtimeMode: runtime.mode }));
 
   console.log('Generated ' + shown(iosDir) + ' (runtime: ' + runtime.mode + ')');
   console.log('Capability packages: ' + (capabilities.length

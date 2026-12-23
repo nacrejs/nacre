@@ -54,16 +54,7 @@ static bool HasDefinedField(nacre::NativeCall& call, nacre::JsValue obj, const c
 
 static bool ReadCGPointValue(nacre::NativeCall& call, nacre::JsValue v, const char* what,
                              CGPoint* out) {
-  if (!call.IsObjectValue(v)) {
-    call.ThrowTypeError(std::string(what) + " must be a CGPoint");
-    return false;
-  }
-  double x = 0.0;
-  double y = 0.0;
-  if (!call.ReadDoubleField(v, "x", what, &x)) return false;
-  if (!call.ReadDoubleField(v, "y", what, &y)) return false;
-  *out = CGPointMake(x, y);
-  return true;
+  return ReadBridgeCGPointValue(call, v, what, out);
 }
 
 static bool ReadCGVectorValue(nacre::NativeCall& call, nacre::JsValue v, const char* what,
@@ -1848,6 +1839,24 @@ static NacreSubscribed AnimSetSubscription(id object, NSString* type, BOOL on,
     if (![type isEqualToString:@"runningchange"]) return NacreSubscribed::UnknownEvent;
 
     UIViewPropertyAnimator* animator = (UIViewPropertyAnimator*)object;
+    static dispatch_once_t deallocOnce;
+    dispatch_once(&deallocOnce, ^{
+      Method m = class_getInstanceMethod(UIViewPropertyAnimator.class, sel_registerName("dealloc"));
+      if (!m) return;
+      __block IMP orig = NULL;
+      IMP hooked = imp_implementationWithBlock(^(__unsafe_unretained id selfObj) {
+        id obs = objc_getAssociatedObject(selfObj, kNacreAnimRunningObserverKey);
+        if (obs != nil) {
+          [selfObj removeObserver:obs
+                       forKeyPath:@"running"
+                          context:kNacreAnimRunningContext];
+          objc_setAssociatedObject(selfObj, kNacreAnimRunningObserverKey, nil,
+                                   OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        if (orig) ((void (*)(id, SEL))orig)(selfObj, sel_registerName("dealloc"));
+      });
+      orig = method_setImplementation(m, hooked);
+    });
     NacreAnimRunningObserver* observer =
         objc_getAssociatedObject(animator, kNacreAnimRunningObserverKey);
     if (on && observer == nil) {

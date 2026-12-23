@@ -116,7 +116,7 @@ targets:
         # can only be three numeric parts, so it cannot tell beta.1 from beta.2. This one is
         # compiled into the runtime and printed on the first line of the launch log. Changed by
         # scripts/release.mjs version; do not edit by hand
-        NACRE_VERSION: "0.1.0-rc.1"
+        NACRE_VERSION: "0.1.0-rc.2"
         GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", 'NACRE_VERSION=\"$(NACRE_VERSION)\"']
         # The runtime contains one Swift file (Bridge/NacreIntlNumber.swift): locale-aware
         # formatting needs Foundation's FormatStyle, which only Swift can call. That class has

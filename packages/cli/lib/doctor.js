@@ -9,7 +9,8 @@
 const fs = require('fs');
 const path = require('path');
 const {
-  PLATFORM_NAMES, CliError, readConfig, findEntry, loadPlatformPackage, findExecutable, run, isArm64Host,
+  PLATFORM_NAMES, CliError, readConfig, findEntry, loadPlatformPackage, resolveDeploymentTarget,
+  findExecutable, run, isArm64Host,
 } = require('./common.js');
 const iosRun = require('./ios-run.js');
 const androidRun = require('./android-run.js');
@@ -126,8 +127,7 @@ function checkIos(r, config, manifest) {
     r.ok('XcodeGen' + (v ? ' ' + v[1] : ''));
   }
 
-  const minimum = (config && config.deploymentTarget) || (manifest && manifest.deploymentTarget) || DEFAULTS.deploymentTarget;
-  const lowest = minimum.replace(/\.0$/, '');
+  const { minimum, lowest } = resolveDeploymentTarget(config, manifest, DEFAULTS.deploymentTarget);
   const sims = iosRun.listSimulators();
   if (sims === null) {
     r.missing('iPhone simulators: cannot list them (xcrun simctl failed)');

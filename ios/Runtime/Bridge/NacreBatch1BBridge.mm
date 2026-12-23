@@ -7,17 +7,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-      ? std::string(what) + ": this object is not connected to a scene yet"
-      : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static void ColorWithRed(nacre::NativeCall& call, void*) {
   nacre::JsValue opts = call.Arg(1);
   if (!call.HasField(1, "green")) { call.ThrowTypeError("colorWithRed needs { green }"); return; }
@@ -33,14 +22,14 @@ static void ColorWithRed(nacre::NativeCall& call, void*) {
 }
 
 static void SceneSessionRole_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "role");
+  auto* raw = RequireBridgeSelf(call, "role");
   if (!raw) return;
   UISceneSession* session = (__bridge UISceneSession*)raw;
   call.ReturnString((session.role ?: @"").UTF8String);
 }
 
 static void SceneActivationState_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "activationState");
+  auto* raw = RequireBridgeSelf(call, "activationState");
   if (!raw) return;
   UIScene* scene = (__bridge UIScene*)raw;
   NSString* name = SceneActivationName(scene.activationState);
@@ -48,7 +37,7 @@ static void SceneActivationState_Get(nacre::NativeCall& call, void*) {
 }
 
 static void WindowSceneClosureConfirmation_Get(nacre::NativeCall& call, void*) {
-  if (!RequireSelf(call, "closureConfirmation")) return;
+  if (!RequireBridgeSelf(call, "closureConfirmation")) return;
   // closureConfirmation is an iOS 27.0+ SDK property; expose undefined on earlier SDKs/OSes.
   call.ReturnUndefined();
 }
@@ -99,7 +88,7 @@ static const char* ControllerClassForWindow(UIViewController* vc) {
 }
 
 static void WindowRootVC_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "rootViewController");
+  auto* raw = RequireBridgeSelf(call, "rootViewController");
   if (!raw) return;
   UIWindow* win = (__bridge UIWindow*)raw;
   UIViewController* vc = win.rootViewController;
@@ -107,7 +96,7 @@ static void WindowRootVC_Get(nacre::NativeCall& call, void*) {
 }
 
 static void WindowRootVC_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "rootViewController");
+  auto* raw = RequireBridgeSelf(call, "rootViewController");
   if (!raw) return;
   void* vc_ptr = nullptr;
   if (!call.AsNative(0, "UIViewController", true, "rootViewController", &vc_ptr)) return;

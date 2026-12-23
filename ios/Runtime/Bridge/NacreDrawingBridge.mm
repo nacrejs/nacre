@@ -7,17 +7,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireDrawingSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static UIView* DrawingOwningView(CALayer* layer) {
   for (CALayer* up = layer; up != nil; up = up.superlayer) {
     id delegate = up.delegate;
@@ -140,7 +129,7 @@ static void BezierPath_Static_bezierPathWithRoundedRect(nacre::NativeCall& call,
 // ---- CAGradientLayer ----
 
 static void GradientLayer_colors_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "colors");
+  auto* raw = RequireBridgeSelf(call, "colors");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   NSArray* native_colors = layer.colors;
@@ -158,7 +147,7 @@ static void GradientLayer_colors_Get(nacre::NativeCall& call, void*) {
 }
 
 static void GradientLayer_colors_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "colors");
+  auto* raw = RequireBridgeSelf(call, "colors");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   bool is_null = false;
@@ -182,14 +171,14 @@ static void GradientLayer_colors_Set(nacre::NativeCall& call, void*) {
 }
 
 static void GradientLayer_locations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "locations");
+  auto* raw = RequireBridgeSelf(call, "locations");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   ReturnNumberArrayOrNull(call, layer.locations);
 }
 
 static void GradientLayer_locations_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "locations");
+  auto* raw = RequireBridgeSelf(call, "locations");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   bool is_null = false;
@@ -199,14 +188,14 @@ static void GradientLayer_locations_Set(nacre::NativeCall& call, void*) {
 }
 
 static void GradientLayer_type_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "type");
+  auto* raw = RequireBridgeSelf(call, "type");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   ReturnStringEnum(call, NameForGradientType(layer.type));
 }
 
 static void GradientLayer_type_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "type");
+  auto* raw = RequireBridgeSelf(call, "type");
   if (!raw) return;
   CAGradientLayer* layer = (__bridge CAGradientLayer*)raw;
   NSString* val = ParseStringEnumOrWarn(call, "type", GradientTypeFromName, NamesForGradientType);
@@ -216,7 +205,7 @@ static void GradientLayer_type_Set(nacre::NativeCall& call, void*) {
 // ---- CAShapeLayer ----
 
 static void ShapeLayer_path_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "path");
+  auto* raw = RequireBridgeSelf(call, "path");
   if (!raw) return;
   nacre::JsValue owned = call.OwnedValue("path");
   if (owned.opaque != nullptr) {
@@ -233,7 +222,7 @@ static void ShapeLayer_path_Get(nacre::NativeCall& call, void*) {
 }
 
 static void ShapeLayer_path_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "path");
+  auto* raw = RequireBridgeSelf(call, "path");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   void* path_ptr = nullptr;
@@ -244,14 +233,14 @@ static void ShapeLayer_path_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ShapeLayer_fillRule_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "fillRule");
+  auto* raw = RequireBridgeSelf(call, "fillRule");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   ReturnStringEnum(call, NameForFillRule(shape.fillRule));
 }
 
 static void ShapeLayer_fillRule_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "fillRule");
+  auto* raw = RequireBridgeSelf(call, "fillRule");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   NSString* val = ParseStringEnumOrWarn(call, "fillRule", FillRuleFromName, NamesForFillRule);
@@ -259,14 +248,14 @@ static void ShapeLayer_fillRule_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ShapeLayer_lineCap_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineCap");
+  auto* raw = RequireBridgeSelf(call, "lineCap");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   ReturnStringEnum(call, NameForLineCap(shape.lineCap));
 }
 
 static void ShapeLayer_lineCap_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineCap");
+  auto* raw = RequireBridgeSelf(call, "lineCap");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   NSString* val = ParseStringEnumOrWarn(call, "lineCap", LineCapFromName, NamesForLineCap);
@@ -274,14 +263,14 @@ static void ShapeLayer_lineCap_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ShapeLayer_lineJoin_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineJoin");
+  auto* raw = RequireBridgeSelf(call, "lineJoin");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   ReturnStringEnum(call, NameForLineJoin(shape.lineJoin));
 }
 
 static void ShapeLayer_lineJoin_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineJoin");
+  auto* raw = RequireBridgeSelf(call, "lineJoin");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   NSString* val = ParseStringEnumOrWarn(call, "lineJoin", LineJoinFromName, NamesForLineJoin);
@@ -289,14 +278,14 @@ static void ShapeLayer_lineJoin_Set(nacre::NativeCall& call, void*) {
 }
 
 static void ShapeLayer_lineDashPattern_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineDashPattern");
+  auto* raw = RequireBridgeSelf(call, "lineDashPattern");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   ReturnNumberArrayOrNull(call, shape.lineDashPattern);
 }
 
 static void ShapeLayer_lineDashPattern_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDrawingSelf(call, "lineDashPattern");
+  auto* raw = RequireBridgeSelf(call, "lineDashPattern");
   if (!raw) return;
   CAShapeLayer* shape = (__bridge CAShapeLayer*)raw;
   bool is_null = false;

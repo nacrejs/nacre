@@ -80,14 +80,9 @@ internal class SpannableDomain(host: DomainHost) : Domain(host) {
         }
     }
 
-    private fun int(v: Any?, what: String): Int =
-        (v as? Double)?.toInt() ?: throw NacreTypeError("$what must be an integer")
+    private fun int(v: Any?, what: String): Int = requireFiniteInt(v, what)
 
-    private fun float(v: Any?, what: String): Float {
-        val d = v as? Double ?: throw NacreTypeError("$what must be a finite number")
-        if (!d.isFinite()) throw NacreTypeError("$what must be a finite number")
-        return d.toFloat()
-    }
+    private fun float(v: Any?, what: String): Float = requireFiniteFloat(v, what)
 
     private fun bool(v: Any?, what: String): Boolean =
         v as? Boolean ?: throw NacreTypeError("$what must be a boolean")

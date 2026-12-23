@@ -656,7 +656,14 @@ test('CLI rejects the removed --ios-only flag across commands', () => {
   const scriptCopy = path.join(root, 'scripts', 'release.mjs');
   fs.mkdirSync(path.dirname(scriptCopy), { recursive: true });
   fs.copyFileSync(path.resolve('scripts/release.mjs'), scriptCopy);
-  for (const args of [['version', '0.1.0', '--ios-only'], ['check-ios', '--ios-only'], ['pack', '--ios-only']]) {
+  for (const args of [
+    ['version', '0.1.0', '--ios-only'],
+    ['check-ios', '--ios-only'],
+    ['check-examples', '--ios-only'],
+    ['check-android', 'extra'],
+    ['pending', '--bogus'],
+    ['pack', '--ios-only'],
+  ]) {
     const res = spawnSync(process.execPath, [scriptCopy, ...args], { encoding: 'utf8' });
     assert.equal(res.status, 1, `expected exit 1 for ${args.join(' ')}`);
     assert.match(res.stderr, /^usage: release\.mjs /);

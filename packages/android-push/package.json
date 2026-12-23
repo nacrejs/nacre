@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/android-push",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "description": "Firebase Cloud Messaging push notifications for Nacre on Android.",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",
@@ -24,8 +24,8 @@
     "maven"
   ],
   "peerDependencies": {
-    "@nacrejs/android": "0.1.0-rc.1",
-    "@nacrejs/types": "0.1.0-rc.1"
+    "@nacrejs/android": "0.1.0-rc.2",
+    "@nacrejs/types": "0.1.0-rc.2"
   },
   "publishConfig": {
     "access": "public",

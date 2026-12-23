@@ -5,7 +5,7 @@
 
   "requires": {
     "//": "The version of the runtime the module's library is compiled against. It must equal the runtimeVersion of the installed @nacrejs/android; the CLI checks it when generating.",
-    "runtimeVersion": "0.1.0-rc.1"
+    "runtimeVersion": "0.1.0-rc.2"
   },
 
   "//project": "Used when referencing the runtime source: the project path in the runtime's Gradle build (android/ in the repository). Only packages inside the runtime repository have it; third-party packages omit it and use the library in maven/ in both modes",

@@ -52,45 +52,11 @@
 @property(nonatomic, weak) NSUserDefaults* defaults;
 @end
 
-@interface NacreScrollDelegate : NSObject <UIScrollViewDelegate>
-@property(nonatomic, weak) NacreRuntime* runtime;
-@property(nonatomic, strong) NSMutableSet<NSString*>* types;
-// For coalescing: if a scroll is already waiting in the queue, a second one is not queued. This is
-// lossless because the event carries no data; JS reads the latest value from contentOffset
-@property(nonatomic, assign) BOOL scrollPending;
-@end
-
-@interface NacreAnimationDelegate : NSObject <CAAnimationDelegate>
-@property(nonatomic, weak) NacreRuntime* runtime;
-// **weak, not strong**: the animation holds its delegate strongly (the opposite of
-// UIScrollView.delegate's weak), so holding it strongly in return would form a cycle.
-//
-// There is a second safeguard: origin is only touched when types is non-empty, and a non-empty
-// types means the JS-side subscribed still holds the wrapper, the wrapper holds the handle, and the
-// native object is alive.
-@property(nonatomic, weak) CAAnimation* origin;
-@property(nonatomic, strong) NSMutableSet<NSString*>* types;
-@end
-
-@interface NacreNavDelegate : NSObject <UINavigationControllerDelegate>
-@property(nonatomic, weak) NacreRuntime* runtime;
-@property(nonatomic, strong) NSMutableSet<NSString*>* types;
-@end
-
-@interface NacreTabDelegate : NSObject <UITabBarControllerDelegate>
-@property(nonatomic, weak) NacreRuntime* runtime;
-@property(nonatomic, strong) NSMutableSet<NSString*>* types;
-@end
-
 @interface NacrePresentationDelegate : NSObject <UIAdaptivePresentationControllerDelegate>
 @property(nonatomic, weak) NacreRuntime* runtime;
 @property(nonatomic, strong) NSMutableSet<NSString*>* types;
 @end
 
 extern const void* kNacreControlTargetsKey;
-extern const void* kNacreScrollDelegateKey;
 extern const void* kNacreDefaultsObserverKey;
-extern const void* kNacreNavDelegateKey;
-extern const void* kNacreTabDelegateKey;
-extern const void* kNacreAnimationDelegateKey;
 extern const void* kNacrePresentationDelegateKey;

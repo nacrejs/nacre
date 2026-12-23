@@ -279,8 +279,15 @@ void WidgetSpawnChildWithBackEdge(nacre::NativeCall& call, void* data) {
   child->kind = "spawned";
   if (tracker) tracker->live.insert(child);
   nacre::JsValue wrapped = call.WrapObject({child, "Widget"});
+  ReleaseNative(tracker, child);
   call.OwnOn(wrapped, "creator", call.Self());
   call.ReturnValue(wrapped);
+}
+
+void WidgetArrayWithNulls(nacre::NativeCall& call, void*) {
+  auto* self = RequireSelf(call, "arrayWithNulls");
+  if (!self) return;
+  call.ReturnNativeArray({{nullptr, "Widget"}, {self, self->kind}, {nullptr, "Widget"}});
 }
 
 void WidgetEchoJson(nacre::NativeCall& call, void*) {
@@ -749,8 +756,7 @@ int main() {
       throw new Error('isPlatformObject({}) should be false');
     }
   )JS"}), "Re-subscribe for native emit");
-  // Obtain __subTarget's native pointer via a temporary C++ static call or last_ptr? Wait: t2 created widgets too,
-  // t3 created __subTarget most recently? Wait: let's add a tiny Widget.lastCreated() or capture in t3_sub!
+  // Note: __subTarget was created most recently, so tracker.last_ptr points to it.
   engine.EmitObjectEvent({tracker.last_ptr, "Widget"}, "click");
   EXPECT(engine.Evaluate({"t3_emit_check.js", R"JS(
     if (globalThis.__subFired !== 1) throw new Error('EmitObjectEvent expected 1, got ' + globalThis.__subFired);
@@ -967,6 +973,121 @@ int main() {
     )JS"}),
            "guard_native_call unit tests");
     EXPECT(!s_guard_wheres.empty(), "guard hook invoked for direct bindings");
+  }
+
+  // 8. Core engine hardening: dense native arrays, Reflect.construct guards, EventTarget reentrancy/once-throws,
+  //    duplicate RegisterClass safety, and teardown with pending timers + live wrappers.
+  {
+    TestTracker td_tracker;
+    nacre::EngineHost td_host;
+    td_host.log = [&td_tracker](nacre::LogLevel lvl, const std::string& msg) {
+      td_tracker.logs.push_back(msg);
+      if (lvl == nacre::LogLevel::Error) std::fprintf(stderr, "LOG[ERR]: %s\n", msg.c_str());
+    };
+    td_host.retain_native = RetainNative;
+    td_host.release_native = [&td_tracker](void* ptr) { ReleaseNative(&td_tracker, ptr); };
+    td_host.set_event_subscription = [&td_tracker](void* ptr, const std::string& type, bool on, std::string* err) {
+      if (type == "throw_unsub" && !on) {
+        *err = "unsub failed";
+        return;
+      }
+      auto* obj = static_cast<TestNativeObject*>(ptr);
+      td_tracker.subscriptions.push_back(obj->kind + ":" + type + ":" + (on ? "1" : "0"));
+    };
+
+    {
+      nacre::Engine td_engine(std::move(td_host));
+      nacre::NativeClassDef def{
+          .name = "Widget",
+          .super_name = "EventTarget",
+          .constructable = true,
+          .ctor = WidgetCtor,
+          .ctor_data = &td_tracker,
+          .methods = {
+              {"arrayWithNulls", WidgetArrayWithNulls, nullptr},
+          },
+      };
+      td_engine.RegisterClass(def);
+      // Duplicate RegisterClass with the same name must be a safe no-op (no UAF on existing CallbackBinding::cls)
+      td_engine.RegisterClass(std::move(def));
+
+      EXPECT(td_engine.Evaluate({"t8_hardening.js", R"JS(
+        'use strict';
+        const w = new Widget('dense');
+        const arr = w.arrayWithNulls();
+        if (arr.length !== 1 || arr[0] !== w) {
+          throw new Error('ReturnNativeArray produced sparse holes or wrong items: len=' + arr.length);
+        }
+
+        // Cross-template Reflect.construct & spoofed receivers must never crash or bypass template checks
+        const weirdWidget = Reflect.construct(Widget, [], Object);
+        if (weirdWidget instanceof Widget) {
+          throw new Error('Reflect.construct with Object should use Object.prototype');
+        }
+        const weirdEvent = Reflect.construct(Event, ['x'], Widget);
+        let crossThrew = false;
+        try { weirdEvent.arrayWithNulls(); } catch (e) { crossThrew = e instanceof TypeError; }
+        if (!crossThrew) throw new Error('Widget method on Event-backed object must throw TypeError');
+        const weirdET = Reflect.construct(Widget, [], Event);
+        let crossEvThrew = false;
+        try { weirdET.preventDefault(); } catch (e) { crossEvThrew = e instanceof TypeError; }
+        if (!crossEvThrew) throw new Error('Event method on Widget-backed object must throw TypeError');
+
+        // Reentrant addEventListener inside [kSubscribe] must keep both listeners
+        const subSym = Symbol('sub');
+        __nacre_native.setSubscribeSymbol(subSym);
+        const reTarget = new EventTarget();
+        const seenRe = [];
+        const inner = () => seenRe.push('inner');
+        const outer = () => seenRe.push('outer');
+        let addedRe = false;
+        reTarget[subSym] = (type, on) => {
+          if (on && type === 're' && !addedRe) {
+            addedRe = true;
+            reTarget.addEventListener('re', inner);
+          }
+        };
+        reTarget.addEventListener('re', outer);
+        reTarget.dispatchEvent(new Event('re'));
+        if (seenRe.join(',') !== 'inner,outer') {
+          throw new Error('Reentrant subscribe lost listener: ' + seenRe.join(','));
+        }
+
+        // once listener unsubscription throwing inside [kSubscribe] must not break dispatch or leak pending exception
+        const errTarget = new EventTarget();
+        let onceRan = 0;
+        let secondRan = 0;
+        errTarget[subSym] = (_type, on) => {
+          if (!on) throw new Error('boom on unsub');
+        };
+        errTarget.addEventListener('x', () => { onceRan++; }, { once: true });
+        errTarget.addEventListener('x', () => { secondRan++; });
+        errTarget.dispatchEvent(new Event('x'));
+        // Adding a single once listener whose removal triggers unsub throw must still invoke the listener cleanly
+        const singleErr = new EventTarget();
+        let singleRan = 0;
+        singleErr[subSym] = (_type, on) => {
+          if (!on) throw new Error('boom on single unsub');
+        };
+        singleErr.addEventListener('y', () => { singleRan++; }, { once: true });
+        singleErr.dispatchEvent(new Event('y'));
+        if (onceRan !== 1 || secondRan !== 1 || singleRan !== 1) {
+          throw new Error('once unsub error broke dispatch: ' + [onceRan, secondRan, singleRan]);
+        }
+
+        // Register pending timeout & interval before teardown (#40)
+        __nacre_native.addTimer(() => {}, 60000, false);
+        __nacre_native.addTimer(() => {}, 60000, true);
+      )JS"}),
+             "Core hardening & teardown pre-check");
+    }
+    EXPECT(td_tracker.live.empty(), "All retained native objects released on Engine teardown");
+
+    // Re-create a fresh Engine in the same process after teardown with pending timers
+    nacre::EngineHost td_host2;
+    nacre::Engine td_engine2(std::move(td_host2));
+    EXPECT(td_engine2.Evaluate({"t8_second_engine.js", "'use strict'; 1 + 1;"}),
+           "Second Engine initializes cleanly after prior teardown");
   }
 
   if (g_failures > 0) {

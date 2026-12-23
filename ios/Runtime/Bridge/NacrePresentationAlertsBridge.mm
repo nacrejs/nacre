@@ -74,17 +74,6 @@ NACRE_STRING_ENUM_MAP(PAActivityType,
                       @[@"collaborationCopyLink", UIActivityTypeCollaborationCopyLink],
                       @[@"addToHomeScreen", UIActivityTypeAddToHomeScreen])
 
-static void* RequirePASelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static const char* PASourceItemClassName(id item) {
   if ([item isKindOfClass:UIBarButtonItem.class]) return "UIBarButtonItem";
   if ([item isKindOfClass:UITabBarItem.class]) return "UITabBarItem";
@@ -148,7 +137,7 @@ static void NotifyPADismissedBySystem(UIViewController* page, const char* classN
 // ---- UIPopoverPresentationController ----
 
 static void Popover_sourceRect_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "sourceRect");
+  auto* raw = RequireBridgeSelf(call, "sourceRect");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   CGRect rect = popover.sourceRect;
@@ -161,7 +150,7 @@ static void Popover_sourceRect_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Popover_sourceRect_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "sourceRect");
+  auto* raw = RequireBridgeSelf(call, "sourceRect");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   if (call.IsNullOrUndefined(0)) {
@@ -178,7 +167,7 @@ static void Popover_sourceRect_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Popover_sourceItem_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "sourceItem");
+  auto* raw = RequireBridgeSelf(call, "sourceItem");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   id item = popover.sourceItem;
@@ -187,7 +176,7 @@ static void Popover_sourceItem_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Popover_sourceItem_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "sourceItem");
+  auto* raw = RequireBridgeSelf(call, "sourceItem");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   if (call.IsNullOrUndefined(0)) {
@@ -208,7 +197,7 @@ static void Popover_sourceItem_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Popover_passthroughViews_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "passthroughViews");
+  auto* raw = RequireBridgeSelf(call, "passthroughViews");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   NSArray<UIView*>* views = popover.passthroughViews;
@@ -226,7 +215,7 @@ static void Popover_passthroughViews_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Popover_passthroughViews_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "passthroughViews");
+  auto* raw = RequireBridgeSelf(call, "passthroughViews");
   if (!raw) return;
   UIPopoverPresentationController* popover = (__bridge UIPopoverPresentationController*)raw;
   bool is_null = false;
@@ -250,7 +239,7 @@ static void Popover_passthroughViews_Set(nacre::NativeCall& call, void*) {
 // ---- UISheetPresentationControllerDetentResolutionContext ----
 
 static void SheetContext_containerTraitCollection_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "containerTraitCollection");
+  auto* raw = RequireBridgeSelf(call, "containerTraitCollection");
   if (!raw) return;
   id<UISheetPresentationControllerDetentResolutionContext> ctx = (__bridge id)raw;
   call.ReturnOwnedNative("containerTraitCollection",
@@ -258,7 +247,7 @@ static void SheetContext_containerTraitCollection_Get(nacre::NativeCall& call, v
 }
 
 static void SheetContext_maximumDetentValue_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "maximumDetentValue");
+  auto* raw = RequireBridgeSelf(call, "maximumDetentValue");
   if (!raw) return;
   id<UISheetPresentationControllerDetentResolutionContext> ctx = (__bridge id)raw;
   call.ReturnNumber(static_cast<double>(ctx.maximumDetentValue));
@@ -267,7 +256,7 @@ static void SheetContext_maximumDetentValue_Get(nacre::NativeCall& call, void*) 
 // ---- UISheetPresentationControllerDetent ----
 
 static void SheetDetent_identifier_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "identifier");
+  auto* raw = RequireBridgeSelf(call, "identifier");
   if (!raw) return;
   UISheetPresentationControllerDetent* detent = (__bridge UISheetPresentationControllerDetent*)raw;
   if (@available(iOS 16.0, *)) {
@@ -278,7 +267,7 @@ static void SheetDetent_identifier_Get(nacre::NativeCall& call, void*) {
 }
 
 static void SheetDetent_backgroundEffect_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "backgroundEffect");
+  auto* raw = RequireBridgeSelf(call, "backgroundEffect");
   if (!raw) return;
   UISheetPresentationControllerDetent* detent = (__bridge UISheetPresentationControllerDetent*)raw;
   if (@available(iOS 26.1, *)) {
@@ -292,7 +281,7 @@ static void SheetDetent_backgroundEffect_Get(nacre::NativeCall& call, void*) {
 }
 
 static void SheetDetent_backgroundEffect_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "backgroundEffect");
+  auto* raw = RequireBridgeSelf(call, "backgroundEffect");
   if (!raw) return;
   UISheetPresentationControllerDetent* detent = (__bridge UISheetPresentationControllerDetent*)raw;
   if (@available(iOS 26.1, *)) {
@@ -306,7 +295,7 @@ static void SheetDetent_backgroundEffect_Set(nacre::NativeCall& call, void*) {
 }
 
 static void SheetDetent_resolvedValueInContext(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "resolvedValueInContext");
+  auto* raw = RequireBridgeSelf(call, "resolvedValueInContext");
   if (!raw) return;
   UISheetPresentationControllerDetent* detent = (__bridge UISheetPresentationControllerDetent*)raw;
   void* ctx_ptr = nullptr;
@@ -330,7 +319,7 @@ static void SheetDetent_resolvedValueInContext(nacre::NativeCall& call, void*) {
 // ---- UISheetPresentationController ----
 
 static void Sheet_preferredCornerRadius_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "preferredCornerRadius");
+  auto* raw = RequireBridgeSelf(call, "preferredCornerRadius");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   CGFloat r = sheet.preferredCornerRadius;
@@ -342,7 +331,7 @@ static void Sheet_preferredCornerRadius_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_preferredCornerRadius_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "preferredCornerRadius");
+  auto* raw = RequireBridgeSelf(call, "preferredCornerRadius");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   if (call.IsNullOrUndefined(0)) {
@@ -363,7 +352,7 @@ static void Sheet_preferredCornerRadius_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_detents_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "detents");
+  auto* raw = RequireBridgeSelf(call, "detents");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   NSArray<UISheetPresentationControllerDetent*>* detents = sheet.detents;
@@ -381,7 +370,7 @@ static void Sheet_detents_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_detents_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "detents");
+  auto* raw = RequireBridgeSelf(call, "detents");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   bool is_null = false;
@@ -405,7 +394,7 @@ static void Sheet_detents_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_selectedDetentIdentifier_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "selectedDetentIdentifier");
+  auto* raw = RequireBridgeSelf(call, "selectedDetentIdentifier");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   NSString* s = sheet.selectedDetentIdentifier;
@@ -414,7 +403,7 @@ static void Sheet_selectedDetentIdentifier_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_selectedDetentIdentifier_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "selectedDetentIdentifier");
+  auto* raw = RequireBridgeSelf(call, "selectedDetentIdentifier");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   bool is_null = false;
@@ -424,7 +413,7 @@ static void Sheet_selectedDetentIdentifier_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Sheet_largestUndimmedDetentIdentifier_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "largestUndimmedDetentIdentifier");
+  auto* raw = RequireBridgeSelf(call, "largestUndimmedDetentIdentifier");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   NSString* s = sheet.largestUndimmedDetentIdentifier;
@@ -433,7 +422,7 @@ static void Sheet_largestUndimmedDetentIdentifier_Get(nacre::NativeCall& call, v
 }
 
 static void Sheet_largestUndimmedDetentIdentifier_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "largestUndimmedDetentIdentifier");
+  auto* raw = RequireBridgeSelf(call, "largestUndimmedDetentIdentifier");
   if (!raw) return;
   UISheetPresentationController* sheet = (__bridge UISheetPresentationController*)raw;
   bool is_null = false;
@@ -482,7 +471,7 @@ static void AlertAction_Static_actionWithTitle(nacre::NativeCall& call, void*) {
 }
 
 static void AlertAction_title_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "title");
+  auto* raw = RequireBridgeSelf(call, "title");
   if (!raw) return;
   UIAlertAction* action = (__bridge UIAlertAction*)raw;
   call.ReturnUtf16(Utf16FromNSString(action.title ?: @""));
@@ -529,7 +518,7 @@ static void AlertController_Static_alertControllerWithTitle(nacre::NativeCall& c
 }
 
 static void AlertController_actions_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "actions");
+  auto* raw = RequireBridgeSelf(call, "actions");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   NSArray<UIAlertAction*>* actions = alert.actions;
@@ -547,7 +536,7 @@ static void AlertController_actions_Get(nacre::NativeCall& call, void*) {
 }
 
 static void AlertController_addAction(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "addAction");
+  auto* raw = RequireBridgeSelf(call, "addAction");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   void* ptr = nullptr;
@@ -569,7 +558,7 @@ static void AlertController_addAction(nacre::NativeCall& call, void*) {
 }
 
 static void AlertController_preferredAction_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "preferredAction");
+  auto* raw = RequireBridgeSelf(call, "preferredAction");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   call.ReturnOwnedNative("preferredAction",
@@ -577,7 +566,7 @@ static void AlertController_preferredAction_Get(nacre::NativeCall& call, void*) 
 }
 
 static void AlertController_preferredAction_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "preferredAction");
+  auto* raw = RequireBridgeSelf(call, "preferredAction");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   void* ptr = nullptr;
@@ -593,7 +582,7 @@ static void AlertController_preferredAction_Set(nacre::NativeCall& call, void*) 
 }
 
 static void AlertController_textFields_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "textFields");
+  auto* raw = RequireBridgeSelf(call, "textFields");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   NSArray<UITextField*>* fields = alert.textFields;
@@ -611,7 +600,7 @@ static void AlertController_textFields_Get(nacre::NativeCall& call, void*) {
 }
 
 static void AlertController_addTextField(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "addTextField");
+  auto* raw = RequireBridgeSelf(call, "addTextField");
   if (!raw) return;
   UIAlertController* alert = (__bridge UIAlertController*)raw;
   if (alert.preferredStyle != UIAlertControllerStyleAlert) {
@@ -744,7 +733,7 @@ void NacrePresentationAlerts_UIActivityViewController_Ctor(nacre::NativeCall& ca
 }
 
 static void Activity_excludedActivityTypes_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "excludedActivityTypes");
+  auto* raw = RequireBridgeSelf(call, "excludedActivityTypes");
   if (!raw) return;
   UIActivityViewController* sheet = (__bridge UIActivityViewController*)raw;
   NSArray<UIActivityType>* excluded = sheet.excludedActivityTypes;
@@ -756,13 +745,13 @@ static void Activity_excludedActivityTypes_Get(nacre::NativeCall& call, void*) {
   names.reserve(excluded.count);
   for (UIActivityType type in excluded) {
     NSString* mapped = NameForPAActivityType(type) ?: type;
-    names.push_back(mapped.UTF8String);
+    names.push_back(NacreUTF8(mapped));
   }
   call.ReturnStringArray(names);
 }
 
 static void Activity_excludedActivityTypes_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "excludedActivityTypes");
+  auto* raw = RequireBridgeSelf(call, "excludedActivityTypes");
   if (!raw) return;
   UIActivityViewController* sheet = (__bridge UIActivityViewController*)raw;
   if (call.IsNullOrUndefined(0)) {
@@ -788,7 +777,7 @@ static void Activity_excludedActivityTypes_Set(nacre::NativeCall& call, void*) {
 // ---- UIViewController extensions ----
 
 static void Controller_popoverPresentationController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "popoverPresentationController");
+  auto* raw = RequireBridgeSelf(call, "popoverPresentationController");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   call.ReturnOwnedNative("popoverPresentationController",
@@ -797,7 +786,7 @@ static void Controller_popoverPresentationController_Get(nacre::NativeCall& call
 }
 
 static void Controller_sheetPresentationController_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequirePASelf(call, "sheetPresentationController");
+  auto* raw = RequireBridgeSelf(call, "sheetPresentationController");
   if (!raw) return;
   UIViewController* vc = (__bridge UIViewController*)raw;
   call.ReturnOwnedNative("sheetPresentationController",

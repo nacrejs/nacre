@@ -12,17 +12,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireDeviceEnvSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool ReadTextOrEmpty(nacre::NativeCall& call, int index, NSString** out) {
   bool is_null = false;
   std::u16string u16;
@@ -65,7 +54,7 @@ static void Device_Static_currentDevice_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Device_identifierForVendor_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "identifierForVendor");
+  auto* raw = RequireBridgeSelf(call, "identifierForVendor");
   if (!raw) return;
   UIDevice* device = (__bridge UIDevice*)raw;
   NSUUID* uuid = device.identifierForVendor;
@@ -137,7 +126,7 @@ static void ImpactFeedback_Static_feedbackGeneratorWithStyle(nacre::NativeCall& 
 }
 
 static void ImpactFeedback_impactOccurredWithIntensity(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "impactOccurredWithIntensity");
+  auto* raw = RequireBridgeSelf(call, "impactOccurredWithIntensity");
   if (!raw) return;
   UIImpactFeedbackGenerator* gen = (__bridge UIImpactFeedbackGenerator*)raw;
   double intensity = 0.0;
@@ -169,7 +158,7 @@ static void NotificationFeedback_Static_feedbackGeneratorForView(nacre::NativeCa
 }
 
 static void NotificationFeedback_notificationOccurred(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "notificationOccurred");
+  auto* raw = RequireBridgeSelf(call, "notificationOccurred");
   if (!raw) return;
   UINotificationFeedbackGenerator* gen = (__bridge UINotificationFeedbackGenerator*)raw;
   std::string type_str;
@@ -202,7 +191,7 @@ static NSString* RequireStorageKey(nacre::NativeCall& call, const char* what) {
 }
 
 static void UserDefaults_get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "get");
+  auto* raw = RequireBridgeSelf(call, "get");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "get");
   if (key == nil) return;
@@ -216,7 +205,7 @@ static void UserDefaults_get(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "set");
+  auto* raw = RequireBridgeSelf(call, "set");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "set");
   if (key == nil) return;
@@ -246,7 +235,7 @@ static void UserDefaults_set(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_remove(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "remove");
+  auto* raw = RequireBridgeSelf(call, "remove");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "remove");
   if (key == nil) return;
@@ -256,7 +245,7 @@ static void UserDefaults_remove(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_has(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "has");
+  auto* raw = RequireBridgeSelf(call, "has");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "has");
   if (key == nil) return;
@@ -265,7 +254,7 @@ static void UserDefaults_has(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_registerDefaults(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "registerDefaults");
+  auto* raw = RequireBridgeSelf(call, "registerDefaults");
   if (!raw) return;
   if (call.ArgCount() == 0 || call.IsNullOrUndefined(0) || !call.IsObjectValue(call.Arg(0)) ||
       call.DescribeValue(call.Arg(0)) == "an array") {
@@ -296,7 +285,7 @@ static void UserDefaults_registerDefaults(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_stringForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "stringForKey");
+  auto* raw = RequireBridgeSelf(call, "stringForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "stringForKey");
   if (key == nil) return;
@@ -307,7 +296,7 @@ static void UserDefaults_stringForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_integerForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "integerForKey");
+  auto* raw = RequireBridgeSelf(call, "integerForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "integerForKey");
   if (key == nil) return;
@@ -316,7 +305,7 @@ static void UserDefaults_integerForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_doubleForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "doubleForKey");
+  auto* raw = RequireBridgeSelf(call, "doubleForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "doubleForKey");
   if (key == nil) return;
@@ -325,7 +314,7 @@ static void UserDefaults_doubleForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_boolForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "boolForKey");
+  auto* raw = RequireBridgeSelf(call, "boolForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "boolForKey");
   if (key == nil) return;
@@ -334,7 +323,7 @@ static void UserDefaults_boolForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_arrayForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "arrayForKey");
+  auto* raw = RequireBridgeSelf(call, "arrayForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "arrayForKey");
   if (key == nil) return;
@@ -345,7 +334,7 @@ static void UserDefaults_arrayForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_dictionaryForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "dictionaryForKey");
+  auto* raw = RequireBridgeSelf(call, "dictionaryForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "dictionaryForKey");
   if (key == nil) return;
@@ -356,7 +345,7 @@ static void UserDefaults_dictionaryForKey(nacre::NativeCall& call, void*) {
 }
 
 static void UserDefaults_stringArrayForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "stringArrayForKey");
+  auto* raw = RequireBridgeSelf(call, "stringArrayForKey");
   if (!raw) return;
   NSString* key = RequireStorageKey(call, "stringArrayForKey");
   if (key == nil) return;
@@ -444,7 +433,7 @@ static void Bundle_Static_preferredLocalizationsFromArray(nacre::NativeCall& cal
 }
 
 static void Bundle_infoDictionary_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "infoDictionary");
+  auto* raw = RequireBridgeSelf(call, "infoDictionary");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSDictionary* dict = b.infoDictionary;
@@ -453,7 +442,7 @@ static void Bundle_infoDictionary_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_localizedInfoDictionary_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "localizedInfoDictionary");
+  auto* raw = RequireBridgeSelf(call, "localizedInfoDictionary");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSDictionary* dict = b.localizedInfoDictionary;
@@ -462,21 +451,21 @@ static void Bundle_localizedInfoDictionary_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_localizations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "localizations");
+  auto* raw = RequireBridgeSelf(call, "localizations");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   ReturnNSStringArray(call, b.localizations);
 }
 
 static void Bundle_preferredLocalizations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "preferredLocalizations");
+  auto* raw = RequireBridgeSelf(call, "preferredLocalizations");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   ReturnNSStringArray(call, b.preferredLocalizations);
 }
 
 static void Bundle_objectForInfoDictionaryKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "objectForInfoDictionaryKey");
+  auto* raw = RequireBridgeSelf(call, "objectForInfoDictionaryKey");
   if (!raw) return;
   NSString* key = nil;
   if (!ReadTextOrEmpty(call, 0, &key)) return;
@@ -487,7 +476,7 @@ static void Bundle_objectForInfoDictionaryKey(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_pathForResource(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "pathForResource");
+  auto* raw = RequireBridgeSelf(call, "pathForResource");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSString* name = nil;
@@ -520,7 +509,7 @@ static void Bundle_pathForResource(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_pathsForResourcesOfType(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "pathsForResourcesOfType");
+  auto* raw = RequireBridgeSelf(call, "pathsForResourcesOfType");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSString* ext = nil;
@@ -543,7 +532,7 @@ static void Bundle_pathsForResourcesOfType(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_localizedStringForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "localizedStringForKey");
+  auto* raw = RequireBridgeSelf(call, "localizedStringForKey");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSString* key = nil;
@@ -584,7 +573,7 @@ static void Bundle_localizedStringForKey(nacre::NativeCall& call, void*) {
 }
 
 static void Bundle_localizedAttributedStringForKey(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDeviceEnvSelf(call, "localizedAttributedStringForKey");
+  auto* raw = RequireBridgeSelf(call, "localizedAttributedStringForKey");
   if (!raw) return;
   NSBundle* b = (__bridge NSBundle*)raw;
   NSString* key = nil;

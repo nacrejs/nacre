@@ -58,17 +58,6 @@ NACRE_MASK_MAP(ASStringDrawingOptions, NSStringDrawingOptions,
 static constexpr NSInteger kASUnderlineLineMask = 0x0F;
 static constexpr NSInteger kASUnderlinePatternMask = 0x0700;
 
-static void* RequireAttributedSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 // ---- Underline style conversion ----
 
 static NSArray<NSString*>* UnderlineNamesArray(NSInteger value) {
@@ -474,14 +463,14 @@ static void SplitAttributes(NSDictionary<NSAttributedStringKey, id>* attrs,
 // ---- NSParagraphStyle ----
 
 static void ParagraphStyle_copy(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "copy");
+  auto* raw = RequireBridgeSelf(call, "copy");
   if (!raw) return;
   NSParagraphStyle* style = (__bridge NSParagraphStyle*)raw;
   call.ReturnNative({NacreKeep([style copy]), "NSParagraphStyle"});
 }
 
 static void ParagraphStyle_mutableCopy(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "mutableCopy");
+  auto* raw = RequireBridgeSelf(call, "mutableCopy");
   if (!raw) return;
   NSParagraphStyle* style = (__bridge NSParagraphStyle*)raw;
   call.ReturnNative({NacreKeep([style mutableCopy]), "NSMutableParagraphStyle"});
@@ -500,12 +489,12 @@ static bool ReadNonNegativeDouble(nacre::NativeCall& call, const char* what, dou
 
 #define NACRE_MUTABLE_PARA_NONNEG_PROP(PropName)                                               \
   static void MutableParagraphStyle_##PropName##_Get(nacre::NativeCall& call, void*) {         \
-    auto* raw = RequireAttributedSelf(call, #PropName);                                        \
+    auto* raw = RequireBridgeSelf(call, #PropName);                                        \
     if (!raw) return;                                                                          \
     call.ReturnNumber(static_cast<double>(((__bridge NSMutableParagraphStyle*)raw).PropName)); \
   }                                                                                            \
   static void MutableParagraphStyle_##PropName##_Set(nacre::NativeCall& call, void*) {         \
-    auto* raw = RequireAttributedSelf(call, #PropName);                                        \
+    auto* raw = RequireBridgeSelf(call, #PropName);                                        \
     if (!raw) return;                                                                          \
     double v = 0.0;                                                                            \
     if (!ReadNonNegativeDouble(call, #PropName, &v)) return;                                   \
@@ -525,14 +514,14 @@ NACRE_MUTABLE_PARA_NONNEG_PROP(defaultTabInterval)
 #undef NACRE_MUTABLE_PARA_NONNEG_PROP
 
 static void MutableParagraphStyle_hyphenationFactor_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "hyphenationFactor");
+  auto* raw = RequireBridgeSelf(call, "hyphenationFactor");
   if (!raw) return;
   call.ReturnNumber(
       static_cast<double>(((__bridge NSMutableParagraphStyle*)raw).hyphenationFactor));
 }
 
 static void MutableParagraphStyle_hyphenationFactor_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "hyphenationFactor");
+  auto* raw = RequireBridgeSelf(call, "hyphenationFactor");
   if (!raw) return;
   double v = 0.0;
   if (!call.AsDouble(0, "hyphenationFactor", &v)) return;
@@ -546,13 +535,13 @@ static void MutableParagraphStyle_hyphenationFactor_Set(nacre::NativeCall& call,
 // ---- NSShadow ----
 
 static void Shadow_shadowBlurRadius_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "shadowBlurRadius");
+  auto* raw = RequireBridgeSelf(call, "shadowBlurRadius");
   if (!raw) return;
   call.ReturnNumber(static_cast<double>(((__bridge NSShadow*)raw).shadowBlurRadius));
 }
 
 static void Shadow_shadowBlurRadius_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "shadowBlurRadius");
+  auto* raw = RequireBridgeSelf(call, "shadowBlurRadius");
   if (!raw) return;
   double v = 0.0;
   if (!ReadNonNegativeDouble(call, "shadowBlurRadius", &v)) return;
@@ -560,7 +549,7 @@ static void Shadow_shadowBlurRadius_Set(nacre::NativeCall& call, void*) {
 }
 
 static void Shadow_shadowColor_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "shadowColor");
+  auto* raw = RequireBridgeSelf(call, "shadowColor");
   if (!raw) return;
   id color = ((__bridge NSShadow*)raw).shadowColor;
   UIColor* uc = [color isKindOfClass:UIColor.class] ? (UIColor*)color : nil;
@@ -568,7 +557,7 @@ static void Shadow_shadowColor_Get(nacre::NativeCall& call, void*) {
 }
 
 static void Shadow_shadowColor_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "shadowColor");
+  auto* raw = RequireBridgeSelf(call, "shadowColor");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "UIColor", true, "shadowColor", &ptr)) return;
@@ -661,7 +650,7 @@ static void AttributedString_Static_attributedStringWithAttachment(nacre::Native
 }
 
 static void AttributedString_attribute(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "attribute");
+  auto* raw = RequireBridgeSelf(call, "attribute");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
 
@@ -750,7 +739,7 @@ static void AttributedString_attribute(nacre::NativeCall& call, void*) {
 }
 
 static void AttributedString_attributedSubstringFromRange(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "attributedSubstringFromRange");
+  auto* raw = RequireBridgeSelf(call, "attributedSubstringFromRange");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
   NSRange range;
@@ -765,7 +754,7 @@ static void AttributedString_attributedSubstringFromRange(nacre::NativeCall& cal
 }
 
 static void AttributedString_isEqualToAttributedString(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "isEqualToAttributedString");
+  auto* raw = RequireBridgeSelf(call, "isEqualToAttributedString");
   if (!raw) return;
   void* otherPtr = nullptr;
   if (!call.AsNative(0, "NSAttributedString", false, "isEqualToAttributedString", &otherPtr)) {
@@ -776,7 +765,7 @@ static void AttributedString_isEqualToAttributedString(nacre::NativeCall& call, 
 }
 
 static void AttributedString_containsAttachmentsInRange(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "containsAttachmentsInRange");
+  auto* raw = RequireBridgeSelf(call, "containsAttachmentsInRange");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
   NSRange range;
@@ -788,7 +777,7 @@ static void AttributedString_containsAttachmentsInRange(nacre::NativeCall& call,
 }
 
 static void AttributedString_size(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "size");
+  auto* raw = RequireBridgeSelf(call, "size");
   if (!raw) return;
   CGSize sz = [(__bridge NSAttributedString*)raw size];
   double fields[] = {sz.width, sz.height};
@@ -796,7 +785,7 @@ static void AttributedString_size(nacre::NativeCall& call, void*) {
 }
 
 static void AttributedString_boundingRectWithSize(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "boundingRectWithSize");
+  auto* raw = RequireBridgeSelf(call, "boundingRectWithSize");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
   double w = 0.0;
@@ -838,7 +827,7 @@ static void AttributedString_boundingRectWithSize(nacre::NativeCall& call, void*
 }
 
 static void AttributedString_copy(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "copy");
+  auto* raw = RequireBridgeSelf(call, "copy");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
   NSAttributedString* snap = [text copy];
@@ -852,7 +841,7 @@ static void AttributedString_copy(nacre::NativeCall& call, void*) {
 }
 
 static void AttributedString_mutableCopy(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "mutableCopy");
+  auto* raw = RequireBridgeSelf(call, "mutableCopy");
   if (!raw) return;
   NSAttributedString* text = (__bridge NSAttributedString*)raw;
   NSMutableAttributedString* mut = [text mutableCopy];
@@ -864,7 +853,7 @@ static void AttributedString_mutableCopy(nacre::NativeCall& call, void*) {
 // ---- NSMutableAttributedString methods ----
 
 static void MutableAttributedString_replaceCharactersInRange(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "replaceCharactersInRange");
+  auto* raw = RequireBridgeSelf(call, "replaceCharactersInRange");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   NSRange range;
@@ -919,7 +908,7 @@ static bool ReadRangeOption(nacre::NativeCall& call, int optsIndex, const char* 
 }
 
 static void MutableAttributedString_setAttributes(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "setAttributes");
+  auto* raw = RequireBridgeSelf(call, "setAttributes");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   NSRange range;
@@ -933,7 +922,7 @@ static void MutableAttributedString_setAttributes(nacre::NativeCall& call, void*
 }
 
 static void MutableAttributedString_addAttribute(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "addAttribute");
+  auto* raw = RequireBridgeSelf(call, "addAttribute");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
 
@@ -961,7 +950,7 @@ static void MutableAttributedString_addAttribute(nacre::NativeCall& call, void*)
 }
 
 static void MutableAttributedString_addAttributes(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "addAttributes");
+  auto* raw = RequireBridgeSelf(call, "addAttributes");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   NSRange range;
@@ -979,7 +968,7 @@ static void MutableAttributedString_addAttributes(nacre::NativeCall& call, void*
 }
 
 static void MutableAttributedString_removeAttribute(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "removeAttribute");
+  auto* raw = RequireBridgeSelf(call, "removeAttribute");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   std::string nameStr;
@@ -997,7 +986,7 @@ static void MutableAttributedString_removeAttribute(nacre::NativeCall& call, voi
 }
 
 static void MutableAttributedString_appendAttributedString(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "appendAttributedString");
+  auto* raw = RequireBridgeSelf(call, "appendAttributedString");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   void* otherPtr = nullptr;
@@ -1008,7 +997,7 @@ static void MutableAttributedString_appendAttributedString(nacre::NativeCall& ca
 }
 
 static void MutableAttributedString_insertAttributedString(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "insertAttributedString");
+  auto* raw = RequireBridgeSelf(call, "insertAttributedString");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   void* otherPtr = nullptr;
@@ -1028,7 +1017,7 @@ static void MutableAttributedString_insertAttributedString(nacre::NativeCall& ca
 }
 
 static void MutableAttributedString_deleteCharactersInRange(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "deleteCharactersInRange");
+  auto* raw = RequireBridgeSelf(call, "deleteCharactersInRange");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   NSRange range;
@@ -1040,7 +1029,7 @@ static void MutableAttributedString_deleteCharactersInRange(nacre::NativeCall& c
 }
 
 static void MutableAttributedString_setAttributedString(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "setAttributedString");
+  auto* raw = RequireBridgeSelf(call, "setAttributedString");
   if (!raw) return;
   NSMutableAttributedString* text = (__bridge NSMutableAttributedString*)raw;
   void* otherPtr = nullptr;
@@ -1053,14 +1042,14 @@ static void MutableAttributedString_setAttributedString(nacre::NativeCall& call,
 // ---- UILabel & UIButton extensions ----
 
 static void Label_attributedText_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   NSAttributedString* snap = [((__bridge UILabel*)raw).attributedText copy];
   call.ReturnNative({NacreKeep(snap), "NSAttributedString"});
 }
 
 static void Label_attributedText_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "attributedText");
+  auto* raw = RequireBridgeSelf(call, "attributedText");
   if (!raw) return;
   void* ptr = nullptr;
   if (!call.AsNativeSetter(0, "NSAttributedString", true, "attributedText", &ptr)) return;
@@ -1093,7 +1082,7 @@ static bool ParseButtonControlStateNames(nacre::NativeCall& call,
 }
 
 static void Button_setAttributedTitle(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "setAttributedTitle");
+  auto* raw = RequireBridgeSelf(call, "setAttributedTitle");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   if (call.ArgCount() < 2 || !call.IsObjectValue(call.Arg(1)) || !call.HasField(1, "forState")) {
@@ -1115,7 +1104,7 @@ static void Button_setAttributedTitle(nacre::NativeCall& call, void*) {
 }
 
 static void Button_attributedTitleForState(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "attributedTitleForState");
+  auto* raw = RequireBridgeSelf(call, "attributedTitleForState");
   if (!raw) return;
   UIButton* button = (__bridge UIButton*)raw;
   std::string stateName;
@@ -1128,7 +1117,7 @@ static void Button_attributedTitleForState(nacre::NativeCall& call, void*) {
 }
 
 static void Button_currentAttributedTitle_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireAttributedSelf(call, "currentAttributedTitle");
+  auto* raw = RequireBridgeSelf(call, "currentAttributedTitle");
   if (!raw) return;
   NSAttributedString* snap = [((__bridge UIButton*)raw).currentAttributedTitle copy];
   call.ReturnNative({NacreKeep(snap), "NSAttributedString"});

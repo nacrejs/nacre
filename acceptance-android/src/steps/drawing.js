@@ -416,8 +416,10 @@ export async function stepDrawing(ctx) {
 
   canvas.drawBitmapRect(shaderTile, { x: 0, y: 0, width: 4, height: 4 }, { left: 20, top: 20, right: 28, bottom: 28 }, null);
   assert('drawBitmapRect 绘制局部贴图到目标区域', target.getPixel(24, 24), '#00ff00');
-  assert('drawBitmapRect 传 hardware Bitmap 抛 InvalidStateError',
+  assert('Canvas.drawBitmapRect 传 hardware Bitmap 抛 InvalidStateError',
          thrown(() => canvas.drawBitmapRect(hwBmp, null, { left: 0, top: 0, right: 4, bottom: 4 })), 'InvalidStateError');
+  assert('Path.moveTo(NaN, 0) 抛 TypeError', thrown(() => path.moveTo(NaN, 0)), 'TypeError');
+  assert('Canvas.restoreToCount(Infinity) 抛 TypeError', thrown(() => canvas.restoreToCount(Infinity)), 'TypeError');
 
   // drawColor clear
   canvas.drawColor('#00000000', { mode: 'clear' });

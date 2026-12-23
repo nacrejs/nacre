@@ -128,6 +128,7 @@
     convert: (v) => toText(v),
     apply: (standIn, value) => nativeSet(standIn, 'text', value),
     read: (standIn) => nativeGet(standIn, 'text'),
+    release: undefined,
     units: undefined,
   });
   refineViewState(EditText, 'isClickable', { initial: true });

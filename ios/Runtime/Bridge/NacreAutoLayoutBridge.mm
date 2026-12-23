@@ -7,17 +7,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-      ? std::string(what) + ": this object is not connected to a scene yet"
-      : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static NSString* AutoLayoutContentSizeCategoryName(UIContentSizeCategory category) {
   static NSArray<NSArray*>* pairs;
   static dispatch_once_t once;
@@ -46,7 +35,7 @@ static NSString* AutoLayoutContentSizeCategoryName(UIContentSizeCategory categor
 }
 
 static void TraitCollectionPreferredContentSizeCategory_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "preferredContentSizeCategory");
+  auto* raw = RequireBridgeSelf(call, "preferredContentSizeCategory");
   if (!raw) return;
   UITraitCollection* traits = (__bridge UITraitCollection*)raw;
   NSString* name = AutoLayoutContentSizeCategoryName(traits.preferredContentSizeCategory);
@@ -54,21 +43,21 @@ static void TraitCollectionPreferredContentSizeCategory_Get(nacre::NativeCall& c
 }
 
 static void LayoutGuideOwningView_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "owningView");
+  auto* raw = RequireBridgeSelf(call, "owningView");
   if (!raw) return;
   UILayoutGuide* guide = (__bridge UILayoutGuide*)raw;
   call.ReturnOwnedNative("owningView", {NacreKeep(guide.owningView), "UIView"});
 }
 
 static void LayoutConstraintIsActive_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "isActive");
+  auto* raw = RequireBridgeSelf(call, "isActive");
   if (!raw) return;
   NSLayoutConstraint* c = (__bridge NSLayoutConstraint*)raw;
   call.ReturnBool(c.isActive);
 }
 
 static void LayoutConstraintIsActive_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "isActive");
+  auto* raw = RequireBridgeSelf(call, "isActive");
   if (!raw) return;
   NSLayoutConstraint* c = (__bridge NSLayoutConstraint*)raw;
   bool active = false;
@@ -104,14 +93,14 @@ static bool TryParseFiniteNumber(const std::string& raw, double* out) {
 }
 
 static void LayoutConstraintPriority_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "priority");
+  auto* raw = RequireBridgeSelf(call, "priority");
   if (!raw) return;
   NSLayoutConstraint* c = (__bridge NSLayoutConstraint*)raw;
   call.ReturnNumber(static_cast<double>(c.priority));
 }
 
 static void LayoutConstraintPriority_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireSelf(call, "priority");
+  auto* raw = RequireBridgeSelf(call, "priority");
   if (!raw) return;
   NSLayoutConstraint* c = (__bridge NSLayoutConstraint*)raw;
   std::string s;
@@ -139,7 +128,7 @@ static void LayoutConstraintPriority_Set(nacre::NativeCall& call, void*) {
 
 static bool RequireCompatibleAnchor(nacre::NativeCall& call, const char* methodName,
                                     NSLayoutAnchor** outSelf, NSLayoutAnchor** outOther) {
-  auto* raw = RequireSelf(call, methodName);
+  auto* raw = RequireBridgeSelf(call, methodName);
   if (!raw) return false;
   id selfObj = (__bridge id)raw;
   if (![selfObj isKindOfClass:NSLayoutAnchor.class]) {
@@ -354,7 +343,7 @@ static void YAnchorWithOffsetToAnchor(nacre::NativeCall& call, void*) {
 
 static void BuildDimensionConstantConstraint(nacre::NativeCall& call, NSLayoutRelation relation,
                                              const char* methodName) {
-  auto* raw = RequireSelf(call, methodName);
+  auto* raw = RequireBridgeSelf(call, methodName);
   if (!raw) return;
   id selfObj = (__bridge id)raw;
   if (![selfObj isKindOfClass:NSLayoutDimension.class]) {

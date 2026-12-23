@@ -691,6 +691,7 @@ function main(argv) {
   }
 
   if (command === 'check-examples') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     const version = currentVersion(root);
     const problems = [...checkExamples(root, version), ...runExampleChecks(root)];
     for (const problem of problems) { console.log('  - ' + problem); annotate(problem); }
@@ -702,6 +703,7 @@ function main(argv) {
   // Only check what @nacrejs/android has built, without the iOS packages (check needs their
   // frameworks): used by scripts/smoke-android.sh, which runs where the frameworks are not built
   if (command === 'check-android') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     const version = currentVersion(root);
     const problems = checkAndroid(root, version, { built: true });
     for (const problem of problems) { console.log('  - ' + problem); annotate(problem); }
@@ -756,6 +758,7 @@ function main(argv) {
   }
 
   if (command === 'pending') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     for (const p of pendingPackages(root, isPublishedOnNpm)) console.log(p.name);
     return;
   }

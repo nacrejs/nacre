@@ -7,14 +7,6 @@
 
 namespace nacre_bridge {
 
-// Which class a page should be wrapped as on the JS side. Not needed when a wrapper already exists
-// (it is found by pointer); only decides the type the first time a wrapper is built
-static const char* ControllerClassName(UIViewController* vc) {
-  if ([vc isKindOfClass:UINavigationController.class]) return "UINavigationController";
-  if ([vc isKindOfClass:UITabBarController.class]) return "UITabBarController";
-  return "UIViewController";
-}
-
 id ReadSceneProperty(id object, NSString* key) {
   id value = nil;
   if (value == nil && [object isKindOfClass:UIViewController.class]) {
@@ -141,7 +133,7 @@ nacre::NativeObjectRef ReadSceneObjectProperty(id object,
     UITabBarController* tabs = (UITabBarController*)object;
     if (name == "selectedViewController") {
       UIViewController* selected = tabs.selectedViewController;
-      return {NacreKeep(selected), ControllerClassName(selected)};
+      return {NacreKeep(selected), BridgeControllerClassName(selected)};
     }
     if (name == "tabBar") return {NacreKeep(tabs.tabBar), "UITabBar"};
   }
@@ -167,7 +159,7 @@ nacre::NativeObjectRef ReadSceneObjectProperty(id object,
     }
     if (name == "parentViewController") {
       UIViewController* parent = vc.parentViewController;
-      return {NacreKeep(parent), ControllerClassName(parent)};
+      return {NacreKeep(parent), BridgeControllerClassName(parent)};
     }
     if (name == "presentedViewController") {
       return {NacreKeep(vc.presentedViewController), "UIViewController"};
@@ -211,7 +203,7 @@ void ReadSceneObjectArray(id object, const std::string& name,
                           std::vector<nacre::NativeObjectRef>& refs) {
   if ([object isKindOfClass:UIViewController.class] && name == "childViewControllers") {
     for (UIViewController* vc in ((UIViewController*)object).childViewControllers) {
-      refs.push_back({NacreKeep(vc), ControllerClassName(vc)});
+      refs.push_back({NacreKeep(vc), BridgeControllerClassName(vc)});
     }
   }
 }

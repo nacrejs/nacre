@@ -485,7 +485,6 @@ struct Engine::Impl {
   static constexpr int kObjSlotCount = 3;     // 0: WrapperSlot*, 1: ownership Map, 2: listeners Map
 
   struct WrapperSlot {
-    Impl* impl = nullptr;
     int handle = 0;
     void* ptr = nullptr;
   };
@@ -539,7 +538,7 @@ struct Engine::Impl {
 
   void AttachWrapperSlot(v8::Local<v8::Object> wrapper, int handle, void* ptr, bool attach_slot) {
     if (attach_slot) {
-      auto slot = std::make_unique<WrapperSlot>(WrapperSlot{this, handle, ptr});
+      auto slot = std::make_unique<WrapperSlot>(WrapperSlot{handle, ptr});
       WrapperSlot* raw = slot.get();
       wrapper_slots[handle] = std::move(slot);
       wrapper->SetAlignedPointerInInternalField(0, raw, v8::kEmbedderDataTypeTagDefault);
@@ -560,7 +559,9 @@ struct Engine::Impl {
   }
 
   void* RawPtrFromValue(v8::Local<v8::Context> ctx, v8::Local<v8::Value> value,
-                        const char* expected_class, std::string* type_error) {
+                        const char* expected_class, std::string* type_error,
+                        bool* threw = nullptr) {
+    if (threw) *threw = false;
     if (value.IsEmpty() || !value->IsObject()) {
       *type_error = "needs a native object, got " + DescribeJsValue(isolate, value);
       return nullptr;
@@ -575,11 +576,22 @@ struct Engine::Impl {
           return nullptr;
         }
       } else {
+        v8::TryCatch try_catch(isolate);
         v8::Local<v8::Value> ctor_val;
+        if (!ctx->Global()->Get(ctx, V8Str(isolate, expected_class)).ToLocal(&ctor_val)) {
+          if (try_catch.HasCaught()) {
+            try_catch.ReThrow();
+            if (threw) *threw = true;
+            return nullptr;
+          }
+        }
         bool ok = false;
-        if (ctx->Global()->Get(ctx, V8Str(isolate, expected_class)).ToLocal(&ctor_val) &&
-            ctor_val->IsFunction()) {
-          (void)obj->InstanceOf(ctx, ctor_val.As<v8::Object>()).To(&ok);
+        if (!ctor_val.IsEmpty() && ctor_val->IsFunction()) {
+          if (!obj->InstanceOf(ctx, ctor_val.As<v8::Object>()).To(&ok) && try_catch.HasCaught()) {
+            try_catch.ReThrow();
+            if (threw) *threw = true;
+            return nullptr;
+          }
         }
         if (!ok) {
           *type_error = std::string("needs a ") + expected_class + ", got " +
@@ -593,8 +605,15 @@ struct Engine::Impl {
     }
     // Fallback: legacy wrapper with kHandle symbol stored under handle_to_ptr table
     if (!handle_symbol.IsEmpty()) {
+      v8::TryCatch try_catch(isolate);
       v8::Local<v8::Value> hv;
-      if (obj->Get(ctx, handle_symbol.Get(isolate)).ToLocal(&hv) && hv->IsInt32()) {
+      if (!obj->Get(ctx, handle_symbol.Get(isolate)).ToLocal(&hv)) {
+        if (try_catch.HasCaught()) {
+          try_catch.ReThrow();
+          if (threw) *threw = true;
+          return nullptr;
+        }
+      } else if (hv->IsInt32()) {
         auto it = handle_to_ptr.find(hv.As<v8::Int32>()->Value());
         if (it != handle_to_ptr.end() && it->second != nullptr) return it->second;
       }
@@ -606,12 +625,15 @@ struct Engine::Impl {
 
   bool DispatchNativeEvent(v8::Local<v8::Context> ctx, v8::Local<v8::Object> target,
                            v8::Local<v8::Object> event) {
-    if (target->InternalFieldCount() < kObjSlotCount ||
-        event_target_template.Get(isolate)->HasInstance(target) == false) {
-      isolate->ThrowException(v8::Exception::TypeError(V8Str(isolate, "Illegal invocation")));
+    if (!EnsureTemplateInstance(isolate, event_target_template.Get(isolate), kObjSlotCount, target) ||
+        event.IsEmpty()) {
+      if (!event.IsEmpty() && event_target_template.Get(isolate)->HasInstance(target)) {
+        isolate->ThrowException(v8::Exception::TypeError(
+            V8Str(isolate, "Failed to execute 'dispatchEvent': parameter 1 is not of type 'Event'.")));
+      }
       return false;
     }
-    if (event.IsEmpty() || event_template.Get(isolate).IsEmpty() ||
+    if (event_template.Get(isolate).IsEmpty() ||
         !event_template.Get(isolate)->HasInstance(event)) {
       isolate->ThrowException(v8::Exception::TypeError(
           V8Str(isolate, "Failed to execute 'dispatchEvent': parameter 1 is not of type 'Event'.")));
@@ -621,7 +643,13 @@ struct Engine::Impl {
     event->SetInternalField(2, v8::False(isolate));
 
     v8::Local<v8::Value> type_val;
-    if (!event->Get(ctx, V8Str(isolate, "type")).ToLocal(&type_val)) return true;
+    {
+      v8::TryCatch try_catch(isolate);
+      if (!event->Get(ctx, V8Str(isolate, "type")).ToLocal(&type_val)) {
+        try_catch.ReThrow();
+        return true;
+      }
+    }
 
     v8::Local<v8::Value> slot2 = GetFieldSafe(target, 2);
     if (slot2->IsMap()) {
@@ -648,7 +676,13 @@ struct Engine::Impl {
           if (!entry->Get(ctx, k_cb).ToLocal(&cb_val) || !cb_val->IsFunction()) continue;
           v8::Local<v8::Value> once_val;
           if (entry->Get(ctx, k_once).ToLocal(&once_val) && once_val->IsTrue()) {
+            v8::TryCatch try_catch(isolate);
             RemoveEventListenerInternal(ctx, target, type_val, cb_val);
+            if (try_catch.HasCaught()) {
+              ReportValue(ctx, try_catch.Exception(), try_catch.Message(),
+                          try_catch.StackTrace(ctx).FromMaybe(v8::Local<v8::Value>()));
+              try_catch.Reset();
+            }
           }
           {
             v8::TryCatch try_catch(isolate);
@@ -664,6 +698,21 @@ struct Engine::Impl {
       }
     }
     return !GetFieldSafe(event, 1)->IsTrue();
+  }
+
+  bool ApplyNativeSubscription(void* ptr, const std::string& type_str, bool on,
+                               bool reject_internal) {
+    if (ptr == nullptr || !host.set_event_subscription) return true;
+    if (reject_internal && !type_str.empty() && type_str[0] == '@') {
+      isolate->ThrowException(v8::Exception::TypeError(Utf8(
+          isolate, "addEventListener has no value \"" + type_str +
+                       "\"; names starting with @ are reserved for the runtime")));
+      return false;
+    }
+    if (type_str.find('\0') != std::string::npos) return true;
+    std::string error;
+    host.set_event_subscription(ptr, type_str, on, &error);
+    return !Rejected(isolate, error);
   }
 
   bool InvokeSubscribeHook(v8::Local<v8::Context> ctx, v8::Local<v8::Object> target,
@@ -688,19 +737,7 @@ struct Engine::Impl {
       }
     }
     if (WrapperSlot* slot = SlotOf(target)) {
-      if (slot->ptr != nullptr && host.set_event_subscription) {
-        std::string type_str = SafeToString(isolate, type_val);
-        if (!type_str.empty() && type_str[0] == '@') {
-          isolate->ThrowException(v8::Exception::TypeError(Utf8(
-              isolate, "addEventListener has no value \"" + type_str +
-                           "\"; names starting with @ are reserved for the runtime")));
-          return false;
-        }
-        if (type_str.find('\0') != std::string::npos) return true;
-        std::string error;
-        host.set_event_subscription(slot->ptr, type_str, on, &error);
-        if (Rejected(isolate, error)) return false;
-      }
+      return ApplyNativeSubscription(slot->ptr, SafeToString(isolate, type_val), on, true);
     }
     return true;
   }
@@ -909,7 +946,10 @@ struct Engine::Impl {
     auto it = handle_to_ptr.find(handle);
     if (it == handle_to_ptr.end()) return;
     void* ptr = it->second;
-    ptr_to_handle.erase(ptr);
+    auto ptr_it = ptr_to_handle.find(ptr);
+    if (ptr_it != ptr_to_handle.end() && ptr_it->second == handle) {
+      ptr_to_handle.erase(ptr_it);
+    }
     handle_to_ptr.erase(it);
     wrappers.erase(handle);
     wrapper_slots.erase(handle);
@@ -922,8 +962,9 @@ struct Engine::Impl {
   // not, WrapNative would create a new one, and the listeners on the old wrapper are gone with it
   bool HasWrapper(void* ptr) {
     auto existing = ptr_to_handle.find(ptr);
-    return existing != ptr_to_handle.end() &&
-           wrappers.find(existing->second) != wrappers.end();
+    if (existing == ptr_to_handle.end()) return false;
+    auto w = wrappers.find(existing->second);
+    return w != wrappers.end() && !w->second.IsEmpty();
   }
 
   v8::Local<v8::Object> WrapNative(v8::Local<v8::Context> ctx,
@@ -933,7 +974,7 @@ struct Engine::Impl {
     auto existing = ptr_to_handle.find(ref.ptr);
     if (existing != ptr_to_handle.end()) {
       auto w = wrappers.find(existing->second);
-      if (w != wrappers.end()) return w->second.Get(isolate);
+      if (w != wrappers.end() && !w->second.IsEmpty()) return w->second.Get(isolate);
     }
 
     auto cls_it = native_classes.find(ref.class_name);
@@ -1030,14 +1071,8 @@ struct Engine::Impl {
     v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
     std::vector<NativeObjectRef> refs =
         self->host.app_scenes ? self->host.app_scenes() : std::vector<NativeObjectRef>{};
-    v8::Local<v8::Array> list = v8::Array::New(isolate, static_cast<int>(refs.size()));
-    uint32_t index = 0;
-    for (const NativeObjectRef& ref : refs) {
-      v8::Local<v8::Object> wrapper = self->WrapNative(ctx, ref);
-      if (wrapper.IsEmpty()) continue;
-      list->Set(ctx, index++, wrapper).Check();
-    }
-    info.GetReturnValue().Set(list);
+    v8::Local<v8::Array> list = self->WrapNativeArray(ctx, refs);
+    if (!list.IsEmpty()) info.GetReturnValue().Set(list);
   }
 
   // JS caught an exception itself, but it should count as "uncaught": exceptions thrown by
@@ -1533,21 +1568,30 @@ struct Engine::Impl {
     if (!wrapper.IsEmpty()) info.GetReturnValue().Set(wrapper);
   }
 
-  // Properties whose value is an array of native objects, such as subviews
-  // Subscribes to or unsubscribes from one type of event on an object: (handle, type, on)
+  v8::Local<v8::Array> WrapNativeArray(v8::Local<v8::Context> ctx,
+                                       const std::vector<NativeObjectRef>& refs) {
+    std::vector<v8::Local<v8::Object>> wrapped;
+    wrapped.reserve(refs.size());
+    for (const NativeObjectRef& ref : refs) {
+      v8::Local<v8::Object> wrapper = WrapNative(ctx, ref);
+      if (!wrapper.IsEmpty()) wrapped.push_back(wrapper);
+    }
+    v8::Local<v8::Array> out = v8::Array::New(isolate, static_cast<int>(wrapped.size()));
+    for (uint32_t i = 0; i < wrapped.size(); i++) {
+      if (out->Set(ctx, i, wrapped[i]).IsNothing()) return {};
+    }
+    return out;
+  }
+
   static void NativeSubscribe(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Isolate* isolate = info.GetIsolate();
     Impl* self = From(isolate);
     void* ptr = self->PtrForHandle(info, 0);
-    if (!ptr || !self->host.set_event_subscription || info.Length() < 3) return;
-    // Native event names never contain \0, so one that does can only be a custom event and is not
-    // passed down: both sides convert it as a C string somewhere, so 'traitchange\0x' would be cut
-    // to traitchange, and unsubscribing from it would also close the real subscription
-    std::string type = SafeToString(isolate, info[1]);
-    if (type.find('\0') != std::string::npos) return;
-    std::string error;
-    self->host.set_event_subscription(ptr, type, info[2]->BooleanValue(isolate), &error);
-    Rejected(isolate, error);
+    if (!ptr || info.Length() < 3) return;
+    // Internal @* events still subscribe via native.subscribe; embedded \0 is ignored to prevent
+    // truncating C strings into real event names.
+    self->ApplyNativeSubscription(ptr, SafeToString(isolate, info[1]),
+                                  info[2]->BooleanValue(isolate), false);
   }
 
   // Methods that return an array of native objects. The only difference from
@@ -1566,13 +1610,8 @@ struct Engine::Impl {
         ptr, SafeToString(isolate, info[1]), packed,
         self->HandlesToPtrs(ctx, info[3]), &error);
     if (Rejected(isolate, error)) return;
-    v8::Local<v8::Array> out = v8::Array::New(isolate, (int)refs.size());
-    for (uint32_t i = 0; i < refs.size(); i++) {
-      v8::Local<v8::Object> wrapper = self->WrapNative(ctx, refs[i]);
-      if (wrapper.IsEmpty()) continue;
-      if (out->Set(ctx, i, wrapper).IsNothing()) return;
-    }
-    info.GetReturnValue().Set(out);
+    v8::Local<v8::Array> out = self->WrapNativeArray(ctx, refs);
+    if (!out.IsEmpty()) info.GetReturnValue().Set(out);
   }
 
   static void NativeObjectArrayProperty(
@@ -1584,13 +1623,8 @@ struct Engine::Impl {
     if (!ptr || !self->host.read_object_array_property) return;
     std::vector<NativeObjectRef> refs =
         self->host.read_object_array_property(ptr, SafeToString(isolate, info[1]));
-    v8::Local<v8::Array> out = v8::Array::New(isolate, (int)refs.size());
-    for (uint32_t i = 0; i < refs.size(); i++) {
-      v8::Local<v8::Object> wrapper = self->WrapNative(ctx, refs[i]);
-      if (wrapper.IsEmpty()) continue;
-      if (out->Set(ctx, i, wrapper).IsNothing()) return;
-    }
-    info.GetReturnValue().Set(out);
+    v8::Local<v8::Array> out = self->WrapNativeArray(ctx, refs);
+    if (!out.IsEmpty()) info.GetReturnValue().Set(out);
   }
 
   // Class-level properties: (className, name) -> wrapper or undefined
@@ -1812,22 +1846,32 @@ struct Engine::Impl {
   }
 
   // ---- Native Event / EventTarget templates ----
-  static bool RequireEventInstance(v8::Isolate* isolate, Impl* self, v8::Local<v8::Object> obj) {
-    if (!obj.IsEmpty() && obj->InternalFieldCount() >= kEventFieldCount &&
-        !self->event_template.IsEmpty() &&
-        self->event_template.Get(isolate)->HasInstance(obj)) {
+  static bool EnsureTemplateInstance(v8::Isolate* isolate, v8::Local<v8::FunctionTemplate> tmpl,
+                                     int min_fields, v8::Local<v8::Object> obj) {
+    if (!obj.IsEmpty() && obj->InternalFieldCount() >= min_fields && !tmpl.IsEmpty() &&
+        tmpl->HasInstance(obj)) {
       return true;
     }
     isolate->ThrowException(v8::Exception::TypeError(V8Str(isolate, "Illegal invocation")));
     return false;
   }
 
+  static bool RequireEventInstance(v8::Isolate* isolate, Impl* self, v8::Local<v8::Object> obj) {
+    return EnsureTemplateInstance(
+        isolate, self->event_template.Get(isolate), kEventFieldCount, obj);
+  }
+
   static void NativeEventCtor(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Isolate* isolate = info.GetIsolate();
+    Impl* self = From(isolate);
     v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
     if (!info.IsConstructCall()) {
       isolate->ThrowException(v8::Exception::TypeError(
           V8Str(isolate, "Class constructor Event cannot be invoked without 'new'")));
+      return;
+    }
+    if (!EnsureTemplateInstance(
+            isolate, self->event_template.Get(isolate), kEventFieldCount, info.This())) {
       return;
     }
     if (info.Length() < 1) {
@@ -1894,22 +1938,19 @@ struct Engine::Impl {
   }
 
   static bool RequireEventTarget(v8::Isolate* isolate, Impl* self, v8::Local<v8::Object> obj) {
-    if (!obj.IsEmpty() && obj->InternalFieldCount() >= kObjSlotCount &&
-        !self->event_target_template.IsEmpty() &&
-        self->event_target_template.Get(isolate)->HasInstance(obj)) {
-      return true;
-    }
-    isolate->ThrowException(v8::Exception::TypeError(V8Str(isolate, "Illegal invocation")));
-    return false;
+    return EnsureTemplateInstance(
+        isolate, self->event_target_template.Get(isolate), kObjSlotCount, obj);
   }
 
   static void NativeEventTargetCtor(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Isolate* isolate = info.GetIsolate();
+    Impl* self = From(isolate);
     if (!info.IsConstructCall()) {
       isolate->ThrowException(v8::Exception::TypeError(
           V8Str(isolate, "Class constructor EventTarget cannot be invoked without 'new'")));
       return;
     }
+    if (!RequireEventTarget(isolate, self, info.This())) return;
     info.This()->SetAlignedPointerInInternalField(0, nullptr, v8::kEmbedderDataTypeTagDefault);
     info.This()->SetInternalField(1, v8::Undefined(isolate));
     info.This()->SetInternalField(2, v8::Undefined(isolate));
@@ -1964,21 +2005,31 @@ struct Engine::Impl {
     v8::Local<v8::String> k_cb = V8Str(isolate, "cb");
     v8::Local<v8::String> k_once = V8Str(isolate, "once");
     v8::Local<v8::String> k_removed = V8Str(isolate, "removed");
-    if (!map->Get(ctx, type_str).ToLocal(&existing) || !existing->IsArray()) {
-      if (!self->InvokeSubscribeHook(ctx, target, type_str, true)) return;
-      list = v8::Array::New(isolate, 0);
-      (void)map->Set(ctx, type_str, list);
-    } else {
-      list = existing.As<v8::Array>();
-      uint32_t len = list->Length();
+    auto find_existing = [&](v8::Local<v8::Array> arr) -> bool {
+      uint32_t len = arr->Length();
       for (uint32_t i = 0; i < len; i++) {
         v8::Local<v8::Value> item;
-        if (!list->Get(ctx, i).ToLocal(&item) || !item->IsObject()) continue;
+        if (!arr->Get(ctx, i).ToLocal(&item) || !item->IsObject()) continue;
         v8::Local<v8::Value> cb;
         if (item.As<v8::Object>()->Get(ctx, k_cb).ToLocal(&cb) && cb->StrictEquals(info[1])) {
-          return;
+          return true;
         }
       }
+      return false;
+    };
+    if (!map->Get(ctx, type_str).ToLocal(&existing) || !existing->IsArray()) {
+      if (!self->InvokeSubscribeHook(ctx, target, type_str, true)) return;
+      // Re-read in case a reentrant [kSubscribe] hook already registered listeners for this type.
+      if (map->Get(ctx, type_str).ToLocal(&existing) && existing->IsArray()) {
+        list = existing.As<v8::Array>();
+        if (find_existing(list)) return;
+      } else {
+        list = v8::Array::New(isolate, 0);
+        (void)map->Set(ctx, type_str, list);
+      }
+    } else {
+      list = existing.As<v8::Array>();
+      if (find_existing(list)) return;
     }
     v8::Local<v8::Object> entry = v8::Object::New(isolate);
     entry->Set(ctx, k_cb, info[1]).Check();
@@ -2336,30 +2387,14 @@ struct Engine::Impl {
     v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
                                    ? info_[index]
                                    : v8::Undefined(isolate_).As<v8::Value>();
-    return ConvertDouble(val, name, out);
+    return ConvertDouble(val, name, false, out);
   }
 
   bool AsDoubleOrInfinity(int index, const char* name, double* out) const override {
     v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
                                    ? info_[index]
                                    : v8::Undefined(isolate_).As<v8::Value>();
-    v8::Local<v8::Number> num;
-    {
-      v8::TryCatch try_catch(isolate_);
-      if (!val->ToNumber(ctx_).ToLocal(&num)) {
-        try_catch.ReThrow();
-        return false;
-      }
-    }
-    double d = num->Value();
-    if (std::isnan(d)) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-          std::string(name ? name : "number") + " must be a finite number, got " +
-          DescribeJsValue(isolate_, val));
-      return false;
-    }
-    *out = d + 0.0;
-    return true;
+    return ConvertDouble(val, name, true, out);
   }
 
   bool AsInt64(int index, const char* name, int64_t* out) const override {
@@ -2424,7 +2459,7 @@ struct Engine::Impl {
                                    : v8::Undefined(isolate_).As<v8::Value>();
     if (!val->IsArray()) {
       const std::string label = name ? name : "value";
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
+      FailTypeError(
           label + " must be an array of numbers" + (allow_null ? " or null" : "") + ", got " +
           DescribeJsValue(isolate_, val));
       return false;
@@ -2444,7 +2479,7 @@ struct Engine::Impl {
       }
       double num = 0.0;
       std::string elemName = base + "[" + std::to_string(i) + "]";
-      if (!ConvertDouble(item, elemName.c_str(), &num)) return false;
+      if (!ConvertDouble(item, elemName.c_str(), false, &num)) return false;
       out->push_back(num);
     }
     return true;
@@ -2530,7 +2565,7 @@ struct Engine::Impl {
       }
     }
     const std::string label = what ? what : "value";
-    const_cast<NativeCallImpl*>(this)->ThrowTypeError(
+    FailTypeError(
         label + " needs an array" + (allow_null ? " or null" : "") + ", got " +
         DescribeJsValue(isolate_, val));
     return false;
@@ -2541,7 +2576,7 @@ struct Engine::Impl {
     const std::string cls = expected_class ? expected_class : "native object";
     const std::string label = what ? what : "value";
     if (index < 0 || index >= info_.Length() || !info_[index]->IsArray()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(label + " needs a list of " + cls);
+      FailTypeError(label + " needs a list of " + cls);
       return false;
     }
     v8::Local<v8::Array> arr = info_[index].As<v8::Array>();
@@ -2557,9 +2592,11 @@ struct Engine::Impl {
         }
       }
       std::string err;
-      void* ptr = impl_->RawPtrFromValue(ctx_, item, expected_class, &err);
+      bool threw = false;
+      void* ptr = impl_->RawPtrFromValue(ctx_, item, expected_class, &err, &threw);
+      if (threw) return false;
       if (!ptr) {
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError(label + " needs a list of " + cls);
+        FailTypeError(label + " needs a list of " + cls);
         return false;
       }
       out_ptrs->push_back(ptr);
@@ -2572,7 +2609,7 @@ struct Engine::Impl {
                                    ? info_[index]
                                    : v8::Undefined(isolate_).As<v8::Value>();
     if (val->IsUndefined()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError("cannot serialize undefined");
+      FailTypeError("cannot serialize undefined");
       return false;
     }
     v8::TryCatch try_catch(isolate_);
@@ -2581,12 +2618,12 @@ struct Engine::Impl {
       if (try_catch.HasCaught()) {
         try_catch.ReThrow();
       } else {
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError("value is not JSON-serializable");
+        FailTypeError("value is not JSON-serializable");
       }
       return false;
     }
     if (json.IsEmpty() || json->IsUndefined()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError("value is not JSON-serializable");
+      FailTypeError("value is not JSON-serializable");
       return false;
     }
     *out = ToUtf8(isolate_, json);
@@ -2598,7 +2635,7 @@ struct Engine::Impl {
                                    ? info_[index]
                                    : v8::Undefined(isolate_).As<v8::Value>();
     if (val->IsUndefined()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError("cannot serialize undefined");
+      FailTypeError("cannot serialize undefined");
       return false;
     }
     return PackArg(isolate_, val, out);
@@ -2616,19 +2653,16 @@ struct Engine::Impl {
         *out_ms = 0.0;
         return true;
       }
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-          label + " must be a Date, got " + DescribeJsValue(isolate_, val));
+      FailTypeError(label + " must be a Date, got " + DescribeJsValue(isolate_, val));
       return false;
     }
     if (!val->IsDate()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-          label + " must be a Date, got " + DescribeJsValue(isolate_, val));
+      FailTypeError(label + " must be a Date, got " + DescribeJsValue(isolate_, val));
       return false;
     }
     double ms = val.As<v8::Date>()->ValueOf();
     if (!std::isfinite(ms)) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-          label + " must be a valid Date, got an invalid one");
+      FailTypeError(label + " must be a valid Date, got an invalid one");
       return false;
     }
     if (is_null) *is_null = false;
@@ -2653,6 +2687,14 @@ struct Engine::Impl {
 
   bool AsNativeWithWhat(int index, const char* expected_class, bool allow_null, const char* what,
                         bool is_setter, void** out_ptr) const {
+    v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
+                                   ? info_[index]
+                                   : v8::Undefined(isolate_).As<v8::Value>();
+    return ResolveNativeValue(val, expected_class, allow_null, what, is_setter, out_ptr);
+  }
+
+  bool ResolveNativeValue(v8::Local<v8::Value> val, const char* expected_class, bool allow_null,
+                          const char* what, bool is_setter, void** out_ptr) const {
     const std::string cls = expected_class ? expected_class : "native object";
     std::string label = what ? std::string(what) : std::string();
     if (is_setter && what != nullptr) {
@@ -2666,30 +2708,28 @@ struct Engine::Impl {
       }
       if (!owner.empty()) label = owner + "." + label;
     }
-    if (IsNullOrUndefined(index)) {
+    if (val.IsEmpty() || val->IsNullOrUndefined()) {
       if (allow_null) {
         *out_ptr = nullptr;
         return true;
       }
-      v8::Local<v8::Value> val = index >= 0 && index < info_.Length()
-                                     ? info_[index]
-                                     : v8::Undefined(isolate_).As<v8::Value>();
+      v8::Local<v8::Value> safe = val.IsEmpty() ? v8::Undefined(isolate_).As<v8::Value>() : val;
       if (what != nullptr) {
         std::string msg = label + " needs a " + cls;
-        if (is_setter) msg += ", got " + DescribeJsValue(isolate_, val);
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError(msg);
+        if (is_setter) msg += ", got " + DescribeJsValue(isolate_, safe);
+        FailTypeError(msg);
       } else {
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-            "needs a " + cls + ", got " + DescribeJsValue(isolate_, val));
+        FailTypeError("needs a " + cls + ", got " + DescribeJsValue(isolate_, safe));
       }
       return false;
     }
     std::string err;
-    void* ptr = impl_->RawPtrFromValue(ctx_, info_[index], expected_class, &err);
+    bool threw = false;
+    void* ptr = impl_->RawPtrFromValue(ctx_, val, expected_class, &err, &threw);
+    if (threw) return false;
     if (!ptr) {
       if (what != nullptr) {
         if (is_setter) {
-          v8::Local<v8::Value> val = info_[index];
           std::string got;
           if (val->IsObject() && !val->IsNull() && !val->IsArray() && !val->IsFunction()) {
             std::string ctor = ToUtf8(isolate_, val.As<v8::Object>()->GetConstructorName());
@@ -2701,7 +2741,7 @@ struct Engine::Impl {
           err = label + " needs a " + cls + (allow_null ? " or null" : "");
         }
       }
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(err);
+      FailTypeError(err);
       return false;
     }
     *out_ptr = ptr;
@@ -2739,7 +2779,7 @@ struct Engine::Impl {
                        double* out) const override {
     v8::Local<v8::Value> v;
     if (!ReadFieldValue(obj, key, what, &v)) return false;
-    return ConvertDouble(v, what, out);
+    return ConvertDouble(v, what, false, out);
   }
 
   bool ReadBoolField(JsValue obj, const char* key, bool fallback, bool* out) const override {
@@ -2788,46 +2828,27 @@ struct Engine::Impl {
     return !raw.IsEmpty() && raw->IsObject() && !raw->IsNull();
   }
   bool AsDoubleValue(JsValue v, const char* name, double* out) const override {
-    return ConvertDouble(Unpack(v), name, out);
+    return ConvertDouble(Unpack(v), name, false, out);
   }
   bool AsUtf16Value(JsValue v, std::u16string* out) const override {
     return ConvertUtf16(Unpack(v), out);
   }
   bool AsNativeValue(JsValue v, const char* expected_class, bool allow_null, const char* what,
                      void** out_ptr) const override {
-    v8::Local<v8::Value> val = Unpack(v);
-    if (val.IsEmpty() || val->IsNullOrUndefined()) {
-      if (allow_null) {
-        *out_ptr = nullptr;
-        return true;
-      }
-      if (what != nullptr) {
-        const std::string cls = expected_class ? expected_class : "native object";
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError(std::string(what) + " needs a " + cls);
-      } else {
-        const std::string cls = expected_class ? expected_class : "native object";
-        const_cast<NativeCallImpl*>(this)->ThrowTypeError("needs a " + cls);
-      }
-      return false;
-    }
-    std::string err;
-    void* ptr = impl_->RawPtrFromValue(ctx_, val, expected_class, &err);
-    if (!ptr) {
-      if (what != nullptr) {
-        const std::string cls = expected_class ? expected_class : "native object";
-        err = std::string(what) + " needs a " + cls + (allow_null ? " or null" : "");
-      }
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(err);
-      return false;
-    }
-    *out_ptr = ptr;
-    return true;
+    return ResolveNativeValue(Unpack(v), expected_class, allow_null, what, false, out_ptr);
   }
   void* RawNativePtr(JsValue v) const override {
     v8::Local<v8::Value> val = Unpack(v);
     if (val.IsEmpty() || val->IsNullOrUndefined()) return nullptr;
     std::string ignored;
-    return impl_->RawPtrFromValue(ctx_, val, nullptr, &ignored);
+    bool threw = false;
+    v8::TryCatch try_catch(isolate_);
+    void* ptr = impl_->RawPtrFromValue(ctx_, val, nullptr, &ignored, &threw);
+    if (threw) {
+      try_catch.Reset();
+      return nullptr;
+    }
+    return ptr;
   }
   std::string DescribeValue(JsValue v) const override {
     return DescribeJsValue(isolate_, Unpack(v));
@@ -2874,7 +2895,8 @@ struct Engine::Impl {
   void BindSelf(const NativeObjectRef& ref) override {
     if (ref.ptr == nullptr) return;
     v8::Local<v8::Object> self_obj = info_.This();
-    if (self_obj.IsEmpty() || self_obj->InternalFieldCount() < kObjSlotCount) {
+    if (self_obj.IsEmpty() || self_obj->InternalFieldCount() < kObjSlotCount ||
+        SlotOf(self_obj) != nullptr) {
       return;
     }
     impl_->BindNativeSlot(self_obj, ref.ptr);
@@ -3100,25 +3122,23 @@ struct Engine::Impl {
     info_.GetReturnValue().Set(wrapper);
   }
   void ReturnNativeArray(const std::vector<NativeObjectRef>& refs) override {
-    v8::Local<v8::Array> out = v8::Array::New(isolate_, static_cast<int>(refs.size()));
-    for (uint32_t i = 0; i < refs.size(); i++) {
-      v8::Local<v8::Object> wrapper = impl_->WrapNative(ctx_, refs[i]);
-      if (wrapper.IsEmpty()) continue;
-      if (out->Set(ctx_, i, wrapper).IsNothing()) return;
-    }
-    info_.GetReturnValue().Set(out);
+    v8::Local<v8::Array> out = impl_->WrapNativeArray(ctx_, refs);
+    if (!out.IsEmpty()) info_.GetReturnValue().Set(out);
   }
   void ReturnStruct(const char* struct_name, const double* fields, size_t count) override {
+    v8::TryCatch try_catch(isolate_);
     v8::Local<v8::Value> ctor_val;
-    if (!ctx_->Global()->Get(ctx_, V8Str(isolate_, struct_name)).ToLocal(&ctor_val) ||
-        !ctor_val->IsFunction()) {
+    if (!ctx_->Global()->Get(ctx_, V8Str(isolate_, struct_name)).ToLocal(&ctor_val)) {
+      try_catch.ReThrow();
+      return;
+    }
+    if (!ctor_val->IsFunction()) {
       ThrowError("TypeError", std::string("Unknown struct constructor: ") + struct_name);
       return;
     }
     std::vector<v8::Local<v8::Value>> argv;
     argv.reserve(count);
     for (size_t i = 0; i < count; i++) argv.push_back(v8::Number::New(isolate_, fields[i]));
-    v8::TryCatch try_catch(isolate_);
     v8::Local<v8::Object> inst;
     if (!ctor_val.As<v8::Function>()
              ->NewInstance(ctx_, static_cast<int>(argv.size()), argv.data())
@@ -3129,9 +3149,7 @@ struct Engine::Impl {
     info_.GetReturnValue().Set(inst);
   }
 
-  void ThrowTypeError(const std::string& message) override {
-    isolate_->ThrowException(v8::Exception::TypeError(Utf8(isolate_, message)));
-  }
+  void ThrowTypeError(const std::string& message) override { FailTypeError(message); }
   void ThrowError(const std::string& name, const std::string& message) override {
     isolate_->ThrowException(
         impl_->MakeError(isolate_, ctx_, name, message, v8::Undefined(isolate_)));
@@ -3169,7 +3187,12 @@ struct Engine::Impl {
     return *static_cast<const v8::Local<v8::Value>*>(v.opaque);
   }
 
-  bool ConvertDouble(v8::Local<v8::Value> val, const char* name, double* out) const {
+  void FailTypeError(const std::string& message) const {
+    isolate_->ThrowException(v8::Exception::TypeError(Utf8(isolate_, message)));
+  }
+
+  bool ConvertDouble(v8::Local<v8::Value> val, const char* name, bool allow_infinity,
+                     double* out) const {
     v8::Local<v8::Number> num;
     {
       v8::TryCatch try_catch(isolate_);
@@ -3179,8 +3202,8 @@ struct Engine::Impl {
       }
     }
     double d = num->Value();
-    if (!std::isfinite(d)) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
+    if (allow_infinity ? std::isnan(d) : !std::isfinite(d)) {
+      FailTypeError(
           std::string(name ? name : "number") + " must be a finite number, got " +
           DescribeJsValue(isolate_, val));
       return false;
@@ -3218,7 +3241,7 @@ struct Engine::Impl {
   bool ConvertStringArray(v8::Local<v8::Value> val, const char* name,
                           std::vector<std::string>* out) const {
     if (val.IsEmpty() || !val->IsArray()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
+      FailTypeError(
           std::string(name ? name : "value") + " needs an array of strings, got " +
           DescribeJsValue(isolate_, val.IsEmpty() ? v8::Undefined(isolate_).As<v8::Value>() : val));
       return false;
@@ -3246,8 +3269,7 @@ struct Engine::Impl {
                       v8::Local<v8::Value>* out) const {
     v8::Local<v8::Value> raw = Unpack(obj);
     if (raw.IsEmpty() || !raw->IsObject() || raw->IsNull()) {
-      const_cast<NativeCallImpl*>(this)->ThrowTypeError(
-          std::string(what ? what : key) + " needs an object");
+      FailTypeError(std::string(what ? what : key) + " needs an object");
       return false;
     }
     v8::TryCatch try_catch(isolate_);
@@ -3374,6 +3396,10 @@ static void NativeCtorTrampoline(const v8::FunctionCallbackInfo<v8::Value>& info
                      .c_str())));
     return;
   }
+  if (!EnsureTemplateInstance(
+          isolate, cls->tmpl.Get(isolate), kObjSlotCount, info.This())) {
+    return;
+  }
   if (IsLegacySubclass(binding->impl, isolate, ctx, info.NewTarget(), cls->ctor_fn.Get(isolate))) {
     info.This()->SetAlignedPointerInInternalField(0, nullptr, v8::kEmbedderDataTypeTagDefault);
     info.This()->SetInternalField(1, v8::Undefined(isolate));
@@ -3496,6 +3522,7 @@ Engine::~Engine() {
 
 void Engine::RegisterClass(NativeClassDef def) {
   if (!def.name || def.name[0] == '\0') return;
+  if (impl_->native_classes.count(def.name) > 0) return;
   v8::Isolate* isolate = impl_->isolate;
   v8::Isolate::Scope isolate_scope(isolate);
   v8::HandleScope handle_scope(isolate);

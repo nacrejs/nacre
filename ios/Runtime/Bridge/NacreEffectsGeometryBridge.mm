@@ -11,17 +11,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireEffectsGeometrySelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static bool ParseBlurStyle(NSString* name, UIBlurEffectStyle* out) {
   static NSDictionary<NSString*, NSNumber*>* map = nil;
   static dispatch_once_t once;
@@ -156,7 +145,7 @@ static void GlassEffect_Static_effectWithStyle(nacre::NativeCall& call, void*) {
 
 API_AVAILABLE(ios(26.0))
 static void GlassContainerEffect_spacing_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "spacing");
+  auto* raw = RequireBridgeSelf(call, "spacing");
   if (!raw) return;
   UIGlassContainerEffect* eff = (__bridge UIGlassContainerEffect*)raw;
   call.ReturnNumber(eff.spacing);
@@ -164,7 +153,7 @@ static void GlassContainerEffect_spacing_Get(nacre::NativeCall& call, void*) {
 
 API_AVAILABLE(ios(26.0))
 static void GlassContainerEffect_spacing_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "spacing");
+  auto* raw = RequireBridgeSelf(call, "spacing");
   if (!raw) return;
   UIGlassContainerEffect* eff = (__bridge UIGlassContainerEffect*)raw;
   double spacing = 0.0;
@@ -193,7 +182,7 @@ void NacreEffectsGeometry_UIVisualEffectView_Ctor(nacre::NativeCall& call, void*
 }
 
 static void VisualEffectView_effect_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "effect");
+  auto* raw = RequireBridgeSelf(call, "effect");
   if (!raw) return;
   UIVisualEffectView* view = (__bridge UIVisualEffectView*)raw;
   UIVisualEffect* eff = view.effect;
@@ -205,7 +194,7 @@ static void VisualEffectView_effect_Get(nacre::NativeCall& call, void*) {
 }
 
 static void VisualEffectView_effect_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "effect");
+  auto* raw = RequireBridgeSelf(call, "effect");
   if (!raw) return;
   UIVisualEffectView* view = (__bridge UIVisualEffectView*)raw;
   void* eff_ptr = nullptr;
@@ -280,14 +269,14 @@ void NacreEffectsGeometry_UIWindowSceneGeometryPreferencesIOS_Ctor(nacre::Native
 }
 
 static void GeometryPrefs_interfaceOrientations_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "interfaceOrientations");
+  auto* raw = RequireBridgeSelf(call, "interfaceOrientations");
   if (!raw) return;
   UIWindowSceneGeometryPreferencesIOS* prefs = (__bridge UIWindowSceneGeometryPreferencesIOS*)raw;
   call.ReturnStringArray(OrientationMaskToNames(prefs.interfaceOrientations));
 }
 
 static void GeometryPrefs_interfaceOrientations_Set(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "interfaceOrientations");
+  auto* raw = RequireBridgeSelf(call, "interfaceOrientations");
   if (!raw) return;
   UIWindowSceneGeometryPreferencesIOS* prefs = (__bridge UIWindowSceneGeometryPreferencesIOS*)raw;
   std::vector<std::string> names;
@@ -302,14 +291,14 @@ static void GeometryPrefs_interfaceOrientations_Set(nacre::NativeCall& call, voi
 }
 
 static void WindowScene_effectiveGeometry_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "effectiveGeometry");
+  auto* raw = RequireBridgeSelf(call, "effectiveGeometry");
   if (!raw) return;
   UIWindowScene* scene = (__bridge UIWindowScene*)raw;
   call.ReturnNative({NacreKeep(scene.effectiveGeometry), "UIWindowSceneGeometry"});
 }
 
 static void WindowScene_statusBarManager_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireEffectsGeometrySelf(call, "statusBarManager");
+  auto* raw = RequireBridgeSelf(call, "statusBarManager");
   if (!raw) return;
   UIWindowScene* scene = (__bridge UIWindowScene*)raw;
   call.ReturnOwnedNative("statusBarManager",

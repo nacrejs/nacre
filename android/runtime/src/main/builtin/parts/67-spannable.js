@@ -234,15 +234,14 @@
       requireArgs(arguments, 1, where);
       const st = builderState(this, where);
       const str = toText(text);
+      const flagName = flags === undefined ? 'exclusiveExclusive' : enumArgument('spanFlag', flags, where + ': flags');
+      const list = spans == null ? [] : (Array.isArray(spans) ? spans : [spans]);
+      for (const s of list) requireSpan(s, where + ': span');
       const start = st.text.length;
       const end = start + str.length;
-      const flagName = flags === undefined ? 'exclusiveExclusive' : enumArgument('spanFlag', flags, where + ': flags');
       st.entries = adjustSpans(st.entries, start, start, str.length);
       st.text += str;
-      if (spans != null) {
-        const list = Array.isArray(spans) ? spans : [spans];
-        for (const s of list) this.setSpan(s, start, end, flagName);
-      }
+      for (const s of list) this.setSpan(s, start, end, flagName);
       return this;
     }
 
@@ -368,6 +367,8 @@
 
   const clickableMaps = new WeakMap(); // TextView -> Map<id, ClickableSpan>
   const hookedViews = new WeakSet();   // TextViews with @spanclick relay installed
+  const linkedStandIns = new WeakSet(); // Native stand-ins that currently hold ClickableSpan link movement
+  let nextClickId = 1;
 
   ctx.hasClickableSpans = (view) => {
     const text = view.text;
@@ -384,7 +385,8 @@
 
   function applyRichText(standIn, value, page, view) {
     if (typeof value === 'string') {
-      const hadLink = clickableMaps.delete(view);
+      clickableMaps.delete(view);
+      const hadLink = linkedStandIns.delete(standIn);
       nativeSet(standIn, 'text', value);
       if (hadLink) nativeCall(standIn, '@clearSpanLink', []);
       if (ctx.syncTextViewClickable !== undefined) ctx.syncTextViewClickable(view);
@@ -394,7 +396,6 @@
     const spans = [];
     const objects = [];
     const clickMap = new Map();
-    let nextClickId = 1;
     const viewScaling = view.fontScaling !== false;
 
     for (const entry of st.entries) {
@@ -444,8 +445,10 @@
         hookedViews.add(view);
       }
       clickableMaps.set(view, clickMap);
+      linkedStandIns.add(standIn);
     } else {
       clickableMaps.delete(view);
+      linkedStandIns.delete(standIn);
     }
     nativeCall(standIn, '@setSpannable', [st.text, spans, ...objects]);
     if (ctx.syncTextViewClickable !== undefined) ctx.syncTextViewClickable(view);

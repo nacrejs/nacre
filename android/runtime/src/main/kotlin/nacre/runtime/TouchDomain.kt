@@ -139,7 +139,8 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         when (target) {
             is ViewGroup -> when (name) {
                 "touchIntercept" -> {
-                    interceptOf(target).mode = INTERCEPT_MODES.forProperty("touchIntercept", value)
+                    val mode = INTERCEPT_MODES.forProperty("touchIntercept", value)
+                    interceptOf(target).mode = mode
                     refreshIntercept(target)
                 }
                 else -> return writeView(target, name, value)
@@ -333,11 +334,11 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
     // ---- Parent interception on ViewGroup ----
 
     // Tracks touchIntercept mode and 'touchintercept' subscription per ViewGroup. Never holds a
-    // strong reference back to the ViewGroup key in the WeakHashMap.
-    private inner class InterceptState(context: Context) : TouchInterceptHandler {
-        private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    // strong reference back to the ViewGroup itself.
+    private inner class InterceptState : TouchInterceptHandler {
         var mode = INTERCEPT_NONE
         var listening = false
+        private var downSlop = 0
         private var activePointerId = MotionEvent.INVALID_POINTER_ID
         private var downX = 0f
         private var downY = 0f
@@ -347,6 +348,7 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         override fun onIntercept(group: ViewGroup, ev: MotionEvent, superIntercept: Boolean): Boolean {
             when (ev.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
+                    downSlop = ViewConfiguration.get(group.context).scaledTouchSlop
                     activePointerId = ev.getPointerId(0)
                     downX = ev.x
                     downY = ev.y
@@ -373,12 +375,13 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
                        activePointerId != MotionEvent.INVALID_POINTER_ID) {
                 val idx = ev.findPointerIndex(activePointerId)
                 if (idx >= 0) {
+                    val slop = if (downSlop > 0) downSlop else ViewConfiguration.get(group.context).scaledTouchSlop
                     val dx = abs(ev.getX(idx) - downX)
                     val dy = abs(ev.getY(idx) - downY)
                     intercepted = when (mode) {
-                        INTERCEPT_VERTICAL -> dy > touchSlop && dy > dx
-                        INTERCEPT_HORIZONTAL -> dx > touchSlop && dx > dy
-                        INTERCEPT_DRAG -> hypot(dx.toDouble(), dy.toDouble()) > touchSlop
+                        INTERCEPT_VERTICAL -> dy > slop && dy > dx
+                        INTERCEPT_HORIZONTAL -> dx > slop && dx > dy
+                        INTERCEPT_DRAG -> hypot(dx.toDouble(), dy.toDouble()) > slop
                         else -> false
                     }
                 }
@@ -401,14 +404,15 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
     private val intercepts = WeakHashMap<ViewGroup, InterceptState>()
 
-    private fun interceptOf(group: ViewGroup): InterceptState = intercepts.getOrPut(group) { InterceptState(group.context) }
+    private fun interceptOf(group: ViewGroup): InterceptState = intercepts.getOrPut(group) { InterceptState() }
 
     private fun refreshIntercept(group: ViewGroup) {
         val state = intercepts[group] ?: return
+        val target = group as? TouchInterceptable
         if (state.needed()) {
-            TouchInterceptHook.set(group, state)
+            target?.touchInterceptHandler = state
         } else {
-            TouchInterceptHook.set(group, null)
+            target?.touchInterceptHandler = null
             intercepts.remove(group)
         }
     }

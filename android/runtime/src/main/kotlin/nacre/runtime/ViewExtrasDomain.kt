@@ -13,7 +13,6 @@
 package nacre.runtime
 
 import android.content.res.ColorStateList
-import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
 import android.graphics.Typeface
@@ -82,8 +81,7 @@ internal class ViewExtrasDomain(host: DomainHost) : Domain(host) {
     )
     // PorterDuff.Mode for the color filter. The names are already handed to JS by the image group
     // (porterDuffMode); this copy is only for converting here, not registered again
-    private val porterDuffModes =
-        EnumTable(*PorterDuff.Mode.values().map { ImageDomain.camel(it.name) to it }.toTypedArray())
+    private val porterDuffModes = DrawingEnums.porterDuffModes
 
     override val enums: Map<String, EnumTable<*>> = buildMap {
         put("layoutDirection", layoutDirections)

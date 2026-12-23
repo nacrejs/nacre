@@ -17,29 +17,15 @@
     define,
     kSubscribe,
     nativeCall,
-    nativeGetObject,
-    nativeGetOwned,
     removeEventListenerOn,
     requireNative,
     subscribeNative,
   } = ctx;
 
-  // UIViewController override points are registered natively in NacreControllerBridge.mm /
-  // NacreControllerGen.mm. Keep UIWindowScene geometry and UIStatusBarManager below.
+  // UIViewController override points and UIWindowScene.effectiveGeometry / statusBarManager are
+  // registered natively in NacreControllerBridge.mm / NacreEffectsGeometryBridge.mm.
 
-  // ---- Scenes: geometry, the current status bar state, requesting rotation, geometrychange ----
-  Object.defineProperty(UIWindowScene.prototype, 'effectiveGeometry', {
-    configurable: true,
-    enumerable: false,
-    // Every read gives a new one: it is the value at the moment of reading
-    get() { requireNative(this, 'effectiveGeometry'); return nativeGetObject(this, 'effectiveGeometry'); },
-  });
-  Object.defineProperty(UIWindowScene.prototype, 'statusBarManager', {
-    configurable: true,
-    enumerable: false,
-    // The system object always stays with the scene, and the scene holds its wrapper
-    get() { requireNative(this, 'statusBarManager'); return nativeGetOwned(this, 'statusBarManager'); },
-  });
+  // ---- Scenes: requesting rotation, geometrychange ----
   // Already one of the preferred orientations: resolve right away. The system refuses (the error
   // handler is called on the spot): reject. Otherwise resolve once geometrychange turns the
   // orientation into one of the preferred ones. Modeled on the Web's screen.orientation.lock()

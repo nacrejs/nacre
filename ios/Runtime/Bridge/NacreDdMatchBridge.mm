@@ -8,17 +8,6 @@
 
 namespace nacre_bridge {
 
-static void* RequireDdSelf(nacre::NativeCall& call, const char* what) {
-  auto* raw = call.SelfPtr();
-  if (!raw) {
-    call.ThrowTypeError(call.IsInstance()
-        ? std::string(what) + ": this object is not connected to a scene yet"
-        : std::string(what) + ": Illegal invocation");
-    return nullptr;
-  }
-  return raw;
-}
-
 static void ReturnNonNullUtf16(nacre::NativeCall& call, NSString* s) {
   call.ReturnUtf16(Utf16FromNSString(s ?: @""));
 }
@@ -29,79 +18,79 @@ static void ReturnNullableUtf16(nacre::NativeCall& call, NSString* s) {
 }
 
 static void DdMatch_matchedString_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "matchedString");
+  auto* raw = RequireBridgeSelf(call, "matchedString");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatch*)raw).matchedString);
 }
 
 static void DdLink_URL_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "URL");
+  auto* raw = RequireBridgeSelf(call, "URL");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchLink*)raw).URL.absoluteString);
 }
 
 static void DdPhone_phoneNumber_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "phoneNumber");
+  auto* raw = RequireBridgeSelf(call, "phoneNumber");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchPhoneNumber*)raw).phoneNumber);
 }
 
 static void DdPhone_label_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "label");
+  auto* raw = RequireBridgeSelf(call, "label");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPhoneNumber*)raw).label);
 }
 
 static void DdEmail_emailAddress_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "emailAddress");
+  auto* raw = RequireBridgeSelf(call, "emailAddress");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchEmailAddress*)raw).emailAddress);
 }
 
 static void DdEmail_label_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "label");
+  auto* raw = RequireBridgeSelf(call, "label");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchEmailAddress*)raw).label);
 }
 
 static void DdPostal_street_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "street");
+  auto* raw = RequireBridgeSelf(call, "street");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPostalAddress*)raw).street);
 }
 
 static void DdPostal_city_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "city");
+  auto* raw = RequireBridgeSelf(call, "city");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPostalAddress*)raw).city);
 }
 
 static void DdPostal_state_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "state");
+  auto* raw = RequireBridgeSelf(call, "state");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPostalAddress*)raw).state);
 }
 
 static void DdPostal_postalCode_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "postalCode");
+  auto* raw = RequireBridgeSelf(call, "postalCode");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPostalAddress*)raw).postalCode);
 }
 
 static void DdPostal_country_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "country");
+  auto* raw = RequireBridgeSelf(call, "country");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchPostalAddress*)raw).country);
 }
 
 static void DdCal_isAllDay_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "isAllDay");
+  auto* raw = RequireBridgeSelf(call, "isAllDay");
   if (!raw) return;
   call.ReturnBool(((__bridge DDMatchCalendarEvent*)raw).isAllDay);
 }
 
 static void DdCal_startDate_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "startDate");
+  auto* raw = RequireBridgeSelf(call, "startDate");
   if (!raw) return;
   NSDate* d = ((__bridge DDMatchCalendarEvent*)raw).startDate;
   if (d == nil) { call.ReturnNull(); return; }
@@ -109,13 +98,13 @@ static void DdCal_startDate_Get(nacre::NativeCall& call, void*) {
 }
 
 static void DdCal_startTimeZone_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "startTimeZone");
+  auto* raw = RequireBridgeSelf(call, "startTimeZone");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchCalendarEvent*)raw).startTimeZone.name);
 }
 
 static void DdCal_endDate_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "endDate");
+  auto* raw = RequireBridgeSelf(call, "endDate");
   if (!raw) return;
   NSDate* d = ((__bridge DDMatchCalendarEvent*)raw).endDate;
   if (d == nil) { call.ReturnNull(); return; }
@@ -123,43 +112,43 @@ static void DdCal_endDate_Get(nacre::NativeCall& call, void*) {
 }
 
 static void DdCal_endTimeZone_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "endTimeZone");
+  auto* raw = RequireBridgeSelf(call, "endTimeZone");
   if (!raw) return;
   ReturnNullableUtf16(call, ((__bridge DDMatchCalendarEvent*)raw).endTimeZone.name);
 }
 
 static void DdTrack_carrier_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "carrier");
+  auto* raw = RequireBridgeSelf(call, "carrier");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchShipmentTrackingNumber*)raw).carrier);
 }
 
 static void DdTrack_trackingNumber_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "trackingNumber");
+  auto* raw = RequireBridgeSelf(call, "trackingNumber");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchShipmentTrackingNumber*)raw).trackingNumber);
 }
 
 static void DdFlight_airline_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "airline");
+  auto* raw = RequireBridgeSelf(call, "airline");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchFlightNumber*)raw).airline);
 }
 
 static void DdFlight_flightNumber_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "flightNumber");
+  auto* raw = RequireBridgeSelf(call, "flightNumber");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchFlightNumber*)raw).flightNumber);
 }
 
 static void DdMoney_currency_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "currency");
+  auto* raw = RequireBridgeSelf(call, "currency");
   if (!raw) return;
   ReturnNonNullUtf16(call, ((__bridge DDMatchMoneyAmount*)raw).currency);
 }
 
 static void DdMoney_amount_Get(nacre::NativeCall& call, void*) {
-  auto* raw = RequireDdSelf(call, "amount");
+  auto* raw = RequireBridgeSelf(call, "amount");
   if (!raw) return;
   call.ReturnNumber(((__bridge DDMatchMoneyAmount*)raw).amount);
 }

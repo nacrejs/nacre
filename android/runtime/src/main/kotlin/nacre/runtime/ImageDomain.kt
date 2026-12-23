@@ -23,9 +23,7 @@ package nacre.runtime
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
-import android.graphics.PorterDuff
 import android.graphics.Rect
-import android.graphics.Shader
 import android.graphics.drawable.Animatable2
 import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -118,20 +116,9 @@ internal class ImageDomain(host: DomainHost) : Domain(host) {
         "centerCrop" to ImageView.ScaleType.CENTER_CROP,
         "centerInside" to ImageView.ScaleType.CENTER_INSIDE)
 
-    // Shader.TileMode. DECAL only exists from API 31; on 11 it is not in the table (written in JS
-    // it is an unknown name)
-    private val tileModes: EnumTable<Shader.TileMode> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            EnumTable("clamp" to Shader.TileMode.CLAMP, "repeat" to Shader.TileMode.REPEAT,
-                      "mirror" to Shader.TileMode.MIRROR, "decal" to Shader.TileMode.DECAL)
-        } else {
-            EnumTable("clamp" to Shader.TileMode.CLAMP, "repeat" to Shader.TileMode.REPEAT,
-                      "mirror" to Shader.TileMode.MIRROR)
-        }
+    private val tileModes = DrawingEnums.tileModes
 
-    // PorterDuff.Mode: underscores removed and converted to camel case (SRC_ATOP -> srcAtop), in
-    // Java's order
-    private val porterDuffModes = EnumTable(*PorterDuff.Mode.values().map { camel(it.name) to it }.toTypedArray())
+    private val porterDuffModes = DrawingEnums.porterDuffModes
 
     // The sentinel for AnimatedImageDrawable.repeatCount: play forever
     private val repeatCounts = EnumTable("infinite" to AnimatedImageDrawable.REPEAT_INFINITE)
@@ -235,7 +222,7 @@ internal class ImageDomain(host: DomainHost) : Domain(host) {
     private fun readBitmap(b: Bitmap, name: String): String? = when (name) {
         "width" -> b.width.toString()
         "height" -> b.height.toString()
-        "config" -> b.config?.let { quote(camel(it.name)) } ?: "null"
+        "config" -> b.config?.let { quote(EnumTable.camel(it.name)) } ?: "null"
         "density" -> if (b.density == Bitmap.DENSITY_NONE) "null" else b.density.toString()
         "byteCount" -> b.byteCount.toString()
         "allocationByteCount" -> b.allocationByteCount.toString()
@@ -247,7 +234,7 @@ internal class ImageDomain(host: DomainHost) : Domain(host) {
         "@info" -> JSONObject()
             .put("width", b.width)
             .put("height", b.height)
-            .put("config", b.config?.let { camel(it.name) } ?: JSONObject.NULL)
+            .put("config", b.config?.let { EnumTable.camel(it.name) } ?: JSONObject.NULL)
             .put("isRecycled", b.isRecycled)
             .put("isMutable", b.isMutable)
             .toString()
@@ -660,11 +647,5 @@ internal class ImageDomain(host: DomainHost) : Domain(host) {
         // Typeface.createFromAsset; the CLI copies them here, see js.assetsTo in
         // packages/android/nacre-android.json)
         const val PROJECT_ASSETS = "app"
-
-        // ARGB_8888 -> argb8888, RGBA_F16 -> rgbaF16, SRC_ATOP -> srcAtop: first segment lowercase,
-        // every following segment capitalized
-        fun camel(name: String): String = name.split('_').mapIndexed { i, part ->
-            if (i == 0) part.lowercase() else part.lowercase().replaceFirstChar { it.uppercase() }
-        }.joinToString("")
     }
 }

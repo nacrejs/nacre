@@ -1032,5 +1032,20 @@ export async function stepTouch(ctx) {
     screen.removeView(grp);
   }
 
+  // 6) ViewGroup dynamic [kSubscribe] forwarding to later View hooks (focus/blur from 38-input.js)
+  const focusGroup = new LinearLayout();
+  focusGroup.focusable = 'focusableInTouchMode';
+  focusGroup.layout.width = 'matchParent';
+  focusGroup.layout.height = 40;
+  let groupFocusCount = 0;
+  focusGroup.addEventListener('focus', () => { groupFocusCount++; });
+  screen.addView(focusGroup, { index: 0 });
+  await sleep(400);
+  assert('ViewGroup focus() 返回 true', focusGroup.focus(), true);
+  assert('ViewGroup focus() 成功触发 later View [kSubscribe] 的 focus 事件',
+         await waitFor(() => groupFocusCount === 1, 2000), true);
+  focusGroup.blur();
+  screen.removeView(focusGroup);
+
   activity.contentView = null;
 }

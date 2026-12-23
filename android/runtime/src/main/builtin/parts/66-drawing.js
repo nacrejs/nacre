@@ -10,12 +10,13 @@
 
   const {
     DOMException,
+    IGNORE,
     abstractOnly,
     colorArgument,
     defineNativeClass,
     describeValue,
     enumArgument,
-    enumNames,
+    enumProperty,
     nativeCall,
     nativeGet,
     nativeSet,
@@ -78,14 +79,6 @@
       throw new TypeError(where + ': expected an array, got ' + describeValue(v));
     }
     return Array.from(v);
-  }
-  function warnUnknownEnum(table, v, what) {
-    const name = String(v);
-    const allowed = enumNames(table);
-    if (allowed.includes(name)) return name;
-    console.warn('[Nacre] ' + what + ' has no value ' + JSON.stringify(name) + '; expected one of: ' +
-                 allowed.join(' / ') + ', ignored');
-    return null;
   }
   function canvasRect(v, where) {
     const r = dictionary(v, where);
@@ -253,8 +246,8 @@
 
     get style() { return nativeGet(this, 'style'); }
     set style(v) {
-      const name = warnUnknownEnum('paintStyle', v, 'Paint.style');
-      if (name !== null) nativeSet(this, 'style', name);
+      const name = enumProperty('paintStyle', v, 'Paint.style');
+      if (name !== IGNORE) nativeSet(this, 'style', name);
     }
 
     get strokeWidth() { return nativeGet(this, 'strokeWidth'); }
@@ -262,14 +255,14 @@
 
     get strokeCap() { return nativeGet(this, 'strokeCap'); }
     set strokeCap(v) {
-      const name = warnUnknownEnum('paintCap', v, 'Paint.strokeCap');
-      if (name !== null) nativeSet(this, 'strokeCap', name);
+      const name = enumProperty('paintCap', v, 'Paint.strokeCap');
+      if (name !== IGNORE) nativeSet(this, 'strokeCap', name);
     }
 
     get strokeJoin() { return nativeGet(this, 'strokeJoin'); }
     set strokeJoin(v) {
-      const name = warnUnknownEnum('paintJoin', v, 'Paint.strokeJoin');
-      if (name !== null) nativeSet(this, 'strokeJoin', name);
+      const name = enumProperty('paintJoin', v, 'Paint.strokeJoin');
+      if (name !== IGNORE) nativeSet(this, 'strokeJoin', name);
     }
 
     get strokeMiter() { return nativeGet(this, 'strokeMiter'); }
@@ -291,7 +284,6 @@
       }
       nativeCall(this, 'setShader', [v]);
       this[kShader] = v;
-      own(this, 'shader', v);
     }
 
     get blendMode() { return this[kBlendMode]; }
@@ -301,8 +293,8 @@
         this[kBlendMode] = null;
         return;
       }
-      const name = warnUnknownEnum('porterDuffMode', v, 'Paint.blendMode');
-      if (name === null) return;
+      const name = enumProperty('porterDuffMode', v, 'Paint.blendMode');
+      if (name === IGNORE) return;
       nativeSet(this, 'blendMode', name);
       this[kBlendMode] = name;
     }
@@ -312,8 +304,8 @@
 
     get textAlign() { return nativeGet(this, 'textAlign'); }
     set textAlign(v) {
-      const name = warnUnknownEnum('paintAlign', v, 'Paint.textAlign');
-      if (name !== null) nativeSet(this, 'textAlign', name);
+      const name = enumProperty('paintAlign', v, 'Paint.textAlign');
+      if (name !== IGNORE) nativeSet(this, 'textAlign', name);
     }
 
     get typeface() { return this[kTypeface]; }
@@ -323,7 +315,6 @@
       }
       nativeCall(this, 'setTypeface', [v]);
       this[kTypeface] = v;
-      own(this, 'typeface', v);
     }
 
     get letterSpacing() { return nativeGet(this, 'letterSpacing'); }
@@ -367,8 +358,6 @@
       this[kShader] = null;
       this[kTypeface] = null;
       this[kBlendMode] = null;
-      own(this, 'shader', null);
-      own(this, 'typeface', null);
     }
   }
   defineNativeClass('Paint', Paint);
@@ -392,8 +381,8 @@
 
     get fillType() { return nativeGet(this, 'fillType'); }
     set fillType(v) {
-      const name = warnUnknownEnum('pathFillType', v, 'Path.fillType');
-      if (name !== null) nativeSet(this, 'fillType', name);
+      const name = enumProperty('pathFillType', v, 'Path.fillType');
+      if (name !== IGNORE) nativeSet(this, 'fillType', name);
     }
 
     get isEmpty() { return nativeGet(this, 'isEmpty'); }
@@ -553,7 +542,6 @@
       requireWritableBitmap(bitmap, where);
       constructNative(this, new.target, 'Canvas', [bitmap]);
       this[kTargetBitmap] = bitmap;
-      own(this, 'bitmap', bitmap);
     }
 
     get width() { return nativeGet(this, 'width'); }

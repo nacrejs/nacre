@@ -479,7 +479,7 @@ export function stepPropertyAnimator(ctx) {
   const boom8 = new Error('runningPropertyAnimator 的 animations 里故意抛的');
   assert('runningPropertyAnimatorWithDuration 里抛的异常原样传出来',
          caught(() => UIViewPropertyAnimator.runningPropertyAnimatorWithDuration(
-           0.1, { animations() { throw boom8; } })) === boom8, true);
+           0.1, /** @type {any} */ ({ animations() { throw boom8; }, completion() {} }))) === boom8, true);
 
   // ---- Reversed back to the start ----
   const box9 = square(10);
@@ -558,6 +558,17 @@ export function stepPropertyAnimator(ctx) {
       assert('跑完之后没人引用的 animator 能被回收', released.has('orphan'), true);
     } else {
       console.log('  ! GC 没跑到，「跑完之后能回收」未验证');
+    }
+
+    // Never-started animator with an active KVO 'runningchange' listener: must not crash on dealloc
+    (() => {
+      const idle = new UIViewPropertyAnimator(0.2);
+      idle.addEventListener('runningchange', () => {});
+    })();
+    if (await collectGarbage()) {
+      assert('未启动过、带 runningchange 监听的 animator 被回收时不崩溃', true, true);
+    } else {
+      console.log('  ! GC 没跑到，「未启动过带 KVO 监听回收」未验证');
     }
 
     if (await until(() => finished1.length > 0)) {

@@ -312,12 +312,8 @@
   native.setWrapperFactory(function (className, handle) {
     const Cls = nativeClasses[className];
     if (Cls === undefined) return null;
-    let Base = Cls;
-    while (typeof Base === 'function' && nativeClassNames.has(Base)) {
-      Base = Object.getPrototypeOf(Base);
-    }
     const wrapper = Cls.prototype instanceof EventTarget
-      ? Reflect.construct(typeof Base === 'function' ? Base : EventTarget, [], Cls)
+      ? Reflect.construct(EventTarget, [], Cls)
       : Object.create(Cls.prototype);
     Object.defineProperty(wrapper, kHandle, { value: handle });
     return wrapper;

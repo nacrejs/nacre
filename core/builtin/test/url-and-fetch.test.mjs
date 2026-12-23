@@ -159,6 +159,7 @@ test('URLSearchParams decodes mixed valid escapes, + spaces, and malformed UTF-8
   assert.equal(new URLSearchParams('q=a+%ZZ+%41').get('q'), 'a %ZZ A');
   assert.equal(new URLSearchParams('q=%E0%A4%A').get('q'), '\uFFFD%A');
   assert.equal(new URLSearchParams('q=%EF%BB%BF%E4%B8%AD+%C3%28%41').get('q'), '\uFEFF中 \uFFFD(A');
+  assert.equal(new URLSearchParams('q=%EF%BB%BF%C3').get('q'), '\uFEFF\uFFFD');
 
   const params = new URLSearchParams('k=a+%ZZ+%41&m=%E0%A4%A');
   assert.equal(params.get('k'), 'a %ZZ A');

@@ -20,6 +20,7 @@
     internalEventHandlers,
     ownOne,
     registerBlock,
+    releaseBlock,
     toNumber,
   } = ctx;
 
@@ -191,11 +192,21 @@
             callOpts.completion = registerBlock(o.completion, true);
           }
           let made = null;
-          callWithBlock(o.animations, (block) => {
-            callOpts.animations = block;
-            made = nativeRunningFactory.call(target, time, callOpts);
-            if (made !== null) ownOne(ProxiedAnimator, 'active', made);
-          });
+          let registered = false;
+          try {
+            callWithBlock(o.animations, (block) => {
+              callOpts.animations = block;
+              made = nativeRunningFactory.call(target, time, callOpts);
+              if (made !== null) {
+                registered = true;
+                ownOne(ProxiedAnimator, 'active', made);
+              }
+            });
+          } finally {
+            if (!registered && callOpts.completion !== undefined) {
+              releaseBlock(callOpts.completion);
+            }
+          }
           return made;
         };
       }

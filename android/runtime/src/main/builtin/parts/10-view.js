@@ -247,7 +247,7 @@
     const own = ownStates.get(proto);
     const idx = own ? own.findIndex((e) => e.name === name) : -1;
     if (idx < 0) throw new TypeError('refineOwnState: ' + Cls.name + ' has no own view state "' + String(name) + '"');
-    own[idx] = Object.assign({}, own[idx], spec);
+    Object.assign(own[idx], spec);
     statesCache.clear();
     byNameCache.clear();
   }

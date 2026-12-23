@@ -198,6 +198,16 @@ export async function stepSpannable(ctx) {
   }), 'TypeError');
   assert('insert 越界抛 RangeError', thrown(() => ssb.insert(1, 'x')), 'RangeError');
   assert('delete 越界抛 RangeError', thrown(() => ssb.delete(-1, 0)), 'RangeError');
+  {
+    const atomic = new SpannableStringBuilder('keep');
+    const keepSpan = new StyleSpan('bold');
+    atomic.setSpan(keepSpan, 0, 4, 'exclusiveExclusive');
+    assert('append 无效 span 抛 TypeError',
+           thrown(() => atomic.append('bad', [keepSpan, /** @type {any} */ ({})])), 'TypeError');
+    assert('append 失败不改变原文本', atomic.toString(), 'keep');
+    assert('append 失败不改变已有 span 区间',
+           atomic.getSpanStart(keepSpan) === 0 && atomic.getSpanEnd(keepSpan) === 4, true);
+  }
 
   // ===== TextView & EditText compatibility =====
   console.log('  --- 富文本：TextView 与真机验证 ---');
@@ -312,6 +322,14 @@ export async function stepSpannable(ctx) {
     console.log('[acceptance] tap 动态切回可点链接');
     assert('已附着 TextView 动态切换 isTextSelectable：ClickableSpan 点击仍生效',
            await waitFor(() => selHits2 > 0, 10000), true);
+
+    // Detach with a clickable span, replace with plain text while detached, then re-attach cleanly
+    box.removeView(selectableLink);
+    selectableLink.text = '脱离后切纯文本';
+    box.addView(selectableLink, { index: 0 });
+    await sleep(200);
+    assert('带 ClickableSpan 脱离后切纯文本再挂载：显示纯文本无异常',
+           selectableLink.text, '脱离后切纯文本');
 
     // Changing TextView.fontScaling while attached must recompute AbsoluteSizeSpan pixel sizes
     const scaledRich = new TextView();

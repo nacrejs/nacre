@@ -125,6 +125,19 @@ test('deploymentTarget in nacre.config.json raises the lowest iOS version picked
   assert.equal(destination(out.stub), 'platform=iOS Simulator,id=A27');
 });
 
+test('missing-simulator help uses deploymentTarget version rather than hardcoding iOS 18', () => {
+  const out = run({ simulators: [IPHONE_26] }, { config: { deploymentTarget: '27.0' } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /install the iOS 27 simulator/);
+  assert.doesNotMatch(out.stderr, /iOS 18/);
+});
+
+test('invalid non-string deploymentTarget in nacre.config.json fails with CLI error', () => {
+  const out = run({ simulators: [IPHONE_26] }, { config: { deploymentTarget: 26 } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /^nacre: .*deploymentTarget/);
+});
+
 test('--target by name', () => {
   const out = run({ simulators: [IPHONE_26, IPHONE_27], booted: ['A26'] }, { args: ['--target', 'iPhone 17 Pro'] });
   assert.equal(out.status, 0, out.stderr);

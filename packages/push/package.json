@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/push",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "description": "Remote push for Nacre: register with Apple, get the device token, and receive silent pushes. Installing it adds application.remoteNotifications",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",
@@ -16,8 +16,8 @@
     "NacrePush.xcframework"
   ],
   "peerDependencies": {
-    "@nacrejs/ios": "0.1.0-rc.1",
-    "@nacrejs/types": "0.1.0-rc.1"
+    "@nacrejs/ios": "0.1.0-rc.2",
+    "@nacrejs/types": "0.1.0-rc.2"
   },
   "publishConfig": {
     "access": "public",

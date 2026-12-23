@@ -28,7 +28,6 @@
   }
 
   function defineNativeClass(name, cls) {
-    if (typeof native.markLegacyClass === 'function') native.markLegacyClass(cls);
     nativeClasses[name] = cls;
     nativeClassNames.set(cls, name);
     define(globalThis, name, cls);

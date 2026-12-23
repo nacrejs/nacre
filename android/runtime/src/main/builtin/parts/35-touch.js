@@ -383,7 +383,6 @@
     dispatchEventOn(this, ev);
     if (ev.defaultPrevented) e.preventDefault();
   }
-  const viewGroupSubscribeBefore = ViewGroup.prototype[kSubscribe];
   define(ViewGroup.prototype, kSubscribe, function (type, on) {
     if (type === 'touchintercept') {
       if (on) {
@@ -396,7 +395,8 @@
         }
       }
     } else {
-      viewGroupSubscribeBefore.call(this, type, on);
+      // Looked up at call time so hooks registered on View.prototype by later parts take effect
+      View.prototype[kSubscribe].call(this, type, on);
     }
   });
 

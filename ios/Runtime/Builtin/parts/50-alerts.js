@@ -14,6 +14,7 @@
     describeValue,
     eventFieldConverters,
     has,
+    makePlatformError,
     toText,
   } = ctx;
 
@@ -36,7 +37,7 @@
     const out = { ...init };
     if (out.activityError != null && typeof out.activityError === 'object' &&
         !(out.activityError instanceof Error) && has(out.activityError, 'message')) {
-      out.activityError = new NSError(out.activityError.message, {
+      out.activityError = makePlatformError('NSError', out.activityError.message, {
         domain: out.activityError.domain, code: out.activityError.code,
       });
     }

@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/ios",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "description": "Nacre's iOS deliverable: the prebuilt runtime, the project template and the manifest. Read by @nacrejs/cli",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",

@@ -73,97 +73,35 @@ static const void* kNacreScreenObserverKey = &kNacreScreenObserverKey;
 
 namespace nacre_bridge {
 
-static bool ScreenObject(id value, Class cls, const char* className, bool nullable,
-                    const std::string& name, std::string* error) {
-  if ([value isKindOfClass:cls] || (nullable && value == nil)) return true;
-  ObjectTypeError(name, className, nullable, error);
-  return false;
+static void ScreenUIScreen_brightness_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "brightness");
+  if (!raw) return;
+  call.ReturnNumber(static_cast<double>(((__bridge UIScreen*)raw).brightness));
 }
 
-static id ReadScreenProperty(id object, NSString* key) {
-  // isCaptured: Apple plans to deprecate it (in favor of sceneCaptureState in the trait collection)
-  // but has not yet; that trait is not bound yet, so it is still exposed as before
-  if ([object isKindOfClass:UIScreen.class]) {
-    UIScreen* o = (UIScreen*)object;
-    if ([key isEqualToString:@"bounds"]) return RectToJSON(o.bounds);
-    if ([key isEqualToString:@"scale"]) return @(o.scale);
-    if ([key isEqualToString:@"isCaptured"]) return @(o.isCaptured);
-    if ([key isEqualToString:@"brightness"]) return @(o.brightness);
-    if ([key isEqualToString:@"wantsSoftwareDimming"]) return @(o.wantsSoftwareDimming);
-    if ([key isEqualToString:@"nativeBounds"]) return RectToJSON(o.nativeBounds);
-    if ([key isEqualToString:@"nativeScale"]) return @(o.nativeScale);
-    if ([key isEqualToString:@"maximumFramesPerSecond"]) return @(o.maximumFramesPerSecond);
-    if ([key isEqualToString:@"calibratedLatency"]) return @(o.calibratedLatency);
-    if ([key isEqualToString:@"currentEDRHeadroom"]) return @(o.currentEDRHeadroom);
-    if ([key isEqualToString:@"potentialEDRHeadroom"]) return @(o.potentialEDRHeadroom);
+static void ScreenUIScreen_brightness_Set(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "brightness");
+  if (!raw) return;
+  double val = 0.0;
+  if (!call.AsDouble(0, "brightness", &val)) return;
+  if (val < 0.0 || val > 1.0) {
+    call.ThrowTypeError(NacreUTF8(
+        [NSString stringWithFormat:@"brightness must be between 0 and 1, got %@", @(val)]));
+    return;
   }
-  if ([object isKindOfClass:UIScreenMode.class]) {
-    UIScreenMode* o = (UIScreenMode*)object;
-    if ([key isEqualToString:@"size"]) return SizeToJSON(o.size);
-    if ([key isEqualToString:@"pixelAspectRatio"]) return @(o.pixelAspectRatio);
-  }
-  return nil;
+  ((__bridge UIScreen*)raw).brightness = static_cast<CGFloat>(val);
 }
 
-static BOOL WriteScreenProperty(id object, NSString* key, id value, std::string* error) {
-  if ([object isKindOfClass:UIScreen.class]) {
-    UIScreen* o = (UIScreen*)object;
-    if ([key isEqualToString:@"brightness"]) { o.brightness = NACRE_NUM(value, key); return YES; }
-    if ([key isEqualToString:@"wantsSoftwareDimming"]) { o.wantsSoftwareDimming = NACRE_BOOL(value, key); return YES; }
+static void ScreenUIScreen_availableModes_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "availableModes");
+  if (!raw) return;
+  NSArray<UIScreenMode*>* modes = ((__bridge UIScreen*)raw).availableModes ?: @[];
+  std::vector<nacre::NativeObjectRef> refs;
+  refs.reserve(modes.count);
+  for (UIScreenMode* mode in modes) {
+    refs.push_back({NacreKeep(mode), "UIScreenMode"});
   }
-  return NO;
-}
-
-static nacre::NativeObjectRef ReadScreenObjectProperty(id object, const std::string& name) {
-  // screen on the scene: the only way to get a screen. The system's screens stay alive for good;
-  // the engine only borrows them
-  if ([object isKindOfClass:UIWindowScene.class] && name == "screen") {
-    return {NacreKeep(((UIWindowScene*)object).screen), "UIScreen"};
-  }
-  if ([object isKindOfClass:UIScreen.class]) {
-    UIScreen* o = (UIScreen*)object;
-    // A trait collection is an immutable value; each read gives the one current at that moment
-    if (name == "traitCollection") return {NacreKeep(o.traitCollection), "UITraitCollection"};
-    if (name == "preferredMode") return {NacreKeep(o.preferredMode), "UIScreenMode"};
-    if (name == "currentMode") return {NacreKeep(o.currentMode), "UIScreenMode"};
-    if (name == "mirroredScreen") return {NacreKeep(o.mirroredScreen), "UIScreen"};
-  }
-  return {};
-}
-
-static bool WriteScreenObjectProperty(id object, const std::string& name, id value,
-                                        std::string* error) {
-  if ([object isKindOfClass:UIScreen.class]) {
-    UIScreen* o = (UIScreen*)object;
-    if (name == "currentMode") {
-      if (ScreenObject(value, UIScreenMode.class, "UIScreenMode", true, name, error)) o.currentMode = value;
-      return true;
-    }
-  }
-  return false;
-}
-
-static void ReadScreenObjectArray(id object, const std::string& name,
-                                  std::vector<nacre::NativeObjectRef>& refs) {
-  if (![object isKindOfClass:UIScreen.class]) return;
-  if (name == "availableModes") {
-    for (UIScreenMode* mode in ((UIScreen*)object).availableModes) {
-      refs.push_back({NacreKeep(mode), "UIScreenMode"});
-    }
-  }
-}
-
-static bool CallScreenObjectMethod(id object, NSString* sel, const NacreArgs& args,
-                                   nacre::NativeObjectRef* out, std::string* error) {
-  if ([object isKindOfClass:UIScreen.class]) {
-    UIScreen* o = (UIScreen*)object;
-    if ([sel isEqualToString:@"snapshotViewAfterScreenUpdates:"]) {
-      BOOL a0 = NACRE_BOOL(args.value(0), @"snapshotViewAfterScreenUpdates");
-      *out = {NacreKeep([o snapshotViewAfterScreenUpdates:a0]), "UIView"};
-      return true;
-    }
-  }
-  return false;
+  call.ReturnNativeArray(refs);
 }
 
 // ---- Subscription ----
@@ -216,15 +154,18 @@ static NacreSubscribed ScreenSetSubscription(id object, NSString* type, BOOL on,
 @end
 @implementation NacreScreenDomain
 + (void)load {
+  nacre_bridge::NacreExtendNativeClass(
+      "UIScreen",
+      {
+          {"brightness", nacre_bridge::ScreenUIScreen_brightness_Get,
+           nacre_bridge::ScreenUIScreen_brightness_Set, nullptr},
+          {"availableModes", nacre_bridge::ScreenUIScreen_availableModes_Get, nullptr, nullptr},
+      },
+      {}, {}, {});
+
   nacre_bridge::NacreDomain d;
   d.name = "screen";
-  d.classes = {UIScreen.class, UIScreenMode.class, UIWindowScene.class};
-  d.read = nacre_bridge::ReadScreenProperty;
-  d.write = nacre_bridge::WriteScreenProperty;
-  d.readObject = nacre_bridge::ReadScreenObjectProperty;
-  d.writeObject = nacre_bridge::WriteScreenObjectProperty;
-  d.readObjectArray = nacre_bridge::ReadScreenObjectArray;
-  d.callObject = nacre_bridge::CallScreenObjectMethod;
+  d.classes = {UIScreen.class};
   d.subscribe = nacre_bridge::ScreenSetSubscription;
   nacre_bridge::NacreRegisterDomain(d);
 }

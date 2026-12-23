@@ -175,6 +175,12 @@ test('iPhone simulator on iOS 18 counts as usable', () => {
   ok(out, 'iPhone 16 (iOS 18.6)');
 });
 
+test('invalid non-string deploymentTarget in nacre.config.json fails with CLI error in doctor', () => {
+  const out = doctor('ios', IOS_OK, { config: { deploymentTarget: 18 } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /^nacre: .*deploymentTarget/);
+});
+
 // ---- Android ----
 
 test('an Android project with everything in place: all ✓, exit 0, no iOS checks, no NDK check', () => {

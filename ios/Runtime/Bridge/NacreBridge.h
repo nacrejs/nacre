@@ -110,6 +110,45 @@ CATransform3D JSONToTransform3D(id v);
 // becomes 0, never a crash
 double SafeNumber(id value);
 
+static inline void* RequireBridgeSelf(nacre::NativeCall& call, const char* what) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(call.IsInstance()
+        ? std::string(what) + ": this object is not connected to a scene yet"
+        : std::string(what) + ": Illegal invocation");
+    return nullptr;
+  }
+  return raw;
+}
+
+static inline const char* BridgeControllerClassName(UIViewController* vc) {
+  if ([vc isKindOfClass:UINavigationController.class]) return "UINavigationController";
+  if ([vc isKindOfClass:UITabBarController.class]) return "UITabBarController";
+  if ([vc isKindOfClass:UIAlertController.class]) return "UIAlertController";
+  if ([vc isKindOfClass:UIActivityViewController.class]) return "UIActivityViewController";
+  if ([vc isKindOfClass:NSClassFromString(@"UIImagePickerController")]) {
+    return "UIImagePickerController";
+  }
+  return "UIViewController";
+}
+
+static inline bool ReadBridgeCGPointValue(nacre::NativeCall& call, nacre::JsValue v,
+                                            const char* what, CGPoint* out,
+                                            bool prefix_fields = false) {
+  if (!call.IsObjectValue(v)) {
+    call.ThrowTypeError(std::string(what) + " must be a CGPoint");
+    return false;
+  }
+  double x = 0.0;
+  double y = 0.0;
+  std::string x_what = prefix_fields ? std::string(what) + ".x" : what;
+  std::string y_what = prefix_fields ? std::string(what) + ".y" : what;
+  if (!call.ReadDoubleField(v, "x", x_what.c_str(), &x)) return false;
+  if (!call.ReadDoubleField(v, "y", y_what.c_str(), &y)) return false;
+  *out = CGPointMake(x, y);
+  return true;
+}
+
 // How object values are taken, for the "write an object property" channel (those functions return
 // void).
 // Following Web IDL: objects are not converted. null is allowed, since these properties are all
