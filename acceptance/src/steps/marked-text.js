@@ -47,7 +47,7 @@ export async function stepMarkedText(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   page.modalPresentationStyle = 'fullScreen';
   const field = new UITextField();
   field.frame = new CGRect(20, 120, 300, 40);

@@ -8,7 +8,7 @@ status: partial
 
 **`MotionEvent`** 表示一次触摸：这一刻屏幕上有哪几根手指、各在哪里、按得多重，刚按下或刚抬起的是哪一根，以及发生的时刻。
 
-视图的 [`touchstart`](view/touchstart-event.md)、[`touchmove`](view/touchmove-event.md)、[`touchend`](view/touchend-event.md)、[`touchcancel`](view/touchcancel-event.md) 四个事件的事件对象都是它。[`GestureDetector`](gesture-detector.md) 认出手势时，事件上的 [`motionEvent`](gesture-detector-event/motionevent.md) 也是它。
+视图的 [`touchstart`](view/touchstart-event.md)、[`touchmove`](view/touchmove-event.md)、[`touchend`](view/touchend-event.md)、[`touchcancel`](view/touchcancel-event.md) 四个事件的事件对象都是它。[`GestureDetector`](gesture-detector.md) 认出手势时，事件上的 [`motionEvent`](gesture-detector-event/motionevent.md) 也是它；[`ViewGroup`](view-group.md) 派发 [`touchintercept`](view-group/touchintercept-event.md) 时，事件上的 [`motionEvent`](touch-intercept-event/motionevent.md) 也是它。
 
 位置和长度的单位是 [dp](units.md)，时刻是毫秒，和 `performance.now()` 用同一个时钟，可以直接相减。
 

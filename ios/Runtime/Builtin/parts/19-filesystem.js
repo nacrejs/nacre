@@ -7,7 +7,7 @@
   'use strict';
 
   const {
-    defineNativeClass, nativeCallAsync, nativeGet, nativeOnly,
+    extendNativePrototype, nativeCallAsync,
   } = ctx;
 
   // ---------- File reading and writing ----------
@@ -16,10 +16,7 @@
   // on the main thread**: reading a file synchronously would freeze the UI. The storage above can
   // be synchronous because UserDefaults is an in-memory cache.
   //
-  // This class name isn't an ObjC class name: on iOS the "read and write files" capability is
-  // spread over NSFileManager / NSData / NSString, and no single native object can serve as it
-  // directly, so this upper-layer object is our own. Underneath it uses
-  // NSFileManager.defaultManager.
+  // FileSystem class & synchronous path properties are registered in NacreFileSystem.mm.
   function filePath(value, what) {
     if (typeof value !== 'string' || value === '') {
       throw new TypeError(what + ': path must be a non-empty string');
@@ -27,25 +24,7 @@
     return value;
   }
 
-  defineNativeClass('FileSystem', class FileSystem {
-    constructor() { nativeOnly(new.target); }
-
-    // Four directory constants, as absolute paths. JS joins paths itself; that is plain string
-    // processing
-    /** Backed up; put user data here */
-    get documents() { return nativeGet(this, 'documents'); }
-    /** **Gets cleared** when the system runs low on space */
-    get caches() { return nativeGet(this, 'caches'); }
-    /** Backed up; put the app's own data here */
-    get applicationSupport() { return nativeGet(this, 'applicationSupport'); }
-    /** The system may delete it at any time */
-    get temporary() { return nativeGet(this, 'temporary'); }
-    /**
-     * Where the project's assets/ is inside the app bundle. A read-only directory: writes are
-     * rejected on a real device
-     */
-    get assets() { return nativeGet(this, 'assets'); }
-
+  extendNativePrototype(globalThis.FileSystem, class {
     readText(path) {
       return nativeCallAsync(this, 'readText', [filePath(path, 'readText')]);
     }
@@ -99,8 +78,4 @@
         .then(() => undefined);
     }
   });
-
-
-  // What this part provides to the others
-  Object.assign(ctx, { filePath });
 })

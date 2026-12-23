@@ -7,7 +7,7 @@
 
   ctx.subtleAsymmetric = function createAsymmetric(deps) {
     const {
-      namedError, withArticle, op, randomBytes, copyBytes, asBytes, bufferOf, concat,
+      namedError, withArticle, op, randomBytes, asBytes, bufferOf, concat,
       makeKey, base64urlEncode, base64urlDecode, checkUsagesAllowed, bigOf,
       HASH_LENGTH, typedArraySlice, typedArraySet, typedArraySubarray,
     } = deps;

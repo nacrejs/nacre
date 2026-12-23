@@ -101,11 +101,25 @@ export function kotlinEnums(files) {
     // EnumTable(*horizontal.toList().toTypedArray()): the pairs are in another val of the file
     const spread = [...expr.matchAll(/\*(\w+)\./g)].map((m) => m[1]).filter((n) => vals.get(file).has(n));
     if (spread.length > 0) return spread.flatMap((n) => pairNames(vals.get(file).get(n)));
-    const name = expr.trim().match(/^(\w+)$/);
-    if (name && vals.get(file).has(name[1])) {
-      const declared = vals.get(file).get(name[1]);
+    const resolveDeclared = (declared) => {
       const names = pairNames(declared);
-      return names.length > 0 ? names : null;
+      if (names.length > 0) return names;
+      const ref = declared.match(/=\s*(\w+)\.(\w+)\b/);
+      if (ref) {
+        const targetFile = objects.get(ref[1]);
+        const targetDeclared = targetFile && vals.get(targetFile)?.get(ref[2]);
+        if (targetDeclared !== undefined) {
+          const targetNames = pairNames(targetDeclared);
+          return targetNames.length > 0 ? targetNames : null;
+        }
+      }
+      return null;
+    };
+    const name = expr.trim().match(/^(\w+)$/);
+    if (name && vals.get(file).has(name[1])) return resolveDeclared(vals.get(file).get(name[1]));
+    const objMember = expr.trim().match(/^(\w+)\.(\w+)$/);
+    if (objMember && objects.has(objMember[1]) && vals.get(objects.get(objMember[1]))?.has(objMember[2])) {
+      return resolveDeclared(vals.get(objects.get(objMember[1])).get(objMember[2]));
     }
     throw new Error(`${file}: cannot find the enum table ${expr.trim()} (${where})`);
   };

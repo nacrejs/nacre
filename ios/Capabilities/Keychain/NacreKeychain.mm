@@ -187,12 +187,8 @@ NSData* ReadItem(NSString* account, OSStatus* statusOut) {
 
 }  // namespace
 
-nacre::NativeObjectRef KeychainClassObject(const std::string& className,
-                                           const std::string& name) {
-  if (className == "Keychain" && name == "default") {
-    return {NacreKeep(NacreKeychain.shared), "Keychain"};
-  }
-  return {};
+static void Keychain_Static_default_Get(nacre::NativeCall& call, void*) {
+  call.ReturnOwnedNative("default", {NacreKeep(NacreKeychain.shared), "Keychain"});
 }
 
 bool KeychainCallAsync(id object, const std::string& name, const std::string& argsJSON,
@@ -326,10 +322,18 @@ bool KeychainCallAsync(id object, const std::string& name, const std::string& ar
 
 @implementation NacreKeychainRegistration
 + (void)load {
-  nacre_bridge::NacreRegisterAsyncMethodHandler(nacre_bridge::KeychainCallAsync);
-  nacre_bridge::NacreRegisterClassObjectHandler(nacre_bridge::KeychainClassObject);
-  // The JS half (the Keychain class, application.keychain) is under this framework's own
-  // Builtin/parts/
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "Keychain";
+  def.super_name = nullptr;
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.static_properties = {
+      {"__default", Keychain_Static_default_Get, nullptr, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreRegisterAsyncMethodHandler(KeychainCallAsync);
+  NacreRegisterBuiltinParts(self);
 }
 @end

@@ -38,12 +38,12 @@ Doesn't fire events. If you calculate positions yourself and need to know when t
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const bar = new UIView();
-  bar.backgroundColor = 'systemGreen';
+  bar.backgroundColor = UIColor.systemGreenColor;
   bar.translatesAutoresizingMaskIntoConstraints = false;
   page.view.addSubview(bar);
 

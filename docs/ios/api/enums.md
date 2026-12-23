@@ -11,7 +11,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -143,7 +143,7 @@ Type '"centre"' is not assignable to type 'NSTextAlignment'. Did you mean '"cent
 ```js
 const card = new UIView();
 card.frame = { x: 20, y: 160, width: 200, height: 100 };
-card.backgroundColor = 'systemBlue';
+card.backgroundColor = UIColor.systemBlueColor;
 page.view.addSubview(card);
 
 const layer = card.layer;

@@ -5,7 +5,7 @@ native: "-[UIView updatePropertiesIfNeeded]"
 
 # `UIView`: `updatePropertiesIfNeeded()` method
 
-The **`updatePropertiesIfNeeded()`** method immediately performs any pending property update.
+The **`updatePropertiesIfNeeded()`** method immediately performs any pending property update (iOS 26 and later; on iOS versions below 26 this method is `undefined`, so check before calling or use `?.()`).
 
 ## Syntax
 
@@ -35,14 +35,14 @@ In ObjC, the property update step is done by overriding `updateProperties`. That
 
 ```js
 const view = new UIView();
-view.updatePropertiesIfNeeded();
+view.updatePropertiesIfNeeded?.();
 ```
 
 **Effect**: No visible change. **Not verified in the simulator.**
 
 ## Corresponding iOS API
 
-`-[UIView updatePropertiesIfNeeded]`.
+`-[UIView updatePropertiesIfNeeded]` (iOS 26 and later).
 
 ## See also
 

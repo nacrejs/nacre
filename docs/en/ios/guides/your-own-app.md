@@ -7,7 +7,7 @@ Build an iOS app with Nacre from scratch: one command creates the project, and o
 | | |
 | --- | --- |
 | macOS | Apple Silicon |
-| Xcode | 26 or later, with an iOS 26 or later simulator installed (Xcode → Settings → Components) and an iPhone added in Window → Devices and Simulators |
+| Xcode | 26 or later, with an iOS 18 or later simulator installed (Xcode → Settings → Components) and an iPhone added in Window → Devices and Simulators |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`. Nacre generates a project description, and XcodeGen turns it into an Xcode project |
 | Node | 20 or later |
 
@@ -37,7 +37,7 @@ Edit main.js and run it again.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

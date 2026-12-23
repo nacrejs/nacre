@@ -1,0 +1,169 @@
+{
+  "classes": [
+    "NSRunLoop",
+    "UIDevice",
+    "UIFeedbackGenerator",
+    "UIImpactFeedbackGenerator",
+    "UISelectionFeedbackGenerator",
+    "UINotificationFeedbackGenerator",
+    "NSUserDefaults",
+    "NSBundle",
+    "NSLocale"
+  ],
+  "include": {
+    "NSRunLoop": [],
+    "UIDevice": [
+      "name",
+      "model",
+      "localizedModel",
+      "systemName",
+      "systemVersion",
+      "userInterfaceIdiom"
+    ],
+    "UIFeedbackGenerator": [
+      "prepare"
+    ],
+    "UIImpactFeedbackGenerator": [
+      "impactOccurred"
+    ],
+    "UISelectionFeedbackGenerator": [
+      "selectionChanged"
+    ],
+    "UINotificationFeedbackGenerator": [],
+    "NSUserDefaults": [],
+    "NSBundle": [
+      "bundlePath",
+      "resourcePath",
+      "bundleIdentifier",
+      "developmentLocalization"
+    ],
+    "NSLocale": [
+      "localeIdentifier",
+      "languageCode",
+      "languageIdentifier",
+      "regionCode",
+      "scriptCode",
+      "variantCode",
+      "calendarIdentifier",
+      "collationIdentifier",
+      "collatorIdentifier",
+      "usesMetricSystem",
+      "decimalSeparator",
+      "groupingSeparator",
+      "currencySymbol",
+      "currencyCode",
+      "quotationBeginDelimiter",
+      "quotationEndDelimiter",
+      "alternateQuotationBeginDelimiter",
+      "alternateQuotationEndDelimiter",
+      "localizedStringForLocaleIdentifier",
+      "localizedStringForLanguageCode",
+      "localizedStringForCountryCode",
+      "localizedStringForScriptCode",
+      "localizedStringForVariantCode",
+      "localizedStringForCalendarIdentifier",
+      "localizedStringForCollationIdentifier",
+      "localizedStringForCurrencyCode",
+      "localizedStringForCollatorIdentifier"
+    ]
+  },
+  "customCtor": {
+    "NSLocale": "NacreDeviceEnv_NSLocale_Ctor"
+  },
+  "overrides": {
+    "nonConstructable": [
+      "NSRunLoop",
+      "UIDevice",
+      "UIFeedbackGenerator",
+      "UIImpactFeedbackGenerator",
+      "UISelectionFeedbackGenerator",
+      "UINotificationFeedbackGenerator",
+      "NSUserDefaults",
+      "NSBundle"
+    ]
+  },
+  "preambleDts": [
+    "type UIImpactFeedbackStyle = 'light' | 'medium' | 'heavy' | 'soft' | 'rigid';",
+    "type UINotificationFeedbackType = 'success' | 'warning' | 'error';",
+    "type NSLocaleLanguageDirection = 'unknown' | 'leftToRight' | 'rightToLeft' | 'topToBottom' | 'bottomToTop';",
+    "type StorageValue =",
+    "  | string",
+    "  | number",
+    "  | boolean",
+    "  | readonly StorageValue[]",
+    "  | { readonly [key: string]: StorageValue };",
+    "interface NSUserDefaultsEventMap {",
+    "  'change': Event;",
+    "}"
+  ],
+  "extraDts": {
+    "NSRunLoop": [
+      "static readonly mainRunLoop: NSRunLoop;"
+    ],
+    "UIDevice": [
+      "static readonly currentDevice: UIDevice;",
+      "readonly identifierForVendor: string | null;"
+    ],
+    "UIImpactFeedbackGenerator": [
+      "static feedbackGeneratorWithStyle(style: UIImpactFeedbackStyle, options: { forView: UIView }): UIImpactFeedbackGenerator;",
+      "impactOccurredWithIntensity(intensity: number): void;"
+    ],
+    "UISelectionFeedbackGenerator": [
+      "static feedbackGeneratorForView(view: UIView): UISelectionFeedbackGenerator;"
+    ],
+    "UINotificationFeedbackGenerator": [
+      "static feedbackGeneratorForView(view: UIView): UINotificationFeedbackGenerator;",
+      "notificationOccurred(type: UINotificationFeedbackType): void;"
+    ],
+    "NSUserDefaults": [
+      "get(key: string): StorageValue | null;",
+      "set(key: string, value: StorageValue | null): void;",
+      "remove(key: string): void;",
+      "has(key: string): boolean;",
+      "registerDefaults(table: { readonly [key: string]: StorageValue }): void;",
+      "stringForKey(key: string): string | null;",
+      "integerForKey(key: string): number;",
+      "doubleForKey(key: string): number;",
+      "boolForKey(key: string): boolean;",
+      "arrayForKey(key: string): readonly StorageValue[] | null;",
+      "dictionaryForKey(key: string): { readonly [key: string]: StorageValue } | null;",
+      "stringArrayForKey(key: string): readonly string[] | null;",
+      "addEventListener<K extends keyof NSUserDefaultsEventMap>(type: K, callback: ((event: NSUserDefaultsEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof NSUserDefaultsEventMap>(type: K, callback: ((event: NSUserDefaultsEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "NSBundle": [
+      "static readonly mainBundle: NSBundle;",
+      "static bundleWithPath(path: string): NSBundle | null;",
+      "static bundleWithIdentifier(identifier: string): NSBundle | null;",
+      "static preferredLocalizationsFromArray(localizationsArray: readonly string[], options?: { forPreferences?: readonly string[] | null }): string[];",
+      "readonly infoDictionary: Record<string, unknown> | null;",
+      "readonly localizedInfoDictionary: Record<string, unknown> | null;",
+      "readonly localizations: readonly string[];",
+      "readonly preferredLocalizations: readonly string[];",
+      "objectForInfoDictionaryKey(key: string): unknown;",
+      "pathForResource(name: string | null, options?: { ofType?: string | null; inDirectory?: string | null; forLocalization?: string | null }): string | null;",
+      "pathsForResourcesOfType(ext: string | null, options?: { inDirectory?: string | null; forLocalization?: string | null }): string[];",
+      "localizedStringForKey(key: string, options?: { value?: string | null; table?: string | null; localizations?: readonly string[] }): string;",
+      "localizedAttributedStringForKey(key: string, options?: { value?: string | null; table?: string | null }): NSAttributedString;"
+    ],
+    "NSLocale": [
+      "constructor(localeIdentifier: string);",
+      "static localeWithLocaleIdentifier(localeIdentifier: string): NSLocale;",
+      "static readonly preferredLanguages: readonly string[];",
+      "static readonly currentLocale: NSLocale;",
+      "static readonly autoupdatingCurrentLocale: NSLocale;",
+      "static readonly systemLocale: NSLocale;",
+      "static readonly availableLocaleIdentifiers: readonly string[];",
+      "static readonly ISOLanguageCodes: readonly string[];",
+      "static readonly ISOCountryCodes: readonly string[];",
+      "static readonly ISOCurrencyCodes: readonly string[];",
+      "static readonly commonISOCurrencyCodes: readonly string[];",
+      "static canonicalLocaleIdentifierFromString(string: string): string;",
+      "static canonicalLanguageIdentifierFromString(string: string): string;",
+      "static characterDirectionForLanguage(isoLangCode: string): NSLocaleLanguageDirection;",
+      "static lineDirectionForLanguage(isoLangCode: string): NSLocaleLanguageDirection;"
+    ]
+  }
+}

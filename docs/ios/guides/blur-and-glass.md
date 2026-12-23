@@ -20,7 +20,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -118,7 +118,7 @@ page.view.addSubview(chip);
 
 ```js
 const tinted = UIGlassEffect.effectWithStyle('clear');
-tinted.tintColor = 'rgba(255, 45, 85, 0.35)';
+tinted.tintColor = UIColor.colorWithRed(1, { green: 0.176, blue: 0.333, alpha: 0.35 });
 tinted.isInteractive = true;
 const tintedChip = new UIVisualEffectView(tinted);
 ```
@@ -136,7 +136,7 @@ const glass = UIGlassEffect.effectWithStyle('regular');
 const chip = new UIVisualEffectView(glass);
 page.view.addSubview(chip);
 
-glass.tintColor = '#34C759';   // 这一行之后 chip 还是原来的颜色
+glass.tintColor = UIColor.colorWithRed(0.204, { green: 0.78, blue: 0.349, alpha: 1 });   // 这一行之后 chip 还是原来的颜色
 chip.effect = glass;           // 重新赋一次才生效
 ```
 

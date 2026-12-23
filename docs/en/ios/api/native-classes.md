@@ -15,7 +15,7 @@ The classes the runtime defines itself (`URL`, `Request`, `WebSocket`, `Blob`, a
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -74,7 +74,7 @@ class Card extends UIView {
   /** @param {string} title */
   constructor(title) {
     super();
-    this.backgroundColor = 'secondarySystemBackground';
+    this.backgroundColor = UIColor.secondarySystemBackgroundColor;
     this.layer.cornerRadius = 12;
     this.heading = new UILabel();
     this.heading.frame = { x: 16, y: 12, width: 200, height: 24 };
@@ -297,10 +297,9 @@ console.log(UIColor.systemRedColor === UIColor.systemRedColor);
 
 An event object's `target` is the same object too, so in an event callback you can read custom properties attached to it earlier.
 
-Two kinds of values are not like this:
+One kind of value isn't like this:
 
 - [Structs](structs.md) are new instances every time they are read and can't be compared with `===`.
-- [Color](ui-color.md) properties read back as strings.
 
 ## What happens when an argument is wrong
 
@@ -315,7 +314,7 @@ Property values and method arguments are handled according to their declared typ
 | Native object | Not converted | It isn't the required class. Properties and optional arguments accept `null` |
 | [Enum](enums.md) | Not converted | A method argument, options member, or constructor argument isn't in the value table. Properties don't throw: an invalid value prints a warning and the property keeps its value |
 | [Struct](structs.md) | An instance, or a plain object with fields of the same names | A field is missing, or a field isn't a finite number |
-| [Color](ui-color.md) | A string or a `UIColor` object | Never. An invalid value prints a warning and the property keeps its value |
+| [Color](ui-color.md) | Not converted; takes `UIColor` objects only | A string, number, or other non-`UIColor` value is passed. Nullable properties accept `null` |
 | Members of an options object | A member whose value is `undefined` counts as not given. Passing `null` or `undefined` for the whole options object counts as an empty object | A required member isn't given |
 
 ```js
@@ -401,7 +400,7 @@ All four are `TypeError`.
 | ObjC | JS |
 | --- | --- |
 | `[[UILabel alloc] init]` | `new UILabel()` |
-| `[UIColor redColor]` | `UIColor.redColor`, or simply the string `'red'` |
+| `[UIColor redColor]` | `UIColor.redColor` |
 | `[UIFont systemFontOfSize:17]` | `UIFont.systemFontOfSize(17)` |
 | `[view insertSubview:box atIndex:0]` | `view.insertSubview(box, { atIndex: 0 })` |
 | `[view isKindOfClass:UIView.class]` | `view instanceof UIView` |
@@ -409,10 +408,14 @@ All four are `TypeError`.
 
 The method name mapping: the first part of the ObjC method name is the JS method name, and the remaining parts are the keys of an options object.
 
+## OS version availability
+
+Classes or members introduced in newer iOS releases (such as `UIGlassEffect` or `UIViewPropertyAnimator.prototype.flushUpdates` in iOS 26) evaluate to `undefined` when running on older iOS versions instead of throwing. Check for `undefined` (or follow TypeScript's optional / `| undefined` types) before calling them.
+
 ## See also
 
 - [Enums](enums.md): how enum values are written, and the warnings and errors for invalid values.
 - [Structs](structs.md): how values such as `CGRect` are written; fields are read-only.
-- [Colors](ui-color.md): colors are written as strings, and invalid values only warn.
+- [Colors](ui-color.md): pure `UIColor` values; non-`UIColor` inputs throw `TypeError`.
 - [`UIWindowScene`](ui-window-scene.md): how UI objects are collected when a scene is destroyed, and why not to store UI objects outside the callback.
 - [Building your own app](../guides/your-own-app.md): how to set up type checking.

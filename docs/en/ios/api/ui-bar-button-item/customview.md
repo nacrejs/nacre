@@ -27,7 +27,7 @@ Writing something that isn't a view throws `TypeError: customView needs a UIView
 const page = new UIViewController();
 const badge = new UILabel();
 badge.text = 'Draft';
-badge.textColor = 'systemOrange';
+badge.textColor = UIColor.systemOrangeColor;
 
 const item = new UIBarButtonItem({ customView: badge });
 page.navigationItem.rightBarButtonItems = [item];

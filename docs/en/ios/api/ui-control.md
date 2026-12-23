@@ -136,17 +136,17 @@ Starting from a blank app, place a green tappable area in the center of the scre
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIControl();
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
   card.layer.cornerRadius = 10;
 
   const label = new UILabel();
   label.text = 'Taps: 0';
-  label.textColor = 'white';
+  label.textColor = UIColor.whiteColor;
   label.isUserInteractionEnabled = false;
   card.addSubview(label);
 

@@ -23,7 +23,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -144,7 +144,7 @@ For how to put the button on the page, see [Building a button](buttons.md).
 
 ```js
 spinner.activityIndicatorViewStyle = 'medium';
-spinner.color = '#FF3B30';
+spinner.color = UIColor.colorWithRed(1, { green: 0.231, blue: 0.188, alpha: 1 });
 ```
 
 **Effect**: The size the spinner wants becomes 20 × 20 pt, and its color becomes red. A spinner positioned with Auto Layout takes this size at the next layout pass.
@@ -260,8 +260,8 @@ The text must be set again after every progress change; the progress bar sends n
 ## Changing the progress bar's colors
 
 ```js
-bar.progressTintColor = 'systemGreen';
-bar.trackTintColor = '#E5E5EA';
+bar.progressTintColor = UIColor.systemGreenColor;
+bar.trackTintColor = UIColor.colorWithRed(0.898, { green: 0.898, blue: 0.918, alpha: 1 });
 ```
 
 **Effect**: The filled part is green, and the unfilled part is light gray.

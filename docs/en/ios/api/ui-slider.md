@@ -43,7 +43,7 @@ Appearance:
 
 | Property | Description |
 | --- | --- |
-| [`sliderStyle`](ui-slider/sliderstyle.md) | Whether there is a thumb |
+| [`sliderStyle`](ui-slider/sliderstyle.md) | Whether there is a thumb (iOS 26 and later) |
 | [`minimumTrackTintColor`](ui-slider/minimumtracktintcolor.md) | The color of the track to the left of the thumb |
 | [`maximumTrackTintColor`](ui-slider/maximumtracktintcolor.md) | The color of the track to the right of the thumb |
 | [`thumbTintColor`](ui-slider/thumbtintcolor.md) | The color of the thumb |
@@ -101,7 +101,7 @@ Starting from a blank app, place a slider from 0 to 100 on screen, with a label 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -146,7 +146,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `slider.value = 0.5f` | `slider.value = 0.5` |
 | `[slider setValue:0.5f animated:YES]` | `slider.setValue(0.5, { animated: true })` |
 | `slider.continuous = NO` | `slider.isContinuous = false` |
-| `slider.minimumTrackTintColor = UIColor.orangeColor` | `slider.minimumTrackTintColor = 'orange'` |
+| `slider.minimumTrackTintColor = UIColor.orangeColor` | `slider.minimumTrackTintColor = UIColor.orangeColor` |
 | `[slider setThumbImage:image forState:UIControlStateNormal]` | `slider.setThumbImage(image, { forState: ['normal'] })` |
 | `[slider thumbImageForState:UIControlStateNormal]` | `slider.thumbImageForState('normal')` |
 | `[slider thumbRectForBounds:b trackRect:t value:v]` | `slider.thumbRectForBounds(b, { trackRect: t, value: v })` |
@@ -165,5 +165,5 @@ application.addEventListener('sceneconnect', (e) => {
 - [Building switches, sliders, and steppers](../guides/switches-sliders-steppers.md): handling only on release, snapping to steps, a bubble that follows the thumb
 - [`UIControl`](ui-control.md): control states and all control events
 - [`UIImage`](ui-image.md): getting SF Symbols and your own images
-- [Colors](ui-color.md): how to write color strings
+- [Colors](ui-color.md): available colors and type validation
 - [Structs](structs.md): `CGRect`

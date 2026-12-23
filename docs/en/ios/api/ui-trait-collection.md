@@ -185,13 +185,13 @@ Starting from a blank app, show whether it's currently dark or light, and add a 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const label = new UILabel();
   label.frame = new CGRect(40, 120, 300, 30);
-  label.textColor = 'label';
+  label.textColor = UIColor.labelColor;
   page.view.addSubview(label);
 
   function show() {

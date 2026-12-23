@@ -16,7 +16,7 @@ status: partial
 
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → `UIScene` → `UIWindowScene`
 
-`UIScene` 是场景的基类，本身没有可用的成员，也不能构造：`new UIScene()` 抛 `TypeError: Illegal constructor: UIScene cannot be constructed`。
+`UIScene` 是场景的基类，[`activationState`](ui-window-scene/activationstate.md)、[`session`](ui-window-scene/session.md)、[`title`](ui-window-scene/title.md)、[`subtitle`](ui-window-scene/subtitle.md) 定义在 `UIScene` 上，由 `UIWindowScene` 继承；`UIScene` 本身不能构造：`new UIScene()` 抛 `TypeError: Illegal constructor: UIScene cannot be constructed`。
 
 场景被销毁之后界面怎么重建、数据存在哪里，见指南[建窗口和处理场景](../guides/scenes-and-windows.md)。
 
@@ -37,6 +37,7 @@ status: partial
 | [`statusBarManager`](ui-window-scene/statusbarmanager.md) <small>只读</small> | 状态栏此刻的样子 |
 | [`title`](ui-window-scene/title.md) | 多任务切换器的卡片上显示的标题 |
 | [`subtitle`](ui-window-scene/subtitle.md) | 多任务切换器的卡片上显示的副标题 |
+| [`closureConfirmation`](ui-window-scene/closureconfirmation.md) <small>只读</small> | 窗口关闭确认（iOS 27 起；低于 iOS 27 为 `undefined`） |
 
 ## 实例方法
 
@@ -135,7 +136,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

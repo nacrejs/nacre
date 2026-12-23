@@ -30,7 +30,7 @@ native: UIView.overrideUserInterfaceStyle
 
 ```js
 const card = new UIView();
-card.backgroundColor = 'systemBackground';
+card.backgroundColor = UIColor.systemBackgroundColor;
 card.overrideUserInterfaceStyle = 'dark';
 ```
 

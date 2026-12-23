@@ -6,7 +6,7 @@
 // reads/writes, what invalid writes throw. **How it looks on screen (how blurry, the glass's
 // refraction, the vibrancy) can't be checked here**; it can only be looked at.
 
-import { assert } from '../support.js';
+import { assert, iosMajor } from '../support.js';
 
 /**
  * @param {string} label
@@ -55,9 +55,16 @@ export function stepEffects(ctx) {
   throws('UIVibrancyEffect 不能 new，报错里指到工厂方法',
          // @ts-expect-error the constructor is not public
          () => new UIVibrancyEffect(), 'UIVibrancyEffect.effectForBlurEffect');
-  throws('UIGlassEffect 不能 new，报错里指到工厂方法',
-         // @ts-expect-error the constructor is not public
-         () => new UIGlassEffect(), 'UIGlassEffect.effectWithStyle');
+  if (typeof UIGlassEffect === 'function') {
+    const Glass = UIGlassEffect;
+    throws('UIGlassEffect 不能 new，报错里指到工厂方法',
+           // @ts-expect-error the constructor is not public
+           () => new Glass(), 'UIGlassEffect.effectWithStyle');
+  } else if (iosMajor() < 26) {
+    assert('UIGlassEffect 在 iOS 26 以下为 undefined', typeof UIGlassEffect, 'undefined');
+  } else {
+    assert('UIGlassEffect 在 iOS 26+ 上可用', typeof UIGlassEffect, 'function');
+  }
 
   // ===== UIBlurEffect =====
   const blur = UIBlurEffect.effectWithStyle('systemMaterial');
@@ -138,60 +145,107 @@ export function stepEffects(ctx) {
          'effectForBlurEffect needs a UIBlurEffect');
 
   // ===== UIGlassEffect (iOS 26) =====
-  const glass = UIGlassEffect.effectWithStyle('regular');
-  assert('玻璃：工厂给的是 UIGlassEffect', glass instanceof UIGlassEffect, true);
-  assert('它也是 UIVisualEffect', glass instanceof UIVisualEffect, true);
-  assert('clear 也建得出来',
-         UIGlassEffect.effectWithStyle('clear') instanceof UIGlassEffect, true);
-  throws('不认识的玻璃样式被拒，可选值列出来了',
-         // @ts-expect-error no such style
-         () => UIGlassEffect.effectWithStyle('frosted'), 'clear');
+  if (typeof UIGlassEffect === 'function') {
+    const Glass = UIGlassEffect;
+    const glass = Glass.effectWithStyle('regular');
+    assert('玻璃：工厂给的是 UIGlassEffect', glass instanceof Glass, true);
+    assert('它也是 UIVisualEffect', glass instanceof UIVisualEffect, true);
+    assert('clear 也建得出来',
+           Glass.effectWithStyle('clear') instanceof Glass, true);
+    throws('不认识的玻璃样式被拒，可选值列出来了',
+           // @ts-expect-error no such style
+           () => Glass.effectWithStyle('frosted'), 'clear');
 
-  // The defaults were measured on the simulator with a small native program (iOS 27.2)
-  assert('玻璃：isInteractive 默认 false', glass.isInteractive, false);
-  assert('玻璃：tintColor 默认 null', glass.tintColor, null);
+    // The defaults were measured on the simulator with a small native program (iOS 27.2)
+    assert('玻璃：isInteractive 默认 false', glass.isInteractive, false);
+    assert('玻璃：tintColor 默认 null', glass.tintColor, null);
 
-  glass.isInteractive = true;
-  assert('isInteractive 写得进去', glass.isInteractive, true);
-  // Booleans per Web IDL: JS truthiness
-  // @ts-expect-error the type requires a boolean; at runtime it's converted by truthiness
-  glass.isInteractive = 0;
-  assert('isInteractive = 0 得到 false', glass.isInteractive, false);
-  // @ts-expect-error same as above
-  glass.isInteractive = 'false';
-  assert("isInteractive = 'false' 得到 true（非空字符串是真值）", glass.isInteractive, true);
-  glass.isInteractive = false;
+    glass.isInteractive = true;
+    assert('isInteractive 写得进去', glass.isInteractive, true);
+    // Booleans per Web IDL: JS truthiness
+    // @ts-expect-error the type requires a boolean; at runtime it's converted by truthiness
+    glass.isInteractive = 0;
+    assert('isInteractive = 0 得到 false', glass.isInteractive, false);
+    // @ts-expect-error same as above
+    glass.isInteractive = 'false';
+    assert("isInteractive = 'false' 得到 true（非空字符串是真值）", glass.isInteractive, true);
+    glass.isInteractive = false;
 
-  glass.tintColor = '#FF2D55';
-  assert('tintColor 写字符串，读回来是原样', glass.tintColor, '#FF2D55');
-  glass.tintColor = UIColor.systemBlueColor;
-  assert('tintColor 写颜色对象，读回来是它的名字', glass.tintColor, 'systemBlue');
-  // An invalid color doesn't throw: it logs a warning and keeps the old value (consistent with
-  // color properties elsewhere)
-  glass.tintColor = 'no-such-color';
-  assert('tintColor 写了不合法的颜色，保留旧值', glass.tintColor, 'systemBlue');
-  glass.tintColor = null;
-  assert('tintColor 可以清掉', glass.tintColor, null);
+    glass.tintColor = UIColor.systemPinkColor;
+    assert('tintColor 读回 UIColor', glass.tintColor === UIColor.systemPinkColor, true);
+    glass.tintColor = UIColor.systemBlueColor;
+    assert('tintColor 写颜色对象，读回 UIColor', glass.tintColor === UIColor.systemBlueColor, true);
+    let glassBad = false;
+    try {
+      // @ts-expect-error color string is rejected in 0.1.0
+      glass.tintColor = 'no-such-color';
+    } catch (e) {
+      glassBad = e instanceof TypeError;
+    }
+    assert('tintColor 写字符串抛 TypeError，保留旧值',
+           glassBad && glass.tintColor === UIColor.systemBlueColor, true);
+    glass.tintColor = null;
+    assert('tintColor 可以清掉', glass.tintColor, null);
+
+    const tinted = Glass.effectWithStyle('regular');
+    tinted.tintColor = UIColor.systemGreenColor;
+    tinted.isInteractive = true;
+    const glassView = new UIVisualEffectView(tinted);
+    const readBack = glassView.effect;
+    assert('玻璃：读回来的是 UIGlassEffect', readBack instanceof Glass, true);
+    assert('玻璃：读回来的不是写进去的那个对象', readBack !== tinted, true);
+    assert('玻璃：读两次也不是同一个对象', glassView.effect !== readBack, true);
+    assert('副本带着赋值时的 tintColor',
+           /** @type {UIGlassEffect} */ (readBack).tintColor instanceof UIColor, true);
+    assert('副本带着赋值时的 isInteractive',
+           /** @type {UIGlassEffect} */ (readBack).isInteractive, true);
+    tinted.tintColor = UIColor.systemOrangeColor;
+    assert('赋值之后改原对象，视图里的不变',
+           /** @type {UIGlassEffect} */ (glassView.effect).tintColor === UIColor.systemGreenColor,
+           true);
+    /** @type {UIGlassEffect} */ (readBack).isInteractive = false;
+    assert('改读回来的副本，视图里的也不变',
+           /** @type {UIGlassEffect} */ (glassView.effect).isInteractive, true);
+    glassView.effect = tinted;
+    assert('重新赋一次才生效',
+           /** @type {UIGlassEffect} */ (glassView.effect).tintColor === UIColor.systemOrangeColor,
+           true);
+  }
 
   // ===== UIGlassContainerEffect (iOS 26) =====
-  const container = new UIGlassContainerEffect();
-  assert('玻璃容器：new 得出来', container instanceof UIGlassContainerEffect, true);
-  assert('它也是 UIVisualEffect', container instanceof UIVisualEffect, true);
-  assert('玻璃容器：spacing 默认 0', container.spacing, 0);
-  container.spacing = 24;
-  assert('spacing 写得进去', container.spacing, 24);
-  // @ts-expect-error the type requires a number; at runtime it's converted with Number()
-  container.spacing = '12';
-  assert("spacing = '12' 得到 12", container.spacing, 12);
-  throws('spacing 转不出数被拒',
-         // @ts-expect-error requires a number
-         () => { container.spacing = 'wide'; }, 'spacing must be a finite number');
-  throws('spacing = undefined 被拒',
-         // @ts-expect-error requires a number
-         () => { container.spacing = undefined; }, 'spacing must be a finite number');
-  throws('spacing 是负数被拒', () => { container.spacing = -5; },
-         'spacing must be a non-negative number');
-  assert('被拒之后 spacing 还是原来的值', container.spacing, 12);
+  if (typeof UIGlassContainerEffect === 'function') {
+    const GlassContainer = UIGlassContainerEffect;
+    const container = new GlassContainer();
+    assert('玻璃容器：new 得出来', container instanceof GlassContainer, true);
+    assert('它也是 UIVisualEffect', container instanceof UIVisualEffect, true);
+    assert('玻璃容器：spacing 默认 0', container.spacing, 0);
+    container.spacing = 24;
+    assert('spacing 写得进去', container.spacing, 24);
+    // @ts-expect-error the type requires a number; at runtime it's converted with Number()
+    container.spacing = '12';
+    assert("spacing = '12' 得到 12", container.spacing, 12);
+    const group = new GlassContainer();
+    group.spacing = 16;
+    const groupView = new UIVisualEffectView(group);
+    const groupBack = groupView.effect;
+    assert('玻璃容器：读回来的是 UIGlassContainerEffect',
+           groupBack instanceof GlassContainer, true);
+    assert('玻璃容器：读回来的也是副本', groupBack !== group, true);
+    assert('副本带着赋值时的 spacing',
+           /** @type {UIGlassContainerEffect} */ (groupBack).spacing, 16);
+    throws('spacing 转不出数被拒',
+           // @ts-expect-error requires a number
+           () => { container.spacing = 'wide'; }, 'spacing must be a finite number');
+    throws('spacing = undefined 被拒',
+           // @ts-expect-error requires a number
+           () => { container.spacing = undefined; }, 'spacing must be a finite number');
+    throws('spacing 是负数被拒', () => { container.spacing = -5; },
+           'spacing must be a non-negative number');
+    assert('被拒之后 spacing 还是原来的值', container.spacing, 12);
+  } else if (iosMajor() < 26) {
+    assert('UIGlassContainerEffect 在 iOS 26 以下为 undefined',
+           typeof UIGlassContainerEffect, 'undefined');
+  }
 
   // ===== UIVisualEffectView =====
   const plain = new UIVisualEffectView();
@@ -259,14 +313,16 @@ export function stepEffects(ctx) {
   plain.effect = blur;
   throws('effect 写视图被拒',
          // @ts-expect-error requires an effect
-         () => { plain.effect = new UIView(); }, 'effect needs a UIVisualEffect or null');
+         () => { plain.effect = new UIView(); },
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got UIView');
   throws('effect 写颜色对象被拒',
          // @ts-expect-error requires an effect
          () => { plain.effect = UIColor.systemBlueColor; },
-         'effect needs a UIVisualEffect or null');
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got UIColor');
   throws('effect 写样式名被拒（要的是效果对象）',
          // @ts-expect-error requires an effect
-         () => { plain.effect = 'systemMaterial'; }, 'effect needs a native object or null');
+         () => { plain.effect = 'systemMaterial'; },
+         'UIVisualEffectView.effect needs a UIVisualEffect or null, got "systemMaterial"');
   assert('被拒之后 effect 还是原来那个', plain.effect === blur, true);
 
   // ---- Giving an effect at construction ----
@@ -293,37 +349,6 @@ export function stepEffects(ctx) {
   //   - what's read back isn't the object that was written, and two reads don't give the same one
   //   - changing the original object after assignment doesn't affect the view; assign it again for
   //     the change to take effect
-  const tinted = UIGlassEffect.effectWithStyle('regular');
-  tinted.tintColor = '#34C759';
-  tinted.isInteractive = true;
-  const glassView = new UIVisualEffectView(tinted);
-  const readBack = glassView.effect;
-  assert('玻璃：读回来的是 UIGlassEffect', readBack instanceof UIGlassEffect, true);
-  assert('玻璃：读回来的不是写进去的那个对象', readBack !== tinted, true);
-  assert('玻璃：读两次也不是同一个对象', glassView.effect !== readBack, true);
-  assert('副本带着赋值时的 tintColor',
-         /** @type {UIGlassEffect} */ (readBack).tintColor, '#34C759');
-  assert('副本带着赋值时的 isInteractive',
-         /** @type {UIGlassEffect} */ (readBack).isInteractive, true);
-  tinted.tintColor = '#FF9500';
-  assert('赋值之后改原对象，视图里的不变',
-         /** @type {UIGlassEffect} */ (glassView.effect).tintColor, '#34C759');
-  /** @type {UIGlassEffect} */ (readBack).isInteractive = false;
-  assert('改读回来的副本，视图里的也不变',
-         /** @type {UIGlassEffect} */ (glassView.effect).isInteractive, true);
-  glassView.effect = tinted;
-  assert('重新赋一次才生效',
-         /** @type {UIGlassEffect} */ (glassView.effect).tintColor, '#FF9500');
-
-  const group = new UIGlassContainerEffect();
-  group.spacing = 16;
-  const groupView = new UIVisualEffectView(group);
-  const groupBack = groupView.effect;
-  assert('玻璃容器：读回来的是 UIGlassContainerEffect',
-         groupBack instanceof UIGlassContainerEffect, true);
-  assert('玻璃容器：读回来的也是副本', groupBack !== group, true);
-  assert('副本带着赋值时的 spacing',
-         /** @type {UIGlassContainerEffect} */ (groupBack).spacing, 16);
 
   // ===== Ownership: the view holds the effect =====
   //
@@ -372,8 +397,9 @@ export function stepEffects(ctx) {
   // A row of color stripes underneath, covered by three tiles: blur + vibrant text, glass, and
   // tinted interactive glass. Whether the effects look good can only be checked by eye; this only
   // makes sure they're created and placed
-  const stripes = ['systemRed', 'systemOrange', 'systemYellow', 'systemGreen',
-                   'systemTeal', 'systemBlue', 'systemIndigo', 'systemPurple', 'systemPink'];
+  const stripes = [UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemYellowColor,
+                   UIColor.systemGreenColor, UIColor.systemTealColor, UIColor.systemBlueColor,
+                   UIColor.systemIndigoColor, UIColor.systemPurpleColor, UIColor.systemPinkColor];
   stripes.forEach((color, i) => {
     const stripe = new UIView();
     stripe.frame = new CGRect(16 + i * 38, 4, 38, 64);
@@ -418,19 +444,23 @@ export function stepEffects(ctx) {
   blurTile.contentView.addSubview(vivid);
   caption(vivid.contentView, '模糊');
 
-  // Second tile: glass
-  const glassTile = tile(1, UIGlassEffect.effectWithStyle('regular'));
-  caption(glassTile.contentView, '玻璃');
+  // Second and third tiles: glass (iOS 26+)
+  let hasGlass = false;
+  if (typeof UIGlassEffect === 'function') {
+    hasGlass = true;
+    const Glass = UIGlassEffect;
+    const glassTile = tile(1, Glass.effectWithStyle('regular'));
+    caption(glassTile.contentView, '玻璃');
 
-  // Third tile: tinted, interactive glass (it responds when pressed; try it by hand)
-  const lively = UIGlassEffect.effectWithStyle('clear');
-  lively.tintColor = 'rgba(255, 45, 85, 0.35)';
-  lively.isInteractive = true;
-  const livelyTile = tile(2, lively);
-  caption(livelyTile.contentView, '带色玻璃');
+    const lively = Glass.effectWithStyle('clear');
+    lively.tintColor = UIColor.colorWithRed(1, { green: 45 / 255, blue: 85 / 255, alpha: 0.35 });
+    lively.isInteractive = true;
+    const livelyTile = tile(2, lively);
+    caption(livelyTile.contentView, '带色玻璃');
+  }
 
-  assert('三块效果视图都放上去了',
-         host.subviews.filter((v) => v instanceof UIVisualEffectView).length, 3);
+  assert((hasGlass ? '三' : '一') + '块效果视图都放上去了',
+         host.subviews.filter((v) => v instanceof UIVisualEffectView).length, hasGlass ? 3 : 1);
   assert('鲜明那一层在模糊的 contentView 里', vivid.superview === blurTile.contentView, true);
   console.log('  ✓ 屏幕上：一排彩条，上面三块圆角的效果——模糊（字是鲜明效果）、玻璃、' +
               '带粉色的玻璃。看起来对不对这里验不了');

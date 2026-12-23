@@ -13,7 +13,7 @@
 function makeDetail(id) {
   const page = new UIViewController();
   page.title = '订单 ' + id;
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 
@@ -38,7 +38,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = '首页';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 2. 建导航控制器，首页作为栈底。让导航控制器做窗口的根页面
   const nav = new UINavigationController(home);
@@ -58,7 +58,7 @@ application.addEventListener('sceneconnect', (e) => {
   button.addEventListener('click', () => {
     const detail = new UIViewController();
     detail.title = '详情';
-    detail.view.backgroundColor = 'systemTeal';
+    detail.view.backgroundColor = UIColor.systemTealColor;
     nav.pushViewController(detail, { animated: true });
   });
 
@@ -138,7 +138,7 @@ nav.addEventListener('show', () => {
 function openTicker() {
   const page = new UIViewController();
   page.title = '行情';
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   const timer = setInterval(() => console.log('刷新行情'), 1000);
   cleanups.set(page, () => clearInterval(timer));
   nav.pushViewController(page, { animated: true });
@@ -164,13 +164,13 @@ const routes = {
   '/settings': () => {
     const page = new UIViewController();
     page.title = '设置';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     return page;
   },
   '/about': () => {
     const page = new UIViewController();
     page.title = '关于';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     return page;
   },
 };
@@ -207,7 +207,7 @@ go('/settings');
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const shown = new UIViewController();
-  shown.view.backgroundColor = 'systemBackground';
+  shown.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = shown;
   win.makeKeyAndVisible();
 

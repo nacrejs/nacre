@@ -60,7 +60,7 @@ Starting from a blank app, put a "Notifications" row with a switch on screen.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -101,7 +101,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `[[UISwitch alloc] init]` | `new UISwitch()` |
 | `sw.on` / `sw.isOn` | `sw.isOn` |
 | `[sw setOn:YES animated:YES]` | `sw.setOn(true, { animated: true })` |
-| `sw.onTintColor = UIColor.systemPurpleColor` | `sw.onTintColor = 'systemPurple'` |
+| `sw.onTintColor = UIColor.systemPurpleColor` | `sw.onTintColor = UIColor.systemPurpleColor` |
 | `[sw addTarget:self action:@selector(changed:) forControlEvents:UIControlEventValueChanged]` | `sw.addEventListener('change', fn)` |
 
 ## See also
@@ -109,4 +109,4 @@ application.addEventListener('sceneconnect', (e) => {
 - [Building switches, sliders, and steppers](../guides/switches-sliders-steppers.md): animated toggling, disabling, reverting when saving fails
 - [`UIControl`](ui-control.md): `isEnabled` and all control events
 - [`UIStackView`](ui-stack-view.md): put the text and switch in a row
-- [Colors](ui-color.md): how to write color strings
+- [Colors](ui-color.md): available colors and type validation

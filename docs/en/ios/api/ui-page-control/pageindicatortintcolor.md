@@ -9,32 +9,32 @@ The **`pageIndicatorTintColor`** property is the color of the dots that aren't t
 
 ## Value
 
-A color string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - Defaults to `null`: the system default color.
-- Write a color string (`'#ff3b30'`, `'secondaryLabel'`) or a `UIColor` object; a string you write reads back as is.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
 - The on-screen effect of the color is **not verified in the simulator**.
 
 ### Invalid values
 
-Writing an unrecognized color doesn't throw; a warning is printed to the console and the property keeps its previous value. For how to write colors, see [Colors](../ui-color.md).
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the property keeps its previous value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const pages = new UIPageControl();
 pages.numberOfPages = 3;
-pages.pageIndicatorTintColor = '#C7C7CC';
-console.log(pages.pageIndicatorTintColor);
+pages.pageIndicatorTintColor = UIColor.systemGray4Color;
+console.log(pages.pageIndicatorTintColor === UIColor.systemGray4Color);
 ```
 
-**Effect**: Prints `#C7C7CC`. The dots that aren't the current page are light gray. **How the color looks is not verified in the simulator.**
+**Effect**: Prints `true`. The dots that aren't the current page are light gray. **How the color looks is not verified in the simulator.**
 
 ## Corresponding iOS API
 
-`UIPageControl.pageIndicatorTintColor`; the native type is `UIColor`.
+`UIPageControl.pageIndicatorTintColor`.
 
 ## See also
 

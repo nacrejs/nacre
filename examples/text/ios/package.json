@@ -8,9 +8,9 @@
     "start": "nacre run"
   },
   "devDependencies": {
-    "@nacrejs/cli": "0.0.6-rc.2",
-    "@nacrejs/ios": "0.0.6-rc.2",
-    "@nacrejs/types": "0.0.6-rc.2",
+    "@nacrejs/cli": "0.1.0-rc.3",
+    "@nacrejs/ios": "0.1.0-rc.3",
+    "@nacrejs/types": "0.1.0-rc.3",
     "typescript": "5.9.3"
   },
   "license": "MIT"

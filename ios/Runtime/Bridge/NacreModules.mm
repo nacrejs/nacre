@@ -680,71 +680,67 @@ NSDictionary* InvokeSync(NSString* moduleName, NSString* methodName, id tree, id
 namespace nacre_bridge {
 namespace {
 
-// The application.nativeModules object. Every time JS reads this property it gets here, so "find
-// the Swift providers" is done here: it is guaranteed to happen before JS asks about any module
-nacre::NativeObjectRef ModulesClassObject(const std::string& className,
-                                          const std::string& name) {
-  if (className != "NativeModules" || name != "shared") return {};
+static void Modules_Static_shared_Get(nacre::NativeCall& call, void*) {
   LoadProviders();
-  return {NacreKeep(NacreModuleHub.shared), "NativeModules"};
+  call.ReturnOwnedNative("shared", {NacreKeep(NacreModuleHub.shared), "NativeModules"});
 }
 
-id StringArg(const NacreArgs& args, NSUInteger index) {
-  id given = args.value(index);
-  return [given isKindOfClass:NSString.class] ? given : nil;
+static void Modules_names_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("names: Illegal invocation"); return; }
+  call.ReturnJson(EncodeJSON(ModuleNames()));
 }
 
-// The synchronous ones: which modules exist, what a module has, calling a synchronous method, JS
-// starting or stopping listening to an event
-bool ModulesCall(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                 std::string* error) {
-  if (![object isKindOfClass:NacreModuleHub.class]) return false;
-  NacreModuleHub* hub = object;
-  if ([sel isEqualToString:@"names"]) {
-    *out = EncodeJSON(ModuleNames());
-    return true;
+static void Modules_describe(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("describe: Illegal invocation"); return; }
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return;
+  NacreModule* module = FindModule(NSStringFromUtf16(u16));
+  if (module == nil) {
+    call.ReturnNull();
+    return;
   }
-  if ([sel isEqualToString:@"describe:"]) {
-    // No such module gives null. Otherwise: the two sets of method names, and the event names, all
-    // sorted
-    NacreModule* module = FindModule(StringArg(args, 0));
-    if (module == nil) {
-      *out = "null";
-      return true;
-    }
-    NSMutableArray<NSString*>* sync = [NSMutableArray array];
-    NSMutableArray<NSString*>* async = [NSMutableArray array];
-    for (NSString* name in module->_methods) {
-      [module->_methods[name].isAsync ? async : sync addObject:name];
-    }
-    SEL compare = @selector(compare:);
-    *out = EncodeJSON(@{
-      @"sync": [sync sortedArrayUsingSelector:compare],
-      @"async": [async sortedArrayUsingSelector:compare],
-      @"events": [module->_events.allObjects sortedArrayUsingSelector:compare],
-    });
-    return true;
+  NSMutableArray<NSString*>* sync = [NSMutableArray array];
+  NSMutableArray<NSString*>* async = [NSMutableArray array];
+  for (NSString* name in module->_methods) {
+    [module->_methods[name].isAsync ? async : sync addObject:name];
   }
-  if ([sel isEqualToString:@"call:method:arguments:bytes:"]) {
-    *out = EncodeJSON(InvokeSync(StringArg(args, 0), StringArg(args, 1), args.value(2),
-                                 args.value(3)));
-    return true;
+  SEL compare = @selector(compare:);
+  call.ReturnJson(EncodeJSON(@{
+    @"sync": [sync sortedArrayUsingSelector:compare],
+    @"async": [async sortedArrayUsingSelector:compare],
+    @"events": [module->_events.allObjects sortedArrayUsingSelector:compare],
+  }));
+}
+
+static void Modules_callSync(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("call: Illegal invocation"); return; }
+  std::u16string modU16, methodU16;
+  std::string packedTree, packedBytes;
+  if (!call.AsUtf16(0, &modU16) || !call.AsUtf16(1, &methodU16) ||
+      !call.AsPacked(2, &packedTree) || !call.AsPacked(3, &packedBytes)) {
+    return;
   }
-  if ([sel isEqualToString:@"listen:type:on:"]) {
-    NSString* moduleName = StringArg(args, 0);
-    NSString* type = StringArg(args, 1);
-    const BOOL on = NACRE_BOOL(args.value(2), sel);
-    if (moduleName == nil || type == nil) {
-      *error = "listen:type:on: needs a module name and an event type";
-      return true;
-    }
-    NSString* key = [NSString stringWithFormat:@"%@\n%@", moduleName, type];
-    if (on) [hub.listening addObject:key];
-    else [hub.listening removeObject:key];
-    *out = "null";
-    return true;
+  call.ReturnJson(EncodeJSON(InvokeSync(NSStringFromUtf16(modU16), NSStringFromUtf16(methodU16),
+                                       DecodeJSON(packedTree), DecodeJSON(packedBytes))));
+}
+
+static void Modules_listen(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("listen: Illegal invocation"); return; }
+  NacreModuleHub* hub = (__bridge NacreModuleHub*)raw;
+  std::u16string modU16, typeU16;
+  bool on = false;
+  if (!call.AsUtf16(0, &modU16) || !call.AsUtf16(1, &typeU16) || !call.AsBool(2, &on)) return;
+  NSString* moduleName = NSStringFromUtf16(modU16);
+  NSString* type = NSStringFromUtf16(typeU16);
+  if (moduleName.length == 0 || type.length == 0) {
+    call.ThrowTypeError("listen needs a module name and an event type");
+    return;
   }
-  return false;
+  NSString* key = [NSString stringWithFormat:@"%@\n%@", moduleName, type];
+  if (on) [hub.listening addObject:key];
+  else [hub.listening removeObject:key];
+  call.ReturnUndefined();
 }
 
 // Call an asynchronous method. The handler runs on the main thread on the spot; it may call resolve
@@ -786,12 +782,29 @@ bool ModulesCallAsync(id object, const std::string& name, const std::string& arg
 
 @implementation NacreModulesDomain
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "NativeModules";
+  def.super_name = nullptr;
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.properties = {
+      {"names", Modules_names_Get, nullptr, nullptr},
+  };
+  def.methods = {
+      {"__describe", Modules_describe, nullptr},
+      {"__callSync", Modules_callSync, nullptr},
+      {"__listen", Modules_listen, nullptr},
+  };
+  def.static_properties = {
+      {"__shared", Modules_Static_shared_Get, nullptr, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "native-modules";
   d.classes = {NacreModuleHub.class};
-  d.call = nacre_bridge::ModulesCall;
-  d.callAsync = nacre_bridge::ModulesCallAsync;
-  d.classObject = nacre_bridge::ModulesClassObject;
-  nacre_bridge::NacreRegisterDomain(d);
+  d.callAsync = ModulesCallAsync;
+  NacreRegisterDomain(d);
 }
 @end

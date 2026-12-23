@@ -39,7 +39,7 @@ It can be subclassed with `class … extends UIViewController`; the system doesn
 function makeSettingsPage() {
   const page = new UIViewController();
   page.title = 'Settings';
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 

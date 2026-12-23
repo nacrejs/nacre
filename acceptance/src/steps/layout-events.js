@@ -95,7 +95,7 @@ export async function stepLayoutEvents(ctx) {
   while (rootHost.presentedViewController !== null) rootHost = rootHost.presentedViewController;
   const page = new UIViewController();
   page.modalPresentationStyle = 'fullScreen';
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   /** @type {string[]} */
   const vcLog = [];
   page.addEventListener('beforelayout', (e) => {

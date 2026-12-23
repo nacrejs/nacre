@@ -5,7 +5,7 @@ native: UITextView.allowsNumberPadPopover
 
 # `UITextView`：`allowsNumberPadPopover` 属性
 
-**`allowsNumberPadPopover`** 属性表示数字键盘是否可以用浮在旁边的小面板显示。Apple 的文档里这个属性用于 iPad。
+**`allowsNumberPadPopover`** 属性表示数字键盘是否可以用浮在旁边的小面板显示（iOS 26 起；低于 iOS 26 时属性为 `undefined`）。Apple 的文档里这个属性用于 iPad。
 
 ## 值
 
@@ -33,4 +33,4 @@ console.log(input.allowsNumberPadPopover);
 
 ## 对应的 iOS API
 
-`UITextView.allowsNumberPadPopover`。
+`UITextView.allowsNumberPadPopover`（iOS 26 起）。

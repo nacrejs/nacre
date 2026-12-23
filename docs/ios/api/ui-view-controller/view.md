@@ -23,7 +23,7 @@ native: UIViewController.view
 
 ```js
 const page = new UIViewController();
-page.view.backgroundColor = 'systemBackground';
+page.view.backgroundColor = UIColor.systemBackgroundColor;
 
 const label = new UILabel();
 label.text = '你好';

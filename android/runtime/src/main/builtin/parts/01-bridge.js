@@ -17,7 +17,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, dispatchEventOn, initWrapper, kHandle, native } = ctx;
+  const { EventTarget, define, dispatchEventOn, kHandle, native } = ctx;
 
   // A public view carries its state (defined in 10-view.js): free or attached, stand-in, tree,
   // written states
@@ -312,7 +312,9 @@
   native.setWrapperFactory(function (className, handle) {
     const Cls = nativeClasses[className];
     if (Cls === undefined) return null;
-    const wrapper = initWrapper(Object.create(Cls.prototype));
+    const wrapper = Cls.prototype instanceof EventTarget
+      ? Reflect.construct(EventTarget, [], Cls)
+      : Object.create(Cls.prototype);
     Object.defineProperty(wrapper, kHandle, { value: handle });
     return wrapper;
   });

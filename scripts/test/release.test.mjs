@@ -3,6 +3,7 @@
 //
 //   node --test scripts/test/*.test.mjs
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -646,4 +647,25 @@ test('check-ios skips unbuilt maven/ on Android capability module packages', () 
   });
   assert.deepEqual(checkAll(root, { androidBuilt: false }), []);
   assert.match(checkAll(root, { androidBuilt: true }).join('\n'), /"files" lists maven/);
+});
+
+// ---------------------------------------------------------------- --ios-only removed
+
+test('CLI rejects the removed --ios-only flag across commands', () => {
+  const root = fs.realpathSync(releaseRepo());
+  const scriptCopy = path.join(root, 'scripts', 'release.mjs');
+  fs.mkdirSync(path.dirname(scriptCopy), { recursive: true });
+  fs.copyFileSync(path.resolve('scripts/release.mjs'), scriptCopy);
+  for (const args of [
+    ['version', '0.1.0', '--ios-only'],
+    ['check-ios', '--ios-only'],
+    ['check-examples', '--ios-only'],
+    ['check-android', 'extra'],
+    ['pending', '--bogus'],
+    ['pack', '--ios-only'],
+  ]) {
+    const res = spawnSync(process.execPath, [scriptCopy, ...args], { encoding: 'utf8' });
+    assert.equal(res.status, 1, `expected exit 1 for ${args.join(' ')}`);
+    assert.match(res.stderr, /^usage: release\.mjs /);
+  }
 });

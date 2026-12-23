@@ -115,7 +115,7 @@ This code has not been run as a whole in the simulator. Every API it uses has be
 
 | ObjC | JS |
 | --- | --- |
-| `[NSUserDefaults standardUserDefaults]` | `application.storage` |
+| `[NSUserDefaults standardUserDefaults]` | `application.storage` / `NSUserDefaults.standardUserDefaults` |
 | `[d objectForKey:@"k"]` | `storage.get('k')` |
 | `[d setObject:v forKey:@"k"]` | `storage.set('k', v)` |
 | `[d removeObjectForKey:@"k"]` | `storage.remove('k')` or `storage.set('k', null)` |

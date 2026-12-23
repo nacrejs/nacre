@@ -198,16 +198,10 @@ WKWebsiteDataStore* WebStoreForPartition(NSString* partition) {
   return store;
 }
 
-// Session.fromPartition(partition). The same partition name always gives the same object, kept
-// until the process ends (Electron's sessions too)
-bool WebSessionClassCall(const std::string& className, NSString* sel, NSArray* args,
-                         nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "Session" || ![sel isEqualToString:@"fromPartition:"]) return false;
-  id partition = args.count > 0 ? args[0] : nil;
-  if (![partition isKindOfClass:NSString.class]) {
-    *error = "fromPartition needs the partition as a string";
-    return true;
-  }
+static void Session_Static_fromPartition(nacre::NativeCall& call, void*) {
+  std::u16string u16;
+  if (!call.AsUtf16(0, &u16)) return;
+  NSString* partition = NSStringFromUtf16(u16);
   static NSMutableDictionary<NSString*, NacreWebSession*>* sessions;
   static dispatch_once_t once;
   dispatch_once(&once, ^{ sessions = [NSMutableDictionary dictionary]; });
@@ -218,33 +212,31 @@ bool WebSessionClassCall(const std::string& className, NSString* sel, NSArray* a
     session.store = WebStoreForPartition(partition);
     sessions[partition] = session;
   }
-  *out = {NacreKeep(session), "Session"};
-  return true;
+  call.ReturnNative({NacreKeep(session), "Session"});
 }
 
-bool WebSessionCallMethod(id object, NSString* sel, const NacreArgs& args,
-                          std::string* out, std::string* error) {
-  if (![object isKindOfClass:NacreWebSession.class]) return false;
-  NacreWebSession* session = (NacreWebSession*)object;
-  // Start or stop observing cookie changes
-  if ([sel isEqualToString:@"observeCookies"]) {
-    BOOL on = NACRE_BOOL(args.value(0), @"on");
-    if (on != session.observing) {
-      session.observing = on;
-      if (on) {
-        [session.store.httpCookieStore addObserver:session];
-      } else {
-        [session.store.httpCookieStore removeObserver:session];
-      }
+static void Session_isPersistent(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("isPersistent: Illegal invocation"); return; }
+  NacreWebSession* session = (__bridge NacreWebSession*)raw;
+  call.ReturnBool(session.store.isPersistent);
+}
+
+static void Session_observeCookies(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("observeCookies: Illegal invocation"); return; }
+  NacreWebSession* session = (__bridge NacreWebSession*)raw;
+  bool on = false;
+  if (!call.AsBool(0, &on)) return;
+  if (on != session.observing) {
+    session.observing = on;
+    if (on) {
+      [session.store.httpCookieStore addObserver:session];
+    } else {
+      [session.store.httpCookieStore removeObserver:session];
     }
-    *out = "null";
-    return true;
   }
-  if ([sel isEqualToString:@"isPersistent"]) {
-    *out = session.store.isPersistent ? "true" : "false";
-    return true;
-  }
-  return false;
+  call.ReturnUndefined();
 }
 
 bool WebSessionCallAsync(id object, const std::string& name, const std::string& argsJSON,
@@ -353,3 +345,30 @@ bool WebSessionCallAsync(id object, const std::string& name, const std::string& 
 }
 
 }  // namespace nacre_bridge
+
+@interface NacreWebSessionDomain : NSObject
+@end
+@implementation NacreWebSessionDomain
++ (void)load {
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "Session";
+  def.super_name = nullptr;
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.methods = {
+      {"isPersistent", Session_isPersistent, nullptr},
+      {"__observeCookies", Session_observeCookies, nullptr},
+  };
+  def.static_methods = {
+      {"__fromPartition", Session_Static_fromPartition, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
+  d.name = "web-session";
+  d.classes = {NacreWebSession.class};
+  d.callAsync = WebSessionCallAsync;
+  NacreRegisterDomain(d);
+}
+@end

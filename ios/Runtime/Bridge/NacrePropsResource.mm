@@ -22,41 +22,6 @@ bool WriteResourceProperty(id object, NSString* key, id value, std::string* erro
 
 id ReadResourceProperty(id object, NSString* key) {
   id value = nil;
-  if (value == nil && [object isKindOfClass:UIImage.class]) {
-    UIImage* image = (UIImage*)object;
-    if ([key isEqualToString:@"size"]) {
-      // Points, not pixels. pixels = size × scale
-      value = SizeToJSON(image.size);
-    } else if ([key isEqualToString:@"scale"]) {
-      value = @(image.scale);
-    } else if ([key isEqualToString:@"imageOrientation"]) {
-      value = NameForImageOrientation(image.imageOrientation);
-    } else if ([key isEqualToString:@"isSymbolImage"]) {
-      value = @(image.isSymbolImage);
-    } else if ([key isEqualToString:@"renderingMode"]) {
-      value = NameForImageRenderingMode(image.renderingMode);
-    } else if ([key isEqualToString:@"capInsets"]) {
-      value = InsetsToJSON(image.capInsets);
-    } else if ([key isEqualToString:@"resizingMode"]) {
-      value = NameForImageResizingMode(image.resizingMode);
-    } else if ([key isEqualToString:@"alignmentRectInsets"]) {
-      value = InsetsToJSON(image.alignmentRectInsets);
-    } else if ([key isEqualToString:@"duration"]) {
-      // For an animated image, the duration of one pass; for a static image, 0 (UIKit's original
-      // value)
-      NacreImageFrames* frames = NacreFramesOfImage(image);
-      value = @(frames != nil ? frames.duration : image.duration);
-    } else if ([key isEqualToString:@"frameDurations"]) {
-      NacreImageFrames* frames = NacreFramesOfImage(image);
-      value = frames != nil ? (id)frames.durations : NSNull.null;
-    } else if ([key isEqualToString:@"loopCount"]) {
-      // Playing forever is the string 'infinity' on the bridge (JSON has no Infinity), the same
-      // approach as an animation's repeatCount
-      NacreImageFrames* frames = NacreFramesOfImage(image);
-      if (frames == nil) value = NSNull.null;
-      else value = frames.loopCount == 0 ? (id)@"infinity" : @(frames.loopCount);
-    }
-  }
 
   if (value == nil && [object isKindOfClass:NacreBlob.class]) {
     NacreBlob* blob = (NacreBlob*)object;
@@ -276,30 +241,8 @@ bool ColorCallMethod(id object, const std::string& name, std::string* out) {
   return true;
 }
 
-// JS runs on the main thread, so currentRunLoop always equals mainRunLoop; only one is given.
-// A function of its own, like the Keychain / FileSystem ones: check-api.sh does not cover the
-// class-level object property channel yet, and putting it into ReadClassObjectProperty would get it
-// misreported as an instance property
-static nacre::NativeObjectRef RunLoopClassObject(const std::string& className,
-                                                 const std::string& name) {
-  if (className == "NSRunLoop" && name == "mainRunLoop") {
-    return {NacreKeep(NSRunLoop.mainRunLoop), "NSRunLoop"};
-  }
-  return {};
-}
-
 nacre::NativeObjectRef ReadClassObjectProperty(const std::string& className,
                                                const std::string& name) {
-  {
-    nacre::NativeObjectRef loop = RunLoopClassObject(className, name);
-    if (!loop.class_name.empty()) return loop;
-  }
-  nacre::NativeObjectRef device = DeviceClassObject(className, name);
-  if (!device.class_name.empty()) return device;
-  nacre::NativeObjectRef storage = StorageClassObject(className, name);
-  if (!storage.class_name.empty()) return storage;
-  nacre::NativeObjectRef files = FileSystemClassObject(className, name);
-  if (!files.class_name.empty()) return files;
   // Registered domains. Keychain and the pasteboard go this way: the core does not know their names
   nacre::NativeObjectRef registered = NacreDispatchClassObject(className, name);
   if (!registered.class_name.empty()) return registered;
@@ -310,14 +253,11 @@ nacre::NativeObjectRef ReadClassObjectProperty(const std::string& className,
   return {};
 }
 
-// Frames of an animated image. A static image appends nothing, and the JS side reads empty as null
 void ReadResourceObjectArray(id object, const std::string& name,
                              std::vector<nacre::NativeObjectRef>& refs) {
-  if ([object isKindOfClass:UIImage.class] && name == "images") {
-    for (UIImage* frame in NacreFramesOfImage((UIImage*)object).images) {
-      refs.push_back({NacreKeep(frame), "UIImage"});
-    }
-  }
+  (void)object;
+  (void)name;
+  (void)refs;
 }
 
 }  // namespace nacre_bridge

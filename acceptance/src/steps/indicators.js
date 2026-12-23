@@ -62,7 +62,7 @@ export function stepIndicators(ctx) {
     assert('默认没在转', spinner.isAnimating, false);
     // Not spinning yet + hidden when stopped = hidden from the moment it's created
     assert('所以新建的转圈是隐藏的', spinner.isHidden, true);
-    assert('默认颜色是 secondaryLabel', spinner.color, 'secondaryLabel');
+    assert('默认颜色是 secondaryLabelColor', spinner.color === UIColor.secondaryLabelColor, true);
     assert('默认 frame 宽 0', spinner.frame.width, 0);
     assert('默认 frame 高 0', spinner.frame.height, 0);
     assert('medium 自己想要的大小是 20×20',
@@ -150,26 +150,25 @@ export function stepIndicators(ctx) {
 
   group('转圈：颜色', () => {
     const spinner = new UIActivityIndicatorView();
-    spinner.color = '#FF3B30';
-    assert('颜色读回来是写进去的那个串', spinner.color, '#FF3B30');
     spinner.color = UIColor.systemBlueColor;
-    assert('也收 UIColor 对象，读出来是字符串', spinner.color, 'systemBlue');
-    spinner.color = 'systemOrange';
+    assert('收 UIColor 对象，读回来还是同一个', spinner.color === UIColor.systemBlueColor, true);
+    spinner.color = UIColor.systemOrangeColor;
     spinner.activityIndicatorViewStyle = 'large';
-    assert('换样式不会把颜色改回去', spinner.color, 'systemOrange');
+    assert('换样式不会把颜色改回去', spinner.color === UIColor.systemOrangeColor, true);
 
     let threw = false;
     try {
+      // @ts-expect-error color string is rejected in 0.1.0
       spinner.color = 'not-a-color';
     } catch (err) {
-      threw = true;
+      threw = err instanceof TypeError;
     }
-    assert('不合法的颜色不抛', threw, false);
-    assert('不合法的颜色保留旧值', spinner.color, 'systemOrange');
+    assert('传字符串颜色抛 TypeError', threw, true);
+    assert('抛错后保留旧值', spinner.color === UIColor.systemOrangeColor, true);
 
     // The header marks it null_resettable: writing null isn't "no color", it resets to the default
     spinner.color = null;
-    assert('写 null 退回默认颜色', spinner.color, 'secondaryLabel');
+    assert('写 null 退回默认颜色', spinner.color === UIColor.secondaryLabelColor, true);
   });
 
   group('转圈：能继承', () => {
@@ -311,23 +310,23 @@ export function stepIndicators(ctx) {
 
   group('进度条：着色', () => {
     const bar = new UIProgressView();
-    bar.progressTintColor = '#34C759';
-    assert('已完成部分的着色读回来是原样', bar.progressTintColor, '#34C759');
-    bar.trackTintColor = 'systemGray';
-    assert('未完成部分的着色读回来是原样', bar.trackTintColor, 'systemGray');
+    bar.progressTintColor = UIColor.systemGreenColor;
+    assert('已完成部分的着色读回 UIColor', bar.progressTintColor === UIColor.systemGreenColor, true);
+    bar.trackTintColor = UIColor.systemGrayColor;
+    assert('未完成部分的着色读回 UIColor', bar.trackTintColor === UIColor.systemGrayColor, true);
     bar.progressTintColor = UIColor.systemRedColor;
-    assert('也收 UIColor 对象', bar.progressTintColor, 'systemRed');
+    assert('可重新赋值 UIColor 对象', bar.progressTintColor === UIColor.systemRedColor, true);
 
     let threw = false;
     try {
+      // @ts-expect-error color string is rejected in 0.1.0
       bar.progressTintColor = 'not-a-color';
-      bar.trackTintColor = '#GGG';
     } catch (err) {
-      threw = true;
+      threw = err instanceof TypeError;
     }
-    assert('不合法的颜色不抛', threw, false);
-    assert('不合法的颜色保留旧值（已完成部分）', bar.progressTintColor, 'systemRed');
-    assert('不合法的颜色保留旧值（未完成部分）', bar.trackTintColor, 'systemGray');
+    assert('传字符串颜色抛 TypeError（已完成部分）', threw, true);
+    assert('抛错后保留旧值（已完成部分）', bar.progressTintColor === UIColor.systemRedColor, true);
+    assert('保留旧值（未完成部分）', bar.trackTintColor === UIColor.systemGrayColor, true);
 
     bar.progressTintColor = null;
     bar.trackTintColor = null;
@@ -347,11 +346,11 @@ export function stepIndicators(ctx) {
     throws('图片给颜色对象被拒', () => {
       // @ts-expect-error requires a UIImage
       bar.progressImage = UIColor.redColor;
-    }, 'progressImage needs a UIImage or null');
+    }, 'UIProgressView.progressImage needs a UIImage or null, got UIColor');
     throws('图片给字符串被拒', () => {
       // @ts-expect-error requires a UIImage
       bar.trackImage = 'star.fill';
-    }, 'trackImage needs a native object or null');
+    }, 'UIProgressView.trackImage needs a UIImage or null, got "star.fill"');
     assert('被拒之后原值没动（已完成部分）', bar.progressImage === star, true);
     assert('被拒之后原值没动（未完成部分）', bar.trackImage === circle, true);
 
@@ -363,19 +362,19 @@ export function stepIndicators(ctx) {
     // Tint and image are either/or (measured): writing an image clears the tint on the same side;
     // writing a tint clears the image on the same side; writing the tint as null doesn't affect the
     // image
-    bar.progressTintColor = 'systemRed';
+    bar.progressTintColor = UIColor.systemRedColor;
     bar.progressImage = star;
     assert('写图片之后，同一侧的着色没了', bar.progressTintColor, null);
-    bar.progressTintColor = 'systemGreen';
+    bar.progressTintColor = UIColor.systemGreenColor;
     assert('再写着色，同一侧的图片没了', bar.progressImage, null);
     bar.progressImage = star;
     bar.progressTintColor = null;
     assert('着色写成 null 不影响图片', bar.progressImage === star, true);
 
-    bar.trackTintColor = 'systemRed';
+    bar.trackTintColor = UIColor.systemRedColor;
     bar.trackImage = circle;
     assert('另一侧也一样：写图片，着色没了', bar.trackTintColor, null);
-    bar.trackTintColor = 'systemGreen';
+    bar.trackTintColor = UIColor.systemGreenColor;
     assert('另一侧也一样：写着色，图片没了', bar.trackImage, null);
     // The two sides are independent
     assert('两侧互不影响：已完成部分的图片还在', bar.progressImage === star, true);
@@ -404,7 +403,7 @@ export function stepIndicators(ctx) {
     small.startAnimating();
     const large = new UIActivityIndicatorView();
     large.activityIndicatorViewStyle = 'large';
-    large.color = 'systemOrange';
+    large.color = UIColor.systemOrangeColor;
     large.startAnimating();
     // Stopped but not hidden: a still spinner is visible
     const still = new UIActivityIndicatorView();
@@ -414,8 +413,8 @@ export function stepIndicators(ctx) {
     // The three progress bars below: default, retinted and taller, bar style
     const plain = new UIProgressView();
     const tinted = new UIProgressView();
-    tinted.progressTintColor = 'systemGreen';
-    tinted.trackTintColor = '#D1D1D6';
+    tinted.progressTintColor = UIColor.systemGreenColor;
+    tinted.trackTintColor = UIColor.systemGray4Color;
     const thin = new UIProgressView();
     thin.progressViewStyle = 'bar';
     thin.progress = 0.5;

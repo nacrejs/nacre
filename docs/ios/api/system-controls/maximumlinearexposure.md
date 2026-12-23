@@ -5,11 +5,11 @@ native: UIColorWell.maximumLinearExposure
 
 # `UIColorWell`：`maximumLinearExposure` 属性
 
-**`maximumLinearExposure`** 属性是取色面板上能选的颜色的最大线性曝光值。它用于高动态范围（HDR）颜色，HDR 颜色可以比普通的白色更亮。
+**`maximumLinearExposure`** 属性是取色面板上能选的颜色的最大线性曝光值（`@since iOS 26.0`；在低于 iOS 26.0 的系统上读取返回 `undefined`）。它用于高动态范围（HDR）颜色，HDR 颜色可以比普通的白色更亮。
 
 ## 值
 
-数，没有单位。
+数，没有单位（iOS 26.0 起），或在低于 iOS 26.0 的系统上读取返回 `undefined`。
 
 - 可读，可写。
 - 默认值是 `0`（在模拟器上量的）。
@@ -37,7 +37,7 @@ console.log(well.maximumLinearExposure);
 
 ## 对应的 iOS API
 
-`UIColorWell.maximumLinearExposure`。
+`UIColorWell.maximumLinearExposure`（`@since iOS 26.0`，iOS 26.0 起可用）。
 
 ## 参见
 

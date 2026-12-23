@@ -5,7 +5,7 @@
 // repository but taken live from the web page, so the check still holds with a different system
 // version or a different system language.
 import { intlRunCase } from './intl-number-cases.js';
-import { garbageProbesInFlight } from '../support.js';
+import { garbageProbesInFlight, iosMajor } from '../support.js';
 
 const sleep = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -59,6 +59,12 @@ export function compareWithWebPage({ assert, host, status, name, casesFn, classi
   host.addSubview(web);
 
   status.text = '排着队，等别的步骤跑完';
+  if (iosMajor() < 26) {
+    status.text = 'iOS 26 以下系统 WebView 的 ICU 版本较旧，与网页逐条比对跳过';
+    console.log('  ! ' + name + '：iOS ' + UIDevice.currentDevice.systemVersion +
+                ' 系统的 WebView ICU 与 V8 不同，与网页逐条比对未验证');
+    return;
+  }
   const run = async () => {
     if (after) await after;
     await whenQuiet();

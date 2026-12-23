@@ -122,18 +122,18 @@ TypeError: addAttributes range {8, 9} is out of bounds; the string length is 10
 | 名字 | 值 | 说明 |
 | --- | --- | --- |
 | `font` | [`UIFont`](ui-font.md) | 字体。不带时系统用 12 pt 的 Helvetica |
-| `foregroundColor` | [颜色](ui-color.md) | 文字颜色。不带时是黑色 |
-| `backgroundColor` | [颜色](ui-color.md) | 文字背后的底色。不带时没有底色 |
+| `foregroundColor` | [`UIColor`](ui-color.md) | 文字颜色。不带时是黑色 |
+| `backgroundColor` | [`UIColor`](ui-color.md) | 文字背后的底色。不带时没有底色 |
 | `paragraphStyle` | [`NSParagraphStyle`](ns-paragraph-style.md) | 段落样式，见 [`NSParagraphStyle`](ns-paragraph-style.md) |
 | `kern` | 数，[pt](units.md) | 字距调整。正数拉开，负数收紧 |
 | `tracking` | 数，[pt](units.md) | 字间距。和 `kern` 的差别是它会关掉被拉断的连字 |
 | `ligature` | 整数 | 连字（比如 fi 连成一个字形）。`1` 用字体默认的连字，`0` 不用 |
 | `underlineStyle` | 线型名的数组 | 下划线，取值见[线型](#线型) |
-| `underlineColor` | [颜色](ui-color.md) | 下划线的颜色。不带时和文字颜色相同 |
+| `underlineColor` | [`UIColor`](ui-color.md) | 下划线的颜色。不带时和文字颜色相同 |
 | `strikethroughStyle` | 线型名的数组 | 删除线，取值见[线型](#线型) |
-| `strikethroughColor` | [颜色](ui-color.md) | 删除线的颜色。不带时和文字颜色相同 |
+| `strikethroughColor` | [`UIColor`](ui-color.md) | 删除线的颜色。不带时和文字颜色相同 |
 | `strokeWidth` | 数，字号的百分比 | 描边的粗细。`0` 不描边；正数只描边、不填充，得到空心字；负数既描边又填充。空心字常用 `3` |
-| `strokeColor` | [颜色](ui-color.md) | 描边的颜色。不带时和文字颜色相同 |
+| `strokeColor` | [`UIColor`](ui-color.md) | 描边的颜色。不带时和文字颜色相同 |
 | `shadow` | [`NSShadow`](ns-shadow.md) | 阴影 |
 | `baselineOffset` | 数，[pt](units.md) | 相对基线上移多少。负数是下移 |
 | `link` | 字符串 | 链接的地址。写入时也收 [`URL`](url.md) 对象 |
@@ -143,11 +143,11 @@ TypeError: addAttributes range {8, 9} is out of bounds; the string length is 10
 
 - **值是 `undefined` 的键视为没带。**
 - **名字写错抛 `TypeError`**，报错里列出全部能用的名字：`NSAttributedString has no attribute "colour"; expected one of: font / paragraphStyle / …`
-- **颜色写错不抛。** 认不出的颜色字符串打一条警告，这个键不生效，其他键照常。这和别处写颜色的规矩一样，见 [`UIColor`](ui-color.md)。颜色的值写 `null` 会抛：不要这个颜色就不带这个键。
+- **颜色属性必须是 [`UIColor`](ui-color.md) 对象。** 传入字符串、数字、`null` 或其他原生对象直接抛 `TypeError`（例如 `foregroundColor needs a UIColor`），详见 [`UIColor`](ui-color.md#类型校验)；不要这个颜色就不带这个键。
 - **数按数转。** `kern: '2'` 得到 2；转不成数的抛 `TypeError`。
 - **字体、段落样式、阴影、附件必须是对应的类**，否则抛 `TypeError`，例如 `font must be a UIFont, got "Helvetica"`。
 
-读出来的值：颜色是字符串；字体和附件是写进去的那个对象；段落样式和阴影是副本。
+读出来的值：颜色、字体和附件是写进去的那个对象；段落样式和阴影是副本。
 
 ### 线型
 
@@ -180,21 +180,21 @@ TypeError: addAttributes range {8, 9} is out of bounds; the string length is 10
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const text = new NSMutableAttributedString('到手价 ', {
     font: UIFont.systemFontOfSize(15),
-    foregroundColor: 'label',
+    foregroundColor: UIColor.labelColor,
   });
   text.appendAttributedString(new NSAttributedString('¥128', {
     font: UIFont.boldSystemFontOfSize(26),
-    foregroundColor: 'systemRed',
+    foregroundColor: UIColor.systemRedColor,
   }));
   text.appendAttributedString(new NSAttributedString('  ¥199', {
     font: UIFont.systemFontOfSize(13),
-    foregroundColor: 'secondaryLabel',
+    foregroundColor: UIColor.secondaryLabelColor,
     strikethroughStyle: ['single'],
   }));
 
@@ -223,7 +223,7 @@ application.addEventListener('sceneconnect', (e) => {
 | --- | --- |
 | `[[NSAttributedString alloc] initWithString:@"x" attributes:@{NSFontAttributeName: font}]` | `new NSAttributedString('x', { font })` |
 | `[[NSMutableAttributedString alloc] initWithAttributedString:other]` | `new NSMutableAttributedString(other)` |
-| `NSForegroundColorAttributeName: UIColor.systemRedColor` | `foregroundColor: 'systemRed'` |
+| `NSForegroundColorAttributeName: UIColor.systemRedColor` | `foregroundColor: UIColor.systemRedColor` |
 | `NSUnderlineStyleAttributeName: @(NSUnderlineStyleSingle \| NSUnderlineStylePatternDash)` | `underlineStyle: ['single', 'patternDash']` |
 | `[text addAttribute:NSKernAttributeName value:@2 range:NSMakeRange(0, 3)]` | `text.addAttribute('kern', { value: 2, range: new NSRange(0, 3) })` |
 | `[text setAttributes:attrs range:range]` | `text.setAttributes(attrs, { range })` |
@@ -248,6 +248,6 @@ application.addEventListener('sceneconnect', (e) => {
 - [`NSMutableAttributedString`](ns-mutable-attributed-string.md)：可以改的富文本
 - [`UILabel`](ui-label.md)、[`UITextField`](ui-text-field.md)、[`UITextView`](ui-text-view.md)、[`UIButton`](ui-button.md)：显示富文本的四种视图
 - [`UIFont`](ui-font.md)：`font` 属性的值
-- [`UIColor`](ui-color.md)：颜色怎么写，写错了会怎样
+- [`UIColor`](ui-color.md)：颜色对象与类型校验
 - [结构体](structs.md)：`CGSize`、`CGRect`
 - [单位](units.md)

@@ -9,31 +9,32 @@ The **`colors`** property is the colors the gradient passes through in order.
 
 ## Value
 
-When writing, an array of [colors](../ui-color.md), each a color string or a `UIColor` object; when reading, an array of color strings.
+An array of [`UIColor`](../ui-color.md) instances, or `null`.
 
 - Readable and writable.
-- Defaults to an empty array `[]`.
-- At least two colors are needed. With only one, or none, no gradient is drawn. **Not verified in the simulator.**
+- Defaults to `null`.
+- At least two colors are needed. With only one, `[]`, or `null`, no gradient is drawn. **Not verified in the simulator.**
 - Without [`locations`](locations.md), the colors are evenly distributed.
-- Reads return strings, but not necessarily the strings that were written: a color that changes with light and dark mode is resolved, at the moment of writing, into a fixed color according to the mode of the view that owns the layer; reading it back gives the resolved value, which doesn't change when the mode switches later. See [Colors on layers](../ca-layer.md#colors-on-layers).
+- Colors that change with light and dark mode are resolved at the moment of writing into `CGColor` snapshots according to the mode of the view that owns the layer, and don't change when the mode switches later; reading back returns an array of fixed `UIColor` objects wrapped from those `CGColor`s (not the original dynamic `UIColor` references). See [Colors on layers](../ca-layer.md#colors-on-layers).
 
 ### Invalid values
 
-If even one color in the array is invalid, the whole array isn't written, the existing gradient stays unchanged, and the console prints a warning.
+- Writing something that is not an array (and not `null`) throws `TypeError`.
+- If even one item in the array is not a `UIColor` (such as a string, `null`, or number), `TypeError` is thrown, the whole assignment has no effect, and the existing gradient stays unchanged; see [`UIColor`](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55'];
-console.log(gradient.colors.length);
+gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
+console.log(gradient.colors?.length, gradient.colors?.[0] instanceof UIColor);
 ```
 
-**Result**: the console prints `2`. When displayed, it shades evenly from purple at the top to pink at the bottom.
+**Result**: the console prints `2 true`. When displayed, it shades evenly from indigo at the top to pink at the bottom.
 
 ## Corresponding iOS API
 
-`CAGradientLayer.colors`. In ObjC it's an array of `CGColor`; here you write color strings.
+`CAGradientLayer.colors`. In ObjC it's an array of `CGColor`; here you write an array of `UIColor`.
 
 ## See also
 

@@ -29,7 +29,7 @@ const circle = UIBezierPath.bezierPathWithArcCenter(new CGPoint(150, 80), {
 const ring = new CAShapeLayer();
 ring.path = circle;
 ring.fillColor = null;
-ring.strokeColor = 'systemGreen';
+ring.strokeColor = UIColor.systemGreenColor;
 ring.lineWidth = 8;
 ring.strokeEnd = 0.6;
 ```

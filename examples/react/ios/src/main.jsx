@@ -10,7 +10,7 @@ const roots = new WeakMap();
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemGroupedBackground';
+  page.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

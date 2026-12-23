@@ -9,11 +9,11 @@ The **`progressTintColor`** property is the color of the progress bar's filled p
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - Defaults to `null`: not set separately, so the system default color is used.
-- A valid color you write reads back as is. You can also write a `UIColor` object, which reads back as a color string; for example, writing `UIColor.systemRedColor` reads back `'systemRed'`.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` restores the system default color.
 - Either this or [`progressImage`](progressimage.md), not both: writing a color sets `progressImage` to `null`. Writing `null` to the color doesn't affect the image; see [Color or image, not both](../ui-progress-view.md#color-or-image-not-both).
 - How the color looks on screen is **not verified in the simulator**.
@@ -21,23 +21,23 @@ A [color](../ui-color.md) string, or `null`.
 
 ### Invalid values
 
-Writing an invalid color doesn't throw; a warning is printed to the console and the color keeps its previous value. See [Colors](../ui-color.md#invalid-values-warn-instead-of-throwing).
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const bar = new UIProgressView();
-bar.progressTintColor = 'systemGreen';
-console.log(bar.progressTintColor);
+bar.progressTintColor = UIColor.systemGreenColor;
+console.log(bar.progressTintColor === UIColor.systemGreenColor);
 ```
 
-**Result**: Prints `systemGreen`. The progress bar's filled portion takes this color.
+**Result**: Prints `true`. The progress bar's filled portion takes this color.
 
 ## Corresponding iOS API
 
-`UIProgressView.progressTintColor`. A `UIColor` object in ObjC; here it reads back as a color string.
+`UIProgressView.progressTintColor`.
 
 ## See also
 
 - [`progressImage`](progressimage.md): using an image instead of a color
-- [Colors](../ui-color.md): how to write color strings
+- [Colors](../ui-color.md): available colors and type validation

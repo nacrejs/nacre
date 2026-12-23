@@ -101,7 +101,7 @@ export function stepAttributedString(ctx) {
     assert('文字给 null 是空串', new NSAttributedString(null).string, '');
     assert('属性给 null 等于没给', new NSAttributedString('a', null).length, 1);
 
-    const styled = new NSAttributedString('重要', { font: bold20, foregroundColor: '#ff3b30' });
+    const styled = new NSAttributedString('重要', { font: bold20, foregroundColor: UIColor.systemRedColor });
     const copy = new NSAttributedString(styled);
     assert('照另一个抄一份：内容相同', copy.isEqualToAttributedString(styled), true);
     assert('抄出来的文字', copy.string, '重要');
@@ -133,26 +133,27 @@ export function stepAttributedString(ctx) {
     const shadow = new NSShadow();
     shadow.shadowOffset = new CGSize(1, 2);
     shadow.shadowBlurRadius = 3;
-    shadow.shadowColor = '#00000080';
+    shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.5 });
     const attachment = new NSTextAttachment();
 
+    const strokeBlue = UIColor.colorWithRed(0, { green: 0, blue: 1, alpha: 0.5 });
     const text = new NSAttributedString('abc', {
       font: bold20,
       paragraphStyle: style,
-      foregroundColor: '#ff3b30',
-      backgroundColor: 'systemYellow',
+      foregroundColor: UIColor.systemRedColor,
+      backgroundColor: UIColor.systemYellowColor,
       ligature: 0,
       kern: 1.5,
       tracking: 0.5,
       strikethroughStyle: ['single'],
       underlineStyle: ['double', 'patternDash', 'byWord'],
-      strokeColor: 'rgba(0, 0, 255, 0.5)',
+      strokeColor: strokeBlue,
       strokeWidth: -3,
       shadow,
       attachment,
       link: 'https://example.com/a?b=1',
       baselineOffset: 4,
-      underlineColor: 'systemBlue',
+      underlineColor: UIColor.systemBlueColor,
       strikethroughColor: UIColor.systemGreenColor,
     });
     const got = text.attributesAtIndex(1);
@@ -162,12 +163,11 @@ export function stepAttributedString(ctx) {
             'strikethroughStyle', 'strokeColor', 'strokeWidth', 'tracking',
             'underlineColor', 'underlineStyle'].join(','));
     assert('font：读回来是写进去的那个对象', got.font, bold20);
-    assert('foregroundColor：写的字符串原样读回', got.foregroundColor, '#ff3b30');
-    assert('backgroundColor：语义色读回短名', got.backgroundColor, 'systemYellow');
-    assert('strokeColor：带透明度的写法原样读回', got.strokeColor, 'rgba(0, 0, 255, 0.5)');
-    assert('underlineColor', got.underlineColor, 'systemBlue');
-    assert('strikethroughColor：写的是 UIColor，读出来是字符串',
-           got.strikethroughColor, 'systemGreen');
+    assert('foregroundColor：读回同一个 UIColor', got.foregroundColor === UIColor.systemRedColor, true);
+    assert('backgroundColor：读回同一个 UIColor', got.backgroundColor === UIColor.systemYellowColor, true);
+    assert('strokeColor：读回 UIColor', got.strokeColor instanceof UIColor, true);
+    assert('underlineColor：读回同一个 UIColor', got.underlineColor === UIColor.systemBlueColor, true);
+    assert('strikethroughColor：读回同一个 UIColor', got.strikethroughColor === UIColor.systemGreenColor, true);
     assert('ligature', got.ligature, 0);
     assert('kern', got.kern, 1.5);
     assert('tracking', got.tracking, 0.5);
@@ -274,11 +274,10 @@ export function stepAttributedString(ctx) {
            // @ts-expect-error an object is required
            () => new NSAttributedString('a', 'bold'), 'attributes');
 
-    // A wrong color does not throw: a warning, this key does not take effect, other keys work as
-    // usual
-    const half = new NSAttributedString('a', { foregroundColor: 'notacolor', kern: 1 });
-    assert('颜色写错不抛，这个键不生效，别的键照常',
-           Object.keys(half.attributesAtIndex(0)).join(','), 'kern');
+    throws('颜色给字符串：抛 TypeError',
+           // @ts-expect-error colors must be UIColor
+           () => new NSAttributedString('a', { foregroundColor: 'notacolor', kern: 1 }),
+           'UIColor');
   });
 
   // ===== Indexes and ranges =====
@@ -317,8 +316,8 @@ export function stepAttributedString(ctx) {
   // ===== Mutable rich text =====
   group('可改的富文本', () => {
     const text = new NSMutableAttributedString('合计 ¥128.00');
-    text.addAttribute('foregroundColor', { value: '#ff3b30', range: new NSRange(3, 7) });
-    assert('addAttribute：范围里有了', text.attributesAtIndex(3).foregroundColor, '#ff3b30');
+    text.addAttribute('foregroundColor', { value: UIColor.systemRedColor, range: new NSRange(3, 7) });
+    assert('addAttribute：范围里有了', text.attributesAtIndex(3).foregroundColor === UIColor.systemRedColor, true);
     assert('范围外没有', text.attributesAtIndex(0).foregroundColor, undefined);
 
     text.addAttributes({ font: bold20, kern: 1 }, { range: new NSRange(3, 7) });
@@ -560,16 +559,20 @@ export function stepAttributedString(ctx) {
     // An assumption to verify: the headers say the default color is black at one-third opacity; the
     // form in which it reads back has not been measured
     probe('默认 shadowColor', shadow.shadowColor);
-    assert('默认 shadowColor 是一个字符串', typeof shadow.shadowColor, 'string');
+    assert('默认 shadowColor 是 UIColor', shadow.shadowColor instanceof UIColor, true);
     shadow.shadowOffset = { width: 2, height: 3 };
     assert('shadowOffset 读写（收普通对象）',
            shadow.shadowOffset.width + ',' + shadow.shadowOffset.height, '2,3');
     shadow.shadowBlurRadius = 4;
     assert('shadowBlurRadius 读写', shadow.shadowBlurRadius, 4);
-    shadow.shadowColor = '#336699';
-    assert('shadowColor 读写', shadow.shadowColor, '#336699');
-    shadow.shadowColor = 'notacolor';
-    assert('shadowColor 写错：不抛，保留原值', shadow.shadowColor, '#336699');
+    const customColor = UIColor.colorWithRed(0x33 / 255, { green: 0x66 / 255, blue: 0x99 / 255, alpha: 1 });
+    shadow.shadowColor = customColor;
+    assert('shadowColor 读写', shadow.shadowColor === customColor, true);
+    throws('shadowColor 给字符串：抛 TypeError',
+           // @ts-expect-error colors must be UIColor
+           () => { shadow.shadowColor = 'notacolor'; },
+           'NSShadow.shadowColor needs a UIColor or null, got "notacolor"');
+    assert('抛错后保留原值', shadow.shadowColor === customColor, true);
     shadow.shadowColor = null;
     assert('shadowColor 写 null', shadow.shadowColor, null);
     throws('shadowBlurRadius 给负数', () => { shadow.shadowBlurRadius = -1; }, 'non-negative');
@@ -670,7 +673,7 @@ export function stepAttributedString(ctx) {
     assert('没有内容时是 null', label.attributedText, null);
 
     const text = new NSMutableAttributedString('带样式', {
-      foregroundColor: '#34c759', underlineStyle: ['single'],
+      foregroundColor: UIColor.systemGreenColor, underlineStyle: ['single'],
     });
     label.attributedText = text;
     assert('标签：写了 attributedText，text 读出来是其中的文字', label.text, '带样式');
@@ -680,7 +683,7 @@ export function stepAttributedString(ctx) {
     assert('标签：读回来的文字', got ? got.string : null, '带样式');
     assert('读回来的下划线还在',
            got ? (got.attributesAtIndex(0).underlineStyle || []).join(',') : '', 'single');
-    assert('读回来的颜色还在', got ? got.attributesAtIndex(0).foregroundColor : '', '#34c759');
+    assert('读回来的颜色还在', got ? got.attributesAtIndex(0).foregroundColor === UIColor.systemGreenColor : false, true);
 
     // The label takes the content as it was at the moment of assignment
     text.replaceCharactersInRange(new NSRange(0, 1), { withString: '不' });
@@ -743,13 +746,13 @@ export function stepAttributedString(ctx) {
           after === null ? 'attributedText 是 null' : String(after.attributesAtIndex(0).kern));
 
     field.attributedPlaceholder = new NSAttributedString('请输入手机号', {
-      foregroundColor: 'systemOrange',
+      foregroundColor: UIColor.systemOrangeColor,
     });
     assert('写了 attributedPlaceholder，placeholder 读出来是其中的文字',
            field.placeholder, '请输入手机号');
     const hint = field.attributedPlaceholder;
-    assert('占位文字读回来的颜色', hint ? hint.attributesAtIndex(0).foregroundColor : '',
-           'systemOrange');
+    assert('占位文字读回来的颜色',
+           hint ? hint.attributesAtIndex(0).foregroundColor === UIColor.systemOrangeColor : false, true);
     field.placeholder = '换一句';
     const hintAfter = field.attributedPlaceholder;
     assert('再写 placeholder：attributedPlaceholder 的文字跟着变',
@@ -771,12 +774,12 @@ export function stepAttributedString(ctx) {
     assert('空文本视图：null 或者长度 0', initial === null || initial.length === 0, true);
 
     const text = new NSMutableAttributedString('第一段\n第二段', { font: font17 });
-    text.addAttribute('backgroundColor', { value: 'systemYellow', range: new NSRange(0, 3) });
+    text.addAttribute('backgroundColor', { value: UIColor.systemYellowColor, range: new NSRange(0, 3) });
     view.attributedText = text;
     assert('文本视图：写了 attributedText，text 读出来是其中的文字', view.text, '第一段\n第二段');
     const got = view.attributedText;
     assert('文本视图：读回来的不可改', got instanceof NSMutableAttributedString, false);
-    assert('读回来的底色还在', got ? got.attributesAtIndex(0).backgroundColor : '', 'systemYellow');
+    assert('读回来的底色还在', got ? got.attributesAtIndex(0).backgroundColor === UIColor.systemYellowColor : false, true);
     assert('范围外没有底色', got ? got.attributesAtIndex(4).backgroundColor : '', undefined);
     view.text = '纯文字';
     const after = view.attributedText;
@@ -795,8 +798,8 @@ export function stepAttributedString(ctx) {
     assert('没设过：attributedTitleForState 是 null', button.attributedTitleForState('normal'), null);
     assert('没设过：currentAttributedTitle 是 null', button.currentAttributedTitle, null);
 
-    const normal = new NSAttributedString('提交', { font: bold20, foregroundColor: 'systemBlue' });
-    const pressed = new NSAttributedString('提交', { font: bold20, foregroundColor: 'systemGray' });
+    const normal = new NSAttributedString('提交', { font: bold20, foregroundColor: UIColor.systemBlueColor });
+    const pressed = new NSAttributedString('提交', { font: bold20, foregroundColor: UIColor.systemGrayColor });
     button.setAttributedTitle(normal, { forState: ['normal'] });
     button.setAttributedTitle(pressed, { forState: ['highlighted'] });
     const gotNormal = button.attributedTitleForState('normal');
@@ -854,13 +857,13 @@ export function stepAttributedString(ctx) {
 
     // 1. Several colors and font sizes in one line, the original price struck through
     const price = new NSMutableAttributedString('到手价 ', {
-      font: UIFont.systemFontOfSize(15), foregroundColor: 'label',
+      font: UIFont.systemFontOfSize(15), foregroundColor: UIColor.labelColor,
     });
     price.appendAttributedString(new NSAttributedString('¥128', {
-      font: UIFont.boldSystemFontOfSize(26), foregroundColor: 'systemRed',
+      font: UIFont.boldSystemFontOfSize(26), foregroundColor: UIColor.systemRedColor,
     }));
     price.appendAttributedString(new NSAttributedString('  ¥199', {
-      font: UIFont.systemFontOfSize(13), foregroundColor: 'secondaryLabel',
+      font: UIFont.systemFontOfSize(13), foregroundColor: UIColor.secondaryLabelColor,
       strikethroughStyle: ['single'],
     }));
     const priceLabel = new UILabel();
@@ -881,7 +884,7 @@ export function stepAttributedString(ctx) {
     lines.addAttribute('underlineStyle', { value: ['double'], range: new NSRange(3, 2) });
     lines.addAttribute('underlineStyle',
                        { value: ['single', 'patternDash'], range: new NSRange(6, 6) });
-    lines.addAttributes({ underlineStyle: ['thick'], underlineColor: 'systemRed' },
+    lines.addAttributes({ underlineStyle: ['thick'], underlineColor: UIColor.systemRedColor },
                         { range: new NSRange(13, 4) });
     const linesLabel = new UILabel();
     linesLabel.attributedText = lines;
@@ -909,9 +912,9 @@ export function stepAttributedString(ctx) {
     const shadow = new NSShadow();
     shadow.shadowOffset = new CGSize(0, 1);
     shadow.shadowBlurRadius = 2;
-    shadow.shadowColor = 'rgba(0, 0, 0, 0.4)';
+    shadow.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.4 });
     const paragraph = new NSAttributedString('居中的两行，行距 8\n第二行，带一点阴影', {
-      font: font17, paragraphStyle: style, shadow, backgroundColor: 'secondarySystemBackground',
+      font: font17, paragraphStyle: style, shadow, backgroundColor: UIColor.secondarySystemBackgroundColor,
     });
     const paragraphLabel = new UILabel();
     paragraphLabel.numberOfLines = 0;
@@ -922,7 +925,7 @@ export function stepAttributedString(ctx) {
     // 5. Button: a rich text title, outlined letters
     const button = UIButton.buttonWithType('system');
     button.setAttributedTitle(new NSAttributedString('空心字的按钮', {
-      font: UIFont.boldSystemFontOfSize(22), strokeWidth: 3, strokeColor: 'systemIndigo',
+      font: UIFont.boldSystemFontOfSize(22), strokeWidth: 3, strokeColor: UIColor.systemIndigoColor,
     }), { forState: ['normal'] });
     column.addArrangedSubview(button);
 

@@ -55,6 +55,13 @@ export function stepUrl(ctx) {
     q.delete('a');
     assert('delete', q.toString(), 'b=2&c=%E4%B8%AD+%E6%96%87');
 
+    // Malformed percent-encodings and incomplete UTF-8 still decode valid parts per WHATWG
+    const mixed = new URLSearchParams('k=a+%ZZ+%41&m=%E0%A4%A&bom=%EF%BB%BF%E4%B8%AD+%C3%28%41');
+    assert('合法与非法混合转义：保留合法空格与 %41', mixed.get('k'), 'a %ZZ A');
+    assert('截断 UTF-8 转义：产生替换字符并保留字面部分', mixed.get('m'), '\uFFFD%A');
+    assert('含 BOM 与中文混合非法字节：保留 BOM 与合法解码', mixed.get('bom'), '\uFEFF中 \uFFFD(A');
+    assert('混合解码后重新序列化', mixed.toString(), 'k=a+%25ZZ+A&m=%EF%BF%BD%25A&bom=%EF%BB%BF%E4%B8%AD+%EF%BF%BD%28A');
+
     // Bound to the host URL in both directions
     const u2 = new URL('https://a.com/?k=1');
     u2.searchParams.append('k2', 'v2');

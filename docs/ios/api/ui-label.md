@@ -152,7 +152,8 @@ status: partial
 ## 出错的情况
 
 - 属性名拼错时运行时不报错（类型检查会报错）。在不是由构造函数创建的对象上调用会抛 `Illegal invocation`。这些对所有视图都一样，见 [`UIView`](ui-view.md)。
-- 枚举属性（`textAlignment`、`lineBreakMode`、`baselineAdjustment`）和颜色属性写错时不抛异常，控制台输出一条警告，属性保持原值。各自的警告原文在成员页上。
+- 枚举属性（`textAlignment`、`lineBreakMode`、`baselineAdjustment`）写错时不抛异常，控制台输出一条警告，属性保持原值，各自的警告原文在成员页上。
+- 颜色属性（`textColor`、`highlightedTextColor`、`shadowColor`）传入非 `UIColor` 且非 `null` 时抛 `TypeError`，见[`UIColor`](ui-color.md#类型校验)。
 
 ## 示例
 
@@ -164,7 +165,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -177,7 +178,7 @@ application.addEventListener('sceneconnect', (e) => {
   body.text = '这是一段刻意写得很长的说明文字，用来演示多行排版、行数限制和' +
               '尾部截断。两行放不下的部分不显示，第二行的末尾是省略号。';
   body.font = UIFont.systemFontOfSize(15);
-  body.textColor = 'secondaryLabel';
+  body.textColor = UIColor.secondaryLabelColor;
   body.numberOfLines = 2;
 
   title.translatesAutoresizingMaskIntoConstraints = false;
@@ -218,7 +219,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `[[UILabel alloc] init]` | `new UILabel()` |
 | `label.text = @"Hello"` | `label.text = 'Hello'` |
 | `label.font = [UIFont systemFontOfSize:34 weight:UIFontWeightBold]` | `label.font = UIFont.systemFontOfSize(34, { weight: 'bold' })` |
-| `label.textColor = UIColor.labelColor` | `label.textColor = 'label'` |
+| `label.textColor = UIColor.labelColor` | `label.textColor = UIColor.labelColor` |
 | `label.textAlignment = NSTextAlignmentCenter` | `label.textAlignment = 'center'` |
 | `label.lineBreakMode = NSLineBreakByTruncatingTail` | `label.lineBreakMode = 'byTruncatingTail'` |
 | `label.numberOfLines = 0` | `label.numberOfLines = 0` |
@@ -233,7 +234,7 @@ application.addEventListener('sceneconnect', (e) => {
 规则有三条：
 
 - 枚举写成字符串：ObjC 常量去掉类型前缀，首字母小写。`NSTextAlignmentCenter` 是 `'center'`，`NSLineBreakByTruncatingTail` 是 `'byTruncatingTail'`。见[枚举](enums.md)。
-- 颜色写成字符串，不用 `UIColor` 的常量。
+- 颜色直接传 `UIColor` 对象（如 `UIColor.labelColor`、`UIColor.colorWithRed()`），和原生一致。
 - ObjC 里声明成 `getter=isXxx` 的布尔属性，JS 用 `isXxx` 这个名字读和写。
 
 ### 与浏览器写法的对照
@@ -256,7 +257,7 @@ application.addEventListener('sceneconnect', (e) => {
 - [显示文字](../guides/labels.md)：多行、截断、自动缩小、量大小、阴影的写法
 - [`UIView`](ui-view.md)：标签的父类，位置、大小、底色、约束都在那里
 - [`UIFont`](ui-font.md)：`font` 的值
-- [`UIColor`](ui-color.md)：颜色字符串的全部写法，写错时的行为
+- [`UIColor`](ui-color.md)：可用的颜色和类型校验规则
 - [`NSAttributedString`](ns-attributed-string.md)：`attributedText` 的值
 - [Auto Layout](auto-layout.md)：固有尺寸在约束里怎么起作用
 - [`UIButton`](ui-button.md)：按钮上的文字由一个 `UILabel` 显示，通过 `titleLabel` 取到

@@ -7,6 +7,11 @@
 // all valid values, worded the same as iOS's EnumError.
 package nacre.runtime
 
+import android.graphics.PorterDuff
+import android.graphics.Shader
+import android.os.Build
+import java.util.Locale
+
 internal class EnumTable<T>(vararg entries: Pair<String, T>) {
     // Written in ascending order of value (the order in error messages is this order)
     private val entries = entries.toList()
@@ -38,4 +43,44 @@ internal class EnumTable<T>(vararg entries: Pair<String, T>) {
         return "$what has no value $shown; expected one of: $choices"
     }
 
+    companion object {
+        // ARGB_8888 -> argb8888, RGBA_F16 -> rgbaF16, SRC_ATOP -> srcAtop: first segment lowercase,
+        // every following segment capitalized under Locale.ROOT
+        fun camel(name: String): String = name.lowercase(Locale.ROOT).split('_').mapIndexed { i, part ->
+            if (i == 0) part else part.replaceFirstChar { it.uppercaseChar() }
+        }.joinToString("")
+    }
+}
+
+internal object DrawingEnums {
+    val tileModes: EnumTable<Shader.TileMode> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            EnumTable(
+                "clamp" to Shader.TileMode.CLAMP,
+                "repeat" to Shader.TileMode.REPEAT,
+                "mirror" to Shader.TileMode.MIRROR,
+                "decal" to Shader.TileMode.DECAL,
+            )
+        } else {
+            EnumTable(
+                "clamp" to Shader.TileMode.CLAMP,
+                "repeat" to Shader.TileMode.REPEAT,
+                "mirror" to Shader.TileMode.MIRROR,
+            )
+        }
+
+    val porterDuffModes: EnumTable<PorterDuff.Mode> =
+        EnumTable(*PorterDuff.Mode.values().map { EnumTable.camel(it.name) to it }.toTypedArray())
+}
+
+internal fun requireFiniteInt(v: Any?, what: String): Int {
+    val d = v as? Double ?: throw NacreTypeError("$what must be a finite number")
+    if (!d.isFinite()) throw NacreTypeError("$what must be a finite number")
+    return d.toInt()
+}
+
+internal fun requireFiniteFloat(v: Any?, what: String): Float {
+    val d = v as? Double ?: throw NacreTypeError("$what must be a finite number")
+    if (!d.isFinite()) throw NacreTypeError("$what must be a finite number")
+    return d.toFloat()
 }

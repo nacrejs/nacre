@@ -44,7 +44,7 @@ Creates an animation and starts it right away.
 | [`isManualHitTestingEnabled`](ui-view-property-animator/ismanualhittestingenabled.md) | Whether touches are hit-tested against where views are on screen right now |
 | [`scrubsLinearly`](ui-view-property-animator/scrubslinearly.md) | Whether views move at a constant rate or along the timing curve when the progress is scrubbed |
 | [`pausesOnCompletion`](ui-view-property-animator/pausesoncompletion.md) | Whether it pauses at the end and waits when it finishes playing, instead of ending |
-| [`flushUpdates`](ui-view-property-animator/flushupdates.md) | Whether pending layout changes are applied first when the animation starts and ends |
+| [`flushUpdates`](ui-view-property-animator/flushupdates.md) | Whether pending layout changes are applied first when the animation starts and ends (iOS 26 and later) |
 
 ## Instance methods
 
@@ -104,13 +104,13 @@ While the animation isn't `'inactive'`, it isn't garbage-collected even if your 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const box = new UIView();
   box.frame = new CGRect(40, 200, 80, 80);
-  box.backgroundColor = 'systemOrange';
+  box.backgroundColor = UIColor.systemOrangeColor;
   page.view.addSubview(box);
 
   const animator = new UIViewPropertyAnimator(1, {

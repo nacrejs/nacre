@@ -19,14 +19,14 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. A fixed-size area to hold the shapes
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 2. Polyline: move to the start point, then connect to the next three points in turn
@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
   const lineLayer = new CAShapeLayer();
   lineLayer.path = line;
   lineLayer.fillColor = null;           // no fill, stroke only
-  lineLayer.strokeColor = 'systemBlue';
+  lineLayer.strokeColor = UIColor.systemBlueColor;
   lineLayer.lineWidth = 3;
   lineLayer.frame = card.bounds;
   card.layer.addSublayer(lineLayer);
@@ -56,7 +56,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   const pieLayer = new CAShapeLayer();
   pieLayer.path = pie;
-  pieLayer.fillColor = 'systemOrange';
+  pieLayer.fillColor = UIColor.systemOrangeColor;
   pieLayer.frame = card.bounds;
   card.layer.addSublayer(pieLayer);
 });

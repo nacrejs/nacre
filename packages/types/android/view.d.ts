@@ -186,9 +186,9 @@ declare class LinearLayout extends ViewGroup {
 /** `LinearLayout.orientation`. */
 type Orientation = 'horizontal' | 'vertical';
 
-/** Shows text. */
+/** Shows text (plain string or rich text `SpannableStringBuilder`). */
 declare class TextView extends View {
   constructor();
-  /** The text. Defaults to `''`. */
-  text: string;
+  /** The text. Accepts a plain string or a `SpannableStringBuilder`. Defaults to `''`. */
+  text: string | SpannableStringBuilder;
 }

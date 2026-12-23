@@ -1,0 +1,70 @@
+{
+  "classes": ["UIBezierPath", "CAGradientLayer", "CAShapeLayer"],
+  "include": {
+    "UIBezierPath": [
+      "bezierPathWithRect",
+      "bezierPathWithOvalInRect",
+      "bezierPathWithArcCenter",
+      "isEmpty",
+      "bounds",
+      "currentPoint",
+      "usesEvenOddFillRule",
+      "moveToPoint",
+      "addLineToPoint",
+      "addCurveToPoint",
+      "addQuadCurveToPoint",
+      "addArcWithCenter",
+      "closePath",
+      "removeAllPoints",
+      "appendPath",
+      "applyTransform",
+      "bezierPathByReversingPath",
+      "containsPoint"
+    ],
+    "CAGradientLayer": [
+      "startPoint",
+      "endPoint"
+    ],
+    "CAShapeLayer": [
+      "fillColor",
+      "strokeColor",
+      "lineWidth",
+      "miterLimit",
+      "strokeStart",
+      "strokeEnd",
+      "lineDashPhase"
+    ]
+  },
+  "overrides": {
+    "methods": {
+      "UIBezierPath": {
+        "appendPath:": {
+          "owns": "none",
+          "why": "appends a copy of the path; does not retain the argument"
+        }
+      }
+    }
+  },
+  "extraDts": {
+    "UIBezierPath": [
+      "static bezierPathWithRoundedRect(",
+      "  rect: CGRectLike,",
+      "  options:",
+      "    | { cornerRadius: number }",
+      "    | { byRoundingCorners: UIRectCorner[]; cornerRadii: CGSizeLike },",
+      "): UIBezierPath;"
+    ],
+    "CAGradientLayer": [
+      "colors: UIColor[] | null;",
+      "locations: number[] | null;",
+      "type: CAGradientLayerType;"
+    ],
+    "CAShapeLayer": [
+      "path: UIBezierPath | null;",
+      "fillRule: CAShapeLayerFillRule;",
+      "lineCap: CAShapeLayerLineCap;",
+      "lineJoin: CAShapeLayerLineJoin;",
+      "lineDashPattern: number[] | null;"
+    ]
+  }
+}

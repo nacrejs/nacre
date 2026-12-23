@@ -118,9 +118,9 @@ export function stepAnimation(ctx) {
   }
 
   const tint = CABasicAnimation.animationWithKeyPath('strokeColor');
-  tint.fromValue = 'systemBlue';
-  tint.toValue = '#FF2D55';
-  assert('颜色值原样还回来', tint.toValue, '#FF2D55');
+  tint.fromValue = UIColor.systemBlueColor;
+  tint.toValue = UIColor.systemPinkColor;
+  assert('颜色值读回 UIColor', tint.toValue instanceof UIColor, true);
   try {
     tint.toValue = 0.5;
     console.log('  ✗ strokeColor 收了一个数字');
@@ -205,7 +205,7 @@ export function stepAnimation(ctx) {
   // ---- On screen: a polyline being drawn + a pulsing sector ----
   const card = new UIView();
   card.frame = new CGRect(16, 0, 150, 90);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   ctx.section('CABasicAnimation：描线、脉动', 90).addSubview(card);
 
@@ -217,7 +217,7 @@ export function stepAnimation(ctx) {
   const drawn = new CAShapeLayer();
   drawn.path = poly;
   drawn.fillColor = null;
-  drawn.strokeColor = 'systemGreen';
+  drawn.strokeColor = UIColor.systemGreenColor;
   drawn.lineWidth = 3;
   drawn.lineCap = 'round';
   drawn.lineJoin = 'round';
@@ -234,7 +234,7 @@ export function stepAnimation(ctx) {
 
   const dot = new CAShapeLayer();
   dot.path = UIBezierPath.bezierPathWithOvalInRect(new CGRect(112, 32, 26, 26));
-  dot.fillColor = 'systemOrange';
+  dot.fillColor = UIColor.systemOrangeColor;
   dot.frame = card.bounds;
   card.layer.addSublayer(dot);
 

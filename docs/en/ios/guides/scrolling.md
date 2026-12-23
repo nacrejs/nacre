@@ -39,7 +39,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -287,7 +287,7 @@ const photoScroller = new UIScrollView();
 photoScroller.frame = new CGRect(0, 100, 300, 400);
 const photo = new UIView();
 photo.frame = new CGRect(0, 0, 300, 400);
-photo.backgroundColor = 'systemTeal';
+photo.backgroundColor = UIColor.systemTealColor;
 photoScroller.addSubview(photo);
 photoScroller.contentSize = new CGSize(300, 400);
 
@@ -433,7 +433,7 @@ page.view.addSubview(scroller);
 
 const box = new UIView();
 box.frame = new CGRect(20, 2500, 100, 100);
-box.backgroundColor = 'systemRed';
+box.backgroundColor = UIColor.systemRedColor;
 scroller.addSubview(box);
 ```
 

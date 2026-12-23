@@ -16,22 +16,24 @@ An array whose items' type is determined by [`keyPath`](../ca-property-animation
 - After [`path`](path.md) is set, `values` has no effect.
 - The time at which each value occurs is decided by [`keyTimes`](keytimes.md); when not set, they are evenly spaced.
 - Between adjacent values the change is continuous by default; how it transitions is decided by [`calculationMode`](calculationmode.md).
-- All items must be of the same type. The kind of the whole array is judged from the first item.
-- For colors, the values read back are strings; colors that change with light and dark mode read back as the resolved fixed color, not necessarily the string written.
+- Every item must match `keyPath`'s type.
+- For colors, every item must be a [`UIColor`](../ui-color.md) instance; reading back returns an array of fixed `UIColor` snapshots wrapped from `CGColor`.
 - For images, each item read back is a new `UIImage` object, not the one written, and its `scale` is 1. For frame-by-frame animation from a set of images, see [Controlling animated image playback yourself](../../guides/images.md#controlling-animated-image-playback-yourself).
 - Writing `null` or `undefined` clears it.
 
 ### Invalid values
 
-- An item is an invalid color: does not throw; the console prints a warning, and the whole assignment has no effect.
-- There is no `keyPath` yet: throws `TypeError: set keyPath before values; the value's type depends on it`.
-- The type of a value does not match `keyPath`: throws `TypeError`. For mismatched colors, paths, and images, it is `values does not fit this keyPath`.
+All of the following throw `TypeError`, and the assignment has no effect:
+
+- Not an array (and not `null` / `undefined`): `CAKeyframeAnimation.values needs an array or null, got …`.
+- There is no `keyPath` yet: `set keyPath before values; the value's type depends on it`.
+- An item does not match `keyPath` (for example passing a string or number for a color `keyPath`): color `keyPath`s throw `CAKeyframeAnimation.values (fillColor) color needs a UIColor`, and other kinds report their expected type as well.
 
 ## Examples
 
 ```js
 const flash = CAKeyframeAnimation.animationWithKeyPath('fillColor');
-flash.values = ['systemRed', '#FFCC00', 'systemGreen'];
+flash.values = [UIColor.systemRedColor, UIColor.systemYellowColor, UIColor.systemGreenColor];
 console.log((flash.values || []).length);
 
 const move = CAKeyframeAnimation.animationWithKeyPath('position');
@@ -43,7 +45,7 @@ console.log(String((move.values || [])[1]));
 
 ## Corresponding iOS API
 
-`CAKeyframeAnimation.values`. Items that must be wrapped in ObjC as `NSNumber`, `NSValue`, or `CGColorRef` are written here directly as numbers, structs, and color strings.
+`CAKeyframeAnimation.values`. Items that must be wrapped in ObjC as `NSNumber`, `NSValue`, or `CGColorRef` are written here directly as numbers, structs, and `UIColor` objects.
 
 ## See also
 

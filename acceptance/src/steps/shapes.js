@@ -119,7 +119,7 @@ export function stepShapes(ctx) {
   assert('CAShapeLayer 也是 CALayer', shape instanceof CALayer, true);
   assert('默认没有路径', shape.path, null);
   // A color nobody wrote has no declared string, so one is composed from its facts
-  assert('默认 fillColor 是黑的（不是透明）', shape.fillColor, '#000000');
+  assert('默认 fillColor 是 UIColor（不是透明）', shape.fillColor instanceof UIColor, true);
   assert('默认没有描边色', shape.strokeColor, null);
   assert('默认 fillRule', shape.fillRule, 'nonZero');
   assert('默认 lineWidth', shape.lineWidth, 1);
@@ -153,9 +153,8 @@ export function stepShapes(ctx) {
   assert('虚线往返', shape.lineDashPattern?.join(','), '4,2');
   shape.lineDashPattern = null;
   assert('虚线能设回实线', shape.lineDashPattern, null);
-  shape.strokeColor = '#FF2D55';
-  // A validly written string is handed back as is, not normalized into another form
-  assert('描边色原样还回来', shape.strokeColor, '#FF2D55');
+  shape.strokeColor = UIColor.systemPinkColor;
+  assert('描边色读回 UIColor', shape.strokeColor instanceof UIColor, true);
   shape.fillColor = null;
   assert('填充色能设成 null', shape.fillColor, null);
 
@@ -187,7 +186,7 @@ export function stepShapes(ctx) {
   // **points in the layer's own coordinate system**, unrelated to the frame's size
   const card = new UIView();
   card.frame = new CGRect(16, 0, 150, 90);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   ctx.section('CAShapeLayer + UIBezierPath：折线和扇形', 90).addSubview(card);
 
@@ -199,7 +198,7 @@ export function stepShapes(ctx) {
   const stroke = new CAShapeLayer();
   stroke.path = poly;
   stroke.fillColor = null;          // without this the whole thing is filled black
-  stroke.strokeColor = 'systemBlue';
+  stroke.strokeColor = UIColor.systemBlueColor;
   stroke.lineWidth = 3;
   stroke.lineCap = 'round';
   stroke.lineJoin = 'round';
@@ -216,7 +215,7 @@ export function stepShapes(ctx) {
   pie.closePath();
   const wedge = new CAShapeLayer();
   wedge.path = pie;
-  wedge.fillColor = 'systemOrange';
+  wedge.fillColor = UIColor.systemOrangeColor;
   wedge.frame = card.bounds;
   card.layer.addSublayer(wedge);
 

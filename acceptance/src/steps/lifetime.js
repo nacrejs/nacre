@@ -165,7 +165,7 @@ export function stepLifetime(ctx) {
   const plainPage = (title, text) => {
     const page = new UIViewController();
     page.title = title;
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     const label = new UILabel();
     label.text = text;
     label.numberOfLines = 0;
@@ -497,7 +497,7 @@ export function stepLifetime(ctx) {
     // beforeshow comes in both cases
     let popping = false;
     sheetNav.addEventListener('beforeshow', (e) => {
-      if (popping || e.viewController.title !== '第一页') return;
+      if (popping || !e.viewController || e.viewController.title !== '第一页') return;
       popping = true;
       console.log('  返回开始，栈里现在 ' + sheetNav.viewControllers.length + ' 页；开始逼 GC');
       void collectGarbage(4000).then((ran) => {
@@ -509,8 +509,8 @@ export function stepLifetime(ctx) {
     sheetNav.addEventListener('show', (e) => {
       if (!popping) return;
       popping = false;
-      if (e.viewController.title !== '第二页') {
-        console.log('  ! 返回没有取消（显示的是 ' + e.viewController.title + '），关掉卡片再试一次');
+      if (!e.viewController || e.viewController.title !== '第二页') {
+        console.log('  ! 返回没有取消（显示的是 ' + (e.viewController ? e.viewController.title : null) + '），关掉卡片再试一次');
         return;
       }
       setTimeout(() => {

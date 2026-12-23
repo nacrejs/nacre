@@ -40,20 +40,6 @@
 @implementation NacreMetadataBatch
 @end
 
-// The class method requestAccessForMediaType: is asynchronous, and the async channel needs an
-// object. The JS side uses its wrapper as a handle and doesn't expose it
-@interface NacreAVCaptureAccess : NSObject
-+ (instancetype)shared;
-@end
-@implementation NacreAVCaptureAccess
-+ (instancetype)shared {
-  static NacreAVCaptureAccess* shared;
-  static dispatch_once_t once;
-  dispatch_once(&once, ^{ shared = [NacreAVCaptureAccess new]; });
-  return shared;
-}
-@end
-
 namespace nacre_bridge {
 
 NACRE_ENUM_MAP(CaptureAuthorizationStatus, AVAuthorizationStatus,
@@ -77,19 +63,37 @@ NACRE_ENUM_MAP(CaptureRangeRestriction, AVCaptureAutoFocusRangeRestriction,
                @"none": @(AVCaptureAutoFocusRangeRestrictionNone),
                @"near": @(AVCaptureAutoFocusRangeRestrictionNear),
                @"far": @(AVCaptureAutoFocusRangeRestrictionFar))
-NACRE_ENUM_MAP(CaptureInterruptionReason, AVCaptureSessionInterruptionReason,
-               @"videoDeviceNotAvailableInBackground":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableInBackground),
-               @"audioDeviceInUseByAnotherClient":
-                   @(AVCaptureSessionInterruptionReasonAudioDeviceInUseByAnotherClient),
-               @"videoDeviceInUseByAnotherClient":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceInUseByAnotherClient),
-               @"videoDeviceNotAvailableWithMultipleForegroundApps":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableWithMultipleForegroundApps),
-               @"videoDeviceNotAvailableDueToSystemPressure":
-                   @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableDueToSystemPressure),
-               @"sensitiveContentMitigationActivated":
-                   @(AVCaptureSessionInterruptionReasonSensitiveContentMitigationActivated))
+static NSDictionary<NSString*, NSNumber*>* CaptureInterruptionReasonTable(void) {
+  static NSDictionary<NSString*, NSNumber*>* table;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* t = [@{
+      @"videoDeviceNotAvailableInBackground":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableInBackground),
+      @"audioDeviceInUseByAnotherClient":
+          @(AVCaptureSessionInterruptionReasonAudioDeviceInUseByAnotherClient),
+      @"videoDeviceInUseByAnotherClient":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceInUseByAnotherClient),
+      @"videoDeviceNotAvailableWithMultipleForegroundApps":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableWithMultipleForegroundApps),
+      @"videoDeviceNotAvailableDueToSystemPressure":
+          @(AVCaptureSessionInterruptionReasonVideoDeviceNotAvailableDueToSystemPressure),
+    } mutableCopy];
+    if (@available(iOS 26.0, *)) {
+      t[@"sensitiveContentMitigationActivated"] =
+          @(AVCaptureSessionInterruptionReasonSensitiveContentMitigationActivated);
+    }
+    table = [t copy];
+  });
+  return table;
+}
+static NSString* NameForCaptureInterruptionReason(AVCaptureSessionInterruptionReason value) {
+  NSDictionary<NSString*, NSNumber*>* table = CaptureInterruptionReasonTable();
+  for (NSString* key in table) {
+    if (table[key].integerValue == (NSInteger)value) return key;
+  }
+  return nil;
+}
 
 // ---- Enums whose values are NSString constants: JS name <-> system constant ----
 // Names follow the rule: the constant without its type prefix, with the leading abbreviation all
@@ -173,12 +177,14 @@ static NSDictionary<NSString*, NSString*>* MetadataTypeTable(void) {
       @"face": AVMetadataObjectTypeFace,
       @"humanBody": AVMetadataObjectTypeHumanBody,
       @"humanFullBody": AVMetadataObjectTypeHumanFullBody,
-      @"catHead": AVMetadataObjectTypeCatHead,
       @"catBody": AVMetadataObjectTypeCatBody,
-      @"dogHead": AVMetadataObjectTypeDogHead,
       @"dogBody": AVMetadataObjectTypeDogBody,
       @"salientObject": AVMetadataObjectTypeSalientObject,
     } mutableCopy];
+    if (@available(iOS 26.0, *)) {
+      t[@"catHead"] = AVMetadataObjectTypeCatHead;
+      t[@"dogHead"] = AVMetadataObjectTypeDogHead;
+    }
 #if __IPHONE_OS_VERSION_MAX_ALLOWED >= 270000
     if (@available(iOS 27.0, *)) {
       t[@"focusTrackedObject"] = AVMetadataObjectTypeFocusTrackedObject;
@@ -424,7 +430,7 @@ static const void* kNacreMetadataDelegateKey = &kNacreMetadataDelegateKey;
   NacreMetadataBatch* batch = [NacreMetadataBatch new];
   batch.objects = known;
   nacre_bridge::NacreEmitEventWithObject(output, "AVCaptureMetadataOutput", @"@detect", batch,
-                                         "NacreMetadataBatch");
+                                         "NSObject");
 }
 @end
 
@@ -442,484 +448,776 @@ static dispatch_queue_t SessionQueue(void) {
   return queue;
 }
 
-// ---------------------------------------------------------------- Properties
+// ---------------------------------------------------------------- NativeClassDef helpers
 
-static id ReadAVCaptureProperty(id object, NSString* key) {
-  if ([object isKindOfClass:AVCaptureDevice.class]) {
-    AVCaptureDevice* device = (AVCaptureDevice*)object;
-    if ([key isEqualToString:@"uniqueID"]) return device.uniqueID ?: @"";
-    if ([key isEqualToString:@"localizedName"]) return device.localizedName ?: @"";
-    if ([key isEqualToString:@"position"]) {
-      return NameForCaptureDevicePosition(device.position) ?: @"unspecified";
-    }
-    if ([key isEqualToString:@"hasTorch"]) return @(device.hasTorch);
-    if ([key isEqualToString:@"isTorchAvailable"]) return @(device.isTorchAvailable);
-    if ([key isEqualToString:@"torchMode"]) return NameForCaptureTorchMode(device.torchMode) ?: @"off";
-    if ([key isEqualToString:@"videoZoomFactor"]) return @(device.videoZoomFactor);
-    if ([key isEqualToString:@"minAvailableVideoZoomFactor"]) return @(device.minAvailableVideoZoomFactor);
-    if ([key isEqualToString:@"maxAvailableVideoZoomFactor"]) return @(device.maxAvailableVideoZoomFactor);
-    if ([key isEqualToString:@"focusMode"]) {
-      return NameForCaptureFocusMode(device.focusMode) ?: @"locked";
-    }
-    if ([key isEqualToString:@"isFocusPointOfInterestSupported"]) {
-      return @(device.isFocusPointOfInterestSupported);
-    }
-    if ([key isEqualToString:@"focusPointOfInterest"]) return PointJSON(device.focusPointOfInterest);
-    if ([key isEqualToString:@"autoFocusRangeRestriction"]) {
-      return NameForCaptureRangeRestriction(device.autoFocusRangeRestriction) ?: @"none";
-    }
+template <typename T>
+static T* SelfAVAs(nacre::NativeCall& call, Class cls, const char* what) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
     return nil;
   }
-  if ([object isKindOfClass:AVCaptureSession.class]) {
-    AVCaptureSession* session = (AVCaptureSession*)object;
-    if ([key isEqualToString:@"sessionPreset"]) {
-      return NameOfConstant(PresetTable(), session.sessionPreset) ?: session.sessionPreset;
-    }
-    if ([key isEqualToString:@"isRunning"]) return @(session.isRunning);
-    if ([key isEqualToString:@"isInterrupted"]) return @(session.isInterrupted);
+  id obj = (__bridge id)raw;
+  if (![obj isKindOfClass:cls]) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
     return nil;
   }
-  if ([object isKindOfClass:AVCaptureMetadataOutput.class]) {
-    AVCaptureMetadataOutput* output = (AVCaptureMetadataOutput*)object;
-    if ([key isEqualToString:@"availableMetadataObjectTypes"]) {
-      return NamesOfConstants(MetadataTypeTable(), output.availableMetadataObjectTypes);
-    }
-    if ([key isEqualToString:@"metadataObjectTypes"]) {
-      return NamesOfConstants(MetadataTypeTable(), output.metadataObjectTypes ?: @[]);
-    }
-    if ([key isEqualToString:@"rectOfInterest"]) return RectJSON(output.rectOfInterest);
-    return nil;
-  }
-  if ([object isKindOfClass:AVCaptureVideoPreviewLayer.class]) {
-    AVCaptureVideoPreviewLayer* layer = (AVCaptureVideoPreviewLayer*)object;
-    if ([key isEqualToString:@"videoGravity"]) {
-      return NameOfConstant(GravityTable(), layer.videoGravity) ?: @"resizeAspect";
-    }
-    return nil;
-  }
-  return nil;
+  return (T*)obj;
 }
 
-static BOOL WriteAVCaptureProperty(id object, NSString* key, id value, std::string* error) {
-  if ([object isKindOfClass:AVCaptureDevice.class]) {
-    AVCaptureDevice* device = (AVCaptureDevice*)object;
-    if ([key isEqualToString:@"torchMode"]) {
-      AVCaptureTorchMode mode;
-      if (!CaptureTorchModeFromName(value, &mode)) {
-        *error = EnumError(key, value, NamesForCaptureTorchMode());
-        return YES;
-      }
-      @try {
-        device.torchMode = mode;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    if ([key isEqualToString:@"videoZoomFactor"]) {
-      const double factor = NACRE_NUM(value, key);
-      @try {
-        device.videoZoomFactor = factor;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    if ([key isEqualToString:@"focusMode"]) {
-      AVCaptureFocusMode mode;
-      if (!CaptureFocusModeFromName(value, &mode)) {
-        *error = EnumError(key, value, NamesForCaptureFocusMode());
-        return YES;
-      }
-      @try {
-        device.focusMode = mode;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    if ([key isEqualToString:@"focusPointOfInterest"]) {
-      CGPoint point;
-      if (!PointFrom(value, key, &point, error)) return YES;
-      @try {
-        device.focusPointOfInterest = point;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    if ([key isEqualToString:@"autoFocusRangeRestriction"]) {
-      AVCaptureAutoFocusRangeRestriction restriction;
-      if (!CaptureRangeRestrictionFromName(value, &restriction)) {
-        *error = EnumError(key, value, NamesForCaptureRangeRestriction());
-        return YES;
-      }
-      @try {
-        device.autoFocusRangeRestriction = restriction;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    return NO;
+static NSString* ArgAsNSString(nacre::NativeCall& call, int index, bool* isString) {
+  if (index >= call.ArgCount() || !call.IsStringValue(call.Arg(index))) {
+    *isString = false;
+    return nil;
   }
-  if ([object isKindOfClass:AVCaptureSession.class]) {
-    AVCaptureSession* session = (AVCaptureSession*)object;
-    if ([key isEqualToString:@"sessionPreset"]) {
-      NSString* preset = ConstantNamed(PresetTable(), value);
-      if (preset == nil) {
-        *error = EnumError(key, value, ChoicesOf(PresetTable()));
-        return YES;
-      }
-      if (![session canSetSessionPreset:preset]) {
-        *error = [NSString stringWithFormat:@"sessionPreset \"%@\" is not supported by this "
-                                            @"session's current inputs and outputs",
-                                            value]
-                     .UTF8String;
-        return YES;
-      }
-      @try {
-        session.sessionPreset = preset;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    return NO;
-  }
-  if ([object isKindOfClass:AVCaptureMetadataOutput.class]) {
-    AVCaptureMetadataOutput* output = (AVCaptureMetadataOutput*)object;
-    if ([key isEqualToString:@"metadataObjectTypes"]) {
-      if (![value isKindOfClass:NSArray.class]) {
-        *error = "metadataObjectTypes must be an array of type names";
-        return YES;
-      }
-      // Check every name first: if one is unknown, the whole assignment doesn't take effect (like a
-      // bitmask array, with a warning)
-      NSMutableArray<NSString*>* types = [NSMutableArray array];
-      for (id name in (NSArray*)value) {
-        NSString* type = ConstantNamed(MetadataTypeTable(), name);
-        if (type == nil) {
-          *error = EnumError(key, name, ChoicesOf(MetadataTypeTable()));
-          return YES;
-        }
-        [types addObject:type];
-      }
-      // Known but not recognizable right now (not added to a session with a camera, or this device
-      // lacks it): the system would throw NSInvalidArgumentException. Check first and state the reason
-      NSArray<NSString*>* available = output.availableMetadataObjectTypes;
-      for (NSUInteger i = 0; i < types.count; i++) {
-        if (![available containsObject:types[i]]) {
-          *error = [NSString stringWithFormat:
-                                 @"metadataObjectTypes \"%@\" is not available now; read "
-                                 @"availableMetadataObjectTypes first (it is empty until the output "
-                                 @"is added to a session that has a camera input)",
-                                 ((NSArray*)value)[i]]
-                       .UTF8String;
-          return YES;
-        }
-      }
-      @try {
-        output.metadataObjectTypes = types;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    if ([key isEqualToString:@"rectOfInterest"]) {
-      CGRect rect;
-      if (!RectFrom(value, key, &rect, error)) return YES;
-      @try {
-        output.rectOfInterest = rect;
-      } @catch (NSException* e) {
-        *error = Refusal(key, e);
-      }
-      return YES;
-    }
-    return NO;
-  }
-  if ([object isKindOfClass:AVCaptureVideoPreviewLayer.class]) {
-    AVCaptureVideoPreviewLayer* layer = (AVCaptureVideoPreviewLayer*)object;
-    if ([key isEqualToString:@"videoGravity"]) {
-      NSString* gravity = ConstantNamed(GravityTable(), value);
-      if (gravity == nil) {
-        *error = EnumError(key, value, ChoicesOf(GravityTable()));
-        return YES;
-      }
-      layer.videoGravity = gravity;
-      return YES;
-    }
-    return NO;
-  }
-  return NO;
+  *isString = true;
+  std::u16string u16;
+  if (!call.AsUtf16(index, &u16)) return nil;
+  return NSStringFromUtf16(u16);
 }
 
-static nacre::NativeObjectRef ReadAVCaptureObjectProperty(id object, const std::string& name) {
-  if ([object isKindOfClass:AVCaptureDeviceInput.class] && name == "device") {
-    return {NacreKeep(((AVCaptureDeviceInput*)object).device), "AVCaptureDevice"};
+static id DescribeArg(nacre::NativeCall& call, int index) {
+  if (index >= call.ArgCount()) return NSNull.null;
+  if (call.IsStringValue(call.Arg(index))) {
+    std::u16string u16;
+    if (call.AsUtf16(index, &u16)) return NSStringFromUtf16(u16);
   }
-  if ([object isKindOfClass:AVCaptureVideoPreviewLayer.class] && name == "session") {
-    return {NacreKeep(((AVCaptureVideoPreviewLayer*)object).session), "AVCaptureSession"};
-  }
-  return {};
+  return @(call.DescribeValue(call.Arg(index)).c_str());
 }
 
-static bool WriteAVCaptureObjectProperty(id object, const std::string& name, id value,
-                                         std::string* error) {
-  if ([object isKindOfClass:AVCaptureVideoPreviewLayer.class] && name == "session") {
-    if (value != nil && ![value isKindOfClass:AVCaptureSession.class]) {
-      *error = "session needs an AVCaptureSession or null";
-      return true;
-    }
-    ((AVCaptureVideoPreviewLayer*)object).session = (AVCaptureSession*)value;
-    return true;
+static bool ReadEnumStringForAVSetter(nacre::NativeCall& call, const char* what,
+                                      NSString* choices, NSString** outStr) {
+  bool isStr = false;
+  NSString* s = ArgAsNSString(call, 0, &isStr);
+  if (!isStr || s == nil) {
+    call.Warn(EnumError(@(what), DescribeArg(call, 0), choices));
+    return false;
   }
+  *outStr = s;
+  return true;
+}
+
+static bool ReadPointArg(nacre::NativeCall& call, int index, const char* what, CGPoint* out) {
+  if (index >= call.ArgCount() || !call.IsObjectValue(call.Arg(index))) {
+    call.ThrowTypeError(std::string(what) + " needs a point { x, y }");
+    return false;
+  }
+  nacre::JsValue obj = call.Arg(index);
+  double x = 0;
+  double y = 0;
+  if (!call.ReadDoubleField(obj, "x", what, &x)) return false;
+  if (!call.ReadDoubleField(obj, "y", what, &y)) return false;
+  *out = CGPointMake(x, y);
+  return true;
+}
+
+static bool ReadRectArg(nacre::NativeCall& call, int index, const char* what, CGRect* out) {
+  if (index >= call.ArgCount() || !call.IsObjectValue(call.Arg(index))) {
+    call.ThrowTypeError(std::string(what) + " needs a rect { x, y, width, height }");
+    return false;
+  }
+  nacre::JsValue obj = call.Arg(index);
+  double x = 0;
+  double y = 0;
+  double w = 0;
+  double h = 0;
+  if (!call.ReadDoubleField(obj, "x", what, &x)) return false;
+  if (!call.ReadDoubleField(obj, "y", what, &y)) return false;
+  if (!call.ReadDoubleField(obj, "width", what, &w)) return false;
+  if (!call.ReadDoubleField(obj, "height", what, &h)) return false;
+  *out = CGRectMake(x, y, w, h);
+  return true;
+}
+
+static void ThrowRefusal(nacre::NativeCall& call, NSString* what, NSException* e) {
+  NSString* message = [NSString stringWithFormat:@"%@: the system refused (%@)", what,
+                                                 e.reason ?: e.name];
+  if ([e.name isEqualToString:NSRangeException]) {
+    call.ThrowError("RangeError", message.UTF8String ?: "");
+  } else if ([e.name isEqualToString:NSGenericException]) {
+    call.ThrowError("InvalidStateError", message.UTF8String ?: "");
+  } else {
+    call.ThrowTypeError(message.UTF8String ?: "");
+  }
+}
+
+static bool RequireVideoArg(nacre::NativeCall& call, int index, NSString* what) {
+  bool isStr = false;
+  NSString* s = ArgAsNSString(call, index, &isStr);
+  if (isStr && [s isEqualToString:@"video"]) return true;
+  call.ThrowTypeError(EnumError(what, DescribeArg(call, index), @"video"));
   return false;
 }
 
-static void ReadAVCaptureObjectArray(id object, const std::string& name,
-                                     std::vector<nacre::NativeObjectRef>& refs) {
-  if (![object isKindOfClass:AVCaptureSession.class]) return;
-  AVCaptureSession* session = (AVCaptureSession*)object;
-  if (name == "inputs") {
-    for (AVCaptureInput* input in session.inputs) refs.push_back({NacreKeep(input), InputClassName(input)});
-  }
-  if (name == "outputs") {
-    for (AVCaptureOutput* output in session.outputs) {
-      refs.push_back({NacreKeep(output), OutputClassName(output)});
-    }
-  }
+// ---------------------------------------------------------------- AVCaptureDevice
+
+static void Device_Static_authorizationStatusForMediaType(nacre::NativeCall& call, void*) {
+  if (!RequireVideoArg(call, 0, @"authorizationStatusForMediaType")) return;
+  AVAuthorizationStatus status = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
+  NSString* name = NameForCaptureAuthorizationStatus(status) ?: @"notDetermined";
+  call.ReturnString(name.UTF8String ?: "notDetermined");
 }
 
-// ---------------------------------------------------------------- Methods
+static void Device_Static_requestAccessForMediaType(nacre::NativeCall& call, void*) {
+  if (!RequireVideoArg(call, 0, @"requestAccessForMediaType")) return;
+  double blockDouble = 0;
+  if (!call.AsDouble(1, "completion", &blockDouble)) return;
+  const NSInteger completion = static_cast<NSInteger>(blockDouble);
+  [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo
+                           completionHandler:^(BOOL granted) {
+                             NacreCallBlockLater(completion, granted ? @"[true]" : @"[false]");
+                           }];
+  call.ReturnUndefined();
+}
 
-static bool AVCaptureCall(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                          std::string* error) {
-  if ([object isKindOfClass:AVCaptureSession.class]) {
-    AVCaptureSession* session = (AVCaptureSession*)object;
-    // Whether this preset can be set now (depends on the connected camera and outputs). An unknown
-    // name is a bad argument and throws
-    if ([sel isEqualToString:@"canSetSessionPreset:"]) {
-      NSString* preset = ConstantNamed(PresetTable(), args.value(0));
-      if (preset == nil) {
-        *error = EnumError(@"canSetSessionPreset", args.value(0), ChoicesOf(PresetTable()));
-        return true;
-      }
-      *out = EncodeJSON(@([session canSetSessionPreset:preset]));
-      return true;
-    }
-    // nacre:ownership-exempt canAddInput: —— only asks whether it can be added; doesn't hold it
-    if ([sel isEqualToString:@"canAddInput:"]) {
-      id input = args.object(0);
-      if (![input isKindOfClass:AVCaptureInput.class]) {
-        *error = "canAddInput needs an AVCaptureInput";
-        return true;
-      }
-      *out = EncodeJSON(@([session canAddInput:input]));
-      return true;
-    }
-    if ([sel isEqualToString:@"addInput:"]) {
-      id input = args.object(0);
-      if (![input isKindOfClass:AVCaptureInput.class]) {
-        *error = "addInput needs an AVCaptureInput";
-        return true;
-      }
-      if (![session canAddInput:input]) {
-        *error = "addInput: this input cannot be added to the session (check canAddInput() first)";
-        return true;
-      }
-      @try {
-        [session addInput:input];
-      } @catch (NSException* e) {
-        *error = Refusal(@"addInput", e);
-      }
-      *out = "null";
-      return true;
-    }
-    // nacre:ownership-exempt removeInput: —— releases a hold rather than creating one
-    if ([sel isEqualToString:@"removeInput:"]) {
-      id input = args.object(0);
-      if (![input isKindOfClass:AVCaptureInput.class]) {
-        *error = "removeInput needs an AVCaptureInput";
-        return true;
-      }
-      [session removeInput:input];
-      *out = "null";
-      return true;
-    }
-    // nacre:ownership-exempt canAddOutput: —— only asks whether it can be added; doesn't hold it
-    if ([sel isEqualToString:@"canAddOutput:"]) {
-      id output = args.object(0);
-      if (![output isKindOfClass:AVCaptureOutput.class]) {
-        *error = "canAddOutput needs an AVCaptureOutput";
-        return true;
-      }
-      *out = EncodeJSON(@([session canAddOutput:output]));
-      return true;
-    }
-    if ([sel isEqualToString:@"addOutput:"]) {
-      id output = args.object(0);
-      if (![output isKindOfClass:AVCaptureOutput.class]) {
-        *error = "addOutput needs an AVCaptureOutput";
-        return true;
-      }
-      if (![session canAddOutput:output]) {
-        *error = "addOutput: this output cannot be added to the session (check canAddOutput() first)";
-        return true;
-      }
-      @try {
-        [session addOutput:output];
-      } @catch (NSException* e) {
-        *error = Refusal(@"addOutput", e);
-      }
-      *out = "null";
-      return true;
-    }
-    // nacre:ownership-exempt removeOutput: —— releases a hold rather than creating one
-    if ([sel isEqualToString:@"removeOutput:"]) {
-      id output = args.object(0);
-      if (![output isKindOfClass:AVCaptureOutput.class]) {
-        *error = "removeOutput needs an AVCaptureOutput";
-        return true;
-      }
-      [session removeOutput:output];
-      *out = "null";
-      return true;
-    }
-    if ([sel isEqualToString:@"beginConfiguration"]) {
-      [session beginConfiguration];
-      *out = "null";
-      return true;
-    }
-    if ([sel isEqualToString:@"commitConfiguration"]) {
-      @try {
-        [session commitConfiguration];
-      } @catch (NSException* e) {
-        *error = Refusal(@"commitConfiguration", e);
-      }
-      *out = "null";
-      return true;
-    }
-    return false;
+static void Device_Static_defaultDeviceWithMediaType(nacre::NativeCall& call, void*) {
+  if (!RequireVideoArg(call, 0, @"defaultDeviceWithMediaType")) return;
+  AVCaptureDevice* dev = [AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo];
+  call.ReturnNative({NacreKeep(dev), "AVCaptureDevice"});
+}
+
+static void Device_Static_defaultDeviceWithDeviceType(nacre::NativeCall& call, void*) {
+  bool isStr = false;
+  NSString* typeName = ArgAsNSString(call, 0, &isStr);
+  NSString* type = typeName != nil ? ConstantNamed(DeviceTypeTable(), typeName) : nil;
+  if (type == nil) {
+    call.ThrowTypeError(
+        EnumError(@"defaultDeviceWithDeviceType", DescribeArg(call, 0), ChoicesOf(DeviceTypeTable())));
+    return;
   }
-  if ([object isKindOfClass:AVCaptureDevice.class]) {
-    AVCaptureDevice* device = (AVCaptureDevice*)object;
-    // When it can't be obtained, hand the system's NSError to JS (JS throws NSError, not TypeError:
-    // the arguments are fine)
-    if ([sel isEqualToString:@"lockForConfiguration"]) {
-      NSError* failure = nil;
-      if ([device lockForConfiguration:&failure]) {
-        *out = "null";
+  AVMediaType media = nil;
+  AVCaptureDevicePosition position = AVCaptureDevicePositionUnspecified;
+  if (call.ArgCount() > 1 && !call.IsNullOrUndefined(1)) {
+    if (!call.IsObjectValue(call.Arg(1))) {
+      call.ThrowTypeError("defaultDeviceWithDeviceType options must be an object");
+      return;
+    }
+    nacre::JsValue opts = call.Arg(1);
+    if (call.HasField(1, "mediaType")) {
+      nacre::JsValue mt = call.Field(opts, "mediaType");
+      bool mtStr = false;
+      NSString* mtVal = nil;
+      if (call.IsStringValue(mt)) {
+        std::u16string u16;
+        if (!call.AsUtf16Value(mt, &u16)) return;
+        mtVal = NSStringFromUtf16(u16);
+        mtStr = true;
+      }
+      if (!mtStr || ![mtVal isEqualToString:@"video"]) {
+        // Note: null means unrestricted. Check for explicit null.
+        std::string desc = call.DescribeValue(mt);
+        if (desc != "null") {
+          call.ThrowTypeError(EnumError(@"defaultDeviceWithDeviceType mediaType",
+                                        mtStr ? (id)mtVal : @(desc.c_str()), @"video"));
+          return;
+        }
       } else {
-        *out = EncodeJSON(@{@"message" : failure.localizedDescription ?: @"lockForConfiguration failed",
-                            @"domain" : failure.domain ?: @"",
-                            @"code" : @(failure.code)});
+        media = AVMediaTypeVideo;
       }
-      return true;
     }
-    if ([sel isEqualToString:@"unlockForConfiguration"]) {
-      [device unlockForConfiguration];
-      *out = "null";
-      return true;
-    }
-    if ([sel isEqualToString:@"isFocusModeSupported:"]) {
-      AVCaptureFocusMode mode;
-      if (!CaptureFocusModeFromName(args.value(0), &mode)) {
-        *error = EnumError(@"isFocusModeSupported", args.value(0), NamesForCaptureFocusMode());
-        return true;
+    if (call.HasField(1, "position")) {
+      nacre::JsValue pos = call.Field(opts, "position");
+      id posVal = NSNull.null;
+      if (call.IsStringValue(pos)) {
+        std::u16string u16;
+        if (!call.AsUtf16Value(pos, &u16)) return;
+        posVal = NSStringFromUtf16(u16);
+      } else {
+        posVal = @(call.DescribeValue(pos).c_str());
       }
-      *out = EncodeJSON(@([device isFocusModeSupported:mode]));
-      return true;
-    }
-    if ([sel isEqualToString:@"rampToVideoZoomFactor:withRate:"]) {
-      const double factor = NACRE_NUM(args.value(0), @"rampToVideoZoomFactor");
-      const double rate = NACRE_NUM(args.value(1), @"withRate");
-      @try {
-        [device rampToVideoZoomFactor:factor withRate:(float)rate];
-      } @catch (NSException* e) {
-        *error = Refusal(@"rampToVideoZoomFactor", e);
+      if (!CaptureDevicePositionFromName(posVal, &position)) {
+        call.ThrowTypeError(EnumError(@"defaultDeviceWithDeviceType position", posVal,
+                                      NamesForCaptureDevicePosition()));
+        return;
       }
-      *out = "null";
-      return true;
     }
-    if ([sel isEqualToString:@"cancelVideoZoomRamp"]) {
-      @try {
-        [device cancelVideoZoomRamp];
-      } @catch (NSException* e) {
-        *error = Refusal(@"cancelVideoZoomRamp", e);
-      }
-      *out = "null";
-      return true;
-    }
-    return false;
   }
-  if ([object isKindOfClass:AVCaptureVideoPreviewLayer.class]) {
-    AVCaptureVideoPreviewLayer* layer = (AVCaptureVideoPreviewLayer*)object;
-    if ([sel isEqualToString:@"captureDevicePointOfInterestForPoint:"]) {
-      CGPoint p;
-      if (!PointFrom(args.value(0), @"captureDevicePointOfInterestForPoint", &p, error)) return true;
-      *out = EncodeJSON(PointJSON([layer captureDevicePointOfInterestForPoint:p]));
-      return true;
-    }
-    if ([sel isEqualToString:@"pointForCaptureDevicePointOfInterest:"]) {
-      CGPoint p;
-      if (!PointFrom(args.value(0), @"pointForCaptureDevicePointOfInterest", &p, error)) return true;
-      *out = EncodeJSON(PointJSON([layer pointForCaptureDevicePointOfInterest:p]));
-      return true;
-    }
-    if ([sel isEqualToString:@"metadataOutputRectOfInterestForRect:"]) {
-      CGRect r;
-      if (!RectFrom(args.value(0), @"metadataOutputRectOfInterestForRect", &r, error)) return true;
-      *out = EncodeJSON(RectJSON([layer metadataOutputRectOfInterestForRect:r]));
-      return true;
-    }
-    return false;
-  }
-  if ([object isKindOfClass:NacreMetadataBatch.class]) {
-    // The objects in one frame, for JS to build values from
-    if ([sel isEqualToString:@"nacre:describe"]) {
-      NSMutableArray* list = [NSMutableArray array];
-      for (AVMetadataObject* o in ((NacreMetadataBatch*)object).objects) {
-        [list addObject:DescribeMetadata(o) ?: (id)NSNull.null];
-      }
-      *out = EncodeJSON(list);
-      return true;
-    }
-    return false;
-  }
-  return false;
+  AVCaptureDevice* dev =
+      [AVCaptureDevice defaultDeviceWithDeviceType:type mediaType:media position:position];
+  call.ReturnNative({NacreKeep(dev), "AVCaptureDevice"});
 }
 
-static bool AVCaptureCallObject(id object, NSString* sel, const NacreArgs& args,
-                                nacre::NativeObjectRef* out, std::string* error) {
-  if (![object isKindOfClass:AVCaptureVideoPreviewLayer.class]) return false;
-  // The arguments are the batch and index the JS value remembers. The converted object goes into a
-  // new batch
-  // nacre:ownership-exempt transformedMetadataObjectForMetadataObject: —— used only to convert
-  if ([sel isEqualToString:@"transformedMetadataObjectForMetadataObject:"]) {
-    id batch = args.object(0);
-    id index = args.value(1);
-    if (![batch isKindOfClass:NacreMetadataBatch.class] || ![index isKindOfClass:NSNumber.class]) {
-      *error = "transformedMetadataObjectForMetadataObject needs an object from a detect event";
-      return true;
-    }
-    NSArray<AVMetadataObject*>* objects = ((NacreMetadataBatch*)batch).objects;
-    const NSInteger i = NACRE_INT(index, @"transformedMetadataObjectForMetadataObject");
-    if (i < 0 || i >= (NSInteger)objects.count) {
-      *error = "transformedMetadataObjectForMetadataObject needs an object from a detect event";
-      return true;
-    }
-    AVMetadataObject* moved =
-        [(AVCaptureVideoPreviewLayer*)object transformedMetadataObjectForMetadataObject:objects[i]];
-    NacreMetadataBatch* result = nil;
-    if (moved != nil && DescribeMetadata(moved) != nil) {
-      result = [NacreMetadataBatch new];
-      result.objects = @[moved];
-    }
-    *out = {NacreKeep(result), "NacreMetadataBatch"};
-    return true;
+static void Device_uniqueID_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "uniqueID");
+  if (!dev) return;
+  call.ReturnUtf16(Utf16FromNSString(dev.uniqueID ?: @""));
+}
+
+static void Device_localizedName_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "localizedName");
+  if (!dev) return;
+  call.ReturnUtf16(Utf16FromNSString(dev.localizedName ?: @""));
+}
+
+static void Device_position_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "position");
+  if (!dev) return;
+  NSString* name = NameForCaptureDevicePosition(dev.position) ?: @"unspecified";
+  call.ReturnString(name.UTF8String ?: "unspecified");
+}
+
+static void Device_lockForConfigurationRaw(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "lockForConfiguration");
+  if (!dev) return;
+  NSError* failure = nil;
+  if ([dev lockForConfiguration:&failure]) {
+    call.ReturnNull();
+    return;
   }
-  return false;
+  call.ReturnJson(EncodeJSON(@{
+    @"message": failure.localizedDescription ?: @"lockForConfiguration failed",
+    @"domain": failure.domain ?: @"",
+    @"code": @(failure.code),
+  }));
+}
+
+static void Device_unlockForConfiguration(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "unlockForConfiguration");
+  if (!dev) return;
+  [dev unlockForConfiguration];
+  call.ReturnUndefined();
+}
+
+static void Device_hasTorch_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "hasTorch");
+  if (!dev) return;
+  call.ReturnBool(dev.hasTorch ? true : false);
+}
+
+static void Device_isTorchAvailable_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "isTorchAvailable");
+  if (!dev) return;
+  call.ReturnBool(dev.isTorchAvailable ? true : false);
+}
+
+static void Device_torchMode_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "torchMode");
+  if (!dev) return;
+  NSString* name = NameForCaptureTorchMode(dev.torchMode) ?: @"off";
+  call.ReturnString(name.UTF8String ?: "off");
+}
+
+static void Device_torchMode_Set(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "torchMode");
+  if (!dev) return;
+  NSString* s = nil;
+  if (!ReadEnumStringForAVSetter(call, "torchMode", NamesForCaptureTorchMode(), &s)) return;
+  AVCaptureTorchMode mode;
+  if (!CaptureTorchModeFromName(s, &mode)) {
+    call.Warn(EnumError(@"torchMode", s, NamesForCaptureTorchMode()));
+    return;
+  }
+  @try {
+    dev.torchMode = mode;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"torchMode", e);
+  }
+}
+
+static void Device_videoZoomFactor_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "videoZoomFactor");
+  if (!dev) return;
+  call.ReturnNumber((double)dev.videoZoomFactor);
+}
+
+static void Device_videoZoomFactor_Set(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "videoZoomFactor");
+  if (!dev) return;
+  double factor = 0;
+  if (!call.AsDouble(0, "videoZoomFactor", &factor)) return;
+  @try {
+    dev.videoZoomFactor = factor;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"videoZoomFactor", e);
+  }
+}
+
+static void Device_minAvailableVideoZoomFactor_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "minAvailableVideoZoomFactor");
+  if (!dev) return;
+  call.ReturnNumber((double)dev.minAvailableVideoZoomFactor);
+}
+
+static void Device_maxAvailableVideoZoomFactor_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "maxAvailableVideoZoomFactor");
+  if (!dev) return;
+  call.ReturnNumber((double)dev.maxAvailableVideoZoomFactor);
+}
+
+static void Device_rampToVideoZoomFactor(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "rampToVideoZoomFactor");
+  if (!dev) return;
+  if (!call.HasField(1, "withRate")) {
+    call.ThrowTypeError("rampToVideoZoomFactor needs options.withRate");
+    return;
+  }
+  double factor = 0;
+  double rate = 0;
+  if (!call.AsDouble(0, "rampToVideoZoomFactor", &factor)) return;
+  if (!call.ReadDoubleField(call.Arg(1), "withRate", "withRate", &rate)) return;
+  @try {
+    [dev rampToVideoZoomFactor:factor withRate:(float)rate];
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"rampToVideoZoomFactor", e);
+  }
+  call.ReturnUndefined();
+}
+
+static void Device_cancelVideoZoomRamp(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "cancelVideoZoomRamp");
+  if (!dev) return;
+  @try {
+    [dev cancelVideoZoomRamp];
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"cancelVideoZoomRamp", e);
+  }
+  call.ReturnUndefined();
+}
+
+static void Device_focusMode_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "focusMode");
+  if (!dev) return;
+  NSString* name = NameForCaptureFocusMode(dev.focusMode) ?: @"locked";
+  call.ReturnString(name.UTF8String ?: "locked");
+}
+
+static void Device_focusMode_Set(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev = SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "focusMode");
+  if (!dev) return;
+  NSString* s = nil;
+  if (!ReadEnumStringForAVSetter(call, "focusMode", NamesForCaptureFocusMode(), &s)) return;
+  AVCaptureFocusMode mode;
+  if (!CaptureFocusModeFromName(s, &mode)) {
+    call.Warn(EnumError(@"focusMode", s, NamesForCaptureFocusMode()));
+    return;
+  }
+  @try {
+    dev.focusMode = mode;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"focusMode", e);
+  }
+}
+
+static void Device_isFocusModeSupported(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "isFocusModeSupported");
+  if (!dev) return;
+  bool isStr = false;
+  NSString* s = ArgAsNSString(call, 0, &isStr);
+  AVCaptureFocusMode mode;
+  if (!isStr || !CaptureFocusModeFromName(s, &mode)) {
+    call.ThrowTypeError(
+        EnumError(@"isFocusModeSupported", DescribeArg(call, 0), NamesForCaptureFocusMode()));
+    return;
+  }
+  call.ReturnBool([dev isFocusModeSupported:mode] ? true : false);
+}
+
+static void Device_isFocusPointOfInterestSupported_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "isFocusPointOfInterestSupported");
+  if (!dev) return;
+  call.ReturnBool(dev.isFocusPointOfInterestSupported ? true : false);
+}
+
+static void Device_focusPointOfInterest_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "focusPointOfInterest");
+  if (!dev) return;
+  CGPoint p = dev.focusPointOfInterest;
+  double fields[2] = {(double)p.x, (double)p.y};
+  call.ReturnStruct("CGPoint", fields, 2);
+}
+
+static void Device_focusPointOfInterest_Set(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "focusPointOfInterest");
+  if (!dev) return;
+  CGPoint p;
+  if (!ReadPointArg(call, 0, "focusPointOfInterest", &p)) return;
+  @try {
+    dev.focusPointOfInterest = p;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"focusPointOfInterest", e);
+  }
+}
+
+static void Device_autoFocusRangeRestriction_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "autoFocusRangeRestriction");
+  if (!dev) return;
+  NSString* name = NameForCaptureRangeRestriction(dev.autoFocusRangeRestriction) ?: @"none";
+  call.ReturnString(name.UTF8String ?: "none");
+}
+
+static void Device_autoFocusRangeRestriction_Set(nacre::NativeCall& call, void*) {
+  AVCaptureDevice* dev =
+      SelfAVAs<AVCaptureDevice>(call, AVCaptureDevice.class, "autoFocusRangeRestriction");
+  if (!dev) return;
+  NSString* s = nil;
+  if (!ReadEnumStringForAVSetter(call, "autoFocusRangeRestriction",
+                                 NamesForCaptureRangeRestriction(), &s)) {
+    return;
+  }
+  AVCaptureAutoFocusRangeRestriction restriction;
+  if (!CaptureRangeRestrictionFromName(s, &restriction)) {
+    call.Warn(EnumError(@"autoFocusRangeRestriction", s, NamesForCaptureRangeRestriction()));
+    return;
+  }
+  @try {
+    dev.autoFocusRangeRestriction = restriction;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"autoFocusRangeRestriction", e);
+  }
+}
+
+// ---------------------------------------------------------------- AVCaptureDeviceInput
+
+static void DeviceInput_Ctor(nacre::NativeCall& call, void*) {
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureDevice", false, "AVCaptureDeviceInput", &ptr)) return;
+  AVCaptureDevice* dev = (__bridge AVCaptureDevice*)ptr;
+  NSError* failure = nil;
+  AVCaptureDeviceInput* input = [AVCaptureDeviceInput deviceInputWithDevice:dev error:&failure];
+  if (input == nil) {
+    NSString* detail = failure.localizedDescription ?: @"cannot open this camera";
+    call.ThrowError("NSError", (std::string("cannot open this camera: ") + detail.UTF8String));
+    return;
+  }
+  call.BindSelf({NacreKeep(input), "AVCaptureDeviceInput"});
+  call.Own("device", call.Arg(0));
+}
+
+static void DeviceInput_device_Get(nacre::NativeCall& call, void*) {
+  AVCaptureDeviceInput* input =
+      SelfAVAs<AVCaptureDeviceInput>(call, AVCaptureDeviceInput.class, "device");
+  if (!input) return;
+  call.ReturnOwnedNative("device", {NacreKeep(input.device), "AVCaptureDevice"});
+}
+
+// ---------------------------------------------------------------- AVCaptureMetadataOutput
+
+static void MetadataOutput_Ctor(nacre::NativeCall& call, void*) {
+  call.BindSelf({NacreKeep([AVCaptureMetadataOutput new]), "AVCaptureMetadataOutput"});
+}
+
+static void MetadataOutput_availableMetadataObjectTypes_Get(nacre::NativeCall& call, void*) {
+  AVCaptureMetadataOutput* output = SelfAVAs<AVCaptureMetadataOutput>(
+      call, AVCaptureMetadataOutput.class, "availableMetadataObjectTypes");
+  if (!output) return;
+  NSArray<NSString*>* names =
+      NamesOfConstants(MetadataTypeTable(), output.availableMetadataObjectTypes);
+  std::vector<std::string> vec;
+  vec.reserve(names.count);
+  for (NSString* n in names) vec.push_back(n.UTF8String ?: "");
+  call.ReturnStringArray(vec);
+}
+
+static void MetadataOutput_metadataObjectTypes_Get(nacre::NativeCall& call, void*) {
+  AVCaptureMetadataOutput* output = SelfAVAs<AVCaptureMetadataOutput>(
+      call, AVCaptureMetadataOutput.class, "metadataObjectTypes");
+  if (!output) return;
+  NSArray<NSString*>* names =
+      NamesOfConstants(MetadataTypeTable(), output.metadataObjectTypes ?: @[]);
+  std::vector<std::string> vec;
+  vec.reserve(names.count);
+  for (NSString* n in names) vec.push_back(n.UTF8String ?: "");
+  call.ReturnStringArray(vec);
+}
+
+static void MetadataOutput_metadataObjectTypes_Set(nacre::NativeCall& call, void*) {
+  AVCaptureMetadataOutput* output = SelfAVAs<AVCaptureMetadataOutput>(
+      call, AVCaptureMetadataOutput.class, "metadataObjectTypes");
+  if (!output) return;
+  std::vector<nacre::JsValue> items;
+  if (!call.AsJsArray(0, "metadataObjectTypes must be an array of type names", false, nullptr,
+                      &items)) {
+    return;
+  }
+  NSMutableArray<NSString*>* types = [NSMutableArray arrayWithCapacity:items.size()];
+  NSMutableArray<NSString*>* rawNames = [NSMutableArray arrayWithCapacity:items.size()];
+  for (nacre::JsValue item : items) {
+    id badVal = NSNull.null;
+    if (call.IsStringValue(item)) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(item, &u16)) return;
+      NSString* name = NSStringFromUtf16(u16);
+      NSString* t = ConstantNamed(MetadataTypeTable(), name);
+      if (t != nil) {
+        [types addObject:t];
+        [rawNames addObject:name];
+        continue;
+      }
+      badVal = name;
+    } else {
+      badVal = @(call.DescribeValue(item).c_str());
+    }
+    call.Warn(EnumError(@"metadataObjectTypes", badVal, ChoicesOf(MetadataTypeTable())));
+    return;
+  }
+  NSArray<NSString*>* available = output.availableMetadataObjectTypes;
+  for (NSUInteger i = 0; i < types.count; i++) {
+    if (![available containsObject:types[i]]) {
+      call.ThrowTypeError([NSString
+          stringWithFormat:@"metadataObjectTypes \"%@\" is not available now; read "
+                           @"availableMetadataObjectTypes first (it is empty until the output "
+                           @"is added to a session that has a camera input)",
+                           rawNames[i]]
+                              .UTF8String);
+      return;
+    }
+  }
+  @try {
+    output.metadataObjectTypes = types;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"metadataObjectTypes", e);
+  }
+}
+
+static void MetadataOutput_rectOfInterest_Get(nacre::NativeCall& call, void*) {
+  AVCaptureMetadataOutput* output =
+      SelfAVAs<AVCaptureMetadataOutput>(call, AVCaptureMetadataOutput.class, "rectOfInterest");
+  if (!output) return;
+  CGRect r = output.rectOfInterest;
+  double fields[4] = {(double)r.origin.x, (double)r.origin.y, (double)r.size.width,
+                      (double)r.size.height};
+  call.ReturnStruct("CGRect", fields, 4);
+}
+
+static void MetadataOutput_rectOfInterest_Set(nacre::NativeCall& call, void*) {
+  AVCaptureMetadataOutput* output =
+      SelfAVAs<AVCaptureMetadataOutput>(call, AVCaptureMetadataOutput.class, "rectOfInterest");
+  if (!output) return;
+  CGRect r;
+  if (!ReadRectArg(call, 0, "rectOfInterest", &r)) return;
+  @try {
+    output.rectOfInterest = r;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"rectOfInterest", e);
+  }
+}
+
+static void MetadataOutput_Static_describeBatch(nacre::NativeCall& call, void*) {
+  void* ptr = call.ArgCount() > 0 ? call.RawNativePtr(call.Arg(0)) : nullptr;
+  id obj = ptr ? (__bridge id)ptr : nil;
+  if (![obj isKindOfClass:NacreMetadataBatch.class]) {
+    call.ThrowTypeError("describeBatch needs a metadata batch");
+    return;
+  }
+  NSMutableArray* list = [NSMutableArray array];
+  for (AVMetadataObject* o in ((NacreMetadataBatch*)obj).objects) {
+    [list addObject:DescribeMetadata(o) ?: (id)NSNull.null];
+  }
+  call.ReturnJson(EncodeJSON(list));
+}
+
+// ---------------------------------------------------------------- AVCaptureSession
+
+static void Session_Ctor(nacre::NativeCall& call, void*) {
+  call.BindSelf({NacreKeep([AVCaptureSession new]), "AVCaptureSession"});
+}
+
+static void SyncSessionIO(nacre::NativeCall& call, AVCaptureSession* session, BOOL isOutputs,
+                          bool returnArray) {
+  std::vector<nacre::NativeObjectRef> refs;
+  std::vector<nacre::JsValue> owned;
+  if (isOutputs) {
+    for (AVCaptureOutput* output in session.outputs) {
+      nacre::NativeObjectRef ref{NacreKeep(output), OutputClassName(output)};
+      refs.push_back(ref);
+      owned.push_back(call.WrapObject(ref));
+    }
+    call.OwnAll("outputs", owned);
+  } else {
+    for (AVCaptureInput* input in session.inputs) {
+      nacre::NativeObjectRef ref{NacreKeep(input), InputClassName(input)};
+      refs.push_back(ref);
+      owned.push_back(call.WrapObject(ref));
+    }
+    call.OwnAll("inputs", owned);
+  }
+  if (returnArray) call.ReturnNativeArray(refs);
+}
+
+static void Session_inputs_Get(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session = SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "inputs");
+  if (!session) return;
+  SyncSessionIO(call, session, NO, true);
+}
+
+static void Session_outputs_Get(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session = SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "outputs");
+  if (!session) return;
+  SyncSessionIO(call, session, YES, true);
+}
+
+static void Session_sessionPreset_Get(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "sessionPreset");
+  if (!session) return;
+  NSString* name = NameOfConstant(PresetTable(), session.sessionPreset) ?: session.sessionPreset;
+  call.ReturnString(name.UTF8String ?: "");
+}
+
+static void Session_sessionPreset_Set(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "sessionPreset");
+  if (!session) return;
+  NSString* s = nil;
+  if (!ReadEnumStringForAVSetter(call, "sessionPreset", ChoicesOf(PresetTable()), &s)) return;
+  NSString* preset = ConstantNamed(PresetTable(), s);
+  if (preset == nil) {
+    call.Warn(EnumError(@"sessionPreset", s, ChoicesOf(PresetTable())));
+    return;
+  }
+  if (![session canSetSessionPreset:preset]) {
+    call.ThrowTypeError([NSString
+        stringWithFormat:@"sessionPreset \"%@\" is not supported by this session's current inputs "
+                         @"and outputs",
+                         s]
+                            .UTF8String);
+    return;
+  }
+  @try {
+    session.sessionPreset = preset;
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"sessionPreset", e);
+  }
+}
+
+static void Session_isRunning_Get(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session = SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "isRunning");
+  if (!session) return;
+  call.ReturnBool(session.isRunning ? true : false);
+}
+
+static void Session_isInterrupted_Get(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "isInterrupted");
+  if (!session) return;
+  call.ReturnBool(session.isInterrupted ? true : false);
+}
+
+static void Session_canSetSessionPreset(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "canSetSessionPreset");
+  if (!session) return;
+  bool isStr = false;
+  NSString* s = ArgAsNSString(call, 0, &isStr);
+  NSString* preset = isStr && s != nil ? ConstantNamed(PresetTable(), s) : nil;
+  if (preset == nil) {
+    call.ThrowTypeError(
+        EnumError(@"canSetSessionPreset", DescribeArg(call, 0), ChoicesOf(PresetTable())));
+    return;
+  }
+  call.ReturnBool([session canSetSessionPreset:preset] ? true : false);
+}
+
+static void Session_canAddInput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "canAddInput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureInput", false, "canAddInput", &ptr)) return;
+  call.ReturnBool([session canAddInput:(__bridge AVCaptureInput*)ptr] ? true : false);
+}
+
+static void Session_addInput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session = SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "addInput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureInput", false, "addInput", &ptr)) return;
+  AVCaptureInput* input = (__bridge AVCaptureInput*)ptr;
+  if (![session canAddInput:input]) {
+    call.ThrowTypeError("addInput: this input cannot be added to the session (check canAddInput() first)");
+    return;
+  }
+  @try {
+    [session addInput:input];
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"addInput", e);
+    return;
+  }
+  SyncSessionIO(call, session, NO, false);
+  call.ReturnUndefined();
+}
+
+static void Session_removeInput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "removeInput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureInput", false, "removeInput", &ptr)) return;
+  [session removeInput:(__bridge AVCaptureInput*)ptr];
+  SyncSessionIO(call, session, NO, false);
+  call.ReturnUndefined();
+}
+
+static void Session_canAddOutput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "canAddOutput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureOutput", false, "canAddOutput", &ptr)) return;
+  call.ReturnBool([session canAddOutput:(__bridge AVCaptureOutput*)ptr] ? true : false);
+}
+
+static void Session_addOutput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session = SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "addOutput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureOutput", false, "addOutput", &ptr)) return;
+  AVCaptureOutput* output = (__bridge AVCaptureOutput*)ptr;
+  if (![session canAddOutput:output]) {
+    call.ThrowTypeError(
+        "addOutput: this output cannot be added to the session (check canAddOutput() first)");
+    return;
+  }
+  @try {
+    [session addOutput:output];
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"addOutput", e);
+    return;
+  }
+  SyncSessionIO(call, session, YES, false);
+  call.ReturnUndefined();
+}
+
+static void Session_removeOutput(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "removeOutput");
+  if (!session) return;
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureOutput", false, "removeOutput", &ptr)) return;
+  [session removeOutput:(__bridge AVCaptureOutput*)ptr];
+  SyncSessionIO(call, session, YES, false);
+  call.ReturnUndefined();
+}
+
+static void Session_beginConfiguration(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "beginConfiguration");
+  if (!session) return;
+  [session beginConfiguration];
+  call.ReturnUndefined();
+}
+
+static void Session_commitConfiguration(nacre::NativeCall& call, void*) {
+  AVCaptureSession* session =
+      SelfAVAs<AVCaptureSession>(call, AVCaptureSession.class, "commitConfiguration");
+  if (!session) return;
+  @try {
+    [session commitConfiguration];
+  } @catch (NSException* e) {
+    ThrowRefusal(call, @"commitConfiguration", e);
+  }
+  call.ReturnUndefined();
 }
 
 static bool AVCaptureCallAsync(id object, const std::string& name, const std::string& argsJSON,
@@ -942,123 +1240,118 @@ static bool AVCaptureCallAsync(id object, const std::string& name, const std::st
     }
     return false;
   }
-  if ([object isKindOfClass:NacreAVCaptureAccess.class] && name == "requestAccessForMediaType:") {
-    NSArray* args = DecodeJSON(argsJSON);
-    id mediaType = [args isKindOfClass:NSArray.class] && args.count > 0 ? args[0] : nil;
-    std::string error;
-    if (!RequireVideo(mediaType, @"requestAccessForMediaType", &error)) {
-      NacreAsyncResult* r = [NacreAsyncResult new];
-      r.isError = YES;
-      r.errorName = @"TypeError";
-      r.errorMessage = @(error.c_str());
-      done(r);
-      return true;
-    }
-    [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo
-                             completionHandler:^(BOOL granted) {
-                               NacreAsyncResult* r = [NacreAsyncResult new];
-                               r.boolValue = granted;
-                               done(r);
-                             }];
-    return true;
-  }
   return false;
 }
 
-// ---------------------------------------------------------------- Construction
+// ---------------------------------------------------------------- AVCaptureVideoPreviewLayer
 
-static bool AVCaptureConstruct(const std::string& className, const NacreArgs& args,
-                               nacre::NativeObjectRef* out, std::string* error) {
-  if (className == "AVCaptureSession") {
-    *out = {NacreKeep([AVCaptureSession new]), className};
-    return true;
-  }
-  if (className == "AVCaptureMetadataOutput") {
-    *out = {NacreKeep([AVCaptureMetadataOutput new]), className};
-    return true;
-  }
-  if (className == "AVCaptureDeviceInput") {
-    id device = args.object(0);
-    if (![device isKindOfClass:AVCaptureDevice.class]) {
-      *error = "AVCaptureDeviceInput needs an AVCaptureDevice";
-      return true;
-    }
-    NSError* failure = nil;
-    AVCaptureDeviceInput* input = [AVCaptureDeviceInput deviceInputWithDevice:device error:&failure];
-    if (input == nil) {
-      *error = (failure.localizedDescription ?: @"cannot open this camera").UTF8String;
-      return true;
-    }
-    *out = {NacreKeep(input), className};
-    return true;
-  }
-  if (className == "AVCaptureVideoPreviewLayer") {
-    id session = args.object(0);
-    if (![session isKindOfClass:AVCaptureSession.class]) {
-      *error = "AVCaptureVideoPreviewLayer needs an AVCaptureSession";
-      return true;
-    }
-    *out = {NacreKeep([[AVCaptureVideoPreviewLayer alloc] initWithSession:session]), className};
-    return true;
-  }
-  return false;
+static void PreviewLayer_Ctor(nacre::NativeCall& call, void*) {
+  void* ptr = nullptr;
+  if (!call.AsNative(0, "AVCaptureSession", false, "AVCaptureVideoPreviewLayer", &ptr)) return;
+  AVCaptureSession* session = (__bridge AVCaptureSession*)ptr;
+  AVCaptureVideoPreviewLayer* layer = [[AVCaptureVideoPreviewLayer alloc] initWithSession:session];
+  call.BindSelf({NacreKeep(layer), "AVCaptureVideoPreviewLayer"});
+  call.Own("session", call.Arg(0));
 }
 
-// ---------------------------------------------------------------- Class methods
-
-static bool AVCaptureClassCall(const std::string& className, NSString* sel, const NacreArgs& args,
-                               std::string* out, std::string* error) {
-  if (className != "AVCaptureDevice") return false;
-  if ([sel isEqualToString:@"authorizationStatusForMediaType:"]) {
-    if (!RequireVideo(args.value(0), @"authorizationStatusForMediaType", error)) return true;
-    AVAuthorizationStatus status = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
-    *out = EncodeJSON(NameForCaptureAuthorizationStatus(status) ?: @"notDetermined");
-    return true;
-  }
-  return false;
+static void PreviewLayer_session_Get(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer =
+      SelfAVAs<AVCaptureVideoPreviewLayer>(call, AVCaptureVideoPreviewLayer.class, "session");
+  if (!layer) return;
+  call.ReturnOwnedNative("session", {NacreKeep(layer.session), "AVCaptureSession"});
 }
 
-static bool AVCaptureClassCallObject(const std::string& className, NSString* sel,
-                                     const NacreArgs& args, nacre::NativeObjectRef* out,
-                                     std::string* error) {
-  if (className != "AVCaptureDevice") return false;
-  if ([sel isEqualToString:@"defaultDeviceWithMediaType:"]) {
-    if (!RequireVideo(args.value(0), @"defaultDeviceWithMediaType", error)) return true;
-    *out = {NacreKeep([AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo]), "AVCaptureDevice"};
-    return true;
-  }
-  // Arguments: device type, media type (null means unrestricted), position. The JS side has already
-  // filled in the defaults
-  if ([sel isEqualToString:@"defaultDeviceWithDeviceType:mediaType:position:"]) {
-    NSString* type = ConstantNamed(DeviceTypeTable(), args.value(0));
-    if (type == nil) {
-      *error = EnumError(@"defaultDeviceWithDeviceType", args.value(0), ChoicesOf(DeviceTypeTable()));
-      return true;
-    }
-    id mediaType = args.value(1);
-    if (mediaType != nil && mediaType != NSNull.null &&
-        !RequireVideo(mediaType, @"defaultDeviceWithDeviceType mediaType", error)) {
-      return true;
-    }
-    AVCaptureDevicePosition position;
-    if (!CaptureDevicePositionFromName(args.value(2), &position)) {
-      *error = EnumError(@"defaultDeviceWithDeviceType position", args.value(2),
-                         NamesForCaptureDevicePosition());
-      return true;
-    }
-    AVMediaType media = (mediaType == nil || mediaType == NSNull.null) ? nil : AVMediaTypeVideo;
-    *out = {NacreKeep([AVCaptureDevice defaultDeviceWithDeviceType:type mediaType:media position:position]),
-            "AVCaptureDevice"};
-    return true;
-  }
-  return false;
+static void PreviewLayer_session_Set(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer =
+      SelfAVAs<AVCaptureVideoPreviewLayer>(call, AVCaptureVideoPreviewLayer.class, "session");
+  if (!layer) return;
+  void* ptr = nullptr;
+  if (!call.AsNativeSetter(0, "AVCaptureSession", true, "session", &ptr)) return;
+  layer.session = (__bridge AVCaptureSession*)ptr;
+  call.Own("session", ptr ? call.Arg(0) : nacre::JsValue{nullptr});
 }
 
-static nacre::NativeObjectRef AVCaptureClassObject(const std::string& className, const std::string& name) {
-  if (className == "AVCaptureDevice" && name == "nacre:access") {
-    return {NacreKeep(NacreAVCaptureAccess.shared), "NacreAVCaptureAccess"};
+static void PreviewLayer_videoGravity_Get(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer =
+      SelfAVAs<AVCaptureVideoPreviewLayer>(call, AVCaptureVideoPreviewLayer.class, "videoGravity");
+  if (!layer) return;
+  NSString* name = NameOfConstant(GravityTable(), layer.videoGravity) ?: @"resizeAspect";
+  call.ReturnString(name.UTF8String ?: "resizeAspect");
+}
+
+static void PreviewLayer_videoGravity_Set(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer =
+      SelfAVAs<AVCaptureVideoPreviewLayer>(call, AVCaptureVideoPreviewLayer.class, "videoGravity");
+  if (!layer) return;
+  NSString* s = nil;
+  if (!ReadEnumStringForAVSetter(call, "videoGravity", ChoicesOf(GravityTable()), &s)) return;
+  NSString* gravity = ConstantNamed(GravityTable(), s);
+  if (gravity == nil) {
+    call.Warn(EnumError(@"videoGravity", s, ChoicesOf(GravityTable())));
+    return;
   }
-  return {};
+  layer.videoGravity = gravity;
+}
+
+static void PreviewLayer_transformMetadataObject(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer = SelfAVAs<AVCaptureVideoPreviewLayer>(
+      call, AVCaptureVideoPreviewLayer.class, "transformedMetadataObjectForMetadataObject");
+  if (!layer) return;
+  void* batchPtr = call.ArgCount() > 0 ? call.RawNativePtr(call.Arg(0)) : nullptr;
+  id batchObj = batchPtr ? (__bridge id)batchPtr : nil;
+  if (![batchObj isKindOfClass:NacreMetadataBatch.class]) {
+    call.ThrowTypeError("transformedMetadataObjectForMetadataObject needs an object from a detect event");
+    return;
+  }
+  double indexNum = 0;
+  if (!call.AsDouble(1, "transformedMetadataObjectForMetadataObject", &indexNum)) return;
+  const NSInteger i = static_cast<NSInteger>(indexNum);
+  NSArray<AVMetadataObject*>* objects = ((NacreMetadataBatch*)batchObj).objects;
+  if (i < 0 || i >= (NSInteger)objects.count) {
+    call.ThrowTypeError("transformedMetadataObjectForMetadataObject needs an object from a detect event");
+    return;
+  }
+  AVMetadataObject* moved = [layer transformedMetadataObjectForMetadataObject:objects[i]];
+  NacreMetadataBatch* result = nil;
+  if (moved != nil && DescribeMetadata(moved) != nil) {
+    result = [NacreMetadataBatch new];
+    result.objects = @[moved];
+  }
+  call.ReturnNative({NacreKeep(result), "NSObject"});
+}
+
+static void PreviewLayer_metadataOutputRectOfInterestForRect(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer = SelfAVAs<AVCaptureVideoPreviewLayer>(
+      call, AVCaptureVideoPreviewLayer.class, "metadataOutputRectOfInterestForRect");
+  if (!layer) return;
+  CGRect rect;
+  if (!ReadRectArg(call, 0, "metadataOutputRectOfInterestForRect", &rect)) return;
+  CGRect out = [layer metadataOutputRectOfInterestForRect:rect];
+  double fields[4] = {(double)out.origin.x, (double)out.origin.y, (double)out.size.width,
+                      (double)out.size.height};
+  call.ReturnStruct("CGRect", fields, 4);
+}
+
+static void PreviewLayer_captureDevicePointOfInterestForPoint(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer = SelfAVAs<AVCaptureVideoPreviewLayer>(
+      call, AVCaptureVideoPreviewLayer.class, "captureDevicePointOfInterestForPoint");
+  if (!layer) return;
+  CGPoint p;
+  if (!ReadPointArg(call, 0, "captureDevicePointOfInterestForPoint", &p)) return;
+  CGPoint out = [layer captureDevicePointOfInterestForPoint:p];
+  double fields[2] = {(double)out.x, (double)out.y};
+  call.ReturnStruct("CGPoint", fields, 2);
+}
+
+static void PreviewLayer_pointForCaptureDevicePointOfInterest(nacre::NativeCall& call, void*) {
+  AVCaptureVideoPreviewLayer* layer = SelfAVAs<AVCaptureVideoPreviewLayer>(
+      call, AVCaptureVideoPreviewLayer.class, "pointForCaptureDevicePointOfInterest");
+  if (!layer) return;
+  CGPoint p;
+  if (!ReadPointArg(call, 0, "pointForCaptureDevicePointOfInterest", &p)) return;
+  CGPoint out = [layer pointForCaptureDevicePointOfInterest:p];
+  double fields[2] = {(double)out.x, (double)out.y};
+  call.ReturnStruct("CGPoint", fields, 2);
 }
 
 // ---------------------------------------------------------------- Events
@@ -1099,6 +1392,142 @@ static NacreSubscribed AVCaptureSubscribe(id object, NSString* type, BOOL on, st
   return false;
 }
 
+static void RegisterAVCaptureClasses() {
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureDevice";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint =
+        "uses defaultDeviceWithMediaType or defaultDeviceWithDeviceType, not new";
+    def.static_methods = {
+        {"authorizationStatusForMediaType", Device_Static_authorizationStatusForMediaType, nullptr},
+        {"__requestAccessForMediaType", Device_Static_requestAccessForMediaType, nullptr},
+        {"defaultDeviceWithMediaType", Device_Static_defaultDeviceWithMediaType, nullptr},
+        {"defaultDeviceWithDeviceType", Device_Static_defaultDeviceWithDeviceType, nullptr},
+    };
+    def.properties = {
+        {"uniqueID", Device_uniqueID_Get, nullptr, nullptr},
+        {"localizedName", Device_localizedName_Get, nullptr, nullptr},
+        {"position", Device_position_Get, nullptr, nullptr},
+        {"hasTorch", Device_hasTorch_Get, nullptr, nullptr},
+        {"isTorchAvailable", Device_isTorchAvailable_Get, nullptr, nullptr},
+        {"torchMode", Device_torchMode_Get, Device_torchMode_Set, nullptr},
+        {"videoZoomFactor", Device_videoZoomFactor_Get, Device_videoZoomFactor_Set, nullptr},
+        {"minAvailableVideoZoomFactor", Device_minAvailableVideoZoomFactor_Get, nullptr, nullptr},
+        {"maxAvailableVideoZoomFactor", Device_maxAvailableVideoZoomFactor_Get, nullptr, nullptr},
+        {"focusMode", Device_focusMode_Get, Device_focusMode_Set, nullptr},
+        {"isFocusPointOfInterestSupported", Device_isFocusPointOfInterestSupported_Get, nullptr,
+         nullptr},
+        {"focusPointOfInterest", Device_focusPointOfInterest_Get,
+         Device_focusPointOfInterest_Set, nullptr},
+        {"autoFocusRangeRestriction", Device_autoFocusRangeRestriction_Get,
+         Device_autoFocusRangeRestriction_Set, nullptr},
+    };
+    def.methods = {
+        {"__lockForConfigurationRaw", Device_lockForConfigurationRaw, nullptr},
+        {"unlockForConfiguration", Device_unlockForConfiguration, nullptr},
+        {"isFocusModeSupported", Device_isFocusModeSupported, nullptr},
+        {"rampToVideoZoomFactor", Device_rampToVideoZoomFactor, nullptr},
+        {"cancelVideoZoomRamp", Device_cancelVideoZoomRamp, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureInput";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is an abstract base class; use AVCaptureDeviceInput";
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureDeviceInput";
+    def.super_name = "AVCaptureInput";
+    def.constructable = true;
+    def.ctor = DeviceInput_Ctor;
+    def.properties = {
+        {"device", DeviceInput_device_Get, nullptr, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureOutput";
+    def.super_name = "NSObject";
+    def.constructable = false;
+    def.unconstructable_hint = "is an abstract base class; use AVCaptureMetadataOutput";
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureMetadataOutput";
+    def.super_name = "AVCaptureOutput";
+    def.constructable = true;
+    def.ctor = MetadataOutput_Ctor;
+    def.static_methods = {
+        {"__describeBatch", MetadataOutput_Static_describeBatch, nullptr},
+    };
+    def.properties = {
+        {"availableMetadataObjectTypes", MetadataOutput_availableMetadataObjectTypes_Get, nullptr,
+         nullptr},
+        {"metadataObjectTypes", MetadataOutput_metadataObjectTypes_Get,
+         MetadataOutput_metadataObjectTypes_Set, nullptr},
+        {"rectOfInterest", MetadataOutput_rectOfInterest_Get, MetadataOutput_rectOfInterest_Set,
+         nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureSession";
+    def.super_name = "NSObject";
+    def.constructable = true;
+    def.ctor = Session_Ctor;
+    def.properties = {
+        {"inputs", Session_inputs_Get, nullptr, nullptr},
+        {"outputs", Session_outputs_Get, nullptr, nullptr},
+        {"sessionPreset", Session_sessionPreset_Get, Session_sessionPreset_Set, nullptr},
+        {"isRunning", Session_isRunning_Get, nullptr, nullptr},
+        {"isInterrupted", Session_isInterrupted_Get, nullptr, nullptr},
+    };
+    def.methods = {
+        {"canSetSessionPreset", Session_canSetSessionPreset, nullptr},
+        {"canAddInput", Session_canAddInput, nullptr},
+        {"addInput", Session_addInput, nullptr},
+        {"removeInput", Session_removeInput, nullptr},
+        {"canAddOutput", Session_canAddOutput, nullptr},
+        {"addOutput", Session_addOutput, nullptr},
+        {"removeOutput", Session_removeOutput, nullptr},
+        {"beginConfiguration", Session_beginConfiguration, nullptr},
+        {"commitConfiguration", Session_commitConfiguration, nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+  {
+    nacre::NativeClassDef def;
+    def.name = "AVCaptureVideoPreviewLayer";
+    def.super_name = "CALayer";
+    def.constructable = true;
+    def.ctor = PreviewLayer_Ctor;
+    def.properties = {
+        {"session", PreviewLayer_session_Get, PreviewLayer_session_Set, nullptr},
+        {"videoGravity", PreviewLayer_videoGravity_Get, PreviewLayer_videoGravity_Set, nullptr},
+    };
+    def.methods = {
+        {"__transformMetadataObject", PreviewLayer_transformMetadataObject, nullptr},
+        {"metadataOutputRectOfInterestForRect", PreviewLayer_metadataOutputRectOfInterestForRect,
+         nullptr},
+        {"captureDevicePointOfInterestForPoint", PreviewLayer_captureDevicePointOfInterestForPoint,
+         nullptr},
+        {"pointForCaptureDevicePointOfInterest", PreviewLayer_pointForCaptureDevicePointOfInterest,
+         nullptr},
+    };
+    NacreRegisterNativeClass(std::move(def));
+  }
+}
+
 }  // namespace nacre_bridge
 
 // ---- Registration ----
@@ -1106,23 +1535,12 @@ static NacreSubscribed AVCaptureSubscribe(id object, NSString* type, BOOL on, st
 @end
 @implementation NacreAVCaptureRegistration
 + (void)load {
+  nacre_bridge::RegisterAVCaptureClasses();
   nacre_bridge::NacreDomain d;
   d.name = "av-capture";
   d.classes = {AVCaptureDevice.class, AVCaptureInput.class, AVCaptureOutput.class,
-               AVCaptureSession.class, AVCaptureVideoPreviewLayer.class, NacreMetadataBatch.class,
-               NacreAVCaptureAccess.class};
-  d.read = nacre_bridge::ReadAVCaptureProperty;
-  d.write = nacre_bridge::WriteAVCaptureProperty;
-  d.readObject = nacre_bridge::ReadAVCaptureObjectProperty;
-  d.writeObject = nacre_bridge::WriteAVCaptureObjectProperty;
-  d.readObjectArray = nacre_bridge::ReadAVCaptureObjectArray;
-  d.call = nacre_bridge::AVCaptureCall;
-  d.callObject = nacre_bridge::AVCaptureCallObject;
+               AVCaptureSession.class, AVCaptureVideoPreviewLayer.class};
   d.callAsync = nacre_bridge::AVCaptureCallAsync;
-  d.construct = nacre_bridge::AVCaptureConstruct;
-  d.classCall = nacre_bridge::AVCaptureClassCall;
-  d.classCallObject = nacre_bridge::AVCaptureClassCallObject;
-  d.classObject = nacre_bridge::AVCaptureClassObject;
   d.subscribe = nacre_bridge::AVCaptureSubscribe;
   nacre_bridge::NacreRegisterDomain(d);
   nacre_bridge::NacreRegisterBuiltinParts(self);

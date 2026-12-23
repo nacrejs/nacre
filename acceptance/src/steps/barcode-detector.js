@@ -1,3 +1,5 @@
+import { iosMajor, isSimulator } from '../support.js';
+
 // Recognizing barcodes in an image: BarcodeDetector (core, following the Web's Shape Detection
 // API).
 //
@@ -118,7 +120,18 @@ export async function stepBarcodeDetector(ctx) {
   // ---- One code ----
   const pending = detector.detect(one);
   assert('detect：返回 Promise', pending instanceof Promise, true);
-  const found = await pending;
+  /** @type {DetectedBarcode[]} */
+  let found;
+  try {
+    found = await pending;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (isSimulator() && iosMajor() < 26 && message.includes('inference context')) {
+      console.log('  ! iOS 26 以下模拟器不支持 Vision 推理上下文（' + message + '），条码识别未验证');
+      return;
+    }
+    throw err;
+  }
   assert('detect：一个码的图认出一个', found.length, 1);
   const code = found[0];
   if (code !== undefined) {

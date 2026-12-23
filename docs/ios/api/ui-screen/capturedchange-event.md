@@ -36,7 +36,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 盖在内容上的一层，录屏时显示
   const cover = new UIView();
-  cover.backgroundColor = 'systemBackground';
+  cover.backgroundColor = UIColor.systemBackgroundColor;
   cover.frame = screen.bounds;
   cover.isHidden = !screen.isCaptured;
   page.view.addSubview(cover);

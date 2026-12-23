@@ -1,0 +1,161 @@
+{
+  "classes": [
+    "UIGestureRecognizer",
+    "UITapGestureRecognizer",
+    "UILongPressGestureRecognizer",
+    "UIPanGestureRecognizer",
+    "UIPinchGestureRecognizer",
+    "UIRotationGestureRecognizer",
+    "UISwipeGestureRecognizer",
+    "UIScreenEdgePanGestureRecognizer"
+  ],
+  "include": {
+    "UIGestureRecognizer": [
+      "state",
+      "isEnabled",
+      "cancelsTouchesInView",
+      "delaysTouchesBegan",
+      "delaysTouchesEnded",
+      "numberOfTouches",
+      "requireGestureRecognizerToFail"
+    ],
+    "UITapGestureRecognizer": [],
+    "UILongPressGestureRecognizer": [],
+    "UIPanGestureRecognizer": [
+      "allowedScrollTypesMask",
+      "translationInView",
+      "velocityInView"
+    ],
+    "UIPinchGestureRecognizer": [
+      "scale",
+      "velocity"
+    ],
+    "UIRotationGestureRecognizer": [
+      "rotation",
+      "velocity"
+    ],
+    "UISwipeGestureRecognizer": [
+      "direction"
+    ],
+    "UIScreenEdgePanGestureRecognizer": []
+  },
+  "customCtor": {
+    "UIGestureRecognizer": "NacreGestureNative_UIGestureRecognizer_Ctor"
+  },
+  "overrides": {
+    "methods": {
+      "UIGestureRecognizer": {
+        "requireGestureRecognizerToFail:": {
+          "owns": "none",
+          "why": "UIKit does not retain either recognizer strongly; each is held by its view"
+        }
+      },
+      "UIPanGestureRecognizer": {
+        "translationInView:": {
+          "owns": "none",
+          "why": "only uses the view's coordinate space for conversion"
+        },
+        "velocityInView:": {
+          "owns": "none",
+          "why": "only uses the view's coordinate space for conversion"
+        }
+      }
+    }
+  },
+  "preambleDts": [
+    "type UIRectEdge = 'top' | 'left' | 'bottom' | 'right';",
+    "declare class UIGestureRecognizerEvent extends Event {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIGestureRecognizerEvent, 'location' | 'numberOfTouches'>>);",
+    "  readonly location: CGPoint | null;",
+    "  readonly numberOfTouches: number;",
+    "}",
+    "declare class UIPanGestureRecognizerEvent extends UIGestureRecognizerEvent {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIPanGestureRecognizerEvent, 'location' | 'numberOfTouches' | 'translation' | 'velocity'>>);",
+    "  readonly translation: CGPoint | null;",
+    "  readonly velocity: CGPoint | null;",
+    "}",
+    "declare class UIPinchGestureRecognizerEvent extends UIGestureRecognizerEvent {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIPinchGestureRecognizerEvent, 'location' | 'numberOfTouches' | 'scale' | 'velocity'>>);",
+    "  readonly scale: number;",
+    "  readonly velocity: number;",
+    "}",
+    "declare class UIRotationGestureRecognizerEvent extends UIGestureRecognizerEvent {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIRotationGestureRecognizerEvent, 'location' | 'numberOfTouches' | 'rotation' | 'velocity'>>);",
+    "  readonly rotation: number;",
+    "  readonly velocity: number;",
+    "}",
+    "interface UIGestureRecognizerEventMap {",
+    "  'beforebegin': UIGestureRecognizerEvent;",
+    "  'began': UIGestureRecognizerEvent;",
+    "  'changed': UIGestureRecognizerEvent;",
+    "  'ended': UIGestureRecognizerEvent;",
+    "  'cancelled': UIGestureRecognizerEvent;",
+    "}",
+    "interface UIPanGestureRecognizerEventMap extends UIGestureRecognizerEventMap {",
+    "  'began': UIPanGestureRecognizerEvent;",
+    "  'changed': UIPanGestureRecognizerEvent;",
+    "  'ended': UIPanGestureRecognizerEvent;",
+    "  'cancelled': UIPanGestureRecognizerEvent;",
+    "}",
+    "interface UIPinchGestureRecognizerEventMap extends UIGestureRecognizerEventMap {",
+    "  'began': UIPinchGestureRecognizerEvent;",
+    "  'changed': UIPinchGestureRecognizerEvent;",
+    "  'ended': UIPinchGestureRecognizerEvent;",
+    "  'cancelled': UIPinchGestureRecognizerEvent;",
+    "}",
+    "interface UIRotationGestureRecognizerEventMap extends UIGestureRecognizerEventMap {",
+    "  'began': UIRotationGestureRecognizerEvent;",
+    "  'changed': UIRotationGestureRecognizerEvent;",
+    "  'ended': UIRotationGestureRecognizerEvent;",
+    "  'cancelled': UIRotationGestureRecognizerEvent;",
+    "}"
+  ],
+  "extraDts": {
+    "UIGestureRecognizer": [
+      "readonly view: UIView | null;",
+      "get recognizesSimultaneouslyWith(): UIGestureRecognizer[];",
+      "set recognizesSimultaneouslyWith(value: readonly UIGestureRecognizer[]);",
+      "addEventListener<K extends keyof UIGestureRecognizerEventMap>(type: K, callback: ((event: UIGestureRecognizerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIGestureRecognizerEventMap>(type: K, callback: ((event: UIGestureRecognizerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UITapGestureRecognizer": [
+      "numberOfTapsRequired: number;",
+      "numberOfTouchesRequired: number;"
+    ],
+    "UILongPressGestureRecognizer": [
+      "minimumPressDuration: number;",
+      "allowableMovement: number;",
+      "numberOfTapsRequired: number;",
+      "numberOfTouchesRequired: number;"
+    ],
+    "UIPanGestureRecognizer": [
+      "minimumNumberOfTouches: number;",
+      "maximumNumberOfTouches: number;",
+      "setTranslation(translation: CGPointLike, options: { inView: UIView | null }): void;",
+      "addEventListener<K extends keyof UIPanGestureRecognizerEventMap>(type: K, callback: ((event: UIPanGestureRecognizerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIPanGestureRecognizerEventMap>(type: K, callback: ((event: UIPanGestureRecognizerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UIPinchGestureRecognizer": [
+      "addEventListener<K extends keyof UIPinchGestureRecognizerEventMap>(type: K, callback: ((event: UIPinchGestureRecognizerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIPinchGestureRecognizerEventMap>(type: K, callback: ((event: UIPinchGestureRecognizerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UIRotationGestureRecognizer": [
+      "addEventListener<K extends keyof UIRotationGestureRecognizerEventMap>(type: K, callback: ((event: UIRotationGestureRecognizerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIRotationGestureRecognizerEventMap>(type: K, callback: ((event: UIRotationGestureRecognizerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UISwipeGestureRecognizer": [
+      "numberOfTouchesRequired: number;"
+    ],
+    "UIScreenEdgePanGestureRecognizer": [
+      "edges: UIRectEdge[];"
+    ]
+  }
+}

@@ -26,7 +26,7 @@ native: UITextField.attributedPlaceholder
 ```js
 const field = new UITextField();
 field.attributedPlaceholder = new NSAttributedString('请输入手机号', {
-  foregroundColor: 'systemOrange',
+  foregroundColor: UIColor.systemOrangeColor,
 });
 console.log(field.placeholder);
 ```

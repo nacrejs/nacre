@@ -125,7 +125,7 @@ Hello from Nacre
 
 ### 选哪个模拟器
 
-App 只能在 iPhone 的模拟器上跑，模拟器的 iOS 版本不能低于 App 最低支持的版本（`nacre.config.json` 的 `deploymentTarget`，默认 26）。符合的模拟器里，已经开着的优先，都没开就用 Xcode 列出的第一个。
+App 只能在 iPhone 的模拟器上跑，模拟器的 iOS 版本不能低于 App 最低支持的版本（`nacre.config.json` 的 `deploymentTarget`，默认 18）。符合的模拟器里，已经开着的优先，都没开就用 Xcode 列出的第一个。
 
 `--target` 指定一个，写模拟器的名字或者 UDID：
 
@@ -136,7 +136,7 @@ npx nacre run --target "iPhone 17 Pro"
 没有符合的模拟器时报错，说明去哪里装：
 
 ```
-nacre: no iPhone simulator with iOS 26 or later. Add an iPhone simulator in Xcode: install the iOS 26 simulator in Xcode > Settings > Components if it is not there, then add an iPhone in Window > Devices and Simulators
+nacre: no iPhone simulator with iOS 18 or later. Add an iPhone simulator in Xcode: install the iOS 18 simulator in Xcode > Settings > Components if it is not there, then add an iPhone in Window > Devices and Simulators
 ```
 
 ### 什么时候重新生成
@@ -207,8 +207,8 @@ iOS
   ✓ Apple Silicon Mac
   ✓ Xcode 27.2 (/Applications/Xcode.app/Contents/Developer)
   ✓ XcodeGen 2.46.0
-  ✗ No iPhone simulator with iOS 26 or later
-      Install the iOS 26 simulator in Xcode > Settings > Components if it is not there,
+  ✗ No iPhone simulator with iOS 18 or later
+      Install the iOS 18 simulator in Xcode > Settings > Components if it is not there,
       then add an iPhone in Window > Devices and Simulators
 
 1 problem found: see the ✗ lines above.

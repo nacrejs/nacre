@@ -1,0 +1,154 @@
+{
+  "classes": [
+    "UIActivityIndicatorView",
+    "UIProgressView",
+    "UIColorWell",
+    "UISwitch",
+    "UISlider",
+    "UIStepper",
+    "UISegmentedControl",
+    "UIPageControl",
+    "UIDatePicker"
+  ],
+  "include": {
+    "UIActivityIndicatorView": [
+      "activityIndicatorViewStyle",
+      "hidesWhenStopped",
+      "color",
+      "isAnimating",
+      "startAnimating",
+      "stopAnimating"
+    ],
+    "UIProgressView": [
+      "progressViewStyle",
+      "progress"
+    ],
+    "UIColorWell": [
+      "title",
+      "supportsAlpha",
+      "selectedColor",
+      "supportsEyedropper",
+      "maximumLinearExposure"
+    ],
+    "UISwitch": [
+      "isOn",
+      "onTintColor",
+      "thumbTintColor"
+    ],
+    "UISlider": [
+      "isContinuous",
+      "sliderStyle",
+      "minimumTrackTintColor",
+      "maximumTrackTintColor",
+      "thumbTintColor",
+      "minimumValueImage",
+      "maximumValueImage",
+      "currentThumbImage",
+      "currentMinimumTrackImage",
+      "currentMaximumTrackImage",
+      "trackRectForBounds",
+      "minimumValueImageRectForBounds",
+      "maximumValueImageRectForBounds"
+    ],
+    "UIStepper": [
+      "value",
+      "minimumValue",
+      "maximumValue",
+      "isContinuous",
+      "autorepeat",
+      "wraps"
+    ],
+    "UISegmentedControl": [
+      "numberOfSegments",
+      "isMomentary",
+      "apportionsSegmentWidthsByContent",
+      "selectedSegmentTintColor"
+    ],
+    "UIPageControl": [
+      "currentPage",
+      "hidesForSinglePage",
+      "allowsContinuousInteraction",
+      "backgroundStyle",
+      "direction",
+      "interactionState",
+      "pageIndicatorTintColor",
+      "currentPageIndicatorTintColor",
+      "preferredIndicatorImage",
+      "preferredCurrentPageIndicatorImage"
+    ],
+    "UIDatePicker": [
+      "datePickerStyle",
+      "roundsToMinuteInterval"
+    ]
+  },
+  "customCtor": {
+    "UISegmentedControl": "NacreControlsMisc_UISegmentedControl_Ctor"
+  },
+  "preambleDts": [
+    "type UIDatePickerMode = 'time' | 'date' | 'dateAndTime' | 'countDownTimer' | 'yearAndMonth';"
+  ],
+  "extraDts": {
+    "UIProgressView": [
+      "setProgress(progress: number, options?: { animated?: boolean }): void;",
+      "progressTintColor: UIColor | null;",
+      "trackTintColor: UIColor | null;",
+      "progressImage: UIImage | null;",
+      "trackImage: UIImage | null;"
+    ],
+    "UISwitch": [
+      "setOn(on: boolean, options?: { animated?: boolean }): void;"
+    ],
+    "UISlider": [
+      "value: number;",
+      "minimumValue: number;",
+      "maximumValue: number;",
+      "setValue(value: number, options?: { animated?: boolean }): void;",
+      "setThumbImage(image: UIImage | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "setMinimumTrackImage(image: UIImage | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "setMaximumTrackImage(image: UIImage | null, options: { forState: readonly UIControlStateName[] }): void;",
+      "thumbImageForState(state: UIControlStateName): UIImage | null;",
+      "minimumTrackImageForState(state: UIControlStateName): UIImage | null;",
+      "maximumTrackImageForState(state: UIControlStateName): UIImage | null;",
+      "thumbRectForBounds(bounds: CGRectLike, options: { trackRect: CGRectLike; value: number }): CGRect;"
+    ],
+    "UIStepper": [
+      "stepValue: number;"
+    ],
+    "UISegmentedControl": [
+      "constructor(items?: readonly (string | UIImage)[] | null);",
+      "selectedSegmentIndex: number;",
+      "insertSegmentWithTitle(title: string | null, options: { atIndex: number; animated?: boolean }): void;",
+      "insertSegmentWithImage(image: UIImage | null, options: { atIndex: number; animated?: boolean }): void;",
+      "removeSegmentAtIndex(index: number, options?: { animated?: boolean }): void;",
+      "removeAllSegments(): void;",
+      "setTitle(title: string | null, options: { forSegmentAtIndex: number }): void;",
+      "titleForSegmentAtIndex(index: number): string | null;",
+      "setImage(image: UIImage | null, options: { forSegmentAtIndex: number }): void;",
+      "imageForSegmentAtIndex(index: number): UIImage | null;",
+      "setWidth(width: number, options: { forSegmentAtIndex: number }): void;",
+      "widthForSegmentAtIndex(index: number): number;",
+      "setContentOffset(offset: CGSizeLike, options: { forSegmentAtIndex: number }): void;",
+      "contentOffsetForSegmentAtIndex(index: number): CGSize;",
+      "setEnabled(enabled: boolean, options: { forSegmentAtIndex: number }): void;",
+      "isEnabledForSegmentAtIndex(index: number): boolean;"
+    ],
+    "UIPageControl": [
+      "numberOfPages: number;",
+      "setIndicatorImage(image: UIImage | null, options: { forPage: number }): void;",
+      "indicatorImageForPage(page: number): UIImage | null;",
+      "setCurrentPageIndicatorImage(image: UIImage | null, options: { forPage: number }): void;",
+      "currentPageIndicatorImageForPage(page: number): UIImage | null;",
+      "sizeForNumberOfPages(pageCount: number): CGSize;"
+    ],
+    "UIDatePicker": [
+      "date: Date;",
+      "setDate(date: Date, options?: { animated?: boolean }): void;",
+      "minimumDate: Date | null;",
+      "maximumDate: Date | null;",
+      "datePickerMode: UIDatePickerMode;",
+      "preferredDatePickerStyle: UIDatePickerStyle;",
+      "countDownDuration: number;",
+      "minuteInterval: number;"
+    ]
+  }
+}

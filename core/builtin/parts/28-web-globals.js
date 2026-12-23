@@ -18,7 +18,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, kHandle, kListeners, native } = ctx;
+  const { define, kHandle, native } = ctx;
 
   function namedError(name, message) {
     return new ctx.DOMException(message, name);
@@ -233,7 +233,10 @@
     return found;
   }
   function isPlatformObject(object) {
-    if (object[kHandle] !== undefined || object[kListeners] !== undefined) return true;
+    if ((typeof native.isPlatformObject === 'function' && native.isPlatformObject(object)) ||
+        object[kHandle] !== undefined) {
+      return true;
+    }
     if (platformPrototypes === null) platformPrototypes = collectPlatformPrototypes();
     for (let p = object; p !== null; p = Object.getPrototypeOf(p)) {
       if (platformPrototypes.has(p)) return true;

@@ -31,8 +31,8 @@ status: partial
 | [`selectedColor`](system-controls/selectedcolor.md) | 选中的颜色 |
 | [`title`](system-controls/title.md) | 取色面板的标题 |
 | [`supportsAlpha`](system-controls/supportsalpha.md) | 面板上能不能调不透明度 |
-| [`supportsEyedropper`](system-controls/supportseyedropper.md) | 面板上有没有取色器 |
-| [`maximumLinearExposure`](system-controls/maximumlinearexposure.md) | 面板上能选的颜色的最大线性曝光值 |
+| [`supportsEyedropper`](system-controls/supportseyedropper.md) | 面板上有没有取色器（`@since iOS 26.0`，低于 iOS 26.0 返回 `undefined`） |
+| [`maximumLinearExposure`](system-controls/maximumlinearexposure.md) | 面板上能选的颜色的最大线性曝光值（`@since iOS 26.0`，低于 iOS 26.0 返回 `undefined`） |
 
 ## 实例方法
 
@@ -56,13 +56,13 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const well = new UIColorWell();
   well.title = '选个颜色';
-  well.selectedColor = 'systemOrange';
+  well.selectedColor = UIColor.systemOrangeColor;
   well.addEventListener('change', () => {
     console.log('选了', well.selectedColor);
   });
@@ -92,7 +92,7 @@ application.addEventListener('sceneconnect', (e) => {
 | --- | --- |
 | `[[UIColorWell alloc] init]` | `new UIColorWell()` |
 | `well.title = @"选个颜色"` | `well.title = '选个颜色'` |
-| `well.selectedColor = UIColor.systemOrangeColor` | `well.selectedColor = 'systemOrange'` |
+| `well.selectedColor = UIColor.systemOrangeColor` | `well.selectedColor = UIColor.systemOrangeColor` |
 | `well.supportsAlpha = NO` | `well.supportsAlpha = false` |
 | `well.supportsEyedropper = NO` | `well.supportsEyedropper = false` |
 | `well.maximumLinearExposure = 2` | `well.maximumLinearExposure = 2` |
@@ -101,4 +101,4 @@ application.addEventListener('sceneconnect', (e) => {
 ## 参见
 
 - [`UIControl`](ui-control.md)：父类，`change` 事件和禁用
-- [颜色](ui-color.md)：`selectedColor` 读写的颜色字符串
+- [颜色](ui-color.md)：`selectedColor` 读写的 `UIColor` 对象

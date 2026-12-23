@@ -9,17 +9,18 @@ native: "android.widget.TextView#setText"
 
 ## 值
 
-字符串。
+字符串或 [`SpannableStringBuilder`](../spannable-string-builder.md)。
 
-- 可读：是。
+- 可读：是。写进去的字符串或 `SpannableStringBuilder` 原样读回。
 - 可写：是。视图自由时也能写。
 - 默认值：`''`（空字符串）。
 - 文字里的 `\n` 是换行。宽度放不下时，文字在单词或字之间自动换行，除非 `maxLines` 限制了行数。
 - 写进去的字符串原样读回，包括表情符号这类不在基本平面里的字。
+- 传入含 [`ClickableSpan`](../clickable-span.md) 的 `SpannableStringBuilder` 时，视图会自动启用链接点击路由并在点击时派发该 span 的 `click` 事件。
 
 ### 写错时
 
-不报错。值按 `String()` 转成字符串：`label.text = 5` 读回 `'5'`。`null` 和 `undefined` 得到空字符串。
+不报错。非 `SpannableStringBuilder` 的值按 `String()` 转成字符串：`label.text = 5` 读回 `'5'`。`null` 和 `undefined` 得到空字符串。
 
 ## 示例
 

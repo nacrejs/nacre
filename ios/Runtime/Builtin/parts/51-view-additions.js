@@ -12,8 +12,6 @@
     INSETS_FIELDS,
     POINT_FIELDS,
     RECT_FIELDS,
-    colorArg,
-    colorString,
     has,
     nativeCall,
     nativeCallObject,
@@ -33,6 +31,8 @@
   } = ctx;
 
   const define = (proto, name, value) => Object.defineProperty(proto, name, { configurable: true, enumerable: false, writable: true, value });
+  // Matches NacreUiViewGen.mm: updatePropertiesIfNeeded is registered only on iOS 26.0+.
+  const supportsUpdateProperties = typeof UIView.prototype.updatePropertiesIfNeeded === 'function';
 
   // ---- UIView: a hand-written class; only the members it lacks are added here ----
   Object.defineProperty(UIView.prototype, 'canBecomeFocused', {
@@ -108,21 +108,13 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'maskView'); return nativeGetOwned(this, 'maskView'); },
-    set(value) { requireNative(this, 'maskView'); nativeSetOwned(this, 'maskView', value); },
+    set(value) { requireNative(this, 'maskView'); nativeSetOwned(this, 'maskView', value, 'UIView'); },
   });
   Object.defineProperty(UIView.prototype, 'tintColor', {
     configurable: true,
     enumerable: false,
-    get() {
-      requireNative(this, 'tintColor');
-      return colorString(nativeGetOwned(this, 'tintColor'));
-    },
-    set(value) {
-      requireNative(this, 'tintColor');
-      const color = colorArg(value, 'tintColor');
-      if (color === undefined) return;
-      nativeSetOwned(this, 'tintColor', color);
-    },
+    get() { requireNative(this, 'tintColor'); return nativeGetOwned(this, 'tintColor'); },
+    set(value) { requireNative(this, 'tintColor'); nativeSetOwned(this, 'tintColor', value, 'UIColor'); },
   });
   Object.defineProperty(UIView.prototype, 'tintAdjustmentMode', {
     configurable: true,
@@ -178,7 +170,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'largeContentImage'); return nativeGetOwned(this, 'largeContentImage'); },
-    set(value) { requireNative(this, 'largeContentImage'); nativeSetOwned(this, 'largeContentImage', value); },
+    set(value) { requireNative(this, 'largeContentImage'); nativeSetOwned(this, 'largeContentImage', value, 'UIImage'); },
   });
   Object.defineProperty(UIView.prototype, 'scalesLargeContentImage', {
     configurable: true,
@@ -197,12 +189,11 @@
     if (!has(o, 'withSubviewAtIndex')) throw new TypeError('exchangeSubviewAtIndex needs { withSubviewAtIndex }');
     nativeCall(this, 'exchangeSubviewAtIndex:withSubviewAtIndex:', [toInteger(index1, 'exchangeSubviewAtIndex'), toInteger(o.withSubviewAtIndex, 'withSubviewAtIndex')]);
   });
-  define(UIView.prototype, 'setNeedsUpdateProperties', function setNeedsUpdateProperties() {
-    nativeCall(this, 'setNeedsUpdateProperties', []);
-  });
-  define(UIView.prototype, 'updatePropertiesIfNeeded', function updatePropertiesIfNeeded() {
-    nativeCall(this, 'updatePropertiesIfNeeded', []);
-  });
+  if (supportsUpdateProperties) {
+    define(UIView.prototype, 'setNeedsUpdateProperties', function setNeedsUpdateProperties() {
+      nativeCall(this, 'setNeedsUpdateProperties', []);
+    });
+  }
   define(UIView.prototype, 'setNeedsDisplayInRect', function setNeedsDisplayInRect(rect) {
     nativeCall(this, 'setNeedsDisplayInRect:', [structArg(rect, RECT_FIELDS, 'setNeedsDisplayInRect')]);
   });
@@ -237,133 +228,18 @@
     return nativeCall(this, 'effectiveRadiusForCorner:', [corner]);
   });
 
-  // ---- UIScrollView: a hand-written class; only the members it lacks are added here ----
-  Object.defineProperty(UIScrollView.prototype, 'contentAlignmentPoint', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'contentAlignmentPoint'); return toPoint(nativeGet(this, 'contentAlignmentPoint')); },
-    set(value) { requireNative(this, 'contentAlignmentPoint'); nativeSet(this, 'contentAlignmentPoint', structArg(value, POINT_FIELDS, 'contentAlignmentPoint')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesHorizontally', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesHorizontally'); return nativeGet(this, 'bouncesHorizontally'); },
-    set(value) { requireNative(this, 'bouncesHorizontally'); nativeSet(this, 'bouncesHorizontally', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesVertically', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesVertically'); return nativeGet(this, 'bouncesVertically'); },
-    set(value) { requireNative(this, 'bouncesVertically'); nativeSet(this, 'bouncesVertically', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'transfersHorizontalScrollingToParent', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'transfersHorizontalScrollingToParent'); return nativeGet(this, 'transfersHorizontalScrollingToParent'); },
-    set(value) { requireNative(this, 'transfersHorizontalScrollingToParent'); nativeSet(this, 'transfersHorizontalScrollingToParent', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'transfersVerticalScrollingToParent', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'transfersVerticalScrollingToParent'); return nativeGet(this, 'transfersVerticalScrollingToParent'); },
-    set(value) { requireNative(this, 'transfersVerticalScrollingToParent'); nativeSet(this, 'transfersVerticalScrollingToParent', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'scrollIndicatorInsets', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'scrollIndicatorInsets'); return toInsets(nativeGet(this, 'scrollIndicatorInsets')); },
-    set(value) { requireNative(this, 'scrollIndicatorInsets'); nativeSet(this, 'scrollIndicatorInsets', structArg(value, INSETS_FIELDS, 'scrollIndicatorInsets')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'indexDisplayMode', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'indexDisplayMode'); return nativeGet(this, 'indexDisplayMode'); },
-    set(value) { requireNative(this, 'indexDisplayMode'); nativeSet(this, 'indexDisplayMode', value); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'minimumZoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'minimumZoomScale'); return nativeGet(this, 'minimumZoomScale'); },
-    set(value) { requireNative(this, 'minimumZoomScale'); nativeSet(this, 'minimumZoomScale', toNumber(value, 'minimumZoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'maximumZoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'maximumZoomScale'); return nativeGet(this, 'maximumZoomScale'); },
-    set(value) { requireNative(this, 'maximumZoomScale'); nativeSet(this, 'maximumZoomScale', toNumber(value, 'maximumZoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'zoomScale', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'zoomScale'); return nativeGet(this, 'zoomScale'); },
-    set(value) { requireNative(this, 'zoomScale'); nativeSet(this, 'zoomScale', toNumber(value, 'zoomScale')); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'bouncesZoom', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'bouncesZoom'); return nativeGet(this, 'bouncesZoom'); },
-    set(value) { requireNative(this, 'bouncesZoom'); nativeSet(this, 'bouncesZoom', toBoolean(value)); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZooming', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZooming'); return nativeGet(this, 'isZooming'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZoomBouncing', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZoomBouncing'); return nativeGet(this, 'isZoomBouncing'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'isZoomAnimating', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'isZoomAnimating'); return nativeGet(this, 'isZoomAnimating'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'panGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'panGestureRecognizer'); return nativeGetOwned(this, 'panGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'pinchGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'pinchGestureRecognizer'); return nativeGetOwned(this, 'pinchGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'directionalPressGestureRecognizer', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'directionalPressGestureRecognizer'); return nativeGetOwned(this, 'directionalPressGestureRecognizer'); },
-  });
-  Object.defineProperty(UIScrollView.prototype, 'allowsKeyboardScrolling', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsKeyboardScrolling'); return nativeGet(this, 'allowsKeyboardScrolling'); },
-    set(value) { requireNative(this, 'allowsKeyboardScrolling'); nativeSet(this, 'allowsKeyboardScrolling', toBoolean(value)); },
-  });
-  define(UIScrollView.prototype, 'setZoomScale', function setZoomScale(scale, options) {
-    const o = options == null ? {} : options;
-    nativeCall(this, 'setZoomScale:animated:', [toNumber(scale, 'setZoomScale'), toBoolean(o.animated)]);
-  });
-  define(UIScrollView.prototype, 'zoomToRect', function zoomToRect(rect, options) {
-    const o = options == null ? {} : options;
-    nativeCall(this, 'zoomToRect:animated:', [structArg(rect, RECT_FIELDS, 'zoomToRect'), toBoolean(o.animated)]);
-  });
-  define(UIScrollView.prototype, 'stopScrollingAndZooming', function stopScrollingAndZooming() {
-    nativeCall(this, 'stopScrollingAndZooming', []);
-  });
-
   // ---- UITextField: a hand-written class; only the members it lacks are added here ----
   Object.defineProperty(UITextField.prototype, 'background', {
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'background'); return nativeGetOwned(this, 'background'); },
-    set(value) { requireNative(this, 'background'); nativeSetOwned(this, 'background', value); },
+    set(value) { requireNative(this, 'background'); nativeSetOwned(this, 'background', value, 'UIImage'); },
   });
   Object.defineProperty(UITextField.prototype, 'disabledBackground', {
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'disabledBackground'); return nativeGetOwned(this, 'disabledBackground'); },
-    set(value) { requireNative(this, 'disabledBackground'); nativeSetOwned(this, 'disabledBackground', value); },
+    set(value) { requireNative(this, 'disabledBackground'); nativeSetOwned(this, 'disabledBackground', value, 'UIImage'); },
   });
   Object.defineProperty(UITextField.prototype, 'allowsEditingTextAttributes', {
     configurable: true,
@@ -375,7 +251,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'leftView'); return nativeGetOwned(this, 'leftView'); },
-    set(value) { requireNative(this, 'leftView'); nativeSetOwned(this, 'leftView', value); },
+    set(value) { requireNative(this, 'leftView'); nativeSetOwned(this, 'leftView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'leftViewMode', {
     configurable: true,
@@ -387,7 +263,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'rightView'); return nativeGetOwned(this, 'rightView'); },
-    set(value) { requireNative(this, 'rightView'); nativeSetOwned(this, 'rightView', value); },
+    set(value) { requireNative(this, 'rightView'); nativeSetOwned(this, 'rightView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'rightViewMode', {
     configurable: true,
@@ -399,7 +275,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'inputView'); return nativeGetOwned(this, 'inputView'); },
-    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value); },
+    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value, 'UIView'); },
   });
   Object.defineProperty(UITextField.prototype, 'clearsOnInsertion', {
     configurable: true,
@@ -449,12 +325,14 @@
     get() { requireNative(this, 'allowedWritingToolsResultOptions'); return nativeGet(this, 'allowedWritingToolsResultOptions'); },
     set(value) { requireNative(this, 'allowedWritingToolsResultOptions'); nativeSet(this, 'allowedWritingToolsResultOptions', value); },
   });
-  Object.defineProperty(UITextField.prototype, 'allowsNumberPadPopover', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
-    set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
-  });
+  if (supportsUpdateProperties) {
+    Object.defineProperty(UITextField.prototype, 'allowsNumberPadPopover', {
+      configurable: true,
+      enumerable: false,
+      get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
+      set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
+    });
+  }
   define(UITextField.prototype, 'borderRectForBounds', function borderRectForBounds(bounds) {
     return toRect(nativeCall(this, 'borderRectForBounds:', [structArg(bounds, RECT_FIELDS, 'borderRectForBounds')]));
   });
@@ -494,7 +372,7 @@
     configurable: true,
     enumerable: false,
     get() { requireNative(this, 'inputView'); return nativeGetOwned(this, 'inputView'); },
-    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value); },
+    set(value) { requireNative(this, 'inputView'); nativeSetOwned(this, 'inputView', value, 'UIView'); },
   });
   Object.defineProperty(UITextView.prototype, 'clearsOnInsertion', {
     configurable: true,
@@ -561,10 +439,12 @@
     get() { requireNative(this, 'mathExpressionCompletionType'); return nativeGet(this, 'mathExpressionCompletionType'); },
     set(value) { requireNative(this, 'mathExpressionCompletionType'); nativeSet(this, 'mathExpressionCompletionType', value); },
   });
-  Object.defineProperty(UITextView.prototype, 'allowsNumberPadPopover', {
-    configurable: true,
-    enumerable: false,
-    get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
-    set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
-  });
+  if (supportsUpdateProperties) {
+    Object.defineProperty(UITextView.prototype, 'allowsNumberPadPopover', {
+      configurable: true,
+      enumerable: false,
+      get() { requireNative(this, 'allowsNumberPadPopover'); return nativeGet(this, 'allowsNumberPadPopover'); },
+      set(value) { requireNative(this, 'allowsNumberPadPopover'); nativeSet(this, 'allowsNumberPadPopover', toBoolean(value)); },
+    });
+  }
 })

@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and the page. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -157,7 +157,7 @@ trash.isEnabled = false;
 ## Changing the button color
 
 ```js
-toolbar.tintColor = 'systemRed';
+toolbar.tintColor = UIColor.systemRedColor;
 ```
 
 **Effect**: The text and icons of all buttons on the toolbar turn red.
@@ -167,7 +167,7 @@ For how to write colors, see [Colors](../api/ui-color.md). Writing `null` restor
 ## Changing the toolbar's background color
 
 ```js
-toolbar.barTintColor = '#1C1C1E';
+toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.118, alpha: 1 });
 ```
 
 **Effect**: The bar's background turns dark gray. **Whether this property still changes what's on screen under the iOS 26 interface style is not verified in the simulator.**

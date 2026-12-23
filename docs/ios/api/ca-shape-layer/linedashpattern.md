@@ -26,7 +26,7 @@ native: CAShapeLayer.lineDashPattern
 const shape = new CAShapeLayer();
 shape.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 shape.fillColor = null;
-shape.strokeColor = 'systemGray';
+shape.strokeColor = UIColor.systemGrayColor;
 shape.lineDashPattern = [6, 3];
 ```
 

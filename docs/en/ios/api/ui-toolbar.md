@@ -67,7 +67,7 @@ Starting from a blank app, place a toolbar at the bottom of the view controller 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -106,7 +106,7 @@ This code hasn't been run as a whole in the simulator.
 | `[toolbar setItems:@[a, b] animated:YES]` | `toolbar.setItems([a, b], { animated: true })` |
 | `toolbar.barStyle = UIBarStyleBlack` | `toolbar.barStyle = 'black'` |
 | `toolbar.translucent = NO` | `toolbar.isTranslucent = false` |
-| `toolbar.tintColor = UIColor.systemRedColor` | `toolbar.tintColor = 'systemRed'` |
+| `toolbar.tintColor = UIColor.systemRedColor` | `toolbar.tintColor = UIColor.systemRedColor` |
 | `toolbar.barTintColor = nil` | `toolbar.barTintColor = null` |
 | `[UIBarButtonItem flexibleSpaceItem]` | `UIBarButtonItem.flexibleSpace()` |
 | `[UIBarButtonItem fixedSpaceItemOfWidth:24]` | `UIBarButtonItem.fixedSpace(24)` |

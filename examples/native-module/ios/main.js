@@ -38,7 +38,7 @@ application.addEventListener('sceneconnect', (e) => {
   });
 
   // 4. Native events emitted by the module
-  const ticks = label('Ticks: none yet', 17, 'label');
+  const ticks = label('Ticks: none yet', 17, UIColor.labelColor);
   greeter.addEventListener('tick', (event) => {
     const { count } = /** @type {{ count: number }} */ (event.detail);
     ticks.text = 'Ticks: ' + count;
@@ -59,7 +59,7 @@ application.addEventListener('sceneconnect', (e) => {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -75,7 +75,7 @@ function layoutPage(scene) {
     column.trailingAnchor.constraintEqualToAnchor(safe.trailingAnchor, { constant: -20 }),
   ]);
 
-  /** @param {string} text @param {number} size @param {string} color */
+  /** @param {string} text @param {number} size @param {UIColor} color */
   const label = (text, size, color) => {
     const view = new UILabel();
     view.text = text;
@@ -95,9 +95,9 @@ function layoutPage(scene) {
     return view;
   };
 
-  label('Native module', 28, 'label');
-  const status = label('', 15, 'secondaryLabel');
-  const output = label('Tap a button below.', 17, 'label');
+  label('Native module', 28, UIColor.labelColor);
+  const status = label('', 15, UIColor.secondaryLabelColor);
+  const output = label('Tap a button below.', 17, UIColor.labelColor);
   /** @param {string} text */
   const show = (text) => { output.text = text; console.log(text); };
   /** @param {unknown} error */

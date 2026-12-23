@@ -24,8 +24,8 @@ export function stepDevice(ctx) {
   assert('systemVersion 是字符串', typeof device.systemVersion, 'string');
   assert('systemVersion 形如 26.1 或 26.1.2', /^\d+\.\d+(\.\d+)?$/.test(device.systemVersion), true);
   const major = Number(device.systemVersion.split('.')[0]);
-  // The project's minimum version is iOS 26; if it runs at all, it shouldn't be lower
-  assert('主版本号不小于 26（工程的最低版本）', major >= 26, true);
+  // The project's minimum version is iOS 18; if it runs at all, it shouldn't be lower
+  assert('主版本号不小于 18（工程的最低版本）', major >= 18, true);
   assert('model', device.model, 'iPhone');
   assert('localizedModel 是非空字符串',
          typeof device.localizedModel === 'string' && device.localizedModel.length > 0, true);

@@ -65,7 +65,7 @@ Anything that decides what the app does (creating UI, navigating between pages, 
 
 ## Constraints of the first phase
 
-- iOS 26+, iPhone and arm64 only (real devices and Apple Silicon simulators), Xcode 26+
+- iOS 18+, iPhone and arm64 only (real devices and Apple Silicon simulators), Xcode 26+
 - Rendering targets UIKit, with native iOS layout. **DOM, CSS and flexbox are not required**: the runtime doesn't provide them; build them in JS if you want them
 - The JS engine is V8 (lite mode, i.e. jitless). **JS runs on the main thread**, the same thread as UIKit, so reading layout synchronously and synchronous callbacks just work
 - JS is bundled into the app at build time, not loaded over HTTP

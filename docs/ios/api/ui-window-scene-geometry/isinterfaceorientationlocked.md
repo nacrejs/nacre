@@ -9,7 +9,7 @@ native: UIWindowSceneGeometry.isInterfaceOrientationLocked
 
 ## 值
 
-布尔值。
+`boolean | undefined`。在 iOS 26 及以上系统为布尔值；低于 iOS 26 时为 `undefined`。
 
 - 只读。
 - 页面的 [`prefersInterfaceOrientationLocked`](../ui-view-controller/prefersinterfaceorientationlocked.md) 是 `true`、而且系统同意时是 `true`。锁住的情况**未在模拟器验证**。

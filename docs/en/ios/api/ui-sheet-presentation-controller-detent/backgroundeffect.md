@@ -12,7 +12,8 @@ The **`backgroundEffect`** property configures the background visual effect appl
 [`UIVisualEffect`](../ui-visual-effect.md) (such as [`UIBlurEffect`](../ui-blur-effect.md) or [`UIGlassEffect`](../ui-glass-effect.md)), or `null`.
 
 - Read-write.
-- Defaults to `null` (uses the system default).
+- On iOS 26.1 and later, defaults to `null` (uses the system default).
+- Below iOS 26.1, reading returns `undefined`, and writing throws `NotSupportedError: backgroundEffect requires iOS 26.1+`.
 
 ## Examples
 

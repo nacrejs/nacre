@@ -7,7 +7,6 @@ native: UIColor.redColor
 
 **`UIColor.redColor`** 静态属性是一个固定色：`rgb(255, 0, 0)`，红色。色值不随浅色、深色模式变化。
 
-日常不需要用它：颜色属性直接写字符串 `'red'`，效果相同。
 
 ## 值
 
@@ -15,7 +14,7 @@ native: UIColor.redColor
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次取到的是同一个对象：`UIColor.redColor === UIColor.redColor` 是 `true`。
-- 赋给颜色属性的效果和写 `'red'` 相同。读回来的是字符串 `'red'`，不是 `UIColor` 对象。写入颜色属性后读出 `'red'`，这一点走和其他颜色名同一段代码，**未在模拟器逐个验证**。
+- 写入颜色属性后再读回，得到的是 `UIColor` 对象（同组通用路径，**未在模拟器逐个单独验证**）。
 - 色值来自 Apple 的定义，换算成 0–255 并四舍五入。
 
 ## 示例
@@ -23,16 +22,15 @@ native: UIColor.redColor
 ```js
 const box = new UIView();
 box.backgroundColor = UIColor.redColor;
-console.log(box.backgroundColor);
+console.log(box.backgroundColor === UIColor.redColor);
 ```
 
-**结果**：控制台输出 `red`。屏幕上的颜色**未在模拟器验证**。
+**结果**：控制台输出 `true`。屏幕上的颜色**未在模拟器验证**。
 
 ## 对应的 iOS API
 
-`UIColor.redColor`。Swift 里的名字是 `UIColor.red`，和这里的颜色名字符串相同。
+`UIColor.redColor`。Swift 里的名字是 `UIColor.red`。
 
 ## 参见
 
 - [能用的颜色名](../ui-color.md#能用的颜色名)
-- [什么时候需要 `UIColor` 对象](../ui-color.md#什么时候需要-uicolor-对象)

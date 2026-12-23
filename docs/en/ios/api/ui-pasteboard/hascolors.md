@@ -20,7 +20,7 @@ A boolean.
 
 ```js
 const scratch = UIPasteboard.pasteboardWithUniqueName();
-scratch.color = 'systemBlue';
+scratch.color = UIColor.systemBlueColor;
 console.log(scratch.hasColors);
 UIPasteboard.removePasteboardWithName(scratch.name);
 ```

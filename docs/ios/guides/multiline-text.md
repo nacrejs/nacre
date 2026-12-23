@@ -19,21 +19,21 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 创建多行输入，设置外观
   const input = new UITextView();
   input.font = UIFont.systemFontOfSize(17);            // 不设的话字很小
-  input.backgroundColor = 'secondarySystemBackground'; // 灰色的底，看得出范围
+  input.backgroundColor = UIColor.secondarySystemBackgroundColor; // 灰色的底，看得出范围
   input.layer.cornerRadius = 10;
   input.keyboardDismissMode = 'onDrag';                // 往下拖动文字时收起键盘
 
   // 2. 一行文字，显示内容的长度
   const counter = new UILabel();
   counter.text = '长度 0';
-  counter.textColor = 'secondaryLabel';
+  counter.textColor = UIColor.secondaryLabelColor;
 
   // 3. 内容每变一次，更新那行文字
   input.addEventListener('input', () => {
@@ -141,7 +141,7 @@ input.addEventListener('beforeinput', (event) => {
 const hint = new UILabel();
 hint.text = '写点什么…';
 hint.font = input.font;
-hint.textColor = 'placeholderText';
+hint.textColor = UIColor.placeholderTextColor;
 hint.translatesAutoresizingMaskIntoConstraints = false;
 input.addSubview(hint);
 NSLayoutConstraint.activateConstraints([
@@ -166,7 +166,7 @@ syncHint();
 ```js
 const composer = new UITextView();
 composer.font = UIFont.systemFontOfSize(17);
-composer.backgroundColor = 'secondarySystemBackground';
+composer.backgroundColor = UIColor.secondarySystemBackgroundColor;
 composer.layer.cornerRadius = 10;
 composer.isScrollEnabled = false;   // 不滚动，高度跟着内容走
 composer.translatesAutoresizingMaskIntoConstraints = false;

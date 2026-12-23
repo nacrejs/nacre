@@ -37,10 +37,10 @@ bringSubviewToFront(view)
 const page = new UIView();
 const a = new UIView();
 a.frame = new CGRect(40, 300, 120, 120);
-a.backgroundColor = 'systemRed';
+a.backgroundColor = UIColor.systemRedColor;
 const b = new UIView();
 b.frame = new CGRect(100, 360, 120, 120);
-b.backgroundColor = 'systemBlue';
+b.backgroundColor = UIColor.systemBlueColor;
 page.addSubview(a);
 page.addSubview(b);
 

@@ -1,4 +1,4 @@
-import { collectGarbage, customEventWorks } from '../support.js';
+import { collectGarbage, customEventWorks, iosMajor } from '../support.js';
 // UIViewPropertyAnimator: an animation that can be paused, scrubbed (fractionComplete), reversed
 // and continued, plus the two timing-parameter classes and CGVector.
 //
@@ -77,7 +77,8 @@ export function stepPropertyAnimator(ctx) {
     assert('CGVector 的两个分量', v.dx + ',' + v.dy, '3,4');
     assert('CGVector 的 toString', String(v), 'CGVector(3, 4)');
     assert('不给的分量是 0', String(new CGVector()), 'CGVector(0, 0)');
-    rejects('CGVector 的字段只读', () => { /** @type {any} */ (v).dx = 1; }, 'TypeError');
+    rejects('CGVector 的字段只读', () => { /** @type {any} */ (v).dx = 1; }, 'TypeError', ['is read-only']);
+    assert('CGVector 不可扩展', Object.isExtensible(v), false);
     rejects('CGVector 的分量要是有限数', () => new CGVector(Number.NaN, 0), 'TypeError');
   }
 
@@ -201,7 +202,11 @@ export function stepPropertyAnimator(ctx) {
   assert('默认不自己做点中测试', built.isManualHitTestingEnabled, false);
   assert('默认拖动时按直线走', built.scrubsLinearly, true);
   assert('默认跑完不停在终点', built.pausesOnCompletion, false);
-  assert('默认 flushUpdates', built.flushUpdates, false);
+  if (iosMajor() >= 26) {
+    assert('默认 flushUpdates', built.flushUpdates, false);
+  } else {
+    assert('flushUpdates 在 iOS 26 以下为 undefined', built.flushUpdates, undefined);
+  }
   const builtCurve = built.timingParameters;
   assert('按曲线名建：timingParameters 是三次曲线',
          builtCurve instanceof UICubicTimingParameters, true);
@@ -277,9 +282,11 @@ export function stepPropertyAnimator(ctx) {
   built.pausesOnCompletion = true;
   assert('pausesOnCompletion 写得进去', built.pausesOnCompletion, true);
   built.pausesOnCompletion = false;
-  built.flushUpdates = true;
-  assert('flushUpdates 写得进去', built.flushUpdates, true);
-  built.flushUpdates = false;
+  if (iosMajor() >= 26) {
+    built.flushUpdates = true;
+    assert('flushUpdates 写得进去', built.flushUpdates, true);
+    built.flushUpdates = false;
+  }
   built.isReversed = true;
   assert('isReversed 写得进去', built.isReversed, true);
   built.isReversed = false;
@@ -314,7 +321,7 @@ export function stepPropertyAnimator(ctx) {
   const square = (x) => {
     const box = new UIView();
     box.frame = { x, y: 10, width: 40, height: 40 };
-    box.backgroundColor = 'systemOrange';
+    box.backgroundColor = UIColor.systemOrangeColor;
     host.addSubview(box);
     return box;
   };
@@ -472,7 +479,7 @@ export function stepPropertyAnimator(ctx) {
   const boom8 = new Error('runningPropertyAnimator 的 animations 里故意抛的');
   assert('runningPropertyAnimatorWithDuration 里抛的异常原样传出来',
          caught(() => UIViewPropertyAnimator.runningPropertyAnimatorWithDuration(
-           0.1, { animations() { throw boom8; } })) === boom8, true);
+           0.1, /** @type {any} */ ({ animations() { throw boom8; }, completion() {} }))) === boom8, true);
 
   // ---- Reversed back to the start ----
   const box9 = square(10);
@@ -530,8 +537,8 @@ export function stepPropertyAnimator(ctx) {
     (() => {
       const orphan = new UIViewPropertyAnimator(3, { animations() { box12.alpha = 0.5; } });
       /** @type {any} */ (orphan).probe = '挂在包装上';
-      orphan.addEventListener('finish', function () {
-        orphanFinished.push(/** @type {any} */ (this).probe);
+      orphan.addEventListener('finish', (e) => {
+        orphanFinished.push(/** @type {any} */ (e.currentTarget).probe);
       });
       // Observed (runningchange) while it is freed: covers the observer's teardown too
       orphan.addEventListener('runningchange', () => {});
@@ -551,6 +558,17 @@ export function stepPropertyAnimator(ctx) {
       assert('跑完之后没人引用的 animator 能被回收', released.has('orphan'), true);
     } else {
       console.log('  ! GC 没跑到，「跑完之后能回收」未验证');
+    }
+
+    // Never-started animator with an active KVO 'runningchange' listener: must not crash on dealloc
+    (() => {
+      const idle = new UIViewPropertyAnimator(0.2);
+      idle.addEventListener('runningchange', () => {});
+    })();
+    if (await collectGarbage()) {
+      assert('未启动过、带 runningchange 监听的 animator 被回收时不崩溃', true, true);
+    } else {
+      console.log('  ! GC 没跑到，「未启动过带 KVO 监听回收」未验证');
     }
 
     if (await until(() => finished1.length > 0)) {

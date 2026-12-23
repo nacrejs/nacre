@@ -5,7 +5,7 @@ native: UITextView.allowsNumberPadPopover
 
 # `UITextView`: `allowsNumberPadPopover` property
 
-The **`allowsNumberPadPopover`** property indicates whether the number pad can be shown as a small panel floating beside the text view. Apple's documentation describes this property as being for iPad.
+The **`allowsNumberPadPopover`** property indicates whether the number pad can be shown as a small panel floating beside the text view (iOS 26 and later; `undefined` on iOS versions below 26). Apple's documentation describes this property as being for iPad.
 
 ## Value
 
@@ -33,4 +33,4 @@ console.log(input.allowsNumberPadPopover);
 
 ## Corresponding iOS API
 
-`UITextView.allowsNumberPadPopover`.
+`UITextView.allowsNumberPadPopover` (iOS 26 and later).

@@ -9,7 +9,7 @@ The **`PHPickerFilter.spatialMediaFilter`** static property is a predefined filt
 
 ## Value
 
-A `PHPickerFilter`.
+`PHPickerFilter | undefined`. Returns a `PHPickerFilter` on iOS 18 and later, and `undefined` below iOS 18.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Every read returns the same object, so you can compare it with `===`.

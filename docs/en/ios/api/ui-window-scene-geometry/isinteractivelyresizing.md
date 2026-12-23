@@ -9,7 +9,7 @@ The **`isInteractivelyResizing`** property indicates whether the user is current
 
 ## Value
 
-A boolean.
+`boolean | undefined`. A boolean on iOS 26 and later, and `undefined` below iOS 26.
 
 - Read-only.
 - On iPhone the scene fills the screen, so it is normally `false` (tested).

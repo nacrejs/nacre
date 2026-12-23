@@ -93,6 +93,8 @@ import { stepAccessibilityDelegate, stepAccessibilityDelegateTalkBack } from './
 import { stepAccessibilityNode } from './steps/accessibility-node.js';
 import { stepPermissions } from './steps/permissions.js';
 import { stepBitmapPixels } from './steps/bitmap-pixels.js';
+import { stepDrawing } from './steps/drawing.js';
+import { stepSpannable } from './steps/spannable.js';
 import { stepAutofill, stepAutofillAfterClose } from './steps/autofill.js';
 import { stepScreenshot } from './steps/screenshot.js';
 import { stepReceiveContent } from './steps/receive-content.js';
@@ -299,6 +301,8 @@ Promise.allSettled([sliceDone, networkDone]).then(async () => {
   // Bitmap: encoding, reading and writing pixels. At the end it shows a bitmap and reads screen pixels
   // through the test server
   await runAsync('stepBitmapPixels', () => stepBitmapPixels(ctx));
+  await runAsync('stepDrawing', () => stepDrawing(ctx));
+  await runAsync('stepSpannable', () => stepSpannable(ctx));
   // Native modules: no UI. The example module is in @nacrejs/example-module
   await runAsync('stepNativeModules', () => stepNativeModules(ctx));
   await runAsync('stepAndroidPush', () => stepAndroidPush(ctx));

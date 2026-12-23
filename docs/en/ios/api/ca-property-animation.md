@@ -23,6 +23,8 @@ Also inherits the properties of [`CAAnimation`](ca-animation.md); the commonly u
 | Property | Description |
 | --- | --- |
 | [`keyPath`](ca-property-animation/keypath.md) | Which property the animation changes |
+| `isAdditive` | Boolean, defaults to `false`. When `true`, the animation's value is added to the property's current value (converted by truthiness; **not verified in the simulator**) |
+| `isCumulative` | Boolean, defaults to `false`. When `true` and repeating, each cycle accumulates on top of the previous cycle (**not verified in the simulator**) |
 
 ## Events
 
@@ -38,7 +40,7 @@ The names `keyPath` accepts, and the value type for each name:
 | `'position'` | `CGPoint` | All layers |
 | `'bounds'` | `CGRect` | All layers |
 | `'shadowOffset'` | `CGSize` | All layers |
-| `'backgroundColor'`, `'borderColor'`, `'shadowColor'` | [Color](ui-color.md) | All layers |
+| `'backgroundColor'`, `'borderColor'`, `'shadowColor'` | [`UIColor`](ui-color.md) | All layers |
 | `'contents'` | [`UIImage`](ui-image.md) | All layers |
 | `'transform'`, `'sublayerTransform'` | [`CATransform3D`](ca-transform-3d.md) | All layers |
 | `'transform.rotation'`, `'transform.rotation.x'`, `'transform.rotation.y'`, `'transform.rotation.z'` | Number; the angle rotated, in [radians](units.md) | All layers |
@@ -46,7 +48,7 @@ The names `keyPath` accepts, and the value type for each name:
 | `'transform.translation.x'`, `'transform.translation.y'`, `'transform.translation.z'` | Number; the translation, in [pt](units.md) | All layers |
 | `'transform.translation'` | `CGSize`: `width` is the translation in the x direction and `height` in the y direction, in pt | All layers |
 | `'lineWidth'`, `'miterLimit'`, `'strokeStart'`, `'strokeEnd'`, `'lineDashPhase'` | Number | `CAShapeLayer` |
-| `'fillColor'`, `'strokeColor'` | [Color](ui-color.md) | `CAShapeLayer` |
+| `'fillColor'`, `'strokeColor'` | [`UIColor`](ui-color.md) | `CAShapeLayer` |
 | `'path'` | [`UIBezierPath`](ui-bezier-path.md) | `CAShapeLayer` |
 | `'startPoint'`, `'endPoint'` | `CGPoint` | `CAGradientLayer` |
 
@@ -57,13 +59,15 @@ A few frequently asked cases:
 - **The value of the whole `'transform'` is a `CATransform3D`.** When writing, you can also pass a plain object with all 16 fields; the rules are the same as for the layer's [`transform`](ca-layer/transform.md).
 - **Gradient colors cannot be animated.** `colors` and `locations` are not in the table.
 - **The types of the from value, to value, and so on must match `keyPath`.** So `keyPath` must be set before the values.
-- **Numbers must be written as numbers, not strings.** A string in any of these value positions is always treated as a color. `fade.toValue = '0.5'` is not taken as 0.5.
+- **Colors must be `UIColor` objects, not strings.** Starting in `0.1.0`, strings are no longer parsed as colors: passing a string or number to a color `keyPath` throws `TypeError`, while numeric `keyPath`s convert with `Number()` and throw `TypeError` on non-finite numbers.
 
 ## Corresponding iOS API
 
 | ObjC | JS |
 | --- | --- |
 | `anim.keyPath = @"opacity"` | `anim.keyPath = 'opacity'` |
+| `anim.additive = YES` | `anim.isAdditive = true` |
+| `anim.cumulative = YES` | `anim.isCumulative = true` |
 
 ## See also
 

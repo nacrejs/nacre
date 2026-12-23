@@ -35,7 +35,7 @@ status: partial
 | [`selectedViewController`](ui-tab-bar-controller/selectedviewcontroller.md) | 选中的那个页面 |
 | [`tabBar`](ui-tab-bar-controller/tabbar.md) <small>只读</small> | 那一排标签 |
 | [`isTabBarHidden`](ui-tab-bar-controller/istabbarhidden.md) | 标签栏藏不藏 |
-| [`tabBarMinimizeBehavior`](ui-tab-bar-controller/tabbarminimizebehavior.md) | 内容滚动时标签栏要不要收成一小条 |
+| [`tabBarMinimizeBehavior`](ui-tab-bar-controller/tabbarminimizebehavior.md) | 内容滚动时标签栏要不要收成一小条（iOS 26 起） |
 
 ## 实例方法
 
@@ -147,7 +147,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `tabs.selectedIndex = 1` | `tabs.selectedIndex = 1` |
 | `tabs.selectedIndex == NSNotFound` | `tabs.selectedIndex === -1` |
 | `tabs.selectedViewController` | `tabs.selectedViewController` |
-| `tabs.tabBar.tintColor = UIColor.systemPinkColor` | `tabs.tabBar.tintColor = 'systemPink'` |
+| `tabs.tabBar.tintColor = UIColor.systemPinkColor` | `tabs.tabBar.tintColor = UIColor.systemPinkColor` |
 | `tabs.tabBarHidden = YES` | `tabs.isTabBarHidden = true` |
 | `[tabs setTabBarHidden:YES animated:YES]` | `tabs.setTabBarHidden(true, { animated: true })` |
 | `tabs.tabBarMinimizeBehavior = UITabBarMinimizeBehaviorOnScrollDown` | `tabs.tabBarMinimizeBehavior = 'onScrollDown'` |

@@ -9,7 +9,7 @@ name: Nacre
 options:
   bundleIdPrefix: nacre
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "18.0"
   createIntermediateGroups: true
 
 targets:
@@ -38,6 +38,7 @@ targets:
       - path: ../core/engine
         excludes:
           - "NativeObjectRef.h"
+          - "NativeBinding.h"
         headerVisibility: project
       - path: Runtime/Nacre.h
         headerVisibility: public
@@ -54,8 +55,10 @@ targets:
       # headers containing C++) do not see it.
       - path: Runtime/NacreExtension.h
         headerVisibility: private
-      # The struct NacreExtension.h uses. It is pure C++; the engine takes it from here too
+      # The structs NacreExtension.h uses. Pure C++; the engine takes them from here too
       - path: ../core/engine/NativeObjectRef.h
+        headerVisibility: private
+      - path: ../core/engine/NativeBinding.h
         headerVisibility: private
       # Built-in scripts, run before main.js. Bundled into the framework's own bundle; the runtime
       # finds it with bundleForClass:
@@ -107,13 +110,13 @@ targets:
         # Let Xcode generate Info.plist instead of putting generated files in the runtime directory:
         # this directory is the delivery surface, and users get everything in it
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # The full version, with suffixes such as beta. MARKETING_VERSION goes into Info.plist and
         # can only be three numeric parts, so it cannot tell beta.1 from beta.2. This one is
         # compiled into the runtime and printed on the first line of the launch log. Changed by
         # scripts/release.mjs version; do not edit by hand
-        NACRE_VERSION: "0.0.6-rc.2"
+        NACRE_VERSION: "0.1.0-rc.3"
         GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", 'NACRE_VERSION=\"$(NACRE_VERSION)\"']
         # The runtime contains one Swift file (Bridge/NacreIntlNumber.swift): locale-aware
         # formatting needs Foundation's FormatStyle, which only Swift can call. That class has
@@ -183,7 +186,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.keychain
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -216,7 +219,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.app-tracking-transparency
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -247,7 +250,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.local-authentication
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         CLANG_CXX_LANGUAGE_STANDARD: c++20
         CLANG_CXX_LIBRARY: libc++
@@ -279,7 +282,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.camera
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -310,7 +313,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.photos
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         CLANG_CXX_LANGUAGE_STANDARD: c++20
         CLANG_CXX_LIBRARY: libc++
@@ -346,7 +349,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.contacts
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -383,7 +386,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.corelocation
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -414,7 +417,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.example-module
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         # Swift has no +load. The runtime finds the module through the framework's principal class:
@@ -450,7 +453,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.user-notifications
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -483,7 +486,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.push
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -518,7 +521,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.avcapture
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Same as the core: both sides share std::string and NativeObjectRef
         CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -533,3 +536,5 @@ settings:
     EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
     DEAD_CODE_STRIPPING: YES
     GCC_TREAT_WARNINGS_AS_ERRORS: NO
+    CLANG_WARN_UNGUARDED_AVAILABILITY: YES_ERROR
+    WARNING_CFLAGS: ["-Werror=unguarded-availability", "-Werror=unguarded-availability-new"]

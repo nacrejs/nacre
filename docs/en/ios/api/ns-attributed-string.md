@@ -122,18 +122,18 @@ Attributes are written as an object whose keys are attribute names. They read ba
 | Name | Value | Description |
 | --- | --- | --- |
 | `font` | [`UIFont`](ui-font.md) | Font. Without it the system uses 12 pt Helvetica |
-| `foregroundColor` | [Color](ui-color.md) | Text color. Black without it |
-| `backgroundColor` | [Color](ui-color.md) | Background color behind the text. None without it |
+| `foregroundColor` | [`UIColor`](ui-color.md) | Text color. Black without it |
+| `backgroundColor` | [`UIColor`](ui-color.md) | Background color behind the text. None without it |
 | `paragraphStyle` | [`NSParagraphStyle`](ns-paragraph-style.md) | Paragraph style; see [`NSParagraphStyle`](ns-paragraph-style.md) |
 | `kern` | Number, [pt](units.md) | Kerning adjustment. Positive values spread characters apart; negative values tighten them |
 | `tracking` | Number, [pt](units.md) | Tracking. Unlike `kern`, it turns off ligatures that would be broken apart |
 | `ligature` | Integer | Ligatures (such as fi joined into one glyph). `1` uses the font's default ligatures; `0` uses none |
 | `underlineStyle` | Array of line style names | Underline; for values, see [Line styles](#line-styles) |
-| `underlineColor` | [Color](ui-color.md) | Underline color. Same as the text color without it |
+| `underlineColor` | [`UIColor`](ui-color.md) | Underline color. Same as the text color without it |
 | `strikethroughStyle` | Array of line style names | Strikethrough; for values, see [Line styles](#line-styles) |
-| `strikethroughColor` | [Color](ui-color.md) | Strikethrough color. Same as the text color without it |
+| `strikethroughColor` | [`UIColor`](ui-color.md) | Strikethrough color. Same as the text color without it |
 | `strokeWidth` | Number, percentage of the font size | Stroke width. `0` means no stroke; a positive value strokes without filling, giving outlined text; a negative value both strokes and fills. Outlined text commonly uses `3` |
-| `strokeColor` | [Color](ui-color.md) | Stroke color. Same as the text color without it |
+| `strokeColor` | [`UIColor`](ui-color.md) | Stroke color. Same as the text color without it |
 | `shadow` | [`NSShadow`](ns-shadow.md) | Shadow |
 | `baselineOffset` | Number, [pt](units.md) | How far to raise the text from the baseline. Negative values lower it |
 | `link` | String | The link's URL. A [`URL`](url.md) object is also accepted when writing |
@@ -143,11 +143,11 @@ Rules for writing attributes:
 
 - **Keys whose value is `undefined` are treated as absent.**
 - **A misspelled name throws `TypeError`**, with all valid names listed in the message: `NSAttributedString has no attribute "colour"; expected one of: font / paragraphStyle / …`
-- **An invalid color doesn't throw.** An unrecognized color string prints a warning, and that key has no effect while the other keys apply as usual. This is the same rule as for colors elsewhere; see [`UIColor`](ui-color.md). A color value of `null` throws: if you don't want the color, leave the key out.
+- **Color attributes must be [`UIColor`](ui-color.md) instances.** Passing a string, number, `null`, or any other object throws `TypeError` (such as `foregroundColor needs a UIColor`); see [`UIColor`](ui-color.md#type-validation). If you don't want the color, leave the key out.
 - **Numbers are converted to numbers.** `kern: '2'` gives 2; values that don't convert throw `TypeError`.
 - **Fonts, paragraph styles, shadows, and attachments must be the corresponding classes**, or `TypeError` is thrown, such as `font must be a UIFont, got "Helvetica"`.
 
-Values read back: colors are strings; fonts and attachments are the objects you wrote; paragraph styles and shadows are copies.
+Values read back: colors, fonts, and attachments are the objects you wrote; paragraph styles and shadows are copies.
 
 ### Line styles
 
@@ -180,21 +180,21 @@ Starting from a blank app, show a price line on screen: small plain text first, 
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const text = new NSMutableAttributedString('Now ', {
     font: UIFont.systemFontOfSize(15),
-    foregroundColor: 'label',
+    foregroundColor: UIColor.labelColor,
   });
   text.appendAttributedString(new NSAttributedString('¥128', {
     font: UIFont.boldSystemFontOfSize(26),
-    foregroundColor: 'systemRed',
+    foregroundColor: UIColor.systemRedColor,
   }));
   text.appendAttributedString(new NSAttributedString('  ¥199', {
     font: UIFont.systemFontOfSize(13),
-    foregroundColor: 'secondaryLabel',
+    foregroundColor: UIColor.secondaryLabelColor,
     strikethroughStyle: ['single'],
   }));
 
@@ -223,7 +223,7 @@ For more patterns, see the guide [Displaying styled text](../guides/attributed-t
 | --- | --- |
 | `[[NSAttributedString alloc] initWithString:@"x" attributes:@{NSFontAttributeName: font}]` | `new NSAttributedString('x', { font })` |
 | `[[NSMutableAttributedString alloc] initWithAttributedString:other]` | `new NSMutableAttributedString(other)` |
-| `NSForegroundColorAttributeName: UIColor.systemRedColor` | `foregroundColor: 'systemRed'` |
+| `NSForegroundColorAttributeName: UIColor.systemRedColor` | `foregroundColor: UIColor.systemRedColor` |
 | `NSUnderlineStyleAttributeName: @(NSUnderlineStyleSingle \| NSUnderlineStylePatternDash)` | `underlineStyle: ['single', 'patternDash']` |
 | `[text addAttribute:NSKernAttributeName value:@2 range:NSMakeRange(0, 3)]` | `text.addAttribute('kern', { value: 2, range: new NSRange(0, 3) })` |
 | `[text setAttributes:attrs range:range]` | `text.setAttributes(attrs, { range })` |
@@ -248,6 +248,6 @@ For more patterns, see the guide [Displaying styled text](../guides/attributed-t
 - [`NSMutableAttributedString`](ns-mutable-attributed-string.md): a modifiable attributed string
 - [`UILabel`](ui-label.md), [`UITextField`](ui-text-field.md), [`UITextView`](ui-text-view.md), [`UIButton`](ui-button.md): the four views that display attributed strings
 - [`UIFont`](ui-font.md): the value of the `font` attribute
-- [`UIColor`](ui-color.md): how to write colors, and what happens when they're invalid
+- [`UIColor`](ui-color.md): `UIColor` objects and type validation
 - [Structs](structs.md): `CGSize`, `CGRect`
 - [Units](units.md)

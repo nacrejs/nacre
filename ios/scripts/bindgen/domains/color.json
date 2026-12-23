@@ -1,0 +1,29 @@
+{
+  "classes": ["UIColor"],
+  "include": {
+    "UIColor": [
+      "blackColor", "darkGrayColor", "lightGrayColor", "whiteColor", "grayColor",
+      "redColor", "greenColor", "blueColor", "cyanColor", "yellowColor",
+      "magentaColor", "orangeColor", "purpleColor", "brownColor", "clearColor",
+      "systemRedColor", "systemGreenColor", "systemBlueColor", "systemOrangeColor",
+      "systemYellowColor", "systemPinkColor", "systemPurpleColor", "systemTealColor",
+      "systemIndigoColor", "systemBrownColor", "systemMintColor", "systemCyanColor",
+      "systemGrayColor", "systemGray2Color", "systemGray3Color", "systemGray4Color",
+      "systemGray5Color", "systemGray6Color",
+      "labelColor", "secondaryLabelColor", "tertiaryLabelColor", "quaternaryLabelColor",
+      "placeholderTextColor", "separatorColor", "opaqueSeparatorColor", "linkColor",
+      "systemBackgroundColor", "secondarySystemBackgroundColor", "tertiarySystemBackgroundColor",
+      "systemGroupedBackgroundColor", "secondarySystemGroupedBackgroundColor",
+      "tertiarySystemGroupedBackgroundColor",
+      "systemFillColor", "secondarySystemFillColor", "tertiarySystemFillColor",
+      "quaternarySystemFillColor",
+      "standardDynamicRangeColor",
+      "linearExposure"
+    ]
+  },
+  "extraDts": {
+    "UIColor": [
+      "static colorWithRed(red: number, options: { green: number; blue: number; alpha: number }): UIColor;"
+    ]
+  }
+}

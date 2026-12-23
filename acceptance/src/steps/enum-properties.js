@@ -213,6 +213,10 @@ export function stepEnumProperties(ctx) {
                     (err instanceof Error ? err.message : String(err)).slice(0, 60) + '），未验证');
         continue;
       }
+      if (initial === undefined) {
+        console.log('  ! ' + name + ' 在当前系统版本不可用（undefined），未验证');
+        continue;
+      }
       // Switch to a value other than the initial one, so "value unchanged" checks the value from
       // before the invalid write, not the default. Some properties can't be switched in this state
       // (the system doesn't accept it); those are checked at their initial value

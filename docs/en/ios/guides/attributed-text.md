@@ -18,22 +18,22 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. Build it piece by piece; each piece has its own attributes
   const text = new NSMutableAttributedString('Now ', {
     font: UIFont.systemFontOfSize(15),
-    foregroundColor: 'label',
+    foregroundColor: UIColor.labelColor,
   });
   text.appendAttributedString(new NSAttributedString('¥128', {
     font: UIFont.boldSystemFontOfSize(26),
-    foregroundColor: 'systemRed',
+    foregroundColor: UIColor.systemRedColor,
   }));
   text.appendAttributedString(new NSAttributedString('  ¥199', {
     font: UIFont.systemFontOfSize(13),
-    foregroundColor: 'secondaryLabel',
+    foregroundColor: UIColor.secondaryLabelColor,
     strikethroughStyle: ['single'],
   }));
 
@@ -69,7 +69,7 @@ page.view.addSubview(label);
 ```js
 label.attributedText = new NSAttributedString('Important notice', {
   font: UIFont.boldSystemFontOfSize(17),
-  foregroundColor: '#ff3b30',
+  foregroundColor: UIColor.colorWithRed(1, { green: 0.231, blue: 0.188, alpha: 1 }),
   kern: 2,
 });
 ```
@@ -106,7 +106,7 @@ const lineText = new NSMutableAttributedString('Solid Double Dashed', {
 lineText.addAttribute('underlineStyle', { value: ['single'], range: new NSRange(0, 5) });
 lineText.addAttribute('underlineStyle', { value: ['double'], range: new NSRange(6, 6) });
 lineText.addAttributes(
-  { underlineStyle: ['single', 'patternDash'], underlineColor: 'systemRed' },
+  { underlineStyle: ['single', 'patternDash'], underlineColor: UIColor.systemRedColor },
   { range: new NSRange(13, 6) },
 );
 label.attributedText = lineText;
@@ -166,7 +166,7 @@ The origin of `bounds` is on the text baseline; a negative `y` moves it down. Wi
 ```js
 const field = new UITextField();
 field.attributedPlaceholder = new NSAttributedString('Enter your phone number', {
-  foregroundColor: 'systemOrange',
+  foregroundColor: UIColor.systemOrangeColor,
 });
 ```
 
@@ -179,7 +179,7 @@ const button = UIButton.buttonWithType('system');
 button.setAttributedTitle(new NSAttributedString('Outlined', {
   font: UIFont.boldSystemFontOfSize(22),
   strokeWidth: 3,
-  strokeColor: 'systemIndigo',
+  strokeColor: UIColor.systemIndigoColor,
 }), { forState: ['normal'] });
 ```
 

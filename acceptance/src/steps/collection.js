@@ -162,8 +162,8 @@ export function stepCollection(ctx) {
   config.showsSeparators = false;
   assert('showsSeparators 可写', config.showsSeparators, false);
   config.showsSeparators = true;
-  config.backgroundColor = 'systemBackground';
-  assert('backgroundColor 可写', config.backgroundColor, 'systemBackground');
+  config.backgroundColor = UIColor.systemBackgroundColor;
+  assert('backgroundColor 可写', config.backgroundColor === UIColor.systemBackgroundColor, true);
   config.backgroundColor = null;
   assert('backgroundColor 写 null 退回默认', config.backgroundColor, null);
   config.headerMode = 'firstItemInSection';

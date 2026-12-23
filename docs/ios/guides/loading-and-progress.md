@@ -23,7 +23,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -144,7 +144,7 @@ submit.addEventListener('click', async () => {
 
 ```js
 spinner.activityIndicatorViewStyle = 'medium';
-spinner.color = '#FF3B30';
+spinner.color = UIColor.colorWithRed(1, { green: 0.231, blue: 0.188, alpha: 1 });
 ```
 
 **效果**：转圈想要的大小变成 20 × 20 pt，颜色变成红色。用 Auto Layout 定位的转圈在下一次布局时变成这个大小。
@@ -260,8 +260,8 @@ percent.text = Math.round(bar.progress * 100) + '%';
 ## 换进度条的颜色
 
 ```js
-bar.progressTintColor = 'systemGreen';
-bar.trackTintColor = '#E5E5EA';
+bar.progressTintColor = UIColor.systemGreenColor;
+bar.trackTintColor = UIColor.colorWithRed(0.898, { green: 0.898, blue: 0.918, alpha: 1 });
 ```
 
 **效果**：填满的那一段是绿色，没填的那一段是浅灰色。

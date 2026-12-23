@@ -136,7 +136,7 @@ function run(ctx) {
   throwsWith(assert, 'allowedScrollTypesMask 不是数组被拒',
              // @ts-expect-error requires an array
              () => { pan.allowedScrollTypesMask = 'discrete'; },
-             'allowedScrollTypesMask needs an array of names');
+             'allowedScrollTypesMask needs an array of strings');
 
   // Translation and velocity. No gesture is in progress, so both are 0
   const canvas = new UIView();
@@ -253,7 +253,7 @@ function run(ctx) {
   throwsWith(assert, 'direction 不是数组被拒',
              // @ts-expect-error requires an array
              () => { swipe.direction = 'left'; },
-             'direction needs an array of names');
+             'direction needs an array of strings');
   assert('被拒之后 direction 没动', swipe.direction.join(','), 'right');
   swipe.numberOfTouchesRequired = 2;
   assert('轻扫的 numberOfTouchesRequired 可写', swipe.numberOfTouchesRequired, 2);
@@ -285,7 +285,7 @@ function run(ctx) {
   throwsWith(assert, 'edges 不是数组被拒',
              // @ts-expect-error requires an array
              () => { edge.edges = 'left'; },
-             'edges needs an array of names');
+             'edges needs an array of strings');
   const te = edge.translationInView(null);
   assert('边缘拖动也有 translationInView', te.x + ',' + te.y, '0,0');
   assert('捏合上没有 translationInView', 'translationInView' in pinch, false);
@@ -391,7 +391,7 @@ function run(ctx) {
   // drag wins hasn't been checked.
   const host = ctx.section('手势：拖、捏、转、扫（左：拖方块；中：两指捏和转；右：左右扫）', 120);
 
-  /** @param {number} x @param {string} color */
+  /** @param {number} x @param {UIColor} color */
   const makePad = (x, color) => {
     const pad = new UIView();
     pad.frame = new CGRect(x, 0, 110, 120);
@@ -404,7 +404,7 @@ function run(ctx) {
   const makeChip = (pad) => {
     const chip = new UIView();
     chip.frame = new CGRect(35, 40, 40, 40);
-    chip.backgroundColor = 'systemOrange';
+    chip.backgroundColor = UIColor.systemOrangeColor;
     chip.layer.cornerRadius = 6;
     pad.addSubview(chip);
     return chip;
@@ -413,7 +413,7 @@ function run(ctx) {
   const show = (p) => '(' + p.x.toFixed(1) + ', ' + p.y.toFixed(1) + ')';
 
   // ---- Left: drag ----
-  const dragPad = makePad(16, 'systemIndigo');
+  const dragPad = makePad(16, UIColor.systemIndigoColor);
   const dragChip = makeChip(dragPad);
   const drag = new UIPanGestureRecognizer();
   let dragStart = dragChip.center;
@@ -422,13 +422,17 @@ function run(ctx) {
     const { location, translation } = /** @type {UIPanGestureRecognizerEvent} */ (e);
     dragStart = dragChip.center;
     dragChanges = 0;
-    console.log('  ✓ 真实触摸：拖动 began，location = ' + location +
-                '，translation = ' + show(translation));
+    if (translation) {
+      console.log('  ✓ 真实触摸：拖动 began，location = ' + location +
+                  '，translation = ' + show(translation));
+    }
   });
   drag.addEventListener('changed', (e) => {
     const { translation } = /** @type {UIPanGestureRecognizerEvent} */ (e);
     dragChanges += 1;
-    dragChip.center = new CGPoint(dragStart.x + translation.x, dragStart.y + translation.y);
+    if (translation) {
+      dragChip.center = new CGPoint(dragStart.x + translation.x, dragStart.y + translation.y);
+    }
   });
   drag.addEventListener('ended', (e) => {
     const { translation, velocity, numberOfTouches } =
@@ -436,11 +440,13 @@ function run(ctx) {
     // Reading the recognizer in the callback, to compare with the value the event carries: the
     // gesture has already ended, so it most likely reads 0
     const late = drag.translationInView(dragPad);
-    console.log('  ✓ 真实触摸：拖动 ended，translation = ' + show(translation) +
-                '，velocity = ' + show(velocity) + ' pt/s，中间 changed ' + dragChanges +
-                ' 次，numberOfTouches = ' + numberOfTouches +
-                '；回调里读 translationInView = ' + show(late) +
-                '，state = ' + drag.state);
+    if (translation && velocity) {
+      console.log('  ✓ 真实触摸：拖动 ended，translation = ' + show(translation) +
+                  '，velocity = ' + show(velocity) + ' pt/s，中间 changed ' + dragChanges +
+                  ' 次，numberOfTouches = ' + numberOfTouches +
+                  '；回调里读 translationInView = ' + show(late) +
+                  '，state = ' + drag.state);
+    }
   });
   drag.addEventListener('cancelled', () => {
     console.log('  ✓ 真实触摸：拖动 cancelled');
@@ -448,7 +454,7 @@ function run(ctx) {
   dragPad.addGestureRecognizer(drag);
 
   // ---- Middle: pinch and rotate ----
-  const zoomPad = makePad(134, 'systemTeal');
+  const zoomPad = makePad(134, UIColor.systemTealColor);
   const zoomChip = makeChip(zoomPad);
   let scaleNow = 1;
   let angleNow = 0;
@@ -493,7 +499,7 @@ function run(ctx) {
   // ---- Right: swipe ----
   // One recognizer can recognize several directions, but doesn't say which one it saw. To tell left
   // from right, create one per direction
-  const swipePad = makePad(252, 'systemGray3');
+  const swipePad = makePad(252, UIColor.systemGray3Color);
   for (const way of /** @type {const} */ (['left', 'right'])) {
     const flick = new UISwipeGestureRecognizer();
     flick.direction = [way];
@@ -515,7 +521,9 @@ function run(ctx) {
   });
   fromRight.addEventListener('ended', (e) => {
     const { translation } = /** @type {UIPanGestureRecognizerEvent} */ (e);
-    console.log('  ✓ 真实触摸：屏幕右边缘拖动 ended，translation = ' + show(translation));
+    if (translation) {
+      console.log('  ✓ 真实触摸：屏幕右边缘拖动 ended，translation = ' + show(translation));
+    }
   });
   host.addGestureRecognizer(fromRight);
 

@@ -20,7 +20,7 @@ export async function stepNavPopGesture(ctx) {
   while (host.presentedViewController !== null) host = host.presentedViewController;
 
   const rootPage = new UIViewController();
-  rootPage.view.backgroundColor = 'systemBackground';
+  rootPage.view.backgroundColor = UIColor.systemBackgroundColor;
   const nav = new UINavigationController(rootPage);
   nav.modalPresentationStyle = 'fullScreen';
   nav.view.tag = 7201;
@@ -58,7 +58,7 @@ export async function stepNavPopGesture(ctx) {
   // 2. Push second page with hidden nav bar. Verify keeps=false blocks before beforebegin fires,
   //    keeps=true allows pop, and toggling keeps back to false blocks again.
   const detail = new UIViewController();
-  detail.view.backgroundColor = 'secondarySystemBackground';
+  detail.view.backgroundColor = UIColor.secondarySystemBackgroundColor;
   nav.pushViewController(detail, { animated: false });
   await new Promise((r) => setTimeout(r, 150));
 
@@ -87,7 +87,7 @@ export async function stepNavPopGesture(ctx) {
   assert('二级页藏导航条、摘掉 beforebegin 且 keeps = true：仍允许右滑返回',
          ans !== null && ans.shouldBegin, true);
 
-  if (contentPop !== null && nav.view.gestureRecognizers.includes(contentPop)) {
+  if (contentPop != null && nav.view.gestureRecognizers.includes(contentPop)) {
     const idx = nav.view.gestureRecognizers.indexOf(contentPop);
     const contentAns = /** @type {{ shouldBegin: boolean } | null} */ (
       example.call('simulateGestureAsk', [7201, idx], null));

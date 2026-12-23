@@ -48,10 +48,8 @@ A new `NSAttributedString`:
 - `attributes` is neither an object nor `null`: `new NSAttributedString: attributes must be an object or null, got …`.
 - An attribute name is misspelled: `NSAttributedString has no attribute "colour"; expected one of: font / paragraphStyle / …`.
 - A font, paragraph style, shadow, or attachment isn't the corresponding class: for example, `font must be a UIFont, got "Helvetica"`.
-- A color value is `null`: `foregroundColor must be a color string or a UIColor, got null`.
+- A color attribute isn't a [`UIColor`](../ui-color.md) (including strings or `null`): `foregroundColor needs a UIColor`.
 - A line style isn't an array, or a line style name is misspelled; see [Line styles](../ns-attributed-string.md#line-styles).
-
-A misspelled color string doesn't throw: a warning is printed, that key has no effect, and the other keys apply as usual.
 
 ## Description
 
@@ -62,7 +60,7 @@ It can be subclassed with `class … extends NSAttributedString`; the system doe
 ```js
 const text = new NSAttributedString('Notice', {
   font: UIFont.boldSystemFontOfSize(17),
-  foregroundColor: '#ff3b30',
+  foregroundColor: UIColor.systemRedColor,
   kern: 2,
 });
 console.log(text.string, text.length);

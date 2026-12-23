@@ -21,7 +21,7 @@ function roundCorners(card) {
  */
 function Section({ title, children }) {
   return (
-    <uiStackView axis="vertical" spacing={10} backgroundColor="secondarySystemGroupedBackground"
+    <uiStackView axis="vertical" spacing={10} backgroundColor={UIColor.secondarySystemGroupedBackgroundColor}
       isLayoutMarginsRelativeArrangement directionalLayoutMargins={CARD_MARGINS} ref={roundCorners}>
       <uiLabel font={HEADING_FONT}>{title}</uiLabel>
       {children}
@@ -52,7 +52,7 @@ function MirroredInput() {
       <uiTextField text={text} placeholder="Type something" borderStyle="roundedRect"
         clearButtonMode="whileEditing" returnKeyType="done"
         onInput={(e) => setText(e.target.text)} onReturn={(e) => e.target.resignFirstResponder()} />
-      <uiLabel numberOfLines={0} textColor="secondaryLabel">
+      <uiLabel numberOfLines={0} textColor={UIColor.secondaryLabelColor}>
         {text === '' ? 'Nothing typed yet' : `You typed "${text}" (${text.length} characters)`}
       </uiLabel>
       <uiButton title="Clear" isEnabled={text !== ''} onClick={() => setText('')} />
@@ -99,7 +99,7 @@ function EffectToggle() {
   const [mounted, setMounted] = useState(true);
   return (
     <Section title="Effect with cleanup">
-      {mounted ? <Ticker /> : <uiLabel textColor="secondaryLabel">Unmounted: no timer running</uiLabel>}
+      {mounted ? <Ticker /> : <uiLabel textColor={UIColor.secondaryLabelColor}>Unmounted: no timer running</uiLabel>}
       <uiButton title={mounted ? 'Unmount the ticker' : 'Mount the ticker'} onClick={() => setMounted(!mounted)} />
     </Section>
   );

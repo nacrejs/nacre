@@ -47,7 +47,7 @@ status: partial
 ```js
 const layer = new CALayer();
 layer.frame = new CGRect(20, 20, 60, 60);
-layer.backgroundColor = 'systemBlue';
+layer.backgroundColor = UIColor.systemBlueColor;
 
 const fade = CABasicAnimation.animationWithKeyPath('opacity');
 fade.fromValue = 1;
@@ -66,7 +66,7 @@ layer.addAnimation(fade, { forKey: 'fade' });
 | `[CABasicAnimation animation]` | `new CABasicAnimation()` |
 | `anim.toValue = @1` | `anim.toValue = 1` |
 | `anim.toValue = [NSValue valueWithCGPoint:p]` | `anim.toValue = p` |
-| `anim.toValue = (id)color.CGColor` | `anim.toValue = 'systemBlue'` |
+| `anim.toValue = (id)color.CGColor` | `anim.toValue = UIColor.systemBlueColor` |
 | `anim.toValue = (id)path.CGPath` | `anim.toValue = path` |
 
 ## 参见

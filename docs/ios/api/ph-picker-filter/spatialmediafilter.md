@@ -9,7 +9,7 @@ native: PHPickerFilter.spatialMediaFilter
 
 ## 值
 
-`PHPickerFilter`。
+`PHPickerFilter | undefined`。在 iOS 18 及以上系统为 `PHPickerFilter`；低于 iOS 18 时为 `undefined`。
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次读是同一个对象，可以用 `===` 比。

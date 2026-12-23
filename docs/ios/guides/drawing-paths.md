@@ -19,14 +19,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 一块固定大小的区域，用来放图形
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 2. 折线：移动到起点，再依次连到后面三个点
@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
   const lineLayer = new CAShapeLayer();
   lineLayer.path = line;
   lineLayer.fillColor = null;           // 不填充，只描线
-  lineLayer.strokeColor = 'systemBlue';
+  lineLayer.strokeColor = UIColor.systemBlueColor;
   lineLayer.lineWidth = 3;
   lineLayer.frame = card.bounds;
   card.layer.addSublayer(lineLayer);
@@ -56,7 +56,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   const pieLayer = new CAShapeLayer();
   pieLayer.path = pie;
-  pieLayer.fillColor = 'systemOrange';
+  pieLayer.fillColor = UIColor.systemOrangeColor;
   pieLayer.frame = card.bounds;
   card.layer.addSublayer(pieLayer);
 });

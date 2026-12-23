@@ -546,117 +546,157 @@ NacreAsyncResult* DoneBool(BOOL value) {
   return r;
 }
 
-// A list of identifiers: an array of strings. The JS side has already converted it
-NSArray<NSString*>* IdentifiersFrom(id value, NSString* what, std::string* error) {
-  BOOL ok = [value isKindOfClass:NSArray.class];
-  if (ok) {
-    for (id item in (NSArray*)value) ok = ok && [item isKindOfClass:NSString.class];
-  }
-  if (!ok) {
-    *error = [NSString stringWithFormat:@"%@: identifiers must be an array of strings", what]
-                 .UTF8String;
+// ---- UNUserNotificationCenter NativeClassDef helpers ----
+static UNUserNotificationCenter* SelfCenter(nacre::NativeCall& call, const char* what) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
     return nil;
   }
-  return value;
-}
-
-// ---- Class level: currentNotificationCenter ----
-bool UserNotificationsClassCallObject(const std::string& className, NSString* sel,
-                                      const NacreArgs& args, nacre::NativeObjectRef* out,
-                                      std::string* error) {
-  if (className != kCenterClass) return false;
-  if ([sel isEqualToString:@"currentNotificationCenter"]) {
-    NacreNotificationHub* hub = NacreNotificationHub.shared;
-    // Normally +load has already installed it, and this line does nothing
-    [hub installIfNeeded];
-    if (hub.center == nil) {
-      *error = "UNUserNotificationCenter.currentNotificationCenter is not available in this "
-               "process";
-      return true;
-    }
-    // If someone replaced it, report once
-    [hub checkStillInstalled];
-    *out = {NacreKeep(hub.center), kCenterClass};
-    return true;
+  id obj = (__bridge id)raw;
+  if (![obj isKindOfClass:UNUserNotificationCenter.class]) {
+    call.ThrowTypeError(std::string(what) + ": Illegal invocation");
+    return nil;
   }
-  return false;
+  return (UNUserNotificationCenter*)obj;
 }
 
-// ---- Property: how to show in the foreground ----
-id ReadUserNotificationsProperty(id object, NSString* key) {
-  if (![object isKindOfClass:UNUserNotificationCenter.class]) return nil;
-  if ([key isEqualToString:@"foregroundPresentationOptions"]) {
-    return NamesInNotificationPresentationOptions(NacreNotificationHub.shared.presentation);
+static void Center_Static_currentNotificationCenter(nacre::NativeCall& call, void*) {
+  NacreNotificationHub* hub = NacreNotificationHub.shared;
+  // Normally +load has already installed it, and this line does nothing
+  [hub installIfNeeded];
+  if (hub.center == nil) {
+    call.ThrowTypeError(
+        "UNUserNotificationCenter.currentNotificationCenter is not available in this process");
+    return;
   }
-  return nil;
+  // If someone replaced it, report once
+  [hub checkStillInstalled];
+  call.ReturnNative({NacreKeep(hub.center), kCenterClass});
 }
 
-BOOL WriteUserNotificationsProperty(id object, NSString* key, id value, std::string* error) {
-  if (![object isKindOfClass:UNUserNotificationCenter.class]) return NO;
-  if ([key isEqualToString:@"foregroundPresentationOptions"]) {
-    UNNotificationPresentationOptions options = 0;
-    id bad = nil;
-    if (NotificationPresentationOptionsFromNames(value, &options, &bad)) {
-      NacreNotificationHub.shared.presentation = options;
-    } else if (bad != nil) {
-      *error = EnumError(key, bad, NamesForNotificationPresentationOptions());
+static void Center_foregroundPresentationOptions_Get(nacre::NativeCall& call, void*) {
+  if (!SelfCenter(call, "foregroundPresentationOptions")) return;
+  NSArray<NSString*>* names =
+      NamesInNotificationPresentationOptions(NacreNotificationHub.shared.presentation);
+  std::vector<std::string> out;
+  out.reserve(names.count);
+  for (NSString* n in names) out.push_back(n.UTF8String ?: "");
+  call.ReturnStringArray(out);
+}
+
+static void Center_foregroundPresentationOptions_Set(nacre::NativeCall& call, void*) {
+  if (!SelfCenter(call, "foregroundPresentationOptions")) return;
+  std::vector<nacre::JsValue> items;
+  if (!call.AsJsArray(0, "foregroundPresentationOptions must be an array of names", false, nullptr,
+                      &items)) {
+    return;
+  }
+  NSMutableArray* rawNames = [NSMutableArray arrayWithCapacity:items.size()];
+  for (nacre::JsValue item : items) {
+    if (call.IsStringValue(item)) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(item, &u16)) return;
+      [rawNames addObject:NSStringFromUtf16(u16)];
     } else {
-      *error = "foregroundPresentationOptions must be an array of names";
+      [rawNames addObject:@(call.DescribeValue(item).c_str())];
     }
-    return YES;
   }
-  return NO;
+  UNNotificationPresentationOptions options = 0;
+  id bad = nil;
+  if (!NotificationPresentationOptionsFromNames(rawNames, &options, &bad)) {
+    if (bad != nil) {
+      call.Warn(EnumError(@"foregroundPresentationOptions", bad,
+                          NamesForNotificationPresentationOptions()));
+    } else {
+      call.ThrowTypeError("foregroundPresentationOptions must be an array of names");
+    }
+    return;
+  }
+  NacreNotificationHub.shared.presentation = options;
 }
 
-// ---- Synchronous methods ----
-bool UserNotificationsCall(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                           std::string* error) {
-  if (![object isKindOfClass:UNUserNotificationCenter.class]) return false;
-  UNUserNotificationCenter* center = (UNUserNotificationCenter*)object;
-
-  // Before requesting authorization, validate the option names: a wrong one must throw
-  // synchronously, while the request itself goes through the async channel.
-  // This step doesn't reach the system and doesn't show the prompt
-  if ([sel isEqualToString:@"nacre:checkAuthorizationOptions:"]) {
-    UNAuthorizationOptions options = 0;
-    id bad = nil;
-    if (!NotificationAuthorizationOptionsFromNames(args.value(0), &options, &bad)) {
-      *error = bad != nil
-          ? EnumError(@"requestAuthorizationWithOptions", bad,
-                      NamesForNotificationAuthorizationOptions())
-          : std::string("requestAuthorizationWithOptions: options must be an array of names");
-      return true;
+static void Center_checkAuthorizationOptions(nacre::NativeCall& call, void*) {
+  if (!SelfCenter(call, "requestAuthorizationWithOptions")) return;
+  std::vector<nacre::JsValue> items;
+  if (!call.AsJsArray(0, "requestAuthorizationWithOptions: options must be an array of names",
+                      false, nullptr, &items)) {
+    return;
+  }
+  NSMutableArray* rawNames = [NSMutableArray arrayWithCapacity:items.size()];
+  for (nacre::JsValue item : items) {
+    if (call.IsStringValue(item)) {
+      std::u16string u16;
+      if (!call.AsUtf16Value(item, &u16)) return;
+      [rawNames addObject:NSStringFromUtf16(u16)];
+    } else {
+      [rawNames addObject:@(call.DescribeValue(item).c_str())];
     }
-    *out = "null";
-    return true;
   }
-  // The system returns immediately from the four below and does the work on another thread
-  // (Apple's documentation)
-  if ([sel isEqualToString:@"removePendingNotificationRequestsWithIdentifiers:"]) {
-    NSArray<NSString*>* ids = IdentifiersFrom(
-        args.value(0), @"removePendingNotificationRequestsWithIdentifiers", error);
-    if (ids != nil) [center removePendingNotificationRequestsWithIdentifiers:ids];
-    *out = "null";
-    return true;
+  UNAuthorizationOptions options = 0;
+  id bad = nil;
+  if (!NotificationAuthorizationOptionsFromNames(rawNames, &options, &bad)) {
+    call.ThrowTypeError(bad != nil ? EnumError(@"requestAuthorizationWithOptions", bad,
+                                               NamesForNotificationAuthorizationOptions())
+                                   : std::string("requestAuthorizationWithOptions: options must "
+                                                 "be an array of names"));
+    return;
   }
-  if ([sel isEqualToString:@"removeAllPendingNotificationRequests"]) {
-    [center removeAllPendingNotificationRequests];
-    *out = "null";
-    return true;
+  call.ReturnUndefined();
+}
+
+static NSArray<NSString*>* ReadIdentifierArrayArg(nacre::NativeCall& call, const char* what) {
+  std::vector<nacre::JsValue> items;
+  std::string msg = std::string(what) + ": identifiers must be an array of strings";
+  if (!call.AsJsArray(0, msg.c_str(), false, nullptr, &items)) return nil;
+  NSMutableArray<NSString*>* out = [NSMutableArray arrayWithCapacity:items.size()];
+  for (nacre::JsValue item : items) {
+    if (!call.IsStringValue(item)) {
+      call.ThrowTypeError(msg);
+      return nil;
+    }
+    std::u16string u16;
+    if (!call.AsUtf16Value(item, &u16)) return nil;
+    [out addObject:NSStringFromUtf16(u16)];
   }
-  if ([sel isEqualToString:@"removeDeliveredNotificationsWithIdentifiers:"]) {
-    NSArray<NSString*>* ids = IdentifiersFrom(
-        args.value(0), @"removeDeliveredNotificationsWithIdentifiers", error);
-    if (ids != nil) [center removeDeliveredNotificationsWithIdentifiers:ids];
-    *out = "null";
-    return true;
-  }
-  if ([sel isEqualToString:@"removeAllDeliveredNotifications"]) {
-    [center removeAllDeliveredNotifications];
-    *out = "null";
-    return true;
-  }
-  return false;
+  return out;
+}
+
+static void Center_removePendingNotificationRequestsWithIdentifiers(nacre::NativeCall& call,
+                                                                    void*) {
+  UNUserNotificationCenter* center =
+      SelfCenter(call, "removePendingNotificationRequestsWithIdentifiers");
+  if (!center) return;
+  NSArray<NSString*>* ids =
+      ReadIdentifierArrayArg(call, "removePendingNotificationRequestsWithIdentifiers");
+  if (ids == nil) return;
+  [center removePendingNotificationRequestsWithIdentifiers:ids];
+  call.ReturnUndefined();
+}
+
+static void Center_removeAllPendingNotificationRequests(nacre::NativeCall& call, void*) {
+  UNUserNotificationCenter* center = SelfCenter(call, "removeAllPendingNotificationRequests");
+  if (!center) return;
+  [center removeAllPendingNotificationRequests];
+  call.ReturnUndefined();
+}
+
+static void Center_removeDeliveredNotificationsWithIdentifiers(nacre::NativeCall& call, void*) {
+  UNUserNotificationCenter* center =
+      SelfCenter(call, "removeDeliveredNotificationsWithIdentifiers");
+  if (!center) return;
+  NSArray<NSString*>* ids =
+      ReadIdentifierArrayArg(call, "removeDeliveredNotificationsWithIdentifiers");
+  if (ids == nil) return;
+  [center removeDeliveredNotificationsWithIdentifiers:ids];
+  call.ReturnUndefined();
+}
+
+static void Center_removeAllDeliveredNotifications(nacre::NativeCall& call, void*) {
+  UNUserNotificationCenter* center = SelfCenter(call, "removeAllDeliveredNotifications");
+  if (!center) return;
+  [center removeAllDeliveredNotifications];
+  call.ReturnUndefined();
 }
 
 // ---- Methods that return Promises ----
@@ -785,6 +825,32 @@ void OnMain(dispatch_block_t block) {
   } else {
     dispatch_async(dispatch_get_main_queue(), block);
   }
+}
+
+static void RegisterUserNotificationsClasses() {
+  nacre::NativeClassDef def;
+  def.name = "UNUserNotificationCenter";
+  def.super_name = "NSObject";
+  def.constructable = false;
+  def.unconstructable_hint = "uses UNUserNotificationCenter.currentNotificationCenter(), not new";
+  def.static_methods = {
+      {"currentNotificationCenter", Center_Static_currentNotificationCenter, nullptr},
+  };
+  def.properties = {
+      {"foregroundPresentationOptions", Center_foregroundPresentationOptions_Get,
+       Center_foregroundPresentationOptions_Set, nullptr},
+  };
+  def.methods = {
+      {"__checkAuthorizationOptions", Center_checkAuthorizationOptions, nullptr},
+      {"removePendingNotificationRequestsWithIdentifiers",
+       Center_removePendingNotificationRequestsWithIdentifiers, nullptr},
+      {"removeAllPendingNotificationRequests", Center_removeAllPendingNotificationRequests,
+       nullptr},
+      {"removeDeliveredNotificationsWithIdentifiers",
+       Center_removeDeliveredNotificationsWithIdentifiers, nullptr},
+      {"removeAllDeliveredNotifications", Center_removeAllDeliveredNotifications, nullptr},
+  };
+  nacre_bridge::NacreRegisterNativeClass(std::move(def));
 }
 
 }  // namespace
@@ -959,14 +1025,11 @@ void OnMain(dispatch_block_t block) {
 @end
 @implementation NacreUserNotificationsRegistration
 + (void)load {
+  nacre_bridge::RegisterUserNotificationsClasses();
   nacre_bridge::NacreDomain d;
   d.name = "user-notifications";
   d.classes = {UNUserNotificationCenter.class};
-  d.read = nacre_bridge::ReadUserNotificationsProperty;
-  d.write = nacre_bridge::WriteUserNotificationsProperty;
-  d.call = nacre_bridge::UserNotificationsCall;
   d.callAsync = nacre_bridge::UserNotificationsCallAsync;
-  d.classCallObject = nacre_bridge::UserNotificationsClassCallObject;
   d.subscribe = nacre_bridge::UserNotificationsSubscribe;
   nacre_bridge::NacreRegisterDomain(d);
   nacre_bridge::NacreRegisterBuiltinParts(self);

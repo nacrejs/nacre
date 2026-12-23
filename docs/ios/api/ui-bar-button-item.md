@@ -71,7 +71,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = '首页';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
   const nav = new UINavigationController(home);
   win.rootViewController = nav;
   win.makeKeyAndVisible();
@@ -79,7 +79,7 @@ application.addEventListener('sceneconnect', (e) => {
   function makeEditor() {
     const page = new UIViewController();
     page.title = '编辑';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     const save = new UIBarButtonItem({ title: '保存', style: 'prominent' });
     save.addEventListener('click', () => {
       console.log('保存了');

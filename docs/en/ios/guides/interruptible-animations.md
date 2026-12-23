@@ -17,13 +17,13 @@ A card peeks out at the bottom of the screen. When the finger drags up, the card
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIView();
   card.frame = new CGRect(0, 560, 390, 400);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   page.view.addSubview(card);
 
   const distance = 300;   // how many pt the card moves up

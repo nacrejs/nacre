@@ -51,11 +51,11 @@ It can be subclassed with `class … extends NSMutableAttributedString`; the sys
 ```js
 const text = new NSMutableAttributedString('Price ', {
   font: UIFont.systemFontOfSize(15),
-  foregroundColor: 'label',
+  foregroundColor: UIColor.labelColor,
 });
 text.appendAttributedString(new NSAttributedString('¥128', {
   font: UIFont.boldSystemFontOfSize(26),
-  foregroundColor: 'systemRed',
+  foregroundColor: UIColor.systemRedColor,
 }));
 console.log(text.string);
 ```

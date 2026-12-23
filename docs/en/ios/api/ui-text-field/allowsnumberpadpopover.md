@@ -5,7 +5,7 @@ native: UITextField.allowsNumberPadPopover
 
 # `UITextField`: `allowsNumberPadPopover` property
 
-The **`allowsNumberPadPopover`** property indicates whether the number pad can be shown as a small panel floating next to the text field.
+The **`allowsNumberPadPopover`** property indicates whether the number pad can be shown as a small panel floating next to the text field (iOS 26 and later; `undefined` on iOS versions below 26).
 
 ## Value
 
@@ -29,7 +29,7 @@ console.log(field.allowsNumberPadPopover);
 
 ## Corresponding iOS API
 
-`UITextField.allowsNumberPadPopover`.
+`UITextField.allowsNumberPadPopover` (iOS 26 and later).
 
 ## See also
 

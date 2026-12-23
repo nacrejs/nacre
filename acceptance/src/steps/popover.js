@@ -12,7 +12,7 @@
 //      button's click comes when the menu is closed by tapping outside it): two buttons are left
 //      for a person to tap
 
-import { collectGarbage, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { collectGarbage, enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 
 /** @param {number} ms */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -72,7 +72,7 @@ export function stepPopover(ctx) {
   rejects('UIPopoverPresentationController 不能 new',
           // @ts-expect-error the constructor isn't public
           () => new UIPopoverPresentationController(),
-          'popoverPresentationController');
+          'UIPopoverPresentationController');
   rejects('UIPresentationController 不能 new',
           // @ts-expect-error the constructor isn't public
           () => new UIPresentationController(),
@@ -81,14 +81,29 @@ export function stepPopover(ctx) {
   // ===== Which pages have this object =====
 
   const sheet = makeSheet('属性');
-  const popover = sheet.popoverPresentationController;
-  assert('底部菜单：有 popoverPresentationController',
-         popover instanceof UIPopoverPresentationController, true);
-  assert('它也是 UIPresentationController', popover instanceof UIPresentationController, true);
-  assert('它也是 NSObject', popover instanceof NSObject, true);
-  assert('读两次是同一个包装', sheet.popoverPresentationController === popover, true);
+  const sheetPopover = sheet.popoverPresentationController;
+  const page = new UIViewController();
+  assert('普通页面：是 null', page.popoverPresentationController, null);
+  page.modalPresentationStyle = 'popover';
+  const pagePopover = page.popoverPresentationController;
+  assert('普通页面设成 popover 之后：有了',
+         pagePopover instanceof UIPopoverPresentationController, true);
+
+  const isIOS26 = iosMajor() >= 26;
+  if (isIOS26) {
+    assert('底部菜单：有 popoverPresentationController',
+           sheetPopover instanceof UIPopoverPresentationController, true);
+    assert('它也是 UIPresentationController', sheetPopover instanceof UIPresentationController, true);
+    assert('它也是 NSObject', sheetPopover instanceof NSObject, true);
+    assert('读两次是同一个包装', sheet.popoverPresentationController === sheetPopover, true);
+  } else {
+    assert('iOS 26 以下 iPhone 底部菜单：popoverPresentationController 是 null',
+           sheetPopover, null);
+  }
+
+  const popover = isIOS26 ? sheetPopover : pagePopover;
   if (popover === null) {
-    console.log('  ✗ 底部菜单的 popoverPresentationController 是 null，后面的属性断言跳过');
+    console.log('  ✗ popoverPresentationController 是 null，后面的属性断言跳过');
     return Promise.resolve();
   }
 
@@ -97,18 +112,14 @@ export function stepPopover(ctx) {
 
   const share = new UIActivityViewController(['弹出的位置']);
   const sharePopover = share.popoverPresentationController;
-  assert('分享面板：有 popoverPresentationController',
-         sharePopover instanceof UIPopoverPresentationController, true);
-
-  const page = new UIViewController();
-  assert('普通页面：是 null', page.popoverPresentationController, null);
-  page.modalPresentationStyle = 'popover';
-  assert('普通页面设成 popover 之后：有了',
-         page.popoverPresentationController instanceof UIPopoverPresentationController, true);
+  if (isIOS26) {
+    assert('分享面板：有 popoverPresentationController',
+           sharePopover instanceof UIPopoverPresentationController, true);
+  }
 
   rejects('popoverPresentationController 只读',
           // @ts-expect-error read-only property
-          () => { sheet.popoverPresentationController = null; },
+          () => { (isIOS26 ? sheet : page).popoverPresentationController = null; },
           'popoverPresentationController');
 
   // ===== Defaults (measured on a real device) =====
@@ -117,9 +128,11 @@ export function stepPopover(ctx) {
   assert('默认：sourceRect 是 null', popover.sourceRect, null);
   assert('默认：sourceItem 是 null', popover.sourceItem, null);
   assert('默认：箭头四个方向都允许', popover.permittedArrowDirections.join(','), 'up,down,left,right');
-  assert('默认：底部菜单不许盖住来源', popover.canOverlapSourceViewRect, false);
-  assert('默认：分享面板许盖住来源',
-         sharePopover !== null && sharePopover.canOverlapSourceViewRect, true);
+  if (isIOS26) {
+    assert('默认：底部菜单不许盖住来源', popover.canOverlapSourceViewRect, false);
+    assert('默认：分享面板许盖住来源',
+           sharePopover !== null && sharePopover.canOverlapSourceViewRect, true);
+  }
   assert('默认：passthroughViews 是空数组',
          Array.isArray(popover.passthroughViews) && popover.passthroughViews.length, 0);
   assert('默认：backgroundColor 是 null', popover.backgroundColor, null);
@@ -205,7 +218,9 @@ export function stepPopover(ctx) {
   // button written as sourceItem, so the system has already locked its arrow directions to empty
   // (see the measurements below)
 
-  const arrows = makeSheet('箭头').popoverPresentationController;
+  const arrowHolder = new UIViewController();
+  arrowHolder.modalPresentationStyle = 'popover';
+  const arrows = (isIOS26 ? makeSheet('箭头') : arrowHolder).popoverPresentationController;
   if (arrows === null) {
     console.log('  ✗ 新建的底部菜单没有 popoverPresentationController，箭头方向这一组跳过');
   } else {
@@ -287,17 +302,20 @@ export function stepPopover(ctx) {
 
   // ===== backgroundColor =====
 
-  popover.backgroundColor = '#ff0000';
-  assert('backgroundColor 写得进去，读回原来的写法', popover.backgroundColor, '#ff0000');
-  popover.backgroundColor = 'systemIndigo';
-  assert('backgroundColor 写颜色名', popover.backgroundColor, 'systemIndigo');
-  // An invalid color doesn't throw: a warning is logged and the old value is kept (the same rule as
-  // backgroundColor)
-  popover.backgroundColor = 'no-such-color';
-  assert('不认识的颜色：保留旧值', popover.backgroundColor, 'systemIndigo');
-  // @ts-expect-error colors are strings
-  popover.backgroundColor = 5;
-  assert('颜色给数字：保留旧值', popover.backgroundColor, 'systemIndigo');
+  popover.backgroundColor = UIColor.redColor;
+  assert('backgroundColor 写得进去，读回同一个 UIColor', popover.backgroundColor === UIColor.redColor, true);
+  popover.backgroundColor = UIColor.systemIndigoColor;
+  assert('backgroundColor 写系统颜色', popover.backgroundColor === UIColor.systemIndigoColor, true);
+  rejects('非 UIColor：抛 TypeError',
+          // @ts-expect-error colors are UIColor
+          () => { popover.backgroundColor = '#ff0000'; },
+          'UIPopoverPresentationController.backgroundColor needs a UIColor or null');
+  assert('抛错后保留旧值', popover.backgroundColor === UIColor.systemIndigoColor, true);
+  rejects('颜色给数字：抛 TypeError',
+          // @ts-expect-error colors are UIColor
+          () => { popover.backgroundColor = 5; },
+          'UIPopoverPresentationController.backgroundColor needs a UIColor or null');
+  assert('抛错后保留旧值（数字）', popover.backgroundColor === UIColor.systemIndigoColor, true);
   popover.backgroundColor = null;
   assert('backgroundColor 写 null：回到系统的底色', popover.backgroundColor, null);
 
@@ -314,6 +332,11 @@ export function stepPopover(ctx) {
           () => { popover.popoverLayoutMargins = { top: 1 }; },
           'popoverLayoutMargins');
   popover.popoverLayoutMargins = margins;
+
+  if (!isIOS26) {
+    console.log('  ! iOS 26 以下 iPhone 的底部菜单与分享面板不以 popover 弹出，持有边与位置测量未验证');
+    return Promise.resolve();
+  }
 
   // ===== The share sheet only honors sources near the top or bottom edge of the screen (measured)
   // =====

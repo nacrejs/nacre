@@ -21,7 +21,7 @@
     },
     set(value) {
       requireNative(this, 'shadowPath');
-      nativeSetOwned(this, 'shadowPath', value);
+      nativeSetOwned(this, 'shadowPath', value, 'UIBezierPath');
     },
   });
 })

@@ -5,11 +5,11 @@ native: UISlider.sliderStyle
 
 # `UISlider`: `sliderStyle` property
 
-The **`sliderStyle`** property determines whether the slider has a thumb.
+The **`sliderStyle`** property determines whether the slider has a thumb (iOS 26 and later).
 
 ## Value
 
-A string, one of the following:
+`UISliderStyle | undefined`. One of the following two strings on iOS 26 and later; below iOS 26, reading returns `undefined` (and writing has no native effect):
 
 | Value | Effect |
 | --- | --- |
@@ -43,7 +43,7 @@ slider.value = 0.3;
 
 ## Corresponding iOS API
 
-`UISlider.sliderStyle`. `UISliderStyleThumbless` is written as `'thumbless'`.
+`UISlider.sliderStyle` (iOS 26 and later). `UISliderStyleThumbless` is written as `'thumbless'`.
 
 ## See also
 

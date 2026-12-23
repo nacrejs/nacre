@@ -34,7 +34,7 @@ application.addEventListener('sceneconnect', (e) => {
   Section(container, '1. New task (typed input)', inputRow);
 
   // 2. Typed filter segmented control
-  const status = Label('', 14, 'medium', 'secondaryLabel');
+  const status = Label('', 14, 'medium', UIColor.secondaryLabelColor);
   const segmented = new UISegmentedControl(FILTERS.map((f) => f.label));
   segmented.selectedSegmentIndex = 0;
   segmented.addEventListener('change', () => {
@@ -64,7 +64,7 @@ application.addEventListener('sceneconnect', (e) => {
     }
     const visible = filterTasks(tasks, filter);
     if (visible.length === 0) {
-      listStack.addArrangedSubview(Label('No matching tasks', 15, 'regular', 'tertiaryLabel'));
+      listStack.addArrangedSubview(Label('No matching tasks', 15, 'regular', UIColor.tertiaryLabelColor));
       return;
     }
     for (const task of visible) {
@@ -73,7 +73,7 @@ application.addEventListener('sceneconnect', (e) => {
         render();
       });
       row.contentHorizontalAlignment = 'leading';
-      row.tintColor = task.done ? 'secondaryLabel' : 'label';
+      row.tintColor = task.done ? UIColor.secondaryLabelColor : UIColor.labelColor;
       listStack.addArrangedSubview(row);
     }
   }

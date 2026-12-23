@@ -17,7 +17,7 @@ setTitleColor(value, { forState })
 
 **`value`**
 
-A [color](../ui-color.md): a color string (`'#FF3B30'`, `'systemRed'`) or a `UIColor` object. Passing `null` removes the setting for these states, and they go back to using the `normal` one. **The effect of passing `null` is not verified in the simulator.**
+A [`UIColor`](../ui-color.md) object, or `null`. Passing `null` removes the setting for these states, and they go back to using the `normal` one. **The effect of passing `null` is not verified in the simulator.**
 
 **`options.forState`**
 
@@ -31,18 +31,16 @@ None (`undefined`).
 
 **`TypeError`**
 
+- `value` is neither a `UIColor` nor `null`: throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 - `forState` not passed: `setTitleColor needs { forState }`.
 - `forState` contains an unrecognized state name: `forState has no value "pressed"; expected one of: …`, followed by all state names.
-
-
-An invalid color string doesn't throw: a warning is printed to the console, and the color for these states stays unchanged.
 
 ## Examples
 
 ```js
 const button = UIButton.buttonWithType('system');
 button.setTitle('Delete', { forState: ['normal'] });
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
 ```
 
 **Effect**: The title turns red. It still fades automatically while a finger presses it.
@@ -54,5 +52,5 @@ button.setTitleColor('#FF3B30', { forState: ['normal'] });
 ## See also
 
 - [`titleColorForState()`](titlecolorforstate.md)
-- [Colors](../ui-color.md): how to write colors
+- [Colors](../ui-color.md): available colors and type validation
 - [States](../ui-button.md#states)

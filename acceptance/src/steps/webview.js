@@ -82,7 +82,7 @@ export function stepWebView(ctx) {
   web.layer.cornerRadius = 10;
   web.layer.masksToBounds = true;
   web.layer.borderWidth = 1;
-  web.layer.borderColor = 'separator';
+  web.layer.borderColor = UIColor.separatorColor;
   host.addSubview(web);
   // Width follows the section: 16 on each side
   const fit = () => { web.frame = new CGRect(16, 0, Math.max(0, host.bounds.width - 32), 240); };

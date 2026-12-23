@@ -104,12 +104,12 @@ If your code keeps only an anchor and not its view, the anchor still works. If i
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const box = new UIView();
-  box.backgroundColor = 'systemGreen';
+  box.backgroundColor = UIColor.systemGreenColor;
   box.translatesAutoresizingMaskIntoConstraints = false;
   page.view.addSubview(box);
 

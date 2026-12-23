@@ -95,7 +95,7 @@ export function stepTextView(ctx) {
     assert('默认文字是空串不是 null', tv.text, '');
     assert('默认 hasText 为假', tv.hasText, false);
     assert('默认字体是 null', tv.font, null);
-    assert('默认文字颜色是 label', tv.textColor, 'label');
+    assert('默认文字颜色是 labelColor', tv.textColor === UIColor.labelColor, true);
     assert('默认对齐 natural', tv.textAlignment, 'natural');
     assert('默认内边距是上下各 8',
            String(tv.textContainerInset), 'UIEdgeInsets(8, 0, 8, 0)');
@@ -105,7 +105,8 @@ export function stepTextView(ctx) {
     assert('默认可滚动（继承来的）', tv.isScrollEnabled, true);
     assert('默认选区 (0, 0)', show(tv.selectedRange), '(0, 0)');
     assert('选区读出来是 NSRange', tv.selectedRange instanceof NSRange, true);
-    assert('默认底色 systemBackground', tv.backgroundColor, 'systemBackground');
+    assert('默认底色 systemBackgroundColor',
+           tv.backgroundColor === UIColor.systemBackgroundColor, true);
     assert('默认 frame 宽 0', tv.frame.width, 0);
     assert('默认 frame 高 0', tv.frame.height, 0);
     assert('还没上屏时不是 first responder', tv.isFirstResponder, false);
@@ -191,12 +192,17 @@ export function stepTextView(ctx) {
            () => { tv.font = UIColor.redColor; }, 'UIFont');
     assert('写错之后字体没被动过', tv.font, null);
 
-    tv.textColor = '#333333';
-    assert('文字颜色是字符串，原样读回来', tv.textColor, '#333333');
-    // The color rule: an unrecognized string logs a warning and keeps the old value; it does
-    // not throw
-    tv.textColor = 'no-such-color';
-    assert('不认识的颜色串不改旧值', tv.textColor, '#333333');
+    tv.textColor = UIColor.darkGrayColor;
+    assert('文字颜色读回 UIColor', tv.textColor === UIColor.darkGrayColor, true);
+    let colorStringRejected = false;
+    try {
+      // @ts-expect-error color string is rejected in 0.1.0
+      tv.textColor = '#333333';
+    } catch (e) {
+      colorStringRejected = e instanceof TypeError;
+    }
+    assert('textColor 传字符串抛 TypeError', colorStringRejected, true);
+    assert('传错之后文字颜色没被动过', tv.textColor === UIColor.darkGrayColor, true);
     tv.textColor = null;
     assert('文字颜色能写成 null', tv.textColor, null);
 
@@ -495,11 +501,11 @@ export function stepTextView(ctx) {
     throws('多行输入：inputAccessoryView 给别的原生对象被拒',
            // @ts-expect-error expects a view
            () => { tv.inputAccessoryView = UIFont.systemFontOfSize(12); },
-           'inputAccessoryView needs a UIView or null');
+           'UITextView.inputAccessoryView needs a UIView or null, got UIFont');
     throws('多行输入：inputAccessoryView 给数字被拒',
            // @ts-expect-error expects a view
            () => { tv.inputAccessoryView = 5; },
-           'inputAccessoryView needs a native object or null, got 5');
+           'UITextView.inputAccessoryView needs a UIView or null, got 5');
     assert('多行输入：inputAccessoryView 被拒之后原值没动',
            tv.inputAccessoryView === toolbar, true);
     // One toolbar given to a single-line and a multi-line input: each holds it independently
@@ -651,7 +657,7 @@ export function stepTextView(ctx) {
     const edit = new UITextView();
     edit.translatesAutoresizingMaskIntoConstraints = false;
     edit.font = UIFont.systemFontOfSize(16);
-    edit.backgroundColor = 'secondarySystemBackground';
+    edit.backgroundColor = UIColor.secondarySystemBackgroundColor;
     edit.layer.cornerRadius = 10;
     edit.textContainerInset = { top: 10, left: 8, bottom: 10, right: 8 };
     // In multi-line input, return inserts a newline; the keyboard is dismissed by dragging
@@ -665,10 +671,10 @@ export function stepTextView(ctx) {
     grow.translatesAutoresizingMaskIntoConstraints = false;
     grow.font = UIFont.systemFontOfSize(17);
     grow.isScrollEnabled = false;
-    grow.backgroundColor = 'tertiarySystemBackground';
+    grow.backgroundColor = UIColor.tertiarySystemBackgroundColor;
     grow.layer.cornerRadius = 10;
     grow.layer.borderWidth = 1;
-    grow.layer.borderColor = 'separator';
+    grow.layer.borderColor = UIColor.separatorColor;
     grow.text = 'one\ntwo\nthree';
     host.addSubview(grow);
 
@@ -676,7 +682,7 @@ export function stepTextView(ctx) {
     placeholder.translatesAutoresizingMaskIntoConstraints = false;
     placeholder.text = '写点什么…';
     placeholder.font = grow.font;
-    placeholder.textColor = 'placeholderText';
+    placeholder.textColor = UIColor.placeholderTextColor;
     placeholder.isHidden = grow.hasText;
     grow.addSubview(placeholder);
     grow.addEventListener('input', () => { placeholder.isHidden = grow.hasText; });

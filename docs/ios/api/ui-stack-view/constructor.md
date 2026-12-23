@@ -42,9 +42,9 @@ new UIStackView([arrangedSubviews])
 
 ```js
 const red = new UIView();
-red.backgroundColor = 'systemRed';
+red.backgroundColor = UIColor.systemRedColor;
 const teal = new UIView();
-teal.backgroundColor = 'systemTeal';
+teal.backgroundColor = UIColor.systemTealColor;
 
 const empty = new UIStackView();
 const filled = new UIStackView([red, teal]);

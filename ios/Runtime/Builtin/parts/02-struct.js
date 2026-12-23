@@ -9,9 +9,9 @@
   const { define, toNumber } = ctx;
 
   function defineStructFields(target, fields) {
-    for (const [name, value] of fields) {
+    for (const [name, value, enumerable = true] of fields) {
       Object.defineProperty(target, name, {
-        enumerable: true,
+        enumerable,
         get: () => value,
         set() {
           throw new TypeError(
@@ -84,7 +84,7 @@
   // Directional edge insets. The only difference from UIEdgeInsets is left/right: leading is the
   // side where text starts (left in left-to-right languages), trailing the side where it ends
   const NSDirectionalEdgeInsets = define(globalThis, 'NSDirectionalEdgeInsets',
-                                         class NSDirectionalEdgeInsets {
+    class NSDirectionalEdgeInsets {
     constructor(top, leading, bottom, trailing) {
       defineStructFields(this, [['top', num(top)], ['leading', num(leading)],
                                 ['bottom', num(bottom)], ['trailing', num(trailing)]]);
@@ -107,11 +107,11 @@
   // them itself, and only the six numbers cross the bridge. This sidesteps the question of how to
   // expose C functions.
   const CGAffineTransform = define(globalThis, 'CGAffineTransform',
-                                   class CGAffineTransform {
-    constructor(a, b, c, d, tx, ty) {
-      defineStructFields(this, [['a', num(a)], ['b', num(b)], ['c', num(c)],
-                                ['d', num(d)], ['tx', num(tx)], ['ty', num(ty)]]);
-    }
+    class CGAffineTransform {
+      constructor(a, b, c, d, tx, ty) {
+        defineStructFields(this, [['a', num(a)], ['b', num(b)], ['c', num(c)],
+                                  ['d', num(d)], ['tx', num(tx)], ['ty', num(ty)]]);
+      }
 
     /** Identity matrix: changes nothing */
     static get identity() { return new CGAffineTransform(1, 0, 0, 1, 0, 0); }
@@ -325,31 +325,15 @@
   const RECT_FIELDS = ['x', 'y', 'width', 'height'];
   const POINT_FIELDS = ['x', 'y'];
   const SIZE_FIELDS = ['width', 'height'];
-  const FRAME_RATE_FIELDS = ['minimum', 'maximum', 'preferred'];
   const INSETS_FIELDS = ['top', 'left', 'bottom', 'right'];
-  const DIRECTIONAL_INSETS_FIELDS = ['top', 'leading', 'bottom', 'trailing'];
   const TRANSFORM_FIELDS = ['a', 'b', 'c', 'd', 'tx', 'ty'];
   const toRect = (o) => (o == null ? null : new CGRect(o.x, o.y, o.width, o.height));
   const toPoint = (o) => (o == null ? null : new CGPoint(o.x, o.y));
   const toSize = (o) => (o == null ? null : new CGSize(o.width, o.height));
-  const toFrameRateRange = (o) =>
-    (o == null ? null : new CAFrameRateRange(o.minimum, o.maximum, o.preferred));
-  const toTransform = (o) =>
-    (o == null ? null : new CGAffineTransform(o.a, o.b, o.c, o.d, o.tx, o.ty));
   const TRANSFORM3D_FIELDS = T3D;
   const toTransform3D = (o) => (o == null ? null : fromArray(T3D.map((f) => o[f])));
   const toInsets = (o) =>
     (o == null ? null : new UIEdgeInsets(o.top, o.left, o.bottom, o.right));
-  const toDirectionalInsets = (o) =>
-    (o == null ? null
-               : new NSDirectionalEdgeInsets(o.top, o.leading, o.bottom, o.trailing));
-
-  // ---- Empty shells of the inheritance chain ----
-  // They mirror the ObjC inheritance; empty for now, so that members added later are inherited by
-  // subclasses automatically.
-  // NSObject is the ObjC root class, so it is also the root of every native class here.
-  // It extends EventTarget: native objects firing events is the norm, so that goes into a base
-  // class instead of each class inventing its own callbacks.
 
   // What this part provides to the others
   // structuredClone (core's 28-web-globals) recognizes these names: they are pure JS classes
@@ -357,28 +341,23 @@
   // collected on the first clone, so classes defined by later parts and by capability packages
   // (NSIndexPath, CLLocation and the like) are included
   ctx.platformCloneClasses = [
-    'CGPoint', 'CGSize', 'CGRect', 'UIEdgeInsets', 'NSDirectionalEdgeInsets',
-    'CGAffineTransform', 'CAFrameRateRange', 'NSRange', 'NSIndexPath',
+    'CGPoint', 'CGSize', 'CGRect', 'CGVector', 'UIEdgeInsets', 'NSDirectionalEdgeInsets',
+    'CGAffineTransform', 'CATransform3D', 'CAFrameRateRange', 'NSRange', 'NSIndexPath',
     'CLLocationCoordinate2D', 'CLLocation',
   ];
 
   Object.assign(ctx, {
-    DIRECTIONAL_INSETS_FIELDS,
-    FRAME_RATE_FIELDS,
     INSETS_FIELDS,
     POINT_FIELDS,
     RECT_FIELDS,
     SIZE_FIELDS,
-    TRANSFORM_FIELDS,
     TRANSFORM3D_FIELDS,
+    defineStructFields,
     structArg,
-    toDirectionalInsets,
-    toFrameRateRange,
     toInsets,
     toPoint,
     toRect,
     toSize,
-    toTransform,
     toTransform3D,
   });
 })

@@ -9,32 +9,32 @@ The **`selectedSegmentTintColor`** property is the color of the highlight behind
 
 ## Value
 
-A color string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable.
 - The default is `null`: the system default color.
-- Accepts a color string (`'#007aff'`, `'systemBlue'`) or a `UIColor` object; a written string reads back exactly as written.
+- Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
 - How the color looks on screen is **not verified in the simulator**.
 
 ### Invalid values
 
-Writing an unrecognized color does not throw: the console logs a warning, and the property keeps its previous value. For how to write colors, see [Colors](../ui-color.md).
+Writing a non-`UIColor` value (other than `null`) throws `TypeError`, and the property keeps its previous value; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const seg = new UISegmentedControl(['Day', 'Week']);
 seg.selectedSegmentIndex = 0;
-seg.selectedSegmentTintColor = '#007aff';
-console.log(seg.selectedSegmentTintColor);
+seg.selectedSegmentTintColor = UIColor.systemBlueColor;
+console.log(seg.selectedSegmentTintColor === UIColor.systemBlueColor);
 ```
 
-**Result**: logs `#007aff`. The highlight behind the selected segment is blue. **How the color looks is not verified in the simulator.**
+**Result**: logs `true`. The highlight behind the selected segment is blue. **How the color looks is not verified in the simulator.**
 
 ## Corresponding iOS API
 
-`UISegmentedControl.selectedSegmentTintColor`; the native type is `UIColor`.
+`UISegmentedControl.selectedSegmentTintColor`.
 
 ## See also
 

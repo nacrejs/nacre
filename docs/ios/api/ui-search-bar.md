@@ -144,7 +144,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -217,7 +217,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `bar.scopeButtonTitles = @[@"All", @"Mine"]` | `bar.scopeButtonTitles = ['All', 'Mine']` |
 | `bar.selectedScopeButtonIndex = 1` | `bar.selectedScopeButtonIndex = 1` |
 | `[bar setShowsScopeBar:YES animated:YES]` | `bar.setShowsScopeBar(true, { animated: true })` |
-| `bar.tintColor = UIColor.systemOrangeColor` | `bar.tintColor = 'systemOrange'` |
+| `bar.tintColor = UIColor.systemOrangeColor` | `bar.tintColor = UIColor.systemOrangeColor` |
 | `bar.barTintColor = nil` | `bar.barTintColor = null` |
 | `bar.inputAccessoryView = toolbar` | `bar.inputAccessoryView = toolbar` |
 | `[bar becomeFirstResponder]` | `bar.becomeFirstResponder()` |

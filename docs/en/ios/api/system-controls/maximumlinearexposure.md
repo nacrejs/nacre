@@ -5,11 +5,11 @@ native: UIColorWell.maximumLinearExposure
 
 # `UIColorWell`: `maximumLinearExposure` property
 
-The **`maximumLinearExposure`** property is the maximum linear exposure of colors selectable in the color picker panel. It's used for high dynamic range (HDR) colors, which can be brighter than ordinary white.
+The **`maximumLinearExposure`** property is the maximum linear exposure of colors selectable in the color picker panel (`@since iOS 26.0`; reading returns `undefined` on older iOS versions). It's used for high dynamic range (HDR) colors, which can be brighter than ordinary white.
 
 ## Value
 
-A number, unitless.
+A number, unitless (starting in iOS 26.0), or `undefined` when read on older iOS versions.
 
 - Readable and writable.
 - Defaults to `0` (measured in the simulator).
@@ -37,7 +37,7 @@ console.log(well.maximumLinearExposure);
 
 ## Corresponding iOS API
 
-`UIColorWell.maximumLinearExposure`.
+`UIColorWell.maximumLinearExposure` (`@since iOS 26.0`, available starting in iOS 26.0).
 
 ## See also
 

@@ -43,6 +43,7 @@ JS 的类直接继承 `ViewGroup`（`class MyGroup extends ViewGroup {}`），`n
 | [`children`](view-group/children.md) <small>只读</small> | 全部子视图，冻结的数组 |
 | [`clipChildren`](view-group/clipchildren.md) | 子视图超出容器的部分画不画 |
 | [`clipToPadding`](view-group/cliptopadding.md) | 子视图画不画进容器的内边距 |
+| [`touchIntercept`](view-group/touchintercept.md) | 父容器按什么条件从子视图手里拦截触摸 |
 
 ## 实例方法
 
@@ -56,7 +57,11 @@ JS 的类直接继承 `ViewGroup`（`class MyGroup extends ViewGroup {}`），`n
 
 ## 事件
 
-没有自己的事件。继承 [`View`](view.md#事件) 的事件，比如 `click`、`layoutchange`。
+除继承自 [`View`](view.md#事件) 的事件（比如 `click`、`layoutchange`）外，还有一个在分发给子视图前询问是否拦截的事件：
+
+| 事件 | 说明 |
+| --- | --- |
+| [`touchintercept`](view-group/touchintercept-event.md) | 触摸将要发给子视图之前同步派发，调 `preventDefault()` 拦截 |
 
 ## 树的规则
 

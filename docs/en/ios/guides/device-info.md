@@ -42,7 +42,7 @@ if (major >= 27) {
 
 **Result**: On iOS 27 or later, prints `iOS 27 features available`; otherwise prints `Using the fallback`.
 
-The major version is never lower than 26: the oldest system the runtime supports is iOS 26, and the app can't be installed on older systems.
+The major version is never lower than 18: the oldest system the runtime supports is iOS 18, and the app can't be installed on older systems.
 
 > **Note:** Don't compare version strings directly. Compared as strings, `'9.0' > '26.0'` is `true`.
 

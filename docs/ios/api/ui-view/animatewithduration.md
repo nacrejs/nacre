@@ -102,7 +102,7 @@ UIView.animateWithDuration(duration, { animations[, delay][, options][, usingSpr
 ```js
 const card = new UIView();
 card.frame = new CGRect(40, 120, 200, 120);
-card.backgroundColor = 'systemIndigo';
+card.backgroundColor = UIColor.systemIndigoColor;
 
 async function dismissCard() {
   const finished = await UIView.animateWithDuration(0.3, {

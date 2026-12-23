@@ -39,18 +39,18 @@ application.addEventListener('sceneconnect', (e) => {
     if (problem === null) return;
     ev.preventDefault();
     codeHint.text = problem;
-    codeHint.textColor = 'systemRed';
+    codeHint.textColor = UIColor.systemRedColor;
   });
   code.addEventListener('input', () => {
     codeHint.text = `${code.text.length} / 6 digits`;
-    codeHint.textColor = 'secondaryLabel';
+    codeHint.textColor = UIColor.secondaryLabelColor;
   });
   add(container, '3. Digits only (beforeinput)', code, codeHint);
 
   // 4. Multi-line input (UITextView)
   const notes = new UITextView();
   notes.font = UIFont.systemFontOfSize(17);
-  notes.backgroundColor = 'secondarySystemGroupedBackground';
+  notes.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
   notes.layer.cornerRadius = 8;
   notes.heightAnchor.constraintEqualToConstant(110).isActive = true;
   add(container, '4. Multi-line (UITextView)', notes);
@@ -93,7 +93,7 @@ function caption(text) {
   const label = new UILabel();
   label.text = text;
   label.font = UIFont.systemFontOfSize(13);
-  label.textColor = 'secondaryLabel';
+  label.textColor = UIColor.secondaryLabelColor;
   return label;
 }
 
@@ -102,7 +102,7 @@ function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
   const root = page.view;
-  root.backgroundColor = 'systemGroupedBackground';
+  root.backgroundColor = UIColor.systemGroupedBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -115,7 +115,7 @@ function layoutPage(scene) {
 
   const bar = UIButton.buttonWithType('system');
   bar.setTitle('Hide keyboard', { forState: ['normal'] });
-  bar.backgroundColor = 'secondarySystemGroupedBackground';
+  bar.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
   bar.layer.cornerRadius = 12;
   bar.addEventListener('click', () => root.endEditing(true));
 

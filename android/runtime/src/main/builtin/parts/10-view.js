@@ -40,7 +40,6 @@
     describeValue,
     enumProperty,
     kHandle,
-    kListeners,
     kOwner,
     kSubscribe,
     kView,
@@ -237,6 +236,18 @@
     if (!found) throw new TypeError('refineViewState: ' + Cls.name + ' inherits no view state "' + String(name) + '"');
     if (!refinements.has(proto)) refinements.set(proto, new Map());
     refinements.get(proto).set(name, spec);
+    statesCache.clear();
+    byNameCache.clear();
+  }
+
+  // Updates an existing view state entry defined on Cls itself (used when a later part extends a
+  // state such as TextView.text accepting SpannableStringBuilder).
+  function refineOwnState(Cls, name, spec) {
+    const proto = Cls.prototype;
+    const own = ownStates.get(proto);
+    const idx = own ? own.findIndex((e) => e.name === name) : -1;
+    if (idx < 0) throw new TypeError('refineOwnState: ' + Cls.name + ' has no own view state "' + String(name) + '"');
+    Object.assign(own[idx], spec);
     statesCache.clear();
     byNameCache.clear();
   }
@@ -477,7 +488,7 @@
   // Install the listeners recorded in JS on native (on), or remove them. Each group's [kSubscribe]
   // calls subscribeNative, which subscribes on the stand-in when the view has one
   function listen(view, on) {
-    for (const type of view[kListeners].keys()) {
+    for (const type of native.eventListenerTypes(view)) {
       try {
         view[kSubscribe](type, on);
       } catch (err) {
@@ -981,6 +992,7 @@
     px,
     pxFloat,
     reapplyStates,
+    refineOwnState,
     refineViewState,
     releaseActivity,
     requireAttached,

@@ -20,6 +20,7 @@ const MAC = { platform: 'darwin', arch: 'arm64' };
 const IPHONE_26 = { udid: 'A26', name: 'iPhone 17', runtime: 'iOS-26-0' };
 const IPHONE_27 = { udid: 'A27', name: 'iPhone 17 Pro', runtime: 'iOS-27-2' };
 const IPHONE_18 = { udid: 'A18', name: 'iPhone 16', runtime: 'iOS-18-6' };
+const IPHONE_17 = { udid: 'A17', name: 'iPhone 15', runtime: 'iOS-17-5' };
 const IPAD_26 = { udid: 'P26', name: 'iPad Pro 13-inch (M5)', runtime: 'iOS-26-0' };
 
 function run(state, { args = [], host = MAC, config } = {}) {
@@ -60,7 +61,7 @@ test('Node running as x64 on an Apple Silicon Mac (Rosetta): still allowed', () 
 
 // ---- Which simulator ----
 
-test('a booted iOS 26+ iPhone is used, and not booted again', () => {
+test('a booted iOS 18+ iPhone is used, and not booted again', () => {
   const out = run({ simulators: [IPHONE_26, IPHONE_27], booted: ['A27'] });
   assert.equal(out.status, 0, out.stderr);
   assert.equal(destination(out.stub), 'platform=iOS Simulator,id=A27');
@@ -76,14 +77,15 @@ function fakeXcode(app) {
   return { dev, app: path.resolve(at) };
 }
 
-test('none booted: the first iOS 26+ iPhone is booted, and the Simulator window opened', () => {
+test('none booted: the first iOS 18+ iPhone is booted, and the Simulator window opened', () => {
   const xcode = fakeXcode('Simulator.app');
-  const out = run({ simulators: [IPHONE_18, IPAD_26, IPHONE_26, IPHONE_27], developerDir: xcode.dev });
+  const ipad18 = { udid: 'P18', name: 'iPad Pro 13-inch (M5)', runtime: 'iOS-18-6' };
+  const out = run({ simulators: [IPHONE_17, ipad18, IPHONE_18, IPHONE_26, IPHONE_27], developerDir: xcode.dev });
   assert.equal(out.status, 0, out.stderr);
-  assert.equal(destination(out.stub), 'platform=iOS Simulator,id=A26');
+  assert.equal(destination(out.stub), 'platform=iOS Simulator,id=A18');
   const xcrun = out.stub.calls('xcrun');
-  assert.ok(xcrun.includes('simctl boot A26'), xcrun.join('\n'));
-  assert.ok(xcrun.includes('simctl bootstatus A26 -b'), xcrun.join('\n'));
+  assert.ok(xcrun.includes('simctl boot A18'), xcrun.join('\n'));
+  assert.ok(xcrun.includes('simctl bootstatus A18 -b'), xcrun.join('\n'));
   assert.deepEqual(out.stub.calls('open'), ['-a ' + xcode.app]);
 });
 
@@ -103,17 +105,17 @@ test('neither window app found: nothing is opened, the app still runs', () => {
   assert.ok(out.stub.calls('xcrun').includes('simctl launch --console-pty A26 com.example.shop'));
 });
 
-test('iPhones on iOS older than 26 and iPads are never picked', () => {
-  const out = run({ simulators: [IPHONE_18, IPAD_26], booted: ['A18', 'P26'] });
+test('iPhones on iOS older than 18 and iPads are never picked', () => {
+  const out = run({ simulators: [IPHONE_17, IPAD_26], booted: ['A17', 'P26'] });
   assert.equal(out.status, 1);
-  assert.match(out.stderr, /^nacre: no iPhone simulator with iOS 26 or later/);
+  assert.match(out.stderr, /^nacre: no iPhone simulator with iOS 18 or later/);
   assert.match(out.stderr, /Xcode/);
 });
 
 test('no simulators at all: error says how to get one', () => {
-  const out = run({ simulators: [], emptyRuntimes: ['iOS-26-0'] });
+  const out = run({ simulators: [], emptyRuntimes: ['iOS-18-6'] });
   assert.equal(out.status, 1);
-  assert.match(out.stderr, /^nacre: no iPhone simulator with iOS 26 or later/);
+  assert.match(out.stderr, /^nacre: no iPhone simulator with iOS 18 or later/);
   assert.match(out.stderr, /Settings/);
 });
 
@@ -121,6 +123,19 @@ test('deploymentTarget in nacre.config.json raises the lowest iOS version picked
   const out = run({ simulators: [IPHONE_26, IPHONE_27], booted: ['A26'] }, { config: { deploymentTarget: '27.0' } });
   assert.equal(out.status, 0, out.stderr);
   assert.equal(destination(out.stub), 'platform=iOS Simulator,id=A27');
+});
+
+test('missing-simulator help uses deploymentTarget version rather than hardcoding iOS 18', () => {
+  const out = run({ simulators: [IPHONE_26] }, { config: { deploymentTarget: '27.0' } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /install the iOS 27 simulator/);
+  assert.doesNotMatch(out.stderr, /iOS 18/);
+});
+
+test('invalid non-string deploymentTarget in nacre.config.json fails with CLI error', () => {
+  const out = run({ simulators: [IPHONE_26] }, { config: { deploymentTarget: 26 } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /^nacre: .*deploymentTarget/);
 });
 
 test('--target by name', () => {
@@ -144,10 +159,10 @@ test('--target matches nothing: error lists the simulators that can be used', ()
 });
 
 test('--target names an iPhone on an older iOS, or an iPad: error says why', () => {
-  const old = run({ simulators: [IPHONE_18, IPHONE_26] }, { args: ['--target', 'A18'] });
+  const old = run({ simulators: [IPHONE_17, IPHONE_26] }, { args: ['--target', 'A17'] });
   assert.equal(old.status, 1);
-  assert.match(old.stderr, /^nacre: iPhone 16 \(iOS 18\.6\)/);
-  assert.match(old.stderr, /iOS 26/);
+  assert.match(old.stderr, /^nacre: iPhone 15 \(iOS 17\.5\)/);
+  assert.match(old.stderr, /iOS 18/);
   const ipad = run({ simulators: [IPAD_26, IPHONE_26] }, { args: ['--target', 'P26'] });
   assert.equal(ipad.status, 1);
   assert.match(ipad.stderr, /iPhone/);

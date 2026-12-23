@@ -86,11 +86,11 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
-  const colors = ['systemRed', 'systemGreen', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemGreenColor, UIColor.systemBlueColor];
   const width = 300;
   const height = 200;
 
@@ -110,8 +110,8 @@ application.addEventListener('sceneconnect', (e) => {
   // 页码：三页，深色的点
   const pages = new UIPageControl();
   pages.numberOfPages = colors.length;
-  pages.pageIndicatorTintColor = 'tertiaryLabel';
-  pages.currentPageIndicatorTintColor = 'label';
+  pages.pageIndicatorTintColor = UIColor.tertiaryLabelColor;
+  pages.currentPageIndicatorTintColor = UIColor.labelColor;
   const size = pages.sizeForNumberOfPages(colors.length);
   pages.frame = new CGRect(40 + (width - size.width) / 2, 310, size.width, size.height);
   page.view.addSubview(pages);
@@ -159,4 +159,4 @@ application.addEventListener('sceneconnect', (e) => {
 - [`UIScrollView`](ui-scroll-view.md)：横向翻页的内容，`isPagingEnabled`、`scroll` 事件
 - [`UIControl`](ui-control.md)：全部控件事件
 - [`UIImage`](ui-image.md)：取 SF Symbols 和自己的图
-- [颜色](ui-color.md)：颜色字符串的写法
+- [颜色](ui-color.md)：可用颜色与类型校验

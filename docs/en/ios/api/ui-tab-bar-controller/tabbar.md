@@ -20,7 +20,7 @@ A [`UITabBar`](../ui-tab-bar.md).
 
 ```js
 const tabs = new UITabBarController();
-tabs.tabBar.tintColor = 'systemPink';
+tabs.tabBar.tintColor = UIColor.systemPinkColor;
 console.log(tabs.tabBar === tabs.tabBar, tabs.tabBar.tintColor);
 ```
 

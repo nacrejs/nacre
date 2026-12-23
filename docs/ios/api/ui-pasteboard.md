@@ -184,7 +184,7 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -221,7 +221,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `[UIPasteboard pasteboardWithName:name create:YES]` | `UIPasteboard.pasteboardWithName(name, { create: true })` |
 | `pasteboard.string = @"文字"` | `pasteboard.string = '文字'` |
 | `pasteboard.URL = [NSURL URLWithString:…]` | `pasteboard.URL = 'https://…'`，读出来是字符串 |
-| `pasteboard.color = UIColor.redColor` | `pasteboard.color = 'red'`，读出来是颜色字符串 |
+| `pasteboard.color = UIColor.redColor` | `pasteboard.color = UIColor.redColor` |
 | `pasteboard.items = @[@{…}]` | `pasteboard.items = [{ … }]` |
 | `[pasteboard setItems:items options:@{UIPasteboardOptionLocalOnly: @YES}]` | `pasteboard.setItems(items, { localOnly: true })` |
 | `NSIndexSet` | 下标的数组，比如 `[0, 2]` |

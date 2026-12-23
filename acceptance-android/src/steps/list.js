@@ -403,7 +403,7 @@ export async function stepList(ctx) {
     }
     const cell = new TextView();
     cell.layout = { width: 'matchParent', height: e.viewType === 'big' ? BIG : ROW };
-    cell.addEventListener('click', () => { clicked = cell.text; });
+    cell.addEventListener('click', () => { clicked = String(cell.text); });
     e.view = cell;
     created.push(cell);
   });

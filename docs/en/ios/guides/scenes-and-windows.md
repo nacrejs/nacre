@@ -17,7 +17,7 @@ const state = { title: 'Home', visits: 0 };
 function buildPage(s) {
   const page = new UIViewController();
   page.title = s.title;
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   return page;
 }
 
@@ -47,7 +47,7 @@ application.addEventListener('sceneconnect', (e) => {
   const page = new UIViewController();
 
   // 4. Give the view controller's view a background color
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 5. Make it the window's root view controller
   win.rootViewController = page;
@@ -215,7 +215,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // After sign-in completes
   const main = new UIViewController();
-  main.view.backgroundColor = 'systemBlue';
+  main.view.backgroundColor = UIColor.systemBlueColor;
   win.rootViewController = main;
 });
 ```

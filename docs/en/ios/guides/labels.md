@@ -25,7 +25,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and the page. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -35,7 +35,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. Set the font, color, and alignment
   title.font = UIFont.systemFontOfSize(34, { weight: 'bold' });   // 34 pt, bold
-  title.textColor = 'label';
+  title.textColor = UIColor.labelColor;
   title.textAlignment = 'center';
 
   // 3. Create the description, showing at most two lines
@@ -43,7 +43,7 @@ application.addEventListener('sceneconnect', (e) => {
   body.text = 'This description is deliberately long to demonstrate multi-line layout, a line limit, and ' +
               'truncation at the end. Whatever doesn\'t fit in two lines isn\'t shown, and the second line ends with an ellipsis.';
   body.font = UIFont.systemFontOfSize(15);
-  body.textColor = 'secondaryLabel';
+  body.textColor = UIColor.secondaryLabelColor;
   body.numberOfLines = 2;
 
   // 4. Put them on the page. Constrain only the position and the side margins, not the height
@@ -131,21 +131,22 @@ For other fonts, see [Setting fonts](fonts.md).
 ## Changing the color
 
 ```js
-title.textColor = '#FF3B30';
+title.textColor = UIColor.systemRedColor;
 ```
 
 **Effect**: The text turns red.
 
-Colors are written as strings. You can use `'#RRGGBB'`, or system color names such as `'systemRed'` and `'label'`. System color names change automatically with Dark Mode. What you read back is also a string:
+Colors are passed as [`UIColor`](../api/ui-color.md) objects. System and semantic colors such as `UIColor.systemRedColor` and `UIColor.labelColor` change automatically with Dark Mode; fixed colors can be created with `UIColor.colorWithRed()`. What you read back is also a `UIColor` object:
 
 ```js
-title.textColor = '#336699';
-console.log(title.textColor);
+const custom = UIColor.colorWithRed(0.2, { green: 0.4, blue: 0.6, alpha: 1 });
+title.textColor = custom;
+console.log(title.textColor === custom);
 ```
 
-**Effect**: The console prints `#336699`.
+**Effect**: The console prints `true`.
 
-An invalid color doesn't throw; a warning is printed to the console and the text keeps its previous color. For all forms, see [Setting colors](colors.md).
+Passing a non-`UIColor` value (such as a string or number) throws `TypeError`. For all forms, see [Setting colors](colors.md).
 
 ## Alignment
 
@@ -315,7 +316,7 @@ When the label's width is already set by constraints, you generally don't need t
 ## Adding a text shadow
 
 ```js
-title.shadowColor = 'rgba(0,0,0,.25)';
+title.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 title.shadowOffset = new CGSize(0, 2);
 ```
 
@@ -336,7 +337,7 @@ title.isEnabled = false;
 [`highlightedTextColor`](../api/ui-label/highlightedtextcolor.md) is the text color when the label is in the highlighted state. The highlighted state is controlled by `isHighlighted`; the system doesn't switch it automatically.
 
 ```js
-title.highlightedTextColor = 'systemYellow';
+title.highlightedTextColor = UIColor.systemYellowColor;
 title.isHighlighted = true;
 ```
 
@@ -348,7 +349,7 @@ A label's font size is determined by `font`; if `font` doesn't change, neither d
 
 ## Text color in Dark Mode
 
-The default text color is the semantic color `label`: black in Light Mode and white in Dark Mode, switching automatically. When you set a color yourself, use a semantic color or `light-dark()`, which also switch automatically; see [Setting colors](colors.md).
+The default text color is the semantic color `UIColor.labelColor`: black in Light Mode and white in Dark Mode, switching automatically. When you set a color yourself, prefer semantic colors, which also switch automatically; see [Setting colors](colors.md).
 
 ## Making a label respond to taps
 

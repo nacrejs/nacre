@@ -7,7 +7,7 @@
 | | |
 | --- | --- |
 | macOS | Apple Silicon |
-| Xcode | 26 或更新，并装一个 iOS 26 或更新的模拟器（Xcode → Settings → Components），在 Window → Devices and Simulators 里加一台 iPhone |
+| Xcode | 26 或更新，并装一个 iOS 18 或更新的模拟器（Xcode → Settings → Components），在 Window → Devices and Simulators 里加一台 iPhone |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`。Nacre 生成的是一份工程描述，由它变成 Xcode 工程 |
 | Node | 20 或更新 |
 
@@ -37,7 +37,7 @@ Edit main.js and run it again.
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

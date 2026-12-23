@@ -251,6 +251,19 @@ export function stepConversion(ctx) {
   loner.addSubview(after);
   assert('之后照常能用', loner.subviews.length, 1);
 
+  // Direct native bindings (registered via NacreRegisterNativeClass / NacreExtendNativeClass) must
+  // also catch ObjC NSException and convert it to a JS TypeError rather than crashing.
+  const isolatedView = new UIView();
+  const directConstraint = isolatedView.widthAnchor.constraintEqualToConstant(100);
+  const directCaught = thrown(() => { directConstraint.priority = 1001; });
+  console.log('  实测：直绑 NSLayoutConstraint.priority = 1001 → ' + directCaught);
+  assert('直绑路径 UIKit 抛的异常也被接住，变成 TypeError',
+         directCaught !== null && directCaught.startsWith('TypeError: ') &&
+         directCaught.includes('raised NS'), true);
+  assert('原约束优先级没被改坏', directConstraint.priority, 1000);
+  directConstraint.priority = 500;
+  assert('直绑异常之后对象照常能用', directConstraint.priority, 500);
+
   // ===== Step 5: object arguments =====
   //
   // Web IDL's rule for objects is "no conversion": el.appendChild(5) is a TypeError.
@@ -299,18 +312,24 @@ export function stepConversion(ctx) {
   const fontBefore = caption.font;
   assert('font = 一个颜色对象',
          thrown(() => { caption.font = UIColor.systemRedColor; }),
-         'TypeError: font needs a UIFont or null');
+         'TypeError: UILabel.font needs a UIFont or null, got UIColor');
   assert("font = 'Helvetica'：字符串不是原生对象",
          thrown(() => { caption.font = 'Helvetica'; }),
-         'TypeError: font needs a native object or null, got "Helvetica"');
+         'TypeError: UILabel.font needs a UIFont or null, got "Helvetica"');
   assert('被拒之后字体没变（以前会被静默清掉）', caption.font === fontBefore, true);
+  assert('backgroundColor = 字符串带视图和属性名',
+         thrown(() => { caption.backgroundColor = '#ff0000'; }),
+         'TypeError: UILabel.backgroundColor needs a UIColor or null, got "#ff0000"');
+  assert('tintColor = 字符串带视图和属性名',
+         thrown(() => { caption.tintColor = '#ff0000'; }),
+         'TypeError: UILabel.tintColor needs a UIColor or null, got "#ff0000"');
   const picture = /** @type {any} */ (new UIImageView());
   assert('image = 一个视图', thrown(() => { picture.image = kid; }),
-         'TypeError: image needs a UIImage or null');
+         'TypeError: UIImageView.image needs a UIImage or null, got UIView');
   assert('image = null：照常', thrown(() => { picture.image = null; }), null);
   const outline = /** @type {any} */ (new CAShapeLayer());
   assert('path = 一个视图', thrown(() => { outline.path = kid; }),
-         'TypeError: path needs a UIBezierPath or null');
+         'TypeError: CAShapeLayer.path needs a UIBezierPath or null, got UIView');
   assert('strokeColor 给颜色对象：照常（别被 path 的检查误伤）',
          thrown(() => { outline.strokeColor = UIColor.systemRedColor; }), null);
 

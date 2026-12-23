@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/android",
-  "version": "0.0.6-rc.2",
+  "version": "0.1.0-rc.3",
   "description": "Nacre's Android deliverable: the project template, the manifest and the prebuilt runtime (a local Maven repository). Read by @nacrejs/cli",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",

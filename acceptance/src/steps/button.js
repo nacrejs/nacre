@@ -40,9 +40,10 @@ export function stepButton(ctx) {
     assert('currentTitle 用的是当前状态那个', button.currentTitle, '点我试试');
 
     button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
-    assert('颜色按状态取回来，是语义色的名字', button.titleColorForState('normal'),
-           'systemRed');   // a UIColor object was written, so it goes through the reverse name lookup
-    assert('currentTitleColor 永远非空', typeof button.currentTitleColor, 'string');
+    assert('颜色按状态取回来，是设进去的 UIColor',
+           button.titleColorForState('normal') === UIColor.systemRedColor, true);
+    assert('currentTitleColor 是 UIColor',
+           button.currentTitleColor instanceof UIColor, true);
 
     // Combined state: selected and disabled
     button.setTitle('两个状态', { forState: ['selected', 'disabled'] });

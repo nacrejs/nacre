@@ -20,8 +20,8 @@ native: UIWindowSceneGeometry
 | 属性 | 说明 |
 | --- | --- |
 | [`interfaceOrientation`](ui-window-scene-geometry/interfaceorientation.md) <small>只读</small> | 界面的方向 |
-| [`isInterfaceOrientationLocked`](ui-window-scene-geometry/isinterfaceorientationlocked.md) <small>只读</small> | 方向是不是锁着 |
-| [`isInteractivelyResizing`](ui-window-scene-geometry/isinteractivelyresizing.md) <small>只读</small> | 场景是不是正在被拖着改大小 |
+| [`isInterfaceOrientationLocked`](ui-window-scene-geometry/isinterfaceorientationlocked.md) <small>只读</small> | 方向是不是锁着（iOS 26 起） |
+| [`isInteractivelyResizing`](ui-window-scene-geometry/isinteractivelyresizing.md) <small>只读</small> | 场景是不是正在被拖着改大小（iOS 26 起） |
 
 ## 示例
 

@@ -5,7 +5,7 @@ native: "-[UIView updatePropertiesIfNeeded]"
 
 # `UIView`：`updatePropertiesIfNeeded()` 方法
 
-**`updatePropertiesIfNeeded()`** 方法在有待处理的属性更新时立刻完成它。
+**`updatePropertiesIfNeeded()`** 方法在有待处理的属性更新时立刻完成它（iOS 26 起；低于 iOS 26 时属性为 `undefined`，调用前先判空或使用 `?.()`）。
 
 ## 语法
 
@@ -35,14 +35,14 @@ updatePropertiesIfNeeded()
 
 ```js
 const view = new UIView();
-view.updatePropertiesIfNeeded();
+view.updatePropertiesIfNeeded?.();
 ```
 
 **效果**：没有可见的变化。**未在模拟器验证。**
 
 ## 对应的 iOS API
 
-`-[UIView updatePropertiesIfNeeded]`。
+`-[UIView updatePropertiesIfNeeded]`（iOS 26 起）。
 
 ## 参见
 

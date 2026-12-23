@@ -23,7 +23,7 @@ export async function stepTextViewShould(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   page.modalPresentationStyle = 'fullScreen';
   const area = new UITextView();
   area.frame = new CGRect(20, 120, 300, 160);

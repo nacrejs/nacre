@@ -28,14 +28,14 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and the page. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // The area that shows the feed, and a line of text for the result
   const box = new UIView();
   box.frame = new CGRect(20, 120, 320, 320);
-  box.backgroundColor = 'black';
+  box.backgroundColor = UIColor.blackColor;
   page.view.addSubview(box);
 
   const result = new UILabel();
@@ -173,7 +173,7 @@ Scanning pages often draw a frame in the middle of the feed for the user to put 
 // 1. Draw the frame: a view with a border, on top of the preview layer
 const scanFrame = new UIView();
 scanFrame.frame = new CGRect(50, 50, 220, 220);
-scanFrame.layer.borderColor = 'systemYellow';
+scanFrame.layer.borderColor = UIColor.systemYellowColor;
 scanFrame.layer.borderWidth = 2;
 scanFrame.layer.cornerRadius = 12;
 box.addSubview(scanFrame);
@@ -206,7 +206,7 @@ The example below uses a shape layer to draw a green outline through the code's 
 
 ```js
 const outline = new CAShapeLayer();
-outline.strokeColor = 'systemGreen';
+outline.strokeColor = UIColor.systemGreenColor;
 outline.fillColor = null;
 outline.lineWidth = 3;
 outline.frame = preview.bounds;
@@ -269,7 +269,7 @@ output.addEventListener('detect', (e) => {
     let choice = choices.get(value);
     if (choice === undefined) {
       const button = UIButton.buttonWithType('custom');
-      button.layer.borderColor = 'systemGreen';
+      button.layer.borderColor = UIColor.systemGreenColor;
       button.layer.borderWidth = 3;
       button.addEventListener('click', () => {
         console.log('Picked ' + value);

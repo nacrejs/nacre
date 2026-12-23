@@ -19,21 +19,21 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. Create the text view and set its appearance
   const input = new UITextView();
   input.font = UIFont.systemFontOfSize(17);            // without this the text is tiny
-  input.backgroundColor = 'secondarySystemBackground'; // a gray background shows its extent
+  input.backgroundColor = UIColor.secondarySystemBackgroundColor; // a gray background shows its extent
   input.layer.cornerRadius = 10;
   input.keyboardDismissMode = 'onDrag';                // dismiss the keyboard when the text is dragged down
 
   // 2. A line of text showing the content's length
   const counter = new UILabel();
   counter.text = 'Length 0';
-  counter.textColor = 'secondaryLabel';
+  counter.textColor = UIColor.secondaryLabelColor;
 
   // 3. Update that line whenever the content changes
   input.addEventListener('input', () => {
@@ -141,7 +141,7 @@ A text view has no `placeholder` property. The approach is to overlay a [label](
 const hint = new UILabel();
 hint.text = 'Write something…';
 hint.font = input.font;
-hint.textColor = 'placeholderText';
+hint.textColor = UIColor.placeholderTextColor;
 hint.translatesAutoresizingMaskIntoConstraints = false;
 input.addSubview(hint);
 NSLayoutConstraint.activateConstraints([
@@ -166,7 +166,7 @@ After writing `input.text` in code, call `syncHint()` yourself, because writing 
 ```js
 const composer = new UITextView();
 composer.font = UIFont.systemFontOfSize(17);
-composer.backgroundColor = 'secondarySystemBackground';
+composer.backgroundColor = UIColor.secondarySystemBackgroundColor;
 composer.layer.cornerRadius = 10;
 composer.isScrollEnabled = false;   // no scrolling; the height follows the content
 composer.translatesAutoresizingMaskIntoConstraints = false;

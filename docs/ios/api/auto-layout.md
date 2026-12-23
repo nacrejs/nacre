@@ -343,7 +343,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -353,14 +353,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. 创建卡片。用约束定位的视图都要先关掉这个属性
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 3. 创建三个色块，放进卡片
   const left = new UIView();
   const middle = new UIView();
   const right = new UIView();
-  const colors = ['systemRed', 'systemOrange', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemBlueColor];
   [left, middle, right].forEach((v, i) => {
     v.translatesAutoresizingMaskIntoConstraints = false;
     v.backgroundColor = colors[i];
@@ -409,7 +409,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 三个色块高 44 pt（60 减上下两个 8）。
 - 控制台输出两行数字，就是上面这些值。
 
-这个例子的布局和验收用例相同，上面的尺寸都在模拟器里断言过。验收用例里颜色用的是 `UIColor` 对象，这里换成了字符串。
+这个例子和验收用例相同，上面的尺寸都在模拟器里断言过。
 
 约束从锚点上创建；往右、往下的偏移是正数，所以卡片右边的偏移是 `-16`；中间块没有写宽度，它的左边和右边分别被左块和右块确定；约束要激活才生效。更多写法见指南[用约束排版](../guides/auto-layout.md)。
 

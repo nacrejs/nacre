@@ -114,7 +114,7 @@ export function stepOwnership(ctx) {
            /** @type {any} */ (kids[0]).probe, '挂在包装上的 JS 状态');
     // Color properties now read as strings and can't carry .probe. The property edge itself is now
     // checked by its value still being there
-    assert('属性边：GC 后颜色属性还是那个值', probeHost.backgroundColor, 'systemGreen');
+    assert('属性边：GC 后颜色属性还是那个值', probeHost.backgroundColor, UIColor.systemGreenColor);
     // Sublayers: probeHost.layer still carries a few subviews' layers, so filter by probe
     const keptLayers = probeHost.layer.sublayers
       .map((l) => /** @type {any} */ (l).probe)
@@ -140,8 +140,10 @@ export function stepOwnership(ctx) {
     if (dotBase != null) {
       assert('按状态：setImage 的图 GC 后还在',
              /** @type {any} */ (stateButton.imageForState('normal')).probe, '按状态存的图');
+      const keptColor = stateButton.titleColorForState('normal');
       assert('按状态：setTitleColor 的颜色 GC 后还在',
-             stateButton.titleColorForState('normal'), 'systemMint');
+             keptColor === UIColor.systemMintColor &&
+             /** @type {any} */ (keptColor).probe === '按状态存的颜色', true);
       assert('按状态：setBackgroundImage 的图 GC 后还在',
              /** @type {any} */ (stateButton.backgroundImageForState('normal')).probe,
              '按状态存的背景图');

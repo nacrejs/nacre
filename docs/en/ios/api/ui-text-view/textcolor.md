@@ -9,31 +9,31 @@ The **`textColor`** property is the color of the text.
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+A [`UIColor`](../ui-color.md) object, or `null`.
 
-- Readable and writable.
-- The default value is `'label'`.
+- Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
+- The default value is `UIColor.labelColor`.
 - After writing `null`, it reads as `null`.
 - How values look on screen is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
 
-Writing an unrecognized color string doesn't throw: the console logs a warning and the previous color is kept. See [Colors](../ui-color.md#invalid-values-warn-instead-of-throwing).
+Writing a non-`UIColor` value (other than `null`, such as a color string) throws `TypeError`; see [Colors](../ui-color.md#type-validation).
 
 ## Examples
 
 ```js
 const input = new UITextView();
-input.textColor = 'systemBlue';
-console.log(input.textColor);
+input.textColor = UIColor.systemBlueColor;
+console.log(input.textColor === UIColor.systemBlueColor);
 ```
 
-**Effect**: the console logs `systemBlue`. The text is blue.
+**Effect**: the console logs `true`. The text is blue.
 
 ## Corresponding iOS API
 
-`UITextView.textColor`. `UIColor.labelColor` is written `'label'`.
+`UITextView.textColor`.
 
 ## See also
 

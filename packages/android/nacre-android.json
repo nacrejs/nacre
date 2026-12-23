@@ -3,7 +3,7 @@
   "//manifestVersion": "The format version of this manifest. Bump it when the format changes (a key is renamed or changes meaning); @nacrejs/cli stops on a version it doesn't know instead of guessing.",
   "manifestVersion": 1,
   "//runtimeVersion": "The version of the runtime (nacre:runtime), the same as this package's version; scripts/release.mjs version changes both. In framework mode the generated project uses it to fetch from the package's maven/",
-  "runtimeVersion": "0.0.6-rc.2",
+  "runtimeVersion": "0.1.0-rc.3",
 
   "//runtime": "The runtime's Maven coordinates (group:name); the version is runtimeVersion. In framework mode it comes from the package's maven/; in source mode Gradle substitutes :runtime from android/ in the repository",
   "runtime": "nacre:runtime",

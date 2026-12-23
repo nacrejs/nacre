@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <unordered_map>
 #import <vector>
 
 // The object actually placed in the delegate slot: it implements no delegate method itself, and
@@ -190,7 +191,70 @@ NacreBlockCall __strong& BlockCall() {
   return call;
 }
 
+struct NativeExtendEntry {
+  const char* className = nullptr;
+  std::vector<nacre::NativePropertyDef> properties;
+  std::vector<nacre::NativeMethodDef> methods;
+  std::vector<nacre::NativePropertyDef> staticProperties;
+  std::vector<nacre::NativeMethodDef> staticMethods;
+};
+
+std::vector<nacre::NativeClassDef>& RegisteredNativeClasses() {
+  static auto* list = new std::vector<nacre::NativeClassDef>();
+  return *list;
+}
+
+std::vector<NativeExtendEntry>& RegisteredNativeExtensions() {
+  static auto* list = new std::vector<NativeExtendEntry>();
+  return *list;
+}
+
+int NativeClassDepth(const std::string& name,
+                     const std::unordered_map<std::string, std::string>& parents, int guard = 0) {
+  if (guard > 64) return 0;
+  auto it = parents.find(name);
+  if (it == parents.end() || it->second.empty() || it->second == "EventTarget") return 0;
+  return 1 + NativeClassDepth(it->second, parents, guard + 1);
+}
+
 }  // namespace
+
+void NacreRegisterNativeClass(nacre::NativeClassDef def) {
+  if (def.name == nullptr || def.name[0] == '\0') return;
+  RegisteredNativeClasses().push_back(std::move(def));
+}
+
+void NacreExtendNativeClass(const char* className,
+                            std::vector<nacre::NativePropertyDef> properties,
+                            std::vector<nacre::NativeMethodDef> methods,
+                            std::vector<nacre::NativePropertyDef> staticProperties,
+                            std::vector<nacre::NativeMethodDef> staticMethods) {
+  if (className == nullptr || className[0] == '\0') return;
+  RegisteredNativeExtensions().push_back({className, std::move(properties), std::move(methods),
+                                          std::move(staticProperties), std::move(staticMethods)});
+}
+
+void NacreInstallNativeClasses(nacre::Engine* engine) {
+  if (engine == nullptr) return;
+  const auto& classes = RegisteredNativeClasses();
+  if (!classes.empty()) {
+    std::unordered_map<std::string, std::string> parents;
+    for (const auto& cls : classes) {
+      if (cls.name && cls.super_name) parents[cls.name] = cls.super_name;
+    }
+    std::vector<size_t> order(classes.size());
+    for (size_t i = 0; i < classes.size(); i++) order[i] = i;
+    std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
+      return NativeClassDepth(classes[a].name, parents) <
+             NativeClassDepth(classes[b].name, parents);
+    });
+    for (size_t i : order) engine->RegisterClass(classes[i]);
+  }
+  for (const auto& ext : RegisteredNativeExtensions()) {
+    engine->ExtendClass(ext.className, ext.properties, ext.methods, ext.staticProperties,
+                        ext.staticMethods);
+  }
+}
 
 void NacreRegisterDomain(const NacreDomain& domain) {
   if (domain.name == nullptr) return;

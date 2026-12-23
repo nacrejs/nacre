@@ -27,8 +27,6 @@ Required. The range to change: an [`NSRange`](../ns-attributed-string.md#how-ran
 
 None (`undefined`).
 
-An invalid color string does not throw: a warning is logged, that key has no effect, and the other keys apply as usual.
-
 ### Exceptions
 
 **`TypeError`**
@@ -44,7 +42,7 @@ const text = new NSMutableAttributedString('实线 双线 虚线', {
   font: UIFont.systemFontOfSize(17),
 });
 text.addAttributes(
-  { underlineStyle: ['single', 'patternDash'], underlineColor: 'systemRed' },
+  { underlineStyle: ['single', 'patternDash'], underlineColor: UIColor.systemRedColor },
   { range: new NSRange(6, 2) },
 );
 ```

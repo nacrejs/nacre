@@ -5,7 +5,7 @@
 (function (ctx) {
   'use strict';
 
-  const { define, has, native } = ctx;
+  const { define, native } = ctx;
 
   const kReparse = Symbol('url.reparse');
 
@@ -142,9 +142,18 @@
       .replace(/%20/g, '+')
       .replace(/[!'()~]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
   }
+  const utf8DecodeState = new Uint8Array(5);
+
   function decodeFormComponent(text) {
-    try { return decodeURIComponent(text.replace(/\+/g, ' ')); }
-    catch { return text; }   // malformed percent-encoding is returned as is, consistent with browsers
+    const s = text.replace(/\+/g, ' ');
+    if (!s.includes('%')) return s;
+    return s.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match) => {
+      try { return decodeURIComponent(match); } catch {}
+      const bytes = new Uint8Array(match.length / 3);
+      for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(match.slice(i * 3 + 1, i * 3 + 3), 16);
+      utf8DecodeState.fill(0);
+      return native.utf8Decode(bytes, utf8DecodeState, 2);   // ignoreBOM = 2, non-fatal
+    });
   }
   function parsePairs(init) {
     const out = [];

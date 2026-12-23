@@ -110,21 +110,29 @@
 
 namespace nacre_bridge {
 
-// The three names are written out one by one: check-api.sh recognizes the native layer's properties
-// literally
-static id ReadNetworkProperty(id object, NSString* key) {
-  if (![object isKindOfClass:NacreNetwork.class]) return nil;
-  NSDictionary* now = [(NacreNetwork*)object snapshot];
-  if ([key isEqualToString:@"isConnected"]) return now[@"isConnected"];
-  if ([key isEqualToString:@"type"]) return now[@"type"];
-  if ([key isEqualToString:@"isExpensive"]) return now[@"isExpensive"];
-  return nil;
+static void Network_isConnected_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("isConnected: Illegal invocation"); return; }
+  NSDictionary* now = [(__bridge NacreNetwork*)raw snapshot];
+  call.ReturnBool([now[@"isConnected"] isEqual:@YES]);
 }
 
-static nacre::NativeObjectRef NetworkClassObject(const std::string& className,
-                                                 const std::string& name) {
-  if (className == "Network" && name == "shared") return {NacreKeep(NacreNetwork.shared), "Network"};
-  return {};
+static void Network_type_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("type: Illegal invocation"); return; }
+  NSDictionary* now = [(__bridge NacreNetwork*)raw snapshot];
+  call.ReturnUtf16(Utf16FromNSString(now[@"type"] ?: @"none"));
+}
+
+static void Network_isExpensive_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("isExpensive: Illegal invocation"); return; }
+  NSDictionary* now = [(__bridge NacreNetwork*)raw snapshot];
+  call.ReturnBool([now[@"isExpensive"] isEqual:@YES]);
+}
+
+static void Network_Static_shared_Get(nacre::NativeCall& call, void*) {
+  call.ReturnOwnedNative("shared", {NacreKeep(NacreNetwork.shared), "Network"});
 }
 
 static NacreSubscribed NetworkSubscribe(id object, NSString* type, BOOL on, std::string* error) {
@@ -140,11 +148,25 @@ static NacreSubscribed NetworkSubscribe(id object, NSString* type, BOOL on, std:
 @end
 @implementation NacreNetworkDomain
 + (void)load {
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "Network";
+  def.super_name = "EventTarget";
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.properties = {
+      {"isConnected", Network_isConnected_Get, nullptr, nullptr},
+      {"type", Network_type_Get, nullptr, nullptr},
+      {"isExpensive", Network_isExpensive_Get, nullptr, nullptr},
+  };
+  def.static_properties = {
+      {"__shared", Network_Static_shared_Get, nullptr, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
   nacre_bridge::NacreDomain d;
   d.name = "network";
   d.classes = {NacreNetwork.class};
-  d.read = nacre_bridge::ReadNetworkProperty;
-  d.classObject = nacre_bridge::NetworkClassObject;
   d.subscribe = nacre_bridge::NetworkSubscribe;
   nacre_bridge::NacreRegisterDomain(d);
 }

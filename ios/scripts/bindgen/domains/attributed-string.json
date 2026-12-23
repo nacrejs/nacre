@@ -1,0 +1,188 @@
+{
+  "classes": [
+    "NSParagraphStyle",
+    "NSMutableParagraphStyle",
+    "NSShadow",
+    "NSTextAttachment",
+    "NSAttributedString",
+    "NSMutableAttributedString"
+  ],
+  "include": {
+    "NSParagraphStyle": [
+      "defaultParagraphStyle",
+      "alignment",
+      "lineSpacing",
+      "paragraphSpacing",
+      "paragraphSpacingBefore",
+      "firstLineHeadIndent",
+      "headIndent",
+      "tailIndent",
+      "lineBreakMode",
+      "minimumLineHeight",
+      "maximumLineHeight",
+      "lineHeightMultiple",
+      "baseWritingDirection",
+      "hyphenationFactor",
+      "defaultTabInterval",
+      "allowsDefaultTighteningForTruncation"
+    ],
+    "NSMutableParagraphStyle": [
+      "alignment",
+      "tailIndent",
+      "lineBreakMode",
+      "baseWritingDirection",
+      "allowsDefaultTighteningForTruncation",
+      "setParagraphStyle"
+    ],
+    "NSShadow": [
+      "shadowOffset"
+    ],
+    "NSTextAttachment": [
+      "image",
+      "bounds"
+    ],
+    "NSAttributedString": [
+      "string",
+      "length"
+    ],
+    "NSMutableAttributedString": []
+  },
+  "customCtor": {
+    "NSAttributedString": "NacreAttributedString_NSAttributedString_Ctor",
+    "NSMutableAttributedString": "NacreAttributedString_NSMutableAttributedString_Ctor"
+  },
+  "overrides": {
+    "methods": {
+      "NSMutableParagraphStyle": {
+        "setParagraphStyle:": {
+          "owns": "none",
+          "why": "copies property values from another paragraph style without retaining it"
+        }
+      }
+    }
+  },
+  "preambleDts": [
+    "type NSAttributedStringKey =",
+    "  | 'font' | 'paragraphStyle' | 'foregroundColor' | 'backgroundColor'",
+    "  | 'ligature' | 'kern' | 'tracking' | 'strikethroughStyle' | 'underlineStyle'",
+    "  | 'strokeColor' | 'strokeWidth' | 'shadow' | 'attachment' | 'link'",
+    "  | 'baselineOffset' | 'underlineColor' | 'strikethroughColor';",
+    "",
+    "type NSUnderlineStyle =",
+    "  | 'single' | 'thick' | 'double'",
+    "  | 'patternDot' | 'patternDash' | 'patternDashDot' | 'patternDashDotDot'",
+    "  | 'byWord';",
+    "",
+    "type NSStringDrawingOptions =",
+    "  | 'usesLineFragmentOrigin' | 'usesFontLeading' | 'usesDeviceMetrics'",
+    "  | 'truncatesLastVisibleLine';",
+    "",
+    "interface NSAttributedStringAttributes {",
+    "  font?: UIFont;",
+    "  paragraphStyle?: NSParagraphStyle;",
+    "  foregroundColor?: UIColor;",
+    "  backgroundColor?: UIColor;",
+    "  ligature?: number;",
+    "  kern?: number;",
+    "  tracking?: number;",
+    "  strikethroughStyle?: NSUnderlineStyle[];",
+    "  underlineStyle?: NSUnderlineStyle[];",
+    "  strokeColor?: UIColor;",
+    "  strokeWidth?: number;",
+    "  shadow?: NSShadow;",
+    "  attachment?: NSTextAttachment;",
+    "  link?: string;",
+    "  baselineOffset?: number;",
+    "  underlineColor?: UIColor;",
+    "  strikethroughColor?: UIColor;",
+    "}",
+    "",
+    "interface NSAttributedStringAttributesInit {",
+    "  font?: UIFont;",
+    "  paragraphStyle?: NSParagraphStyle;",
+    "  foregroundColor?: UIColor;",
+    "  backgroundColor?: UIColor;",
+    "  ligature?: number;",
+    "  kern?: number;",
+    "  tracking?: number;",
+    "  strikethroughStyle?: readonly NSUnderlineStyle[];",
+    "  underlineStyle?: readonly NSUnderlineStyle[];",
+    "  strokeColor?: UIColor;",
+    "  strokeWidth?: number;",
+    "  shadow?: NSShadow;",
+    "  attachment?: NSTextAttachment;",
+    "  link?: string | URL;",
+    "  baselineOffset?: number;",
+    "  underlineColor?: UIColor;",
+    "  strikethroughColor?: UIColor;",
+    "}",
+    "",
+    "interface UILabel {",
+    "  attributedText: NSAttributedString | null;",
+    "}",
+    "",
+    "interface UIButton {",
+    "  setAttributedTitle(",
+    "    title: NSAttributedString | null,",
+    "    options: { forState: readonly UIControlStateName[] },",
+    "  ): void;",
+    "  attributedTitleForState(state: UIControlStateName): NSAttributedString | null;",
+    "  readonly currentAttributedTitle: NSAttributedString | null;",
+    "}"
+  ],
+  "extraDts": {
+    "NSParagraphStyle": [
+      "mutableCopy(): NSMutableParagraphStyle;",
+      "copy(): NSParagraphStyle;"
+    ],
+    "NSMutableParagraphStyle": [
+      "lineSpacing: number;",
+      "paragraphSpacing: number;",
+      "paragraphSpacingBefore: number;",
+      "firstLineHeadIndent: number;",
+      "headIndent: number;",
+      "minimumLineHeight: number;",
+      "maximumLineHeight: number;",
+      "lineHeightMultiple: number;",
+      "hyphenationFactor: number;",
+      "defaultTabInterval: number;"
+    ],
+    "NSShadow": [
+      "shadowBlurRadius: number;",
+      "shadowColor: UIColor | null;"
+    ],
+    "NSTextAttachment": [
+      "static textAttachmentWithImage(image: UIImage): NSTextAttachment;"
+    ],
+    "NSAttributedString": [
+      "constructor();",
+      "constructor(string: string, attributes?: NSAttributedStringAttributesInit | null);",
+      "constructor(attributedString: NSAttributedString);",
+      "static attributedStringWithAttachment(attachment: NSTextAttachment, options?: { attributes?: NSAttributedStringAttributesInit | null }): NSAttributedString;",
+      "attributesAtIndex(index: number): NSAttributedStringAttributes;",
+      "attribute<K extends NSAttributedStringKey>(name: K, options: { atIndex: number }): NonNullable<NSAttributedStringAttributes[K]> | null;",
+      "enumerateAttributesInRange(range: NSRangeLike, callback: (attributes: NSAttributedStringAttributes, range: NSRange) => void): void;",
+      "attributedSubstringFromRange(range: NSRangeLike): NSAttributedString;",
+      "isEqualToAttributedString(other: NSAttributedString): boolean;",
+      "containsAttachmentsInRange(range: NSRangeLike): boolean;",
+      "size(): CGSize;",
+      "boundingRectWithSize(size: CGSizeLike, options?: { options?: readonly NSStringDrawingOptions[] }): CGRect;",
+      "copy(): NSAttributedString;",
+      "mutableCopy(): NSMutableAttributedString;"
+    ],
+    "NSMutableAttributedString": [
+      "constructor();",
+      "constructor(string: string, attributes?: NSAttributedStringAttributesInit | null);",
+      "constructor(attributedString: NSAttributedString);",
+      "replaceCharactersInRange(range: NSRangeLike, options: { withString: string } | { withAttributedString: NSAttributedString }): void;",
+      "setAttributes(attributes: NSAttributedStringAttributesInit | null, options: { range: NSRangeLike }): void;",
+      "addAttribute<K extends NSAttributedStringKey>(name: K, options: { value: NonNullable<NSAttributedStringAttributesInit[K]>; range: NSRangeLike }): void;",
+      "addAttributes(attributes: NSAttributedStringAttributesInit, options: { range: NSRangeLike }): void;",
+      "removeAttribute(name: NSAttributedStringKey, options: { range: NSRangeLike }): void;",
+      "appendAttributedString(attributedString: NSAttributedString): void;",
+      "insertAttributedString(attributedString: NSAttributedString, options: { atIndex: number }): void;",
+      "deleteCharactersInRange(range: NSRangeLike): void;",
+      "setAttributedString(attributedString: NSAttributedString): void;"
+    ]
+  }
+}

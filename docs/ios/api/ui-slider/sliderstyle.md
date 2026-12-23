@@ -5,11 +5,11 @@ native: UISlider.sliderStyle
 
 # `UISlider`：`sliderStyle` 属性
 
-**`sliderStyle`** 属性决定滑块上有没有圆钮。
+**`sliderStyle`** 属性决定滑块上有没有圆钮（iOS 26 起）。
 
 ## 值
 
-字符串，下面两个之一：
+`UISliderStyle | undefined`。在 iOS 26 及以上系统为下面两个字符串之一；低于 iOS 26 时读取返回 `undefined`（写入不会产生原生效果）：
 
 | 取值 | 效果 |
 | --- | --- |
@@ -43,7 +43,7 @@ slider.value = 0.3;
 
 ## 对应的 iOS API
 
-`UISlider.sliderStyle`。`UISliderStyleThumbless` 写成 `'thumbless'`。
+`UISlider.sliderStyle`（iOS 26 起）。`UISliderStyleThumbless` 写成 `'thumbless'`。
 
 ## 参见
 

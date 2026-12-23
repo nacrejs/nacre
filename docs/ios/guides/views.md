@@ -26,7 +26,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -37,7 +37,7 @@ application.addEventListener('sceneconnect', (e) => {
   card.frame = new CGRect(40, 120, 200, 120);
 
   // 3. 设置底色
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
 
   // 4. 放到页面上。page.view 是页面自带的根视图
   page.view.addSubview(card);
@@ -45,7 +45,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 5. 在 card 里面再放一个子视图。它的坐标相对 card 的左上角
   const dot = new UIView();
   dot.frame = new CGRect(16, 16, 40, 40);
-  dot.backgroundColor = 'systemOrange';
+  dot.backgroundColor = UIColor.systemOrangeColor;
   card.addSubview(dot);
 
   // 6. 把 dot 的左上角换算成页面坐标
@@ -152,7 +152,7 @@ const insets = page.view.safeAreaInsets;
 
 const bar = new UIView();
 bar.frame = new CGRect(0, insets.top, page.view.bounds.width, 44);
-bar.backgroundColor = 'systemTeal';
+bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 
@@ -197,12 +197,12 @@ console.log(String(card.directionalLayoutMargins));
 ```js
 const a = new UIView();
 a.frame = new CGRect(40, 300, 120, 120);
-a.backgroundColor = 'systemRed';
+a.backgroundColor = UIColor.systemRedColor;
 page.view.addSubview(a);
 
 const b = new UIView();
 b.frame = new CGRect(100, 360, 120, 120);
-b.backgroundColor = 'systemBlue';
+b.backgroundColor = UIColor.systemBlueColor;
 page.view.addSubview(b);
 ```
 
@@ -221,7 +221,7 @@ page.view.bringSubviewToFront(a);
 ```js
 const c = new UIView();
 c.frame = new CGRect(70, 330, 120, 120);
-c.backgroundColor = 'systemOrange';
+c.backgroundColor = UIColor.systemOrangeColor;
 page.view.insertSubview(c, { belowSubview: a });
 ```
 
@@ -268,7 +268,7 @@ card.alpha = 0.5;
 
 ```js
 card.alpha = 1;
-card.backgroundColor = 'rgba(88, 86, 214, 0.5)';
+card.backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 });
 ```
 
 **效果**：矩形的底色半透明，里面的橙色方块仍然不透明。**未在模拟器验证。**
@@ -349,7 +349,7 @@ card.addGestureRecognizer(tap);
 
 ```js
 const banner = new UIView();
-banner.backgroundColor = 'secondarySystemBackground';
+banner.backgroundColor = UIColor.secondarySystemBackgroundColor;
 banner.translatesAutoresizingMaskIntoConstraints = false;   // 用约束的视图必须设
 page.view.addSubview(banner);
 
@@ -429,7 +429,7 @@ dot.tag = 42;
 
 const found = page.view.viewWithTag(42);
 if (found) {
-  found.backgroundColor = 'systemRed';
+  found.backgroundColor = UIColor.systemRedColor;
 }
 ```
 

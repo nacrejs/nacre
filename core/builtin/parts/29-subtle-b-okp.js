@@ -9,7 +9,7 @@
   ctx.subtleOkp = function createOkp(deps) {
     const {
       namedError, withArticle, op, randomBytes, DOMException: DOMExceptionClass,
-      asBytes, bufferOf, concat, makeKey, base64urlEncode, base64urlDecode,
+      asBytes, bufferOf, concat, makeKey, base64urlEncode,
       checkUsagesAllowed, typedArraySlice, typedArraySubarray, asym,
     } = deps;
     const {

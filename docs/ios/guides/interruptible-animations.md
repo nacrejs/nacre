@@ -17,13 +17,13 @@
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIView();
   card.frame = new CGRect(0, 560, 390, 400);
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
   page.view.addSubview(card);
 
   const distance = 300;   // 卡片要往上走多少 pt

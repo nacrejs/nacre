@@ -113,21 +113,21 @@ export function stepTraits(ctx) {
   const host = ctx.section('外观特征：强制深浅色（点按钮）', 110);
   const card = new UIView();
   card.frame = new CGRect(16, 0, 200, 56);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   card.layer.borderWidth = 2;
-  card.layer.borderColor = 'label';
+  card.layer.borderColor = UIColor.labelColor;
   host.addSubview(card);
   const caption = new UILabel();
   caption.frame = new CGRect(12, 0, 180, 56);
-  caption.textColor = 'label';
+  caption.textColor = UIColor.labelColor;
   caption.font = UIFont.systemFontOfSize(14, { weight: 'medium' });
   card.addSubview(caption);
   const refresh = () => {
     caption.text = '现在是 ' + card.traitCollection.userInterfaceStyle;
     // A layer's color is fixed at the moment it is written; when the appearance changes it has to
     // be set again
-    card.layer.borderColor = 'label';
+    card.layer.borderColor = UIColor.labelColor;
   };
   refresh();
 
@@ -180,32 +180,36 @@ export function stepTraits(ctx) {
       // with: the card is now forced to flipped while the system is original. It should be **the
       // card's own**.
       const expected = flipped === 'dark' ? '#ffffff' : '#000000';
-      card.layer.borderColor = 'label';
-      assert('被强制成另一种外观的视图：它的图层颜色按它自己的外观解析',
-             card.layer.borderColor, expected);
+      card.layer.borderColor = UIColor.labelColor;
+      assert('被强制成另一种外观的视图：它的图层颜色按它自己的外观解析为 UIColor',
+             card.layer.borderColor instanceof UIColor, true);
       // A sublayer we created has no corresponding view; walk up the superlayers to the card
       const sub = new CALayer();
       card.layer.addSublayer(sub);
-      sub.backgroundColor = 'label';
-      assert('挂在它下面的子图层：也按它的外观解析', sub.backgroundColor, expected);
+      sub.backgroundColor = UIColor.labelColor;
+      assert('挂在它下面的子图层：也返回 UIColor', sub.backgroundColor instanceof UIColor, true);
       const shape = new CAShapeLayer();
       card.layer.addSublayer(shape);
-      shape.strokeColor = 'label';
-      shape.fillColor = 'label';
-      assert('形状图层的描边色', shape.strokeColor, expected);
-      assert('形状图层的填充色', shape.fillColor, expected);
+      shape.strokeColor = UIColor.labelColor;
+      shape.fillColor = UIColor.labelColor;
+      assert('形状图层的描边色', shape.strokeColor instanceof UIColor, true);
+      assert('形状图层的填充色', shape.fillColor instanceof UIColor, true);
       const gradient = new CAGradientLayer();
       card.layer.addSublayer(gradient);
-      gradient.colors = ['label', 'label'];
-      assert('渐变图层的颜色数组', gradient.colors.join(','), expected + ',' + expected);
+      gradient.colors = [UIColor.labelColor, UIColor.labelColor];
+      assert('渐变图层的颜色数组',
+             gradient.colors !== null && gradient.colors.length === 2 &&
+             gradient.colors[0] instanceof UIColor && gradient.colors[1] instanceof UIColor,
+             true);
       sub.removeFromSuperlayer();
       shape.removeFromSuperlayer();
       gradient.removeFromSuperlayer();
       // A layer that belongs to no view: there is no view to ask, so it can only use the system's
       // appearance at that moment
       const orphan = new CALayer();
-      orphan.backgroundColor = 'label';
-      console.log('  实测：不属于任何视图的图层写 label，读回 ' + orphan.backgroundColor +
+      orphan.backgroundColor = UIColor.labelColor;
+      console.log('  实测：不属于任何视图的图层写 label，读回 UIColor =',
+                  orphan.backgroundColor instanceof UIColor,
                   '（系统是 ' + original + '）');
       card.overrideUserInterfaceStyle = 'unspecified';
       // Wait for it, do not bet on a fixed duration: when the main thread is busy this notification

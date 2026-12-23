@@ -8,19 +8,13 @@
   'use strict';
 
   const {
-    constructNative,
     define,
-    defineNativeClass,
     disown,
     eventFieldConverters,
-    kSubscribe,
-    nativeCall,
+    extendNativePrototype,
+    native,
     nativeCallAsync,
-    nativeGet,
-    nativeSet,
     ownOne,
-    requireNative,
-    subscribeNative,
     toNumber,
     toNumberOrName,
   } = ctx;
@@ -130,75 +124,38 @@
   //     held by nobody, like any other object: adding listeners doesn't change an object's lifetime.
   const waiting = new WeakMap();   // manager -> number of unsettled Promises
 
-  const Manager = defineNativeClass('CLLocationManager', class CLLocationManager extends NSObject {
-    constructor() {
-      super();
-      constructNative(this, new.target, 'CLLocationManager', []);
-    }
+  const Manager = globalThis.CLLocationManager;
+  const proto = Manager.prototype;
+  const accDesc = Object.getOwnPropertyDescriptor(proto, 'desiredAccuracy');
+  const distDesc = Object.getOwnPropertyDescriptor(proto, 'distanceFilter');
+  const locDesc = Object.getOwnPropertyDescriptor(proto, 'location');
+  const nativeStart = proto.startUpdatingLocation;
+  const nativeStop = proto.stopUpdatingLocation;
 
-    // All three event names are handed to native code to recognize: unknown ones throw rather than
-    // being treated as JS-only events
-    [kSubscribe](type, on) { subscribeNative(this, type, on); }
-
-    // ---- Authorization ----
-    // 'notDetermined' | 'restricted' | 'denied' | 'authorizedAlways' | 'authorizedWhenInUse'
-    get authorizationStatus() {
-      requireNative(this, 'authorizationStatus');
-      return nativeGet(this, 'authorizationStatus');
-    }
-    // 'fullAccuracy' | 'reducedAccuracy': whether the user granted a precise or an approximate
-    // location
-    get accuracyAuthorization() {
-      requireNative(this, 'accuracyAuthorization');
-      return nativeGet(this, 'accuracyAuthorization');
-    }
-    // Requests "while using the app" location. If the user hasn't been asked yet, the system shows a
-    // prompt and it resolves after the user chooses; if already asked, it resolves right away with
-    // the current status and doesn't prompt again
+  extendNativePrototype(Manager, class {
+    get desiredAccuracy() { return accDesc.get.call(this); }
+    set desiredAccuracy(value) { accDesc.set.call(this, toNumberOrName(value, 'desiredAccuracy')); }
+    get distanceFilter() { return distDesc.get.call(this); }
+    set distanceFilter(value) { distDesc.set.call(this, toNumberOrName(value, 'distanceFilter')); }
+    get location() { return toLocation(locDesc.get.call(this)); }
     requestWhenInUseAuthorization() {
-      requireNative(this, 'requestWhenInUseAuthorization');
+      if (this == null || native.handleOf(this) === undefined) {
+        throw new TypeError('requestWhenInUseAuthorization: Illegal invocation');
+      }
       return whileWaiting(this, nativeCallAsync(this, 'requestWhenInUseAuthorization', []));
     }
-
-    // ---- How accurate, and how far between reports ----
-    // Meters, or 'best' | 'bestForNavigation' | 'reduced'
-    get desiredAccuracy() {
-      requireNative(this, 'desiredAccuracy');
-      return nativeGet(this, 'desiredAccuracy');
-    }
-    set desiredAccuracy(value) {
-      requireNative(this, 'desiredAccuracy');
-      nativeSet(this, 'desiredAccuracy', toNumberOrName(value, 'desiredAccuracy'));
-    }
-    // Meters, or 'none' (report every movement)
-    get distanceFilter() {
-      requireNative(this, 'distanceFilter');
-      return nativeGet(this, 'distanceFilter');
-    }
-    set distanceFilter(value) {
-      requireNative(this, 'distanceFilter');
-      nativeSet(this, 'distanceFilter', toNumberOrName(value, 'distanceFilter'));
-    }
-
-    // ---- Location ----
-    // The most recent location; null if there hasn't been one. Each read gives a new CLLocation
-    get location() {
-      requireNative(this, 'location');
-      return toLocation(nativeGet(this, 'location'));
-    }
-    // Continuous updates: locations come from the locationupdate event until
-    // stopUpdatingLocation()
     startUpdatingLocation() {
-      nativeCall(this, 'startUpdatingLocation', []);
+      nativeStart.call(this);
       ownOne(Manager, 'updating', this);
     }
     stopUpdatingLocation() {
-      nativeCall(this, 'stopUpdatingLocation', []);
+      nativeStop.call(this);
       disown(Manager, 'updating', this);
     }
-    // Gets the location once
     requestLocation() {
-      requireNative(this, 'requestLocation');
+      if (this == null || native.handleOf(this) === undefined) {
+        throw new TypeError('requestLocation: Illegal invocation');
+      }
       return whileWaiting(this, nativeCallAsync(this, 'requestLocation', []).then(toLocation));
     }
   });

@@ -20,14 +20,14 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. A dot
   const dot = new UIView();
   dot.frame = new CGRect(20, 200, 20, 20);
-  dot.backgroundColor = 'systemBlue';
+  dot.backgroundColor = UIColor.systemBlueColor;
   dot.layer.cornerRadius = 10;
   page.view.addSubview(dot);
 

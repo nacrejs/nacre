@@ -71,7 +71,7 @@ application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const home = new UIViewController();
   home.title = 'Home';
-  home.view.backgroundColor = 'systemBackground';
+  home.view.backgroundColor = UIColor.systemBackgroundColor;
   const nav = new UINavigationController(home);
   win.rootViewController = nav;
   win.makeKeyAndVisible();
@@ -79,7 +79,7 @@ application.addEventListener('sceneconnect', (e) => {
   function makeEditor() {
     const page = new UIViewController();
     page.title = 'Edit';
-    page.view.backgroundColor = 'systemBackground';
+    page.view.backgroundColor = UIColor.systemBackgroundColor;
     const save = new UIBarButtonItem({ title: 'Save', style: 'prominent' });
     save.addEventListener('click', () => {
       console.log('Saved');

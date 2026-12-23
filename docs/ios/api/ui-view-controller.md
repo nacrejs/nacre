@@ -110,7 +110,7 @@ status: partial
 | --- | --- |
 | [`setNeedsUpdateOfSupportedInterfaceOrientations()`](ui-view-controller/setneedsupdateofsupportedinterfaceorientations.md) | 通知系统重新来问允许的方向 |
 | [`setNeedsStatusBarAppearanceUpdate()`](ui-view-controller/setneedsstatusbarappearanceupdate.md) | 通知系统重新来问状态栏 |
-| [`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`](ui-view-controller/setneedsupdateofprefersinterfaceorientationlocked.md) | 通知系统重新来问是否锁方向 |
+| [`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`](ui-view-controller/setneedsupdateofprefersinterfaceorientationlocked.md) | 通知系统重新来问是否锁方向（iOS 26 起） |
 
 ## 事件
 
@@ -259,12 +259,12 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const sheet = new UIViewController();
-  sheet.view.backgroundColor = 'systemBackground';
+  sheet.view.backgroundColor = UIColor.systemBackgroundColor;
   sheet.modalPresentationStyle = 'pageSheet';
 
   const close = UIButton.buttonWithType('system');

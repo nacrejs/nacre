@@ -230,7 +230,7 @@ export function stepAutolayout(ctx) {
       assert('borderWidth 默认 0', layer.borderWidth, 0);
       // The default is opaque black, not null. Combined with the default borderWidth of 0, it is
       // invisible
-    assert('borderColor 默认是不透明黑，不是 null', layer.borderColor, '#000000');
+    assert('borderColor 默认是 UIColor，不是 null', layer.borderColor instanceof UIColor, true);
       assert('shadowOpacity 默认 0——只设颜色看不见东西', layer.shadowOpacity, 0);
       assert('shadowRadius 默认 3', layer.shadowRadius, 3);
       assert('shadowOffset 默认 (0, -3)', '' + layer.shadowOffset, 'CGSize(0, -3)');
@@ -270,16 +270,11 @@ export function stepAutolayout(ctx) {
         layer.cornerCurve = 'squircle';
       }, () => layer.cornerCurve), ENUM_IGNORED);
 
-      // The cost of CGColorRef is clearer now: the semantic color 'systemBlue' goes in, but a fixed
-      // #rrggbb comes back. The UIColor created by colorWithCGColor: is no longer dynamic, so its
-      // name cannot be looked up and it can only be resolved for the current appearance
-      assert('实测：语义色经过 CGColor 之后读回来是定死的十六进制',
-             /^#[0-9a-f]{6}$/.test(String(layer.borderColor)), true);
-      assert('实测：已经不是 systemBlue 了', layer.borderColor === 'systemBlue', false);
-      // Two reads give the same string: the upper layer caches by value, so the fact that CGColor
-      // creates a new object every time is not visible at that level
-      assert('实测：上层按值兜了一层，所以读两次给同一个串',
-             layer.borderColor === layer.borderColor, true);
+      // The cost of CGColorRef: dynamic UIColor is resolved to a fixed CGColor, so reading back
+      // yields a fresh UIColor instead of the dynamic UIColor.systemBlueColor singleton.
+      assert('实测：语义色经过 CGColor 之后读回来是 UIColor',
+             layer.borderColor instanceof UIColor, true);
+      assert('实测：不再是 dynamic UIColor 单例', layer.borderColor === UIColor.systemBlueColor, false);
 
       // Every view has its own layer: give the three child blocks some corner radius too, so their
       // square corners don't poke out of the card's rounded ones

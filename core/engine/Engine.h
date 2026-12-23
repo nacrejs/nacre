@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "NativeBinding.h"
 #include "NativeObjectRef.h"
 
 namespace nacre {
@@ -37,7 +38,7 @@ struct CryptoRequest {
   std::vector<std::vector<uint8_t>> inputs;
 };
 
-// Capabilities the engine needs from the host (the iOS layer)
+// Capabilities the engine needs from the host
 struct EngineHost {
   // Output of console.*
   std::function<void(LogLevel level, const std::string& message)> log;
@@ -236,6 +237,15 @@ struct EngineHost {
   // rejections: it has to run after the tasks already queued, so that a handler attached later is
   // in time to suppress the report (matching Chromium).
   std::function<void(std::function<void()>)> post_task;
+
+  // Optional platform safety wrapper around direct native class constructors and members
+  // registered via RegisterClass / ExtendClass. On iOS this wraps the call in `@try / @catch
+  // (NSException*)` so uncaught native exceptions become JS TypeErrors instead of aborting the
+  // process. When null (default), the engine calls `invoke` directly. Returns an error message on
+  // caught exception, or an empty string on normal return.
+  using NativeCallGuardFn = std::string (*)(const char* where, void (*invoke)(void* ctx),
+                                            void* ctx);
+  NativeCallGuardFn guard_native_call = nullptr;
 };
 
 struct Script {
@@ -255,6 +265,21 @@ class Engine {
 
   Engine(const Engine&) = delete;
   Engine& operator=(const Engine&) = delete;
+
+  // Registers a native class directly into V8 (before running JS, or dynamically at startup).
+  // Omit a class or any member whose @available check fails so JS sees it as undefined.
+  void RegisterClass(NativeClassDef def);
+
+  // Appends properties, methods, or static members to an already-registered native class.
+  void ExtendClass(const char* class_name,
+                   std::vector<NativePropertyDef> properties,
+                   std::vector<NativeMethodDef> methods,
+                   std::vector<NativePropertyDef> static_properties = {},
+                   std::vector<NativeMethodDef> static_methods = {});
+
+  // Invokes or releases a JS callback captured through NativeCall::AsCallback.
+  void CallCallbackJSON(int callback_id, const std::string& args_json);
+  void ReleaseCallback(int callback_id);
 
   // Runs a script. On an uncaught exception, prints the error via host.log and returns false
   bool Evaluate(const Script& script);

@@ -81,7 +81,7 @@ A layout guide's size and position must also be determined by constraints. After
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -98,7 +98,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // A square centered in that rectangle
   const box = new UIView();
-  box.backgroundColor = 'systemOrange';
+  box.backgroundColor = UIColor.systemOrangeColor;
   box.translatesAutoresizingMaskIntoConstraints = false;
   page.view.addSubview(box);
   NSLayoutConstraint.activateConstraints([

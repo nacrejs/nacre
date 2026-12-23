@@ -8,7 +8,7 @@
 
 import { createRouter } from '../router.js';
 import { makePage } from '../pages.js';
-import { collectGarbage, customEventWorks, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { collectGarbage, customEventWorks, enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 
 /** @param {import("../main.js").StepContext} ctx */
 export function stepNavigation(ctx) {
@@ -112,11 +112,20 @@ export function stepNavigation(ctx) {
   assert('默认可用', save.isEnabled, true);
   assert('默认宽度 0', save.width, 0);
 
-  // The second enum with an alias: done == prominent
-  save.style = 'done';
-  assert('写 done 读回 prominent', save.style, 'prominent');
-  save.style = 'prominent';
-  assert('写 prominent 也读回 prominent', save.style, 'prominent');
+  // The second enum with an alias: done == prominent (prominent was introduced in iOS 26)
+  if (iosMajor() >= 26) {
+    save.style = 'done';
+    assert('写 done 读回 prominent', save.style, 'prominent');
+    save.style = 'prominent';
+    assert('写 prominent 也读回 prominent', save.style, 'prominent');
+  } else {
+    save.style = 'done';
+    assert('写 done 读回 done（iOS 26 以下无 prominent）', save.style, 'done');
+    assert('写 prominent 在 iOS 26 以下不生效、值不变', enumIgnored(() => {
+      save.style = 'prominent';
+    }, () => save.style), ENUM_IGNORED);
+    assert('被拒之后还是 done', save.style, 'done');
+  }
 
   // systemItem can only be given at construction, so it's a class method
   const add = UIBarButtonItem.systemItem('add');

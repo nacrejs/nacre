@@ -214,59 +214,47 @@ void PatchDelegateClass(Class cls) {
 
 namespace nacre_bridge {
 
-static id ReadPushProperty(id object, NSString* key) {
-  if (![object isKindOfClass:NacrePushHub.class]) return nil;
-  if ([key isEqualToString:@"token"]) return NacrePushHub.shared.token ?: (id)NSNull.null;
-  if ([key isEqualToString:@"isRegistered"]) {
-    return @(UIApplication.sharedApplication.isRegisteredForRemoteNotifications);
-  }
-  return nil;
+static void Push_token_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("token: Illegal invocation"); return; }
+  NSString* t = NacrePushHub.shared.token;
+  if (t == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(t));
 }
 
-static bool PushCall(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                     std::string* error) {
-  if (![object isKindOfClass:NacrePushHub.class]) return false;
-  if ([sel isEqualToString:@"unregisterForRemoteNotifications"]) {
-    [UIApplication.sharedApplication unregisterForRemoteNotifications];
-    *out = "null";
-    return true;
-  }
-  // All waitUntil promises on the JS side have settled: the arguments are the number and the result
-  // name
-  if ([sel isEqualToString:@"nacre:finishPush"]) {
-    id number = args.value(0);
-    id result = args.value(1);
-    if (![number isKindOfClass:NSNumber.class] || ![result isKindOfClass:NSString.class]) {
-      *error = "nacre:finishPush needs an id and a result name";
-      return true;
-    }
-    [NacrePushHub.shared finishPush:[number integerValue] result:result];
-    *out = "null";
-    return true;
-  }
-  return false;
+static void Push_isRegistered_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("isRegistered: Illegal invocation"); return; }
+  call.ReturnBool(UIApplication.sharedApplication.isRegisteredForRemoteNotifications);
+}
+
+static void Push_unregister(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("unregister: Illegal invocation"); return; }
+  [UIApplication.sharedApplication unregisterForRemoteNotifications];
+  call.ReturnUndefined();
+}
+
+static void Push_finishPush(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) return;
+  int64_t pushId = 0;
+  std::string result;
+  if (!call.AsInt64(0, "id", &pushId) || !call.AsString(1, &result)) return;
+  [NacrePushHub.shared finishPush:(NSInteger)pushId result:@(result.c_str())];
+  call.ReturnUndefined();
+}
+
+static void Push_Static_shared_Get(nacre::NativeCall& call, void*) {
+  call.ReturnOwnedNative("shared", {NacreKeep(NacrePushHub.shared), kClass});
 }
 
 static bool PushCallAsync(id object, const std::string& name, const std::string& argsJSON,
                           const std::vector<void*>& argPtrs, NacreAsyncDone done) {
   if (![object isKindOfClass:NacrePushHub.class]) return false;
   if (name != "registerForRemoteNotifications") return false;
-  // Several waiting at the same time are settled together, registering with the system only once:
-  // the system answers once per registration, and the answers to extra registrations arrive late,
-  // when nobody is waiting any more
   const BOOL first = NacrePushHub.shared.pending.count == 0;
   [NacrePushHub.shared.pending addObject:[done copy]];
   if (!first) return true;
-  // In case the delegate was set before this package loaded (the host set it somewhere else), patch
-  // once more here
   PatchDelegateClass(object_getClass(UIApplication.sharedApplication.delegate));
   [UIApplication.sharedApplication registerForRemoteNotifications];
   return true;
-}
-
-static nacre::NativeObjectRef PushClassObject(const std::string& className, const std::string& name) {
-  if (className != kClass || name != "shared") return {};
-  return {NacreKeep(NacrePushHub.shared), kClass};
 }
 
 static NacreSubscribed PushSubscribe(id object, NSString* type, BOOL on, std::string* error) {
@@ -289,18 +277,33 @@ static NacreSubscribed PushSubscribe(id object, NSString* type, BOOL on, std::st
 @end
 @implementation NacrePushRegistration
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "RemoteNotifications";
+  def.super_name = "EventTarget";
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.properties = {
+      {"token", Push_token_Get, nullptr, nullptr},
+      {"isRegistered", Push_isRegistered_Get, nullptr, nullptr},
+  };
+  def.methods = {
+      {"unregister", Push_unregister, nullptr},
+      {"__finishPush", Push_finishPush, nullptr},
+  };
+  def.static_properties = {
+      {"__shared", Push_Static_shared_Get, nullptr, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "push";
   d.classes = {NacrePushHub.class};
-  d.read = nacre_bridge::ReadPushProperty;
-  d.call = nacre_bridge::PushCall;
-  d.callAsync = nacre_bridge::PushCallAsync;
-  d.classObject = nacre_bridge::PushClassObject;
-  d.subscribe = nacre_bridge::PushSubscribe;
-  nacre_bridge::NacreRegisterDomain(d);
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  d.callAsync = PushCallAsync;
+  d.subscribe = PushSubscribe;
+  NacreRegisterDomain(d);
+  NacreRegisterBuiltinParts(self);
 
-  // Patch the delegate's class before UIKit notes which methods the delegate answers
   Method setDelegate = class_getInstanceMethod(UIApplication.class, @selector(setDelegate:));
   __block IMP original = method_getImplementation(setDelegate);
   method_setImplementation(setDelegate, imp_implementationWithBlock(^(UIApplication* app, id delegate) {

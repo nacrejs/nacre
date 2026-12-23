@@ -159,8 +159,8 @@ export function stepSubclass() {
     attributesAtIndex() { throw new Error('the override was called'); }
   }
   assert('attribute() 不经过子类覆写的 attributesAtIndex()',
-         attempt(() => new LoudText('嗨', { foregroundColor: '#ff3b30' })
-           .attribute('foregroundColor', { atIndex: 0 })), '#ff3b30');
+         attempt(() => new LoudText('嗨', { foregroundColor: UIColor.systemRedColor })
+           .attribute('foregroundColor', { atIndex: 0 })), UIColor.systemRedColor);
 
   // ---- 6. Classes that can't be new'd: a subclass can't either; the message names the nearest
   // native class ----
@@ -177,7 +177,7 @@ export function stepSubclass() {
          'Illegal constructor: UIResponder cannot be constructed');
   class MyBarItem extends UIBarItem { constructor() { super(); } }
   throws('继承抽象的 UIBarItem', () => new MyBarItem(),
-         'Illegal constructor: UIBarItem is abstract; construct UIBarButtonItem instead');
+         'Illegal constructor: UIBarItem cannot be constructed');
   class MyRecognizer extends UIGestureRecognizer {}
   throws('继承抽象的 UIGestureRecognizer', () => new MyRecognizer(),
          'Illegal constructor: UIGestureRecognizer is abstract');
@@ -185,7 +185,7 @@ export function stepSubclass() {
   class MyBlur extends UIBlurEffect {}
   // @ts-expect-error the private constructor makes new a compile error too
   throws('继承只由类方法建的类', () => new MyBlur(),
-         'Illegal constructor: UIBlurEffect is not created with new');
+         'Illegal constructor: UIBlurEffect is created by the runtime, not by new');
   // @ts-expect-error has no instances: the private constructor blocks extends too
   class MyFormatter extends CNContactFormatter {}
   // @ts-expect-error the private constructor makes new a compile error too
@@ -208,9 +208,9 @@ export function stepSubclass() {
   throws('new UIResponder()', () => new UIResponder(), 'UIResponder cannot be constructed');
   // @ts-expect-error same as above
   throws('new UIScene()', () => new UIScene(), 'UIScene cannot be constructed');
-  // @ts-expect-error UIBarItem is an abstract base class
+  // @ts-expect-error UIBarItem cannot be constructed
   throws('new UIBarItem()', () => new UIBarItem(),
-         'UIBarItem is abstract; construct UIBarButtonItem instead');
+         'UIBarItem cannot be constructed');
   // @ts-expect-error made only by factories
   throws('new UIColor()', () => new UIColor(),
          'UIColor is created by the runtime, not by new');
@@ -270,7 +270,7 @@ export function stepSubclass() {
   probe.backgroundColor = UIColor.systemRedColor;
   assert('工厂建的 UIColor 还是同一个包装',
          UIColor.systemRedColor === UIColor.systemRedColor, true);
-  assert('写 UIColor 对象，读回语义色的名字', probe.backgroundColor, 'systemRed');
+  assert('写 UIColor 对象，读回同一个 UIColor', probe.backgroundColor, UIColor.systemRedColor);
   assert('工厂建的 CALayer 可用', typeof probe.layer.cornerRadius, 'number');
   assert('工厂建的锚点可用', probe.widthAnchor instanceof NSLayoutDimension, true);
 }

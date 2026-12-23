@@ -94,36 +94,37 @@ void NacreSetScriptsDirectory(NSURL* directory) {
   gAssetsPath = [directory.path stringByAppendingPathComponent:@"assets"] ?: @"";
 }
 
-// Five directory constants. They go through the synchronous property channel: they are strings
-// fixed for the process and do not touch the disk
-id ReadFileSystemProperty(id object, NSString* key) {
-  if (![object isKindOfClass:NSFileManager.class]) return nil;
-  if ([key isEqualToString:@"assets"]) return gAssetsPath;
-  if ([key isEqualToString:@"documents"]) return SearchPath(NSDocumentDirectory);
-  if ([key isEqualToString:@"caches"]) return SearchPath(NSCachesDirectory);
-  if ([key isEqualToString:@"applicationSupport"]) {
-    return SearchPath(NSApplicationSupportDirectory);
-  }
-  if ([key isEqualToString:@"temporary"]) {
-    // tmp has no NSSearchPathDirectory constant; it is a fixed level in the container
-    NSString* path = NSTemporaryDirectory();
-    return path.length > 1 && [path hasSuffix:@"/"]
-               ? [path substringToIndex:path.length - 1]
-               : path;
-  }
-  return nil;
+static void FileSystem_documents_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("documents: Illegal invocation"); return; }
+  call.ReturnUtf16(Utf16FromNSString(SearchPath(NSDocumentDirectory)));
 }
 
-nacre::NativeObjectRef FileSystemClassObject(const std::string& className,
-                                             const std::string& name) {
-  // The class is named FileSystem rather than NSFileManager: this upper-layer object is **our
-  // own**, because the "read and write files" capability is spread over three iOS classes
-  // (NSFileManager / NSData / NSString), and no single native object can stand in for it.
-  // Underneath it still uses defaultManager.
-  if (className == "FileSystem" && name == "default") {
-    return {NacreKeep(NSFileManager.defaultManager), "FileSystem"};
-  }
-  return {};
+static void FileSystem_caches_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("caches: Illegal invocation"); return; }
+  call.ReturnUtf16(Utf16FromNSString(SearchPath(NSCachesDirectory)));
+}
+
+static void FileSystem_applicationSupport_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("applicationSupport: Illegal invocation"); return; }
+  call.ReturnUtf16(Utf16FromNSString(SearchPath(NSApplicationSupportDirectory)));
+}
+
+static void FileSystem_temporary_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("temporary: Illegal invocation"); return; }
+  NSString* path = NSTemporaryDirectory();
+  NSString* trimmed = path.length > 1 && [path hasSuffix:@"/"]
+                          ? [path substringToIndex:path.length - 1]
+                          : path;
+  call.ReturnUtf16(Utf16FromNSString(trimmed ?: @""));
+}
+
+static void FileSystem_assets_Get(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("assets: Illegal invocation"); return; }
+  call.ReturnUtf16(Utf16FromNSString(gAssetsPath ?: @""));
+}
+
+static void FileSystem_Static_default_Get(nacre::NativeCall& call, void*) {
+  call.ReturnOwnedNative("default", {NacreKeep(NSFileManager.defaultManager), "FileSystem"});
 }
 
 bool FileSystemCallAsync(id object, const std::string& name, const std::string& argsJSON,
@@ -228,3 +229,27 @@ bool FileSystemCallAsync(id object, const std::string& name, const std::string& 
 }
 
 }  // namespace nacre_bridge
+
+@interface NacreFileSystemRegistration : NSObject
+@end
+@implementation NacreFileSystemRegistration
++ (void)load {
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "FileSystem";
+  def.super_name = nullptr;
+  def.constructable = false;
+  def.unconstructable_hint = "is created by the runtime, not by new";
+  def.properties = {
+      {"documents", FileSystem_documents_Get, nullptr, nullptr},
+      {"caches", FileSystem_caches_Get, nullptr, nullptr},
+      {"applicationSupport", FileSystem_applicationSupport_Get, nullptr, nullptr},
+      {"temporary", FileSystem_temporary_Get, nullptr, nullptr},
+      {"assets", FileSystem_assets_Get, nullptr, nullptr},
+  };
+  def.static_properties = {
+      {"__default", FileSystem_Static_default_Get, nullptr, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+}
+@end

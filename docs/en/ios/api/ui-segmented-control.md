@@ -89,7 +89,7 @@ Starting from a blank app, put a "Day / Week / Month" segmented control on scree
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -153,5 +153,5 @@ Two differences from native:
 - [Building segmented controls and page indicators](../guides/segmented-and-page-controls.md): icon segments, clearing the selection, adding and removing segments, using the control as buttons
 - [`UIControl`](ui-control.md): `isEnabled` and all control events
 - [`UIImage`](ui-image.md): getting SF Symbols and your own images
-- [Colors](ui-color.md): how to write color strings
+- [Colors](ui-color.md): available colors and type validation
 - [`UITabBarController`](ui-tab-bar-controller.md): to switch between several full screens, use a tab bar instead of a segmented control

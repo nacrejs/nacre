@@ -22,7 +22,7 @@ native: UILabel.highlighted
 ```js
 const label = new UILabel();
 label.text = '临时提示';
-label.highlightedTextColor = 'systemYellow';
+label.highlightedTextColor = UIColor.systemYellowColor;
 label.isHighlighted = true;
 ```
 

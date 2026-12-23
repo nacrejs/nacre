@@ -9,12 +9,11 @@ native: UISwitch.onTintColor
 
 ## 值
 
-颜色字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。
 - 默认值是 `null`，表示使用系统的绿色。
-- 写入颜色字符串，读回的是原样的字符串，比如写 `'#34c759'` 读回 `'#34c759'`。写法见[颜色](../ui-color.md)。
-- 写入 `UIColor` 对象也可以，读回的是颜色名，比如写 `UIColor.systemRedColor` 读回 `'systemRed'`。
+- 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 回到系统默认的颜色。
 - 关着的时候轨道的颜色不受它影响。
 
@@ -22,20 +21,14 @@ native: UISwitch.onTintColor
 
 ### 写错时
 
-写入不合法的颜色：不抛异常，控制台输出一条警告，属性保持原来的值。
-
-```
-[Nacre] onTintColor: "not-a-color" is not a valid color, ignored
-```
-
-写的像一个颜色名（只有字母和数字）时，警告后面还列出全部可用的颜色名。
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，属性保持原来的值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
 ```js
 const sw = new UISwitch();
 sw.isOn = true;
-sw.onTintColor = '#5856D6';
+sw.onTintColor = UIColor.systemIndigoColor;
 ```
 
 **效果**：开关的轨道是紫色。**未在模拟器验证。**

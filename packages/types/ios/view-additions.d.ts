@@ -45,8 +45,7 @@ interface UIView {
   autoresizingMask: UIViewAutoresizing[];
   clearsContextBeforeDrawing: boolean;
   maskView: UIView | null;
-  get tintColor(): string | null;
-  set tintColor(value: ColorValue | null);
+  tintColor: UIColor | null;
   tintAdjustmentMode: UIViewTintAdjustmentMode;
   readonly alignmentRectInsets: UIEdgeInsets;
   readonly viewForFirstBaselineLayout: UIView | null;
@@ -62,8 +61,8 @@ interface UIView {
   set largeContentImageInsets(value: UIEdgeInsetsLike);
 
   exchangeSubviewAtIndex(index1: number, options: { withSubviewAtIndex: number }): void;
-  setNeedsUpdateProperties(): void;
-  updatePropertiesIfNeeded(): void;
+  /** @since iOS 26.0 */
+  setNeedsUpdateProperties?(): void;
   setNeedsDisplayInRect(rect: CGRectLike): void;
   updateConstraintsIfNeeded(): void;
   needsUpdateConstraints(): boolean;
@@ -74,33 +73,6 @@ interface UIView {
   resizableSnapshotViewFromRect(rect: CGRectLike, options: { afterScreenUpdates: boolean; withCapInsets: UIEdgeInsetsLike }): UIView | null;
   updateTraitsIfNeeded(): void;
   effectiveRadiusForCorner(corner: UIRectCorner[]): number;
-}
-
-interface UIScrollView {
-  get contentAlignmentPoint(): CGPoint;
-  set contentAlignmentPoint(value: CGPointLike);
-  bouncesHorizontally: boolean;
-  bouncesVertically: boolean;
-  transfersHorizontalScrollingToParent: boolean;
-  transfersVerticalScrollingToParent: boolean;
-  get scrollIndicatorInsets(): UIEdgeInsets;
-  set scrollIndicatorInsets(value: UIEdgeInsetsLike);
-  indexDisplayMode: UIScrollViewIndexDisplayMode;
-  minimumZoomScale: number;
-  maximumZoomScale: number;
-  zoomScale: number;
-  bouncesZoom: boolean;
-  readonly isZooming: boolean;
-  readonly isZoomBouncing: boolean;
-  readonly isZoomAnimating: boolean;
-  readonly panGestureRecognizer: UIPanGestureRecognizer | null;
-  readonly pinchGestureRecognizer: UIPinchGestureRecognizer | null;
-  readonly directionalPressGestureRecognizer: UIGestureRecognizer | null;
-  allowsKeyboardScrolling: boolean;
-
-  setZoomScale(scale: number, options?: { animated?: boolean }): void;
-  zoomToRect(rect: CGRectLike, options?: { animated?: boolean }): void;
-  stopScrollingAndZooming(): void;
 }
 
 interface UITextField {
@@ -120,7 +92,8 @@ interface UITextField {
   mathExpressionCompletionType: UITextMathExpressionCompletionType;
   writingToolsBehavior: UIWritingToolsBehavior;
   allowedWritingToolsResultOptions: UIWritingToolsResultOptions[];
-  allowsNumberPadPopover: boolean;
+  /** @since iOS 26.0 */
+  allowsNumberPadPopover?: boolean;
 
   borderRectForBounds(bounds: CGRectLike): CGRect;
   textRectForBounds(bounds: CGRectLike): CGRect;
@@ -146,5 +119,6 @@ interface UITextView {
   smartInsertDeleteType: UITextSmartInsertDeleteType;
   inlinePredictionType: UITextInlinePredictionType;
   mathExpressionCompletionType: UITextMathExpressionCompletionType;
-  allowsNumberPadPopover: boolean;
+  /** @since iOS 26.0 */
+  allowsNumberPadPopover?: boolean;
 }

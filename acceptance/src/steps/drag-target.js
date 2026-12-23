@@ -25,7 +25,7 @@ export async function stepDragTarget(ctx) {
   let host = ctx.vc;
   while (host.presentedViewController !== null) host = host.presentedViewController;
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   page.modalPresentationStyle = 'fullScreen';
   const scroller = new UIScrollView();
   scroller.frame = new CGRect(0, 100, 300, 400);

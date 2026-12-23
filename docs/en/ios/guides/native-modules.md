@@ -39,7 +39,7 @@ Add the third-party SDK in the same place:
 - If the SDK is a dynamic framework: also choose **Do Not Embed**, and ship it with the package later (see [step 6](#6-shipping-a-third-party-sdk)).
 - If the SDK is a static library (`.a`, or a static framework): link it normally. Its code is compiled into `RiskModule`, so the package doesn't need to carry it.
 
-Set the minimum deployment target to iOS 26.0, the same as the runtime.
+Set the minimum deployment target to iOS 18.0, the same as the runtime.
 
 ## 2. Write the module
 

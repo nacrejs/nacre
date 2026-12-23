@@ -30,16 +30,20 @@ import android.view.ScaleGestureDetector
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.WeakHashMap
+import kotlin.math.abs
+import kotlin.math.hypot
 
 internal class TouchDomain(host: DomainHost) : Domain(host) {
 
     override val classes: Map<Class<*>, String> = mapOf(
-        // View is created by ViewDomain and Activity by the system; they are registered here so
-        // that their members also ask this group
+        // View / ViewGroup are created by ViewDomain / LayoutDomain and Activity by the system; they
+        // are registered here so that their members also ask this group
         View::class.java to "View",
+        ViewGroup::class.java to "ViewGroup",
         Activity::class.java to "Activity",
         NacreGestureDetector::class.java to "GestureDetector",
         NacreScaleGestureDetector::class.java to "ScaleGestureDetector",
@@ -85,7 +89,11 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         EnumTable(*entries.toTypedArray())
     }
 
-    override val enums: Map<String, EnumTable<*>> = mapOf("hapticFeedback" to hapticConstants, "toolType" to TOOL_TYPES)
+    override val enums: Map<String, EnumTable<*>> = mapOf(
+        "hapticFeedback" to hapticConstants,
+        "toolType" to TOOL_TYPES,
+        "touchIntercept" to INTERCEPT_MODES,
+    )
 
     // ---- Value conversion (JS has already converted per Web IDL and checked; this side only
     // validates) ----
@@ -129,21 +137,15 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
     override fun write(target: Any, name: String, value: Any?): Boolean {
         when (target) {
-            is View -> when (name) {
-                // Clickable, long-clickable: JS passes the value native should actually have (the
-                // written value, or listening to click / longclick, or selectable)
-                "isClickable" -> target.isClickable = bool(value, name)
-                "isLongClickable" -> target.isLongClickable = bool(value, name)
-                "isEnabled" -> target.isEnabled = bool(value, name)
-                "isPressed" -> target.isPressed = bool(value, name)
-                "isHapticFeedbackEnabled" -> target.isHapticFeedbackEnabled = bool(value, name)
-                "isSoundEffectsEnabled" -> target.isSoundEffectsEnabled = bool(value, name)
-                "disallowsParentIntercept" -> {
-                    touchOf(target).disallowParent = bool(value, name)
-                    refresh(target)
+            is ViewGroup -> when (name) {
+                "touchIntercept" -> {
+                    val mode = INTERCEPT_MODES.forProperty("touchIntercept", value)
+                    interceptOf(target).mode = mode
+                    refreshIntercept(target)
                 }
-                else -> return false
+                else -> return writeView(target, name, value)
             }
+            is View -> if (!writeView(target, name, value)) return false
             is NacreGestureDetector -> when (name) {
                 "isLongpressEnabled" -> target.setIsLongpressEnabled(bool(value, name))
                 else -> return false
@@ -152,6 +154,25 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
                 "isQuickScaleEnabled" -> target.isQuickScaleEnabled = bool(value, name)
                 "isStylusScaleEnabled" -> target.isStylusScaleEnabled = bool(value, name)
                 else -> return false
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    private fun writeView(target: View, name: String, value: Any?): Boolean {
+        when (name) {
+            // Clickable, long-clickable: JS passes the value native should actually have (the
+            // written value, or listening to click / longclick, or selectable)
+            "isClickable" -> target.isClickable = bool(value, name)
+            "isLongClickable" -> target.isLongClickable = bool(value, name)
+            "isEnabled" -> target.isEnabled = bool(value, name)
+            "isPressed" -> target.isPressed = bool(value, name)
+            "isHapticFeedbackEnabled" -> target.isHapticFeedbackEnabled = bool(value, name)
+            "isSoundEffectsEnabled" -> target.isSoundEffectsEnabled = bool(value, name)
+            "disallowsParentIntercept" -> {
+                touchOf(target).disallowParent = bool(value, name)
+                refresh(target)
             }
             else -> return false
         }
@@ -310,27 +331,105 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         }
     }
 
+    // ---- Parent interception on ViewGroup ----
+
+    // Tracks touchIntercept mode and 'touchintercept' subscription per ViewGroup. Never holds a
+    // strong reference back to the ViewGroup itself.
+    private inner class InterceptState : TouchInterceptHandler {
+        var mode = INTERCEPT_NONE
+        var listening = false
+        private var downSlop = 0
+        private var activePointerId = MotionEvent.INVALID_POINTER_ID
+        private var downX = 0f
+        private var downY = 0f
+
+        fun needed() = mode != INTERCEPT_NONE || listening
+
+        override fun onIntercept(group: ViewGroup, ev: MotionEvent, superIntercept: Boolean): Boolean {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downSlop = ViewConfiguration.get(group.context).scaledTouchSlop
+                    activePointerId = ev.getPointerId(0)
+                    downX = ev.x
+                    downY = ev.y
+                }
+                MotionEvent.ACTION_POINTER_UP -> {
+                    val idx = ev.actionIndex
+                    if (ev.getPointerId(idx) == activePointerId) {
+                        val next = if (idx == 0) 1 else 0
+                        if (next < ev.pointerCount) {
+                            activePointerId = ev.getPointerId(next)
+                            downX = ev.getX(next)
+                            downY = ev.getY(next)
+                        } else {
+                            activePointerId = MotionEvent.INVALID_POINTER_ID
+                        }
+                    }
+                }
+            }
+            var intercepted = superIntercept
+            if (!intercepted && mode == INTERCEPT_ALWAYS) {
+                intercepted = true
+            } else if (!intercepted && mode != INTERCEPT_NONE &&
+                       ev.actionMasked == MotionEvent.ACTION_MOVE &&
+                       activePointerId != MotionEvent.INVALID_POINTER_ID) {
+                val idx = ev.findPointerIndex(activePointerId)
+                if (idx >= 0) {
+                    val slop = if (downSlop > 0) downSlop else ViewConfiguration.get(group.context).scaledTouchSlop
+                    val dx = abs(ev.getX(idx) - downX)
+                    val dy = abs(ev.getY(idx) - downY)
+                    intercepted = when (mode) {
+                        INTERCEPT_VERTICAL -> dy > slop && dy > dx
+                        INTERCEPT_HORIZONTAL -> dx > slop && dx > dy
+                        INTERCEPT_DRAG -> hypot(dx.toDouble(), dy.toDouble()) > slop
+                        else -> false
+                    }
+                }
+            }
+            if (!intercepted && listening) {
+                val eventType = typeOf(ev)
+                if (eventType != null) {
+                    val payload = "{\"detail\":${motionJson(ev, eventType, densityOf(group), clock)}}"
+                    if (host.emitter.jsonNow(group, "@touchintercept", payload, "CustomEvent", true)) {
+                        intercepted = true
+                    }
+                }
+            }
+            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+                activePointerId = MotionEvent.INVALID_POINTER_ID
+            }
+            return intercepted
+        }
+    }
+
+    private val intercepts = WeakHashMap<ViewGroup, InterceptState>()
+
+    private fun interceptOf(group: ViewGroup): InterceptState = intercepts.getOrPut(group) { InterceptState() }
+
+    private fun refreshIntercept(group: ViewGroup) {
+        val state = intercepts[group] ?: return
+        val target = group as? TouchInterceptable
+        if (state.needed()) {
+            target?.touchInterceptHandler = state
+        } else {
+            target?.touchInterceptHandler = null
+            intercepts.remove(group)
+        }
+    }
+
     // ---- Events ----
 
     override fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         when (target) {
-            is View -> {
-                if (type in TOUCH_TYPES) {
-                    val touch = touchOf(target)
-                    if (on) touch.types += type else touch.types -= type
-                    refresh(target)
+            is ViewGroup -> {
+                if (type == "touchintercept") {
+                    interceptOf(target).listening = on
+                    refreshIntercept(target)
                     return true
                 }
-                if (type == "longclick") {
-                    // Answers "handled": the system vibrates as usual (governed by
-                    // isHapticFeedbackEnabled), and no click is sent after release.
-                    // setOnLongClickListener makes the view long-clickable whether or not null is
-                    // given; JS then resets it according to its value
-                    if (on) target.setOnLongClickListener { host.emitter.plain(it, "longclick"); true }
-                    else target.setOnLongClickListener(null)
-                    return true
-                }
+                if (subscribeView(target, type, on)) return true
             }
+            is View -> if (subscribeView(target, type, on)) return true
             is NacreGestureDetector -> if (type in GestureListener.TYPES) {
                 if (on) target.listener.subscribed += type else target.listener.subscribed -= type
                 return true
@@ -339,6 +438,25 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
                 if (on) target.listener.subscribed += type else target.listener.subscribed -= type
                 return true
             }
+        }
+        return false
+    }
+
+    private fun subscribeView(target: View, type: String, on: Boolean): Boolean {
+        if (type in TOUCH_TYPES) {
+            val touch = touchOf(target)
+            if (on) touch.types += type else touch.types -= type
+            refresh(target)
+            return true
+        }
+        if (type == "longclick") {
+            // Answers "handled": the system vibrates as usual (governed by
+            // isHapticFeedbackEnabled), and no click is sent after release.
+            // setOnLongClickListener makes the view long-clickable whether or not null is
+            // given; JS then resets it according to its value
+            if (on) target.setOnLongClickListener { host.emitter.plain(it, "longclick"); true }
+            else target.setOnLongClickListener(null)
+            return true
         }
         return false
     }
@@ -573,6 +691,20 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
     companion object {
         private val TOUCH_TYPES = setOf("touchstart", "touchmove", "touchend", "touchcancel")
+
+        private const val INTERCEPT_NONE = 0
+        private const val INTERCEPT_ALWAYS = 1
+        private const val INTERCEPT_VERTICAL = 2
+        private const val INTERCEPT_HORIZONTAL = 3
+        private const val INTERCEPT_DRAG = 4
+
+        private val INTERCEPT_MODES = EnumTable(
+            "none" to INTERCEPT_NONE,
+            "always" to INTERCEPT_ALWAYS,
+            "vertical" to INTERCEPT_VERTICAL,
+            "horizontal" to INTERCEPT_HORIZONTAL,
+            "drag" to INTERCEPT_DRAG,
+        )
 
         private val TOOL_TYPES = EnumTable(
             "unknown" to MotionEvent.TOOL_TYPE_UNKNOWN,

@@ -58,7 +58,7 @@ status: partial
 
 ## 事件
 
-用 `addEventListener()` 监听。
+用 `addEventListener()` 监听，不再需要时用 `removeEventListener()` 移除。
 
 | 事件 | 什么时候派发 |
 | --- | --- |
@@ -97,14 +97,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 一块固定大小的区域
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 12;
   page.view.addSubview(card);
 
@@ -118,7 +118,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;
-  line.strokeColor = 'systemGreen';
+  line.strokeColor = UIColor.systemGreenColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';

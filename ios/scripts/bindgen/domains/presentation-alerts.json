@@ -1,0 +1,168 @@
+{
+  "classes": [
+    "UIPresentationController",
+    "UIPopoverPresentationController",
+    "UISheetPresentationControllerDetent",
+    "UISheetPresentationController",
+    "UIAlertAction",
+    "UIAlertController",
+    "UIActivityViewController"
+  ],
+  "include": {
+    "UIPresentationController": [],
+    "UIPopoverPresentationController": [
+      "sourceView",
+      "permittedArrowDirections",
+      "canOverlapSourceViewRect",
+      "backgroundColor",
+      "popoverLayoutMargins"
+    ],
+    "UISheetPresentationControllerDetent": [
+      "mediumDetent",
+      "largeDetent"
+    ],
+    "UISheetPresentationController": [
+      "sourceView",
+      "prefersPageSizing",
+      "prefersEdgeAttachedInCompactHeight",
+      "widthFollowsPreferredContentSizeWhenEdgeAttached",
+      "prefersGrabberVisible",
+      "prefersScrollingExpandsWhenScrolledToEdge",
+      "invalidateDetents"
+    ],
+    "UIAlertAction": [
+      "style",
+      "isEnabled"
+    ],
+    "UIAlertController": [
+      "message",
+      "preferredStyle",
+      "severity"
+    ],
+    "UIActivityViewController": [
+      "excludedActivitySectionTypes",
+      "allowsProminentActivity"
+    ]
+  },
+  "customCtor": {
+    "UIActivityViewController": "NacrePresentationAlerts_UIActivityViewController_Ctor"
+  },
+  "overrides": {
+    "nonConstructable": [
+      "UIPresentationController",
+      "UIPopoverPresentationController",
+      "UISheetPresentationControllerDetent",
+      "UISheetPresentationController",
+      "UIAlertAction",
+      "UIAlertController"
+    ]
+  },
+  "preambleDts": [
+    "type UIPopoverArrowDirection = 'up' | 'down' | 'left' | 'right';",
+    "",
+    "type UISheetPresentationControllerEventType = 'detentchange';",
+    "",
+    "interface UISheetPresentationControllerEventMap {",
+    "  'detentchange': Event;",
+    "}",
+    "",
+    "declare class UISheetPresentationControllerDetentResolutionContext extends NSObject {",
+    "  private constructor();",
+    "  readonly containerTraitCollection: UITraitCollection;",
+    "  readonly maximumDetentValue: number;",
+    "}",
+    "",
+    "type UIAlertActionStyle = 'default' | 'cancel' | 'destructive';",
+    "type UIAlertControllerStyle = 'actionSheet' | 'alert';",
+    "type UIAlertControllerSeverity = 'default' | 'critical';",
+    "",
+    "type UIAlertActionEventType = 'click';",
+    "",
+    "interface UIAlertActionEventMap {",
+    "  'click': Event;",
+    "}",
+    "",
+    "interface UIAlertControllerEventMap {",
+    "  'traitchange': UITraitChangeEvent;",
+    "}",
+    "",
+    "type UIActivityType =",
+    "  | 'postToFacebook' | 'postToTwitter' | 'postToWeibo' | 'message' | 'mail' | 'print'",
+    "  | 'copyToPasteboard' | 'assignToContact' | 'saveToCameraRoll' | 'addToReadingList'",
+    "  | 'postToFlickr' | 'postToVimeo' | 'postToTencentWeibo' | 'airDrop' | 'openInIBooks'",
+    "  | 'markupAsPDF' | 'sharePlay' | 'collaborationInviteWithLink' | 'collaborationCopyLink'",
+    "  | 'addToHomeScreen';",
+    "",
+    "type UIActivitySectionTypes = 'peopleSuggestions';",
+    "type UIActivityViewControllerEventType = 'complete';",
+    "",
+    "interface UIActivityViewControllerEventMap",
+    "  extends Omit<UIViewControllerEventMap, UIViewControllerAppearanceEventType> {",
+    "  'complete': UIActivityViewControllerCompletionEvent;",
+    "}",
+    "",
+    "declare class UIActivityViewControllerCompletionEvent extends Event {",
+    "  constructor(type: string, init?: EventInit & Partial<Pick<UIActivityViewControllerCompletionEvent, 'activityType' | 'completed' | 'activityError'>>);",
+    "  readonly activityType: UIActivityType | (string & {}) | null;",
+    "  readonly completed: boolean;",
+    "  readonly activityError: NSError | null;",
+    "}",
+    "",
+    "interface UIViewController {",
+    "  readonly popoverPresentationController: UIPopoverPresentationController | null;",
+    "  readonly sheetPresentationController: UISheetPresentationController | null;",
+    "}"
+  ],
+  "extraDts": {
+    "UIPopoverPresentationController": [
+      "get sourceRect(): CGRect | null;",
+      "set sourceRect(value: CGRectLike | null);",
+      "sourceItem: UIBarButtonItem | UITabBarItem | UIView | UILayoutGuide | null;",
+      "get passthroughViews(): UIView[];",
+      "set passthroughViews(value: readonly UIView[] | null);"
+    ],
+    "UISheetPresentationControllerDetent": [
+      "static customDetent(options: { identifier?: string | null; height: number } | { identifier?: string | null; resolver: (context: UISheetPresentationControllerDetentResolutionContext) => number | null | undefined }): UISheetPresentationControllerDetent;",
+      "readonly identifier: string;",
+      "/** @since iOS 26.1 */",
+      "backgroundEffect: UIVisualEffect | null;",
+      "resolvedValueInContext(context: UISheetPresentationControllerDetentResolutionContext): number | null;"
+    ],
+    "UISheetPresentationController": [
+      "preferredCornerRadius: number | null;",
+      "get detents(): UISheetPresentationControllerDetent[];",
+      "set detents(value: readonly UISheetPresentationControllerDetent[]);",
+      "selectedDetentIdentifier: string | null;",
+      "largestUndimmedDetentIdentifier: string | null;",
+      "animateChanges(changes: () => void): void;",
+      "addEventListener<K extends keyof UISheetPresentationControllerEventMap>(type: K, callback: ((event: UISheetPresentationControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UISheetPresentationControllerEventMap>(type: K, callback: ((event: UISheetPresentationControllerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "UIAlertAction": [
+      "static actionWithTitle(title: string, options: { style: UIAlertActionStyle }): UIAlertAction;",
+      "readonly title: string;",
+      "addEventListener<K extends keyof UIAlertActionEventMap>(type: K, callback: ((event: UIAlertActionEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIAlertActionEventMap>(type: K, callback: ((event: UIAlertActionEventMap[K]) => void) | null): void;"
+    ],
+    "UIAlertController": [
+      "static alertControllerWithTitle(title: string | null, options: { message?: string | null; preferredStyle: UIAlertControllerStyle }): UIAlertController;",
+      "addAction(action: UIAlertAction): void;",
+      "readonly actions: UIAlertAction[];",
+      "preferredAction: UIAlertAction | null;",
+      "addTextField(): UITextField;",
+      "readonly textFields: UITextField[];",
+      "addEventListener<K extends keyof UIAlertControllerEventMap>(type: K, callback: ((event: UIAlertControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIAlertControllerEventMap>(type: K, callback: ((event: UIAlertControllerEventMap[K]) => void) | null): void;"
+    ],
+    "UIActivityViewController": [
+      "constructor(activityItems: ReadonlyArray<string | URL | UIImage>);",
+      "excludedActivityTypes: UIActivityType[] | null;",
+      "addEventListener<K extends keyof UIActivityViewControllerEventMap>(type: K, callback: ((event: UIActivityViewControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
+      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
+      "removeEventListener<K extends keyof UIActivityViewControllerEventMap>(type: K, callback: ((event: UIActivityViewControllerEventMap[K]) => void) | null): void;",
+      "removeEventListener(type: string, callback: EventListener | null): void;"
+    ]
+  }
+}

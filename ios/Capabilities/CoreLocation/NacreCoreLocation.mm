@@ -234,12 +234,7 @@ NacreAsyncResult* Aborted(NSString* by) {
                  @"");
 }
 
-// ---- Construction ----
-bool CoreLocationConstruct(const std::string& className, const NacreArgs& args,
-                           nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "CLLocationManager") return false;
-  // Must be created on a thread with a run loop; delegate callbacks come on that thread too. JS is
-  // on the main thread
+static void Manager_Ctor(nacre::NativeCall& call, void*) {
   CLLocationManager* manager = [[CLLocationManager alloc] init];
   NacreLocationDelegate* hop = [NacreLocationDelegate new];
   hop.locationWaiters = [NSMutableArray array];
@@ -247,79 +242,124 @@ bool CoreLocationConstruct(const std::string& className, const NacreArgs& args,
   objc_setAssociatedObject(manager, kNacreLocationDelegateKey, hop,
                            OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   manager.delegate = hop;
-  *out = {NacreKeep(manager), className};
-  return true;
+  call.BindSelf({NacreKeep(manager), "CLLocationManager"});
 }
 
-// ---- Properties ----
-id ReadCoreLocationProperty(id object, NSString* key) {
-  if (![object isKindOfClass:CLLocationManager.class]) return nil;
-  CLLocationManager* manager = (CLLocationManager*)object;
-  if ([key isEqualToString:@"authorizationStatus"]) {
-    return StatusName(manager.authorizationStatus);
-  }
-  if ([key isEqualToString:@"accuracyAuthorization"]) {
-    return NameForLocationAccuracyAuthorization(manager.accuracyAuthorization)
-               ?: @"fullAccuracy";
-  }
-  if ([key isEqualToString:@"desiredAccuracy"]) return AccuracyToJS(manager.desiredAccuracy);
-  if ([key isEqualToString:@"distanceFilter"]) {
-    return DistanceFilterToJS(manager.distanceFilter);
-  }
-  if ([key isEqualToString:@"location"]) {
-    CLLocation* location = manager.location;
-    return location != nil ? (id)LocationToJSON(location) : (id)NSNull.null;
-  }
-  return nil;
+static void Manager_authorizationStatus_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("authorizationStatus: Illegal invocation"); return; }
+  call.ReturnString(StatusName(((__bridge CLLocationManager*)raw).authorizationStatus).UTF8String);
 }
 
-BOOL WriteCoreLocationProperty(id object, NSString* key, id value, std::string* error) {
-  if (![object isKindOfClass:CLLocationManager.class]) return NO;
-  CLLocationManager* manager = (CLLocationManager*)object;
-  if ([key isEqualToString:@"desiredAccuracy"]) {
-    double meters = 0;
-    NSDictionary<NSString*, NSNumber*>* names = @{
-      @"best": @(kCLLocationAccuracyBest),
-      @"bestForNavigation": @(kCLLocationAccuracyBestForNavigation),
-      @"reduced": @(kCLLocationAccuracyReduced),
-    };
-    if (MetersFromJS(value, key, names, kAccuracyNames, &meters, error)) {
-      manager.desiredAccuracy = meters;
+static void Manager_accuracyAuthorization_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("accuracyAuthorization: Illegal invocation"); return; }
+  NSString* s = NameForLocationAccuracyAuthorization(
+                    ((__bridge CLLocationManager*)raw).accuracyAuthorization)
+                    ?: @"fullAccuracy";
+  call.ReturnString(s.UTF8String);
+}
+
+static void Manager_desiredAccuracy_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("desiredAccuracy: Illegal invocation"); return; }
+  id v = AccuracyToJS(((__bridge CLLocationManager*)raw).desiredAccuracy);
+  if ([v isKindOfClass:NSString.class]) call.ReturnString(((NSString*)v).UTF8String);
+  else call.ReturnNumber([v doubleValue]);
+}
+
+static void Manager_desiredAccuracy_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("desiredAccuracy: Illegal invocation"); return; }
+  id value = nil;
+  if (call.ArgCount() > 0) {
+    if (call.IsStringValue(call.Arg(0))) {
+      std::u16string u16;
+      if (!call.AsUtf16(0, &u16)) return;
+      value = NSStringFromUtf16(u16);
+    } else if (call.IsNumberValue(call.Arg(0))) {
+      double d = 0;
+      if (!call.AsDouble(0, "desiredAccuracy", &d)) return;
+      value = @(d);
     }
-    return YES;
   }
-  if ([key isEqualToString:@"distanceFilter"]) {
-    double meters = 0;
-    NSDictionary<NSString*, NSNumber*>* names = @{@"none": @(kCLDistanceFilterNone)};
-    if (MetersFromJS(value, key, names, kDistanceFilterNames, &meters, error)) {
-      manager.distanceFilter = meters;
-    }
-    return YES;
+  double meters = 0;
+  std::string err;
+  NSDictionary<NSString*, NSNumber*>* names = @{
+    @"best": @(kCLLocationAccuracyBest),
+    @"bestForNavigation": @(kCLLocationAccuracyBestForNavigation),
+    @"reduced": @(kCLLocationAccuracyReduced),
+  };
+  if (!MetersFromJS(value, @"desiredAccuracy", names, kAccuracyNames, &meters, &err)) {
+    if ([value isKindOfClass:NSString.class]) call.Warn(err);
+    else call.ThrowTypeError(err);
+    return;
   }
-  return NO;
+  ((__bridge CLLocationManager*)raw).desiredAccuracy = meters;
 }
 
-// ---- Methods ----
-bool CoreLocationCall(id object, NSString* sel, const NacreArgs& args, std::string* out,
-                      std::string* error) {
-  if (![object isKindOfClass:CLLocationManager.class]) return false;
-  CLLocationManager* manager = (CLLocationManager*)object;
+static void Manager_distanceFilter_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("distanceFilter: Illegal invocation"); return; }
+  id v = DistanceFilterToJS(((__bridge CLLocationManager*)raw).distanceFilter);
+  if ([v isKindOfClass:NSString.class]) call.ReturnString(((NSString*)v).UTF8String);
+  else call.ReturnNumber([v doubleValue]);
+}
+
+static void Manager_distanceFilter_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("distanceFilter: Illegal invocation"); return; }
+  id value = nil;
+  if (call.ArgCount() > 0) {
+    if (call.IsStringValue(call.Arg(0))) {
+      std::u16string u16;
+      if (!call.AsUtf16(0, &u16)) return;
+      value = NSStringFromUtf16(u16);
+    } else if (call.IsNumberValue(call.Arg(0))) {
+      double d = 0;
+      if (!call.AsDouble(0, "distanceFilter", &d)) return;
+      value = @(d);
+    }
+  }
+  double meters = 0;
+  std::string err;
+  NSDictionary<NSString*, NSNumber*>* names = @{@"none": @(kCLDistanceFilterNone)};
+  if (!MetersFromJS(value, @"distanceFilter", names, kDistanceFilterNames, &meters, &err)) {
+    if ([value isKindOfClass:NSString.class]) call.Warn(err);
+    else call.ThrowTypeError(err);
+    return;
+  }
+  ((__bridge CLLocationManager*)raw).distanceFilter = meters;
+}
+
+static void Manager_locationRaw_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("location: Illegal invocation"); return; }
+  CLLocation* location = ((__bridge CLLocationManager*)raw).location;
+  if (location == nil) { call.ReturnNull(); return; }
+  call.ReturnJson(EncodeJSON(LocationToJSON(location)));
+}
+
+static void Manager_startUpdatingLocation(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("startUpdatingLocation: Illegal invocation"); return; }
+  CLLocationManager* manager = (__bridge CLLocationManager*)raw;
   NacreLocationDelegate* hop = DelegateOf(manager);
-  if ([sel isEqualToString:@"startUpdatingLocation"]) {
-    [hop rejectLocationWaiters:Aborted(@"startUpdatingLocation()")];
-    hop.updating = YES;
-    [manager startUpdatingLocation];
-    *out = "null";
-    return true;
-  }
-  if ([sel isEqualToString:@"stopUpdatingLocation"]) {
-    [hop rejectLocationWaiters:Aborted(@"stopUpdatingLocation()")];
-    hop.updating = NO;
-    [manager stopUpdatingLocation];
-    *out = "null";
-    return true;
-  }
-  return false;
+  [hop rejectLocationWaiters:Aborted(@"startUpdatingLocation()")];
+  hop.updating = YES;
+  [manager startUpdatingLocation];
+  call.ReturnUndefined();
+}
+
+static void Manager_stopUpdatingLocation(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("stopUpdatingLocation: Illegal invocation"); return; }
+  CLLocationManager* manager = (__bridge CLLocationManager*)raw;
+  NacreLocationDelegate* hop = DelegateOf(manager);
+  [hop rejectLocationWaiters:Aborted(@"stopUpdatingLocation()")];
+  hop.updating = NO;
+  [manager stopUpdatingLocation];
+  call.ReturnUndefined();
 }
 
 // ---- The two that return Promises ----
@@ -501,16 +541,31 @@ NacreSubscribed CoreLocationSubscribe(id object, NSString* type, BOOL on, std::s
 @end
 @implementation NacreCoreLocationRegistration
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "CLLocationManager";
+  def.super_name = "NSObject";
+  def.constructable = true;
+  def.ctor = Manager_Ctor;
+  def.properties = {
+      {"authorizationStatus", Manager_authorizationStatus_Get, nullptr, nullptr},
+      {"accuracyAuthorization", Manager_accuracyAuthorization_Get, nullptr, nullptr},
+      {"desiredAccuracy", Manager_desiredAccuracy_Get, Manager_desiredAccuracy_Set, nullptr},
+      {"distanceFilter", Manager_distanceFilter_Get, Manager_distanceFilter_Set, nullptr},
+      {"location", Manager_locationRaw_Get, nullptr, nullptr},
+  };
+  def.methods = {
+      {"startUpdatingLocation", Manager_startUpdatingLocation, nullptr},
+      {"stopUpdatingLocation", Manager_stopUpdatingLocation, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "core-location";
   d.classes = {CLLocationManager.class};
-  d.read = nacre_bridge::ReadCoreLocationProperty;
-  d.write = nacre_bridge::WriteCoreLocationProperty;
-  d.call = nacre_bridge::CoreLocationCall;
-  d.callAsync = nacre_bridge::CoreLocationCallAsync;
-  d.construct = nacre_bridge::CoreLocationConstruct;
-  d.subscribe = nacre_bridge::CoreLocationSubscribe;
-  nacre_bridge::NacreRegisterDomain(d);
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  d.callAsync = CoreLocationCallAsync;
+  d.subscribe = CoreLocationSubscribe;
+  NacreRegisterDomain(d);
+  NacreRegisterBuiltinParts(self);
 }
 @end

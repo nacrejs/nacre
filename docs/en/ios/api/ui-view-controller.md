@@ -110,7 +110,7 @@ Orientation and status bar (called automatically when the corresponding property
 | --- | --- |
 | [`setNeedsUpdateOfSupportedInterfaceOrientations()`](ui-view-controller/setneedsupdateofsupportedinterfaceorientations.md) | Tells the system to ask again for the allowed orientations |
 | [`setNeedsStatusBarAppearanceUpdate()`](ui-view-controller/setneedsstatusbarappearanceupdate.md) | Tells the system to ask again about the status bar |
-| [`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`](ui-view-controller/setneedsupdateofprefersinterfaceorientationlocked.md) | Tells the system to ask again whether to lock the orientation |
+| [`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`](ui-view-controller/setneedsupdateofprefersinterfaceorientationlocked.md) | Tells the system to ask again whether to lock the orientation (iOS 26 and later) |
 
 ## Events
 
@@ -259,12 +259,12 @@ Starting from a blank app, make two view controllers. The first has an "Open" bu
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const sheet = new UIViewController();
-  sheet.view.backgroundColor = 'systemBackground';
+  sheet.view.backgroundColor = UIColor.systemBackgroundColor;
   sheet.modalPresentationStyle = 'pageSheet';
 
   const close = UIButton.buttonWithType('system');

@@ -58,7 +58,7 @@ All four kinds of animation have the following properties. All times are in seco
 
 ## Events
 
-Listen with `addEventListener()`.
+Listen with `addEventListener()`, and remove listeners with `removeEventListener()` when no longer needed.
 
 | Event | When it fires |
 | --- | --- |
@@ -97,14 +97,14 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. An area of fixed size
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 12;
   page.view.addSubview(card);
 
@@ -118,7 +118,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;
-  line.strokeColor = 'systemGreen';
+  line.strokeColor = UIColor.systemGreenColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';

@@ -30,7 +30,7 @@ Writing a value not in the table doesn't throw. A warning is logged, `[Nacre] ov
 
 ```js
 const card = new UIView();
-card.backgroundColor = 'systemBackground';
+card.backgroundColor = UIColor.systemBackgroundColor;
 card.overrideUserInterfaceStyle = 'dark';
 ```
 

@@ -81,8 +81,8 @@ internal class LayoutDomain(host: DomainHost) : Domain(host) {
         val context = objects.getOrNull(0) as? Context
             ?: throw NacreTypeError("new $className: argument 1 must be a Context")
         return when (className) {
-            "FrameLayout" -> FrameLayout(context)
-            "ConstraintLayout" -> ConstraintLayout(context)
+            "FrameLayout" -> NacreFrameLayout(context)
+            "ConstraintLayout" -> NacreConstraintLayout(context)
             else -> null
         }
     }

@@ -1,0 +1,117 @@
+{
+  "classes": [
+    "UITraitCollection",
+    "UILayoutGuide",
+    "UITrackingLayoutGuide",
+    "UIKeyboardLayoutGuide",
+    "NSLayoutAnchor",
+    "NSLayoutXAxisAnchor",
+    "NSLayoutYAxisAnchor",
+    "NSLayoutDimension",
+    "NSLayoutConstraint"
+  ],
+  "include": {
+    "UITraitCollection": [
+      "userInterfaceStyle",
+      "displayScale",
+      "horizontalSizeClass",
+      "verticalSizeClass",
+      "accessibilityContrast",
+      "layoutDirection"
+    ],
+    "UILayoutGuide": [
+      "layoutFrame",
+      "identifier",
+      "leadingAnchor",
+      "trailingAnchor",
+      "leftAnchor",
+      "rightAnchor",
+      "topAnchor",
+      "bottomAnchor",
+      "widthAnchor",
+      "heightAnchor",
+      "centerXAnchor",
+      "centerYAnchor"
+    ],
+    "UITrackingLayoutGuide": [],
+    "UIKeyboardLayoutGuide": [
+      "followsUndockedKeyboard",
+      "keyboardDismissPadding"
+    ],
+    "NSLayoutAnchor": [],
+    "NSLayoutXAxisAnchor": [],
+    "NSLayoutYAxisAnchor": [],
+    "NSLayoutDimension": [],
+    "NSLayoutConstraint": [
+      "constant",
+      "identifier",
+      "multiplier",
+      "relation",
+      "firstAttribute",
+      "secondAttribute",
+      "firstAnchor",
+      "secondAnchor"
+    ]
+  },
+  "overrides": {
+    "nonConstructable": [
+      "UITraitCollection",
+      "UITrackingLayoutGuide",
+      "UIKeyboardLayoutGuide",
+      "NSLayoutAnchor",
+      "NSLayoutXAxisAnchor",
+      "NSLayoutYAxisAnchor",
+      "NSLayoutDimension",
+      "NSLayoutConstraint"
+    ],
+    "classResolvers": {
+      "NSLayoutAnchor": "AnchorClassName"
+    }
+  },
+  "extraDts": {
+    "UITraitCollection": [
+      "readonly preferredContentSizeCategory: UIContentSizeCategory;"
+    ],
+    "UILayoutGuide": [
+      "readonly owningView: UIView | null;"
+    ],
+    "NSLayoutAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutXAxisAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintEqualToSystemSpacingAfterAnchor(other: NSLayoutXAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToSystemSpacingAfterAnchor(other: NSLayoutXAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToSystemSpacingAfterAnchor(other: NSLayoutXAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "anchorWithOffsetToAnchor(other: NSLayoutXAxisAnchor): NSLayoutDimension;"
+    ],
+    "NSLayoutYAxisAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintEqualToSystemSpacingBelowAnchor(other: NSLayoutYAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToSystemSpacingBelowAnchor(other: NSLayoutYAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToSystemSpacingBelowAnchor(other: NSLayoutYAxisAnchor, options?: { multiplier?: number }): NSLayoutConstraint;",
+      "anchorWithOffsetToAnchor(other: NSLayoutYAxisAnchor): NSLayoutDimension;"
+    ],
+    "NSLayoutDimension": [
+      "constraintEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutConstraint": [
+      "isActive: boolean;",
+      "get priority(): number;",
+      "set priority(value: UILayoutPriorityLike);",
+      "static activateConstraints(constraints: readonly NSLayoutConstraint[]): void;",
+      "static deactivateConstraints(constraints: readonly NSLayoutConstraint[]): void;"
+    ]
+  }
+}

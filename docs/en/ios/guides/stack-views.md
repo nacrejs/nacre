@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -225,7 +225,7 @@ Hiding is the recommended way to take an item out temporarily. A hidden item sta
 
 ```js
 const purple = new UIView();
-purple.backgroundColor = 'systemPurple';
+purple.backgroundColor = UIColor.systemPurpleColor;
 
 row.insertArrangedSubview(purple, { atIndex: 1 });
 ```
@@ -301,9 +301,9 @@ The code below adds a column at the end of `row`, with one color block above ano
 
 ```js
 const top = new UIView();
-top.backgroundColor = 'systemIndigo';
+top.backgroundColor = UIColor.systemIndigoColor;
 const bottom = new UIView();
-bottom.backgroundColor = 'systemPink';
+bottom.backgroundColor = UIColor.systemPinkColor;
 
 const stacked = new UIStackView([top, bottom]);
 stacked.axis = 'vertical';
@@ -358,7 +358,7 @@ A stack view's own background color and rounded corners aren't displayed. Instea
 
 ```js
 const card = new UIView();
-card.backgroundColor = 'secondarySystemBackground';
+card.backgroundColor = UIColor.secondarySystemBackgroundColor;
 card.layer.cornerRadius = 12;
 
 const content = new UIStackView();

@@ -31,8 +31,6 @@ addAttribute(name, { value, range })
 
 无（`undefined`）。
 
-颜色字符串写错时不抛：打一条警告，什么都不加。
-
 ### 异常
 
 **`TypeError`**
@@ -40,7 +38,7 @@ addAttribute(name, { value, range })
 - 没给 `range`：`addAttribute needs { range }`。
 - 没给 `value`：`addAttribute needs { value }`。
 - 属性名写错：`NSAttributedString has no attribute "colour"; expected one of: …`。
-- 值的类型不对，比如 `font must be a UIFont, got "Helvetica"`；颜色写 `null` 也抛。
+- 值的类型不对，比如 `font must be a UIFont, got "Helvetica"`；颜色属性传入非 [`UIColor`](../ui-color.md)（包括字符串或 `null`）也会抛（如 `foregroundColor needs a UIColor`）。
 - `range` 越界：`addAttributes range {8, 9} is out of bounds; the string length is 10`。
 
 ## 示例

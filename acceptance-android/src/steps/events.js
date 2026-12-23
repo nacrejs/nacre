@@ -134,4 +134,15 @@ export function stepEvents(ctx) {
   }
   assert('用户继承 CustomEvent 构造报错带 CustomEvent（不带用户类名）',
          myErrMsg.startsWith("Failed to construct 'CustomEvent':"), true);
+
+  // ---- Event / EventTarget native contract ----
+  assert('new Event() 不给参数抛 TypeError', thrown(() => new (/** @type {any} */ (Event))()), 'TypeError');
+  assert('Event(' + "'x'" + ') 不带 new 调用抛 TypeError', thrown(() => (/** @type {any} */ (Event))('x')), 'TypeError');
+  let fakeIllegal = false;
+  try {
+    Object.create(EventTarget.prototype).addEventListener('tap', () => {});
+  } catch (err) {
+    fakeIllegal = err instanceof TypeError && err.message.includes('Illegal invocation');
+  }
+  assert('Object.create(EventTarget.prototype) 调 addEventListener 抛 Illegal invocation', fakeIllegal, true);
 }

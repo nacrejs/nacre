@@ -9,12 +9,12 @@ native: UINavigationController.interactiveContentPopGestureRecognizer
 
 ## 值
 
-[`UIGestureRecognizer`](../ui-gesture-recognizer.md)，或者 `null`。
+[`UIGestureRecognizer`](../ui-gesture-recognizer.md)、`null` 或 `undefined`。在 iOS 26 及以上系统为手势识别器或 `null`；低于 iOS 26 时为 `undefined`。
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次读到的是同一个对象。它和 [`interactivePopGestureRecognizer`](interactivepopgesturerecognizer.md) 是两个不同的识别器。
 - 导航控制器的视图建出来之后才有值，见 [`interactivePopGestureRecognizer`](interactivepopgesturerecognizer.md)。
-- 类型上它可能是 `null`，用之前先判断。
+- 类型上它可能是 `null` 或 `undefined`，用之前先判断。
 
 要完全关掉左滑返回，两个识别器的 `isEnabled` 都设成 `false`。
 
@@ -24,7 +24,7 @@ native: UINavigationController.interactiveContentPopGestureRecognizer
 const nav = new UINavigationController(new UIViewController());
 void nav.view;
 for (const recognizer of [nav.interactivePopGestureRecognizer, nav.interactiveContentPopGestureRecognizer]) {
-  if (recognizer !== null) {
+  if (recognizer) {
     recognizer.isEnabled = false;
   }
 }

@@ -48,7 +48,7 @@ export function stepAlerts(ctx) {
   rejects('UIAlertAction 不能 new',
           // @ts-expect-error the constructor is not public
           () => new UIAlertAction(),
-          'UIAlertAction.actionWithTitle');
+          'UIAlertAction');
 
   const ok = UIAlertAction.actionWithTitle('好', { style: 'default' });
   assert('actionWithTitle 给的是 UIAlertAction', ok instanceof UIAlertAction, true);
@@ -115,7 +115,7 @@ export function stepAlerts(ctx) {
   rejects('UIAlertController 不能 new',
           // @ts-expect-error the constructor is not public
           () => new UIAlertController(),
-          'UIAlertController.alertControllerWithTitle');
+          'UIAlertController');
 
   const alert = UIAlertController.alertControllerWithTitle('删除这张照片？', {
     message: '删除之后不能恢复。',

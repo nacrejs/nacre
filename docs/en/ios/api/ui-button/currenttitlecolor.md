@@ -9,7 +9,7 @@ The **`currentTitleColor`** property is the title color the button is displaying
 
 ## Value
 
-A [color](../ui-color.md) string.
+A [`UIColor`](../ui-color.md) object.
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the current state hasn't been set separately, it reads the one for the `normal` state.
@@ -20,11 +20,11 @@ A [color](../ui-color.md) string.
 
 ```js
 const button = UIButton.buttonWithType('system');
-button.setTitleColor('#FF3B30', { forState: ['normal'] });
-console.log(button.currentTitleColor);
+button.setTitleColor(UIColor.systemRedColor, { forState: ['normal'] });
+console.log(button.currentTitleColor === UIColor.systemRedColor);
 ```
 
-**Result**: Prints `#FF3B30`. The color string you wrote reads back as is.
+**Result**: Prints `true`.
 
 ## Corresponding iOS API
 

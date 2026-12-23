@@ -27,7 +27,7 @@ status: partial
 | 属性 | 说明 |
 | --- | --- |
 | [`title`](ui-navigation-item/title.md) | 导航条正中的文字 |
-| [`subtitle`](ui-navigation-item/subtitle.md) | 标题下面的一行小字 |
+| [`subtitle`](ui-navigation-item/subtitle.md) | 标题下面的一行小字（iOS 26 起） |
 | [`backButtonTitle`](ui-navigation-item/backbuttontitle.md) | **下一页**的返回按钮上的字 |
 | [`hidesBackButton`](ui-navigation-item/hidesbackbutton.md) | 这一页在栈顶时不显示返回按钮 |
 | [`titleView`](ui-navigation-item/titleview.md) | 显示在导航条正中、代替标题文字的视图 |

@@ -128,8 +128,9 @@ export async function stepTouch(ctx) {
 
   // ===== All classes exist, the old ways of writing are all gone =====
   console.log('  --- 触摸：类 ---');
-  for (const name of ['MotionEvent', 'GestureDetector', 'ScaleGestureDetector', 'VelocityTracker', 'ViewConfiguration',
-    'GestureDetectorEvent', 'GestureDetectorPanEvent', 'GestureDetectorFlingEvent', 'ScaleGestureEvent']) {
+  for (const name of ['MotionEvent', 'TouchInterceptEvent', 'GestureDetector', 'ScaleGestureDetector', 'VelocityTracker',
+    'ViewConfiguration', 'GestureDetectorEvent', 'GestureDetectorPanEvent', 'GestureDetectorFlingEvent',
+    'ScaleGestureEvent']) {
     assert(name + ' 在全局', typeof g[name], 'function');
   }
   assert('SystemClock 没有了（时刻和 performance.now() 同一个钟）', 'SystemClock' in globalThis, false);
@@ -179,6 +180,27 @@ export async function stepTouch(ctx) {
   assert('字段只读：写 actionIndex 抛 TypeError', thrown(() => { /** @type {any} */ (given).actionIndex = 3; }), 'TypeError');
   assert('MotionEvent pointer 缺少 x 抛 TypeError',
          thrown(() => new MotionEvent('touchstart', { pointers: [/** @type {any} */ ({ id: 0 })] })), 'TypeError');
+
+  // ===== TouchInterceptEvent: the event class =====
+  console.log('  --- 触摸：TouchInterceptEvent ---');
+  const emptyIntercept = new TouchInterceptEvent('touchintercept');
+  assert('TouchInterceptEvent 是 Event', emptyIntercept instanceof Event, true);
+  assert('new TouchInterceptEvent 的 type', emptyIntercept.type, 'touchintercept');
+  assert('TouchInterceptEvent.motionEvent 默认 null', emptyIntercept.motionEvent, null);
+  assert('TouchInterceptEvent 默认不可取消', emptyIntercept.cancelable, false);
+  const interceptWithMotion = new TouchInterceptEvent('touchintercept', {
+    cancelable: true, motionEvent: given,
+  });
+  assert('TouchInterceptEvent cancelable 为 true', interceptWithMotion.cancelable, true);
+  assert('TouchInterceptEvent.motionEvent 返回传入对象', interceptWithMotion.motionEvent === given, true);
+  assert('TouchInterceptEvent.motionEvent 写 null 返回 null',
+         new TouchInterceptEvent('touchintercept', { motionEvent: null }).motionEvent, null);
+  assert('TouchInterceptEvent.motionEvent 只读',
+         thrown(() => { /** @type {any} */ (interceptWithMotion).motionEvent = null; }), 'TypeError');
+  assert('new TouchInterceptEvent() 不给 type 抛 TypeError',
+         thrown(() => new /** @type {any} */ (TouchInterceptEvent)()), 'TypeError');
+  assert('TouchInterceptEvent.motionEvent 给字符串抛 TypeError',
+         thrown(() => new TouchInterceptEvent('touchintercept', { motionEvent: /** @type {any} */ ('bad') })), 'TypeError');
   const normPointer = new MotionEvent('touchstart', { pointers: [{ x: 3, y: 4 }] }).pointers[0];
   assert('MotionEvent pointer 补全默认值并冻结',
          Object.isFrozen(normPointer) && normPointer.id === 0 && normPointer.screenX === 0 && normPointer.screenY === 0 &&
@@ -312,6 +334,27 @@ export async function stepTouch(ctx) {
   for (const type of touchTypes) v.addEventListener(type, noop);
   assert('自由时能加触摸的监听器，不改 isClickable', v.isClickable, false);
   for (const type of touchTypes) v.removeEventListener(type, noop);
+
+  // ===== Parent touch interception on ViewGroup: while free =====
+  console.log('  --- 触摸：ViewGroup 拦截（自由时） ---');
+  assert('View 上没有 touchIntercept', 'touchIntercept' in new View(), false);
+  assert('TextView 上没有 touchIntercept', 'touchIntercept' in v, false);
+  for (const Cls of [LinearLayout, FrameLayout, ConstraintLayout]) {
+    const group = new Cls();
+    assert(Cls.name + '.touchIntercept 默认 none', group.touchIntercept, 'none');
+    for (const mode of /** @type {const} */ (['always', 'vertical', 'horizontal', 'drag', 'none'])) {
+      group.touchIntercept = mode;
+      assert(Cls.name + '.touchIntercept 写 ' + mode + ' 读回 ' + mode, group.touchIntercept, mode);
+    }
+    group.touchIntercept = 'vertical';
+    group.touchIntercept = /** @type {any} */ ('diagonal');
+    assert(Cls.name + '.touchIntercept 写无效值忽略且保持 vertical', group.touchIntercept, 'vertical');
+    group.touchIntercept = /** @type {any} */ (Symbol('bad'));
+    assert(Cls.name + '.touchIntercept 写 Symbol 转成字符串警告忽略且保持 vertical', group.touchIntercept, 'vertical');
+    group.touchIntercept = 'none';
+    group.addEventListener('touchintercept', noop);
+    group.removeEventListener('touchintercept', noop);
+  }
 
   // ===== Actions: throw InvalidStateError while free, arguments checked first =====
   console.log('  --- 触摸：动作 ---');
@@ -821,5 +864,188 @@ export async function stepTouch(ctx) {
   await sleep(1500);
   selectable.isTextSelectable = false;
   screen.removeView(selectable);
+
+  // ---- Parent ViewGroup touch interception (declarative touchIntercept + cancelable touchintercept) ----
+  console.log('  --- 触摸：父视图拦截子视图触摸 ---');
+  const interceptBox = new LinearLayout();
+  interceptBox.orientation = 'vertical';
+  interceptBox.paddingTop = 24;
+  interceptBox.paddingBottom = 24;
+  const childTarget = row('点我或滑我', interceptBox);
+  childTarget.paddingTop = 36;
+  childTarget.paddingBottom = 36;
+  let childClicks = 0;
+  childTarget.addEventListener('click', () => { childClicks++; });
+  const childRec = recordTouches(childTarget);
+  const parentRec = recordTouches(interceptBox);
+  screen.addView(interceptBox, { index: 0 });
+  await sleep(500);
+
+  // 1) Declarative 'vertical': tap does NOT intercept, vertical swipe DOES intercept, horizontal swipe does NOT intercept
+  interceptBox.touchIntercept = 'vertical';
+  await sleep(200);
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  const tapBefore = childClicks;
+  request('tap 点我或滑我');
+  assert('vertical 模式下轻点：子视图收到 click', await waitFor(() => childClicks === tapBefore + 1, 10000), true);
+  assert('vertical 模式下轻点：子视图正常走 touchstart,touchend', childRec.names(), 'touchstart,touchend');
+  assert('vertical 模式下轻点：父视图未收到触摸', parentRec.seen.length, 0);
+
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  const swipeBefore = childClicks;
+  request('swipe 0 300 点我或滑我');
+  assert('vertical 模式下竖滑：子视图收到 touchcancel',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchcancel'), 10000), true);
+  assert('vertical 模式下竖滑：父视图接管并收到 touchend',
+         await waitFor(() => parentRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+  await sleep(200);
+  assert('vertical 模式下竖滑：子视图没收到 touchend 也没收到 click',
+         childRec.seen.some((e) => e.type === 'touchend') || childClicks !== swipeBefore, false);
+
+  // 2) Child disallowsParentIntercept beats parent's declarative touchIntercept
+  childTarget.disallowsParentIntercept = true;
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  await sleep(200);
+  request('swipe 0 300 点我或滑我');
+  assert('子视图 disallowsParentIntercept=true 时竖滑：子视图收到 touchend',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+  assert('子视图 disallowsParentIntercept=true 时竖滑：没有 touchcancel、父视图也没拿到触摸',
+         childRec.seen.some((e) => e.type === 'touchcancel') || parentRec.seen.length > 0, false);
+  childTarget.disallowsParentIntercept = false;
+
+  // 3) Declarative 'horizontal' & 'drag' & 'always'
+  interceptBox.touchIntercept = 'horizontal';
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  await sleep(200);
+  request('swipe 0 300 点我或滑我');
+  assert('horizontal 模式下竖滑不拦截：子视图收到 touchend',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+  assert('horizontal 模式下竖滑没有 touchcancel', childRec.seen.some((e) => e.type === 'touchcancel'), false);
+
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  request('swipe 300 0 点我或滑我');
+  assert('horizontal 模式下横滑拦截：子视图收到 touchcancel',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchcancel'), 10000), true);
+  assert('horizontal 模式下横滑：父视图收到 touchend',
+         await waitFor(() => parentRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+
+  interceptBox.touchIntercept = 'drag';
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  await sleep(200);
+  request('swipe 300 0 点我或滑我');
+  assert('drag 模式下滑动拦截：子视图收到 touchcancel',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchcancel'), 10000), true);
+  assert('drag 模式下滑动：父视图收到 touchend',
+         await waitFor(() => parentRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+
+  interceptBox.touchIntercept = 'always';
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  await sleep(200);
+  const alwaysBefore = childClicks;
+  request('tap 点我或滑我');
+  assert('always 模式下轻点：父视图直接收到 touchstart,touchend',
+         await waitFor(() => parentRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+  assert('always 模式下轻点：子视图完全没收到触摸或 click',
+         childRec.seen.length === 0 && childClicks === alwaysBefore, true);
+
+  // 4) Sync cancelable 'touchintercept' event (TouchInterceptEvent)
+  interceptBox.touchIntercept = 'none';
+  /** @type {TouchInterceptEvent[]} */
+  const interceptEvents = [];
+  let interceptDownY = 0;
+  let shouldPrevent = false;
+  const interceptTracker = new VelocityTracker();
+  /** @param {TouchInterceptEvent} e */
+  const onIntercept = (e) => {
+    interceptEvents.push(e);
+    if (e.motionEvent) interceptTracker.addMovement(e.motionEvent);
+    if (e.motionEvent && e.motionEvent.type === 'touchstart') {
+      interceptDownY = e.motionEvent.pointers[0].y;
+    } else if (shouldPrevent && e.motionEvent && e.motionEvent.type === 'touchmove') {
+      if (Math.abs(e.motionEvent.pointers[0].y - interceptDownY) > 10) e.preventDefault();
+    }
+  };
+  interceptBox.addEventListener('touchintercept', onIntercept);
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  await sleep(200);
+
+  const eventTapBefore = childClicks;
+  request('tap 点我或滑我');
+  assert('touchintercept 不调 preventDefault 时轻点：子视图收到 click',
+         await waitFor(() => childClicks === eventTapBefore + 1, 10000), true);
+  assert('touchintercept 收到事件且属性符合 TouchInterceptEvent 规范',
+         interceptEvents.length > 0 &&
+           interceptEvents[0] instanceof TouchInterceptEvent &&
+           interceptEvents[0].cancelable === true &&
+           interceptEvents[0].defaultPrevented === false &&
+           interceptEvents[0].motionEvent instanceof MotionEvent &&
+           interceptEvents[0].motionEvent.type === 'touchstart',
+         true);
+
+  shouldPrevent = true;
+  interceptEvents.length = 0;
+  childRec.seen.length = 0;
+  parentRec.seen.length = 0;
+  interceptTracker.clear();
+  await sleep(200);
+  request('swipe 0 300 点我或滑我');
+  assert('touchintercept 在 move 中调 preventDefault：子视图收到 touchcancel',
+         await waitFor(() => childRec.seen.some((e) => e.type === 'touchcancel'), 10000), true);
+  assert('touchintercept 拦截后父视图接管并收到 touchend',
+         await waitFor(() => parentRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+  assert('e.motionEvent 可喂给 VelocityTracker',
+         interceptTracker.getVelocity() === null || typeof interceptTracker.getVelocity()?.y === 'number', true);
+
+  interceptBox.removeEventListener('touchintercept', onIntercept);
+  childRec.stop();
+  parentRec.stop();
+  screen.removeView(interceptBox);
+
+  // 5) FrameLayout and ConstraintLayout also support ViewGroup interception
+  for (const [label, Group] of /** @type {const} */ ([['框拦截', FrameLayout], ['约束拦截', ConstraintLayout]])) {
+    const grp = new Group();
+    grp.touchIntercept = 'always';
+    const grpRec = recordTouches(grp);
+    const innerBtn = row(label, grp);
+    innerBtn.paddingTop = 28;
+    innerBtn.paddingBottom = 28;
+    if (Group === ConstraintLayout) {
+      /** @type {any} */ (innerBtn).layout = { width: 'matchParent', constraints: { start: 'parent', top: 'parent' } };
+    }
+    let innerClicks = 0;
+    innerBtn.addEventListener('click', () => { innerClicks++; });
+    screen.addView(grp, { index: 0 });
+    await sleep(400);
+    request('tap ' + label);
+    assert(Group.name + ' touchIntercept=always 拦截：父容器收到 touchend',
+           await waitFor(() => grpRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+    assert(Group.name + ' 子视图没有收到 click', innerClicks, 0);
+    grpRec.stop();
+    screen.removeView(grp);
+  }
+
+  // 6) ViewGroup dynamic [kSubscribe] forwarding to later View hooks (focus/blur from 38-input.js)
+  const focusGroup = new LinearLayout();
+  focusGroup.focusable = 'focusableInTouchMode';
+  focusGroup.layout.width = 'matchParent';
+  focusGroup.layout.height = 40;
+  let groupFocusCount = 0;
+  focusGroup.addEventListener('focus', () => { groupFocusCount++; });
+  screen.addView(focusGroup, { index: 0 });
+  await sleep(400);
+  assert('ViewGroup focus() 返回 true', focusGroup.focus(), true);
+  assert('ViewGroup focus() 成功触发 later View [kSubscribe] 的 focus 事件',
+         await waitFor(() => groupFocusCount === 1, 2000), true);
+  focusGroup.blur();
+  screen.removeView(focusGroup);
+
   activity.contentView = null;
 }

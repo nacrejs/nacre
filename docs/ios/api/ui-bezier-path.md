@@ -118,13 +118,13 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIView();
   card.frame = new CGRect(20, 100, 300, 160);
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 折线：移动到起点，再依次连到后面三个点
@@ -138,7 +138,7 @@ application.addEventListener('sceneconnect', (e) => {
   const lineLayer = new CAShapeLayer();
   lineLayer.path = line;
   lineLayer.fillColor = null;
-  lineLayer.strokeColor = 'systemBlue';
+  lineLayer.strokeColor = UIColor.systemBlueColor;
   lineLayer.lineWidth = 3;
   lineLayer.frame = card.bounds;
   card.layer.addSublayer(lineLayer);
@@ -154,7 +154,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   const pieLayer = new CAShapeLayer();
   pieLayer.path = pie;
-  pieLayer.fillColor = 'systemOrange';
+  pieLayer.fillColor = UIColor.systemOrangeColor;
   pieLayer.frame = card.bounds;
   card.layer.addSublayer(pieLayer);
 });

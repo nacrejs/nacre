@@ -29,6 +29,7 @@ status: partial
 | 属性 | 说明 |
 | --- | --- |
 | [`isPaused`](ca-display-link/ispaused.md) | 是否暂停派发 `tick` |
+| [`preferredFramesPerSecond`](ca-display-link/preferredframespersecond.md) | 希望每秒回调多少次（旧属性，推荐用 `preferredFrameRateRange`） |
 | [`preferredFrameRateRange`](ca-display-link/preferredframeraterange.md) | 希望每秒回调多少次 |
 | [`timestamp`](ca-display-link/timestamp.md) <small>只读</small> | 最近一帧的时刻 |
 | [`duration`](ca-display-link/duration.md) <small>只读</small> | 两帧之间的间隔 |
@@ -70,6 +71,7 @@ link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 | `[CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)]` | `new CADisplayLink()`，再 `addEventListener('tick', …)` |
 | `[link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes]` | `link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' })` |
 | `link.paused = YES` | `link.isPaused = true` |
+| `link.preferredFramesPerSecond = 30` | `link.preferredFramesPerSecond = 30` |
 | `link.preferredFrameRateRange = CAFrameRateRangeMake(30, 60, 30)` | `link.preferredFrameRateRange = new CAFrameRateRange(30, 60, 30)` |
 
 ## 参见

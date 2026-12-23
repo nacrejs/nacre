@@ -5,7 +5,7 @@ native: "-[UIViewController setNeedsUpdateOfPrefersInterfaceOrientationLocked]"
 
 # `UIViewController`: `setNeedsUpdateOfPrefersInterfaceOrientationLocked()` method
 
-The **`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`** method tells the system that this view controller's orientation lock preference changed and asks it to query again.
+The **`setNeedsUpdateOfPrefersInterfaceOrientationLocked()`** method tells the system that this view controller's orientation lock preference changed and asks it to query again (iOS 26 and later; below iOS 26 this method is `undefined`, so check before calling or use `?.()`).
 
 ## Syntax
 
@@ -33,14 +33,14 @@ The runtime already calls it when you write properties such as [`prefersInterfac
 
 ```js
 const page = new UIViewController();
-page.setNeedsUpdateOfPrefersInterfaceOrientationLocked();
+page.setNeedsUpdateOfPrefersInterfaceOrientationLocked?.();
 ```
 
 **Result**: does not throw.
 
 ## Corresponding iOS API
 
-`-[UIViewController setNeedsUpdateOfPrefersInterfaceOrientationLocked]`.
+`-[UIViewController setNeedsUpdateOfPrefersInterfaceOrientationLocked]` (iOS 26 and later).
 
 ## See also
 

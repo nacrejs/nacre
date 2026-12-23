@@ -68,7 +68,7 @@ const OTHER_PLATFORM_KEYS = {
       applicationId: 'the bundle identifier is "bundleId"',
       versionName: 'the version shown to users is "version"',
       versionCode: 'the build number is "buildNumber", a string',
-      minSdk: 'the lowest supported system is "deploymentTarget", an iOS version such as "26.0"',
+      minSdk: 'the lowest supported system is "deploymentTarget", an iOS version such as "18.0"',
       screenOrientation: 'the allowed orientations are "orientations", a list',
       permissions: 'there is no permission list; usage descriptions for permissions go in "infoPlist"',
       cleartextDomains: 'plain HTTP is allowed per domain with NSAppTransportSecurity in "infoPlist"',
@@ -409,23 +409,57 @@ function fileStates(projectDir, at, into) {
   return into;
 }
 
-// An installed package as the stamp records it: its version and a hash of its manifest. null when
-// it is listed but not installed
-function packageState(dir, platform) {
+function readPackageManifest(realDir, platform) {
+  const manifestPath = path.join(realDir, 'nacre-' + platform + '.json');
+  if (!fs.existsSync(manifestPath)) return { raw: null, manifest: null };
+  const raw = fs.readFileSync(manifestPath);
+  try {
+    return { raw, manifest: JSON.parse(raw.toString('utf8')) };
+  } catch {
+    return { raw, manifest: null };
+  }
+}
+
+function iosArtifactStates(realDir, manifest, includeMain = true) {
+  const artifacts = {};
+  if (!isPlainObject(manifest)) return artifacts;
+  const candidates = [
+    ...(includeMain ? [manifest.xcframework] : []),
+    ...(Array.isArray(manifest.vendoredFrameworks) ? manifest.vendoredFrameworks : []),
+  ];
+  for (const rel of candidates.filter((v) => typeof v === 'string' && v !== '').sort()) {
+    if (path.isAbsolute(rel)) continue;
+    const normalized = path.relative(realDir, path.resolve(realDir, rel));
+    if (normalized === '' || normalized === '..' || normalized.startsWith('..' + path.sep)) continue;
+    fileStates(realDir, rel, artifacts);
+  }
+  return artifacts;
+}
+
+// An installed package as the stamp records it: its version, manifest hash, and any prebuilt
+// native artifact metadata (file sizes and mtimes) so local rebuilds trigger regeneration.
+// null when it is listed but not installed
+function packageState(dir, platform, { runtimeMode = 'framework', isOwn = false, preloaded } = {}) {
   if (dir === null) return null;
-  const pkgJson = path.join(dir, 'package.json');
-  const manifest = path.join(dir, 'nacre-' + platform + '.json');
-  return {
+  const realDir = fs.realpathSync(dir);
+  const pkgJson = path.join(realDir, 'package.json');
+  const { raw, manifest } = preloaded || readPackageManifest(realDir, platform);
+  const state = {
     version: fs.existsSync(pkgJson) ? JSON.parse(fs.readFileSync(pkgJson, 'utf8')).version || null : null,
-    manifest: fs.existsSync(manifest) ? sha256(fs.readFileSync(manifest)) : null,
+    manifest: raw === null ? null : sha256(raw),
   };
+  if (platform === 'ios') {
+    const includeMain = runtimeMode !== 'source' || (!isOwn && manifest !== null && manifest.target === undefined);
+    state.artifacts = iosArtifactStates(realDir, manifest, includeMain);
+  }
+  return state;
 }
 
 // What the project looks like now, in the stamp's terms
-function projectState(projectDir, platform, assetsDir) {
+function projectState(projectDir, platform, assetsDir, { runtimeMode = 'framework' } = {}) {
   const packages = {};
   const own = '@nacrejs/' + platform;
-  packages[own] = packageState(findPackage(projectDir, own), platform);
+  packages[own] = packageState(findPackage(projectDir, own), platform, { runtimeMode, isOwn: true });
   // Capability (native module) packages: the project's direct dependencies whose manifest for this
   // platform says capability
   const pkgPath = path.join(projectDir, 'package.json');
@@ -437,20 +471,28 @@ function projectState(projectDir, platform, assetsDir) {
       packages[name] = null;
       continue;
     }
-    const manifestPath = path.join(dir, 'nacre-' + platform + '.json');
-    if (!fs.existsSync(manifestPath)) continue;
-    let manifest = null;
-    try {
-      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    } catch {
-      // A broken manifest: record it, generating again reports it
+    const realDir = fs.realpathSync(dir);
+    const preloaded = readPackageManifest(realDir, platform);
+    if (preloaded.raw === null) continue;
+    if (preloaded.manifest === null || preloaded.manifest.capability !== undefined) {
+      packages[name] = packageState(realDir, platform, { runtimeMode, preloaded });
     }
-    if (manifest === null || manifest.capability !== undefined) packages[name] = packageState(dir, platform);
   }
   const files = {};
   for (const name of ICON_LAUNCH_FILES) fileStates(projectDir, name, files);
   fileStates(projectDir, assetsDir, files);
   return { config: sha256(fs.readFileSync(path.join(projectDir, 'nacre.config.json'))), packages, files };
+}
+
+function resolveDeploymentTarget(config, manifest, fallback) {
+  if (config && config.deploymentTarget !== undefined) {
+    if (typeof config.deploymentTarget !== 'string' || !/^\d+(?:\.\d+)*$/.test(config.deploymentTarget)) {
+      fail('"deploymentTarget" in nacre.config.json must be a version string such as "18.0"; got ' +
+           JSON.stringify(config.deploymentTarget));
+    }
+  }
+  const minimum = (config && config.deploymentTarget) || (manifest && manifest.deploymentTarget) || fallback;
+  return { minimum, lowest: minimum.replace(/\.0$/, '') };
 }
 
 function writeStamp(generatedDir, platform, runtime, state) {
@@ -580,6 +622,7 @@ module.exports = {
   MANIFEST_VERSION, CLI_VERSION, PLATFORMS, PLATFORM_NAMES, CliError, fail, isPlainObject, copyDir,
   checkOtherPlatformKeys, checkOtherPlatformFiles, loadPlatformPackage, pngSize, parseColor, readLaunchColor,
   readLanguages, localized, findPackage, relativePath, readConfig, readEntry, findEntry, copyIfChanged,
-  projectState, writeStamp, removeStamp, readStamp, staleReasons, stampRuntime, findExecutable, run, isArm64Host, sleep,
+  iosArtifactStates, projectState, writeStamp, removeStamp, readStamp, staleReasons, stampRuntime,
+  resolveDeploymentTarget, findExecutable, run, isArm64Host, sleep,
   interactive, choose, shown,
 };

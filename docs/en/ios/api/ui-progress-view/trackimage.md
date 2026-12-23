@@ -30,7 +30,7 @@ Writing a value other than a `UIImage` or `null` throws `TypeError`, and the pre
 
 ```js
 const bar = new UIProgressView();
-bar.trackTintColor = 'systemRed';
+bar.trackTintColor = UIColor.systemRedColor;
 const star = UIImage.systemImageNamed('star.fill');
 if (star) bar.trackImage = star;
 console.log(bar.trackTintColor);

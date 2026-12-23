@@ -23,6 +23,8 @@ status: partial
 | 属性 | 说明 |
 | --- | --- |
 | [`keyPath`](ca-property-animation/keypath.md) | 动画改哪个属性 |
+| `isAdditive` | 布尔，默认 `false`。为 `true` 时动画值叠加到属性当前值上（按真假值转换，**未在模拟器验证**） |
+| `isCumulative` | 布尔，默认 `false`。为 `true` 且重复播放时，每轮在上一轮结果基础上累加（按真假值转换，**未在模拟器验证**） |
 
 ## 事件
 
@@ -38,7 +40,7 @@ status: partial
 | `'position'` | `CGPoint` | 所有图层 |
 | `'bounds'` | `CGRect` | 所有图层 |
 | `'shadowOffset'` | `CGSize` | 所有图层 |
-| `'backgroundColor'`、`'borderColor'`、`'shadowColor'` | [颜色](ui-color.md) | 所有图层 |
+| `'backgroundColor'`、`'borderColor'`、`'shadowColor'` | [`UIColor`](ui-color.md) | 所有图层 |
 | `'contents'` | [`UIImage`](ui-image.md) | 所有图层 |
 | `'transform'`、`'sublayerTransform'` | [`CATransform3D`](ca-transform-3d.md) | 所有图层 |
 | `'transform.rotation'`、`'transform.rotation.x'`、`'transform.rotation.y'`、`'transform.rotation.z'` | 数，转过的角度，单位是[弧度](units.md) | 所有图层 |
@@ -46,7 +48,7 @@ status: partial
 | `'transform.translation.x'`、`'transform.translation.y'`、`'transform.translation.z'` | 数，平移量，单位 [pt](units.md) | 所有图层 |
 | `'transform.translation'` | `CGSize`：`width` 是 x 方向、`height` 是 y 方向的平移量，单位 pt | 所有图层 |
 | `'lineWidth'`、`'miterLimit'`、`'strokeStart'`、`'strokeEnd'`、`'lineDashPhase'` | 数 | `CAShapeLayer` |
-| `'fillColor'`、`'strokeColor'` | [颜色](ui-color.md) | `CAShapeLayer` |
+| `'fillColor'`、`'strokeColor'` | [`UIColor`](ui-color.md) | `CAShapeLayer` |
 | `'path'` | [`UIBezierPath`](ui-bezier-path.md) | `CAShapeLayer` |
 | `'startPoint'`、`'endPoint'` | `CGPoint` | `CAGradientLayer` |
 
@@ -57,13 +59,15 @@ status: partial
 - **整个 `'transform'` 的值是 `CATransform3D`。** 写入时也可以给带齐 16 个字段的普通对象，规则和图层的 [`transform`](ca-layer/transform.md) 相同。
 - **渐变的颜色不能做动画。** 表里没有 `colors` 和 `locations`。
 - **起点值、终点值等的类型必须和 `keyPath` 对应。** 所以要先有 `keyPath` 才能设值。
-- **数必须写成数，不能写成字符串。** 这些值位置上的字符串一律当作颜色。`fade.toValue = '0.5'` 不会被当成 0.5。
+- **颜色必须传 `UIColor` 对象，不能传字符串。** 从 `0.1.0` 起不再把字符串解析为颜色：颜色类 `keyPath` 传入字符串或数字会直接抛 `TypeError`；数值类 `keyPath` 按 `Number()` 转换，转不成有限数时抛 `TypeError`。
 
 ## 对应的 iOS API
 
 | ObjC | JS |
 | --- | --- |
 | `anim.keyPath = @"opacity"` | `anim.keyPath = 'opacity'` |
+| `anim.additive = YES` | `anim.isAdditive = true` |
+| `anim.cumulative = YES` | `anim.isCumulative = true` |
 
 ## 参见
 

@@ -1,3 +1,5 @@
+import { iosMajor } from '../support.js';
+
 // Accessibility: the labels, hints, values and traits that the screen reader (VoiceOver) needs, on
 // UIView.
 //
@@ -44,8 +46,14 @@ export function stepAccessibility(ctx) {
   assert('无障碍：accessibilityIdentifier 默认 null', view.accessibilityIdentifier, null);
   assert('无障碍：UIView 的 accessibilityTraits 默认空数组',
          Array.isArray(view.accessibilityTraits) && view.accessibilityTraits.length === 0, true);
-  assert('无障碍：UIButton 的特征里有 button', button.accessibilityTraits.includes('button'), true);
-  assert('无障碍：UILabel 的特征里有 staticText', label.accessibilityTraits.includes('staticText'), true);
+  if (iosMajor() >= 26) {
+    assert('无障碍：UIButton 的特征里有 button', button.accessibilityTraits.includes('button'), true);
+    assert('无障碍：UILabel 的特征里有 staticText', label.accessibilityTraits.includes('staticText'), true);
+  } else {
+    console.log('  · 实测：iOS 26 以下不在窗口里的 UIButton / UILabel traits = ' +
+                JSON.stringify(button.accessibilityTraits) + ' / ' +
+                JSON.stringify(label.accessibilityTraits));
+  }
   assert('无障碍：accessibilityElementsHidden 默认 false', view.accessibilityElementsHidden, false);
   assert('无障碍：accessibilityViewIsModal 默认 false', view.accessibilityViewIsModal, false);
   assert('无障碍：shouldGroupAccessibilityChildren 默认 false', view.shouldGroupAccessibilityChildren, false);

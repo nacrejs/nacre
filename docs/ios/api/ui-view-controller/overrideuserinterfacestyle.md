@@ -26,7 +26,7 @@ native: UIViewController.overrideUserInterfaceStyle
 
 ```js
 const page = new UIViewController();
-page.view.backgroundColor = 'systemBackground';
+page.view.backgroundColor = UIColor.systemBackgroundColor;
 page.overrideUserInterfaceStyle = 'dark';
 console.log(page.overrideUserInterfaceStyle);
 ```

@@ -20,13 +20,13 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. Create the second view controller. It isn't shown yet
   const sheet = new UIViewController();
-  sheet.view.backgroundColor = 'systemBackground';
+  sheet.view.backgroundColor = UIColor.systemBackgroundColor;
   sheet.modalPresentationStyle = 'pageSheet';
 
   // 2. Put a "Close" button in the middle of the second view controller
@@ -152,7 +152,7 @@ Write "open a modal view controller" as a function: each call creates a new view
  */
 function openEditor(host, onClosed) {
   const editor = new UIViewController();
-  editor.view.backgroundColor = 'systemBackground';
+  editor.view.backgroundColor = UIColor.systemBackgroundColor;
   editor.modalPresentationStyle = 'pageSheet';
 
   // Cleanup runs only once, however the view controller is dismissed

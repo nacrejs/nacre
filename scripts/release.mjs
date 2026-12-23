@@ -4,7 +4,7 @@
 //
 //   node scripts/release.mjs version <version>    change the version: every package, the
 //                                                 dependencies between packages, the version
-//                                                 written into the frameworks
+//                                                 written into the frameworks, and the examples
 //   node scripts/release.mjs check                check that every package is complete, and that
 //                                                 the examples type-check and bundle against them
 //                                                 (installs their other dependencies from npm into
@@ -623,10 +623,10 @@ function currentVersion(root) {
 /**
  * Whether the whole repository is ready to publish. Returns a list of problems.
  * @param {string} root repository root
- * @param {{ androidBuilt?: boolean, examples?: boolean }} [options] androidBuilt: false leaves out
- *   what Android builds (maven/ of @nacrejs/android), for where it isn't built; check-android checks
- *   it where it is. examples: also check the examples (without installing anything); only check
- *   does, not check-ios, which runs on pull requests
+ * @param {{ androidBuilt?: boolean, examples?: boolean }} [options] androidBuilt:
+ *   false leaves out what Android builds (maven/ of @nacrejs/android), for where it isn't built;
+ *   check-android checks it where it is. examples: also check the examples (without installing
+ *   anything); only check does, not check-ios, which runs on pull requests.
  */
 export function checkAll(root, { androidBuilt = true, examples = false } = {}) {
   const version = currentVersion(root);
@@ -652,7 +652,7 @@ function annotate(text) {
 }
 
 function requireClean(root) {
-  const problems = checkAll(root);
+  const problems = checkAll(root, { androidBuilt: true, examples: false });
   if (problems.length > 0) {
     console.error('Found ' + problems.length + ' problem(s); fix them first:');
     for (const problem of problems) { console.error('  - ' + problem); annotate(problem); }
@@ -673,6 +673,10 @@ function main(argv) {
   }
 
   if (command === 'check' || command === 'check-ios') {
+    if (rest.length > 0) {
+      console.error('usage: release.mjs ' + command);
+      process.exit(1);
+    }
     const version = currentVersion(root);
     const full = command === 'check';
     const problems = checkAll(root, { androidBuilt: full, examples: full });
@@ -687,6 +691,7 @@ function main(argv) {
   }
 
   if (command === 'check-examples') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     const version = currentVersion(root);
     const problems = [...checkExamples(root, version), ...runExampleChecks(root)];
     for (const problem of problems) { console.log('  - ' + problem); annotate(problem); }
@@ -698,6 +703,7 @@ function main(argv) {
   // Only check what @nacrejs/android has built, without the iOS packages (check needs their
   // frameworks): used by scripts/smoke-android.sh, which runs where the frameworks are not built
   if (command === 'check-android') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     const version = currentVersion(root);
     const problems = checkAndroid(root, version, { built: true });
     for (const problem of problems) { console.log('  - ' + problem); annotate(problem); }
@@ -706,6 +712,7 @@ function main(argv) {
   }
 
   if (command === 'pack') {
+    if (rest.some((arg) => arg.startsWith('-')) || rest.length > 1) { console.error('usage: release.mjs pack [dir]'); process.exit(1); }
     requireClean(root);
     const out = path.resolve(rest[0] || path.join(root, 'build', 'npm'));
     fs.rmSync(out, { recursive: true, force: true });
@@ -751,6 +758,7 @@ function main(argv) {
   }
 
   if (command === 'pending') {
+    if (rest.length > 0) { console.error('usage: release.mjs ' + command); process.exit(1); }
     for (const p of pendingPackages(root, isPublishedOnNpm)) console.log(p.name);
     return;
   }

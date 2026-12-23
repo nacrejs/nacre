@@ -17,7 +17,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -30,7 +30,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. 渐变图层：从左上角的紫色到右下角的粉红色
   const gradient = new CAGradientLayer();
-  gradient.colors = ['#5856D6', '#FF2D55'];
+  gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
   gradient.startPoint = new CGPoint(0, 0);
   gradient.endPoint = new CGPoint(1, 1);
   gradient.frame = card.bounds;       // 子图层的大小要自己设
@@ -47,7 +47,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;              // 默认会用黑色填充，只要线条时必须去掉
-  line.strokeColor = 'white';
+  line.strokeColor = UIColor.whiteColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';
@@ -116,7 +116,7 @@ card.layer.maskedCorners = ['minXMinY', 'maxXMinY'];
 
 ```js
 card.layer.borderWidth = 2;
-card.layer.borderColor = '#5856D6';
+card.layer.borderColor = UIColor.systemIndigoColor;
 ```
 
 **效果**：卡片四周出现一圈 2 pt 宽的紫色边框。边框沿着圆角走。
@@ -128,8 +128,8 @@ card.layer.borderColor = '#5856D6';
 ## 加阴影
 
 ```js
-card.backgroundColor = 'systemBackground';
-card.layer.shadowColor = 'black';
+card.backgroundColor = UIColor.systemBackgroundColor;
+card.layer.shadowColor = UIColor.blackColor;
 card.layer.shadowOpacity = 0.25;
 card.layer.shadowRadius = 8;
 card.layer.shadowOffset = new CGSize(0, 4);
@@ -148,7 +148,7 @@ card.layer.shadowOffset = new CGSize(0, 4);
 ```js
 const outer = new UIView();
 outer.frame = new CGRect(20, 300, 300, 160);
-outer.layer.shadowColor = 'black';
+outer.layer.shadowColor = UIColor.blackColor;
 outer.layer.shadowOpacity = 0.25;
 outer.layer.shadowRadius = 8;
 outer.layer.shadowOffset = new CGSize(0, 4);
@@ -156,7 +156,7 @@ page.view.addSubview(outer);
 
 const inner = new UIView();
 inner.frame = outer.bounds;
-inner.backgroundColor = 'systemBackground';
+inner.backgroundColor = UIColor.systemBackgroundColor;
 inner.layer.cornerRadius = 16;
 inner.clipsToBounds = true;
 outer.addSubview(inner);
@@ -168,7 +168,7 @@ outer.addSubview(inner);
 
 ```js
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55'];
+gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient.frame = card.bounds;
 card.layer.insertSublayer(gradient, { atIndex: 0 });
 ```
@@ -185,7 +185,7 @@ card.layer.insertSublayer(gradient, { atIndex: 0 });
 
 ```js
 const gradient2 = new CAGradientLayer();
-gradient2.colors = ['#5856D6', '#FF2D55', '#FF9500'];
+gradient2.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor, UIColor.systemOrangeColor];
 gradient2.startPoint = new CGPoint(0, 0.5);   // 左边的中点
 gradient2.endPoint = new CGPoint(1, 0.5);     // 右边的中点
 gradient2.locations = [0, 0.3, 1];
@@ -208,7 +208,7 @@ path.addLineToPoint(new CGPoint(168, 96));
 const line = new CAShapeLayer();
 line.path = path;
 line.fillColor = null;
-line.strokeColor = 'systemBlue';
+line.strokeColor = UIColor.systemBlueColor;
 line.lineWidth = 3;
 line.frame = card.bounds;
 card.layer.addSublayer(line);
@@ -236,7 +236,7 @@ pie.closePath();
 
 const wedge = new CAShapeLayer();
 wedge.path = pie;
-wedge.fillColor = 'systemOrange';
+wedge.fillColor = UIColor.systemOrangeColor;
 wedge.frame = card.bounds;
 card.layer.addSublayer(wedge);
 ```
@@ -255,7 +255,7 @@ const circle = UIBezierPath.bezierPathWithArcCenter(new CGPoint(150, 80), {
 const ring = new CAShapeLayer();
 ring.path = circle;
 ring.fillColor = null;
-ring.strokeColor = 'systemGreen';
+ring.strokeColor = UIColor.systemGreenColor;
 ring.lineWidth = 8;
 ring.lineCap = 'round';
 ring.strokeEnd = 0.6;
@@ -273,7 +273,7 @@ card.layer.addSublayer(ring);
 const line2 = new CAShapeLayer();
 line2.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 line2.fillColor = null;
-line2.strokeColor = 'systemGray';
+line2.strokeColor = UIColor.systemGrayColor;
 line2.lineWidth = 1;
 line2.lineDashPattern = [6, 3];
 line2.frame = card.bounds;
@@ -349,7 +349,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 
 const gradient3 = new CAGradientLayer();
-gradient3.colors = ['#34C759', '#007AFF'];
+gradient3.colors = [UIColor.systemGreenColor, UIColor.systemBlueColor];
 gradient3.frame = new CGRect(0, 0, width, height);
 banner.layer.addSublayer(gradient3);
 ```
@@ -362,7 +362,7 @@ banner.layer.addSublayer(gradient3);
 
 ```js
 const gradient4 = new CAGradientLayer();
-gradient4.colors = ['#5856D6', '#FF2D55'];
+gradient4.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient4.frame = card.bounds;
 card.layer.addSublayer(gradient4);
 
@@ -386,7 +386,7 @@ CATransaction.commit();
 card.layer.borderWidth = 2;
 
 function applyColors() {
-  card.layer.borderColor = 'label';
+  card.layer.borderColor = UIColor.labelColor;
 }
 applyColors();
 card.addEventListener('traitchange', applyColors);
@@ -394,7 +394,7 @@ card.addEventListener('traitchange', applyColors);
 
 **效果**：浅色模式下边框是黑色，深色模式下是白色。系统切换模式后，回调执行，边框换成新模式下的颜色。
 
-回调里写的还是 `'label'`。每次写入时，运行时按卡片当时的模式重新换算一次。
+回调里写的还是 `UIColor.labelColor`。每次写入时，运行时按写入那一刻的外观重新解析出对应的 `CGColor` 快照。
 
 ## 参见
 

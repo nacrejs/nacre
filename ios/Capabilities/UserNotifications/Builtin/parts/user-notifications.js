@@ -14,19 +14,12 @@
 
   const {
     define,
-    defineNativeClass,
     describeValue,
     eventFieldConverters,
+    extendNativePrototype,
     has,
-    kSubscribe,
-    nativeCall,
+    native,
     nativeCallAsync,
-    nativeClassCall,
-    nativeGet,
-    nativeOnly,
-    nativeSet,
-    requireNative,
-    subscribeNative,
     toBoolean,
     toInteger,
     toNumber,
@@ -516,55 +509,60 @@
 
   // ---------- UNUserNotificationCenter ----------
   //
-  // There is only one for the whole app. The wrapper obtained the first time is kept here and
-  // returned from then on:
-  //   - Listeners are attached to the wrapper. If the wrapper were collected and recreated, the
-  //     listeners would be gone, while notification events can come at any time (the user taps a
-  //     notification from yesterday). Kept here, it stays alive.
-  //   - It doesn't rely on the system giving the same pointer every time (ASIdentifierManager's
-  //     sharedManager doesn't). The native side also recognizes only the first one it got.
-  //   - Kept in a closure rather than on the class: when the method is detached and called on its
-  //     own, this isn't the class
+  // Native class is registered in NacreUserNotifications.mm. Keep the single center wrapper alive
+  // in closure so notification listeners are never dropped across GC, and wrap identifier lists &
+  // async Promise methods cleanly.
+  const Center = globalThis.UNUserNotificationCenter;
+  const nativeCurrentCenter = Center.currentNotificationCenter;
   let current = null;
 
-  defineNativeClass('UNUserNotificationCenter', class UNUserNotificationCenter extends NSObject {
-    constructor() { nativeOnly(new.target); }
-
-    // The header has it as a class method (+currentNotificationCenter), not a class property, hence
-    // the parentheses
-    static currentNotificationCenter() {
-      if (current === null) {
-        current = nativeClassCall('UNUserNotificationCenter', 'currentNotificationCenter', []);
-      }
-      return current;
+  define(Center, 'currentNotificationCenter', function currentNotificationCenter() {
+    if (current === null) {
+      current = nativeCurrentCenter.call(Center);
     }
+    return current;
+  });
 
-    // Both event names are handed to native code to recognize: unknown ones throw rather than being
-    // treated as JS-only events
-    [kSubscribe](type, on) { subscribeNative(this, type, on); }
+  const checkAuthorizationOptions = Center.prototype.__checkAuthorizationOptions;
+  delete Center.prototype.__checkAuthorizationOptions;
+  const nativeRemovePendingIds = Center.prototype.removePendingNotificationRequestsWithIdentifiers;
+  const nativeRemoveDeliveredIds = Center.prototype.removeDeliveredNotificationsWithIdentifiers;
 
-    // ---- Authorization and settings ----
-    // requestAuthorizationWithOptions:completionHandler:, with the callback replaced by a Promise.
-    // Bad arguments throw synchronously: only native code knows the names, so cross the bridge once to
-    // validate them, then take the async channel. This step doesn't reach the system and doesn't show
-    // the prompt
+  function requireCenter(receiver, what) {
+    if (receiver == null || native.handleOf(receiver) === undefined) {
+      throw new TypeError(what + ': Illegal invocation');
+    }
+  }
+
+  // Forward iterables (e.g. Set) to array of names on foregroundPresentationOptions setter if set.
+  const fpoDesc = Object.getOwnPropertyDescriptor(Center.prototype, 'foregroundPresentationOptions');
+  if (fpoDesc && fpoDesc.get && fpoDesc.set) {
+    const nativeFpoSet = fpoDesc.set;
+    Object.defineProperty(Center.prototype, 'foregroundPresentationOptions', {
+      enumerable: fpoDesc.enumerable,
+      configurable: true,
+      get: fpoDesc.get,
+      set(value) {
+        nativeFpoSet.call(this, nameList(value, 'foregroundPresentationOptions'));
+      },
+    });
+  }
+
+  extendNativePrototype(Center, class UNUserNotificationCenter {
     requestAuthorizationWithOptions(options) {
-      requireNative(this, 'requestAuthorizationWithOptions');
+      requireCenter(this, 'requestAuthorizationWithOptions');
       const names = nameList(options, 'requestAuthorizationWithOptions: options');
-      nativeCall(this, 'nacre:checkAuthorizationOptions:', [names]);
+      checkAuthorizationOptions.call(this, names);
       return nativeCallAsync(this, 'requestAuthorizationWithOptions:', [names]);
     }
-    // getNotificationSettingsWithCompletionHandler:
     getNotificationSettings() {
-      requireNative(this, 'getNotificationSettings');
+      requireCenter(this, 'getNotificationSettings');
       return nativeCallAsync(this, 'getNotificationSettings', [])
         .then((fields) => new UNNotificationSettings(kInternal, fields));
     }
 
-    // ---- Sending ----
-    // addNotificationRequest:withCompletionHandler:
     addNotificationRequest(request) {
-      requireNative(this, 'addNotificationRequest');
+      requireCenter(this, 'addNotificationRequest');
       if (request === null || typeof request !== 'object' || !genuine.has(request) ||
           !(request instanceof UNNotificationRequest)) {
         throw new TypeError('addNotificationRequest: request must be a UNNotificationRequest, ' +
@@ -574,63 +572,36 @@
         .then(() => undefined);
     }
 
-    // ---- Not yet delivered ----
-    // getPendingNotificationRequestsWithCompletionHandler:
     getPendingNotificationRequests() {
-      requireNative(this, 'getPendingNotificationRequests');
+      requireCenter(this, 'getPendingNotificationRequests');
       return nativeCallAsync(this, 'getPendingNotificationRequests', [])
         .then((list) => list.map(requestFromWire));
     }
     removePendingNotificationRequestsWithIdentifiers(identifiers) {
-      nativeCall(this, 'removePendingNotificationRequestsWithIdentifiers:',
-                 [identifierList(identifiers, 'removePendingNotificationRequestsWithIdentifiers')]);
-    }
-    removeAllPendingNotificationRequests() {
-      nativeCall(this, 'removeAllPendingNotificationRequests', []);
+      requireCenter(this, 'removePendingNotificationRequestsWithIdentifiers');
+      nativeRemovePendingIds.call(
+        this, identifierList(identifiers, 'removePendingNotificationRequestsWithIdentifiers'));
     }
 
-    // ---- Already delivered ----
-    // getDeliveredNotificationsWithCompletionHandler:
     getDeliveredNotifications() {
-      requireNative(this, 'getDeliveredNotifications');
+      requireCenter(this, 'getDeliveredNotifications');
       return nativeCallAsync(this, 'getDeliveredNotifications', [])
         .then((list) => list.map(notificationFromWire));
     }
     removeDeliveredNotificationsWithIdentifiers(identifiers) {
-      nativeCall(this, 'removeDeliveredNotificationsWithIdentifiers:',
-                 [identifierList(identifiers, 'removeDeliveredNotificationsWithIdentifiers')]);
-    }
-    removeAllDeliveredNotifications() {
-      nativeCall(this, 'removeAllDeliveredNotifications', []);
+      requireCenter(this, 'removeDeliveredNotificationsWithIdentifiers');
+      nativeRemoveDeliveredIds.call(
+        this, identifierList(identifiers, 'removeDeliveredNotificationsWithIdentifiers'));
     }
 
-    // ---- Badge ----
-    // setBadgeCount:withCompletionHandler:
     setBadgeCount(count) {
-      requireNative(this, 'setBadgeCount');
+      requireCenter(this, 'setBadgeCount');
       const n = toInteger(count, 'setBadgeCount: count');
       if (n < 0) {
         throw new TypeError('setBadgeCount: count must not be negative, got ' +
                             describeValue(count));
       }
       return nativeCallAsync(this, 'setBadgeCount:', [n]).then(() => undefined);
-    }
-
-    // ---- How a notification is shown when it arrives while the app is in the foreground ----
-    //
-    // ObjC has no such property: when the notification arrives the system asks by calling the
-    // delegate's willPresentNotification:withCompletionHandler:. JS events are dispatched on the next
-    // turn and can't answer on the spot, so this becomes a value set in advance, and native code
-    // answers with it when the system asks.
-    // Empty by default: not shown
-    get foregroundPresentationOptions() {
-      requireNative(this, 'foregroundPresentationOptions');
-      return nativeGet(this, 'foregroundPresentationOptions');
-    }
-    set foregroundPresentationOptions(value) {
-      requireNative(this, 'foregroundPresentationOptions');
-      nativeSet(this, 'foregroundPresentationOptions',
-                nameList(value, 'foregroundPresentationOptions'));
     }
   });
 })

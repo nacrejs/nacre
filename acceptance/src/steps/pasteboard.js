@@ -53,7 +53,7 @@ function makePanel(ctx, title, height) {
   const host = ctx.section(title, height);
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   card.layer.cornerRadius = 10;
   host.addSubview(card);
   const column = new UIStackView();
@@ -94,7 +94,7 @@ export function panelRow(panel, items) {
     const button = UIButton.buttonWithType('system');
     button.setTitle(title, { forState: ['normal'] });
     // The color table doesn't have the systemFill group yet, so use a background color for now
-    button.backgroundColor = 'systemBackground';
+    button.backgroundColor = UIColor.systemBackgroundColor;
     button.layer.cornerRadius = 6;
     button.addEventListener('touchupinside', onTap);
     row.addArrangedSubview(button);

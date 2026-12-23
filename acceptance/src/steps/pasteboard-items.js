@@ -211,18 +211,27 @@ async function run(assert) {
   }
 
   // ---- Colors ----
-  pb.color = '#336699';
-  assert('color 读回来是颜色字符串', pb.color, '#336699');
+  const sky = UIColor.colorWithRed(0x33 / 255, { green: 0x66 / 255, blue: 0x99 / 255, alpha: 1 });
+  pb.color = sky;
+  assert('color 读回来是 UIColor', pb.color instanceof UIColor, true);
   assert('写了颜色：hasColors', pb.hasColors, true);
   pb.color = UIColor.redColor;
-  assert('color 也收 UIColor', pb.color, 'red');
-  assert('color 写错：只打警告', warnings(() => { pb.color = 'not-a-color'; }), 1);
-  assert('color 写错：原来的不动', pb.color, 'red');
-  pb.colors = ['#112233', '#445566'];
+  assert('color 也收 UIColor', pb.color instanceof UIColor, true);
+  assert('color 写错：抛 TypeError', thrown(() => {
+    // @ts-expect-error colors must be UIColor
+    pb.color = 'not-a-color';
+  }), 'TypeError');
+  assert('color 写错：原来的不动', pb.color instanceof UIColor, true);
+  pb.colors = [UIColor.blueColor, UIColor.greenColor];
   assert('colors：两条', pb.numberOfItems, 2);
-  assert('colors 读回来', JSON.stringify(pb.colors), '["#112233","#445566"]');
-  assert('colors 里有写错的：只打警告', warnings(() => { pb.colors = ['#000000', 'nope']; }), 1);
-  assert('colors 里有写错的：整次不生效', JSON.stringify(pb.colors), '["#112233","#445566"]');
+  assert('colors 读回来',
+         pb.colors !== null && pb.colors.length === 2 &&
+         pb.colors[0] instanceof UIColor && pb.colors[1] instanceof UIColor, true);
+  assert('colors 里有写错的：抛 TypeError', thrown(() => {
+    // @ts-expect-error colors must be UIColor
+    pb.colors = [UIColor.blackColor, 'nope'];
+  }), 'TypeError');
+  assert('colors 里有写错的：整次不生效', pb.colors !== null && pb.colors.length, 2);
   pb.colors = null;
   assert('colors 写 null：清空', pb.numberOfItems, 0);
 
@@ -278,7 +287,7 @@ async function run(assert) {
   const red = UIColor.redColor;
   pb.items = [{ automatic: red }];
   assert('automatic 键放 UIColor：hasColors', pb.hasColors, true);
-  assert('automatic 键放 UIColor：color 读得到', pb.color, 'red');
+  assert('automatic 键放 UIColor：color 读得到', pb.color instanceof UIColor, true);
   const rich = new NSAttributedString('rich', { kern: 2 });
   pb.items = [{ automatic: rich }];
   console.log('  ◦ automatic 键放富文本，读回来的类型：' + pb.pasteboardTypes.join(', '));

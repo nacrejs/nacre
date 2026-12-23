@@ -43,109 +43,97 @@ NACRE_ENUM_MAP(LocalAuthBiometryType, LABiometryType,
                @"faceID": @(LABiometryTypeFaceID),
                @"opticID": @(LABiometryTypeOpticID))
 
-// ---- Validation ----
-// Booleans decoded from JSON are the two CFBoolean singletons; numbers are other NSNumbers
-static BOOL IsBoolean(id given) {
-  return given == (__bridge id)kCFBooleanTrue || given == (__bridge id)kCFBooleanFalse;
+static void LAContext_Ctor(nacre::NativeCall& call, void*) {
+  call.BindSelf({NacreKeep([[LAContext alloc] init]), "LAContext"});
 }
 
-static BOOL IsFiniteNumber(id given) {
-  if (![given isKindOfClass:NSNumber.class] || IsBoolean(given)) return NO;
-  NSNumber* number = (NSNumber*)given;
-  return std::isfinite(number.doubleValue);
+static void LAContext_biometryType_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("biometryType: Illegal invocation"); return; }
+  LAContext* context = (__bridge LAContext*)raw;
+  NSString* name = NameForLocalAuthBiometryType(context.biometryType);
+  if (name == nil) call.ReturnNull();
+  else call.ReturnString(name.UTF8String);
 }
 
-static std::string TypeMessage(NSString* what, NSString* expected) {
-  return [NSString stringWithFormat:@"%@ must be %@", what, expected].UTF8String;
+static void LAContext_localizedFallbackTitle_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("localizedFallbackTitle: Illegal invocation"); return; }
+  NSString* s = ((__bridge LAContext*)raw).localizedFallbackTitle;
+  if (s == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(s));
 }
 
-// ---- Properties ----
-static id ReadLocalAuthenticationProperty(id object, NSString* key) {
-  if (![object isKindOfClass:LAContext.class]) return nil;
-  LAContext* context = (LAContext*)object;
-  if ([key isEqualToString:@"biometryType"]) {
-    return NameForLocalAuthBiometryType(context.biometryType);
-  }
-  if ([key isEqualToString:@"localizedFallbackTitle"]) {
-    return context.localizedFallbackTitle ?: (id)NSNull.null;
-  }
-  if ([key isEqualToString:@"localizedCancelTitle"]) {
-    return context.localizedCancelTitle ?: (id)NSNull.null;
-  }
-  if ([key isEqualToString:@"touchIDAuthenticationAllowableReuseDuration"]) {
-    return @(context.touchIDAuthenticationAllowableReuseDuration);
-  }
-  if ([key isEqualToString:@"interactionNotAllowed"]) {
-    return context.interactionNotAllowed ? @YES : @NO;
-  }
-  return nil;
+static void LAContext_localizedFallbackTitle_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("localizedFallbackTitle: Illegal invocation"); return; }
+  bool isNull = false;
+  std::u16string u16;
+  if (!call.AsUtf16OrNull(0, &isNull, &u16)) return;
+  ((__bridge LAContext*)raw).localizedFallbackTitle = isNull ? nil : NSStringFromUtf16(u16);
 }
 
-static BOOL WriteLocalAuthenticationProperty(id object, NSString* key, id value,
-                                             std::string* error) {
-  if (![object isKindOfClass:LAContext.class]) return NO;
-  LAContext* context = (LAContext*)object;
-  BOOL isFallback = [key isEqualToString:@"localizedFallbackTitle"];
-  if (isFallback || [key isEqualToString:@"localizedCancelTitle"]) {
-    NSString* title = nil;
-    if ([value isKindOfClass:NSString.class]) {
-      title = (NSString*)value;
-    } else if (value != nil && value != NSNull.null) {
-      *error = TypeMessage(key, @"a string or null");
-      return YES;
-    }
-    if (isFallback) {
-      context.localizedFallbackTitle = title;
-    } else {
-      context.localizedCancelTitle = title;
-    }
-    return YES;
-  }
-  if ([key isEqualToString:@"touchIDAuthenticationAllowableReuseDuration"]) {
-    if (!IsFiniteNumber(value)) {
-      *error = TypeMessage(key, @"a finite number");
-      return YES;
-    }
-    NSNumber* seconds = (NSNumber*)value;
-    // The system itself doesn't block negative numbers (measured: writing -5 reads back -5), and a
-    // negative duration means nothing. Values over five minutes aren't blocked: the header says
-    // "exceeding it won't make it longer", which is the system's fact
-    if (seconds.doubleValue < 0) {
-      *error = "touchIDAuthenticationAllowableReuseDuration must not be negative";
-      return YES;
-    }
-    context.touchIDAuthenticationAllowableReuseDuration = seconds.doubleValue;
-    return YES;
-  }
-  if ([key isEqualToString:@"interactionNotAllowed"]) {
-    if (!IsBoolean(value)) {
-      *error = TypeMessage(key, @"true or false");
-      return YES;
-    }
-    context.interactionNotAllowed = value == (__bridge id)kCFBooleanTrue;
-    return YES;
-  }
-  return NO;
+static void LAContext_localizedCancelTitle_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("localizedCancelTitle: Illegal invocation"); return; }
+  NSString* s = ((__bridge LAContext*)raw).localizedCancelTitle;
+  if (s == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(s));
 }
 
-// ---- Construction ----
-static bool LocalAuthenticationConstruct(const std::string& className, const NacreArgs& args,
-                                         nacre::NativeObjectRef* out, std::string* error) {
-  if (className != "LAContext") return false;
-  *out = {NacreKeep([[LAContext alloc] init]), className};
-  return true;
+static void LAContext_localizedCancelTitle_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("localizedCancelTitle: Illegal invocation"); return; }
+  bool isNull = false;
+  std::u16string u16;
+  if (!call.AsUtf16OrNull(0, &isNull, &u16)) return;
+  ((__bridge LAContext*)raw).localizedCancelTitle = isNull ? nil : NSStringFromUtf16(u16);
+}
+
+static void LAContext_touchIDDuration_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError("touchIDAuthenticationAllowableReuseDuration: Illegal invocation");
+    return;
+  }
+  call.ReturnNumber(((__bridge LAContext*)raw).touchIDAuthenticationAllowableReuseDuration);
+}
+
+static void LAContext_touchIDDuration_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError("touchIDAuthenticationAllowableReuseDuration: Illegal invocation");
+    return;
+  }
+  double val = 0;
+  if (!call.AsDouble(0, "touchIDAuthenticationAllowableReuseDuration", &val)) return;
+  if (val < 0) {
+    call.ThrowTypeError("touchIDAuthenticationAllowableReuseDuration must not be negative");
+    return;
+  }
+  ((__bridge LAContext*)raw).touchIDAuthenticationAllowableReuseDuration = val;
+}
+
+static void LAContext_interactionNotAllowed_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("interactionNotAllowed: Illegal invocation"); return; }
+  call.ReturnBool(((__bridge LAContext*)raw).interactionNotAllowed);
+}
+
+static void LAContext_interactionNotAllowed_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("interactionNotAllowed: Illegal invocation"); return; }
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  ((__bridge LAContext*)raw).interactionNotAllowed = val;
 }
 
 static NSString* LocalAuthenticationErrorName(NSError* error);
 
-// The out-parameter NSError -> the fields for JS. The same set as the error evaluatePolicy
-// rejects with: name says which kind, code / domain are the system's raw values
 static std::string PolicyErrorJSON(NSError* error) {
   NSString* message = error.localizedDescription.length ? error.localizedDescription
                                                         : @"Policy cannot be evaluated";
   NSDictionary* fields = @{
-    // Returned NO without an error: the header doesn't promise this can't happen, so provide a
-    // recognizable fallback
     @"name": error != nil ? LocalAuthenticationErrorName(error) : @"NSError",
     @"message": message,
     @"code": @(error != nil ? error.code : 0),
@@ -157,51 +145,57 @@ static std::string PolicyErrorJSON(NSError* error) {
   return text != nil ? std::string(text.UTF8String) : "null";
 }
 
-// ---- Synchronous methods ----
-static bool LocalAuthenticationCallMethod(id object, NSString* sel, const NacreArgs& args,
-                                          std::string* out, std::string* error) {
-  if (![object isKindOfClass:LAContext.class]) return false;
-  LAContext* context = (LAContext*)object;
-  *out = "null";
-  if ([sel isEqualToString:@"canEvaluatePolicy:"]) {
-    LAPolicy policy;
-    if (!LocalAuthPolicyFromName(args.value(0), &policy)) {
-      *error = EnumError(@"canEvaluatePolicy", args.value(0), NamesForLocalAuthPolicy());
-      return true;
-    }
-    // The out-parameter NSError says "why not", given through canEvaluatePolicyError()
-    *out = [context canEvaluatePolicy:policy error:nil] ? "true" : "false";
-    return true;
+static bool ReadPolicyArg(nacre::NativeCall& call, const char* what, LAPolicy* outPolicy) {
+  if (call.ArgCount() < 1 || !call.IsStringValue(call.Arg(0))) {
+    call.ThrowTypeError(EnumError(
+        @(what), call.ArgCount() > 0 ? @(call.DescribeValue(call.Arg(0)).c_str()) : nil,
+        NamesForLocalAuthPolicy()));
+    return false;
   }
-  // The out-parameter half of canEvaluatePolicy:error:. null when authentication is possible,
-  // otherwise the error's fields (the JS side builds an Error and returns it, without throwing:
-  // "not possible" is a normal answer)
-  if ([sel isEqualToString:@"canEvaluatePolicyError:"]) {
-    LAPolicy policy;
-    if (!LocalAuthPolicyFromName(args.value(0), &policy)) {
-      *error = EnumError(@"canEvaluatePolicyError", args.value(0), NamesForLocalAuthPolicy());
-      return true;
-    }
-    NSError* why = nil;
-    BOOL can = [context canEvaluatePolicy:policy error:&why];
-    *out = can ? "null" : PolicyErrorJSON(why);
-    return true;
+  std::string name;
+  if (!call.AsString(0, &name)) return false;
+  NSString* nsName = @(name.c_str());
+  if (!LocalAuthPolicyFromName(nsName, outPolicy)) {
+    call.ThrowTypeError(EnumError(@(what), nsName, NamesForLocalAuthPolicy()));
+    return false;
   }
-  if ([sel isEqualToString:@"invalidate"]) {
-    [context invalidate];
-    return true;
+  return true;
+}
+
+static void LAContext_canEvaluatePolicy(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("canEvaluatePolicy: Illegal invocation"); return; }
+  LAPolicy policy;
+  if (!ReadPolicyArg(call, "canEvaluatePolicy", &policy)) return;
+  call.ReturnBool([(__bridge LAContext*)raw canEvaluatePolicy:policy error:nil]);
+}
+
+static void LAContext_canEvaluatePolicyErrorRaw(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("canEvaluatePolicyError: Illegal invocation"); return; }
+  LAPolicy policy;
+  if (!ReadPolicyArg(call, "canEvaluatePolicyError", &policy)) return;
+  NSError* why = nil;
+  BOOL can = [(__bridge LAContext*)raw canEvaluatePolicy:policy error:&why];
+  if (can) {
+    call.ReturnNull();
+    return;
   }
-  // evaluatePolicy is the async channel, where a wrong policy could only reject the Promise. The JS
-  // side goes through here first to validate the policy, so argument errors are always a
-  // synchronously thrown TypeError
-  if ([sel isEqualToString:@"nacre:checkPolicy:"]) {
-    LAPolicy policy;
-    if (!LocalAuthPolicyFromName(args.value(0), &policy)) {
-      *error = EnumError(@"evaluatePolicy", args.value(0), NamesForLocalAuthPolicy());
-    }
-    return true;
-  }
-  return false;
+  call.ReturnJson(PolicyErrorJSON(why));
+}
+
+static void LAContext_invalidate(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError("invalidate: Illegal invocation"); return; }
+  [(__bridge LAContext*)raw invalidate];
+  call.ReturnUndefined();
+}
+
+static void LAContext_checkPolicy(nacre::NativeCall& call, void*) {
+  if (!call.SelfPtr()) { call.ThrowTypeError("evaluatePolicy: Illegal invocation"); return; }
+  LAPolicy policy;
+  if (!ReadPolicyArg(call, "evaluatePolicy", &policy)) return;
+  call.ReturnUndefined();
 }
 
 // ---- Authentication ----
@@ -294,16 +288,36 @@ static bool LocalAuthenticationCallAsync(id object, const std::string& name,
 
 @implementation NacreLocalAuthenticationRegistration
 + (void)load {
-  nacre_bridge::NacreDomain d;
+  using namespace nacre_bridge;
+  nacre::NativeClassDef def;
+  def.name = "LAContext";
+  def.super_name = "NSObject";
+  def.constructable = true;
+  def.ctor = LAContext_Ctor;
+  def.properties = {
+      {"biometryType", LAContext_biometryType_Get, nullptr, nullptr},
+      {"localizedFallbackTitle", LAContext_localizedFallbackTitle_Get,
+       LAContext_localizedFallbackTitle_Set, nullptr},
+      {"localizedCancelTitle", LAContext_localizedCancelTitle_Get,
+       LAContext_localizedCancelTitle_Set, nullptr},
+      {"touchIDAuthenticationAllowableReuseDuration", LAContext_touchIDDuration_Get,
+       LAContext_touchIDDuration_Set, nullptr},
+      {"interactionNotAllowed", LAContext_interactionNotAllowed_Get,
+       LAContext_interactionNotAllowed_Set, nullptr},
+  };
+  def.methods = {
+      {"canEvaluatePolicy", LAContext_canEvaluatePolicy, nullptr},
+      {"__canEvaluatePolicyErrorRaw", LAContext_canEvaluatePolicyErrorRaw, nullptr},
+      {"__checkPolicy", LAContext_checkPolicy, nullptr},
+      {"invalidate", LAContext_invalidate, nullptr},
+  };
+  NacreRegisterNativeClass(std::move(def));
+
+  NacreDomain d;
   d.name = "local-authentication";
   d.classes = {LAContext.class};
-  d.read = nacre_bridge::ReadLocalAuthenticationProperty;
-  d.write = nacre_bridge::WriteLocalAuthenticationProperty;
-  d.call = nacre_bridge::LocalAuthenticationCallMethod;
-  d.callAsync = nacre_bridge::LocalAuthenticationCallAsync;
-  d.construct = nacre_bridge::LocalAuthenticationConstruct;
-  nacre_bridge::NacreRegisterDomain(d);
-  // The JS half (the LAContext class) is under this framework's own Builtin/parts/
-  nacre_bridge::NacreRegisterBuiltinParts(self);
+  d.callAsync = LocalAuthenticationCallAsync;
+  NacreRegisterDomain(d);
+  NacreRegisterBuiltinParts(self);
 }
 @end

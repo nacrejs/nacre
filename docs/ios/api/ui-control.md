@@ -136,17 +136,17 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const card = new UIControl();
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
   card.layer.cornerRadius = 10;
 
   const label = new UILabel();
   label.text = '点了 0 次';
-  label.textColor = 'white';
+  label.textColor = UIColor.whiteColor;
   label.isUserInteractionEnabled = false;
   card.addSubview(label);
 

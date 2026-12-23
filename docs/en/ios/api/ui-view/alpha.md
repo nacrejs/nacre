@@ -22,7 +22,7 @@ A number, a ratio from 0 to 1.
 - The value that reads back can differ slightly from the value written: write `0.6` and it reads back `0.6000000238418579`. Allow a tolerance when comparing.
 - The result of writing a number outside 0 to 1 is **not verified in the simulator**.
 - By iOS rules, a view with `alpha` below 0.01 doesn't receive touches; touches go to the view behind it. So you can't use `alpha = 0` to make an "invisible but tappable" area. To do that, keep `alpha` at 1 and set `backgroundColor` to `null`. **These two points are not verified in the simulator.**
-- To make only the background color semi-transparent without affecting subviews, put the transparency in the color: `backgroundColor = 'rgba(88, 86, 214, 0.5)'`.
+- To make only the background color semi-transparent without affecting subviews, put the transparency in the color: `backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 })`.
 - Animatable. See [`UIView.animateWithDuration()`](animatewithduration.md).
 
 ### Invalid values

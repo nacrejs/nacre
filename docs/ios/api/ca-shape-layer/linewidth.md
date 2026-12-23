@@ -25,7 +25,7 @@ native: CAShapeLayer.lineWidth
 const shape = new CAShapeLayer();
 shape.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 shape.fillColor = null;
-shape.strokeColor = 'systemBlue';
+shape.strokeColor = UIColor.systemBlueColor;
 shape.lineWidth = 3;
 ```
 

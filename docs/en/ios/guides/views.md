@@ -26,7 +26,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Build the window and view controller. Every App needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -37,7 +37,7 @@ application.addEventListener('sceneconnect', (e) => {
   card.frame = new CGRect(40, 120, 200, 120);
 
   // 3. Set its background color
-  card.backgroundColor = 'systemIndigo';
+  card.backgroundColor = UIColor.systemIndigoColor;
 
   // 4. Put it on the view controller. page.view is the view controller's own root view
   page.view.addSubview(card);
@@ -45,7 +45,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 5. Put a subview inside card. Its coordinates are relative to card's top-left corner
   const dot = new UIView();
   dot.frame = new CGRect(16, 16, 40, 40);
-  dot.backgroundColor = 'systemOrange';
+  dot.backgroundColor = UIColor.systemOrangeColor;
   card.addSubview(dot);
 
   // 6. Convert dot's top-left corner into the view controller's coordinates
@@ -152,7 +152,7 @@ const insets = page.view.safeAreaInsets;
 
 const bar = new UIView();
 bar.frame = new CGRect(0, insets.top, page.view.bounds.width, 44);
-bar.backgroundColor = 'systemTeal';
+bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 
@@ -197,12 +197,12 @@ When subviews of the same superview overlap, the one added later is drawn on top
 ```js
 const a = new UIView();
 a.frame = new CGRect(40, 300, 120, 120);
-a.backgroundColor = 'systemRed';
+a.backgroundColor = UIColor.systemRedColor;
 page.view.addSubview(a);
 
 const b = new UIView();
 b.frame = new CGRect(100, 360, 120, 120);
-b.backgroundColor = 'systemBlue';
+b.backgroundColor = UIColor.systemBlueColor;
 page.view.addSubview(b);
 ```
 
@@ -221,7 +221,7 @@ To specify the order directly when adding, use `insertSubview()`:
 ```js
 const c = new UIView();
 c.frame = new CGRect(70, 330, 120, 120);
-c.backgroundColor = 'systemOrange';
+c.backgroundColor = UIColor.systemOrangeColor;
 page.view.insertSubview(c, { belowSubview: a });
 ```
 
@@ -268,7 +268,7 @@ To make only the background semi-transparent without affecting subviews, put the
 
 ```js
 card.alpha = 1;
-card.backgroundColor = 'rgba(88, 86, 214, 0.5)';
+card.backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 });
 ```
 
 **Effect**: the rectangle's background is semi-transparent, and the orange square inside stays opaque. **Not verified in the simulator.**
@@ -349,7 +349,7 @@ Constraints describe a view's position and size in relation to other things: "le
 
 ```js
 const banner = new UIView();
-banner.backgroundColor = 'secondarySystemBackground';
+banner.backgroundColor = UIColor.secondarySystemBackgroundColor;
 banner.translatesAutoresizingMaskIntoConstraints = false;   // required for views that use constraints
 page.view.addSubview(banner);
 
@@ -429,7 +429,7 @@ dot.tag = 42;
 
 const found = page.view.viewWithTag(42);
 if (found) {
-  found.backgroundColor = 'systemRed';
+  found.backgroundColor = UIColor.systemRedColor;
 }
 ```
 

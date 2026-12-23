@@ -45,7 +45,7 @@ TypeError: mask needs a native object or null, got "x"
 ```js
 const avatar = new CALayer();
 avatar.frame = new CGRect(40, 120, 96, 96);
-avatar.backgroundColor = 'systemTeal';
+avatar.backgroundColor = UIColor.systemTealColor;
 
 const circle = new CAShapeLayer();
 circle.frame = new CGRect(0, 0, 96, 96);

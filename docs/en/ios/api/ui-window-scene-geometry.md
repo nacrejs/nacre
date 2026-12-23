@@ -20,8 +20,8 @@ All read-only.
 | Property | Description |
 | --- | --- |
 | [`interfaceOrientation`](ui-window-scene-geometry/interfaceorientation.md) <small>read-only</small> | The interface orientation |
-| [`isInterfaceOrientationLocked`](ui-window-scene-geometry/isinterfaceorientationlocked.md) <small>read-only</small> | Whether the orientation is locked |
-| [`isInteractivelyResizing`](ui-window-scene-geometry/isinteractivelyresizing.md) <small>read-only</small> | Whether the scene is being resized by dragging |
+| [`isInterfaceOrientationLocked`](ui-window-scene-geometry/isinterfaceorientationlocked.md) <small>read-only</small> | Whether the orientation is locked (iOS 26 and later) |
+| [`isInteractivelyResizing`](ui-window-scene-geometry/isinteractivelyresizing.md) <small>read-only</small> | Whether the scene is being resized by dragging (iOS 26 and later) |
 
 ## Examples
 

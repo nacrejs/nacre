@@ -18,7 +18,7 @@ application.addEventListener('sceneconnect', (e) => {
   card.clipsToBounds = true;
   card.layer.cornerRadius = 16;
   card.layer.borderWidth = 2;
-  card.layer.borderColor = 'systemBlue';
+  card.layer.borderColor = UIColor.systemBlueColor;
   card.heightAnchor.constraintEqualToConstant(140).isActive = true;
   add(container, '2. Crop, corners & border', card);
 
@@ -26,7 +26,7 @@ application.addEventListener('sceneconnect', (e) => {
   const remote = new UIImageView();
   remote.contentMode = 'scaleAspectFill';
   remote.clipsToBounds = true;
-  remote.backgroundColor = 'secondarySystemBackground';
+  remote.backgroundColor = UIColor.secondarySystemBackgroundColor;
   remote.heightAnchor.constraintEqualToConstant(160).isActive = true;
   fetch('https://picsum.photos/id/1015/600/400')
     .then((res) => res.blob())
@@ -57,7 +57,7 @@ function Image({ source, height = 160, mode = 'scaleAspectFill', radius = 0 }) {
   view.heightAnchor.constraintEqualToConstant(height).isActive = true;
 
   if (source.startsWith('http://') || source.startsWith('https://')) {
-    view.backgroundColor = 'secondarySystemBackground';
+    view.backgroundColor = UIColor.secondarySystemBackgroundColor;
     fetch(source)
       .then((res) => res.blob())
       .then((blob) => UIImage.imageWithData(blob)?.prepareForDisplay())
@@ -84,7 +84,7 @@ function add(container, title, view) {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

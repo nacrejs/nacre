@@ -5,7 +5,7 @@ native: UIViewController.prefersInterfaceOrientationLocked
 
 # `UIViewController`：`prefersInterfaceOrientationLocked` 属性
 
-**`prefersInterfaceOrientationLocked`** 属性表示这个页面希望锁住方向（iOS 26 起）。
+**`prefersInterfaceOrientationLocked`** 属性表示这个页面希望锁住方向（iOS 26 起；低于 iOS 26 时属性为 `undefined`）。
 
 ## 值
 

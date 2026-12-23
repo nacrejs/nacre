@@ -45,7 +45,7 @@ TypeError: shadowPath needs a native object or null, got "M0 0"
 ```js
 const card = new UIView();
 card.frame = new CGRect(20, 120, 280, 120);
-card.backgroundColor = 'systemBackground';
+card.backgroundColor = UIColor.systemBackgroundColor;
 card.layer.cornerRadius = 16;
 card.layer.shadowOpacity = 0.2;
 card.layer.shadowRadius = 10;

@@ -6,7 +6,7 @@ status: partial
 
 # `UIGlassEffect`
 
-**`UIGlassEffect`** 表示一种玻璃效果，是 iOS 26 的新材质。交给[效果视图](ui-visual-effect-view.md)后，那块区域显示成玻璃，可以染色，也可以对触摸有反应。
+**`UIGlassEffect`** 表示一种玻璃效果，是 iOS 26 的新材质（低于 iOS 26 时全局为 `undefined`，使用前先判空）。交给[效果视图](ui-visual-effect-view.md)后，那块区域显示成玻璃，可以染色，也可以对触摸有反应。
 
 **效果视图保存的是赋值那一刻的副本。** 把玻璃效果交给效果视图之后再改这个对象，效果视图不跟着变，要重新赋一次；从效果视图读回来的也是一份副本，不是写进去的那个对象。所以先把属性设好，再交给效果视图。
 
@@ -36,11 +36,13 @@ status: partial
 ## 示例
 
 ```js
-const glass = UIGlassEffect.effectWithStyle('clear');
-glass.tintColor = 'rgba(255, 45, 85, 0.35)';
-glass.isInteractive = true;
-const chip = new UIVisualEffectView(glass);
-chip.frame = new CGRect(60, 360, 120, 44);
+if (UIGlassEffect) {
+  const glass = UIGlassEffect.effectWithStyle('clear');
+  glass.tintColor = UIColor.colorWithRed(1, { green: 45 / 255, blue: 85 / 255, alpha: 0.35 });
+  glass.isInteractive = true;
+  const chip = new UIVisualEffectView(glass);
+  chip.frame = new CGRect(60, 360, 120, 44);
+}
 ```
 
 **效果**：一块 120 × 44 pt、带一层粉色的透明玻璃，手指按在上面时有反应。**未在模拟器验证。**
@@ -51,7 +53,7 @@ chip.frame = new CGRect(60, 360, 120, 44);
 | --- | --- |
 | `[UIGlassEffect effectWithStyle:UIGlassEffectStyleRegular]` | `UIGlassEffect.effectWithStyle('regular')` |
 | `glass.interactive = YES` | `glass.isInteractive = true` |
-| `glass.tintColor = color` | `glass.tintColor = '#FF2D55'` |
+| `glass.tintColor = color` | `glass.tintColor = UIColor.systemPinkColor` |
 
 ## 参见
 

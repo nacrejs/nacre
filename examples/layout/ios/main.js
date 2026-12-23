@@ -5,18 +5,18 @@ application.addEventListener('sceneconnect', (e) => {
   const { container, page, scroller } = layoutPage(e.scene);
 
   // 1. Fixed size: widthAnchor and heightAnchor constants
-  const fixed = Box('systemOrange', '96 × 64');
+  const fixed = Box(UIColor.systemOrangeColor, '96 × 64');
   fixed.widthAnchor.constraintEqualToConstant(96).isActive = true;
   fixed.heightAnchor.constraintEqualToConstant(64).isActive = true;
-  const pair = new UIStackView([fixed, Box('systemTeal', 'the rest')]);
+  const pair = new UIStackView([fixed, Box(UIColor.systemTealColor, 'the rest')]);
   pair.spacing = 12;
   add(container, '1. Fixed size + flexible', '96 × 64 pt; the teal box takes whatever width is left.', pair);
 
   // 2. Centering: centerX and centerY anchors inside a stage view
   const stage = new UIView();
-  stage.backgroundColor = 'secondarySystemBackground';
+  stage.backgroundColor = UIColor.secondarySystemBackgroundColor;
   stage.layer.cornerRadius = 12;
-  const centered = Box('systemBlue', 'centered');
+  const centered = Box(UIColor.systemBlueColor, 'centered');
   stage.addSubview(centered);
   NSLayoutConstraint.activateConstraints([
     stage.heightAnchor.constraintEqualToConstant(140),
@@ -28,7 +28,7 @@ application.addEventListener('sceneconnect', (e) => {
   add(container, '2. Centering', 'centerXAnchor and centerYAnchor keep it centered at any size.', stage);
 
   // 3. Equal widths: a horizontal UIStackView with distribution = 'fillEqually'
-  const boxes = ['systemRed', 'systemGreen', 'systemPurple'].map((c, i) => Box(c, String(i + 1)));
+  const boxes = [UIColor.systemRedColor, UIColor.systemGreenColor, UIColor.systemPurpleColor].map((c, i) => Box(c, String(i + 1)));
   const row = new UIStackView(boxes);
   row.distribution = 'fillEqually';
   row.spacing = 8;
@@ -44,9 +44,9 @@ application.addEventListener('sceneconnect', (e) => {
   const short = 'Tap me';
   const long = 'Now I am too long for one line, so I wrap, and everything below moves down.';
   const bubble = new UIView();
-  bubble.backgroundColor = 'systemIndigo';
+  bubble.backgroundColor = UIColor.systemIndigoColor;
   bubble.layer.cornerRadius = 16;
-  const bubbleText = Label(short, 17, 'white');
+  const bubbleText = Label(short, 17, UIColor.whiteColor);
   bubble.addSubview(bubbleText);
   NSLayoutConstraint.activateConstraints([
     bubbleText.topAnchor.constraintEqualToAnchor(bubble.topAnchor, { constant: 12 }),
@@ -62,7 +62,7 @@ application.addEventListener('sceneconnect', (e) => {
   add(container, '4. Sized by content', 'No width or height constraints. Tap the bubble.', bubble).alignment = 'leading';
 
   // 5. Safe area insets: live readout after appear or rotation
-  const insetsLabel = Label('', 15, 'label');
+  const insetsLabel = Label('', 15, UIColor.labelColor);
   const showInsets = () => {
     const i = page.view.safeAreaInsets;
     const r = (/** @type {number} */ v) => Math.round(v * 10) / 10;
@@ -83,7 +83,7 @@ function onTap(view, handler) {
   view.addGestureRecognizer(tap);
 }
 
-/** @param {string} text @param {number} size @param {string} color */
+/** @param {string} text @param {number} size @param {UIColor} color */
 function Label(text, size, color) {
   const label = new UILabel();
   label.text = text;
@@ -94,9 +94,9 @@ function Label(text, size, color) {
   return label;
 }
 
-/** @param {string} color @param {string} caption */
+/** @param {UIColor} color @param {string} caption */
 function Box(color, caption) {
-  const box = Label(caption, 14, 'white');
+  const box = Label(caption, 14, UIColor.whiteColor);
   box.textAlignment = 'center';
   box.backgroundColor = color;
   box.layer.cornerRadius = 8;
@@ -106,7 +106,7 @@ function Box(color, caption) {
 
 /** @param {UIStackView} container @param {string} title @param {string} note @param {UIView} body */
 function add(container, title, note, body) {
-  const stack = new UIStackView([Label(title, 18, 'label'), Label(note, 14, 'secondaryLabel'), body]);
+  const stack = new UIStackView([Label(title, 18, UIColor.labelColor), Label(note, 14, UIColor.secondaryLabelColor), body]);
   stack.axis = 'vertical';
   stack.spacing = 8;
   container.addArrangedSubview(stack);
@@ -117,7 +117,7 @@ function add(container, title, note, body) {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 

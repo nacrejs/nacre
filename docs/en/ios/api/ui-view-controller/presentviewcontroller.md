@@ -52,7 +52,7 @@ The results in the following cases are **not verified in the simulator**; do not
 ```js
 const page = new UIViewController();
 const sheet = new UIViewController();
-sheet.view.backgroundColor = 'systemBackground';
+sheet.view.backgroundColor = UIColor.systemBackgroundColor;
 
 async function openSheet() {
   await page.presentViewController(sheet, { animated: true });

@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 1. Build the view controller and set its background color
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
 
   // 2. Put content in the root view, positioned against the safe area
   const label = new UILabel();
@@ -131,7 +131,7 @@ Adding takes three statements, in a fixed order:
 
 ```js
 const panel = new UIViewController();
-panel.view.backgroundColor = 'systemTeal';
+panel.view.backgroundColor = UIColor.systemTealColor;
 
 page.addChildViewController(panel);                 // 1. Establish the parent-child relationship
 panel.view.frame = new CGRect(20, 120, 280, 160);

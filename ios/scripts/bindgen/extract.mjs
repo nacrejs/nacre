@@ -176,6 +176,10 @@ function availability(node, textBefore) {
     const ios = args.match(/\bios\s*\(\s*([\d.]+)/);
     if (ios) result.introduced = ios[1];
   }
+  if (!result.introduced) {
+    const legacy = text.match(/\bNS_(?:CLASS_|ENUM_)?AVAILABLE_IOS\s*\(\s*(\d+)_(\d+)/);
+    if (legacy) result.introduced = legacy[1] + '.' + legacy[2];
+  }
   return result;
 }
 
@@ -222,7 +226,11 @@ function describeProperty(node) {
   const getter = node.getter && node.getter.name !== node.name ? node.getter.name : null;
   const ownership = node.copy ? 'copy' : node.weak ? 'weak' : (node.strong || node.retain) ? 'strong'
     : (node.assign || node.unsafe_unretained) ? 'assign' : null;
-  return { name: node.name, getter, ...typeOf(node.type), readonly: node.readonly === true,
+  const info = typeOf(node.type);
+  if (info.nullable === null && /^@property\s*\([^)]*\b(?:nullable|null_resettable)\b/.test(declText(node))) {
+    info.nullable = true;
+  }
+  return { name: node.name, getter, ...info, readonly: node.readonly === true,
            ownership, static: node.class === true, ...availability(node, '') };
 }
 
@@ -304,9 +312,10 @@ function describeEnum(node) {
     env.set(child.name, value);
     previous = value;
     const constant = { name: child.name, value: value === null ? null : String(value) };
-    const { deprecated, unavailable } = availability({ ...child, _text: constantText(child) }, '');
+    const { deprecated, unavailable, introduced } = availability({ ...child, _text: constantText(child) }, '');
     if (deprecated) constant.deprecated = true;
     if (unavailable) constant.unavailable = true;
+    if (introduced) constant.introduced = introduced;
     constants.push(constant);
   }
   return { name: node.name || null, type: underlying,
@@ -350,11 +359,13 @@ export async function extract({ framework, source, owns, clangArgs = [] }) {
       classes.set(node.name, {
         name: node.name, super: (node.super && node.super.name) || null,
         protocols: (node.protocols || []).map((p) => p.name),
-        header: path.basename(node._file), ...availability(node, textBeforeDecl(node)), ...body });
+        header: path.basename(node._file), ...availability({ ...node, _text: '' }, textBeforeDecl(node)), ...body });
     } else if (node.kind === 'ObjCCategoryDecl') {
       pendingCategories.push({ class: node.interface ? node.interface.name : null, name: node.name || '',
                                protocols: (node.protocols || []).map((p) => p.name),
-                               header: path.basename(node._file), ...members(node) });
+                               header: path.basename(node._file),
+                               ...availability({ ...node, _text: '' }, textBeforeDecl(node)),
+                               ...members(node) });
     } else if (node.kind === 'ObjCProtocolDecl') {
       if (node._end === node._offset) continue;   // @protocol Foo; forward declaration
       const body = members(node);
@@ -393,8 +404,14 @@ export async function extract({ framework, source, owns, clangArgs = [] }) {
   for (const category of pendingCategories) {
     const target = classes.get(category.class);
     if (!target) { categories.push(category); continue; }
-    target.properties.push(...category.properties);
-    target.methods.push(...category.methods);
+    const inheritAvail = (member) => ({
+      ...member,
+      deprecated: member.deprecated || category.deprecated,
+      unavailable: member.unavailable || category.unavailable,
+      ...(member.introduced || !category.introduced ? {} : { introduced: category.introduced }),
+    });
+    target.properties.push(...category.properties.map(inheritAvail));
+    target.methods.push(...category.methods.map(inheritAvail));
     for (const p of category.protocols) if (!target.protocols.includes(p)) target.protocols.push(p);
   }
 

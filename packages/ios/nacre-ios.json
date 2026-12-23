@@ -6,7 +6,7 @@
   "xcframework": "Nacre.xcframework",
   "moduleName": "Nacre",
 
-  "deploymentTarget": "26.0",
+  "deploymentTarget": "18.0",
   "architectures": ["arm64"],
   "excludedArchitectures": { "iphonesimulator": ["x86_64"] },
 

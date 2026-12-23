@@ -55,7 +55,7 @@ const glass = UIGlassEffect.effectWithStyle('regular');
 const chip = new UIVisualEffectView(glass);
 console.log(chip.effect === glass);
 
-glass.tintColor = '#34C759';
+glass.tintColor = UIColor.colorWithRed(0.204, { green: 0.78, blue: 0.349, alpha: 1 });
 chip.effect = glass;
 const current = chip.effect;
 if (current instanceof UIGlassEffect) {

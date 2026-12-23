@@ -63,7 +63,7 @@ application.addEventListener('sceneconnect', (e) => {
 function layoutPage(scene) {
   const win = new UIWindow(scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -81,8 +81,8 @@ function layoutPage(scene) {
   const logView = new UITextView();
   logView.isEditable = false;
   logView.font = UIFont.monospacedSystemFontOfSize(12);
-  logView.textColor = 'secondaryLabel';
-  logView.backgroundColor = 'secondarySystemBackground';
+  logView.textColor = UIColor.secondaryLabelColor;
+  logView.backgroundColor = UIColor.secondarySystemBackgroundColor;
   logView.layer.cornerRadius = 10;
   logView.heightAnchor.constraintEqualToConstant(80).isActive = true;
   /** @type {string[]} */
@@ -102,7 +102,7 @@ function layoutPage(scene) {
     for (const [text, onClick] of items) {
       const button = UIButton.buttonWithType('system');
       button.setTitle(text, { forState: ['normal'] });
-      button.backgroundColor = 'tertiarySystemFill';
+      button.backgroundColor = UIColor.tertiarySystemFillColor;
       button.layer.cornerRadius = 10;
       button.heightAnchor.constraintEqualToConstant(40).isActive = true;
       button.addEventListener('click', () => {

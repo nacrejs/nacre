@@ -18,22 +18,22 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 一段一段建，每一段有自己的属性
   const text = new NSMutableAttributedString('到手价 ', {
     font: UIFont.systemFontOfSize(15),
-    foregroundColor: 'label',
+    foregroundColor: UIColor.labelColor,
   });
   text.appendAttributedString(new NSAttributedString('¥128', {
     font: UIFont.boldSystemFontOfSize(26),
-    foregroundColor: 'systemRed',
+    foregroundColor: UIColor.systemRedColor,
   }));
   text.appendAttributedString(new NSAttributedString('  ¥199', {
     font: UIFont.systemFontOfSize(13),
-    foregroundColor: 'secondaryLabel',
+    foregroundColor: UIColor.secondaryLabelColor,
     strikethroughStyle: ['single'],
   }));
 
@@ -69,7 +69,7 @@ page.view.addSubview(label);
 ```js
 label.attributedText = new NSAttributedString('重要通知', {
   font: UIFont.boldSystemFontOfSize(17),
-  foregroundColor: '#ff3b30',
+  foregroundColor: UIColor.colorWithRed(1, { green: 0.231, blue: 0.188, alpha: 1 }),
   kern: 2,
 });
 ```
@@ -106,7 +106,7 @@ const lineText = new NSMutableAttributedString('实线 双线 虚线', {
 lineText.addAttribute('underlineStyle', { value: ['single'], range: new NSRange(0, 2) });
 lineText.addAttribute('underlineStyle', { value: ['double'], range: new NSRange(3, 2) });
 lineText.addAttributes(
-  { underlineStyle: ['single', 'patternDash'], underlineColor: 'systemRed' },
+  { underlineStyle: ['single', 'patternDash'], underlineColor: UIColor.systemRedColor },
   { range: new NSRange(6, 2) },
 );
 label.attributedText = lineText;
@@ -166,7 +166,7 @@ if (star !== null) {
 ```js
 const field = new UITextField();
 field.attributedPlaceholder = new NSAttributedString('请输入手机号', {
-  foregroundColor: 'systemOrange',
+  foregroundColor: UIColor.systemOrangeColor,
 });
 ```
 
@@ -179,7 +179,7 @@ const button = UIButton.buttonWithType('system');
 button.setAttributedTitle(new NSAttributedString('空心字', {
   font: UIFont.boldSystemFontOfSize(22),
   strokeWidth: 3,
-  strokeColor: 'systemIndigo',
+  strokeColor: UIColor.systemIndigoColor,
 }), { forState: ['normal'] });
 ```
 

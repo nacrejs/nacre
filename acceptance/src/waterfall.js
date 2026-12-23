@@ -68,7 +68,7 @@ export function createWaterfall(vc) {
     const label = new UILabel();
     label.text = title;
     label.font = UIFont.systemFontOfSize(13, { weight: 'semibold' });
-    label.textColor = 'secondaryLabel';
+    label.textColor = UIColor.secondaryLabelColor;
     // The heading is indented 16 on each side, aligned with the margins the steps leave in their
     // content areas
     const header = new UIStackView([label]);

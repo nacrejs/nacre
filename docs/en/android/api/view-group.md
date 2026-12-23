@@ -43,6 +43,7 @@ It also inherits the properties of [`View`](view.md), such as `layout`, padding,
 | [`children`](view-group/children.md) <small>read-only</small> | All child views, as a frozen array |
 | [`clipChildren`](view-group/clipchildren.md) | Whether the part of a child that goes outside the container is drawn |
 | [`clipToPadding`](view-group/cliptopadding.md) | Whether children are drawn into the container's padding |
+| [`touchIntercept`](view-group/touchintercept.md) | When the container steals touches from its descendants |
 
 ## Instance methods
 
@@ -56,7 +57,11 @@ It also inherits the methods of [`View`](view.md), such as `measure()` and `anim
 
 ## Events
 
-It has no events of its own. It inherits the [events](view.md#events) of `View`, such as `click` and `layoutchange`.
+Besides inheriting the [events](view.md#events) of `View`, such as `click` and `layoutchange`, it has an interception query dispatched before delivering touches to children:
+
+| Event | Description |
+| --- | --- |
+| [`touchintercept`](view-group/touchintercept-event.md) | Dispatched synchronously before delivering a touch to children; call `preventDefault()` to intercept |
 
 ## Tree rules
 

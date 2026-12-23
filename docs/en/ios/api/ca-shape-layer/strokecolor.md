@@ -9,20 +9,15 @@ The **`strokeColor`** property is the color of the line.
 
 ## Value
 
-A [color](../ui-color.md) string, or `null`.
+[`UIColor`](../ui-color.md) | `null`.
 
 - Readable and writable.
 - **Defaults to `null`, no stroke.** Setting only `lineWidth` without a color shows no line.
-- When writing, accepts [color strings](../ui-color.md) as well as `UIColor` objects.
-- A color that varies with light and dark mode is resolved to a fixed color when written and does not change when the mode switches later; see [Colors on layers](../ca-layer.md#colors-on-layers).
+- A color that varies with light and dark mode stores a `CGColor` snapshot at assignment time and does not update when the mode switches later; reading it back returns a fixed `UIColor` wrapped from that `CGColor`. See [Colors on layers](../ca-layer.md#colors-on-layers).
 
 ### Invalid values
 
-Writing an invalid color does not throw. The console logs a warning and the property keeps its previous value:
-
-```
-[Nacre] strokeColor: "#GGG" is not a valid color, ignored
-```
+Passing a non-`UIColor` value (such as a string, number, or other native object) throws `TypeError`; see [`UIColor`](../ui-color.md#type-validation).
 
 ## Examples
 
@@ -30,7 +25,7 @@ Writing an invalid color does not throw. The console logs a warning and the prop
 const shape = new CAShapeLayer();
 shape.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 shape.fillColor = null;
-shape.strokeColor = 'systemBlue';
+shape.strokeColor = UIColor.systemBlueColor;
 ```
 
 **Effect**: a rectangle with a blue outline 1 pt wide.

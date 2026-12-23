@@ -343,7 +343,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -353,14 +353,14 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. Create the card. Every view positioned with constraints must turn this property off first
   const card = new UIView();
   card.translatesAutoresizingMaskIntoConstraints = false;
-  card.backgroundColor = 'secondarySystemBackground';
+  card.backgroundColor = UIColor.secondarySystemBackgroundColor;
   page.view.addSubview(card);
 
   // 3. Create three color blocks and put them in the card
   const left = new UIView();
   const middle = new UIView();
   const right = new UIView();
-  const colors = ['systemRed', 'systemOrange', 'systemBlue'];
+  const colors = [UIColor.systemRedColor, UIColor.systemOrangeColor, UIColor.systemBlueColor];
   [left, middle, right].forEach((v, i) => {
     v.translatesAutoresizingMaskIntoConstraints = false;
     v.backgroundColor = colors[i];
@@ -409,7 +409,7 @@ application.addEventListener('sceneconnect', (e) => {
 - The three color blocks are 44 pt high (60 minus 8 above and 8 below).
 - The console prints two lines of numbers: the values above.
 
-This example has the same layout as the acceptance test, and the sizes above are asserted in the simulator. The acceptance test uses `UIColor` objects for the colors; this example uses strings instead.
+This example is the same as the acceptance test, and the sizes above are asserted in the simulator.
 
 Constraints are created from anchors; offsets to the right and downward are positive, so the offset for the card's right edge is `-16`; the middle block has no width, and its left and right edges are determined by the left and right blocks; constraints take effect only once activated. For more patterns, see the guide [Laying out with constraints](../guides/auto-layout.md).
 

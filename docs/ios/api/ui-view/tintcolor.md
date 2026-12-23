@@ -9,17 +9,17 @@ native: UIView.tintColor
 
 ## 值
 
-[颜色](../ui-color.md)字符串，或者 `null`。
+[`UIColor`](../ui-color.md) 对象。
 
 - 可读，可写。
-- 写入时接受颜色字符串，也接受 `UIColor` 对象。写颜色名，原样读回（实测）。
+- 写入时接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。
 - 写 `null` 表示不自己设，用父视图的。新建视图读出来的默认值**未在模拟器验证**。
 - 子类（[`UIButton`](../ui-button.md)、[`UITextField`](../ui-text-field.md) 等）上一样能用（实测）。
 - 子视图继承父视图的强调色**未在模拟器验证**。
 
 ### 写错时
 
-写入不合法的颜色：不抛异常，控制台输出一条警告，颜色保持原值。
+写入非 `UIColor`（且非 `null`）：抛 `TypeError`，颜色保持原值，见[颜色](../ui-color.md#类型校验)。
 
 ## 示例
 
@@ -29,11 +29,11 @@ const child = UIButton.buttonWithType('system');
 child.setTitle('提交', { forState: ['normal'] });
 parent.addSubview(child);
 
-parent.tintColor = 'systemRed';
-console.log(parent.tintColor);
+parent.tintColor = UIColor.systemRedColor;
+console.log(parent.tintColor === UIColor.systemRedColor);
 ```
 
-**效果**：`child` 的文字显示成红色（**未在模拟器验证**）。控制台输出 `systemRed`。
+**效果**：`child` 的文字显示成红色（**未在模拟器验证**）。控制台输出 `true`。
 
 ## 对应的 iOS API
 

@@ -7,7 +7,6 @@ native: UIColor.systemGray4Color
 
 **`UIColor.systemGray4Color`** 静态属性是系统色中的第 4 档灰。从 `systemGray2` 到 `systemGray6` 越来越接近底色：浅色模式下越来越浅，深色模式下越来越深。
 
-日常不需要用它：颜色属性直接写字符串 `'systemGray4'`，效果相同。
 
 ## 值
 
@@ -15,7 +14,7 @@ native: UIColor.systemGray4Color
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次取到的是同一个对象：`UIColor.systemGray4Color === UIColor.systemGray4Color` 是 `true`。
-- 赋给颜色属性的效果和写 `'systemGray4'` 相同。读回来的是字符串 `'systemGray4'`，不是 `UIColor` 对象（实测）。
+- 写入 `UIView.backgroundColor` 等颜色属性后再读回，得到的是同一个 `UIColor` 对象（`===` 相等）。
 - 具体色值没有量过。
 
 ## 示例
@@ -23,16 +22,15 @@ native: UIColor.systemGray4Color
 ```js
 const box = new UIView();
 box.backgroundColor = UIColor.systemGray4Color;
-console.log(box.backgroundColor);
+console.log(box.backgroundColor === UIColor.systemGray4Color);
 ```
 
-**结果**：控制台输出 `systemGray4`。屏幕上的颜色**未在模拟器验证**。
+**结果**：控制台输出 `true`。屏幕上的颜色**未在模拟器验证**。
 
 ## 对应的 iOS API
 
-`UIColor.systemGray4Color`。Swift 里的名字是 `UIColor.systemGray4`，和这里的颜色名字符串相同。
+`UIColor.systemGray4Color`。Swift 里的名字是 `UIColor.systemGray4`。
 
 ## 参见
 
 - [能用的颜色名](../ui-color.md#能用的颜色名)
-- [什么时候需要 `UIColor` 对象](../ui-color.md#什么时候需要-uicolor-对象)

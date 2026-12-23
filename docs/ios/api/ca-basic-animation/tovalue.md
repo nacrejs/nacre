@@ -14,42 +14,41 @@ native: CABasicAnimation.toValue
 - 可读，可写。
 - 默认值是 `null`。
 - 不给时，终点用属性的值；只给 `fromValue` 和 `byValue` 时，终点是两者之和。**未在模拟器验证。**
-- 读出来的值：数是数；`CGPoint`、`CGSize`、`CGRect` 是对应的结构体；颜色是字符串；路径和图片是对象。
-- 颜色读出来是字符串。随深浅色变化的颜色（如 `'systemBlue'`）读出来是换算后的固定颜色，规则和[图层上的颜色](../ca-layer.md#图层上的颜色)相同。
-- 数必须写成数。字符串一律当作颜色，`'0.5'` 不会被当成 0.5。
-- 写 `null` 或 `undefined` 清掉这个值。
+- 读出来的值：数是数；`CGPoint`、`CGSize`、`CGRect`、`CATransform3D` 是对应的结构体；颜色是 [`UIColor`](../ui-color.md)；路径和图片是对象。
+- 颜色只接受 `UIColor` 对象（不再解析颜色字符串）。写入的动态色在底层会存成当前时刻的 `CGColor`，读回来是从该 `CGColor` 包装的固定 `UIColor` 快照，规则和[图层上的颜色](../ca-layer.md#图层上的颜色)相同。
+- 数值类 `keyPath` 按 `Number()` 转换，转不成有限数时抛 `TypeError`。
+- 写 `null` 清掉这个值；写 `undefined` 抛 `TypeError`。
 
 ### 写错时
 
-颜色写错时不抛异常：控制台输出一条警告，原来的值不变。
+以下情况全部抛 `TypeError`：
 
-其他情况抛 `TypeError`：
-
+- 写入 `undefined`：`toValue: expected a value or null, got undefined`
 - 还没有 `keyPath`：`set keyPath before toValue; the value's type depends on it`
-- 类型和 `keyPath` 不对应：`toValue does not fit keyPath "position"`
-- `keyPath` 要颜色，给的不是：`toValue for keyPath "strokeColor" needs a color`
-- `keyPath` 要路径，给的不是：`toValue for keyPath "path" needs a UIBezierPath`
-- `keyPath` 要图片，给的不是：`toValue for keyPath "contents" needs a UIImage`
-- 给的不是数、结构体、颜色、路径、图片中的任何一种：`toValue needs a number, a CGPoint / CGSize / CGRect, a color, a UIBezierPath, or a UIImage`
+- `keyPath` 不可做动画：`this keyPath cannot be animated`
+- 数值、结构体和 `keyPath` 不对应：例如 `toValue (position) must be a CGPoint`、`toValue (opacity) must be a finite number, got …`
+- `keyPath` 要颜色，给的不是 `UIColor`（包括字符串和数字）：`toValue (strokeColor) color needs a UIColor`
+- `keyPath` 要路径，给的不是：`toValue (path) needs a UIBezierPath`
+- `keyPath` 要图片，给的不是：`toValue (contents) needs a UIImage`（若图片没有底层位图，抛 `toValue (contents): UIImage has no backing CGImage`）
 
 ## 示例
 
 ```js
 const stroke = CABasicAnimation.animationWithKeyPath('strokeColor');
-stroke.fromValue = 'systemBlue';
-stroke.toValue = '#FF2D55';
+stroke.fromValue = UIColor.systemBlueColor;
+stroke.toValue = UIColor.systemPinkColor;
 stroke.duration = 1;
-console.log(stroke.toValue);
+console.log(stroke.toValue instanceof UIColor);
 ```
 
-**效果**：加到形状图层上之后，描边颜色在 1 秒里从蓝色渐变到粉红色（**画面上的表现未在模拟器验证**）。控制台输出 `#FF2D55`：十六进制写法的颜色原样读回。
+**效果**：加到形状图层上之后，描边颜色在 1 秒里从蓝色渐变到粉红色（**画面上的表现未在模拟器验证**）。控制台输出 `true`：读回来是固定色的 `UIColor` 快照。
 
 ## 对应的 iOS API
 
-`CABasicAnimation.toValue`。ObjC 里要包成 `NSNumber`、`NSValue`、`CGColorRef`、`CGPathRef` 的值，这里直接写数、结构体、颜色字符串、`UIBezierPath`。
+`CABasicAnimation.toValue`。ObjC 里要包成 `NSNumber`、`NSValue`、`CGColorRef`、`CGPathRef` 的值，这里直接写数、结构体、`UIColor`、`UIBezierPath`。
 
 ## 参见
 
 - [`fromValue`](fromvalue.md)：起点值
 - [`byValue`](byvalue.md)：变化量
-- [颜色](../ui-color.md)：颜色值的写法
+- [`UIColor`](../ui-color.md)：颜色对象与用法

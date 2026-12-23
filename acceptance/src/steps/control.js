@@ -62,7 +62,6 @@ export function stepControl(ctx) {
       /** @param {() => void} callback */
       const tryAdd = (callback) => {
         try {
-          // @ts-expect-error names starting with @ are reserved by the runtime
           probe.addEventListener('@reserved', callback);
           return '没抛';
         } catch (err) {

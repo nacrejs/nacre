@@ -24,7 +24,7 @@
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -37,7 +37,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 2. 余额卡片：两行字合成一个元素，名字是「余额」，值是金额
   const caption = new UILabel();
   caption.text = '余额';
-  caption.textColor = 'secondaryLabel';
+  caption.textColor = UIColor.secondaryLabelColor;
   const amount = new UILabel();
   amount.text = '¥1,280.00';
   amount.font = UIFont.boldSystemFontOfSize(22);
@@ -228,7 +228,7 @@ confirm.setTitle('退出登录', { forState: ['normal'] });
 const sheet = new UIStackView([message, confirm]);
 sheet.axis = 'vertical';
 sheet.spacing = 12;
-sheet.backgroundColor = 'secondarySystemBackground';
+sheet.backgroundColor = UIColor.secondarySystemBackgroundColor;
 sheet.frame = new CGRect(24, 200, 320, 140);
 sheet.accessibilityViewIsModal = true;
 page.view.addSubview(sheet);   // 直接加在页面的根视图上

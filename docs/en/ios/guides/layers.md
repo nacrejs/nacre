@@ -17,7 +17,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -30,7 +30,7 @@ application.addEventListener('sceneconnect', (e) => {
 
   // 2. Gradient layer: purple at the top left to pink at the bottom right
   const gradient = new CAGradientLayer();
-  gradient.colors = ['#5856D6', '#FF2D55'];
+  gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
   gradient.startPoint = new CGPoint(0, 0);
   gradient.endPoint = new CGPoint(1, 1);
   gradient.frame = card.bounds;       // You set a sublayer's size yourself
@@ -47,7 +47,7 @@ application.addEventListener('sceneconnect', (e) => {
   const line = new CAShapeLayer();
   line.path = path;
   line.fillColor = null;              // Fills with black by default; remove it when you want only the line
-  line.strokeColor = 'white';
+  line.strokeColor = UIColor.whiteColor;
   line.lineWidth = 3;
   line.lineCap = 'round';
   line.lineJoin = 'round';
@@ -116,7 +116,7 @@ card.layer.maskedCorners = ['minXMinY', 'maxXMinY'];
 
 ```js
 card.layer.borderWidth = 2;
-card.layer.borderColor = '#5856D6';
+card.layer.borderColor = UIColor.systemIndigoColor;
 ```
 
 **Effect**: A 2 pt purple border appears around the card. The border follows the rounded corners.
@@ -128,8 +128,8 @@ Setting only `borderWidth` without a color gives a black border: `borderColor` d
 ## Adding a shadow
 
 ```js
-card.backgroundColor = 'systemBackground';
-card.layer.shadowColor = 'black';
+card.backgroundColor = UIColor.systemBackgroundColor;
+card.layer.shadowColor = UIColor.blackColor;
 card.layer.shadowOpacity = 0.25;
 card.layer.shadowRadius = 8;
 card.layer.shadowOffset = new CGSize(0, 4);
@@ -148,7 +148,7 @@ The shadow is drawn outside the layer's bounds. `clipsToBounds = true` clips eve
 ```js
 const outer = new UIView();
 outer.frame = new CGRect(20, 300, 300, 160);
-outer.layer.shadowColor = 'black';
+outer.layer.shadowColor = UIColor.blackColor;
 outer.layer.shadowOpacity = 0.25;
 outer.layer.shadowRadius = 8;
 outer.layer.shadowOffset = new CGSize(0, 4);
@@ -156,7 +156,7 @@ page.view.addSubview(outer);
 
 const inner = new UIView();
 inner.frame = outer.bounds;
-inner.backgroundColor = 'systemBackground';
+inner.backgroundColor = UIColor.systemBackgroundColor;
 inner.layer.cornerRadius = 16;
 inner.clipsToBounds = true;
 outer.addSubview(inner);
@@ -168,7 +168,7 @@ outer.addSubview(inner);
 
 ```js
 const gradient = new CAGradientLayer();
-gradient.colors = ['#5856D6', '#FF2D55'];
+gradient.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient.frame = card.bounds;
 card.layer.insertSublayer(gradient, { atIndex: 0 });
 ```
@@ -185,7 +185,7 @@ card.layer.insertSublayer(gradient, { atIndex: 0 });
 
 ```js
 const gradient2 = new CAGradientLayer();
-gradient2.colors = ['#5856D6', '#FF2D55', '#FF9500'];
+gradient2.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor, UIColor.systemOrangeColor];
 gradient2.startPoint = new CGPoint(0, 0.5);   // Midpoint of the left edge
 gradient2.endPoint = new CGPoint(1, 0.5);     // Midpoint of the right edge
 gradient2.locations = [0, 0.3, 1];
@@ -208,7 +208,7 @@ path.addLineToPoint(new CGPoint(168, 96));
 const line = new CAShapeLayer();
 line.path = path;
 line.fillColor = null;
-line.strokeColor = 'systemBlue';
+line.strokeColor = UIColor.systemBlueColor;
 line.lineWidth = 3;
 line.frame = card.bounds;
 card.layer.addSublayer(line);
@@ -236,7 +236,7 @@ pie.closePath();
 
 const wedge = new CAShapeLayer();
 wedge.path = pie;
-wedge.fillColor = 'systemOrange';
+wedge.fillColor = UIColor.systemOrangeColor;
 wedge.frame = card.bounds;
 card.layer.addSublayer(wedge);
 ```
@@ -255,7 +255,7 @@ const circle = UIBezierPath.bezierPathWithArcCenter(new CGPoint(150, 80), {
 const ring = new CAShapeLayer();
 ring.path = circle;
 ring.fillColor = null;
-ring.strokeColor = 'systemGreen';
+ring.strokeColor = UIColor.systemGreenColor;
 ring.lineWidth = 8;
 ring.lineCap = 'round';
 ring.strokeEnd = 0.6;
@@ -273,7 +273,7 @@ To update the progress later, change `strokeEnd` directly. If the layer has alre
 const line2 = new CAShapeLayer();
 line2.path = UIBezierPath.bezierPathWithRect(new CGRect(20, 20, 260, 120));
 line2.fillColor = null;
-line2.strokeColor = 'systemGray';
+line2.strokeColor = UIColor.systemGrayColor;
 line2.lineWidth = 1;
 line2.lineDashPattern = [6, 3];
 line2.frame = card.bounds;
@@ -349,7 +349,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 
 const gradient3 = new CAGradientLayer();
-gradient3.colors = ['#34C759', '#007AFF'];
+gradient3.colors = [UIColor.systemGreenColor, UIColor.systemBlueColor];
 gradient3.frame = new CGRect(0, 0, width, height);
 banner.layer.addSublayer(gradient3);
 ```
@@ -362,7 +362,7 @@ After your own code changes constraints or `frame`, set the sublayer's size agai
 
 ```js
 const gradient4 = new CAGradientLayer();
-gradient4.colors = ['#5856D6', '#FF2D55'];
+gradient4.colors = [UIColor.systemIndigoColor, UIColor.systemPinkColor];
 gradient4.frame = card.bounds;
 card.layer.addSublayer(gradient4);
 
@@ -386,7 +386,7 @@ The three `CATransaction` lines turn off the implicit animation for this change.
 card.layer.borderWidth = 2;
 
 function applyColors() {
-  card.layer.borderColor = 'label';
+  card.layer.borderColor = UIColor.labelColor;
 }
 applyColors();
 card.addEventListener('traitchange', applyColors);
@@ -394,7 +394,7 @@ card.addEventListener('traitchange', applyColors);
 
 **Effect**: The border is black in light mode and white in dark mode. After the system switches modes, the callback runs and the border changes to the color for the new mode.
 
-The callback still writes `'label'`. Each time it is written, the runtime resolves it again using the card's mode at that moment.
+The callback still writes `UIColor.labelColor`. Each time it is written, the runtime resolves it again into a `CGColor` snapshot for the appearance at that moment.
 
 ## See also
 

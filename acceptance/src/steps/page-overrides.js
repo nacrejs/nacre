@@ -1,3 +1,5 @@
+import { iosMajor } from '../support.js';
+
 // A page's override points: orientation and the status bar; the scene's geometry and rotation.
 // (Appear and disappear have long existed, in appearance.js)
 //
@@ -38,7 +40,12 @@ export async function stepPageOverrides(ctx) {
   // default excludes upside down, which doesn't match the measurement)
   assert('supportedInterfaceOrientations 默认：四个方向',
          page.supportedInterfaceOrientations.join(','), 'portrait,portraitUpsideDown,landscapeLeft,landscapeRight');
-  assert('prefersInterfaceOrientationLocked 默认 false', page.prefersInterfaceOrientationLocked, false);
+  if (iosMajor() >= 26) {
+    assert('prefersInterfaceOrientationLocked 默认 false', page.prefersInterfaceOrientationLocked, false);
+  } else {
+    assert('prefersInterfaceOrientationLocked 在 iOS 26 以下为 undefined',
+           page.prefersInterfaceOrientationLocked, undefined);
+  }
   assert('prefersStatusBarHidden 默认 false', page.prefersStatusBarHidden, false);
   assert('preferredStatusBarStyle 默认 default', page.preferredStatusBarStyle, 'default');
   assert('preferredInterfaceOrientationForPresentation 默认是一个方向名',
@@ -60,8 +67,10 @@ export async function stepPageOverrides(ctx) {
   page.preferredInterfaceOrientationForPresentation = 'landscapeRight';
   assert('preferredInterfaceOrientationForPresentation 写得进去',
          page.preferredInterfaceOrientationForPresentation, 'landscapeRight');
-  page.prefersInterfaceOrientationLocked = true;
-  assert('prefersInterfaceOrientationLocked 写得进去', page.prefersInterfaceOrientationLocked, true);
+  if (iosMajor() >= 26) {
+    page.prefersInterfaceOrientationLocked = true;
+    assert('prefersInterfaceOrientationLocked 写得进去', page.prefersInterfaceOrientationLocked, true);
+  }
   page.prefersStatusBarHidden = /** @type {any} */ (1);
   assert('prefersStatusBarHidden 按布尔转', page.prefersStatusBarHidden, true);
   page.preferredStatusBarStyle = 'lightContent';
@@ -69,9 +78,15 @@ export async function stepPageOverrides(ctx) {
   page.preferredStatusBarStyle = /** @type {any} */ ('purple');
   assert('preferredStatusBarStyle 写错：不变', page.preferredStatusBarStyle, 'lightContent');
   for (const name of /** @type {const} */ (['setNeedsUpdateOfSupportedInterfaceOrientations',
-                                             'setNeedsStatusBarAppearanceUpdate',
-                                             'setNeedsUpdateOfPrefersInterfaceOrientationLocked'])) {
+                                             'setNeedsStatusBarAppearanceUpdate'])) {
     assert(name + '() 能调', thrown(() => page[name]()), '没抛');
+  }
+  if (iosMajor() >= 26) {
+    assert('setNeedsUpdateOfPrefersInterfaceOrientationLocked() 能调',
+           thrown(() => page.setNeedsUpdateOfPrefersInterfaceOrientationLocked?.()), '没抛');
+  } else {
+    assert('setNeedsUpdateOfPrefersInterfaceOrientationLocked 在 iOS 26 以下为 undefined',
+           page.setNeedsUpdateOfPrefersInterfaceOrientationLocked, undefined);
   }
 
   const nav = new UINavigationController(new UIViewController());
@@ -114,20 +129,27 @@ export async function stepPageOverrides(ctx) {
     await host.dismissViewController({ animated: false });
   }
   {
-    // Inside a navigation controller: the system listens to the page the navigation controller
-    // shows
+    // Inside a navigation controller: when the navigation controller hasn't overridden it, the
+    // system listens to the page the navigation controller shows
     const top = new UIViewController();
     const stack = new UINavigationController(top);
     stack.modalPresentationStyle = 'fullScreen';
     await host.presentViewController(stack, { animated: false });
-    stack.prefersStatusBarHidden = true;
-    await sleep(500);
-    console.log('  设在导航控制器上：状态栏藏没藏 = ' + bar.isStatusBarHidden);
-    stack.prefersStatusBarHidden = false;
     top.prefersStatusBarHidden = true;
     assert('导航控制器里：设在它显示的页面上，状态栏藏起来了',
            await until(() => bar.isStatusBarHidden, 2000), true);
     top.prefersStatusBarHidden = false;
+    await host.dismissViewController({ animated: false });
+  }
+  {
+    const child = new UIViewController();
+    const ownStack = new UINavigationController(child);
+    ownStack.modalPresentationStyle = 'fullScreen';
+    await host.presentViewController(ownStack, { animated: false });
+    ownStack.prefersStatusBarHidden = true;
+    await sleep(500);
+    console.log('  设在导航控制器上：状态栏藏没藏 = ' + bar.isStatusBarHidden);
+    ownStack.prefersStatusBarHidden = false;
     await host.dismissViewController({ animated: false });
   }
 
@@ -135,8 +157,15 @@ export async function stepPageOverrides(ctx) {
   const geometry = scene.effectiveGeometry;
   assert('effectiveGeometry 是 UIWindowSceneGeometry', geometry instanceof UIWindowSceneGeometry, true);
   assert('现在是竖屏', geometry.interfaceOrientation, 'portrait');
-  assert('isInterfaceOrientationLocked 是布尔', typeof geometry.isInterfaceOrientationLocked, 'boolean');
-  assert('isInteractivelyResizing 是 false', geometry.isInteractivelyResizing, false);
+  if (iosMajor() >= 26) {
+    assert('isInterfaceOrientationLocked 是布尔', typeof geometry.isInterfaceOrientationLocked, 'boolean');
+    assert('isInteractivelyResizing 是 false', geometry.isInteractivelyResizing, false);
+  } else {
+    assert('isInterfaceOrientationLocked 在 iOS 26 以下为 undefined',
+           geometry.isInterfaceOrientationLocked, undefined);
+    assert('isInteractivelyResizing 在 iOS 26 以下为 undefined',
+           geometry.isInteractivelyResizing, undefined);
+  }
   assert('UIWindowSceneGeometry 不能 new', thrown(() => new (/** @type {any} */ (UIWindowSceneGeometry))()), 'TypeError');
 
   const prefs = new UIWindowSceneGeometryPreferencesIOS(['landscapeRight']);

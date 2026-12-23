@@ -39,6 +39,7 @@
     describeValue,
     enumNames,
     enumProperty,
+    kView,
     nativeCall,
     nativeClassCallObject,
     nativeClassObject,
@@ -48,6 +49,7 @@
     pageOf,
     parseColor,
     px,
+    reapplyStates,
     requireInstance,
     toInteger,
     toText,
@@ -347,6 +349,21 @@
       refreshMetrics(standIn, page, view);
     },
   });
+  {
+    const fontScalingState = Object.getOwnPropertyDescriptor(TextView.prototype, 'fontScaling');
+    Object.defineProperty(TextView.prototype, 'fontScaling', {
+      get: fontScalingState.get,
+      set(v) {
+        fontScalingState.set.call(this, v);
+        const activity = this[kView].activity;
+        if (activity !== null && typeof this.text !== 'string') {
+          reapplyStates(this, pageOf(activity), ['text']);
+        }
+      },
+      enumerable: false,
+      configurable: true,
+    });
+  }
 
   // Letter spacing, in em (multiples of the font size)
   defineViewState(TextView, 'letterSpacing', {

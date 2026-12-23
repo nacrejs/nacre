@@ -10,7 +10,7 @@
 // scroll view zooming, a view's tintColor and maskView, the views on either side of a text field,
 // and the smart quotes group of keyboard settings.
 
-import { enumIgnored, ENUM_IGNORED } from '../support.js';
+import { enumIgnored, ENUM_IGNORED, iosMajor } from '../support.js';
 
 // If a group of assertions throws partway through, only that group is lost; the ones after it
 // are unaffected
@@ -111,7 +111,7 @@ export function stepViewAdditions(ctx) {
       o.maskView = before;
       assert('UIView.maskView 写回原值不抛', true, true);
     }
-    assert('UIView.tintColor 读出来是颜色的字符串或 null', o.tintColor === null || typeof o.tintColor === 'string', true);
+    assert('UIView.tintColor 读出来是 UIColor 或 null', o.tintColor === null || o.tintColor instanceof UIColor, true);
     {
       const before = o.tintColor;
       o.tintColor = before;
@@ -351,11 +351,15 @@ export function stepViewAdditions(ctx) {
       o.allowedWritingToolsResultOptions = before;
       assert('UITextField.allowedWritingToolsResultOptions 写回原值，读到的不变', o.allowedWritingToolsResultOptions.join(','), before.join(','));
     }
-    assert('UITextField.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
-    {
-      const before = o.allowsNumberPadPopover;
-      o.allowsNumberPadPopover = before;
-      assert('UITextField.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+    if (iosMajor() >= 26) {
+      assert('UITextField.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
+      {
+        const before = o.allowsNumberPadPopover;
+        o.allowsNumberPadPopover = before;
+        assert('UITextField.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+      }
+    } else {
+      assert('UITextField.allowsNumberPadPopover 在 iOS 26 以下为 undefined', o.allowsNumberPadPopover, undefined);
     }
   });
 
@@ -440,11 +444,15 @@ export function stepViewAdditions(ctx) {
       o.mathExpressionCompletionType = before;
       assert('UITextView.mathExpressionCompletionType 写回原值，读到的不变', o.mathExpressionCompletionType, before);
     }
-    assert('UITextView.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
-    {
-      const before = o.allowsNumberPadPopover;
-      o.allowsNumberPadPopover = before;
-      assert('UITextView.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+    if (iosMajor() >= 26) {
+      assert('UITextView.allowsNumberPadPopover 读出来是布尔', typeof o.allowsNumberPadPopover, 'boolean');
+      {
+        const before = o.allowsNumberPadPopover;
+        o.allowsNumberPadPopover = before;
+        assert('UITextView.allowsNumberPadPopover 写回原值，读到的不变', o.allowsNumberPadPopover, before);
+      }
+    } else {
+      assert('UITextView.allowsNumberPadPopover 在 iOS 26 以下为 undefined', o.allowsNumberPadPopover, undefined);
     }
   });
 
@@ -486,8 +494,15 @@ export function stepViewAdditions(ctx) {
     const parent = new UIView();
     const child = new UIView();
     parent.addSubview(child);
-    parent.tintColor = 'systemRed';
-    assert('tintColor 写颜色名，原样读回', parent.tintColor, 'systemRed');
+    parent.tintColor = UIColor.systemRedColor;
+    assert('tintColor 写 UIColor，原样读回', parent.tintColor === UIColor.systemRedColor, true);
+    assert('tintColor 写字符串抛 TypeError',
+           thrown(() => { parent.tintColor = /** @type {any} */ ('systemRed'); }), 'TypeError');
+    assert('tintColor 写错后保持原值', parent.tintColor === UIColor.systemRedColor, true);
+    parent.tintColor = null;
+    const resetTint = /** @type {UIColor | null} */ (parent.tintColor);
+    assert('tintColor 写 null 后读出 UIColor 或 null',
+           resetTint === null || resetTint instanceof UIColor, true);
     assert('tintAdjustmentMode 是三个名字里的一个',
            ['automatic', 'normal', 'dimmed'].includes(parent.tintAdjustmentMode), true);
     parent.tintAdjustmentMode = 'dimmed';
@@ -498,8 +513,8 @@ export function stepViewAdditions(ctx) {
     // Subclasses have them too: UIScrollView and UITextField are UIViews, and these members are
     // attached to UIView's prototype
     const field = new UITextField();
-    field.tintColor = '#00ff00';
-    assert('子类上也能用 tintColor', field.tintColor, '#00ff00');
+    field.tintColor = UIColor.systemGreenColor;
+    assert('子类上也能用 tintColor', field.tintColor === UIColor.systemGreenColor, true);
   });
 
   group('视图的 maskView 和输入框两边的视图：对象属性', () => {

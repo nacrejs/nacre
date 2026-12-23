@@ -5,11 +5,11 @@ native: UINavigationItem.subtitle
 
 # `UINavigationItem`：`subtitle` 属性
 
-**`subtitle`** 属性是导航条标题下面的一行小字。
+**`subtitle`** 属性是导航条标题下面的一行小字（iOS 26 起）。
 
 ## 值
 
-字符串，或者 `null`。
+`string | null | undefined`。在 iOS 26 及以上系统为字符串或 `null`；低于 iOS 26 时读取返回 `undefined`（写入不会产生原生效果）。
 
 - 可读，可写。
 - 默认值是 `null`，没有副标题。

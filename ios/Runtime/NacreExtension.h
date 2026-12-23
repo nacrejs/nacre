@@ -33,6 +33,7 @@
 #include <string>
 #include <vector>
 
+#include "NativeBinding.h"
 #include "NativeObjectRef.h"
 
 // Nullability: unmarked pointers below are all "never null"; the ones that may be null are marked
@@ -108,6 +109,19 @@ typedef void (^NacreAsyncDone)(NacreAsyncResult* result);
 namespace nacre_bridge {
 
 // ---- JSON ----
+inline NSString* NSStringFromUtf16(const std::u16string& s) {
+  return [NSString stringWithCharacters:reinterpret_cast<const unichar*>(s.data())
+                                 length:static_cast<NSUInteger>(s.size())];
+}
+
+inline std::u16string Utf16FromNSString(NSString* _Nullable s) {
+  if (s == nil || s.length == 0) return {};
+  std::u16string out(static_cast<size_t>(s.length), 0);
+  [s getCharacters:reinterpret_cast<unichar*>(out.data())
+             range:NSMakeRange(0, s.length)];
+  return out;
+}
+
 // Values crossing the bridge are all JSON text. Capabilities use this to decode the argsJSON they
 // receive
 id _Nullable DecodeJSON(const std::string& json);
@@ -212,13 +226,18 @@ NSString* JoinEnumNames(NSDictionary<NSString*, NSNumber*>* table);
 /// Error message for a wrong enum value, listing all the allowed values
 std::string EnumError(NSString* what, id _Nullable given, NSString* choices);
 
+static inline std::string NacreUTF8(NSString* _Nullable s) {
+  const char* utf8 = s.UTF8String;
+  return utf8 != nullptr ? std::string(utf8) : std::string();
+}
+
 /// A synchronous error (the sentence written into error) throws TypeError by default. To throw
 /// another class, wrap it with this:
 ///   *error = NacreNamedError(@"RangeError", message);
 ///   *error = NacreNamedError(@"InvalidStateError", message);   // DOMException
 /// The leading \x01 is a marker the engine recognizes (kNamedErrorMarker in core/engine/Engine.h)
-static inline std::string NacreNamedError(NSString* name, NSString* message) {
-  return std::string(1, '\x01') + name.UTF8String + '\x01' + message.UTF8String;
+static inline std::string NacreNamedError(NSString* _Nullable name, NSString* _Nullable message) {
+  return std::string(1, '\x01') + NacreUTF8(name) + '\x01' + NacreUTF8(message);
 }
 // ---- Registering capability domains ----
 //
@@ -375,6 +394,14 @@ struct NacreDomain {
   NacreSubscribed (*_Nullable subscribe)(id object, NSString* type, BOOL on, std::string* error) = nullptr;
 };
 void NacreRegisterDomain(const NacreDomain& domain);
+
+// Direct V8 class / extension registration for native-bound classes (called from +load).
+void NacreRegisterNativeClass(nacre::NativeClassDef def);
+void NacreExtendNativeClass(const char* className,
+                            std::vector<nacre::NativePropertyDef> properties,
+                            std::vector<nacre::NativeMethodDef> methods,
+                            std::vector<nacre::NativePropertyDef> staticProperties = {},
+                            std::vector<nacre::NativeMethodDef> staticMethods = {});
 
 // ---- Event output ----
 // "Something happened natively; tell JS". Dispatched one turn later, like the core's other events.

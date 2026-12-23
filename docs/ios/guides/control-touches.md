@@ -29,19 +29,19 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   // 1. 创建控件。它本身不显示任何内容，底色和圆角用视图的属性设
   const card = new UIControl();
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
   card.layer.cornerRadius = 10;
 
   // 2. 在控件里放一行文字。文字不接收触摸，触摸由 card 处理
   const label = new UILabel();
   label.text = '点了 0 次';
-  label.textColor = 'white';
+  label.textColor = UIColor.whiteColor;
   label.isUserInteractionEnabled = false;
   card.addSubview(label);
 
@@ -134,10 +134,10 @@ card.addEventListener('touchupinside', () => {
 
 ```js
 card.addEventListener('touchdown', () => {
-  card.backgroundColor = 'systemTeal';
+  card.backgroundColor = UIColor.systemTealColor;
 });
 card.addEventListener('touchupinside', () => {
-  card.backgroundColor = 'systemGreen';
+  card.backgroundColor = UIColor.systemGreenColor;
 });
 ```
 
@@ -380,7 +380,7 @@ function makeTappable(onTap) {
 const row = makeTappable(() => {
   console.log('点了这一行');
 });
-row.backgroundColor = 'secondarySystemBackground';
+row.backgroundColor = UIColor.secondarySystemBackgroundColor;
 row.translatesAutoresizingMaskIntoConstraints = false;
 page.view.addSubview(row);
 NSLayoutConstraint.activateConstraints([

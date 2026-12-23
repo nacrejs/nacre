@@ -22,7 +22,7 @@ native: UIView.alpha
 - 读回来的值和写入的值可能有微小差别：写 `0.6`，读回 `0.6000000238418579`。比较时要留容差。
 - 写入 0 到 1 以外的数时的结果，**未在模拟器验证**。
 - 按 iOS 的规则，`alpha` 低于 0.01 的视图不接收触摸，触摸落到它后面的视图上。所以不能用 `alpha = 0` 做一个「看不见但能点」的区域；要这样做，保持 `alpha` 为 1，把 `backgroundColor` 设成 `null`。**这两条未在模拟器验证。**
-- 只想让底色半透明、子视图不受影响，把透明度写在颜色里：`backgroundColor = 'rgba(88, 86, 214, 0.5)'`。
+- 只想让底色半透明、子视图不受影响，把透明度写在颜色里：`backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 })`。
 - 能带动画，见 [`UIView.animateWithDuration()`](animatewithduration.md)。
 
 ### 写错时

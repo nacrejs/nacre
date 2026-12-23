@@ -19,6 +19,7 @@
     nativeCallObject,
     nativeGet,
     nativeSet,
+    removeEventListenerOn,
     requireNative,
     native,
   } = ctx;
@@ -209,8 +210,13 @@
   // the native layer is notified - otherwise a Response whose body was never read would pin the
   // NSData in memory forever. If the request has not finished downloading, the native layer stops
   // it as well: a stream abandoned halfway through reading ends up here
-  const bodyRegistry = new FinalizationRegistry((requestId) => {
-    native.fetchRelease(requestId);
+  const bodyRegistry = new FinalizationRegistry((entry) => {
+    if (typeof entry === 'number') {
+      native.fetchRelease(entry);
+      return;
+    }
+    native.fetchRelease(entry.requestId);
+    entry.detach();
   });
 
   // Objects whose body is being read. The Promise returned by a read does not hold the Response, so
@@ -253,7 +259,16 @@
       pulling: false,        // a call asking the source for data is in flight
       closing: false,        // the source says there is no more; close once what remains in queue has been read
       spent: false,          // the local Blob has already been handed out
+      onSettled: null,       // removes abort listener from the owning signal when the body finishes
     };
+  }
+
+  function settleAbort(body) {
+    const fn = body.onSettled;
+    if (fn !== null) {
+      body.onSettled = null;
+      fn();
+    }
   }
 
   // ---- Internal stream operations. All change state synchronously and never throw ----
@@ -269,6 +284,7 @@
     if (body.phase !== 'readable') return;
     body.phase = 'closed';
     body.closing = false;
+    settleAbort(body);
     for (const request of body.requests.splice(0)) {
       request.resolve({ done: true, value: undefined });
     }
@@ -280,6 +296,7 @@
     body.phase = 'errored';
     body.error = error;
     body.queue.length = 0;   // after an error, chunks not yet read are no longer given (same as the Web)
+    settleAbort(body);
     for (const request of body.requests.splice(0)) request.reject(error);
     settleReaderClosed(body, error);
   }
@@ -597,7 +614,10 @@
     }
     const result = native.fetchReadBody(body.requestId, kind);
     reading.add(target);
-    const done = () => { reading.delete(target); };
+    const done = () => {
+      reading.delete(target);
+      settleAbort(body);
+    };
     // Handle both branches: nobody holds this derived Promise, so a rejection left unhandled on it
     // would be reported as an unhandled rejection. The caller still gets result itself
     result.then(done, done);
@@ -782,12 +802,24 @@
     // than this request, and must not keep the Response alive because of it (that would keep the
     // native data from ever being released)
     let bodyRef = null;
+    let onAbort = null;
+    let detach = null;
     if (signal !== null) {
-      addEventListenerOn(signal, 'abort', () => {
+      onAbort = () => {
+        onAbort = null;
         native.fetchCancel(requestId);
         const body = bodyRef === null ? undefined : bodyRef.deref();
         if (body !== undefined) abortBody(body);
-      }, { once: true });
+      };
+      addEventListenerOn(signal, 'abort', onAbort, { once: true });
+      const signalRef = new WeakRef(signal);
+      detach = () => {
+        const fn = onAbort;
+        if (fn === null) return;
+        onAbort = null;
+        const sig = signalRef.deref();
+        if (sig !== undefined) removeEventListenerOn(sig, 'abort', fn);
+      };
     }
 
     return promise.then((info) => {
@@ -798,14 +830,18 @@
       res[kResponseInit].url = info.url;
       if (req.method !== 'HEAD' && !NULL_BODY_STATUS.has(info.status)) {
         const body = makeBody(res, null, requestId);
+        body.onSettled = detach;
         res[kBody] = body;
         if (signal !== null) bodyRef = new WeakRef(body);
+      } else if (detach !== null) {
+        detach();
+        detach = null;
       }
-      // The native NSData lives and dies with this Response. The third argument is the unregister
-      // token: when the stream is cancel()ed the data is released on the spot, without waiting for
-      // collection
-      bodyRegistry.register(res, requestId, res);
+      bodyRegistry.register(res, detach === null ? requestId : { requestId, detach }, res);
       return res;
+    }, (err) => {
+      if (detach !== null) detach();
+      throw err;
     });
   });
 })

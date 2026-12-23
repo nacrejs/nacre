@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/photos",
-  "version": "0.0.6-rc.2",
+  "version": "0.1.0-rc.3",
   "description": "Photos for Nacre: pick images from the photo library and save images to it. Installing it adds PHPickerViewController and PHPhotoLibrary",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",
@@ -16,8 +16,8 @@
     "NacrePhotos.xcframework"
   ],
   "peerDependencies": {
-    "@nacrejs/ios": "0.0.6-rc.2",
-    "@nacrejs/types": "0.0.6-rc.2"
+    "@nacrejs/ios": "0.1.0-rc.3",
+    "@nacrejs/types": "0.1.0-rc.3"
   },
   "publishConfig": {
     "access": "public",

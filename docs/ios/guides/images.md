@@ -19,7 +19,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -34,7 +34,7 @@ application.addEventListener('sceneconnect', (e) => {
   iv.contentMode = 'scaleAspectFit';
 
   // 4. 给图标上色
-  iv.tintColor = 'systemPink';
+  iv.tintColor = UIColor.systemPinkColor;
 
   // 5. 放到页面上：位置在正中，宽高各 120 pt
   iv.translatesAutoresizingMaskIntoConstraints = false;
@@ -94,14 +94,14 @@ iv.contentMode = 'scaleAspectFit';
 
 ```js
 iv.image = UIImage.systemImageNamed('star.fill');
-iv.tintColor = '#FF3B30';
-console.log(iv.tintColor);
+iv.tintColor = UIColor.systemRedColor;
+console.log(iv.tintColor === UIColor.systemRedColor);
 ```
 
 **效果**
 
 - 星形显示为红色。**未在模拟器验证。**
-- 控制台输出 `#FF3B30`。写入的颜色字符串原样读回。
+- 控制台输出 `true`。写入的 `UIColor` 对象原样读回。
 
 `tintColor` 只对模板图起作用：图片里不透明的部分全部显示成 `tintColor`。SF Symbols 的图标在图片视图里按模板图处理。自己的图片默认显示原来的颜色，要让它也按 `tintColor` 上色，先转成模板图：
 
@@ -109,7 +109,7 @@ console.log(iv.tintColor);
 const mark = UIImage.imageNamed('JS/assets/dot');
 if (mark) {
   iv.image = mark.imageWithRenderingMode('alwaysTemplate');
-  iv.tintColor = 'systemGreen';
+  iv.tintColor = UIColor.systemGreenColor;
 }
 ```
 
@@ -311,7 +311,7 @@ if (photo) {
 const cover = new UIImageView();
 cover.contentMode = 'scaleAspectFill';
 cover.clipsToBounds = true;
-cover.backgroundColor = 'secondarySystemBackground';   // 图片到达之前的占位底色
+cover.backgroundColor = UIColor.secondarySystemBackgroundColor;   // 图片到达之前的占位底色
 cover.translatesAutoresizingMaskIntoConstraints = false;
 page.view.addSubview(cover);
 

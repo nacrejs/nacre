@@ -60,12 +60,12 @@ If `view` already has a superview, it is first removed from that superview. **No
 const page = new UIView();
 const a = new UIView();
 a.frame = new CGRect(40, 300, 120, 120);
-a.backgroundColor = 'systemRed';
+a.backgroundColor = UIColor.systemRedColor;
 page.addSubview(a);
 
 const c = new UIView();
 c.frame = new CGRect(70, 330, 120, 120);
-c.backgroundColor = 'systemOrange';
+c.backgroundColor = UIColor.systemOrangeColor;
 page.insertSubview(c, { belowSubview: a });
 console.log(page.subviews[0] === c);
 ```

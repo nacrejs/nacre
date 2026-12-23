@@ -18,7 +18,7 @@ application.addEventListener('sceneconnect', (e) => {
   // Create the window and view controller. Every app needs these lines
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -97,13 +97,13 @@ Like writing `isOn`, `setOn()` does not fire `change`.
 ### Change the switch's colors
 
 ```js
-sw.onTintColor = '#5856D6';
-sw.thumbTintColor = '#FFFFFF';
+sw.onTintColor = UIColor.systemIndigoColor;
+sw.thumbTintColor = UIColor.whiteColor;
 ```
 
-**Effect** (not verified in the simulator): When on, the track is purple and the knob is white.
+**Effect** (not verified in the simulator): When on, the track is indigo and the knob is white.
 
-Writing `null` to either property returns it to the system default color. For how to write colors, see [Colors](../api/ui-color.md).
+Writing `null` to either property returns it to the system default color. For `UIColor` objects and usage, see [`UIColor`](../api/ui-color.md).
 
 ### Make the switch untappable
 
@@ -193,9 +193,9 @@ console.log(slider.value);
 ### Change the slider's colors
 
 ```js
-slider.minimumTrackTintColor = '#FF9500';
-slider.maximumTrackTintColor = 'systemGray';
-slider.thumbTintColor = '#FFFFFF';
+slider.minimumTrackTintColor = UIColor.systemOrangeColor;
+slider.maximumTrackTintColor = UIColor.systemGrayColor;
+slider.thumbTintColor = UIColor.whiteColor;
 ```
 
 **Effect** (not verified in the simulator): The track to the left of the knob is orange, the track to the right is gray, and the knob is white.
@@ -302,4 +302,4 @@ stepper.addEventListener('change', () => {
 - [`UISwitch`](../api/ui-switch.md), [`UISlider`](../api/ui-slider.md), [`UIStepper`](../api/ui-stepper.md): all properties and methods
 - [`UIControl`](../api/ui-control.md): `isEnabled` and all control events
 - [`UIStackView`](../api/ui-stack-view.md): arrange controls in a row or column
-- [Colors](../api/ui-color.md): how to write color strings
+- [`UIColor`](../api/ui-color.md): `UIColor` objects and usage

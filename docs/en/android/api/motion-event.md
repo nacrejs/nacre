@@ -8,7 +8,7 @@ status: partial
 
 A **`MotionEvent`** represents one touch: which fingers are on the screen at this moment, where each is, how hard each presses, which one has just been pressed down or just lifted, and the time it happened.
 
-It is the event object of the four view events [`touchstart`](view/touchstart-event.md), [`touchmove`](view/touchmove-event.md), [`touchend`](view/touchend-event.md) and [`touchcancel`](view/touchcancel-event.md). When a [`GestureDetector`](gesture-detector.md) recognizes a gesture, the [`motionEvent`](gesture-detector-event/motionevent.md) on the event is also one.
+It is the event object of the four view events [`touchstart`](view/touchstart-event.md), [`touchmove`](view/touchmove-event.md), [`touchend`](view/touchend-event.md) and [`touchcancel`](view/touchcancel-event.md). When a [`GestureDetector`](gesture-detector.md) recognizes a gesture, the [`motionEvent`](gesture-detector-event/motionevent.md) on the event is also one, and so is [`motionEvent`](touch-intercept-event/motionevent.md) when a [`ViewGroup`](view-group.md) dispatches [`touchintercept`](view-group/touchintercept-event.md).
 
 Positions and lengths are in [dp](units.md). Times are in milliseconds, on the same clock as `performance.now()`, so they can be subtracted directly.
 

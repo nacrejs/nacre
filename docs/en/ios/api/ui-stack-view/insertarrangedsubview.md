@@ -55,7 +55,7 @@ const row = new UIStackView([red, orange, teal]);
 row.distribution = 'fillEqually';
 
 const purple = new UIView();
-purple.backgroundColor = 'systemPurple';
+purple.backgroundColor = UIColor.systemPurpleColor;
 row.insertArrangedSubview(purple, { atIndex: 1 });
 ```
 

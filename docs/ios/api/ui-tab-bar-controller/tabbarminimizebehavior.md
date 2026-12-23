@@ -5,11 +5,11 @@ native: UITabBarController.tabBarMinimizeBehavior
 
 # `UITabBarController`：`tabBarMinimizeBehavior` 属性
 
-**`tabBarMinimizeBehavior`** 属性决定页面内容滚动时，标签栏要不要收成一小条，给内容让出地方。
+**`tabBarMinimizeBehavior`** 属性决定页面内容滚动时，标签栏要不要收成一小条，给内容让出地方（iOS 26 起）。
 
 ## 值
 
-字符串。四种效果都**未在模拟器验证**，描述来自 Apple 的文档：
+`UITabBarMinimizeBehavior | undefined`。在 iOS 26 及以上系统为下面四个字符串之一；低于 iOS 26 时读取返回 `undefined`（写入不会产生原生效果）。四种效果都**未在模拟器验证**，描述来自 Apple 的文档：
 
 | 取值 | 效果 |
 | --- | --- |
@@ -38,7 +38,7 @@ console.log(tabs.tabBarMinimizeBehavior);
 
 ## 对应的 iOS API
 
-`UITabBarController.tabBarMinimizeBehavior`。`UITabBarMinimizeBehaviorOnScrollDown` 写成 `'onScrollDown'`，其余同理。
+`UITabBarController.tabBarMinimizeBehavior`（iOS 26 起）。`UITabBarMinimizeBehaviorOnScrollDown` 写成 `'onScrollDown'`，其余同理。
 
 ## 参见
 

@@ -44,7 +44,7 @@ status: partial
 | [`isManualHitTestingEnabled`](ui-view-property-animator/ismanualhittestingenabled.md) | 触摸按视图在屏幕上此刻的位置判断 |
 | [`scrubsLinearly`](ui-view-property-animator/scrubslinearly.md) | 拖动进度时视图匀速移动，还是按速度曲线移动 |
 | [`pausesOnCompletion`](ui-view-property-animator/pausesoncompletion.md) | 播完时停在终点等着，不结束 |
-| [`flushUpdates`](ui-view-property-animator/flushupdates.md) | 动画开始和结束时，先把还没生效的布局改动生效 |
+| [`flushUpdates`](ui-view-property-animator/flushupdates.md) | 动画开始和结束时，先把还没生效的布局改动生效（iOS 26 起） |
 
 ## 实例方法
 
@@ -104,13 +104,13 @@ status: partial
 application.addEventListener('sceneconnect', (e) => {
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
   const box = new UIView();
   box.frame = new CGRect(40, 200, 80, 80);
-  box.backgroundColor = 'systemOrange';
+  box.backgroundColor = UIColor.systemOrangeColor;
   page.view.addSubview(box);
 
   const animator = new UIViewPropertyAnimator(1, {

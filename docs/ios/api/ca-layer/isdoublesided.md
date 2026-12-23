@@ -25,12 +25,12 @@ native: CALayer.doubleSided
 ```js
 const front = new CALayer();
 front.frame = new CGRect(60, 160, 200, 120);
-front.backgroundColor = 'systemBlue';
+front.backgroundColor = UIColor.systemBlueColor;
 front.isDoubleSided = false;
 
 const back = new CALayer();
 back.frame = new CGRect(60, 160, 200, 120);
-back.backgroundColor = 'systemOrange';
+back.backgroundColor = UIColor.systemOrangeColor;
 back.isDoubleSided = false;
 back.transform = CATransform3D.rotation(Math.PI, 0, 1, 0);
 

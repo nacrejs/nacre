@@ -18,7 +18,7 @@ application.addEventListener('sceneconnect', (e) => {
   // 建窗口和页面。每个 App 都要有这几行
   const win = new UIWindow(e.scene);
   const page = new UIViewController();
-  page.view.backgroundColor = 'systemBackground';
+  page.view.backgroundColor = UIColor.systemBackgroundColor;
   win.rootViewController = page;
   win.makeKeyAndVisible();
 
@@ -97,13 +97,13 @@ console.log(sw.isOn);
 ### 换开关的颜色
 
 ```js
-sw.onTintColor = '#5856D6';
-sw.thumbTintColor = '#FFFFFF';
+sw.onTintColor = UIColor.systemIndigoColor;
+sw.thumbTintColor = UIColor.whiteColor;
 ```
 
-**效果**（未在模拟器验证）：开着的时候轨道是紫色，圆钮是白色。
+**效果**（未在模拟器验证）：开着的时候轨道是靛紫色，圆钮是白色。
 
-两个属性写 `null` 都回到系统默认的颜色。颜色的写法见[颜色](../api/ui-color.md)。
+两个属性写 `null` 都回到系统默认的颜色。颜色对象与用法见 [`UIColor`](../api/ui-color.md)。
 
 ### 让开关不能点
 
@@ -193,9 +193,9 @@ console.log(slider.value);
 ### 换滑块的颜色
 
 ```js
-slider.minimumTrackTintColor = '#FF9500';
-slider.maximumTrackTintColor = 'systemGray';
-slider.thumbTintColor = '#FFFFFF';
+slider.minimumTrackTintColor = UIColor.systemOrangeColor;
+slider.maximumTrackTintColor = UIColor.systemGrayColor;
+slider.thumbTintColor = UIColor.whiteColor;
 ```
 
 **效果**（未在模拟器验证）：圆钮左边那一段轨道是橙色，右边那一段是灰色，圆钮是白色。
@@ -302,4 +302,4 @@ stepper.addEventListener('change', () => {
 - [`UISwitch`](../api/ui-switch.md)、[`UISlider`](../api/ui-slider.md)、[`UIStepper`](../api/ui-stepper.md)：全部属性和方法
 - [`UIControl`](../api/ui-control.md)：`isEnabled`、全部控件事件
 - [`UIStackView`](../api/ui-stack-view.md)：把控件排成一行或一列
-- [颜色](../api/ui-color.md)：颜色字符串的写法
+- [`UIColor`](../api/ui-color.md)：颜色对象与用法

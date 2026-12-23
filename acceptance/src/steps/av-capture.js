@@ -1,4 +1,4 @@
-import { customEventWorks, enumIgnored, ENUM_IGNORED } from '../support.js';
+import { customEventWorks, enumIgnored, ENUM_IGNORED, isSimulator } from '../support.js';
 // Camera preview and barcode scanning: the AVCaptureSession group (capability package
 // @nacrejs/av-capture).
 //
@@ -133,6 +133,10 @@ export async function stepAvCapture(ctx) {
 
   // ---- Finding a camera ----
   const device = AVCaptureDevice.defaultDeviceWithMediaType('video');
+  if (device === null && isSimulator()) {
+    console.log('  ! 模拟器没有摄像头硬件，取默认摄像头及后续摄像头设置未验证');
+    return;
+  }
   assert('摄像头：默认的摄像头找得到', device instanceof AVCaptureDevice, true);
   if (device === null) return;
   assert('摄像头：再找一次是同一个对象', AVCaptureDevice.defaultDeviceWithMediaType('video'), device);

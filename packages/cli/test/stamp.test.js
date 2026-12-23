@@ -194,6 +194,46 @@ test('iOS: a capability package added, updated or removed: generated again each 
   assert.equal(p.regenerations(), 4);
 });
 
+test('iOS: rebuilding @nacrejs/ios xcframework with same version regenerates ios/', () => {
+  const p = iosProject();
+  assert.equal(p.run().status, 0);
+  assert.equal(p.regenerations(), 1);
+  write(path.join(p.pkg, 'Nacre.xcframework', 'Info.plist'), '<plist version="2"/>\n');
+  const rebuilt = p.run();
+  assert.equal(rebuilt.status, 0, rebuilt.stderr);
+  assert.equal(p.regenerations(), 2);
+  assert.match(rebuilt.stdout, /@nacrejs\/ios/);
+});
+
+test('iOS: rebuilding local capability xcframework and vendoredFrameworks with same version copies updated binaries', () => {
+  const p = iosProject();
+  const cap = fakeCapability(p.dir, '@acme/fake');
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="1"/>\n');
+  const capManifest = JSON.parse(fs.readFileSync(path.join(cap, 'nacre-ios.json'), 'utf8'));
+  fs.writeFileSync(path.join(cap, 'nacre-ios.json'),
+                   JSON.stringify({ ...capManifest, vendoredFrameworks: ['vendor/RiskSDK.xcframework'] }));
+
+  assert.equal(p.run().status, 0);
+  assert.equal(p.regenerations(), 1);
+
+  // Rebuild main xcframework in place without changing version or manifest
+  write(path.join(cap, 'NacreFake.xcframework', 'ios-arm64', 'NacreFake.framework', 'NacreFake'), 'binary-v2');
+  const out1 = p.run();
+  assert.equal(out1.status, 0, out1.stderr);
+  assert.equal(p.regenerations(), 2);
+  assert.match(out1.stdout, /@acme\/fake/);
+  assert.equal(fs.readFileSync(path.join(p.dir, 'ios', 'NacreFake.xcframework', 'ios-arm64', 'NacreFake.framework', 'NacreFake'), 'utf8'),
+               'binary-v2');
+
+  // Rebuild vendored xcframework in place without changing version or manifest
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="2-updated"/>\n');
+  const out2 = p.run();
+  assert.equal(out2.status, 0, out2.stderr);
+  assert.equal(p.regenerations(), 3);
+  assert.equal(fs.readFileSync(path.join(p.dir, 'ios', 'RiskSDK.xcframework', 'Info.plist'), 'utf8'),
+               '<plist build="2-updated"/>\n');
+});
+
 test('iOS: ios/ deleted, or the stamp deleted: generated again', () => {
   const p = iosProject();
   assert.equal(p.run().status, 0);
@@ -242,6 +282,47 @@ test('iOS: run generates again in the runtime mode generate used last time', () 
   assert.match(fs.readFileSync(path.join(p.dir, 'ios', 'project.yml'), 'utf8'), /projectReferences:/);
 });
 
+test('iOS: source mode ignores @nacrejs/ios and target-bearing capability xcframeworks, but tracks vendoredFrameworks', () => {
+  const p = iosProject();
+  const cap = fakeCapability(p.dir, '@acme/fake', { target: 'NacreFake' });
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="1"/>\n');
+  const capManifest = JSON.parse(fs.readFileSync(path.join(cap, 'nacre-ios.json'), 'utf8'));
+  fs.writeFileSync(path.join(cap, 'nacre-ios.json'),
+                   JSON.stringify({ ...capManifest, target: 'NacreFake', vendoredFrameworks: ['vendor/RiskSDK.xcframework'] }));
+
+  const generated = nacre(['generate', p.dir, '--runtime=source'], { env: p.stub.env, host: MAC });
+  assert.equal(generated.status, 0, generated.stderr);
+  assert.equal(p.regenerations(), 1);
+
+  // Rebuilding Nacre.xcframework or a target-bearing capability xcframework does not trigger regeneration in source mode
+  write(path.join(p.pkg, 'Nacre.xcframework', 'Info.plist'), '<plist version="2"/>\n');
+  write(path.join(cap, 'NacreFake.xcframework', 'Info.plist'), '<plist build="2"/>\n');
+  const noRegen = p.run();
+  assert.equal(noRegen.status, 0, noRegen.stderr);
+  assert.equal(p.regenerations(), 1);
+  assert.match(noRegen.stdout, /ios\/ is up to date/);
+
+  // Rebuilding a vendored framework DOES still trigger regeneration in source mode
+  write(path.join(cap, 'vendor', 'RiskSDK.xcframework', 'Info.plist'), '<plist build="2"/>\n');
+  const regen = p.run();
+  assert.equal(regen.status, 0, regen.stderr);
+  assert.equal(p.regenerations(), 2);
+});
+
+test('iOS: iosArtifactStates skips degenerate "." / outside paths and tracks valid "..name" paths', () => {
+  const { iosArtifactStates } = require('../lib/common.js');
+  const pkgDir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'nacre-art-'));
+  write(path.join(pkgDir, 'pkg-file.txt'), 'outside-sentinel');
+  write(path.join(pkgDir, '..weird.xcframework', 'Info.plist'), '<plist/>');
+  const states = iosArtifactStates(pkgDir, {
+    xcframework: '.',
+    vendoredFrameworks: ['../escape.xcframework', '..weird.xcframework'],
+  });
+  assert.equal(states['pkg-file.txt'], undefined);
+  assert.equal(states['../escape.xcframework'], undefined);
+  assert.ok(states['..weird.xcframework/Info.plist']);
+});
+
 // ---- Android: the same rules ----
 
 test('Android: only the JS entry changed: not generated again, the new JS is copied', () => {
@@ -285,6 +366,7 @@ test('Android: icon-foreground.png or assets/ changed: generated again', () => {
 test('Android: the installed @nacrejs/android or a native module package updated: generated again', () => {
   const p = androidProject();
   assert.equal(p.run().status, 0);
+  assert.equal('artifacts' in stampOf(p.dir, 'android').packages['@nacrejs/android'], false);
   p.mark();
   fs.writeFileSync(path.join(p.pkg, 'package.json'), JSON.stringify({ name: '@nacrejs/android', version: '2.0.0' }));
   assert.equal(p.run().status, 0);
