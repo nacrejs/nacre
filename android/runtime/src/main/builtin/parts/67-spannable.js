@@ -185,30 +185,37 @@
     }
   }
 
+  // Computes the updated boundary position matching AOSP SpannableStringBuilder#updatedIntervalBound.
+  function updatedIntervalBound(pos, repStart, repEnd, repLen, isPoint) {
+    if (pos < repStart) return pos;
+    if (pos > repEnd) return pos + (repLen - (repEnd - repStart));
+    // Pure insertion: only POINT advances across newly inserted characters.
+    if (repStart === repEnd) return isPoint ? repStart + repLen : repStart;
+    if (repLen === 0) return repStart;
+    if (isPoint) return pos > repStart ? repStart + repLen : repStart;
+    return pos === repEnd ? repStart + repLen : repStart;
+  }
+
   // Adjusts existing span [start, end] markers when replacing [repStart, repEnd] with replacement of length repLen,
-  // matching Android SpannableStringBuilder's inclusive/exclusive boundary flags.
+  // matching Android SpannableStringBuilder#change boundary and SPAN_EXCLUSIVE_EXCLUSIVE removal rules.
   function adjustSpans(entries, repStart, repEnd, repLen) {
-    const delta = repLen - (repEnd - repStart);
+    if (repEnd === repStart && repLen === 0) return entries;
+    const textIsRemoved = repLen === 0;
     const keep = [];
     for (const entry of entries) {
-      const startIncl = entry.flags.startsWith('inclusive');
-      const endIncl = entry.flags.endsWith('Inclusive');
-      let s = entry.start;
-      let e = entry.end;
-      if (s > repEnd) {
-        s += delta;
-      } else if (s > repStart || (s === repStart && repStart === repEnd && !startIncl && repLen > 0)) {
-        s = repStart + repLen;
+      // Only exclusiveExclusive spans collapse to removal inside [repStart, repEnd] (AOSP removeSpansForChange).
+      if (repEnd > repStart &&
+          entry.flags === 'exclusiveExclusive' &&
+          entry.start >= repStart &&
+          entry.start < repEnd &&
+          entry.end <= repEnd &&
+          (textIsRemoved || entry.start > repStart || entry.end < repEnd)) {
+        continue;
       }
-      if (e > repEnd || (e === repEnd && endIncl && (repEnd > repStart || repLen > 0))) {
-        e += delta;
-      } else if (e > repStart) {
-        e = repStart;
-      }
-      s = Math.max(0, s);
-      e = Math.max(s, e);
-      // Remove previously non-empty spans that collapsed to empty after deletion/replacement.
-      if (repEnd > repStart && entry.end > entry.start && e === s) continue;
+      const startIsPoint = entry.flags.startsWith('exclusive');
+      const endIsPoint = entry.flags.endsWith('Inclusive');
+      const s = updatedIntervalBound(entry.start, repStart, repEnd, repLen, startIsPoint);
+      const e = Math.max(s, updatedIntervalBound(entry.end, repStart, repEnd, repLen, endIsPoint));
       entry.start = s;
       entry.end = e;
       keep.push(entry);

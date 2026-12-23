@@ -31,8 +31,8 @@ status: partial
 | `toString()` | 返回当前纯文本 |
 | `append(text, spans?, flags?)` | 在末尾追加文字，并可选附带单个 span 或 span 数组；返回 `this` |
 | `insert(where, text)` | 在 `where` 位置插入文字，按 span 标志自动调整区间；返回 `this` |
-| `delete(start, end)` | 删除 `[start, end)` 区间文字；返回 `this` |
-| `replace(start, end, text)` | 用 `text` 替换 `[start, end)` 区间；返回 `this` |
+| `delete(start, end)` | 删除 `[start, end)` 区间文字并按 AOSP 规则调整或移除 span；返回 `this` |
+| `replace(start, end, text)` | 用 `text` 替换 `[start, end)` 区间并按 AOSP 规则调整或移除 span；返回 `this` |
 | `setSpan(span, start, end, flags?)` | 把 span 设为覆盖 `[start, end)`；同一 span 会移到新区间。默认 `'exclusiveExclusive'` |
 | `removeSpan(span)` | 移除某个 span；返回 `this` |
 | `clearSpans()` | 移除全部 span（保留文字）；返回 `this` |
@@ -42,7 +42,7 @@ status: partial
 | `getSpanEnd(span)` | 返回 span 结束偏移，不在缓冲区里返回 `-1` |
 | `getSpanFlags(span)` | 返回 span 边界标志（`SpanFlag`），不在缓冲区里返回 `null` |
 
-`flags` 取值：`'exclusiveExclusive'`（默认）、`'exclusiveInclusive'`、`'inclusiveExclusive'`、`'inclusiveInclusive'`。
+`flags` 取值：`'exclusiveExclusive'`（默认）、`'exclusiveInclusive'`、`'inclusiveExclusive'`、`'inclusiveInclusive'`。当 `delete` 或非空 `replace` 使 span 坍缩到替换区间内时，遵循 `android.text.SpannableStringBuilder` 规则：仅 `'exclusiveExclusive'` span 会被自动移除，其余标志会按起止边界规则保留（或在整段非空 `replace` 时跟随新文本区间）。
 
 ## 示例
 

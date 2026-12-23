@@ -31,8 +31,8 @@ Creates an empty buffer, or initializes it with `text`.
 | `toString()` | Returns the plain text string |
 | `append(text, spans?, flags?)` | Appends `text` and optionally applies one span or an array of spans; returns `this` |
 | `insert(where, text)` | Inserts `text` at `where`, updating existing spans per their boundary flags; returns `this` |
-| `delete(start, end)` | Deletes `[start, end)`; returns `this` |
-| `replace(start, end, text)` | Replaces `[start, end)` with `text`; returns `this` |
+| `delete(start, end)` | Deletes `[start, end)` and updates or removes affected spans per AOSP rules; returns `this` |
+| `replace(start, end, text)` | Replaces `[start, end)` with `text` and updates or removes affected spans per AOSP rules; returns `this` |
 | `setSpan(span, start, end, flags?)` | Sets `span` on `[start, end)`; moves an existing span instead of duplicating. Defaults to `'exclusiveExclusive'` |
 | `removeSpan(span)` | Removes `span`; returns `this` |
 | `clearSpans()` | Removes all spans while keeping text; returns `this` |
@@ -42,7 +42,7 @@ Creates an empty buffer, or initializes it with `text`.
 | `getSpanEnd(span)` | End offset of `span`, or `-1` if not attached |
 | `getSpanFlags(span)` | Boundary flag (`SpanFlag`), or `null` if not attached |
 
-Supported `flags`: `'exclusiveExclusive'` (default), `'exclusiveInclusive'`, `'inclusiveExclusive'`, `'inclusiveInclusive'`.
+Supported `flags`: `'exclusiveExclusive'` (default), `'exclusiveInclusive'`, `'inclusiveExclusive'`, `'inclusiveInclusive'`. When `delete` or non-empty `replace` collapses a span inside the edited range, bounds follow `android.text.SpannableStringBuilder`: only `'exclusiveExclusive'` spans are automatically removed, while the other three flags remain attached with updated `MARK`/`POINT` bounds (and all four flags stay spanning the new text on an exact `[start, end)` non-empty `replace`).
 
 ## Examples
 

@@ -131,8 +131,8 @@ export async function stepSpannable(ctx) {
   for (const [flag, expStart, expEnd, expLongEnd] of /** @type {const} */ ([
     ['inclusiveInclusive', 1, 3, 4],
     ['exclusiveInclusive', 1, 3, 4],
-    ['inclusiveExclusive', -1, -1, -1],
-    ['exclusiveExclusive', -1, -1, -1],
+    ['inclusiveExclusive', 1, 3, 4],
+    ['exclusiveExclusive', 1, 3, 4],
   ])) {
     const b1 = new SpannableStringBuilder('abcd');
     const sp1 = new StyleSpan('bold');
@@ -148,32 +148,42 @@ export async function stepSpannable(ctx) {
     assert('replace(1,3,"XYZ") 不等长整段替换 [' + flag + ']',
            b2.getSpanStart(sp2) === expStart && b2.getSpanEnd(sp2) === expLongEnd, true);
   }
+  for (const [flag, expStart, expEnd] of /** @type {const} */ ([
+    ['inclusiveInclusive', 1, 1],
+    ['exclusiveInclusive', 1, 1],
+    ['inclusiveExclusive', 1, 1],
+    ['exclusiveExclusive', -1, -1],
+  ])) {
+    const bDelFlag = new SpannableStringBuilder('abcd');
+    const spDelFlag = new UnderlineSpan();
+    bDelFlag.setSpan(spDelFlag, 1, 3, flag);
+    bDelFlag.delete(1, 3);
+    assert('delete(1,3) 纯删除 [' + flag + ']',
+           bDelFlag.getSpanStart(spDelFlag) === expStart && bDelFlag.getSpanEnd(spDelFlag) === expEnd, true);
+  }
   {
     const bOverlap = new SpannableStringBuilder('abcd');
-    const inside = new StyleSpan('bold');
+    const insideExcl = new StyleSpan('bold');
+    const insideIncl = new ForegroundColorSpan('#112233');
     const left = new StyleSpan('italic');
     const right = new UnderlineSpan();
     const wrap = new StrikethroughSpan();
-    bOverlap.setSpan(inside, 1, 2, 'inclusiveInclusive');
+    bOverlap.setSpan(insideExcl, 1, 2, 'exclusiveExclusive');
+    bOverlap.setSpan(insideIncl, 1, 2, 'inclusiveInclusive');
     bOverlap.setSpan(left, 0, 2, 'exclusiveExclusive');
     bOverlap.setSpan(right, 2, 4, 'exclusiveExclusive');
     bOverlap.setSpan(wrap, 0, 4, 'exclusiveExclusive');
     bOverlap.replace(1, 3, 'XYZ');
-    assert('replace 吞并内部非空 span 后移除',
-           bOverlap.getSpanStart(inside) === -1 && bOverlap.getSpanEnd(inside) === -1, true);
+    assert('replace 吞并内部 exclusiveExclusive span 后移除',
+           bOverlap.getSpanStart(insideExcl) === -1 && bOverlap.getSpanEnd(insideExcl) === -1, true);
+    assert('replace 保留内部 inclusiveInclusive span 并扩展到新区间',
+           bOverlap.getSpanStart(insideIncl) === 1 && bOverlap.getSpanEnd(insideIncl) === 4, true);
     assert('replace 左跨区间缩回到 repStart',
            bOverlap.getSpanStart(left) === 0 && bOverlap.getSpanEnd(left) === 1, true);
     assert('replace 右跨区间退让到 repStart + repLen',
            bOverlap.getSpanStart(right) === 4 && bOverlap.getSpanEnd(right) === 5, true);
     assert('replace 包裹外部区间跟随扩容',
            bOverlap.getSpanStart(wrap) === 0 && bOverlap.getSpanEnd(wrap) === 5, true);
-
-    const bDel = new SpannableStringBuilder('abcd');
-    const gone = new StyleSpan('bold');
-    bDel.setSpan(gone, 1, 3, 'inclusiveInclusive');
-    bDel.delete(1, 3);
-    assert('delete 删空原非空 inclusiveInclusive span 后移除',
-           bDel.getSpanStart(gone) === -1 && bDel.getSpanEnd(gone) === -1, true);
   }
 
   // removeSpan / clearSpans / clear
