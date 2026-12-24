@@ -28,7 +28,7 @@ None.
 ## Description
 
 - `begin()` and `commit()` come in pairs.
-- Transactions can be nested. Settings not made in the inner one are inherited from the outer one. **Nesting is not verified in the simulator.**
+- Transactions can be nested. Settings not made in the inner one are inherited from the outer one (inheriting the outer `animationDuration()` is verified).
 
 ## Examples
 

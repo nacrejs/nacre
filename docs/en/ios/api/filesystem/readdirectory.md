@@ -25,7 +25,7 @@ A Promise that fulfills with an array of strings.
 
 - You get names, not full paths.
 - Only this level is listed; the contents of subdirectories are not included. The names of the subdirectories themselves are included.
-- The order of the names is **not verified in the simulator**; sort them yourself when you need a fixed order.
+- The order is arbitrary / unspecified filesystem order (verified in the simulator and on a device); sort the names yourself when you need a fixed order.
 - When the directory does not exist, the Promise is rejected with `name` set to `'NotFoundError'`. For other failure cases, see [What you get on failure](../filesystem.md#what-you-get-on-failure).
 
 ### Exceptions

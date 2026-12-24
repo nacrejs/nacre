@@ -23,7 +23,7 @@ The key name, a string.
 
 An array, or `null`.
 
-- Returns `null` when the key does not exist (**not verified in the simulator**).
+- Returns `null` when the key does not exist.
 - Returns `null` when the stored value is not an array.
 - The returned array is a copy; modifying it does not change the value in storage.
 

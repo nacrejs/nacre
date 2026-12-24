@@ -78,7 +78,7 @@ When parsing, `URL` normalizes the address, so the parts you read back may diffe
 | `https://a.com/a b` | `pathname` is `/a%20b` | Spaces in the path are encoded as `%20` |
 | `https://a.com/%7Eu` | `pathname` is `/%7Eu` | Parts that are already encoded are kept as-is and not encoded twice |
 
-How non-ASCII characters such as Chinese in the path are encoded is **not verified in the simulator**.
+Non-ASCII characters such as Chinese in the path are percent-encoded as UTF-8: for example, `/路径/子项` reads back as `/%E8%B7%AF%E5%BE%84/%E5%AD%90%E9%A1%B9` (verified in the simulator and on a device).
 
 Query parameters are encoded differently from the path: values written through [`URLSearchParams`](url-search-params.md) have spaces encoded as `+` and Chinese characters encoded as UTF-8 `%XX`. Writing `'中 文'` gives `%E4%B8%AD+%E6%96%87`, and reading it back gives `'中 文'` again.
 
@@ -120,7 +120,7 @@ The name and members are the same as the browser's `URL`. Where the behavior dif
 | --- | --- | --- |
 | Base for relative addresses | `location.href` or `document.baseURI` is commonly passed as the second argument | There is no `location`; you provide the base yourself |
 | `https://a.com\evil.com` (a backslash in the address) | The backslash is treated as `/`, and parsing succeeds | Parsing fails and throws `TypeError`. This comes from comparison testing against Chrome; there is no assertion for it in the acceptance tests |
-| `https://例え.jp` (a non-ASCII domain) | `hostname` is `xn--r8jz45g.jp` | `hostname` is `%E4%BE%8B%E3%81%88.jp`. This comes from comparison testing against Chrome; there is no assertion for it in the acceptance tests. Whether a request to such an address succeeds is **not verified in the simulator** |
+| `https://例え.jp` (a non-ASCII domain) | `hostname` is `xn--r8jz45g.jp` | `hostname` is lowercase UTF-8 percent-encoded as `%e4%be%8b%e3%81%88.jp` (verified in the simulator and on a device). Whether a request to such an address succeeds is **not verified in the simulator** |
 | `origin` of `ws:`, `wss:`, and `ftp:` addresses | Protocol plus host plus port | `'null'` |
 | Assigning to `search` or `hash` | Characters such as spaces are encoded | Written as-is, without encoding |
 

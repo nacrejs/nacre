@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - Defaults to `false`.
 - Writes are converted with `Boolean()` and never fail.
-- The effect is **not verified in the simulator**.
+- Reading and writing are verified; the visual damping effect is **not verified in the simulator**.
 
 ## Examples
 

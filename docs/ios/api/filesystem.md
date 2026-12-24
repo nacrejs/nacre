@@ -101,7 +101,7 @@ console.log(path.startsWith('/'));
 | `'TypeMismatchError'` | 文件名不合法 |
 | `'OperationError'` | 以上都不是。这时用 `cause.domain` 和 `cause.code` 区分 |
 
-这张表里只有 `'NotFoundError'` 在模拟器验证过，其余各行来自代码里的对应关系，**未在模拟器验证**。
+这张表里 `'NotFoundError'`、`'InvalidModificationError'` 和 `'OperationError'` 已在模拟器和真机验证，其余各行来自代码里的对应关系，**未在模拟器验证**。
 
 ```js
 async function readMissing() {

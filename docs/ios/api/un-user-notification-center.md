@@ -28,7 +28,7 @@ status: partial
 | [`UNNotificationResponse`](un-notification-response.md) | 用户对一条通知做的动作 |
 | [`UNNotificationSettings`](un-notification-settings.md) | 这个 App 的通知设置的一份快照 |
 
-这一组里成员的形状、参数怎么转换、写错时的报错，来自代码和验收用例。系统的行为（提示框、通知什么时候到、横幅的样子、两个事件什么时候来）来自 Apple 的头文件和文档，**都还没有在模拟器上验证**，各成员页逐处标出。
+这一组里成员的形状、参数怎么转换、写错时的报错，来自代码和验收用例。在真机（iPhone 14，iOS 27.2.1）上已验证 `requestAuthorizationWithOptions()` 弹出授权提示框及已授权后直接兑现 `true`、`getNotificationSettings()` 返回已授权的真实设置值、`addNotificationRequest()` 安排通知、`getPendingNotificationRequests()` 读回内容和触发器、同标识替换、`removePendingNotificationRequestsWithIdentifiers()` 立即移除待发请求以及 `setBadgeCount(0)` 兑现 `undefined`。实际送达后的横幅/声音/角标效果、`notification` / `notificationclick`（`UNNotificationResponse`）交互、以及在系统设置里改动后的效果仍**未在真机验证**，各成员页逐处标出。
 
 **继承关系**：`EventTarget` → `NSObject` → `UNUserNotificationCenter`
 

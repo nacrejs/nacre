@@ -20,7 +20,7 @@ native: UIToolbar.items
 - 工具条持有它的项。按钮放进 `items` 之后，App 不留变量，按钮和它的监听器也不会丢。
 - 没有变化事件：改它的只有 App 自己的代码。
 - 直接写 `items` 是立刻换掉，没有过渡。要动画用 [`setItems()`](setitems.md)。
-- 同一个按钮放进第二个工具条时不报错，两个工具条的 `items` 里都有它。画面上它出现在哪一个里**未在模拟器验证**。
+- 同一个按钮放进第二个工具条时不报错，两个工具条的 `items` 里都有它（已验证）。画面上它出现在哪一个里**未在模拟器验证**。
 
 按钮之间的空白用 `UIBarButtonItem.flexibleSpace()`（占满剩下的宽度，几个平分）和 `UIBarButtonItem.fixedSpace(width)`（宽 `width` pt）这两种项来占。
 

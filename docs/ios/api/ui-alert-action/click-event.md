@@ -25,7 +25,7 @@ action.addEventListener('click', (event) => { })
 - 只有被点的那个按钮派发，其余按钮什么都不派发。
 - 底部菜单里点菜单外面的空白处，等于点了取消样式的那个按钮，那个按钮派发（在 iPhone 上用 iOS 27.2 实测）。底部菜单没有取消样式的按钮时，点外面不派发任何事件，见[弹窗什么时候关](../ui-alert-controller.md#弹窗什么时候关)。
 - 禁用的按钮点不动，不派发。**未在模拟器验证。**
-- 用代码 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) 关掉弹窗，没有按钮派发。**未在模拟器验证。**
+- 用代码 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) 关掉弹窗，没有按钮派发 `click`（模拟器和真机 iPhone 14 均已验证）。
 - 回调不是在手指松开的那一刻执行的，而是稍后执行，见[回调的执行时机](../ui-control.md#回调的执行时机)。
 - 没有监听器的按钮也能点，点了只是把弹窗关掉。
 

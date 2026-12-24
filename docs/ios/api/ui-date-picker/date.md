@@ -16,7 +16,7 @@ native: UIDatePicker.date
 - 精确到毫秒：写进去的毫秒读回来不丢。[`minuteInterval`](minuteinterval.md) 不是 1 时会被取整，见 [`roundsToMinuteInterval`](roundstominuteinterval.md)。
 - 每次读得到一个新的 `Date` 对象，`picker.date !== picker.date`。改这个对象不影响选择器，要改选中的时刻就写 `date`。
 - 写入只接受 `Date`，不从字符串或时间戳转换。
-- 早于 [`minimumDate`](minimumdate.md) 或晚于 [`maximumDate`](maximumdate.md) 的值不报错，被改成最近的那个界限。
+- 早于 [`minimumDate`](minimumdate.md) 或晚于 [`maximumDate`](maximumdate.md) 的值不报错，会被同步钳位到最近的那个界限（已验证）。
 - `date` 是一个时刻，不带时区。选择器按设备的时区显示它。只选日期的模式下，取年月日用 `getFullYear()`、`getMonth()`、`getDate()`，不要拿两个 `date` 的毫秒数直接比较是不是同一天。
 - 在 `'countDownTimer'` 模式下，选中的时长不在 `date` 里，在 [`countDownDuration`](countdownduration.md) 里。
 

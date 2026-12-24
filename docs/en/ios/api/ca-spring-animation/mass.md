@@ -29,7 +29,7 @@ spring.mass = 3;
 console.log(spring.settlingDuration > before);
 ```
 
-**Result**: the console prints `true`: with more mass, it takes longer to come to rest. **Not verified in the simulator.**
+**Result**: the console prints `true`: with more mass, it takes longer to come to rest.
 
 ## Corresponding iOS API
 

@@ -20,7 +20,7 @@ A string, one of these three:
 - Readable and writable.
 - Defaults to `'off'` (verified by testing).
 - Call [`lockForConfiguration()`](lockforconfiguration.md) before writing it, and [`unlockForConfiguration()`](unlockforconfiguration.md) afterwards.
-- That the torch actually lights up after writing `'on'` or `'auto'` is **not verified on a device**.
+- That the torch actually turns on after writing `'on'` has been verified on a real device (iPhone 14, iOS 27.2.1); automatic switching by ambient light with `'auto'` is **not verified on a device**.
 - The app writes it itself, and there is no event when it changes.
 
 ### Invalid values
@@ -44,7 +44,7 @@ if (device !== null && device.hasTorch) {
 }
 ```
 
-**Effect**: turns the torch on if it's off and off if it's on, and prints the new value. The torch actually lighting up and going out is **not verified on a device**.
+**Effect**: turns the torch on if it's off and off if it's on, and prints the new value (turning on the hardware flashlight with `torchMode = 'on'` has been verified on a real iPhone 14, iOS 27.2.1).
 
 ## Corresponding iOS API
 

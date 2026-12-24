@@ -22,7 +22,7 @@ native: UIViewController.modalPresentationStyle
 | `'overCurrentContext'` | 同 `'currentContext'`，并且下面的页面仍然保留。**未在模拟器验证** |
 | `'popover'` | 气泡，从 [`popoverPresentationController`](popoverpresentationcontroller.md) 上写的来源弹出。在 iPhone 上，普通页面设成它，弹出来仍然是从底部升起的整屏高卡片 |
 | `'custom'` | 自定义转场。需要的能力还没有提供。**未在模拟器验证** |
-| `'none'` | 表示「不呈现」。不用于弹出页面。设成它再调 `presentViewController()` 会抛出包含 `NSInternalInconsistencyException` 的错误（实测） |
+| `'none'` | 表示「不呈现」。不用于弹出页面。设成它再调 `presentViewController()` 会抛出包含 `NSInternalInconsistencyException` 的错误（已在模拟器及真机实测）；若以 `{ animated: false }` 调用，在转场中途捕获异常后会使 UIKit 全局动画处于关闭状态、破坏后续动画（传 `{ animated: true }` 可避免破坏后续动画） |
 
 - 可读，可写。
 - 新建的页面读出来是 `'formSheet'`，不是 `'automatic'`：系统返回的是它选定的具体样式。不要拿读出的值和 `'automatic'` 比较。

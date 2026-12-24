@@ -33,7 +33,7 @@ submit.isHidden = true;
 console.log(page.navigationItem.rightBarButtonItems.length);
 ```
 
-**结果**：按钮从导航条上消失，控制台输出 `1`：它仍然在 `rightBarButtonItems` 里。消失的效果**未在模拟器验证**。
+**结果**：按钮从导航条上消失，控制台输出 `1`：它仍然在 `rightBarButtonItems` 里（已验证仍在 `rightBarButtonItems` 中）。消失的效果**未在模拟器验证**。
 
 ## 对应的 iOS API
 

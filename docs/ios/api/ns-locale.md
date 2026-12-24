@@ -142,7 +142,7 @@ function pickLanguage() {
 console.log(pickLanguage());
 ```
 
-**结果**：首选语言是 `zh-Hans-CN` 时，`new NSLocale('zh-Hans-CN')` 的 `scriptCode` 是 `'Hans'`，输出 `zh-Hans`。**未在模拟器验证。**
+**结果**：首选语言是 `zh-Hans-CN` 时，`new NSLocale('zh-Hans-CN')` 的 `scriptCode` 实测为 `'Hans'`；上面整段函数未在模拟器整体运行，按该值推算输出 `zh-Hans`。
 
 ## 对应的 iOS API
 

@@ -17,7 +17,7 @@ A boolean.
 | `false` | The constraint has no effect |
 
 - Readable and writable.
-- A new constraint is `false`: anchor methods only create constraints, they don't activate them. This default comes from UIKit's definition and is **not verified in the simulator**.
+- A new constraint is `false`: anchor methods only create constraints, they don't activate them.
 - Written values are converted with `Boolean()`.
 - On activation, the system stores the constraint on the nearest common ancestor of the views at its two ends; you can read it back from that view's [`constraints`](../ui-view/constraints.md).
 - Setting it doesn't change the view's `frame` right away; the system computes it on the next layout pass. To read the result immediately, call [`layoutIfNeeded()`](../ui-view/layoutifneeded.md) first.

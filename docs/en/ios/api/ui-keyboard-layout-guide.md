@@ -61,7 +61,7 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - With no keyboard, `bar` is 16 pt above the bottom edge of the safe area. This is asserted in the acceptance tests.
-- When a text field on the page gets focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it. When the keyboard is dismissed, it returns to its original position. Its position while the keyboard is shown is **not verified in the simulator**.
+- When a text field on the page gets focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it; when the keyboard is dismissed, it returns to its original position (soft keyboard appearance and `keyboardLayoutGuide` tracking have been confirmed on a physical device: iPhone 14, iOS 27.2.1).
 
 ## Corresponding iOS API
 

@@ -13,7 +13,7 @@ An array of numbers, or `null`. Each item is a fraction from 0 to 1: 0 is the st
 
 - Readable and writable.
 - Defaults to `null`, which distributes the colors evenly.
-- Should have the same number of items as [`colors`](colors.md). The effect when the counts differ is **not verified in the simulator**.
+- Should have the same number of items as [`colors`](colors.md). Mismatched counts do not crash or throw (verified); the visual effect is **not verified in the simulator**.
 
 ### Invalid values
 

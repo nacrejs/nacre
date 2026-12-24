@@ -66,7 +66,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting, settings.alertStyle);
 ```
 
-**效果**：输出授权状态、声音这一项的状态和通知的出现方式，比如 `authorized enabled banner`。具体的值**未在模拟器验证**。
+**效果**：输出授权状态、声音这一项的状态和通知的出现方式，比如 `authorized enabled banner`（在 iPhone 14，iOS 27.2.1 真机已授权后实测得到 `authorizationStatus: 'authorized'`、`soundSetting: 'enabled'`、`badgeSetting: 'enabled'`、`alertSetting: 'enabled'`、`notificationCenterSetting: 'enabled'`、`lockScreenSetting: 'enabled'`、`alertStyle: 'banner'`、`showPreviewsSetting: 'whenAuthenticated'`、`providesAppNotificationSettings: false`）。未授权状态或用户修改系统设置后的取值**未在真机验证**。
 
 ## 对应的 iOS API
 

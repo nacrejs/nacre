@@ -14,7 +14,7 @@ The **`subtitle`** property is a line of small text below the navigation bar's t
 - Readable and writable.
 - The default is `null`: no subtitle.
 - Values that are not strings are converted with `String()`; writing `null` or `undefined` gives `null`.
-- How it looks on screen is **not verified in the simulator**.
+- Verified on iOS 26 and later; how it looks on screen is **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 ## Examples

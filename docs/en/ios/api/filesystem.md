@@ -101,7 +101,7 @@ Values of `name`:
 | `'TypeMismatchError'` | The file name is invalid |
 | `'OperationError'` | None of the above. Use `cause.domain` and `cause.code` to tell cases apart |
 
-Of this table, only `'NotFoundError'` has been verified in the simulator. The other rows come from the mapping in the code and are **not verified in the simulator**.
+Of this table, `'NotFoundError'`, `'InvalidModificationError'`, and `'OperationError'` have been verified in the simulator and on a device. The other rows come from the mapping in the code and are **not verified in the simulator**.
 
 ```js
 async function readMissing() {

@@ -83,7 +83,7 @@ status: partial
 - **`addAnimation()` 调用之后，动画不是在这一行立刻开始。** 当前这段 JS 代码执行完、界面的修改交给系统之后，动画才开始播放。JS 一直在执行时，开始得晚：验收用例里测到过一次，`addAnimation()` 之后 751 毫秒动画才开始，因为这期间 JS 一直在运行别的代码。所以不要用 `setTimeout()` 估算动画何时结束，用 [`start`](ca-animation/start-event.md) 和 [`stop`](ca-animation/stop-event.md) 事件。在同一段代码里加的几个动画一起开始。
 - **图层保存的是动画对象的一份副本。** 加到图层上之后再改原来那个对象，正在播放的动画不变；`layer.animationForKey()` 读到的也不是原来那个对象。要改一个已经加上去的动画，重新建一个，用同一个 `forKey` 再加一次。
 - **事件派发给代码创建的那个对象**，不是副本。所以在原来的对象上监听，并且在 `addAnimation()` 之前加监听器。
-- 同一个图层上，同一个名字只能有一个动画。用已有的名字再加，原来的那个被移除并替换。**替换这一点未在模拟器验证。**
+- 同一个图层上，同一个名字只能有一个动画。用已有的名字再加，原来的那个被移除并替换，同时在旧动画对象上派发 `finished: false` 的 `stop` 事件。
 - `forKey` 给的名字用于之后查询和移除。不给名字的动画只能用 `removeAllAnimations()` 移除。
 - `layer.animationForKey()` 返回的副本和加进去的对象是同一个类：加的是 `CASpringAnimation`，读到的也是 `CASpringAnimation`。返回的对象只用来读，修改它的属性的结果没有定义。
 - `addAnimation()` 的第一个参数不是动画对象时抛 `TypeError: addAnimation: expects a CAAnimation`。

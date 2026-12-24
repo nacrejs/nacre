@@ -122,7 +122,7 @@ export async function stepViewLayerNavControls(ctx) {
     modalNone.modalPresentationStyle = 'none';
     let noneOutcome = 'presented';
     try {
-      await modalA.presentViewController(modalNone, { animated: false });
+      await modalA.presentViewController(modalNone, { animated: true });
       await sleep(60);
       await modalA.dismissViewController({ animated: false });
       await sleep(40);

@@ -300,7 +300,7 @@ application.addEventListener('sceneconnect', (e) => {
 - Tapping "Open" slides the second view controller up from the bottom of the screen; it covers the first one as a sheet.
 - When the slide-in animation ends, the console prints `The second view controller is fully shown`.
 - Tapping "Close" slides the sheet down and returns to the first view controller.
-- Without tapping "Close", you can also hold the sheet and drag it down to dismiss it.
+- Without tapping "Close", you can also hold the sheet and drag it down to dismiss it (confirmed with real touches on a physical device: iPhone 14, iOS 27.2.1).
 
 This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 

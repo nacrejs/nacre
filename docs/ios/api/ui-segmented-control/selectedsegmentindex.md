@@ -21,7 +21,7 @@ native: UISegmentedControl.selectedSegmentIndex
 
 ### 怎么得知它变了
 
-用户点了另一段时，控件派发 [`change`](../ui-control/change-event.md)。代码写入不派发：验收用例里写入之后 300 毫秒内没有收到 `change`。插入、删除段引起的下标变化也不派发。**插入、删除时不派发未在模拟器验证。**
+用户点了另一段时，控件派发 [`change`](../ui-control/change-event.md)。代码写入不派发：验收用例里写入之后 300 毫秒内没有收到 `change`。插入、删除段也不派发（已验证）。
 
 ### 写错时
 

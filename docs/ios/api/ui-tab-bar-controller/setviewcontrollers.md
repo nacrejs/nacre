@@ -32,7 +32,7 @@ setViewControllers(viewControllers, { animated })
 
 **`TypeError`**
 
-数组里有不是页面的原生对象。报错和原来的页面是否保持不变**未在模拟器验证**。
+数组里有不是页面的原生对象：抛 `TypeError`，且原来的页面保持不变（已验证）。
 
 ## 说明
 

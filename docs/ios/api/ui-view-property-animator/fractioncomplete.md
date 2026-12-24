@@ -15,7 +15,7 @@ native: UIViewPropertyAnimator.fractionComplete
 - 默认值是 0（实测）。
 - 动画走着时它每一帧都在变，没有事件通知。要逐帧读它，用 [`CADisplayLink`](../ca-display-link.md)。
 - 暂停时写进去的值读得回来（实测）。[`scrubsLinearly`](scrubslinearly.md) 决定视图在这个进度上的样子按直线算还是按速度曲线算。
-- 动画还没开始（[`state`](state.md) 是 `'inactive'`）时写它，动画进入 `'active'`、进度为写入的值且 `animations` 在这次赋值里立即执行（实测；此时若未先调 [`pauseAnimation()`](pauseanimation.md)，动画视图在 JS 侧读到的是目标终值而非插值中间态）。
+- 动画还没开始（[`state`](state.md) 是 `'inactive'`）时写它，`animations` 会在这次赋值里立即执行（实测；但在视图未参与当前屏渲染或未先 [`pauseAnimation()`](pauseanimation.md) 时，真机上 `state` 可能随即回到 `'inactive'` 且读到目标终值。要稳定停在某个进度拖动，先调 [`pauseAnimation()`](pauseanimation.md)）。
 - 动画走着时直接写 `0.5` 不抛异常且可读回 `0.5`（实测）；动画过程中的画面渐变效果**未在模拟器单独验证**。
 
 ### 写错时

@@ -17,7 +17,7 @@ function thrown(fn) {
 export async function stepLabelAndText(ctx) {
   const { assert, vc } = ctx;
   console.log('--- UILabel / UITextField / UITextView 补充验收 ---');
-  const host = ctx.section('UILabel / UITextField / UITextView 补充验收', 160);
+  const host = ctx.section('UILabel / UITextField / UITextView 补充验收', 240);
 
   // ===== 1. UILabel =====
   {
@@ -177,7 +177,7 @@ export async function stepLabelAndText(ctx) {
     host.addSubview(alField);
     NSLayoutConstraint.activateConstraints([
       alField.leadingAnchor.constraintEqualToAnchor(host.leadingAnchor, { constant: 16 }),
-      alField.topAnchor.constraintEqualToAnchor(host.topAnchor, { constant: 96 }),
+      alField.topAnchor.constraintEqualToAnchor(host.topAnchor, { constant: 86 }),
     ]);
     host.layoutIfNeeded();
     const emptyW = alField.frame.width;
@@ -195,6 +195,7 @@ export async function stepLabelAndText(ctx) {
 
     // Non-editing selectionchange / text write check
     const f2 = new UITextField();
+    f2.borderStyle = 'roundedRect';
     f2.frame = new CGRect(16, 128, 200, 34);
     f2.text = '0123456789';
     host.addSubview(f2);
@@ -252,7 +253,8 @@ export async function stepLabelAndText(ctx) {
     }
 
     // UITextView beforeinput on insertText/deleteBackward + selectionchange on text= + endEditing(true)
-    tv.frame = new CGRect(224, 96, 150, 60);
+    tv.frame = new CGRect(16, 170, 320, 60);
+    tv.backgroundColor = UIColor.secondarySystemBackgroundColor;
     tv.text = 'hello';
     host.addSubview(tv);
     let tvAsks = 0;

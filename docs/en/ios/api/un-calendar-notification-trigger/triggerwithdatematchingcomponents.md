@@ -60,7 +60,7 @@ const firstMonday = UNCalendarNotificationTrigger.triggerWithDateMatchingCompone
 console.log(everyMorning.repeats, firstMonday.repeats);
 ```
 
-**Result**: Prints `true false`. `everyMorning` is delivered at 8:30 every day; `firstMonday` is delivered once, at the next "9:00 on the first Monday of the month" (**not verified in the simulator**).
+**Result**: Prints `true false` (scheduling a request with this trigger and reading back `dateComponents` and `repeats` via `getPendingNotificationRequests()` have been verified on a real iPhone 14, iOS 27.2.1). `everyMorning` is delivered at 8:30 every day; `firstMonday` is delivered once, at the next "9:00 on the first Monday of the month" (actual delivery is **not verified on a device**).
 
 ## Corresponding iOS API
 

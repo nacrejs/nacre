@@ -13,7 +13,7 @@ An effect object, or `null`. The effect object is one of [`UIBlurEffect`](../ui-
 
 - Readable and writable.
 - The default is the effect given to the constructor, or `null` if none was given.
-- `null` means no effect: the effect view is just a container holding `contentView`. Setting it to `null` leaves `contentView` and its content unchanged. That the panel stops processing what's behind it is **not verified in the simulator**.
+- `null` means no effect: the effect view is just a container holding `contentView`. Setting it to `null` keeps `contentView` and its subviews intact (verified). That the panel stops processing what's behind it is **not verified in the simulator**.
 - Changing the effect leaves `contentView` and its content unchanged.
 
 Whether it reads back as the object you assigned depends on the kind of effect:

@@ -32,7 +32,7 @@ None (`undefined`).
 
 **`TypeError`**
 
-The array contains a native object that is not a view controller. The error message, and whether the original view controllers stay unchanged, are **not verified in the simulator**.
+The array contains a native object that is not a view controller: throws `TypeError`, and the existing `viewControllers` stay unchanged (verified).
 
 ## Description
 

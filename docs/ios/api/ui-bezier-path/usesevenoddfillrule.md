@@ -15,7 +15,7 @@ native: UIBezierPath.usesEvenOddFillRule
 - 默认值是 `false`。
 - `false`：用非零规则。`true`：用奇偶规则。两种规则的含义见 [`CAShapeLayer`](../ca-layer.md#cashapelayer) 的 `fillRule`。
 - 写入按 `Boolean(v)` 转换，所以 `'false'` 得到 `true`。
-- 它对 `containsPoint()` 结果的影响**未在模拟器验证**。
+- 它会改变嵌套或自相交形状的 `containsPoint()` 结果：例如嵌套矩形内部，`false`（非零规则）返回 `true`，`true`（奇偶规则）返回 `false`。
 
 > **注意**：这个属性不影响形状图层怎么填充。图层只看自己的 `fillRule`。
 

@@ -48,7 +48,7 @@ addEventListener('began', (event) => { })
 
 - 每次手势一次。之后是零次或多次 [`changed`](changed-event.md)，最后是 [`ended`](ended-event.md) 或 [`cancelled`](cancelled-event.md)。
 - 手势没被认出时不派发。比如长按没按够时间就抬起，或者按够之前手指移动超过了 `allowableMovement`。
-- 拖动、捏合、旋转、屏幕边缘拖动的派发**未在模拟器验证**。
+- 拖动、捏合、旋转的派发已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过；屏幕边缘拖动的派发**未在模拟器验证**。
 
 ## 示例
 

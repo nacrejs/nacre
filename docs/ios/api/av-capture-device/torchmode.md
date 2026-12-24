@@ -20,7 +20,7 @@ native: AVCaptureDevice.torchMode
 - 可读，可写。
 - 默认值是 `'off'`（实测）。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。
-- 写 `'on'` 和 `'auto'` 之后手电筒真的亮起来，**未在真机验证**。
+- 写 `'on'` 之后手电筒真的亮起来已在真机（iPhone 14，iOS 27.2.1）验证；写 `'auto'` 时按环境光自动开关**未在真机验证**。
 - 它由 App 自己写，变的时候没有事件。
 
 ### 写错时
@@ -44,7 +44,7 @@ if (device !== null && device.hasTorch) {
 }
 ```
 
-**效果**：手电筒关着时打开，开着时关上，控制台输出切换之后的值。手电筒亮灭**未在真机验证**。
+**效果**：手电筒关着时打开，开着时关上，控制台输出切换之后的值（`torchMode = 'on'` 点亮手电筒已在 iPhone 14，iOS 27.2.1 真机验证）。
 
 ## 对应的 iOS API
 

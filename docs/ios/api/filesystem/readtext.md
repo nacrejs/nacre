@@ -24,7 +24,7 @@ readText(path)
 Promise，兑现成文件的全部文本（字符串）。
 
 - 整个文件一次读进内存，没有分段读。
-- 文件内容不是合法的 UTF-8 时的结果**未在模拟器验证**。
+- 文件内容不是合法的 UTF-8 时 Promise 被拒绝，`name` 是 `'OperationError'`（`cause.code` 为 `261`，已在模拟器和真机验证）。
 - 文件不存在时 Promise 被拒绝，`name` 是 `'NotFoundError'`。其他失败的情况见[出错时得到什么](../filesystem.md#出错时得到什么)。
 
 ### 异常

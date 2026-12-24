@@ -25,7 +25,7 @@ A Promise that fulfills with an object (called `FileStat` in the type definition
 
 | Property | Type | Meaning |
 | --- | --- | --- |
-| `size` | `number` | The file's size in bytes. What this value means when the path is a directory is **not verified in the simulator** |
+| `size` | `number` | The file's size in bytes; when the path is a directory, this is the directory's own byte size (for example `128` measured; verified in the simulator and on a device) |
 | `isDirectory` | `boolean` | `true` for a directory, `false` for a file |
 | `modified` | `number` | The last modification time, as a timestamp in milliseconds. Use `new Date(info.modified)` to get a date |
 

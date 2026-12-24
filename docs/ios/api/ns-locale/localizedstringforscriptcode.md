@@ -21,7 +21,7 @@ localizedStringForScriptCode(scriptCode)
 
 ## 返回值
 
-字符串：这个代码的名字，用这个地区的语言写。认不出这个代码时可能是 `null`。**哪些代码给 `null` 未在模拟器验证。**
+字符串：这个代码的名字，用这个地区的语言写。认不出这个代码时返回 `null`（例如 `'INVALID_SCRIPT'` 实测返回 `null`）；标准的 ISO 未知文字代码 `'Zzzz'` 返回本地化标签（例如在 `zh-Hans-CN` 下返回 `'未知文字'`）。
 
 ## 异常
 

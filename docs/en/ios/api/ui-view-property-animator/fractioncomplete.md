@@ -15,7 +15,7 @@ A number, a ratio from 0 to 1.
 - Defaults to 0 (measured).
 - While the animation is moving, it changes every frame, with no event. To read it every frame, use [`CADisplayLink`](../ca-display-link.md).
 - A value written while paused reads back (measured). [`scrubsLinearly`](scrubslinearly.md) determines whether the views' appearance at that progress is computed along a straight line or along the timing curve.
-- Writing it before the animation has started ([`state`](state.md) is `'inactive'`) puts the animation into `'active'`, runs `animations` immediately during that assignment, and reads back the written `fractionComplete` (measured; without calling [`pauseAnimation()`](pauseanimation.md) first, reading the view property in JS gives the end target value rather than an interpolated midpoint).
+- Writing it before the animation has started ([`state`](state.md) is `'inactive'`) runs `animations` immediately during that assignment (measured; however, without calling [`pauseAnimation()`](pauseanimation.md) first—or when the animated view is offscreen on a real device—`state` may fall back to `'inactive'` and read the final target value. Call [`pauseAnimation()`](pauseanimation.md) first for reliable scrubbing).
 - Writing `0.5` while the animation is running does not throw and reads back `0.5` (measured); the on-screen scrub effect while running is **not separately verified in the simulator**.
 
 ### Invalid values

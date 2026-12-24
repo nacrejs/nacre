@@ -163,7 +163,7 @@ c.isActive = true;
 console.log(c.isActive);   // true
 ```
 
-**效果**：第一行输出 `false`，第二行输出 `true`。新建的约束默认不生效这一点来自 UIKit 的定义，**未在模拟器验证**。
+**效果**：第一行输出 `false`，第二行输出 `true`。
 
 激活有两种写法：
 

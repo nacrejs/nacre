@@ -21,7 +21,7 @@ None.
 
 A `Promise` that fulfills with the [authorization status](authorizationstatus.md) after the request, a string.
 
-- When the status is `'notDetermined'`, the system shows a prompt containing `NSLocationWhenInUseUsageDescription` from `nacre.config.json`. After the user chooses, the Promise fulfills with the new status. The prompt's appearance and options are determined by the system. **Not verified in the simulator.**
+- When the status is `'notDetermined'`, the system shows a prompt containing `NSLocationWhenInUseUsageDescription` from `nacre.config.json` (verified to open the system permission dialog on a real iPhone 14, iOS 27.2.1). After the user chooses, the Promise fulfills with the new status; the resolved outcome after user choice and the prompt options are **not verified on a device**.
 - When the status is no longer `'notDetermined'`, it fulfills immediately with the current status, without a prompt. The system asks each app only once.
 - If called several times at once, the prompt appears only once and all the Promises fulfill together.
 
@@ -57,7 +57,7 @@ manager.requestWhenInUseAuthorization().then((status) => {
 });
 ```
 
-**Effect**: when the status is already determined, prints the current status immediately. When the status is `'notDetermined'`, the system shows a prompt and the new status is printed after the user chooses (**not verified in the simulator**).
+**Effect**: when the status is already determined, prints the current status immediately. When the status is `'notDetermined'`, the system shows a prompt (verified on a real iPhone 14, iOS 27.2.1) and the new status is printed after the user chooses (the resolved outcome after user choice is **not verified on a device**).
 
 ## Corresponding iOS API
 

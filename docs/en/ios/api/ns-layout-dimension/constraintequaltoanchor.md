@@ -55,7 +55,7 @@ ratio.isActive = true;
 console.log(ratio.multiplier);
 ```
 
-**Effect**: `cover`'s height is equal to 9/16 of its width. The console prints `0.5625`. The on-screen effect of `multiplier` is **not verified in the simulator**.
+**Effect**: `cover`'s height is equal to 9/16 of its width. The console prints `0.5625`. Verified in layout: with a `100 pt` width and `multiplier: 9 / 16`, calling `layoutIfNeeded()` lays out the height to `~56.33 pt`.
 
 ## Corresponding iOS API
 

@@ -41,7 +41,7 @@ Settings of the current transaction, each with a getter and a setter:
 
 ## Implicit animations
 
-Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically adds a transition animation; this is called an implicit animation. The duration is the iOS default of 0.25 seconds (**the duration is not verified in the simulator**).
+Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically adds a transition animation; this is called an implicit animation. The duration is the iOS default of 0.25 seconds.
 
 ```js
 const shape = new CAShapeLayer();
@@ -65,7 +65,7 @@ When you build the whole UI in one go in the `sceneconnect` callback, no layer h
 
 Rules of transactions:
 
-- Transactions can be nested. Settings not made in the inner one are inherited from the outer one. **Nesting is not verified in the simulator.**
+- Transactions can be nested. Settings not made in the inner one are inherited from the outer one (inheriting the outer `animationDuration()` is verified).
 - The settings affect only implicit animations. Animations added with `addAnimation()` are not affected by `setDisableActions(true)` and play as usual.
 
 ## Examples

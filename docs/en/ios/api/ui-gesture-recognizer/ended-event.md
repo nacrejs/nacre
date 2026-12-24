@@ -47,7 +47,7 @@ Not cancelable: `preventDefault()` has no effect. The event fires only on the re
 
 - In the `ended` of a single-finger tap and in the `ended` when a single-finger long press is released, `numberOfTouches` is 1 (measured).
 - The `velocity` in a pan's `ended` is the velocity at the moment of release; read it here for a momentum animation. By the time the callback runs the gesture is over, so calling `velocityInView()` again does not get this value.
-- Firing for swipe, pan, pinch, rotation, and screen-edge pan is **not verified in the simulator**.
+- Firing for pan, pinch, and rotation has been checked with real touches on a physical device (iPhone 14, iOS 27.2.1); firing for swipe and screen-edge pan is **not verified in the simulator**.
 
 ## Examples
 

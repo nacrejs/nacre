@@ -13,7 +13,7 @@ native: "-[NacreRuntime startWithScriptsDirectory:] + /assets"
 
 - 只读。给它赋值抛 `TypeError`。
 - 在 App 运行期间不变，所以没有变化通知。
-- 项目没有 `assets/` 目录时，路径照样给出，目录不存在，读里面的文件得到被拒绝的 Promise。**未在模拟器验证。**
+- 读 `fs.assets` 下不存在的文件时 Promise 被拒绝，`name` 是 `'NotFoundError'`（`cause.code` 为 `260`，已在模拟器和真机验证）。项目没有 `assets/` 目录时路径是否照样给出，**未在模拟器验证**。
 
 目录里的文件是构建时从项目的 `assets/` 拷进 App 包的，和项目里的目录结构相同。用 [`readText()`](readtext.md)、[`readBytes()`](readbytes.md)、[`readDirectory()`](readdirectory.md)、[`stat()`](stat.md)、[`exists()`](exists.md) 读。
 

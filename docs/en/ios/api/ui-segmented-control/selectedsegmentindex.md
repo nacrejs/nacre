@@ -21,7 +21,7 @@ A number: an index.
 
 ### Observing changes
 
-When the user taps a different segment, the control fires [`change`](../ui-control/change-event.md). Writes from code do not fire it: in the acceptance tests, no `change` arrived within 300 milliseconds after a write. Index changes caused by inserting or removing segments do not fire it either. **That inserting and removing do not fire it is not verified in the simulator.**
+When the user taps a different segment, the control fires [`change`](../ui-control/change-event.md). Writes from code do not fire it: in the acceptance tests, no `change` arrived within 300 milliseconds after a write. Inserting or removing segments does not fire it either (verified).
 
 ### Invalid values
 

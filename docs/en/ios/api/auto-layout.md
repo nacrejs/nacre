@@ -163,7 +163,7 @@ c.isActive = true;
 console.log(c.isActive);   // true
 ```
 
-**Effect**: The first line prints `false` and the second prints `true`. That a new constraint is inactive by default comes from UIKit's definition and is **not verified in the simulator**.
+**Effect**: The first line prints `false` and the second prints `true`.
 
 There are two ways to activate:
 

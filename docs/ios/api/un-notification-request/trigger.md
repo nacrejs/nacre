@@ -35,7 +35,7 @@ for (const request of requests) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：每条还没到的通知输出一行标识和触发方式。
+**效果**：每条还没到的通知输出一行标识和触发方式（从 `getPendingNotificationRequests()` 读回并分辨 `UNTimeIntervalNotificationTrigger` 与 `UNCalendarNotificationTrigger` 已在真机 iPhone 14，iOS 27.2.1 验证）。
 
 ## 对应的 iOS API
 

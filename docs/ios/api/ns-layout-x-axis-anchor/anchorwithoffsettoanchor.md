@@ -29,7 +29,7 @@ anchorWithOffsetToAnchor(other)
 
 **`TypeError`**
 
-`other` 是另一种类型的锚点，或者不是锚点。报错信息和 [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md) 相同。**这一条未在模拟器验证。**
+`other` 是另一种类型的锚点（跨轴调用已实测抛错），或者不是锚点。报错信息和 [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md) 相同（完整报错文本与传非锚点的情况**未在模拟器验证**）。
 
 ## 示例
 

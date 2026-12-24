@@ -12,7 +12,7 @@ status: partial
 
 This package does one thing: take a photo with the system interface. Picking images from the photo library is a different package, `@nacrejs/photos`.
 
-> **Note:** Everything that happens after the camera interface is presented (what the interface looks like, the two events, the photo carried by the event) is currently **not verified in the simulator, and not yet verified on a device either**. The simulator has no camera and cannot take photos. The return values of the static methods, the defaults and reading/writing of the properties, and the errors for invalid values were verified in the acceptance tests in the simulator (iPhone Air, iOS 27.2).
+> **Note:** Opening the system camera interface has been verified on a real device (iPhone 14, iOS 27.2.1). What happens after taking a photo (the `pick` and `cancel` events, the photo carried by the event) and the unavailable-source `TypeError` when `sourceType = 'camera'` is rejected are currently **not verified on a device** (the simulator has no camera and cannot take photos). The return values of the static methods, the defaults and reading/writing of the properties, and the errors for invalid values were verified in the acceptance tests in the simulator (iPhone Air, iOS 27.2).
 
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIImagePickerController`
 
@@ -211,9 +211,9 @@ application.addEventListener('sceneconnect', (e) => {
 
 - Near the top left of the page is a button with blue text, "Take Photo".
 - In the simulator, tapping it prints `This device cannot take photos`, and the interface does not change.
-- On a device, tapping it (the following is **not verified**): the first time, the system's permission alert appears first; after the user allows it, the camera interface rises from the bottom and covers the whole screen.
-- Pressing the shutter and tapping "Use Photo" lowers the camera interface; the photo is shown, scaled to fit, in the 240 × 320 pt area below the button, and the console prints the photo's width and height.
-- Tapping "Cancel" lowers the camera interface, and the console prints `No photo taken`.
+- On a real device (iPhone 14, iOS 27.2.1), tapping it opens the camera interface (verified); the first-time system permission alert is **not verified on a device**.
+- Pressing the shutter and tapping "Use Photo" lowers the camera interface; the photo is shown, scaled to fit, in the 240 × 320 pt area below the button, and the console prints the photo's width and height (**not verified**).
+- Tapping "Cancel" lowers the camera interface, and the console prints `No photo taken` (**not verified**).
 
 This code has not been run as a whole.
 

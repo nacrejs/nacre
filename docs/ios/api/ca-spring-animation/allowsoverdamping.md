@@ -19,7 +19,7 @@ native: CASpringAnimation.allowsOverdamping
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 `Boolean()` 转换，不会出错。
-- 效果**未在模拟器验证**。
+- 读写已验证；对实际动画阻尼效果的影响**未在模拟器验证**。
 
 ## 示例
 

@@ -29,7 +29,7 @@ An [`NSLayoutDimension`](../ns-layout-dimension.md) that represents the distance
 
 **`TypeError`**
 
-`other` is a different kind of anchor, or not an anchor. The error message is the same as for [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md). **This case is not verified in the simulator.**
+`other` is a different kind of anchor (cross-axis calls were verified to throw), or not an anchor. The error message is the same as for [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md) (the exact error wording and passing a non-anchor are **not verified in the simulator**).
 
 ## Examples
 

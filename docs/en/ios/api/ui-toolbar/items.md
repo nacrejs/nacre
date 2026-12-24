@@ -20,7 +20,7 @@ An array of `UIBarButtonItem`.
 - The toolbar holds its items. Once buttons are in `items`, they and their listeners aren't lost even if the app keeps no variable for them.
 - No change event: only the app's own code changes it.
 - Writing `items` directly replaces them immediately, with no transition. For animation, use [`setItems()`](setitems.md).
-- Putting the same button into a second toolbar doesn't throw, and it appears in the `items` of both toolbars. Which one it appears in on screen is **not verified in the simulator**.
+- Putting the same button into a second toolbar doesn't throw, and it appears in the `items` of both toolbars (verified). Which one it appears in on screen is **not verified in the simulator**.
 
 The space between buttons is taken up by two kinds of items: `UIBarButtonItem.flexibleSpace()` (fills the remaining width; several share it equally) and `UIBarButtonItem.fixedSpace(width)` (`width` pt wide).
 

@@ -10,7 +10,7 @@ status: partial
 
 拖动是连续手势：手指移动了一小段距离时派发 [`began`](ui-gesture-recognizer/began-event.md)，之后每次移动派发 [`changed`](ui-gesture-recognizer/changed-event.md)，全部手指抬起时派发 [`ended`](ui-gesture-recognizer/ended-event.md)。事件对象带从手势开始累计的位移 `translation` 和速度 `velocity`。
 
-**拖动还没有用真实触摸核对过**，手势本身和事件带的数据都**未在模拟器验证**。
+拖动已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过。
 
 [`UIScrollView`](ui-scroll-view.md) 自己就是用一个拖动识别器来滚动的，它的 `gestureRecognizers` 里有一个 `UIPanGestureRecognizer`（验收用例里核对过）。子类 [`UIScreenEdgePanGestureRecognizer`](ui-screen-edge-pan-gesture-recognizer.md) 只认从屏幕边缘开始的拖动。
 
@@ -73,7 +73,7 @@ drag.addEventListener('changed', (e) => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：按住 `card` 并移动手指，`card` 跟着手指移动。松手后停在松手的位置。**未在模拟器验证。**
+**效果**：按住 `card` 并移动手指，`card` 跟着手指移动。松手后停在松手的位置（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 ## 对应的 iOS API
 

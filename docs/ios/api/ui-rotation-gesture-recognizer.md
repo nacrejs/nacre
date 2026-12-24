@@ -10,7 +10,7 @@ status: partial
 
 旋转是连续手势，派发 [`began`](ui-gesture-recognizer/began-event.md)、[`changed`](ui-gesture-recognizer/changed-event.md)、[`ended`](ui-gesture-recognizer/ended-event.md)、[`cancelled`](ui-gesture-recognizer/cancelled-event.md)。事件对象带相对手势开始时转过的角度 `rotation`（弧度）和旋转速度 `velocity`。每次手势的 `rotation` 都从 0 开始。
 
-**旋转还没有用真实触摸核对过**，手势本身和事件带的数据都**未在模拟器验证**。
+旋转已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过。
 
 **继承关系**：`EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UIRotationGestureRecognizer`
 
@@ -59,7 +59,7 @@ twist.addEventListener('ended', (e) => {
 card.addGestureRecognizer(twist);
 ```
 
-**效果**：两根手指在 `card` 上转动，`card` 跟着转，松手后保持角度。**未在模拟器验证。**
+**效果**：两根手指在 `card` 上转动，`card` 跟着转，松手后保持角度（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 ## 对应的 iOS API
 

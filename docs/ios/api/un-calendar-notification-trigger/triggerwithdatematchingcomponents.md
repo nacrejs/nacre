@@ -60,7 +60,7 @@ const firstMonday = UNCalendarNotificationTrigger.triggerWithDateMatchingCompone
 console.log(everyMorning.repeats, firstMonday.repeats);
 ```
 
-**结果**：输出 `true false`。`everyMorning` 每天 8 点 30 分送达；`firstMonday` 在最近的一个「这个月第一个星期一的 9 点」送达一次（**未在模拟器验证**）。
+**结果**：输出 `true false`（用它建的请求交给系统并从 `getPendingNotificationRequests()` 读回 `dateComponents` 和 `repeats` 已在真机 iPhone 14，iOS 27.2.1 验证）。`everyMorning` 每天 8 点 30 分送达；`firstMonday` 在最近的一个「这个月第一个星期一的 9 点」送达一次（到点送达**未在真机验证**）。
 
 ## 对应的 iOS API
 

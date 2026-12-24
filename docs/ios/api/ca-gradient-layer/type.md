@@ -40,7 +40,7 @@ gradient.endPoint = new CGPoint(1, 1);
 console.log(gradient.type);
 ```
 
-**结果**：控制台输出 `radial`。颜色从图层中心向外变化，**未在模拟器验证**。
+**结果**：控制台输出 `radial`（写入并读回 `'radial'` 和 `'conic'` 已验证）。颜色从图层中心向外变化的画面效果**未在模拟器验证**。
 
 ## 对应的 iOS API
 

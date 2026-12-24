@@ -50,7 +50,7 @@ const request = UNNotificationRequest.requestWithIdentifier('water', {
 await UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request);
 ```
 
-**效果**（**未在模拟器验证**）：一小时后送达一条标题是「该喝水了」的通知。用户没有允许通知时，`await` 那一行抛出 `name` 是 `NotAllowedError` 的错误。
+**效果**：已授权时把请求交给 `addNotificationRequest()` 并通过 `getPendingNotificationRequests()` 读回已在真机（iPhone 14，iOS 27.2.1）验证；一小时后实际送达以及未授权时抛出 `NotAllowedError` **未在真机验证**。
 
 ## 对应的 iOS API
 

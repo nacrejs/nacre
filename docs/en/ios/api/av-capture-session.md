@@ -183,10 +183,10 @@ async function scan(box) {
 **Effect**
 
 - On the first run, the system first shows an alert asking the user whether to allow camera access. If the user declines, the console prints `Camera not available`.
-- After the user allows it, a 320 × 320 pt area near the top of the screen shows the back camera's picture. What the picture looks like in the area is **not verified on a device**.
-- Put a QR code in front of the camera, and the console prints `Scanned: ` followed by the code's content, and the session stops running.
+- After the user allows it, a 320 × 320 pt area near the top of the screen shows the back camera's picture (opening camera access and the `AVCaptureSession` preview has been verified on a real iPhone 14, iOS 27.2.1; the specific layout appearance inside the `320 × 320` area is **not verified on a device**).
+- Put a QR code in front of the camera, and the console prints `Scanned: ` followed by the code's content, and the session stops running (the `detect` barcode-scanning event is **not verified on a device**).
 
-This code hasn't been run as a whole. Every API it uses has been run in the acceptance tests on a device.
+This code hasn't been run as a whole. Camera access, opening the preview, and `torchMode = 'on'` have been verified on a real device; QR barcode `detect`, `interrupt` / `interruptend`, `runtimeerror`, and smooth zoom visuals remain **not verified on a device**.
 
 ## Corresponding iOS API
 

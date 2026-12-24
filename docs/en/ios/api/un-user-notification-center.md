@@ -28,7 +28,7 @@ It belongs to the `@nacrejs/user-notifications` package. The other classes in th
 | [`UNNotificationResponse`](un-notification-response.md) | The action the user took on a notification |
 | [`UNNotificationSettings`](un-notification-settings.md) | A snapshot of this app's notification settings |
 
-The shapes of the members in this group, how arguments are converted, and the errors for invalid values come from the code and the acceptance tests. The system's behavior (the alert, when notifications arrive, what banners look like, when the two events come) comes from Apple's headers and documentation and is **not yet verified in the simulator**; each member page marks this where it applies.
+The shapes of the members in this group, how arguments are converted, and the errors for invalid values come from the code and the acceptance tests. On a real device (iPhone 14, iOS 27.2.1), `requestAuthorizationWithOptions()` showing the permission prompt and fulfilling with `true` once authorized, `getNotificationSettings()` returning real authorized settings, `addNotificationRequest()` scheduling requests, `getPendingNotificationRequests()` reading back content and triggers, replacing requests with the same identifier, `removePendingNotificationRequestsWithIdentifiers()` removing pending requests immediately, and `setBadgeCount(0)` fulfilling with `undefined` have been verified. Actual delivery visuals/audio (banners, sounds, badges), `notification` / `notificationclick` (`UNNotificationResponse`) tap interactions, and the effects of toggling options in system Settings remain **not verified on a device**; each member page marks this where it applies.
 
 **Inheritance**: `EventTarget` → `NSObject` → `UNUserNotificationCenter`
 

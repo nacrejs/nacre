@@ -13,7 +13,7 @@ status: partial
 - 组的 `duration` 是整组的时长。成员没有设 `duration` 时，用组的时长。成员的时长超过组的时长时，超出的部分不播放。**后一句未在模拟器验证。**
 - 组的 `timingFunction`、`repeatCount`、`autoreverses` 作用于整组。
 - 成员的 `beginTime` 是相对于组开始的时刻，可以用来让成员先后开始。**未在模拟器验证。**
-- 要知道整组何时结束，在组上监听 `stop`。成员上的 `start` 和 `stop` 是否派发，**未在模拟器验证**。
+- 要知道整组何时开始或结束，在组上监听 `start` / `stop`（组本身会派发 `start` 和 `finished: true` 的 `stop`；带 `beginTime` 的成员动画不会单独派发 `start` / `stop` 事件）。
 
 不需要统一控制时，也可以不用组，直接把几个动画分别加到图层上。在同一段代码里加的动画一起开始。
 

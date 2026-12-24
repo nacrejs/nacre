@@ -525,6 +525,13 @@ export function stepPropertyAnimator(ctx) {
   // ===================================================================
   return (async () => {
     console.log('  --- UIViewPropertyAnimator：之后才到的 ---');
+    // Stop and finish a2 after one rendered frame before heavy GC allocation runs
+    await sleep(100);
+    a2.stopAnimation(false);
+    a2.finishAnimationAtPosition('current');
+    const a2Stopped = true;
+    assert('停在当前位置：属性停在中间', near(box2.alpha, 0.5), true);
+    console.log('  实测 停在当前位置时 alpha = ' + box2.alpha);
     // Kept alive while running, released after. Started here and GC forced right away, so the GC
     // lands while it is still running (it runs 3 seconds)
     /** @type {Set<string>} */
@@ -576,15 +583,12 @@ export function stepPropertyAnimator(ctx) {
     } else {
       console.log('  ! 8 秒内没收到 finishAnimationAtPosition 的 finish，未验证');
     }
-    await sleep(100);
-    a2.stopAnimation(false);
-    a2.finishAnimationAtPosition('current');
-    assert('停在当前位置：属性停在中间', near(box2.alpha, 0.5), true);
-    console.log('  实测 停在当前位置时 alpha = ' + box2.alpha);
-    if (await until(() => finished2.length > 0)) {
-      assert('停在当前位置：finish 的 position', finished2.join(','), 'current');
-    } else {
-      console.log('  ! 8 秒内没收到停在当前位置的 finish，未验证');
+    if (a2Stopped) {
+      if (await until(() => finished2.length > 0)) {
+        assert('停在当前位置：finish 的 position', finished2.join(','), 'current');
+      } else {
+        console.log('  ! 8 秒内没收到停在当前位置的 finish，未验证');
+      }
     }
     if (await until(() => finished6.length > 0)) {
       assert('startAnimationAfterDelay：跑完收到 finish', finished6.join(','), 'end');

@@ -40,7 +40,7 @@ gradient.endPoint = new CGPoint(1, 1);
 console.log(gradient.type);
 ```
 
-**Result**: the console prints `radial`. The colors change outward from the center of the layer; **not verified in the simulator**.
+**Result**: the console prints `radial` (writing and reading back `'radial'` and `'conic'` are verified). How the colors look radiating outward from the center is **not verified in the simulator**.
 
 ## Corresponding iOS API
 

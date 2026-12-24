@@ -13,7 +13,7 @@ native: CAGradientLayer.locations
 
 - 可读，可写。
 - 默认值是 `null`，颜色均匀分布。
-- 个数应当和 [`colors`](colors.md) 相同。个数不同时的效果**未在模拟器验证**。
+- 个数应当和 [`colors`](colors.md) 相同。个数不同时不会崩溃或抛错（已验证），画面效果**未在模拟器验证**。
 
 ### 写错时
 

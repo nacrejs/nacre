@@ -44,7 +44,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：已经授权、并且系统有位置时，每次有新位置输出一行纬度和经度。位置多久来一次**未在模拟器验证**。
+**效果**：已经授权、并且系统有位置时，每次有新位置输出一行纬度和经度（模拟器预设位置已验；真机实际 GPS 连续更新和位置多久来一次**未在真机验证**）。
 
 ## 对应的 iOS API
 

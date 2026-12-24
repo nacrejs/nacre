@@ -44,7 +44,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: when authorized and the system has a location, prints a line with the latitude and longitude for each new location. How often locations arrive is **not verified in the simulator**.
+**Effect**: when authorized and the system has a location, prints a line with the latitude and longitude for each new location (verified in the simulator with a simulated location; real-device continuous GPS updates and how often locations arrive are **not verified on a device**).
 
 ## Corresponding iOS API
 

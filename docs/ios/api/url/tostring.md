@@ -32,7 +32,7 @@ const u = new URL('https://a.com/x?y=1');
 console.log(u.toString() === u.href, `${u}`);
 ```
 
-**结果**：输出 `true https://a.com/x?y=1`。**未在模拟器验证。**
+**结果**：输出 `true https://a.com/x?y=1`。
 
 ## 和 Web 的差别
 

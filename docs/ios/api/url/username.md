@@ -27,7 +27,7 @@ u.username = 'me';
 console.log(u.href);
 ```
 
-**结果**：输出 `https://me@a.com/`。**未在模拟器验证。**
+**结果**：输出 `https://me@a.com/`。
 
 ## 和 Web 的差别
 

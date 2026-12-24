@@ -23,8 +23,8 @@ The key name, a string.
 
 A plain object, or `null`.
 
-- Returns `null` when the key does not exist (**not verified in the simulator**).
-- Returns `null` when the stored value is not an object (**not verified in the simulator**).
+- Returns `null` when the key does not exist.
+- Returns `null` when the stored value is not an object.
 - The returned object is a copy. Modifying it does not save anything; [`set()`](set.md) the modified object again.
 
 ### Exceptions

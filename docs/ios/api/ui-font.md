@@ -239,12 +239,12 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 第一行「Hello, Nacre」是粗体的大字，字号 34 pt。
 - 第二行是常规粗细的 17 pt 文字。
-- 第三行和第二行同样大小，字形向右倾斜。**未在模拟器验证。**
+- 第三行和第二行同样大小（已验证都是 17 pt），字形向右倾斜（画面效果**未在模拟器验证**）。
 - 第四行每个字符占的宽度相同，字母和数字上下对齐成列。
 - 第五行比第二行小。用户在系统设置里把文字调大后重新启动 App，这一行跟着变大，前四行不变。**未在模拟器验证。**
 - 控制台输出 `.SFUI-Bold 34`。
 
-这段代码没有作为一个整体在模拟器运行过。其中 `systemFontOfSize()`、`monospacedSystemFontOfSize()`、`preferredFontForTextStyle()`、`fontName`、`pointSize` 在验收用例里运行过，`italicSystemFontOfSize()` 没有。
+这段代码没有作为一个整体在模拟器运行过。其中 `systemFontOfSize()`、`italicSystemFontOfSize()`、`monospacedSystemFontOfSize()`、`preferredFontForTextStyle()`、`fontName`、`pointSize` 都在验收用例或模拟器里运行过（`Hello, Nacre` 及标签渲染也在截图里核对过）。
 
 更多写法见指南[设置字体](../guides/fonts.md)。
 

@@ -38,7 +38,7 @@ None of these properties fires an event when it changes: only code changes them.
 
 `navigationItem` exists as soon as the view controller is created, and can be read and written even when the view controller is not on a navigation stack. At that point no navigation bar shows it; the settings are kept and shown when the view controller enters a navigation stack and becomes the top. So the whole configuration can be set before pushing.
 
-Whether the navigation bar updates immediately when you change it while the view controller is on screen is **not verified in the simulator**.
+Updating [`title`](ui-navigation-item/title.md) (and [`subtitle`](ui-navigation-item/subtitle.md) on iOS 26+) while the view controller is on screen has been verified; whether the navigation bar updates immediately when other settings change on screen is **not verified in the simulator**.
 
 ## The system adds the back button
 

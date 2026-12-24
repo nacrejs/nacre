@@ -17,7 +17,7 @@ native: UIStackView.baselineRelativeArrangement
 | `false` | 间距从上一项的底边量到下一项的顶边 |
 
 - 可读，可写。
-- 默认值是 `false`。默认值和读写在验收用例里核对过；设成 `true` 之后的效果**未在模拟器验证**。
+- 默认值是 `false`。默认值、读写以及设成 `true` 在模拟器里核对过（实际文字基线间距在屏幕上的视觉效果**未在模拟器验证**）。
 - 横向排列时这个属性无效。横向排列要按基线对齐，用 [`alignment`](alignment.md) 的 `'firstBaseline'` 或 `'lastBaseline'`。
 - 写入时按 `Boolean()` 转换。
 - 没有变化通知。只有 App 自己的代码能改它。

@@ -32,7 +32,7 @@ None (`undefined`).
 
 ## Description
 
-Call [`moveToPoint()`](movetopoint.md) first to give a starting point before drawing lines. The result of calling `addLineToPoint()` directly on an empty path is **not verified in the simulator**.
+Call [`moveToPoint()`](movetopoint.md) first to give a starting point before drawing lines. Calling `addLineToPoint()` directly on an empty path adds no segment and leaves `isEmpty === true`.
 
 ## Examples
 

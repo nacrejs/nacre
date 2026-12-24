@@ -24,7 +24,7 @@ The absolute path of the file, a non-empty string. See [Paths](../filesystem.md#
 A Promise that fulfills with the file's entire text (a string).
 
 - The whole file is read into memory at once; there is no chunked reading.
-- The result when the file content is not valid UTF-8 is **not verified in the simulator**.
+- When the file content is not valid UTF-8, the Promise is rejected with `name` set to `'OperationError'` (`cause.code` is `261`; verified in the simulator and on a device).
 - When the file does not exist, the Promise is rejected with `name` set to `'NotFoundError'`. For other failure cases, see [What you get on failure](../filesystem.md#what-you-get-on-failure).
 
 ### Exceptions

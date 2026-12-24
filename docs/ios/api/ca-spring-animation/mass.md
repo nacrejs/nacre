@@ -29,7 +29,7 @@ spring.mass = 3;
 console.log(spring.settlingDuration > before);
 ```
 
-**结果**：控制台输出 `true`：质量变大，停下来要更久。**未在模拟器验证。**
+**结果**：控制台输出 `true`：质量变大，停下来要更久。
 
 ## 对应的 iOS API
 

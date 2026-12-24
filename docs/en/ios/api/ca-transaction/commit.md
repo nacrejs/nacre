@@ -23,7 +23,7 @@ None (`undefined`).
 
 ### Exceptions
 
-What happens when `commit()` is called without `begin()` is **not verified in the simulator**.
+Calling `commit()` without `begin()` does not throw.
 
 ## Description
 

@@ -24,7 +24,7 @@ The absolute path of the file or directory to delete, a non-empty string. See [P
 A Promise that fulfills with `undefined`.
 
 - When the path is a directory, the directory is deleted together with all of its contents.
-- When the path does not exist, the Promise is rejected. The value of `name` is **not verified in the simulator**.
+- When the path does not exist, the Promise is rejected with `name` set to `'NotFoundError'` (`cause.code` is `4`; verified in the simulator and on a device).
 - For other failure cases, see [What you get on failure](../filesystem.md#what-you-get-on-failure).
 
 ### Exceptions

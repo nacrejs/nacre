@@ -24,7 +24,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.providesAppNotificationSettings);
 ```
 
-**效果**：申请授权时带了 `'providesAppNotificationSettings'` 输出 `true`，否则输出 `false`。**未在模拟器验证。**
+**效果**：申请授权时带了 `'providesAppNotificationSettings'` 输出 `true`，否则输出 `false`（在真机 iPhone 14，iOS 27.2.1 未带该选项申请授权后实测输出 `false`；带该选项返回 `true` 的情况**未在真机验证**）。
 
 ## 对应的 iOS API
 

@@ -92,7 +92,7 @@ Whichever button on the alert the user taps, the system closes the alert. The Ap
 - The tapped button fires `click` once after the alert closes; the other buttons fire nothing. **Not verified in the simulator.**
 - A button with no listener can still be tapped; tapping it just closes the alert.
 - A disabled button can't be tapped: tapping it doesn't close the alert and fires no event. **Not verified in the simulator.**
-- Closing the alert from code with [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) doesn't count as tapping a button; no button fires an event. **Not verified in the simulator.**
+- Closing the alert from code with [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) doesn't count as tapping a button; no button fires `click` (verified on both the simulator and a physical iPhone 14).
 - When a bottom menu has a cancel-style button, tapping the empty area outside the menu is the same as tapping that button: the menu closes and the button fires `click`. This is the same with or without a source. When the menu pops out from a source, that button isn't shown, so this is the only way the user can close the menu.
 - A bottom menu that pops out from a source and has no cancel-style button closes as soon as the user taps outside it, and **no event fires**. To know when the user closes the menu, add a cancel-style button.
 - A bottom menu with no source and no cancel-style button can't be closed by tapping outside it; the user has to tap one of its buttons.

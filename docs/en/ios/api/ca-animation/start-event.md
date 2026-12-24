@@ -25,7 +25,7 @@ A plain [`Event`](../event.md), with no fields other than `type` and `target`.
 - When the animation starts playing on screen. This is not the moment `addAnimation()` is called: the animation starts only after the current piece of JS code finishes and the interface changes are handed to the system; see [After adding to a layer](../ca-animation.md#after-adding-to-a-layer).
 - The callback does not run synchronously at the moment the animation starts; see [How the runtime works](../how-it-works.md).
 - Add the listener before `addAnimation()`, on the object your code created.
-- Whether members inside a [`CAAnimationGroup`](../ca-animation-group.md) fire it is **not verified in the simulator**.
+- Members inside a [`CAAnimationGroup`](../ca-animation-group.md) (such as members with `beginTime`) do not fire this event separately; listen on the group object itself.
 
 In the type definitions, an animation object's `addEventListener()` only accepts `'start'` and `'stop'`. At runtime, listening for any other name does not throw: it is treated as a custom event and fires only when you dispatch it yourself with `dispatchEvent()`.
 

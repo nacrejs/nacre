@@ -45,7 +45,7 @@ q.delete('c', '4');
 console.log(q.toString());
 ```
 
-**Result**: logs `b=2&c=3`, then `b=2&c=3` again: the value differs, so nothing is deleted. The second line is **not verified in the simulator**.
+**Result**: logs `b=2&c=3`, then `b=2&c=3` again: the value differs, so nothing is deleted.
 
 ## Differences from the web
 

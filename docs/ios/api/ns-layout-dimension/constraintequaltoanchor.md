@@ -55,7 +55,7 @@ ratio.isActive = true;
 console.log(ratio.multiplier);
 ```
 
-**效果**：`cover` 的高等于宽的 9/16。控制台输出 `0.5625`。`multiplier` 在屏幕上的效果**未在模拟器验证**。
+**效果**：`cover` 的高等于宽的 9/16。控制台输出 `0.5625`。实测 `cover` 宽为 `100 pt` 时，用 `multiplier: 9 / 16` 并在 `layoutIfNeeded()` 后布局出的高度约为 `56.33 pt`。
 
 ## 对应的 iOS API
 

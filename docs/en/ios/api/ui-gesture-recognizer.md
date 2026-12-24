@@ -22,7 +22,7 @@ status: partial
 
 Using one takes three steps: create the recognizer, listen for events on the recognizer, and attach it to a view with the view's `addGestureRecognizer()`. Listeners go on the recognizer, not on the view. A recognizer receives touches on the view it is attached to and on **all of that view's subviews**. A view manages its recognizers with three members, `addGestureRecognizer()`, `removeGestureRecognizer()`, and `gestureRecognizers`; see [`UIView`](ui-view.md).
 
-Tap and long press have been checked with real touches in the simulator and on a device. **Pan, pinch, rotation, swipe, and screen-edge pan have not yet been checked with real touches**: creation, the default values of properties and reading and writing them, and error cases are checked in the acceptance tests, but the gestures themselves and the data carried by their events are **not verified in the simulator**.
+Tap and long press have been checked with real touches in the simulator and on a device, and pan, pinch, and rotation have been checked with real touches on a physical device (iPhone 14, iOS 27.2.1). **Swipe and screen-edge pan have not yet been checked with real touches**: creation, the default values of properties and reading and writing them, and error cases are checked in the acceptance tests, but the gestures themselves and the data carried by their events are **not verified in the simulator**.
 
 **Inheritance**: `EventTarget` → `NSObject` → `UIGestureRecognizer`
 

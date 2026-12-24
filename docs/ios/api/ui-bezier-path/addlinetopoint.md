@@ -32,7 +32,7 @@ addLineToPoint(point)
 
 ## 说明
 
-画线之前要先调 [`moveToPoint()`](movetopoint.md) 给出起点。在空路径上直接调 `addLineToPoint()` 的结果**未在模拟器验证**。
+画线之前要先调 [`moveToPoint()`](movetopoint.md) 给出起点。在空路径上直接调 `addLineToPoint()` 不会加上线段，`isEmpty` 仍为 `true`。
 
 ## 示例
 

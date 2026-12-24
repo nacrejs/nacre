@@ -21,7 +21,7 @@ A script code, a string. Converted as a string: numbers become strings, and `nul
 
 ## Return value
 
-A string: the name of the code, written in this locale's language. May be `null` when the code is not recognized. **Which codes give `null` is not verified in the simulator.**
+A string: the name of the code, written in this locale's language. Returns `null` when the code is not recognized (for example, `'INVALID_SCRIPT'` returns `null`, verified), while the standard ISO unknown-script code `'Zzzz'` returns a localized label (for example, `'未知文字'` under `zh-Hans-CN`).
 
 ## Exceptions
 

@@ -39,7 +39,7 @@ console.log(URL.canParse('https://a.com/x'));
 console.log(URL.canParse('/x', 'https://a.com'));
 ```
 
-**结果**：依次输出 `false`、`true`、`true`。第三行**未在模拟器验证**。
+**结果**：依次输出 `false`、`true`、`true`。
 
 ## 和 Web 的差别
 

@@ -66,7 +66,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting, settings.alertStyle);
 ```
 
-**Effect**: It prints the authorization status, the state of the sound setting, and how notifications appear, such as `authorized enabled banner`. The specific values are **not verified in the simulator**.
+**Effect**: It prints the authorization status, the state of the sound setting, and how notifications appear, such as `authorized enabled banner` (verified on a real iPhone 14, iOS 27.2.1 after granting authorization, returning `authorizationStatus: 'authorized'`, `soundSetting: 'enabled'`, `badgeSetting: 'enabled'`, `alertSetting: 'enabled'`, `notificationCenterSetting: 'enabled'`, `lockScreenSetting: 'enabled'`, `alertStyle: 'banner'`, `showPreviewsSetting: 'whenAuthenticated'`, and `providesAppNotificationSettings: false`). Values when authorization is not granted or after changing toggles in system Settings remain **not verified on a device**.
 
 ## Corresponding iOS API
 

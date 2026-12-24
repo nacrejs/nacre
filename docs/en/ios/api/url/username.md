@@ -27,7 +27,7 @@ u.username = 'me';
 console.log(u.href);
 ```
 
-**Result**: Logs `https://me@a.com/`. **Not verified in the simulator.**
+**Result**: Logs `https://me@a.com/`.
 
 ## Differences from the web
 

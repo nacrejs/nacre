@@ -33,7 +33,7 @@ shape.path = path;                            // now the layer shows two segment
 console.log(shape.path === path);
 ```
 
-**Effect**: only after the second assignment does the layer draw the newly added segment. **Not verified in the simulator.** The console logs `true`.
+**Effect**: only after the second assignment does the layer's backing `CGPath` snapshot update (verified; visual drawing is **not verified in the simulator**). The console logs `true`.
 
 ## Corresponding iOS API
 

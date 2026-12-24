@@ -62,7 +62,7 @@ manager.requestLocation().then(
   });
 ```
 
-**Effect**: on success, prints two numbers, the latitude and longitude. On failure, prints `Failed: ` followed by the error name. Without authorization, prints `Failed: NotAllowedError`.
+**Effect**: on success, prints two numbers, the latitude and longitude (verified in the simulator with a simulated location; real-device GPS retrieval is **not verified on a device**, as status was `notDetermined` during the real-device test run). On failure, prints `Failed: ` followed by the error name. Without authorization, prints `Failed: NotAllowedError` (verified on a real device).
 
 ## Corresponding iOS API
 

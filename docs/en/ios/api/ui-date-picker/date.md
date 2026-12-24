@@ -16,7 +16,7 @@ A `Date`.
 - Precise to the millisecond: milliseconds written are preserved on read. When [`minuteInterval`](minuteinterval.md) isn't 1, it is rounded; see [`roundsToMinuteInterval`](roundstominuteinterval.md).
 - Every read returns a new `Date` object: `picker.date !== picker.date`. Changing that object doesn't affect the picker; to change the selected moment, write `date`.
 - Writes accept only a `Date`; strings and timestamps aren't converted.
-- A value earlier than [`minimumDate`](minimumdate.md) or later than [`maximumDate`](maximumdate.md) doesn't throw; it is changed to the nearest limit.
+- A value earlier than [`minimumDate`](minimumdate.md) or later than [`maximumDate`](maximumdate.md) doesn't throw; `date` is clamped synchronously to the nearest bound (verified).
 - `date` is a moment in time with no time zone. The picker displays it in the device's time zone. In the date-only mode, get the year, month, and day with `getFullYear()`, `getMonth()`, and `getDate()`; don't compare the milliseconds of two `date` values directly to decide whether they are the same day.
 - In `'countDownTimer'` mode, the selected duration isn't in `date`; it is in [`countDownDuration`](countdownduration.md).
 

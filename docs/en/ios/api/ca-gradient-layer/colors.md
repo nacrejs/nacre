@@ -13,7 +13,7 @@ An array of [`UIColor`](../ui-color.md) instances, or `null`.
 
 - Readable and writable.
 - Defaults to `null`.
-- At least two colors are needed. With only one, `[]`, or `null`, no gradient is drawn. **Not verified in the simulator.**
+- At least two colors are needed. With only one, `[]`, or `null`, it does not crash or throw (verified); whether no gradient is drawn visually is **not verified in the simulator**.
 - Without [`locations`](locations.md), the colors are evenly distributed.
 - Colors that change with light and dark mode are resolved at the moment of writing into `CGColor` snapshots according to the mode of the view that owns the layer, and don't change when the mode switches later; reading back returns an array of fixed `UIColor` objects wrapped from those `CGColor`s (not the original dynamic `UIColor` references). See [Colors on layers](../ca-layer.md#colors-on-layers).
 

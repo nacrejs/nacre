@@ -142,7 +142,7 @@ function pickLanguage() {
 console.log(pickLanguage());
 ```
 
-**Result**: when the preferred language is `zh-Hans-CN`, the `scriptCode` of `new NSLocale('zh-Hans-CN')` is `'Hans'`, and the output is `zh-Hans`. **Not verified in the simulator.**
+**Result**: when the preferred language is `zh-Hans-CN`, `new NSLocale('zh-Hans-CN').scriptCode` is `'Hans'` (verified); this function snippet has not been run as a whole in the simulator, and based on that value it prints `zh-Hans`.
 
 ## Corresponding iOS API
 

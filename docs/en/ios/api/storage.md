@@ -70,7 +70,7 @@ An object property whose value is `undefined` is treated as absent and isn't wri
 
 Storing a value that cannot be stored makes [`set()`](storage/set.md) throw on the spot, and the key keeps its previous value: `TypeError` when `value` is `undefined`, and otherwise a [`DOMException`](dom-exception.md) whose `name` is `'DataCloneError'`.
 
-A value reads back with the same type it was stored with: store a number and read a number, store a boolean and read a boolean, store an object and read an object. Arrays and objects read back as a copy; modifying the copy does not change the value in storage, and you must call `set()` again to save it. When an object has more than two properties, whether they read back in the order they were written is **not verified in the simulator**.
+A value reads back with the same type it was stored with: store a number and read a number, store a boolean and read a boolean, store an object and read an object. Arrays and objects read back as a copy; modifying the copy does not change the value in storage, and you must call `set()` again to save it. When an object has more than two properties, all property values are preserved on roundtrip (verified in the simulator and on a device), though whether they read back in the order they were written is **not verified in the simulator**.
 
 The runtime does not limit the size of a single value or the number of keys. The system's capacity limit for this storage is **not verified in the simulator**. The values here are not encrypted (from the iOS definition; **not verified in the simulator**).
 

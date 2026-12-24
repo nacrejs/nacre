@@ -239,12 +239,12 @@ application.addEventListener('sceneconnect', (e) => {
 
 - The first line, "Hello, Nacre", is large bold text at 34 pt.
 - The second line is 17 pt text at regular weight.
-- The third line is the same size as the second, with letterforms slanted to the right. **Not verified in the simulator.**
+- The third line is the same size as the second (verified at 17 pt), with letterforms slanted to the right (visual appearance **not verified in the simulator**).
 - In the fourth line every character takes the same width, so letters and digits line up in columns.
 - The fifth line is smaller than the second. If the user makes text larger in system settings and relaunches the app, this line gets larger while the first four stay the same. **Not verified in the simulator.**
 - The console logs `.SFUI-Bold 34`.
 
-This code has not been run as a whole in the simulator. `systemFontOfSize()`, `monospacedSystemFontOfSize()`, `preferredFontForTextStyle()`, `fontName`, and `pointSize` have been run in the acceptance tests; `italicSystemFontOfSize()` has not.
+This code has not been run as a whole in the simulator. `systemFontOfSize()`, `italicSystemFontOfSize()`, `monospacedSystemFontOfSize()`, `preferredFontForTextStyle()`, `fontName`, and `pointSize` have all been run in the acceptance tests or simulator (and rendering of `Hello, Nacre` and labels has been verified in screenshots).
 
 For more patterns, see the guide [Setting fonts](../guides/fonts.md).
 

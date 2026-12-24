@@ -23,7 +23,7 @@ The key name, a string.
 
 A number.
 
-- Returns `0` (**not verified in the simulator**), not `null`, when the key does not exist.
+- Returns `0`, not `null`, when the key does not exist.
 - Returns `42` when the stored value is the string `'42'`.
 
 ### Exceptions

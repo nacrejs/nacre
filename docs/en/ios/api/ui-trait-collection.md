@@ -143,7 +143,7 @@ Between the moment of writing and the event's arrival, the view's `traitCollecti
 
 The change propagates to every level inside: after a view is forced, its subviews also read the new value when the event arrives.
 
-**For a view not in a window, the override doesn't show in `traitCollection`.** For a view not yet added to the UI, after writing `overrideUserInterfaceStyle`, `overrideUserInterfaceStyle` reads back the written value, but its `traitCollection` doesn't change (still the original value after waiting 2 seconds, verified by testing), and the same goes for its subviews. `traitCollection` updates only after it's added to the UI; this step is **not verified in the simulator**.
+**For a view not in a window, the override doesn't show in `traitCollection`.** For a view not yet added to the UI, after writing `overrideUserInterfaceStyle`, `overrideUserInterfaceStyle` reads back the written value, but its `traitCollection` doesn't change (still the original value after waiting 2 seconds, verified by testing), and the same goes for its subviews. Only after it's added to a window does `traitCollection` update (verified by testing).
 
 View controllers are the exception: if you write `overrideUserInterfaceStyle` on a view controller that isn't displayed yet and then read `page.view.traitCollection`, you get the new value.
 
@@ -171,8 +171,8 @@ page.view.addEventListener('traitchange', (event) => {
 - The event can't be canceled.
 - The callback doesn't run synchronously at the moment of the change; it runs later. See [How the runtime works](how-it-works.md). When the callback runs, `traitCollection` already has the new value.
 - It fires once per change: forcing a view to another appearance was measured to deliver one event to that view.
-- It fires only when traits actually change. Whether it fires when `overrideUserInterfaceStyle` is written with the same value as the current actual appearance is **not verified in the simulator**.
-- The event is dispatched on the object being listened to and doesn't propagate along the view hierarchy. When a view's appearance changes, the values its subviews read change with it (verified); whether listening on a subview receives its own event is **not verified in the simulator**.
+- It fires only when traits actually change. Writing `overrideUserInterfaceStyle` with the same value as the current active appearance was verified not to dispatch an extra `traitchange`.
+- The event is dispatched on the object being listened to and doesn't propagate along the view hierarchy. When an attached parent view toggles its appearance, the values its subviews read change with it, and listening on a subview receives its own `traitchange` event (verified).
 - Listening for this event name on objects that aren't views, view controllers, or scenes (such as [gesture recognizers](ui-gesture-recognizer.md)) doesn't throw, but the system never fires it there; it's just a custom event.
 
 ## Examples

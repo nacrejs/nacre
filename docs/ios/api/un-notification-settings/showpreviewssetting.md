@@ -19,7 +19,7 @@ native: UNNotificationSettings.showPreviewsSetting
 
 - 只读。给它赋值抛 `TypeError`：`showPreviewsSetting is read-only`。
 - 由用户在系统的「设置」里选。这是取设置那一刻的快照，用户改了之后要再调一次 `getNotificationSettings()`。
-- 各种情况下的取值**未在模拟器验证**。
+- 在真机（iPhone 14，iOS 27.2.1）已授权后实测读到 `'whenAuthenticated'`；其他情况或系统设置修改后的取值**未在真机验证**。
 
 ## 示例
 
@@ -31,7 +31,7 @@ if (settings.showPreviewsSetting !== 'always') {
 }
 ```
 
-**效果**：用户设成解锁后才显示或从不显示时，输出这一句。**未在模拟器验证。**
+**效果**：用户设成解锁后才显示或从不显示时，输出这一句（已在真机 iPhone 14，iOS 27.2.1 授权后实测为 `'whenAuthenticated'`，输出这一句；其他取值及系统设置切换效果**未在真机验证**）。
 
 ## 对应的 iOS API
 

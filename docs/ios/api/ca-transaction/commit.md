@@ -23,7 +23,7 @@ CATransaction.commit()
 
 ### 异常
 
-没有调 `begin()` 就调 `commit()` 的结果**未在模拟器验证**。
+没有调 `begin()` 就调 `commit()` 不会抛出异常。
 
 ## 说明
 

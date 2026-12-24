@@ -41,7 +41,7 @@ pinch.addEventListener('changed', (e) => {
 card.addGestureRecognizer(pinch);
 ```
 
-**效果**：两根手指在 `card` 上张开，控制台输出大于 1 的数；捏拢输出小于 1 的数。**未在模拟器验证。**
+**效果**：两根手指在 `card` 上张开，控制台输出大于 1 的数；捏拢输出小于 1 的数（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 ## 对应的 iOS API
 

@@ -33,7 +33,7 @@ A boolean. `true` if the point is within the area enclosed by the path, otherwis
 ## Description
 
 - It tests the fill area and ignores line width: a point on the stroke but outside the shape doesn't count. **Not verified in the simulator.**
-- A path that isn't closed is tested as the closed shape. **Not verified in the simulator.**
+- A path that isn't closed is tested as the closed shape.
 - In self-intersecting or nested shapes, which regions count as inside is decided by [`usesEvenOddFillRule`](usesevenoddfillrule.md).
 - Touch events give locations in the view's coordinate system. When the path is assigned to a layer whose `frame` origin isn't (0, 0), subtract the layer's origin first.
 

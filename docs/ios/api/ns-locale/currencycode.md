@@ -13,7 +13,7 @@ native: NSLocale.currencyCode
 
 - 只读。给它赋值抛 `TypeError`，原值不变。
 - `de_DE` 读到 `'EUR'`，`en_US` 读到 `'USD'`，`zh_Hans_CN` 读到 `'CNY'`。在 iPhone Air 模拟器（iOS 27.2，系统语言简体中文、地区中国）上，`NSLocale.currentLocale`读到 `'CNY'`。
-- 没有货币时是 `null`。什么地区没有货币**未在模拟器验证**。
+- 没有货币时是 `null`，例如 `new NSLocale('und').currencyCode` 实测为 `null`。
 
 按用户的地区写金额：把它传给 `Intl.NumberFormat` 的 `currency` 选项。
 

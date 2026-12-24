@@ -17,7 +17,7 @@ The location group has four types, each with its own page:
 
 This group covers only "while using the app" location: getting the location while the app is in the foreground and the user is using it.
 
-> **Note:** The members' shapes, default values, and errors for invalid values, as well as getting a location once when already authorized and the location update event, have been verified in acceptance tests in the simulator (iPhone Air). The authorization prompt, the behavior after the user denies, and how often locations arrive come from Apple's headers and documentation, and each is marked "not verified in the simulator".
+> **Note:** The members' shapes, default values, and errors for invalid values, as well as getting a location once when already authorized and the location update event with a simulated location, have been verified in acceptance tests in the simulator (iPhone Air). On a real device (iPhone 14, iOS 27.2.1), `requestWhenInUseAuthorization()` opening the system permission prompt has been verified; however, the outcome after the user chooses, real-device GPS location retrieval (`requestLocation()`, `startUpdatingLocation()`, real-location `locationupdate` values), and how often locations arrive remain **not verified on a device** (status was `notDetermined` during the real-device test run).
 
 **Inheritance**: `EventTarget` → `NSObject` → `CLLocationManager`
 
@@ -194,11 +194,11 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect** (only showing the permission prompt is verified on a real device; the rest is **not verified**)
 
 - The middle of the screen shows "No location yet", with a blue "Where am I" below it.
-- The first time the button is tapped, the system shows a prompt containing the sentence written in `nacre.config.json`.
-- After the user allows, the text changes to "Locating…" and, a few seconds later, to two lines: the latitude and longitude (five decimal places), and "Accuracy … m".
+- The first time the button is tapped, the system shows a prompt containing the sentence written in `nacre.config.json` (verified to open the system permission dialog on a real iPhone 14, iOS 27.2.1).
+- After the user allows, the text changes to "Locating…" and, a few seconds later, to two lines: the latitude and longitude (five decimal places), and "Accuracy … m" (real-device GPS location retrieval is **not verified on a device**).
 - If the user denies, the text changes to "No location permission (denied)". Tapping the button again shows no prompt, and the text doesn't change.
 - When no location can be obtained, the text changes to "Location failed: LocationUnknownError".
 

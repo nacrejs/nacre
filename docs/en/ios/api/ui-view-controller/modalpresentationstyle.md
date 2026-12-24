@@ -22,7 +22,7 @@ A string:
 | `'overCurrentContext'` | Same as `'currentContext'`, and the view controller underneath stays. **Not verified in the simulator** |
 | `'popover'` | A popover, popping out from the source written on [`popoverPresentationController`](popoverpresentationcontroller.md). On iPhone, an ordinary view controller set to this style is still presented as a full-height sheet rising from the bottom |
 | `'custom'` | A custom transition. The capability it needs is not provided yet. **Not verified in the simulator** |
-| `'none'` | Means "not presented". Not used for presenting. Setting it and calling `presentViewController()` throws an error mentioning `NSInternalInconsistencyException` (measured) |
+| `'none'` | Means "not presented". Not used for presenting. Setting it and calling `presentViewController()` throws an error mentioning `NSInternalInconsistencyException` (verified in simulator and on device); calling it with `{ animated: false }` catches the exception mid-transition and leaves UIKit's global animations disabled afterward, breaking subsequent animations (whereas `{ animated: true }` avoids this) |
 
 - Readable and writable.
 - A new view controller reads `'formSheet'`, not `'automatic'`: the system returns the concrete style it chose. Do not compare the value read with `'automatic'`.

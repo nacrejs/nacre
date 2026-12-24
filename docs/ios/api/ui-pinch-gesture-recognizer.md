@@ -10,7 +10,7 @@ status: partial
 
 捏合是连续手势，派发 [`began`](ui-gesture-recognizer/began-event.md)、[`changed`](ui-gesture-recognizer/changed-event.md)、[`ended`](ui-gesture-recognizer/ended-event.md)、[`cancelled`](ui-gesture-recognizer/cancelled-event.md)。事件对象带两指间距相对手势开始时的倍数 `scale` 和它的变化速度 `velocity`。每次手势的 `scale` 都从 1 开始。
 
-**捏合还没有用真实触摸核对过**，手势本身和事件带的数据都**未在模拟器验证**。
+捏合已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过。
 
 **继承关系**：`EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UIPinchGestureRecognizer`
 
@@ -59,7 +59,7 @@ pinch.addEventListener('ended', (e) => {
 card.addGestureRecognizer(pinch);
 ```
 
-**效果**：两根手指在 `card` 上张开，`card` 变大；捏拢，变小。松手后保持大小，再次捏合时从当前大小继续。**未在模拟器验证。**
+**效果**：两根手指在 `card` 上张开，`card` 变大；捏拢，变小。松手后保持大小，再次捏合时从当前大小继续（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 ## 对应的 iOS API
 

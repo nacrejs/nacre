@@ -120,7 +120,7 @@ status: partial
 | 手势没有被禁用 | [`interactivePopGestureRecognizer`](ui-navigation-controller/interactivepopgesturerecognizer.md) 的 `isEnabled` 是 `true`，这是默认值 |
 | 从导航控制器自己的视图的左边缘开始滑 | 导航控制器没有占满屏幕时，起点是它的视图的左边缘，不是屏幕的左边缘 |
 
-手指滑到一半又滑回去松手时，页面不会被弹出，栈恢复原样，栈顶还是原来那个页面对象。导航控制器派发两次 `beforeshow`：手势一开始一次，`viewController` 是上一页；取消之后一次，`viewController` 是留下来的那一页，接着派发 `show`，`viewController` 也是留下来的那一页。所以返回有没有完成要看 `show` 的 `viewController`，不能看 `beforeshow`。这几条是实测的。藏起导航条后默认不识别右滑返回；把 [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) 设为 `true`，藏起导航条时依然能右滑返回（已在模拟器按系统的手势询问流程验证）。
+手指滑到一半又滑回去松手时，页面不会被弹出，栈恢复原样，栈顶还是原来那个页面对象。导航控制器派发两次 `beforeshow`：手势一开始一次，`viewController` 是上一页；取消之后一次，`viewController` 是留下来的那一页，接着派发 `show`，`viewController` 也是留下来的那一页。所以返回有没有完成要看 `show` 的 `viewController`，不能看 `beforeshow`。这几条是实测的（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。藏起导航条后默认不识别右滑返回；把 [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) 设为 `true`，藏起导航条时依然能右滑返回（已在模拟器按系统的手势询问流程验证）。
 
 要暂时不让用户返回（比如提交订单的过程中），把这个手势的 `isEnabled` 设成 `false`，完成后再设回 `true`。iOS 26 起还有一个在内容区任意位置右划返回的手势 [`interactiveContentPopGestureRecognizer`](ui-navigation-controller/interactivecontentpopgesturerecognizer.md)，要完全关掉左滑返回，两个都要关。导航条上的返回按钮不受影响。
 

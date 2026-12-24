@@ -106,7 +106,7 @@ The directions in the table above and the on-screen direction of `clockwise` com
 
 How thick the line is, what color it is, the shape of its ends and corners, whether it is dashed, and what color fills the inside of the shape are all properties of [`CAShapeLayer`](ca-layer.md#cashapelayer), not of the path. The same path can be assigned to several layers, each drawing it with a different line width and color.
 
-Shape layers and keyframe animations store the shape as of the moment it is assigned. If you change the path afterward, the layer and animation don't follow; assign it again. **"The layer doesn't change unless reassigned" is not verified in the simulator.**
+Shape layers and keyframe animations store the shape as of the moment it is assigned. If you change the path afterward, the layer and animation don't follow; assign it again (verified that `CAShapeLayer` requires reassigning to update its backing path snapshot; keyframe animations are **not verified in the simulator**).
 
 ## Examples
 

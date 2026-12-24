@@ -21,9 +21,9 @@ setBadgeCount(count)
 
 ### 返回值
 
-`Promise`，改好之后兑现成 `undefined`。
+`Promise`，改好之后兑现成 `undefined`（在 iPhone 14，iOS 27.2.1 真机已授权状态下实测 `setBadgeCount(0)` 兑现 `undefined`）。
 
-用户没有允许角标时系统怎么答复，**未在模拟器验证**。
+用户没有允许角标时系统怎么答复，**未在真机验证**。
 
 ### 异常
 

@@ -143,7 +143,7 @@ page.view.addEventListener('traitchange', () => {
 
 变化会传到里面的每一层：一个视图被强制后，事件到达时它的子视图读到的也是新值。
 
-**不在窗口里的视图，强制不体现在 `traitCollection` 上。** 一个还没加到界面上的视图，写了 `overrideUserInterfaceStyle` 之后，`overrideUserInterfaceStyle` 读得到写入的值，但它的 `traitCollection` 不变（实测等了 2 秒仍是原值），它的子视图也一样。把它加到界面上之后 `traitCollection` 才更新，这一步**未在模拟器验证**。
+**不在窗口里的视图，强制不体现在 `traitCollection` 上。** 一个还没加到界面上的视图，写了 `overrideUserInterfaceStyle` 之后，`overrideUserInterfaceStyle` 读得到写入的值，但它的 `traitCollection` 不变（实测等了 2 秒仍是原值），它的子视图也一样。把它加到窗口之后，`traitCollection` 才随之更新（已实测）。
 
 页面是例外：对一个还没显示的页面写 `overrideUserInterfaceStyle`，再读 `page.view.traitCollection`，读到的是新值。
 
@@ -171,8 +171,8 @@ page.view.addEventListener('traitchange', (event) => {
 - 事件不能取消。
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](how-it-works.md)。回调执行时 `traitCollection` 已经是新值。
 - 一次变化派发一次：把一个视图强制成另一种外观，这个视图实测收到一次。
-- 只有外观特征真的变了才派发。把 `overrideUserInterfaceStyle` 写成和当前实际外观相同的值时是否派发，**未在模拟器验证**。
-- 事件派发在被监听的那个对象上，不沿着视图树传递。一个视图的外观变了，它的子视图读到的值跟着变（已验证）；在子视图上监听能收到它自己的那一次，**未在模拟器验证**。
+- 只有外观特征真的变了才派发。把 `overrideUserInterfaceStyle` 写成和当前实际外观相同的值时，实测不会多派发 `traitchange`。
+- 事件派发在被监听的那个对象上，不沿着视图树传递。一个已加到窗口的父视图切换外观时，它的子视图读到的值跟着变，在子视图上监听也能收到它自己的那一次 `traitchange`（已验证）。
 - 在不是视图、页面、场景的对象上（比如[手势识别器](ui-gesture-recognizer.md)）监听这个事件名不会报错，但系统不会派发，它只是一个自定义事件。
 
 ## 示例
