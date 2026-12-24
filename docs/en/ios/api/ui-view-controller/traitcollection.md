@@ -22,7 +22,7 @@ const page = new UIViewController();
 console.log(page.traitCollection.userInterfaceStyle);
 ```
 
-**Result**: Prints whether it is currently light or dark, such as `light`. The value read before the view controller is shown is **not verified in the simulator**.
+**Result**: Prints whether it is currently light or dark, such as `'light'` (measured `'light'` in the simulator even before the view controller is shown).
 
 ## Corresponding iOS API
 

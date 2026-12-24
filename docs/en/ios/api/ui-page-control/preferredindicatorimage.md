@@ -15,7 +15,7 @@ The **`preferredIndicatorImage`** property is the image used for all dots. Once 
 - Defaults to `null`. `null` means dots are used.
 - Pages that have an image set separately with [`setIndicatorImage()`](setindicatorimage.md) use that image.
 - What you read is the object you wrote; comparing with `===` gives `true`.
-- How the image looks on screen is **not verified in the simulator**.
+- Custom default indicator rendering is verified in the simulator (outlined stars replace default dots; `preferredCurrentPageIndicatorImage` without per-page overrides is **not separately verified in the simulator**).
 
 ### Invalid values
 

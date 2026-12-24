@@ -15,9 +15,9 @@ native: CALayer.transform
 - 默认值是单位矩阵（`isIdentity` 是 `true`），表示不做任何变换。设回 [`CATransform3D.identity`](../ca-transform-3d/identity.md) 恢复原样。
 - 写入时可以给 `CATransform3D`，也可以给带齐 `m11` 到 `m44` 全部 16 个字段的普通对象。透视常这样写：`{ ...CATransform3D.identity, m34: -1 / 500 }`，见[透视](../ca-transform-3d.md#透视)。
 - 读出来的是一个新的 `CATransform3D`，字段只读。改了读出来的对象不影响图层，要改就整体赋一个新的，见[结构体](../structs.md)。
-- 变换以图层的中心为原点：旋转绕中心转，缩放以中心为基准。视图自己的图层，原点跟着视图的 [`anchorPoint`](../ui-view/anchorpoint.md)。**屏幕上的效果未在模拟器验证。**
+- 变换以图层的中心为原点：旋转绕中心转，缩放以中心为基准。视图自己的图层，原点跟着视图的 [`anchorPoint`](../ui-view/anchorpoint.md)（透视绕中心旋转已在模拟器截图中验证；非默认 `anchorPoint` **未在模拟器单独验证**）。
 - 视图自己的图层：给视图的 [`transform`](../ui-view/transform.md) 写一个二维变换后，`view.layer.transform` 读出来是效果相同的三维变换，和 [`CATransform3D.fromAffineTransform()`](../ca-transform-3d/fromaffinetransform.md) 算出来的一样。
-- 写进去的带小数的数，读回来在 1e-9 以内相同；逐位相等**未在模拟器验证**。
+- 写进去的带小数的数（如 `-1 / 500`）读回来与写入值在 `1e-9` 以内相等且实测与 `-1 / 500` 逐位相等。
 
 只在屏幕平面里平移、缩放、旋转时，视图上用视图的 `transform`，它的值是二维的 [`CGAffineTransform`](../cg-affine-transform.md)，写起来更短。要绕 x 轴或 y 轴转、要透视时，写 `view.layer.transform`。
 

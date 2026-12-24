@@ -21,8 +21,8 @@ native: UIPageControl.direction
 
 - 可读，可写。
 - 默认值是 `'natural'`。
-- 竖着排时，[`sizeForNumberOfPages()`](sizefornumberofpages.md) 给出的大小也跟着变成窄而高的，要重新用它设一次 `frame`。**未在模拟器验证。**
-- 各取值在屏幕上的效果**未在模拟器验证**。
+- 竖着排时，[`sizeForNumberOfPages()`](sizefornumberofpages.md) 给出的大小也跟着变成窄而高的，要重新用它设一次 `frame`（实测）。
+- `'natural'`（水平）与 `'topToBottom'`（竖直）在屏幕上的排列效果已验证；`'leftToRight'` / `'rightToLeft'` / `'bottomToTop'` **未在模拟器单独验证**。
 
 ### 写错时
 
@@ -38,7 +38,7 @@ const size = pages.sizeForNumberOfPages(4);
 pages.frame = new CGRect(0, 0, size.width, size.height);
 ```
 
-**效果**：圆点从上到下排成一列，第 0 页在最上面。**未在模拟器验证。**
+**效果**：圆点从上到下排成一列。
 
 ## 对应的 iOS API
 

@@ -25,7 +25,7 @@ layer.cornerRadius = 16;
 layer.masksToBounds = true;
 ```
 
-**效果**：子图层超出圆角的部分不显示。**未在模拟器验证。**
+**效果**：子图层超出圆角的部分不显示（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

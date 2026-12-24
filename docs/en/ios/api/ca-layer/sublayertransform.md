@@ -12,10 +12,10 @@ The **`sublayerTransform`** property is the three-dimensional transform applied 
 A [`CATransform3D`](../ca-transform-3d.md).
 
 - Readable and writable.
-- The default is **not verified in the simulator**; according to Apple's documentation it is the identity matrix, meaning the sublayers get no extra transform.
+- The default is the identity matrix (measured).
 - When writing, you can pass a `CATransform3D`, or a plain object with all 16 fields from `m11` to `m44`.
 - Reading returns a new `CATransform3D` with read-only fields; see [Structs](../structs.md).
-- Each sublayer applies its own [`transform`](transform.md) first, then the superlayer's `sublayerTransform`. **The on-screen effect is not verified in the simulator.**
+- Each sublayer applies its own [`transform`](transform.md) first, then the superlayer's `sublayerTransform` (verified in simulator screenshots using perspective on the parent layer and y-axis rotation on a child layer).
 
 The most common use is to give a group of sublayers a shared perspective: write `m34` on the superlayer's `sublayerTransform`, and put only the rotation in each sublayer's `transform`. The sublayers then look like they are in the same space, with consistent depth.
 

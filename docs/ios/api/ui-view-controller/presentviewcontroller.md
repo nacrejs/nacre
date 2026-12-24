@@ -44,7 +44,7 @@ presentViewController(viewController, { animated })
 ## 说明
 
 - 弹出期间被弹出的页面由调用者保管，不需要为了让它存活而保存变量。
-- 同一个页面同一时刻只能弹出一个模态页。要在模态页上面再盖一层，在那个模态页上调 `presentViewController()`。**这种写法未在模拟器验证。**
+- 同一个页面同一时刻只能弹出一个模态页。要在模态页上面再盖一层，在那个模态页上调 `presentViewController()`（实测）。
 - 页面在导航栈里时，系统把呈现交给导航控制器，见 [`presentingViewController`](presentingviewcontroller.md)。
 
 ## 示例

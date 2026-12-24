@@ -19,7 +19,7 @@ A string, one of these three:
 
 - Readable and writable.
 - Defaults to `'automatic'`.
-- The on-screen effect of each value is **not verified in the simulator**.
+- `'prominent'` renders a rounded capsule background behind the dots (verified in simulator screenshots); interactive differences between `'automatic'` and `'minimal'` when pressed are **not verified in the simulator**.
 
 ### Invalid values
 
@@ -38,7 +38,7 @@ pages.backgroundStyle = 'prominent';
 console.log(pages.backgroundStyle);
 ```
 
-**Effect**: Prints `prominent`. There is always a rounded background behind the dots. **How the background looks is not verified in the simulator.**
+**Effect**: Prints `prominent`. There is always a rounded background behind the dots.
 
 ## Corresponding iOS API
 

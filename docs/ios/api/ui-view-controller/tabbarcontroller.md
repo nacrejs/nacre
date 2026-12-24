@@ -27,7 +27,7 @@ tabs.viewControllers = [home];
 console.log(home.tabBarController === tabs);
 ```
 
-**结果**：控制台依次输出 `null`、`true`。**未在模拟器验证。**
+**结果**：控制台依次输出 `null`、`true`。
 
 ## 对应的 iOS API
 

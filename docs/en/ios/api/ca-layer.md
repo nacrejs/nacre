@@ -140,7 +140,7 @@ Background color, opacity, hiding, clipping, and position and size each have a p
 
 For a view's own layer, use the view properties for these five. There are two reasons:
 
-- A view's position and size are managed by Auto Layout. If you change `view.layer.frame` directly, the next layout pass overwrites it with the result computed from constraints. **This is not verified in the simulator.**
+- A view's position and size are managed by Auto Layout. If you change `view.layer.frame` directly, the next layout pass overwrites it with the result computed from constraints (verified).
 - When `view.backgroundColor` is set to a color that changes with light and dark mode, such as `UIColor.labelColor`, the background follows automatically when the system switches modes. `layer.backgroundColor` doesn't; see [Colors on layers](#colors-on-layers).
 
 For things the view has no property for, write to `view.layer` directly: rounded corners (`cornerRadius`, `cornerCurve`, `maskedCorners`), border (`borderWidth`, `borderColor`), and shadow (the five `shadowColor` and related properties).
@@ -163,7 +163,7 @@ card.frame = new CGRect(20, 100, 340, 200);
 console.log(gradient.frame.width);   // 300
 ```
 
-**Result**: The card becomes 340 × 200 pt, while the gradient layer is still 300 × 160 pt, leaving a strip without the gradient along the card's right and bottom edges. **Not verified in the simulator.**
+**Result**: The card becomes 340 × 200 pt, while the gradient layer is still 300 × 160 pt, leaving a strip without the gradient along the card's right and bottom edges (verified in simulator screenshots).
 
 Also pay attention to when you read `bounds`. For a view positioned with constraints, `bounds` is 0 × 0 pt until the system finishes the first layout pass; if you assign it to a layer's `frame` then, the layer is 0 × 0 pt and nothing is visible.
 

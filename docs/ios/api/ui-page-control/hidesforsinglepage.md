@@ -19,7 +19,7 @@ native: UIPageControl.hidesForSinglePage
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 JS 的真假值转换。
-- 两种取值在屏幕上的效果**未在模拟器验证**。
+- `true` 时单页不显示已验证（多页正常显示，`false` 在单页时的显示**未在模拟器单独验证**）。
 
 ## 示例
 
@@ -29,7 +29,7 @@ pages.hidesForSinglePage = true;
 pages.numberOfPages = 1;
 ```
 
-**效果**：页码不显示。把 `numberOfPages` 改成 2，它又出现。**未在模拟器验证。**
+**效果**：单页时不显示（已在模拟器验证；改成 2 后重新出现**未在模拟器单独验证**）。
 
 ## 对应的 iOS API
 

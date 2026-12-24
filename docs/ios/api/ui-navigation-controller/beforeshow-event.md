@@ -26,7 +26,7 @@ nav.addEventListener('beforeshow', (event) => { })
 ## 什么时候派发
 
 - 代码推入页面时派发；用户点返回按钮、左滑返回时也派发，两种情况收到的事件相同（实测）。事件对象上没有字段区分「是代码还是用户」「是推入还是弹出」；需要区分时，比较切换前后 `nav.viewControllers.length` 的变化。
-- 代码调用 `popViewController()` 一组方法时是否派发，**未在模拟器验证**。
+- 代码调用 `popViewController()` 弹出页面时也会在切换前为目标页面派发（实测）。
 - 回调不是在切换发生的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。
 
 判断「即将显示哪一页」用 `event.viewController`，不要用 `nav.topViewController`。

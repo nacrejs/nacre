@@ -140,7 +140,7 @@ status: partial
 
 对视图自己的图层，这五项用视图的属性。理由有两条：
 
-- 视图的位置和大小由 Auto Layout 管。直接改 `view.layer.frame`，下一次布局时会被约束算出的结果覆盖。**这一条未在模拟器验证。**
+- 视图的位置和大小由 Auto Layout 管。直接改 `view.layer.frame`，下一次布局时会被约束算出的结果覆盖（实测）。
 - `view.backgroundColor` 写入 `UIColor.labelColor` 这类随深浅色模式变化的颜色时，系统切换模式后底色自动跟着变。`layer.backgroundColor` 不会，见[图层上的颜色](#图层上的颜色)。
 
 视图没有对应属性的那些，直接写 `view.layer`：圆角（`cornerRadius`、`cornerCurve`、`maskedCorners`）、边框（`borderWidth`、`borderColor`）、阴影（`shadowColor` 等五个）。
@@ -163,7 +163,7 @@ card.frame = new CGRect(20, 100, 340, 200);
 console.log(gradient.frame.width);   // 300
 ```
 
-**结果**：卡片变成 340 × 200 pt，渐变图层仍是 300 × 160 pt，卡片右边和下边各露出一条没有渐变的区域。**未在模拟器验证**。
+**结果**：卡片变成 340 × 200 pt，渐变图层仍是 300 × 160 pt，卡片右边和下边各露出一条没有渐变的区域（已在模拟器截图中验证）。
 
 还要注意读 `bounds` 的时机。用约束定位的视图，在系统做完第一次布局之前 `bounds` 是 0 × 0 pt，这时把它赋给图层的 `frame`，图层就是 0 × 0 pt，什么都看不见。
 

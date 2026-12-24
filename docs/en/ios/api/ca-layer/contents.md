@@ -39,7 +39,7 @@ badge.contents = dot;
 console.log(badge.contents === dot);
 ```
 
-**Result**: The console prints `true`. The image is stretched to 40 × 40 pt; how it looks on screen is **not verified in the simulator**.
+**Result**: The console prints `true`. The image stretches to fill the layer bounds (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

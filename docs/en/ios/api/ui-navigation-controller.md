@@ -169,7 +169,7 @@ application.addEventListener('sceneconnect', (e) => {
 - Tap "View details" and an animation switches to the teal detail view controller. The navigation bar's title changes to "Details", and a back button labeled "Home" appears on the left. The console prints `Now showing Details , stack has 2 view controllers`.
 - Tap the back button, or swipe right from the left edge of the view controller, to return to the home view controller. The console prints `Now showing Home , stack has 1 view controllers`.
 
-The firing of `show` and the stack counts on push, back-button tap, and swipe back are measured. Whether a line is also printed when the home view controller is first shown after the app launches is **not verified in the simulator**. This code has not been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
+The firing of `beforeshow` / `show` and the stack counts on initial presentation of the root view controller, push, programmatic pop, back-button tap, and swipe back are all verified by testing. This code has not been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
 
 ## Corresponding iOS API
 

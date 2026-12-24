@@ -30,7 +30,7 @@ const size = pages.sizeForNumberOfPages(5);
 pages.frame = new CGRect(0, 0, size.width, size.height);
 ```
 
-**Effect**: You get a page control with a row of five dots, sized to just fit five pages. It becomes visible once added to a page. **How it looks on screen is not verified in the simulator.**
+**Effect**: You get a page control with a row of five dots, sized to just fit five pages, rendering as a row of five dots once added to a page (verified on a dark background).
 
 ## Corresponding iOS API
 

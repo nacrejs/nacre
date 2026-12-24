@@ -15,7 +15,7 @@ A `UIViewController`, or `null`.
 - The default is `null`: not presented modally.
 - Becomes the presenter when presented, and goes back to `null` after dismissal. There is no dedicated change event; see [`presentedViewController`](presentedviewcontroller.md).
 
-> **Note:** After `a.presentViewController(b)`, `b.presentingViewController` is not necessarily `a`. When `a` is on a navigation stack, it is the `UINavigationController` that `a` is in: the system hands the presentation to the nearest container. Whether it is `a` when `a` is in no container is **not verified in the simulator**.
+> **Note:** After `a.presentViewController(b)`, `b.presentingViewController` is not necessarily `a`. When `a` is on a navigation stack, it is the `UINavigationController` that `a` is in: the system hands the presentation to the nearest container. When `a` is in no container, it is `a` itself (measured).
 
 ## Examples
 

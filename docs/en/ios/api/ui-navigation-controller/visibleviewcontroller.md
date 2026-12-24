@@ -12,7 +12,7 @@ The **`visibleViewController`** property is the view controller the user sees ri
 A `UIViewController`, or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- When the top view controller has modally presented another view controller, it is the presented one; otherwise it is the same as [`topViewController`](topviewcontroller.md). The first case is **not verified in the simulator**.
+- When the top view controller has modally presented another view controller, it is the presented one; otherwise it is the same as [`topViewController`](topviewcontroller.md) (both cases verified).
 - `null` when the stack is empty.
 
 ## Examples

@@ -45,7 +45,7 @@ pages.setIndicatorImage(arrow, { forPage: 0 });
 console.log(pages.indicatorImageForPage(0) === arrow);
 ```
 
-**Effect**: Prints `true`. Page 0's dot is a location arrow; the other dots are unchanged. **How it looks on screen is not verified in the simulator.**
+**Effect**: Prints `true`. That page renders the assigned location arrow image while other pages are unaffected.
 
 ## Corresponding iOS API
 

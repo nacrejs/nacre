@@ -14,7 +14,7 @@ An array of `CALayer`.
 - Read-only; assigning to it throws `TypeError`. Use [`insertSublayer()`](insertsublayer.md) to change the order.
 - An empty array when there are no sublayers.
 - Layers in it read back as their actual class: a gradient layer reads as `CAGradientLayer`, a shape layer as `CAShapeLayer`.
-- A view's layer's `sublayers` contains, besides the layers your code added, the layer of each subview. **This is not verified in the simulator.**
+- A view's layer's `sublayers` contains, besides the layers your code added, the layer of each subview (measured).
 
 ## Examples
 

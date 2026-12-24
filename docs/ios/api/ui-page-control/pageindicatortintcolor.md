@@ -15,7 +15,7 @@ native: UIPageControl.pageIndicatorTintColor
 - 默认值是 `null`：系统默认的颜色。
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 回到系统默认的颜色。
-- 颜色在屏幕上的效果**未在模拟器验证**。
+- 颜色在屏幕上的效果已验证。
 
 ### 写错时
 
@@ -30,7 +30,7 @@ pages.pageIndicatorTintColor = UIColor.systemGray4Color;
 console.log(pages.pageIndicatorTintColor === UIColor.systemGray4Color);
 ```
 
-**效果**：输出 `true`。不是当前页的点是浅灰色。**颜色的样子未在模拟器验证。**
+**效果**：输出 `true`。不是当前页的点是浅灰色。
 
 ## 对应的 iOS API
 

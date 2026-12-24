@@ -16,7 +16,7 @@ A [`CGRect`](../structs.md), in [pt](../units.md). `x` and `y` are the coordinat
 - When writing, you can give a `CGRect` or `{ x, y, width, height }`. The `CGRect` you read is read-only; to change it, assign a new value.
 - Changing `frame` also changes the size of [`bounds`](bounds.md) and [`position`](position.md).
 - A sublayer's `frame` doesn't follow the size of its superview; see [Sublayer sizes don't follow the view](../ca-layer.md#sublayer-sizes-dont-follow-the-view).
-- For a view's own layer (`view.layer`), use `view.frame` or constraints rather than writing `layer.frame`: the next layout pass overwrites it with the result computed from constraints. **This is not verified in the simulator.**
+- For a view's own layer (`view.layer`), use `view.frame` or constraints rather than writing `layer.frame`: the next layout pass overwrites it with the result computed from constraints (measured).
 - `frame` can't be animated; use `position` for movement animations.
 
 ### Invalid values

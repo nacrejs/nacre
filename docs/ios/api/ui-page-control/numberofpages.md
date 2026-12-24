@@ -15,7 +15,7 @@ native: UIPageControl.numberOfPages
 - 默认值是 0：什么都不显示。
 - 写入时先按数转换，小数向零取整：写 `3.7` 得到 3。
 - 改小之后，[`currentPage`](currentpage.md) 超出了新的范围就变成最后一页。
-- 改小之后，被去掉的那些页上用 [`setIndicatorImage()`](setindicatorimage.md) 单独设的图不保留；再改大，那些页回到默认的点。**未在模拟器验证。**
+- 改小之后，被去掉的那些页上用 [`setIndicatorImage()`](setindicatorimage.md) 单独设的图不保留；再改大，那些页回到默认的点（实测）。
 - 它的变化不派发事件。页数只会被你的代码改。
 
 ### 写错时

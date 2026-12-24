@@ -16,7 +16,7 @@ native: CALayer.frame
 - 写入时可以给 `CGRect`，也可以给 `{ x, y, width, height }`。读出来的 `CGRect` 是只读的，要改就赋一个新的值。
 - 改 `frame` 会同时改 [`bounds`](bounds.md) 的大小和 [`position`](position.md)。
 - 子图层的 `frame` 不随父视图的大小变化，见[子图层的大小不随视图变化](../ca-layer.md#子图层的大小不随视图变化)。
-- 对视图自己的图层（`view.layer`），用 `view.frame` 或约束，不写 `layer.frame`：下一次布局时会被约束算出的结果覆盖。**这一条未在模拟器验证。**
+- 对视图自己的图层（`view.layer`），用 `view.frame` 或约束，不写 `layer.frame`：下一次布局时会被约束算出的结果覆盖（实测）。
 - `frame` 不能做动画，做位移动画用 `position`。
 
 ### 写错时

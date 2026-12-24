@@ -24,7 +24,7 @@ The number of pages, a count. Fractions are truncated toward zero. Can't be nega
 A [`CGSize`](../structs.md), in [pt](../units.md).
 
 - Measured on iOS 27.2 with horizontal layout: 3 pages is 73 × 25.67 pt, 10 pages is 196.67 × 25.67 pt.
-- The result changes with [`direction`](direction.md): with vertical layout it is narrow and tall. **Not verified in the simulator.**
+- The result changes with [`direction`](direction.md): with vertical layout it is narrow and tall (measured).
 - When `pageCount` is 0, the returned width is a meaningless large number (measured at about 1.48 × 10²⁰); don't use it.
 
 ### Exceptions

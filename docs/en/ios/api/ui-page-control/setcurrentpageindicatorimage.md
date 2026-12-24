@@ -44,7 +44,7 @@ pages.setIndicatorImage(UIImage.systemImageNamed('location'), { forPage: 0 });
 pages.setCurrentPageIndicatorImage(UIImage.systemImageNamed('location.fill'), { forPage: 0 });
 ```
 
-**Effect**: Page 0 is an outlined arrow when it isn't the current page, and a filled arrow when it is. **Not verified in the simulator.**
+**Effect**: Page 0 shows a filled arrow when it is the current page (verified in the simulator; switching away to an outlined arrow is **not separately verified in the simulator**).
 
 ## Corresponding iOS API
 

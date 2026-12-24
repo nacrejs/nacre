@@ -15,7 +15,7 @@ native: UIPageControl.preferredIndicatorImage
 - 默认值是 `null`。`null` 表示用圆点。
 - 用 [`setIndicatorImage()`](setindicatorimage.md) 单独设过图的页，用单独设的那张。
 - 读出的就是写进去的那个对象，`===` 比较为 `true`。
-- 图在屏幕上的样子**未在模拟器验证**。
+- 默认图标替换圆点的视觉效果已验证（已在模拟器截图确认空心星形替换圆点；`preferredCurrentPageIndicatorImage` 单独使用时的视觉效果**未在模拟器单独验证**）。
 
 ### 写错时
 

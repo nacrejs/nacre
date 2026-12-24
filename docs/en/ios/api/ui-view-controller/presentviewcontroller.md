@@ -44,7 +44,7 @@ The results in the following cases are **not verified in the simulator**; do not
 ## Description
 
 - While presented, the presented view controller is kept by the caller; you do not need a variable to keep it alive.
-- A view controller can present only one modal view controller at a time. To put another layer on top of a modal view controller, call `presentViewController()` on that modal view controller. **This form is not verified in the simulator.**
+- A view controller can present only one modal view controller at a time. To put another layer on top of a modal view controller, call `presentViewController()` on that modal view controller (measured).
 - When the view controller is on a navigation stack, the system hands the presentation to the navigation controller; see [`presentingViewController`](presentingviewcontroller.md).
 
 ## Examples

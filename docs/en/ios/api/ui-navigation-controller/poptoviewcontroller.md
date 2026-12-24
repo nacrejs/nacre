@@ -18,7 +18,7 @@ popToViewController(viewController, { animated })
 
 **`viewController`**
 
-The view controller to go back to; it must be in the stack. The result when it isn't in the stack is **not verified in the simulator**.
+The view controller to go back to; it must be in the stack. When it isn't in the stack, nothing is popped and it returns an empty array `[]` (measured).
 
 **`options.animated`**
 
