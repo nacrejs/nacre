@@ -12,9 +12,9 @@ The **`anchorPoint`** property is the point the view is transformed (rotated, sc
 A [`CGPoint`](../cg-point.md) whose two fields are both ratios: `(0, 0)` is the top-left corner, `(1, 1)` is the bottom-right corner, and `(0.5, 0.5)` is the center.
 
 - Readable and writable.
-- The default is **not verified in the simulator**; according to Apple's documentation it is `(0.5, 0.5)`, so [`transform`](transform.md) uses the center as its origin by default.
+- The default is `(0.5, 0.5)`, so [`transform`](transform.md) uses the center as its origin by default.
 - On write you can pass a `CGPoint` or `{ x, y }`. The fields of the struct that reads back are read-only, and each read returns a new object. See [Structs](../structs.md).
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. How the view's position changes after changing it is **not verified in the simulator**.
+- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Changing `anchorPoint` shifts `frame.origin` proportionally (keeping the layer's anchor position fixed in the superview).
 
 ### Invalid values
 
@@ -30,7 +30,7 @@ hand.anchorPoint = new CGPoint(0.5, 1);
 hand.transform = CGAffineTransform.rotation(Math.PI / 4);
 ```
 
-**Effect**: `hand` rotates 45° around the midpoint of its bottom edge. **Not verified in the simulator.**
+**Effect**: `hand` rotates 45° around the midpoint of its bottom edge.
 
 ## Corresponding iOS API
 

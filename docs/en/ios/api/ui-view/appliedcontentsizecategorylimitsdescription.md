@@ -21,7 +21,7 @@ const view = new UIView();
 console.log(view.appliedContentSizeCategoryLimitsDescription);
 ```
 
-**Result**: Prints the description the system provides. The exact content is **not verified in the simulator**.
+**Result**: Prints the description the system provides (for example `" 1. <UIView:0x...>: L\n--> L"`).
 
 ## Corresponding iOS API
 

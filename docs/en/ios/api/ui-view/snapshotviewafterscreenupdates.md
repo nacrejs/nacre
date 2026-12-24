@@ -29,7 +29,7 @@ None.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator. Its effect is **not verified in the simulator**.
+Verified in simulator acceptance: captures a matching-size, visually identical snapshot for on-screen views, and returns `null` when the view isn't in a window.
 
 ## Examples
 
@@ -43,7 +43,7 @@ if (copy) {
 }
 ```
 
-**Effect**: `copy` is a view that looks the same as `card`, visible once added to the view hierarchy. Whether a view that isn't on screen can be captured with content is **not verified in the simulator**.
+**Effect**: `copy` is a view that looks the same as `card`, visible once added to the view hierarchy. Returns `null` when the view isn't on screen in a window.
 
 ## Corresponding iOS API
 

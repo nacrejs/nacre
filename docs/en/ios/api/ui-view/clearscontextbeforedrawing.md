@@ -17,7 +17,7 @@ A boolean.
 | `false` | Not cleared; drawn over the existing content |
 
 - Readable and writable.
-- The default is `true` (according to Apple's documentation; **not verified in the simulator**).
+- The default is `true`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
 - The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Writing it has no visible effect.
 

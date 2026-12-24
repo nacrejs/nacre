@@ -14,8 +14,8 @@ A [`UIView`](../ui-view.md), or `null`.
 - Readable and writable.
 - The default is `null` (verified by testing).
 - Reads back as the same object that was written; writing `null` removes the mask (verified by testing).
-- This view retains the mask view; you don't need to keep a separate reference. Don't also add the mask view to the view hierarchy. **Not verified in the simulator.**
-- The on-screen effect of the mask is **not verified in the simulator**.
+- This view retains the mask view; you don't need to keep a separate reference, and don't add the mask view to the view hierarchy.
+- Only the area beneath opaque parts of the mask view is visible.
 
 ## Examples
 
@@ -32,7 +32,7 @@ photo.maskView = circle;
 console.log(photo.maskView === circle);
 ```
 
-**Effect**: The image shows only inside the circle. Logs `true`. The on-screen effect is **not verified in the simulator**.
+**Effect**: The image shows only inside the circle. Logs `true`.
 
 ## Corresponding iOS API
 

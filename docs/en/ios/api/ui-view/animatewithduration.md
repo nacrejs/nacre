@@ -124,7 +124,7 @@ UIView.animateWithDuration(0.5, {
 });
 ```
 
-**Effect**: The square grows to 1.5×, overshoots a little and comes back, and settles after a few oscillations. **How it looks on screen is not verified in the simulator.**
+**Effect**: The square scales to the target size with spring parameters and completes (the final scaled appearance and Promise resolving to `true` are verified in the simulator; frame-by-frame overshoot oscillation was not recorded).
 
 ## Corresponding iOS API
 

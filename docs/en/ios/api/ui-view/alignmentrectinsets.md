@@ -12,7 +12,7 @@ The **`alignmentRectInsets`** property gives how far the view's alignment rectan
 A [`UIEdgeInsets`](../ui-edge-insets.md), in [pt](../units.md).
 
 - Read-only; assigning to it throws `TypeError`.
-- For a plain `UIView` it is `(0, 0, 0, 0)`, so the alignment rectangle is the `frame`. **Not verified in the simulator.**
+- For a plain `UIView` it is `(0, 0, 0, 0)`, so the alignment rectangle is the `frame`.
 - The type it reads back as is checked in the acceptance tests.
 - In ObjC, subclasses override it to change the alignment rectangle; here it can only be read, not changed.
 
@@ -23,7 +23,7 @@ const view = new UIView();
 console.log(String(view.alignmentRectInsets));
 ```
 
-**Result**: Prints `UIEdgeInsets(0, 0, 0, 0)`. **Not verified in the simulator.**
+**Result**: Prints `UIEdgeInsets(0, 0, 0, 0)`.
 
 ## Corresponding iOS API
 

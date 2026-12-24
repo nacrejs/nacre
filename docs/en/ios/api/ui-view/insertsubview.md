@@ -52,7 +52,7 @@ On error the view hierarchy is unchanged.
 
 ## Description
 
-If `view` already has a superview, it is first removed from that superview. **Not verified in the simulator.**
+If `view` already has a superview, it is first removed from that superview.
 
 ## Examples
 

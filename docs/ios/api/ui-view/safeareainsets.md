@@ -30,7 +30,7 @@ bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 
-**效果**：页面已经显示时，得到一条高 44 pt 的青色横条，左右铺满屏幕，上边缘紧贴刘海和状态栏的下方。页面还没显示时 `insets.top` 是 0。**未在模拟器验证。**
+**效果**：页面已经显示时，`insets.top > 0`，得到一条高 44 pt 的青色横条，左右铺满屏幕，上边缘紧贴刘海和状态栏的下方；页面还没显示时 `insets.top` 是 0。
 
 ## 对应的 iOS API
 

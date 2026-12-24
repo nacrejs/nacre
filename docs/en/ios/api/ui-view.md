@@ -272,7 +272,7 @@ The three properties are the same data: write one, and the other two read back c
 Views form a tree. Each view has at most one superview (`superview`) and any number of subviews (`subviews`).
 
 - The order of `subviews` is the drawing order: later views are drawn on top. Stacking order is determined only by this order; there is no separate z-index value. For two views under different superviews, which one is on top is determined by the order of their respective ancestors within their common superview.
-- A view can have only one superview at a time. Adding a view that already has a superview to another superview removes it from the original one; it doesn't appear in two places. **Not verified in the simulator.**
+- A view can have only one superview at a time. Adding a view that already has a superview to another superview removes it from the original one; it doesn't appear in two places.
 - The root of the tree is a window ([`UIWindow`](ui-window.md)). A view is displayed only after it is added under a window; its `window` property then has a value. Otherwise it is `null`.
 - A view controller ([`UIViewController`](ui-view-controller.md)) comes with a root view, `page.view`, and all of the view controller's content is added under it.
 
@@ -290,7 +290,7 @@ console.log(lone.subviews.length);
 
 **Effect**: The console prints `TypeError: addSubview: raised NSInvalidArgumentException: Can't add self as subview`, then `0`.
 
-What happens when you add a view to one of its own descendants (for example `dot.addSubview(card)`, where `dot` is a subview of `card`) is **not verified in the simulator**. You can check first with `isDescendantOfView()`.
+Adding a view to one of its own descendants (for example `dot.addSubview(card)`, where `dot` is a subview of `card`) throws `TypeError: addSubview: raised CALayerInvalid: …`, and even if caught can leave a cycle in the layer tree that hangs subsequent layout/rendering. Check first with `isDescendantOfView()`.
 
 Once a view is added to the hierarchy, its superview keeps it alive, so you don't need to hold it in a variable. For whether it is collected after removal, see [Who keeps a view alive](../guides/views.md#who-keeps-a-view).
 
@@ -306,7 +306,7 @@ Constraints are recommended; see [Recommended approach](../guides/views.md#recom
 Use only one approach per view:
 
 - For a view that uses constraints, first set `translatesAutoresizingMaskIntoConstraints = false`. This property defaults to `true`, meaning "position by `frame`". If you don't change it, the constraints the system generates from `frame` conflict with the constraints your code writes, and the symptom is that the constraints are correct but the position doesn't change. The system prints nothing to the console when this conflict happens.
-- For a view that uses constraints, you can read `frame`, but don't write it. Writing doesn't throw, but on the next layout pass the system overwrites it with the result of the constraints. To change the position, change a constraint's `constant` or switch to a different set of constraints. **"The written `frame` gets overwritten" is not verified in the simulator.**
+- For a view that uses constraints, you can read `frame`, but don't write it. Writing doesn't throw, but on the next layout pass the system overwrites it with the result of the constraints. To change the position, change a constraint's `constant` or switch to a different set of constraints.
 - The view controller's root view `page.view` and windows are positioned by the system. Don't change this property on them, and don't write their `frame`.
 
 The two approaches can be mixed in the same tree: a superview uses constraints while one of its subviews uses `frame`. The subview's `frame` is relative to the superview's top-left corner, and when constraints move the superview, the subview moves with it.
@@ -342,7 +342,7 @@ Each view has a set of layout margins, which say how far content should be from 
 - **They don't inset subviews automatically.** Only two things use them: constraints aligned to `layoutMarginsGuide`, and a [`UIStackView`](ui-stack-view.md) with `isLayoutMarginsRelativeArrangement` turned on. Subviews positioned by `frame` aren't affected.
 - **The default isn't 0.** A new view has 8 pt on each side.
 - **When a view extends outside the [safe area](#safe-area), the system adds the safe area to the layout margins.** If you write 16 pt and the top safe area is 68 pt, the top margin reads back as 84 pt. To get exactly what you write, set `insetsLayoutMarginsFromSafeArea` to `false`.
-- **A view controller's root view has a system-defined minimum margin.** If you write layout margins on `page.view` smaller than the minimum, they read back as the minimum. **Not verified in the simulator.**
+- **A view controller's root view has a system-defined minimum margin.** If you write layout margins on `page.view` smaller than the minimum, they read back as the minimum (for example 16 pt horizontally on iPhone when 0 is written).
 
 There are two layout margin properties. They are two ways of reading the same data; write one and the other changes accordingly:
 

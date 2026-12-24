@@ -39,7 +39,7 @@ card.center = new CGPoint(size.width / 2, size.height / 2);
 console.log(String(card.frame));
 ```
 
-**Result**: `card` moves to the exact center of `parent` without changing size. The console prints `CGRect(95, 362, 200, 120)`. **Not verified in the simulator.**
+**Result**: `card` moves to the exact center of `parent` without changing size. The console prints `CGRect(95, 362, 200, 120)`.
 
 ## Corresponding iOS API
 

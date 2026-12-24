@@ -18,7 +18,7 @@ A boolean.
 
 - Read-only; assigning to it throws `TypeError`.
 - Call [`layoutIfNeeded()`](layoutifneeded.md) first, then read it.
-- The acceptance tests assert that it is `false` when the result is unique; the `true` case is **not verified in the simulator**.
+- Returns `false` when constraints yield a unique layout and `true` when under-constrained.
 
 When constraints are insufficient or conflicting, the system prints nothing to the console (measured: nothing on standard output, standard error, or the system log). Check with [`hasAmbiguousLayout`](hasambiguouslayout.md), [`exerciseAmbiguityInLayout()`](exerciseambiguityinlayout.md), and [`constraintsAffectingLayoutForAxis()`](constraintsaffectinglayoutforaxis.md).
 

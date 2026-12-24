@@ -33,7 +33,7 @@ When the point falls on the receiver itself but not on any subview, the receiver
 
 ## Description
 
-- By iOS rules, hidden views, views whose `isUserInteractionEnabled` is `false`, and views with `alpha` below 0.01 aren't hit. **Not verified in the simulator.**
+- By iOS rules, hidden views, views whose `isUserInteractionEnabled` is `false`, and views with `alpha` below 0.01 aren't hit.
 - Calling it fires no events and doesn't change any views.
 
 ## Examples
@@ -51,7 +51,7 @@ if (hit) {
 }
 ```
 
-**Result**: `(50, 130)` is inside `card`, so this prints `true`. **Not verified in the simulator.**
+**Result**: `(50, 130)` is inside `card`, so this prints `true`.
 
 ## Corresponding iOS API
 

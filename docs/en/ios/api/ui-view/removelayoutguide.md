@@ -38,7 +38,7 @@ card.addLayoutGuide(spacer);
 card.removeLayoutGuide(spacer);
 ```
 
-**Result**: It is no longer in `card.layoutGuides`. **Not verified in the simulator.**
+**Result**: It is no longer in `card.layoutGuides`, and its `owningView` becomes `null`.
 
 ## Corresponding iOS API
 

@@ -34,7 +34,7 @@ if (card.hasAmbiguousLayout) {
 }
 ```
 
-**Effect**: When constraints are insufficient, the view jumps to another position or size that also satisfies the constraints. **The effect is not verified in the simulator.**
+**Effect**: When multiple valid solutions exist (for example an inequality range), calling this and laying out moves the view to another valid frame.
 
 ## Corresponding iOS API
 

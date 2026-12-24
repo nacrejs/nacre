@@ -22,7 +22,7 @@ A [`CGSize`](../cg-size.md) or `{ width, height }`, in [pt](../units.md). Pass `
 
 **`options.withHorizontalFittingPriority`**, **`options.verticalFittingPriority`**
 
-A number or a priority name (`'required'` (1000), `'defaultHigh'` (750), `'dragThatCanResizeScene'` (510), `'sceneSizeStayPut'` (500), `'dragThatCannotResizeScene'` (490), `'defaultLow'` (250), `'fittingSizeLevel'` (50)). Pass both together. `'required'` means that dimension must equal the value in `size` exactly; `'fittingSizeLevel'` means that dimension should be as small as possible. A common use is fixing the width and computing the height: `{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }`. The version with priorities is **not verified in the simulator**.
+A number or a priority name (`'required'` (1000), `'defaultHigh'` (750), `'dragThatCanResizeScene'` (510), `'sceneSizeStayPut'` (500), `'dragThatCannotResizeScene'` (490), `'defaultLow'` (250), `'fittingSizeLevel'` (50)). Pass both together. `'required'` means that dimension must equal the value in `size` exactly; `'fittingSizeLevel'` means that dimension should be as small as possible. A common use is fixing the width and computing the height: `{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }`. Passing `{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }` to solve height for a fixed width is verified in the simulator.
 
 ### Return value
 

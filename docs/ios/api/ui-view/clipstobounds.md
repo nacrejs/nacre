@@ -20,7 +20,7 @@ native: UIView.clipsToBounds
 - 默认值是 `false`。
 - 写入时按 `Boolean()` 转换：`1`、非空字符串、对象都是 `true`；`0`、`''`、`null`、`undefined`、`NaN` 都是 `false`。所以写 `'false'` 得到 `true`。
 - 设了圆角（`layer.cornerRadius`）之后，要让子视图也按圆角裁剪，同样需要设成 `true`。
-- 超出父视图范围的那部分是否接收触摸，**未在模拟器验证**。
+- 无论 `clipsToBounds` 是 `true` 还是 `false`，子视图超出父视图范围的那部分在 `hitTest()` 中都不会被命中（返回 `null`）。
 
 ## 示例
 
@@ -33,7 +33,7 @@ card.addSubview(dot);
 card.clipsToBounds = true;
 ```
 
-**效果**：`dot` 一半在 `card` 外面，只显示位于 `card` 范围内的那部分。**未在模拟器验证。**
+**效果**：`dot` 一半在 `card` 外面，只显示位于 `card` 范围内的那部分。
 
 ## 对应的 iOS API
 

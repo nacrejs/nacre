@@ -21,7 +21,7 @@ const view = new UIView();
 console.log(view.appliedContentSizeCategoryLimitsDescription);
 ```
 
-**结果**：输出系统给的说明文字。具体内容**未在模拟器验证**。
+**结果**：输出系统给的说明文字（例如 `" 1. <UIView:0x...>: L\n--> L"`）。
 
 ## 对应的 iOS API
 

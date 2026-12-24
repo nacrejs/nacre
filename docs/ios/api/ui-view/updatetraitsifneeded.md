@@ -27,7 +27,7 @@ updateTraitsIfNeeded()
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+已在模拟器验收中确认调用不抛异常。
 
 ## 示例
 
@@ -36,7 +36,7 @@ const view = new UIView();
 view.updateTraitsIfNeeded();
 ```
 
-**效果**：没有可见的变化。**未在模拟器验证。**
+**效果**：没有可见的变化。
 
 ## 对应的 iOS API
 

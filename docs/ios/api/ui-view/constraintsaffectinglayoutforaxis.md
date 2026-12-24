@@ -53,7 +53,7 @@ for (const c of card.constraintsAffectingLayoutForAxis('vertical')) {
 }
 ```
 
-**结果**：每行输出一条在垂直方向上影响 `card` 的约束。其中一行是 `card-height height equal 60 1000`。循环输出的具体内容**未在模拟器验证**。
+**结果**：每行输出一条在垂直方向上影响 `card` 的约束（含其 `identifier`、`firstAttribute`、`relation`、`constant`、`priority`）。
 
 ## 对应的 iOS API
 

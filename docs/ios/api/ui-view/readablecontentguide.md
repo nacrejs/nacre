@@ -14,7 +14,7 @@ native: UIView.readableContentGuide
 - 只读。给它赋值抛 `TypeError`。
 - 由系统提供，不需要用 `addLayoutGuide()` 加，也不在 [`layoutGuides`](layoutguides.md) 里。
 - 长文本对齐它比对齐安全区好读。
-- 具体范围**未在模拟器验证**。
+- `layoutFrame` 在页面视图中会给出一块宽度不超过页宽的正数可读区域（已在模拟器验收中核对）。
 
 ## 示例
 
@@ -33,7 +33,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：多行文字的宽度限制在适合阅读的范围内。**未在模拟器验证。**
+**效果**：多行文字的宽度限制在适合阅读的范围内。
 
 ## 对应的 iOS API
 

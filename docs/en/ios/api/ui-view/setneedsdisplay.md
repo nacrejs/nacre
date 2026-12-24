@@ -32,7 +32,7 @@ const view = new UIView();
 view.setNeedsDisplay();
 ```
 
-**Effect**: The view redraws its content on the next drawing pass. **Not verified in the simulator.**
+**Effect**: Marks the view for redraw (verified to run without throwing in simulator acceptance; UIKit schedules redraw on the next pass).
 
 ## Corresponding iOS API
 

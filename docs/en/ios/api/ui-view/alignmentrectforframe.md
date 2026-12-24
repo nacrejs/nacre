@@ -31,7 +31,7 @@ The argument isn't an object or is missing fields. The rules are the same as for
 
 ## Description
 
-This method was added later and hasn't been called in the simulator; its effect is **not verified in the simulator**.
+Verified on plain views in simulator acceptance; controls with non-zero `alignmentRectInsets` were not tested separately.
 
 ## Examples
 
@@ -41,7 +41,7 @@ const r = view.alignmentRectForFrame(new CGRect(10, 20, 100, 50));
 console.log(String(r));
 ```
 
-**Result**: A plain view's `alignmentRectInsets` is 0, so this prints `CGRect(10, 20, 100, 50)`. **Not verified in the simulator.**
+**Result**: A plain view's `alignmentRectInsets` is 0, so this prints `CGRect(10, 20, 100, 50)`.
 
 ## Corresponding iOS API
 

@@ -17,7 +17,7 @@ native: UIView.frame
 - 读出来的结构体字段只读，每次读得到一个新对象，见[结构体](../structs.md)。写 `view.frame.x = 10` 抛 `TypeError: x is read-only: structs are values, assign a whole new one instead`；要改就整体赋一个新的。
 - `frame`、[`bounds`](bounds.md)、[`center`](center.md) 是同一份数据：写其中一个，另外两个读出来跟着变。
 - [`transform`](transform.md) 不是单位矩阵时，读出来的是变换后图形的外接矩形，不再是视图原本的矩形。这时不要读写 `frame`，改用 `bounds` 和 `center`。
-- 用约束定位的视图（[`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) 是 `false`）可以读，不要写：写入不报错，但下一次布局时系统用约束的结果覆盖它。**「写入的 `frame` 被覆盖」未在模拟器验证。** 激活约束之后要立刻读到结果，先调 [`layoutIfNeeded()`](layoutifneeded.md)。
+- 用约束定位的视图（[`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) 是 `false`）可以读，不要写：写入不报错，但下一次布局时系统用约束的结果覆盖它。激活约束之后要立刻读到结果，先调 [`layoutIfNeeded()`](layoutifneeded.md)。
 - 没有变化通知。
 
 ### 写错时

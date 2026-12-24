@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.heightAnchor.constraintEqualToAnchor(box.widthAnchor, { multiplier: 9 / 16 }).isActive = true;
 ```
 
-**Effect**: The height of `box` is always 9/16 of its width. **Not verified in the simulator.**
+**Effect**: The height of `box` is always 9/16 of its width.
 
 ## Corresponding iOS API
 

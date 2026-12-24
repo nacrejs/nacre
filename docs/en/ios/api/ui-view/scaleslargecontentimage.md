@@ -17,9 +17,9 @@ A boolean.
 | `false` | Shows it at its original size |
 
 - Readable and writable.
-- The default is **not verified in the simulator**.
+- The default is `false`.
 - Written values are converted with `Boolean()`: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type that reads back, and that writing back the original value leaves it unchanged, are checked in the acceptance tests. The effect is **not verified in the simulator**.
+- The type that reads back, and that writing back the original value leaves it unchanged, are checked in the acceptance tests. The large content viewer popup on long press is **not verified in the simulator**.
 
 ## Examples
 

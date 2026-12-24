@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.firstBaselineAnchor.constraintEqualToAnchor(parent.topAnchor, { constant: 30 }).isActive = true;
 ```
 
-**效果**：`box` 第一行文字的基线离 `parent` 的上边 30 pt。**未在模拟器验证。**
+**效果**：`box` 第一行文字的基线离 `parent` 的上边 30 pt。
 
 ## 对应的 iOS API
 

@@ -29,7 +29,7 @@ sendSubviewToBack(view)
 
 参数不是视图（别的原生对象、`null`、数字，或者没传）：`sendSubviewToBack needs a UIView`。
 
-`view` 不是调用者的子视图时的结果，**未在模拟器验证**。
+`view` 不是调用者的子视图时静默忽略，不抛异常，`subviews` 不变。
 
 ## 示例
 
@@ -48,7 +48,7 @@ page.sendSubviewToBack(b);
 console.log(page.subviews[0] === b);
 ```
 
-**效果**：重叠的地方变成显示红色。控制台输出 `true`。屏幕上的效果**未在模拟器验证**。
+**效果**：重叠的地方变成显示红色。控制台输出 `true`。
 
 ## 对应的 iOS API
 

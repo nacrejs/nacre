@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The effect of setting it to `false` is **not verified in the simulator**.
+- When set to `false`, the view and its subviews are ignored by `hitTest()`.
 
 ## Examples
 
@@ -28,7 +28,7 @@ const card = new UIView();
 card.isUserInteractionEnabled = false;
 ```
 
-**Effect**: Neither `card` nor its subviews receive touches. **Not verified in the simulator.**
+**Effect**: Neither `card` nor its subviews receive touches (verified with `hitTest()`).
 
 ## Corresponding iOS API
 

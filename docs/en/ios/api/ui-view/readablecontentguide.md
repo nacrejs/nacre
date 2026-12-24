@@ -14,7 +14,7 @@ The **`readableContentGuide`** property is a width range suited to reading long 
 - Read-only; assigning to it throws `TypeError`.
 - Provided by the system. You don't add it with `addLayoutGuide()`, and it isn't in [`layoutGuides`](layoutguides.md).
 - Long text is easier to read aligned to it than aligned to the safe area.
-- The exact area is **not verified in the simulator**.
+- In a page view, `layoutFrame` yields a positive readable width no wider than the view bounds (checked in simulator acceptance).
 
 ## Examples
 
@@ -33,7 +33,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The width of the multi-line text is limited to a range suited to reading. **Not verified in the simulator.**
+**Effect**: The width of the multi-line text is limited to a range suited to reading.
 
 ## Corresponding iOS API
 

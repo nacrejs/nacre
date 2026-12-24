@@ -56,7 +56,7 @@ const r = dot.convertRect(dot.bounds, { toView: page });
 console.log(String(r));
 ```
 
-**结果**：输出 `CGRect(56, 136, 40, 40)`。**未在模拟器验证。**
+**结果**：输出 `CGRect(56, 136, 40, 40)`。
 
 ## 对应的 iOS API
 

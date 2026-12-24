@@ -27,7 +27,7 @@ const view = new UIView();
 console.log(view.effectiveUserInterfaceLayoutDirection);
 ```
 
-**结果**：系统语言是中文或英文时输出 `leftToRight`。**未在模拟器验证。**
+**结果**：系统语言是中文或英文时输出 `leftToRight`；把 `semanticContentAttribute` 设为 `'forceRightToLeft'` 并布局后输出 `rightToLeft`。
 
 ## 对应的 iOS API
 

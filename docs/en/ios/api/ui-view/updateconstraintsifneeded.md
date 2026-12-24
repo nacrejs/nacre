@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator. Its effect is **not verified in the simulator**.
+Verified in the simulator that `needsUpdateConstraints()` resets to `false` after calling it.
 
 This method only triggers the system's own constraint update.
 
@@ -38,7 +38,7 @@ const view = new UIView();
 view.updateConstraintsIfNeeded();
 ```
 
-**Effect**: No visible change. **Not verified in the simulator.**
+**Effect**: No visible change.
 
 ## Corresponding iOS API
 

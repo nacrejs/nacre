@@ -32,7 +32,7 @@ card.isHidden = 'false';
 console.log(card.isHidden);
 ```
 
-**Effect**: The view is hidden. The second write, `'false'`, is a non-empty string and converts to `true` with `Boolean()`, so the view stays hidden and the console prints `true`. That a hidden view doesn't receive touches is **not verified in the simulator**.
+**Effect**: The view is hidden. The second write, `'false'`, is a non-empty string and converts to `true` with `Boolean()`, so the view stays hidden and the console prints `true` (a hidden view is skipped by `hitTest()`).
 
 ## Corresponding iOS API
 

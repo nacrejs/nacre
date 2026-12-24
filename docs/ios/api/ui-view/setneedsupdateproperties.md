@@ -27,7 +27,7 @@ setNeedsUpdateProperties()
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+已在模拟器验收中确认调用不抛异常。
 
 属性更新的那一步在 ObjC 里是覆写 `updateProperties`，这里不能覆写，所以这个方法目前只是触发系统自己的更新。
 
@@ -38,7 +38,7 @@ const view = new UIView();
 view.setNeedsUpdateProperties?.();
 ```
 
-**效果**：没有可见的变化。**未在模拟器验证。**
+**效果**：没有可见的变化。
 
 ## 对应的 iOS API
 

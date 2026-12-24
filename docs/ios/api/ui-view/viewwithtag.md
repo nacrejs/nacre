@@ -27,7 +27,7 @@ viewWithTag(tag)
 
 **`TypeError`**
 
-`tag` 转不出有限的数：`tag must be a finite number, got …`。**报错开头的名字未在模拟器验证。**
+`tag` 转不出有限的数：`viewWithTag must be a finite number, got …`。
 
 ## 示例
 

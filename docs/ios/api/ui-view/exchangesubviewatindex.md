@@ -34,11 +34,11 @@ exchangeSubviewAtIndex(index1, { withSubviewAtIndex })
 - 没传 `withSubviewAtIndex`：`exchangeSubviewAtIndex needs { withSubviewAtIndex }`。
 - 序号转不出有限的数：`exchangeSubviewAtIndex must be a finite number, got …`（第二个序号是 `withSubviewAtIndex must be …`）。
 
-序号超出范围时的结果**未在模拟器验证**。
+序号超出范围时静默忽略，不抛异常，`subviews` 顺序不变。
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+已在模拟器验收中验证正常交换与越界行为。
 
 ## 示例
 
@@ -53,7 +53,7 @@ page.exchangeSubviewAtIndex(0, { withSubviewAtIndex: 1 });
 console.log(page.subviews[0] === b);
 ```
 
-**结果**：输出 `true`，`b` 换到了 `a` 下面。**未在模拟器验证。**
+**结果**：输出 `true`，`b` 换到了 `a` 下面。
 
 ## 对应的 iOS API
 

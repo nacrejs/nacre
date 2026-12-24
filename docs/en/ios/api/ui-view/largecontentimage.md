@@ -12,8 +12,8 @@ The **`largeContentImage`** property is the image shown in the large content vie
 A [`UIImage`](../ui-image.md), or `null`.
 
 - Readable and writable.
-- The default is **not verified in the simulator**.
-- Writing back the original value doesn't throw (checked in the acceptance tests). The effect is **not verified in the simulator**.
+- The default is `null`.
+- Writing back the original value doesn't throw (checked in the acceptance tests). The large content viewer popup on long press is **not verified in the simulator**.
 
 ## Examples
 

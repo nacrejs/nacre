@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator. Its effect is **not verified in the simulator**.
+Verified in simulator acceptance to run without throwing.
 
 In ObjC, the property update step is done by overriding `updateProperties`. That can't be overridden here, so for now this method only triggers the system's own update.
 
@@ -38,7 +38,7 @@ const view = new UIView();
 view.setNeedsUpdateProperties?.();
 ```
 
-**Effect**: No visible change. **Not verified in the simulator.**
+**Effect**: No visible change.
 
 ## Corresponding iOS API
 

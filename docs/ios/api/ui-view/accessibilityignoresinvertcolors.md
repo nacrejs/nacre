@@ -17,9 +17,9 @@ native: UIView.accessibilityIgnoresInvertColors
 | `false` | 跟着反转 |
 
 - 可读，可写。
-- 默认值是 `false`（按 Apple 的文档，**未在模拟器验证**）。
+- 默认值是 `false`。
 - 写入时按 `Boolean()` 转换：`1`、非空字符串、对象都是 `true`；`0`、`''`、`null`、`undefined`、`NaN` 都是 `false`。所以写 `'false'` 得到 `true`。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。效果**未在模拟器验证**。
+- 读出来的类型、写回原值读到的不变，在验收用例里核对过。打开智能反转颜色时的效果**未在模拟器验证**。
 
 ## 示例
 

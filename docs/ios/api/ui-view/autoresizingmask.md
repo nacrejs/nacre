@@ -21,10 +21,10 @@ native: UIView.autoresizingMask
 | `'flexibleBottomMargin'` | 下边到父视图下边的距离 |
 
 - 可读，可写。
-- 默认值**未在模拟器验证**，按 Apple 的文档是空数组。
+- 默认值是空数组 `[]`。
 - 只对 [`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) 是 `true`（按 `frame` 定位）的视图起作用，并且父视图的 [`autoresizesSubviews`](autoresizessubviews.md) 要是 `true`。
 - 每次读得到一个新数组。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。效果**未在模拟器验证**。
+- 读出来的类型、写回原值读到的不变，以及随父视图尺寸联动变化的结果都在验收用例里核对过。
 
 ### 写错时
 
@@ -37,7 +37,7 @@ const overlay = new UIView();
 overlay.autoresizingMask = ['flexibleWidth', 'flexibleHeight'];
 ```
 
-**效果**：父视图变大变小时，`overlay` 的宽高跟着变，四边到父视图的距离不变。**未在模拟器验证。**
+**效果**：父视图变大变小时，`overlay` 的宽高跟着变，四边到父视图的距离不变。
 
 ## 对应的 iOS API
 

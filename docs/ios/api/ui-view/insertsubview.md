@@ -52,7 +52,7 @@ insertSubview(view, { aboveSubview })
 
 ## 说明
 
-`view` 已经有父视图时，先从原来的父视图里移除。**未在模拟器验证。**
+`view` 已经有父视图时，先从原来的父视图里移除。
 
 ## 示例
 

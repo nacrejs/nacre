@@ -12,9 +12,9 @@ native: UIView.focusGroupIdentifier
 字符串，或者 `null`。
 
 - 可读，可写。
-- 默认值**未在模拟器验证**。
+- 默认值是 `null`。
 - 写入 `null` 或 `undefined` 得到 `null`，其他值转成字符串。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。效果**未在模拟器验证**。
+- 读出来的类型、写回原值读到的不变，在验收用例里核对过。键盘焦点组导航效果**未在模拟器验证**。
 
 ## 示例
 
@@ -24,7 +24,7 @@ toolbar.focusGroupIdentifier = 'toolbar';
 console.log(toolbar.focusGroupIdentifier);
 ```
 
-**结果**：输出 `toolbar`。**未在模拟器验证。**
+**结果**：输出 `toolbar`。（写入与读回已验证；焦点组实际导航效果**未在模拟器验证**。）
 
 ## 对应的 iOS API
 

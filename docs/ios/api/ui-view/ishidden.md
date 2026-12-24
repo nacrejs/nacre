@@ -32,7 +32,7 @@ card.isHidden = 'false';
 console.log(card.isHidden);
 ```
 
-**效果**：视图隐藏。第二次写入的 `'false'` 是非空字符串，按 `Boolean()` 转换得到 `true`，所以视图仍然隐藏，控制台输出 `true`。隐藏后不接收触摸**未在模拟器验证**。
+**效果**：视图隐藏。第二次写入的 `'false'` 是非空字符串，按 `Boolean()` 转换得到 `true`，所以视图仍然隐藏，控制台输出 `true`（隐藏后在 `hitTest()` 中不被命中）。
 
 ## 对应的 iOS API
 

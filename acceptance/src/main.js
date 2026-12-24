@@ -85,6 +85,7 @@ import { stepValueControls } from './steps/value-controls.js';
 import { stepIndicators } from './steps/indicators.js';
 import { stepSystemControls } from './steps/system-controls.js';
 import { stepViewAdditions } from './steps/view-additions.js';
+import { stepViewBehaviors } from './steps/view-behaviors.js';
 import { stepNavigationAdditions } from './steps/navigation-additions.js';
 import { stepLocale } from './steps/locale.js';
 import { stepScreen } from './steps/screen.js';
@@ -306,6 +307,7 @@ application.addEventListener('sceneconnect', (e) => {
     ['stepIndicators', () => stepIndicators(ctx)],
     ['stepSystemControls', () => stepSystemControls(ctx)],
     ['stepViewAdditions', () => stepViewAdditions(ctx)],
+    ['stepViewBehaviors', () => stepViewBehaviors(ctx)],
     ['stepNavigationAdditions', () => stepNavigationAdditions(ctx)],
     ['stepLocale', () => stepLocale(ctx)],
     ['stepScreen', () => stepScreen(ctx)],

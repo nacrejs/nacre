@@ -25,7 +25,7 @@ box.backgroundColor = UIColor.systemGray2Color;
 console.log(box.backgroundColor === UIColor.systemGray2Color);
 ```
 
-**结果**：控制台输出 `true`。屏幕上的颜色**未在模拟器验证**。
+**结果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 

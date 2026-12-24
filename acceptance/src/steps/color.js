@@ -23,27 +23,66 @@ export function stepColor(ctx) {
   assert('写 UIColor.systemGreenColor 读回仍是同一个对象',
          box.backgroundColor === UIColor.systemGreenColor, true);
 
-  // ---- The 12 added system colors ----
-  /** @type {UIColor[]} */
-  const added = [
-    UIColor.systemGray2Color,
-    UIColor.systemGray3Color,
-    UIColor.systemGray4Color,
-    UIColor.systemGray5Color,
-    UIColor.systemGray6Color,
-    UIColor.systemFillColor,
-    UIColor.secondarySystemFillColor,
-    UIColor.tertiarySystemFillColor,
-    UIColor.quaternarySystemFillColor,
-    UIColor.systemGroupedBackgroundColor,
-    UIColor.secondarySystemGroupedBackgroundColor,
-    UIColor.tertiarySystemGroupedBackgroundColor,
+  // ---- All 51 preset UIColor static properties ----
+  /** @type {(keyof typeof UIColor)[]} */
+  const presetColors = [
+    // Fixed (15)
+    'blackColor', 'darkGrayColor', 'lightGrayColor', 'whiteColor', 'grayColor',
+    'redColor', 'greenColor', 'blueColor', 'cyanColor', 'yellowColor',
+    'magentaColor', 'orangeColor', 'purpleColor', 'brownColor', 'clearColor',
+    // System (18)
+    'systemRedColor', 'systemGreenColor', 'systemBlueColor', 'systemOrangeColor',
+    'systemYellowColor', 'systemPinkColor', 'systemPurpleColor', 'systemTealColor',
+    'systemIndigoColor', 'systemBrownColor', 'systemMintColor', 'systemCyanColor',
+    'systemGrayColor', 'systemGray2Color', 'systemGray3Color', 'systemGray4Color',
+    'systemGray5Color', 'systemGray6Color',
+    // Semantic (18)
+    'labelColor', 'secondaryLabelColor', 'tertiaryLabelColor', 'quaternaryLabelColor',
+    'placeholderTextColor', 'separatorColor', 'opaqueSeparatorColor', 'linkColor',
+    'systemBackgroundColor', 'secondarySystemBackgroundColor', 'tertiarySystemBackgroundColor',
+    'systemGroupedBackgroundColor', 'secondarySystemGroupedBackgroundColor',
+    'tertiarySystemGroupedBackgroundColor', 'systemFillColor', 'secondarySystemFillColor',
+    'tertiarySystemFillColor', 'quaternarySystemFillColor',
   ];
-  for (const constant of added) {
-    assert('系统颜色常量是 UIColor', constant instanceof UIColor, true);
-    box.backgroundColor = constant;
-    assert('写入后读回 UIColor', box.backgroundColor instanceof UIColor, true);
+  assert('预置 UIColor 静态属性共 51 个', presetColors.length, 51);
+  let allAreUIColor = true;
+  let allSameSingleton = true;
+  let allReadOnly = true;
+  let allRoundTrip = true;
+  /** @type {string[]} */
+  const colorFailures = [];
+  for (const name of presetColors) {
+    const val = /** @type {UIColor} */ (UIColor[name]);
+    if (!(val instanceof UIColor)) {
+      allAreUIColor = false;
+      colorFailures.push(name + ': not UIColor');
+      continue;
+    }
+    if (UIColor[name] !== val) {
+      allSameSingleton = false;
+      colorFailures.push(name + ': not singleton');
+    }
+    let threw = false;
+    try {
+      /** @type {any} */ (UIColor)[name] = UIColor.clearColor;
+    } catch (err) {
+      threw = err instanceof TypeError;
+    }
+    if (!threw) {
+      allReadOnly = false;
+      colorFailures.push(name + ': writable');
+    }
+    box.backgroundColor = val;
+    if (box.backgroundColor !== val) {
+      allRoundTrip = false;
+      colorFailures.push(name + ': round-trip mismatch');
+    }
   }
+  if (colorFailures.length > 0) console.log('  ✗ UIColor 失败详情:', colorFailures.join('; '));
+  assert('51 个预置 UIColor 都是 UIColor 实例', allAreUIColor, true);
+  assert('51 个预置 UIColor 每次读取都是同一个对象', allSameSingleton, true);
+  assert('51 个预置 UIColor 全部只读（赋值抛 TypeError）', allReadOnly, true);
+  assert('51 个预置 UIColor 写入 backgroundColor 再读回 === 相等', allRoundTrip, true);
 
   // ---- Setting to null ----
   box.backgroundColor = null;

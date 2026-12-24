@@ -27,7 +27,7 @@ The `UIView` found, or `null` if none is found.
 
 **`TypeError`**
 
-`tag` can't be converted to a finite number: `tag must be a finite number, got …`. **The name at the start of the message is not verified in the simulator.**
+`tag` can't be converted to a finite number: `viewWithTag must be a finite number, got …`.
 
 ## Examples
 

@@ -27,7 +27,7 @@ const view = new UIView();
 console.log(view.effectiveUserInterfaceLayoutDirection);
 ```
 
-**Result**: Prints `leftToRight` when the system language is English or Chinese. **Not verified in the simulator.**
+**Result**: Prints `leftToRight` when the system language is English or Chinese, and `rightToLeft` after setting `semanticContentAttribute` to `'forceRightToLeft'` and laying out.
 
 ## Corresponding iOS API
 

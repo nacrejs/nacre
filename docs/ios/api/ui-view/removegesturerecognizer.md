@@ -27,7 +27,7 @@ removeGestureRecognizer(recognizer)
 
 **`TypeError`**
 
-参数不是识别器：`removeGestureRecognizer needs a UIGestureRecognizer`。**报错原文未在模拟器验证。**
+参数不是识别器：`removeGestureRecognizer needs a UIGestureRecognizer`。
 
 ## 示例
 

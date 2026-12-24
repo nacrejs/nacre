@@ -31,7 +31,7 @@ alignmentRectForFrame(frame)
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+在模拟器验收中已核对普通视图的返回结果；含非零 `alignmentRectInsets` 控件的偏移未单独测。
 
 ## 示例
 
@@ -41,7 +41,7 @@ const r = view.alignmentRectForFrame(new CGRect(10, 20, 100, 50));
 console.log(String(r));
 ```
 
-**结果**：普通视图的 `alignmentRectInsets` 是 0，输出 `CGRect(10, 20, 100, 50)`。**未在模拟器验证。**
+**结果**：普通视图的 `alignmentRectInsets` 是 0，输出 `CGRect(10, 20, 100, 50)`。
 
 ## 对应的 iOS API
 

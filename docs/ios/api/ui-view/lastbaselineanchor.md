@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.lastBaselineAnchor.constraintEqualToAnchor(parent.bottomAnchor, { constant: -20 }).isActive = true;
 ```
 
-**效果**：`box` 最后一行文字的基线在 `parent` 的下边上方 20 pt。**未在模拟器验证。**
+**效果**：`box` 最后一行文字的基线在 `parent` 的下边上方 20 pt。
 
 ## 对应的 iOS API
 

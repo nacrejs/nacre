@@ -29,7 +29,7 @@ None (`undefined`).
 
 The argument isn't a view (another native object, `null`, a number, or missing): `bringSubviewToFront needs a UIView`.
 
-The result when `view` isn't a subview of the receiver is **not verified in the simulator**.
+When `view` isn't a subview of the receiver, the call is silently ignored without throwing and `subviews` is unchanged.
 
 ## Examples
 
@@ -48,7 +48,7 @@ page.bringSubviewToFront(a);
 console.log(page.subviews[1] === a);
 ```
 
-**Effect**: The overlapping area now shows red. The console prints `true`. The effect on screen is **not verified in the simulator**.
+**Effect**: The overlapping area now shows red. The console prints `true`.
 
 ## Corresponding iOS API
 

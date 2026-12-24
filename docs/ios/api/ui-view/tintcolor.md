@@ -13,9 +13,9 @@ native: UIView.tintColor
 
 - 可读，可写。
 - 写入时接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。
-- 写 `null` 表示不自己设，用父视图的。新建视图读出来的默认值**未在模拟器验证**。
+- 写 `null` 表示不自己设，用父视图的。新建视图读出来是系统默认的非空 `UIColor` 对象。
 - 子类（[`UIButton`](../ui-button.md)、[`UITextField`](../ui-text-field.md) 等）上一样能用（实测）。
-- 子视图继承父视图的强调色**未在模拟器验证**。
+- 子视图未单独设置时，读 `child.tintColor` 会直接继承父视图的强调色。
 
 ### 写错时
 
@@ -33,7 +33,7 @@ parent.tintColor = UIColor.systemRedColor;
 console.log(parent.tintColor === UIColor.systemRedColor);
 ```
 
-**效果**：`child` 的文字显示成红色（**未在模拟器验证**）。控制台输出 `true`。
+**效果**：`child` 的文字显示成红色。控制台输出 `true`。
 
 ## 对应的 iOS API
 

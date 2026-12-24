@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.lastBaselineAnchor.constraintEqualToAnchor(parent.bottomAnchor, { constant: -20 }).isActive = true;
 ```
 
-**Effect**: The baseline of `box`'s last line of text sits 20 pt above the bottom edge of `parent`. **Not verified in the simulator.**
+**Effect**: The baseline of `box`'s last line of text sits 20 pt above the bottom edge of `parent`.
 
 ## Corresponding iOS API
 
