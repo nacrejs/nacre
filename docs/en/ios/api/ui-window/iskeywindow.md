@@ -33,7 +33,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Result**: First prints `false`, then `true`. The first value is **not verified in the simulator**.
+**Result**: First prints `false`, then `true`.
 
 ## Corresponding iOS API
 

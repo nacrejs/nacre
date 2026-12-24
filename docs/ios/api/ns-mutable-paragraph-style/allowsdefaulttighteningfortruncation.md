@@ -14,7 +14,7 @@ native: NSMutableParagraphStyle.allowsDefaultTighteningForTruncation
 `true`：先收紧字距，收紧后放得下就不截断。`false`：不收紧，直接截断。
 
 - 可读，可写。
-- 默认值是 `false`（**未在模拟器验证**）。
+- 默认值是 `false`（实测）。
 - 段落样式放进富文本时放的是当时的一份副本。之后再改这个属性，已经建好的富文本不变，要重新建一个富文本再交给视图。
 
 ### 写错时
@@ -30,7 +30,7 @@ console.log(style.allowsDefaultTighteningForTruncation);
 const text = new NSAttributedString('第一行\n第二行', { paragraphStyle: style });
 ```
 
-**结果**：控制台输出 `true`。富文本里这两行按这个设置排版，屏幕上的效果**未在模拟器验证**。
+**结果**：控制台输出 `true`。富文本按该设置排版（单行截断效果已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

@@ -24,7 +24,7 @@ native: UIViewPropertyAnimator.reversed
 
 ### 写错时
 
-系统拒绝这次写入时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `isReversed: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些情况会被拒绝。
+系统拒绝这次写入时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`（如在 `isInterruptible = false` 的运行中动画上写它会抛此错，实测；其余状态**未在模拟器逐一验证**）。
 
 ## 示例
 

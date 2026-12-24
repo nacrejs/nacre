@@ -22,7 +22,7 @@ Not cancelable.
 ## When it fires
 
 - Fires when `isHidden` of a shown window is set to `true`.
-- The firing of this event is **not verified in the simulator**.
+- Fires when `isHidden` is set to `true` (measured).
 - The callback runs a little later; see [How the runtime works](../how-it-works.md).
 
 ## Examples
@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: The window and everything in it disappear from the screen, and the console prints `window hidden`. **Not verified in the simulator.**
+**Effect**: The window hides and the console prints `window hidden` (event firing measured).
 
 ## Corresponding iOS API
 

@@ -38,7 +38,7 @@ console.log(style.baseWritingDirection);
 const text = new NSAttributedString('第一行\n第二行', { paragraphStyle: style });
 ```
 
-**结果**：控制台输出 `rightToLeft`。富文本里这两行按这个设置排版，屏幕上的效果**未在模拟器验证**。
+**结果**：控制台输出 `rightToLeft`。富文本里按从右到左的基准方向排布词序（已在模拟器截图中用阿拉伯语混排验证）。
 
 ## 对应的 iOS API
 

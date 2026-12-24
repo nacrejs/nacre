@@ -32,7 +32,7 @@ console.log(style.maximumLineHeight);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `8`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `8`. Fixed line-height clamping with `maximumLineHeight` is verified in simulator screenshots.
 
 ## Corresponding iOS API
 

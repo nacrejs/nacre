@@ -22,7 +22,7 @@ Not cancelable.
 ## When it fires
 
 - When another window becomes the key window, the previous key window fires it.
-- The firing of this event is **not verified in the simulator**.
+- Fires when another window becomes the key window (measured).
 - The callback runs a little later; see [How the runtime works](../how-it-works.md).
 
 ## Examples
@@ -42,7 +42,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: After `overlay` becomes the key window, the console prints `no longer the key window`. **Not verified in the simulator.**
+**Effect**: After `overlay` becomes the key window, the console prints `no longer the key window`.
 
 ## Corresponding iOS API
 

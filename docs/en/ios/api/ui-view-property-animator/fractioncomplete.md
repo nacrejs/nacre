@@ -15,13 +15,13 @@ A number, a ratio from 0 to 1.
 - Defaults to 0 (measured).
 - While the animation is moving, it changes every frame, with no event. To read it every frame, use [`CADisplayLink`](../ca-display-link.md).
 - A value written while paused reads back (measured). [`scrubsLinearly`](scrubslinearly.md) determines whether the views' appearance at that progress is computed along a straight line or along the timing curve.
-- Writing it before the animation has started ([`state`](state.md) is `'inactive'`) puts the animation into `'active'`, paused at that progress, and `animations` runs during that assignment. This comes from iOS's definition and is **not verified in the simulator**; the acceptance tests call [`pauseAnimation()`](pauseanimation.md) first and then write it.
-- The effect of writing it while the animation is moving is **not verified in the simulator**. To scrub the progress, pause first.
+- Writing it before the animation has started ([`state`](state.md) is `'inactive'`) puts the animation into `'active'`, runs `animations` immediately during that assignment, and reads back the written `fractionComplete` (measured; without calling [`pauseAnimation()`](pauseanimation.md) first, reading the view property in JS gives the end target value rather than an interpolated midpoint).
+- Writing `0.5` while the animation is running does not throw and reads back `0.5` (measured); the on-screen scrub effect while running is **not separately verified in the simulator**.
 
 ### Invalid values
 
 - It doesn't convert to a finite number: throws `TypeError`: `fractionComplete must be a finite number, got "abc"`.
-- The system refuses the write (for example when [`isInterruptible`](isinterruptible.md) is `false`): throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `fractionComplete: the system refused (…)`, with the reason the system gave in the parentheses. **Not verified in the simulator.**
+- When the system refuses a write, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` (note: measured on a running animator with `isInterruptible = false`, writing `fractionComplete = 0.5` does not throw).
 
 ## Examples
 

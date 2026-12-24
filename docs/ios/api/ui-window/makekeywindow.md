@@ -32,7 +32,7 @@ makeKeyWindow()
 - 有多个窗口时用它指定哪一个是 key window。只有一个窗口的 App 不需要调它。
 - [`canBecomeKeyWindow`](canbecomekeywindow.md) 是 `false` 的窗口，调它不起作用。
 - 成为 key window 时派发 [`becomekey`](becomekey-event.md)；原来的 key window 派发 [`resignkey`](resignkey-event.md)。
-- 整个方法的效果**未在模拟器验证**。
+- 调用后窗口成为 key window 并派发 `becomekey`（实测）。
 
 ## 示例
 
@@ -45,7 +45,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：`overlay` 显示出来并成为 key window。**未在模拟器验证。**
+**效果**：`overlay` 显示出来并成为 key window。
 
 ## 对应的 iOS API
 

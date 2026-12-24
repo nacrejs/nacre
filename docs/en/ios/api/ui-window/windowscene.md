@@ -16,7 +16,7 @@ A [`UIWindowScene`](../ui-window-scene.md), or `null`.
 - For a window created with `new UIWindow()`, the system window is created and placed in the scene the first time this is assigned. After that it is used the same way as a window created with `new UIWindow(scene)`.
 - Reading it returns the same object that was written, so it can be compared with `===`.
 - No event fires when it changes: it only changes when the app itself assigns it.
-- Two cases are **not verified in the simulator**: moving a window that is already in a scene to another scene, and writing `null`.
+- Writing `null` clears it and reads back `null` (measured); moving a window that is already in a scene to another scene is **not verified in the simulator**.
 
 ### Invalid values
 

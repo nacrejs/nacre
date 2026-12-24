@@ -48,7 +48,7 @@ console.log(slider.thumbImageForState('highlighted') === dot);
 **Effect**
 
 - Prints `true` twice: `highlighted` hasn't been set separately, so it uses the `normal` image.
-- The thumb is displayed as this image. **Not verified in the simulator.**
+- The thumb is displayed as this image (verified in simulator screenshots using a system image).
 
 ## Corresponding iOS API
 

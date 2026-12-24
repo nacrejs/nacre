@@ -18,7 +18,7 @@ A boolean.
 
 - Read-only; assigning to it throws `TypeError`.
 - The value is decided by the system and doesn't change, so there is no change event.
-- The actual value is **not verified in the simulator**.
+- Reads `true` on an ordinary `UIWindow` in the simulator (measured).
 
 ## Examples
 
@@ -29,7 +29,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Result**: Prints whether this window can become the key window. **Not verified in the simulator.**
+**Result**: Prints `true` (this window can become the key window).
 
 ## Corresponding iOS API
 

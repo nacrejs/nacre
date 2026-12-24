@@ -15,7 +15,7 @@ native: UISlider.minimumValueImage
 - 默认值是 `null`，没有图。
 - 写进去的对象原样读回来：读到的和写入的是同一个 `UIImage`。
 - 写 `null` 去掉图。
-- 设了图之后轨道变短，给图让出位置。图的位置用 [`minimumValueImageRectForBounds()`](minimumvalueimagerectforbounds.md) 读。**轨道变短未在模拟器验证。**
+- 设了图之后轨道变短，给图让出位置（实测轨道宽度变短，且在截图中可见两侧图标）。图的位置用 [`minimumValueImageRectForBounds()`](minimumvalueimagerectforbounds.md) 读。
 
 这个属性没有变化通知，只有你的代码会改它。
 
@@ -34,7 +34,7 @@ const slider = new UISlider();
 slider.minimumValueImage = UIImage.systemImageNamed('speaker.fill');
 ```
 
-**效果**：轨道左头外面是一个小喇叭，轨道相应变短。**未在模拟器验证。**
+**效果**：轨道左头外面是一个小喇叭，轨道相应变短。
 
 `systemImageNamed()` 取的是 SF Symbols，系统自带的一套图标，见 [`UIImage`](../ui-image.md)。
 

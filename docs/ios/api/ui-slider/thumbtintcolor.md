@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.thumbTintColor = UIColor.whiteColor;
 ```
 
-**效果**：圆钮是白色。**未在模拟器验证。**
+**效果**：圆钮是白色。
 
 ## 对应的 iOS API
 

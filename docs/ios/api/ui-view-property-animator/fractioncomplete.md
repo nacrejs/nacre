@@ -15,13 +15,13 @@ native: UIViewPropertyAnimator.fractionComplete
 - 默认值是 0（实测）。
 - 动画走着时它每一帧都在变，没有事件通知。要逐帧读它，用 [`CADisplayLink`](../ca-display-link.md)。
 - 暂停时写进去的值读得回来（实测）。[`scrubsLinearly`](scrubslinearly.md) 决定视图在这个进度上的样子按直线算还是按速度曲线算。
-- 动画还没开始（[`state`](state.md) 是 `'inactive'`）时写它，动画进入 `'active'` 并暂停在这个进度上，`animations` 在这次赋值里执行。这一条来自 iOS 的定义，**未在模拟器验证**；验收用例里先调 [`pauseAnimation()`](pauseanimation.md) 再写。
-- 动画走着时写它的效果**未在模拟器验证**。要拖动进度，先暂停。
+- 动画还没开始（[`state`](state.md) 是 `'inactive'`）时写它，动画进入 `'active'`、进度为写入的值且 `animations` 在这次赋值里立即执行（实测；此时若未先调 [`pauseAnimation()`](pauseanimation.md)，动画视图在 JS 侧读到的是目标终值而非插值中间态）。
+- 动画走着时直接写 `0.5` 不抛异常且可读回 `0.5`（实测）；动画过程中的画面渐变效果**未在模拟器单独验证**。
 
 ### 写错时
 
 - 转不出有限的数：抛 `TypeError`：`fractionComplete must be a finite number, got "abc"`。
-- 系统拒绝这次写入（比如 [`isInterruptible`](isinterruptible.md) 是 `false`）：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `fractionComplete: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证。**
+- 系统拒绝这次写入时：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`（注：在运行中的 `isInterruptible = false` 动画上直接写 `fractionComplete = 0.5` 实测不会抛错）。
 
 ## 示例
 

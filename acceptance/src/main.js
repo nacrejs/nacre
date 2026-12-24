@@ -89,6 +89,7 @@ import { stepViewBehaviors } from './steps/view-behaviors.js';
 import { stepLabelAndText } from './steps/label-and-text.js';
 import { stepScrollAndControls } from './steps/scroll-and-controls.js';
 import { stepViewLayerNavControls } from './steps/view-layer-nav-controls.js';
+import { stepWindowSliderParagraphAnimator } from './steps/window-slider-paragraph-animator.js';
 import { stepNavigationAdditions } from './steps/navigation-additions.js';
 import { stepLocale } from './steps/locale.js';
 import { stepScreen } from './steps/screen.js';
@@ -370,6 +371,7 @@ application.addEventListener('sceneconnect', (e) => {
     ['stepLabelAndText', () => Promise.resolve(ctx.webViewDone).then(() => stepLabelAndText(ctx))],
     ['stepScrollAndControls', () => Promise.resolve(ctx.webViewDone).then(() => stepScrollAndControls(ctx))],
     ['stepViewLayerNavControls', () => Promise.resolve(ctx.webViewDone).then(() => stepViewLayerNavControls(ctx))],
+    ['stepWindowSliderParagraphAnimator', () => Promise.resolve(ctx.webViewDone).then(() => stepWindowSliderParagraphAnimator(ctx))],
     ['stepUname', () => stepUname(ctx)],
     ['stepScrollZoom', () => Promise.resolve(ctx.webViewDone).then(() => stepScrollZoom(ctx))],
     ['stepCryptoSubtle', () => stepCryptoSubtle(ctx)],

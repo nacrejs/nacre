@@ -16,7 +16,7 @@ The **`sliderStyle`** property determines whether the slider has a thumb (iOS 26
 | `'default'` | Has a thumb |
 | `'thumbless'` | No thumb; only a partly filled track remains. Typically used to show playback progress |
 
-How both values look on screen is **not verified in the simulator**.
+How both values look on screen is verified in simulator screenshots.
 
 - Readable and writable.
 - Defaults to `'default'`.
@@ -39,7 +39,7 @@ slider.sliderStyle = 'thumbless';
 slider.value = 0.3;
 ```
 
-**Effect**: The slider has no thumb, and about 30% of the track from the left is filled. **Not verified in the simulator.**
+**Effect**: The slider has no thumb, and about 30% of the track from the left is filled.
 
 ## Corresponding iOS API
 

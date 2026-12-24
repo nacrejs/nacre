@@ -75,7 +75,7 @@ label.attributedText = new NSAttributedString('第一行\n第二行', {
 });
 ```
 
-**效果**（未在模拟器验证）：两行文字居中，两行之间比平常多空 8 pt。
+**效果**：两行文字居中，两行之间比平常多空 8 pt（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

@@ -38,7 +38,7 @@ console.log(style.baseWritingDirection);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `rightToLeft`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `rightToLeft`. The attributed string lays out runs using right-to-left base direction (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

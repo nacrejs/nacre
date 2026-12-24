@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.maximumTrackTintColor = UIColor.systemGrayColor;
 ```
 
-**效果**：圆钮右边那一段轨道是灰色。**未在模拟器验证。**
+**效果**：圆钮右边那一段轨道是灰色。
 
 ## 对应的 iOS API
 

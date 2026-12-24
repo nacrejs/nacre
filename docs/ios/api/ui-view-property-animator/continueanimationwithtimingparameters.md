@@ -43,7 +43,7 @@ continueAnimationWithTimingParameters(parameters, { durationFactor })
 
 **`DOMException`**
 
-系统拒绝这次调用时，`name` 是 `'InvalidStateError'`，信息是 `continueAnimationWithTimingParameters: the system refused (…)`。**未在模拟器验证**哪些情况会被拒绝。
+系统拒绝这次调用时，`name` 是 `'InvalidStateError'`，信息是 `continueAnimationWithTimingParameters: the system refused (…)`（如动画尚未开始处于 `'inactive'` 状态时调用会抛此错误，实测；其余被拒绝的情况**未在模拟器逐一验证**）。
 
 ## 说明
 

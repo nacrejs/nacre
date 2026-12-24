@@ -24,7 +24,7 @@ A boolean.
 
 ### Invalid values
 
-When the system refuses the write, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `isReversed: the system refused (…)`, with the reason the system gave in the parentheses. Which cases are refused is **not verified in the simulator**.
+When the system refuses the write, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` (for example, writing it on a running animator with `isInterruptible = false` throws this error, measured; other refused states are **not individually verified in the simulator**).
 
 ## Examples
 

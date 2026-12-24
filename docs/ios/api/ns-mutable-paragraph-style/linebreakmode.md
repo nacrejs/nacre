@@ -28,7 +28,7 @@ console.log(style.lineBreakMode);
 const text = new NSAttributedString('第一行\n第二行', { paragraphStyle: style });
 ```
 
-**结果**：控制台输出 `byTruncatingTail`。富文本里这两行按这个设置排版，屏幕上的效果**未在模拟器验证**。
+**结果**：控制台输出 `byTruncatingTail`。单行溢出时末尾省略号截断效果已在模拟器截图中验证。
 
 ## 对应的 iOS API
 

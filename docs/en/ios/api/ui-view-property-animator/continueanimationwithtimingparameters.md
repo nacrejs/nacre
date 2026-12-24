@@ -43,7 +43,7 @@ None (`undefined`).
 
 **`DOMException`**
 
-When the system refuses the call, `name` is `'InvalidStateError'`, and the message is `continueAnimationWithTimingParameters: the system refused (…)`. Which cases are refused is **not verified in the simulator**.
+When the system refuses the call, `name` is `'InvalidStateError'`, and the message explains why (for example, calling it while `'inactive'` throws `InvalidStateError: UIViewPropertyAnimator.continueAnimationWithTimingParameters requires active state`, measured; other refused states are **not individually verified in the simulator**).
 
 ## Description
 

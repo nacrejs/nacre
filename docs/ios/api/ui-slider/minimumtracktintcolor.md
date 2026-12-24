@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.minimumTrackTintColor = UIColor.systemOrangeColor;
 ```
 
-**效果**：圆钮左边那一段轨道是橙色。**未在模拟器验证。**
+**效果**：圆钮左边那一段轨道是橙色。
 
 ## 对应的 iOS API
 

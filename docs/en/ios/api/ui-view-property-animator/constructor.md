@@ -74,7 +74,7 @@ The new `UIViewPropertyAnimator`, with [`state`](state.md) `'inactive'` (measure
 **`RangeError`**
 
 - `duration` is negative: `duration must not be negative, got -1`.
-- The system doesn't accept the value of `dampingRatio`: `dampingRatio: the system refused (…)`, with the reason the system gave in the parentheses. Which values are refused is **not verified in the simulator**.
+- The system doesn't accept the value of `dampingRatio`: `dampingRatio: the system refused (…)`, with the reason the system gave in the parentheses (note: `-0.5` does not throw; which values are refused is **not verified in the simulator**).
 
 ## Examples
 

@@ -74,7 +74,7 @@ new UIViewPropertyAnimator(duration, { timingParameters[, animations] })
 **`RangeError`**
 
 - `duration` 是负数：`duration must not be negative, got -1`。
-- 系统不接受 `dampingRatio` 的值：`dampingRatio: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些值会被拒绝。
+- 系统不接受 `dampingRatio` 的值：`dampingRatio: the system refused (…)`，括号里是系统给的原因（注：传入 `-0.5` 时系统不抛异常并照常创建，具体哪些非法值会被拒绝**未在模拟器验证**）。
 
 ## 示例
 

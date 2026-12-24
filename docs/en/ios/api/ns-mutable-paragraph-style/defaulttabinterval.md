@@ -32,7 +32,7 @@ console.log(style.defaultTabInterval);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `8`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `8`. Text containing `\t` lays out at tab stops (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

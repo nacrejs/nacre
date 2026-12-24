@@ -24,7 +24,7 @@ pauseAnimation()
 ### 异常
 
 - 动画还没开始时，`animations` 在这次调用里执行，里面抛出的异常原样抛给调用方。
-- 系统拒绝这次调用时（比如 [`isInterruptible`](isinterruptible.md) 是 `false`）抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `pauseAnimation: the system refused (…)`。**未在模拟器验证。**
+- 系统拒绝这次调用时（比如 [`isInterruptible`](isinterruptible.md) 是 `false` 正在运行中，实测）抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`。
 
 ## 说明
 

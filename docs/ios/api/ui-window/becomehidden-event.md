@@ -22,7 +22,7 @@ win.addEventListener('becomehidden', (event) => { })
 ## 什么时候派发
 
 - 把显示着的窗口的 `isHidden` 设成 `true` 时派发。
-- 这个事件的派发**未在模拟器验证**。
+- 把 `isHidden` 设为 `true` 时派发（实测）。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md)。
 
 ## 示例
@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：窗口和里面的所有内容从屏幕上消失，控制台输出 `窗口隐藏了`。**未在模拟器验证。**
+**效果**：窗口隐藏并派发事件，控制台输出 `窗口隐藏了`（事件派发已实测）。
 
 ## 对应的 iOS API
 
