@@ -19,7 +19,7 @@ scroller.addEventListener('adjustedcontentinsetchange', (event) => { })
 
 ## 什么时候派发
 
-- 系统为安全区加的留白变了，或者 App 改了 `contentInset`，都可能引起它。哪些情况下派发**未在模拟器验证**。
+- 系统为安全区加的留白变了（如全屏布局首次生效、改 `contentInsetAdjustmentBehavior`），或者 App 改了 `contentInset`，都会派发它（实测）。
 - 在事情发生之后、当前这段 JS 执行完之后派发。回调执行时滚动视图的状态已经是新的。
 - 没有监听器时没有开销。
 

@@ -195,7 +195,7 @@ When a scroll view fills the screen, the system by default adds space above and 
 - With the content at the very top, `contentOffset.y` is not `0` but a negative number equal to the height of the top space.
 - To get the actual space, read [`adjustedContentInset`](ui-scroll-view/adjustedcontentinset.md), which equals the app's `contentInset` plus what the system adds automatically. `adjustedcontentinsetchange` fires when the space changes.
 
-The space and negative offset when filling the screen are as iOS defines them and are **not verified in the simulator**. The acceptance tests assert the opposite case: when the scroll view is entirely within the safe area, the system adds no space, and `adjustedContentInset.top` equals `contentInset.top`.
+Both cases are verified in the simulator: when filling the screen in a full-screen modal, `adjustedContentInset.top` reflects the top safe area inset and `setContentOffset(new CGPoint(0, -adjustedContentInset.top))` returns to the top; when the scroll view is entirely within the safe area, the system adds no space and `adjustedContentInset.top` equals `contentInset.top`.
 
 Whether the system adds space is determined by [`contentInsetAdjustmentBehavior`](ui-scroll-view/contentinsetadjustmentbehavior.md).
 

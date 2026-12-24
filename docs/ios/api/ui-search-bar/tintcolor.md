@@ -27,7 +27,7 @@ const search = new UISearchBar();
 search.tintColor = UIColor.systemOrangeColor;
 ```
 
-**效果**：光标、取消按钮变成橙色。**未在模拟器验证。**
+**效果**：在支持染色（或聚焦后显示光标）的控件与光标上生效。注：iOS 27.2 模拟器上未聚焦状态下的圆形 × 取消按钮不会染成橙色；聚焦后的光标颜色**未在模拟器验证**。
 
 ## 对应的 iOS API
 

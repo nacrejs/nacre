@@ -36,7 +36,7 @@ scroller.addEventListener('beforedragend', (event) => { })
 
 ## 什么时候派发
 
-- 只在用户拖动之后松手时派发。代码写 `contentOffset`、调 [`setContentOffset()`](setcontentoffset.md) 不派发（来自 iOS 的定义，**未在模拟器验证**）。
+- 只在用户拖动之后松手时派发。代码写 `contentOffset`、调 [`setContentOffset()`](setcontentoffset.md) 不派发（实测）。
 - 当场派发。系统派发事件之后等监听器全部执行完，再按 `targetContentOffset` 让内容滑下去。这一点和别的滚动事件不同：它们在事情发生之后、当前这段 JS 执行完之后才派发。
 - 同一个事件有多个监听器时，按添加的顺序执行。后面的监听器读到的 `targetContentOffset` 是前面写过的值，最后的值生效。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛出之前写进 `targetContentOffset` 的值仍然有效；没写就按系统算出的位置停。

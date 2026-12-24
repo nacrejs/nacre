@@ -27,7 +27,7 @@ const search = new UISearchBar();
 search.tintColor = UIColor.systemOrangeColor;
 ```
 
-**Effect**: The cursor and the cancel button turn orange. **Not verified in the simulator.**
+**Effect**: Applies to tinted controls and the cursor when focused. Note: in the iOS 27.2 simulator, the circular × cancel button did not tint orange while unfocused; the focused cursor tint color is **not verified in the simulator**.
 
 ## Corresponding iOS API
 

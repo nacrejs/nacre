@@ -23,7 +23,7 @@ addEventListener('focus', (event) => { })
 
 - [`UITextField`](../ui-text-field.md) 派发。
 - 用户点输入框时，`focus` 在手指按下时派发，不等松手（实测）。
-- 代码让输入框开始编辑时也派发，见 [`UITextField`](../ui-text-field.md)。**未在模拟器验证。**
+- 代码让输入框开始编辑时也派发（如 `becomeFirstResponder()`，实测），见 [`UITextField`](../ui-text-field.md)。
 - 结束编辑时派发 [`blur`](blur-event.md)。
 
 ## 示例

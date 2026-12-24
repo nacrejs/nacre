@@ -17,7 +17,7 @@ A boolean.
 | `false` | Not handed over |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after writing back the original value; its effect is **not verified in the simulator**, and the usage follows Apple's documentation.
+- Defaults to `true` and reads back `false` when set to `false` (verified); handoff to a parent scroll view under real dragging is **not verified in the simulator**.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 

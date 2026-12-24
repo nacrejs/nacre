@@ -37,7 +37,7 @@ addEventListener('touchupinside', (event) => { })
 | [`UIButton`](../ui-button.md) | [`click`](click-event.md)。它表示「用户触发了这个按钮」，不限定触发方式 |
 | 直接创建的 `UIControl` | `touchupinside`。它不派发 `click`（实测） |
 
-按钮被点击时两个事件都派发，**两者的先后未在模拟器验证**。在按钮上两个事件选一个监听，同时监听会让一次点击执行两遍代码。按钮上需要触点位置时监听 `touchupinside`，`click` 的事件对象不带 `location`。
+用 `sendActionsForControlEvents(['touchupinside'])` 触发按钮时两个事件都派发且先 `touchupinside` 后 `click`（实测）；真实触摸时的先后未在模拟器单独验证。在按钮上两个事件选一个监听，同时监听会让一次点击执行两遍代码。按钮上需要触点位置时监听 `touchupinside`，`click` 的事件对象不带 `location`。
 
 对按钮调用 `sendActionsForControlEvents(['touchupinside'])` 时，按钮的 `click` 也会派发（实测）。
 

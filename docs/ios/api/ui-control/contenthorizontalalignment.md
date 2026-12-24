@@ -22,7 +22,7 @@ native: UIControl.contentHorizontalAlignment
 
 - 可读，可写。
 - 默认值是 `'center'`。
-- 各取值的显示效果**未在模拟器验证**。
+- `'left'`（及默认 `'center'`）的显示效果已验证，其余取值的显示效果**未在模拟器验证**。
 - 直接创建的 `UIControl` 自己不显示内容，这个属性对它没有可见效果。用 `addSubview()` 加进去的子视图不受它影响，位置由约束决定。
 
 ### 怎么得知它变了

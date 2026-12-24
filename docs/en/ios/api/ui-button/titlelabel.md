@@ -12,7 +12,7 @@ The **`titleLabel`** property is the [`UILabel`](../ui-label.md) inside the butt
 [`UILabel`](../ui-label.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
-- A `system` button's `titleLabel` has a value, and its `text` is the title currently displayed. Other button types are **not verified in the simulator**.
+- `system`, `custom`, and `close` buttons have a value here (on `system`, its `text` is the title currently displayed); `contactAdd`, `detailDisclosure`, `infoLight`, and `infoDark` return `null` (verified).
 - Its type allows `null`, so check before using it.
 
 > **Note:** Don't change the title text or color through `titleLabel`; use [`setTitle()`](settitle.md) and [`setTitleColor()`](settitlecolor.md). If you change `titleLabel.text` directly, the button switches it back the next time its state changes.

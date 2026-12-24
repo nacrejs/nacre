@@ -33,7 +33,7 @@ const scroller = new UIScrollView();
 scroller.contentInset = new UIEdgeInsets(20, 0, 80, 0);
 ```
 
-**Effect**: 20 pt of extra space at the top of the content and 80 pt at the bottom. When there is a floating button at the bottom, use this to keep the last row from being covered. **Not verified in the simulator.**
+**Effect**: `adjustedContentInset` updates to 20 pt at the top and 80 pt at the bottom (measured in a full-screen modal); scrolling a row past a floating bottom button is **not separately verified in the simulator**.
 
 ## Corresponding iOS API
 

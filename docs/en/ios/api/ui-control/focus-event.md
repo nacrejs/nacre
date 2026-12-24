@@ -23,7 +23,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 - Fired by [`UITextField`](../ui-text-field.md).
 - When the user taps a text field, `focus` fires as the finger presses down, without waiting for release (measured).
-- It also fires when code makes the text field begin editing; see [`UITextField`](../ui-text-field.md). **Not verified in the simulator.**
+- It also fires when code makes the text field begin editing (such as `becomeFirstResponder()`, measured); see [`UITextField`](../ui-text-field.md).
 - When editing ends, [`blur`](blur-event.md) fires.
 
 ## Examples

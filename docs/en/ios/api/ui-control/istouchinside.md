@@ -17,7 +17,7 @@ A boolean.
 | `false` | The finger is currently outside the control's bounds, or no touch is in progress |
 
 - Read-only; assigning to it throws `TypeError`.
-- Defaults to `false`. **The default value is not verified in the simulator.**
+- Defaults to `false`.
 
 ### Observing changes
 

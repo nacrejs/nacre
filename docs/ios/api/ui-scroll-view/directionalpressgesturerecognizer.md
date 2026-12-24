@@ -12,7 +12,7 @@ native: UIScrollView.directionalPressGestureRecognizer
 [`UIGestureRecognizer`](../ui-gesture-recognizer.md)，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、效果**未在模拟器验证**，用法照 Apple 的文档。
+- 在 iOS 模拟器（iPhone 18 Pro，iOS 27.2）上读取为 `null`。
 
 ## 示例
 
@@ -21,7 +21,7 @@ const scroller = new UIScrollView();
 console.log(scroller.directionalPressGestureRecognizer === null);
 ```
 
-**结果**：输出 `true` 或 `false`。**未在模拟器验证。**
+**结果**：在 iOS 上输出 `true`（读取为 `null`）。
 
 ## 对应的 iOS API
 

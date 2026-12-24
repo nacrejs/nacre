@@ -42,7 +42,7 @@ button.setImage(heart, { forState: ['normal'] });
 console.log(button.imageForState('normal') === heart);
 ```
 
-**Result**: Prints `true`. **Not verified in the simulator.**
+**Result**: Prints `true`.
 
 ## Corresponding iOS API
 

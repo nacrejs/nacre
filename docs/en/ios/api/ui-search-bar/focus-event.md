@@ -20,7 +20,7 @@ search.addEventListener('focus', (event) => { })
 ## When it fires
 
 - Fires when the user taps the search bar.
-- Also fires when code calls `becomeFirstResponder()` and it succeeds. **Not verified in the simulator.**
+- Also fires when code calls `becomeFirstResponder()` and it succeeds (measured).
 - Verified by focusing the inner text field from code, not through a real touch.
 - The event fires a little after the action, not at the moment it happens.
 

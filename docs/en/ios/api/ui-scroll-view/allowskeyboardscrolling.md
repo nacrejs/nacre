@@ -17,7 +17,7 @@ A boolean.
 | `false` | It cannot |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after writing back the original value; its effect is **not verified in the simulator**, and the usage follows Apple's documentation.
+- Defaults to `false` and toggles cleanly between `false` and `true` (verified); hardware keyboard arrow-key scrolling is **not verified in the simulator**.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 

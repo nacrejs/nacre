@@ -37,7 +37,7 @@ const scroller = new UIScrollView();
 scroller.contentInsetAdjustmentBehavior = 'never';
 ```
 
-**Effect**: the first row of content starts at the very top of the screen and is covered by the notch. **Not verified in the simulator.**
+**Effect**: `adjustedContentInset.top` becomes `0`, so the system stops adding top safe-area inset (measured in a full-screen modal).
 
 ## Corresponding iOS API
 

@@ -37,7 +37,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 | [`UIButton`](../ui-button.md) | [`click`](click-event.md). It means "the user triggered this button", regardless of how |
 | A `UIControl` created directly | `touchupinside`. It does not fire `click` (measured) |
 
-When a button is tapped, both events fire; **their order is not verified in the simulator**. On a button, listen for only one of the two; listening for both runs your code twice for one tap. When you need the touch location on a button, listen for `touchupinside`; the `click` event object has no `location`.
+When triggered on a button via `sendActionsForControlEvents(['touchupinside'])`, both events fire with `touchupinside` before `click` (measured); the order on a real touch is not separately verified in the simulator. On a button, listen for only one of the two; listening for both runs your code twice for one tap. When you need the touch location on a button, listen for `touchupinside`; the `click` event object has no `location`.
 
 Calling `sendActionsForControlEvents(['touchupinside'])` on a button also fires the button's `click` (measured).
 

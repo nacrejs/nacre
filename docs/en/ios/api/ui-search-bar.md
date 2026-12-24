@@ -14,7 +14,7 @@ A search bar is not a [control](ui-control.md): it doesn't have the control even
 
 The text field inside the search bar is a [`UITextField`](ui-text-field.md), available from [`searchTextField`](ui-search-bar/searchtextfield.md). It shares the same text and the same keyboard settings with the search bar.
 
-The values and state changes on these pages (defaults, sizes, results of reads and writes, errors) were measured in the simulator (iPhone Air, iOS 27.2) on search bars that were not in a window. The on-screen appearance, keyboard behavior, and real touches are **not verified in the simulator**.
+The values, state changes, and basic on-screen appearance on these pages have been verified in the simulator (iOS 27.2; some numbers were initially measured in an offscreen probe and re-verified in the acceptance suite). Keyboard interaction and real touches on bar buttons are **not verified in the simulator**.
 
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UISearchBar`
 

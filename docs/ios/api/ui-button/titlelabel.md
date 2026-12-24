@@ -12,7 +12,7 @@ native: UIButton.titleLabel
 [`UILabel`](../ui-label.md)，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- `system` 按钮的 `titleLabel` 有值，它的 `text` 就是当前显示的文字。其他类型的按钮**未在模拟器验证**。
+- `system`、`custom` 和 `close` 按钮的 `titleLabel` 有值（`system` 的 `text` 就是当前显示的文字）；`contactAdd`、`detailDisclosure`、`infoLight`、`infoDark` 按钮上为 `null`（实测）。
 - 类型上它可能是 `null`，用之前先判断。
 
 > **注意**：文字内容和颜色不要通过 `titleLabel` 改，用 [`setTitle()`](settitle.md) 和 [`setTitleColor()`](settitlecolor.md)。直接改 `titleLabel.text`，按钮下次切换状态时会把它换回去。

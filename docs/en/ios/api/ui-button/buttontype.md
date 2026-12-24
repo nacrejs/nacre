@@ -12,7 +12,7 @@ The **`buttonType`** property is the button's type. It is fixed when the button 
 A string; for the values, see [`buttonWithType()`](buttonwithtype.md#parameters).
 
 - Read-only. Assigning to it throws `TypeError`.
-- A button created with `buttonWithType('system')` reads `'system'`; one created with `new UIButton()` reads `'custom'` (**not verified in the simulator**).
+- A button created with `buttonWithType('system')` reads `'system'`; one created with `new UIButton()` reads `'custom'`.
 
 ## Examples
 

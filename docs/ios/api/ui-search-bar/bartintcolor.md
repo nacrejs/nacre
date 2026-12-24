@@ -27,7 +27,7 @@ const search = new UISearchBar();
 search.barTintColor = UIColor.systemGray6Color;
 ```
 
-**效果**：搜索框的底色变成浅灰。**未在模拟器验证。**
+**效果**：搜索框的底色变成设定的颜色（已在模拟器上以 `barTintColor` 填充背景验证）。
 
 ## 对应的 iOS API
 

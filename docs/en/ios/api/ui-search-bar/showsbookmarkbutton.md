@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - When the user taps the bookmark button, the search bar fires [`bookmarkclick`](bookmarkclick-event.md).
-- It is independent of [`showsSearchResultsButton`](showssearchresultsbutton.md); both can be `true` at once. Which one is shown when both are on is **not verified in the simulator**.
+- It is independent of [`showsSearchResultsButton`](showssearchresultsbutton.md); both can be `true` at once. When both are on, the search results icon (downward chevron) is shown rather than the bookmark icon (verified in the iOS 27.2 simulator).
 - Values of other types are converted to a boolean by truthiness.
 - There is no change event: only the app's own code changes it.
 

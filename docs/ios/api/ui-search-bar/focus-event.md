@@ -20,7 +20,7 @@ search.addEventListener('focus', (event) => { })
 ## 什么时候派发
 
 - 用户点搜索框时派发。
-- 用代码调 `becomeFirstResponder()` 并且成功时也派发。**未在模拟器验证。**
+- 用代码调 `becomeFirstResponder()` 并且成功时也派发（实测）。
 - 用代码让里面的输入框聚焦的方式验证过，没有经过真实的触摸。
 - 事件在操作发生之后稍晚一点派发，不在操作的当时。
 

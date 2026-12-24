@@ -5,7 +5,7 @@ native: UIButton.role
 
 # `UIButton`：`role` 属性
 
-**`role`** 属性表示按钮的用途。系统根据它调整按钮的外观。各取值在屏幕上的样子**未在模拟器验证**。
+**`role`** 属性表示按钮的用途。系统会在支持该角色的样式（如使用配置样式的按钮或菜单项）下据此调整外观。
 
 ## 值
 
@@ -16,11 +16,10 @@ native: UIButton.role
 | `'normal'` | 普通按钮 |
 | `'primary'` | 当前界面里最主要的操作 |
 | `'cancel'` | 取消操作 |
-| `'destructive'` | 删除一类不可恢复的操作。文字显示为红色（**未在模拟器验证**） |
+| `'destructive'` | 删除一类不可恢复的操作。注：在模拟器上实测用 `UIButton.buttonWithType('system')` 创建的传统样式按钮设为 `'destructive'` 时，文字仍显示为蓝色，并不会变成红色 |
 
 - 可读，可写。
 - 默认值是 `'normal'`。
-- 各取值在屏幕上的效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ remove.setTitle('删除', { forState: ['normal'] });
 remove.role = 'destructive';
 ```
 
-**效果**：「删除」两个字显示为红色。**未在模拟器验证。**
+**效果**：`role` 读写均为 `'destructive'`；用 `buttonWithType('system')` 创建的传统按钮文字仍显示为蓝色（非红色）。
 
 ## 对应的 iOS API
 

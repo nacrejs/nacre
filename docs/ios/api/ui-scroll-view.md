@@ -195,7 +195,7 @@ status: partial
 - 内容在最顶部时，`contentOffset.y` 不是 `0`，是一个负数，大小等于顶部留白的高度。
 - 实际的留白要读 [`adjustedContentInset`](ui-scroll-view/adjustedcontentinset.md)，它等于 App 设的 `contentInset` 加上系统自动加的部分。留白变化时派发 `adjustedcontentinsetchange`。
 
-铺满屏幕时的留白和负的偏移是 iOS 的定义，**未在模拟器验证**。验收用例里断言的是相反的情况：滚动视图整个在安全区里面时，系统不加留白，`adjustedContentInset.top` 等于 `contentInset.top`。
+铺满屏幕时系统会自动加入安全区留白，并且可以通过 `setContentOffset(new CGPoint(0, -adjustedContentInset.top))` 回到顶部（已在全屏弹窗里用真机尺寸模拟器验证）；滚动视图整个在安全区里面时，`adjustedContentInset.top` 等于 `contentInset.top`（实测）。
 
 系统要不要留白由 [`contentInsetAdjustmentBehavior`](ui-scroll-view/contentinsetadjustmentbehavior.md) 决定。
 

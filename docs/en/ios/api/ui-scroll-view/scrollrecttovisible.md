@@ -49,7 +49,7 @@ const rect = target.convertRect(target.bounds, { toView: scroller });
 scroller.scrollRectToVisible(rect, { animated: true });
 ```
 
-**Effect**: scrolls the shortest distance so that `target` is fully visible in the visible area. **Not verified in the simulator.**
+**Effect**: scrolls the shortest distance so that `target` is fully visible in the visible area (verified on a `200×200` scroll view, including staying unchanged when already visible).
 
 ## Corresponding iOS API
 

@@ -5,7 +5,7 @@ native: UIButton.role
 
 # `UIButton`: `role` property
 
-The **`role`** property represents the button's purpose. The system adjusts the button's appearance based on it. How each value looks on screen is **not verified in the simulator**.
+The **`role`** property represents the button's purpose. The system adjusts appearance where supported (such as configuration-based buttons or menu actions).
 
 ## Value
 
@@ -16,11 +16,10 @@ A string, one of these four:
 | `'normal'` | An ordinary button |
 | `'primary'` | The most important action in the current interface |
 | `'cancel'` | A cancel action |
-| `'destructive'` | An irreversible action such as deleting. The title is shown in red (**not verified in the simulator**) |
+| `'destructive'` | An irreversible action such as deleting. Note: measured in the simulator on a classic `UIButton.buttonWithType('system')` button, the title still renders in blue rather than turning red |
 
 - Readable and writable.
 - Defaults to `'normal'`.
-- The on-screen effect of each value is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ remove.setTitle('Delete', { forState: ['normal'] });
 remove.role = 'destructive';
 ```
 
-**Effect**: The word "Delete" is shown in red. **Not verified in the simulator.**
+**Effect**: `role` reads back as `'destructive'`; on a classic `buttonWithType('system')` button, "Delete" still displays in blue.
 
 ## Corresponding iOS API
 

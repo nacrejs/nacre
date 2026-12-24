@@ -17,7 +17,7 @@ native: UIControl.touchInside
 | `false` | 手指此刻在控件范围外，或者没有触摸在进行 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 默认值是 `false`。**默认值未在模拟器验证。**
+- 默认值是 `false`。
 
 ### 怎么得知它变了
 

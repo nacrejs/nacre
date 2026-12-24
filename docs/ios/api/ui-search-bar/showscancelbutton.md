@@ -30,7 +30,7 @@ const search = new UISearchBar();
 search.showsCancelButton = true;
 ```
 
-**效果**：搜索框右边出现取消按钮。**未在模拟器验证。**
+**效果**：搜索框右边出现取消按钮（iOS 27.2 上呈现为圆形 × 按钮，已验证）。
 
 ## 对应的 iOS API
 

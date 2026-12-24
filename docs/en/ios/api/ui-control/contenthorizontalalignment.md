@@ -22,7 +22,7 @@ A string, one of the following:
 
 - Readable and writable.
 - Defaults to `'center'`.
-- The visual effect of each value is **not verified in the simulator**.
+- The visual effect of `'left'` (and the default `'center'`) is verified in the simulator; the visual effects of the other values are **not verified in the simulator**.
 - A `UIControl` created directly displays no content of its own, so this property has no visible effect on it. Subviews added with `addSubview()` are not affected by it; their position is determined by constraints.
 
 ### Observing changes

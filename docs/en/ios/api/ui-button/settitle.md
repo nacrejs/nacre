@@ -17,7 +17,7 @@ setTitle(value, { forState })
 
 **`value`**
 
-The title to display, a string. Passing `null` removes the setting for these states, and they go back to using the `normal` one. **The effect of passing `null` is not verified in the simulator.**
+The title to display, a string. Passing `null` removes the setting for these states, and they go back to using the `normal` one.
 
 **`options.forState`**
 

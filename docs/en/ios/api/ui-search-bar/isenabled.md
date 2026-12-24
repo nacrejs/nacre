@@ -18,7 +18,7 @@ A boolean.
 
 - Readable and writable.
 - The default is `true`.
-- How it looks when disabled is **not verified in the simulator**.
+- When disabled, the text and search icon appear dimmed in light gray (verified; touch blocking under real touch is **not verified in the simulator**).
 - Values of other types are converted to a boolean by truthiness: `0` is `false`, `'false'` is `true`.
 - There is no change event: only the app's own code changes it.
 

@@ -36,7 +36,7 @@ The sign of `velocity` gives the direction, matching the direction in which `con
 
 ## When it fires
 
-- Fires only when the user lifts their finger after dragging. Writing `contentOffset` or calling [`setContentOffset()`](setcontentoffset.md) from code does not fire it (from the iOS definition, **not verified in the simulator**).
+- Fires only when the user lifts their finger after dragging. Writing `contentOffset` or calling [`setContentOffset()`](setcontentoffset.md) from code does not fire it (verified).
 - Fires on the spot. After firing the event, the system waits for all listeners to finish, then lets the content slide to `targetContentOffset`. This differs from the other scroll events: they fire after the change, once the current JS finishes running.
 - When the event has several listeners, they run in the order they were added. A later listener reads the value an earlier one wrote to `targetContentOffset`, and the last value wins.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). A value written to `targetContentOffset` before the throw still takes effect; if nothing was written, the content stops where the system computed.

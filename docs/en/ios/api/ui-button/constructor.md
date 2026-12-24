@@ -21,7 +21,7 @@ None.
 
 ### Return value
 
-A new `UIButton`. Its [`buttonType`](buttontype.md) is `'custom'`. **Not verified in the simulator.**
+A new `UIButton`. Its [`buttonType`](buttontype.md) is `'custom'`.
 
 A new button has no title, no image, and a width and height of 0 pt. Before adding it to a page, set its content and size; see [Why a new button is invisible](../../guides/buttons.md#why-a-new-button-is-invisible).
 
@@ -37,7 +37,7 @@ button.setTitle('Custom', { forState: ['normal'] });
 button.setTitleColor(UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 }), { forState: ['normal'] });
 ```
 
-**Effect**: You get a button with the blue title "Custom". Its appearance doesn't change while a finger presses it. **Not verified in the simulator.**
+**Effect**: You get a button with the blue title "Custom". Its appearance doesn't change while a finger presses it (the blue appearance is verified; no change while pressed is **not verified in the simulator**).
 
 ## Corresponding iOS API
 

@@ -87,6 +87,7 @@ import { stepSystemControls } from './steps/system-controls.js';
 import { stepViewAdditions } from './steps/view-additions.js';
 import { stepViewBehaviors } from './steps/view-behaviors.js';
 import { stepLabelAndText } from './steps/label-and-text.js';
+import { stepScrollAndControls } from './steps/scroll-and-controls.js';
 import { stepNavigationAdditions } from './steps/navigation-additions.js';
 import { stepLocale } from './steps/locale.js';
 import { stepScreen } from './steps/screen.js';
@@ -366,6 +367,7 @@ application.addEventListener('sceneconnect', (e) => {
     // to finish
     ['stepTextViewShould', () => Promise.resolve(ctx.webViewDone).then(() => stepTextViewShould(ctx))],
     ['stepLabelAndText', () => Promise.resolve(ctx.webViewDone).then(() => stepLabelAndText(ctx))],
+    ['stepScrollAndControls', () => Promise.resolve(ctx.webViewDone).then(() => stepScrollAndControls(ctx))],
     ['stepUname', () => stepUname(ctx)],
     ['stepScrollZoom', () => Promise.resolve(ctx.webViewDone).then(() => stepScrollZoom(ctx))],
     ['stepCryptoSubtle', () => stepCryptoSubtle(ctx)],
