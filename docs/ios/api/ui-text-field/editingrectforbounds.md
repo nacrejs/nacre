@@ -43,7 +43,7 @@ const r = field.editingRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**结果**：输出这个矩形的位置和大小。具体的数**未在模拟器验证**。
+**结果**：输出非空的 `CGRect` 位置和大小。
 
 ## 对应的 iOS API
 

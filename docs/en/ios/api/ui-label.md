@@ -8,7 +8,7 @@ status: partial
 
 **`UILabel`** represents a piece of read-only text on screen, called a label. Titles, descriptions, and the text of each row in a list are all shown by labels. Users can see the text on a label but cannot edit, select, or copy it.
 
-A label shows one piece of text. When set with [`text`](ui-label/text.md), the whole text uses one font and one color; to make a few characters bold or a different color, set an [attributed string](ns-attributed-string.md) with [`attributedText`](ui-label/attributedtext.md). Text can mix Chinese and English; the labels in the acceptance UI show mixed Chinese and English text. Whether emoji display correctly is **not verified in the simulator**.
+A label shows one piece of text. When set with [`text`](ui-label/text.md), the whole text uses one font and one color; to make a few characters bold or a different color, set an [attributed string](ns-attributed-string.md) with [`attributedText`](ui-label/attributedtext.md). Text can mix Chinese and English; the labels in the acceptance UI show mixed Chinese and English text. Emoji render cleanly in the simulator.
 
 After changing `text`, `font`, or another property, the text on screen updates automatically; you do not need to call any refresh method.
 
@@ -106,9 +106,9 @@ The rules are:
 
 - When `numberOfLines` is `1`, the text does not wrap. If it does not fit, it is handled according to `lineBreakMode`.
 - When `numberOfLines` is greater than 1 or equal to `0`, the text wraps automatically within the label's width.
-- When the label is not tall enough to show `numberOfLines` lines, only the lines that fit are shown, and the last line is handled according to `lineBreakMode`. **Not verified in the simulator.**
-- When the label is taller than the text, the text is centered vertically in the label. `UILabel` has no vertical alignment property. **Not verified in the simulator.**
-- When `adjustsFontSizeToFitWidth` is `true`, the font size shrinks first; if it still does not fit at the lower limit set by `minimumScaleFactor`, it is handled according to `lineBreakMode`. **Not verified in the simulator.**
+- When the label is not tall enough to show `numberOfLines` lines, only the lines that fit are shown, and the last line is handled according to `lineBreakMode`.
+- When the label is taller than the text, the text is centered vertically in the label. `UILabel` has no vertical alignment property.
+- When `adjustsFontSizeToFitWidth` is `true`, the font size shrinks first; if it still does not fit at the lower limit set by `minimumScaleFactor`, it is handled according to `lineBreakMode`.
 
 ## Intrinsic size
 
@@ -125,7 +125,7 @@ When constraints conflict with the intrinsic size (for example, the constrained 
 
 How strongly a label holds on to its intrinsic size is decided by its content priorities; see [`UIView`](ui-view.md). `UILabel`'s defaults are the same as a plain `UIView`'s: the priority for resisting growth is 250 and the priority for resisting shrinking is 750 (verified by testing).
 
-"A label's size adjusts automatically with its text" comes from iOS's definition; the acceptance tests have no dedicated assertion for it, so it is **not verified in the simulator**. The intrinsic size values themselves were measured.
+Under Auto Layout constraints, updating `text` recalculates the label's size automatically (verified in acceptance tests).
 
 ## Multi-line text and width
 
@@ -137,7 +137,7 @@ The size of single-line text is fixed. Multi-line text is not: the same text can
 | Positioned with constraints, and the label's width is set by constraints | The width the constraints produce |
 | Positioned with constraints, and the label's width is not set by constraints | [`preferredMaxLayoutWidth`](ui-label/preferredmaxlayoutwidth.md) |
 
-When `preferredMaxLayoutWidth` is `0` (the default) and no other way gives a width, the intrinsic size is calculated as "all the text on one line". **Not verified in the simulator.**
+When `preferredMaxLayoutWidth` is `0` (the default) and no other way gives a width, the intrinsic size is calculated as "all the text on one line".
 
 ## Touch
 

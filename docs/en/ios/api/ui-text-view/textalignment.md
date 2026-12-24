@@ -39,7 +39,7 @@ const input = new UITextView();
 input.textAlignment = 'center';
 ```
 
-**Effect**: each line of text is centered horizontally. **Not verified in the simulator.**
+**Effect**: each line of text is centered horizontally.
 
 ## Corresponding iOS API
 

@@ -12,13 +12,13 @@ The **`rightView`** property is a view shown at the right end of the field, such
 A [`UIView`](../ui-view.md), or `null`.
 
 - Readable and writable.
-- Reading it back returns the same object that was written. **Not verified in the simulator.**
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its value is written back; the default value and the effect of each value are **not verified in the simulator**. For usage, follow Apple's documentation.
+- Reading it back returns the same object that was written.
+- The default is `null`; with `rightViewMode`, it reserves space on the right edge (checked via `rightViewRectForBounds()`); visual rendering across modes wasn't individually screenshotted.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
 
-Writing a value that is not a view throws `TypeError`. **Not verified in the simulator.**
+Writing a non-view value (other than `null`) throws `TypeError`.
 
 ## Examples
 

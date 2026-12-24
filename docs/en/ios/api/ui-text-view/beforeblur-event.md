@@ -24,7 +24,7 @@ input.addEventListener('beforeblur', (event) => { })
 - Fires when code calls `resignFirstResponder()`; the listeners finish before that call returns (measured). It also fires when a user action unfocuses it (such as dragging the text down to dismiss the keyboard); **not verified on a device**.
 - If `preventDefault()` is called: the focus stays on the text view, the keyboard doesn't go away, `resignFirstResponder()` returns `false`, and `isFirstResponder` stays `true` (measured).
 - If not: it loses focus as usual, `resignFirstResponder()` returns `true` (measured), and [`blur`](blur-event.md) fires afterward.
-- `view.endEditing(true)` is forced; how the system handles it then is **not verified on a device**.
+- Calling `view.endEditing(true)` when `beforeblur` calls `preventDefault()` returns `true` while `isFirstResponder` stays `true` (verified in simulator; device gesture dismissal is not verified on a device).
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.

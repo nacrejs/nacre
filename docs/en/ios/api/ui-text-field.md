@@ -161,9 +161,9 @@ The **first responder** is iOS's name for "the object currently receiving keyboa
 These members are defined on `UIResponder` and `UIView`, so every view has them:
 
 - **`becomeFirstResponder()`** returns a boolean. `true` means it is now first responder; `false` means the system refused, nothing happened, and the keyboard does not appear.
-- **`resignFirstResponder()`** returns a boolean. `true` means it is no longer first responder. The return value when the object was not first responder in the first place is **not verified in the simulator**.
+- **`resignFirstResponder()`** returns a boolean. `true` means it resigned first responder; when the object wasn't first responder in the first place, it returns `false`.
 - **`isFirstResponder`** is read-only. A new text field has `false`.
-- **`canBecomeFirstResponder`** is read-only. It is `true` for a text field and `false` for a plain `UIView`. **Neither value has been verified in the simulator.**
+- **`canBecomeFirstResponder`** is read-only. It is `true` for a text field and `false` for a plain `UIView`.
 - **`endEditing(true)`** removes focus from whichever text field in a view hierarchy is being edited, without needing to know which one it is.
 
 The result of `becomeFirstResponder()` in different situations:
@@ -174,7 +174,7 @@ The result of `becomeFirstResponder()` in different situations:
 | The text field is already first responder | Returns `true` | The acceptance tests rely on this by calling it repeatedly; there is no separate assertion |
 | A transition is in progress (during the animation of a modal view controller being presented or dismissed) | Returns `false` | Measured |
 | In the `sceneconnect` callback, before the view controller is shown | Returns `true` and `isEditing` is `true`, but `focus` does not fire | Measured |
-| The text field has not been added to the view controller yet | Returns `false` | **Not verified in the simulator** |
+| The text field has not been added to the view controller yet | Returns `false` | |
 
 Two more things:
 
@@ -199,7 +199,7 @@ Rules for control events:
 - The event object's `type` is the event name and its `target` is this text field. The event object does not carry the typed content, which key was pressed, or the touch location. Read the content from `field.text`.
 - They cannot be canceled; `preventDefault()` has no effect. To stop something from happening, use a cancelable event.
 - Callbacks do not run synchronously at the moment the event occurs; they run a little later, see [When callbacks run](ui-control.md#when-callbacks-run). The `field.text` read in a callback is the content at the time the callback runs; when the user types fast, the content read in one callback may already include the next few keystrokes. **Not verified in the simulator.**
-- Changing `text` from code does not fire `input`; the event fires only when the user's input changes the content. **Not verified in the simulator.**
+- Changing `text` from code does not fire `input`; the event fires only when the user's input changes the content.
 - For "the user finished typing", use `blur`. There is no separate "content committed" event.
 - With input methods such as Chinese Pinyin, the Pinyin letters the user has not yet converted count toward `text`, and `input` fires each time the Pinyin changes. Read [`markedTextRange`](ui-text-field/markedtextrange.md) in the callback: if it is not `null`, the user has not picked the characters yet. These two points were verified by simulating input-method composition in code and are **not verified with a real input method**.
 - An exception thrown in a callback does not affect the text field, and the other callbacks for the same event still run. The exception fires `error` on [`application`](application.md#unhandled-exceptions-dont-terminate-the-app); if no listener cancels it, the console prints a log line starting with `Uncaught`.
@@ -216,7 +216,7 @@ Emoji and some Chinese characters take two code units. Placing the cursor betwee
 
 A text field is a view and is positioned like any other view; see [Auto Layout](auto-layout.md). All sizes are in [points (pt)](units.md).
 
-- **With constraints, you can leave out the height but must supply the width.** The text field computes its own height from the font. Without a width, it sizes its width to the content, which is very narrow when empty and grows as the user types. So constrain both the left and right edges, or give it a fixed width. **Not verified in the simulator.**
+- **With constraints, you can leave out the height but must supply the width.** The text field computes its own height from the font. Without a width, it sizes its width to the content, which is very narrow when empty and grows as the user types. So constrain both the left and right edges, or give it a fixed width.
 - **With `frame`, you must supply both width and height.** Otherwise both are 0 and nothing appears on screen.
 
 ## Examples
@@ -271,7 +271,7 @@ application.addEventListener('sceneconnect', (e) => {
 - With each character typed, the line below changes to "Hello, " followed by the field's content. When the content is deleted entirely, it goes back to "Hello".
 - Press the Return key at the bottom right of the keyboard: the keyboard goes away and the console prints `You entered: ` followed by the field's content.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests. **The appearance (the border, the placeholder color, the label on the Return key) and "`input` fires once per typed character" are not verified in the simulator.**
+This code has not been run as a whole in the simulator. Every API it uses, along with the border and placeholder color appearance, have been verified in the simulator; **the label on the Return key and "`input` fires once per typed character" are not verified in the simulator.**
 
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen software keyboard does not appear. This is simulator behavior. To see the software keyboard, turn off the hardware keyboard connection in the simulator's menu.
 
@@ -286,7 +286,7 @@ secret.isSecureTextEntry = true;
 secret.returnKeyType = 'done';
 ```
 
-**Effect**: Each typed character is shown as a dot. When the user taps the field, the system may list saved accounts above the keyboard. **Not verified in the simulator.**
+**Effect**: Each typed character shows as a dot (appearance verified in the simulator). Whether the system lists saved accounts above the keyboard when tapped is **not verified in the simulator**.
 
 ## Corresponding iOS API
 

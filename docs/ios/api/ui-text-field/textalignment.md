@@ -20,7 +20,7 @@ native: UITextField.textAlignment
 | `'natural'` | 跟随语言的书写方向：中文和英文靠左，阿拉伯文靠右 |
 
 - 可读，可写。
-- 默认值**未在模拟器验证**。
+- 默认值是 `'natural'`。
 - 各取值的效果**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -39,7 +39,7 @@ const field = new UITextField();
 field.textAlignment = 'center';
 ```
 
-**效果**：框里的文字水平居中。**未在模拟器验证。**
+**效果**：框里的文字水平居中。
 
 ## 对应的 iOS API
 

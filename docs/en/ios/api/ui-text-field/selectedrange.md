@@ -25,7 +25,7 @@ Its value in different situations:
 | Writing `(0, 3)` while not editing | Reads back as `(0, 3)` |
 | While editing | The cursor position on screen, or the selected stretch |
 
-Whether a selection written while not editing is kept once the text field begins editing, and where the selection ends up after editing ends, is **not verified in the simulator**; do not rely on it. To control the cursor position the user sees, write it after the text field begins editing: after `becomeFirstResponder()` returns `true`, or in the `focus` callback.
+A selection written while not editing is reset to the end of the text once `becomeFirstResponder()` runs (for example `(6, 0)` on a 6-char string, verified in simulator); where it lands after editing ends with non-empty text is **not verified in the simulator**—do not rely on it. To set the visible cursor, write it after `becomeFirstResponder()` returns `true` or inside `focus`.
 
 Writing a range beyond the content does not throw (measured, while editing):
 

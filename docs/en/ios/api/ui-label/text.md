@@ -13,7 +13,7 @@ A string, or `null`.
 
 - Readable and writable.
 - The default is `null`, meaning no text.
-- After writing, the text on screen updates immediately. When positioning with constraints, the label's size is recalculated for the new text; you do not need to refresh the layout manually. The automatic size change is **not verified in the simulator**.
+- After writing, the text on screen updates immediately. When positioning with constraints, the label's size is recalculated for the new text; you do not need to refresh the layout manually.
 - Values that are not strings are converted with `String()` on write: `label.text = 5` shows "5". `null` and `undefined` mean no text.
 - After [`attributedText`](attributedtext.md) has been written, `text` reads as the plain text in the attributed string.
 
@@ -39,7 +39,7 @@ label.text = null;
 console.log(label.text);
 ```
 
-**Effect**: The label shows no text, and the console prints `null`. The effect on screen is **not verified in the simulator**.
+**Effect**: The label shows no text, and the console prints `null`.
 
 ## Corresponding iOS API
 

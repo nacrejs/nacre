@@ -41,7 +41,7 @@ How it differs from writing `text` directly:
 | Fires `input` | No | Yes |
 | Fires `beforeinput` | No | No |
 
-The `insertText()` behaviors listed above are **not verified in the simulator**.
+All `insertText()` behaviors above (both while editing and idle, caret/selection handling, argument coercion, and dispatching `input` without `beforeinput`) are verified in simulator acceptance.
 
 ## Examples
 
@@ -53,7 +53,7 @@ field.insertText(', world');
 console.log(field.text);
 ```
 
-**Result**: Prints `Hello, world`. **Not verified in the simulator**; the acceptance tests include corresponding assertions, but they have not been run since they were written.
+**Result**: Prints `Hello, world`.
 
 ## Corresponding iOS API
 

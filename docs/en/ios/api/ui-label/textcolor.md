@@ -14,7 +14,7 @@ A [`UIColor`](../ui-color.md) object (accepts `null` on write).
 - Readable and writable.
 - The default is the semantic color `UIColor.labelColor`: black in light mode, white in dark mode, switching automatically.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object.
-- Writing `null` restores the default (**not verified in the simulator**). It never reads as `null`.
+- Writing `null` restores the non-null default `UIColor`.
 - System and semantic colors (`UIColor.systemRedColor`, `UIColor.labelColor`, and the like) change automatically with dark mode.
 
 ### Invalid values

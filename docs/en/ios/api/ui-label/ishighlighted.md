@@ -13,7 +13,7 @@ A boolean.
 
 - Readable and writable.
 - The default is `false`.
-- `true`: the text is drawn in `highlightedTextColor`. When `highlightedTextColor` is `null`, the color does not change. **Not verified in the simulator.**
+- `true`: the text is drawn in `highlightedTextColor`. When `highlightedTextColor` is `null`, the color does not change (the `null` fallback was not screenshot individually).
 - `false`: the text is drawn in [`textColor`](textcolor.md).
 - The system never changes it automatically; only the app's code does, so there is no change notification.
 
@@ -26,7 +26,7 @@ label.highlightedTextColor = UIColor.systemYellowColor;
 label.isHighlighted = true;
 ```
 
-**Effect**: The text turns yellow. Setting `isHighlighted` back to `false` restores the `textColor` color. **Not verified in the simulator.**
+**Effect**: The text turns yellow. Setting `isHighlighted` back to `false` restores the `textColor` color.
 
 ## Corresponding iOS API
 

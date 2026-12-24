@@ -27,7 +27,7 @@ const input = new UITextView();
 console.log(input.isWritingToolsActive);
 ```
 
-**结果**：输出 `false`。**未在模拟器验证。**
+**结果**：输出 `false`。
 
 ## 对应的 iOS API
 

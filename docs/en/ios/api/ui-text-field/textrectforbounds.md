@@ -43,7 +43,7 @@ const r = field.textRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**Result**: Prints the position and size of this rectangle. The exact numbers are **not verified in the simulator**.
+**Result**: Prints the non-empty position and size of this `CGRect`.
 
 ## Corresponding iOS API
 

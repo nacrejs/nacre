@@ -13,7 +13,7 @@ A [`CGSize`](../structs.md), in [pt](../units.md).
 
 - Readable and writable.
 - `width` is the offset to the right and `height` is the offset downward. Negative numbers mean left and up.
-- The default is `(0, -1)`, that is, 1 pt up (**not verified in the simulator**).
+- The default is `(0, -1)`, that is, 1 pt up.
 - Accepts a `CGSize` or `{ width, height }` on write.
 - The `CGSize` read is read-only. To change the offset, assign a new value; see [Structs](../structs.md).
 - The shadow is only visible when [`shadowColor`](shadowcolor.md) is not `null`.
@@ -34,7 +34,7 @@ label.shadowOffset = { width: 1, height: 2 };
 console.log(label.shadowOffset.width, label.shadowOffset.height);
 ```
 
-**Effect**: The shadow is 1 pt to the right of and 2 pt below the text. The console prints `1 2`. What the shadow looks like on screen is **not verified in the simulator**.
+**Effect**: The shadow is 1 pt to the right of and 2 pt below the text. The console prints `1 2`.
 
 ## Corresponding iOS API
 

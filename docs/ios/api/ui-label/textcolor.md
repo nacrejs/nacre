@@ -14,7 +14,7 @@ native: UILabel.textColor
 - 可读，可写。
 - 默认值是语义色 `UIColor.labelColor`：浅色模式下是黑色，深色模式下是白色，自动切换。
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。
-- 写 `null` 恢复默认值（**未在模拟器验证**）。读出来不会是 `null`。
+- 写 `null` 恢复默认值，读出来是非空的默认 `UIColor`。
 - 系统色和语义色（`UIColor.systemRedColor`、`UIColor.labelColor` 这类）随深色模式自动变化。
 
 ### 写错时

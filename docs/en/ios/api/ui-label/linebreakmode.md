@@ -14,11 +14,11 @@ A string, one of these six:
 | Value | Effect |
 | --- | --- |
 | `'byTruncatingTail'` | The part at the end that does not fit is replaced with "…" |
-| `'byTruncatingHead'` | The beginning is replaced with "…", keeping the end. **Not verified in the simulator** |
-| `'byTruncatingMiddle'` | The middle is replaced with "…", keeping the beginning and end. Suits content with information at both ends, such as file names and addresses. **Not verified in the simulator** |
-| `'byClipping'` | The part that does not fit is not shown, with no ellipsis. **Not verified in the simulator** |
-| `'byWordWrapping'` | Breaks lines at word boundaries. The part that does not fit on the last line is not shown, with no ellipsis. **Not verified in the simulator** |
-| `'byCharWrapping'` | Breaks lines between any characters, possibly splitting a word. The part that does not fit on the last line is not shown, with no ellipsis. **Not verified in the simulator** |
+| `'byTruncatingHead'` | The beginning is replaced with "…", keeping the end |
+| `'byTruncatingMiddle'` | The middle is replaced with "…", keeping the beginning and end. Suits content with information at both ends, such as file names and addresses |
+| `'byClipping'` | The part that does not fit is not shown, with no ellipsis |
+| `'byWordWrapping'` | Breaks lines at word boundaries. The part that does not fit on the last line is not shown, with no ellipsis |
+| `'byCharWrapping'` | Breaks lines between any characters, possibly splitting a word. The part that does not fit on the last line is not shown, with no ellipsis |
 
 - Readable and writable.
 - The default is `'byTruncatingTail'`.
@@ -40,7 +40,7 @@ label.numberOfLines = 1;
 label.lineBreakMode = 'byTruncatingMiddle';
 ```
 
-**Effect**: The text shows on one line only. The beginning and end are kept, and the middle is replaced with "…". **Not verified in the simulator.**
+**Effect**: The text shows on one line only. The beginning and end are kept, and the middle is replaced with "…".
 
 ## Corresponding iOS API
 

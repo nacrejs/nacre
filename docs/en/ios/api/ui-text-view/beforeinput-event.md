@@ -41,7 +41,7 @@ The content after the change is `input.text.slice(0, range.location) + replaceme
 - If `preventDefault()` is called: the content does not change.
 - If not: the change happens as usual, and [`input`](input-event.md) fires afterward.
 - The fields listeners receive when the system asks, and the answer handed back to the system depending on whether `preventDefault()` was called, are verified by the acceptance tests by asking the way the system does. Real keyboard input is **not verified on a device**.
-- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it. **Not verified on a device.**
+- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it (verified in simulator acceptance).
 - With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. How it fires in that case is **not verified on a device**, and blocking it may interrupt input.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.

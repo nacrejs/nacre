@@ -39,7 +39,7 @@ const input = new UITextView();
 input.textAlignment = 'center';
 ```
 
-**效果**：每一行文字水平居中。**未在模拟器验证。**
+**效果**：每一行文字水平居中。
 
 ## 对应的 iOS API
 

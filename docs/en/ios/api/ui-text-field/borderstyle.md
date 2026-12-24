@@ -20,7 +20,7 @@ A string, one of these four:
 
 - Readable and writable.
 - The default is `'none'`.
-- How each value is drawn is **not verified in the simulator**.
+- All four border styles have been visually verified in the simulator.
 - For a look other than these four, put the text field inside a container and set the border, background color, and corner radius on the container; see [Drawing your own border and background](../../guides/text-fields.md#drawing-your-own-border-and-background).
 - There is no change event: only the app's own code changes it.
 

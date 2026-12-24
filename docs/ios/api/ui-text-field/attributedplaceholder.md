@@ -31,7 +31,7 @@ field.attributedPlaceholder = new NSAttributedString('请输入手机号', {
 console.log(field.placeholder);
 ```
 
-**效果**：输入框为空时显示橙色的「请输入手机号」。控制台输出 `请输入手机号`。橙色**未在模拟器验证**。
+**效果**：输入框为空时显示橙色的「请输入手机号」。控制台输出 `请输入手机号`。
 
 ## 对应的 iOS API
 

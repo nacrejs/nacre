@@ -70,7 +70,7 @@ application.addEventListener('sceneconnect', (e) => {
 - With each character typed, the line below changes to "Hello, " plus the field's content. When the content is cleared, it goes back to "Hello".
 - Pressing the Return key at the bottom right of the keyboard dismisses the keyboard, and the console prints `Entered: ` plus the field's content.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests. **The appearance in the four points above (the border, the placeholder color, the text on the Return key) and "`input` fires once per character typed" are not verified in the simulator.**
+This code hasn't been run as a whole in the simulator. Every API it uses, along with the border and placeholder color appearance, have been verified in the simulator; **the text on the Return key and "`input` fires once per character typed" are not verified in the simulator.**
 
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen software keyboard doesn't appear. This is simulator behavior. To see the software keyboard, turn off the hardware keyboard connection in the simulator's menu.
 
@@ -128,7 +128,7 @@ console.log(name.length);
 
 **Effect**: `field.text` is the field's entire current content. When empty it's the empty string `''`, not `null`, so you can read `length` directly.
 
-Writing `field.text = 'Alice'` in code replaces the field's content. Changing `text` in code doesn't fire `input`; that event fires only when the user's input changes the content. **Not verified in the simulator.** To make a change from code fire `input`, use [`insertText()`](#inserting-text-at-the-cursor-in-code).
+Writing `field.text = 'Alice'` in code replaces the field's content. Changing `text` in code doesn't fire `input`; that event fires only when the user's input changes the content. To make a change from code fire `input`, use [`insertText()`](#inserting-text-at-the-cursor-in-code).
 
 Written values that aren't strings are converted to strings. Writing `null` or `undefined` gives the empty string.
 
@@ -181,7 +181,7 @@ With multiple text fields, focus the next text field in the callback so the keyb
 field.isSecureTextEntry = true;
 ```
 
-**Effect**: each character typed is shown as a dot. `field.text` still reads the real content. **The dots are not verified in the simulator.**
+**Effect**: each character typed is shown as a dot. `field.text` still reads the real content.
 
 ## Letting a password field toggle plain text
 
@@ -323,7 +323,7 @@ field.selectedRange = new NSRange(field.text.length, 0);   // move the cursor to
 
 - `selectedRange` is an [`NSRange`](../api/ns-range.md): `location` is the start and `length` is how much is selected, in UTF-16 code units, the same as JS string indices. A `length` of 0 means no text is selected, just a cursor.
 - The selection can be read and written even when the text field isn't editing, and what's written reads back (verified by testing). In that case no cursor or selection highlight is visible on screen.
-- Whether a selection written while not editing is still there after the text field starts editing is **not verified in the simulator**. To show the user the cursor at a certain position, write it after the text field starts editing; see the next section.
+- A selection written while not editing is reset to the end of the text once editing starts (`becomeFirstResponder()`, verified in the simulator). To show the user the cursor at a certain position, write it after the text field starts editing; see the next section.
 
 ## Inserting text at the cursor in code
 
@@ -337,7 +337,7 @@ domain.addEventListener('click', () => {
 });
 ```
 
-**Effect**: tapping this button inserts `@example.com` at the cursor position in the text field, and the cursor moves after it; when text is selected, the selection is replaced. An `input` listener runs once. **Not verified in the simulator**; the acceptance tests have corresponding assertions, which haven't been run since they were written.
+**Effect**: inserts `@example.com` at the cursor (replacing any selection), collapses to a caret after it, and fires `input` once (code path verified in simulator acceptance both while editing and idle; tapping the button was not tested separately).
 
 To delete, use `deleteBackward()`, which has the same effect as the user pressing Delete once.
 
@@ -349,7 +349,7 @@ How it differs from writing `text` directly:
 | Fires `input` | No | Yes |
 | Fires `beforeinput` | No | No |
 
-The `insertText()` / `deleteBackward()` column of this table is **not verified in the simulator**.
+The `insertText()` / `deleteBackward()` column is verified in acceptance tests: it updates text, fires `input` whether editing or idle, and bypasses `beforeinput`.
 
 ## Selecting all existing content when editing starts
 
@@ -386,7 +386,7 @@ page.addEventListener('appear', () => {
 
 **Effect**: after the view controller's transition animation ends, the text field automatically starts editing and the keyboard appears.
 
-- The acceptance tests verified this for a modally presented view controller: calling `becomeFirstResponder()` in this callback returns `true`, and the text field becomes first responder. The window's root view controller is **not verified in the simulator**.
+- Verified in acceptance tests on both the window's root view controller and modally presented view controllers: calling `becomeFirstResponder()` returns `true` and makes the field first responder.
 - `{ once: true }` makes it focus only the first time the view controller appears. Without it, the field is focused every time you return to this view controller.
 - For `appear`, see [`UIViewController`](../api/ui-view-controller.md#appearing-and-disappearing).
 
@@ -458,7 +458,7 @@ bar.sizeToFit();
 amount.inputAccessoryView = bar;
 ```
 
-**Effect**: tapping the text field brings up the number pad with a toolbar above it, with "Done" at the right end. Tapping it dismisses the keyboard, and the toolbar disappears with it. **This example is not verified in the simulator**; the acceptance tests have assertions that "this view appears on screen after the text field is focused", which haven't been run since they were written.
+**Effect**: on focus, the toolbar enters a window above the keyboard and leaves on resign (verified in simulator acceptance; tapping the toolbar button and visual appearance above the number pad were not tested in the simulator).
 
 `bar.sizeToFit()` makes the toolbar measure its own height. A new toolbar has a height of 0; without this line it takes up no space.
 
@@ -474,9 +474,9 @@ secret.inputAccessoryView = bar;
 done.addEventListener('click', () => page.view.endEditing(true));
 ```
 
-**Effect**: both text fields have the same toolbar above their keyboard. Tapping "Done" ends editing in whichever one is editing. **Not verified in the simulator.**
+**Effect**: both text fields share the same toolbar in the window as focus moves between them (verified in simulator acceptance); tapping "Done" to end editing was not tested in the simulator.
 
-It can also be changed while the text field is editing: after writing a new view, the area above the keyboard switches to the new one on the spot; writing `null` removes it on the spot. The text field doesn't lose focus as a result. **Not verified in the simulator.**
+It can also be changed while the text field is editing: after writing a new view, the area switches to the new one on the spot; writing `null` removes it on the spot, without losing focus (all verified in simulator acceptance).
 
 ## Keeping the text field clear of the keyboard
 
@@ -557,7 +557,7 @@ field.textColor = UIColor.systemBlueColor;
 field.textAlignment = 'center';
 ```
 
-**Effect**: the text in the field is 20 pt, blue, and horizontally centered. **Not verified in the simulator.**
+**Effect**: the text in the field renders in blue, horizontally centered, at the configured font size.
 
 For fonts, see [`UIFont`](../api/ui-font.md); for how to write colors, see [Colors](../api/ui-color.md).
 
@@ -581,7 +581,7 @@ field.addEventListener('beforeinput', (event) => {
 
 - `range` is the section to be replaced and `replacementString` is the text to replace it with; see [The data `beforeinput` carries](../api/ui-text-field/beforeinput-event.md).
 - The system decides whether to make the change only after the listener has run. So a blocked character never shows up first.
-- Writing `field.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`. The latter two are **not verified in the simulator**.
+- Writing `field.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`.
 
 Allowing only digits works the same way, with a different check:
 
@@ -615,7 +615,7 @@ console.log(field.resignFirstResponder());
 **Effect**: when the text field is empty, the console prints `false`, focus stays on the text field, and the keyboard isn't dismissed. After content is entered, calling it again prints `true`.
 
 - After `preventDefault()`, `resignFirstResponder()` returns `false`.
-- `view.endEditing(true)` is forced; how the system handles it in that case is **not verified in the simulator**.
+- Even with `view.endEditing(true)`, `beforeblur` still fires; if `preventDefault()` is called, `endEditing(true)` returns `true` while the field's `isFirstResponder` remains `true`.
 
 ## Building a form
 

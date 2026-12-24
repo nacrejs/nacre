@@ -17,7 +17,7 @@ A [`UIFont`](../ui-font.md).
 - The object read is the one written: `label.font === the object written` is `true`.
 - A `UIFont` cannot be modified. To change the size or weight, create a new `UIFont` and assign it.
 - The label's font size does not automatically follow the text size the user sets in system settings; to follow it, reassign when the setting changes. See the guide [Setting fonts](../../guides/fonts.md).
-- When [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) has shrunk the font size, `font` still reads as the original font and does not reflect the shrunken size. **Not verified in the simulator.**
+- When [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) has shrunk the font size, `font` still reads as the original font and does not reflect the shrunken size.
 
 ### Invalid values
 

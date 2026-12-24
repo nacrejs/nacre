@@ -17,7 +17,7 @@ A boolean.
 - `false`: the font size stays the same; text that does not fit is handled according to `lineBreakMode`.
 - After shrinking, [`font`](font.md) still reads as the original font.
 
-Neither the default nor the effect is **verified in the simulator**.
+The default is `false`.
 
 ## Examples
 
@@ -29,7 +29,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.minimumScaleFactor = 0.5;
 ```
 
-**Effect**: When the text fits, it is shown at the original font size. When it does not, the font size shrinks automatically until the whole line fits, down to at most half the original size. **Not verified in the simulator.**
+**Effect**: When the text fits, it is shown at the original font size. When it does not, the font size shrinks automatically until the whole line fits, down to at most half the original size.
 
 ## Corresponding iOS API
 

@@ -39,7 +39,7 @@ const field = new UITextField();
 field.clearButtonMode = 'whileEditing';
 ```
 
-**Effect**: While the text field is being edited and has content, a round × button appears on the right. Tapping it clears all the content. **Not verified in the simulator.**
+**Effect**: When enabled (for example with `'always'` and non-empty text), a round × button appears on the right (visually verified); tapping it to clear and mode transitions during real touch input are **not verified in the simulator**.
 
 ## Corresponding iOS API
 

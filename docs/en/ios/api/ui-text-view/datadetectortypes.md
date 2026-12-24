@@ -41,7 +41,7 @@ input.dataDetectorTypes = ['phoneNumber', 'link'];
 input.text = 'Phone 010-12345678, website https://example.com';
 ```
 
-**Effect**: the phone number and URL appear as tappable links. **Not verified in the simulator.**
+**Effect**: when `isEditable` is `false`, the phone number and URL render as underlined blue links (tap interaction was not tested in simulator).
 
 ## Corresponding iOS API
 

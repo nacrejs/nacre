@@ -27,7 +27,7 @@ const input = new UITextView();
 console.log(input.isWritingToolsActive);
 ```
 
-**Result**: logs `false`. **Not verified in the simulator.**
+**Result**: logs `false`.
 
 ## Corresponding iOS API
 

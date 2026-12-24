@@ -17,7 +17,7 @@ native: UILabel.attributedText
 - 标签拿走的是赋值那一刻的内容。之后再改同一个 [`NSMutableAttributedString`](../ns-mutable-attributed-string.md)，标签上显示的不变，要重新赋值一次。
 - 读出来的是一份不可改的快照，每次读可能是不同的对象。比较内容用 [`isEqualToAttributedString()`](../ns-attributed-string/isequaltoattributedstring.md)，不要用 `===`。
 
-写过 `attributedText` 之后再写 `text`：文字换成新的，**原来富文本里的样式留着**。比如原来带下划线，新文字也带下划线。所以标签显示过富文本之后，要改内容就继续写 `attributedText`：赋一个新的富文本，内容和样式一起换掉。先写 `attributedText = null` 再写 `text` 能不能去掉样式，**未在模拟器验证**。
+写过 `attributedText` 之后再写 `text`：文字换成新的，**原来富文本里的样式留着**。比如原来带下划线，新文字也带下划线。所以标签显示过富文本之后，要改内容就继续写 `attributedText`：赋一个新的富文本，内容和样式一起换掉。即使先写 `attributedText = null` 再写 `text`，原来的富文本样式依然保留（已在模拟器实测）；要彻底去掉样式，需直接写入新的 `new NSAttributedString(...)`。
 
 ### 写错时
 
@@ -36,7 +36,7 @@ label.attributedText = new NSAttributedString('促销', { underlineStyle: ['sing
 console.log(label.text);
 ```
 
-**效果**：标签显示带下划线的「促销」，控制台输出 `促销`。下划线在屏幕上的样子**未在模拟器验证**。
+**效果**：标签显示带下划线的「促销」，控制台输出 `促销`。
 
 ### 再写 `text` 时样式留着
 

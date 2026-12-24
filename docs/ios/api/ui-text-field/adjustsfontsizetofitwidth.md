@@ -17,7 +17,7 @@ native: UITextField.adjustsFontSizeToFitWidth
 | `false` | 字号不变，内容超出时横向滚动 |
 
 - 可读，可写。
-- 默认值是 `false`。**未在模拟器验证。**
+- 默认值是 `false`。
 - 两种取值的效果**未在模拟器验证**。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。

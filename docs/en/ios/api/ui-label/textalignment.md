@@ -16,7 +16,7 @@ A string, one of these five:
 | `'left'` | Left |
 | `'center'` | Centered |
 | `'right'` | Right |
-| `'justified'` | Justified: every line except the last is spread out to fill the whole line. Only meaningful for multi-line text. **Not verified in the simulator** |
+| `'justified'` | Justified: every line except the last is spread out to fill the whole line. Only meaningful for multi-line text |
 | `'natural'` | Follows the writing direction of the system language: left for left-to-right languages, right for right-to-left languages (Arabic, Hebrew) |
 
 - Readable and writable.

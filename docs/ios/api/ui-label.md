@@ -8,7 +8,7 @@ status: partial
 
 **`UILabel`** 表示屏幕上一段只读的文字，称为标签。标题、说明、列表里每一行的文字都由标签显示。用户能看到标签上的文字，不能编辑、选中或复制它。
 
-一个标签显示一段文字。用 [`text`](ui-label/text.md) 设置时，整段文字用同一种字体、同一种颜色；要让其中几个字加粗或换颜色，用 [`attributedText`](ui-label/attributedtext.md) 设一段[富文本](ns-attributed-string.md)。文字里可以同时有中文和英文，验收用的界面里标签显示的就是中英文混排的文字。表情符号能否正常显示**未在模拟器验证**。
+一个标签显示一段文字。用 [`text`](ui-label/text.md) 设置时，整段文字用同一种字体、同一种颜色；要让其中几个字加粗或换颜色，用 [`attributedText`](ui-label/attributedtext.md) 设一段[富文本](ns-attributed-string.md)。文字里可以同时有中文和英文，验收用的界面里标签显示的就是中英文混排的文字。表情符号在模拟器上可正常渲染。
 
 改了 `text`、`font` 或其他属性之后，屏幕上的文字自动更新，不需要调用任何刷新方法。
 
@@ -106,9 +106,9 @@ status: partial
 
 - `numberOfLines` 是 `1` 时不换行。放不下就按 `lineBreakMode` 处理。
 - `numberOfLines` 大于 1 或等于 `0` 时，文字在标签的宽度内自动换行。
-- 标签的高度不够显示 `numberOfLines` 行时，只显示放得下的行数，最后一行按 `lineBreakMode` 处理。**未在模拟器验证。**
-- 标签的高度比文字高时，文字在标签内垂直居中。`UILabel` 没有垂直对齐的属性。**未在模拟器验证。**
-- `adjustsFontSizeToFitWidth` 是 `true` 时，先缩小字号，缩到 `minimumScaleFactor` 的下限仍然放不下，再按 `lineBreakMode` 处理。**未在模拟器验证。**
+- 标签的高度不够显示 `numberOfLines` 行时，只显示放得下的行数，最后一行按 `lineBreakMode` 处理。
+- 标签的高度比文字高时，文字在标签内垂直居中。`UILabel` 没有垂直对齐的属性。
+- `adjustsFontSizeToFitWidth` 是 `true` 时，先缩小字号，缩到 `minimumScaleFactor` 的下限仍然放不下，再按 `lineBreakMode` 处理。
 
 ## 固有尺寸
 
@@ -125,7 +125,7 @@ status: partial
 
 标签多大程度上坚持固有尺寸，由内容优先级决定，见 [`UIView`](ui-view.md)。`UILabel` 的默认值和普通 `UIView` 一样：不愿被拉大的优先级是 250，不愿被压小的优先级是 750（实测）。
 
-「标签的大小随文字自动调整」来自 iOS 的定义，验收用例没有专门的断言，**未在模拟器验证**。固有尺寸本身的数值是实测的。
+标签在约束布局下修改 `text` 后会自动重新计算大小（已在验收用例中核对）。
 
 ## 多行文字和宽度
 
@@ -137,7 +137,7 @@ status: partial
 | 用约束定位，标签的宽度被约束确定 | 约束算出的宽度 |
 | 用约束定位，标签的宽度没有被约束确定 | [`preferredMaxLayoutWidth`](ui-label/preferredmaxlayoutwidth.md) |
 
-`preferredMaxLayoutWidth` 是 `0`（默认值）并且没有其他途径给出宽度时，固有尺寸按「全部文字排成一行」计算。**未在模拟器验证。**
+`preferredMaxLayoutWidth` 是 `0`（默认值）并且没有其他途径给出宽度时，固有尺寸按「全部文字排成一行」计算。
 
 ## 触摸
 

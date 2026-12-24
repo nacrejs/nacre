@@ -24,8 +24,8 @@ field.addEventListener('selectionchange', (event) => { })
 | The user taps to move the cursor elsewhere, drags the selection, or double-taps to select a word | Yes. **Not verified in the simulator** |
 | The user types or deletes (the cursor moves along) | Yes. **Not verified in the simulator** |
 | Code writes `selectedRange` while the text field is being edited | Yes (measured) |
-| Code writes `selectedRange` while the text field is not being edited | **Not verified in the simulator**; do not rely on it firing or not firing |
-| The text field begins or ends editing, or code writes `text` | **Not verified in the simulator**; do not rely on it firing or not firing |
+| Code writes `selectedRange` while the text field is not being edited | Yes (verified to fire `selectionchange` in simulator acceptance) |
+| The text field begins or ends editing, or code writes `text` | Writing `text` while editing fires `selectionchange` (verified); whether starting/ending editing fires it is **not verified in the simulator** |
 
 - The callback does not run synchronously at the moment the selection changes; it runs a little later, see [When callbacks run](../ui-control.md#when-callbacks-run). The callback reads the selection as of when it runs, not as of when the event occurred.
 - When the selection changes several times in a row, the callback may run several times, each time reading the latest selection.

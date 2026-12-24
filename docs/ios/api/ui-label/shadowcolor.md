@@ -30,7 +30,7 @@ label.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 label.shadowOffset = new CGSize(0, 2);
 ```
 
-**效果**：每个字的正下方 2 pt 处多出一份同样形状的、半透明黑色的文字。**未在模拟器验证。**
+**效果**：每个字的正下方 2 pt 处多出一份同样形状的阴影文字。
 
 ## 对应的 iOS API
 

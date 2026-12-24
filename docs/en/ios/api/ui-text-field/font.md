@@ -12,7 +12,7 @@ The **`font`** property is the font and size of the text in the field.
 A [`UIFont`](../ui-font.md).
 
 - Readable and writable.
-- The default value is **not verified in the simulator**.
+- The default is the 17 pt system font.
 - The text field computes its own height from the font.
 - There is no change event: only the app's own code changes it.
 
@@ -23,7 +23,7 @@ const field = new UITextField();
 field.font = UIFont.systemFontOfSize(20);
 ```
 
-**Effect**: The text in the field is 20 pt. **Not verified in the simulator.**
+**Effect**: The text in the field renders at the configured font size.
 
 ## Corresponding iOS API
 

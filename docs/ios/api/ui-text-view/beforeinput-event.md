@@ -41,7 +41,7 @@ input.addEventListener('beforeinput', (event) => { })
 - 调了 `preventDefault()`：内容不变。
 - 没有调：照常修改，随后派发 [`input`](input-event.md)。
 - 系统来问时监听器得到的字段、调不调 `preventDefault()` 交回给系统的答案，验收用例按系统的问法验过。真实的键盘输入**未在真机验证**。
-- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发。**未在真机验证。**
+- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发（已在模拟器验收验证）。
 - 用拼音这类输入法时，还没选字的拼音字母也是一次次修改。这时它怎么派发**未在真机验证**，拦截它可能打断输入。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。

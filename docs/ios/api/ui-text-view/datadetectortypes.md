@@ -41,7 +41,7 @@ input.dataDetectorTypes = ['phoneNumber', 'link'];
 input.text = '电话 010-12345678，网址 https://example.com';
 ```
 
-**效果**：电话号码和网址显示成可以点的链接。**未在模拟器验证。**
+**效果**：`isEditable = false` 时电话号码和网址渲染为带下划线的蓝色链接（点击交互效果未在模拟器测试）。
 
 ## 对应的 iOS API
 

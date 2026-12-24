@@ -18,7 +18,7 @@ A string, one of the following:
 | `'yes'` | They are underlined in red |
 
 - Readable and writable.
-- The default is `'default'`. **Not verified in the simulator.**
+- The default is `'default'`.
 - The effect of each value is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 

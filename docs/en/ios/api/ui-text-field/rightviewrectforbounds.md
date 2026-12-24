@@ -43,7 +43,7 @@ const r = field.rightViewRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**Result**: Prints the position and size of this rectangle. The exact numbers are **not verified in the simulator**.
+**Result**: When `rightView` is sized and `rightViewMode` allows it, prints a `CGRect` with its position and size.
 
 ## Corresponding iOS API
 

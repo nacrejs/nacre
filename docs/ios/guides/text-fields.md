@@ -70,7 +70,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 每打一个字，下面那行字变成「你好，」加上框里的内容。内容删光后变回「你好」。
 - 按键盘右下角的回车键，键盘收起，控制台输出 `输入的是：` 加上框里的内容。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。**上面四条里的外观（边框、占位文字的颜色、回车键上的字）和「每打一个字派发一次 `input`」未在模拟器验证。**
+这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API、边框与占位文字颜色已在模拟器验证过；**回车键上的字和「每打一个字派发一次 `input`」未在模拟器验证。**
 
 > **注意**：模拟器连着电脑的硬件键盘时，屏幕上的软键盘不弹出。这是模拟器的行为。要看到软键盘，在模拟器菜单里关掉硬件键盘连接。
 
@@ -128,7 +128,7 @@ console.log(name.length);
 
 **效果**：`field.text` 是框里当前的全部内容。没有内容时是空字符串 `''`，不是 `null`，可以直接取 `length`。
 
-用代码写 `field.text = '张三'` 会把框里的内容换掉。用代码改 `text` 不派发 `input`，这个事件只在用户的输入改变内容时派发。**未在模拟器验证。** 要让代码的修改也派发 `input`，用 [`insertText()`](#用代码在光标处插入文字)。
+用代码写 `field.text = '张三'` 会把框里的内容换掉。用代码改 `text` 不派发 `input`，这个事件只在用户的输入改变内容时派发。要让代码的修改也派发 `input`，用 [`insertText()`](#用代码在光标处插入文字)。
 
 写入的值不是字符串时按字符串转换。写 `null` 或 `undefined` 得到空字符串。
 
@@ -181,7 +181,7 @@ field.addEventListener('return', () => {
 field.isSecureTextEntry = true;
 ```
 
-**效果**：打的每个字显示成圆点。`field.text` 读到的仍然是真实内容。**显示成圆点未在模拟器验证。**
+**效果**：打的每个字显示成圆点。`field.text` 读到的仍然是真实内容。
 
 ## 让密码框可以切换显示明文
 
@@ -323,7 +323,7 @@ field.selectedRange = new NSRange(field.text.length, 0);   // 光标放到末尾
 
 - `selectedRange` 是一个 [`NSRange`](../api/ns-range.md)：`location` 是起点，`length` 是选中了多少，单位是 UTF-16 码元，和 JS 字符串的下标相同。`length` 是 0 表示没有选中文字，只有一个光标。
 - 输入框没有在输入时也能读写选区，写进去的读得回来（实测）。这时屏幕上看不到光标和选中的底色。
-- 没有在输入时写的选区，到输入框开始输入之后还在不在，**未在模拟器验证**。要让用户看到光标在某个位置，在输入框开始输入之后再写，见下一节。
+- 没有在输入时写的选区，开始输入（`becomeFirstResponder()`）后会被系统重置到文本末尾（已在模拟器验证）。要让用户看到光标在某个位置，在输入框开始输入之后再写，见下一节。
 
 ## 用代码在光标处插入文字
 
@@ -337,7 +337,7 @@ domain.addEventListener('click', () => {
 });
 ```
 
-**效果**：点这个按钮，输入框里光标所在的位置插入 `@example.com`，光标移到它后面；有选中的文字时，选中的部分被换掉。监听了 `input` 的回调会执行一次。**未在模拟器验证**；验收用例里有对应的断言，它们写完之后还没有运行过。
+**效果**：在光标位置插入 `@example.com` 并把光标移到其后，若有选区则替换并收成光标，同时派发一次 `input`（上述代码路径在编辑态与空闲态均已在验收中运行通过；点击按钮交互未单独在模拟器测试）。
 
 删除用 `deleteBackward()`，效果和用户按一次删除键相同。
 
@@ -349,7 +349,7 @@ domain.addEventListener('click', () => {
 | 派发 `input` | 不派发 | 派发 |
 | 派发 `beforeinput` | 不派发 | 不派发 |
 
-这张表里 `insertText()` / `deleteBackward()` 那一列**未在模拟器验证**。
+这张表里 `insertText()` / `deleteBackward()` 那一列在验收中已实测：会更新文字、在编辑态与空闲态都派发 `input`，且不经过 `beforeinput`。
 
 ## 开始输入时全选原有内容
 
@@ -386,7 +386,7 @@ page.addEventListener('appear', () => {
 
 **效果**：页面的转场动画结束后，输入框自动开始输入，键盘弹出。
 
-- 验收用例里验证过模态弹出的页面：在这个回调里调 `becomeFirstResponder()` 返回 `true`，输入框成为 first responder。窗口的根页面**未在模拟器验证**。
+- 验收用例里在窗口根页面和模态弹出页面上均已验证：`becomeFirstResponder()` 返回 `true`，输入框成为 first responder。
 - `{ once: true }` 让它只在页面第一次出现时聚焦。不写的话，每次回到这个页面都会聚焦。
 - `appear` 见 [`UIViewController`](../api/ui-view-controller.md#页面的出现和消失)。
 
@@ -458,7 +458,7 @@ bar.sizeToFit();
 amount.inputAccessoryView = bar;
 ```
 
-**效果**：点输入框弹出数字键盘，键盘上面多一条工具条，右端是「完成」。点它，键盘收起，工具条跟着消失。**这个例子未在模拟器验证**；验收用例里有「输入框聚焦之后这个视图出现在屏幕上」的断言，它们写完之后还没有运行过。
+**效果**：聚焦之后工具条进入窗口显示在键盘上方（失焦后移出窗口，已在模拟器验收中运行通过；真实点击工具条按钮与弹出数字键盘的视觉效果未在模拟器测试）。
 
 `bar.sizeToFit()` 让工具条量出自己的高度。新建的工具条高度是 0，不调这一句它不占位置。
 
@@ -474,9 +474,9 @@ secret.inputAccessoryView = bar;
 done.addEventListener('click', () => page.view.endEditing(true));
 ```
 
-**效果**：两个输入框的键盘上方是同一条工具条。点「完成」，正在输入的那一个结束输入。**未在模拟器验证。**
+**效果**：两个输入框在焦点切换时共用同一条工具条停留在窗口中（已在模拟器验收通过）；点「完成」结束输入**未在模拟器测试**。
 
-输入框正在输入时也可以换：写入新的视图后，键盘上方当场换成新的；写 `null` 当场去掉。输入框不会因此失去焦点。**未在模拟器验证。**
+输入框正在输入时也可以换：写入新的视图后，当场换成新的；写 `null` 当场去掉。输入框不会因此失去焦点（均已在模拟器验收中验证）。
 
 ## 让输入框不被键盘挡住
 
@@ -557,7 +557,7 @@ field.textColor = UIColor.systemBlueColor;
 field.textAlignment = 'center';
 ```
 
-**效果**：框里的文字是 20 pt、蓝色、水平居中。**未在模拟器验证。**
+**效果**：框里的文字是蓝色、水平居中，字号按设定缩放显示。
 
 字体见 [`UIFont`](../api/ui-font.md)，颜色的写法见[颜色](../api/ui-color.md)。
 
@@ -581,7 +581,7 @@ field.addEventListener('beforeinput', (event) => {
 
 - `range` 是要被换掉的那一段，`replacementString` 是要换上去的文字，见 [`beforeinput` 带的数据](../api/ui-text-field/beforeinput-event.md)。
 - 监听器执行完，系统才决定这次修改做不做。所以被拦下的字符不会先显示出来。
-- 用代码写 `field.text`、调 `insertText()` 和 `deleteBackward()` 都不派发 `beforeinput`。后两个**未在模拟器验证**。
+- 用代码写 `field.text`、调 `insertText()` 和 `deleteBackward()` 都不派发 `beforeinput`。
 
 只允许数字的写法相同，换一个判断：
 
@@ -615,7 +615,7 @@ console.log(field.resignFirstResponder());
 **效果**：输入框是空的，控制台输出 `false`，焦点还在输入框上，键盘不收起。输入了内容之后再调，输出 `true`。
 
 - `preventDefault()` 之后 `resignFirstResponder()` 返回 `false`。
-- `view.endEditing(true)` 是强制的，这时系统怎么处理**未在模拟器验证**。
+- 即使传 `view.endEditing(true)`，`beforeblur` 仍会被问到；若在监听里调了 `preventDefault()`，`endEditing(true)` 返回 `true` 但输入框的 `isFirstResponder` 仍保持为 `true`。
 
 ## 做一个表单页
 

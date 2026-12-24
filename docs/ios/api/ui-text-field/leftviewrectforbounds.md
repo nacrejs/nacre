@@ -43,7 +43,7 @@ const r = field.leftViewRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**结果**：输出这个矩形的位置和大小。具体的数**未在模拟器验证**。
+**结果**：当 `leftView` 有宽高且 `leftViewMode` 启用时，输出对应尺寸的 `CGRect`。
 
 ## 对应的 iOS API
 

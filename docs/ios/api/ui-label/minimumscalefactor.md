@@ -16,7 +16,7 @@ native: UILabel.minimumScaleFactor
 - 只在 [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) 是 `true` 时起作用。
 - 使用自动缩小时，把它明确设成一个大于 0 的值，给缩小设一个下限。
 
-默认值和效果都**未在模拟器验证**。
+默认值是 `0`。
 
 ### 写错时
 
@@ -31,7 +31,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.minimumScaleFactor = 0.5;
 ```
 
-**效果**：放不下时字号最小缩到原来的一半，再放不下就截断。**未在模拟器验证。**
+**效果**：放不下时字号最小缩到原来的一半，再放不下就截断。
 
 ## 对应的 iOS API
 

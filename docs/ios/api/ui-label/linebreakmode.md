@@ -14,11 +14,11 @@ native: UILabel.lineBreakMode
 | 取值 | 效果 |
 | --- | --- |
 | `'byTruncatingTail'` | 末尾放不下的部分换成「…」 |
-| `'byTruncatingHead'` | 开头的部分换成「…」，保留结尾。**未在模拟器验证** |
-| `'byTruncatingMiddle'` | 中间的部分换成「…」，保留开头和结尾。适合文件名、地址这类两端都有信息的内容。**未在模拟器验证** |
-| `'byClipping'` | 放不下的部分不显示，没有省略号。**未在模拟器验证** |
-| `'byWordWrapping'` | 在单词的边界换行。最后一行放不下的部分不显示，没有省略号。**未在模拟器验证** |
-| `'byCharWrapping'` | 在任意字符之间换行，可以把一个单词拆开。最后一行放不下的部分不显示，没有省略号。**未在模拟器验证** |
+| `'byTruncatingHead'` | 开头的部分换成「…」，保留结尾 |
+| `'byTruncatingMiddle'` | 中间的部分换成「…」，保留开头和结尾。适合文件名、地址这类两端都有信息的内容 |
+| `'byClipping'` | 放不下的部分不显示，没有省略号 |
+| `'byWordWrapping'` | 在单词的边界换行。最后一行放不下的部分不显示，没有省略号 |
+| `'byCharWrapping'` | 在任意字符之间换行，可以把一个单词拆开。最后一行放不下的部分不显示，没有省略号 |
 
 - 可读，可写。
 - 默认值是 `'byTruncatingTail'`。
@@ -40,7 +40,7 @@ label.numberOfLines = 1;
 label.lineBreakMode = 'byTruncatingMiddle';
 ```
 
-**效果**：文字只显示一行。开头和结尾保留，中间的部分换成「…」。**未在模拟器验证。**
+**效果**：文字只显示一行。开头和结尾保留，中间的部分换成「…」。
 
 ## 对应的 iOS API
 

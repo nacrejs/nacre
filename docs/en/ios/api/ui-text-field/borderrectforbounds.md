@@ -27,7 +27,7 @@ A [`CGRect`](../structs.md), in pt, in the text field's own coordinate system.
 
 **`TypeError`**
 
-`bounds` is not a rectangle. **Not verified in the simulator.**
+`bounds` is not a rectangle (non-object, missing fields, or non-finite numbers).
 
 ## Description
 
@@ -43,7 +43,7 @@ const r = field.borderRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**Result**: Prints the position and size of this rectangle. The exact numbers are **not verified in the simulator**.
+**Result**: Prints the position and size of this `CGRect`.
 
 ## Corresponding iOS API
 

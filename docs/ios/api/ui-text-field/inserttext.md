@@ -41,7 +41,7 @@ insertText(text)
 | 派发 `input` | 不派发 | 派发 |
 | 派发 `beforeinput` | 不派发 | 不派发 |
 
-上面几条里 `insertText()` 的行为**未在模拟器验证**。
+上述 `insertText()` 行为（含编辑中与非编辑时、光标移动/选区替换、参数转换及派发 `input` 而不派发 `beforeinput`）均已在模拟器验收中验证。
 
 ## 示例
 
@@ -53,7 +53,7 @@ field.insertText('，世界');
 console.log(field.text);
 ```
 
-**结果**：输出 `你好，世界`。**未在模拟器验证**；验收用例里有对应的断言，它们写完之后还没有运行过。
+**结果**：输出 `你好，世界`。
 
 ## 对应的 iOS API
 
