@@ -58,32 +58,10 @@
     ]
   },
   "preambleDts": [
-    "type UIPopoverArrowDirection = 'up' | 'down' | 'left' | 'right';",
-    "",
-    "type UISheetPresentationControllerEventType = 'detentchange';",
-    "",
-    "interface UISheetPresentationControllerEventMap {",
-    "  'detentchange': Event;",
-    "}",
-    "",
     "declare class UISheetPresentationControllerDetentResolutionContext extends NSObject {",
     "  private constructor();",
     "  readonly containerTraitCollection: UITraitCollection;",
     "  readonly maximumDetentValue: number;",
-    "}",
-    "",
-    "type UIAlertActionStyle = 'default' | 'cancel' | 'destructive';",
-    "type UIAlertControllerStyle = 'actionSheet' | 'alert';",
-    "type UIAlertControllerSeverity = 'default' | 'critical';",
-    "",
-    "type UIAlertActionEventType = 'click';",
-    "",
-    "interface UIAlertActionEventMap {",
-    "  'click': Event;",
-    "}",
-    "",
-    "interface UIAlertControllerEventMap {",
-    "  'traitchange': UITraitChangeEvent;",
     "}",
     "",
     "type UIActivityType =",
@@ -93,26 +71,48 @@
     "  | 'markupAsPDF' | 'sharePlay' | 'collaborationInviteWithLink' | 'collaborationCopyLink'",
     "  | 'addToHomeScreen';",
     "",
-    "type UIActivitySectionTypes = 'peopleSuggestions';",
-    "type UIActivityViewControllerEventType = 'complete';",
-    "",
-    "interface UIActivityViewControllerEventMap",
-    "  extends Omit<UIViewControllerEventMap, UIViewControllerAppearanceEventType> {",
-    "  'complete': UIActivityViewControllerCompletionEvent;",
-    "}",
-    "",
-    "declare class UIActivityViewControllerCompletionEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UIActivityViewControllerCompletionEvent, 'activityType' | 'completed' | 'activityError'>>);",
-    "  readonly activityType: UIActivityType | (string & {}) | null;",
-    "  readonly completed: boolean;",
-    "  readonly activityError: NSError | null;",
-    "}",
-    "",
     "interface UIViewController {",
     "  readonly popoverPresentationController: UIPopoverPresentationController | null;",
     "  readonly sheetPresentationController: UISheetPresentationController | null;",
     "}"
   ],
+  "eventClasses": {
+    "UIActivityViewControllerCompletionEvent": {
+      "fields": {
+        "activityType": "UIActivityType | (string & {}) | null",
+        "completed": "boolean",
+        "activityError": "NSError | null"
+      }
+    }
+  },
+  "events": {
+    "UISheetPresentationController": {
+      "typeAlias": "UISheetPresentationControllerEventType",
+      "types": {
+        "detentchange": { "dispatch": "async" }
+      }
+    },
+    "UIAlertAction": {
+      "typeAlias": "UIAlertActionEventType",
+      "untypedOverload": false,
+      "types": {
+        "click": { "dispatch": "async" }
+      }
+    },
+    "UIAlertController": {
+      "untypedOverload": false,
+      "types": {
+        "traitchange": { "event": "UITraitChangeEvent", "dispatch": "async" }
+      }
+    },
+    "UIActivityViewController": {
+      "extends": "Omit<UIViewControllerEventMap, UIViewControllerAppearanceEventType>",
+      "typeAlias": "UIActivityViewControllerEventType",
+      "types": {
+        "complete": { "event": "UIActivityViewControllerCompletionEvent", "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UIPopoverPresentationController": [
       "get sourceRect(): CGRect | null;",
@@ -134,17 +134,11 @@
       "set detents(value: readonly UISheetPresentationControllerDetent[]);",
       "selectedDetentIdentifier: string | null;",
       "largestUndimmedDetentIdentifier: string | null;",
-      "animateChanges(changes: () => void): void;",
-      "addEventListener<K extends keyof UISheetPresentationControllerEventMap>(type: K, callback: ((event: UISheetPresentationControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UISheetPresentationControllerEventMap>(type: K, callback: ((event: UISheetPresentationControllerEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "animateChanges(changes: () => void): void;"
     ],
     "UIAlertAction": [
       "static actionWithTitle(title: string, options: { style: UIAlertActionStyle }): UIAlertAction;",
-      "readonly title: string;",
-      "addEventListener<K extends keyof UIAlertActionEventMap>(type: K, callback: ((event: UIAlertActionEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIAlertActionEventMap>(type: K, callback: ((event: UIAlertActionEventMap[K]) => void) | null): void;"
+      "readonly title: string;"
     ],
     "UIAlertController": [
       "static alertControllerWithTitle(title: string | null, options: { message?: string | null; preferredStyle: UIAlertControllerStyle }): UIAlertController;",
@@ -152,17 +146,11 @@
       "readonly actions: UIAlertAction[];",
       "preferredAction: UIAlertAction | null;",
       "addTextField(): UITextField;",
-      "readonly textFields: UITextField[];",
-      "addEventListener<K extends keyof UIAlertControllerEventMap>(type: K, callback: ((event: UIAlertControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIAlertControllerEventMap>(type: K, callback: ((event: UIAlertControllerEventMap[K]) => void) | null): void;"
+      "readonly textFields: UITextField[];"
     ],
     "UIActivityViewController": [
       "constructor(activityItems: ReadonlyArray<string | URL | UIImage>);",
-      "excludedActivityTypes: UIActivityType[] | null;",
-      "addEventListener<K extends keyof UIActivityViewControllerEventMap>(type: K, callback: ((event: UIActivityViewControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIActivityViewControllerEventMap>(type: K, callback: ((event: UIActivityViewControllerEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "excludedActivityTypes: UIActivityType[] | null;"
     ]
   }
 }

@@ -25,16 +25,22 @@
   "customCtor": {
     "UIWindow": "NacreScene_UIWindow_Ctor"
   },
-  "preambleDts": [
-    "type UISceneEventType = 'active' | 'inactive' | 'foreground' | 'background';",
-    "interface UIWindowSceneEventMap {",
-    "  'active': Event;",
-    "  'inactive': Event;",
-    "  'foreground': Event;",
-    "  'background': Event;",
-    "  'traitchange': UITraitChangeEvent;",
-    "}"
-  ],
+  "events": {
+    "UIWindowScene": {
+      "typeAlias": "UISceneEventType",
+      "typeAliasOmit": ["traitchange"],
+      "types": {
+        "active": { "dispatch": "async" },
+        "inactive": { "dispatch": "async" },
+        "foreground": { "dispatch": "async" },
+        "background": { "dispatch": "async" },
+        "traitchange": { "event": "UITraitChangeEvent", "dispatch": "async" }
+      }
+    },
+    "UIWindow": {
+      "externalMap": true
+    }
+  },
   "extraDts": {
     "UIScene": [
       "readonly activationState: UISceneActivationState;"
@@ -46,20 +52,12 @@
     "UIWindowScene": [
       "/** @since iOS 27.0 */",
       "readonly closureConfirmation?: unknown;",
-      "openURL(url: string): Promise<boolean>;",
-      "addEventListener<K extends keyof UIWindowSceneEventMap>(type: K, callback: ((event: UIWindowSceneEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIWindowSceneEventMap>(type: K, callback: ((event: UIWindowSceneEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "openURL(url: string): Promise<boolean>;"
     ],
     "UIWindow": [
       "constructor(scene?: UIWindowScene);",
       "windowScene: UIWindowScene | null;",
-      "rootViewController: UIViewController | null;",
-      "addEventListener<K extends keyof UIWindowEventMap>(type: K, callback: ((event: UIWindowEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIWindowEventMap>(type: K, callback: ((event: UIWindowEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "rootViewController: UIViewController | null;"
     ]
   }
 }

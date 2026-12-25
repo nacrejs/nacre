@@ -38,47 +38,42 @@
       "preferredMaxLayoutWidth"
     ]
   },
-  "preambleDts": [
-    "type UIControlEventType =",
-    "  | 'touchdown' | 'touchdownrepeat'",
-    "  | 'touchdraginside' | 'touchdragoutside' | 'touchdragenter' | 'touchdragexit'",
-    "  | 'touchupinside' | 'touchupoutside' | 'touchcancel'",
-    "  | 'change'",
-    "  | 'click'",
-    "  | 'menuaction'",
-    "  | 'focus' | 'input' | 'blur' | 'return';",
-    "declare class UIControlTouchEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UIControlTouchEvent, 'location' | 'tapCount'>>);",
-    "  readonly location: CGPoint | null;",
-    "  readonly tapCount: number;",
-    "}",
-    "interface UIControlEventMap extends UIViewEventMap {",
-    "  'touchdown': UIControlTouchEvent;",
-    "  'touchdownrepeat': UIControlTouchEvent;",
-    "  'touchdraginside': UIControlTouchEvent;",
-    "  'touchdragoutside': UIControlTouchEvent;",
-    "  'touchdragenter': UIControlTouchEvent;",
-    "  'touchdragexit': UIControlTouchEvent;",
-    "  'touchupinside': UIControlTouchEvent;",
-    "  'touchupoutside': UIControlTouchEvent;",
-    "  'touchcancel': UIControlTouchEvent;",
-    "  'change': Event;",
-    "  'click': Event;",
-    "  'menuaction': Event;",
-    "  'focus': Event;",
-    "  'input': Event;",
-    "  'blur': Event;",
-    "  'return': Event;",
-    "}"
-  ],
+  "eventClasses": {
+    "UIControlTouchEvent": {
+      "fields": {
+        "location": "CGPoint | null",
+        "tapCount": "number"
+      }
+    }
+  },
+  "events": {
+    "UIControl": {
+      "extends": "UIViewEventMap",
+      "typeAlias": "UIControlEventType",
+      "types": {
+        "touchdown": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchdownrepeat": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchdraginside": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchdragoutside": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchdragenter": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchdragexit": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchupinside": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchupoutside": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "touchcancel": { "event": "UIControlTouchEvent", "dispatch": "async" },
+        "change": { "dispatch": "async" },
+        "click": { "dispatch": "async" },
+        "menuaction": { "dispatch": "async" },
+        "focus": { "dispatch": "async" },
+        "input": { "dispatch": "async" },
+        "blur": { "dispatch": "async" },
+        "return": { "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UIControl": [
       "readonly state: readonly UIControlStateName[];",
-      "sendActionsForControlEvents(types: readonly UIControlEventType[]): void;",
-      "addEventListener<K extends keyof UIControlEventMap>(type: K, callback: ((event: UIControlEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIControlEventMap>(type: K, callback: ((event: UIControlEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "sendActionsForControlEvents(types: readonly UIControlEventType[]): void;"
     ],
     "UIButton": [
       "static buttonWithType(type: UIButtonType): UIButton;",

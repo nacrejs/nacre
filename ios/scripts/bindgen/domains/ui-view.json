@@ -58,12 +58,14 @@
       "exerciseAmbiguityInLayout"
     ]
   },
-  "preambleDts": [
-    "interface UIViewEventMap {",
-    "  'traitchange': UITraitChangeEvent;",
-    "  'layoutsubviews': Event;",
-    "}"
-  ],
+  "events": {
+    "UIView": {
+      "types": {
+        "traitchange": { "event": "UITraitChangeEvent", "dispatch": "async" },
+        "layoutsubviews": { "dispatch": "sync-now" }
+      }
+    }
+  },
   "extraDts": {
     "UIView": [
       "static animateWithDuration(duration: number, options: { animations: () => void; delay?: number; options?: readonly UIViewAnimationOptions[]; usingSpringWithDamping?: number; initialSpringVelocity?: number }): Promise<boolean>;",
@@ -92,11 +94,7 @@
       "setContentCompressionResistancePriority(priority: UILayoutPriorityLike, options: { forAxis: UILayoutConstraintAxis }): void;",
       "systemLayoutSizeFittingSize(size: CGSizeLike): CGSize;",
       "systemLayoutSizeFittingSize(size: CGSizeLike, options: { withHorizontalFittingPriority: UILayoutPriorityLike; verticalFittingPriority: UILayoutPriorityLike }): CGSize;",
-      "constraintsAffectingLayoutForAxis(axis: UILayoutConstraintAxis): readonly NSLayoutConstraint[];",
-      "addEventListener<K extends keyof UIViewEventMap>(type: K, callback: ((event: UIViewEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIViewEventMap>(type: K, callback: ((event: UIViewEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "constraintsAffectingLayoutForAxis(axis: UILayoutConstraintAxis): readonly NSLayoutConstraint[];"
     ]
   }
 }

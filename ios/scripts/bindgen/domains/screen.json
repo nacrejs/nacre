@@ -24,32 +24,33 @@
       "pixelAspectRatio"
     ]
   },
-  "preambleDts": [
-    "type UIScreenEventType = 'brightnesschange' | 'modechange' | 'capturedchange' | 'referencedisplaymodestatuschange' | 'keyboardshow' | 'keyboardhide' | 'keyboardchange';",
-    "declare class UIScreenKeyboardEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UIScreenKeyboardEvent, 'frame' | 'previousFrame' | 'duration'>>);",
-    "  readonly frame: CGRect;",
-    "  readonly previousFrame: CGRect;",
-    "  readonly duration: number;",
-    "}",
-    "interface UIScreenEventMap {",
-    "  'brightnesschange': Event;",
-    "  'modechange': Event;",
-    "  'capturedchange': Event;",
-    "  'referencedisplaymodestatuschange': Event;",
-    "  'keyboardshow': UIScreenKeyboardEvent;",
-    "  'keyboardhide': UIScreenKeyboardEvent;",
-    "  'keyboardchange': UIScreenKeyboardEvent;",
-    "}"
-  ],
+  "eventClasses": {
+    "UIScreenKeyboardEvent": {
+      "fields": {
+        "frame": "CGRect",
+        "previousFrame": "CGRect",
+        "duration": "number"
+      }
+    }
+  },
+  "events": {
+    "UIScreen": {
+      "typeAlias": "UIScreenEventType",
+      "types": {
+        "brightnesschange": { "dispatch": "async" },
+        "modechange": { "dispatch": "async" },
+        "capturedchange": { "dispatch": "async" },
+        "referencedisplaymodestatuschange": { "dispatch": "async" },
+        "keyboardshow": { "event": "UIScreenKeyboardEvent", "dispatch": "sync-now" },
+        "keyboardhide": { "event": "UIScreenKeyboardEvent", "dispatch": "sync-now" },
+        "keyboardchange": { "event": "UIScreenKeyboardEvent", "dispatch": "sync-now" }
+      }
+    }
+  },
   "extraDts": {
     "UIScreen": [
       "brightness: number;",
-      "readonly availableModes: readonly UIScreenMode[];",
-      "addEventListener<K extends keyof UIScreenEventMap>(type: K, callback: ((event: UIScreenEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIScreenEventMap>(type: K, callback: ((event: UIScreenEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "readonly availableModes: readonly UIScreenMode[];"
     ]
   }
 }

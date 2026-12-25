@@ -2,6 +2,7 @@
 
 interface UIViewEventMap {
   'traitchange': UITraitChangeEvent;
+  /** Synchronous frame-level notification; not cancelable. */
   'layoutsubviews': Event;
 }
 

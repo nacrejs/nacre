@@ -91,6 +91,8 @@ function valueKindOf(type, ctx) {
  * @param {Record<string, string[]>} [input.extraDts] extra member declarations per class
  * @param {Record<string, string>} [input.customCtor] external C++ ctor function name per class
  * @param {string[]} [input.preambleDts] extra declarations emitted before generated classes
+ * @param {Record<string, object>} [input.events] structured per-class event map & dispatch specs
+ * @param {Record<string, object>} [input.eventClasses] structured Event subclass specs
  */
 export function generateNative({
   api,
@@ -104,6 +106,8 @@ export function generateNative({
   extraDts = {},
   customCtor = {},
   preambleDts = [],
+  events = {},
+  eventClasses = {},
 }) {
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(domainName || '')) {
     throw new Error('the domain name must be lowercase words joined by hyphens; got ' + JSON.stringify(domainName));
@@ -350,6 +354,8 @@ export function generateNative({
     report.push(entry);
   }
 
+  const validatedEvents = validateEventsSpec(classes, events, eventClasses);
+
   const classResolvers = (overrides && overrides.classResolvers) || {};
   const backOwnSlots = (overrides && overrides.backOwnSlots) || {};
   return {
@@ -357,10 +363,177 @@ export function generateNative({
       ['ios/Runtime/Bridge/Nacre' + domain + 'Gen.mm']: renderNativeMM(
         domain, domainName, plans, usedEnums, usedMasks, { deploymentTarget, sdkMaxVersion, classResolvers, backOwnSlots }),
       ['packages/types/ios/' + domainName + '.d.ts']: renderNativeDTS(
-        plans, usedEnums, usedMasks, preambleDts, api, hand),
+        plans, usedEnums, usedMasks, preambleDts, api, hand, validatedEvents),
     },
     report,
   };
+}
+
+const EVENT_DISPATCH_KINDS = new Set(['async', 'sync-now', 'sync-cancel', 'sync-answer']);
+const EVENT_PREVENT_POLICIES = new Set(['returnFalse', 'returnNil', 'custom']);
+
+export function validateEventsSpec(classes, events, eventClasses) {
+  const normalizedEventClasses = new Map();
+  for (const [name, spec] of Object.entries(eventClasses || {})) {
+    if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+      throw new Error('eventClasses.' + name + ' must be an object');
+    }
+    const fields = spec.fields || {};
+    if (typeof fields !== 'object' || Array.isArray(fields)) {
+      throw new Error('eventClasses.' + name + '.fields must be an object');
+    }
+    normalizedEventClasses.set(name, {
+      name,
+      extends: spec.extends || 'Event',
+      fields: { ...fields },
+      initFields: Array.isArray(spec.initFields) ? [...spec.initFields] : null,
+      requiredInit: spec.requiredInit === true,
+    });
+  }
+
+  const normalizedEvents = new Map();
+  for (const [clsName, spec] of Object.entries(events || {})) {
+    if (!classes.includes(clsName)) {
+      throw new Error('events references unknown class ' + clsName);
+    }
+    if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+      throw new Error('events.' + clsName + ' must be an object');
+    }
+    const externalMap = spec.externalMap === true;
+    const mapName = spec.mapName || (clsName + 'EventMap');
+    const types = new Map();
+    if (!externalMap) {
+      if (!spec.types || typeof spec.types !== 'object' || Array.isArray(spec.types)) {
+        throw new Error('events.' + clsName + '.types must be an object');
+      }
+      for (const [evName, evSpec] of Object.entries(spec.types)) {
+        if (!evSpec || typeof evSpec !== 'object' || Array.isArray(evSpec)) {
+          throw new Error('events.' + clsName + '.types.' + evName + ' must be an object');
+        }
+        if (!EVENT_DISPATCH_KINDS.has(evSpec.dispatch)) {
+          throw new Error(
+            'events.' + clsName + '.types.' + evName +
+            ': invalid dispatch ' + JSON.stringify(evSpec.dispatch) +
+            ' (expected async, sync-now, sync-cancel, or sync-answer)');
+        }
+        if (evSpec.dispatch === 'sync-cancel') {
+          if (typeof evSpec.delegate !== 'string' || !evSpec.delegate.trim()) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': sync-cancel requires delegate');
+          }
+          if (!EVENT_PREVENT_POLICIES.has(evSpec.onPrevent)) {
+            throw new Error(
+              'events.' + clsName + '.types.' + evName +
+              ': sync-cancel requires onPrevent (returnFalse, returnNil, or custom)');
+          }
+          if ('answerField' in evSpec) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': answerField is only valid for sync-answer');
+          }
+        } else if (evSpec.dispatch === 'sync-answer') {
+          if (typeof evSpec.delegate !== 'string' || !evSpec.delegate.trim()) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': sync-answer requires delegate');
+          }
+          if (typeof evSpec.answerField !== 'string' || !evSpec.answerField.trim()) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': sync-answer requires answerField');
+          }
+          if ('onPrevent' in evSpec) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': onPrevent is only valid for sync-cancel');
+          }
+        } else {
+          if ('onPrevent' in evSpec) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': onPrevent is only valid for sync-cancel');
+          }
+          if ('answerField' in evSpec) {
+            throw new Error('events.' + clsName + '.types.' + evName + ': answerField is only valid for sync-answer');
+          }
+        }
+        types.set(evName, {
+          name: evName,
+          event: evSpec.event || 'Event',
+          dispatch: evSpec.dispatch,
+          delegate: evSpec.delegate || null,
+          onPrevent: evSpec.onPrevent || null,
+          answerField: evSpec.answerField || null,
+        });
+      }
+    }
+    normalizedEvents.set(clsName, {
+      className: clsName,
+      mapName,
+      extends: spec.extends || null,
+      externalMap,
+      typeAlias: spec.typeAlias || null,
+      typeAliasOmit: new Set(spec.typeAliasOmit || []),
+      untypedOverload: spec.untypedOverload !== false,
+      types,
+    });
+  }
+  return { events: normalizedEvents, eventClasses: normalizedEventClasses };
+}
+
+function collectEventInitFields(spec, eventClasses) {
+  if (spec.initFields) return spec.initFields;
+  const chain = [];
+  const seen = new Set();
+  for (let cur = spec; cur && !seen.has(cur.name); cur = eventClasses.get(cur.extends)) {
+    seen.add(cur.name);
+    chain.unshift(Object.keys(cur.fields));
+  }
+  const fields = [];
+  const added = new Set();
+  for (const list of chain) {
+    for (const f of list) {
+      if (!added.has(f)) {
+        added.add(f);
+        fields.push(f);
+      }
+    }
+  }
+  return fields;
+}
+
+function renderEventDTSLines({ events, eventClasses }) {
+  const lines = [];
+  for (const spec of eventClasses.values()) {
+    lines.push('declare class ' + spec.name + ' extends ' + spec.extends + ' {');
+    const ownEntries = Object.entries(spec.fields);
+    if (spec.requiredInit) {
+      const req = ownEntries.map(([k, t]) => k + ': ' + t).join('; ');
+      lines.push('  constructor(type: string, init: EventInit & { ' + req + ' });');
+    } else {
+      const initFields = collectEventInitFields(spec, eventClasses);
+      if (initFields.length > 0) {
+        const picked = initFields.map((f) => "'" + f + "'").join(' | ');
+        lines.push('  constructor(type: string, init?: EventInit & Partial<Pick<' + spec.name + ', ' + picked + '>>);');
+      } else {
+        lines.push('  constructor(type: string, init?: EventInit);');
+      }
+    }
+    for (const [k, t] of ownEntries) {
+      lines.push('  readonly ' + k + ': ' + t + ';');
+    }
+    lines.push('}');
+  }
+  for (const spec of events.values()) {
+    if (spec.externalMap) continue;
+    if (spec.typeAlias) {
+      const names = [...spec.types.keys()].filter((k) => !spec.typeAliasOmit.has(k));
+      lines.push('type ' + spec.typeAlias + ' = ' + names.map((n) => "'" + n + "'").join(' | ') + ';');
+    }
+    const ext = spec.extends ? ' extends ' + spec.extends : '';
+    lines.push('interface ' + spec.mapName + ext + ' {');
+    for (const ev of spec.types.values()) {
+      if (ev.dispatch === 'sync-cancel') {
+        lines.push('  /** Cancelable via `preventDefault()` (`' + ev.delegate + '` -> `' + ev.onPrevent + '`). */');
+      } else if (ev.dispatch === 'sync-answer') {
+        lines.push('  /** Synchronous field answer (`' + ev.answerField + '` on `' + ev.delegate + '`). */');
+      } else if (ev.dispatch === 'sync-now') {
+        lines.push('  /** Synchronous frame-level notification; not cancelable. */');
+      }
+      lines.push("  '" + ev.name + "': " + ev.event + ';');
+    }
+    lines.push('}');
+  }
+  return lines;
 }
 
 function renderEnumHelpers(domain, usedEnums, usedMasks, availOpts) {
@@ -843,7 +1016,7 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
   return out.join('\n');
 }
 
-function renderNativeDTS(plans, usedEnums, usedMasks, preambleDts = [], api = null, hand = null) {
+function renderNativeDTS(plans, usedEnums, usedMasks, preambleDts = [], api = null, hand = null, validatedEvents = null) {
   const out = ['// ' + GEN_HEADER, ''];
   const baseClasses = new Set([
     ...plans.map((p) => p.super),
@@ -860,6 +1033,10 @@ function renderNativeDTS(plans, usedEnums, usedMasks, preambleDts = [], api = nu
   }
   if (preambleDts.length > 0) {
     out.push(...preambleDts, '');
+  }
+  if (validatedEvents) {
+    const eventLines = renderEventDTSLines(validatedEvents);
+    if (eventLines.length > 0) out.push(...eventLines, '');
   }
 
   const conditionalClasses = new Set(plans.filter((c) => c.since).map((c) => c.name));
@@ -926,6 +1103,22 @@ function renderNativeDTS(plans, usedEnums, usedMasks, preambleDts = [], api = nu
     for (const p of c.properties) emitPropDTS(p, false);
     for (const m of c.methods) emitMethodDTS(m, false);
     for (const line of c.extraDts) out.push('  ' + line);
+    const evSpec = validatedEvents && validatedEvents.events.get(c.name);
+    if (evSpec) {
+      const mName = evSpec.mapName;
+      out.push(
+        '  addEventListener<K extends keyof ' + mName + '>(type: K, callback: ((event: ' + mName + '[K]) => void) | null, options?: AddEventListenerOptions): void;',
+      );
+      if (evSpec.untypedOverload) {
+        out.push('  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;');
+      }
+      out.push(
+        '  removeEventListener<K extends keyof ' + mName + '>(type: K, callback: ((event: ' + mName + '[K]) => void) | null): void;',
+      );
+      if (evSpec.untypedOverload) {
+        out.push('  removeEventListener(type: string, callback: EventListener | null): void;');
+      }
+    }
 
     out.push('}');
     if (c.since) {

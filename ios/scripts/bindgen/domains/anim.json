@@ -101,29 +101,10 @@
     "  | CGRectLike",
     "  | CATransform3DLike;",
     "",
-    "interface CAAnimationEventMap {",
-    "  'start': Event;",
-    "  'stop': CAAnimationEvent;",
-    "}",
-    "",
-    "declare class CAAnimationEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<CAAnimationEvent, 'finished'>>);",
-    "  readonly finished: boolean;",
-    "}",
-    "",
     "interface CADisplayLinkFrame {",
     "  readonly timestamp: number;",
     "  readonly duration: number;",
     "  readonly targetTimestamp: number;",
-    "}",
-    "",
-    "declare class CADisplayLinkEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<CADisplayLinkEvent, 'frame'>>);",
-    "  readonly frame: CADisplayLinkFrame;",
-    "}",
-    "",
-    "interface CADisplayLinkEventMap {",
-    "  'tick': CADisplayLinkEvent;",
     "}",
     "",
     "type UIViewAnimationCurve = 'easeInOut' | 'easeIn' | 'easeOut' | 'linear';",
@@ -135,16 +116,6 @@
     "  readonly timingCurveType: UITimingCurveType;",
     "  readonly cubicTimingParameters: UICubicTimingParameters | null;",
     "  readonly springTimingParameters: UISpringTimingParameters | null;",
-    "}",
-    "",
-    "declare class UIViewAnimatingEvent extends Event {",
-    "  constructor(type: string, init: EventInit & { position: UIViewAnimatingPosition });",
-    "  readonly position: UIViewAnimatingPosition;",
-    "}",
-    "",
-    "interface UIViewPropertyAnimatorEventMap {",
-    "  'finish': UIViewAnimatingEvent;",
-    "  'runningchange': Event;",
     "}",
     "",
     "declare class CATransaction extends NSObject {",
@@ -160,6 +131,43 @@
     "  static setAnimationTimingFunction(value: CAMediaTimingFunction | null): void;",
     "}"
   ],
+  "eventClasses": {
+    "CAAnimationEvent": {
+      "fields": {
+        "finished": "boolean"
+      }
+    },
+    "CADisplayLinkEvent": {
+      "fields": {
+        "frame": "CADisplayLinkFrame"
+      }
+    },
+    "UIViewAnimatingEvent": {
+      "requiredInit": true,
+      "fields": {
+        "position": "UIViewAnimatingPosition"
+      }
+    }
+  },
+  "events": {
+    "CAAnimation": {
+      "types": {
+        "start": { "dispatch": "async" },
+        "stop": { "event": "CAAnimationEvent", "dispatch": "async" }
+      }
+    },
+    "CADisplayLink": {
+      "types": {
+        "tick": { "event": "CADisplayLinkEvent", "dispatch": "async" }
+      }
+    },
+    "UIViewPropertyAnimator": {
+      "types": {
+        "finish": { "event": "UIViewAnimatingEvent", "dispatch": "async" },
+        "runningchange": { "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "CAMediaTimingFunction": [
       "static functionWithName(name: CAMediaTimingFunctionName): CAMediaTimingFunction;",
@@ -170,11 +178,7 @@
       "repeatCount: number;",
       "repeatDuration: number;",
       "fillMode: CAMediaTimingFillMode;",
-      "removedOnCompletion: boolean;",
-      "addEventListener<K extends keyof CAAnimationEventMap>(type: K, callback: ((event: CAAnimationEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof CAAnimationEventMap>(type: K, callback: ((event: CAAnimationEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "removedOnCompletion: boolean;"
     ],
     "CAPropertyAnimation": [
       "keyPath: string | null;"
@@ -211,11 +215,7 @@
       "constructor();",
       "addToRunLoop(runLoop: NSRunLoop, options?: { forMode?: NSRunLoopMode }): void;",
       "removeFromRunLoop(runLoop: NSRunLoop, options?: { forMode?: NSRunLoopMode }): void;",
-      "invalidate(): void;",
-      "addEventListener<K extends keyof CADisplayLinkEventMap>(type: K, callback: ((event: CADisplayLinkEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof CADisplayLinkEventMap>(type: K, callback: ((event: CADisplayLinkEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "invalidate(): void;"
     ],
     "UICubicTimingParameters": [
       "constructor(options?: { animationCurve?: UIViewAnimationCurve } | { controlPoint1: CGPointLike; controlPoint2: CGPointLike });",
@@ -247,11 +247,7 @@
       "stopAnimation(withoutFinishing: boolean): void;",
       "finishAnimationAtPosition(finalPosition: UIViewAnimatingPosition): void;",
       "addAnimations(animations: () => void, options?: { delayFactor?: number }): void;",
-      "continueAnimationWithTimingParameters(timingParameters: UITimingCurveProvider | null, options: { durationFactor: number }): void;",
-      "addEventListener<K extends keyof UIViewPropertyAnimatorEventMap>(type: K, callback: ((event: UIViewPropertyAnimatorEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIViewPropertyAnimatorEventMap>(type: K, callback: ((event: UIViewPropertyAnimatorEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "continueAnimationWithTimingParameters(timingParameters: UITimingCurveProvider | null, options: { durationFactor: number }): void;"
     ]
   }
 }

@@ -11,6 +11,7 @@ type StorageValue =
   | boolean
   | readonly StorageValue[]
   | { readonly [key: string]: StorageValue };
+
 interface NSUserDefaultsEventMap {
   'change': Event;
 }

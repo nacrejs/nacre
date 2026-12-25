@@ -39,16 +39,18 @@
       }
     }
   },
-  "preambleDts": [
-    "interface UIViewControllerEventMap {",
-    "  'traitchange': UITraitChangeEvent;",
-    "  'beforelayout': Event;",
-    "  'layout': Event;",
-    "  'beforedismiss': Event;",
-    "  'dismiss': Event;",
-    "  'dismissattempt': Event;",
-    "}"
-  ],
+  "events": {
+    "UIViewController": {
+      "types": {
+        "traitchange": { "event": "UITraitChangeEvent", "dispatch": "async" },
+        "beforelayout": { "dispatch": "sync-now" },
+        "layout": { "dispatch": "sync-now" },
+        "beforedismiss": { "dispatch": "async" },
+        "dismiss": { "dispatch": "async" },
+        "dismissattempt": { "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UIViewController": [
       "readonly view: UIView;",
@@ -65,13 +67,10 @@
       "get supportedInterfaceOrientations(): UIInterfaceOrientation[];",
       "set supportedInterfaceOrientations(value: readonly UIInterfaceOrientationMaskName[]);",
       "preferredInterfaceOrientationForPresentation: UIInterfaceOrientation;",
-      "prefersInterfaceOrientationLocked: boolean;",
+      "/** @since iOS 26.0 */",
+      "prefersInterfaceOrientationLocked?: boolean;",
       "prefersStatusBarHidden: boolean;",
-      "preferredStatusBarStyle: UIStatusBarStyle;",
-      "addEventListener<K extends keyof UIViewControllerEventMap>(type: K, callback: ((event: UIViewControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIViewControllerEventMap>(type: K, callback: ((event: UIViewControllerEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "preferredStatusBarStyle: UIStatusBarStyle;"
     ]
   }
 }

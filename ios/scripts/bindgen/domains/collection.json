@@ -96,23 +96,27 @@
     "",
     "type UICollectionViewScrollPosition =",
     "  | 'top' | 'centeredVertically' | 'bottom'",
-    "  | 'left' | 'centeredHorizontally' | 'right';",
-    "",
-    "type UICollectionViewEventType =",
-    "  | 'itemselect' | 'itemdeselect' | 'beforedisplay' | 'displayend';",
-    "",
-    "declare class UICollectionViewItemEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UICollectionViewItemEvent, 'indexPath'>>);",
-    "  readonly indexPath: NSIndexPath;",
-    "}",
-    "",
-    "interface UICollectionViewEventMap extends UIScrollViewEventMap {",
-    "  'itemselect': UICollectionViewItemEvent;",
-    "  'itemdeselect': UICollectionViewItemEvent;",
-    "  'beforedisplay': UICollectionViewItemEvent;",
-    "  'displayend': UICollectionViewItemEvent;",
-    "}"
+    "  | 'left' | 'centeredHorizontally' | 'right';"
   ],
+  "eventClasses": {
+    "UICollectionViewItemEvent": {
+      "fields": {
+        "indexPath": "NSIndexPath"
+      }
+    }
+  },
+  "events": {
+    "UICollectionView": {
+      "extends": "UIScrollViewEventMap",
+      "typeAlias": "UICollectionViewEventType",
+      "types": {
+        "itemselect": { "event": "UICollectionViewItemEvent", "dispatch": "async" },
+        "itemdeselect": { "event": "UICollectionViewItemEvent", "dispatch": "async" },
+        "beforedisplay": { "event": "UICollectionViewItemEvent", "dispatch": "async" },
+        "displayend": { "event": "UICollectionViewItemEvent", "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UICollectionLayoutListConfiguration": [
       "constructor(appearance: UICollectionLayoutListAppearance);",
@@ -136,11 +140,7 @@
       "indexPathForItemAtPoint(point: CGPointLike): NSIndexPath | null;",
       "selectItemAtIndexPath(indexPath: NSIndexPathLike | null, options?: { animated?: boolean; scrollPosition?: readonly UICollectionViewScrollPosition[] }): void;",
       "deselectItemAtIndexPath(indexPath: NSIndexPathLike, options?: { animated?: boolean }): void;",
-      "scrollToItemAtIndexPath(indexPath: NSIndexPathLike, options: { atScrollPosition: readonly UICollectionViewScrollPosition[]; animated?: boolean }): void;",
-      "addEventListener<K extends keyof UICollectionViewEventMap>(type: K, callback: ((event: UICollectionViewEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UICollectionViewEventMap>(type: K, callback: ((event: UICollectionViewEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "scrollToItemAtIndexPath(indexPath: NSIndexPathLike, options: { atScrollPosition: readonly UICollectionViewScrollPosition[]; animated?: boolean }): void;"
     ],
     "NSDiffableDataSourceSnapshot": [
       "readonly sectionIdentifiers: DiffableIdentifier[];",

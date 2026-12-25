@@ -20,16 +20,6 @@
     ]
   },
   "preambleDts": [
-    "interface UIPasteboardEventMap {",
-    "  'change': UIPasteboardChangeEvent;",
-    "}",
-    "",
-    "declare class UIPasteboardChangeEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UIPasteboardChangeEvent, 'typesAdded' | 'typesRemoved'>>);",
-    "  readonly typesAdded: readonly string[];",
-    "  readonly typesRemoved: readonly string[];",
-    "}",
-    "",
     "type UIPasteboardPropertyList =",
     "  | string",
     "  | number",
@@ -81,16 +71,27 @@
     "  moneyAmount?: DDMatchMoneyAmount[];",
     "}"
   ],
+  "eventClasses": {
+    "UIPasteboardChangeEvent": {
+      "fields": {
+        "typesAdded": "readonly string[]",
+        "typesRemoved": "readonly string[]"
+      }
+    }
+  },
+  "events": {
+    "UIPasteboard": {
+      "types": {
+        "change": { "event": "UIPasteboardChangeEvent", "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UIPasteboard": [
       "static readonly generalPasteboard: UIPasteboard;",
       "static pasteboardWithName(name: string, options?: { create?: boolean }): UIPasteboard | null;",
       "static pasteboardWithUniqueName(): UIPasteboard;",
       "static removePasteboardWithName(name: string): void;",
-      "addEventListener<K extends keyof UIPasteboardEventMap>(type: K, callback: ((event: UIPasteboardEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIPasteboardEventMap>(type: K, callback: ((event: UIPasteboardEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;",
       "readonly name: string;",
       "readonly pasteboardTypes: string[];",
       "get strings(): string[] | null;",
