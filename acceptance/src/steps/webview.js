@@ -93,16 +93,27 @@ export function stepWebView(ctx) {
   assert('WKWebView 不认识的事件当自定义事件', customEventWorks(web, 'custom-web-event'), '收到一次');
 
   // ===== UI on screen =====
-  const host = ctx.section('WKWebView：原生网页视图', 344);
-  web.frame = new CGRect(16, 0, Math.max(0, host.bounds.width - 32), 240);
-  web.layer.cornerRadius = 10;
-  web.layer.masksToBounds = true;
-  web.layer.borderWidth = 1;
-  web.layer.borderColor = UIColor.separatorColor;
-  host.addSubview(web);
-  const fit = () => { web.frame = new CGRect(16, 0, Math.max(0, host.bounds.width - 32), 240); };
-  fit();
-  setTimeout(fit, 0);
+  /** Mount a rounded bordered WKWebView pinned to the top edges of a section host.
+   * @param {UIView} container
+   * @param {WKWebView} view
+   * @param {number} height */
+  const mountCardWebView = (container, view, height) => {
+    view.translatesAutoresizingMaskIntoConstraints = false;
+    view.layer.cornerRadius = 10;
+    view.layer.masksToBounds = true;
+    view.layer.borderWidth = 1;
+    view.layer.borderColor = UIColor.separatorColor;
+    container.addSubview(view);
+    NSLayoutConstraint.activateConstraints([
+      view.topAnchor.constraintEqualToAnchor(container.topAnchor),
+      view.leadingAnchor.constraintEqualToAnchor(container.leadingAnchor, { constant: 16 }),
+      view.trailingAnchor.constraintEqualToAnchor(container.trailingAnchor, { constant: -16 }),
+      view.heightAnchor.constraintEqualToConstant(height),
+    ]);
+  };
+
+  const host = ctx.section('WKWebView：原生网页视图', 300);
+  mountCardWebView(host, web, 240);
 
   /** @type {[string, () => void][]} */
   const actions = [
@@ -111,13 +122,45 @@ export function stepWebView(ctx) {
     ['前进', () => { web.goForward(); }],
     ['刷新', () => { web.reload(); }],
   ];
-  actions.forEach(([title, run], index) => {
+  const bar = new UIStackView();
+  bar.axis = 'horizontal';
+  bar.spacing = 8;
+  bar.distribution = 'fillEqually';
+  bar.translatesAutoresizingMaskIntoConstraints = false;
+  for (const [title, handler] of actions) {
     const button = UIButton.buttonWithType('system');
     button.setTitle(title, { forState: ['normal'] });
-    button.frame = new CGRect(16 + index * 92, 252, 88, 40);
-    button.addEventListener('click', run);
-    host.addSubview(button);
-  });
+    button.backgroundColor = UIColor.tertiarySystemFillColor;
+    button.layer.cornerRadius = 8;
+    button.addEventListener('click', handler);
+    bar.addArrangedSubview(button);
+  }
+  host.addSubview(bar);
+  NSLayoutConstraint.activateConstraints([
+    bar.topAnchor.constraintEqualToAnchor(web.bottomAnchor, { constant: 10 }),
+    bar.leadingAnchor.constraintEqualToAnchor(host.leadingAnchor, { constant: 16 }),
+    bar.trailingAnchor.constraintEqualToAnchor(host.trailingAnchor, { constant: -16 }),
+    bar.heightAnchor.constraintEqualToConstant(36),
+  ]);
+
+  // Dedicated standalone WKWebView displaying https://example.com/ without test navigation overwriting it.
+  const showcaseHost = ctx.section('WKWebView：展示 example.com', 300);
+  const showcase = new WKWebView();
+  mountCardWebView(showcaseHost, showcase, 240);
+  const reloadShowcase = UIButton.buttonWithType('system');
+  reloadShowcase.setTitle('重新加载 https://example.com/', { forState: ['normal'] });
+  reloadShowcase.backgroundColor = UIColor.tertiarySystemFillColor;
+  reloadShowcase.layer.cornerRadius = 8;
+  reloadShowcase.translatesAutoresizingMaskIntoConstraints = false;
+  reloadShowcase.addEventListener('click', () => { showcase.loadRequest('https://example.com/'); });
+  showcaseHost.addSubview(reloadShowcase);
+  NSLayoutConstraint.activateConstraints([
+    reloadShowcase.topAnchor.constraintEqualToAnchor(showcase.bottomAnchor, { constant: 10 }),
+    reloadShowcase.leadingAnchor.constraintEqualToAnchor(showcaseHost.leadingAnchor, { constant: 16 }),
+    reloadShowcase.trailingAnchor.constraintEqualToAnchor(showcaseHost.trailingAnchor, { constant: -16 }),
+    reloadShowcase.heightAnchor.constraintEqualToConstant(36),
+  ]);
+  showcase.loadRequest('https://example.com/');
 
   // ===== Asynchronous load / navigation / cancelable beforenavigate / scripts =====
   const run = async () => {
