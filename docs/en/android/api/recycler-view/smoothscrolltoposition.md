@@ -42,9 +42,9 @@ The parameters are checked first, and then whether the list is in an activity.
 
 ## Description
 
-- The list scrolls toward that item, and once the item comes into view it decelerates and aligns, and when it stops the item is fully visible. When the item is above, it stops at the start of the list; where it stops when the item is below is **not verified on a device**.
+- The list scrolls toward that item, and once the item comes into view it decelerates and aligns, and when it stops the item is fully visible. When the item is above, it stops at the start of the list.
 - While it scrolls, [`scrollState`](scrollstate.md) is `'settling'`, and after it stops it is `'idle'`, with [`scrollstatechange`](scrollstatechange-event.md) dispatched once for each.
-- Pressing and holding the list with a finger midway, or calling [`stopScroll()`](stopscroll.md), stops the scroll. The effect of a finger pressing and holding is **not verified on a device**.
+- Pressing and holding the list with a finger midway, or calling [`stopScroll()`](stopscroll.md), stops the scroll.
 - To get there directly without animation, use [`scrollToPosition()`](scrolltoposition.md).
 
 ## Examples

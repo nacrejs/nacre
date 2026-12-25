@@ -23,7 +23,6 @@ An array of strings, or `null`.
 - Default: `null`, which uses the languages in the system settings. Writing `null` back does the same.
 - Each item in the array is first converted to a string with `String()`.
 - Only the form of a tag is checked, not whether the language exists. The form is: parts separated by `-`, the first being 2 to 8 letters, each following one 1 to 8 letters or digits. `'zh_CN'` (with an underscore) is wrong.
-- Whether a view set to `null` follows the system language when the user changes it while the App is running is **not verified on a device**.
 
 ### Invalid values
 

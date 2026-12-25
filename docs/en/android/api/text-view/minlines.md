@@ -16,7 +16,6 @@ An integer, 0 or greater.
 - Default: `0`, the height is based only on the actual number of lines of text.
 - A fraction is truncated toward zero. A number in a string is converted as usual. `null` gives 0.
 - It only affects the height of the view, not the text. [`lineCount`](linecount.md) still reads the number of lines the text actually lays out into: for one line of text with `minLines = 2`, `lineCount` is `1`.
-- How the height of the view looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ desc.ellipsize = 'end';
 console.log(desc.minLines, desc.maxLines);
 ```
 
-**Result**: The console prints `2 2`. After being put in an activity, `desc` takes exactly two lines of height however long the text is, so a row of cards in a list is the same height. **Not verified on a device.**
+**Result**: The console prints `2 2`. After being put in an activity, `desc` takes exactly two lines of height however long the text is, so a row of cards in a list is the same height.
 
 ## Corresponding Android API
 

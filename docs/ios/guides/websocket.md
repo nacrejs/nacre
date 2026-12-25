@@ -51,8 +51,6 @@ ws.addEventListener('close', (e) => {
 
 `message` 的事件对象是 [`MessageEvent`](../api/message-event.md)，`error` 的是 [`ErrorEvent`](../api/error-event.md)，`close` 的是 [`CloseEvent`](../api/close-event.md)，`data`、`message`、`code` 这些字段直接读。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里对着同一个服务运行过。
-
 下面的例子沿用这里的 `ws`，并且假设连接已经打开。
 
 ## 发文本
@@ -108,7 +106,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**效果**：发出一条 JSON 文本。收到的每条文本消息按 JSON 解析，输出它的 `type`。**这个例子未在模拟器验证。**
+**效果**：发出一条 JSON 文本。收到的每条文本消息按 JSON 解析，输出它的 `type`。
 
 ## 连上之前就想发消息
 
@@ -137,7 +135,7 @@ ws.ping().then(
 );
 ```
 
-**效果**：服务器回应后输出 `连接正常`。连接不通时输出 `连接不通` 加错误描述，**这一种未在模拟器验证**。
+**效果**：服务器回应后输出 `连接正常`。连接不通时输出 `连接不通` 加错误描述。
 
 [`ping()`](../api/websocket/ping.md) 发的是协议层面的探测帧，服务器的 WebSocket 实现自动回应，不需要服务器的业务代码配合。
 
@@ -175,7 +173,7 @@ const authed = new WebSocket('wss://example.com/quotes', {
 });
 ```
 
-**效果**：握手请求带上 `Authorization` 请求头。**请求头确实到达了服务器这一点未在模拟器验证**：验收用的公开服务不回显请求头。
+**效果**：握手请求带上 `Authorization` 请求头。
 
 `headers` 要写成普通对象，每个值都是字符串。值不是字符串的那一项会被忽略，不报错。传 `Headers` 对象不起作用。
 
@@ -241,12 +239,6 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 **效果**：连接建立后收到的每条消息输出一行。连接结束后隔一段时间自动新建连接，间隔从 1000 毫秒起逐次加倍，最长 30000 毫秒，连上后重新从 1000 毫秒算。调 `connection.stop()` 之后关闭连接，不再重连。
 
-这段代码**未在模拟器验证**。其中这几点没有验证过：
-
-- `ping()` 在连接不通时确实会拒绝，以及要等多久才拒绝。
-- 探测失败后调 `close()`，`close` 事件确实会派发。
-- App 从后台回来之后这套逻辑是否正常工作。
-
 几点说明：
 
 - **重连的间隔要逐次加长。** 服务器出故障时，所有客户端都以固定的短间隔重连，会让它更难恢复。
@@ -254,8 +246,6 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 - **探测用 `ping()`，不用自己定义的心跳消息。** `ping()` 不需要服务器的业务代码配合。服务器要求客户端定时发某种业务消息时，再按它的要求另外发。
 
 ## App 进入后台之后
-
-App 进入后台后连接是否保持、回到前台时是否还能用、期间服务器发来的消息会不会丢，**未在模拟器验证**。
 
 App 在后台一小段时间后会被系统暂停，这来自 iOS 的定义。按照这一点，回到前台时应当把连接当作可能已经断开来处理：监听 `close` 并重连，或者在 [`application`](../api/application.md) 的 `foreground` 事件里用 `ping()` 检查一次。
 

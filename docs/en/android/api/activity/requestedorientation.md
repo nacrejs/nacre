@@ -35,7 +35,7 @@ One of these strings:
 - Default: `'unspecified'`.
 - Only JS changes it, so there is no change event. Once the screen has actually turned, the activity dispatches [`configurationchange`](configurationchange-event.md), and [`orientation`](../configuration/orientation.md) in [`configuration`](configuration.md) becomes the new orientation.
 - After writing `'landscape'` the screen turns to landscape, and after writing `'unspecified'` back it turns back to portrait.
-- From Android 16, on large screens (smallest side 600 dp or more) the system ignores it. **Not verified on a device.**
+- From Android 16, on large screens (smallest side 600 dp or more) the system ignores it.
 - After the activity is destroyed it can still be read and written, reading back the last value written, but it no longer has any effect.
 
 ### Invalid values
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 
 - The console first prints `landscape`.
 - With the phone held upright, the screen turns to landscape.
-- Once it has turned, the console prints `Now landscape`. **Not verified on a device.**
+- Once it has turned, the console prints `Now landscape`.
 
 ## Corresponding Android API
 

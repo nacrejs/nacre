@@ -27,7 +27,7 @@ move(from, to)
 
 Promise，兑现成 `undefined`。完成后原位置不再有文件。
 
-- 目标位置已经有文件时的结果**未在模拟器验证**。
+- 目标位置已经有文件时 Promise 被拒绝，`name` 是 `'InvalidModificationError'`（`cause.code` 为 `516`，已在模拟器和真机验证）。
 - 失败的情况见[出错时得到什么](../filesystem.md#出错时得到什么)。
 
 ### 异常

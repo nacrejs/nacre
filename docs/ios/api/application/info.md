@@ -24,7 +24,7 @@ native: NSBundle.mainBundle.infoDictionary
 - 系统还会算出一个 `CFBundleNumericVersion`。
 - 不能用 JSON 表示的值（日期、二进制数据）转成字符串。
 
-App 的显示名称没有单独的属性，从 `info.CFBundleDisplayName` 读。它读到什么值**未在模拟器验证**，值来自工程配置。
+App 的显示名称没有单独的属性，从 `info.CFBundleDisplayName` 读，值来自工程配置。
 
 ## 示例
 
@@ -36,7 +36,7 @@ console.log(Object.isFrozen(application.info));
 
 **结果**
 
-- 第一行输出键的个数。验收用的 App 是 `26`。
+- 第一行输出键的个数。
 - 第二行输出 App 要求的最低系统版本，是一个字符串。
 - 第三行输出 `true`。
 

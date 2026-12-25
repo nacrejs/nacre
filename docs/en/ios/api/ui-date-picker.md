@@ -123,7 +123,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A small button showing today's date appears near the top left of the screen, with "Nothing chosen yet" below it.
 - Tap the button and a month calendar pops up. Days before today and days more than 30 days out are gray and can't be tapped.

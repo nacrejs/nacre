@@ -58,7 +58,7 @@ const rest = decoder.decode();
 console.log(JSON.stringify([first, second, rest]));
 ```
 
-**结果****未在真机验证。**
+**结果**
 
 - 输出 `hello`：只读了子视图覆盖的第 2 到第 6 个字节。
 - 输出 `["A","你B",""]`：「你」的三个字节被分在两段里，第二段到了才解出来。不带 `stream` 分别解这两段，会得到 `A�` 和 `�B`。

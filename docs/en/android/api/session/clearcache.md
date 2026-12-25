@@ -29,7 +29,7 @@ None.
 
 ## Description
 
-> **Note**: What gets cleared may be more than this partition's cache. Android's documentation describes the web pages' HTTP cache as shared by the whole app, so calling `clearCache()` on one partition may clear the cache of other partitions too. Whether it actually clears only this partition or the whole app's is **not verified on a device**.
+> **Note**: What gets cleared may be more than this partition's cache. Android's documentation describes the web pages' HTTP cache as shared by the whole app, so calling `clearCache()` on one partition may clear the cache of other partitions too.
 
 To clear cookies and data stored by web pages along with it, use [`clearStorageData()`](clearstoragedata.md).
 
@@ -40,7 +40,7 @@ await session.defaultSession.clearCache();
 console.log('Cache cleared');
 ```
 
-**Effect**: The console prints `Cache cleared`. The next time a web page loads, files that were cached before are fetched from the server again. **Not verified on a device.**
+**Effect**: The console prints `Cache cleared`. The next time a web page loads, files that were cached before are fetched from the server again.
 
 ## Corresponding Android API
 

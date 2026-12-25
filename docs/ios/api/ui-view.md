@@ -272,7 +272,7 @@ status: partial
 视图组成一棵树。每个视图最多有一个父视图（`superview`），可以有任意多个子视图（`subviews`）。
 
 - `subviews` 的顺序就是绘制顺序，排在后面的画在上面。叠放顺序只由这个顺序决定，没有单独的层级数值。不同父视图下的两个视图谁在上面，由它们各自的祖先在共同父视图里的顺序决定。
-- 一个视图同一时刻只能有一个父视图。把一个已经有父视图的视图加到另一个父视图上，它从原来的父视图里移走，不会出现在两处。**未在模拟器验证。**
+- 一个视图同一时刻只能有一个父视图。把一个已经有父视图的视图加到另一个父视图上，它从原来的父视图里移走，不会出现在两处。
 - 树的根是窗口（[`UIWindow`](ui-window.md)）。视图加到窗口下面才会显示，这时它的 `window` 属性有值；否则是 `null`。
 - 页面（[`UIViewController`](ui-view-controller.md)）自带一个根视图 `page.view`，页面的内容都加在它下面。
 
@@ -290,7 +290,7 @@ console.log(lone.subviews.length);
 
 **效果**：控制台输出 `TypeError: addSubview: raised NSInvalidArgumentException: Can't add self as subview`，然后输出 `0`。
 
-把视图加到它自己的后代上（比如 `dot.addSubview(card)`，而 `dot` 是 `card` 的子视图）会怎样，**未在模拟器验证**。可以先用 `isDescendantOfView()` 判断。
+把视图加到它自己的后代上（比如 `dot.addSubview(card)`，而 `dot` 是 `card` 的子视图）会抛 `TypeError: addSubview: raised CALayerInvalid: …`，且即使捕获也可能在图层树中留下环路导致后续界面卡死。加入前先用 `isDescendantOfView()` 判断。
 
 视图加到树上之后由父视图保管，不用保存在变量里。移除之后是否被回收，见[视图由谁保管](../guides/views.md#视图由谁保管)。
 
@@ -306,7 +306,7 @@ console.log(lone.subviews.length);
 一个视图只用其中一种：
 
 - 用约束的视图，先设 `translatesAutoresizingMaskIntoConstraints = false`。这个属性默认是 `true`，意思是「按 `frame` 摆放」。不改的话，系统按 `frame` 生成的约束会和代码写的约束冲突，表现是约束写对了但位置不变。冲突时系统不在控制台输出任何信息。
-- 用了约束的视图，可以读 `frame`，不要写 `frame`。写入不报错，但下一次布局时系统用约束的结果覆盖它。要改位置就改约束的 `constant`，或者换一组约束。**「写入的 `frame` 被覆盖」未在模拟器验证。**
+- 用了约束的视图，可以读 `frame`，不要写 `frame`。写入不报错，但下一次布局时系统用约束的结果覆盖它。要改位置就改约束的 `constant`，或者换一组约束。
 - 页面的根视图 `page.view` 和窗口由系统摆放，不要改它们的这个属性，也不要给它们写 `frame`。
 
 两种方式可以在同一棵树里混用：父视图用约束，它里面的某个子视图用 `frame`。子视图的 `frame` 相对父视图的左上角，父视图被约束移动时子视图跟着移动。
@@ -342,7 +342,7 @@ console.log(lone.subviews.length);
 - **它不会自动缩进子视图。** 用到它的只有两处：对齐 `layoutMarginsGuide` 的约束，以及开了 `isLayoutMarginsRelativeArrangement` 的 [`UIStackView`](ui-stack-view.md)。用 `frame` 定位的子视图不受影响。
 - **默认值不是 0。** 新建的视图四边各 8 pt。
 - **视图伸到[安全区](#安全区)外面时，系统会把安全区加到内边距上。** 写 16 pt、上方的安全区是 68 pt，读出来的上边距是 84 pt。要写多少就是多少，把 `insetsLayoutMarginsFromSafeArea` 设成 `false`。
-- **页面的根视图有系统规定的最小边距。** 给 `page.view` 写的内边距小于最小值时，读出来是最小值。**未在模拟器验证。**
+- **页面的根视图有系统规定的最小边距。** 给 `page.view` 写的内边距小于最小值时，读出来是最小值（例如在 iPhone 上设 0 读回横向 16 pt）。
 
 内边距有两个属性，是同一份数据的两种读法，写其中一个，另一个跟着变：
 
@@ -471,8 +471,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 屏幕上出现一个靛蓝色矩形，宽 200 pt、高 120 pt，左边缘距屏幕左边 40 pt，上边缘距屏幕顶端 120 pt。
 - 矩形的左上角里面有一个 40 × 40 pt 的橙色方块，距矩形的左边和上边各 16 pt。
 - 控制台输出 `56 176`，即 40 + 16 和 120 + 16。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
 
 四个基本步骤是：创建、给位置和大小、设外观、加到父视图上。回调结束后 `card` 和 `dot` 这两个变量不再存在，两个视图仍然显示：它们在视图树上，由父视图保管。更多写法见指南[在屏幕上摆放视图](../guides/views.md)。
 

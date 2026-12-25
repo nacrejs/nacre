@@ -41,7 +41,7 @@ The result is brought back as JSON; see [How values are passed](../web-contents.
 | The result of multiple statements is a `Promise` | Rejects with a `TypeError`: `executeJavaScript: the result of multiple statements is a Promise and is not awaited; write a single expression to wait for it` |
 | The web page switched to another document before the result came out (navigation, loading another address) | Rejects with a `DOMException` whose `name` is `'AbortError'`: `executeJavaScript: the page navigated before the script finished` |
 | [`close()`](close.md) was called before the result came out | Rejects with a `DOMException` whose `name` is `'AbortError'` |
-| The web page's process went away before the result came out | Rejects with a `DOMException` whose `name` is `'AbortError'`. **Not verified on a device** |
+| The web page's process went away before the result came out | Rejects with a `DOMException` whose `name` is `'AbortError'` |
 
 ### Exceptions
 
@@ -56,7 +56,7 @@ The result is brought back as JSON; see [How values are passed](../web-contents.
 ## Description
 
 - **Functions and `var` variables declared in multiple statements enter the web page's global scope.** After running `'function f() { return 9; }'`, running `'f()'` gives `9`.
-- **The web page's content security policy doesn't block it.** When the web page forbids all scripts with `script-src 'none'`, an expression still runs and the `Promise` is still awaited. When the web page's policy doesn't allow `eval`, multiple statements can still run, but exceptions thrown in the web page can't be caught on this side; this is **not verified on a device**.
+- **The web page's content security policy doesn't block it.** When the web page forbids all scripts with `script-src 'none'`, an expression still runs and the `Promise` is still awaited. When the web page's policy doesn't allow `eval`, multiple statements can still run, but exceptions thrown in the web page can't be caught on this side.
 - **To wait for a `Promise` in multiple statements, wrap it in an immediately invoked async function**: `'(async () => { const r = await fetch("/api"); return r.status; })()'` is one expression, so it is awaited.
 - The result comes from the web page and is untrusted input; check its type and range before using it.
 

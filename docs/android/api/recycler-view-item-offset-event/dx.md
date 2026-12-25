@@ -14,7 +14,7 @@ native: "androidx.recyclerview.widget.ItemTouchHelper.Callback#onChildDraw"
 - 只读。给它赋值抛 `TypeError`。
 - 往左是负数，往右是正数。在 Pixel 6（Android 17）上，手指往左划一项，`itemswipemove` 的 `dx` 到过 -100 以下。
 - 没有取消这一帧时，系统按它平移格子，格子的 [`translationX`](../view/translationx.md) 跟着变：在监听器里读到的是屏幕上的值。调了 `preventDefault()`，格子不动（`translationX` 一直是 0），`dx` 照样报手指带到了哪里，这一项也照样能划走。
-- 只能竖着拖的列表上，`itemdragmove` 的 `dx` 是 0。**未在真机验证。**
+- 只能竖着拖的列表上，`itemdragmove` 的 `dx` 是 0。
 - 用 [`new`](constructor.md) 创建时没给，是 `0`。
 
 ## 示例

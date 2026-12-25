@@ -58,7 +58,7 @@ function priceLabelOf(cell) {
 }
 ```
 
-**效果**：在 `cellProvider` 里取到单元格之后调 `priceLabelOf(cell).text = '¥ 128'`，每行右侧多一个价格。屏幕上的样子**未在模拟器验证**；实测 `contentView` 里能加子视图，同一个单元格再次取到时是同一个 JS 对象。
+**效果**：在 `cellProvider` 里取到单元格之后调 `priceLabelOf(cell).text = '¥ 128'`，每行右侧多一个价格。
 
 ## 对应的 iOS API
 

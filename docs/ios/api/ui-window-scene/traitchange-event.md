@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：用户在系统设置里从浅色切到深色，输出 `light → dark`。**未在模拟器验证。**
+**效果**：用户在系统设置里从浅色切到深色，输出 `light → dark`。
 
 ## 对应的 iOS API
 

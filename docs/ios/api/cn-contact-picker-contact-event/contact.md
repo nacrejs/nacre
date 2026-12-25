@@ -26,7 +26,7 @@ picker.addEventListener('contactselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**效果**：用户点了一个联系人，输出他的全名。**未在模拟器验证。**
+**效果**：用户点了一个联系人，输出他的全名。
 
 ## 对应的 iOS API
 

@@ -16,8 +16,6 @@ A boolean.
 | `true` | `change` fires continuously during the drag, once per movement |
 | `false` | Nothing fires during the drag; it fires once on release |
 
-The effects of both values are **not verified in the simulator**.
-
 - Readable and writable.
 - Defaults to `true`.
 - Writes are converted by JS truthiness.
@@ -37,7 +35,7 @@ slider.addEventListener('change', () => {
 });
 ```
 
-**Effect**: Nothing is printed during the drag. On release it prints once, for example `Selected 72`. **Not verified in the simulator.**
+**Effect**: Nothing is printed during the drag. On release it prints once, for example `Selected 72`.
 
 ## Corresponding iOS API
 

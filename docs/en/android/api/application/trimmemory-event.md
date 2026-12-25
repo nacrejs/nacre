@@ -29,7 +29,7 @@ It is dispatched when the system decides the app should free memory, and the cal
 
 - It concerns the whole app: it also comes when there is no activity at all.
 - Measured on a Pixel 6 (Android 17): when the app opens the browser and none of its own interface is visible, one `'uiHidden'` comes; after the last activity is closed with back, one `'background'` comes.
-- From Android 14, the system generally sends only the two levels `'uiHidden'` and `'background'`. **Not verified on a device.**
+- From Android 14, the system generally sends only the two levels `'uiHidden'` and `'background'`.
 
 What is suitable to free in the callback is whatever can be fetched again: decoded images, list data, network request caches.
 

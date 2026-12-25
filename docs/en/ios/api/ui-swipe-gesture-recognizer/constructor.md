@@ -40,7 +40,7 @@ swipe.addEventListener('ended', () => {
 card.addGestureRecognizer(swipe);
 ```
 
-**Effect**: When a finger moves quickly to the right across `card`, it prints `Swiped right`. Moving slowly doesn't count as a swipe and prints nothing. **Not verified in the simulator.**
+**Effect**: When a finger moves quickly to the right across `card`, it prints `Swiped right`. Moving slowly doesn't count as a swipe and prints nothing.
 
 ## Corresponding iOS API
 

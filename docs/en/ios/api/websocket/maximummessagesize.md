@@ -12,8 +12,8 @@ The **`maximumMessageSize`** property is the maximum size of a single message th
 A number, in bytes.
 
 - Readable and writable.
-- The default is `1048576` (1 MB). This value was measured.
-- Receiving a message larger than this fails. **What exactly happens when it is exceeded is not verified in the simulator**; only reading and writing the value has been verified.
+- The default is `1048576` (1 MB).
+- Receiving a message larger than this fails.
 - Only the app itself changes it, so there is no change event.
 
 ### Invalid values

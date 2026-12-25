@@ -49,7 +49,7 @@ It returns `null` when this finger has no data: no event has been handed over ye
 
 - The velocity is computed on the spot from the events recorded, so reading after handing over new events gives a new value.
 - Reading after `touchend` was handed over gives the velocity at the moment of release.
-- `maxVelocity` limits the magnitude in each direction. With 1000 dp per second to the right and a `maxVelocity` of 500, `x` reads 500. When it is exceeded in the negative direction, it reads `-maxVelocity`; this is **not verified on a device**.
+- `maxVelocity` limits the magnitude in each direction. With 1000 dp per second to the right and a `maxVelocity` of 500, `x` reads 500. When it is exceeded in the negative direction, it reads `-maxVelocity`.
 - When you want to do inertial sliding after release, you can set `maxVelocity` to [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md), the same upper limit the system uses for a fling.
 
 ## Examples

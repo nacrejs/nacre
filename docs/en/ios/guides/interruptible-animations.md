@@ -61,8 +61,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Otherwise the card goes back to where it was, and the console prints `Went back`.
 - After it reaches the top or goes back, this animation has ended, and dragging again doesn't move the card. To be able to drag it again and again, create a new animation from the card's current position each time a drag begins; see [Playing the same animation again](#playing-the-same-animation-again).
 
-This code hasn't been run as a whole in the simulator; how it looks on screen is **not verified in the simulator**. Pausing, writing `fractionComplete`, reversing, `continueAnimationWithTimingParameters()`, and the `position` of `finish` have all been run in the acceptance tests.
-
 - `pauseAnimation()` puts the animation into a paused state: an animation that hasn't started runs `animations` at this point, so the properties already read as their end values, while on screen it stays at the start.
 - `fractionComplete` is the progress from 0 to 1; writing it while paused jumps the card to that progress.
 - `continueAnimationWithTimingParameters(null, …)` continues with the original timing curve, and the rest takes `durationFactor × duration` seconds, here 0.2 seconds.
@@ -173,7 +171,7 @@ pull.addEventListener('ended', (ev) => {
 card.addGestureRecognizer(pull);
 ```
 
-**Effect**: After release, the card rushes to the top at the finger's speed, overshoots a little, and comes back. **Not verified in the simulator.**
+**Effect**: After release, the card rushes to the top at the finger's speed, overshoots a little, and comes back.
 
 - When the finger moves up, `velocity.y` is negative while the card moves toward the end, so the sign is flipped.
 - `remaining` is at least 1, to avoid dividing by 0 when the card is already at the top.

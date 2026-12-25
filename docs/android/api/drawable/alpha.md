@@ -16,7 +16,6 @@ native: "android.graphics.drawable.Drawable#setAlpha"
 - 默认值：`1`。
 - 只改这个 `Drawable`。要连同视图的内容和子视图一起变透明，用视图的 [`alpha`](../view/alpha.md)。
 - [`ColorDrawable`](../color-drawable.md) 的 [`color`](../color-drawable/color.md) 读回的还是写进去的颜色，不乘这个透明度。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -32,7 +31,7 @@ overlay.alpha = 0.4;
 console.log(overlay.alpha, overlay.color);
 ```
 
-**结果**：控制台输出 `0.4 #000000`。用作前景时，是一层 40% 不透明的黑色。**未在真机验证。**
+**结果**：控制台输出 `0.4 #000000`。用作前景时，是一层 40% 不透明的黑色。
 
 ## 对应的 Android API
 

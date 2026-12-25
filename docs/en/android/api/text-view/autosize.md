@@ -31,8 +31,6 @@ One of the following three:
 
 It is judged by the size of the view. The common way to write it is [`maxLines`](maxlines.md) set to `1` with the width following the parent view: the text shrinks when one line can't hold it, and uses the largest size when it fits. On a Pixel 6 (Android 17), a long English sentence that doesn't fit on one line shrank from 40 dp to 11.8 dp.
 
-When the number of lines isn't limited and the height changes with the content, the text wraps and gets taller; whether it shrinks then is **not verified on a device**.
-
 ### Invalid values
 
 An exception is thrown and the value doesn't change.

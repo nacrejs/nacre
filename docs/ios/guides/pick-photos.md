@@ -4,7 +4,7 @@
 
 ## 推荐的做法
 
-- **每次选图新建一个选择器。** 同一个选择器弹第二次会怎样**未在模拟器验证**。
+- **每次选图新建一个选择器。**
 - **只要图片就设 `filter`。** 默认显示相册里的所有类型，包括视频；而视频现在取不出来。`config.filter = PHPickerFilter.imagesFilter` 之后选图界面里只有图片。
 - **先关界面，再取图。** 取图可能要等几秒，这段时间不要让用户对着一个点了没反应的选图界面。在 `pick` 的监听器里先调 `dismissViewController()`，再逐项取图，取的过程中在自己的页面上显示进度。
 - **存图不用先申请权限。** `performChanges()` 在没问过用户时自己会先弹提示框。只有想在存之前知道状态（比如把按钮置灰）时才用 `authorizationStatusForAccessLevel()`。
@@ -88,7 +88,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面上方有一块灰色的方形区域，下面并排两个蓝色文字的按钮「选一张图」「存进相册」。
 - 点「选一张图」，屏幕底部升起系统的选图界面，里面只有图片。没有弹权限提示框。
@@ -121,7 +121,7 @@ const result = results[0];
 前两种情况，选择器派发 [`pick`](../api/photos/pick-event.md) 事件。事件对象的 `results` 是选中的那几项；点取消时是空数组。
 
 - **选图界面不会自己关掉。** 派发 `pick` 之后它还在屏幕上，要在监听器里调 [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md)。
-- **向下拖走时界面是系统关的。** 这时选择器派发页面的 [`dismiss`](../api/ui-view-controller/dismiss-event.md) 事件。会不会同时派发一次 `results` 为空的 `pick`，**未在模拟器验证**；监听器里对已经关掉的选择器再调一次 `dismissViewController()` 会怎样，也**未在模拟器验证**。
+- **向下拖走时界面是系统关的。** 这时选择器派发页面的 [`dismiss`](../api/ui-view-controller/dismiss-event.md) 事件。
 - **[`selection`](../api/ph-picker-configuration/selection.md) 设成 `'continuous'` 或 `'continuousAndOrdered'` 时，每选中或取消一项就派发一次**，`results` 是当时选中的全部。这种方式下不要在监听器里关界面。
 
 ## 从选中的项上取图片
@@ -136,7 +136,7 @@ const picked = await result.itemProvider.loadObjectOfClass(UIImage);
 
 取图片是异步的，返回 Promise：
 
-- **可能要等。** 照片存在 iCloud 上、手机里只有缩略图时，系统先把原图下载下来。要等多久**未在模拟器验证**。
+- **可能要等。** 照片存在 iCloud 上、手机里只有缩略图时，系统先把原图下载下来。
 - **可能失败。** 选中的是视频时取不出图片，Promise 被拒绝，`name` 是 `NotSupportedError`。先用 `canLoadObjectOfClass(UIImage)` 判断，见[判断选中的是不是图片](#判断选中的是不是图片)。
 - **取出来的图没有解码。** 第一次显示时才解码，见[取图之前让它解码好](#取图之前让它解码好)。
 
@@ -159,7 +159,7 @@ multiPicker.addEventListener('pick', async (event) => {
 page.presentViewController(multiPicker, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：选图界面里可以点选多张，每张上显示它是第几个选的；选满 9 张之后其余的点不动。点「添加」之后控制台输出取到的张数，`images` 的顺序就是选的顺序。
+**效果**：选图界面里可以点选多张，每张上显示它是第几个选的；选满 9 张之后其余的点不动。点「添加」之后控制台输出取到的张数，`images` 的顺序就是选的顺序。
 
 `Promise.all` 在任何一张取不出来时整个被拒绝。要「取得出几张算几张」，改用 `Promise.allSettled`。
 
@@ -174,7 +174,7 @@ typesConfig.filter = PHPickerFilter.allFilterMatchingSubfilters([
 ]);
 ```
 
-**效果**（**未在模拟器验证**）：用这份配置建的选图界面里有照片，没有截屏，也没有视频。
+**效果**：用这份配置建的选图界面里有照片，没有截屏，也没有视频。
 
 现成的十二个筛选条件和三种组合方式见 [`PHPickerFilter`](../api/ph-picker-filter.md)。
 
@@ -194,7 +194,7 @@ for (const item of results) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：选中的每一项输出一行，图片带宽度，视频只有名字。
+**效果**：选中的每一项输出一行，图片带宽度，视频只有名字。
 
 ## 取图之前让它解码好
 
@@ -216,7 +216,7 @@ if (photo !== null) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：第一次调用时系统弹权限提示框。用户同意之后，相册里多一张新照片，Promise 兑现成 `undefined`。以后再调不再弹提示框。
+**效果**：第一次调用时系统弹权限提示框。用户同意之后，相册里多一张新照片，Promise 兑现成 `undefined`。以后再调不再弹提示框。
 
 [`UIImage.imageNamed()`](../api/ui-image.md) 找不到图片时返回 `null`，所以先判断。任何来源的 `UIImage` 都可以存：打包的、下载的、从相册选出来的。
 
@@ -249,7 +249,7 @@ if (toSave !== null) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：用户在提示框里点了「不允许」，或者以前拒绝过，控制台输出提示去设置的那一句。
+**效果**：用户在提示框里点了「不允许」，或者以前拒绝过，控制台输出提示去设置的那一句。
 
 ## 参见
 

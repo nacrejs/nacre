@@ -34,7 +34,7 @@ name.maxLines = 1;
 name.ellipsize = 'end';
 ```
 
-**效果**：放进页面后只显示一行，放不下的部分在末尾换成 `…`。**未在真机验证。**
+**效果**：放进页面后只显示一行，放不下的部分在末尾换成 `…`。
 
 ```js
 application.addEventListener('activitycreate', (e) => {

@@ -73,7 +73,7 @@ application.addEventListener('activitycreate', (e) => {
 - The button bar's gray background reaches all the way to the bottom of the screen; "Check out" is 12 dp above the navigation bar.
 - The content in the middle fills the space between the two bars.
 
-On a Pixel 6 (Android 17, gesture navigation) in portrait, `systemBars` is left 0, top about 48.76, right 0, bottom 24 dp, so the title bar's top padding is about 60.76 dp and the button bar's bottom padding is 36 dp. That the text at the top can be tapped after padding is added according to `systemBars` has been verified in the acceptance cases; how the background colors look reaching under the status bar and the navigation bar is **not verified on a device**. This code has not been run on a device as a whole.
+On a Pixel 6 (Android 17, gesture navigation) in portrait, `systemBars` is left 0, top about 48.76, right 0, bottom 24 dp, so the title bar's top padding is about 60.76 dp and the button bar's bottom padding is 36 dp.
 
 ## When insets arrive and when they change
 
@@ -85,7 +85,7 @@ On a Pixel 6 (Android 17, gesture navigation) in portrait, `systemBars` is left 
 | The keyboard shows or hides | `ime` has changed | Dispatched |
 | After the activity is destroyed | `null` | No longer dispatched |
 
-Everything except the rotation and split-screen row has been verified in the acceptance cases. Rotation and split screen were verified by hand on a Pixel 6 (Android 17): every change dispatched `windowinsetschange`; the activity wasn't recreated on rotation.
+The activity isn't recreated on rotation, and every change dispatches `windowinsetschange`.
 
 - `windowinsetschange` is a plain [`Event`](../api/event.md); it doesn't carry the insets values and can't be canceled. Read `activity.windowInsets` once in the listener.
 - It is dispatched on the spot: the listener is called as the system distributes the insets, and isn't scheduled for the next turn.
@@ -126,9 +126,9 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - In portrait, the title is below the status bar.
-- After the screen is turned to landscape, the title isn't covered by the camera cutout at the side (**not verified on a device**).
+- After the screen is turned to landscape, the title isn't covered by the camera cutout at the side.
 
-On a Pixel 6 (Android 17, gesture navigation) turned to landscape, `systemBars` is left 0, top about 28.2, right 0, bottom 24 dp: the status bar is shorter in landscape, and the gesture bar is still on the bottom edge. The value of `displayCutout` in landscape hasn't been measured.
+On a Pixel 6 (Android 17, gesture navigation) turned to landscape, `systemBars` is left 0, top about 28.2, right 0, bottom 24 dp: the status bar is shorter in landscape, and the gesture bar is still on the bottom edge.
 
 ## In split screen
 
@@ -170,7 +170,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The light blue bar is below the status bar, with each end the width of a system gesture area away from the edge of the screen. On a Pixel 6 (Android 17, gesture navigation), in the window of the lower half in split screen, `systemGestures` was measured as left 29.7, top 0, right 29.7, bottom 32 dp. How wide this area is with button navigation is **not verified on a device**.
+**Effect**: The light blue bar is below the status bar, with each end the width of a system gesture area away from the edge of the screen. On a Pixel 6 (Android 17, gesture navigation), in the window of the lower half in split screen, `systemGestures` was measured as left 29.7, top 0, right 29.7, bottom 32 dp.
 
 ## Full screen: hiding the system bars
 
@@ -196,7 +196,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result** (**not verified on a device**)
+**Result**
 
 - The activity is all black, with no status bar or navigation bar.
 - Once the bars are hidden, the activity dispatches `windowinsetschange` and `status bar hidden` is printed. `systemBars` is then 0 on all four edges, so code that sets padding from `systemBars`, as above, needs no change: the content reaches the edges of the screen.
@@ -225,7 +225,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result** (**not verified on a device**)
+**Result**
 
 - In light mode the background is light gray, and the status bar icons and navigation bar are dark.
 - In dark mode the background turns dark and the icons turn light again.

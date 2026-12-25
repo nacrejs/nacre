@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.firstBaselineAnchor.constraintEqualToAnchor(parent.topAnchor, { constant: 30 }).isActive = true;
 ```
 
-**Effect**: The baseline of the first line of text in `box` is 30 pt from the top edge of `parent`. **Not verified in the simulator.**
+**Effect**: The baseline of the first line of text in `box` is 30 pt from the top edge of `parent`.
 
 ## Corresponding iOS API
 

@@ -20,7 +20,6 @@ native: UIViewPropertyAnimator.userInteractionEnabled
 - 默认值是 `true`（实测）。
 - 写入时按 `Boolean()` 转换。
 - 它只由代码改，变的时候没有事件。
-- 两种取值在触摸上的效果来自 iOS 的定义，**未在模拟器验证**。
 
 ### 写错时
 

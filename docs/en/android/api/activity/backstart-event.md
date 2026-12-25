@@ -35,7 +35,7 @@ The callback runs a little after the thing happened. It is followed by several [
 | Pressed the back key | `swipeEdge` is `'none'`, `progress` is `0`, and `touchX` and `touchY` are `null`. It is followed directly by `back`, with no `backprogress` |
 | Swiped in from the left edge | `swipeEdge` is `'left'`, `progress` is between 0 and 1, and `touchX` and `touchY` are the position of the finger |
 
-The above was verified on a Pixel 6 (Android 17). This event exists only from Android 14; on Android 13 and earlier only `back` is dispatched. **Not verified on a device.**
+This event exists only from Android 14; on Android 13 and earlier only `back` is dispatched.
 
 ## Examples
 

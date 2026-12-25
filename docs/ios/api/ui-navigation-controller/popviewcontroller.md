@@ -31,7 +31,7 @@ popViewController({ animated })
 ## 说明
 
 - 被弹出的页面没有别的变量保存时被回收；保存了返回值，它就留在内存里，可以再次推入。
-- 这样弹出时是否派发 [`show`](show-event.md)，没有单独的记录，**未在模拟器验证**。
+- 这样弹出时也会对目标页面派发 [`beforeshow`](beforeshow-event.md) 和 [`show`](show-event.md)（实测）。
 
 ## 示例
 

@@ -24,7 +24,7 @@ remove(path)
 Promise，兑现成 `undefined`。
 
 - 路径是目录时，目录连同里面的所有内容一起删除。
-- 路径不存在时 Promise 被拒绝。`name` 的取值**未在模拟器验证**。
+- 路径不存在时 Promise 被拒绝，`name` 是 `'NotFoundError'`（`cause.code` 为 `4`，已在模拟器和真机验证）。
 - 其他失败的情况见[出错时得到什么](../filesystem.md#出错时得到什么)。
 
 ### 异常

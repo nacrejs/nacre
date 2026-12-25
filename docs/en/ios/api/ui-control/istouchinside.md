@@ -17,7 +17,7 @@ A boolean.
 | `false` | The finger is currently outside the control's bounds, or no touch is in progress |
 
 - Read-only; assigning to it throws `TypeError`.
-- Defaults to `false`. **The default value is not verified in the simulator.**
+- Defaults to `false`.
 
 ### Observing changes
 
@@ -32,7 +32,7 @@ card.addEventListener('touchdraginside', () => {
 });
 ```
 
-**Effect**: While a finger held down moves within `card`, the console prints `true`. Callbacks run after the touch, so if the finger moves out quickly, the value read may already be `false`. **Not verified in the simulator.**
+**Effect**: While a finger held down moves within `card`, the console prints `true`. Callbacks run after the touch, so if the finger moves out quickly, the value read may already be `false`.
 
 ## Corresponding iOS API
 

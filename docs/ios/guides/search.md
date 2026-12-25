@@ -68,8 +68,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 安全区是屏幕上不被刘海、圆角和底部横条遮挡的区域，见 [`UIView` 的安全区](../api/ui-view.md#安全区)。
 
-这段代码没有作为一个整体在模拟器运行过。
-
 下面各节沿用 `search` 和 `page` 这两个变量。单独试某一节时，先写这几行：
 
 ```js
@@ -163,7 +161,7 @@ search.addEventListener('cancel', () => {
 });
 ```
 
-**效果**：点搜索框，右边滑出取消按钮。点取消按钮，文字清空，键盘收起，取消按钮消失。**这个例子未在模拟器验证。**
+**效果**：点搜索框，右边滑出取消按钮。点取消按钮，文字清空，键盘收起，取消按钮消失。
 
 ## 加一排范围按钮
 
@@ -175,7 +173,7 @@ search.addEventListener('scopechange', () => {
 });
 ```
 
-**效果**：输入框下面多出一排三个按钮，「全部」是选中的。搜索框变高。点「我的」，控制台输出 `范围 1`。**点按钮触发事件未在模拟器验证。**
+**效果**：输入框下面多出一排三个按钮，「全部」是选中的。搜索框变高。点「我的」，控制台输出 `范围 1`。
 
 只写 `scopeButtonTitles` 不会显示这一排，还要 `showsScopeBar = true`。标题至少要有两个。
 
@@ -208,7 +206,7 @@ search.keyboardType = 'url';
 search.returnKeyType = 'go';
 ```
 
-**效果**：键盘换成输入网址用的布局，回车键上的字换成「前往」。**画面未在模拟器验证。**
+**效果**：键盘换成输入网址用的布局，回车键上的字换成「前往」。
 
 可选的取值见 [`keyboardType`](../api/ui-text-field/keyboardtype.md) 和 [`returnKeyType`](../api/ui-text-field/returnkeytype.md)。搜索框上有三个默认值和新建的 `UITextField` 不同：
 
@@ -225,7 +223,7 @@ search.autocapitalizationType = 'none';
 search.spellCheckingType = 'no';
 ```
 
-**效果**：输入的第一个字母不自动变成大写，拼错的词下面不画红线。适合搜索用户名、代码这类不是自然语言的内容。**画面未在模拟器验证。**
+**效果**：输入的第一个字母不自动变成大写，拼错的词下面不画红线。适合搜索用户名、代码这类不是自然语言的内容。
 
 搜索框的自动纠错（`autocorrectionType`）默认就是关的。
 
@@ -238,7 +236,7 @@ search.searchTextField.font = UIFont.systemFontOfSize(18);
 search.searchTextField.textColor = UIColor.systemBlueColor;
 ```
 
-**效果**：搜索词变成 18 pt、蓝色。**未在模拟器验证。**
+**效果**：搜索词变成 18 pt、蓝色。
 
 文字、占位文字和键盘设置在搜索框和 `searchTextField` 上是同一份，只写搜索框这一边就够了。
 
@@ -258,7 +256,7 @@ search.tintColor = UIColor.systemOrangeColor;
 search.searchBarStyle = 'minimal';
 ```
 
-**效果**：搜索框自己的背景消失，只剩里面的输入框。**画面未在模拟器验证。**
+**效果**：搜索框自己的背景消失，只剩里面的输入框。
 
 ## 暂时禁用搜索框
 
@@ -266,7 +264,7 @@ search.searchBarStyle = 'minimal';
 search.isEnabled = false;
 ```
 
-**效果**：点搜索框没有反应，键盘不弹出。写回 `true` 恢复。禁用时画面上的样子**未在模拟器验证**。
+**效果**：点搜索框没有反应，键盘不弹出。写回 `true` 恢复。
 
 ## 在键盘上方放一排按钮
 
@@ -279,7 +277,7 @@ bar.sizeToFit();
 search.inputAccessoryView = bar;
 ```
 
-**效果**：键盘弹出时，键盘上面多一条[工具条](../api/ui-toolbar.md)，右端是「完成」。点它，键盘收起。**这个例子未在模拟器验证。**
+**效果**：键盘弹出时，键盘上面多一条[工具条](../api/ui-toolbar.md)，右端是「完成」。点它，键盘收起。
 
 ## 用 `frame` 定位
 

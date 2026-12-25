@@ -25,7 +25,7 @@ code.typeface = Typeface.MONOSPACE;
 console.log(code.typeface === Typeface.MONOSPACE);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，每个字符占一样的宽度。屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `true`。放进页面后，每个字符占一样的宽度。
 
 只想让数字等宽、其余字符照常时，不换字体，用 [`fontFeatureSettings`](../text-view/fontfeaturesettings.md) 写 `"'tnum'"`。
 

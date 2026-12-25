@@ -17,7 +17,6 @@ A boolean.
 | `false` | Not working |
 
 - Read-only; assigning to it throws `TypeError`.
-- The acceptance tests verify that it can be read and is a boolean. When it becomes `true` is **not verified in the simulator**.
 - There is no change event.
 
 ## Examples
@@ -27,7 +26,7 @@ const input = new UITextView();
 console.log(input.isWritingToolsActive);
 ```
 
-**Result**: logs `false`. **Not verified in the simulator.**
+**Result**: logs `false`.
 
 ## Corresponding iOS API
 

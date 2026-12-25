@@ -28,8 +28,8 @@ application.addEventListener('error', (event) => { })
 
 ## 什么时候派发
 
-- 异常出现在 `main.js` 顶层、定时器的回调、事件监听器的回调（包括 `sceneconnect` 的回调、按钮的点击回调），并且没有被 `try` / `catch` 接住时派发。脚本顶层的验证过；定时器回调里的**未在模拟器验证**。
-- 事件监听器抛出异常时，`error` 在同一个事件的下一个监听器执行之前就派发了，其余监听器照常执行（实测）。
+- 异常出现在 `main.js` 顶层、定时器的回调、事件监听器的回调（包括 `sceneconnect` 的回调、按钮的点击回调），并且没有被 `try` / `catch` 接住时派发。
+- 事件监听器抛出异常时，`error` 在同一个事件的下一个监听器执行之前就派发了，其余监听器照常执行。
 - `error` 的监听器自己抛出的异常不会再次派发 `error`，只向控制台输出默认日志。
 - `Promise` 的拒绝不走这里，走 [`unhandledrejection`](unhandledrejection-event.md)。
 - 没有监听器调 `preventDefault()` 时，运行时用 `console.error` 的级别输出一条以 `Uncaught` 开头的日志。调了只取消这条日志：异常已经发生，被中断的代码不会恢复执行。

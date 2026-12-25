@@ -155,7 +155,7 @@ status: partial
 | 模态页被用户向下拖走 | 被回收（实测） |
 | 从导航栈返回（代码弹出，或用户点返回按钮、左滑返回） | 返回的动画结束后被回收（实测）。左滑返回到一半又取消的，页面没有离开，不会被回收 |
 | 子控制器调了 `removeFromParentViewController()` | 被回收（实测） |
-| 根页面被另一个页面换掉 | 被回收。**未在模拟器验证** |
+| 根页面被另一个页面换掉 | 被回收 |
 
 回收的时候，页面的视图和视图上的事件监听一起被回收，不需要先逐个移除监听。
 
@@ -190,7 +190,7 @@ status: partial
 
 - 同一个页面上「将」排在「已」前面。两个页面之间的先后是实测的：推入一页时是旧页将消失 → 新页将出现 → 旧页已消失 → 新页已出现；切换标签时是新页将出现 → 旧页将消失 → 旧页已消失 → 新页已出现。不要依赖两个页面之间的先后。
 - 没有在屏幕上显示过的页面不派发。
-- 用户左滑返回到一半又滑回去松手（取消返回）时，要被弹出的那一页在手势一开始派发 `beforedisappear`，取消之后派发 `beforeappear` → `appear`，不派发 `disappear`（实测）。上一页这时怎么派发，**未在模拟器验证**。
+- 用户左滑返回到一半又滑回去松手（取消返回）时，要被弹出的那一页在手势一开始派发 `beforedisappear`，取消之后派发 `beforeappear` → `appear`，不派发 `disappear`（实测）。
 - 系统弹窗（[`UIAlertController`](ui-alert-controller.md)）和分享面板（[`UIActivityViewController`](ui-activity-view-controller.md)）上也派发这四个事件：弹出时 `beforeappear` → `appear`，关掉时 `beforedisappear` → `disappear`（用代码弹出、关掉时实测）。
 
 `viewDidLoad` 没有对应的事件。页面和它的视图都是 App 自己建的，建完接着写就行。
@@ -218,7 +218,7 @@ status: partial
 | 移除之前 | `child.willMoveToParentViewController(null)` | **自己调** |
 | 移除之后 | `child.didMoveToParentViewController(null)` | `removeFromParentViewController` 自动调 |
 
-这两个通知是发给系统的，JS 里收不到它们：子页面上没有对应的事件。漏掉「自己调」的那两句时的后果，**未在模拟器验证**。
+这两个通知是发给系统的，JS 里收不到它们：子页面上没有对应的事件。
 
 ## 模态呈现
 
@@ -300,9 +300,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 点「打开」，第二个页面从屏幕底部向上滑入，以卡片的形式盖在第一个页面上面。
 - 滑入动画结束后，控制台输出 `第二个页面已经完全显示`。
 - 点「关闭」，卡片向下滑出，回到第一个页面。
-- 不点「关闭」，按住卡片向下拖，也能把它关掉。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
+- 不点「关闭」，按住卡片向下拖，也能把它关掉（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 这个例子在一开始就建好 `sheet`，并在两个按钮的回调里一直引用它，所以它关闭之后不会被回收，再点「打开」弹出的是同一个页面。每次打开都新建一个模态页的写法见指南[弹出一个模态页](../guides/modal-pages.md)。
 

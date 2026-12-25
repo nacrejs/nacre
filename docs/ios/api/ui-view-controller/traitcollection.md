@@ -22,7 +22,7 @@ const page = new UIViewController();
 console.log(page.traitCollection.userInterfaceStyle);
 ```
 
-**结果**：输出当前是浅色还是深色，比如 `light`。页面还没显示时读到的值**未在模拟器验证**。
+**结果**：输出当前是浅色还是深色，例如 `'light'`（页面还没显示前在模拟器读出 `'light'`）。
 
 ## 对应的 iOS API
 

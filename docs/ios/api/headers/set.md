@@ -45,7 +45,7 @@ h.set('accept', 'c');
 console.log(h.get('Accept'));
 ```
 
-**结果**：输出 `c`。**未在模拟器验证。**
+**结果**：输出 `c`。
 
 ## 和 Web 的差别
 

@@ -39,7 +39,7 @@ status: partial
 - 没有 `mask`、有 `content` 时，水波限在 `content` 的范围里。
 - 两个都没有时，水波限在视图的范围里。
 
-`content` 是圆角的 [`GradientDrawable`](gradient-drawable.md) 时，水波也跟着限在圆角里。这几条在屏幕上的样子**未在真机验证**。
+`content` 是圆角的 [`GradientDrawable`](gradient-drawable.md) 时，水波也跟着限在圆角里。
 
 ## 示例
 
@@ -89,8 +89,6 @@ application.addEventListener('activitycreate', (e) => {
 - 状态栏下面是一个撑满宽度、48 dp 高的蓝色圆角按钮，文字「确认付款」在正中。
 - 按住按钮时，一片半透明的白色从手指的位置扩散开，限在圆角里；松手后淡出，控制台输出 `付款`。
 
-点按钮收到 `click`、背景还是这个 `RippleDrawable`，在验收用例里验过；水波的样子**未在真机验证**。
-
 ### 透明的底
 
 ```js
@@ -102,7 +100,7 @@ row.addEventListener('click', () => {
 });
 ```
 
-**效果**：`row` 平时没有底色；按下时在它的范围里出现浅灰色的水波。**未在真机验证。**
+**效果**：`row` 平时没有底色；按下时在它的范围里出现浅灰色的水波。
 
 ## 对应的 Android API
 

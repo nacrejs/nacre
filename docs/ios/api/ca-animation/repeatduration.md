@@ -15,7 +15,6 @@ native: CAAnimation.repeatDuration
 - 默认值是 `0`。
 - 可以是 `Infinity`。
 - 和 [`repeatCount`](repeatcount.md) 二选一。
-- 效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -31,7 +30,7 @@ blink.duration = 0.5;
 blink.repeatDuration = 3;
 ```
 
-**效果**：加到图层上之后，0.5 秒一遍的淡出反复播放，共 3 秒。**未在模拟器验证。**
+**效果**：加到图层上之后，0.5 秒一遍的淡出反复播放，共 3 秒。
 
 ## 对应的 iOS API
 

@@ -23,8 +23,6 @@ setBadgeCount(count)
 
 `Promise`，改好之后兑现成 `undefined`。
 
-用户没有允许角标时系统怎么答复，**未在模拟器验证**。
-
 ### 异常
 
 **`TypeError`**
@@ -43,7 +41,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 await center.setBadgeCount(3);
 ```
 
-**效果**（**未在模拟器验证**）：App 图标右上角显示 3。
+**效果**：App 图标右上角显示 3。
 
 ## 对应的 iOS API
 

@@ -59,7 +59,7 @@ function closeFindBar(contents) {
 }
 ```
 
-**Effect**: The find highlight on the web page is removed. **Not verified on a device.**
+**Effect**: The find highlight on the web page is removed.
 
 ## Corresponding Android API
 

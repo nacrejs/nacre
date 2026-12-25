@@ -14,7 +14,6 @@ native: UIPopoverPresentationController.popoverLayoutMargins
 - 可读，可写。写入时也收带 `top`、`left`、`bottom`、`right` 四个字段的普通对象，读出来总是 `UIEdgeInsets`。
 - 默认值由系统给。
 - 状态栏的位置系统总会让开，不用算进去。
-- 写了之后屏幕上的效果**未验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ### 写错时

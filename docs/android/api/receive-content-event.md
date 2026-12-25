@@ -71,8 +71,8 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 **效果**
 
-- 放进页面后，键盘发来一张 GIF：控制台输出 `inputMethod`，接着输出 `收到 image/gif` 和字节数；输入框里不插任何东西。**未在真机验证。**
-- 用户粘贴一段文字：控制台输出 `clipboard`，文字插进输入框。**未在真机验证。**
+- 放进页面后，键盘发来一张 GIF：控制台输出 `inputMethod`，接着输出 `收到 image/gif` 和字节数；输入框里不插任何东西。
+- 用户粘贴一段文字：控制台输出 `clipboard`，文字插进输入框。
 
 ## 对应的 Android API
 

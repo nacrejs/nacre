@@ -48,7 +48,7 @@ console.log(label.font.pointSize);
 **Effect**
 
 - The text is shown in the "body" style.
-- The console logs the body size under the current setting. If the user makes text larger and relaunches the app, the logged number gets larger. **"Larger after increasing the setting" is not verified in the simulator.**
+- The console logs the body size under the current setting. If the user makes text larger and relaunches the app, the logged number gets larger.
 
 ### Updating the font after the user changes the setting
 
@@ -60,7 +60,7 @@ application.addEventListener('contentsizecategorychange', () => {
 });
 ```
 
-**Effect**: while the app is running, if the user changes the text size in system settings, the text switches to the new size on returning to the app. **Not verified in the simulator.**
+**Effect**: while the app is running, if the user changes the text size in system settings, the text switches to the new size on returning to the app.
 
 ## Corresponding iOS API
 

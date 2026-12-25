@@ -38,7 +38,7 @@ const alarm = UINotificationFeedbackGenerator.feedbackGeneratorForView(page.view
 alarm.notificationOccurred('error');
 ```
 
-**Effect**: The phone vibrates with the pattern the system defines for "error", which differs from the pattern for "success". **The feel of the vibration is not verified in the simulator.**
+**Effect**: The phone vibrates with the pattern the system defines for "error", which differs from the pattern for "success".
 
 ## Corresponding iOS API
 

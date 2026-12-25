@@ -18,7 +18,6 @@ native: UITraitCollection.verticalSizeClass
 | `'unspecified'` | 没有指定 |
 
 - iPhone 竖屏时横向是 `'compact'`，纵向是 `'regular'`。
-- 只读到过默认值，别的取值**未在模拟器验证**。变化时是否派发 `traitchange`，**未在模拟器验证**。
 
 - 只读。给它赋值抛 `TypeError`。
 - 它是读 `traitCollection` 那一刻的值，之后不会变。环境变了时，视图、页面、场景派发 [`traitchange`](../ui-trait-collection.md#traitchange-事件)，要新的值就重新读 `traitCollection`。

@@ -19,7 +19,6 @@ A boolean.
 - Read-only. Assigning to it throws `TypeError`.
 - Each read gives the status at that moment.
 - The system decides which networks count as metered; the app cannot change it.
-- On the simulator used for acceptance it reads `false`. The `true` case and the value when not connected are **not verified in the simulator**.
 
 ### Observing changes
 
@@ -33,7 +32,7 @@ const quality = network.isExpensive ? 'low' : 'high';
 console.log('Image quality:', quality);
 ```
 
-**Effect**: prints `Image quality: high` on Wi-Fi and `Image quality: low` on cellular data. On the simulator used for acceptance, it prints `Image quality: high`; the output on cellular data is **not verified in the simulator**.
+**Effect**: prints `Image quality: high` on Wi-Fi and `Image quality: low` on cellular data.
 
 ## Corresponding iOS API
 

@@ -21,11 +21,11 @@ A point in the layer, in pt, with the origin at the layer's top-left corner. It 
 
 ### Return value
 
-A [`CGPoint`](../cg-point.md) (verified by testing) whose numbers are fractions from 0 to 1; see [Coordinates in the picture](../av-capture-metadata-output.md#coordinates-in-the-picture).
+A [`CGPoint`](../cg-point.md) whose numbers are fractions from 0 to 1; see [Coordinates in the picture](../av-capture-metadata-output.md#coordinates-in-the-picture).
 
-Verified by testing: while the session is capturing and the picture fills a 180 × 240 pt layer, the center of the layer `(90, 120)` converts to `(0.5, 0.5)`.
+For example, while the session is capturing and the picture fills a 180 × 240 pt layer, the center of the layer `(90, 120)` converts to `(0.5, 0.5)`.
 
-The result depends on the session's current picture; compute it after the session has started capturing. Values computed before capturing starts are **not verified on a device**.
+The result depends on the session's current picture; compute it after the session has started capturing.
 
 For the reverse conversion, use [`pointForCaptureDevicePointOfInterest()`](pointforcapturedevicepointofinterest.md).
 
@@ -33,7 +33,7 @@ For the reverse conversion, use [`pointForCaptureDevicePointOfInterest()`](point
 
 **`TypeError`**
 
-- `point` isn't an object: `captureDevicePointOfInterestForPoint needs an object with all of: x, y` (verified by testing with a number).
+- `point` isn't an object: `captureDevicePointOfInterestForPoint needs an object with all of: x, y`.
 - A field is missing or isn't a finite number: `captureDevicePointOfInterestForPoint is missing …, or it is not a finite number`.
 
 ## Examples

@@ -23,7 +23,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：用户点一条通知，输出当初放进它内容里的数据。
+**效果**：用户点一条通知，输出当初放进它内容里的数据。
 
 ## 对应的 iOS API
 

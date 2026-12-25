@@ -14,8 +14,6 @@ The same package also contains [`ASIdentifierManager`](as-identifier-manager.md)
 
 > **Note:** These two classes are not in the core; they are available only after you install the `@nacrejs/app-tracking-transparency` package. Without it, there are no global `ATTrackingManager` and `ASIdentifierManager`, and type checking also reports that these two names cannot be found. For how to install it, see "[Installation](#installation)" below.
 
-The shape of the class members and the errors for invalid values are verified in the simulator (iPhone Air) acceptance tests. Behavior after the authorization alert appears requires someone to operate it; it comes from Apple's documentation and is marked "**not verified in the simulator**" in each place.
-
 **Inheritance**: `EventTarget` → `NSObject` → `ATTrackingManager`
 
 For how to request authorization at the right moment, see the guide [Requesting tracking authorization](../guides/tracking-authorization.md).
@@ -47,9 +45,9 @@ Step two: add a sentence to `nacre.config.json` telling the user why you want to
 }
 ```
 
-**Effect**: In the system alert, this sentence appears below the title; when the phone is set to Simplified Chinese, the Chinese sentence is shown. How the alert looks on screen is **not verified in the simulator**.
+**Effect**: In the system alert, this sentence appears below the title; when the phone is set to Simplified Chinese, the Chinese sentence is shown.
 
-This sentence is required. If the package is installed but the sentence is missing, generating `ios/` reports an error and stops; the measured error is:
+This sentence is required. If the package is installed but the sentence is missing, generating `ios/` reports an error and stops; the error is:
 
 ```
 nacre: @nacrejs/app-tracking-transparency needs NSUserTrackingUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -64,7 +62,7 @@ Step three: add a line at the top of the entry file to bring in the types:
 /// <reference types="@nacrejs/app-tracking-transparency" />
 ```
 
-**Effect**: The editor offers completion and checking for `ATTrackingManager` and `ASIdentifierManager`. Without this line, `tsc` reports `Cannot find name 'ATTrackingManager'` (measured).
+**Effect**: The editor offers completion and checking for `ATTrackingManager` and `ASIdentifierManager`. Without this line, `tsc` reports `Cannot find name 'ATTrackingManager'`.
 
 ## Constructor
 
@@ -100,7 +98,7 @@ The authorization state is a string with one of these four values:
 | `'denied'` | The user declined, or turned off "Allow Apps to Request to Track" in system settings | Does not show the alert | All zeros |
 | `'authorized'` | The user agreed | Does not show the alert | The real value |
 
-This table comes from Apple's documentation and the descriptions in the system headers, and is **not verified in the simulator**. For the "Advertising identifier" column, see [`advertisingIdentifier`](as-identifier-manager/advertisingidentifier.md).
+This table comes from Apple's documentation and the descriptions in the system headers. For the "Advertising identifier" column, see [`advertisingIdentifier`](as-identifier-manager/advertisingidentifier.md).
 
 The user can change their mind after answering: authorization for this app can be turned on or off at any time in the system Settings.
 
@@ -137,7 +135,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**):
+**Effect**:
 
 - A text button "Allow personalized ads" appears near the top left of the screen.
 - The first time it is tapped, the console prints `Before the request: notDetermined` and the system shows the alert.

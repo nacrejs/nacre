@@ -15,7 +15,7 @@ A boolean.
 - The default is `false`.
 - `false`: uses the nonzero rule. `true`: uses the even-odd rule. For what the two rules mean, see `fillRule` on [`CAShapeLayer`](../ca-layer.md#cashapelayer).
 - Written values are converted with `Boolean(v)`, so `'false'` gives `true`.
-- Its effect on the result of `containsPoint()` is **not verified in the simulator**.
+- It changes `containsPoint()` results for nested or self-intersecting shapes: for example, inside a nested rectangle, `false` (nonzero rule) returns `true` while `true` (even-odd rule) returns `false`.
 
 > **Note:** This property doesn't affect how a shape layer fills. The layer only looks at its own `fillRule`.
 

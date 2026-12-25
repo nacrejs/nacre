@@ -48,7 +48,7 @@ async function readAvatar() {
 readAvatar().then((blob) => console.log(blob === null ? '没有头像' : blob.size));
 ```
 
-**效果**：存过头像的地址、并且保留着读的授权时，输出头像的字节数；否则输出 `没有头像`。**未在真机验证。**
+**效果**：存过头像的地址、并且保留着读的授权时，输出头像的字节数；否则输出 `没有头像`。
 
 ## 对应的 Android API
 

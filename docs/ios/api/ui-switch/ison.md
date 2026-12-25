@@ -16,8 +16,6 @@ native: UISwitch.isOn
 | `true` | 开着：圆钮在右边，轨道显示 [`onTintColor`](ontintcolor.md)，没设过时是系统的绿色 |
 | `false` | 关着：圆钮在左边，轨道是灰色 |
 
-两种取值在屏幕上的样子**未在模拟器验证**。
-
 - 可读，可写。
 - 默认值是 `false`。
 - 写入按 JS 的真假值转换：`'false'` 这个字符串是非空字符串，得到 `true`；`0` 得到 `false`。
@@ -27,7 +25,7 @@ native: UISwitch.isOn
 
 用户切换开关时派发 [`change`](../ui-control/change-event.md)，回调里读 `isOn` 得到切换之后的值。
 
-代码写 `isOn` 不派发 `change`，所以按保存的设置恢复界面时可以直接写，不会触发自己的监听器。验收用例断言过：写入之后没有收到 `change`。
+代码写 `isOn` 不派发 `change`，所以按保存的设置恢复界面时可以直接写，不会触发自己的监听器。
 
 ## 示例
 

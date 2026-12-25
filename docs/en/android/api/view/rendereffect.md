@@ -19,7 +19,6 @@ A [`RenderEffect`](../render-effect.md), or `null`.
 - What is blurred is the content this view itself draws, not what is behind it.
 - The same `RenderEffect` can be used on several views at once.
 - The blur radius is in dp; after the view is put in an activity it is converted to pixels with that activity's density, and when the user changes the display size it is converted again with the new density.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ if (typeof RenderEffect !== 'undefined') {
 }
 ```
 
-**Result**: From Android 12 the console prints `true`, and after it is put in an activity the balance is too blurred to read; on Android 11 it prints nothing and the text is shown as usual. How the blur looks is **not verified on a device**, and the Android 11 branch is also **not verified on a device**.
+**Result**: From Android 12 the console prints `true`, and after it is put in an activity the balance is too blurred to read; on Android 11 it prints nothing and the text is shown as usual.
 
 ```js
 const blurred = new TextView();
@@ -49,7 +48,7 @@ blurred.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After a tap, the blur is removed and the text becomes clear. **Not verified on a device.**
+**Effect**: After a tap, the blur is removed and the text becomes clear.
 
 ## Corresponding Android API
 

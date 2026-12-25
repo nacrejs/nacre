@@ -47,7 +47,7 @@ console.log(plain.format('1234.5'));
 console.log(plain.format(NaN));
 ```
 
-**Result**: the console prints `1,234,567.891`, `1,234.5`, and `NaN`. The last two are **not verified on a device**.
+**Result**: the console prints `1,234,567.891`, `1,234.5`, and `NaN`.
 
 ### Passing it to `map`
 

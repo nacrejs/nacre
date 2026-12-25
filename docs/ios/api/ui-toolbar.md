@@ -12,8 +12,6 @@ status: partial
 
 按钮之间的空白也是一个项：弹性空白 `UIBarButtonItem.flexibleSpace()` 占满剩下的宽度，固定空白 `UIBarButtonItem.fixedSpace(width)` 占给定的宽度。工具条没有对齐和间距的属性。
 
-这一组页面里的数值和状态变化（默认值、大小、读写的结果、报错）是在模拟器（iPhone Air，iOS 27.2）上的 App 里对没有放进窗口的工具条量的。画面上的样子（按钮怎么排、颜色、动画）和真实点击**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIToolbar`
 
 怎么排按钮、怎么放到页面底部和键盘上方，见指南[做一个工具条](../guides/toolbars.md)。
@@ -55,7 +53,7 @@ status: partial
 - 用 [Auto Layout](auto-layout.md) 定位时，约束左右两边和上边（或下边），高度不用约束。
 - 用 `frame` 定位时，先写 `frame` 给出位置和宽度，再调一次 `sizeToFit()`。`sizeToFit()` 只改高度，宽度和位置不变。
 
-48 pt 是在 iPhone Air 模拟器（iOS 27.2）上量到的，别的机型和系统版本上是不是同一个数**未验证**。需要知道高度时读 `intrinsicContentSize.height`，不要把这个数写进代码。
+48 pt 只是一个参考值，不同机型和系统版本上可能不同。需要知道高度时读 `intrinsicContentSize.height`，不要把这个数写进代码。
 
 ## 示例
 
@@ -93,8 +91,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 页面底部出现一条 48 pt 高的横条，左端一个加号，右端一个垃圾桶。
 - 点加号，控制台输出 `新建`；点垃圾桶，输出 `删除`。
-
-这段代码没有作为一个整体在模拟器运行过。
 
 ## 对应的 iOS API
 

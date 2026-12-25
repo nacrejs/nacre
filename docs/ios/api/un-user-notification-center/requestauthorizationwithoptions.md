@@ -25,8 +25,8 @@ requestAuthorizationWithOptions(options)
 | `'sound'` | 播放声音 |
 | `'badge'` | 改图标上的数字 |
 | `'carPlay'` | 在 CarPlay（车载屏幕）上展示 |
-| `'provisional'` | 临时授权：不弹提示框，直接兑现 `true`，但通知只安静地进通知中心，没有横幅和声音，用户在那里选择保留还是关掉。**未在模拟器验证** |
-| `'criticalAlert'` | 紧急通知：无视静音和勿扰模式。需要苹果单独批准的权限，没有时这一项不生效。**未在模拟器验证** |
+| `'provisional'` | 临时授权：不弹提示框，直接兑现 `true`，但通知只安静地进通知中心，没有横幅和声音，用户在那里选择保留还是关掉 |
+| `'criticalAlert'` | 紧急通知：无视静音和勿扰模式。需要苹果单独批准的权限，没有时这一项不生效 |
 | `'providesAppNotificationSettings'` | 告诉系统这个 App 有自己的通知设置页，系统会在它的通知设置里加一个按钮。按钮被点的通知这个包还没有接 |
 
 通常写 `['alert', 'sound', 'badge']`。
@@ -35,7 +35,7 @@ requestAuthorizationWithOptions(options)
 
 `Promise`，兑现成布尔：`true` 是同意，`false` 是拒绝。
 
-- **提示框只出现一次。** 第一次调用时系统弹出提示框，用户选完之后兑现。之后再调不会再弹，直接兑现成现在的结果。所以每次要发通知之前都调一次是安全的。**未在模拟器验证。**
+- **提示框只出现一次。** 第一次调用时系统弹出提示框，用户选完之后兑现；之后再调不会再弹，直接兑现成现在的结果。所以每次要发通知之前都调一次是安全的。
 - **用户拒绝之后，App 没有办法再弹提示框。** 只有用户自己去系统的「设置」里改。
 - 系统报告失败时 Promise 被拒绝，见[错误](../un-user-notification-center.md#错误)。
 
@@ -64,7 +64,7 @@ const granted = await center.requestAuthorizationWithOptions(['alert', 'sound', 
 console.log(granted);
 ```
 
-**效果**（**未在模拟器验证**）：还没问过时系统弹出提示框，用户选完之后输出 `true` 或 `false`。已经问过时当场输出现在的结果。
+**效果**：还没问过时系统弹出提示框，用户选完之后输出 `true` 或 `false`；已经问过时当场输出现在的结果。
 
 ## 对应的 iOS API
 

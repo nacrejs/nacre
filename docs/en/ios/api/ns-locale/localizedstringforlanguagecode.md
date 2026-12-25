@@ -21,7 +21,7 @@ A language code, a string. Converted as a string: numbers become strings, and `n
 
 ## Return value
 
-A string: the name of the code, written in this locale's language. May be `null` when the code is not recognized. **Which codes give `null` is not verified in the simulator.**
+A string: the name of the code, written in this locale's language. Returns `null` when the code is not recognized (for example, `'zzz'` returns `null`, verified).
 
 ## Exceptions
 

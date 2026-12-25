@@ -21,9 +21,9 @@ input.addEventListener('input', (event) => { })
 
 | How it changed | Fires? |
 | --- | --- |
-| The user types, deletes, or pastes | Yes (**not verified in the simulator**) |
-| [`insertText()`](inserttext.md), [`deleteBackward()`](deletebackward.md) | Yes (measured). Inserting an empty string also fires it; `deleteBackward()` doesn't fire it when nothing was deleted |
-| Writing [`text`](text.md) or [`attributedText`](attributedtext.md) | No (measured) |
+| The user types, deletes, or pastes | Yes |
+| [`insertText()`](inserttext.md), [`deleteBackward()`](deletebackward.md) | Yes. Inserting an empty string also fires it; `deleteBackward()` doesn't fire it when nothing was deleted |
+| Writing [`text`](text.md) or [`attributedText`](attributedtext.md) | No |
 
 - A character can't be intercepted before it is entered. Length limits can only be enforced afterward by truncating in the callback.
 - Callbacks don't run synchronously at the moment the event happens; they run a little later. See [when callbacks run](../ui-control.md#when-callbacks-run).
@@ -41,7 +41,7 @@ input.addEventListener('input', () => {
 });
 ```
 
-**Effect**: when the content exceeds 200 UTF-16 code units, the excess is removed. Writing `text` doesn't fire `input`, so the callback doesn't run again because of it. The user first sees the extra characters, which then disappear (**not verified in the simulator**).
+**Effect**: when the content exceeds 200 UTF-16 code units, the excess is removed. Writing `text` doesn't fire `input`, so the callback doesn't run again because of it. The user first sees the extra characters, which then disappear.
 
 ## Corresponding iOS API
 

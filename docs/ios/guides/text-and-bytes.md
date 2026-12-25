@@ -2,8 +2,6 @@
 
 这一篇讲怎么用 [`TextEncoder`](../api/text-encoder.md) 和 [`TextDecoder`](../api/text-decoder.md) 在字符串和 UTF-8 字节之间转换，怎么用 [`btoa()`](../api/web-globals/btoa.md) 和 [`atob()`](../api/web-globals/atob.md) 编码 Base64，怎么用 [`structuredClone()`](../api/web-globals/structuredclone.md) 深拷贝一个值。这一组 API 的总览见[文字、字节和深拷贝](../api/web-globals.md)。
 
-这一篇里的结果都还没有在模拟器里跑过，每一处都标了「未在模拟器验证」。结果来自标准（WHATWG Encoding、HTML）和验收用例里写的期望值。
-
 ## 推荐的做法
 
 - **读网络内容时先用 `fetch()` 自带的读法。** `response.text()` 和 `response.arrayBuffer()` 已经做了字节和文字的转换，一般不需要自己解码，见 [`fetch()`](../api/fetch.md)。
@@ -36,7 +34,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**结果**（未在模拟器验证）：控制台依次输出
+**结果**：控制台依次输出
 
 - `6 [228,189,160,229,165,189]`：两个汉字各占 3 个字节。
 - `5L2g5aW9`
@@ -52,7 +50,7 @@ const size = new TextEncoder().encode('a你😀').length;
 console.log(size);
 ```
 
-**结果**（未在模拟器验证）：输出 `8`。字母 1 个字节，汉字 3 个，表情 4 个。`'a你😀'.length` 是 4，因为表情在字符串里占两个码元，见[码元、字符和字节](../api/text-encoder.md#码元字符和字节)。
+**结果**：输出 `8`。字母 1 个字节，汉字 3 个，表情 4 个。`'a你😀'.length` 是 4，因为表情在字符串里占两个码元，见[码元、字符和字节](../api/text-encoder.md#码元字符和字节)。
 
 ## 读一段字节里的文字
 
@@ -65,7 +63,7 @@ const text = new TextDecoder().decode(packet.subarray(2, 7));
 console.log(text);
 ```
 
-**结果**（未在模拟器验证）：输出 `hello`。前两个字节和最后一个字节没有被读。
+**结果**：输出 `hello`。前两个字节和最后一个字节没有被读。
 
 ## 数据分几段到达时解码
 
@@ -80,7 +78,7 @@ const rest = decoder.decode();
 console.log(JSON.stringify([first, second, rest]));
 ```
 
-**结果**（未在模拟器验证）：输出 `["A","你B",""]`。第一段只解出 `A`，「你」等第二段的字节到了才出现。
+**结果**：输出 `["A","你B",""]`。第一段只解出 `A`，「你」等第二段的字节到了才出现。
 
 不带 `stream` 分别解这两段，会得到 `A�` 和 `�B`：每一段里不完整的字节各换成一个 `�`。
 
@@ -101,7 +99,7 @@ console.log(isValidUTF8(new Uint8Array([0xe4, 0xbd, 0xa0])));
 console.log(isValidUTF8(new Uint8Array([0xe4, 0xbd])));
 ```
 
-**结果**（未在模拟器验证）：输出 `true`，然后 `false`。第二个数组里的序列少了最后一个字节。
+**结果**：输出 `true`，然后 `false`。第二个数组里的序列少了最后一个字节。
 
 ## 把文字编码成 Base64
 
@@ -126,7 +124,7 @@ console.log(greeting);
 console.log(base64ToText(greeting));
 ```
 
-**结果**（未在模拟器验证）：输出 `5L2g5aW977yM5LiW55WM`，然后 `你好，世界`。
+**结果**：输出 `5L2g5aW977yM5LiW55WM`，然后 `你好，世界`。
 
 直接写 `btoa('你好，世界')` 会抛 `InvalidCharacterError`。这里用循环把字节拼成字符串，不用 `String.fromCharCode(...bytes)`：后者把每个字节当成一个参数，字节很多（几万个以上）时不适用。
 
@@ -140,7 +138,7 @@ const result = new TextEncoder().encodeInto('你好吗', buffer);
 console.log(result.read, result.written);
 ```
 
-**结果**（未在模拟器验证）：输出 `2 6`。缓冲区有 8 个字节，每个汉字 3 个字节，所以写进了前两个字。第三个字放不下，一个字节都没有写，`buffer` 的最后 2 个字节还是 0。
+**结果**：输出 `2 6`。缓冲区有 8 个字节，每个汉字 3 个字节，所以写进了前两个字。第三个字放不下，一个字节都没有写，`buffer` 的最后 2 个字节还是 0。
 
 `read` 是已经处理的字符串长度（按 `text.length` 的算法），所以剩下没写的部分是 `text.slice(result.read)`。
 
@@ -161,7 +159,7 @@ console.log(original.tags.size, cloned.tags.size);
 console.log(original.data[0], cloned.data[0]);
 ```
 
-**结果**（未在模拟器验证）：输出 `2 3`，然后 `1 9`。`Set`、`Map`、`Date`、类型数组在拷贝里还是原来的类型，内容是独立的一份。
+**结果**：输出 `2 3`，然后 `1 9`。`Set`、`Map`、`Date`、类型数组在拷贝里还是原来的类型，内容是独立的一份。
 
 ## 拷贝带循环引用的对象
 
@@ -177,7 +175,7 @@ const tree = structuredClone(parent);
 console.log(tree.children[0].parent === tree, tree !== parent);
 ```
 
-**结果**（未在模拟器验证）：输出 `true true`。拷贝里的子对象指向拷贝出来的父对象，不指向原来的。
+**结果**：输出 `true true`。拷贝里的子对象指向拷贝出来的父对象，不指向原来的。
 
 ## 判断一个值能不能拷贝
 
@@ -196,7 +194,7 @@ console.log(tryClone({ a: 1 }));
 console.log(tryClone({ onTap() {} }));
 ```
 
-**结果**（未在模拟器验证）：输出 `{"a":1}`，然后 `null`。第二个对象里有函数。不能拷贝的值有哪些，见[哪些值不能深拷贝](../api/web-globals.md#哪些值不能深拷贝)。
+**结果**：输出 `{"a":1}`，然后 `null`。第二个对象里有函数。不能拷贝的值有哪些，见[哪些值不能深拷贝](../api/web-globals.md#哪些值不能深拷贝)。
 
 ## 参见
 

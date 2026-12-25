@@ -67,8 +67,8 @@ Gets a partition by name. Partition names are written the same way as `webPrefer
 
 - `session.fromPartition('')` and `session.fromPartition('persist:')` are both `session.defaultSession`.
 - In partitions whose "data is kept", cookies without an expiration date are the exception: they are gone after the app restarts; see [Session cookies](cookie.md#session-cookies-and-cookies-with-an-expiration-time).
-- A partition's data belongs to this app only. Other apps and Safari can't read it (per the iOS definition; **not verified in the simulator**).
-- After the app launches, the first read or write of a partition takes 0.6 to 1 second; after that each takes under 1 millisecond (measured). This is an asynchronous wait; the interface stays responsive meanwhile.
+- A partition's data belongs to this app only. Other apps and Safari can't read it (per Apple's documentation).
+- After the app launches, the first read or write of a partition takes 0.6 to 1 second; after that each takes under 1 millisecond. This is an asynchronous wait; the interface stays responsive meanwhile.
 
 > **Note:** Cookies in a partition belong to web pages only. [`fetch`](fetch.md) has its own set of cookies, and the two aren't connected: cookies written here aren't sent with `fetch` requests, and clearing data here doesn't clear `fetch`'s cookies.
 

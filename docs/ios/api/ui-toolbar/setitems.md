@@ -22,7 +22,7 @@ setItems(items, { animated })
 
 **`options.animated`**
 
-布尔，可以不传。`true` 时新加的项淡入、去掉的项淡出、留下的项移到新位置。不传或 `false` 时立刻换掉，等同于直接写 [`items`](items.md)。动画的样子**未在模拟器验证**。
+布尔，可以不传。`true` 时新加的项淡入、去掉的项淡出、留下的项移到新位置。不传或 `false` 时立刻换掉，等同于直接写 [`items`](items.md)。
 
 ### 返回值
 

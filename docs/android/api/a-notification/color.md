@@ -14,7 +14,6 @@ native: "android.app.Notification.Builder#setColor"
 - 可读：是。读回构造时写的字符串，原样：写 `'#1A73E8'` 读回 `'#1A73E8'`。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：用系统的颜色。
-- 用在通知的哪些地方、显示出来的样子**未在真机验证**。
 
 ### 写错时
 

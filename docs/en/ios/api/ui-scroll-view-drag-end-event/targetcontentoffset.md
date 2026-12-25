@@ -14,7 +14,6 @@ A [`CGPoint`](../cg-point.md), in [pt](../units.md). It starts as the stopping p
 - Readable and writable.
 - Write a `CGPoint`, or a plain object with numeric `x` and `y` such as `{ x: 0, y: 40 }`. After all listeners have run, the content slides to that position and stops.
 - If nothing is written, it stops at the position the system computed.
-- How the content stops when the position written is outside the content area is **not verified in the simulator**.
 - On an event created with [`new`](constructor.md), it is `null` until written.
 
 ### Invalid values

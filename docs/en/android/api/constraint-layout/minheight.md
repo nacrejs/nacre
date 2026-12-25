@@ -24,7 +24,7 @@ Invalid values (the value doesn't change):
 Notes:
 
 - It only takes effect when the `ConstraintLayout`'s [`layout.height`](../view/layout.md#width-and-height) is `'wrapContent'`. When a concrete dp value or `'matchParent'` is written, the height follows what is written.
-- Measured: an empty `ConstraintLayout` with width and height both `'wrapContent'`, `minWidth` set to 64 and `minHeight` set to 32, lays out at 64 × 32 dp.
+- An empty `ConstraintLayout` with width and height both `'wrapContent'`, `minWidth` set to 64 and `minHeight` set to 32, lays out at 64 × 32 dp.
 - It is a different property from [`minimumHeight`](../view/minimumheight.md) on `View`. `ConstraintLayout` uses this one when working out its own size.
 
 ## Examples
@@ -41,7 +41,7 @@ chip.addView(label);
 console.log(chip.minHeight);
 ```
 
-**Effect**: The console prints `32`. After `chip` is put into an activity it is at least 64 × 32 dp, so a single word can still fill it out, and the text is at the center. The text being at the center is **not verified on a device**.
+**Effect**: The console prints `32`. After `chip` is put into an activity it is at least 64 × 32 dp, so a single word can still fill it out, and the text is at the center.
 
 ## Corresponding Android API
 

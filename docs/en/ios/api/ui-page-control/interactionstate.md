@@ -20,7 +20,6 @@ A string, one of these three:
 - Read-only. Assigning to it throws `TypeError`.
 - Defaults to `'none'`.
 - Read it in the [`change`](../ui-control/change-event.md) callback. A drag passes through several pages at once, so you can use it to decide whether to scroll the content with animation.
-- Its values after user interaction are **not verified in the simulator**.
 
 ## Examples
 
@@ -33,7 +32,7 @@ pages.addEventListener('change', () => {
 });
 ```
 
-**Effect**: Changing pages with a tap prints "animated: true"; changing pages by pressing and dragging prints "animated: false". **Not verified in the simulator.**
+**Effect**: Changing pages with a tap prints "animated: true"; changing pages by pressing and dragging prints "animated: false".
 
 ## Corresponding iOS API
 

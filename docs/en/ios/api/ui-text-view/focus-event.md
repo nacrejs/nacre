@@ -19,9 +19,9 @@ input.addEventListener('focus', (event) => { })
 
 ## When it fires
 
-- Fires when the user taps the text view. **Not verified in the simulator.**
-- Fires when code calls `becomeFirstResponder()` and it succeeds (measured).
-- When [`isEditable`](iseditable.md) is `false`, `becomeFirstResponder()` still returns `true`, but `focus` doesn't fire (measured, without a keyboard).
+- Fires when the user taps the text view.
+- Fires when code calls `becomeFirstResponder()` and it succeeds.
+- When [`isEditable`](iseditable.md) is `false`, `becomeFirstResponder()` still returns `true`, but `focus` doesn't fire.
 - Callbacks don't run synchronously at the moment the event happens; they run a little later. See [when callbacks run](../ui-control.md#when-callbacks-run).
 - An exception thrown in a callback doesn't affect the text view, and other callbacks for the same event still run.
 

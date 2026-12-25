@@ -15,9 +15,9 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Defaults to `null`: no selected color.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` removes the selected color and reads back `null`.
-- The written color appears as the current color in the opened color picker panel (inspected in the simulator).
+- The written color appears as the current color in the opened color picker panel.
 - Writing this property in code doesn't fire [`change`](../ui-control/change-event.md).
-- After the user picks a color in the panel, this property becomes the user's picked `UIColor` object and `change` fires. **Not verified in the simulator.**
+- After the user picks a color in the panel, this property becomes the user's picked `UIColor` object and `change` fires.
 
 ### Invalid values
 
@@ -34,7 +34,7 @@ well.addEventListener('change', () => {
 });
 ```
 
-**Result**: first prints `true`. After the user picks a color in the panel, prints `User picked` and the `UIColor` object; **not verified in the simulator**.
+**Result**: first prints `true`. After the user picks a color in the panel, prints `User picked` and the `UIColor` object.
 
 ## Corresponding iOS API
 

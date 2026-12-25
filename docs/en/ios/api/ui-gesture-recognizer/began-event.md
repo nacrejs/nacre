@@ -41,14 +41,13 @@ Not cancelable: `preventDefault()` has no effect. The event fires only on the re
 
 | Recognizer | When it fires |
 | --- | --- |
-| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | When the finger has been held for `minimumPressDuration`, 0.5 seconds by default (measured) |
+| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | When the finger has been held for `minimumPressDuration`, 0.5 seconds by default |
 | [`UIPanGestureRecognizer`](../ui-pan-gesture-recognizer.md), [`UIScreenEdgePanGestureRecognizer`](../ui-screen-edge-pan-gesture-recognizer.md) | When the finger touches down and moves a short distance |
 | [`UIPinchGestureRecognizer`](../ui-pinch-gesture-recognizer.md), [`UIRotationGestureRecognizer`](../ui-rotation-gesture-recognizer.md) | When a two-finger pinch or rotation is recognized |
 | [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md), [`UISwipeGestureRecognizer`](../ui-swipe-gesture-recognizer.md) | Never. They fire only [`ended`](ended-event.md) |
 
 - Once per gesture. It is followed by zero or more [`changed`](changed-event.md) events, and finally [`ended`](ended-event.md) or [`cancelled`](cancelled-event.md).
 - Does not fire when the gesture is not recognized. For example, a long press lifted before the time is up, or a finger that moves more than `allowableMovement` before the time is up.
-- Firing for pan, pinch, rotation, and screen-edge pan is **not verified in the simulator**.
 
 ## Examples
 

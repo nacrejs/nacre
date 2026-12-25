@@ -33,7 +33,7 @@ press.numberOfTouchesRequired = 2;
 console.log(press.numberOfTouchesRequired);
 ```
 
-**效果**：输出 `2`。加到视图上之后，两根手指同时按住才认出。**未在模拟器验证。**
+**效果**：输出 `2`。加到视图上之后，两根手指同时按住才认出。
 
 ## 对应的 iOS API
 

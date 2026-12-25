@@ -44,7 +44,7 @@ const offset = seg.contentOffsetForSegmentAtIndex(0);
 console.log(offset.width, offset.height);
 ```
 
-**效果**：输出 `0 2`。第 0 段的「日」往下挪 2 pt。**屏幕上的位置未在模拟器验证。**
+**效果**：输出 `0 2`。第 0 段的「日」往下挪 2 pt。
 
 ## 对应的 iOS API
 

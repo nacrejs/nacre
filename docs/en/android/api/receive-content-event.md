@@ -71,8 +71,8 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 **Effect**
 
-- After the text field is put in an activity, when the keyboard sends a GIF: the console prints `inputMethod`, then `Received image/gif` and the number of bytes; nothing is inserted in the text field. **Not verified on a device.**
-- When the user pastes some text: the console prints `clipboard`, and the text is inserted in the text field. **Not verified on a device.**
+- After the text field is put in an activity, when the keyboard sends a GIF: the console prints `inputMethod`, then `Received image/gif` and the number of bytes; nothing is inserted in the text field.
+- When the user pastes some text: the console prints `clipboard`, and the text is inserted in the text field.
 
 ## Corresponding Android API
 

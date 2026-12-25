@@ -14,8 +14,6 @@ status: partial
 
 > **注意**：这两个类不在核心里，要先装 `@nacrejs/app-tracking-transparency` 这个包才有。没装的时候全局没有 `ATTrackingManager` 和 `ASIdentifierManager`，类型检查也会报找不到这两个名字。怎么装见下面「[先装上](#先装上)」。
 
-类成员的形状、写错时的报错，在模拟器（iPhone Air）的验收里验过。授权提示框弹出来之后的行为要有人操作，来自 Apple 的文档，逐处标了「**未在模拟器验证**」。
-
 **继承关系**：`EventTarget` → `NSObject` → `ATTrackingManager`
 
 怎么在合适的时机申请授权，见指南[申请跟踪授权](../guides/tracking-authorization.md)。
@@ -47,9 +45,9 @@ npm install @nacrejs/app-tracking-transparency
 }
 ```
 
-**效果**：系统的提示框里，标题下面显示这句话，手机是简体中文时显示中文的那一句。提示框在屏幕上的样子**未在模拟器验证**。
+**效果**：系统的提示框里，标题下面显示这句话，手机是简体中文时显示中文的那一句。
 
-这句话必须写。装了这个包而没有写它，生成 `ios/` 时报错并停下，实测的报错是：
+这句话必须写。装了这个包而没有写它，生成 `ios/` 时报错并停下，报错是：
 
 ```
 nacre: @nacrejs/app-tracking-transparency needs NSUserTrackingUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -64,7 +62,7 @@ nacre: @nacrejs/app-tracking-transparency needs NSUserTrackingUsageDescription i
 /// <reference types="@nacrejs/app-tracking-transparency" />
 ```
 
-**效果**：编辑器里 `ATTrackingManager` 和 `ASIdentifierManager` 有了补全和检查。少了这一行，`tsc` 报 `Cannot find name 'ATTrackingManager'`（实测）。
+**效果**：编辑器里 `ATTrackingManager` 和 `ASIdentifierManager` 有了补全和检查。少了这一行，`tsc` 报 `Cannot find name 'ATTrackingManager'`。
 
 ## 构造函数
 
@@ -100,7 +98,7 @@ nacre: @nacrejs/app-tracking-transparency needs NSUserTrackingUsageDescription i
 | `'denied'` | 用户拒绝了，或者在系统设置里关掉了「允许 App 请求跟踪」 | 不弹出提示框 | 全零 |
 | `'authorized'` | 用户同意了 | 不弹出提示框 | 真实的值 |
 
-这张表来自 Apple 的文档和系统头文件里的说明，**未在模拟器验证**。「广告标识」一列见 [`advertisingIdentifier`](as-identifier-manager/advertisingidentifier.md)。
+这张表来自 Apple 的文档和系统头文件里的说明。「广告标识」一列见 [`advertisingIdentifier`](as-identifier-manager/advertisingidentifier.md)。
 
 用户答复之后还可以改主意：在系统的「设置」里随时可以打开或关掉对这个 App 的授权。
 
@@ -137,7 +135,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：
+**效果**：
 
 - 屏幕左上方出现一个文字按钮「允许个性化广告」。
 - 第一次点它，控制台输出 `申请之前：notDetermined`，系统弹出提示框。

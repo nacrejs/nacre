@@ -42,7 +42,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removePendingNotificationRequestsWithIdentifiers(['water-reminder']);
 ```
 
-**效果**（**未在模拟器验证**）：标识是 `water-reminder` 的那条不再送达。没有这个标识也不报错。
+**效果**：从待发列表里立即移除标识是 `water-reminder` 的那条，没有这个标识也不报错。
 
 ## 对应的 iOS API
 

@@ -23,7 +23,7 @@ None (`undefined`).
 
 ### Exceptions
 
-None. It doesn't throw even without authorization: the system reports it through the [`locationerror`](locationerror-event.md) event with `name` `'NotAllowedError'`, and no locations arrive. **This event without authorization is not verified in the simulator.**
+None. It doesn't throw even without authorization: the system reports it through the [`locationerror`](locationerror-event.md) event with `name` `'NotAllowedError'`, and no locations arrive.
 
 ## Description
 
@@ -44,7 +44,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: when authorized and the system has a location, prints a line with the latitude and longitude for each new location. How often locations arrive is **not verified in the simulator**.
+**Effect**: when authorized and the system has a location, prints a line with the latitude and longitude for each new location.
 
 ## Corresponding iOS API
 

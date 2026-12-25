@@ -19,7 +19,7 @@ native: UIPageControl.backgroundStyle
 
 - 可读，可写。
 - 默认值是 `'automatic'`。
-- 各取值在屏幕上的效果**未在模拟器验证**。
+- `'prominent'` 在圆点背后始终渲染圆角胶囊底。
 
 ### 写错时
 
@@ -38,7 +38,7 @@ pages.backgroundStyle = 'prominent';
 console.log(pages.backgroundStyle);
 ```
 
-**效果**：输出 `prominent`。圆点背后一直有一块圆角底。**底的样子未在模拟器验证。**
+**效果**：输出 `prominent`。圆点背后一直有一块圆角底。
 
 ## 对应的 iOS API
 

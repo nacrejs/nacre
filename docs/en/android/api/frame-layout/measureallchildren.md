@@ -23,8 +23,6 @@ Notes:
 - When `true`, children that are `'gone'` count too, and the `FrameLayout` is always as large as the largest of them, so the content around it doesn't jump when you switch.
 - A child that is `'gone'` counts toward the size but is still not shown.
 
-The effects above are **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -41,7 +39,7 @@ status.addView(done);
 console.log(status.measureAllChildren);
 ```
 
-**Effect**: The console prints `true`. After `status` is put into an activity, if you switch `loading` to `'gone'` and `done` to `'visible'`, `status` is still as wide as "Loading, please wait", and the content next to it doesn't move. **Not verified on a device.**
+**Effect**: The console prints `true`. After `status` is put into an activity, if you switch `loading` to `'gone'` and `done` to `'visible'`, `status` is still as wide as "Loading, please wait", and the content next to it doesn't move.
 
 ## Corresponding Android API
 

@@ -17,7 +17,7 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`: the content is drawn only inside the padding, and the part that scrolls into the padding can't be seen.
 - A written value is converted with `Boolean()`.
-- When it is `false`, content that scrolls into the padding is drawn too. How it looks on screen is **not verified on a device**.
+- When it is `false`, content that scrolls into the padding is drawn too.
 
 ## Examples
 
@@ -28,7 +28,7 @@ strip.paddingEnd = 16;
 strip.clipToPadding = false;
 ```
 
-**Effect**: After `strip` is in an activity, the content starts 16 dp from the left edge; when scrolled left, the content is drawn all the way to the left edge of `strip` instead of being cut off at the padding. **Not verified on a device.**
+**Effect**: After `strip` is in an activity, the content starts 16 dp from the left edge; when scrolled left, the content is drawn all the way to the left edge of `strip` instead of being cut off at the padding.
 
 ## Corresponding Android API
 

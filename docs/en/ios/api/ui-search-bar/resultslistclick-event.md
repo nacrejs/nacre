@@ -20,7 +20,7 @@ search.addEventListener('resultslistclick', (event) => { })
 ## When it fires
 
 - The results list button exists only when [`showsSearchResultsButton`](showssearchresultsbutton.md) is `true`.
-- It needs a real tap to fire and is **not verified in the simulator**.
+- It needs a real tap to fire.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples
@@ -31,7 +31,7 @@ search.showsSearchResultsButton = true;
 search.addEventListener('resultslistclick', () => console.log('show results list'));
 ```
 
-**Effect**: Tapping the results list button prints `show results list` to the console. **Not verified in the simulator.**
+**Effect**: Tapping the results list button prints `show results list` to the console.
 
 ## Corresponding iOS API
 

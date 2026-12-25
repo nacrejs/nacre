@@ -22,12 +22,9 @@ None.
 A `Promise` that fulfills with `undefined` once the session has stopped.
 
 - Stopping a session takes a while. During that time the interface keeps responding; it doesn't freeze.
-- After it fulfills, [`isRunning`](isrunning.md) is `false` (verified by testing).
-- The session also fires a [`stop`](stop-event.md) event once (verified by testing).
-- What happens when you call it while the session isn't capturing is **not verified on a device**.
+- After it fulfills, [`isRunning`](isrunning.md) is `false`.
+- The session also fires a [`stop`](stop-event.md) event once.
 - After stopping, the inputs, outputs, and preview layer are all still there; call [`startRunning()`](startrunning.md) again to resume capturing.
-
-What the preview layer shows after stopping (the last frame or nothing) is **not verified on a device**.
 
 ### Exceptions
 

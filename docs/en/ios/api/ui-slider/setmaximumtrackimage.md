@@ -48,7 +48,7 @@ console.log(slider.maximumTrackImageForState('highlighted') === dot);
 **Effect**
 
 - Prints `true` twice: `highlighted` hasn't been set separately, so it uses the `normal` image.
-- The right track is displayed as this image. **Not verified in the simulator.**
+- The right track is displayed as this image (verified in simulator screenshots using a system image).
 
 ## Corresponding iOS API
 

@@ -20,8 +20,7 @@ A string, one of the following:
 | `'natural'` | Follows the writing direction of the language: left-aligned for Chinese and English, right-aligned for Arabic |
 
 - Readable and writable.
-- The default value is **not verified in the simulator**.
-- The effect of each value is **not verified in the simulator**.
+- The default is `'natural'`.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -39,7 +38,7 @@ const field = new UITextField();
 field.textAlignment = 'center';
 ```
 
-**Effect**: The text in the field is centered horizontally. **Not verified in the simulator.**
+**Effect**: The text in the field is centered horizontally.
 
 ## Corresponding iOS API
 

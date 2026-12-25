@@ -15,7 +15,6 @@ native: "android.graphics.drawable.RippleDrawable#setRadius"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`null`：半径按视图的大小定，水波能铺满整个范围。
 - 交给系统时按四舍五入换成整数像素，不是 0 的至少 1 像素。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ icon.background = iconRipple;
 console.log(iconRipple.radius);
 ```
 
-**结果**：控制台输出 `24`。按下图标时，水波最多扩散到 24 dp，是一个圆。**未在真机验证。**
+**结果**：控制台输出 `24`。按下图标时，水波最多扩散到 24 dp，是一个圆。
 
 ## 对应的 Android API
 

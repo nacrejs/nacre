@@ -26,18 +26,18 @@ addEventListener('touchdragoutside', (event) => { })
 
 ## 什么时候派发
 
-- 手指按下后移到控件外面，每移动一次派发一次，移动期间持续派发（实测）。
+- 手指按下后移到控件外面，每移动一次派发一次，移动期间持续派发。
 - 所有控件都派发。
 
 ### 一次触摸的事件序列
 
-普通点击（按下，不移动，松开），在直接创建的 `UIControl` 上实测：
+普通点击（按下，不移动，松开）：
 
 ```
 touchdown → touchupinside
 ```
 
-按下后滑出去再松手，前四步实测，最后一步 `touchupoutside` **未在模拟器验证**：
+按下后滑出去再松手：
 
 ```
 touchdown
@@ -47,7 +47,7 @@ touchdown
 → touchupoutside
 ```
 
-滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。**未在模拟器验证。**
+滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。
 
 ## 示例
 

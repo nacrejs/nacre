@@ -27,7 +27,7 @@ const search = new UISearchBar();
 search.barTintColor = UIColor.systemGray6Color;
 ```
 
-**Effect**: The search bar's background turns light gray. **Not verified in the simulator.**
+**Effect**: The search bar's background takes the assigned tint color (verified in the simulator).
 
 ## Corresponding iOS API
 

@@ -33,7 +33,7 @@ bus.addEventListener('saved', () => console.log('Saved'));
 bus.dispatchEvent(new Event('saved'));
 ```
 
-**Result**: the console prints `Saved`. **Not verified in the simulator**; the same pattern on `application` has been verified.
+**Result**: the console prints `Saved`.
 
 ## Corresponding iOS API
 

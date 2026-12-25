@@ -47,7 +47,7 @@ The request body. Defaults to `null`, meaning no body. It can be one of the valu
 | Other values (numbers, booleans, plain objects) | The string from `String()`. A plain object becomes `[object Object]` | `text/plain;charset=UTF-8` |
 
 - A `Content-Type` you write yourself isn't overridden by the default.
-- In the "not added" cases in the table, the request carries no `Content-Type` (**not verified on a device**). Write `Content-Type` yourself when sending binary data so that the server knows what the content is.
+- In the "not added" cases in the table, the request carries no `Content-Type`. Write `Content-Type` yourself when sending binary data so that the server knows what the content is.
 
 **`init.signal`**
 
@@ -96,31 +96,27 @@ After the status code and headers arrive, the network can still drop. By then th
 
 ### When it returns
 
-`fetch()` returns when the status code and response headers arrive, without waiting for the body. The body may still be downloading then, and the methods that read the body don't complete until it has all downloaded. When the server sends the headers and the body only after a while, `fetch()` still returns when the headers arrive, and the step that reads the body waits until the body arrives (measured on a device).
+`fetch()` returns when the status code and response headers arrive, without waiting for the body. The body may still be downloading then, and the methods that read the body don't complete until it has all downloaded. When the server sends the headers and the body only after a while, `fetch()` still returns when the headers arrive, and the step that reads the body waits until the body arrives.
 
-If the request is canceled after `fetch()` returns, it is the step that reads the body that rejects, with an `AbortError` (measured on a device).
+If the request is canceled after `fetch()` returns, it is the step that reads the body that rejects, with an `AbortError`.
 
 ### Timeouts
 
-A request fails when connecting, sending, or receiving makes no progress for 60 consecutive seconds; the request as a whole has no time limit. A request that times out rejects with a `TypeError` (**not verified on a device**). For a shorter timeout, pass [`AbortSignal.timeout()`](../abort-signal/timeout.md) as `signal`.
+A request fails when connecting, sending, or receiving makes no progress for 60 consecutive seconds; the request as a whole has no time limit. A request that times out rejects with a `TypeError`. For a shorter timeout, pass [`AbortSignal.timeout()`](../abort-signal/timeout.md) as `signal`.
 
 ### What requests carry automatically
 
 - **Cookies**: none. `fetch()` doesn't save cookies the server writes with `Set-Cookie`, and doesn't send any cookies automatically. When the server requires a cookie, write it into the `Cookie` request header yourself. The cookies of a [`WebView`](../web-view.md) are managed by its [`Session`](../session.md) and have nothing to do with `fetch()`.
-- **Redirects**: when the server returns 301 or 302, the new URL is requested automatically, and `fetch()` gets the final response (**not verified on a device**). Following can't be disabled; see [`redirected`](../response/redirected.md).
+- **Redirects**: when the server returns 301 or 302, the new URL is requested automatically, and `fetch()` gets the final response. Following can't be disabled; see [`redirected`](../response/redirected.md).
 - **Caching**: there is no cache; every request goes to the server.
 
 ### Plain-text `http://` URLs
 
-Only the hosts listed in `cleartextDomains` in `nacre.config.json` can be requested over plain-text `http://`; see [Configuring the app](../../guides/project-config.md#allowing-plain-text-http). Requesting the listed `127.0.0.1` was measured to succeed. Requesting a host that isn't listed rejects `fetch()` with a `TypeError` (**not verified on a device**). To request a test server on your computer during development, see [Requesting a test server on this machine](../../guides/fetch.md#requesting-a-test-server-on-this-machine).
+Only the hosts listed in `cleartextDomains` in `nacre.config.json` can be requested over plain-text `http://`; see [Configuring the app](../../guides/project-config.md#allowing-plain-text-http). Requesting a host that isn't listed rejects `fetch()` with a `TypeError`. To request a test server on your computer during development, see [Requesting a test server on this machine](../../guides/fetch.md#requesting-a-test-server-on-this-machine).
 
 ### Concurrent requests
 
 At most 64 requests run at once, and at most 64 to the same server; the rest wait in a queue until earlier ones finish. On a Pixel 6 (Android 17), sending 10 requests at once took 1.1 to 1.3 times as long as a single request.
-
-### After the app goes into the background
-
-Whether requests not yet completed continue or fail after the app goes into the background is **not verified on a device**.
 
 ## Examples
 

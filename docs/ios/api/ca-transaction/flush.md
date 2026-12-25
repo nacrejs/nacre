@@ -35,7 +35,7 @@ dot.opacity = 0.5;
 CATransaction.flush();
 ```
 
-**效果**：对 `opacity` 的修改立刻交给系统。**效果未在模拟器验证。**
+**效果**：对 `opacity` 的修改立刻交给系统。
 
 ## 对应的 iOS API
 

@@ -12,11 +12,9 @@ The **`userInfo`** property holds the app's own data, saved by the system.
 A plain object, or `null`.
 
 - Readable and writable.
-- The default is **not verified in the simulator**.
 - Writing `null` or `undefined` clears it; reading it afterward gives `null`.
 - Values can only be strings, finite numbers, booleans, arrays, and plain objects, nested in any way. An object property whose value is `undefined` is treated as absent and isn't written.
 - After writing, reading it within the same run returns what was written.
-- Whether it survives the scene disconnecting and reconnecting, or the app being terminated and reopened, is **not verified in the simulator**.
 - No event fires when it changes: only the app's code changes it.
 
 ### Invalid values

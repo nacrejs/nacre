@@ -14,8 +14,7 @@ A [color](../colors.md) string: `'#rgb'`, `'#rrggbb'`, `'#rrggbbaa'`, `'rgb()'`,
 - Readable: yes. What you read back is the string you wrote, with case and spaces unchanged: write `'#369'` and read back `'#369'`.
 - Writable: yes. It can be written while the view is free.
 - Default: `'#000000de'`, black at about 87% opacity.
-- A color is a fixed value: it doesn't change with the system's dark mode, and it doesn't automatically get lighter when the view is disabled ([`isEnabled`](../view/isenabled.md) is `false`). To change the color with dark mode, write it again in the activity's [`configurationchange`](../activity/configurationchange-event.md) event. That it doesn't get lighter when the view is disabled is **not verified on a device**.
-- The color on the screen is **not verified on a device**.
+- A color is a fixed value: it doesn't change with the system's dark mode, and it doesn't automatically get lighter when the view is disabled ([`isEnabled`](../view/isenabled.md) is `false`). To change the color with dark mode, write it again in the activity's [`configurationchange`](../activity/configurationchange-event.md) event.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ label.textColor = '#666666';
 console.log(label.textColor);
 ```
 
-**Result**: The console prints `#666666`. After being put in an activity, the text is gray. The color on the screen is **not verified on a device**.
+**Result**: The console prints `#666666`. After being put in an activity, the text is gray.
 
 ```js
 const hint = new TextView();

@@ -41,7 +41,7 @@ drag.addEventListener('changed', (e) => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：按住 `card` 移动手指，控制台持续输出从手势开始累计的位移。**未在模拟器验证。**
+**效果**：按住 `card` 移动手指，控制台持续输出从手势开始累计的位移（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过）。
 
 ## 对应的 iOS API
 

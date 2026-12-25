@@ -38,7 +38,7 @@ None (`undefined`).
 ## Description
 
 - After a push you don't need to keep the view controller: the navigation controller keeps it; see [Who keeps the view controllers in the stack alive](../ui-navigation-controller.md#who-keeps-the-view-controllers-in-the-stack-alive).
-- The same view controller object can't appear in the stack twice. The result of pushing a view controller that is already in the stack is **not verified in the simulator**. To show two view controllers with the same content, create two view controller objects.
+- The same view controller object can't appear in the stack twice. Pushing a view controller that is already in the stack throws `TypeError` (`pushViewController: ... is pushing the same view controller instance ... more than once`, measured). To show two view controllers with the same content, create two view controller objects.
 - Pushing fires [`beforeshow`](beforeshow-event.md) and [`show`](show-event.md) (measured).
 
 ## Examples

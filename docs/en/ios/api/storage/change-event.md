@@ -24,7 +24,7 @@ application.storage.addEventListener('change', (event) => { })
 - **The system's writes trigger it too.** iOS itself also writes to this storage, and those writes fire `change` as well. So the callback being called does not mean a key the app cares about changed.
 - **It fires once per write, without merging.** Writing three keys in a row gives three events.
 - The event does not fire before `set()` returns, but after the current piece of code finishes running. The line after `set()` does not receive it yet.
-- Changes to this storage from outside the app's process do not fire `change` (from the iOS definition; **not verified in the simulator**).
+- Changes to this storage from outside the app's process do not fire `change` (per Apple's documentation).
 
 ## Examples
 

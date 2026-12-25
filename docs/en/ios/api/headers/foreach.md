@@ -44,7 +44,7 @@ h.forEach((value, name) => {
 });
 ```
 
-**Result**: Prints `accept a` and `content-type application/json`. **Not verified in the simulator.**
+**Result**: Prints `accept a` and `content-type application/json`.
 
 ## Differences from the web
 

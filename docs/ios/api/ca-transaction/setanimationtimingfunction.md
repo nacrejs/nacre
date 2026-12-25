@@ -42,7 +42,7 @@ shape.strokeEnd = 1;
 CATransaction.commit();
 ```
 
-**效果**：图层显示过时，`strokeEnd` 用 1.5 秒过渡到 1，开始快，结束前减慢。**未在模拟器验证。**
+**效果**：图层显示过时，`strokeEnd` 用 1.5 秒过渡到 1，开始快，结束前减慢。
 
 ## 对应的 iOS API
 

@@ -10,7 +10,7 @@ This guide shows how to use [`performance.now()`](../api/performance/now.md) to 
 | --- | --- | --- |
 | Measure how long code, a request, or an animation takes | `performance.now()` | Its readings never decrease and have fractional parts. `Date.now()` is only precise to the millisecond, and when the system time is changed or corrected, the difference between two readings can be wrong, even negative |
 | Know the current time, timestamp data, compare with server time | `Date.now()` | It is a date. `performance.now()` starts from 0 on every launch, so readings from different launches cannot be compared |
-| Know how long the app stayed in the background | `Date.now()` | Whether `performance.now()` keeps increasing while the app is suspended has not been verified |
+| Know how long the app stayed in the background | `Date.now()` | `Date.now()` follows the system clock across time spent suspended |
 
 ## First example
 
@@ -44,7 +44,7 @@ fetch('https://example.com/').then(() => {
 });
 ```
 
-**Result**: when the request completes, logs one line, such as `Request took 320 ms`. **This example is not verified in the simulator.**
+**Result**: when the request completes, logs one line, such as `Request took 320 ms`.
 
 ## Measuring how long a timer actually waited
 
@@ -58,7 +58,7 @@ setTimeout(() => {
 }, 50);
 ```
 
-**Result**: logs one line, such as `Actually waited 51.8 ms`. The number is never less than 50 (verified by testing).
+**Result**: logs one line, such as `Actually waited 51.8 ms`. The number is never less than 50.
 
 ## Knowing how long the app has been running
 
@@ -79,7 +79,7 @@ const date = new Date(performance.timeOrigin + performance.now());
 console.log(date.toISOString());
 ```
 
-**Result**: logs the current moment, such as `2026-11-12T01:23:45.678Z`. It differs from `new Date()` by less than 50 ms (verified by testing).
+**Result**: logs the current moment, such as `2026-11-12T01:23:45.678Z`. It differs from `new Date()` by less than 50 ms.
 
 If you just need the current date, use `new Date()` directly. This conversion is for when you already have a set of `now()` readings and later need to know what time each one corresponds to.
 

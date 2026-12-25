@@ -19,7 +19,6 @@ native: "android.widget.TextView#setLocalePreferredLineHeightForMinimumUsed"
 - `true`：每行至少有文字的语言通常需要的高度。语言是 [`textLocales`](textlocales.md) 写的，没写时是系统的语言。比如语言是日文时，一行里只有英文，也留出日文的行高。这一行的字比这个高度还高时（比如缅甸文），按更高的算。
 - `false`：每行的高度只按这一行实际用到的字算。
 - [`minimumFontMetrics`](minimumfontmetrics.md) 不是 `null` 时，这一项不起作用，每行的下限按 `minimumFontMetrics`。
-- 两种取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ if ('isLocalePreferredLineHeightForMinimumUsed' in greeting) {
 }
 ```
 
-**结果**：Android 15 起控制台输出 `true`，更老的系统上什么都不输出。放进页面后，这一行只有英文，行高和日文的行一样。**未在真机验证。**
+**结果**：Android 15 起控制台输出 `true`，更老的系统上什么都不输出。放进页面后，这一行只有英文，行高和日文的行一样。
 
 ## 对应的 Android API
 

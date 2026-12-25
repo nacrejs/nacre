@@ -39,7 +39,7 @@ label.frame = new CGRect(0, 0, 240, 80);
 panel.contentView.addSubview(label);
 ```
 
-**Effect**: The panel shows the words "Frosted glass", and the text itself is sharp. **Not verified in the simulator.**
+**Effect**: The panel shows the words "Frosted glass", and the text itself is sharp.
 
 ## Corresponding iOS API
 

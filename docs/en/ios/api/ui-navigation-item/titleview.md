@@ -15,7 +15,6 @@ A [`UIView`](../ui-view.md), or `null`.
 - The default is `null`; the center of the navigation bar shows [`title`](title.md).
 - What you read back is the same object you wrote.
 - After it is set, the view controller's `title` is still used: it is still what the next view controller's back button shows.
-- How it looks on screen is **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 ### Invalid values

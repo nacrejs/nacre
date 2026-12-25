@@ -33,7 +33,7 @@ When the content can't be read, the `Promise` is rejected with a [`DOMException`
 | `name` | When | `message` |
 | --- | --- | --- |
 | `'NotFoundError'` | There is nothing at the address: no app is behind the address, that app doesn't give content for the address, or the file doesn't exist | `read: there is nothing at this address: <address>` |
-| `'NotAllowedError'` | The app that keeps the content doesn't let this app read it. **Not verified on a device** | `read: this App may not read it: <address>` |
+| `'NotAllowedError'` | The app that keeps the content doesn't let this app read it | `read: this App may not read it: <address>` |
 | `'NotReadableError'` | It couldn't be read for some other reason | `read: it could not be read: <address>` |
 
 `cause` is an `Error`: `cause.name` is the class name of the exception Java threw, `'FileNotFoundException'` for `NotFoundError` and `'SecurityException'` for `NotAllowedError`; `cause.message` is Java's description.

@@ -13,9 +13,9 @@ A number, in dp, 0 or greater, which can be fractional.
 
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
-- Default: `1280`. Measured on a Pixel 6 (Android 17): a newly created view has this distance in the system.
+- Default: `1280`, the distance a newly created view has in the system.
 - It only affects `rotationX` and `rotationY`; it has no effect on [`rotation`](rotation.md), scaling or translation.
-- When the view is rotated close to 90°, a distance that is too small makes the near end of the view blow up. In flip animations it is often raised, for example to `4000`. The effect of this on the screen is **not verified on a device**.
+- When the view is rotated close to 90°, a distance that is too small makes the near end of the view blow up. In flip animations it is often raised, for example to `4000`.
 
 ### Invalid values
 
@@ -32,7 +32,7 @@ card.rotationY = 60;
 console.log(card.cameraDistance);
 ```
 
-**Result**: The console prints `4000`. After it is put in an activity, `card` is rotated 60° around the vertical axis, with weaker perspective than the default. **Not verified on a device.**
+**Result**: The console prints `4000`. After it is put in an activity, `card` is rotated 60° around the vertical axis, with weaker perspective than the default.
 
 ## Corresponding Android API
 

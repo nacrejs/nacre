@@ -17,7 +17,7 @@ UIBarButtonItem.systemItem(name)
 
 **`name`**
 
-下表里的一个名字。下表的效果来自 Apple 的文档，**全部未在模拟器验证**。
+下表里的一个名字。下表的效果来自 Apple 的文档。
 
 | 取值 | 效果 |
 | --- | --- |

@@ -30,7 +30,7 @@ const size = pages.sizeForNumberOfPages(5);
 pages.frame = new CGRect(0, 0, size.width, size.height);
 ```
 
-**效果**：得到一排五个圆点的页码，大小刚好放下五页。加到页面上之后才能看到。**屏幕上的样子未在模拟器验证。**
+**效果**：得到一排五个圆点的页码，大小刚好放下五页。加到页面上之后可以看到一排五个圆点（深色底上已验证）。
 
 ## 对应的 iOS API
 

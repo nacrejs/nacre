@@ -36,7 +36,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**Effect**: One tap turns the background gray; another tap turns it back to green. **Not verified in the simulator.**
+**Effect**: One tap turns the background gray; another tap turns it back to green.
 
 ## Corresponding iOS API
 

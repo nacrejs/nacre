@@ -14,7 +14,7 @@ A [color](../colors.md) string.
 - Readable: yes. What you read back is the string you wrote, with spaces and case unchanged.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: the color given at construction.
-- The ripple is drawn over [`content`](content.md); with a semi-transparent color, the base is still visible. How it looks on the screen is **not verified on a device**.
+- The ripple is drawn over [`content`](content.md); with a semi-transparent color, the base is still visible.
 
 ### Invalid values
 

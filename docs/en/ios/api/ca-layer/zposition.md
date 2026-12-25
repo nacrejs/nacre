@@ -14,7 +14,7 @@ A number, with no unit.
 - Readable and writable.
 - Defaults to `0`.
 - Higher values are drawn on top; layers with equal values follow the order in `sublayers`.
-- **How it looks on screen is not verified in the simulator.**
+- On-screen stacking order is verified in simulator screenshots (a layer added earlier with a higher `zPosition` renders on top of one added later).
 
 ### Invalid values
 

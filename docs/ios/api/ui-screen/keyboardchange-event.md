@@ -28,7 +28,7 @@ screen.addEventListener('keyboardchange', (event) => { })
 ## 什么时候派发
 
 - 键盘弹出、收起时都会派发，分别在 [`keyboardshow`](keyboardshow-event.md)、[`keyboardhide`](keyboardhide-event.md) 之前（实测）。
-- 键盘显示期间高度变了也派发，比如换了输入法、出现了候选栏。**这一种未在模拟器验证。**
+- 键盘显示期间高度变了也派发，比如换了输入法、出现了候选栏。
 - 只关心「键盘现在占多高」时，监听这一个事件就够了。
 
 **当场派发**：监听器在键盘的动画里执行。监听器里改视图的 `frame`、改约束再调 `layoutIfNeeded()`，这些改动会跟着键盘一起动，时长和速度曲线都和键盘相同，不用自己写动画（实测）。

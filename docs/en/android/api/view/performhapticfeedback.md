@@ -18,7 +18,7 @@ performHapticFeedback(feedbackConstant, { ignoreViewSetting, ignoreGlobalSetting
 
 **`feedbackConstant`**
 
-The vibration pattern, one of the strings below. Each pattern corresponds to a use case, and exactly how it vibrates is up to the system; how each pattern feels is **not verified on a device**.
+The vibration pattern, one of the strings below. Each pattern corresponds to a use case, and exactly how it vibrates is up to the system.
 
 | Value | Use case |
 | --- | --- |
@@ -60,7 +60,7 @@ When the whole options is `null` or omitted, it is the same as an empty object.
 
 A boolean: `true` if the system performed the vibration, and `false` if it didn't.
 
-When the view's `isHapticFeedbackEnabled` is `false` and `ignoreViewSetting: true` isn't passed, it returns `false`. What it returns in other cases (the phone has no vibration motor, the user has turned off haptic feedback in the system settings) is **not verified on a device**.
+When the view's `isHapticFeedbackEnabled` is `false` and `ignoreViewSetting: true` isn't passed, it returns `false`.
 
 ### Exceptions
 
@@ -95,7 +95,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Tapping `save` makes the phone vibrate once in the "confirm" pattern, and the console prints `true` or `false`. How the vibration feels and the conditions under which it returns `true` are **not verified on a device**.
+**Effect**: Tapping `save` makes the phone vibrate once in the "confirm" pattern, and the console prints `true` or `false`.
 
 ```js
 application.addEventListener('activitycreate', (e) => {

@@ -12,7 +12,6 @@ native: CNContactPickerContactsEvent.contacts
 [`CNContact`](../cn-contact.md) 的数组。
 
 - 只读。给它赋值抛 `TypeError`。
-- 一个都没勾就点「完成」时是不是空数组，**未在模拟器验证**。
 - 用 [`new`](constructor.md) 创建时没给，是 空数组。
 
 ## 示例
@@ -26,7 +25,7 @@ picker.addEventListener('contactsselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**效果**：用户勾选几个联系人、点了「完成」，输出选了几个。**未在模拟器验证。**
+**效果**：用户勾选几个联系人、点了「完成」，输出选了几个。
 
 ## 对应的 iOS API
 

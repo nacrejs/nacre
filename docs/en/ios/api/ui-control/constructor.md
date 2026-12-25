@@ -27,9 +27,9 @@ None.
 
 ## Description
 
-A `UIControl` created directly fires [`touchupinside`](touchupinside-event.md) when tapped, not [`click`](click-event.md) (measured). To respond to taps, listen for `touchupinside`.
+A `UIControl` created directly fires [`touchupinside`](touchupinside-event.md) when tapped, not [`click`](click-event.md). To respond to taps, listen for `touchupinside`.
 
-For text and icons added to the control, set their `isUserInteractionEnabled` to `false` so the control receives the touches. **The control receiving touches that land on its subviews is not verified in the simulator.**
+For text and icons added to the control, set their `isUserInteractionEnabled` to `false` so the control receives the touches.
 
 It can be subclassed with `class … extends UIControl`; the system doesn't call methods the subclass overrides. See [Subclassing native classes](../native-classes.md#subclassing-native-classes).
 

@@ -13,7 +13,7 @@ native: "android.webkit.WebResourceRequest#hasGesture"
 
 - 只读。给它赋值抛 `TypeError`。
 - 网页的脚本自己改 `location` 引起的跳转，它是 `false`。
-- 用户点链接引起的跳转，它是 `true`。**未在真机验证。**
+- 用户点链接引起的跳转，它是 `true`。
 - 用 [`new`](constructor.md) 创建时没给，是 `false`。
 
 ## 示例

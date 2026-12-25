@@ -16,7 +16,6 @@ A boolean.
 - `true` (the default): the dot may show. Whether it does also depends on the user's settings and the launcher.
 - `false`: this kind of notification doesn't make the icon show a dot.
 - The user can change it in the system settings; what [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the value after that.
-- What the dot looks like, and the count shown when the icon is long-pressed ([`ANotification.number`](../a-notification/number.md)), are **not verified on a device**.
 
 ## Examples
 

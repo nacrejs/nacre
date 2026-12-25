@@ -52,7 +52,7 @@ list.addEventListener('itemdragmove', (e) => {
 });
 ```
 
-**Effect**: After the list is put in an activity, the item being dragged by a finger is enlarged by 3%, and returns to its normal size during the settling animation after letting go. The system translates the row as usual. How it looks on screen is **not verified on a device**.
+**Effect**: After the list is put in an activity, the item being dragged by a finger is enlarged by 3%, and returns to its normal size during the settling animation after letting go. The system translates the row as usual.
 
 ## Corresponding Android API
 

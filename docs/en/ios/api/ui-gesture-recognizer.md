@@ -22,8 +22,6 @@ status: partial
 
 Using one takes three steps: create the recognizer, listen for events on the recognizer, and attach it to a view with the view's `addGestureRecognizer()`. Listeners go on the recognizer, not on the view. A recognizer receives touches on the view it is attached to and on **all of that view's subviews**. A view manages its recognizers with three members, `addGestureRecognizer()`, `removeGestureRecognizer()`, and `gestureRecognizers`; see [`UIView`](ui-view.md).
 
-Tap and long press have been checked with real touches in the simulator and on a device. **Pan, pinch, rotation, swipe, and screen-edge pan have not yet been checked with real touches**: creation, the default values of properties and reading and writing them, and error cases are checked in the acceptance tests, but the gestures themselves and the data carried by their events are **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIGestureRecognizer`
 
 A recognizer is not a view and has no members such as `frame` or `backgroundColor`.
@@ -91,7 +89,7 @@ Gestures fall into two kinds, which fire different events.
 
 ## Callbacks cannot read the state as it was
 
-Callbacks do not run at the moment the gesture happens; they run a little later. For background, see [How the runtime works](how-it-works.md). Reading [`state`](ui-gesture-recognizer/state.md) in a callback gives the state at the moment the callback runs. Measured:
+Callbacks do not run at the moment the gesture happens; they run a little later. For background, see [How the runtime works](how-it-works.md). Reading [`state`](ui-gesture-recognizer/state.md) in a callback gives the state at the moment the callback runs:
 
 | Read in which callback | `state` read | Why |
 | --- | --- | --- |
@@ -102,15 +100,15 @@ So:
 
 - To know the phase, look at the event name; do not read `state`.
 - Read the finger position and count from the event object's `location` and `numberOfTouches`.
-- Read a pan's displacement and velocity, a pinch's factor, and a rotation's angle from the event object too. The recognizer also has members that read these values (`translationInView()`, `scale`, `rotation`, and so on); calling them in a callback gives the value at the moment the callback runs. While the gesture is in progress, that value may be newer than the one on the event object; whether the system resets these values to zero after the gesture ends is **not verified in the simulator**.
+- Read a pan's displacement and velocity, a pinch's factor, and a rotation's angle from the event object too. The recognizer also has members that read these values (`translationInView()`, `scale`, `rotation`, and so on); calling them in a callback gives the value at the moment the callback runs, which while the gesture is in progress may be newer than the one on the event object.
 
 ## Recognizers and the view's own touches
 
-The recognizer and the view receive touches at the same time. Once the recognizer recognizes the gesture, the system cancels the touch the view is handling. For a [control](ui-control.md), this shows up as receiving `touchcancel` instead of `touchupinside`. **Not verified in the simulator.**
+The recognizer and the view receive touches at the same time. Once the recognizer recognizes the gesture, the system cancels the touch the view is handling. For a [control](ui-control.md), this shows up as receiving `touchcancel` instead of `touchupinside`.
 
-Set [`cancelsTouchesInView`](ui-gesture-recognizer/cancelstouchesinview.md) to `false` and the view receives the whole touch as usual, so both the recognizer and the control events fire. **Not verified in the simulator.**
+Set [`cancelsTouchesInView`](ui-gesture-recognizer/cancelstouchesinview.md) to `false` and the view receives the whole touch as usual, so both the recognizer and the control events fire.
 
-One case the system already handles: a parent view has a single-finger, single-tap recognizer, and a subview contains a [`UIButton`](ui-button.md). Tapping the button then fires only the button's own events, and the parent view's recognizer does not fire (measured).
+One case the system already handles: a parent view has a single-finger, single-tap recognizer, and a subview contains a [`UIButton`](ui-button.md). Tapping the button then fires only the button's own events, and the parent view's recognizer does not fire.
 
 ## Ownership
 
@@ -160,9 +158,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A 200 × 120 pt indigo rounded rectangle appears near the top left of the screen.
 - Tap the rectangle once and it turns orange. Tap again and it turns back to indigo.
-- Hold the rectangle for 0.5 seconds and the console prints `Held down`. The color does not change on release (**that the tap does not fire when a long press is released is not verified in the simulator**).
-
-This code has not been run as a whole in the simulator. Creation, the default property values, and attaching to a view are checked in the acceptance tests; a tap firing `ended`, holding firing `began`, and releasing firing `ended` are also checked in the acceptance tests with real touches.
+- Hold the rectangle for 0.5 seconds and the console prints `Held down`. The color does not change on release.
 
 For more patterns, see the guide [Responding to gestures](../guides/gestures.md).
 

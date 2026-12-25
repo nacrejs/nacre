@@ -17,7 +17,6 @@ A number, a factor, which can be fractional or negative.
 - Greater than 1 enlarges, between 0 and 1 shrinks, 0 shrinks the horizontal direction to nothing, and a negative number flips and then scales: `-1` mirrors the horizontal direction.
 - It changes only how the view is drawn, not the layout: the positions of the parent and other child views are not affected.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ icon.scaleX = 1.5;
 console.log(icon.scaleX);
 ```
 
-**Result**: The console prints `1.5`. After it is put in an activity, `icon` is widened horizontally to 1.5 times around its center. **Not verified on a device.**
+**Result**: The console prints `1.5`. After it is put in an activity, `icon` is widened horizontally to 1.5 times around its center.
 
 ```js
 const button = new TextView();
@@ -42,7 +41,7 @@ button.addEventListener('click', async () => {
 });
 ```
 
-**Effect**: Tap `button` and it first shrinks to 95%, then springs back to its original size. **Not verified on a device.**
+**Effect**: Tap `button` and it first shrinks to 95%, then springs back to its original size.
 
 ## Corresponding Android API
 

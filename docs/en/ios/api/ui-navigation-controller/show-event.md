@@ -27,8 +27,8 @@ Not cancelable.
 
 - Fires when code pushes a view controller; also fires when the user taps the back button or swipes back, and both cases receive the same event (measured). When you need to tell push from pop, compare `nav.viewControllers.length` before and after the transition.
 - When it fires, `nav.viewControllers` is already the stack after the transition (measured). So any "current path" or "current level" your code keeps separately should be realigned here with `nav.viewControllers`.
-- Whether it fires when code calls the `popViewController()` family of methods is **not verified in the simulator**.
-- Whether it fires when the bottom view controller is first shown after the app launches is **not verified in the simulator**.
+- Also fires when code calls `popViewController()` (measured).
+- Also fires when the root view controller is first shown as the navigation controller presents (measured).
 - The callback doesn't run synchronously at the moment of the transition; it runs a little later. See [How the runtime works](../how-it-works.md).
 
 ## Examples

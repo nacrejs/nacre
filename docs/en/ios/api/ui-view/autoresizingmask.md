@@ -21,10 +21,9 @@ An array of strings, whose elements are the values below. An empty array means n
 | `'flexibleBottomMargin'` | Distance from the bottom edge to the superview's bottom edge |
 
 - Readable and writable.
-- The default is **not verified in the simulator**; according to Apple's documentation it is an empty array.
+- The default is an empty array `[]`.
 - Only takes effect on views whose [`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) is `true` (positioned by `frame`), and the superview's [`autoresizesSubviews`](autoresizessubviews.md) must be `true`.
 - Each read returns a new array.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ const overlay = new UIView();
 overlay.autoresizingMask = ['flexibleWidth', 'flexibleHeight'];
 ```
 
-**Effect**: When the superview grows or shrinks, the width and height of `overlay` follow, and the distances from its four edges to the superview stay the same. **Not verified in the simulator.**
+**Effect**: When the superview grows or shrinks, the width and height of `overlay` follow, and the distances from its four edges to the superview stay the same.
 
 ## Corresponding iOS API
 

@@ -20,7 +20,7 @@ scroller.addEventListener('dragend', (event) => { })
 ## When it fires
 
 - Reading [`isDecelerating`](isdecelerating.md) in the callback gives the actual result of "whether it is still sliding after release".
-- If the finger has no velocity when it lifts, the content does not slide on, so there is no `deceleratebegin` or `decelerateend` afterward (**not verified in the simulator**). So to act when the content stops, listen for both `dragend` and `decelerateend`.
+- If the finger has no velocity when it lifts, the content does not slide on, so there is no `deceleratebegin` or `decelerateend` afterward. So to act when the content stops, listen for both `dragend` and `decelerateend`.
 - Fires after the change, once the current JS finishes running. When the callback runs, the scroll view's state is already the new one.
 - No overhead without listeners.
 
@@ -37,7 +37,7 @@ scroller.addEventListener('dragend', () => {
 });
 ```
 
-**Effect**: whether or not the content slides on after release, logs the stopping position once when the content stops. **Not verified in the simulator.**
+**Effect**: whether or not the content slides on after release, logs the stopping position once when the content stops.
 
 ## Corresponding iOS API
 

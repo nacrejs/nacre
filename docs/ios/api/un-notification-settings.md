@@ -56,8 +56,6 @@ Illegal constructor: UNNotificationSettings comes from UNUserNotificationCenter.
 | `'disabled'` | 关着 |
 | `'notSupported'` | 这个 App 没有这一项：没申请过，或者设备不支持 |
 
-从没申请过授权时各项的值**未在模拟器验证**。
-
 ## 示例
 
 ```js
@@ -66,7 +64,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting, settings.alertStyle);
 ```
 
-**效果**：输出授权状态、声音这一项的状态和通知的出现方式，比如 `authorized enabled banner`。具体的值**未在模拟器验证**。
+**效果**：输出授权状态、声音这一项的状态和通知的出现方式，比如 `authorized enabled banner`。
 
 ## 对应的 iOS API
 

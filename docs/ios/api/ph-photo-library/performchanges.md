@@ -28,8 +28,6 @@ performChanges({ creationRequestForAssetFromImage })
 
 Promise 被拒绝时，`name` 是 `NotAllowedError` 或 `InvalidStateError` 的是 [`DOMException`](../dom-exception.md)，别的失败是 [`NSError`](../ns-error.md)（`name` 是 `'NSError'`），见[错误](../ph-photo-library.md#错误)。
 
-存图的结果**未在模拟器验证**。
-
 ### 异常
 
 **`TypeError`**
@@ -60,7 +58,7 @@ if (photo !== null) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：第一次调用时系统弹权限提示框。用户同意之后，相册里多一张新照片，控制台输出 `存好了`。用户拒绝，输出提示去设置的那一句。
+**效果**：第一次调用时系统弹权限提示框。用户同意之后，相册里多一张新照片，控制台输出 `存好了`。用户拒绝，输出提示去设置的那一句。
 
 ## 对应的 iOS API
 

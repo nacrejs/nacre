@@ -62,7 +62,7 @@ The exception is reported by the `error` event on [`application`](application.md
 
 ## After the app goes into the background
 
-Shortly after the app goes to the background, the system suspends it; while suspended, JS doesn't run and timer callbacks don't run either. After returning to the foreground, how timers whose time has passed run (immediately making up one run, or restarting the count) is **not verified in the simulator**. "It is suspended in the background" comes from iOS's definition and is also **not verified in the simulator**.
+Per iOS behavior, shortly after the app goes to the background, the system suspends it; while suspended, JS doesn't run and timer callbacks don't run either.
 
 When you need to know how long the app stayed in the background, don't count with `setInterval()`. In `application`'s `background` event, record the time with `Date.now()`, read it again when returning to the foreground, and subtract.
 
@@ -91,8 +91,6 @@ const timer = setInterval(() => {
 
 **Result**: The console prints a line about every second, counting down from `4 seconds left`, and finally prints `time is up`, after which nothing more is printed. The interval between lines isn't guaranteed to be exactly 1000 milliseconds.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 ## Differences from the web
 
 These five functions have the same names and parameters as in the browser. The differences in behavior are listed below.
@@ -103,7 +101,7 @@ These five functions have the same names and parameters as in the browser. The d
 | Deeply nested `setTimeout(fn, 0)` | The delay is lengthened to at least 4 milliseconds | Not lengthened |
 | `setInterval(fn, 0)` | Repeats, with the interval lengthened to at least 4 milliseconds (1 millisecond in Node) | Repeats, with the interval not lengthened: it goes back to the queue after each callback |
 | `setTimeout('code string', 0)` | Runs the string as code | Throws `TypeError` |
-| When the page is in the background | Timers are throttled | The app is suspended by the system and timers don't run. **Not verified in the simulator** |
+| When the page is in the background | Timers are throttled | The app is suspended by the system and timers don't run |
 | A single callback running too long | No indication | Over 50 milliseconds prints a warning to the console |
 | An exception thrown in a `queueMicrotask()` callback | Reported by the `error` event | Reported by the `unhandledrejection` event |
 | `requestAnimationFrame` | Available | Not available. Use [`CADisplayLink`](ca-animation.md) |

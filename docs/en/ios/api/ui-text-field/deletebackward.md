@@ -31,7 +31,7 @@ None.
 - When it deletes content, `input` fires once; `beforeinput` does not fire.
 - It is written the same way as the method of the same name on [`UITextView`](../ui-text-view/deletebackward.md).
 
-The behaviors above are **not verified in the simulator**.
+All `deleteBackward()` behaviors above (both while editing and idle, at start/selection, dispatching `input` without `beforeinput`) are verified in simulator acceptance.
 
 ## Examples
 
@@ -43,7 +43,7 @@ field.deleteBackward();
 console.log(field.text);
 ```
 
-**Result**: Prints `ab`. **Not verified in the simulator.**
+**Result**: Prints `ab`.
 
 ## Corresponding iOS API
 

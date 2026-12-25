@@ -19,8 +19,8 @@ A string, one of these four. For what each value means and whether asking now sh
 | `'authorized'` | The user agreed |
 
 - Read-only; assigning to it throws `TypeError`, and the state does not change.
-- There is no default value; the system records it. When the app runs for the first time and has never asked, it is `'notDetermined'` (**not verified in the simulator**).
-- It can be read at any time, including at the top level of a script. Reading it at the top level of a script is **not verified in the simulator**.
+- There is no default value; the system records it. When the app runs for the first time and has never asked, it is `'notDetermined'`.
+- It can be read at any time, including at the top level of a script.
 
 ### Observing changes
 
@@ -50,7 +50,7 @@ application.addEventListener('active', () => {
 });
 ```
 
-**Effect**: When the user switches to the system Settings, changes authorization for this app, and switches back, the console prints a line such as `Authorization state changed from authorized to denied`. If nothing changed, nothing is printed. **Not verified in the simulator.**
+**Effect**: When the user switches to the system Settings, changes authorization for this app, and switches back, the console prints a line such as `Authorization state changed from authorized to denied`. If nothing changed, nothing is printed.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,7 @@ None.
 
 None (`undefined`).
 
-For a [`loadURL()`](loadurl.md) or [`loadFile()`](loadfile.md) that hasn't finished, the `Promise` rejects with a `DOMException` whose `name` is `'AbortError'`. The load that was stopped doesn't dispatch [`did-finish-load`](did-finish-load-event.md); it dispatches [`did-stop-loading`](did-stop-loading-event.md) (**not verified on a device**). When no load is in progress, it does nothing.
+For a [`loadURL()`](loadurl.md) or [`loadFile()`](loadfile.md) that hasn't finished, the `Promise` rejects with a `DOMException` whose `name` is `'AbortError'`. The load that was stopped doesn't dispatch [`did-finish-load`](did-finish-load-event.md); it dispatches [`did-stop-loading`](did-stop-loading-event.md). When no load is in progress, it does nothing.
 
 ### Exceptions
 

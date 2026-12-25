@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Non-boolean values are converted with `Boolean(v)` on write.
-- The effect on screen and the disabling of swipe back are **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 > **Note:** By iOS's rules, once the back button is hidden, swipe back is also unavailable. The view controller must then provide another way back, such as a button that calls `popViewController()`; otherwise the user cannot leave it.
@@ -32,7 +31,7 @@ page.navigationItem.hidesBackButton = true;
 console.log(page.navigationItem.hidesBackButton);
 ```
 
-**Result**: The console prints `true`. While `page` is at the top of the stack, there is no back button on the left of the navigation bar. **Not verified in the simulator.**
+**Result**: The console prints `true`. While `page` is at the top of the stack, there is no back button on the left of the navigation bar.
 
 ## Corresponding iOS API
 

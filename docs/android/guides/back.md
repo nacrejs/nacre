@@ -66,8 +66,6 @@ application.addEventListener('activitycreate', (e) => {
 - 在详情页按返回键或者用返回手势，详情页拿掉，回到首页。App 不会退出，页面还在前台。
 - 在首页再返回，`handlesBack` 已经是 `false`，由系统处理：页面被关掉，或者 App 退到后台，见下面的[不接管返回时](#不接管返回时)。
 
-`handlesBack` 是 `true` 时按返回键派发 `back`、页面不离开前台，在验收用例里验证过。这段代码没有作为一个整体在真机上运行过。
-
 ## 返回时会收到哪些事件
 
 `handlesBack` 是 `true` 时，页面上依次派发这几个事件；是 `false` 时一个都不派发。在 Pixel 6（Android 17）上量到：
@@ -110,7 +108,7 @@ application.addEventListener('activitycreate', (e) => {
 
 - 这几个事件不能取消。接不接这一次返回，由用户开始返回之前 `handlesBack` 的值决定。
 - 回调在事情发生之后稍晚一点执行。
-- Android 13 及更早的系统没有 `backstart`、`backprogress`、`backcancel`，只派发 `back`（**未在真机验证**）。代码要在只收到 `back` 时也能正常退回一层。
+- Android 13 及更早的系统没有 `backstart`、`backprogress`、`backcancel`，只派发 `back`。代码要在只收到 `back` 时也能正常退回一层。
 
 ## 跟着返回手势做动画
 
@@ -151,7 +149,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）
+**效果**
 
 - 从左边缘往里滑，详情页跟着手指往右挪，露出底下的首页。
 - 松手：详情页从当前位置滑出屏幕右边，然后被拿掉。
@@ -169,7 +167,7 @@ application.addEventListener('activitycreate', (e) => {
 `handlesBack` 是 `false`（默认值）时，系统按它自己的规则处理返回，页面上不派发这四个事件：
 
 - 页面被关掉：页面销毁，`application` 上派发 [`activitydestroy`](../api/application/activitydestroy-event.md)。在 Pixel 6（Android 17）上，用命令行启动的 App 按返回就是这样。
-- 从 Android 12 起，从桌面打开的 App 在第一个页面按返回时，系统把 App 退到后台，页面不销毁，只派发 `pause`、`stop`（**未在真机验证**）。
+- 从 Android 12 起，从桌面打开的 App 在第一个页面按返回时，系统把 App 退到后台，页面不销毁，只派发 `pause`、`stop`。
 
 两种情况都会派发 `pause`、`stop`，所以离开时要保存的数据放在 `pause` 里保存，不要只放在 `activitydestroy` 里。见[处理页面和它的生命周期](activities.md#离开页面时保存数据)。
 

@@ -21,7 +21,7 @@ native: CAKeyframeAnimation.calculationMode
 
 - 可读，可写。
 - 默认值是 `'linear'`。
-- `'cubic'` 和 `'cubicPaced'` 的效果**未在模拟器验证**。它们的曲线形状可以用 [`tensionValues`](tensionvalues.md)、[`continuityValues`](continuityvalues.md)、[`biasValues`](biasvalues.md) 调整。
+- `'cubic'` 和 `'cubicPaced'` 的曲线形状可以用 [`tensionValues`](tensionvalues.md)、[`continuityValues`](continuityvalues.md)、[`biasValues`](biasvalues.md) 调整。
 
 ### 写错时
 

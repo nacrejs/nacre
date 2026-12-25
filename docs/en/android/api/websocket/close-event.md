@@ -32,7 +32,7 @@ A boolean. `true` means both sides completed the closing handshake according to 
 ## When it fires
 
 - After the app calls [`close()`](close.md), when closing completes.
-- When the server closes the connection. **Not verified on a device.**
+- When the server closes the connection.
 - When the connection fails, or drops partway through, right after [`error`](error-event.md).
 - When it fires, [`readyState`](readystate.md) is already `3`. After it fires, the runtime no longer keeps this `WebSocket` alive.
 - A dropped connection does not reconnect automatically. To reconnect, create a new `WebSocket` in this event's callback.
@@ -42,7 +42,7 @@ A boolean. `true` means both sides completed the closing handshake according to 
 | `wasClean` | `code` | Meaning |
 | --- | --- | --- |
 | `true` | The code given when the app called `close()`; `1000` by default | The app closed the connection, and both sides completed the closing handshake |
-| `true` | The code sent by the server | The server closed the connection. **Not verified on a device** |
+| `true` | The code sent by the server | The server closed the connection |
 | `false` | `1006` | The connection failed, or dropped partway through. `1006` is not sent by the server; the device fills it in when the connection ends abnormally |
 
 Common codes: `1000` is a normal closure, `1001` means one side is going away (for example, the server is shutting down), `1008` means a server policy was violated, `1009` means a message was too big, and `1011` means an internal server error. `4000` to `4999` are reserved for applications to define; check the server's documentation for their meaning.

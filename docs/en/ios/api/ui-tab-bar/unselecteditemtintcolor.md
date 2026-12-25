@@ -27,7 +27,7 @@ tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 console.log(tabs.tabBar.unselectedItemTintColor === UIColor.systemGrayColor);
 ```
 
-**Result**: The console prints `true`. The unselected tabs turn gray; **how the color actually looks is not verified in the simulator**.
+**Result**: The console prints `true`. The unselected tabs turn gray.
 
 ## Corresponding iOS API
 

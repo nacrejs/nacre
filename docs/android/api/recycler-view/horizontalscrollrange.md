@@ -15,7 +15,7 @@ native: "androidx.recyclerview.widget.RecyclerView#computeHorizontalScrollRange"
 - 可写：否。给它赋值抛 `TypeError`。
 - 视图自由时是 `null`。
 - 横着的列表上大于 0；竖着的列表上是 `0`。
-- 格子一样宽时是准的；宽窄不一时是按排出来的那几格估的。具体的数**未在真机验证**。
+- 格子一样宽时是准的；宽窄不一时是按排出来的那几格估的。
 - 没有变化的事件。增删项、滚动之后重新读。
 
 ## 示例

@@ -40,7 +40,7 @@ nav.setToolbarHidden(false, { animated: true });
 console.log(nav.isToolbarHidden);
 ```
 
-**Effect**: The toolbar appears from the bottom with an animation. The console prints `false`. **The animation is not verified in the simulator.**
+**Effect**: The toolbar appears from the bottom with an animation. The console prints `false`.
 
 ## Corresponding iOS API
 

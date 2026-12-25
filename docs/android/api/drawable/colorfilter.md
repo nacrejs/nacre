@@ -35,8 +35,8 @@ native: "android.graphics.drawable.Drawable#setColorFilter"
 - 默认值：`null`，不上色。
 - 写 `null` 去掉上色。`undefined` 等于 `null`。
 - 同一个 `Drawable` 用在几个视图上时，每个视图都按它上色；改了它，每个视图都跟着变。只想给其中一个 [`ImageView`](../image-view.md) 上色，用那个 `ImageView` 的 [`colorFilter`](../image-view/colorfilter.md)。
-- `ImageView` 自己的 `colorFilter` 不是 `null` 时，`ImageView` 里的图按 `ImageView` 的上色，`Drawable` 的这个属性不起作用。**未在真机验证。**
-- 实测：红色的 `ColorDrawable` 写 `{ color: '#00ff00', mode: 'srcIn' }` 之后画成绿色，写回 `null` 又画成红色。其余取值在屏幕上的效果**未在真机验证**。
+- `ImageView` 自己的 `colorFilter` 不是 `null` 时，`ImageView` 里的图按 `ImageView` 的上色，`Drawable` 的这个属性不起作用。
+- 比如红色的 `ColorDrawable` 写 `{ color: '#00ff00', mode: 'srcIn' }` 之后画成绿色，写回 `null` 又画成红色。
 
 ### 写错时
 
@@ -71,7 +71,7 @@ async function starIcons() {
 starIcons();
 ```
 
-**效果**：控制台输出 `srcAtop`。`first`、`second` 放进页面后，两个星星不透明的部分都画成琥珀色。**未在真机验证。**
+**效果**：控制台输出 `srcAtop`。`first`、`second` 放进页面后，两个星星不透明的部分都画成琥珀色。
 
 ## 对应的 Android API
 

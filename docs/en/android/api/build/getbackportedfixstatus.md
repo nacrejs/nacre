@@ -47,7 +47,7 @@ const status = Build.getBackportedFixStatus?.(issueId) ?? 'unknown';
 console.log(status === 'fixed' || status === 'notApplicable' ? 'No workaround needed' : 'Work around this issue');
 ```
 
-**Result**: When the system has fixed this issue, or the issue doesn't apply to this phone, it prints `No workaround needed`; when it isn't fixed, isn't known, or the system is too old to have this method, it prints `Work around this issue`. **Not verified on a device.**
+**Result**: When the system has fixed this issue, or the issue doesn't apply to this phone, it prints `No workaround needed`; when it isn't fixed, isn't known, or the system is too old to have this method, it prints `Work around this issue`.
 
 ## Corresponding Android API
 

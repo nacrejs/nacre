@@ -45,7 +45,7 @@ const hourly = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(3600, {
 console.log(soon.timeInterval, hourly.repeats);
 ```
 
-**Result**: Prints `5 true`. A request created with `soon` is delivered once, 5 seconds later; one created with `hourly` is delivered after one hour and then every hour (**not verified in the simulator**).
+**Result**: Prints `5 true`. A request created with `soon` is delivered once, 5 seconds later; one created with `hourly` is delivered after one hour and then every hour.
 
 ## Corresponding iOS API
 

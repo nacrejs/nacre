@@ -180,8 +180,6 @@ application.addEventListener('activitycreate', (e) => {
 - Below the status bar is the bold "Market today", and below it a paragraph of 16 dp gray body text.
 - When the body text is longer than one line, it wraps automatically, with 24 dp between lines.
 
-This code hasn't been run on a device as a whole. Each API it uses has been run in acceptance cases.
-
 ### Show only one line, with an ellipsis when it doesn't fit
 
 ```js
@@ -191,7 +189,7 @@ name.maxLines = 1;
 name.ellipsize = 'end';
 ```
 
-**Effect**: After being put in an activity, only one line is shown, and the part that doesn't fit is replaced with `…` at the end. **Not verified on a device.**
+**Effect**: After being put in an activity, only one line is shown, and the part that doesn't fit is replaced with `…` at the end.
 
 For more ways to write it, see the guide [Displaying text](../guides/text.md).
 

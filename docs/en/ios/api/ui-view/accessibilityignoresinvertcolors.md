@@ -17,9 +17,8 @@ A boolean.
 | `false` | Inverted along with everything else |
 
 - Readable and writable.
-- The default is `false` (according to Apple's documentation; **not verified in the simulator**).
+- The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The effect is **not verified in the simulator**.
 
 ## Examples
 
@@ -28,7 +27,7 @@ const photo = new UIImageView();
 photo.accessibilityIgnoresInvertColors = true;
 ```
 
-**Effect**: With Smart Invert on, the image stays as-is. **Not verified in the simulator.**
+**Effect**: With Smart Invert on, the image stays as-is.
 
 ## Corresponding iOS API
 

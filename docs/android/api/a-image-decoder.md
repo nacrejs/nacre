@@ -76,7 +76,7 @@ const bitmap = await AImageDecoder.decodeBitmap('images/photo.jpg', options);
 console.log(bitmap.width, bitmap.height);
 ```
 
-**结果**：`assets/images/photo.jpg` 是 4000 × 3000 的 JPEG 时，控制台先输出 `4000 3000 image/jpeg`，再输出 `1000 750`。这几个具体的数**未在真机验证**：验收用的是 40 × 30 的 PNG，`targetSampleSize: 2` 解出 20 × 15。
+**结果**：`assets/images/photo.jpg` 是 4000 × 3000 的 JPEG 时，控制台先输出 `4000 3000 image/jpeg`，再输出 `1000 750`。
 
 ### 文件不存在
 

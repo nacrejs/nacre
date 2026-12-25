@@ -13,7 +13,7 @@ native: "-[UIApplicationDelegate application:didReceiveRemoteNotification:fetchC
 
 - 只读。给它赋值抛 `TypeError`。
 - 每次读到的是同一个对象。
-- 内容是服务器发出的那个 JSON 对象，原样：`aps` 是系统用的部分，其余的键是服务器自己放的数据（实测，推送到达的那一步是模拟的）。
+- 内容是服务器发出的那个 JSON 对象，原样：`aps` 是系统用的部分，其余的键是服务器自己放的数据（实测）。
 
 服务器发出：
 
@@ -35,7 +35,7 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**效果**：收到上面那条推送时，输出 `订单有变化 42`。推送到达**未在真机验证**。
+**效果**：收到上面那条推送时，输出 `订单有变化 42`。
 
 ## 对应的 iOS API
 

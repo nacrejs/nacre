@@ -20,7 +20,6 @@ application.addEventListener('protecteddataavailable', (event) => { })
 ## 什么时候派发
 
 - 设备解锁之后派发。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('protecteddataavailable', () => {
 });
 ```
 
-**效果**：设备解锁后输出 `可以读加密的文件了 true`。**未在模拟器验证。**
+**效果**：设备解锁后输出 `可以读加密的文件了 true`。
 
 ## 对应的 iOS API
 

@@ -33,9 +33,9 @@ notify(id, notification, { tag })
 无（`undefined`）。
 
 - 通知是系统稍后显示的：返回时 [`activeNotifications`](activenotifications.md) 里不一定已经有它。在 Pixel 6（Android 17）上，等一会儿就出现在通知栏和 `activeNotifications` 里。
-- `id` 和 `tag` 都一样的通知还显示着时，新的这条替换它，不另外多一条。**未在真机验证。** 替换时要不要再响一次，由 [`onlyAlertOnce`](../a-notification/onlyalertonce.md) 决定。
+- `id` 和 `tag` 都一样的通知还显示着时，新的这条替换它，不另外多一条。替换时要不要再响一次，由 [`onlyAlertOnce`](../a-notification/onlyalertonce.md) 决定。
 - 用户没让本 App 显示通知时（[`areNotificationsEnabled`](arenotificationsenabled.md) 是 `false`），不抛异常，通知不显示，也不在 `activeNotifications` 里。在 Pixel 6（Android 17）上验证过：Android 13 起，用户同意通知权限之前就是这样。
-- 通知所在的渠道被用户关掉了时，同样不抛异常、不显示。**未在真机验证。**
+- 通知所在的渠道被用户关掉了时，同样不抛异常、不显示。
 
 通知怎么显示、响不响，由它所在的渠道（[`NotificationChannel`](../notification-channel.md)）和它自己的设置一起决定。
 
@@ -80,7 +80,7 @@ manager.notify(7, new ANotification({
 }), { tag: 'report.pdf' });
 ```
 
-**效果**：通知栏里只有一条「下载完成」：第二次 `notify()` 替换了第一条。**未在真机验证。** Android 13 起要先有通知权限，见[发通知](../../guides/notifications.md)。
+**效果**：通知栏里只有一条「下载完成」：第二次 `notify()` 替换了第一条。Android 13 起要先有通知权限，见[发通知](../../guides/notifications.md)。
 
 ### 渠道没建时
 

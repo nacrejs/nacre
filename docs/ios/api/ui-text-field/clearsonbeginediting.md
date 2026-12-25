@@ -17,8 +17,7 @@ native: UITextField.clearsOnBeginEditing
 | `false` | 保留原有内容 |
 
 - 可读，可写。
-- 默认值是 `false`。**未在模拟器验证。**
-- 两种取值的效果**未在模拟器验证**。
+- 默认值是 `false`。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +28,7 @@ const field = new UITextField();
 field.clearsOnBeginEditing = true;
 ```
 
-**效果**：用户每次点输入框开始输入时，原来的内容被清空。**未在模拟器验证。**
+**效果**：用户每次点输入框开始输入时，原来的内容被清空。
 
 ## 对应的 iOS API
 

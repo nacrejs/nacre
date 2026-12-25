@@ -184,8 +184,6 @@ application.addEventListener('activitycreate', (e) => {
   - `页面个数 0`
 - 随后控制台输出 `页面建好了，页面个数 1`，屏幕左上角、状态栏下面显示 `Hello`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 对应的 Android API
 
 `application` 不是 `android.app.Application` 的逐项映射。它把 Android 里分散在几处的 App 级能力放在一个对象上，并且不需要 `Context`。

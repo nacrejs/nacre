@@ -17,7 +17,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `false`.
 - A written value is converted with `Boolean()`.
-- The scrolling effect once it is on is **not verified on a device**.
 
 ## Examples
 

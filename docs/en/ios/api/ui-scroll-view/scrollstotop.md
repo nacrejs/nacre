@@ -29,7 +29,7 @@ const scroller = new UIScrollView();
 scroller.scrollsToTop = false;
 ```
 
-**Effect**: tapping the status bar does not scroll this scroll view. **Not verified in the simulator.**
+**Effect**: tapping the status bar does not scroll this scroll view.
 
 ## Corresponding iOS API
 

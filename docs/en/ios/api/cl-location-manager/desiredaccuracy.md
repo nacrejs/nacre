@@ -22,7 +22,6 @@ A number not less than 0 (meters), or one of the following three names:
 - Defaults to `'best'`.
 - Strings that look like numbers are treated as numbers: writing `'50'` reads back as the number `50`.
 - Only the app can change it, so there's no change notification.
-- The power use and locating speed of the different values are **not verified in the simulator**.
 
 ### Invalid values
 

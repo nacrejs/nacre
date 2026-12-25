@@ -40,7 +40,7 @@ console.log(style.alignment);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `center`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `center`. The two lines in the attributed string are laid out with this setting (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

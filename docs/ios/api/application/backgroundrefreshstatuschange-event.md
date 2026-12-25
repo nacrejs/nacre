@@ -20,7 +20,6 @@ application.addEventListener('backgroundrefreshstatuschange', (event) => { })
 ## 什么时候派发
 
 - 用户在系统设置里改了这个 App 的后台刷新时派发。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('backgroundrefreshstatuschange', () => {
 });
 ```
 
-**效果**：用户改了设置后输出新的状态。**未在模拟器验证。**
+**效果**：用户改了设置后输出新的状态。
 
 ## 对应的 iOS API
 

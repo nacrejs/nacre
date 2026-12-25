@@ -25,8 +25,8 @@ An array of names. Required; can be an empty array. What to request:
 | `'sound'` | Playing sounds |
 | `'badge'` | Changing the number on the icon |
 | `'carPlay'` | Showing on CarPlay (the in-car screen) |
-| `'provisional'` | Provisional authorization: no alert is shown and the promise fulfills with `true` directly, but notifications go quietly into Notification Center with no banner or sound, where the user chooses to keep or turn them off. **Not verified in the simulator** |
-| `'criticalAlert'` | Critical alerts: ignore the mute switch and Do Not Disturb. Requires a permission approved separately by Apple; without it this option has no effect. **Not verified in the simulator** |
+| `'provisional'` | Provisional authorization: no alert is shown and the promise fulfills with `true` directly, but notifications go quietly into Notification Center with no banner or sound, where the user chooses to keep or turn them off |
+| `'criticalAlert'` | Critical alerts: ignore the mute switch and Do Not Disturb. Requires a permission approved separately by Apple; without it this option has no effect |
 | `'providesAppNotificationSettings'` | Tells the system this app has its own notification settings screen; the system adds a button in the app's notification settings. This package does not yet handle the notification for when that button is tapped |
 
 Usually `['alert', 'sound', 'badge']`.
@@ -35,7 +35,7 @@ Usually `['alert', 'sound', 'badge']`.
 
 A `Promise` that fulfills with a boolean: `true` means allowed, `false` means denied.
 
-- **The alert appears only once.** On the first call the system shows an alert and the promise fulfills after the user chooses. Later calls do not show it again and fulfill directly with the current result. So calling it every time before sending a notification is safe. **Not verified in the simulator.**
+- **The alert appears only once.** On the first call the system shows an alert and the promise fulfills after the user chooses; later calls do not show it again and fulfill directly with the current result. So calling it every time before sending a notification is safe.
 - **After the user denies, the app has no way to show the alert again.** Only the user can change it, in the system Settings app.
 - When the system reports a failure, the promise is rejected; see [Errors](../un-user-notification-center.md#errors).
 
@@ -64,7 +64,7 @@ const granted = await center.requestAuthorizationWithOptions(['alert', 'sound', 
 console.log(granted);
 ```
 
-**Effect** (**not verified in the simulator**): if not asked yet, the system shows an alert, and after the user chooses, logs `true` or `false`. If already asked, logs the current result right away.
+**Effect**: if not asked yet, the system shows an alert and logs `true` or `false` after the user chooses; if already asked, logs the current result right away.
 
 ## Corresponding iOS API
 

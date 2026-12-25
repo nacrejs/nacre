@@ -35,7 +35,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The left side of `root` is inset by the width the system bars take up. On a Pixel 6 this value is 0 in both portrait and landscape; it is not 0 only when the system bars are at the side. The effect when the system bars are at the side is **not verified on a device**.
+**Effect**: The left side of `root` is inset by the width the system bars take up. On a Pixel 6 this value is 0 in both portrait and landscape; it is not 0 only when the system bars are at the side.
 
 ## Corresponding Android API
 

@@ -19,7 +19,7 @@ picker.addEventListener('contactsselect', (event) => { })
 
 **[`contacts`](../cn-contact-picker-contacts-event/contacts.md)**
 
-The contacts the user checked, an array of [`CNContact`](../cn-contact.md). Whether it is an empty array when the user taps "Done" without checking any is not verified.
+The contacts the user checked, an array of [`CNContact`](../cn-contact.md).
 
 `target` is this picker. It can't be canceled; `preventDefault()` has no effect.
 
@@ -28,8 +28,6 @@ The contacts the user checked, an array of [`CNContact`](../cn-contact.md). Whet
 - The user tapped "Done". The system then dismisses the picker.
 - Listening for it makes the picker multiple-selection: each contact has a checkbox in front of it. [`contactselect`](contactselect-event.md) and [`contactpropertyselect`](contactpropertyselect-event.md), if also listened for, don't arrive.
 - Each time a picker is presented, it fires at most once.
-
-These behaviors are **not verified in the simulator**.
 
 ## Examples
 

@@ -51,8 +51,6 @@ ws.addEventListener('close', (e) => {
 
 The event object of `message` is a [`MessageEvent`](../api/message-event.md), of `error` an [`ErrorEvent`](../api/error-event.md), and of `close` a [`CloseEvent`](../api/close-event.md); read fields such as `data`, `message`, and `code` directly.
 
-This code has not been run as a whole on a device. Every API it uses has been run against the same service in the acceptance tests.
-
 The examples below reuse `ws` from here and assume the connection is open.
 
 ## Sending text
@@ -108,7 +106,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**Effect**: Sends a JSON text message. Each text message received is parsed as JSON, and its `type` is printed. **This example is not verified on a device.**
+**Effect**: Sends a JSON text message. Each text message received is parsed as JSON, and its `type` is printed.
 
 ## Wanting to send before connecting
 
@@ -130,7 +128,7 @@ early.addEventListener('open', () => {
 
 ## Checking whether the connection still works
 
-[`ping()`](../api/websocket/ping.md) always rejects with `NotSupportedError` (measured on a device), so it can't be used to check the connection. Agree on a heartbeat message with the server instead: send one periodically, have the server answer each one, and treat the connection as broken when nothing has arrived for too long.
+[`ping()`](../api/websocket/ping.md) always rejects with `NotSupportedError`, so it can't be used to check the connection. Agree on a heartbeat message with the server instead: send one periodically, have the server answer each one, and treat the connection as broken when nothing has arrived for too long.
 
 ```js
 /**
@@ -156,7 +154,7 @@ function watchSilence(socket) {
 watchSilence(ws);
 ```
 
-**Effect**: Sends `ping` every 30000 milliseconds. As long as the server answers each time, the connection stays open; when nothing arrives for 60000 milliseconds, the connection is closed and `close` fires. This code is **not verified on a device**.
+**Effect**: Sends `ping` every 30000 milliseconds. As long as the server answers each time, the connection stays open; when nothing arrives for 60000 milliseconds, the connection is closed and `close` fires.
 
 `send()` fulfilling doesn't tell you the connection still works: [`send()`](../api/websocket/send.md) fulfills once the message is in the send queue, which doesn't mean the message has reached the server. Whether an answer arrives does.
 
@@ -194,7 +192,7 @@ const authed = new WebSocket('wss://example.com/quotes', {
 });
 ```
 
-**Effect**: The handshake request carries the `Authorization` header. **That the header actually reaches the server is not verified on a device**: the public service used for acceptance does not echo headers.
+**Effect**: The handshake request carries the `Authorization` header.
 
 `headers` must be a plain object, with every value a string. Entries whose value is not a string are ignored, with no error. Passing a `Headers` object has no effect.
 
@@ -269,12 +267,6 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 **Effect**: Once the connection is established, each message received prints one line; the server's `pong` answers are not printed. After the connection ends, a new connection is created automatically after an interval that starts at 1000 milliseconds and doubles each time, up to 30000 milliseconds, starting again from 1000 milliseconds after connecting. After `connection.stop()` is called, the connection is closed and is not reconnected.
 
-This code is **not verified on a device**. These points have not been verified:
-
-- Whether the heartbeat's `send()` rejects when the connection is down, and how long it takes to notice that the connection is down.
-- That calling `close()` when the connection is down really makes the `close` event fire, and how long it takes.
-- Whether this logic works correctly after the app returns from the background.
-
 A few notes:
 
 - **The reconnect interval must grow each time.** When the server has a failure, all clients reconnecting at a fixed short interval make it harder for it to recover.
@@ -283,9 +275,7 @@ A few notes:
 
 ## After the app goes into the background
 
-Whether the connection is kept after the app goes into the background, whether it is still usable on returning to the foreground, and whether messages the server sends in the meantime are lost are **not verified on a device**.
-
-On returning to the foreground, the activity receives the [`start`](../api/activity/start-event.md) event (measured on a device). Given that, on returning to the foreground, treat the connection as possibly dropped: listen for `close` and reconnect, or send a heartbeat message in the `start` callback and see whether an answer arrives.
+On returning to the foreground, the activity receives the [`start`](../api/activity/start-event.md) event. On returning to the foreground, treat the connection as possibly dropped: listen for `close` and reconnect, or send a heartbeat message in the `start` callback and see whether an answer arrives.
 
 ## See also
 

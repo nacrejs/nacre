@@ -32,7 +32,7 @@ console.log(style.headIndent);
 const text = new NSAttributedString('第一行\n第二行', { paragraphStyle: style });
 ```
 
-**结果**：控制台输出 `8`。富文本里这两行按这个设置排版，屏幕上的效果**未在模拟器验证**。
+**结果**：控制台输出 `8`。富文本除首行外的续行按该缩进排版（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

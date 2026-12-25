@@ -33,7 +33,7 @@ A new `UIWindow`. It starts hidden, with `isHidden` set to `true`; call [`makeKe
 
 `scene` isn't a scene object (a number, a string, another native object): `cannot construct UIWindow with these arguments`.
 
-Passing a scene the system has already destroyed doesn't throw, but the window won't be shown. **Not verified in the simulator.**
+Passing a scene the system has already destroyed doesn't throw, but the window won't be shown.
 
 ## Description
 

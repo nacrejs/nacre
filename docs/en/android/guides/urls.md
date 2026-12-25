@@ -37,8 +37,6 @@ console.log(headers.get('content-type'));
 - `api.example.com /v1/items`
 - `application/json`
 
-This code hasn't been run as a whole on a device. Every API it uses has been run in the acceptance tests.
-
 The code in each section below creates its own variables and doesn't reuse these.
 
 ## Taking a URL apart

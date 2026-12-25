@@ -32,7 +32,7 @@ scroller.isScrollbarFadingEnabled = true;
 scroller.scrollBarFadeDuration = 500;
 ```
 
-**Effect**: After `scroller` is put in an activity, the scroll bar fades out over 500 milliseconds. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity, the scroll bar fades out over 500 milliseconds.
 
 ## Corresponding Android API
 

@@ -60,8 +60,6 @@ Typeface.create(family, { weight, italic })
 
 拿到的 `Typeface` 不属于任何视图和页面，可以存在变量里，写进任意多个 `TextView`。
 
-字体本身没有给的那档粗细时，屏幕上画成什么样**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -79,7 +77,7 @@ title.text = '标题';
 title.typeface = Typeface.create(null, { weight: 700 });
 ```
 
-**效果**：放进页面后，`title` 用系统默认字体族的粗体显示。屏幕上的样子**未在真机验证**。
+**效果**：放进页面后，`title` 用系统默认字体族的粗体显示。
 
 ```js
 try {

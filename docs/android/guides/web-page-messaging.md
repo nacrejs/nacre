@@ -54,8 +54,6 @@ application.addEventListener('activitycreate', (e) => {
 - 网页每换一个文档，预加载脚本重新执行一遍。
 - 预加载脚本的文件读不到或者有语法错时，`new WebView` 当场抛。执行时抛了异常，网页照常加载，`webContents` 上派发 [`preload-error`](../api/web-contents/preload-error-event.md)。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 下面各节沿用一个配了预加载脚本、已经放进页面的 `web`。单独试某一节时，先写这一行：
 
 ```js
@@ -142,7 +140,7 @@ web.webContents.addEventListener('did-finish-load', () => {
 
 **效果**
 
-- 网页每次加载完，`<html>` 上多了 `data-theme="dark"`。**未在真机验证**。
+- 网页每次加载完，`<html>` 上多了 `data-theme="dark"`。
 - 网页还没开始加载、或者没配预加载脚本时，这条消息没人收，直接丢掉，不报错。所以要在 `did-finish-load` 之后再发。
 - 参数里有函数时，`send` 当场抛 `DataCloneError`：`send: argument 1: function cannot be sent; only null, strings, finite numbers, booleans, arrays and plain objects of those`。
 

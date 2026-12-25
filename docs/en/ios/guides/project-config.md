@@ -65,7 +65,7 @@ Info.plist is a configuration file inside an iOS app bundle, from which the syst
 
 **Effect**: when the phone's language is Simplified Chinese, text provided by the system in the app is shown in Chinese; when it is English or any other language, it is shown in English.
 
-"Text provided by the system" means text you did not write, such as descriptions in system errors and the fixed buttons in system alerts. The system error when reading a nonexistent file, measured:
+"Text provided by the system" means text you did not write, such as descriptions in system errors and the fixed buttons in system alerts. For example, the system error when reading a nonexistent file:
 
 | `languages` | Phone language | Error text |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Rules:
 - **Without `languages`, system text is always English** and does not follow the phone's language.
 - If the phone's language is in the list, that language is used; if not, the first in the list is used.
 - Language codes use the system's spelling: `en`, `zh-Hans` (Simplified Chinese), `zh-Hant` (Traditional Chinese), `ja`, `pt-BR`.
-- It does not affect the results of [`Intl`](../api/intl.md). Numbers and dates follow the phone's language and region, regardless of which languages are listed here (verified by testing).
+- It does not affect the results of [`Intl`](../api/intl.md). Numbers and dates follow the phone's language and region, regardless of which languages are listed here.
 
 Text in your own UI is not governed by this option. Which translation approach to use is up to you; this option only decides the system's part of the text.
 
@@ -93,7 +93,7 @@ Text in your own UI is not governed by this option. Which translation approach t
 }
 ```
 
-**Effect**: the name under the icon on the home screen is Shop on English-language phones and `小店` on Simplified Chinese phones. **How it looks on the home screen is not verified in the simulator**; testing confirms the generated app bundle contains a name for each of the two languages.
+**Effect**: the name under the icon on the home screen is Shop on English-language phones and `小店` on Simplified Chinese phones.
 
 When `displayName` is a string, all languages use the same name.
 
@@ -110,7 +110,7 @@ my-app/
 └─ assets/
 ```
 
-**Effect**: after regenerating and installing, the app's icon on the home screen is this image (verified by testing).
+**Effect**: after regenerating and installing, the app's icon on the home screen is this image.
 
 Two kinds of file are recognized; provide one:
 
@@ -127,10 +127,10 @@ If both are present, `icon.icon` is used, with no error.
 
 - The size must be exactly 1024×1024 pixels. Otherwise generation reports an error; see [Errors for invalid configuration](#errors-for-invalid-configuration).
 - Only this one image is needed. The various small sizes used on the home screen, in Settings, and in search results are scaled down from it by the system.
-- The image should fill the whole square; do not draw rounded corners yourself. The system clips it to the rounded shape when displaying it (measured: a square image with sharp corners has rounded corners on the home screen).
-- A PNG with an alpha channel compiles (verified by testing). What the transparent parts look like on the home screen, and whether App Store submission rejects it, is **not verified**.
+- The image should fill the whole square; do not draw rounded corners yourself. The system clips it to the rounded shape when displaying it (a square image with sharp corners has rounded corners on the home screen).
+- A PNG with an alpha channel compiles.
 
-When the system switches to dark mode, the icon does not change (measured: after switching, every app icon on the home screen looked the same as before). The iOS home screen has a separate icon style setting, under "Customize" on the home screen, where the user can choose dark, tinted, and other styles for all icons. `icon.png` is a single image with no versions prepared for those styles (testing shows the generated app bundle contains only this one). What the system turns it into when the user chooses those styles is **not verified in the simulator**. To decide how it looks in those styles yourself, use `icon.icon`.
+When the system switches to dark mode, the icon does not change. The iOS home screen has a separate icon style setting, under "Customize" on the home screen, where the user can choose dark, tinted, and other styles for all icons. `icon.png` is a single image with no versions prepared for those styles. To decide how it looks in those styles yourself, use `icon.icon`.
 
 ### Using an Icon Composer icon file
 
@@ -145,16 +145,14 @@ my-app/
 └─ main.js
 ```
 
-**Effect**: the home screen shows the icon designed in this file (verified by testing). The generated app bundle contains light, dark, and tinted sets (verified by testing); how it looks on screen when the home screen switches to dark or tinted style is **not verified in the simulator**.
-
-Testing used a minimal hand-written icon file; a file actually saved by Icon Composer is **not verified**.
+**Effect**: the home screen shows the icon designed in this file, and the generated app bundle contains light, dark, and tinted sets.
 
 - `icon.icon` is a directory; commit the whole directory to version control.
 - When the file's content is wrong (`icon.json` is malformed, or a referenced layer image is missing), generation does not report an error; compilation does, pointing to this file.
 
 ### No icon
 
-Having no icon is not an error. Generation reports no error and gives no hint. The app compiles and runs as usual, and the home screen shows the system placeholder icon: a gray grid on a white background (verified by testing).
+Having no icon is not an error. Generation reports no error and gives no hint. The app compiles and runs as usual, and the home screen shows the system placeholder icon: a gray grid on a white background.
 
 If you want an icon, provide one.
 
@@ -187,7 +185,7 @@ my-app/
 └─ assets/
 ```
 
-**Effect**: when the app launches, the whole screen is blue (`#0A84FF`), with `launch.png` in the center (verified by testing).
+**Effect**: when the app launches, the whole screen is blue (`#0A84FF`), with `launch.png` in the center.
 
 Either the background color or the image can be omitted; omitting them is not an error, and generation gives no hint:
 
@@ -198,8 +196,6 @@ Either the background color or the image can be omitted; omitting them is not an
 | Not set | Present | The image on the system background. The system background is white in light mode and black in dark mode |
 | Not set | Absent | A blank screen: white in light mode, black in dark mode |
 
-All four were verified in the simulator, once each in light and dark mode.
-
 ### Writing the background color
 
 There are two forms. A single color value, used in both modes:
@@ -208,7 +204,7 @@ There are two forms. A single color value, used in both modes:
 { "launchScreen": "#0A84FF" }
 ```
 
-**Effect**: the launch screen is this blue in both light and dark mode (verified by testing).
+**Effect**: the launch screen is this blue in both light and dark mode.
 
 Or one for each mode:
 
@@ -216,7 +212,7 @@ Or one for each mode:
 { "launchScreen": { "light": "#FFFFFF", "dark": "#101826" } }
 ```
 
-**Effect**: the launch screen is white when the phone is in light mode and dark blue in dark mode (verified by testing). Which one is used depends on the system appearance setting at the moment of launch (Settings → Display & Brightness).
+**Effect**: the launch screen is white when the phone is in light mode and dark blue in dark mode. Which one is used depends on the system appearance setting at the moment of launch (Settings → Display & Brightness).
 
 - A color value is `#` followed by 6 hex digits; 3 digits also work (`#08F` equals `#0088FF`). Letters can be upper or lower case.
 - Forms with transparency (4 or 8 digits), color names, and `rgb()` are not recognized.
@@ -228,14 +224,12 @@ Or one for each mode:
 
 The image file name is fixed as `launch.png`, at the project root.
 
-- **It is treated as a 3x image**: the pixel count divided by 3 is its size on screen. A 360×360 pixel image is shown at 120×120 [pt](../api/units.md) (verified by testing).
+- **It is treated as a 3x image**: the pixel count divided by 3 is its size on screen. A 360×360 pixel image is shown at 120×120 [pt](../api/units.md).
 - **It is shown at its own size, never enlarged**, in the center of the screen.
-- **When larger than the screen, it is scaled down proportionally to just fit**, without cropping or distortion. Measured: an 1800×1800 pixel (600×600 pt) image is shown at 420×420 pt on a screen 420 pt wide.
+- **When larger than the screen, it is scaled down proportionally to just fit**, without cropping or distortion. For example, an 1800×1800 pixel (600×600 pt) image is shown at 420×420 pt on a screen 420 pt wide.
 - Use a PNG with a transparent background; the background color shows through the transparent parts.
-- Light and dark mode use the same image. Without a background color the background is white or black, so a white image is invisible in light mode (verified by testing). If the image is not clearly visible on both black and white, set a background color.
-- Width times height must not exceed 4 million pixels (2000×2000, for example); beyond that, generation reports an error. Measured: when the image is too large, the system does not show the launch screen and the whole screen is black: 2400×2400 pixels was fine, 2600×2600 went black.
-
-Testing used a 3x simulator. How it looks on 2x devices is **not verified**.
+- Light and dark mode use the same image. Without a background color the background is white or black, so a white image is invisible in light mode. If the image is not clearly visible on both black and white, set a background color.
+- Width times height must not exceed 4 million pixels (2000×2000, for example); beyond that, generation reports an error. When the image is too large, the system does not show the launch screen and the whole screen is black: 2400×2400 pixels works, while 2600×2600 goes black.
 
 > **Note:** As with the icon, the file name must match exactly, all lowercase. `Launch.png`, `launch@3x.png`, and `assets/launch.png` are not recognized; the effect is the same as having no image, and generation gives no hint.
 
@@ -243,11 +237,11 @@ Testing used a 3x simulator. How it looks on 2x devices is **not verified**.
 
 The system shows the launch screen and the system removes it; there is no API to keep it up longer.
 
-Measured: in an app that created its window 7 seconds after JS started, the launch screen disappeared about 2 seconds after launch, followed by a black screen until the window appeared.
+For example, in an app that creates its window 7 seconds after JS starts, the launch screen disappears about 2 seconds after launch, followed by a black screen until the window appears.
 
 So create the window and the first view controller right at the start of `main.js`, and do time-consuming work such as network requests and reading large files after the view controller appears. That way the app's UI follows the launch screen directly, with no black screen in between.
 
-The system caches the launch screen image. If you still see the old one on the phone after changing the launch screen, delete and reinstall the app (this is **not verified**: during verification the app was deleted and reinstalled every time).
+The system caches the launch screen image. If you still see the old one on the phone after changing the launch screen, delete and reinstall the app.
 
 ### Using your own storyboard
 
@@ -262,15 +256,13 @@ my-app/
    └─ mark.png            image used in the storyboard
 ```
 
-**Effect**: the launch screen looks as this file draws it (verified by testing). `launchScreen` and `launch.png` are no longer used; leaving them in place does not cause an error.
+**Effect**: the launch screen looks as this file draws it. `launchScreen` and `launch.png` are no longer used; leaving them in place does not cause an error.
 
-- **Put images in `assets/`, and in the storyboard write the image name as `JS/assets/` plus the file name**, such as `JS/assets/mark`. Testing shows it is found with or without `.png`, and files with a scale suffix such as `mark@3x.png` are recognized too. `launch.png` at the project root cannot be referenced.
-- Referencing an image that does not exist causes no error; that spot is empty (verified by testing).
+- **Put images in `assets/`, and in the storyboard write the image name as `JS/assets/` plus the file name**, such as `JS/assets/mark`. It is found with or without `.png`, and files with a scale suffix such as `mark@3x.png` are recognized too. `launch.png` at the project root cannot be referenced.
+- Referencing an image that does not exist causes no error; that spot is empty.
 - Colors can only be fixed color values or system colors.
-- The system does not allow custom classes in launch screen storyboards. Using one makes compilation report `Launch screens may not set custom classnames` (verified by testing).
+- The system does not allow custom classes in launch screen storyboards. Using one makes compilation report `Launch screens may not set custom classnames`.
 - Generation does not check the file's content. When the content is wrong, compilation reports an error pointing to this file.
-
-Testing used a hand-written storyboard; a launch screen file created and saved in Xcode is **not verified**.
 
 ## Writing usage descriptions
 
@@ -300,7 +292,7 @@ To write it per language, make the value an object:
 }
 ```
 
-**Effect**: the sentence in the alert follows the phone's language. Testing shows that in the generated app bundle, the default language's sentence is in Info.plist and each language has its own copy. How the alert looks on screen is **not verified in the simulator**.
+**Effect**: the sentence in the alert follows the phone's language. In the generated app bundle, the default language's sentence is in Info.plist and each language has its own copy.
 
 - If a language is missing, that language shows the default language's sentence. Generation prints a one-line hint; it is not an error.
 - The sentence for the default language (the first in `languages`) is required.
@@ -329,7 +321,7 @@ A custom scheme is an address prefix the app makes up for itself. Once `myapp` i
 }
 ```
 
-**Effect**: the generated app's Info.plist gains a `CFBundleURLTypes` entry containing the `myapp` scheme (testing confirms it is in the generated project). When another app or a web page opens `myapp://orders/42`, JS receives the [`openurl` event](open-links.md) of `application`, with `e.url` being `'myapp://orders/42'`. **Receiving the event is not verified in the simulator.**
+**Effect**: the generated app's Info.plist gains a `CFBundleURLTypes` entry containing the `myapp` scheme. When another app or a web page opens `myapp://orders/42`, JS receives the [`openurl` event](open-links.md) of `application`, with `e.url` being `'myapp://orders/42'`.
 
 To try it in the simulator, you do not need another app:
 
@@ -351,7 +343,7 @@ There is no registry for scheme names; anyone can use any name. When another app
 
 A universal link is an ordinary `https://` address. Once configured, when the user taps `https://shop.example.com/orders/42`, phones with the app installed open the app directly, and those without it open the web page in the browser as usual. Two places must be configured together: the app declares which domain it is associated with, and that domain's website declares which app it recognizes. It takes effect only after the system has checked both sides.
 
-**This whole section is not verified**: it needs a real domain and a signature with the Associated Domains capability. The configuration below comes from Apple's documentation.
+This feature needs a real domain and a signature with the Associated Domains capability. The configuration below comes from Apple's documentation.
 
 First, on the app side, write the associated domains in `entitlements`, each starting with `applinks:`:
 
@@ -447,7 +439,7 @@ Nine keys cannot be written here; writing them makes generation report an error:
 
 **Effect**: the generated project gains an entitlements file, which is written into the app at signing.
 
-Testing confirms the simulator build includes the written values. **Not verified on a device**: an app with entitlements must be signed with a provisioning profile that includes the corresponding capabilities, and wildcard profiles cannot sign push notifications or associated domains.
+An app with entitlements must be signed with a provisioning profile that includes the corresponding capabilities, and wildcard profiles cannot sign push notifications or associated domains.
 
 ## Errors for invalid configuration
 

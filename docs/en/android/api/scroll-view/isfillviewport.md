@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`: the content is as tall as it is, and when it is shorter than the `ScrollView` the space below is left empty.
 - Writes are converted with `Boolean()`.
 - When it is `true`, content that is taller than the `ScrollView` is not affected and scrolls as usual.
-- How it looks on screen after setting it to `true` is **not verified on a device**.
 
 ## Examples
 
@@ -29,7 +28,7 @@ scroller.contentView = screen;
 scroller.isFillViewport = true;
 ```
 
-**Effect**: After `scroller` is put in an activity, even if `screen` holds only a few lines of text, its background color extends to the bottom edge of `scroller`. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity, even if `screen` holds only a few lines of text, its background color extends to the bottom edge of `scroller`.
 
 ## Corresponding Android API
 

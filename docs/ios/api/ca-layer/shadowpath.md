@@ -15,10 +15,10 @@ native: CALayer.shadowPath
 - 默认值是 `null`：阴影按图层里画出来的内容的轮廓生成，见 [`shadowOpacity`](shadowopacity.md)。
 - 路径里的坐标按图层自己的坐标系算，原点在图层左上角，单位 [pt](../units.md)。
 - 读出来的是写进去的那个对象。写 `null` 去掉路径，阴影回到按内容生成。
-- **写入之后再修改这条路径，阴影不会变。** 图层保存的是写入那一刻的形状。改完路径后要再赋值一次。**未在真机验证。**
+- **写入之后再修改这条路径，阴影不会变。** 图层保存的是写入那一刻的形状。改完路径后要再赋值一次。
 - 图层的大小变了，路径不会跟着变。卡片的大小会变时，在大小变了之后按新的 `bounds` 重新写一次。
 - 阴影的颜色、不透明度、模糊范围和偏移仍然由 [`shadowColor`](shadowcolor.md)、[`shadowOpacity`](shadowopacity.md)、[`shadowRadius`](shadowradius.md)、[`shadowOffset`](shadowoffset.md) 决定。`shadowOpacity` 是 0 时，有路径也看不到阴影。
-- 按 Apple 的文档，给出路径之后系统不用再从内容算阴影的形状，绘制通常更快；图层没有底色、没有内容时也照路径画出阴影。屏幕上的效果**未在真机验证**。
+- 按 Apple 的文档，给出路径之后系统不用再从内容算阴影的形状，绘制通常更快；图层没有底色、没有内容时也照路径画出阴影。
 
 ### 写错时
 
@@ -36,7 +36,7 @@ TypeError: shadowPath needs a UIBezierPath or null
 TypeError: shadowPath needs a native object or null, got "M0 0"
 ```
 
-出错时属性保持原值（实测）。
+出错时属性保持原值。
 
 ## 示例
 
@@ -56,7 +56,7 @@ const path = card.layer.shadowPath;
 console.log(path !== null && path.bounds.width);
 ```
 
-**效果**：控制台输出 `280`。卡片下方是一片圆角矩形的阴影，向下偏 4 pt。**阴影的样子未在真机验证。**
+**效果**：控制台输出 `280`。卡片下方是一片圆角矩形的阴影，向下偏 4 pt。
 
 ## 对应的 iOS API
 

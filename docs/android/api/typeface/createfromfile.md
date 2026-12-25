@@ -37,7 +37,7 @@ Typeface.createFromFile(path)
 ## 说明
 
 - 文件在、但不是字体时不抛异常：返回一个 `Typeface`，用它的文字画成系统默认的字体。
-- 项目 `assets/` 里的字体用 [`Typeface.createFromAsset()`](createfromasset.md) 读。[`application.fileSystem.assets`](../file-system/assets.md) 拼出来的路径不是手机上真的文件，传给这个方法读不到，抛 `RuntimeException`。**未在真机验证。**
+- 项目 `assets/` 里的字体用 [`Typeface.createFromAsset()`](createfromasset.md) 读。[`application.fileSystem.assets`](../file-system/assets.md) 拼出来的路径不是手机上真的文件，传给这个方法读不到，抛 `RuntimeException`。
 - 推荐读一次，存在变量里，每个要用它的 `TextView` 都写这同一个对象。字体对象不可变，可以同时给任意多个视图用。
 - 要同一个字体的粗体、斜体，以读出来的字体为 `family` 调 [`Typeface.create()`](create.md)。
 
@@ -68,8 +68,6 @@ application.addEventListener('activitycreate', async (e) => {
 
 - 第一次打开 App 时，下载字体存进 `files` 目录；以后再打开，直接读这个文件。
 - 字体读出来之后，页面上的 `Nacre` 换成 `brand.ttf` 里的字体。
-
-这段代码没有作为一个整体在真机上运行过。读 `files` 目录里的字体，写进 `TextView` 之后排出来和用 `createFromAsset()` 读同一个字体一样高，在验收用例里运行过。
 
 ```js
 try {

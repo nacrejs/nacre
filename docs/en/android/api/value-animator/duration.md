@@ -17,7 +17,7 @@ A number, 0 or greater.
 - With repetition, every pass takes this long. [`startDelay`](startdelay.md) is not included.
 - The actual duration is also multiplied by the system's animator duration scale, [`application.animatorDurationScale`](../application/animatordurationscale.md). With a scale of 0 the animation ends as soon as it starts.
 - It is rounded to a whole millisecond when handed to the system, and what you read back is still the number you wrote.
-- A new value written during playback takes effect on the next play. The effect of changing it during playback on the current play is **not verified on a device**.
+- A new value written during playback takes effect on the next play.
 
 ### Invalid values
 

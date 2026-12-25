@@ -9,7 +9,7 @@ native: UIImagePickerControllerMediaEvent.cropRect
 
 ## 值
 
-[`CGRect`](../cg-rect.md) 或 `null`。没开 [`allowsEditing`](../ui-image-picker-controller/allowsediting.md) 时是 `null`。数值的单位**未验证**。
+[`CGRect`](../cg-rect.md) 或 `null`。没开 [`allowsEditing`](../ui-image-picker-controller/allowsediting.md) 时是 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
 - 用 [`new`](constructor.md) 创建时没给，是 `null`。
@@ -25,7 +25,7 @@ picker.addEventListener('pick', (e) => {
 });
 ```
 
-**效果**：拍好并裁剪之后，输出裁剪框的宽和高。**未验证。**
+**效果**：拍好并裁剪之后，输出裁剪框的宽和高。
 
 ## 对应的 iOS API
 

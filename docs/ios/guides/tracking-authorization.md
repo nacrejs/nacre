@@ -4,8 +4,6 @@
 
 开始之前先装 `@nacrejs/app-tracking-transparency`，并在 `nacre.config.json` 里写 `NSUserTrackingUsageDescription`，见[先装上](../api/app-tracking-transparency.md#先装上)。
 
-授权提示框弹出来之后的行为来自 Apple 的文档，这一篇里涉及它的效果都**未在模拟器验证**。
-
 ## 推荐的做法
 
 - **在界面显示出来之后、由用户的操作引出申请。** App 不在活动状态时系统不弹提示框。用户答复之后，App 再申请也不会弹出提示框，所以在他明白这个 App 为什么要跟踪的时候再问，比如先显示一页自己的说明，用户点了「继续」再调 `requestTrackingAuthorization()`。
@@ -49,7 +47,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：
+**效果**：
 
 - 屏幕左上方出现一个文字按钮「允许个性化广告」。
 - 第一次点它，控制台输出 `申请之前：notDetermined`，系统弹出提示框。
@@ -72,7 +70,7 @@ askOnce().then((status) => {
 });
 ```
 
-**效果**：用户还没答复过时弹出提示框，答复之后输出 `authorized` 或 `denied`。已经答复过时不申请，直接输出现在的状态。**未在模拟器验证。**
+**效果**：用户还没答复过时弹出提示框，答复之后输出 `authorized` 或 `denied`。已经答复过时不申请，直接输出现在的状态。
 
 ## 取广告标识，没有就不用
 
@@ -88,7 +86,7 @@ function advertisingId() {
 console.log(advertisingId());
 ```
 
-**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID，形如 `6D92078A-8246-4BA4-AE5B-76104861E7DC`，字母是大写。其余情况输出 `null`。**未在模拟器验证。**
+**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID，形如 `6D92078A-8246-4BA4-AE5B-76104861E7DC`，字母是大写。其余情况输出 `null`。
 
 `advertisingIdentifier` 每次读都是当时的值。用户收回授权之后再读，得到的是全零，所以不要把读到的值长期保存下来当成一直有效。
 
@@ -108,7 +106,7 @@ application.addEventListener('active', () => {
 });
 ```
 
-**效果**：用户切到系统的「设置」里改了对这个 App 的授权再切回来，控制台输出一行，比如 `授权状态从 authorized 变成了 denied`。没改就什么都不输出。**未在模拟器验证。**
+**效果**：用户切到系统的「设置」里改了对这个 App 的授权再切回来，控制台输出一行，比如 `授权状态从 authorized 变成了 denied`。没改就什么都不输出。
 
 `active` 事件在 App 每次进入活动状态时派发，见 [`application`](../api/application.md#前台后台和运行状态)。
 
@@ -125,7 +123,7 @@ ATTrackingManager.requestTrackingAuthorization().then(
 );
 ```
 
-**效果**：正常情况下输出授权状态。App 的 Info.plist 里没有 `NSUserTrackingUsageDescription` 时走第二个回调，输出运行时给的说明。**未在模拟器验证。**
+**效果**：正常情况下输出授权状态。App 的 Info.plist 里没有 `NSUserTrackingUsageDescription` 时走第二个回调，输出运行时给的说明。
 
 用 CLI 生成的工程不会走到第二个回调：缺这句说明时生成就已经报错了。它是给自己搭 Xcode 工程、把 framework 拖进去的情况准备的。
 

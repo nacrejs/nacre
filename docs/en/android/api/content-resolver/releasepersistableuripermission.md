@@ -48,12 +48,12 @@ None (`undefined`). It completes on the spot; it doesn't return a `Promise`.
 
 **`DOMException`**
 
-- No grant is kept for this address, `NotAllowedError`: `releasePersistableUriPermission: this App may not do this: <address>`. `cause` is an `Error` whose `cause.name` is `'SecurityException'`. **Not verified on a device.**
+- No grant is kept for this address, `NotAllowedError`: `releasePersistableUriPermission: this App may not do this: <address>`. `cause` is an `Error` whose `cause.name` is `'SecurityException'`.
 - Another reason, `OperationError`: `releasePersistableUriPermission: the provider refused: <address>`.
 
 ## Description
 
-Whether the App can still read the address during the current process after giving the grant back is **not verified on a device**. When the user changes their avatar, for example, give back the old address's grant first, then keep the new one.
+When the user changes their avatar, for example, give back the old address's grant first, then keep the new one.
 
 ## Examples
 
@@ -67,7 +67,7 @@ for (const p of resolver.persistedUriPermissions) {
 console.log(resolver.persistedUriPermissions.length);
 ```
 
-**Result**: The console prints `0`. **Not verified on a device.**
+**Result**: The console prints `0`.
 
 ## Corresponding Android API
 

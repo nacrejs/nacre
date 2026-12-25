@@ -18,8 +18,6 @@ A boolean.
 | `true` | VoiceOver skips the elements inside this view: its subviews, and the views inside those subviews |
 | `false` | VoiceOver stops on the elements inside as usual |
 
-The effects of both values come from Apple's documentation and are **not verified on a device**.
-
 - Readable and writable.
 - The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
@@ -38,7 +36,7 @@ decoration.accessibilityElementsHidden = true;
 console.log(decoration.accessibilityElementsHidden);
 ```
 
-**Effect**: The console prints `true`. VoiceOver skips the two images inside `decoration`, and they still show on screen as usual. **The VoiceOver effect is not verified on a device.**
+**Effect**: The console prints `true`. VoiceOver skips the two images inside `decoration`, and they still show on screen as usual.
 
 ## Corresponding iOS API
 

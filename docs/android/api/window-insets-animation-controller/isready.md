@@ -24,7 +24,7 @@ ctrl.finish(false);
 console.log(ctrl.isReady);
 ```
 
-**结果**：先输出 `true`，调用 `finish(false)` 后输出 `false`。**未在真机验证。**
+**结果**：先输出 `true`，调用 `finish(false)` 后输出 `false`。
 
 ## 对应的 Android API
 

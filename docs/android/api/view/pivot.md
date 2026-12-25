@@ -20,7 +20,6 @@ native: "android.view.View#setPivotX"
 - 可写：是。视图自由时也能写。
 - 默认值：`null`，中心点在视图的正中，视图大小变了也跟着在正中。
 - `x`、`y` 可以是小数和负数，也可以在视图外面。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -41,7 +40,7 @@ needle.rotation = 30;
 console.log(JSON.stringify(needle.pivot));
 ```
 
-**结果**：控制台输出 `{"x":0,"y":0}`。放进页面后，`needle` 绕自己的左上角顺时针转 30°。**未在真机验证。**
+**结果**：控制台输出 `{"x":0,"y":0}`。放进页面后，`needle` 绕自己的左上角顺时针转 30°。
 
 ```js
 const needle2 = new View();

@@ -12,7 +12,7 @@ native: NSShadow.shadowColor
 [`UIColor`](../ui-color.md) | `null`。
 
 - 可读，可写。
-- 默认值是三分之一不透明的黑色 `UIColor`（验收用例验证过读回来是 `UIColor` 对象）。
+- 默认值是三分之一不透明的黑色 `UIColor`，读回来是一个 `UIColor` 对象。
 - 写 `null` 之后不画阴影。
 
 ### 写错时

@@ -24,7 +24,7 @@ None (`undefined`).
 ### Exceptions
 
 - If the animation hasn't started yet, `animations` runs during this call, and an exception thrown inside it propagates unchanged to the caller.
-- When the system refuses the call (for example when [`isInterruptible`](isinterruptible.md) is `false`), it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `pauseAnimation: the system refused (…)`. **Not verified in the simulator.**
+- When the system refuses the call (for example when [`isInterruptible`](isinterruptible.md) is `false` while running, measured), it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`.
 
 ## Description
 

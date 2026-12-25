@@ -24,7 +24,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.providesAppNotificationSettings);
 ```
 
-**效果**：申请授权时带了 `'providesAppNotificationSettings'` 输出 `true`，否则输出 `false`。**未在模拟器验证。**
+**效果**：申请授权时带了 `'providesAppNotificationSettings'` 输出 `true`，否则输出 `false`。
 
 ## 对应的 iOS API
 

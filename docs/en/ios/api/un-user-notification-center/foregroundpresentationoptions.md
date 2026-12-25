@@ -25,7 +25,6 @@ An array of names; several can be given at once:
 - Applies to all notifications; it cannot apply to only one notification or one kind.
 - Only the app itself changes it, so there is no change notification.
 - The value lives only in memory and is `[]` every time the app launches, so set it on every launch. Setting it in the `sceneconnect` callback of `application` is recommended: that is guaranteed to have run before the UI appears.
-- The effect on screen is **not verified in the simulator**.
 
 This property is **set in advance**: at the moment a notification arrives, the system acts on its value without waiting for JS event listeners. So you cannot decide in a `notification` listener whether that notification is shown; by then it has been decided. To decide based on the current UI, change this property when the UI changes.
 
@@ -56,7 +55,7 @@ application.addEventListener('sceneconnect', () => {
 });
 ```
 
-**Effect**: the console logs `sound, list, banner`. From then on, notifications that arrive while the app is open slide a banner down from the top, play a sound, and stay in Notification Center (**not verified in the simulator**).
+**Effect**: the console logs `sound, list, banner`. From then on, notifications that arrive while the app is open slide a banner down from the top, play a sound, and stay in Notification Center.
 
 ## Corresponding iOS API
 

@@ -34,11 +34,11 @@ None (`undefined`).
 - `withSubviewAtIndex` not given: `exchangeSubviewAtIndex needs { withSubviewAtIndex }`.
 - An index doesn't convert to a finite number: `exchangeSubviewAtIndex must be a finite number, got …` (for the second index, `withSubviewAtIndex must be …`).
 
-The result when an index is out of range is **not verified in the simulator**.
+When an index is out of range, the call is silently ignored without throwing and `subviews` order stays unchanged.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator; its effect is **not verified in the simulator**.
+Swapping and out-of-range behavior are verified in simulator acceptance.
 
 ## Examples
 
@@ -53,7 +53,7 @@ page.exchangeSubviewAtIndex(0, { withSubviewAtIndex: 1 });
 console.log(page.subviews[0] === b);
 ```
 
-**Result**: Prints `true`; `b` has moved below `a`. **Not verified in the simulator.**
+**Result**: Prints `true`; `b` has moved below `a`.
 
 ## Corresponding iOS API
 

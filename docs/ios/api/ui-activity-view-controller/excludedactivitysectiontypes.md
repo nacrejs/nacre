@@ -17,7 +17,7 @@ native: UIActivityViewController.excludedActivitySectionTypes
 
 - 可读，可写。
 - 默认值是空数组，一个分区也不隐藏。
-- 在弹出之前设好。面板已经在屏幕上之后再改，有没有效果**未在模拟器验证**。
+- 在弹出之前设好。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ### 写错时
@@ -32,7 +32,7 @@ const sheet = new UIActivityViewController(['一段文字']);
 sheet.excludedActivitySectionTypes = ['peopleSuggestions'];
 ```
 
-**效果**（**未在模拟器验证**）：弹出的面板顶部不再显示系统推荐的联系人。
+**效果**：弹出的面板顶部不再显示系统推荐的联系人。
 
 ## 对应的 iOS API
 

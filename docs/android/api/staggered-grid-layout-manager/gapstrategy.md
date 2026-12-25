@@ -20,7 +20,6 @@ native: "androidx.recyclerview.widget.StaggeredGridLayoutManager#setGapStrategy"
 - 可写：是。随时能写，读回的是写进去的值。
 - 默认值：`'moveItemsBetweenSpans'`。
 - 用着它的列表在页面上时，改了马上生效。
-- 两个取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

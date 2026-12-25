@@ -46,7 +46,7 @@ const label = new UILabel();
 label.attributedText = new NSAttributedString('With shadow', { shadow });
 ```
 
-**Effect** (not verified in the simulator): 1 pt below the text is a faint black shadow with blurred edges.
+**Effect**: 1 pt below the text is a faint black shadow with blurred edges.
 
 ## Corresponding iOS API
 

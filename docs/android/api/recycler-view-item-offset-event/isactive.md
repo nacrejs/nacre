@@ -13,7 +13,7 @@ native: "androidx.recyclerview.widget.ItemTouchHelper.Callback#onChildDraw"
 
 - 只读。给它赋值抛 `TypeError`。
 - `true`：手指还按在屏幕上，格子跟着手指走。
-- `false`：手指已经松开，格子在做松手后的动画。在 Pixel 6（Android 17）上，长按拖动一项再松手，先收到 `isActive` 是 `true` 的 `itemdragmove`，松手后格子落到新位置的动画里收到的是 `false`。划动时没划够弹回原位、划走时滑出屏幕的动画里也是 `false`，**未在真机验证**。
+- `false`：手指已经松开，格子在做松手后的动画。在 Pixel 6（Android 17）上，长按拖动一项再松手，先收到 `isActive` 是 `true` 的 `itemdragmove`，松手后格子落到新位置的动画里收到的是 `false`。划动时没划够弹回原位、划走时滑出屏幕的动画里也是 `false`。
 - 用 [`new`](constructor.md) 创建时没给，是 `false`。
 
 ## 示例

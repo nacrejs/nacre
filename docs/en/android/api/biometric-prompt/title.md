@@ -14,7 +14,7 @@ A string, not empty.
 - Readable: yes. It reads the `title` given at creation, converted with `String()`: giving `5` reads `'5'`.
 - Writable: no. Assigning to it throws `TypeError`. It can't change after creation; to use another title, create a new `BiometricPrompt`.
 - No default: it must be given at creation; see the [constructor](constructor.md).
-- When the dialog is shown, it appears at the top of the dialog. **Not verified on a device.**
+- When the dialog is shown, it appears at the top of the dialog.
 
 ## Examples
 

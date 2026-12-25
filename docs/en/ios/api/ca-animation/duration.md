@@ -13,7 +13,7 @@ A number, in seconds.
 
 - Readable and writable.
 - The default is `0`.
-- **0 does not mean "no animation".** When added to a layer, 0 is replaced with the current [transaction](../ca-transaction.md)'s duration, which is the iOS default of 0.25 seconds if never set. **Not verified in the simulator.**
+- **0 does not mean "no animation".** When added to a layer, 0 is replaced with the current [transaction](../ca-transaction.md)'s duration, which is the iOS default of 0.25 seconds if never set.
 - When [`autoreverses`](autoreverses.md) is `true`, one play-through takes twice `duration`.
 - An animation inside a [`CAAnimationGroup`](../ca-animation-group.md) without a `duration` uses the group's duration.
 - For [`CASpringAnimation`](../ca-spring-animation.md), how long the spring takes to settle is computed from physical quantities; read [`settlingDuration`](../ca-spring-animation/settlingduration.md).

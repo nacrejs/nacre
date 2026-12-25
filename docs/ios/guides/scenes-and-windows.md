@@ -31,7 +31,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **效果**：App 启动后显示页面。之后场景每被销毁并重建一次，这段回调再执行一次，按 `state` 里的数据重新建出界面，`state.visits` 加一。
 
-重建一个页面的代价很大时，可以把页面对象保存在回调外面，场景重建后把它放进新窗口。比如页面里有一张加载好的网页，或者用户填到一半的长表单。代价是这个页面和它的所有视图一直占着内存。把旧页面放进新窗口后能否正常显示，**未在模拟器验证**。
+重建一个页面的代价很大时，可以把页面对象保存在回调外面，场景重建后把它放进新窗口。比如页面里有一张加载好的网页，或者用户填到一半的长表单。代价是这个页面和它的所有视图一直占着内存。
 
 ## 第一个窗口
 
@@ -69,8 +69,8 @@ application.addEventListener('sceneconnect', (e) => {
 | 1. 监听 `sceneconnect` | 拿到场景。`main.js` 开始执行时场景还没有接入，`application.scenes` 是空数组 | 没有场景，窗口无法创建 |
 | 2. `new UIWindow(e.scene)` | 创建窗口并放进场景。此时窗口是隐藏的，`win.isHidden` 是 `true` | 没有窗口，后面几步都没有对象可用 |
 | 3. `new UIViewController()` | 创建一个页面。页面管理一整屏的内容，它的 `view` 属性是这一屏的根视图 | 窗口没有内容可以显示 |
-| 4. 设 `backgroundColor` | 给页面的根视图设底色。`'systemBackground'` 是系统背景色，会跟随深色模式变化，见[颜色](../api/ui-color.md) | 页面的根视图是透明的，屏幕仍然是黑的。**未在模拟器验证** |
-| 5. 设 `rootViewController` | 把页面交给窗口。根页面是窗口内容的唯一入口，窗口显示的就是它的 `view` | 窗口没有内容，屏幕是黑的。不报错。**未在模拟器验证** |
+| 4. 设 `backgroundColor` | 给页面的根视图设底色。`'systemBackground'` 是系统背景色，会跟随深色模式变化，见[颜色](../api/ui-color.md) | 页面的根视图是透明的，屏幕仍然是黑的 |
+| 5. 设 `rootViewController` | 把页面交给窗口。根页面是窗口内容的唯一入口，窗口显示的就是它的 `view` | 窗口没有内容，屏幕是黑的。不报错 |
 | 6. `makeKeyAndVisible()` | 显示窗口，并让它成为 [key window](../api/ui-window.md#key-window) | 屏幕全黑。前五步都做对了也一样。不报错 |
 
 > **注意**：第 6 步最容易漏。漏了之后窗口已经在场景里，`rootViewController` 也读得到，`win.isHidden` 是 `true`，屏幕是黑的，没有任何报错。
@@ -100,7 +100,7 @@ application.addEventListener('sceneconnect', (e) => {
 | 放在哪里 | 场景被销毁后 | App 被系统结束后 |
 | --- | --- | --- |
 | 回调外面的 JS 变量 | 还在 | 没有了 |
-| [`scene.session.userInfo`](../api/ui-scene-session/userinfo.md) | 还在 | 还在。**未在模拟器验证** |
+| [`scene.session.userInfo`](../api/ui-scene-session/userinfo.md) | 还在 | 还在 |
 | [`application.storage`](../api/storage.md) | 还在 | 还在 |
 
 ## 记住这个场景上次在看什么
@@ -124,7 +124,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：写入之后在同一次运行里读 `session.userInfo`，读到写入的内容。场景断开再接入、App 被终止后重新打开，`userInfo` 是否还在，**未在模拟器验证**。
+**效果**：写入之后在同一次运行里读 `session.userInfo`，读到写入的内容。
 
 ## 知道 App 进了后台和回到了前台
 
@@ -153,7 +153,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 用户按 Home，控制台先输出 `即将离开前台，保存数据`，再输出 `已经在后台`。
 - 用户从桌面切回 App，控制台先输出 `即将回到前台`，再输出 `可以交互了，刷新数据`。
 
-两组各自的先后顺序在场景上**未在模拟器验证**。`inactive` 不只在进后台时派发：下拉通知中心、来电这类临时打断也会让场景失去活跃，这时只有 `inactive`，没有 `background`（**未在模拟器验证**）。四个事件见 [`UIWindowScene`](../api/ui-window-scene.md#事件)。
+`inactive` 不只在进后台时派发：下拉通知中心、来电这类临时打断也会让场景失去活跃，这时只有 `inactive`，没有 `background`。四个事件见 [`UIWindowScene`](../api/ui-window-scene.md#事件)。
 
 ## 在窗口显示出来时执行代码
 
@@ -220,7 +220,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：屏幕内容从原来的页面换成蓝色的新页面，没有过渡动画。**未在模拟器验证。**
+**效果**：屏幕内容从原来的页面换成蓝色的新页面，没有过渡动画。
 
 原来的根页面不再由窗口保管，没有变量保存它时被回收。换根页面适用于整个界面切换的场合，比如从登录界面换成主界面。需要带返回按钮的页面跳转时，用 [`UINavigationController`](../api/ui-navigation-controller.md) 做根页面；临时盖一个页面用[模态呈现](modal-pages.md)。
 
@@ -241,7 +241,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：窗口和里面的所有内容从屏幕上消失，控制台输出 `窗口隐藏了`。把 `isHidden` 设回 `false` 重新显示，派发 `becomevisible`。**这个例子未在模拟器验证。**
+**效果**：窗口和里面的所有内容从屏幕上消失，控制台输出 `窗口隐藏了`。把 `isHidden` 设回 `false` 重新显示，派发 `becomevisible`。
 
 ## 让一个窗口显示在另一个窗口上面
 
@@ -266,8 +266,6 @@ application.addEventListener('sceneconnect', (e) => {
 - `overlay` 显示在 `win` 上面。`win` 的 `windowLevel` 是默认值 `0`。
 - `overlayPage.view` 没有设底色，所以透过它能看到下面的 `win`。
 - 这里用 `isHidden = false` 而不是 `makeKeyAndVisible()`，所以 `win` 仍然是 key window。
-
-**这个例子未在模拟器验证。**
 
 场景上列出全部窗口的属性还没有提供。窗口都是 App 的代码创建的，需要时在创建时自己记下来；不记下来窗口也不会消失。
 

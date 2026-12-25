@@ -26,7 +26,7 @@ new UISpringTimingParameters({ duration, bounce[, initialVelocity] })
 
 **`options.mass`**、**`options.stiffness`**、**`options.damping`**
 
-按物理量描述弹簧：挂着的物体的质量、弹簧的刚度、阻尼系数。三个必须一起给。用这种写法时，动画用多长时间由弹簧决定，不看 `UIViewPropertyAnimator` 的时长。这一条来自 iOS 的定义，**未在模拟器验证**。
+按物理量描述弹簧：挂着的物体的质量、弹簧的刚度、阻尼系数。三个必须一起给。用这种写法时，动画用多长时间由弹簧决定，不看 `UIViewPropertyAnimator` 的时长。这一条来自 iOS 的文档定义。
 
 **`options.duration`**、**`options.bounce`**
 
@@ -54,7 +54,7 @@ new UISpringTimingParameters({ duration, bounce[, initialVelocity] })
 
 **`RangeError`**
 
-系统不接受这组值：`UISpringTimingParameters: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些值会被拒绝。
+系统不接受这组值：`UISpringTimingParameters: the system refused (…)`，括号里是系统给的原因。
 
 ## 示例
 

@@ -31,7 +31,6 @@ None.
 - The value stays at the moment of cancellation: [`animatedValue`](../value-animator/animatedvalue.md) is the midway value, and the view property changed by an `ObjectAnimator` also stays midway and doesn't change afterward.
 - An animation whose [`repeatCount`](../value-animator/repeatcount.md) is `Infinity` can only be stopped this way.
 - After cancellation [`isRunning`](../value-animator/isrunning.md) is `false`, and you can call `start()` again to play from the beginning.
-- The effect of calling `cancel()` when nothing is playing is **not verified on a device**.
 
 ## Examples
 

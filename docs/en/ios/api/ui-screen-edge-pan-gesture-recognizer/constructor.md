@@ -41,7 +41,7 @@ fromRight.addEventListener('began', () => {
 page.addGestureRecognizer(fromRight);
 ```
 
-**Effect**: when `page` fills the screen, dragging a finger left from the right edge of the screen logs `Dragged in from the right edge`. A drag that starts in the middle of the screen logs nothing. **Not verified in the simulator.**
+**Effect**: when `page` fills the screen, dragging a finger left from the right edge of the screen logs `Dragged in from the right edge`. A drag that starts in the middle of the screen logs nothing.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,7 @@ A number between 0 and 1, without a unit.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - Updated to the value of that moment before each event is dispatched. If you hold the animation object and read it elsewhere, you get the value at the most recent event.
-- On a Pixel 6 (Android 17, Gboard), when the keyboard pops up, it is 1 at `prepare` and `start`. The values of the frames during the animation are **not verified on a device**.
+- On a Pixel 6 (Android 17, Gboard), when the keyboard pops up, it is 1 at `prepare` and `start`.
 
 ## Examples
 

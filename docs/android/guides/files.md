@@ -55,8 +55,6 @@ main().catch((err) => {
 - 接着输出 `大小: 12 字节`。两个汉字各占 3 字节，其余 6 个字符各占 1 字节。
 - App 的进程结束后再打开，`files/notes/first.txt` 还在。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 下面各节的代码都写在一个 `async` 函数里，用到 `fs`。单独试某一节时，先写这一行：
 
 ```js
@@ -73,7 +71,7 @@ Android 给每个 App 一块自己的存储空间，里面有几个用途固定�
 | [`noBackupFiles`](../api/file-system/nobackupfiles.md) | 只对这台手机有意义的：这台手机专用的标识、能重新拿到的登录状态 | 不会 | 不进入 |
 | [`cache`](../api/file-system/cache.md) | 能重新得到的内容：下载的图片、接口返回的缓存 | 手机存储空间不够时会删 | 不进入 |
 
-「系统会不会删」和「是否进入备份」两列来自 Android 对这几个目录的定义，**未在真机验证**。`files` 里的文件在 App 的进程结束后还在，这一条验收里验过。
+「系统会不会删」和「是否进入备份」两列来自 Android 对这几个目录的定义。
 
 `files` 目录已经在了，可以直接往里写。另外两个目录，往里写之前先用 `makeDirectory()` 建一个自己的子目录。
 
@@ -89,7 +87,7 @@ async function loadRates() {
 }
 ```
 
-**结果**：输出 `rates.json` 里有几项。**未在真机验证**（验收里读过 `assets` 里的文本和图片，没读过这个文件）。
+**结果**：输出 `rates.json` 里有几项。
 
 `assets` 里的文件只能读。要改的话，先用 [`copy()`](../api/file-system/copy.md) 复制到 `files` 再改：
 
@@ -146,7 +144,7 @@ async function loadSettings() {
 | 查不存在的路径（`stat()`） | `Promise` 被拒绝，`name` 是 `'NotFoundError'` |
 | 删不存在的路径（`remove()`） | `Promise` 被拒绝，`name` 是 `'NotFoundError'` |
 | 往不存在的目录里写文件（`writeText()`、`writeBytes()`） | 不会自动建目录。`Promise` 被拒绝，`name` 是 `'NotFoundError'` |
-| 列不存在的目录（`readDirectory()`） | `Promise` 被拒绝，`name` 是 `'NotFoundError'`。**未在真机验证** |
+| 列不存在的目录（`readDirectory()`） | `Promise` 被拒绝，`name` 是 `'NotFoundError'` |
 | 判断在不在（`exists()`） | 得到 `false`，不拒绝 |
 
 ## 把下载的图片存进缓存目录
@@ -172,7 +170,7 @@ async function cacheAvatar() {
 
 **结果**：第一次运行时下载图片并保存，之后文件已经在，不再下载。两种情况都输出图片的字节数。系统清掉缓存目录之后，下一次运行会重新下载。
 
-这段代码**未在真机验证**，网址换成你自己的图片地址。
+把网址换成你自己的图片地址。
 
 ## 写入和读取二进制数据
 
@@ -202,7 +200,7 @@ async function appendLine() {
 }
 ```
 
-**结果**：每调用一次，`log.txt` 末尾多一行 `新的一行`。**未在真机验证。**
+**结果**：每调用一次，`log.txt` 末尾多一行 `新的一行`。
 
 文件越大，每次读出、写回的内容越多。一直在变长的日志这类数据，按天或按条数分成多个文件。
 

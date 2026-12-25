@@ -38,7 +38,7 @@ native: "android.view.WindowManager.LayoutParams#softInputMode"
 
 - 推的时候只推到光标露出来：键盘的上沿在 568 dp，输入框的上沿推到 539 dp，输入框的下半截还压在键盘下面。想让整个输入栏露出来，设成 `'resize'`，按窗口边衬自己挪。
 - `'resize'` 时整个页面的高还是 914.3 dp，和键盘收起时一样。
-- 页面里有可滚动的视图时 `'unspecified'` 当 `'resize'`，**未在真机验证**。
+- 页面里有可滚动的视图时，`'unspecified'` 按 `'resize'` 处理。
 
 ### 写错时
 

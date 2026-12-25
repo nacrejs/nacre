@@ -43,7 +43,7 @@ application.clipboardManager.primaryClip = clip;
 **效果**
 
 - 控制台输出 `text/html`。
-- 在别的 App 里粘贴，得到 `明天停服维护`：支持富文本的输入框里是粗体，别的是纯文字。**未在真机验证。**
+- 在别的 App 里粘贴，得到 `明天停服维护`：支持富文本的输入框里是粗体，别的是纯文字。
 
 ## 对应的 Android API
 

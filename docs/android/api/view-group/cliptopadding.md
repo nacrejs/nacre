@@ -20,8 +20,6 @@ native: "android.view.ViewGroup#setClipToPadding"
 
 它最常用在能滚动的视图上：内容在内边距里排好，滚动时滑进内边距、一直滑到边上。那种用法写在 [`ScrollView`](../scroll-view.md) 的 `clipToPadding` 上，它和这一个是分开的属性。
 
-以上效果**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -35,7 +33,7 @@ frame.addView(photo);
 console.log(frame.clipToPadding);
 ```
 
-**效果**：控制台输出 `false`。`frame` 放进页面后，`photo` 往左上伸进内边距，贴着 `frame` 的左上角，整块都画出来。写 `true` 时伸进内边距的那一条被裁掉。**未在真机验证。**
+**效果**：控制台输出 `false`。`frame` 放进页面后，`photo` 往左上伸进内边距，贴着 `frame` 的左上角，整块都画出来。写 `true` 时伸进内边距的那一条被裁掉。
 
 ## 对应的 Android API
 

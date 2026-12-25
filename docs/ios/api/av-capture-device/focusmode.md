@@ -21,15 +21,14 @@ native: AVCaptureDevice.focusMode
 - 默认值：iPhone 14 的后置摄像头上实测是 `'continuousAutoFocus'`。扫码用它就好，不用改。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。
 - 一个摄像头支持哪几种，用 [`isFocusModeSupported()`](isfocusmodesupported.md) 问。
-- 写了之后读回来是写入的值（实测）。对焦在画面上的效果**未在真机验证**。
-- 改了 [`focusPointOfInterest`](focuspointofinterest.md) 之后，再写一次 `focusMode`，新的对焦点才生效。这一条**未在真机验证**。
-- `'autoFocus'` 对完焦之后读到的值是不是变成 `'locked'`，**未在真机验证**。
+- 写了之后读回来是写入的值（实测）。
+- 改了 [`focusPointOfInterest`](focuspointofinterest.md) 之后，再写一次 `focusMode`，新的对焦点才生效。
 - 变的时候没有事件。
 
 ### 写错时
 
 - 没锁就写：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。信息是 `focusMode: the system refused (…)`，括号里是系统给的原因，说的是要先锁（`-lockForConfiguration:`）。
-- 摄像头不支持这种方式：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。**未在真机验证。**
+- 摄像头不支持这种方式：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。
 - 写入表里没有的值：不抛异常，控制台输出一条警告，列出全部可用的值，`focusMode` 保持原来的值（实测）。
 
 ## 示例

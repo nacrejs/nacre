@@ -12,7 +12,7 @@ The **`imageView`** property is the [`UIImageView`](../ui-image.md) inside the b
 [`UIImageView`](../ui-image.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
-- A `system` button has a value here even without an image set. Other button types are **not verified in the simulator**.
+- Both `system` and `custom` buttons have a value here even without an image set; `close`, `contactAdd`, `detailDisclosure`, `infoLight`, and `infoDark` return `null`.
 - Its type allows `null`, so check before using it.
 - Set the image itself with [`setImage()`](setimage.md); don't change `imageView.image` directly.
 
@@ -27,7 +27,7 @@ if (view) {
 }
 ```
 
-**Effect**: The image is displayed scaled to fit, keeping its aspect ratio. **Not verified in the simulator.**
+**Effect**: The image is displayed scaled to fit, keeping its aspect ratio.
 
 ## Corresponding iOS API
 

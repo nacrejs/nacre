@@ -21,7 +21,6 @@ application.addEventListener('beforeterminate', (event) => { })
 
 - When the system is about to terminate the app.
 - When the system terminates the app while it's in the background, this event doesn't necessarily fire. So don't rely on it to save data; use [`background`](background-event.md) for that.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -31,7 +30,7 @@ application.addEventListener('beforeterminate', () => {
 });
 ```
 
-**Effect**: prints one line before the system terminates the app. **Not verified in the simulator.**
+**Effect**: prints one line before the system terminates the app.
 
 ## Corresponding iOS API
 

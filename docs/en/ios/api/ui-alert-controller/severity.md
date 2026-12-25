@@ -18,7 +18,6 @@ A string:
 
 - Readable and writable.
 - Defaults to `'default'`.
-- Whether the two values look different on iPhone is **not verified in the simulator**.
 - No event fires when it changes: only the App itself can change it.
 
 ### Invalid values

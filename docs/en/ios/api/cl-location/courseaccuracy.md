@@ -26,7 +26,7 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**Effect**: When the direction was measured, prints the direction and its error (in degrees). **Not verified in the simulator.**
+**Effect**: When the direction was measured, prints the direction and its error (in degrees).
 
 ## Corresponding iOS API
 

@@ -17,7 +17,7 @@ setTitleColor(value, { forState })
 
 **`value`**
 
-[`UIColor`](../ui-color.md) 对象，或者 `null`。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。**传 `null` 的效果未在模拟器验证。**
+[`UIColor`](../ui-color.md) 对象，或者 `null`。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。
 
 **`options.forState`**
 

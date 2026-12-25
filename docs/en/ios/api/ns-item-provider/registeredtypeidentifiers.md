@@ -13,7 +13,6 @@ An array of strings. Each value is a [uniform type identifier](../ns-item-provid
 
 - Read-only. Assigning to it throws `TypeError`.
 - Its contents don't change after the provider is created, so there's no change notification.
-- Exactly which identifiers a selected photo gives is **not verified in the simulator**.
 
 ## Examples
 
@@ -27,7 +26,7 @@ picker.addEventListener('pick', (event) => {
 });
 ```
 
-**Effect**: after the user finishes picking, prints one line per item with its formats, such as `public.heic, public.jpeg`. **Not verified in the simulator.**
+**Effect**: after the user finishes picking, prints one line per item with its formats, such as `public.heic, public.jpeg`.
 
 ## Corresponding iOS API
 

@@ -40,7 +40,7 @@ new Intl.DateTimeFormat(locales, options)
 | `second` | `'numeric'`、`'2-digit'` | 秒 |
 | `fractionalSecondDigits` | `1`、`2`、`3` | 秒的小数写几位，是位数 |
 | `dayPeriod` | `'long'`、`'short'`、`'narrow'` | 按一天里的时段写，代替上午、下午。`en-US` 下 3 点是 `3 in the morning` |
-| `timeZoneName` | `'short'`、`'long'`、`'shortOffset'`、`'longOffset'`、`'shortGeneric'`、`'longGeneric'` | 时区写成什么。纽约在冬天依次是 `EST`、`Eastern Standard Time`、`GMT-5`、`GMT-05:00`、`ET`、`Eastern Time`。**后四个的例子未在模拟器验证**，这六种取值各自在验收用例里和网页比对过 |
+| `timeZoneName` | `'short'`、`'long'`、`'shortOffset'`、`'longOffset'`、`'shortGeneric'`、`'longGeneric'` | 时区写成什么。纽约在冬天依次是 `EST`、`Eastern Standard Time`、`GMT-5`、`GMT-05:00`、`ET`、`Eastern Time` |
 | `hour12` | 布尔 | `true`：12 小时制。`false`：24 小时制。不给：按地区的习惯 |
 | `hourCycle` | `'h11'`、`'h12'`、`'h23'`、`'h24'` | 更细的小时制：一天从 0 还是从 1 数、数到 11、12、23 还是 24。给了 `hour12` 时它不起作用 |
 | `timeZone` | 时区名或偏移，见[时区](../intl-date.md#时区) | 用哪个时区。不给是设备当前的时区 |

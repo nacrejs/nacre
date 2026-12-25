@@ -28,7 +28,7 @@ shape.lineDashPhase = 3;
 console.log(shape.lineDashPhase);
 ```
 
-**Result**: the console logs `3`. The dashes start drawing 3 pt into the pattern; **not verified in the simulator**.
+**Result**: the console logs `3`. The dashes start drawing 3 pt into the pattern.
 
 ## Corresponding iOS API
 

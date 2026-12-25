@@ -16,7 +16,6 @@ native: UIActivityIndicatorView.color
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象（按原生行为，写 `null` 会恢复默认颜色，读回 `UIColor.secondaryLabelColor`）。
 - 换样式不改颜色。
 - 没有变化事件。只有 App 自己的代码会改它。
-- 颜色在屏幕上的样子**未在模拟器验证**。
 
 ### 写错时
 

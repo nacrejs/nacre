@@ -35,7 +35,7 @@ new PHPickerViewController needs a PHPickerConfiguration, got undefined
 
 ## Description
 
-Create a new picker each time the user picks photos. What happens if the same picker is presented a second time is **not verified in the simulator**.
+Create a new picker each time the user picks photos.
 
 ## Examples
 

@@ -29,10 +29,6 @@ The converted `frame`, a `CGRect`.
 
 The argument isn't an object or is missing fields. The rules are the same as for [structs](../structs.md#plain-objects-can-be-given-when-writing), and the message starts with `frameForAlignmentRect`.
 
-## Description
-
-This method was added later and hasn't been called in the simulator; its effect is **not verified in the simulator**.
-
 ## Examples
 
 ```js
@@ -41,7 +37,7 @@ const r = view.frameForAlignmentRect(new CGRect(10, 20, 100, 50));
 console.log(String(r));
 ```
 
-**Result**: A plain view's `alignmentRectInsets` is 0, so this prints `CGRect(10, 20, 100, 50)`. **Not verified in the simulator.**
+**Result**: A plain view's `alignmentRectInsets` is 0, so this prints `CGRect(10, 20, 100, 50)`.
 
 ## Corresponding iOS API
 

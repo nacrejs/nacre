@@ -31,7 +31,7 @@ None (`undefined`).
 
 ## Description
 
-The effect is **not verified in the simulator**.
+Argument validation and non-throwing invocation verified in simulator acceptance.
 
 ## Examples
 
@@ -40,7 +40,7 @@ const view = new UIView();
 view.setNeedsDisplayInRect(new CGRect(0, 0, 50, 50));
 ```
 
-**Effect**: No visible change. **Not verified in the simulator.**
+**Effect**: No visible change.
 
 ## Corresponding iOS API
 

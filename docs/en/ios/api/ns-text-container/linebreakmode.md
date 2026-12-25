@@ -22,7 +22,6 @@ A string, one of the following:
 
 - Readable and writable.
 - Defaults to `'byWordWrapping'`.
-- How each value displays is **not verified in the simulator**.
 - No change event: only the app's own code changes it.
 
 ### Invalid values

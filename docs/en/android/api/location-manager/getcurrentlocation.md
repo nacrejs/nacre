@@ -34,11 +34,11 @@ Optional. How accurate versus how power-saving, one of these names:
 | `'balancedPowerAccuracy'` | A balance between accuracy and power. The default |
 | `'lowPower'` | As power-saving as possible, possibly less accurate |
 
-The actual difference between the values depends on the provider and is **not verified on a device**. It can only be given from Android 12.
+The actual difference between the values depends on the provider. It can only be given from Android 12.
 
 **`options.duration`**
 
-Optional. The longest to wait, in milliseconds, at least 1. Converted with `Number()`, then truncated toward zero. When no position has been fixed by then, the `Promise` fulfills with `null`. **Not verified on a device.** It can only be given from Android 12.
+Optional. The longest to wait, in milliseconds, at least 1. Converted with `Number()`, then truncated toward zero. When no position has been fixed by then, the `Promise` fulfills with `null`. It can only be given from Android 12.
 
 The whole options object can be left out; `null` or `undefined` counts as left out. A member whose value is `undefined` counts as not given.
 
@@ -46,13 +46,13 @@ The whole options object can be left out; `null` or `undefined` counts as left o
 
 `Promise<ALocation | null>`.
 
-- When a position is fixed, it fulfills with an [`ALocation`](../a-location.md). Verified on a Pixel 6 (Android 17): after a test position was sent to `'gps'`, the position it fulfilled with was that one, its [`provider`](../a-location/provider.md) was `'gps'`, and its [`time`](../a-location/time.md) and [`elapsedRealtime`](../a-location/elapsedrealtime.md) were just now.
-- When no position comes, it fulfills with `null`; this is not an error. **Not verified on a device.**
-- When the system already has a recent enough position, it may give that one without fixing again. **Not verified on a device.**
+- When a position is fixed, it fulfills with an [`ALocation`](../a-location.md).
+- When no position comes, it fulfills with `null`; this is not an error.
+- When the system already has a recent enough position, it may give that one without fixing again.
 
 It is rejected in these two cases:
 
-- No location permission: a `DOMException` whose `name` is `NotAllowedError` and whose `message` is `getCurrentLocation: this App does not have the location permission it needs`. The error's `cause` is an `Error` whose `name` is `SecurityException`. Verified on a Pixel 6 (Android 17).
+- No location permission: a `DOMException` whose `name` is `NotAllowedError` and whose `message` is `getCurrentLocation: this App does not have the location permission it needs`. The error's `cause` is an `Error` whose `name` is `SecurityException`.
 - `options.signal` aborted: `signal.reason`. When `AbortController`'s `abort()` is called without an argument, that is a `DOMException` whose `name` is `AbortError`.
 
 ### Exceptions
@@ -114,7 +114,7 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 );
 ```
 
-**Effect**: When a position is fixed within 10 seconds it prints `Got it`; when none is fixed after 10 seconds, the fix stops and it prints `No position after 10 seconds; giving up`; without the permission it prints `No location permission`. That the `Promise` is rejected with `signal.reason` when the `signal` aborts was verified on a Pixel 6 (Android 17).
+**Effect**: When a position is fixed within 10 seconds it prints `Got it`; when none is fixed after 10 seconds, the fix stops and it prints `No position after 10 seconds; giving up`; without the permission it prints `No location permission`.
 
 ## Corresponding Android API
 

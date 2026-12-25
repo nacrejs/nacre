@@ -14,7 +14,7 @@ A number, in degrees; or `null`: the location provider didn't give it, for examp
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change once the position is created.
-- For positions from the system: between 0 and 360 (360 excluded). The range, and which providers give it and when, are **not verified on a device**.
+- For positions from the system: between 0 and 360 (360 excluded).
 - For positions created with [`new ALocation()`](constructor.md): `init.bearing`, `null` when not given. The range is not checked on creation.
 - The direction worked out by [`bearingTo()`](bearingto.md) is between -180 and 180, a different range from this one.
 

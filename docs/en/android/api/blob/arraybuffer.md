@@ -21,7 +21,7 @@ None.
 
 A `Promise` that resolves with an `ArrayBuffer`.
 
-- Each call gives an independent copy. Modifying it doesn't affect this `Blob` or what later reads return. **Not verified on a device.**
+- Each call gives an independent copy. Modifying it doesn't affect this `Blob` or what later reads return.
 - Can be called any number of times.
 
 ### Exceptions

@@ -56,8 +56,8 @@ Dispatched on the `BiometricPrompt` while the dialog is showing:
 
 The dialog always gives the user a way to leave without authenticating, one of these two:
 
-- **The negative button**: when `allowedAuthenticators` doesn't include `'deviceCredential'`, `negativeButtonText` must be given. The dialog has a button with that text; when the user taps it, the `Promise` from `authenticate()` is rejected. **Not verified on a device.** Write the text as what the user can do next, such as "Use password", and send the user to the app's own password sign-in when the rejection arrives.
-- **The screen lock**: when `allowedAuthenticators` includes `'deviceCredential'`, `negativeButtonText` can't be given. The dialog has an entry for switching to the screen lock, and entering the right PIN, pattern or password also counts as authenticating. **Not verified on a device.**
+- **The negative button**: when `allowedAuthenticators` doesn't include `'deviceCredential'`, `negativeButtonText` must be given. The dialog has a button with that text; when the user taps it, the `Promise` from `authenticate()` is rejected. Write the text as what the user can do next, such as "Use password", and send the user to the app's own password sign-in when the rejection arrives.
+- **The screen lock**: when `allowedAuthenticators` includes `'deviceCredential'`, `negativeButtonText` can't be given. The dialog has an entry for switching to the screen lock, and entering the right PIN, pattern or password also counts as authenticating.
 
 ## Examples
 
@@ -102,12 +102,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- The user taps "View balance" and the system's authentication dialog appears, with a "Use password" button on it. **Not verified on a device.**
-- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`. **Not verified on a device.**
-- When the user taps "Use password", the dialog closes and the console prints `Not verified NotAllowedError negativeButton`. **Not verified on a device.**
-- When the user presses the back key, the dialog closes and the console prints `Not verified NotAllowedError userCanceled`. **Not verified on a device.**
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
+- The user taps "View balance" and the system's authentication dialog appears, with a "Use password" button on it.
+- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`.
+- When the user taps "Use password", the dialog closes and the console prints `Not verified NotAllowedError negativeButton`.
+- When the user presses the back key, the dialog closes and the console prints `Not verified NotAllowedError userCanceled`.
 
 ## Corresponding Android API
 

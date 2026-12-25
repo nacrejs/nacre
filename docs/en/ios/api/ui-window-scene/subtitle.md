@@ -12,9 +12,7 @@ The **`subtitle`** property is the subtitle shown on the card in the app switche
 A string.
 
 - Readable and writable.
-- The default value is **not verified in the simulator**.
 - Writing a value that isn't a string sets it to an empty string.
-- How it looks on the card is **not verified in the simulator**.
 - No event fires when it changes: only the App's own code changes it.
 
 ## Examples

@@ -19,9 +19,9 @@ scroller.addEventListener('deceleratebegin', (event) => { })
 
 ## 什么时候派发
 
-- 在 `dragend` 之后（实测）。
+- 在 `dragend` 之后。
 - 回调执行时 [`isDecelerating`](isdecelerating.md) 是 `true`。
-- 松手时内容已经停住的话，不派发（**未在模拟器验证**）。
+- 松手时内容已经停住的话，不派发。
 - 在事情发生之后、当前这段 JS 执行完之后派发。回调执行时滚动视图的状态已经是新的。
 - 没有监听器时没有开销。
 

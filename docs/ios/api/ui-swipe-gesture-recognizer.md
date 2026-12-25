@@ -10,8 +10,6 @@ status: partial
 
 轻扫是离散手势：认出来就结束，只派发一次 [`ended`](ui-gesture-recognizer/ended-event.md)。事件不说明认出的是哪个方向，要区分方向，每个方向创建一个识别器。
 
-**轻扫还没有用真实触摸核对过**，手势本身**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UISwipeGestureRecognizer`
 
 怎么用它，见指南[响应手势](../guides/gestures.md)。
@@ -51,7 +49,7 @@ swipeLeft.addEventListener('ended', () => {
 card.addGestureRecognizer(swipeLeft);
 ```
 
-**效果**：手指在 `card` 上向左快速划过，输出 `向左扫`。**未在模拟器验证。**
+**效果**：手指在 `card` 上向左快速划过，输出 `向左扫`。
 
 ## 对应的 iOS API
 

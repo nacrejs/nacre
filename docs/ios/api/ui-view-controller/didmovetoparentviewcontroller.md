@@ -33,7 +33,7 @@ didMoveToParentViewController(parent)
 
 - 加入时**要自己调** `didMoveToParentViewController(parent)`，写在 [`addChildViewController()`](addchildviewcontroller.md) 和 `addSubview()` 之后。
 - 移除时不用自己调：[`removeFromParentViewController()`](removefromparentviewcontroller.md) 会自动调 `didMoveToParentViewController(null)`。
-- 这个通知是发给系统的，JS 里收不到它：页面上没有对应的事件。漏掉它的后果**未在模拟器验证**。
+- 这个通知是发给系统的，JS 里收不到它：页面上没有对应的事件。
 
 ## 示例
 

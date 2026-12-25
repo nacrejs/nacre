@@ -23,8 +23,6 @@ An integer no less than 0 (a count). Fractions are truncated toward zero, and st
 
 A `Promise` that fulfills with `undefined` once the change is made.
 
-How the system responds when the user has not allowed badges is **not verified in the simulator**.
-
 ### Exceptions
 
 **`TypeError`**
@@ -43,7 +41,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 await center.setBadgeCount(3);
 ```
 
-**Effect** (**not verified in the simulator**): the top right of the app icon shows 3.
+**Effect**: the top right of the app icon shows 3.
 
 ## Corresponding iOS API
 

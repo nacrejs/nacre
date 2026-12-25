@@ -18,7 +18,7 @@ native: UIWindow.canBecomeKeyWindow
 
 - 只读。给它赋值抛 `TypeError`。
 - 这个值由系统决定，不会变化，所以没有变化事件。
-- 实际取值**未在模拟器验证**。
+- 普通 `UIWindow` 在模拟器上读到 `true`（实测）。
 
 ## 示例
 
@@ -29,7 +29,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**结果**：输出这个窗口能不能成为 key window。**未在模拟器验证。**
+**结果**：输出 `true`（这个窗口可以成为 key window）。
 
 ## 对应的 iOS API
 

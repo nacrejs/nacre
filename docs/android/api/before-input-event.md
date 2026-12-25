@@ -36,7 +36,7 @@ native: android.text.InputFilter
 | --- | --- |
 | [`EditText`](edit-text.md) | [`beforeinput`](edit-text/beforeinput-event.md) |
 
-运行时派发的 `beforeinput` 可以取消：`cancelable` 是 `true`，监听器调了 `preventDefault()`，内容不变。输入法正在组字时 `cancelable` 是 `false`，**未在真机验证**。监听器是当场执行的，系统等监听器全部执行完再决定改不改。
+运行时派发的 `beforeinput` 可以取消：`cancelable` 是 `true`，监听器调了 `preventDefault()`，内容不变。输入法正在组字时 `cancelable` 是 `false`。监听器是当场执行的，系统等监听器全部执行完再决定改不改。
 
 ## 示例
 

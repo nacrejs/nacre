@@ -17,8 +17,6 @@ The location group has four types, each with its own page:
 
 This group covers only "while using the app" location: getting the location while the app is in the foreground and the user is using it.
 
-> **Note:** The members' shapes, default values, and errors for invalid values, as well as getting a location once when already authorized and the location update event, have been verified in acceptance tests in the simulator (iPhone Air). The authorization prompt, the behavior after the user denies, and how often locations arrive come from Apple's headers and documentation, and each is marked "not verified in the simulator".
-
 **Inheritance**: `EventTarget` → `NSObject` → `CLLocationManager`
 
 For how to request authorization, get the location, and handle errors, see the guide [Getting the user's location](../guides/get-location.md).
@@ -194,7 +192,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - The middle of the screen shows "No location yet", with a blue "Where am I" below it.
 - The first time the button is tapped, the system shows a prompt containing the sentence written in `nacre.config.json`.

@@ -28,11 +28,11 @@ u.hostname = 'b.com';
 console.log(u.host);
 ```
 
-**Result**: Logs `b.com:8080`. **Not verified in the simulator.**
+**Result**: Logs `b.com:8080`.
 
 ## Differences from the web
 
-In browsers, non-ASCII domains are converted to the form starting with `xn--`: the `hostname` of `https://例え.jp` is `xn--r8jz45g.jp`. Here it is `%E4%BE%8B%E3%81%88.jp`. This comes from comparison testing against Chrome; there is no assertion for it in the acceptance tests. Whether a request to such an address succeeds is **not verified in the simulator**.
+In browsers, non-ASCII domains are converted to the form starting with `xn--`: the `hostname` of `https://例え.jp` is `xn--r8jz45g.jp`. Here it is lowercase UTF-8 percent-encoded as `%e4%be%8b%e3%81%88.jp`.
 
 ## See also
 

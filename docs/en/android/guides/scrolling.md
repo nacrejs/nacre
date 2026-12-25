@@ -48,7 +48,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The activity shows 50 paragraphs of text, and paragraph 1 is below the status bar.
-- Swiping up and down shows all of it; when scrolling up, the text passes under the status bar. What the text looks like passing the status bar is **not verified on a device**.
+- Swiping up and down shows all of it; when scrolling up, the text passes under the status bar.
 - When scrolled all the way down, paragraph 50 stops above the navigation bar.
 
 Insets (window insets) are the widths along the window's four edges that the status bar, the navigation bar and other system elements occupy; see [Avoiding the system bars and the notch](window-insets.md).
@@ -103,7 +103,7 @@ scroller.addEventListener('scroll', () => {
 });
 ```
 
-**Effect**: When the user scrolls to the very bottom, a "More content" line appears at the end of the content, and they can keep scrolling down. **Not verified on a device**: the acceptance run verified that `canScroll('down')` is `false` when scrolled to the bottom.
+**Effect**: When the user scrolls to the very bottom, a "More content" line appears at the end of the content, and they can keep scrolling down.
 
 The directions of `canScroll()` are `'up'`, `'down'`, `'left'`, and `'right'`. When scrolled to the very top, `canScroll('up')` is `false`. While `scroller` is free, `canScroll()` is `null`.
 
@@ -203,7 +203,7 @@ strip.contentView = tags;
 column.addView(strip, { index: 0 });
 ```
 
-**Effect**: There is a row of tags at the very top of `scroller`, and swiping left and right shows all of them; swiping up and down still scrolls the whole page as usual. **Not verified on a device.**
+**Effect**: There is a row of tags at the very top of `scroller`, and swiping left and right shows all of them; swiping up and down still scrolls the whole page as usual.
 
 `HorizontalScrollView`'s methods are the same as `ScrollView`'s, with the directions changed to `'left'` and `'right'`: `smoothScrollTo(x)`, `fullScroll('right')`, `fling(velocityX)`.
 
@@ -216,7 +216,7 @@ column.background = new ColorDrawable('#f4f5fa');
 scroller.isFillViewport = true;
 ```
 
-**Effect**: When the content is only a few rows, `column` is also stretched to the same height as `scroller`, and the background color fills to the bottom; when the content is taller than `scroller`, it scrolls as usual. **Not verified on a device.**
+**Effect**: When the content is only a few rows, `column` is also stretched to the same height as `scroller`, and the background color fills to the bottom; when the content is taller than `scroller`, it scrolls as usual.
 
 ## Letting the content scroll under the system bars
 
@@ -228,7 +228,7 @@ scroller.paddingTop = 48;
 scroller.paddingBottom = 24;
 ```
 
-**Effect**: The content starts 48 dp from the top; when scrolling up, the content is drawn all the way to the top edge of `scroller` and isn't cut off at 48 dp. **Not verified on a device.**
+**Effect**: The content starts 48 dp from the top; when scrolling up, the content is drawn all the way to the top edge of `scroller` and isn't cut off at 48 dp.
 
 Read the actual numbers from the activity's `windowInsets`, as in the first example.
 
@@ -247,7 +247,7 @@ scroller.scrollBarSize = 4;
 scroller.isScrollbarFadingEnabled = true;
 ```
 
-**Effect**: While scrolling, a semi-transparent rounded thumb 4 dp wide appears on the right; 300 milliseconds after scrolling stops it starts to fade, and after 250 milliseconds it disappears. **Not verified on a device.**
+**Effect**: While scrolling, a semi-transparent rounded thumb 4 dp wide appears on the right; 300 milliseconds after scrolling stops it starts to fade, and after 250 milliseconds it disappears.
 
 You can also set the track ([`verticalScrollbarTrackDrawable`](../api/view/verticalscrollbartrackdrawable.md)), whether it is on the left or the right ([`verticalScrollbarPosition`](../api/view/verticalscrollbarposition.md)), and whether it is drawn inside or outside the padding ([`scrollBarStyle`](../api/view/scrollbarstyle.md)).
 
@@ -260,7 +260,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**Effect**: When it can still scroll down, the content fades gradually within 32 dp at the bottom edge; after it has scrolled past the top, the top edge does the same. **Not verified on a device.**
+**Effect**: When it can still scroll down, the content fades gradually within 32 dp at the bottom edge; after it has scrolled past the top, the top edge does the same.
 
 Another kind of hint is [`scrollIndicators`](../api/view/scrollindicators.md): a thin line drawn on the edge toward which it can still scroll.
 
@@ -272,7 +272,7 @@ After scrolling to the top or bottom, pulling further has an end effect by defau
 scroller.overScrollMode = 'never';
 ```
 
-**Effect**: After scrolling to the end, pulling further doesn't move the content. **Not verified on a device.**
+**Effect**: After scrolling to the end, pulling further doesn't move the content.
 
 The color of that glow on Android 11 is set with [`topEdgeEffectColor`](../api/scroll-view/topedgeeffectcolor.md) and [`bottomEdgeEffectColor`](../api/scroll-view/bottomedgeeffectcolor.md).
 

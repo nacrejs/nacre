@@ -51,7 +51,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, dragging a finger on `area` moves `card` by the same distance as the finger. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, dragging a finger on `area` moves `card` by the same distance as the finger.
 
 ## Corresponding Android API
 

@@ -40,7 +40,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: when the user switches from light to dark in Settings, logs `light → dark`. **Not verified in the simulator.**
+**Effect**: when the user switches from light to dark in Settings, logs `light → dark`.
 
 ## Corresponding iOS API
 

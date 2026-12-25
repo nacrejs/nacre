@@ -30,7 +30,6 @@ stop()
 - 调用之后 [`isRunning`](isrunning.md) 马上是 `false`。
 - 正在播放时停下，派发 [`animationend`](animationend-event.md)。`repeatCount` 是 `'infinite'` 的动图只能这样停下。
 - 同一个动图用在好几个视图上时，所有视图一起停。
-- 停下后屏幕上显示哪一帧、再 `start()` 从哪一帧开始播，**未在真机验证**。
 
 ## 示例
 

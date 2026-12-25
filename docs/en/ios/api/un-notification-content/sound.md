@@ -14,7 +14,7 @@ A [`UNNotificationSound`](../un-notification-sound.md), or `null`.
 - Read-only; assigning to it throws `TypeError`: `sound is read-only`.
 - `null` if it was never set: no sound.
 - Usually `UNNotificationSound.defaultSound` or `null`.
-- Read from a remote push notification, it may be a `UNNotificationSound` that isn't equal to `UNNotificationSound.defaultSound`: this means the server specified a different sound file, whose file name can't be read. Content carrying it can't be used to create a request again; `requestWithIdentifier()` throws `TypeError` (**not verified in the simulator**).
+- Read from a remote push notification, it may be a `UNNotificationSound` that isn't equal to `UNNotificationSound.defaultSound`: this means the server specified a different sound file, whose file name can't be read. Content carrying it can't be used to create a request again; `requestWithIdentifier()` throws `TypeError`.
 - The content is a copy as of the moment the request was created and doesn't change afterward; there is no change notification.
 
 ## Examples

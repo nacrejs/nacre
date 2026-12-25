@@ -20,7 +20,6 @@ A frozen object with two members:
 - Writable: no. Assigning to `MediaStore.Downloads` throws `TypeError`; the object is frozen, and assigning to its members also throws `TypeError`.
 - It doesn't change while the App runs, and there is no change notification.
 - Unlike images, video and audio, the members are directly on `MediaStore.Downloads`, with no `Media` in between.
-- Saving a file to it is **not verified on a device**.
 
 ### `getContentUri()`
 

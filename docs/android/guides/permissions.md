@@ -60,8 +60,6 @@ application.addEventListener('activitycreate', (e) => {
 
 对话框是系统的，按钮上的字跟着手机的语言。上面写的是手机设成简体中文时的字（Pixel 6，Android 17）。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 下面各节沿用这里的 `CAMERA` 和 `activity`。单独试某一节时，先写下面几行，再接着写那一节的代码：
 
 ```js

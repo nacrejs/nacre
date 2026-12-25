@@ -20,13 +20,13 @@ native: AVCaptureDevice.autoFocusRangeRestriction
 - 可读，可写。
 - 默认值是 `'none'`（实测）。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。
-- 写了之后读回来是写入的值（实测）。对焦快了多少**未在真机验证**。
+- 写了之后读回来是写入的值（实测）。
 - 它由 App 自己写，变的时候没有事件。
 
 ### 写错时
 
 - 没锁就写：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。信息是 `autoFocusRangeRestriction: the system refused (…)`，括号里是系统给的原因，说的是要先锁（`-lockForConfiguration:`）。
-- 摄像头不支持限定范围：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。**未在真机验证。** iPhone 14 的后置摄像头支持（实测）。
+- 摄像头不支持限定范围：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。iPhone 14 的后置摄像头支持（实测）。
 - 写入表里没有的值：不抛异常，控制台输出一条警告，列出全部可用的值，值保持不变（实测）。
 
 ## 示例

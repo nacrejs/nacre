@@ -33,7 +33,7 @@ None.
 - Calling `show()` after the toast has gone away shows it again.
 - An App can have at most 5 toasts in the queue, counting the one that is showing. `show()` on a sixth doesn't throw, but the system doesn't take it: it doesn't show, and neither `show` nor `close` is dispatched.
 - No activity is needed, and the toast is not put in any activity.
-- While the App is not in the foreground, the system doesn't show the toasts of an App without notification permission: from Android 13 that is an App not granted `POST_NOTIFICATIONS`, and on 12 and earlier an App whose notifications the user turned off in Settings. While the App has no activity in the foreground, the system also limits how many toasts it shows in a period of time. In both cases the toast doesn't show and no event is dispatched. **Not verified on a device.**
+- While the App is not in the foreground, the system doesn't show the toasts of an App without notification permission: from Android 13 that is an App not granted `POST_NOTIFICATIONS`, and on 12 and earlier an App whose notifications the user turned off in Settings. While the App has no activity in the foreground, the system also limits how many toasts it shows in a period of time. In both cases the toast doesn't show and no event is dispatched.
 - From the call to `show()` until [`close`](close-event.md) arrives, the runtime keeps the toast. It doesn't need to be stored in a variable to get `show` and `close`.
 
 ## Examples

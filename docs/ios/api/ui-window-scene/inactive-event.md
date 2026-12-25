@@ -22,8 +22,8 @@ scene.addEventListener('inactive', (event) => { })
 ## 什么时候派发
 
 - 用户按 Home 回到桌面、切到别的 App 时派发，接着派发 [`background`](background-event.md)。
-- 下拉通知中心、来电这类临时打断也会派发，这时只有 `inactive`，没有 `background`。**临时打断的情况未在模拟器验证。**
-- 回调里读 [`activationState`](activationstate.md) 已经是 `'foregroundInactive'`（实测）。
+- 下拉通知中心、来电这类临时打断也会派发，这时只有 `inactive`，没有 `background`。
+- 回调里读 [`activationState`](activationstate.md) 已经是 `'foregroundInactive'`。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
 要在进后台前保存数据，写在这里。

@@ -20,7 +20,7 @@ search.addEventListener('bookmarkclick', (event) => { })
 ## 什么时候派发
 
 - 只有 [`showsBookmarkButton`](showsbookmarkbutton.md) 是 `true` 时才有书签按钮。
-- 要真实点击才能触发，**未在模拟器验证**。
+- 要真实点击才能触发。
 - 事件在操作发生之后稍晚一点派发，不在操作的当时。
 
 ## 示例
@@ -31,7 +31,7 @@ search.showsBookmarkButton = true;
 search.addEventListener('bookmarkclick', () => console.log('打开书签'));
 ```
 
-**效果**：点书签按钮，控制台输出 `打开书签`。**未在模拟器验证。**
+**效果**：点书签按钮，控制台输出 `打开书签`。
 
 ## 对应的 iOS API
 

@@ -25,8 +25,6 @@ application.remoteNotifications.addEventListener('tokenchange', (event) => { })
 - It fires after the token arrives, once the currently running JS finishes.
 - It doesn't fire when there are no listeners, and listeners added later don't get it retroactively. `token` always reads the latest value regardless.
 
-All of the above has been verified in the acceptance tests. In the tests, the step where the system delivers the token is simulated.
-
 ## Examples
 
 ```js

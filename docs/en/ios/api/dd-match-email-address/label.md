@@ -12,7 +12,7 @@ The **`label`** property is the address's label.
 A string or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- The address's label. When the text has none, it is `null`. When the system recognizes a label is **not verified in the simulator**.
+- The address's label. When the text has none, it is `null`.
 - It never changes; there is no change event.
 
 ## Examples

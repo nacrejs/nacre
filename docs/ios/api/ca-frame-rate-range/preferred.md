@@ -9,7 +9,7 @@ native: CAFrameRateRange.preferred
 
 ## 值
 
-数，单位是帧每秒。三个字段都是 0 表示由系统决定。设置之后实际每秒回调多少次，**未在模拟器验证**。
+数，单位是帧每秒。三个字段都是 0 表示由系统决定。
 
 - 只读。给它赋值抛 `TypeError: preferred is read-only: structs are values, assign a whole new one instead`。
 - 值在构造时确定，之后不变。

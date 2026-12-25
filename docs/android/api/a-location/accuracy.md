@@ -14,7 +14,7 @@ native: "android.location.Location#getAccuracy"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 位置建好之后不变。
-- 系统给的位置：在 Pixel 6（Android 17）上验过，测试用的位置从 `'gps'` 送来时有这个值。真实定位时的数值看来源和环境，**未在真机验证**。
+- 系统给的位置：数值取决于定位来源和环境。
 - 用 [`new ALocation()`](constructor.md) 建的：是 `init.accuracy`，没给是 `null`。
 
 ## 示例

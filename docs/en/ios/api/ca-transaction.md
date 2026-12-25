@@ -41,7 +41,7 @@ Settings of the current transaction, each with a getter and a setter:
 
 ## Implicit animations
 
-Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically adds a transition animation; this is called an implicit animation. The duration is the iOS default of 0.25 seconds (**the duration is not verified in the simulator**).
+Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically adds a transition animation; this is called an implicit animation. The duration is the iOS default of 0.25 seconds.
 
 ```js
 const shape = new CAShapeLayer();
@@ -52,20 +52,20 @@ console.log(shape.animationKeys());
 
 **Result**: after the layer has been shown, the logged array contains `'strokeEnd'`: this assignment made the system add an animation to the layer, named after the property.
 
-Whether an implicit animation occurs, as measured:
+Whether an implicit animation occurs:
 
 | When the property changes | Implicit animation? |
 | --- | --- |
 | The layer hasn't been added to a parent layer yet | No |
 | The layer has been added but not shown yet | No |
 | The layer has been shown | Yes |
-| A view's own layer (`view.layer`) | No. **Not verified in the simulator** |
+| A view's own layer (`view.layer`) | No |
 
 When you build the whole UI in one go in the `sceneconnect` callback, no layer has been shown yet, so property changes all take effect immediately. Only later changes, in tap callbacks or timer callbacks, come with a transition.
 
 Rules of transactions:
 
-- Transactions can be nested. Settings not made in the inner one are inherited from the outer one. **Nesting is not verified in the simulator.**
+- Transactions can be nested. Settings not made in the inner one are inherited from the outer one.
 - The settings affect only implicit animations. Animations added with `addAnimation()` are not affected by `setDisableActions(true)` and play as usual.
 
 ## Examples

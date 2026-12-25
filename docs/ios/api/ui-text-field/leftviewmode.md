@@ -19,8 +19,7 @@ native: UITextField.leftViewMode
 | `'always'` | 一直显示 |
 
 - 可读，可写。
-- 写进去读得回来（实测）。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
+- 写进去读得回来。
 - 取值和 [`clearButtonMode`](clearbuttonmode.md) 相同。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -41,7 +40,7 @@ field.leftViewMode = 'whileEditing';
 console.log(field.leftViewMode);
 ```
 
-**结果**：控制台输出 `whileEditing`。正在输入时框里左端显示这个视图，**未在模拟器验证**。
+**结果**：控制台输出 `whileEditing`，正在输入时框里左端显示这个视图。
 
 ## 对应的 iOS API
 

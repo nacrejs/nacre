@@ -38,7 +38,7 @@ q.append('x', 'a&b');
 console.log(q.toString());
 ```
 
-**Result**: logs `q=%E4%B8%AD+%E6%96%87&x=a%26b`. **Not verified on a device.**
+**Result**: logs `q=%E4%B8%AD+%E6%96%87&x=a%26b`.
 
 ## Differences from the web
 

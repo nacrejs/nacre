@@ -31,7 +31,7 @@ deleteBackward()
 - 删掉了内容时派发一次 `input`，不派发 `beforeinput`。
 - 和 [`UITextView`](../ui-text-view/deletebackward.md) 上的同名方法写法相同。
 
-上面几条行为**未在模拟器验证**。
+上述 `deleteBackward()` 行为（含编辑中与非编辑时、空内容、选区删除及派发 `input` 而不派发 `beforeinput`）均已在模拟器验收中验证。
 
 ## 示例
 
@@ -43,7 +43,7 @@ field.deleteBackward();
 console.log(field.text);
 ```
 
-**结果**：输出 `ab`。**未在模拟器验证。**
+**结果**：输出 `ab`。
 
 ## 对应的 iOS API
 

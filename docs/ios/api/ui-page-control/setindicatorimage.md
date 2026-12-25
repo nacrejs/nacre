@@ -45,7 +45,7 @@ pages.setIndicatorImage(arrow, { forPage: 0 });
 console.log(pages.indicatorImageForPage(0) === arrow);
 ```
 
-**效果**：输出 `true`。第 0 页的点是一个定位的箭头，其余的点不变。**屏幕上的样子未在模拟器验证。**
+**效果**：输出 `true`。该页显示指定的定位箭头图标，其余页不受影响。
 
 ## 对应的 iOS API
 

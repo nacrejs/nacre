@@ -20,7 +20,6 @@ native: UIPageControl.interactionState
 - 只读。给它赋值抛 `TypeError`。
 - 默认值是 `'none'`。
 - 在 [`change`](../ui-control/change-event.md) 的回调里读。拖着换页时一次会经过好几页，可以据此决定内容要不要带动画地滚过去。
-- 用户操作之后的取值**未在模拟器验证**。
 
 ## 示例
 
@@ -33,7 +32,7 @@ pages.addEventListener('change', () => {
 });
 ```
 
-**效果**：点一下换页时输出「带动画： true」；按住拖着换页时输出「带动画： false」。**未在模拟器验证。**
+**效果**：点一下换页时输出「带动画： true」；按住拖着换页时输出「带动画： false」。
 
 ## 对应的 iOS API
 

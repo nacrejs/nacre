@@ -16,7 +16,6 @@ native: "android.view.View#setHorizontalFadingEdgeEnabled"
 - 默认值：`false`。
 - 写入时按 `Boolean()` 转换。
 - 渐隐的长度是 [`fadingEdgeLength`](fadingedgelength.md)。
-- 屏幕上的样子**未在真机验证**。
 
 ## 示例
 
@@ -25,7 +24,7 @@ const strip = new HorizontalScrollView();
 strip.isHorizontalFadingEdgeEnabled = true;
 ```
 
-**效果**：`strip` 放进页面后，还能往右滚时，内容在右边的 12 dp 里渐渐变淡。**未在真机验证。**
+**效果**：`strip` 放进页面后，还能往右滚时，内容在右边的 12 dp 里渐渐变淡。
 
 ## 对应的 Android API
 

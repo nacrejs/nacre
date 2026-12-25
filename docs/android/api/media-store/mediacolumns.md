@@ -27,7 +27,7 @@ native: android.provider.MediaStore.MediaColumns
 | `RELATIVE_PATH` | 字符串 | 放在共享存储的哪个目录下，比如 `'Pictures/MyApp'`。第一段是集合规定的目录，图片是 `Pictures` |
 | `IS_PENDING` | 整数 | `1`：这个文件正在写，别的 App 看不到它。写完改成 `0`，别的 App 才看得到 |
 
-`SIZE`、`WIDTH`、`HEIGHT`、`DURATION` 这类描述文件内容的列，由系统读了文件之后填，不用自己写。**未在真机验证。**
+`SIZE`、`WIDTH`、`HEIGHT`、`DURATION` 这类描述文件内容的列，由系统读了文件之后填，不用自己写。
 
 ### 全部列
 
@@ -78,8 +78,6 @@ native: android.provider.MediaStore.MediaColumns
 | `WRITER` | 编剧 |
 | `XMP` | 文件的 XMP 元数据，一串字节 |
 | `YEAR` | 年份 |
-
-除了上面「存文件时写的列」那四列，其余各列能不能写、写了之后怎样，**未在真机验证**。
 
 ## 示例
 

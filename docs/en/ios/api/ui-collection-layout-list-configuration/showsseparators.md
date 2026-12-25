@@ -28,7 +28,7 @@ config.showsSeparators = false;
 const list = new UICollectionView(UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**Effect**: The list has no separators between rows. **Not verified in the simulator.**
+**Effect**: The list has no separators between rows.
 
 ## Corresponding iOS API
 

@@ -22,7 +22,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 ## When it fires
 
 - Fired by [`UITextField`](../ui-text-field.md).
-- Fires when the user taps another text field or when code makes the text field end editing. **The various ways of ending editing are not individually verified in the simulator.**
+- Fires when code makes the text field end editing (`resignFirstResponder()` or `endEditing(true)`), or when the user ends editing (for example, by tapping another text field).
 - When editing begins, [`focus`](focus-event.md) fires instead.
 
 ## Examples

@@ -17,7 +17,6 @@ native: "android.view.View#setRotationX"
 - 透视的强弱由 [`cameraDistance`](cameradistance.md) 决定：距离越小，近大远小越明显。
 - 只改视图画出来的样子，不改排版。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 转的方向和屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -31,7 +30,7 @@ card.rotationX = 30;
 console.log(card.rotationX);
 ```
 
-**结果**：控制台输出 `30`。放进页面后，`card` 绕穿过中心的水平轴倾斜 30°，上下边一边近一边远。**未在真机验证。**
+**结果**：控制台输出 `30`。放进页面后，`card` 绕穿过中心的水平轴倾斜 30°，上下边一边近一边远。
 
 ## 对应的 Android API
 

@@ -31,7 +31,7 @@ native: "android.view.View#setLayoutDirection"
 - [`textAlignment`](textalignment.md) 的 `'viewStart'`、`'viewEnd'`。
 - [`isAutoMirrored`](../bitmap-drawable/isautomirrored.md) 是 `true` 的 `Drawable` 左右翻过来画。
 
-第三、四条在屏幕上的效果**未在真机验证**。一段文字本身从哪边开始排，由 [`textDirection`](textdirection.md) 决定。
+一段文字本身从哪边开始排，由 [`textDirection`](textdirection.md) 决定。
 
 ### 写错时
 

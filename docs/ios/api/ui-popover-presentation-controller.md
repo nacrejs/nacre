@@ -12,8 +12,6 @@ iPhone 上，[底部菜单](ui-alert-controller.md#两种样式)和[分享面板
 
 这个对象由系统创建，从页面的 [`popoverPresentationController`](ui-view-controller/popoverpresentationcontroller.md) 拿到。页面的 [`modalPresentationStyle`](ui-view-controller/modalpresentationstyle.md) 是 `'popover'` 时才有；底部菜单和分享面板一创建就是这个样式。
 
-> **注意**：下面写的效果是在 iPhone 上用 iOS 27.2 实测的。iOS 26 上**未验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → [`UIPresentationController`](ui-presentation-controller.md) → `UIPopoverPresentationController`
 
 怎么让菜单从按钮弹出，见指南[弹出提示框和菜单](../guides/alerts.md#从按钮弹出菜单)。
@@ -49,10 +47,10 @@ iPhone 上，[底部菜单](ui-alert-controller.md#两种样式)和[分享面板
 | | 底部菜单 | 分享面板 |
 | --- | --- | --- |
 | 没给来源 | 在屏幕正中，背景变暗，位置、大小和提示框一样。取消样式的按钮显示在最下面 | 在屏幕底部 |
-| `sourceView` 是一个按钮 | 在按钮旁边，箭头指着按钮。带动画弹出时在按钮上面，放不下换到下面或旁边；不带动画弹出时由系统挑上面还是下面，两种都实测到过。**取消样式的按钮不显示**，背景不变暗 | 只认贴着屏幕底边的按钮，在它正上方。别的位置的视图系统不用，读回 `null`，面板照常在底部 |
+| `sourceView` 是一个按钮 | 在按钮旁边，箭头指着按钮。带动画弹出时在按钮上面，放不下换到下面或旁边；不带动画弹出时由系统挑上面还是下面，两种情况都可能出现。**取消样式的按钮不显示**，背景不变暗 | 只认贴着屏幕底边的按钮，在它正上方。别的位置的视图系统不用，读回 `null`，面板照常在底部 |
 | `sourceItem` 是导航条上的按钮 | 没有箭头，菜单从那个按钮展开，盖住它 | 在屏幕顶部，盖住那个按钮 |
 
-分享面板在 iPhone 上只认两种来源：导航条上的按钮，和按钮底边离[安全区](ui-view.md#安全区)底边 40 pt 以内的视图（实测 80 pt 的不认）。写了别的来源，系统当场把它丢掉，[`sourceView`](ui-popover-presentation-controller/sourceview.md) 读回 `null`。
+分享面板在 iPhone 上只认两种来源：导航条上的按钮，和按钮底边离[安全区](ui-view.md#安全区)底边 40 pt 以内的视图（比如 80 pt 的不认）。写了别的来源，系统当场把它丢掉，[`sourceView`](ui-popover-presentation-controller/sourceview.md) 读回 `null`。
 
 ## 示例
 

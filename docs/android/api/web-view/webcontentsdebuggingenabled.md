@@ -15,7 +15,7 @@ native: "android.webkit.WebView#setWebContentsDebuggingEnabled"
 - 可写：是。写进去的值原样读回。
 - 默认值：`false`。
 - 整个 App 一个开关，管 App 里所有的网页，不分是哪个 `WebView`。不需要先建 `WebView` 就能读写。
-- 是 `true` 时，App 里的网页能在 `chrome://inspect` 里看到并检查；是 `false` 时不能。**未在真机验证。**
+- 是 `true` 时，App 里的网页能在 `chrome://inspect` 里看到并检查；是 `false` 时不能。
 - 只有 JS 自己会改它，所以没有变化事件。
 
 ### 写错时
@@ -32,7 +32,7 @@ console.log(WebView.webContentsDebuggingEnabled);
 **效果**
 
 - 控制台输出 `true`。
-- 手机连着电脑时，电脑的 Chrome 打开 `chrome://inspect`，列表里有 App 里的网页，点「inspect」打开开发者工具。**未在真机验证。**
+- 手机连着电脑时，电脑的 Chrome 打开 `chrome://inspect`，列表里有 App 里的网页，点「inspect」打开开发者工具。
 
 > **注意**：打开之后，用线连着这台手机的电脑可以查看和修改 App 里网页的内容和数据。发给用户的 App 里不要打开它。
 

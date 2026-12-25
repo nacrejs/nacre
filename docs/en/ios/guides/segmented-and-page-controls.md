@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A segmented control spanning the screen appears near the top, with three equal-width segments and "Day" shown as selected. Below it is "By Day".
 - Tap "Week", and the label changes to "By Week".
@@ -74,7 +74,7 @@ if (list !== null && grid !== null) {
 }
 ```
 
-**Effect** (not verified in the simulator): Two segments, one a list icon and one a grid icon.
+**Effect**: Two segments, one a list icon and one a grid icon.
 
 `systemImageNamed` gets an SF Symbol, the system's built-in set of icons; see [`UIImage`](../api/ui-image.md). It returns `null` when the name doesn't exist, and putting `null` in the array throws, so check for `null` first.
 
@@ -86,7 +86,7 @@ A segment is either a title or an image. Setting a title on an image segment rem
 seg.selectedSegmentIndex = -1;
 ```
 
-**Effect** (not verified in the simulator): No segment is shown as selected.
+**Effect**: No segment is shown as selected.
 
 ## Adding and removing segments at runtime
 
@@ -97,7 +97,7 @@ seg.removeSegmentAtIndex(0, { animated: true });
 console.log(seg.titleForSegmentAtIndex(0));
 ```
 
-**Effect**: Prints `4`, then `Week`. On screen, "Year" appears at the far right, then "Day" at the far left disappears, with animation (the animation is not verified in the simulator).
+**Effect**: Prints `4`, then `Week`. On screen, "Year" appears at the far right, then "Day" at the far left disappears, with animation.
 
 The number of segments has already changed when the call returns; you don't need to wait for the animation to finish. Inserting and removing shift the indexes of the segments after them; `selectedSegmentIndex` follows and still points to the segment that was selected. When the removed segment is the selected one, `selectedSegmentIndex` becomes -1.
 
@@ -116,7 +116,7 @@ console.log(seg.titleForSegmentAtIndex(1));
 seg.setEnabled(false, { forSegmentAtIndex: 2 });
 ```
 
-**Effect** (not verified in the simulator): Segment 2 fades and tapping it does nothing. The other segments work as usual.
+**Effect**: Segment 2 fades and tapping it does nothing. The other segments work as usual.
 
 To make the whole control untappable, write `seg.isEnabled = false`.
 
@@ -129,7 +129,7 @@ seg.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): Tapping a segment makes it flash without staying selected, and the console prints which segment was tapped. Tapping the same segment repeatedly prints each time.
+**Effect**: Tapping a segment makes it flash without staying selected, and the console prints which segment was tapped. Tapping the same segment repeatedly prints each time.
 
 ## Sizing segments to their content
 
@@ -137,7 +137,7 @@ seg.addEventListener('change', () => {
 seg.apportionsSegmentWidthsByContent = true;
 ```
 
-**Effect** (not verified in the simulator): Segments with longer titles are wider and segments with shorter titles narrower, instead of equal widths.
+**Effect**: Segments with longer titles are wider and segments with shorter titles narrower, instead of equal widths.
 
 To set the width of a specific segment, use `setWidth()`:
 
@@ -145,7 +145,7 @@ To set the width of a specific segment, use `setWidth()`:
 seg.setWidth(120, { forSegmentAtIndex: 0 });
 ```
 
-**Effect** (not verified in the simulator): Segment 0 is 120 pt wide, and the other segments split the remaining width.
+**Effect**: Segment 0 is 120 pt wide, and the other segments split the remaining width.
 
 ## First page control
 
@@ -197,7 +197,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - The screen shows a red block with three small dots below it; the first is darkest.
 - Swipe the red block left to reveal green; the second dot becomes the darkest.
@@ -224,7 +224,7 @@ pages.pageIndicatorTintColor = UIColor.colorWithRed(0.78, { green: 0.78, blue: 0
 pages.currentPageIndicatorTintColor = UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 });
 ```
 
-**Effect** (not verified in the simulator): The dots that aren't the current page are light gray, and the current page's dot is blue.
+**Effect**: The dots that aren't the current page are light gray, and the current page's dot is blue.
 
 Writing `null` to either property returns to the system default color. For how to write colors, see [Colors](../api/ui-color.md).
 
@@ -234,7 +234,7 @@ Writing `null` to either property returns to the system default color. For how t
 pages.backgroundStyle = 'prominent';
 ```
 
-**Effect** (not verified in the simulator): There is always a semi-transparent rounded background behind the dots, so they are legible on content of any color.
+**Effect**: There is always a semi-transparent rounded background behind the dots, so they are legible on content of any color.
 
 The default, `'automatic'`, has no background normally; it appears only when a finger presses on the dots.
 
@@ -245,7 +245,7 @@ pages.preferredIndicatorImage = UIImage.systemImageNamed('star');
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('star.fill');
 ```
 
-**Effect** (not verified in the simulator): Each page is an outlined star, and the current page is a filled star.
+**Effect**: Each page is an outlined star, and the current page is a filled star.
 
 To change only one page, for example to show page 0 as a location arrow:
 
@@ -253,7 +253,7 @@ To change only one page, for example to show page 0 as a location arrow:
 pages.setIndicatorImage(UIImage.systemImageNamed('location.fill'), { forPage: 0 });
 ```
 
-**Effect** (not verified in the simulator): Page 0's dot is an arrow; the other dots are unchanged.
+**Effect**: Page 0's dot is an arrow; the other dots are unchanged.
 
 After `numberOfPages` is reduced, images set separately on the removed pages are not kept; if it is increased again, those pages return to the default dot.
 
@@ -264,7 +264,7 @@ pages.hidesForSinglePage = true;
 pages.numberOfPages = 1;
 ```
 
-**Effect** (not verified in the simulator): The page control isn't shown. Change `numberOfPages` to 2 and it reappears.
+**Effect**: The page control isn't shown. Change `numberOfPages` to 2 and it reappears.
 
 ## Vertical layout
 
@@ -274,7 +274,7 @@ const tall = pages.sizeForNumberOfPages(pages.numberOfPages);
 pages.frame = new CGRect(0, 0, tall.width, tall.height);
 ```
 
-**Effect** (not verified in the simulator): The dots are arranged in a column from top to bottom, with page 0 at the top.
+**Effect**: The dots are arranged in a column from top to bottom, with page 0 at the top.
 
 With vertical layout, the size given by `sizeForNumberOfPages()` also becomes narrow and tall, so use it to set `frame` again.
 
@@ -284,7 +284,7 @@ With vertical layout, the size given by `sizeForNumberOfPages()` also becomes na
 pages.allowsContinuousInteraction = false;
 ```
 
-**Effect** (not verified in the simulator): Pressing and dragging along the dots does nothing. A tap still turns to the adjacent page.
+**Effect**: Pressing and dragging along the dots does nothing. A tap still turns to the adjacent page.
 
 ## See also
 

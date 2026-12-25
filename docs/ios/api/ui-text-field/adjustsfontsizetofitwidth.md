@@ -17,8 +17,7 @@ native: UITextField.adjustsFontSizeToFitWidth
 | `false` | 字号不变，内容超出时横向滚动 |
 
 - 可读，可写。
-- 默认值是 `false`。**未在模拟器验证。**
-- 两种取值的效果**未在模拟器验证**。
+- 默认值是 `false`。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -30,7 +29,7 @@ field.adjustsFontSizeToFitWidth = true;
 field.minimumFontSize = 12;
 ```
 
-**效果**：内容放不下时字号逐渐缩小，最小到 12 pt。**未在模拟器验证。**
+**效果**：内容放不下时字号逐渐缩小，最小到 12 pt。
 
 ## 对应的 iOS API
 

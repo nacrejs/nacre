@@ -30,7 +30,7 @@ list.allowsMultipleSelection = true;
 list.addEventListener('itemdeselect', (event) => console.log('Deselected', event.indexPath.item));
 ```
 
-**Effect**: several rows can be selected. Tapping a selected row again deselects it, and the console prints its index. **Not verified in the simulator.**
+**Effect**: several rows can be selected. Tapping a selected row again deselects it, and the console prints its index.
 
 ## Corresponding iOS API
 

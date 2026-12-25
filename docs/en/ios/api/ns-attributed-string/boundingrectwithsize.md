@@ -55,7 +55,7 @@ const wrapped = text.boundingRectWithSize(
 console.log(Math.ceil(wrapped.height));
 ```
 
-**Result**: The console prints the height needed at a width limit of 200 pt, in pt. The exact value is **not verified in the simulator**.
+**Result**: The console prints the height needed at a width limit of 200 pt, in pt.
 
 ## Corresponding iOS API
 

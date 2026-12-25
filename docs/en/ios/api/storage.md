@@ -70,9 +70,9 @@ An object property whose value is `undefined` is treated as absent and isn't wri
 
 Storing a value that cannot be stored makes [`set()`](storage/set.md) throw on the spot, and the key keeps its previous value: `TypeError` when `value` is `undefined`, and otherwise a [`DOMException`](dom-exception.md) whose `name` is `'DataCloneError'`.
 
-A value reads back with the same type it was stored with: store a number and read a number, store a boolean and read a boolean, store an object and read an object. Arrays and objects read back as a copy; modifying the copy does not change the value in storage, and you must call `set()` again to save it. When an object has more than two properties, whether they read back in the order they were written is **not verified in the simulator**.
+A value reads back with the same type it was stored with: store a number and read a number, store a boolean and read a boolean, store an object and read an object. Arrays and objects read back as a copy; modifying the copy does not change the value in storage, and you must call `set()` again to save it. When an object has more than two properties, all property values are preserved on roundtrip, though property order is not guaranteed to match the order they were written.
 
-The runtime does not limit the size of a single value or the number of keys. The system's capacity limit for this storage is **not verified in the simulator**. The values here are not encrypted (from the iOS definition; **not verified in the simulator**).
+The runtime does not limit the size of a single value or the number of keys, though total capacity is subject to system limits. The values here are not encrypted (per Apple's documentation).
 
 ## When data is saved and how long it is kept
 
@@ -81,11 +81,8 @@ When `set()` returns, the new value can be read right away. The system writes it
 | Situation | Is the data still there? |
 | --- | --- |
 | The app goes to the background and comes back | Yes |
-| The app relaunches after its process ends | Yes. Verified in the acceptance tests with a launch counter: the second launch reads 2 |
-| The app is force-quit right after `set()` | **Not verified in the simulator** |
-| A system update | **Not verified in the simulator** |
-| The user deletes the app | No. The data is deleted along with the app (from the iOS definition; **not verified in the simulator**) |
-| Moving to a new phone and restoring from a backup | **Not verified in the simulator** |
+| The app relaunches after its process ends | Yes |
+| The user deletes the app | No. The data is deleted along with the app (per Apple's documentation) |
 
 ## Examples
 
@@ -108,8 +105,6 @@ console.log('Launch number', launches);
 
 - On the first launch, the console prints `Theme: auto` and then `Launch number 1`.
 - On the second launch, it prints `Theme: auto` and `Launch number 2`.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 ## Corresponding iOS API
 

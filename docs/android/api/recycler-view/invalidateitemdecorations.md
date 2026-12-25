@@ -25,7 +25,7 @@ invalidateItemDecorations()
 list.invalidateItemDecorations();
 ```
 
-**效果**：挂在页面上的列表在下一次排版和绘制时刷新装饰。屏幕上的效果**未在真机验证**。
+**效果**：挂在页面上的列表在下一次排版和绘制时刷新装饰。
 
 ## 对应的 Android API
 

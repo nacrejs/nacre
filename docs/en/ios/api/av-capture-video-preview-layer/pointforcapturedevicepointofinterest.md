@@ -23,9 +23,9 @@ A point in the picture, as fractions from 0 to 1; see [Coordinates in the pictur
 
 A [`CGPoint`](../cg-point.md): a point in this layer, in pt, with the origin at the layer's top-left corner.
 
-Verified by testing: while the session is capturing and the picture fills a 180 × 240 pt layer, `(0.5, 0.5)` converts back to `(90, 120)`, off by less than 1 pt.
+For example, while the session is capturing and the picture fills a 180 × 240 pt layer, `(0.5, 0.5)` converts back to `(90, 120)`, off by less than 1 pt.
 
-The result depends on the session's current picture; compute it after the session has started capturing. Values computed before capturing starts are **not verified on a device**.
+The result depends on the session's current picture; compute it after the session has started capturing.
 
 ### Exceptions
 

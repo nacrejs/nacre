@@ -25,7 +25,6 @@ One of these strings, or `null`:
 - It only controls the horizontal direction. For the vertical direction see [`tileModeY`](tilemodey.md).
 - The image is tiled at its own size: its own size is decided by the [`density`](../bitmap/density.md) of the [`Bitmap`](../bitmap.md).
 - When used on a view's [`background`](../view/background.md), the area it draws is the whole view.
-- What each value looks like on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -47,7 +46,7 @@ pattern.tileModeY = 'repeat';
 console.log(pattern.tileModeX);
 ```
 
-**Result**: The console prints `repeat`. After `pattern` is written to a view's `background`, the image is repeated in both directions to fill the whole view. **The effect on the screen is not verified on a device.**
+**Result**: The console prints `repeat`. After `pattern` is written to a view's `background`, the image is repeated in both directions to fill the whole view.
 
 ## Corresponding Android API
 

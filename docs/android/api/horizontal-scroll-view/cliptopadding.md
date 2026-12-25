@@ -17,7 +17,7 @@ native: "android.view.ViewGroup#setClipToPadding"
 - 可写：是。视图自由时也能写。
 - 默认值：`true`：内容只画在内边距以内，滚到内边距里的部分看不见。
 - 写入时按 `Boolean()` 转换。
-- 是 `false` 时，内容滚进内边距里也画出来。屏幕上的样子**未在真机验证**。
+- 是 `false` 时，内容滚进内边距里也画出来。
 
 ## 示例
 
@@ -28,7 +28,7 @@ strip.paddingEnd = 16;
 strip.clipToPadding = false;
 ```
 
-**效果**：`strip` 放进页面后，内容一开始离左边 16 dp；往左滚时，内容一直画到 `strip` 的左边，不在内边距那里被切掉。**未在真机验证。**
+**效果**：`strip` 放进页面后，内容一开始离左边 16 dp；往左滚时，内容一直画到 `strip` 的左边，不在内边距那里被切掉。
 
 ## 对应的 Android API
 

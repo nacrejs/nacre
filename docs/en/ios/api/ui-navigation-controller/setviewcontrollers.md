@@ -22,7 +22,7 @@ An array of `UIViewController`, bottom first.
 
 **`options.animated`**
 
-A boolean, optional. When animated, whether the system plays a push or a pop animation is decided by the system based on whether the new top was in the old stack; **the animation is not verified in the simulator**. When omitted, it switches directly.
+A boolean, optional. When animated, whether the system plays a push or a pop animation is decided by the system based on whether the new top was in the old stack. When omitted, it switches directly.
 
 ### Return value
 

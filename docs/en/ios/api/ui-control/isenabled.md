@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - Defaults to `true`.
 - Writes are converted by JS truthiness: the string `'false'` is a non-empty string and gives `true`; `0` gives `false`.
-- "Does not fire control events when disabled" is **not verified in the simulator**.
+- Calling `sendActionsForControlEvents()` programmatically still fires events while disabled.
 
 ### Observing changes
 

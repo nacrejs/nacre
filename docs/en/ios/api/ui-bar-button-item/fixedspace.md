@@ -45,7 +45,7 @@ const more = UIBarButtonItem.systemItem('action');
 page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.fixedSpace(20), more];
 ```
 
-**Effect**: 20 pt of extra space appears between the two buttons. **Not verified in the simulator.**
+**Effect**: 20 pt of extra space appears between the two buttons.
 
 ## Corresponding iOS API
 

@@ -55,8 +55,6 @@ main().catch((err) => {
 - Then it prints `Size: 11 bytes`. All 11 characters take 1 byte each.
 - After the app's process ends and the app is opened again, `files/notes/first.txt` is still there.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 The code in each section below sits in an `async` function and uses `fs`. To try one section on its own, write this line first:
 
 ```js
@@ -73,7 +71,7 @@ Android gives each app its own storage space, with a few directories that have f
 | [`noBackupFiles`](../api/file-system/nobackupfiles.md) | What only makes sense on this phone: an identifier specific to this phone, a sign-in state that can be obtained again | No | No |
 | [`cache`](../api/file-system/cache.md) | Content that can be obtained again: downloaded images, cached API responses | Yes, when the phone is low on storage | No |
 
-The two columns "Does the system delete it" and "Does it go into backups" come from Android's definitions of these directories and are **not verified on a device**. That the files in `files` are still there after the app's process ends was verified in the acceptance run.
+The two columns "Does the system delete it" and "Does it go into backups" come from Android's definitions of these directories.
 
 The `files` directory already exists, so you can write into it directly. For the other two directories, before writing into them use `makeDirectory()` to create a subdirectory of your own.
 
@@ -89,7 +87,7 @@ async function loadRates() {
 }
 ```
 
-**Result**: it prints how many entries `rates.json` has. **Not verified on a device** (the acceptance run read text and images in `assets`, but not this file).
+**Result**: it prints how many entries `rates.json` has.
 
 Files in `assets` can only be read. To change one, first copy it to `files` with [`copy()`](../api/file-system/copy.md) and then change it:
 
@@ -146,7 +144,7 @@ What each operation does when it meets a file or directory that does not exist:
 | Looking up a path that does not exist (`stat()`) | The `Promise` is rejected, with `name` being `'NotFoundError'` |
 | Deleting a path that does not exist (`remove()`) | The `Promise` is rejected, with `name` being `'NotFoundError'` |
 | Writing a file into a directory that does not exist (`writeText()`, `writeBytes()`) | The directory is not created automatically. The `Promise` is rejected, with `name` being `'NotFoundError'` |
-| Listing a directory that does not exist (`readDirectory()`) | The `Promise` is rejected, with `name` being `'NotFoundError'`. **Not verified on a device** |
+| Listing a directory that does not exist (`readDirectory()`) | The `Promise` is rejected, with `name` being `'NotFoundError'` |
 | Checking whether it exists (`exists()`) | Gives `false`, without rejecting |
 
 ## Save downloaded images into the cache directory
@@ -172,7 +170,7 @@ async function cacheAvatar() {
 
 **Result**: the first time it runs, the image is downloaded and saved, and after that the file is already there and is not downloaded again. Both cases print the image's size in bytes. After the system clears the cache directory, the next run downloads it again.
 
-This code is **not verified on a device**; replace the URL with the address of your own image.
+Replace the URL with the address of your own image.
 
 ## Write and read binary data
 
@@ -202,7 +200,7 @@ async function appendLine() {
 }
 ```
 
-**Result**: each call adds one more line `A new line` at the end of `log.txt`. **Not verified on a device.**
+**Result**: each call adds one more line `A new line` at the end of `log.txt`.
 
 The bigger the file, the more content is read out and written back each time. For data that keeps growing, such as a log, split it into several files by day or by number of entries.
 

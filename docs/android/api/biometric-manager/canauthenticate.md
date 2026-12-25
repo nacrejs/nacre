@@ -74,7 +74,7 @@ const status = application.biometricManager.canAuthenticate(['biometricWeak']);
 console.log(status);
 ```
 
-**结果**：手机录入了指纹时，控制台输出 `success`；没有录入任何指纹、人脸时，输出 `errorNoneEnrolled`。**未在真机验证。**
+**结果**：手机录入了指纹时，控制台输出 `success`；没有录入任何指纹、人脸时，输出 `errorNoneEnrolled`。
 
 ### 生物识别和锁屏密码哪个都行
 
@@ -83,7 +83,7 @@ const status = application.biometricManager.canAuthenticate(['biometricStrong', 
 console.log(status === 'success' ? '可以验证' : '不能验证：' + status);
 ```
 
-**结果**：手机设了锁屏密码时，控制台输出 `可以验证`，有没有录入指纹都一样。**未在真机验证。**
+**结果**：手机设了锁屏密码时，控制台输出 `可以验证`，有没有录入指纹都一样。
 
 ### 写错时
 

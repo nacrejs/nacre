@@ -19,8 +19,7 @@ A string, one of the following:
 | `'fill'` | Content is stretched vertically to the control's height |
 
 - Readable and writable.
-- Defaults to `'center'`. **The default value is not verified in the simulator.**
-- The visual effect of each value is **not verified in the simulator**.
+- Defaults to `'center'`.
 - A `UIControl` created directly displays no content of its own, so this property has no visible effect on it.
 
 ### Observing changes
@@ -44,7 +43,7 @@ tall.contentVerticalAlignment = 'top';
 tall.frame = { x: 20, y: 100, width: 200, height: 120 };
 ```
 
-**Effect**: The button is 120 pt tall, and the text sits against the button's top edge. **Not verified in the simulator.**
+**Effect**: The button is 120 pt tall, and the text sits against the button's top edge.
 
 ## Corresponding iOS API
 

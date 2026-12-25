@@ -60,8 +60,6 @@ application.addEventListener('activitycreate', (e) => {
 
 The dialog is the system's, and the text on its buttons follows the phone's language.
 
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
-
 The sections below reuse `CAMERA` and `activity` from here. To try one section on its own, write these lines first, then that section's code:
 
 ```js

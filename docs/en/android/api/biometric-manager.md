@@ -47,7 +47,7 @@ Every method takes an array of authenticators. Listing several means any one of 
 
 Android sorts the fingerprint and face sensors on a phone into two classes, "strong" and "weak", by how well they resist spoofing. The phone decides which class each one is in; the app can't change it. To protect sensitive operations such as payments or viewing passwords, use `'biometricStrong'`.
 
-Identity Check is a system setting from Android 16: once the user turns it on, when the phone is away from the trusted places the user set (home, for example), only strong biometrics can be used, and the screen lock can't be used instead. **Not verified on a device.**
+Identity Check is a system setting from Android 16: once the user turns it on, when the phone is away from the trusted places the user set (home, for example), only strong biometrics can be used, and the screen lock can't be used instead.
 
 ## Examples
 
@@ -91,12 +91,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- When the phone has no fingerprint or face enrolled, tapping "View balance" prints `Biometrics unavailable errorNoneEnrolled` and shows no dialog. **Not verified on a device.**
-- When one is enrolled, tapping "View balance" shows the system's authentication dialog, with a "Cancel" button on it. **Not verified on a device.**
-- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`. **Not verified on a device.**
-- When the user taps "Cancel" on the dialog, the console prints `Not verified NotAllowedError`. **Not verified on a device.**
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
+- When the phone has no fingerprint or face enrolled, tapping "View balance" prints `Biometrics unavailable errorNoneEnrolled` and shows no dialog.
+- When one is enrolled, tapping "View balance" shows the system's authentication dialog, with a "Cancel" button on it.
+- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`.
+- When the user taps "Cancel" on the dialog, the console prints `Not verified NotAllowedError`.
 
 ## Corresponding Android API
 

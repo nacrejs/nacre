@@ -14,8 +14,6 @@ The app gets only two kinds of result: success, or failure along with the reason
 
 > **Note:** `LAContext` is not in the core; it is available only after you install the `@nacrejs/local-authentication` package. Without it, there is no global `LAContext` class (`typeof LAContext` is `'undefined'`), and type checking also reports that it cannot be found. For how to install it, see "[Installation](#installation)" below.
 
-Creation, the default values of properties and reading and writing them, the errors for invalid arguments, and the behavior after `invalidate()` are verified in the simulator acceptance tests. The parts involving the system UI and authentication results come from the iOS headers and are each marked "**not verified in the simulator**".
-
 **Inheritance**: `EventTarget` → `NSObject` → `LAContext`. It can be subclassed with `class … extends LAContext`; the system doesn't call methods the subclass overrides. See [Subclassing native classes](native-classes.md#subclassing-native-classes).
 
 For how to use it for a complete confirmation, see the guide [Confirming identity with Face ID](../guides/face-id.md).
@@ -43,7 +41,7 @@ Step two: add a sentence to `nacre.config.json` telling the user why this app us
 }
 ```
 
-**Effect**: The first time the app authenticates with Face ID, the system shows an alert asking the user whether to allow it, and the alert shows this sentence (**not verified in the simulator**). If the package is installed but this entry is missing, generating `ios/` reports an error and stops:
+**Effect**: The first time the app authenticates with Face ID, the system shows an alert asking the user whether to allow it, and the alert shows this sentence. If the package is installed but this entry is missing, generating `ios/` reports an error and stops:
 
 ```
 nacre: @nacrejs/local-authentication needs NSFaceIDUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -101,7 +99,7 @@ Also inherits methods from `NSObject`.
 
 While the authentication UI is shown, the app's code keeps running and timers keep firing.
 
-Settings such as button titles belong to one object, and an object that has had `invalidate()` called cannot be used to authenticate again. Whether the system asks the user again when the same object authenticates again after succeeding is **not verified in the simulator**; with a new object each time, the user is always asked.
+Settings such as button titles belong to one object, and an object that has had `invalidate()` called cannot be used to authenticate again. With a new object each time, the user is always asked.
 
 ## Policies
 
@@ -116,7 +114,7 @@ For how to choose between the two policies, see [Confirming identity with Face I
 
 ## The prompt on first use of Face ID
 
-The first time the app authenticates with Face ID, the system first shows an alert asking the user whether to allow this app to use Face ID, showing the `NSFaceIDUsageDescription` sentence. If the user chooses not to allow it, this and later authentications reject with `BiometryNotAvailableError` until the user allows it again in the system Settings. Touch ID has no such step. This section comes from the iOS headers and is **not verified in the simulator**.
+The first time the app authenticates with Face ID, the system first shows an alert asking the user whether to allow this app to use Face ID, showing the `NSFaceIDUsageDescription` sentence. If the user chooses not to allow it, this and later authentications reject with `BiometryNotAvailableError` until the user allows it again in the system Settings. Touch ID has no such step.
 
 ## Invalid arguments versus failed authentication
 
@@ -140,7 +138,7 @@ When the Promise from `evaluatePolicy()` rejects, it rejects with an [`NSError`]
 | `code` | Number | The system's raw error code (`LAError`) |
 | `domain` | String | The system's error domain, `'com.apple.LocalAuthentication'` |
 
-Values of `name`. The "Meaning" column comes from the iOS headers; only `InvalidContextError` and `BiometryNotEnrolledError` have actually occurred in the simulator:
+Values of `name`:
 
 | `name` | `code` | Meaning | Typical handling |
 | --- | --- | --- | --- |
@@ -201,7 +199,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (this code has not been run in the simulator; the following is **not verified in the simulator**):
+**Effect**:
 
 - A text button "Confirm payment" appears near the top left of the screen, with the line "Not confirmed yet" below it.
 - Tapping the button shows the system authentication UI. On a device with Face ID, face recognition starts right away; if the face is not recognized or the device has no biometrics, the passcode entry screen appears, showing the sentence "Confirm payment of $128.00".

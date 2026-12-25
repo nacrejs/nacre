@@ -30,7 +30,7 @@ bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 
-**Effect**: When the view controller is already shown, you get a 44 pt tall teal bar spanning the screen's width, with its top edge right below the notch and status bar. When the view controller isn't shown yet, `insets.top` is 0. **Not verified in the simulator.**
+**Effect**: When the view controller is already shown, `insets.top > 0` and you get a 44 pt tall teal bar spanning the screen's width right below the notch and status bar; before it is shown, `insets.top` is 0.
 
 ## Corresponding iOS API
 

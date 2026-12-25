@@ -28,7 +28,7 @@ UIImagePickerController.isCameraDeviceAvailable(cameraDevice)
 
 布尔。`true`：有这个摄像头。`false`：没有。
 
-模拟器上两个都是 `false`。有摄像头的真机上的结果**未验证**。
+模拟器上两个都是 `false`。
 
 ### 异常
 

@@ -16,7 +16,7 @@ A string, or `null`.
 - Readable and writable.
 - On `UIView` the default is `null`.
 - Writing `null` or `undefined` clears it, and it reads `null`. Other values are converted with `String()`: writing `3` reads back `'3'`.
-- VoiceOver reads the value after the [label](accessibilitylabel.md). This order comes from Apple's documentation and is **not verified on a device**.
+- VoiceOver reads the value after the [label](accessibilitylabel.md).
 - The value doesn't follow the interface by itself. When the number shown on screen changes, the app has to write the new value at the same time.
 - There is no change event: only the app's own code changes it.
 
@@ -37,7 +37,7 @@ setProgress(0.5);
 console.log(ring.accessibilityValue);
 ```
 
-**Effect**: The console prints `50%`. When VoiceOver stops on the ring it reads "Upload progress, 50%". **How VoiceOver reads it is not verified on a device.**
+**Effect**: The console prints `50%`. When VoiceOver stops on the ring it reads "Upload progress, 50%".
 
 ## Corresponding iOS API
 

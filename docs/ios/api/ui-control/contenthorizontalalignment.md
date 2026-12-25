@@ -22,7 +22,6 @@ native: UIControl.contentHorizontalAlignment
 
 - 可读，可写。
 - 默认值是 `'center'`。
-- 各取值的显示效果**未在模拟器验证**。
 - 直接创建的 `UIControl` 自己不显示内容，这个属性对它没有可见效果。用 `addSubview()` 加进去的子视图不受它影响，位置由约束决定。
 
 ### 怎么得知它变了
@@ -46,7 +45,7 @@ wide.contentHorizontalAlignment = 'leading';
 wide.frame = { x: 20, y: 100, width: 300, height: 44 };
 ```
 
-**效果**：按钮宽 300 pt，文字贴着按钮的左边缘。不设这个属性时文字在按钮正中。**文字的位置未在模拟器验证。**
+**效果**：按钮宽 300 pt，文字贴着按钮的左边缘。不设这个属性时文字在按钮正中。
 
 ## 对应的 iOS API
 

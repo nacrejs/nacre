@@ -43,7 +43,7 @@ field.addEventListener('blur', () => {
 });
 ```
 
-**Effect**: Once the field is in an activity, a 2 dp blue border appears around the text field when it takes focus, and disappears when it loses focus. How the border looks is **not verified on a device**.
+**Effect**: Once the field is in an activity, a 2 dp blue border appears around the text field when it takes focus, and disappears when it loses focus.
 
 ## Corresponding Android API
 

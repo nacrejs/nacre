@@ -25,7 +25,7 @@ sheet.addEventListener('complete', (e) => {
 });
 ```
 
-**Effect**: when the chosen action fails, prints the error domain and code. **Not verified in the simulator.**
+**Effect**: when the chosen action fails, prints the error domain and code.
 
 ## Corresponding iOS API
 

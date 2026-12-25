@@ -20,7 +20,6 @@ A string, one of the following:
 
 - Readable and writable.
 - The default is `'sentences'`.
-- The effect of each value is **not verified in the simulator**.
 - Set it to `'none'` for content such as account names, email addresses, and code.
 - There is no change event: only the app's own code changes it.
 
@@ -39,7 +38,7 @@ const field = new UITextField();
 field.autocapitalizationType = 'none';
 ```
 
-**Effect**: The first letter typed is not automatically capitalized. **Not verified in the simulator.**
+**Effect**: The first letter typed is not automatically capitalized.
 
 ## Corresponding iOS API
 

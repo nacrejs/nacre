@@ -48,7 +48,7 @@ All are read-only, and assigning to them throws `TypeError`.
 
 ## Whether the values change
 
-- A snapshot doesn't change once it is read. After the user changes the display size or the activity's density changes, read `activity.viewConfiguration` again to get values converted by the new density. **Not verified on a device.**
+- A snapshot doesn't change once it is read. After the user changes the display size or the activity's density changes, read `activity.viewConfiguration` again to get values converted by the new density.
 - Time limits ask the system on each read. The user can change the long press time limit in the system's accessibility settings.
 - There is no event when these values change. Read them when you use them; don't read them once at startup and keep them.
 
@@ -65,7 +65,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: On a Pixel 6 (Android 17) it prints `8 49.9 400`: a finger that moves more than 8 dp counts as a pan, a release faster than about 50 dp/s counts as a fling, and holding for 400 milliseconds counts as a long press. Values on other devices are **not verified on a device**.
+**Result**: On a Pixel 6 (Android 17) it prints `8 49.9 400`: a finger that moves more than 8 dp counts as a pan, a release faster than about 50 dp/s counts as a fling, and holding for 400 milliseconds counts as a long press.
 
 ## Corresponding Android API
 

@@ -29,7 +29,7 @@ code.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**Effect**: only digits can be entered in `code`; typing letters or pasting content with letters does nothing. **Not verified in the simulator.**
+**Effect**: only digits can be entered in `code`; typing letters or pasting content with letters does nothing.
 
 ## Corresponding iOS API
 

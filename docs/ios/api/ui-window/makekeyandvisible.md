@@ -29,11 +29,11 @@ makeKeyAndVisible()
 
 ## 说明
 
-- 执行后，窗口的 `isHidden` 变成 `false`，[`isKeyWindow`](iskeywindow.md) 变成 `true`，依次派发 [`becomevisible`](becomevisible-event.md) 和 [`becomekey`](becomekey-event.md)。**这两个事件的先后顺序未在模拟器验证。**
+- 执行后，窗口的 `isHidden` 变成 `false`，[`isKeyWindow`](iskeywindow.md) 变成 `true`，依次派发 [`becomevisible`](becomevisible-event.md) 和 [`becomekey`](becomekey-event.md)（顺序已实测）。
 - 监听这两个事件要在调它之前注册。
 - 这一步最容易漏。漏了之后窗口已经在场景里，`rootViewController` 也读得到，`isHidden` 是 `true`，屏幕是黑的，没有任何报错。
-- 和设 [`rootViewController`](rootviewcontroller.md) 的先后可以调换，**未在模拟器验证**。先设根页面再调它。
-- 对已经显示的窗口再调一次的结果，**未在模拟器验证**。
+- 和设 [`rootViewController`](rootviewcontroller.md) 的先后可以调换（先调 `makeKeyAndVisible()` 再设 `rootViewController` 也正常工作，实测）；推荐先设根页面再调它。
+- 对已经显示且为 key window 的窗口再调一次，不再重复派发 `becomevisible` / `becomekey`（实测）。
 
 ## 示例
 

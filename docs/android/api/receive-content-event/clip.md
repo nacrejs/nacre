@@ -14,7 +14,7 @@ native: "android.view.ContentInfo#getClip"
 - 只读。给它赋值抛 `TypeError`。
 - 同一个事件对象上每次读到同一个 `ClipData`。[`remaining`](remaining.md) 一开始也是这个对象。
 - 用户粘贴文字时，是剪贴板上的内容：粘贴 `pasted` 时，`clip.items[0].text` 是 `'pasted'`。
-- 键盘发来图片、用户拖进来一个文件时，项的 `uri` 是一个 `content://` 地址，内容要用 [`application.contentResolver`](../application/contentresolver.md) 读；`description.mimeTypes` 是内容的类型，比如 `['image/gif']`。**未在真机验证。**
+- 键盘发来图片、用户拖进来一个文件时，项的 `uri` 是一个 `content://` 地址，内容要用 [`application.contentResolver`](../application/contentresolver.md) 读；`description.mimeTypes` 是内容的类型，比如 `['image/gif']`。
 - [`performReceiveContent()`](../view/performreceivecontent.md) 派发的：内容和传进去的一样，但不是同一个对象。
 - 用 [`new`](constructor.md) 创建的：是给的那个 `ClipData`。
 

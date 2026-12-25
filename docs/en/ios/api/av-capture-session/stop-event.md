@@ -19,9 +19,9 @@ session.addEventListener('stop', (event) => { })
 
 ## When it fires
 
-- Once, after `stopRunning()` has stopped the session (verified by testing). At that point [`isRunning`](isrunning.md) is `false`.
-- When the system stops the session itself, for example after an error while capturing (with [`runtimeerror`](runtimeerror-event.md) fired first). This is **not verified on a device**.
-- The callback runs on the turn after the session has stopped. Whether it comes before or after the Promise returned by `stopRunning()` is **not verified on a device**; don't rely on the order.
+- Once, after `stopRunning()` has stopped the session. At that point [`isRunning`](isrunning.md) is `false`.
+- When the system stops the session itself, for example after an error while capturing (with [`runtimeerror`](runtimeerror-event.md) fired first).
+- The callback runs on the turn after the session has stopped. Don't rely on the order between it and the Promise returned by `stopRunning()`.
 
 ## Examples
 

@@ -15,7 +15,7 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `false`: the scroll bar is always shown.
 - A written value is converted with `Boolean()`.
-- When it is `true`, the scroll bar starts to fade [`scrollBarDefaultDelayBeforeFade`](scrollbardefaultdelaybeforefade.md) milliseconds after scrolling stops, and disappears completely over [`scrollBarFadeDuration`](scrollbarfadeduration.md) milliseconds. How it looks on screen is **not verified on a device**.
+- When it is `true`, the scroll bar starts to fade [`scrollBarDefaultDelayBeforeFade`](scrollbardefaultdelaybeforefade.md) milliseconds after scrolling stops, and disappears completely over [`scrollBarFadeDuration`](scrollbarfadeduration.md) milliseconds.
 
 ## Examples
 
@@ -28,7 +28,7 @@ scroller.scrollBarDefaultDelayBeforeFade = 800;
 scroller.scrollBarFadeDuration = 500;
 ```
 
-**Effect**: After `scroller` is in an activity, the scroll bar starts to fade 800 milliseconds after scrolling stops and disappears 500 milliseconds later. **Not verified on a device.**
+**Effect**: After `scroller` is in an activity, the scroll bar starts to fade 800 milliseconds after scrolling stops and disappears 500 milliseconds later.
 
 ## Corresponding Android API
 

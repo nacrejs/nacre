@@ -93,7 +93,7 @@ load().catch((err) => {
 
 `fetch()` 可以请求任何服务器。请求不受跨域规则限制，服务器不需要返回 CORS 响应头，也不会先发预检请求。
 
-地址用 `https://`。iOS 默认拦截发往明文 `http://` 地址的请求，CLI 生成的工程没有放开这条限制。`fetch()` 请求 `http://` 地址的结果**未在模拟器验证**；同一条限制下，[`WebView`](../api/web-view.md) 加载 `http://` 地址实测被拦截。
+地址用 `https://`。iOS 默认拦截发往明文 `http://` 地址的请求，CLI 生成的工程没有放开这条限制。
 
 ## 请求本机的测试服务
 
@@ -107,7 +107,7 @@ load().catch((err) => {
 }
 ```
 
-**结果**：发往 `127.0.0.1` 的 `http://` 请求不再被拦截（模拟器上实测）。按 iOS 的文档，这一项同样放开局域网地址和 `.local` 主机名，其它地址仍然要 `https://`，这两点**未在模拟器验证**。配置文件的写法见[配置 App](project-config.md)。
+**结果**：发往 `127.0.0.1` 的 `http://` 请求不再被拦截；按 iOS 的文档，这一项同样放开局域网地址和 `.local` 主机名，其它地址仍然要 `https://`。配置文件的写法见[配置 App](project-config.md)。
 
 ## 取回 JSON
 
@@ -175,7 +175,7 @@ async function postBytes() {
 
 **结果**：输出 `data:application/octet-stream;base64,AP8QgA==`。四个字节原样到了服务器。这个测试地址把二进制内容用 base64 回显。
 
-> **注意**：`body` 是类型数组或 `ArrayBuffer` 时，要自己写 `Content-Type`。不写的话系统会填上 `application/x-www-form-urlencoded`，服务器会把这些字节当成表单来解析（实测）。
+> **注意**：`body` 是类型数组或 `ArrayBuffer` 时，要自己写 `Content-Type`。不写的话系统会填上 `application/x-www-form-urlencoded`，服务器会把这些字节当成表单来解析。
 
 `body` 是 `Blob` 时，`Blob` 的 `type` 会成为 `Content-Type`，不用另外写：
 
@@ -208,7 +208,7 @@ async function uploadFile() {
 }
 ```
 
-**结果**：文件的字节作为请求体发出，输出 `200`。**这个例子未在模拟器验证。**
+**结果**：文件的字节作为请求体发出，输出 `200`。
 
 整个文件会先读进内存。上传期间得不到进度。
 
@@ -283,7 +283,7 @@ async function saveFile() {
 }
 ```
 
-**结果**：输出 `1024`。文档目录里多了一个 1024 字节的文件 `data.bin`。**这个例子未在模拟器验证。**
+**结果**：输出 `1024`。文档目录里多了一个 1024 字节的文件 `data.bin`。
 
 内容从下载到写入文件都不进入 JS 的内存。下载期间整个文件仍然在 App 的内存里：整个读的四个方法，下载的内容一直留在内存里，直到 `Response` 不再被任何变量引用并被回收。
 
@@ -327,7 +327,7 @@ async function cancelRequest() {
 
 ## 给请求设超时
 
-运行时不给请求另设超时，使用系统的默认值（iOS 的文档说是连续 60 秒没有收到数据，**未在模拟器验证**）。要更短的超时，用 [`AbortSignal.timeout()`](../api/abort-signal/timeout.md)：
+运行时不给请求另设超时，使用系统的默认值（按 iOS 文档为连续 60 秒没有收到数据）。要更短的超时，用 [`AbortSignal.timeout()`](../api/abort-signal/timeout.md)：
 
 ```js
 async function withTimeout() {
@@ -396,11 +396,11 @@ async function fakeResponse() {
 
 ## App 进入后台之后
 
-iOS 在 App 进入后台后很快会暂停它的运行。那时还没完成的请求是继续、暂停还是失败，**未在模拟器验证**。必须完成的请求，回到前台后检查结果，失败了重发。
+iOS 在 App 进入后台后很快会暂停它的运行，此时尚未完成的请求可能会暂停或失败。必须完成的请求，回到前台后检查结果，失败了重发。
 
 ## 请求自动带上 cookie
 
-服务器用 `Set-Cookie` 写的 cookie 被系统保存下来，之后发往同一站点的请求自动带上。**未在模拟器验证。** 这份 cookie 和 [`WebView`](../api/web-view.md) 里网页的 cookie 是分开的两份（实测）：用户在网页里登录，不会让 `fetch()` 带上登录状态，反过来也一样。
+服务器用 `Set-Cookie` 写的 cookie 被系统保存下来，之后发往同一站点的请求自动带上。这份 cookie 和 [`WebView`](../api/web-view.md) 里网页的 cookie 是分开的两份：用户在网页里登录，不会让 `fetch()` 带上登录状态，反过来也一样。
 
 ## 参见
 

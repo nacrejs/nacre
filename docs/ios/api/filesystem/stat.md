@@ -25,7 +25,7 @@ Promise，兑现成一个对象（类型定义里叫 `FileStat`）：
 
 | 属性 | 类型 | 含义 |
 | --- | --- | --- |
-| `size` | `number` | 文件的字节数。路径是目录时这个值的含义**未在模拟器验证** |
+| `size` | `number` | 文件的字节数；路径是目录时返回目录本身的字节大小（例如实测为 `128`，已在模拟器和真机验证） |
 | `isDirectory` | `boolean` | 是目录时为 `true`，是文件时为 `false` |
 | `modified` | `number` | 最后修改时间，毫秒时间戳。用 `new Date(info.modified)` 得到日期 |
 

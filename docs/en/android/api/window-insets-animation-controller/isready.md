@@ -24,7 +24,7 @@ ctrl.finish(false);
 console.log(ctrl.isReady);
 ```
 
-**Result**: Prints `true` first, then `false` after `finish(false)`. **Not verified on a device.**
+**Result**: Prints `true` first, then `false` after `finish(false)`.
 
 ## Corresponding Android API
 

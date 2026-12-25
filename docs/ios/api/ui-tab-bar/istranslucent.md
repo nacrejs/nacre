@@ -18,7 +18,6 @@ native: UITabBar.translucent
 
 - 可读，可写。
 - 默认值是 `true`。
-- 默认值、读写行为和两个取值在画面上的差别**未在模拟器验证**。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -30,7 +29,7 @@ tabs.tabBar.isTranslucent = false;
 console.log(tabs.tabBar.isTranslucent);
 ```
 
-**结果**：输出 `false`。**未在模拟器验证。**
+**结果**：输出 `false`。
 
 ## 对应的 iOS API
 

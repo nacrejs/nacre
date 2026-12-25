@@ -25,7 +25,7 @@ lockForConfiguration()
 
 **[`NSError`](../ns-error.md)**
 
-系统不给：`lockForConfiguration failed: …`，后面是系统给的原因。`name` 是 `'NSError'`，`domain` 和 `code` 是系统给的原值。摄像头被别的 App 占着一类情况下会这样。什么情况下会拿不到**未在真机验证**。
+系统不给：`lockForConfiguration failed: …`，后面是系统给的原因。`name` 是 `'NSError'`，`domain` 和 `code` 是系统给的原值。摄像头被别的 App 占着一类情况下会这样。
 
 ## 说明
 

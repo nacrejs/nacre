@@ -18,8 +18,7 @@ native: UITextField.spellCheckingType
 | `'yes'` | 画红线 |
 
 - 可读，可写。
-- 默认值是 `'default'`。**未在模拟器验证。**
-- 各取值的效果**未在模拟器验证**。
+- 默认值是 `'default'`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +36,7 @@ const field = new UITextField();
 field.spellCheckingType = 'no';
 ```
 
-**效果**：拼错的词下面不画红线。**未在模拟器验证。**
+**效果**：拼错的词下面不画红线。
 
 ## 对应的 iOS API
 

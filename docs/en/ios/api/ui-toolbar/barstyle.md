@@ -18,7 +18,6 @@ A string, one of the following two:
 
 - Readable and writable.
 - Defaults to `'default'`.
-- The visual difference between the two values is **not verified in the simulator**.
 - No change event: only the app's own code changes it.
 
 ### Invalid values

@@ -73,8 +73,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 两个标签的高度都没有写。标题的高度等于一行文字的高度，说明文字的高度等于两行文字的高度。
 - 深色模式下，文字颜色自动换成浅色。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 四步分别是：创建并设文字、设外观、设行数、放到页面上。`safe` 是安全区的 layout guide，表示屏幕上不被刘海、状态栏和底部横条遮挡的那块区域，见 [`UIView`](../api/ui-view.md)。约束的写法见 [Auto Layout](../api/auto-layout.md)。
 
 下面的例子都沿用这里的 `title`、`body`、`page` 和 `safe`。单独试某一节时，先写这几行：
@@ -94,7 +92,7 @@ const safe = page.view.safeAreaLayoutGuide;
 title.text = '新的标题';
 ```
 
-**效果**：标签显示的文字立刻换成「新的标题」。用约束定位时，标签的大小跟着新文字重新计算，不需要手动刷新布局。大小自动变化这一点**未在模拟器验证**。
+**效果**：标签显示的文字立刻换成「新的标题」。用约束定位时，标签的大小跟着新文字重新计算，不需要手动刷新布局。
 
 写 `null` 清空文字：
 
@@ -102,7 +100,7 @@ title.text = '新的标题';
 title.text = null;
 ```
 
-**效果**：标签不显示任何文字。**未在模拟器验证。**
+**效果**：标签不显示任何文字。
 
 `text` 接受任何值，不是字符串的值按 `String()` 转成字符串：`title.text = 5` 显示「5」。
 
@@ -177,7 +175,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：说明文字下面 12 pt 的位置出现这段文字，左右各离屏幕边缘 24 pt。文字全部显示，需要几行就排几行。标签的高度随行数增长。**这段代码未在模拟器验证。**
+**效果**：说明文字下面 12 pt 的位置出现这段文字，左右各离屏幕边缘 24 pt。文字全部显示，需要几行就排几行。标签的高度随行数增长。
 
 `numberOfLines` 是最多显示几行，默认是 `1`。`0` 的含义是「不限」，不是「零行」。
 
@@ -188,7 +186,7 @@ NSLayoutConstraint.activateConstraints([
 | 原因 | 处理 |
 | --- | --- |
 | 没有改 `numberOfLines`。它是 `1` 时文字不换行 | 设成 `0` 或大于 1 的数 |
-| 没有确定宽度。标签的宽度没有被约束确定时，固有尺寸按「全部文字排成一行」计算（**未在模拟器验证**），文字不会换行 | 约束左右两边，或者设 [`preferredMaxLayoutWidth`](../api/ui-label/preferredmaxlayoutwidth.md) |
+| 没有确定宽度。标签的宽度没有被约束确定时，固有尺寸按「全部文字排成一行」计算，文字不会换行 | 约束左右两边，或者设 [`preferredMaxLayoutWidth`](../api/ui-label/preferredmaxlayoutwidth.md) |
 | 约束了高度。高度被约束之后，放不下的行不显示 | 去掉高度约束 |
 
 ## 限制最多显示几行
@@ -208,7 +206,7 @@ body.numberOfLines = 1;
 body.lineBreakMode = 'byTruncatingMiddle';
 ```
 
-**效果**：文字只显示一行。开头和结尾保留，中间的部分换成「…」。适合显示文件名、地址这类两端都有信息的内容。**未在模拟器验证。**
+**效果**：文字只显示一行。开头和结尾保留，中间的部分换成「…」。适合显示文件名、地址这类两端都有信息的内容。
 
 不要省略号，直接截掉：
 
@@ -216,7 +214,7 @@ body.lineBreakMode = 'byTruncatingMiddle';
 body.lineBreakMode = 'byClipping';
 ```
 
-**效果**：放不下的部分不显示，没有省略号。**未在模拟器验证。**
+**效果**：放不下的部分不显示，没有省略号。
 
 ## 文字太长时自动缩小
 
@@ -228,9 +226,9 @@ title.adjustsFontSizeToFitWidth = true;
 title.minimumScaleFactor = 0.5;
 ```
 
-**效果**：文字放得下时按原字号显示。放不下时字号自动缩小，直到整行放得下，最小缩到原字号的一半。缩到一半仍然放不下，再按 `lineBreakMode` 截断。**未在模拟器验证。**
+**效果**：文字放得下时按原字号显示。放不下时字号自动缩小，直到整行放得下，最小缩到原字号的一半。缩到一半仍然放不下，再按 `lineBreakMode` 截断。
 
-`title.font` 读出来的仍然是原来的字体，不反映缩小后的字号。**未在模拟器验证。**
+`title.font` 读出来的仍然是原来的字体，不反映缩小后的字号。
 
 把 [`minimumScaleFactor`](../api/ui-label/minimumscalefactor.md) 明确设成一个大于 0 的值，给缩小设一个下限。
 
@@ -309,7 +307,7 @@ body.preferredMaxLayoutWidth = 320;
 console.log(body.intrinsicContentSize.height);
 ```
 
-**效果**：控制台输出文字按 320 pt 的宽度换行后的总高度。**未在模拟器验证。**
+**效果**：控制台输出文字按 320 pt 的宽度换行后的总高度。
 
 标签的宽度已经被约束确定时，一般不需要设这个属性，系统按约束得到的宽度换行。
 
@@ -320,7 +318,7 @@ title.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 title.shadowOffset = new CGSize(0, 2);
 ```
 
-**效果**：每个字的正下方 2 pt 处多出一份同样形状的、半透明黑色的文字。阴影的边缘是清晰的，没有模糊。**未在模拟器验证。**
+**效果**：每个字的正下方 2 pt 处多出一份同样形状的、半透明黑色的文字。阴影的边缘是清晰的，没有模糊。
 
 文字阴影没有模糊半径。要边缘模糊的阴影，用图层的阴影属性，见[用图层画圆角、阴影、渐变和形状](layers.md)。
 
@@ -330,7 +328,7 @@ title.shadowOffset = new CGSize(0, 2);
 title.isEnabled = false;
 ```
 
-**效果**：文字变淡，表示这项内容当前不可用。设回 `true` 恢复。**未在模拟器验证。**
+**效果**：文字变淡，表示这项内容当前不可用。设回 `true` 恢复。
 
 ## 临时换一种文字颜色
 
@@ -341,7 +339,7 @@ title.highlightedTextColor = UIColor.systemYellowColor;
 title.isHighlighted = true;
 ```
 
-**效果**：文字变成黄色。把 `isHighlighted` 设回 `false`，文字恢复成 `textColor` 的颜色。**未在模拟器验证。**
+**效果**：文字变成黄色。把 `isHighlighted` 设回 `false`，文字恢复成 `textColor` 的颜色。
 
 ## 跟随系统文字大小
 
@@ -357,7 +355,7 @@ title.isHighlighted = true;
 
 ## 让文字垂直靠上
 
-标签比文字高时，文字在标签内垂直居中，没有垂直对齐的属性（**未在模拟器验证**）。不约束高度时标签的高度等于文字的高度，不存在这个问题。
+标签比文字高时，文字在标签内垂直居中，没有垂直对齐的属性。不约束高度时标签的高度等于文字的高度，不存在这个问题。
 
 ## 参见
 

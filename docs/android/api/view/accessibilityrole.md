@@ -41,10 +41,9 @@ native: "android.view.View#getAccessibilityClassName"
 - 默认值：`null`。读屏按视图自己是什么来判断，比如 [`EditText`](../edit-text.md) 是输入框，[`View`](../view.md) 和 [`TextView`](../text-view.md) 不念类型。
 - `'none'` 把视图自己的类型也去掉：`EditText` 写了 `'none'`，读屏不再念「输入框」。
 - 能勾选的几种（`'checkbox'`、`'radio'`、`'switch'`、`'togglebutton'`）配合 [`accessibilityChecked`](accessibilitychecked.md) 一起用，读屏才念出勾没勾上。
-- `'switch'` 配上 `accessibilityChecked` 的 `true` / `false`，读屏念系统开关自己用的「开启」「关闭」（跟着系统语言），和系统自带的开关一样。写了 [`stateDescription`](statedescription.md) 就念你写的；`stateDescription` 读回的还是你写的值，没写时是 `null`。这一条在 Pixel 6（Android 17）上开着 TalkBack 听过。
+- `'switch'` 配上 `accessibilityChecked` 的 `true` / `false`，读屏念系统开关自己用的「开启」「关闭」（跟着系统语言），和系统自带的开关一样。写了 [`stateDescription`](statedescription.md) 就念你写的；`stateDescription` 读回的还是你写的值，没写时是 `null`。
 - 只改读屏怎么念，不改视图的样子和行为：写了 `'button'` 的视图不会因此能点，要点还是加 [`click`](click-event.md) 监听器。
 - 写了它（`null` 以外的值）的视图一定是读屏的停留点，[`importantForAccessibility`](importantforaccessibility.md) 是 `'auto'` 时也一样，之后一直是；写 `'no'` 才不停。
-- 除了 `'button'`、`'checkbox'`、`'switch'`，读屏实际念出来的类型词**未在真机验证**。
 
 ### 写错时
 

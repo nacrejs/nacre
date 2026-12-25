@@ -16,7 +16,7 @@ A [color](../colors.md) string.
 - Readable: yes. What you read back is the string you wrote, with spaces and case unchanged.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `'#ffffff8d'`, a semi-transparent white.
-- Write `'transparent'` to draw no grain, leaving the ripple in its [`color`](color.md) alone. This is **not verified on a device**.
+- Write `'transparent'` to draw no grain, leaving the ripple in its [`color`](color.md) alone.
 - Only JS changes it, so there is no change event.
 
 ### Invalid values
@@ -37,7 +37,7 @@ if ('effectColor' in RippleDrawable.prototype) {
 }
 ```
 
-**Result**: From Android 12 the console prints `transparent`, and the ripple on a press is only semi-transparent blue, without grain; on Android 11 it prints nothing. How the ripple looks is **not verified on a device**.
+**Result**: From Android 12 the console prints `transparent`, and the ripple on a press is only semi-transparent blue, without grain; on Android 11 it prints nothing.
 
 ## Corresponding Android API
 

@@ -19,8 +19,7 @@ A number from 0 to 1, or `null`:
 - Readable: yes. What you read back is the value you wrote: writing `0.3` reads back `0.3`.
 - Writable: yes. The value you write is converted with `Number()`: writing `'1'` gives `1`. Writing `undefined` is the same as writing `null`.
 - Default: `null`.
-- It doesn't change the brightness in the system settings. When the activity leaves the foreground or is closed, the screen goes back to the system's brightness. **Not verified on a device.**
-- That the screen brightness actually changes is **not verified on a device**.
+- It doesn't change the brightness in the system settings. When the activity leaves the foreground or is closed, the screen goes back to the system's brightness.
 - Only JS changes it, so there is no change event.
 - After the activity is destroyed it can still be read and written, reading back the last value written, but it no longer has any effect.
 

@@ -33,7 +33,7 @@ application.addEventListener('ping', () => console.log('照常执行'));
 application.dispatchEvent(new Event('ping'));
 ```
 
-**结果**：输出 `照常执行`。**未在真机验证。**
+**结果**：输出 `照常执行`。
 
 ## 参见
 

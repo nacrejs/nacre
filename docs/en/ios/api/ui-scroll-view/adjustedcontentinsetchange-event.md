@@ -19,7 +19,7 @@ scroller.addEventListener('adjustedcontentinsetchange', (event) => { })
 
 ## When it fires
 
-- A change in the space the system adds for the safe area, or the app changing `contentInset`, can cause it. In which cases it fires is **not verified in the simulator**.
+- Fires when the system safe area space changes (initial full-screen layout or changing `contentInsetAdjustmentBehavior`) or when the app changes `contentInset` (verified).
 - Fires after the change, once the current JS finishes running. When the callback runs, the scroll view's state is already the new one.
 - No overhead without listeners.
 

@@ -15,7 +15,7 @@ native: UIViewPropertyAnimator.timingParameters
 - 创建时用 `curve` 或控制点给的，读出来是 `UICubicTimingParameters`；用 `dampingRatio` 给的是 `UISpringTimingParameters`；什么都没给时是 `animationCurve` 为 `'easeInOut'` 的 `UICubicTimingParameters`（实测）。
 - 用 `timingParameters` 给的，读出来的类和字段都和给进去的一样，比如弹簧的初速度（实测）。读出来的是一份拷贝，不是给进去的那个对象（实测）。
 - 同一个动画每次读到同一个对象（实测）。
-- [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md) 换的曲线不反映在这里。这一条来自 iOS 的定义，**未在模拟器验证**。
+- [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md) 换的曲线不反映在这里。
 
 ## 示例
 

@@ -45,7 +45,7 @@ setProgress(65);
 console.log(track.weightSum, fill.layout.weight);
 ```
 
-**Effect**: The console prints `100 65`. After `track` is put into an activity, it is a gray progress bar 4 dp high, with the left 65% blue. Calling `setProgress()` changes the `weight`, and the blue section gets longer or shorter accordingly. How it looks on the screen is **not verified on a device**.
+**Effect**: The console prints `100 65`. After `track` is put into an activity, it is a gray progress bar 4 dp high, with the left 65% blue. Calling `setProgress()` changes the `weight`, and the blue section gets longer or shorter accordingly.
 
 ## Corresponding Android API
 

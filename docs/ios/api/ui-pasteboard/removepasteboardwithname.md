@@ -30,8 +30,8 @@ UIPasteboard.removePasteboardWithName(name)
 ## 说明
 
 - 删掉之后，[`UIPasteboard.pasteboardWithName()`](pasteboardwithname.md) 按这个名字取到 `null`（除非带 `{ create: true }` 再建一个）。
-- 删掉之后，手里还拿着的那个 `UIPasteboard` 对象已经不是按名字能找到的那个剪贴板了，不要再用它。再读写它是什么效果，**未在模拟器验证**。
-- 系统剪贴板删不掉。传系统剪贴板的名字的效果**未在模拟器验证**。
+- 删掉之后，手里还拿着的那个 `UIPasteboard` 对象已经不是按名字能找到的那个剪贴板了，不要再用它。
+- 系统剪贴板删不掉。
 
 ## 示例
 

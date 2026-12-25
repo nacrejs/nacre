@@ -16,7 +16,7 @@ native: "android.widget.TextView#setTextSelectHandle"
 - 默认值：`null`，用系统主题自带的选择柄。写回 `null`，换回系统主题自带的。
 - 只在能输入的 [`EditText`](../edit-text.md) 里出现。选中一段文字时两端的选择柄是 [`textSelectHandleLeft`](textselecthandleleft.md) 和 [`textSelectHandleRight`](textselecthandleright.md)。
 - 选择柄的大小是这个 `Drawable` 自己想要的宽和高，比如 `GradientDrawable` 的 [`intrinsicWidth`](../gradient-drawable/intrinsicwidth.md) 和 [`intrinsicHeight`](../gradient-drawable/intrinsicheight.md)。
-- 写进去之后再改这个 `Drawable` 的属性，要等选择柄消失、再画出来时才看得到变化。**未在真机验证。**
+- 写进去之后再改这个 `Drawable` 的属性，要等选择柄消失、再画出来时才看得到变化。
 
 ### 写错时
 

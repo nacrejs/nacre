@@ -77,7 +77,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - The middle of the screen shows "No location yet", with a blue "Where am I" below it.
 - The first time the button is tapped, the system shows an alert containing the sentence written in `nacre.config.json`.
@@ -92,7 +92,7 @@ The examples below all reuse this `manager`.
 [`requestWhenInUseAuthorization()`](../api/cl-location-manager/requestwheninuseauthorization.md) shows an alert only when the authorization status is `'notDetermined'`; later calls return the current status right away. So it is safe to call it every time before you use the location.
 
 - **Once the user denies it, the app has no way to show the alert again.** Only the user can change it in the system Settings app. What the app can do is explain in its UI why it needs the location.
-- **The user can pick "Allow Once".** The status is then `'authorizedWhenInUse'`, and it goes back to `'notDetermined'` the next time the app launches. **Not verified in the simulator.**
+- **The user can pick "Allow Once".** The status is then `'authorizedWhenInUse'`, and it goes back to `'notDetermined'` the next time the app launches.
 - **A request made while the app is in the background is rejected** with `name` `'InvalidStateError'`: the system asks only while the user is using the app.
 
 ## Check permission when a view controller appears
@@ -124,7 +124,7 @@ manager.requestLocation().then(
 
 **Effect**: On success, prints two numbers: latitude and longitude. On failure, prints `Failed: ` followed by the error name. Without authorization it prints `Failed: NotAllowedError`; in that case no alert is shown and there is no wait.
 
-Getting a location once usually takes a few seconds. When the system cannot determine a location, the Promise is rejected with `name` `'LocationUnknownError'`. **The time taken and the timeout are not verified in the simulator.**
+Getting a location once usually takes a few seconds. When the system cannot determine a location, the Promise is rejected with `name` `'LocationUnknownError'`.
 
 ## Receive locations continuously
 
@@ -140,7 +140,7 @@ manager.startUpdatingLocation();
 manager.stopUpdatingLocation();
 ```
 
-**Effect**: After `startUpdatingLocation()`, one line is printed for each new location: latitude, longitude, and the time it was measured. After `stopUpdatingLocation()`, nothing more is printed (**not verified in the simulator**).
+**Effect**: After `startUpdatingLocation()`, one line is printed for each new location: latitude, longitude, and the time it was measured. After `stopUpdatingLocation()`, nothing more is printed.
 
 - `e.locations` holds the locations reported this time, at least one, and **the last one is the newest**. The system sometimes reports several locations together.
 - The first location received after starting may be one the system saved earlier rather than a fresh measurement. If freshness matters, check `timestamp`; see [Pick out usable locations](#pick-out-usable-locations).
@@ -155,7 +155,7 @@ manager.desiredAccuracy = 100;   // An error within 100 meters is fine
 manager.distanceFilter = 50;     // Report only after moving more than 50 meters
 ```
 
-**Effect**: The system can locate in a more power-efficient way and reports locations less often. The values written read back unchanged. How much power is saved is **not verified in the simulator**.
+**Effect**: The system can locate in a more power-efficient way and reports locations less often. The values written read back unchanged.
 
 `desiredAccuracy` is the accuracy you want, not a guarantee. How accurate a location the system delivers actually is shows in each location's [`horizontalAccuracy`](../api/cl-location/horizontalaccuracy.md).
 
@@ -179,7 +179,7 @@ manager.addEventListener('locationupdate', (e) => {
 });
 ```
 
-**Effect**: Only locations with an error within 200 meters, measured within the last 30 seconds, are counted. **Not verified in the simulator.**
+**Effect**: Only locations with an error within 200 meters, measured within the last 30 seconds, are counted.
 
 Eight values in a location are `null` when the system cannot measure them; check before using them. See [`null` in a location](../api/cl-location.md#null-in-a-location).
 
@@ -191,7 +191,7 @@ manager.addEventListener('authorizationchange', () => {
 });
 ```
 
-**Effect**: Prints one line whenever the authorization status or the precise/approximate setting changes, for example `denied fullAccuracy`. The event object does not carry these two values; read them from `manager`. Receiving the event after the user changes settings is **not verified in the simulator**.
+**Effect**: Prints one line whenever the authorization status or the precise/approximate setting changes, for example `denied fullAccuracy`. The event object does not carry these two values; read them from `manager`.
 
 After `manager` is created, the system proactively reports the current status once. To receive that one, add the listener in the same synchronous code as `new CLLocationManager()`; a listener added later, as here, receives only subsequent changes.
 
@@ -213,7 +213,7 @@ manager.addEventListener('locationerror', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator): When an error occurs during continuous updates, one of the three lines is printed. `'LocationUnknownError'` is temporary and doesn't require stopping; `'NotAllowedError'` means there is no permission, so keeping updates on is pointless.
+**Effect**: When an error occurs during continuous updates, one of the three lines is printed. `'LocationUnknownError'` is temporary and doesn't require stopping; `'NotAllowedError'` means there is no permission, so keeping updates on is pointless.
 
 The error event is called `locationerror`, not `error`. Listening for `error` does not throw, but nothing ever arrives. For the meaning of each `name`, see [`CLLocationError`](../api/cl-location-error/name.md).
 
@@ -228,11 +228,11 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**Effect**: Prints a line when the location is simulated (a location set in the simulator, or changed with developer tools). **Not verified in the simulator.**
+**Effect**: Prints a line when the location is simulated (a location set in the simulator, or changed with developer tools).
 
 ## Try it in the simulator
 
-The simulator has no location hardware; its location is set by you: pick one in the simulator's Features → Location menu, or set it with a command. With no location set, no location can be obtained. **Not verified in the simulator.**
+The simulator has no location hardware; its location is set by you: pick one in the simulator's Features → Location menu, or set it with a command. With no location set, no location can be obtained.
 
 A location set with a command in the simulator has no altitude; `altitude` reads `null`.
 

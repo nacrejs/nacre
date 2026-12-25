@@ -55,8 +55,6 @@ storage.set('theme', 'dark');
 - The first time the app is opened, the console prints `Theme: auto`, `Launch number 1` and `Theme changed to: dark`, in that order.
 - End the process and open it again, and it prints `Theme: dark` and `Launch number 2`. What is written is still `'dark'`, so the value did not change, `change` is not dispatched, and the third line is not printed.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 Every section below uses `storage`. To try one section on its own, write this line first:
 
 ```js

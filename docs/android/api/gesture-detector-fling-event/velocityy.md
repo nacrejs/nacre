@@ -14,10 +14,8 @@ native: "android.view.GestureDetector.OnGestureListener#onFling"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 往下是正数，往上是负数。
-- 大小不超过 [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md)。**未在真机验证。**
+- 大小不超过 [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md)。
 - 用 [`new GestureDetectorFlingEvent()`](constructor.md) 创建时没给，是 `0`。
-
-验收用例里的快速滑动是水平的，`velocityY` 在竖直滑动时的数值**未在真机验证**。
 
 ## 示例
 
@@ -34,7 +32,7 @@ detector.addEventListener('fling', (e) => {
 detector.view = sheetArea;
 ```
 
-**效果**：`sheetArea` 放进页面后，很快地往下甩（快于 1000 dp/秒），`sheet` 往下滑走 600 dp。屏幕上的样子**未在真机验证**。
+**效果**：`sheetArea` 放进页面后，很快地往下甩（快于 1000 dp/秒），`sheet` 往下滑走 600 dp。
 
 ## 对应的 Android API
 

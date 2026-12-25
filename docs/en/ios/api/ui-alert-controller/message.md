@@ -14,7 +14,6 @@ A string, or `null`.
 - Readable and writable.
 - Defaults to what `options.message` gave at creation; `null` if it wasn't given.
 - `null` means no message. Non-string values written are converted to strings.
-- Whether the screen updates when it changes while the alert is on screen is **not verified in the simulator**.
 - No event fires when it changes: only the App itself can change it.
 
 ## Examples

@@ -19,7 +19,7 @@ contents.addEventListener('destroyed', (event) => {})
 ## When it is dispatched
 
 - After you call [`close()`](close.md), once, on the turn after `close()` returns. At the moment `close()` is called, `isDestroyed()` is already `true`.
-- When the activity the `WebView` was used in is destroyed, the web page is destroyed with it and the event is dispatched once too (**not verified on a device**).
+- When the activity the `WebView` was used in is destroyed, the web page is destroyed with it and the event is dispatched once too.
 
 It is dispatched at most once per web page. Calling `close()` again after the page is destroyed doesn't dispatch it again.
 

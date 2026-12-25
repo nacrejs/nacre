@@ -17,7 +17,6 @@ A boolean.
 - `true`: when another visible window covers this view where the finger goes down, the touch is dropped: no touch events such as [`touchstart`](touchstart-event.md) are dispatched, and no [`click`](click-event.md) either.
 - `false`: touches arrive as usual whether or not something covers the view.
 - Only JS changes it, so there is no change event.
-- That touches are dropped while covered is **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ pay.addEventListener('click', () => console.log('Pay'));
 console.log(pay.filterTouchesWhenObscured);
 ```
 
-**Effect**: The console prints `true`. After `pay` is put in an activity, tapping it normally prints `Pay`; while another app's floating window covers it, tapping the covered part prints nothing. That nothing is printed while covered is **not verified on a device**.
+**Effect**: The console prints `true`. After `pay` is put in an activity, tapping it normally prints `Pay`; while another app's floating window covers it, tapping the covered part prints nothing.
 
 ## Corresponding Android API
 

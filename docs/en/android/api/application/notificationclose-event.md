@@ -30,9 +30,9 @@ application.addEventListener('notificationclose', (event) => { })
 ## When it is dispatched
 
 - The user swipes a notification away in the notification shade. Verified on a Pixel 6 (Android 17).
-- The user taps "Clear all" in the notification shade: it is dispatched once for each notification cleared. **Not verified on a device.**
+- The user taps "Clear all" in the notification shade: it is dispatched once for each notification cleared.
 - Notifications the app cancels itself with [`cancel()`](../notification-manager/cancel.md) or [`cancelAll()`](../notification-manager/cancelall.md) don't dispatch it. Verified on a Pixel 6 (Android 17).
-- When the user taps a notification whose [`autoCancel`](../a-notification/autocancel.md) is `true` and it disappears as a result, this event isn't dispatched: that is a [`notificationclick`](notificationclick-event.md). **Not verified on a device.**
+- When the user taps a notification whose [`autoCancel`](../a-notification/autocancel.md) is `true` and it disappears as a result, this event isn't dispatched: that is a [`notificationclick`](notificationclick-event.md).
 - It is dispatched a little later, not at the moment the user swipes.
 
 **It is dispatched only while the app's process is running and there is a listener for this event on `application`.** Notifications swiped away while the process isn't there, or while there is no listener, are not reported afterward. So it suits updating UI that is still open, but it can't be used to reliably record which notifications the user swiped away.

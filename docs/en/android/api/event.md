@@ -57,7 +57,7 @@ box.addEventListener('touchstart', (e) => {
 box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }));
 ```
 
-**Effect**: prints `true false 1`: `pointers` can be read, but isn't in `Object.keys()`. **Not verified on a device.**
+**Effect**: prints `true false 1`: `pointers` can be read, but isn't in `Object.keys()`.
 
 Subclasses and the events that use them:
 

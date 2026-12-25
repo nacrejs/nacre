@@ -19,7 +19,7 @@ application.notificationManager.addEventListener('notificationsenabledchange', (
 
 ## When it is dispatched
 
-- The user turns this app's notifications off or on as a whole in the system settings. **Not verified on a device.**
+- The user turns this app's notifications off or on as a whole in the system settings.
 - It is dispatched a little later, not at the moment the user makes the change.
 - It is dispatched only while the app's process is running and has a listener for this event. Changes the user makes while the process isn't running aren't delivered afterward.
 - When the user turns off or on only one channel, this event isn't dispatched; [`channelblockchange`](channelblockchange-event.md) is.
@@ -36,7 +36,7 @@ manager.addEventListener('notificationsenabledchange', () => {
 });
 ```
 
-**Effect**: When the user turns off this app's notifications in the system settings, the console prints `Notifications turned off`. **Not verified on a device.**
+**Effect**: When the user turns off this app's notifications in the system settings, the console prints `Notifications turned off`.
 
 ## Corresponding Android API
 

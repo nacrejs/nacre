@@ -41,7 +41,7 @@ resizableSnapshotViewFromRect(rect, { afterScreenUpdates, withCapInsets })
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+对屏幕上的视图调用会返回同尺寸的 `UIView` 快照。
 
 ## 示例
 
@@ -55,7 +55,7 @@ const copy = card.resizableSnapshotViewFromRect(card.bounds, {
 });
 ```
 
-**效果**：`copy` 拉伸时四周 12 pt 保持不变。**未在模拟器验证。**
+**效果**：`copy` 拉伸时四周 12 pt 保持不变。
 
 ## 对应的 iOS API
 

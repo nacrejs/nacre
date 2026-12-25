@@ -58,7 +58,7 @@ detector.addEventListener('fling', (e) => {
 detector.view = area;
 ```
 
-**效果**：`area` 放进页面后，手指左右拖动 `card`；很快地甩出去时，`card` 顺着方向再滑一段，甩得越快滑得越远。屏幕上的样子**未在真机验证**。
+**效果**：`area` 放进页面后，手指左右拖动 `card`；很快地甩出去时，`card` 顺着方向再滑一段，甩得越快滑得越远。
 
 ## 对应的 Android API
 

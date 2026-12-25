@@ -20,7 +20,7 @@ A boolean.
 - The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
 - After setting a corner radius (`layer.cornerRadius`), you also need to set this to `true` for subviews to be clipped to the rounded corners.
-- Whether the part outside the superview receives touches is **not verified in the simulator**.
+- Regardless of whether `clipsToBounds` is `true` or `false`, the part of a subview outside the superview's bounds is not hit by `hitTest()` (returns `null`).
 
 ## Examples
 
@@ -33,7 +33,7 @@ card.addSubview(dot);
 card.clipsToBounds = true;
 ```
 
-**Effect**: `dot` is half outside `card`, and only the part inside `card` is shown. **Not verified in the simulator.**
+**Effect**: `dot` is half outside `card`, and only the part inside `card` is shown.
 
 ## Corresponding iOS API
 

@@ -12,7 +12,7 @@ The **`sourceApplication`** property is the bundle ID of the source app.
 A string, or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- `null` when the system does not provide it: always `null` for universal links; for custom schemes, it has a value only when the source app and this app belong to the same developer team. This comes from Apple's documentation and is **not verified in the simulator**.
+- `null` when the system does not provide it: always `null` for universal links; for custom schemes, it has a value only when the source app and this app belong to the same developer team.
 - `null` when you construct the event yourself without passing it.
 
 ## Examples
@@ -23,7 +23,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): When opened by a universal link, prints `From an unknown app`.
+**Effect**: When opened by a universal link, prints `From an unknown app`.
 
 ## Corresponding iOS API
 

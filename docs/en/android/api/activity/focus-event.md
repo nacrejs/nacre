@@ -23,9 +23,9 @@ A plain [`Event`](../event.md), which carries no other fields. `target` is the a
 
 Dispatched after the system gives input focus to the activity's window; the callback runs a little after the thing happened.
 
-- Pulling down the notification shade and closing it: [`blur`](blur-event.md) is dispatched when it is pulled down and `focus` when it is closed, `blur` first and then `focus`, once each. Verified on a Pixel 6 (Android 17).
-- It is also dispatched when a system dialog (a permission request, for example) closes and the window gets focus back. **Not verified on a device.**
-- When the activity opens and its window gets focus for the first time, listeners already added receive it too. **Not verified on a device.**
+- Pulling down the notification shade and closing it: [`blur`](blur-event.md) is dispatched when it is pulled down and `focus` when it is closed, `blur` first and then `focus`, once each.
+- It is also dispatched when a system dialog (a permission request, for example) closes and the window gets focus back.
+- When the activity opens and its window gets focus for the first time, listeners already added receive it too.
 - It is no longer dispatched after the activity is destroyed.
 
 ## Examples

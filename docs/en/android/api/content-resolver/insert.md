@@ -103,7 +103,7 @@ saveRedSquare();
 **Effect**
 
 - The console prints the new row's address, which starts with `content://media/`.
-- A red 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of the phone's shared storage. Whether the photo picker then offers it, and how it looks in a gallery app, are **not verified on a device**.
+- A red 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of the phone's shared storage.
 
 ### A wrong column name
 

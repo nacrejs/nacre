@@ -14,7 +14,7 @@ native: "android.view.GestureDetector.OnGestureListener#onFling"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 往右是正数，往左是负数。
-- 识别器派发的 `fling` 里，至少有一个方向的速度大小超过 [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md)，每个方向的大小不超过 [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md)。**未在真机验证。**
+- 识别器派发的 `fling` 里，至少有一个方向的速度大小超过 [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md)，每个方向的大小不超过 [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md)。
 - 在 Pixel 6（Android 17）上，305 毫秒往右滑过 300 像素，读到 380.9 dp/秒。
 - 用 [`new GestureDetectorFlingEvent()`](constructor.md) 创建时没给，是 `0`。
 

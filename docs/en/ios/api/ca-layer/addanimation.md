@@ -30,7 +30,7 @@ None (`undefined`).
 - The animation doesn't start on this line. It starts playing after the current JS code finishes running and the interface changes are handed to the system. Use the animation's `start` and `stop` events to know when it starts and ends; see [`CAAnimation`](../ca-animation.md).
 - The layer stores a copy of the animation object. Changing the original object after adding it doesn't affect the playing animation. To change it, create a new one and add it again with the same `forKey`.
 - Events are fired on the object your code created, not on the copy. So listen on the original object, and add listeners before `addAnimation()`.
-- A layer can have only one animation per name. Adding with an existing name removes and replaces the old one. **The replacement is not verified in the simulator.**
+- A layer can have only one animation per name. Adding with an existing name removes and replaces the old one (`animationKeys()` length stays 1, measured).
 
 ### Exceptions
 

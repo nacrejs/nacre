@@ -49,7 +49,7 @@ The three `Date` methods use the same machinery and take the same arguments as t
 
 ## Do the results match the browser?
 
-**Locale data comes from the copy that ships with Android.** It decides the order of the fields, the punctuation between them, and the names of months and weekdays. Results haven't been compared with a browser case by case, and aren't guaranteed to match a browser character for character. The acceptance tests contain a set of assertions with fixed expected values (overall styles, individual fields, the 24-hour clock, Japanese eras, time zone names, date ranges), and all of them pass on a Pixel 6 (Android 17). For example, `en-US` puts a comma between the date and the time: `Jan 4, 2026, 10:04 PM`.
+**Locale data comes from the copy that ships with Android.** It decides the order of the fields, the punctuation between them, and the names of months and weekdays. Results haven't been compared with a browser case by case, and aren't guaranteed to match a browser character for character. For example, `en-US` puts a comma between the date and the time: `Jan 4, 2026, 10:04 PM`.
 
 The meaning of the options, the defaults, and the cases that throw follow the standard (ECMA-402).
 
@@ -118,8 +118,6 @@ Jan 4, 2026, 10:04 PM
 1月5日
 5.1.2026
 ```
-
-This code has not been run as a whole on a device. The second line matches an assertion in the acceptance tests; the rest are **not verified on a device**.
 
 ## Differences from the web
 

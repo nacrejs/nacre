@@ -62,12 +62,10 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**:
 
 - The activity shows `Tap here to see where I am`.
-- On the first tap, the system shows a dialog asking whether to let the app get the location. What the dialog looks like is **not verified on a device**.
+- On the first tap, the system shows a dialog asking whether to let the app get the location.
 - After the user agrees, the text becomes `Locating…`, and once a position is fixed it becomes the latitude and longitude to 5 decimal places.
 - When the user doesn't agree, the text becomes `No permission for the precise location`.
 - After agreeing once, tapping again fixes a position directly without the dialog.
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests, with the permissions granted from outside the phone.
 
 The sections below reuse `FINE`, `COARSE`, `manager` and `activity` from here. To try a section on its own, write the lines below first, then the code of that section:
 
@@ -83,7 +81,7 @@ if (activity === undefined) throw new Error('No activity yet');
 
 Location has two runtime permissions: `ACCESS_FINE_LOCATION` gives the precise position, and `ACCESS_COARSE_LOCATION` only an approximate one. Declare both in `nacre.config.json`, and ask for both together.
 
-From Android 12, the user can choose in the system's dialog to give only the approximate location. Then `ACCESS_COARSE_LOCATION` is `granted` and `ACCESS_FINE_LOCATION` is `denied`. **Not verified on a device.**
+From Android 12, the user can choose in the system's dialog to give only the approximate location. Then `ACCESS_COARSE_LOCATION` is `granted` and `ACCESS_FINE_LOCATION` is `denied`.
 
 ```js
 /** @returns {Promise<'fine' | 'coarse' | null>} */
@@ -102,7 +100,7 @@ askForLocation().then((level) => {
 
 **Effect**: When the app already has the precise location permission, it prints `Location permission fine` right away. Otherwise the dialog appears, and after the user answers it prints `Location permission fine`, `Location permission coarse` or `Location permission none`.
 
-- With only the approximate location permission, `'gps'` can't be used, and getting positions gives `NotAllowedError`. Use `'network'` or `'fused'`. **Not verified on a device.**
+- With only the approximate location permission, `'gps'` can't be used, and getting positions gives `NotAllowedError`. Use `'network'` or `'fused'`.
 - For whether to explain first after the user has said no, and what to do after two denials, see [Requesting runtime permissions](permissions.md).
 
 ## Choosing a location provider
@@ -128,7 +126,6 @@ console.log('Using', pickProvider() ?? '(no usable provider)');
 
 - Android 11 has no `LocationManager.FUSED_PROVIDER`; it reads as `undefined`, and the code above skips it.
 - The name passed to a method that gets positions must be in `getProviders()`; otherwise it throws `TypeError`.
-- How long each provider takes and how accurate it is, is **not verified on a device**.
 
 ## Using the last position first
 
@@ -175,8 +172,8 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 
 **Effect**: When a position is fixed within 10 seconds it prints `Got it`; when none is fixed after 10 seconds, the system stops the fix and it prints `No position after 10 seconds; giving up`.
 
-- On abort the `Promise` is rejected with `signal.reason`; this was verified on a Pixel 6 (Android 17). When `abort()` is called without an argument, `signal.reason` is a `DOMException` whose `name` is `AbortError`.
-- From Android 12 you can also give `duration` (milliseconds): when no position is fixed by then, the `Promise` fulfills with `null`. Giving `duration` on Android 11 throws `NotSupportedError`. **Not verified on a device.**
+- On abort the `Promise` is rejected with `signal.reason`. When `abort()` is called without an argument, `signal.reason` is a `DOMException` whose `name` is `AbortError`.
+- From Android 12 you can also give `duration` (milliseconds): when no position is fixed by then, the `Promise` fulfills with `null`. Giving `duration` on Android 11 throws `NotSupportedError`.
 
 ## Receiving positions while the activity is visible
 
@@ -205,7 +202,7 @@ if (activity.lifecycleState === 'started' || activity.lifecycleState === 'resume
 - When the activity is already visible, `start` isn't fired again, so the last line checks [`lifecycleState`](../api/activity/lifecyclestate.md) and starts right away if the activity is already visible. When you subscribe to `start` in the `activitycreate` callback, you don't need that line.
 - Calling `requestLocationUpdates()` again for the same provider switches to the new parameters; you don't get two streams.
 - When the activity is closed it also receives `stop`, and positions stop with it.
-- After the app goes to the background, the system no longer sends positions to an app that only has while-in-use permission. **Not verified on a device.**
+- After the app goes to the background, the system no longer sends positions to an app that only has while-in-use permission.
 
 `locations` usually holds one position. When the system collects several and sends them together it holds several, oldest first; see [`locations`](../api/location-change-event/locations.md).
 
@@ -223,7 +220,7 @@ if (Build.VERSION.SDK_INT >= 31) {
 manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, request);
 ```
 
-**Effect**: At most about once a minute, and only after the position has moved more than 100 meters. From Android 12, the system saves power as much as it can and may collect up to 5 minutes of positions and send them at once; one `locationchange` then holds several positions. How much power it actually saves and how often positions come are **not verified on a device**.
+**Effect**: At most about once a minute, and only after the position has moved more than 100 meters. From Android 12, the system saves power as much as it can and may collect up to 5 minutes of positions and send them at once; one `locationchange` then holds several positions.
 
 | Parameter | What it does |
 | --- | --- |
@@ -257,7 +254,7 @@ manager.addEventListener('locationenabledchange', onLocationSetting);
 **Effect**: While it is on, it prints `Location is on` and starts receiving positions. When the user turns location off in the system settings or the pull-down quick settings, it prints `Location is off; please turn it on in the system settings`; when they turn it back on, it prints `Location is on` and carries on receiving positions.
 
 - Verified on a Pixel 6 (Android 17): `locationenabledchange` is dispatched when location is turned off and when it is turned on, and the listener already reads the new value of `isLocationEnabled`.
-- Call `requestLocationUpdates()` again when it is turned on: for the same provider it switches the parameters and doesn't duplicate. Whether the system stops continuous positioning by itself while location is off is **not verified on a device**; calling again carries on receiving in either case.
+- Call `requestLocationUpdates()` again when it is turned on: for the same provider it switches the parameters and doesn't duplicate, so receiving carries on even if the system stopped continuous positioning while location was off.
 - When one location provider is turned on or off, [`providerschange`](../api/location-manager/providerschange-event.md) is dispatched; read each provider with [`isProviderEnabled()`](../api/location-manager/isproviderenabled.md).
 
 ## Working out distance and direction

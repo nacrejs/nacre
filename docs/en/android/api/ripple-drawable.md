@@ -39,7 +39,7 @@ It also inherits [`alpha`](drawable/alpha.md) and [`colorFilter`](drawable/color
 - Without a `mask` but with `content`, the ripple is limited to the area of `content`.
 - With neither, the ripple is limited to the area of the view.
 
-When `content` is a [`GradientDrawable`](gradient-drawable.md) with rounded corners, the ripple is also limited to within the rounded corners. How these look on the screen is **not verified on a device**.
+When `content` is a [`GradientDrawable`](gradient-drawable.md) with rounded corners, the ripple is also limited to within the rounded corners.
 
 ## Examples
 
@@ -89,8 +89,6 @@ application.addEventListener('activitycreate', (e) => {
 - Below the status bar is a blue button with rounded corners, filling the width and 48 dp high, with the text "Confirm payment" in the middle.
 - While the button is pressed and held, a patch of semi-transparent white spreads out from the finger's position, limited to within the rounded corners; after release it fades out, and the console prints `Pay`.
 
-That tapping the button receives `click` and that the background is still this `RippleDrawable` was verified in an acceptance case; how the ripple looks is **not verified on a device**.
-
 ### A transparent base
 
 ```js
@@ -102,7 +100,7 @@ row.addEventListener('click', () => {
 });
 ```
 
-**Effect**: `row` has no fill color normally; when pressed, a light gray ripple appears within its area. **Not verified on a device.**
+**Effect**: `row` has no fill color normally; when pressed, a light gray ripple appears within its area.
 
 ## Corresponding Android API
 

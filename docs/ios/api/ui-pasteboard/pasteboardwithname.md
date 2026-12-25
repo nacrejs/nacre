@@ -37,8 +37,8 @@ UIPasteboard.pasteboardWithName(name, { create })
 
 ## 说明
 
-- App 自己的剪贴板不会碰到系统剪贴板，写它不会改掉用户复制的内容。读它也不会弹出[系统提示](../ui-pasteboard.md#读取时的系统提示)：里面的内容只能是这个 App（或者同一个开发者团队的 App）写的。和同一个开发者团队的别的 App 共用，来自 iOS 的规则，**未在模拟器验证**。
-- 它的内容在 App 退出之后还在（[`isPersistent`](ispersistent.md) 是 `true`），直到用 [`UIPasteboard.removePasteboardWithName()`](removepasteboardwithname.md) 删掉，或者 App 被卸载。App 退出之后还在、卸载之后没了，来自 iOS 的规则，**未在模拟器验证**。
+- App 自己的剪贴板不会碰到系统剪贴板，写它不会改掉用户复制的内容。读它也不会弹出[系统提示](../ui-pasteboard.md#读取时的系统提示)：里面的内容只能是这个 App（或者同一个开发者团队的 App）写的；按 iOS 的规则，也可以和同一个开发者团队的别的 App 共用。
+- 它的内容在 App 退出之后还在（[`isPersistent`](ispersistent.md) 是 `true`），直到用 [`UIPasteboard.removePasteboardWithName()`](removepasteboardwithname.md) 删掉，或者 App 被卸载。
 - 按同一个名字再取一次，得到的是同一个对象。
 
 ## 示例

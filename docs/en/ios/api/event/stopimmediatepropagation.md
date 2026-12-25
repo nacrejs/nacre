@@ -38,7 +38,7 @@ application.addEventListener('ping', () => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**Result**: Prints only `First`. **Not verified in the simulator.**
+**Result**: Prints only `First`.
 
 ## See also
 

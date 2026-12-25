@@ -37,7 +37,7 @@ None (`undefined`).
 ## Description
 
 - Once every `forMode` it was added with has been canceled, it no longer calls back and can be garbage-collected.
-- Unlike [`invalidate()`](invalidate.md), you can call `addToRunLoop()` again after canceling. **Not verified in the simulator.**
+- Unlike [`invalidate()`](invalidate.md), you can call `addToRunLoop()` again after canceling to resume firing `tick`.
 
 ## Examples
 
@@ -47,7 +47,7 @@ link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 link.removeFromRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 ```
 
-**Effect**: `tick` no longer fires. **Not verified in the simulator.**
+**Effect**: `tick` no longer fires.
 
 ## Corresponding iOS API
 

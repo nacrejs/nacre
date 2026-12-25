@@ -27,7 +27,7 @@ stopUpdatingLocation()
 
 ## 说明
 
-- 调用之后不再派发 [`locationupdate`](locationupdate-event.md)。**未在模拟器验证。**
+- 调用之后不再派发 [`locationupdate`](locationupdate-event.md)。
 - 还没结算的 `requestLocation()` 被拒绝，`name` 是 `'AbortError'`。
 - 运行时不再因为连续更新而保留这个 `manager`。
 - 离开用到位置的页面时调它，不调的话定位一直开着。

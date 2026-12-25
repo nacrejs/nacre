@@ -14,7 +14,7 @@ A number, in [dp](../units.md).
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It is a value in a snapshot read from [`activity.viewConfiguration`](../activity/viewconfiguration.md) and doesn't change once read. Reading `activity.viewConfiguration` after the activity is destroyed gives the values as they were when it was destroyed.
-- On a Pixel 6 (Android 17) it is `8`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is `8`.
 
 ## Examples
 
@@ -42,7 +42,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: With a finger pressed on `card` and moved slightly, the console prints nothing; once it has moved more than `touchSlop` (8 dp on a Pixel 6), `Drag started` is printed once. **Not verified on a device.**
+**Effect**: With a finger pressed on `card` and moved slightly, the console prints nothing; once it has moved more than `touchSlop` (8 dp on a Pixel 6), `Drag started` is printed once.
 
 ## Corresponding Android API
 

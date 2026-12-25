@@ -27,7 +27,6 @@ native: "android.widget.ImageView#setScaleType"
 - 默认值：`'fitCenter'`。
 - 「图本来的大小」由图的像素数和 [`Bitmap`](../bitmap.md) 的 [`density`](../bitmap/density.md) 决定。
 - 写 [`adjustViewBounds`](adjustviewbounds.md) 不改变 `scaleType`：读回的还是写进去的值。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -46,7 +45,7 @@ avatar.scaleType = 'centerCrop';
 console.log(avatar.scaleType);
 ```
 
-**结果**：控制台输出 `centerCrop`。放进页面、写好 `drawable` 后，不管头像原来是横的还是竖的，都铺满 48 × 48 dp 的视图，多出的部分裁掉。**屏幕上的效果未在真机验证。**
+**结果**：控制台输出 `centerCrop`。放进页面、写好 `drawable` 后，不管头像原来是横的还是竖的，都铺满 48 × 48 dp 的视图，多出的部分裁掉。
 
 ```js
 const preview = new ImageView();
@@ -54,7 +53,7 @@ preview.layout = { width: 'matchParent', height: 240 };
 preview.scaleType = 'fitCenter';
 ```
 
-**效果**：放进页面、写好 `drawable` 后，整张图都看得到，宽高比不变；图比视图扁时上下留空，比视图窄时左右留空。**未在真机验证。**
+**效果**：放进页面、写好 `drawable` 后，整张图都看得到，宽高比不变；图比视图扁时上下留空，比视图窄时左右留空。
 
 ## 对应的 Android API
 

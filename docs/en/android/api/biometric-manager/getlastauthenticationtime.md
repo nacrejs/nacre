@@ -36,7 +36,7 @@ A number, or `null`:
 - Negative when the authentication happened before this app started.
 - `null` when there is no record of a successful authentication.
 
-The number is never greater than `performance.now()` at the time of the call. It is the system's record, not only authentications inside this app: unlocking the phone with a fingerprint or the screen lock counts too. **Not verified on a device.**
+The number is never greater than `performance.now()` at the time of the call. It is the system's record, not only authentications inside this app: unlocking the phone with a fingerprint or the screen lock counts too.
 
 ### Exceptions
 
@@ -68,7 +68,7 @@ function verifiedRecently() {
 console.log(verifiedRecently());
 ```
 
-**Effect**: From Android 15, when the user has authenticated with strong biometrics or the screen lock within the last 30 seconds, the console prints `true`, otherwise `false`. On Android 14 and earlier it is always `false`. **Not verified on a device.**
+**Effect**: From Android 15, when the user has authenticated with strong biometrics or the screen lock within the last 30 seconds, the console prints `true`, otherwise `false`. On Android 14 and earlier it is always `false`.
 
 ### Invalid values
 

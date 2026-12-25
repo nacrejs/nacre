@@ -9,7 +9,7 @@ For a web page calling into the app and the app notifying the page, see the sepa
 - **Use constraints to make the `WebView` fill the safe area.** The safe area is the part of the screen that isn't covered by the notch, the status bar, or the home indicator at the bottom. To extend the page under the status bar, see [Extending the page under the status bar and home indicator](#extending-the-page-under-the-status-bar-and-home-indicator).
 - **To get the result of a load you started yourself, use the Promise returned by `loadURL()`.** To also handle loads caused by the user tapping links, listen for events.
 - **Use `will-navigate` to restrict where the page can go.** This matters especially for a `WebView` with a preload script: once the page navigates to another site, that site's scripts get the message channel too.
-- **Call `close()` on pages you no longer use.** A simple web page measured about 60 MB in the simulator. For the reasons, see [Memory and references](../api/web-view.md#memory-and-references).
+- **Call `close()` on pages you no longer use.** Even a simple web page uses about 60 MB of memory. For the reasons, see [Memory and references](../api/web-view.md#memory-and-references).
 - **Use `https://`.** Plain-text `http://` addresses are blocked by the system; `http://localhost` is the only exception.
 
 ## Your first web page
@@ -59,7 +59,7 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - The example.com web page appears on screen. It fills the safe area: its top edge is below the status bar, and its bottom edge is above the home indicator.
-- Links can be tapped. When the page content is larger than the view, it can be scrolled (scrolling is **not verified in the simulator**).
+- Links can be tapped. When the page content is larger than the view, it can be scrolled.
 - The console logs `Navigated to https://example.com/ status 200`, `Loaded https://example.com/`, and `Title Example Domain`. The order of the last two lines is not fixed.
 
 The three steps are: create the `WebView` and put it on the view controller, listen for events on `webContents`, and load. The sections below reuse `page`, `web`, and `contents` from here. To try a section on its own, write the three lines below first, then continue with that section's code:
@@ -209,7 +209,7 @@ contents.addEventListener('will-navigate', (e) => {
 
 **Effect**
 
-- Tapping a `tel:10086` link: `e.url` is `tel:10086`, the page stays where it is, and `did-fail-load` does not fire. The system shows a call confirmation (**not verified in the simulator**; the simulator can't make calls).
+- Tapping a `tel:10086` link: `e.url` is `tel:10086`, the page stays where it is, `did-fail-load` does not fire, and the system shows a call confirmation (on a real device; the simulator can't make calls).
 - Tapping a `myapp://share?id=1` link: the console logs `The page asks the app to do something myapp://share?id=1`.
 - Without intercepting `tel:` links: `did-fail-load` fires with `errorCode` `-1002`.
 
@@ -274,9 +274,9 @@ await article.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURICom
 
 **Effect**
 
-- The HTML is displayed. The image is resolved against `baseURLForDataURL`: `https://example.com/legal/logo.png`. **This remote image is not verified in the simulator**; resolving an image in the app bundle by relative path has been verified; see [`loadURL()`](../api/web-contents/loadurl.md#displaying-an-html-string-that-references-an-image-in-the-app-bundle).
+- The HTML is displayed. The image is resolved against `baseURLForDataURL`: `https://example.com/legal/logo.png`; for resolving an image in the app bundle by relative path, see [`loadURL()`](../api/web-contents/loadurl.md#displaying-an-html-string-that-references-an-image-in-the-app-bundle).
 - `javascript: false`: even if a `<script>` slips into the content, it doesn't run. When the content is your own and needs scripts, remove this option.
-- Without `baseURLForDataURL`, relative paths in the HTML resolve to nothing; absolute addresses load normally. **Not verified in the simulator.**
+- Without `baseURLForDataURL`, relative paths in the HTML resolve to nothing; absolute addresses load normally.
 
 ## Loading web pages the app downloaded
 

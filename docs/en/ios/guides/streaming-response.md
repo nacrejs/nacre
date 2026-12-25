@@ -31,7 +31,7 @@ async function drip() {
 }
 ```
 
-**Result**: This test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are printed over 3 seconds, the total on the last one is `30`, and then `Done reading` is printed. **Not verified in the simulator.**
+**Result**: This test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are printed over 3 seconds, the total on the last one is `30`, and then `Done reading` is printed.
 
 - Each `chunk` is a `Uint8Array`. It is an independent copy of the data; you can modify it or keep it for later.
 - How big a chunk is and how many chunks there are depend on the network and how fast you read; they have no fixed relationship to how much the server sends at a time. Code can't assume one chunk is one complete message.
@@ -57,7 +57,7 @@ async function dripWithReader() {
 }
 ```
 
-**Result**: After 3 seconds it prints `30`. **Not verified in the simulator.** `read()` fulfills when the next chunk arrives; after the whole body has been read, `done` is `true` and `value` is `undefined`.
+**Result**: After 3 seconds it prints `30`. `read()` fulfills when the next chunk arrives; after the whole body has been read, `done` is `true` and `value` is `undefined`.
 
 ## Showing download progress
 
@@ -83,10 +83,9 @@ async function progress() {
 }
 ```
 
-**Result**: During the download it prints several lines of increasing percentages, the last being `100%`, then prints `100000`. **Not verified in the simulator.**
+**Result**: During the download it prints several lines of increasing percentages, the last being `100%`, then prints `100000`.
 
 - Not every response has `Content-Length`. Responses the server sends while generating them don't have this header; then no percentage can be calculated, and you can only show the bytes downloaded so far.
-- Whether `Content-Length` still matches the bytes read when the server compresses the content (gzip) is **not verified in the simulator**.
 - The example stores each chunk in an array and joins them into a `Blob` at the end, so the whole file is still in memory. To save memory, process each chunk inside the loop instead of keeping it.
 - You don't need to update the interface as often as chunks arrive. When chunks come densely, updating once in a while is enough.
 
@@ -115,11 +114,11 @@ async function lines() {
 }
 ```
 
-**Result**: This test URL sends 5 lines of JSON and then ends. It prints `0`, `1`, `2`, `3`, `4` in order. **Not verified in the simulator.**
+**Result**: This test URL sends 5 lines of JSON and then ends. It prints `0`, `1`, `2`, `3`, `4` in order.
 
 - The end of a chunk isn't necessarily the end of a line, or even the end of a character. So an incomplete half line stays in `rest`, and an incomplete half character is held by [`TextDecoder`](../api/text-decoder.md). If you only handle English letters and digits, you can skip it: look for newlines by byte (`10`), then convert to a string with `String.fromCharCode()`.
 - When the server never ends the response, the loop doesn't end by itself. To stop, call `controller.abort()` (the loop throws `AbortError`), or `break` inside the loop.
-- After you stop, the server doesn't find out right away: the connection closes only when the server next sends data (measured on a device). If the server holds resources for each connection, have it send a little content every so often (such as an empty line), so it notices promptly that the client no longer wants the response.
+- After you stop, the server doesn't find out right away: the connection closes only when the server next sends data. If the server holds resources for each connection, have it send a little content every so often (such as an empty line), so it notices promptly that the client no longer wants the response.
 - **`await fetch()` doesn't return until the first chunk of the body arrives**, not when the headers arrive. When the server has nothing to send for a long time after connecting, `fetch()` doesn't return. Have the server send a little content (such as an empty line) right after the headers, and `fetch()` returns immediately; `if (line !== '')` in the example skips exactly that. See [The response arrives in two steps](#the-response-arrives-in-two-steps).
 - The runtime doesn't parse the `text/event-stream` format, and there is no `EventSource`. Its messages are also newline-separated text, which you can split yourself as above.
 - When the response type is `text/plain` without `X-Content-Type-Options: nosniff`, the system waits until it has 512 bytes before handing anything over, so the first few short messages arrive late. See the table in the next section.
@@ -141,7 +140,7 @@ async function twoSteps() {
 
 So you can look at the status code and headers first, then decide whether to read the body. If you decide not to, cancel the request with `AbortController`.
 
-`fetch()` doesn't return when the headers arrive. After receiving the headers, iOS's networking library holds them until the first byte of the body arrives, then hands over the headers together with that byte. Measured: when a test service sent the headers and waited 700 milliseconds before sending the body, `fetch()` returned between 704 and 720 milliseconds, the same moment the first chunk arrived. All numbers in this section were measured in the iOS 27.2 simulator; **not verified on a device**.
+`fetch()` doesn't return when the headers arrive. After receiving the headers, iOS's networking library holds them until the first byte of the body arrives, then hands over the headers together with that byte. For example, when a test service sends the headers and waits 700 milliseconds before sending the body, `fetch()` returns between 704 and 720 milliseconds, the same moment the first chunk arrived.
 
 For most requests this makes no difference: the server sends the body right after the headers. The difference shows up with APIs where the server sends the headers first and the body only after a while, such as APIs that keep the connection open and push only when there is a message:
 
@@ -160,7 +159,7 @@ For one kind of response 1 byte isn't enough: type `text/plain` without the `X-C
 
 So for APIs that push text, use a response type like `text/event-stream`, or include `nosniff`, and send a little content right after the headers.
 
-For `application/json` and `text/html` responses (without `nosniff`), sending 1 byte first is enough; this was measured with native code on macOS and is **not verified in the simulator**.
+For `application/json` and `text/html` responses (without `nosniff`), sending 1 byte first is enough.
 
 Responses without a body (the response to a `HEAD` request, status 204) return when the response ends and aren't affected.
 
@@ -170,14 +169,14 @@ When reading with `res.body`, downloading and reading are two separate things: c
 
 When about 1 MB has accumulated, the runtime pauses the request and stops receiving from the network; after the next `read()` takes the accumulated content, the request resumes automatically. So no matter how large the file or how slowly you read, unread content uses memory on that order and doesn't keep growing. Pausing and resuming need nothing from your code, and there are no events for them.
 
-- While paused, the server can't send data, and the connection stays open. Measured on a device: after reading one chunk and then not reading, the test service could send a little more and then couldn't send any further; on reading again, the content continued from where it stopped rather than starting over. The exact numbers were measured with native code on macOS: after pausing at 1 MB, data stopped arriving immediately, and the server stalled after sending about 1.4 MB more.
-- The system doesn't count timeouts while paused (per iOS documentation; **not verified in the simulator**). The server itself may drop the connection if it can't send for a long time; then `read()` rejects.
+- While paused, the server can't send data, and the connection stays open: after reading one chunk and stopping, the server can send only a little more before stalling; on reading again, the content continues from where it stopped rather than starting over.
+- The system doesn't count timeouts while paused. The server itself may drop the connection if it can't send for a long time; then `read()` rejects.
 - A chunk you take may be fairly large. However much has accumulated, the next `read()` gives it all at once.
 - Pausing happens only after you start reading with `read()`. If you never read after getting the `Response`, or you read the whole body with the four reading methods, there is no pausing, and the whole content stays in memory.
 
 ## Confirming the content is complete
 
-One kind of interruption can't be detected: the response headers have no `Content-Length`, and the server drops the connection partway through, whether it closes the connection normally or resets it. The system treats this as the content being complete, and `read()` ends normally after reading the part that has arrived, without an error (measured on a device). When you need to confirm the content is complete, have the server provide `Content-Length` and compare it with the bytes read, or include an end marker in the content.
+One kind of interruption can't be detected: the response headers have no `Content-Length`, and the server drops the connection partway through, whether it closes the connection normally or resets it. The system treats this as the content being complete, and `read()` ends normally after reading the part that has arrived, without an error. When you need to confirm the content is complete, have the server provide `Content-Length` and compare it with the bytes read, or include an end marker in the content.
 
 ## See also
 

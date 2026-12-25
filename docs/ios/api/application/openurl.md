@@ -23,7 +23,7 @@ openURL(url)
 
 `Promise<boolean>`。
 
-- `true`：系统打开了它。合法 URL 兑现为 `true` 验证过。
+- `true`：系统打开了它。
 - `false`：URL 不合法，或者没有 App 能处理它。这时 App 不会被切走。
 
 ### 异常
@@ -44,7 +44,7 @@ application.openURL('https://example.com').then((ok) => {
 });
 ```
 
-**效果**：系统切到浏览器并打开这个网址，控制台输出 `打开成功了吗 true`。**切到浏览器这一步未在模拟器验证。**
+**效果**：系统切到浏览器并打开这个网址，控制台输出 `打开成功了吗 true`。
 
 ```js
 application.openURL('nacre-nonexistent-scheme://test').then((ok) => {

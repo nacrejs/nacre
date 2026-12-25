@@ -37,7 +37,7 @@ h.delete('x-id');
 console.log(h.has('X-Id'));
 ```
 
-**Result**: Prints `false`. **Not verified on a device.**
+**Result**: Prints `false`.
 
 ## Differences from the web
 

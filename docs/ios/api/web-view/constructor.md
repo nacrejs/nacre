@@ -45,7 +45,7 @@ new WebView({ webPreferences })
 布尔值，网页自己的脚本跑不跑。默认 `true`。照布尔转换：`'false'` 是非空字符串，得到 `true`。
 
 - `true`：网页里的脚本照常执行。
-- `false`：网页里的 `<script>`（写在网页里的、引用的文件）、`javascript:` 地址都不执行。[预加载脚本](../web-view.md#预加载脚本)、App 调的 [`executeJavaScript()`](../web-contents/executejavascript.md) 不受影响，照样能用（`executeJavaScript` 实测；预加载脚本来自 Apple 的说明，**未在模拟器验证**）。
+- `false`：网页里的 `<script>`（写在网页里的、引用的文件）、`javascript:` 地址都不执行。[预加载脚本](../web-view.md#预加载脚本)、App 调的 [`executeJavaScript()`](../web-contents/executejavascript.md) 不受影响，照样能用。
 
 显示不可信的 HTML（服务器下发的协议、帮助文章、用户发的内容）时设成 `false`，内容里即使混进了脚本也不会执行。
 

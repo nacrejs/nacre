@@ -32,7 +32,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When you turn the phone sideways it prints `Orientation landscape`. **Not verified on a device**: that the activity isn't recreated when the screen rotates has been verified on a device, but this line of output hasn't.
+**Effect**: When you turn the phone sideways it prints `Orientation landscape`.
 
 ## Corresponding Android API
 

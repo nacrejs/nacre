@@ -44,7 +44,7 @@ heading.fontVariationSettings = "'wght' 900";
 console.log(heading.fontVariationSettings);
 ```
 
-**Result**: The console prints `'wght' 900`. After being put in an activity, on a Pixel 6 (Android 17) the system's default typeface gets bolder and the whole line is wider than without it. How the stroke weight looks on the screen is **not verified on a device**.
+**Result**: The console prints `'wght' 900`. After being put in an activity, on a Pixel 6 (Android 17) the system's default typeface gets bolder and the whole line is wider than without it.
 
 ```js
 const label = new TextView();

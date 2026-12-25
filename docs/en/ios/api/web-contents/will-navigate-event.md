@@ -31,7 +31,7 @@ Values of `navigationType`:
 | `'formSubmitted'` | A form was submitted |
 | `'backForward'` | The page's script went back or forward |
 | `'reload'` | The page's script reloaded |
-| `'formResubmitted'` | A form was resubmitted, such as going back to a page produced by a form submission (**not verified in the simulator**) |
+| `'formResubmitted'` | A form was resubmitted, such as going back to a page produced by a form submission |
 | `'other'` | Everything else. Most commonly a script changing `location` |
 
 **Cancelable**: `cancelable` is `true`. After `preventDefault()` the page stays where it is and no loading events fire. If the listener throws, it counts as not blocked.
@@ -91,7 +91,7 @@ contents.addEventListener('will-navigate', (e) => {
 });
 ```
 
-**Effect**: Tapping a `tel:10086` link leaves the page where it is, doesn't fire `did-fail-load`, and hands the URL to the system. The system's call confirmation is **not verified in the simulator** (the simulator can't place calls). Without blocking it, `did-fail-load` fires with `errorCode` `-1002`.
+**Effect**: Tapping a `tel:10086` link leaves the page where it is, doesn't fire `did-fail-load`, and hands the URL to the system (on a device, the system shows a call confirmation; the simulator can't place calls). Without blocking it, `did-fail-load` fires with `errorCode` `-1002`.
 
 ## Differences from Electron
 

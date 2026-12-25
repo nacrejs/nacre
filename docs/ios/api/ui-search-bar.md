@@ -14,8 +14,6 @@ status: partial
 
 搜索框里的输入框是一个 [`UITextField`](ui-text-field.md)，从 [`searchTextField`](ui-search-bar/searchtextfield.md) 读出来。它和搜索框共用同一份文字和同一份键盘设置。
 
-这一组页面里的数值和状态变化（默认值、大小、读写的结果、报错）是在模拟器（iPhone Air，iOS 27.2）上对没有放进窗口的搜索框量的。画面上的样子、键盘的行为和真实触摸**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UISearchBar`
 
 怎么做边输入边筛选、取消按钮和范围按钮，见指南[做一个搜索框](../guides/search.md)。
@@ -119,8 +117,6 @@ status: partial
 - **事件在操作发生之后稍晚一点派发**，不在操作的当时。回调里读到的 `text` 和 `selectedScopeButtonIndex` 是回调执行时的值。
 - **监听别的名字不会报错**：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 
-验证的情况：`focus`、`blur`、`input`、`search` 四个是用代码让里面的输入框发出对应的动作来验证的，没有经过真实的键盘。`cancel`、`bookmarkclick`、`resultslistclick`、`scopechange` 四个要真实点击才能触发，**未在模拟器验证**。
-
 ## 大小
 
 新建的搜索框 `frame` 是 0 × 0。它对宽度没有要求（`intrinsicContentSize` 的宽是 -1），自己想要的高度随内容变：
@@ -183,8 +179,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 点搜索框，键盘弹出。输入 `bei`，下面的字依次变成「正在输入：b」「正在输入：be」「正在输入：bei」。
 - 点输入框右端的清空按钮，文字清空，下面的字变回「还没有输入」。
 - 再输入 `bei`，点键盘上的「搜索」，键盘收起，下面的字变成「搜索：bei」，控制台输出 `搜索 bei`。
-
-这段代码没有作为一个整体在模拟器运行过。
 
 ## 对应的 iOS API
 

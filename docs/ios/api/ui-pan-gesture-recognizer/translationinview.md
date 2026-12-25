@@ -49,7 +49,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：拖动 `card` 时，控制台输出在 `page` 坐标系里累计的位移。**未在模拟器验证。**
+**效果**：拖动 `card` 时，控制台输出在 `page` 坐标系里累计的位移。
 
 ## 对应的 iOS API
 

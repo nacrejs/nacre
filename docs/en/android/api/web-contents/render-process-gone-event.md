@@ -31,8 +31,6 @@ The web page runs in a separate process, and the event is dispatched when this p
 - This web page can't be used again: actions such as loading, running scripts, and `reload()` throw `InvalidStateError` immediately; see [When the web page's process is gone](../web-contents.md#when-the-web-pages-process-is-gone).
 - A `loadURL()` or `executeJavaScript()` that hasn't finished rejects with `AbortError`.
 
-The behavior on this page is **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -53,7 +51,7 @@ function keepAlive(web, url) {
 }
 ```
 
-**Effect**: When the web page's process is gone, the original `WebView` is replaced by a new one in the same position, which loads the same address again. The web page's earlier state (a half-filled form, variables in scripts) isn't restored. **Not verified on a device.**
+**Effect**: When the web page's process is gone, the original `WebView` is replaced by a new one in the same position, which loads the same address again. The web page's earlier state (a half-filled form, variables in scripts) isn't restored.
 
 ## Corresponding Android API
 

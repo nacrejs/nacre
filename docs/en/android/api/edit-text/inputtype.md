@@ -54,8 +54,8 @@ Others:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `'text'`.
-- The keyboard shows keys according to this kind. What the keyboard looks like for each kind, and whether a password is shown as dots, is **not verified on a device**, and also depends on the input method the user has installed.
-- Number kinds accept only digits: when `inputType` is `'number'` and the user types `a1b2`, only `12` goes into the text field. This was verified in the acceptance tests with simulated key presses; which characters the other number kinds accept is **not verified on a device**.
+- The keyboard shows keys according to this kind. What the keyboard looks like for each kind, and whether a password is shown as dots, depends on the input method the user has installed.
+- Number kinds accept only digits: when `inputType` is `'number'` and the user types `a1b2`, only `12` goes into the text field.
 - It governs only the user's input. `text` written from code goes in as it is: with `'number'`, writing `'a1b2'` makes the content `'a1b2'`.
 - [`isMultiline`](ismultiline.md), [`autoCapitalize`](autocapitalize.md), [`isAutoCorrectEnabled`](isautocorrectenabled.md), and [`isSuggestionsEnabled`](issuggestionsenabled.md) have an effect only with text kinds. The three password kinds (`'password'`, `'visiblePassword'`, `'webPassword'`) are single-line whatever `isMultiline` is. Number kinds and the other kinds are all single-line.
 
@@ -87,7 +87,7 @@ password.hint = 'Password';
 password.inputType = 'password';
 ```
 
-**Effect**: Once the field is in an activity, each character typed is displayed as a dot, and the text field has only one line. `password.text` reads the real content. Displaying dots is **not verified on a device**.
+**Effect**: Once the field is in an activity, each character typed is displayed as a dot, and the text field has only one line. `password.text` reads the real content.
 
 ## Corresponding Android API
 

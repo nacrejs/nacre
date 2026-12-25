@@ -40,7 +40,7 @@ const button = new UIButton();
 console.log(button.backgroundImageForState('normal'));
 ```
 
-**结果**：输出 `null`。**未在模拟器验证。**
+**结果**：输出 `null`。
 
 ## 对应的 iOS API
 

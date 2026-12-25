@@ -32,7 +32,7 @@ new AVCaptureDeviceInput(device)
 
 **[`NSError`](../ns-error.md)**
 
-参数对，但系统打不开这个摄像头：`cannot open this camera: …`，后面是系统给的原因。`name` 是 `'NSError'`，`domain` 是空串，`code` 是 0：系统的原因只在 `message` 里。实测用户拒绝过摄像头的授权时抛这个。摄像头被别的 App 占着时会不会抛**未在真机验证**。
+参数对，但系统打不开这个摄像头：`cannot open this camera: …`，后面是系统给的原因。`name` 是 `'NSError'`，`domain` 是空串，`code` 是 0：系统的原因只在 `message` 里。实测用户拒绝过摄像头的授权时抛这个。
 
 ## 说明
 

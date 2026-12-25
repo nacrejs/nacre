@@ -15,7 +15,7 @@ native: UIDatePicker.maximumDate
 - 默认值是 `null`：不限。
 - 写 `null` 或 `undefined` 都是不限。
 - 每次读得到一个新的 `Date` 对象。
-- 写了之后，超出范围的 [`date`](date.md) 被改成这个界限。用户在选择器上也选不到范围外的时刻。**选不到未在模拟器验证。**
+- 写了之后，把 [`date`](date.md) 设为晚于它的值会同步钳位到这个界限。用户在选择器上也选不到范围外的时刻。
 - `minimumDate` 晚于 `maximumDate` 时不报错，两个界限都不起作用。
 - 它的变化不派发事件。界限只会被你的代码改。
 
@@ -35,7 +35,7 @@ picker.minimumDate = today;
 picker.maximumDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
 ```
 
-**效果**：只能选今天到 30 天后。日历里范围外的日子是灰的。**未在模拟器验证。**
+**效果**：只能选今天到 30 天后。日历里范围外的日子是灰的。
 
 ## 对应的 iOS API
 

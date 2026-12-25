@@ -13,7 +13,7 @@ A boolean.
 
 - Read-only. Assigning to it throws `TypeError`.
 - For a navigation caused by the web page's script changing `location` by itself, it is `false`.
-- For a navigation caused by the user tapping a link, it is `true`. **Not verified on a device.**
+- For a navigation caused by the user tapping a link, it is `true`.
 - When the event is created with [`new`](constructor.md) without it, it is `false`.
 
 ## Examples

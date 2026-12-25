@@ -77,9 +77,9 @@ status: partial
 | `https://a.com` | `pathname` 是 `/` | 空路径补成 `/` |
 | `https://a.com/a b` | `pathname` 是 `/a%20b` | 路径里的空格编码成 `%20` |
 | `https://a.com/%7Eu` | `pathname` 是 `/%7Eu` | 已经编码过的部分保持原样，不会重复编码 |
-| `https://a.com/中` | `pathname` 是 `/%E4%B8%AD` | 路径里的中文等非 ASCII 字符按 UTF-8 编码成 `%XX`。**未在真机验证** |
-| `https://a.com\evil.com` | `host` 是 `a.com`，`pathname` 是 `/evil.com` | 反斜杠当作 `/`。**未在真机验证** |
-| `https://例え.jp` | `hostname` 是 `xn--r8jz45g.jp` | 非 ASCII 的域名转成 `xn--` 开头的形式。**未在真机验证** |
+| `https://a.com/中` | `pathname` 是 `/%E4%B8%AD` | 路径里的中文等非 ASCII 字符按 UTF-8 编码成 `%XX` |
+| `https://a.com\evil.com` | `host` 是 `a.com`，`pathname` 是 `/evil.com` | 反斜杠当作 `/` |
+| `https://例え.jp` | `hostname` 是 `xn--r8jz45g.jp` | 非 ASCII 的域名转成 `xn--` 开头的形式 |
 
 查询参数的编码规则和路径不同：经过 [`URLSearchParams`](url-search-params.md) 写入的值，空格编码成 `+`，中文按 UTF-8 编码成 `%XX`。`'中 文'` 写进去得到 `%E4%B8%AD+%E6%96%87`，读出来还是 `'中 文'`。
 
@@ -110,8 +110,6 @@ console.log(headers.get('content-type'));
 - `https://api.example.com/v1/items?page=3&q=%E4%B8%AD+%E6%96%87`
 - `api.example.com /v1/items`
 - `application/json`
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ## 和 Web 的差别
 

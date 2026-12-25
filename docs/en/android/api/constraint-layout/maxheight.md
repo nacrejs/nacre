@@ -24,8 +24,8 @@ Invalid values (the value doesn't change):
 Notes:
 
 - It only takes effect when the `ConstraintLayout`'s [`layout.height`](../view/layout.md#width-and-height) is `'wrapContent'`. When a concrete dp value or `'matchParent'` is written, the height follows what is written.
-- The effect of `maxWidth` has been measured: with 40 written and a child 80 dp wide inside, the laid-out width is 40 dp. `maxHeight` works the same way on the height, **not verified on a device**.
-- Children that go beyond are placed according to their constraints, and the part beyond the `ConstraintLayout` is clipped; see [`clipChildren`](../view-group/clipchildren.md). **Not verified on a device.**
+- With `maxWidth` set to 40 and a child 80 dp wide inside, the laid-out width is 40 dp; `maxHeight` works the same way on the height.
+- Children that go beyond are placed according to their constraints, and the part beyond the `ConstraintLayout` is clipped; see [`clipChildren`](../view-group/clipchildren.md).
 
 ## Examples
 

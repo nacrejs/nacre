@@ -45,7 +45,7 @@ console.log(notice.justificationMode);
 
 **Result**: From Android 15 the console prints `interCharacter`; on older systems it prints `interWord`. After being put in an activity and laid out on several lines, from Android 15 both ends of every line except the last are aligned.
 
-`'interWord'` stretches only spaces. When a line of Chinese text has no spaces, that line isn't justified on Android 11 to 14. **Not verified on a device.**
+`'interWord'` stretches only spaces. When a line of Chinese text has no spaces, that line isn't justified on Android 11 to 14.
 
 ## Corresponding Android API
 

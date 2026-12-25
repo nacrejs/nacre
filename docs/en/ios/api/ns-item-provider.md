@@ -57,7 +57,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): prints one line per selected item; images include the width, videos only the name.
+**Effect**: prints one line per selected item; images include the width, videos only the name.
 
 ## Corresponding iOS API
 

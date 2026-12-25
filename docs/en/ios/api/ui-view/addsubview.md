@@ -35,9 +35,9 @@ On error the view hierarchy is unchanged, and the view remains usable afterward.
 
 ## Description
 
-- If `view` already has a superview, it is first removed from that superview; it doesn't appear in two places. **Not verified in the simulator.** So to move a view from one superview to another, you don't need to remove it first.
-- The result of adding `view` again when it is already a subview of the receiver is **not verified in the simulator**.
-- The view hierarchy can't contain cycles. What happens when you add a view to one of its own descendants (for example `dot.addSubview(card)`, where `dot` is a subview of `card`) is **not verified in the simulator**. You can check first with [`isDescendantOfView()`](isdescendantofview.md).
+- If `view` already has a superview, it is first removed from that superview; it doesn't appear in two places. So to move a view from one superview to another, you don't need to remove it first.
+- Adding `view` again when it is already a subview of the receiver keeps the subview count unchanged and moves `view` to the top (the end of `subviews`).
+- The view hierarchy can't contain cycles. Adding a view to one of its own descendants (for example `dot.addSubview(card)`, where `dot` is a subview of `card`) throws `TypeError: addSubview: raised CALayerInvalid: …`, and even if caught can leave a cycle in the layer tree that hangs subsequent UI commits. Always check first with [`isDescendantOfView()`](isdescendantofview.md).
 - Once added to the hierarchy, the view is kept alive by its superview, so you don't need to hold it in a variable. See [Who keeps a view alive](../../guides/views.md#who-keeps-a-view).
 
 ## Examples

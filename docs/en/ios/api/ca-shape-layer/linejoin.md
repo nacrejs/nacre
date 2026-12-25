@@ -19,7 +19,6 @@ A string:
 
 - Readable and writable.
 - Defaults to `'miter'`. When the sharp corner gets too long, it is drawn as `'bevel'` instead; the limit is set by [`miterLimit`](miterlimit.md).
-- How it looks when drawn is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ shape.lineWidth = 8;
 shape.lineJoin = 'round';
 ```
 
-**Effect**: the polyline's corners are rounded. **Not verified in the simulator.**
+**Effect**: the polyline's corners are rounded.
 
 ## Corresponding iOS API
 

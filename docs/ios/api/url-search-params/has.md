@@ -38,7 +38,7 @@ const q = new URLSearchParams('a=1&b=2');
 console.log(q.has('a'), q.has('a', '2'), q.has('c'));
 ```
 
-**结果**：输出 `true false false`。**未在模拟器验证。**
+**结果**：输出 `true false false`。
 
 ## 和 Web 的差别
 

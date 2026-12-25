@@ -13,7 +13,7 @@ native: UIPopoverPresentationController.backgroundColor
 
 - 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 默认值是 `null`：系统的底色。
-- 气泡里的内容有自己的底色时，看不到这个颜色。底部菜单和分享面板上的效果**未验证**。
+- 气泡里的内容有自己的底色时，看不到这个颜色。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ### 写错时

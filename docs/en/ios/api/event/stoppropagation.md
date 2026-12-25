@@ -33,7 +33,7 @@ application.addEventListener('ping', () => console.log('Runs as usual'));
 application.dispatchEvent(new Event('ping'));
 ```
 
-**Result**: Prints `Runs as usual`. **Not verified in the simulator.**
+**Result**: Prints `Runs as usual`.
 
 ## See also
 

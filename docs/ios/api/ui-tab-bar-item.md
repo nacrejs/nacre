@@ -20,7 +20,7 @@ status: partial
 
 ## 实例属性
 
-还继承 [`UIBarItem`](ui-bar-item.md) 的属性：[`title`](ui-bar-item/title.md)（图标下面的文字）、[`image`](ui-bar-item/image.md)（图标）、[`isEnabled`](ui-bar-item/isenabled.md)（`false` 时变灰、点不了，样子**未在模拟器验证**）、[`tag`](ui-bar-item/tag.md)。
+还继承 [`UIBarItem`](ui-bar-item.md) 的属性：[`title`](ui-bar-item/title.md)（图标下面的文字）、[`image`](ui-bar-item/image.md)（图标）、[`isEnabled`](ui-bar-item/isenabled.md)（`false` 时变灰、点不了）、[`tag`](ui-bar-item/tag.md)。
 
 | 属性 | 说明 |
 | --- | --- |
@@ -43,7 +43,7 @@ home.tabBarItem.badgeValue = '3';
 console.log(home.tabBarItem.title, home.tabBarItem.badgeValue);
 ```
 
-**结果**：控制台输出 `首页 3`。页面放进标签控制器后，它那一格显示房子图标、「首页」，右上角有红色的角标 3。**样子未在模拟器验证。**
+**结果**：控制台输出 `首页 3`。页面放进标签控制器后，它那一格显示房子图标、「首页」，右上角有红色的角标 3。
 
 ## 对应的 iOS API
 

@@ -34,7 +34,7 @@ bounce.timingFunctions = [
 console.log(bounce.timingFunctions.length);
 ```
 
-**效果**：控制台输出 `2`。加到图层上之后，变淡的一段先慢后快，恢复的一段先快后慢。**画面上的表现未在模拟器验证。**
+**效果**：控制台输出 `2`。加到图层上之后，变淡的一段先慢后快，恢复的一段先快后慢。
 
 ## 对应的 iOS API
 

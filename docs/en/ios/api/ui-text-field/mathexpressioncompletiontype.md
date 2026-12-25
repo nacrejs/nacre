@@ -18,8 +18,7 @@ A string, one of these three:
 | `'yes'` | The result is offered automatically |
 
 - Readable and writable.
-- Writing back the value that was read leaves it unchanged (measured).
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its value is written back; the default value and the effect of each value are **not verified in the simulator**. For usage, follow Apple's documentation.
+- Writing back the value that was read leaves it unchanged.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -38,7 +37,7 @@ field.mathExpressionCompletionType = 'no';
 console.log(field.mathExpressionCompletionType);
 ```
 
-**Effect**: The console prints `no`. That no result is offered is **not verified in the simulator**.
+**Effect**: The console prints `no`, and no math expression result is offered.
 
 ## Corresponding iOS API
 

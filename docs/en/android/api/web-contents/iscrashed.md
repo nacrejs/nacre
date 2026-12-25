@@ -21,7 +21,7 @@ None.
 
 A boolean. After [`render-process-gone`](render-process-gone-event.md) has been dispatched it is `true`, and it stays `true` from then on. At all other times it is `false`, including while the view is free.
 
-When it is `true`, this web page can't be used again, and actions such as loading throw `InvalidStateError` immediately; see [When the web page's process is gone](../web-contents.md#when-the-web-pages-process-is-gone). The case where it is `true` is **not verified on a device**.
+When it is `true`, this web page can't be used again, and actions such as loading throw `InvalidStateError` immediately; see [When the web page's process is gone](../web-contents.md#when-the-web-pages-process-is-gone).
 
 ### Exceptions
 

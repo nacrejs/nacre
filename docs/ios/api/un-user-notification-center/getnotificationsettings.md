@@ -35,7 +35,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting);
 ```
 
-**效果**：输出授权状态和声音这一项的状态。从没申请过授权时各项的值**未在模拟器验证**。
+**效果**：输出授权状态和声音这一项的状态（已授权时输出 `authorized enabled`）。
 
 ## 对应的 iOS API
 

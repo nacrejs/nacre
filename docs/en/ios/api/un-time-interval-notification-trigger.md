@@ -47,7 +47,7 @@ const hourly = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(3600, {
 console.log(hourly.timeInterval, hourly.repeats);
 ```
 
-**Result**: Prints `3600 true`. A request created with it is delivered after one hour, and then every hour until it's cancelled (**not verified in the simulator**).
+**Result**: Prints `3600 true`. A request created with it is delivered after one hour, and then every hour until it's cancelled.
 
 ## Corresponding iOS API
 

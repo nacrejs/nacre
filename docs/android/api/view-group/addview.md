@@ -59,7 +59,7 @@ addView(child, { index })
 - 在另一个容器里：从那个容器里拿出来，挪到这里。
 - 在这个容器里：挪到 `index` 指的位置。不给 `index` 是挪到最后。
 - 是某个页面的 [`contentView`](../activity/contentview.md)：那个页面的内容变成空的（`contentView` 读到 `null`）。
-- 是一个滚动视图的 `contentView`：从那个滚动视图里拿出来。**未在真机验证。**
+- 是一个滚动视图的 `contentView`：从那个滚动视图里拿出来。
 
 加进去之后：
 

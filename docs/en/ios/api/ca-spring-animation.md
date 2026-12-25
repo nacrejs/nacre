@@ -15,7 +15,7 @@ It's a subclass of [`CABasicAnimation`](ca-basic-animation.md); `keyPath`, `from
 - The larger `mass` is, the slower it moves and the longer the bouncing lasts.
 - `initialVelocity` is the velocity it already has when the animation starts.
 
-How long the spring takes to come to rest is computed from these four quantities; read it from [`settlingDuration`](ca-spring-animation/settlingduration.md). We recommend setting `duration` to `settlingDuration`. How the animation behaves when `duration` and `settlingDuration` differ is **not verified in the simulator**.
+How long the spring takes to come to rest is computed from these four quantities; read it from [`settlingDuration`](ca-spring-animation/settlingduration.md). We recommend setting `duration` to `settlingDuration`.
 
 **Inheritance**: `EventTarget` → `NSObject` → [`CAAnimation`](ca-animation.md) → [`CAPropertyAnimation`](ca-property-animation.md) → [`CABasicAnimation`](ca-basic-animation.md) → `CASpringAnimation`
 
@@ -73,7 +73,7 @@ spring.duration = spring.settlingDuration;
 dot.addAnimation(spring, { forKey: 'drop' });
 ```
 
-**Effect**: once the layer is on screen, it drops from above, overshoots its original position, bounces up and down a few times, and settles in place. **The bounce is not verified in the simulator.**
+**Effect**: once the layer is on screen, it drops from above, overshoots its original position, bounces up and down a few times, and settles in place.
 
 ## Corresponding iOS API
 

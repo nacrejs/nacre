@@ -29,7 +29,7 @@ shape.strokeColor = UIColor.systemBlueColor;
 shape.strokeStart = 0.25;
 ```
 
-**效果**：矩形的线框从路径四分之一处开始画，前四分之一不画。**未在模拟器验证。**
+**效果**：矩形的线框从路径四分之一处开始画，前四分之一不画。
 
 ## 对应的 iOS API
 

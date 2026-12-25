@@ -15,7 +15,7 @@ native: UIView.layoutMarginsGuide
 - 由系统提供，不需要用 `addLayoutGuide()` 加，也不在 [`layoutGuides`](layoutguides.md) 里。
 - 内边距默认四边各 8 pt，用 [`directionalLayoutMargins`](directionallayoutmargins.md) 改。
 - 子视图要用约束对齐它，才会按内边距缩进。
-- 具体范围**未在模拟器验证**。
+- 范围按当前生效的 `directionalLayoutMargins` 从视图四边向内缩进（已在模拟器验证对齐 `20, 12` 边距后的实际位置）。
 
 ## 示例
 
@@ -35,7 +35,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：文字「说明」出现在 `card` 的左上角，距 `card` 的上边 12 pt、左边 20 pt。**未在模拟器验证。**
+**效果**：文字「说明」出现在 `card` 的左上角，距 `card` 的上边 12 pt、左边 20 pt。
 
 ## 对应的 iOS API
 

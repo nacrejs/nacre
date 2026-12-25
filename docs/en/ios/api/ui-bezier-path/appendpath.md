@@ -17,7 +17,7 @@ appendPath(path)
 
 **`path`**
 
-The path to add, a `UIBezierPath`. What is added is its shape at that moment; changing that path afterward doesn't change this one. **The latter is not verified in the simulator.**
+The path to add, a `UIBezierPath`. What is added is a snapshot of its shape at that moment; changing that path afterward doesn't change this one (its `bounds` stays unchanged).
 
 ### Return value
 

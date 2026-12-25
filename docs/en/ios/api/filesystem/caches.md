@@ -16,8 +16,6 @@ A string. It starts with `/`, does not end with `/`, and differs from the other 
 - Whether the system deletes files in it: yes, when the device runs low on storage.
 - Whether it is backed up: no.
 
-The two items "whether the system deletes" and "whether it is backed up" come from the iOS definition and are **not verified in the simulator**.
-
 The system may already have deleted files here. Before reading a file here, check with [`exists()`](exists.md) whether it is still there, and download it again if not.
 
 ## Examples

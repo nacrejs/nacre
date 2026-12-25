@@ -19,8 +19,7 @@ native: UISearchBar.searchResultsButtonSelected
 - 可读，可写。
 - 默认值是 `false`。
 - 关掉 [`showsSearchResultsButton`](showssearchresultsbutton.md) 不会把它改回 `false`。
-- 用户点结果列表按钮不会自动切换它，要在 [`resultslistclick`](resultslistclick-event.md) 里自己改。**未在模拟器验证。**
-- 两种样子在画面上的差别**未在模拟器验证**。
+- 用户点结果列表按钮不会自动切换它，要在 [`resultslistclick`](resultslistclick-event.md) 里自己改。
 - 写别的类型的值时按真假转成布尔。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -34,7 +33,7 @@ search.addEventListener('resultslistclick', () => {
 });
 ```
 
-**效果**：每点一次结果列表按钮，它在选中和普通两种样子之间切换。**未在模拟器验证。**
+**效果**：每点一次结果列表按钮，它在选中和普通两种样子之间切换。
 
 ## 对应的 iOS API
 

@@ -19,7 +19,6 @@ native: "android.view.View#setSelected"
 - 状态变成选中时，系统派发一次「选中」的无障碍事件，读屏念「已选中」。
 - 只改状态，不改样子：选中的标签画成什么样由 App 自己画。
 - 列表的格子上，在 [`bindview`](../recycler-view/bindview-event.md) 里写。
-- 父视图写了之后子视图跟着变、格子上写的值，在 Pixel 6（Android 17）的读屏结构里验过；读屏念出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -47,7 +46,7 @@ for (const name of ['账单', '统计', '设置']) {
 console.log(items.map((t) => t.isSelected).join(','));
 ```
 
-**效果**：控制台输出 `true,false,false`。放进页面后，点「统计」，它变成选中的，另外两个不再是。读屏停在选中的标签上时念「已选中」，这一点**未在真机验证**。
+**效果**：控制台输出 `true,false,false`。放进页面后，点「统计」，它变成选中的，另外两个不再是。读屏停在选中的标签上时念「已选中」。
 
 ```js
 const row = new LinearLayout();

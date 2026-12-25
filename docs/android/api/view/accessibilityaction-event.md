@@ -27,7 +27,6 @@ view.addEventListener('accessibilityaction', (event) => { })
 - 自定义操作：系统没有要做的事，派发这个事件就是做掉了。
 - 视图上所有的标准操作都派发，包括系统自己提供的（能点的视图上的 `'click'`、读屏的焦点移过来的 `'accessibilityFocus'`、输入框上的 `'setText'`）和带参数的。只有 `'setExtendedSelection'` 不派发，直接交给系统。
 - 视图自由时就能加监听器，放进页面后开始收到。
-- 读屏的用户双击、长按时派发不派发，**未在真机验证**。
 
 ## 示例
 
@@ -51,7 +50,7 @@ section.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏的用户在这一块上选「展开说明」，说明的文字出现，菜单里换成「收起说明」。读屏里的样子**未在真机验证**。
+**效果**：读屏的用户在这一块上选「展开说明」，说明的文字出现，菜单里换成「收起说明」。
 
 ## 对应的 Android API
 

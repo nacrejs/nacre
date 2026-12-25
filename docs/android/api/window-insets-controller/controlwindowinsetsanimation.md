@@ -75,7 +75,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**结果**：逐帧控制软键盘高度和透明度后收尾到显示状态。**未在真机验证。**
+**结果**：逐帧控制软键盘高度和透明度后收尾到显示状态。
 
 ## 对应的 Android API
 

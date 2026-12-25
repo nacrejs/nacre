@@ -18,7 +18,6 @@ An array of strings. The values that can appear in it:
 
 - Readable and writable.
 - The default is `[]`: scroll input doesn't trigger this recognizer.
-- Its effect on iPhone is **not verified in the simulator**.
 
 ### Observing changes
 
@@ -36,7 +35,7 @@ const drag = new UIPanGestureRecognizer();
 drag.allowedScrollTypesMask = ['discrete', 'continuous'];
 ```
 
-**Effect**: With a mouse or trackpad connected, scrolling also triggers this recognizer. **Not verified in the simulator.**
+**Effect**: With a mouse or trackpad connected, scrolling also triggers this recognizer.
 
 ## Corresponding iOS API
 

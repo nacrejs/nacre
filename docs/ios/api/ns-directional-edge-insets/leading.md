@@ -9,7 +9,7 @@ native: NSDirectionalEdgeInsets.leading
 
 ## 值
 
-数，单位 [pt](../units.md)。从左往右书写的语言里是左侧，从右往左书写的语言里是右侧。从右往左时的对调效果**未在模拟器验证**。
+数，单位 [pt](../units.md)。从左往右书写的语言里是左侧，从右往左书写的语言里是右侧。
 
 - 只读。给它赋值抛 `TypeError: leading is read-only: structs are values, assign a whole new one instead`。
 - 值在构造时确定，之后不变。

@@ -17,7 +17,6 @@ A boolean.
 - `true`: on a line that uses a fallback font, the extent above and below follows the fallback font, so characters on neighboring lines don't overlap.
 - `false`: the extent of each line above and below follows only the current font. When characters from a fallback font are taller, they may touch the characters on the line above or below.
 - Keep it `true` when the text may be in a language much taller than Latin text, such as Burmese or Tibetan.
-- The on-screen effect of both values is **not verified on a device**.
 
 ### Invalid values
 
@@ -32,7 +31,7 @@ caption.isFallbackLineSpacing = false;
 console.log(caption.isFallbackLineSpacing);
 ```
 
-**Result**: The console prints `false`. After being put in an activity, the line's height follows only the default font, and the emoji and Burmese characters may reach beyond the top and bottom of the line. **Not verified on a device.**
+**Result**: The console prints `false`. After being put in an activity, the line's height follows only the default font, and the emoji and Burmese characters may reach beyond the top and bottom of the line.
 
 ## Corresponding Android API
 

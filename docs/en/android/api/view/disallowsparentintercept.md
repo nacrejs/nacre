@@ -17,7 +17,7 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `false`.
 - It takes effect at the moment a finger is pressed down and governs that one gesture. Changing it during a gesture takes effect from the next press.
-- The finger has to be pressed on this view for it to take effect. Whether it takes effect when the finger is pressed on one of its child views is **not verified on a device**.
+- The finger has to be pressed on this view for it to take effect.
 
 ### Invalid values
 

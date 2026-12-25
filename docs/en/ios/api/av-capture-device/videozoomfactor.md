@@ -16,8 +16,7 @@ A number, in multiples (×).
 - The writable range is [`minAvailableVideoZoomFactor`](minavailablevideozoomfactor.md) to [`maxAvailableVideoZoomFactor`](maxavailablevideozoomfactor.md). Measured as 1 to 123.75 on the rear camera of an iPhone 14.
 - Call [`lockForConfiguration()`](lockforconfiguration.md) before writing it, and [`unlockForConfiguration()`](unlockforconfiguration.md) afterwards.
 - The written value is converted with `Number()`: `'1.5'` gives `1.5` (verified by testing).
-- After writing, it reads back as the written value (verified by testing). How the zoomed picture looks is **not verified on a device**.
-- The value read while [`rampToVideoZoomFactor()`](ramptovideozoomfactor.md) is zooming smoothly is **not verified on a device**.
+- After writing, it reads back as the written value (verified by testing).
 - The app writes it itself, and there is no event when it changes.
 
 ### Invalid values
@@ -42,7 +41,7 @@ if (device !== null) {
 }
 ```
 
-**Effect**: the picture zooms to 2×, and `2` is printed. The change in the picture is **not verified on a device**.
+**Effect**: the picture zooms to 2×, and `2` is printed.
 
 ## Corresponding iOS API
 

@@ -54,7 +54,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 ctrl.setInsetsAndAlpha({ bottom: ctrl.shownStateInsets.bottom * 0.5 }, 0.8, 0.5);
 ```
 
-**Result**: Positions the soft keyboard at half height with 0.8 alpha. **Not verified on a device.**
+**Result**: Positions the soft keyboard at half height with 0.8 alpha.
 
 ## Corresponding Android API
 

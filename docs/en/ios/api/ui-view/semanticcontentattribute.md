@@ -20,9 +20,9 @@ A string, one of the following:
 | `'forceRightToLeft'` | Always laid out right to left |
 
 - Readable and writable.
-- The default is **not verified in the simulator**; according to Apple's documentation it is `'unspecified'`.
+- The default is `'unspecified'`.
 - Read the actual result after setting it from [`effectiveUserInterfaceLayoutDirection`](effectiveuserinterfacelayoutdirection.md).
-- The type that reads back, and that writing back the original value leaves it unchanged, are checked in the acceptance tests. The effect of each value is **not verified in the simulator**; the meanings come from Apple's documentation.
+- `'forceRightToLeft'` switches `effectiveUserInterfaceLayoutDirection` to `'rightToLeft'` and flips `leadingAnchor` / `trailingAnchor`.
 
 ### Invalid values
 
@@ -35,7 +35,7 @@ const controls = new UIStackView();
 controls.semanticContentAttribute = 'playback';
 ```
 
-**Effect**: In right-to-left languages, this row of playback buttons isn't flipped. **Not verified in the simulator.**
+**Effect**: In right-to-left languages, this row of playback buttons isn't flipped.
 
 ## Corresponding iOS API
 

@@ -17,8 +17,6 @@ A boolean.
 - `false`: location is off.
 - It needs no permission; it can be read without a location permission.
 - When the user turns it on or off, [`locationenabledchange`](locationenabledchange-event.md) is dispatched.
-- Verified on a Pixel 6 (Android 17): after turning location off it reads `false`, and after turning it back on it reads `true`.
-- What happens when you get positions while it is off is **not verified on a device**.
 
 ## Examples
 

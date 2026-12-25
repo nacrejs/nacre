@@ -40,7 +40,7 @@ config.selection = 'ordered';
 const picker = new PHPickerViewController(config);
 ```
 
-**效果**：建出一个选图界面，弹出来之后只显示图片，最多选 9 张，选中的图上显示它是第几个选的。屏幕上的效果**未在模拟器验证**。
+**效果**：建出一个选图界面，弹出来之后只显示图片，最多选 9 张，选中的图上显示它是第几个选的。
 
 ## 对应的 iOS API
 

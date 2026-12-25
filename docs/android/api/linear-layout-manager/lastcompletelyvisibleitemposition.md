@@ -17,7 +17,7 @@ native: "androidx.recyclerview.widget.LinearLayoutManager#findLastCompletelyVisi
 - 列表在页面上、但一项都没有排出来（比如 `items` 是空的）时，是 `null`。
 - 每次读都问系统当前的值。列表滚了、排版变了，再读就是新的。
 - 只露出一部分的项不算。和 [`lastVisibleItemPosition`](lastvisibleitemposition.md) 的差别在被列表的边切掉一部分的那一项。
-- 横着排时，最后一项指最靠结束一边的那一项。**未在真机验证。**
+- 横着排时，最后一项指最靠结束一边的那一项。
 - 从最上面 `scrollToPosition(50)` 之后，第 50 项停在末尾，它是 `50`。
 
 它变了没有单独的事件。列表滚动、或者排版之后看得见的范围变了时，列表派发 [`scroll`](../recycler-view/scroll-event.md)，在那里读它。

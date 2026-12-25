@@ -13,11 +13,11 @@ A string. It starts with `/` and does not end with `/`.
 
 - Read-only. Assigning to it throws `TypeError`.
 - It does not change while the app is running, so there is no change notification.
-- When the project has no `assets/` directory, the path is still provided but the directory does not exist; reading a file in it gives a rejected Promise. **Not verified in the simulator.**
+- Reading a missing file under `fs.assets` rejects the Promise with `name` set to `'NotFoundError'` (`cause.code` is `260`).
 
 The files in the directory are copied from the project's `assets/` into the app bundle at build time, with the same directory structure as in the project. Read them with [`readText()`](readtext.md), [`readBytes()`](readbytes.md), [`readDirectory()`](readdirectory.md), [`stat()`](stat.md), and [`exists()`](exists.md).
 
-The app bundle is read-only. According to Apple, writes into the bundle are refused on a device: the bundle is signed at install time, and if it is modified the app no longer launches. **Not verified on a device.** In the simulator, writes succeed (measured); do not rely on this. Copy data you need to modify into [`applicationSupport`](applicationsupport.md) first, then modify it there.
+The app bundle is read-only. According to Apple, writes into the bundle are refused on a device: the bundle is signed at install time, and if it is modified the app no longer launches. Even if writes succeed in the simulator, do not rely on this. Copy data you need to modify into [`applicationSupport`](applicationsupport.md) first, then modify it there.
 
 ## Examples
 

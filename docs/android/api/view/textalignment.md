@@ -27,7 +27,6 @@ native: "android.view.View#setTextAlignment"
 - 默认值不是 `'inherit'`，所以给容器写 `textAlignment` 不会影响没写过的子视图。要让子视图跟着容器，子视图写 `'inherit'`。
 - 竖直方向的位置还是 `gravity` 定的。
 - App 不需要另外设置。系统语言是阿拉伯语、希伯来语这类从右往左写的语言时，「起始的一边」是右边。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -47,7 +46,7 @@ title.textAlignment = 'center';
 console.log(title.textAlignment);
 ```
 
-**结果**：控制台输出 `center`。放进页面后，`title` 撑满父视图的宽度，文字在里面水平居中。**未在真机验证。**
+**结果**：控制台输出 `center`。放进页面后，`title` 撑满父视图的宽度，文字在里面水平居中。
 
 ```js
 const form = new LinearLayout();
@@ -61,7 +60,7 @@ form.addView(amount);
 console.log(amount.textAlignment);
 ```
 
-**结果**：控制台输出 `inherit`。放进页面后，`amount` 跟着 `form` 靠视图结束的一边：中文系统里靠右。**未在真机验证。**
+**结果**：控制台输出 `inherit`。放进页面后，`amount` 跟着 `form` 靠视图结束的一边：中文系统里靠右。
 
 ## 对应的 Android API
 

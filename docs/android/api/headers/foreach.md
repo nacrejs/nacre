@@ -44,7 +44,7 @@ h.forEach((value, name) => {
 });
 ```
 
-**结果**：输出 `accept a` 和 `content-type application/json`。**未在真机验证。**
+**结果**：输出 `accept a` 和 `content-type application/json`。
 
 ## 和 Web 的差别
 

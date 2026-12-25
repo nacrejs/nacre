@@ -32,7 +32,7 @@ const range = new CAFrameRateRange(30, 60, 30);
 console.log(String(range));
 ```
 
-**Result**: Prints `CAFrameRateRange(30, 60, 30)`. How many callbacks per second actually happen after assigning it to a `CADisplayLink`'s `preferredFrameRateRange` is **not verified in the simulator**.
+**Result**: Prints `CAFrameRateRange(30, 60, 30)`.
 
 ## Corresponding iOS API
 

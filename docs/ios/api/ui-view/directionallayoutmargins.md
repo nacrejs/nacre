@@ -17,7 +17,7 @@ native: UIView.directionalLayoutMargins
 - 它和 [`layoutMargins`](layoutmargins.md) 是同一份数据，写其中一个，另一个跟着变。优先用这一个，界面在从右往左的语言里会自动左右对调。
 - 它不会自动缩进子视图。用到它的只有两处：对齐 [`layoutMarginsGuide`](layoutmarginsguide.md) 的约束，以及开了 `isLayoutMarginsRelativeArrangement` 的 [`UIStackView`](../ui-stack-view.md)。
 - 读出来的值不一定等于写进去的：[`insetsLayoutMarginsFromSafeArea`](insetslayoutmarginsfromsafearea.md) 是 `true`（默认）时，视图伸到安全区外面的那几条边，系统把安全区加上去。写 16 pt、上方的安全区是 68 pt，读出来的上边距是 84 pt。
-- 页面的根视图有系统规定的最小边距，写入的值小于最小值时读出来是最小值。**未在模拟器验证。** 这个限制现在关不掉。
+- 页面的根视图有系统规定的最小边距，写入的值小于最小值时读出来是最小值（如 iPhone 上写 0 后横向读回 16 pt）。这个限制现在关不掉。
 - 写入时可以给 `NSDirectionalEdgeInsets`，也可以给四个字段齐全的普通对象。读出来的结构体字段只读，每次读得到一个新对象，见[结构体](../structs.md)。
 - 没有变化通知。系统改动它的情况有两种：安全区变了，或者开了 [`preservesSuperviewLayoutMargins`](preservessuperviewlayoutmargins.md) 而父视图的内边距变了。现在没有办法得知这两种变化。
 

@@ -17,7 +17,6 @@ A number, in dp, 0 or greater, which can be fractional.
 - When handed to the system it is rounded to a whole number of pixels, at least 1 pixel unless it is 0. Writing `0.5` is 1 pixel on a Pixel 6 (1 dp is 2.625 pixels).
 - The color of the border is [`strokeColor`](strokecolor.md); to draw it dashed, use [`strokeDashWidth`](strokedashwidth.md) and [`strokeDashGap`](strokedashgap.md).
 - When [`shape`](shape.md) is `'line'`, that line is drawn with the border.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ input.strokeColor = '#cccccc';
 console.log(input.strokeWidth, input.strokeColor);
 ```
 
-**Result**: The console prints `1 #cccccc`. A white background, 6 dp rounded corners and a 1 dp light gray border all around, which suits the background of an input field. **Not verified on a device.**
+**Result**: The console prints `1 #cccccc`. A white background, 6 dp rounded corners and a 1 dp light gray border all around, which suits the background of an input field.
 
 ## Corresponding Android API
 

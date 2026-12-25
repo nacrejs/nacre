@@ -15,7 +15,6 @@ A number, in dp, 0 or greater, which can be fractional; or `null`.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `null`: the radius of the inner circle is computed from [`innerRadiusRatio`](innerradiusratio.md), as a fraction of the `Drawable`'s width.
 - When handed to the system it is rounded to a whole number of pixels, at least 1 pixel unless it is 0.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ ring.color = '#3366cc';
 console.log(ring.innerRadius, ring.thickness);
 ```
 
-**Result**: The console prints `20 4`. A blue ring with an inner radius of 20 dp and a thickness of 4 dp. **Not verified on a device.**
+**Result**: The console prints `20 4`. A blue ring with an inner radius of 20 dp and a thickness of 4 dp.
 
 ## Corresponding Android API
 

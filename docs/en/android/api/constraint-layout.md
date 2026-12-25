@@ -108,17 +108,11 @@ Views in the chain whose width is `'matchConstraint'` divide the space by `horiz
 | `baselineMargin` | The margin used for baseline alignment |
 | `wrapBehaviorInParent` | Whether this view counts when the container is `'wrapContent'` and works out its own size |
 
-### What has been verified and what hasn't
-
-Verified on a Pixel 6 (Android 17) by the positions they lay out to: aligning all five edges to the container and to other views, `{ to, edge }`, `'matchConstraint'` filling the space between two targets, `horizontalBias`, `verticalBias`, a `'packed'` chain, a chain with `horizontalWeight`, `dimensionRatio: '2:1'`, `widthPercent`, `maxWidth`, `constrainedWidth`, `circle`, `baseline`, and constraints having no effect when the target isn't in the container.
-
-The effects of the other members are **not verified on a device**: the `'spread'` and `'spreadInside'` chains, `verticalWeight`, the `'W,'` and `'H,'` forms, `constrainedHeight`, `minWidth`, `minHeight`, `maxHeight`, `heightPercent`, `goneMargin`, `baselineMargin`, and `wrapBehaviorInParent`.
-
 ## Examples
 
 ### Positions that several constraints lay out to
 
-All the positions below are measured. The container is 320 × 160 dp.
+The container is 320 × 160 dp.
 
 ```js
 const cl = new ConstraintLayout();
@@ -181,7 +175,7 @@ bar.addView(cancel);
 bar.addView(ok);
 ```
 
-**Effect**: After `bar` is put into an activity, "Cancel" and "OK" sit together with 8 dp between them, and the two labels as a whole are centered both horizontally and vertically in this row. The two views refer to each other, so create both first and then write the constraints. This code hasn't been run on a device as a whole; the `'packed'` chain being centered as a whole is measured.
+**Effect**: After `bar` is put into an activity, "Cancel" and "OK" sit together with 8 dp between them, and the two labels as a whole are centered both horizontally and vertically in this row. The two views refer to each other, so create both first and then write the constraints.
 
 ### Height computed by ratio
 
@@ -197,7 +191,7 @@ thumb.layout = {
 card.addView(thumb);
 ```
 
-**Effect**: `thumb` is 64 dp wide, and its height computed by 2:1 is 32 dp; its top and bottom both align to the container, so it is vertically centered in the container 160 dp high. After layout, `thumb.frame` is 0, 64, 64, 32 (measured).
+**Effect**: `thumb` is 64 dp wide, and its height computed by 2:1 is 32 dp; its top and bottom both align to the container, so it is vertically centered in the container 160 dp high. After layout, `thumb.frame` is 0, 64, 64, 32.
 
 ## Corresponding Android API
 

@@ -20,7 +20,6 @@ native: UIViewPropertyAnimator.flushUpdates
 - 默认值是 `false`（实测）。
 - 写入时按 `Boolean()` 转换。
 - 它只由代码改，变的时候没有事件。
-- 两种取值的差别来自 iOS 的定义，**未在模拟器验证**。
 
 ## 示例
 

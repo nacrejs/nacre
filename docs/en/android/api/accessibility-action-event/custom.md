@@ -29,7 +29,7 @@ message.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: When a screen reader user chooses "Forward" in the actions menu, the console prints `Chose forward`. How it looks in the screen reader is **not verified on a device**.
+**Effect**: When a screen reader user chooses "Forward" in the actions menu, the console prints `Chose forward`.
 
 ## Corresponding Android API
 

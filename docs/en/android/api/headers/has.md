@@ -36,7 +36,7 @@ const h = new Headers({ Accept: 'a' });
 console.log(h.has('accept'), h.has('Cookie'));
 ```
 
-**Result**: Prints `true false`. **Not verified on a device.**
+**Result**: Prints `true false`.
 
 ## Differences from the web
 

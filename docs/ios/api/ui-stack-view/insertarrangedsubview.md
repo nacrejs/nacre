@@ -41,7 +41,7 @@ insertArrangedSubview(view, { atIndex })
 ## 说明
 
 - 视图同时成为容器的子视图，`translatesAutoresizingMaskIntoConstraints` 被设成 `false`，和 `addArrangedSubview()` 相同。
-- 视图已经是排列项时，它被移到新的位置。**未在模拟器验证。**
+- 视图已经是排列项时，它被移到新的位置。
 
 ## 示例
 

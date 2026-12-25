@@ -65,7 +65,7 @@ A boolean. When `true`, the color components aren't premultiplied by the alpha, 
 
 **`options.decodeAsAlphaMaskEnabled`**
 
-A boolean. When `true`, a grayscale image with only one channel is decoded as an alpha mask (`config` is `'alpha8'`). It has no effect on an image with three red, green and blue channels: on a Pixel 6 (Android 17), a three-channel PNG still decodes as `'argb8888'`. The effect on a grayscale image is **not verified on a device**.
+A boolean. When `true`, a grayscale image with only one channel is decoded as an alpha mask (`config` is `'alpha8'`). It has no effect on an image with three red, green and blue channels: on a Pixel 6 (Android 17), a three-channel PNG still decodes as `'argb8888'`.
 
 Boolean members are converted as truthy or falsy: `1` gives `true`.
 

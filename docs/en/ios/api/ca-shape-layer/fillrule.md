@@ -18,7 +18,6 @@ A string. Both rules cast a ray outward from a point and look at how it crosses 
 
 - Readable and writable.
 - Defaults to `'nonZero'`.
-- The difference in what the two values draw is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -38,7 +37,7 @@ shape.path = ring;
 shape.fillRule = 'evenOdd';
 ```
 
-**Effect**: a ring: the outer circle is filled and the inner circle is empty. **Not verified in the simulator.**
+**Effect**: a ring: the outer circle is filled and the inner circle is empty.
 
 ## Corresponding iOS API
 

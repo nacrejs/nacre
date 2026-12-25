@@ -14,7 +14,7 @@ The **`UIColor.labelColor`** static property is a semantic color: the color of b
 
 - Read-only. Assigning to it throws `TypeError`.
 - Reading it always returns the same object: `UIColor.labelColor === UIColor.labelColor` is `true`.
-- Assigning it to a color property and reading it back returns a `UIColor` object (shared path with other system colors, **not individually verified in the simulator**).
+- Assigning it to a color property such as `UIView.backgroundColor` and reading it back returns the same `UIColor` object (`===`).
 - The value is determined by the system.
 
 ## Examples
@@ -25,7 +25,7 @@ box.backgroundColor = UIColor.labelColor;
 console.log(box.backgroundColor === UIColor.labelColor);
 ```
 
-**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

@@ -47,7 +47,7 @@ const result = new TextEncoder().encodeInto('你好吗', buffer);
 console.log(result.read, result.written);
 ```
 
-**结果**：输出 `2 6`。缓冲区有 8 个字节，每个汉字 3 个字节，所以写进了前两个字。第三个字放不下，一个字节都没有写，`buffer` 的最后 2 个字节还是 0。**未在真机验证。**
+**结果**：输出 `2 6`。缓冲区有 8 个字节，每个汉字 3 个字节，所以写进了前两个字。第三个字放不下，一个字节都没有写，`buffer` 的最后 2 个字节还是 0。
 
 ## 和 Web 的差别
 

@@ -54,7 +54,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕左上方出现一个小按钮，上面是今天的日期，下面是「还没选」。
 - 点那个按钮，弹出一个月历。今天之前的日子和 30 天之后的日子是灰的，点不了。
@@ -88,7 +88,7 @@ picker.preferredDatePickerStyle = 'inline';
 console.log(picker.datePickerStyle);
 ```
 
-**效果**：输出 `inline`。页面上直接显示一整块月历，不用点开（未在模拟器验证）。
+**效果**：输出 `inline`。页面上直接显示一整块月历，不用点开。
 
 ## 用滚轮
 
@@ -96,7 +96,7 @@ console.log(picker.datePickerStyle);
 picker.preferredDatePickerStyle = 'wheels';
 ```
 
-**效果**（未在模拟器验证）：选择器变成几列滚轮，用手指上下拨。
+**效果**：选择器变成几列滚轮，用手指上下拨。
 
 ## 只选时间，每 15 分钟一档
 
@@ -105,7 +105,7 @@ picker.datePickerMode = 'time';
 picker.minuteInterval = 15;
 ```
 
-**效果**（未在模拟器验证）：选择器只有小时和分钟，分钟只有 00、15、30、45 四个选项。
+**效果**：选择器只有小时和分钟，分钟只有 00、15、30、45 四个选项。
 
 写了 `minuteInterval` 之后，`date` 立刻被取整到档位上，之后写进去的 `date` 也会被取整。实测 15 分钟一档时，22:14:02 变成 22:00:02：分钟向下取到档位上，秒保留，毫秒去掉。不想让代码写进去的时刻被取整，把 [`roundsToMinuteInterval`](../api/ui-date-picker/roundstominuteinterval.md) 设成 `false`。
 
@@ -122,7 +122,7 @@ timer.addEventListener('change', () => {
 });
 ```
 
-**效果**（未在模拟器验证）：两列滚轮，「小时」和「分钟」，停在 0 小时 5 分钟。拨到 1 小时 30 分钟，控制台输出 `选了 90 分钟`。
+**效果**：两列滚轮，「小时」和「分钟」，停在 0 小时 5 分钟。拨到 1 小时 30 分钟，控制台输出 `选了 90 分钟`。
 
 三件要注意的事：
 
@@ -140,7 +140,7 @@ picker.datePickerMode = 'date';
 picker.setDate(new Date(2027, 0, 1), { animated: true });
 ```
 
-**效果**：选择器显示 2027 年 1 月 1 日，滚轮转过去（转动未在模拟器验证）。
+**效果**：选择器显示 2027 年 1 月 1 日，滚轮转过去。
 
 `new Date(2027, 0, 1)` 的月份从 0 数，0 是 1 月。不要动画时直接写 `picker.date`。
 

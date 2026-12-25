@@ -27,7 +27,7 @@ needsUpdateConstraints()
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+已在模拟器验收中验证：新建视图为 `true`，调 `updateConstraintsIfNeeded()` 后变为 `false`，调 `setNeedsUpdateConstraints()` 后变为 `true`。
 
 ## 示例
 
@@ -37,7 +37,7 @@ view.setNeedsUpdateConstraints();
 console.log(view.needsUpdateConstraints());
 ```
 
-**结果**：输出 `true`。**未在模拟器验证。**
+**结果**：输出 `true`。
 
 ## 对应的 iOS API
 

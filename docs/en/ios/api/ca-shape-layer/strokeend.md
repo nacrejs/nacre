@@ -34,7 +34,7 @@ ring.lineWidth = 8;
 ring.strokeEnd = 0.6;
 ```
 
-**Effect**: a green ring with a radius of 40 pt, drawn 60% of the way clockwise starting from straight up. **Not verified in the simulator.**
+**Effect**: a green ring with a radius of 40 pt, drawn 60% of the way clockwise starting from straight up.
 
 ## Corresponding iOS API
 

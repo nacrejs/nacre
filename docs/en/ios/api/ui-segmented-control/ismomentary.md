@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Written values are converted by JS truthiness.
-- How each value looks on screen, and when `change` fires, is **not verified in the simulator**.
 
 ## Examples
 
@@ -31,7 +30,7 @@ actions.addEventListener('change', () => {
 });
 ```
 
-**Effect**: tapping a segment flashes it, and the console logs which segment was tapped. **Not verified in the simulator.**
+**Effect**: tapping a segment flashes it, and the console logs which segment was tapped.
 
 ## Corresponding iOS API
 

@@ -25,7 +25,7 @@ terms.addEventListener('linkclick', (e) => {
 });
 ```
 
-**Effect**: tapping `《用户协议》` prints `https://example.com/terms`, then the system opens that URL. A real tap is **not verified on a device**.
+**Effect**: tapping `《用户协议》` prints `https://example.com/terms`, then the system opens that URL.
 
 ## Corresponding iOS API
 

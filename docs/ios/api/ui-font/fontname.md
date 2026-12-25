@@ -11,7 +11,7 @@ native: UIFont.fontName
 
 字符串，由字体决定。
 
-系统字体的 `fontName` 不保证能用 [`fontWithName()`](fontwithname.md) 取回（**未在模拟器验证**）。指定名字的字体可以用它的 `fontName` 再取一个不同字号的。
+系统字体的 `fontName` 不保证能用 [`fontWithName()`](fontwithname.md) 取回。指定名字的字体可以用它的 `fontName` 再取一个不同字号的。
 
 - 只读。给它赋值抛 `TypeError`。
 - 字体对象不可变，这个值在对象存在期间不会变，所以没有变化通知。

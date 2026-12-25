@@ -31,7 +31,7 @@ list.addItemDecoration(decor);
 list.removeItemDecoration(decor);
 ```
 
-**Effect**: The decoration is removed from `list.itemDecorations`. Visual output on screen is **not verified on a device**.
+**Effect**: The decoration is removed from `list.itemDecorations`.
 
 ## Corresponding Android API
 

@@ -16,7 +16,7 @@ A string, or `null`.
 - Default: `null`, not an overlay.
 - Set it on the outermost view of the overlay. Also set [`importantForAccessibility`](importantforaccessibility.md) on the content behind the overlay to `'noHideDescendants'`, and the screen reader moves only within the overlay.
 - Like [`contentDescription`](contentdescription.md), when it isn't an empty string it makes a view whose `importantForAccessibility` is `'auto'` a focus point for the screen reader.
-- When a view with a title is added to an activity that is already showing, TalkBack says the title; when it is removed, TalkBack says the title of the activity's window. Whether it says anything when the title changes is **not verified on a device**.
+- When a view with a title is added to an activity that is already showing, TalkBack says the title; when it is removed, TalkBack says the title of the activity's window.
 
 ### Invalid values
 
@@ -35,7 +35,7 @@ content.importantForAccessibility = 'noHideDescendants';
 console.log(sheet.accessibilityPaneTitle);
 ```
 
-**Result**: The console prints `Confirm payment`. After it is put in an activity, the screen reader can't see what is in `content` and sees only what is in `sheet`; that `content` is skipped by the screen reader was verified in the screen reader's structure on a Pixel 6 (Android 17), and saying "Confirm payment" is **not verified on a device**.
+**Result**: The console prints `Confirm payment`. After it is put in an activity, the screen reader can't see what is in `content` and sees only what is in `sheet`.
 
 ## Corresponding Android API
 

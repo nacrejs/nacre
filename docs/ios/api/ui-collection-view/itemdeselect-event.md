@@ -25,8 +25,8 @@ list.addEventListener('itemdeselect', (event) => { })
 
 ## 什么时候派发
 
-- 用户的操作引起时派发。**未在模拟器验证**：只有真实触摸能触发。
-- 用代码调 [`deselectItemAtIndexPath()`](deselectitematindexpath.md) 不派发（实测）。
+- 用户的操作引起时派发。
+- 用代码调 [`deselectItemAtIndexPath()`](deselectitematindexpath.md) 不派发。
 - 回调排在当前这一轮代码之后执行。回调执行前数据变了的话，`indexPath` 这个位置上可能已经是另一项，或者没有项。先用 [`itemIdentifierForIndexPath()`](../ui-collection-view-diffable-data-source/itemidentifierforindexpath.md) 换成标识，结果是 `null` 时这个位置上已经没有项。
 
 ## 示例
@@ -41,7 +41,7 @@ list.addEventListener('itemdeselect', (event) => {
 });
 ```
 
-**效果**：多选的列表里再点一次已选中的行，控制台输出它的序号。**未在模拟器验证。**
+**效果**：多选的列表里再点一次已选中的行，控制台输出它的序号。
 
 ## 对应的 iOS API
 

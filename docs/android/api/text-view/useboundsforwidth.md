@@ -21,7 +21,6 @@ native: "android.widget.TextView#setUseBoundsForWidth"
 - `true`：按字形画出来的范围量宽度、定在哪里换行，给伸出去的笔画留出位置。视图按内容决定宽度时，视图的宽度也按它算。
 - `false`：按每个字占的宽度相加。伸出去的笔画可能被截掉。
 - 它是 `false` 时，[`shiftDrawingOffsetForStartOverhang`](shiftdrawingoffsetforstartoverhang.md) 不起作用。
-- 两种取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -40,7 +39,7 @@ if ('useBoundsForWidth' in title) {
 }
 ```
 
-**结果**：Android 15 起控制台输出 `false`，更老的系统上什么都不输出。放进页面后，视图的宽度按每个字占的宽度算，末尾斜体的 `f` 往右伸出去的笔画可能被截掉。**未在真机验证。**
+**结果**：Android 15 起控制台输出 `false`，更老的系统上什么都不输出。放进页面后，视图的宽度按每个字占的宽度算，末尾斜体的 `f` 往右伸出去的笔画可能被截掉。
 
 ## 对应的 Android API
 

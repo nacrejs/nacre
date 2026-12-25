@@ -21,8 +21,7 @@ Not cancelable.
 
 ## When it fires
 
-- Fires when the user switches back to the App from the Home Screen, followed by [`active`](active-event.md). The order of the two is **not verified in the simulator**.
-- Whether it also fires after the scene connects at App launch is **not verified in the simulator**.
+- Fires when the user switches back to the App from the Home Screen, followed by [`active`](active-event.md).
 - The callback runs a little later; see [How the runtime works](../how-it-works.md#events).
 
 ## Examples

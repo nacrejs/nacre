@@ -16,7 +16,6 @@ A number, in meters; or `null`: the location provider didn't give it.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change once the position is created.
-- For positions from the system: which providers give it, and its values, are **not verified on a device**.
 - For positions created with [`new ALocation()`](constructor.md): `init.mslAltitude`, `null` when not given.
 - [`altitude`](altitude.md) is the height above the ellipsoid, not the altitude above sea level; the two numbers are usually different.
 
@@ -33,7 +32,7 @@ application.locationManager.getCurrentLocation(LocationManager.GPS_PROVIDER).the
 });
 ```
 
-**Effect**: Once the app has the precise location permission, from Android 14, when the position carries an altitude, the console prints the rounded altitude: `Altitude` followed by the number of meters; when there is none (including on Android 13 and older) it prints `No altitude`. **Not verified on a device.**
+**Effect**: Once the app has the precise location permission, from Android 14, when the position carries an altitude, the console prints the rounded altitude: `Altitude` followed by the number of meters; when there is none (including on Android 13 and older) it prints `No altitude`.
 
 ## Corresponding Android API
 

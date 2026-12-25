@@ -21,7 +21,7 @@ native: "android.content.ClipDescription#getMimeType"
 | `'text/html'` | 有 `htmlText` 的项 |
 | `'text/uri-list'` | 有 `uri` 的项 |
 
-- 从剪贴板读到的：是放上剪贴板的那个 App 写的。别的 App 放的可能有别的类型，比如 `'image/png'`。**未在真机验证。**
+- 从剪贴板读到的：是放上剪贴板的那个 App 写的。别的 App 放的可能有别的类型，比如 `'image/png'`。
 
 ## 示例
 

@@ -29,9 +29,8 @@ A string, one of these 13:
 
 - Readable and writable.
 - The default is `'default'`.
-- The keyboard each value brings up is **not verified in the simulator**. What the acceptance tests verify: every value can be written and read back, and on an invalid value the property keeps its previous value and a warning is printed.
 - It only decides which keyboard appears and does not validate the content. The user can still paste other characters in, and with a hardware keyboard connected can type any character. When you need validation, listen for [`beforeinput`](beforeinput-event.md), or check `text` in `input`.
-- The `'numberPad'`, `'decimalPad'`, and `'phonePad'` keyboards have no Return key, so the user cannot press Return to dismiss the keyboard. **Not verified in the simulator.** Provide another way to dismiss the keyboard; see [Dismissing the keyboard](../../guides/text-fields.md#dismissing-the-keyboard).
+- The `'numberPad'`, `'decimalPad'`, and `'phonePad'` keyboards have no Return key, so the user cannot press Return to dismiss the keyboard. Provide another way to dismiss the keyboard; see [Dismissing the keyboard](../../guides/text-fields.md#dismissing-the-keyboard).
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -54,7 +53,7 @@ console.log(field.keyboardType);
 
 **Effect**
 
-- Tapping the text field brings up a number keyboard with only 0 through 9. **Not verified in the simulator.**
+- Tapping the text field brings up a number keyboard with only 0 through 9.
 - The console first prints the warning `[Nacre] keyboardType has no value "numeric"; expected one of: …, ignored`, where the ellipsis stands for the 13 available values.
 - It then prints `numberPad`: the invalid assignment had no effect.
 

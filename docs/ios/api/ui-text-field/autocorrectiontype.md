@@ -19,7 +19,6 @@ native: UITextField.autocorrectionType
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 各取值的效果**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +36,7 @@ const field = new UITextField();
 field.autocorrectionType = 'no';
 ```
 
-**效果**：用户打什么就是什么，拼错的词不会被替换。**未在模拟器验证。**
+**效果**：用户打什么就是什么，拼错的词不会被替换。
 
 ## 对应的 iOS API
 

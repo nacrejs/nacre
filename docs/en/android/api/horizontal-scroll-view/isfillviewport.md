@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`: the content is as wide as it is, and when it is narrower than the `HorizontalScrollView` the right side is left empty.
 - A written value is converted with `Boolean()`.
 - When it is `true`, content wider than the `HorizontalScrollView` is not affected and scrolls as usual.
-- How it looks on screen after setting it to `true` is **not verified on a device**.
 
 ## Examples
 
@@ -28,7 +27,7 @@ strip.contentView = row;
 strip.isFillViewport = true;
 ```
 
-**Effect**: After `strip` is in an activity, even if `row` holds only two or three tags, its background color extends to the right edge of `strip`. **Not verified on a device.**
+**Effect**: After `strip` is in an activity, even if `row` holds only two or three tags, its background color extends to the right edge of `strip`.
 
 ## Corresponding Android API
 

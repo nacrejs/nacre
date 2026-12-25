@@ -29,7 +29,7 @@ contents.addEventListener('new-window', (event) => {})
 
 ## 什么时候派发
 
-- 网页里用户点了带 `target="_blank"` 或指向新目标框架（`target="other"`）的链接（未用真实手指点击链接验证；通过网页脚本触发新窗口已在模拟器验证）。
+- 网页里用户点了带 `target="_blank"` 或指向新目标框架（`target="other"`）的链接。
 - 网页脚本在允许弹窗的上下文里调用 `window.open(url)` 或 `window.open(url, '_blank')`。
 - 回调不是在系统回调的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。
 

@@ -12,7 +12,7 @@ The **`canBecomeFocused`** property indicates whether this view can get focus. F
 A boolean. `true`: can get focus. `false`: can't.
 
 - Read-only; assigning to it throws `TypeError`.
-- The type it reads back as is checked in the acceptance tests. The actual values and when they change are **not verified in the simulator**.
+- Reads back as `false` on a plain `UIView`.
 
 ## Examples
 

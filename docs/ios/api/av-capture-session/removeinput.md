@@ -17,11 +17,11 @@ removeInput(input)
 
 **`input`**
 
-一个 [`AVCaptureInput`](../av-capture-input.md)，通常是之前用 [`addInput()`](addinput.md) 加进去的那个。传一个不在这个会话里的输入会怎样，**未在真机验证**。
+一个 [`AVCaptureInput`](../av-capture-input.md)，通常是之前用 [`addInput()`](addinput.md) 加进去的那个。
 
 ### 返回值
 
-无（`undefined`）。去掉之后 [`inputs`](inputs.md) 里不再有它（实测）。
+无（`undefined`）。去掉之后 [`inputs`](inputs.md) 里不再有它。
 
 ### 异常
 

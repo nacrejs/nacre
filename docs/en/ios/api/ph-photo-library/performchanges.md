@@ -28,8 +28,6 @@ A `Promise` that resolves to `undefined` once saved.
 
 When the Promise is rejected, an error whose `name` is `NotAllowedError` or `InvalidStateError` is a [`DOMException`](../dom-exception.md), and other failures are an [`NSError`](../ns-error.md) whose `name` is `'NSError'`; see [Errors](../ph-photo-library.md#errors).
 
-The result of saving is **not verified in the simulator**.
-
 ### Exceptions
 
 **`TypeError`**
@@ -60,7 +58,7 @@ if (photo !== null) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): On the first call, the system shows a permission prompt. After the user allows it, the library has a new photo and the console prints `Saved`. If the user denies it, it prints the line telling them to go to Settings.
+**Effect**: On the first call, the system shows a permission prompt. After the user allows it, the library has a new photo and the console prints `Saved`. If the user denies it, it prints the line telling them to go to Settings.
 
 ## Corresponding iOS API
 

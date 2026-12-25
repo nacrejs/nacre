@@ -13,7 +13,6 @@ A string, determined by the font.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Font objects are immutable, so this value never changes for the object's lifetime, and there is no change notification.
-- The specific values are **not verified in the simulator**.
 
 ## Examples
 

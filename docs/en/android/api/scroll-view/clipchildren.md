@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`: only the part inside the `ScrollView`'s boundary is drawn.
 - Writes are converted with `Boolean()`.
-- How it looks on screen after setting it to `false` is **not verified on a device**.
 
 ## Examples
 

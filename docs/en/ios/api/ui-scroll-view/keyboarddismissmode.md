@@ -21,7 +21,6 @@ A string, one of these five:
 
 - Readable and writable.
 - Defaults to `'none'`.
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that all five values can be written and read back.
 - It dismisses the keyboard currently shown, regardless of whether the text field being edited is a subview of the scroll view. When the keyboard is dismissed, the text field being edited fires `blur`.
 - All subclasses of scroll view have this property, including [`UITextView`](../ui-text-view.md) and [`UICollectionView`](../ui-collection-view.md).
 - No change event: only the app's own code changes it.
@@ -46,7 +45,7 @@ console.log(scroller.keyboardDismissMode);
 
 **Effect**
 
-- As soon as the user drags the content, the keyboard is dismissed. **Not verified in the simulator.**
+- As soon as the user drags the content, the keyboard is dismissed.
 - The console first logs a warning, then `onDrag`: the invalid assignment had no effect.
 
 ## Corresponding iOS API

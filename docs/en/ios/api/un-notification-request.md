@@ -50,7 +50,7 @@ const request = UNNotificationRequest.requestWithIdentifier('water', {
 await UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request);
 ```
 
-**Effect** (**not verified in the simulator**): One hour later, a notification titled "Time to drink water" is delivered. If the user hasn't allowed notifications, the `await` line throws an error whose `name` is `NotAllowedError`.
+**Effect**: When authorized, submits the request so the notification is delivered one hour later (and can be read back via `getPendingNotificationRequests()` before delivery); throws `NotAllowedError` when unauthorized.
 
 ## Corresponding iOS API
 

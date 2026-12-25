@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator. Its effect is **not verified in the simulator**.
+Verified in simulator acceptance: `true` on a new view, turns `false` after `updateConstraintsIfNeeded()`, and `true` after `setNeedsUpdateConstraints()`.
 
 ## Examples
 
@@ -37,7 +37,7 @@ view.setNeedsUpdateConstraints();
 console.log(view.needsUpdateConstraints());
 ```
 
-**Result**: Logs `true`. **Not verified in the simulator.**
+**Result**: Logs `true`.
 
 ## Corresponding iOS API
 

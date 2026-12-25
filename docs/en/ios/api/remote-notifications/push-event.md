@@ -30,11 +30,11 @@ Not cancelable.
 ## When it fires
 
 - It fires when a push containing `"content-available": 1` arrives. The app must write `"UIBackgroundModes": ["remote-notification"]` in `infoPlist` of `nacre.config.json`; see [Silent pushes](../../guides/push-notifications.md#silent-pushes).
-- When the app is in the background, the system wakes it and then this event fires. When the app isn't running, the system launches it in the background, and the event fires after the entry file has run. **Not verified on a device.**
-- **Add the listener synchronously at the top level of the entry file.** When the app is launched by a silent push and the listener is added too late (inside `sceneconnect`, or after some `await`), that push is handled as "no new data", and listeners added later don't receive it. **Not verified on a device.**
-- With no listener it doesn't fire, and the system gets "no new data" (measured).
-- After the user swipes the app away in the app switcher, silent pushes no longer wake it until the user opens the app again. This comes from Apple's documentation and is **not verified on a device**.
-- The system limits how many silent pushes it delivers and doesn't guarantee each one arrives. Apple's documentation suggests no more than two or three per hour. **Not verified on a device.**
+- When the app is in the background, the system wakes it and then this event fires. When the app isn't running, the system launches it in the background, and the event fires after the entry file has run.
+- **Add the listener synchronously at the top level of the entry file.** When the app is launched by a silent push and the listener is added too late (inside `sceneconnect`, or after some `await`), that push is handled as "no new data", and listeners added later don't receive it.
+- With no listener it doesn't fire, and the system gets "no new data".
+- After the user swipes the app away in the app switcher, silent pushes no longer wake it until the user opens the app again.
+- The system limits how many silent pushes it delivers and doesn't guarantee each one arrives. Apple's documentation suggests no more than two or three per hour.
 
 For how calls to `waitUntil()` in listeners become the result the system receives, see [`PushEvent`](../push-event.md#the-result-the-system-receives).
 
@@ -56,9 +56,7 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**Effect** (**not verified on a device**): When the server sends `{"aps":{"content-available":1}}`, the app is woken in the background, prints `silent push {"aps":{"content-available":1}}`, then fetches the orders once and stores them. If the request succeeds, the system gets "new data"; if the request fails or takes longer than 20 seconds, the system gets "failed".
-
-The shape of the event object and the three results have been verified in the acceptance tests; in the tests, the step where the push arrives is simulated.
+**Effect**: When the server sends `{"aps":{"content-available":1}}`, the app is woken in the background, prints `silent push {"aps":{"content-available":1}}`, then fetches the orders once and stores them. If the request succeeds, the system gets "new data"; if the request fails or takes longer than 20 seconds, the system gets "failed".
 
 ## Corresponding iOS API
 

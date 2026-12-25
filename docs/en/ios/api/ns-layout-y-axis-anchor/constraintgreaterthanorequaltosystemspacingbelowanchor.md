@@ -7,7 +7,7 @@ native: "-[NSLayoutYAxisAnchor constraintGreaterThanOrEqualToSystemSpacingBelowA
 
 The **`constraintGreaterThanOrEqualToSystemSpacingBelowAnchor()`** method creates a constraint: this anchor is below `other`, and the distance between them is greater than or equal to the system standard spacing multiplied by `multiplier`.
 
-The standard spacing is a spacing defined by the system, not a specific number. The system decides its value, depending on what is at each end. The exact value is **not verified in the simulator**.
+The standard spacing is a spacing defined by the system, not a specific number. The system decides its value, depending on what is at each end.
 
 ## Syntax
 
@@ -51,7 +51,7 @@ const next = b.topAnchor.constraintGreaterThanOrEqualToSystemSpacingBelowAnchor(
 next.isActive = true;
 ```
 
-**Effect**: `b` sits below `a`, with at least the system standard spacing between them. **Not verified in the simulator.**
+**Effect**: `b` sits below `a`, with at least the system standard spacing between them.
 
 ## Corresponding iOS API
 

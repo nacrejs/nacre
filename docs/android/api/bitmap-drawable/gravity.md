@@ -34,7 +34,6 @@ native: "android.graphics.drawable.BitmapDrawable#setGravity"
 - 用在视图的 [`background`](../view/background.md) 上时，画的区域是整个视图。用在 [`ImageView`](../image-view.md) 的 `drawable` 上时，除了 [`scaleType`](../image-view/scaletype.md) 是 `'fitXY'`，画的区域就是图本来的大小，`gravity` 看不出效果。
 - [`tileModeX`](tilemodex.md)、[`tileModeY`](tilemodey.md) 有一个不是 `null` 时（平铺），不看 `gravity`。
 - 只有 JS 自己会改它，所以没有变化事件。
-- 除了默认、居中（`'centerHorizontal'` 加 `'centerVertical'`）、右下（`'right'` 加 `'bottom'`），各名字在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

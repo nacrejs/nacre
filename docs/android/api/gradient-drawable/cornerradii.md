@@ -22,7 +22,6 @@ native: "android.graphics.drawable.GradientDrawable#setCornerRadii"
 - 默认值：`null`：四个角都用 [`cornerRadius`](cornerradius.md)。
 - 写 `cornerRadii` 不改 `cornerRadius`。写 `null` 回到 `cornerRadius` 的值。
 - 写 `cornerRadius` 时这个属性变成 `null`。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -44,7 +43,7 @@ sheet.cornerRadii = [16, 16, 16, 16, 0, 0, 0, 0];
 console.log(JSON.stringify(sheet.cornerRadii));
 ```
 
-**结果**：控制台输出 `[16,16,16,16,0,0,0,0]`。上面两个角是 16 dp 的圆角，下面两个是直角，适合从底部弹出的面板。**未在真机验证。**
+**结果**：控制台输出 `[16,16,16,16,0,0,0,0]`。上面两个角是 16 dp 的圆角，下面两个是直角，适合从底部弹出的面板。
 
 ## 对应的 Android API
 

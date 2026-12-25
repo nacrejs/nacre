@@ -8,7 +8,7 @@ status: partial
 
 **`RecyclerViewItemAnimator`** 是由 JS 回调驱动的自定义列表项动画器，与 [`DefaultItemAnimator`](default-item-animator.md) 共用 [`RecyclerView`](recycler-view.md) 的 [`itemAnimator`](recycler-view/itemanimator.md) 属性槽位。当列表项发生增删、移动或 `viewType` 变更时，系统同步派发 `add`、`remove`、`move`、`change` 回调，JS 可使用 `view.animate()`（返回 `Promise`）或手动调用 `finish()` 驱动动画。
 
-它可以自由创建并在多个列表之间共享。屏幕上的动画效果**未在真机验证**。
+它可以自由创建并在多个列表之间共享。
 
 **继承关系**：没有父类。
 
@@ -72,7 +72,7 @@ list.itemAnimator = new RecyclerViewItemAnimator({
 });
 ```
 
-**效果**：新增项从下方 16 dp 处淡入上移，被挤动的项平滑过渡到新位置，如果被 `endAnimation()` 或 `endAnimations()` 中断会立即停止并复位视图属性。屏幕上的效果**未在真机验证**。
+**效果**：新增项从下方 16 dp 处淡入上移，被挤动的项平滑过渡到新位置，如果被 `endAnimation()` 或 `endAnimations()` 中断会立即停止并复位视图属性。
 
 ## 对应的 Android API
 

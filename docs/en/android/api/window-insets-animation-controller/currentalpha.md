@@ -22,7 +22,7 @@ ctrl.setInsetsAndAlpha(ctrl.shownStateInsets, 0.5, 0.5);
 console.log(ctrl.currentAlpha);
 ```
 
-**Result**: Prints `0.5`. **Not verified on a device.**
+**Result**: Prints `0.5`.
 
 ## Corresponding Android API
 

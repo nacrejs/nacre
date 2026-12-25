@@ -21,7 +21,6 @@ One of these strings:
 - Writable: yes. It can be written while the view is free.
 - Default: `'none'`.
 - The list's center line is counted from inside the padding.
-- With `'page'`, when the rows are smaller than the list, where that item is aligned when it stops is **not verified on a device**.
 - Which item it stopped at: when [`scrollstatechange`](scrollstatechange-event.md) reports that `scrollState` became `'idle'`, read [`snapPosition`](snapposition.md).
 - When it stops after scrolling by code (`smoothScrollBy()`), it aligns the same way.
 

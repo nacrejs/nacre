@@ -18,7 +18,6 @@ native: UITextField.enablesReturnKeyAutomatically
 
 - 可读，可写。
 - 默认值是 `false`。
-- 两种取值的效果**未在模拟器验证**。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +28,7 @@ const field = new UITextField();
 field.enablesReturnKeyAutomatically = true;
 ```
 
-**效果**：框里没有内容时回车键是灰色，按不动。**未在模拟器验证。**
+**效果**：框里没有内容时回车键是灰色，按不动。
 
 ## 对应的 iOS API
 

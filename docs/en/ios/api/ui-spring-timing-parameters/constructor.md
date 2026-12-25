@@ -26,7 +26,7 @@ The damping ratio, from 0 to 1: 1 doesn't bounce, and smaller values bounce more
 
 **`options.mass`**, **`options.stiffness`**, **`options.damping`**
 
-Describes the spring in physical terms: the mass of the attached object, the stiffness of the spring, and the damping coefficient. All three must be given together. With this way, how long the animation takes is decided by the spring, not by the duration of `UIViewPropertyAnimator`. This comes from iOS's definition and is **not verified in the simulator**.
+Describes the spring in physical terms: the mass of the attached object, the stiffness of the spring, and the damping coefficient. All three must be given together. With this way, how long the animation takes is decided by the spring, not by the duration of `UIViewPropertyAnimator`. This comes from iOS's documentation.
 
 **`options.duration`**, **`options.bounce`**
 
@@ -54,7 +54,7 @@ The new `UISpringTimingParameters`.
 
 **`RangeError`**
 
-The system doesn't accept this set of values: `UISpringTimingParameters: the system refused (…)`, with the reason the system gave in the parentheses. Which values are refused is **not verified in the simulator**.
+The system doesn't accept this set of values: `UISpringTimingParameters: the system refused (…)`, with the reason the system gave in the parentheses.
 
 ## Examples
 

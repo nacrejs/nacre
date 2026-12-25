@@ -18,7 +18,6 @@ native: UIAlertController.severity
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 两种取值在 iPhone 上显示出来有没有区别**未在模拟器验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ### 写错时

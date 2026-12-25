@@ -16,7 +16,6 @@ An array, or `null`.
 - It is a layout value: when this staggered grid isn't used by a list, or the list using it isn't in an activity, it is `null`.
 - When the list is in an activity it is an array with one element per column, and element 0 is the first column. When a column has no such item, that element is `null`.
 - Each read asks the system for the current value and gets a new array. After the list scrolls or the layout changes, reading again gives the new value.
-- The values read are **not verified on a device**; the acceptance tests verified only `firstVisibleItemPositions` and `lastVisibleItemPositions`.
 
 There is no separate event for it changing. When the list scrolls, or the visible range changes after a layout, the list dispatches [`scroll`](../recycler-view/scroll-event.md); read it there. To get the smallest or largest index across the whole list, take it from the array yourself.
 

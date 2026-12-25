@@ -51,7 +51,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕正中出现一行字：「到手价」是 15 pt 的普通字，「¥128」是 26 pt 的红色粗体，「¥199」是 13 pt 的灰色字，中间划着一条线。
 - 三段的底边对齐在同一条基线上。
@@ -74,7 +74,7 @@ label.attributedText = new NSAttributedString('重要通知', {
 });
 ```
 
-**效果**（未在模拟器验证）：四个字是红色粗体，字与字之间比平常多空 2 pt。
+**效果**：四个字是红色粗体，字与字之间比平常多空 2 pt。
 
 ## 只给其中一段加样式
 
@@ -91,7 +91,7 @@ priceText.addAttribute('foregroundColor', {
 label.attributedText = priceText;
 ```
 
-**效果**（未在模拟器验证）：「合计」是默认的颜色，「¥128.00」是红色。
+**效果**：「合计」是默认的颜色，「¥128.00」是红色。
 
 `addAttribute()` 只动这一个属性，这一段原来的字体不变。
 
@@ -136,7 +136,7 @@ label.attributedText = new NSAttributedString('第一行\n第二行', {
 });
 ```
 
-**效果**（未在模拟器验证）：两行文字居中，两行之间比平常多空 8 pt。
+**效果**：两行文字居中，两行之间比平常多空 8 pt。
 
 段落样式对它覆盖到的整个段落生效。一个段落是两个换行符之间的文字。
 
@@ -157,7 +157,7 @@ if (star !== null) {
 }
 ```
 
-**效果**（未在模拟器验证）：「评分」和「4.8」之间有一颗 18 × 18 pt 的星，比文字的基线低 3 pt。
+**效果**：「评分」和「4.8」之间有一颗 18 × 18 pt 的星，比文字的基线低 3 pt。
 
 `bounds` 的原点在文字的基线上，`y` 为负是往下移。不设 `bounds` 时图片按自己的大小显示，底边贴着基线。
 
@@ -170,7 +170,7 @@ field.attributedPlaceholder = new NSAttributedString('请输入手机号', {
 });
 ```
 
-**效果**（未在模拟器验证）：输入框为空时显示橙色的「请输入手机号」。
+**效果**：输入框为空时显示橙色的「请输入手机号」。
 
 ## 按钮上用富文本做标题
 
@@ -183,7 +183,7 @@ button.setAttributedTitle(new NSAttributedString('空心字', {
 }), { forState: ['normal'] });
 ```
 
-**效果**（未在模拟器验证）：按钮上的字只有靛蓝色的轮廓，中间不填色。
+**效果**：按钮上的字只有靛蓝色的轮廓，中间不填色。
 
 某个状态设了富文本标题之后，这个状态下不再显示 `setTitle()` 给的文字，`setTitleColor()` 的颜色也不起作用。
 
@@ -203,7 +203,7 @@ const wrapped = measured.boundingRectWithSize(
 console.log(oneLine.width, Math.ceil(wrapped.height));
 ```
 
-**效果**（未在模拟器验证）：控制台输出两个数。第一个是排成一行的宽度，第二个是限宽 200 pt 时需要的高度，都以 pt 为单位。
+**效果**：控制台输出两个数。第一个是排成一行的宽度，第二个是限宽 200 pt 时需要的高度，都以 pt 为单位。
 
 不限高度时把高度写成 `Number.MAX_VALUE`。量出来的数带小数，用作视图的大小时向上取整。
 
@@ -223,9 +223,9 @@ console.log(oneLine.width, Math.ceil(wrapped.height));
 | --- | --- |
 | `UILabel` | 文字换成新的，**原来富文本里的样式留着**。比如原来带下划线，新文字也带下划线 |
 | `UITextView` | 文字换成新的，原来的样式被去掉 |
-| `UITextField` | 文字换成新的。原来的样式留不留着**未在模拟器验证** |
+| `UITextField` | 文字换成新的 |
 
-所以标签显示过富文本之后，要改内容就继续写 `attributedText`：赋一个新的富文本，内容和样式一起换掉。先写 `attributedText = null` 再写 `text` 能不能去掉样式，**未在模拟器验证**。
+所以标签显示过富文本之后，要改内容就继续写 `attributedText`：赋一个新的富文本，内容和样式一起换掉。
 
 ```js
 label.attributedText = new NSAttributedString('促销', { underlineStyle: ['single'] });

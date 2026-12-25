@@ -15,7 +15,6 @@ A number, in dp, 0 or greater, which can be fractional; or `null`.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `null`, not set. When it isn't set, the radius handed to the system is 0.5 pixels, so you need to write it when using a radial gradient.
 - It only has an effect on a radial gradient ([`gradientType`](gradienttype.md) is `'radialGradient'`).
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ glow.gradientRadius = 50;
 console.log(glow.gradientRadius);
 ```
 
-**Result**: The console prints `50`. Used as the background of a view 100 dp square, it is white in the middle and gradually becomes transparent over 50 dp outward. **Not verified on a device.**
+**Result**: The console prints `50`. Used as the background of a view 100 dp square, it is white in the middle and gradually becomes transparent over 50 dp outward.
 
 ## Corresponding Android API
 

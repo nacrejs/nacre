@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default value is `false`.
 - Values of other types are converted to a boolean by truthiness: `0` is `false`, `'false'` is `true`.
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that values can be written and read back, and that an invalid value leaves the property unchanged and logs a warning.
 - There is no change event: only the app's own code changes it.
 
 ## Examples
@@ -29,7 +28,7 @@ const input = new UITextView();
 input.enablesReturnKeyAutomatically = true;
 ```
 
-**Effect**: with no content, the Return key is dimmed. **Not verified in the simulator.**
+**Effect**: with no content, the Return key is dimmed.
 
 ## Corresponding iOS API
 

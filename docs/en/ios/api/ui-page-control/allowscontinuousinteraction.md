@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - Defaults to `true`.
 - Writes are converted by JS truthiness.
-- The effects of both values and how many times `change` fires are **not verified in the simulator**.
 
 ## Examples
 
@@ -29,7 +28,7 @@ pages.numberOfPages = 5;
 pages.allowsContinuousInteraction = false;
 ```
 
-**Effect**: Pressing and dragging along the dots does nothing; a tap turns to the adjacent page. **Not verified in the simulator.**
+**Effect**: Pressing and dragging along the dots does nothing; a tap turns to the adjacent page.
 
 ## Corresponding iOS API
 

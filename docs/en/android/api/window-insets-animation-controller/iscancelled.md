@@ -23,7 +23,7 @@ ctrl.addEventListener('cancel', () => { console.log(ctrl.isCancelled); });
 ac.abort();
 ```
 
-**Result**: Prints `true` when the `cancel` event fires. **Not verified on a device.**
+**Result**: Prints `true` when the `cancel` event fires.
 
 ## Corresponding Android API
 

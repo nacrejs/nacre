@@ -44,7 +44,7 @@ const offset = seg.contentOffsetForSegmentAtIndex(0);
 console.log(offset.width, offset.height);
 ```
 
-**Effect**: logs `0 2`. "Day" in segment 0 moves down 2 pt. **The on-screen position is not verified in the simulator.**
+**Effect**: logs `0 2`. "Day" in segment 0 moves down 2 pt.
 
 ## Corresponding iOS API
 

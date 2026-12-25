@@ -17,13 +17,13 @@ input.addEventListener('beforefocus', (event) => { })
 
 ## Event object
 
-`Event`. `type` is the event name and `target` is this text view (measured). Cancelable: `event.cancelable` is `true` and `preventDefault()` takes effect (measured).
+`Event`. `type` is the event name and `target` is this text view. Cancelable: `event.cancelable` is `true` and `preventDefault()` takes effect.
 
 ## When it fires
 
-- Fires when code calls `becomeFirstResponder()`; the listeners finish before that call returns (measured). It also fires when the user taps the text view; **not verified on a device**.
-- If `preventDefault()` is called: it doesn't enter editing, the keyboard doesn't appear, `becomeFirstResponder()` returns `false`, and `isFirstResponder` stays `false` (measured).
-- If not: it enters editing as usual, `becomeFirstResponder()` returns `true` (measured), and [`focus`](focus-event.md) fires afterward.
+- Fires when code calls `becomeFirstResponder()` or when the user taps the text view; listeners finish before the call returns.
+- If `preventDefault()` is called: it doesn't enter editing, the keyboard doesn't appear, `becomeFirstResponder()` returns `false`, and `isFirstResponder` stays `false`.
+- If not: it enters editing as usual, `becomeFirstResponder()` returns `true`, and [`focus`](focus-event.md) fires afterward.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
@@ -43,7 +43,7 @@ input.addEventListener('beforefocus', (event) => {
 console.log(input.becomeFirstResponder());
 ```
 
-**Result**: Prints `false`. The text view does not enter editing. After changing `locked` to `false`, calling it again prints `true`. These two results were measured on a text view placed in a window.
+**Result**: When the text view is placed in a window, prints `false` and it does not enter editing. After changing `locked` to `false`, calling it again prints `true`.
 
 ## Corresponding iOS API
 

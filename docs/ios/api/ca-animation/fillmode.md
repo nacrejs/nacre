@@ -20,7 +20,6 @@ native: CAAnimation.fillMode
 
 - 可读，可写。
 - 默认值是 `'removed'`。
-- 四种取值在画面上的效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -43,7 +42,7 @@ fade.removedOnCompletion = false;
 layer.addAnimation(fade, { forKey: 'fade' });
 ```
 
-**效果**：图层在 0.3 秒里逐渐消失，之后保持不可见。`layer.opacity` 读出来仍然是 1。**未在模拟器验证。**
+**效果**：图层在 0.3 秒里逐渐消失，之后保持不可见。`layer.opacity` 读出来仍然是 1。
 
 这种写法让动画一直留在图层上，代价见[让图层停在终点](../../guides/animation.md#让图层停在终点)。
 

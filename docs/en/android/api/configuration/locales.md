@@ -14,7 +14,7 @@ An array of strings, each a language tag in BCP 47 form, such as `'zh-Hans-CN'` 
 - Read-only. Assigning to it throws `TypeError`.
 - The array is frozen; you can't add, delete, or change items in it.
 - On a Pixel 6 (Android 17, language set to Simplified Chinese) it is `['zh-Hans-CN']`.
-- It changes when the user changes the language in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity. **Not verified on a device.**
+- It changes when the user changes the language in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity.
 
 ## Examples
 

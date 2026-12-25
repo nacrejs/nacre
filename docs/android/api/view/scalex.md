@@ -17,7 +17,6 @@ native: "android.view.View#setScaleX"
 - 大于 1 放大，0 到 1 之间缩小，0 时水平方向缩成没有，负数是翻转之后再缩放：`-1` 是水平方向镜像。
 - 只改视图画出来的样子，不改排版：父视图和别的子视图的位置不受影响。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -31,7 +30,7 @@ icon.scaleX = 1.5;
 console.log(icon.scaleX);
 ```
 
-**结果**：控制台输出 `1.5`。放进页面后，`icon` 以中心为准横向拉宽到 1.5 倍。**未在真机验证。**
+**结果**：控制台输出 `1.5`。放进页面后，`icon` 以中心为准横向拉宽到 1.5 倍。
 
 ```js
 const button = new TextView();
@@ -42,7 +41,7 @@ button.addEventListener('click', async () => {
 });
 ```
 
-**效果**：点一下 `button`，它先缩到 95%，再弹回原大小。**未在真机验证。**
+**效果**：点一下 `button`，它先缩到 95%，再弹回原大小。
 
 ## 对应的 Android API
 

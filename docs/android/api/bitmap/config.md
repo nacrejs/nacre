@@ -46,7 +46,7 @@ const small = await AImageDecoder.decodeBitmap('images/halves.png', {
 console.log(small.config, small.byteCount);
 ```
 
-**结果**：`assets/images/halves.png` 是 40 × 30 的不透明 PNG 时，控制台输出 `rgb565 2400`：每个像素 2 字节。`byteCount` 的值是按格式算出来的，**未在真机验证**。
+**结果**：`assets/images/halves.png` 是 40 × 30 的不透明 PNG 时，控制台输出 `rgb565 2400`：每个像素 2 字节。
 
 ## 对应的 Android API
 

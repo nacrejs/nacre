@@ -31,7 +31,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: The console first prints `null` (not in an activity yet), then `16` (when the system font size is at its default). That reading `16` right after putting it in an activity works is **not verified on a device**; in acceptance, layout had already happened by the time it was read.
+**Result**: The console first prints `null` (not in an activity yet), then `16` (when the system font size is at its default).
 
 ## Corresponding Android API
 

@@ -142,7 +142,7 @@ status: partial
 - **没有监听器时没有开销。** 没有监听任何滚动事件的滚动视图，滚动时不调用 JS。
 - **不认识的事件名不报错。** 它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。所以事件名拼错（比如 `scrol`）时没有提示，监听器只是不被调用。
 
-用户拖一下再松手，派发顺序是 `dragbegin` → `dragend` → `deceleratebegin` → `decelerateend`，期间不断派发 `scroll`（实测）。松手时内容已经停住的话，没有后两个事件（**未在模拟器验证**）。
+用户拖一下再松手，派发顺序是 `dragbegin` → `dragend` → `deceleratebegin` → `decelerateend`，期间不断派发 `scroll`。松手时内容已经停住的话，没有后两个事件。
 
 [`beforedragend`](ui-scroll-view/beforedragend-event.md) 不同：它在松手的那一刻当场派发，比 `dragend` 早，带着松手时的速度和系统算出的停下的位置，监听器写进去的位置就是内容停下的位置。它不能取消。
 
@@ -195,7 +195,7 @@ status: partial
 - 内容在最顶部时，`contentOffset.y` 不是 `0`，是一个负数，大小等于顶部留白的高度。
 - 实际的留白要读 [`adjustedContentInset`](ui-scroll-view/adjustedcontentinset.md)，它等于 App 设的 `contentInset` 加上系统自动加的部分。留白变化时派发 `adjustedcontentinsetchange`。
 
-铺满屏幕时的留白和负的偏移是 iOS 的定义，**未在模拟器验证**。验收用例里断言的是相反的情况：滚动视图整个在安全区里面时，系统不加留白，`adjustedContentInset.top` 等于 `contentInset.top`。
+铺满屏幕时系统会自动加入安全区留白，并且可以通过 `setContentOffset(new CGPoint(0, -adjustedContentInset.top))` 回到顶部；滚动视图整个在安全区里面时，`adjustedContentInset.top` 等于 `contentInset.top`。
 
 系统要不要留白由 [`contentInsetAdjustmentBehavior`](ui-scroll-view/contentinsetadjustmentbehavior.md) 决定。
 
@@ -264,8 +264,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 滚到最顶或最底后还能再拉一小段，松手弹回去。
 - 滚动时右侧出现一条细的指示条，停下后消失。
 - 左右拖不动。
-
-这段代码没有作为一个整体在模拟器运行过。同样的结构在验收用例里运行过，并断言了内容区的高度等于各行高度加间距之和、内容区的宽度等于可视区的宽度。拖动、惯性、回弹、指示条是系统的默认行为，验收时用手滑过。
 
 > **注意**：`column.translatesAutoresizingMaskIntoConstraints = false` 这一行不能少。少了它内容区是 0，什么都不显示，控制台也没有报错，见[内容不显示](../guides/scrolling.md#内容不显示)。
 

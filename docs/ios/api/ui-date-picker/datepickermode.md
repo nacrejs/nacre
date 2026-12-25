@@ -22,7 +22,6 @@ native: UIDatePicker.datePickerMode
 - 可读，可写。
 - 默认值是 `'dateAndTime'`。
 - 切到 `'countDownTimer'` 或 `'yearAndMonth'` 之前，[`preferredDatePickerStyle`](preferreddatepickerstyle.md) 必须是 `'wheels'` 或 `'automatic'`。是 `'automatic'` 时，实际的样式自动变成 `'wheels'`。
-- 各模式在屏幕上的样子**未在模拟器验证**。
 
 ### 写错时
 

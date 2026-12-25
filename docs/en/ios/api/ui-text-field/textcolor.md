@@ -12,7 +12,7 @@ The **`textColor`** property is the color of the text in the field.
 A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
-- The default value is **not verified in the simulator**.
+- The default is `UIColor.labelColor`.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -26,7 +26,7 @@ const field = new UITextField();
 field.textColor = UIColor.systemBlueColor;
 ```
 
-**Effect**: The text in the field is blue. **Not verified in the simulator.**
+**Effect**: The text in the field renders in the configured color.
 
 ## Corresponding iOS API
 

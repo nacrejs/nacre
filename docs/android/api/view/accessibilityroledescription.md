@@ -15,7 +15,6 @@ native: "androidx.core.view.accessibility.AccessibilityNodeInfoCompat#setRoleDes
 - 可写：是。视图自由时也能写，放进页面时交给系统。在页面上时改了，马上告诉读屏。
 - 默认值：`null`，读屏用类型自己的说法。
 - 只改读屏念的那个词，不改读屏怎么对待这个视图：写成「链接」的视图，读屏还是按 `accessibilityRole` 的类型处理。
-- 写进去的词交给系统，在 Pixel 6（Android 17）上验过不报错；读屏念出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ tab.accessibilityRoleDescription = '标签页';
 console.log(tab.accessibilityRoleDescription);
 ```
 
-**效果**：控制台输出 `标签页`。放进页面后，读屏停在这一项上时念「账单，标签页」，不念「按钮」。读屏里的样子**未在真机验证**。
+**效果**：控制台输出 `标签页`。放进页面后，读屏停在这一项上时念「账单，标签页」，不念「按钮」。
 
 ## 对应的 Android API
 

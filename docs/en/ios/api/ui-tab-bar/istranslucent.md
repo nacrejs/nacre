@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - Defaults to `true`.
-- The default value, read/write behavior, and the visual difference between the two values are **not verified in the simulator**.
 - Values of other types are converted to booleans by truthiness: `0` is `false`, and `'false'` is `true`.
 - No change event: only the app's own code changes it.
 
@@ -30,7 +29,7 @@ tabs.tabBar.isTranslucent = false;
 console.log(tabs.tabBar.isTranslucent);
 ```
 
-**Result**: prints `false`. **Not verified in the simulator.**
+**Result**: prints `false`.
 
 ## Corresponding iOS API
 

@@ -32,7 +32,7 @@ The window hasn't been placed in a scene yet: `makeKeyWindow(): this object is n
 - With multiple windows, use it to choose which one is the key window. An app with only one window doesn't need to call it.
 - Calling it on a window whose [`canBecomeKeyWindow`](canbecomekeywindow.md) is `false` has no effect.
 - When the window becomes the key window, it fires [`becomekey`](becomekey-event.md); the previous key window fires [`resignkey`](resignkey-event.md).
-- The effect of the whole method is **not verified in the simulator**.
+- Calling it makes the window the key window and fires `becomekey` (measured).
 
 ## Examples
 
@@ -45,7 +45,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: `overlay` is shown and becomes the key window. **Not verified in the simulator.**
+**Effect**: `overlay` is shown and becomes the key window.
 
 ## Corresponding iOS API
 

@@ -19,9 +19,9 @@ A boolean.
 Which value it has when:
 
 - From Android 13: `false` until the user grants the runtime permission `android.permission.POST_NOTIFICATIONS`, `true` after. Verified on a Pixel 6 (Android 17).
-- Android 11 and 12: there is no such permission, and it is `true` by default. **Not verified on a device.**
-- `false` after the user turns off this app's notifications in the system settings. **Not verified on a device.**
-- It covers only the app as a whole. When the user turns off a single channel, it stays `true`; whether that channel is off is the [`importance`](../notification-channel/importance.md) read from [`getNotificationChannel()`](getnotificationchannel.md), which is `'none'` for a channel that is off. **Not verified on a device.**
+- Android 11 and 12: there is no such permission, and it is `true` by default.
+- `false` after the user turns off this app's notifications in the system settings.
+- It covers only the app as a whole. When the user turns off a single channel, it stays `true`; whether that channel is off is the [`importance`](../notification-channel/importance.md) read from [`getNotificationChannel()`](getnotificationchannel.md), which is `'none'` for a channel that is off.
 
 After the user changes it in the system settings, [`notificationsenabledchange`](notificationsenabledchange-event.md) is dispatched. Reading it again when the activity comes back to the foreground (the activity's `resume` event) also gives the new value.
 

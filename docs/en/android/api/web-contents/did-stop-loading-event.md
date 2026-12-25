@@ -25,7 +25,7 @@ Paired with [`did-start-loading`](did-start-loading-event.md), it is dispatched 
 | --- | --- |
 | Finished | [`did-finish-load`](did-finish-load-event.md) |
 | Failed | [`did-fail-load`](did-fail-load-event.md) |
-| Stopped by [`stop()`](stop.md) | Neither (**not verified on a device**) |
+| Stopped by [`stop()`](stop.md) | Neither |
 
 After it is dispatched, [`isLoading()`](isloading.md) is `false`. To show and hide a loading indicator, use this event and `did-start-loading`; to tell success from failure, use `did-finish-load` and `did-fail-load`.
 

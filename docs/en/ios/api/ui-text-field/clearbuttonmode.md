@@ -20,7 +20,6 @@ A string, one of these four:
 
 - Readable and writable.
 - The default is `'never'`.
-- The effect of each value is **not verified in the simulator**.
 - Before the user's tap on the clear button takes effect, [`beforeclear`](beforeclear-event.md) fires and can be canceled.
 - There is no change event: only the app's own code changes it.
 
@@ -39,7 +38,7 @@ const field = new UITextField();
 field.clearButtonMode = 'whileEditing';
 ```
 
-**Effect**: While the text field is being edited and has content, a round × button appears on the right. Tapping it clears all the content. **Not verified in the simulator.**
+**Effect**: While editing with non-empty text, a round × button appears on the right side of the field; tapping it clears the content.
 
 ## Corresponding iOS API
 

@@ -19,8 +19,7 @@ A string, one of the following:
 | `'alert'` | The old name for `'dark'`, with the same effect. It can be written, and reads back as `'dark'` |
 
 - Readable and writable.
-- The default is `'default'`. **Not verified in the simulator.**
-- The effect of each value is **not verified in the simulator**.
+- The default is `'default'`.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -39,7 +38,7 @@ field.keyboardAppearance = 'alert';
 console.log(field.keyboardAppearance);
 ```
 
-**Effect**: The console prints `dark`. That the keyboard is always dark is **not verified in the simulator**.
+**Effect**: The console prints `dark`, and the keyboard stays dark.
 
 ## Corresponding iOS API
 

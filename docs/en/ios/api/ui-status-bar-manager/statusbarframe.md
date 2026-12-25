@@ -12,7 +12,7 @@ The **`statusBarFrame`** property is the area the status bar occupies.
 A [`CGRect`](../cg-rect.md), in pt, in screen coordinates.
 
 - Read-only.
-- Its height is 0 when the status bar is hidden. **Not verified in the simulator.**
+- Its height is 0 when the status bar is hidden.
 - Don't use it to position content; use the view's safe area instead. The safe area also accounts for the Dynamic Island, the notch, and the home indicator.
 
 ## Examples

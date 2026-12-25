@@ -26,7 +26,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：按场景找到之前记下的导航控制器。完整写法见指南[处理打开 App 的链接](../../guides/open-links.md)。
+**效果**：按场景找到之前记下的导航控制器。完整写法见指南[处理打开 App 的链接](../../guides/open-links.md)。
 
 ## 对应的 iOS API
 

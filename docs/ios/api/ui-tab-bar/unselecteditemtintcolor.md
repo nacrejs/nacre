@@ -27,7 +27,7 @@ tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 console.log(tabs.tabBar.unselectedItemTintColor === UIColor.systemGrayColor);
 ```
 
-**结果**：控制台输出 `true`。没选中的标签变成灰色，**颜色的实际效果未在模拟器验证**。
+**结果**：控制台输出 `true`。没选中的标签变成灰色。
 
 ## 对应的 iOS API
 

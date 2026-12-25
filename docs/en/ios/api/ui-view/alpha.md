@@ -20,8 +20,8 @@ A number, a ratio from 0 to 1.
 - Readable and writable.
 - The default is `1`.
 - The value that reads back can differ slightly from the value written: write `0.6` and it reads back `0.6000000238418579`. Allow a tolerance when comparing.
-- The result of writing a number outside 0 to 1 is **not verified in the simulator**.
-- By iOS rules, a view with `alpha` below 0.01 doesn't receive touches; touches go to the view behind it. So you can't use `alpha = 0` to make an "invisible but tappable" area. To do that, keep `alpha` at 1 and set `backgroundColor` to `null`. **These two points are not verified in the simulator.**
+- Writing a number outside 0 to 1 doesn't throw and reads back as written (for example writing `-0.5` reads back `-0.5`, and writing `2.5` reads back `2.5`); on screen it renders clamped to 0 to 1.
+- By iOS rules, a view with `alpha` below 0.01 doesn't receive touches; touches go to the view behind it (verified with `hitTest()`). So you can't use `alpha = 0` to make an "invisible but tappable" area. To do that, keep `alpha` at 1 and set `backgroundColor` to `null` (verified with `hitTest()`).
 - To make only the background color semi-transparent without affecting subviews, put the transparency in the color: `backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 })`.
 - Animatable. See [`UIView.animateWithDuration()`](animatewithduration.md).
 

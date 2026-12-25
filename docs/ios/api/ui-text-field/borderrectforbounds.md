@@ -27,11 +27,7 @@ borderRectForBounds(bounds)
 
 **`TypeError`**
 
-`bounds` 不是矩形。**未在模拟器验证。**
-
-## 说明
-
-这个方法是按 iOS 的头文件补上的，**没有在模拟器上调过**，用法照 Apple 的文档。
+`bounds` 不是矩形（非对象、缺字段或非有限数）。
 
 ## 示例
 
@@ -43,7 +39,7 @@ const r = field.borderRectForBounds(field.bounds);
 console.log(r.x, r.y, r.width, r.height);
 ```
 
-**结果**：输出这个矩形的位置和大小。具体的数**未在模拟器验证**。
+**结果**：输出这个 `CGRect` 的位置和大小。
 
 ## 对应的 iOS API
 

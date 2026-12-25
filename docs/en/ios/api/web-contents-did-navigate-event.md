@@ -46,7 +46,7 @@ contents.addEventListener('did-navigate', (e) => {
 contents.loadURL('https://example.com');
 ```
 
-**Effect**: once the page loads, prints `true 200 https://example.com/`. **Not verified in the simulator.**
+**Effect**: once the page loads, prints `true 200 https://example.com/`.
 
 ## Corresponding iOS API
 

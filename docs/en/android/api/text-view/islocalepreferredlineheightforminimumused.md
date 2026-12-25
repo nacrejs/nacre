@@ -19,7 +19,6 @@ A boolean.
 - `true`: every line is at least as tall as the text's language usually needs. The language is the one written in [`textLocales`](textlocales.md), or the system's language when it isn't written. For example, when the language is Japanese, a line containing only English still gets the height of a Japanese line. When the characters on a line are taller than that (such as Burmese), the taller height is used.
 - `false`: each line's height follows only the characters actually used on that line.
 - When [`minimumFontMetrics`](minimumfontmetrics.md) isn't `null`, this property has no effect, and the minimum for each line follows `minimumFontMetrics`.
-- The on-screen effect of both values is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ if ('isLocalePreferredLineHeightForMinimumUsed' in greeting) {
 }
 ```
 
-**Result**: From Android 15 the console prints `true`; on older systems it prints nothing. After being put in an activity, the line contains only English but is as tall as a Japanese line. **Not verified on a device.**
+**Result**: From Android 15 the console prints `true`; on older systems it prints nothing. After being put in an activity, the line contains only English but is as tall as a Japanese line.
 
 ## Corresponding Android API
 

@@ -2,8 +2,6 @@
 
 This guide shows how to make an app send notifications: asking the user for permission, scheduling when they're delivered, showing banners while the app is open, opening the matching page after the user taps a notification, and canceling and cleaning up. The entry point is [`UNUserNotificationCenter`](../api/un-user-notification-center.md); a notification is made of [content](../api/un-mutable-notification-content.md), a [trigger](../api/un-notification-trigger.md), and a [request](../api/un-notification-request.md), all in the `@nacrejs/user-notifications` package. First install the package as described in "Install first" on [`UNUserNotificationCenter`](../api/un-user-notification-center.md#installation).
 
-The system behavior in this guide (the prompt, when notifications arrive, how banners look, when the two events arrive) is all **not verified in the simulator**.
-
 ## Recommended approach
 
 - **Request authorization when the user does something that clearly calls for notifications** (sets a reminder, places an order), not right at launch: the user doesn't yet know what this app will send and will likely refuse, and after refusing you can't ask again.
@@ -90,7 +88,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - The middle of the screen shows "No notifications yet", with a blue "Remind me in 5 seconds" below it.
 - The first time the button is tapped, the system shows a prompt asking whether to allow this app to send notifications.

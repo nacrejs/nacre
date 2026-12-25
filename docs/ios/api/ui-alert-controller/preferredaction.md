@@ -14,7 +14,6 @@ native: UIAlertController.preferredAction
 - 可读，可写。
 - 默认值是 `null`，没有加粗的按钮。
 - 必须是已经用 [`addAction()`](addaction.md) 加进这个弹窗的按钮，所以写在 `addAction()` 之后。
-- 屏幕上的加粗效果和按回车的行为**未在模拟器验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ### 写错时
@@ -34,7 +33,7 @@ alert.addAction(save);
 alert.preferredAction = save;
 ```
 
-**效果**（**未在模拟器验证**）：提示框里「保存」的标题加粗显示。接了键盘时按回车等于点它。
+**效果**：提示框里「保存」的标题加粗显示。接了键盘时按回车等于点它。
 
 ## 对应的 iOS API
 

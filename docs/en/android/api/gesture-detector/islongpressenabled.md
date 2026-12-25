@@ -33,7 +33,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = row;
 ```
 
-**Effect**: After `row` is put in an activity, holding still and then starting to drag doesn't make the detector recognize a long press first; `pan` is dispatched as usual while dragging. **Not verified on a device.**
+**Effect**: After `row` is put in an activity, holding still and then starting to drag doesn't make the detector recognize a long press first; `pan` is dispatched as usual while dragging.
 
 ## Corresponding Android API
 

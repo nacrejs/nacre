@@ -14,7 +14,7 @@ native: "android.view.WindowInsetsAnimation#getAlpha"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 每个事件派发之前更新成那一刻的值。拿着动画对象在别处读，读到的是最近一次事件时的值。
-- 在 Pixel 6（Android 17，Gboard）上，键盘弹出时 `prepare`、`start` 时是 1。动画过程中各帧的值**未在真机验证**。
+- 在 Pixel 6（Android 17，Gboard）上，键盘弹出时 `prepare`、`start` 时是 1。
 
 ## 示例
 

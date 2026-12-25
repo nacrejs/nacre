@@ -113,7 +113,7 @@ function step() {
 step();
 ```
 
-**Result**: The hundred thousand items are processed in 50 chunks, and the console prints `done 4999950000`. **This code is not verified in the simulator.**
+**Result**: The hundred thousand items are processed in 50 chunks, and the console prints `done 4999950000`.
 
 You can decide how big each chunk should be by measuring with [`performance.now()`](performance.md). When a single timer callback runs for more than 50 milliseconds, the runtime prints a warning to the console with the actual number of milliseconds:
 

@@ -31,7 +31,7 @@ None.
 ## Description
 
 - If no other variable holds the popped view controller, it is collected; if you keep the return value, it stays in memory and can be pushed again.
-- Whether [`show`](show-event.md) fires when popping this way has no separate record and is **not verified in the simulator**.
+- Popping this way also fires [`beforeshow`](beforeshow-event.md) and [`show`](show-event.md) for the destination view controller (measured).
 
 ## Examples
 

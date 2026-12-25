@@ -46,7 +46,7 @@ function logGone(contents) {
 }
 ```
 
-**Effect**: when the web page's process is gone, the console prints which reason it was. **Not verified on a device.**
+**Effect**: when the web page's process is gone, the console prints which reason it was.
 
 ## Corresponding Android API
 

@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getPreviousSpan"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 是上一个缩放事件时的 [`currentSpan`](currentspan.md)。**未在真机验证。**
+- 是上一个缩放事件时的 [`currentSpan`](currentspan.md)。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。
 
 ## 示例
@@ -28,7 +28,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**效果**：`area` 放进页面后，两根手指缩放时，每一步输出手指张开或捏拢了多少 dp。**未在真机验证。**
+**效果**：`area` 放进页面后，两根手指缩放时，每一步输出手指张开或捏拢了多少 dp。
 
 ## 对应的 Android API
 

@@ -17,7 +17,6 @@ A boolean.
 - `true`: there is an underline below every line of text.
 - `false`: no underline.
 - It can be `true` at the same time as [`isStrikeThruText`](isstrikethrutext.md).
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ link.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After being put in an activity, "View the user agreement" is underlined blue text, and a tap prints `Open the agreement` to the console. How the underline looks is **not verified on a device**.
+**Effect**: After being put in an activity, "View the user agreement" is underlined blue text, and a tap prints `Open the agreement` to the console.
 
 ## Corresponding Android API
 

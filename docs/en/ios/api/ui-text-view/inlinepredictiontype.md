@@ -18,7 +18,7 @@ A string, one of these three:
 | `'yes'` | Predicted text is shown |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
+- The default value and the behavior of each option follow Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +37,7 @@ input.inlinePredictionType = 'no';
 console.log(input.inlinePredictionType);
 ```
 
-**Effect**: the console logs `no`. Predictions aren't shown (**not verified in the simulator**).
+**Effect**: the console logs `no`, and predictions aren't shown.
 
 ## Corresponding iOS API
 

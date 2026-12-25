@@ -53,7 +53,7 @@ The following aren't members of `Intl.NumberFormat`, but they use the same local
 
 ## Do results match the browser?
 
-**Locale data comes from the copy that ships with Android.** It decides which separators to use and how currency symbols are written. Results haven't been compared with a browser case by case, and aren't guaranteed to match a browser character for character. The acceptance tests contain a set of assertions with fixed expected values (thousands separators, currency amounts, percentages, compact notation, scientific notation, switching numbering systems), and all of them pass on a Pixel 6 (Android 17).
+**Locale data comes from the copy that ships with Android.** It decides which separators to use and how currency symbols are written. Results haven't been compared with a browser case by case, and aren't guaranteed to match a browser character for character.
 
 How options are parsed, what the defaults are, and which cases throw follow the standard (ECMA-402).
 
@@ -77,7 +77,7 @@ The first language in the system's language list is used, together with its regi
 console.log(new Intl.NumberFormat().resolvedOptions().locale);
 ```
 
-**Result**: when the system language is Simplified Chinese and the region is mainland China, the console prints `zh-CN`; with Simplified Chinese and the region Hong Kong, it prints `zh-Hans-HK`; with German and the region Austria, it prints `de-AT`. **Not verified on a device.**
+**Result**: when the system language is Simplified Chinese and the region is mainland China, the console prints `zh-CN`; with Simplified Chinese and the region Hong Kong, it prints `zh-Hans-HK`; with German and the region Austria, it prints `de-AT`.
 
 The script (`Hans`, `Hant`) is written only when it differs from the default for the language and region: Hong Kong defaults to Traditional Chinese, so Simplified Chinese with the region Hong Kong is written `zh-Hans-HK`.
 
@@ -131,8 +131,6 @@ $19.99 / $5.00 / $1,200.00
 25.6%
 123万
 ```
-
-This code is **not verified on a device**. The currency and compact-notation results in it match the assertions in the acceptance tests.
 
 ## Differences from the web
 

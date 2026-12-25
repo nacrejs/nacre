@@ -43,7 +43,7 @@ setValue(value, { forPasteboardType })
 ## 说明
 
 - 放完之后剪贴板里只有一条，这一条只有这一种表示。要一条里放几种表示，用 [`items`](items.md)。
-- 类型和值要对得上：系统不检查 `'public.utf8-plain-text'` 下放的是不是文字。放的是数，[`string`](string.md) 读到的是什么由系统决定，**未在模拟器验证**。
+- 类型和值要对得上：系统不检查 `'public.utf8-plain-text'` 下放的是不是文字。放的是数，[`string`](string.md) 读到的是什么由系统决定。
 
 ## 示例
 

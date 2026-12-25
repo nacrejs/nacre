@@ -41,14 +41,13 @@ addEventListener('began', (event) => { })
 
 | 识别器 | 什么时候派发 |
 | --- | --- |
-| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | 手指按够 `minimumPressDuration`，默认 0.5 秒（实测） |
+| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | 手指按够 `minimumPressDuration`，默认 0.5 秒 |
 | [`UIPanGestureRecognizer`](../ui-pan-gesture-recognizer.md)、[`UIScreenEdgePanGestureRecognizer`](../ui-screen-edge-pan-gesture-recognizer.md) | 手指按下并移动了一小段距离 |
 | [`UIPinchGestureRecognizer`](../ui-pinch-gesture-recognizer.md)、[`UIRotationGestureRecognizer`](../ui-rotation-gesture-recognizer.md) | 两根手指的捏合或旋转被认出 |
 | [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md)、[`UISwipeGestureRecognizer`](../ui-swipe-gesture-recognizer.md) | 不派发。它们只派发 [`ended`](ended-event.md) |
 
 - 每次手势一次。之后是零次或多次 [`changed`](changed-event.md)，最后是 [`ended`](ended-event.md) 或 [`cancelled`](cancelled-event.md)。
 - 手势没被认出时不派发。比如长按没按够时间就抬起，或者按够之前手指移动超过了 `allowableMovement`。
-- 拖动、捏合、旋转、屏幕边缘拖动的派发**未在模拟器验证**。
 
 ## 示例
 

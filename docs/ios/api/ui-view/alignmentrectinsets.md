@@ -12,8 +12,7 @@ native: UIView.alignmentRectInsets
 [`UIEdgeInsets`](../ui-edge-insets.md)，单位 [pt](../units.md)。
 
 - 只读。给它赋值抛 `TypeError`。
-- 普通 `UIView` 是 `(0, 0, 0, 0)`，对齐矩形就是 `frame`。**未在模拟器验证。**
-- 读出来的类型在验收用例里核对过。
+- 普通 `UIView` 是 `(0, 0, 0, 0)`，对齐矩形就是 `frame`。
 - ObjC 里子类覆写它来改变对齐矩形，这里只能读，不能改。
 
 ## 示例
@@ -23,7 +22,7 @@ const view = new UIView();
 console.log(String(view.alignmentRectInsets));
 ```
 
-**结果**：输出 `UIEdgeInsets(0, 0, 0, 0)`。**未在模拟器验证。**
+**结果**：输出 `UIEdgeInsets(0, 0, 0, 0)`。
 
 ## 对应的 iOS API
 

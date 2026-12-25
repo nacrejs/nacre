@@ -32,7 +32,7 @@ scroller.isScrollbarFadingEnabled = true;
 scroller.scrollBarDefaultDelayBeforeFade = 1500;
 ```
 
-**效果**：`scroller` 放进页面后，停止滚动 1.5 秒后滚动条才开始变淡。**未在真机验证。**
+**效果**：`scroller` 放进页面后，停止滚动 1.5 秒后滚动条才开始变淡。
 
 ## 对应的 Android API
 

@@ -44,7 +44,7 @@ triangle.addLineToPoint(new CGPoint(0, 80));
 triangle.closePath();
 ```
 
-**结果**：一个三角形。`closePath()` 加上了从 (0, 80) 回到起点 (50, 0) 的第三条边。**闭合与否对描边和填充的影响未在模拟器验证。**
+**结果**：一个三角形。`closePath()` 加上了从 (0, 80) 回到起点 (50, 0) 的第三条边。
 
 ## 对应的 iOS API
 

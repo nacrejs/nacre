@@ -47,7 +47,7 @@ status: partial
 CNContact.givenName is not available on this contact; check contact.isKeyAvailable("givenName") first
 ```
 
-`givenName`、`familyName`、`organizationName`、`phoneNumbers`、`emailAddresses` 读之前都会这样检查。选择器交回来的联系人是否总是带着这些字段，还没有验证；拿不准时先用 [`isKeyAvailable()`](cn-contact/iskeyavailable.md) 问。
+`givenName`、`familyName`、`organizationName`、`phoneNumbers`、`emailAddresses` 读之前都会这样检查。拿不准联系人是否带着某个字段时，先用 [`isKeyAvailable()`](cn-contact/iskeyavailable.md) 问。
 
 ## 字段名
 

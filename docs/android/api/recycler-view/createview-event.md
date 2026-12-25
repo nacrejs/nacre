@@ -32,7 +32,7 @@ list.addEventListener('createview', (event) => { })
 - 列表放在页面上、要显示一项，手上又没有闲着的同一种格子时派发。第一屏有几项，就先派发几次；之后滚动时大多复用已有的格子，只偶尔再要新的。
 - 当场派发：系统停下排版，等监听器执行完再接着排。每建一个格子，系统紧接着为它派发一次 [`bindview`](bindview-event.md)，所以顺序是建一个、填一个、建一个、填一个。
 - 监听器写进去的视图成为列表的格子：它的 [`parent`](../view/parent.md) 是列表，跟着列表放进页面、拿下来。列表一直拿着它，直到系统不再用它（见 [`RecyclerView`](../recycler-view.md#格子建填复用)）。
-- 格子的宽、高、外边距写在它自己的 [`layout`](../view/layout.md) 上，在监听器里写或者之后写都可以。`layout` 里只有 `width`、`height`、`margin` 对格子起作用。竖着排的 `LinearLayoutManager` 里，没写宽高时格子的宽高都随内容。**未在真机验证。**
+- 格子的宽、高、外边距写在它自己的 [`layout`](../view/layout.md) 上，在监听器里写或者之后写都可以。`layout` 里只有 `width`、`height`、`margin` 对格子起作用。竖着排的 `LinearLayoutManager` 里，没写宽高时格子的宽高都随内容。
 - 监听器没有写 `view`，或者写了之后又把那个视图放进了别处：控制台输出一条警告，这一项是空的，不派发 `bindview`，`viewAt()` 读到 `null`。比如：
 
   ```
@@ -41,7 +41,7 @@ list.addEventListener('createview', (event) => { })
 
 - `view` 写了不是视图的值，抛 `TypeError`：`Failed to set the 'view' property on 'RecyclerViewCreateEvent': the value is not of type 'View'.`
 - `view` 写了已经有父视图的视图（包括列表已有的格子），抛 `DOMException`，名字是 `HierarchyRequestError`：`Failed to set the 'view' property on 'RecyclerViewCreateEvent': the view already has a parent`。
-- 列表换了一个页面时，已经建过的格子先拿来用，不够时才派发。**未在真机验证。**
+- 列表换了一个页面时，已经建过的格子先拿来用，不够时才派发。
 
 ## 示例
 

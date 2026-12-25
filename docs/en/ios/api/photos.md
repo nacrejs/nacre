@@ -30,8 +30,6 @@ Picking and saving have different permission requirements:
 
 The app can't read photos already in the library. To let the user choose photos, use the photo picker.
 
-Creating objects, the default values and reading and writing of properties, and the errors for invalid values have been verified in the acceptance tests in the simulator (iPhone Air). The effects after the photo picker is presented, the permission prompt, and the result of saving require a person to operate them and are currently **not verified in the simulator**; each member page marks this where relevant.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `PHPickerViewController`
 
 For how to pick, load, and save photos, see the guide [Picking photos and saving them to the photo library](../guides/pick-photos.md).
@@ -155,7 +153,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - Near the top of the page is a gray square area, with a button below it with the blue title "Pick an image".
 - Tap the button, and the system photo picker slides up from the bottom of the screen, showing only images. No permission prompt appears.

@@ -17,7 +17,7 @@ UIImpactFeedbackGenerator.feedbackGeneratorWithStyle(style, { forView })
 
 **`style`**
 
-力度，下面几个字符串之一。「感觉」一栏是 Apple 文档里的描述，**震感未在模拟器验证**：
+力度，下面几个字符串之一（「感觉」一栏来自 Apple 文档）：
 
 | 取值 | 感觉 |
 | --- | --- |
@@ -29,7 +29,7 @@ UIImpactFeedbackGenerator.feedbackGeneratorWithStyle(style, { forView })
 
 **`options.forView`**
 
-一个 [`UIView`](../ui-view.md) 或它的子类的对象，必填，不能是 `null`。表示这次反馈和哪个视图有关：通常给触发反馈的那个控件；没有明确的控件时给页面的根视图。验收用例里给的都是已经显示在屏幕上的视图；给一个还没加到界面上的视图时是否有震动，**未在模拟器验证**。
+一个 [`UIView`](../ui-view.md) 或它的子类的对象，必填，不能是 `null`。表示这次反馈和哪个视图有关：通常给触发反馈的那个控件；没有明确的控件时给页面的根视图。
 
 ### 返回值
 
@@ -54,7 +54,7 @@ light.impactOccurred();
 heavy.impactOccurred();
 ```
 
-**效果**：先轻轻震一下，紧接着重重震一下。**未在模拟器验证。**
+**效果**：先轻轻震一下，紧接着重重震一下。
 
 ## 对应的 iOS API
 

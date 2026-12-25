@@ -24,7 +24,7 @@ picker.addEventListener('pick', (e) => {
 });
 ```
 
-**Effect**: after taking a photo, prints its width and height, then closes the camera screen. **Not verified**: the simulator can't take photos.
+**Effect**: after taking a photo, prints its width and height, then closes the camera screen.
 
 ## Corresponding iOS API
 

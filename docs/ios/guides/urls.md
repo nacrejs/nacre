@@ -37,8 +37,6 @@ console.log(headers.get('content-type'));
 - `api.example.com /v1/items`
 - `application/json`
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 下面每一节的代码各自新建变量，不沿用这里的。
 
 ## 拆开一个地址

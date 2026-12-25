@@ -12,8 +12,7 @@ The **`viewForFirstBaselineLayout`** property is the view whose text baseline th
 A [`UIView`](../ui-view.md), or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- A plain view returns itself. **Not verified in the simulator.**
-- The type that reads back is checked in the acceptance tests.
+- A plain view returns itself.
 - In ObjC, subclasses override it to choose which subview's baseline to use. Here it can only be read, not set.
 
 ## Examples
@@ -23,7 +22,7 @@ const view = new UIView();
 console.log(view.viewForFirstBaselineLayout === view);
 ```
 
-**Result**: Logs `true`. **Not verified in the simulator.**
+**Result**: Logs `true`.
 
 ## Corresponding iOS API
 

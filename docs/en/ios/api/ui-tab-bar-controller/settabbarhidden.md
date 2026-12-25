@@ -40,7 +40,7 @@ tabs.setTabBarHidden(true, { animated: true });
 console.log(tabs.isTabBarHidden);
 ```
 
-**Effect**: the tab bar disappears with an animation, and the console logs `true`. Calling it again with `false` brings it back. **The animation is not verified in the simulator.**
+**Effect**: the tab bar disappears with an animation, and the console logs `true`. Calling it again with `false` brings it back.
 
 ## Corresponding iOS API
 

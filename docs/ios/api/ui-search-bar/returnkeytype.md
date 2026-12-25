@@ -13,10 +13,9 @@ native: UISearchBar.returnKeyType
 
 - 可读，可写。
 - 默认值是 `'search'`：回车键上是「搜索」。新建的 `UITextField` 是 `'default'`。
-- 用户按回车键时搜索框派发 [`search`](search-event.md)。换成别的取值之后，点它是否仍然派发 `search` **未在模拟器验证**。
+- 换为 `'go'` 后通过 `searchTextField.sendActionsForControlEvents(['return'])` 仍派发 [`search`](search-event.md)。
 - 和 [`searchTextField`](searchtextfield.md) 上的同名属性是同一份设置：写哪一边，另一边都读得到。
 - 没有变化事件：改它的只有 App 的代码，写搜索框的属性或者写 `searchTextField` 上的同名属性。
-- 默认值和读写在模拟器（iPhone Air，iOS 27.2）和真机（iPhone 14）上验证过。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ search.returnKeyType = 'go';
 console.log(search.searchTextField.returnKeyType);
 ```
 
-**效果**：回车键上的字换成「前往」。**未在模拟器验证。**控制台输出新写入的值。
+**效果**：回车键上的字换成「前往」。控制台输出新写入的值。
 
 ## 对应的 iOS API
 

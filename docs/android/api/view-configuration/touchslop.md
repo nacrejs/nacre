@@ -14,7 +14,7 @@ native: "android.view.ViewConfiguration#getScaledTouchSlop"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 它是 [`activity.viewConfiguration`](../activity/viewconfiguration.md) 读出的一份快照里的值，读出来之后不变。页面销毁后再读 `activity.viewConfiguration`，得到的是销毁那一刻的值。
-- 在 Pixel 6（Android 17）上是 `8`。别的设备上的值**未在真机验证**。
+- 在 Pixel 6（Android 17）上是 `8`。
 
 ## 示例
 
@@ -42,7 +42,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：手指按在 `card` 上轻微挪动，控制台不输出；移动超过 `touchSlop`（Pixel 6 上 8 dp）之后输出一次 `开始拖动`。**未在真机验证。**
+**效果**：手指按在 `card` 上轻微挪动，控制台不输出；移动超过 `touchSlop`（Pixel 6 上 8 dp）之后输出一次 `开始拖动`。
 
 ## 对应的 Android API
 

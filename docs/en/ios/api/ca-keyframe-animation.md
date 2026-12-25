@@ -60,7 +60,7 @@ blink.duration = 1.5;
 layer.addAnimation(blink, { forKey: 'blink' });
 ```
 
-**Effect**: Once the layer is shown on screen, it blinks twice over 1.5 seconds: fades, recovers, fades again, recovers again. **Not verified in the simulator.**
+**Effect**: Once the layer is shown on screen, it blinks twice over 1.5 seconds: fades, recovers, fades again, recovers again.
 
 ## Corresponding iOS API
 

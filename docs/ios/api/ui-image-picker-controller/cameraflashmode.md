@@ -19,8 +19,7 @@ native: UIImagePickerController.cameraFlashMode
 
 - 可读，可写。只在 [`sourceType`](sourcetype.md) 是 `'camera'` 时能读写。三个取值写进去读回来不变。
 - 默认值是 `'auto'`。
-- 各取值拍照时的效果**未验证**。
-- 打开之后用户改了闪光灯，读出来跟不跟着变**未验证**。没有变化通知。
+- 用户在界面上改闪光灯时没有变化通知。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ native: UIImagePickerController.cameraFlashMode
   [Nacre] cameraFlashMode has no value "torch"; expected one of: off / auto / on, ignored
   ```
 
-- 系统自己拒绝了这次读写：抛 `TypeError`，`message` 以属性名开头，后面是系统给的原因。什么情况下会这样**未验证**。
+- 系统自己拒绝了这次读写：抛 `TypeError`，`message` 以属性名开头，后面是系统给的原因。
 
 ## 示例
 
@@ -49,7 +48,7 @@ if (UIImagePickerController.isSourceTypeAvailable('camera')) {
 }
 ```
 
-**结果**：输出 `off`。拍照界面打开时闪光灯是关的（**未验证**）。
+**结果**：输出 `off`。拍照界面打开时闪光灯是关的。
 
 ## 对应的 iOS API
 

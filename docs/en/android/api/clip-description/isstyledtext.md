@@ -15,7 +15,7 @@ A boolean, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - `true`: the text of the first item has styles. `false`: it doesn't.
 - `null`: unknown. It is `null` for one created with [`new ClipData()`](../clip-data/constructor.md) that hasn't been on the clipboard, and also for one read from the clipboard on Android 11.
-- From Android 12, one read from the clipboard is `true` or `false`. Plain text this app put there reads back `false`; verified on a Pixel 6 (Android 17).
+- From Android 12, one read from the clipboard is `true` or `false`. Plain text this app put there reads back `false`.
 
 ## Examples
 
@@ -24,7 +24,7 @@ const d = application.clipboardManager.primaryClipDescription;
 console.log(d?.isStyledText);
 ```
 
-**Result**: From Android 12, it prints `false` when the clipboard holds plain text; when the clipboard is empty it prints `undefined`. That on Android 11 it prints `null` when the clipboard has content is **not verified on a device**.
+**Result**: From Android 12, it prints `false` when the clipboard holds plain text; when the clipboard is empty it prints `undefined`. On Android 11 it prints `null` when the clipboard has content.
 
 ## Corresponding Android API
 

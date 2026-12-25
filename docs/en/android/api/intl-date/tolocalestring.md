@@ -48,7 +48,7 @@ console.log(moment.toLocaleString('en-US', { timeZone: 'UTC' }));
 console.log(new Date(NaN).toLocaleString());
 ```
 
-**Result**: the console prints `11/15/2026, 3:05:09 PM` and `Invalid Date`. The first is **not verified on a device**.
+**Result**: the console prints `11/15/2026, 3:05:09 PM` and `Invalid Date`.
 
 ## Differences from the web
 

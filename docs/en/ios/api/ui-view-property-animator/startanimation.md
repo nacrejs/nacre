@@ -24,7 +24,7 @@ None (`undefined`).
 ### Exceptions
 
 - An exception thrown inside `animations` propagates unchanged to the caller (measured). In that case the animation still starts.
-- When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `startAnimation: the system refused (…)`, with the reason the system gave in the parentheses. Which cases are refused is **not verified in the simulator**.
+- When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `startAnimation: the system refused (…)`, with the reason the system gave in the parentheses.
 
 ## Description
 

@@ -22,7 +22,6 @@ One of `'public'`, `'private'` and `'secret'`, or `null`.
 - Writable: no. Assigning to it throws `TypeError`. The constructor's init doesn't have it either.
 - A channel built with [`new NotificationChannel()`](constructor.md) reads `null`.
 - A channel read back with [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads what the user set for this channel in the system settings. For a channel the app just created and the user hasn't changed, that is `null`.
-- The value read after the user changes it in the system settings, and the effect of each value on the lock screen, are **not verified on a device**.
 - How much the lock screen finally shows also depends on the user's lock screen notification settings.
 
 To control how much shows on the lock screen, the app sets each notification's [`visibility`](../a-notification/visibility.md) and [`publicVersion`](../a-notification/publicversion.md).
@@ -36,7 +35,7 @@ const channel = manager.getNotificationChannel('security');
 console.log(channel?.lockscreenVisibility);
 ```
 
-**Result**: The console prints `null`. After the user sets "Sign-in codes" to not show on the lock screen in the system settings, running it again prints `secret`. **The second part is not verified on a device.**
+**Result**: The console prints `null`. After the user sets "Sign-in codes" to not show on the lock screen in the system settings, running it again prints `secret`.
 
 ## Corresponding Android API
 

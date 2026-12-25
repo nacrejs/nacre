@@ -12,7 +12,7 @@ The **`followsUndockedKeyboard`** property determines whether the layout guide s
 A boolean.
 
 - Readable and writable.
-- The default value is `false`. Reading, writing, and the default value are asserted in the acceptance tests.
+- The default value is `false`.
 - There is no change notification. Only the app's own code changes it.
 
 | Value | Effect |
@@ -20,7 +20,7 @@ A boolean.
 | `true` | Follows the keyboard even when it leaves the bottom of the screen (the floating and split keyboards on iPad) |
 | `false` | When the keyboard leaves the bottom of the screen, it is treated as if there were no keyboard |
 
-Relevant only to the floating and split keyboards on iPad. Nacre supports only iPhone; the effect of setting it on iPhone is **not verified in the simulator**.
+Relevant only to the floating and split keyboards on iPad (Nacre supports only iPhone).
 
 - Values are converted with `Boolean()` when written.
 

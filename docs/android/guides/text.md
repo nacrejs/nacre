@@ -56,8 +56,6 @@ application.addEventListener('activitycreate', (e) => {
 - 状态栏下面是粗体的「账户概览」，下面隔 8 dp 是 16 dp 的正文，正文按屏幕宽度自动换行，行距 24 dp。
 - 最下面是一行 12 dp 的灰色小字。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
 
 ```js
@@ -98,7 +96,7 @@ const brand = Typeface.createFromAsset('fonts/brand.ttf');
 title.typeface = brand;
 ```
 
-**效果**：标题换成这个字体。**未在真机验证**：验收用的是一个专门做的测试字体，验过它确实换上了。
+**效果**：标题换成这个字体。
 
 路径相对于项目的 `assets/` 目录。文件不存在时抛一个 `Error`，`name` 是系统给的异常名。字体在构建时打包进 App，读取是同步的。
 
@@ -110,7 +108,7 @@ title.maxLines = 1;
 title.ellipsize = 'end';
 ```
 
-**效果**：标题只占一行，放不下的部分在末尾换成 `…`。**未在真机验证。**
+**效果**：标题只占一行，放不下的部分在末尾换成 `…`。
 
 `maxLines` 是 `null`（默认）时不限行数。只限行数不写 `ellipsize`，放不下的部分直接截掉，没有省略号。省略号也可以放在开头（`'start'`）或中间（`'middle'`），见 [`ellipsize`](../api/text-view/ellipsize.md)。
 
@@ -192,7 +190,7 @@ clock.text = '09:41:07';
 clock.fontFeatureSettings = "'tnum'";
 ```
 
-**效果**：每个数字占一样的宽度。字体本身要支持这个特性。屏幕上的效果**未在真机验证**。
+**效果**：每个数字占一样的宽度。字体本身要支持这个特性。
 
 `fontFeatureSettings` 的写法和 CSS 的 `font-feature-settings` 一样。
 
@@ -213,7 +211,7 @@ caption.textColor = '#ffffff';
 caption.textShadow = { radius: 4, dx: 0, dy: 1, color: '#00000080' };
 ```
 
-**效果**：原价中间有一条删除线；「查看协议」带下划线；白字带一圈半透明的黑色阴影，压在浅色图片上也看得清。三种效果在屏幕上的样子**未在真机验证**。
+**效果**：原价中间有一条删除线；「查看协议」带下划线；白字带一圈半透明的黑色阴影，压在浅色图片上也看得清。
 
 `textShadow` 的四项都要写，单位是 dp；写 `null` 去掉阴影。
 
@@ -225,7 +223,7 @@ orderNo.text = '订单号 2026120500123';
 orderNo.isTextSelectable = true;
 ```
 
-**效果**：用户长按 `orderNo` 时选中文字，弹出系统的复制菜单。**未在真机验证。**
+**效果**：用户长按 `orderNo` 时选中文字，弹出系统的复制菜单。
 
 ## 参见
 

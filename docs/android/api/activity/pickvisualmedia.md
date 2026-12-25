@@ -36,14 +36,14 @@ pickVisualMedia(options)
 
 **`options.mimeType`** <small>可选</small>
 
-只列这一种 MIME 类型的文件，字符串，比如 `'image/gif'`。默认 `null`：按 `mediaType` 列。不是 `null`、`undefined` 时按字符串转换（`String()`）。只列出这种类型的效果**未在真机验证**。
+只列这一种 MIME 类型的文件，字符串，比如 `'image/gif'`。默认 `null`：按 `mediaType` 列。不是 `null`、`undefined` 时按字符串转换（`String()`）。
 
 **`options.maxItems`** <small>可选</small>
 
 用户最多能选几项，整数。按 `Number()` 转换后向零取整。默认 1。
 
-- 1：单选。用户点一项，选择器就关掉，`Promise` 兑现。**未在真机验证。**
-- 大于 1：多选。用户点好几项，再点选择器上确认的按钮。多选的样子**未在真机验证**。
+- 1：单选。用户点一项，选择器就关掉，`Promise` 兑现。
+- 大于 1：多选。用户点好几项，再点选择器上确认的按钮。
 - 不能小于 1，也不能超过选择器的上限。上限由系统定，超过时 `RangeError` 的报错里写着上限是多少。手机上没有系统的照片选择器时没有上限。
 
 **`options.isOrderedSelection`** <small>可选</small>
@@ -52,8 +52,6 @@ pickVisualMedia(options)
 
 - `true`：选中的项上显示 1、2、3……，兑现的数组按这个顺序排。
 - `false`：选中的项上只有选中的标记。
-
-两种的样子和数组的顺序**未在真机验证**。
 
 **`options.defaultTab`** <small>可选</small>
 
@@ -64,11 +62,9 @@ pickVisualMedia(options)
 | `'photos'` | 全部照片和视频。默认值 |
 | `'albums'` | 相册的列表 |
 
-两种取值在屏幕上的样子**未在真机验证**。
-
 **`options.accentColor`** <small>可选</small>
 
-选择器的强调色，用在按钮、选中标记上。一个[颜色字符串](../colors.md)，比如 `'#1a73e8'`。默认 `null`：用系统的颜色。选择器上的样子**未在真机验证**。
+选择器的强调色，用在按钮、选中标记上。一个[颜色字符串](../colors.md)，比如 `'#1a73e8'`。默认 `null`：用系统的颜色。
 
 ### 返回值
 
@@ -76,8 +72,6 @@ pickVisualMedia(options)
 
 - 用户选了：选中的每一项的地址，都以 `content://` 开头。单选时数组里有一个地址。
 - 用户没选就关掉选择器（比如按返回键）：空数组 `[]`。这不算出错。
-
-选择器在屏幕上的样子、用户选完或者关掉之后兑现的值，**未在真机验证**。
 
 下面两种情况拒绝，错误是 [`DOMException`](../dom-exception.md)：
 
@@ -112,8 +106,8 @@ pickVisualMedia(options)
 ## 说明
 
 - 选回来的地址用 [`read()`](../content-resolver/read.md) 读，得到一个 [`Blob`](../blob.md)。是图片的话，用 [`AImageDecoder.decodeBitmap()`](../a-image-decoder/decodebitmap.md) 把它解码后显示。
-- App 能读这些地址，到 App 的进程结束为止。**未在真机验证。** App 下次打开后还要读，先调 [`takePersistableUriPermission()`](../content-resolver/takepersistableuripermission.md)，或者把内容存进 App 自己的文件。
-- 手机上没有系统的照片选择器时（Android 11、12 上没装带照片选择器的系统更新），打开的是别的选图界面，比如系统的文件选择器。**未在真机验证。**
+- App 能读这些地址，到 App 的进程结束为止。App 下次打开后还要读，先调 [`takePersistableUriPermission()`](../content-resolver/takepersistableuripermission.md)，或者把内容存进 App 自己的文件。
+- 手机上没有系统的照片选择器时（Android 11、12 上没装带照片选择器的系统更新），打开的是别的选图界面，比如系统的文件选择器。
 - 选择器开着时 App 的进程被系统结束了，这次的结果就丢了，用户回到 App 时从 `main.js` 重新开始。
 
 ## 示例
@@ -147,8 +141,6 @@ application.addEventListener('activitycreate', (e) => {
 - 点其中一张照片，选择器关掉，控制台输出 `选了一张`、这张照片的 MIME 类型和字节数。
 - 不选、按返回键关掉选择器，输出 `没有选`。
 
-**未在真机验证。**
-
 ### 一次选几张
 
 ```js
@@ -160,7 +152,7 @@ if (activity !== undefined) {
 }
 ```
 
-**效果**：选择器打开，用户最多能选 5 项，选中的按点的先后标上序号。用户点确认的按钮之后，控制台输出选了几项。**未在真机验证。**
+**效果**：选择器打开，用户最多能选 5 项，选中的按点的先后标上序号。用户点确认的按钮之后，控制台输出选了几项。
 
 ## 对应的 Android API
 

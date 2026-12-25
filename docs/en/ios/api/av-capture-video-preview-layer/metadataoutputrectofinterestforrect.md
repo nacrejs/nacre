@@ -23,9 +23,9 @@ A rectangle in the layer, in pt, with the origin at the layer's top-left corner.
 
 A [`CGRect`](../cg-rect.md) whose numbers are fractions from 0 to 1; see [Coordinates in the picture](../av-capture-metadata-output.md#coordinates-in-the-picture). Write it directly to `rectOfInterest`.
 
-Verified by testing: while the session is capturing and the picture fills a 180 × 240 pt layer, passing the layer's whole `bounds` gives a rectangle within 0 to 1.
+For example, while the session is capturing and the picture fills a 180 × 240 pt layer, passing the layer's whole `bounds` gives a rectangle within 0 to 1.
 
-The result depends on the session's current picture, so **compute it after the session has started capturing** (after [`startRunning()`](../av-capture-session/startrunning.md) is fulfilled). Values computed before capturing starts are **not verified on a device**. Compute it again after the layer's `frame` or `videoGravity` changes.
+The result depends on the session's current picture, so **compute it after the session has started capturing** (after [`startRunning()`](../av-capture-session/startrunning.md) is fulfilled). Compute it again after the layer's `frame` or `videoGravity` changes.
 
 ### Exceptions
 
@@ -54,7 +54,7 @@ if (camera !== null && AVCaptureDevice.authorizationStatusForMediaType('video') 
 }
 ```
 
-**Effect**: When access is granted, after the session starts capturing, the console prints the converted rectangle, with all four numbers between 0 and 1. From then on the output recognizes only codes inside the 200 × 200 pt area in the middle of the layer (**not verified on a device**).
+**Effect**: When access is granted, after the session starts capturing, the console prints the converted rectangle, with all four numbers between 0 and 1. From then on the output recognizes only codes inside the 200 × 200 pt area in the middle of the layer.
 
 ## Corresponding iOS API
 

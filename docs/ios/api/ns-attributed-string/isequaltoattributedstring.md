@@ -41,7 +41,7 @@ const back = label.attributedText;
 console.log(back !== null && back.isEqualToAttributedString(text));
 ```
 
-**结果**：控制台输出 `true`。**未在模拟器验证。**
+**结果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 

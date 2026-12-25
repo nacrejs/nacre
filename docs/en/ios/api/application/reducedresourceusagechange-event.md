@@ -20,7 +20,6 @@ application.addEventListener('reducedresourceusagechange', (event) => { })
 ## When it fires
 
 - When the system's recommendation on resource usage changes. Fires only on iOS 27 and later.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('reducedresourceusagechange', () => {
 });
 ```
 
-**Effect**: prints the new value after the recommendation changes. **Not verified in the simulator.**
+**Effect**: prints the new value after the recommendation changes.
 
 ## Corresponding iOS API
 

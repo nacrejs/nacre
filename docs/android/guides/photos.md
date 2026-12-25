@@ -65,8 +65,6 @@ application.addEventListener('activitycreate', (e) => {
 - 点一张照片，选择器关掉，照片铺满下面那块地方。
 - 不选、按返回键关掉选择器，页面不变。
 
-**未在真机验证。**
-
 大照片按显示的大小解码，见[显示图片](images.md#按显示的大小解码)。
 
 下面各节沿用 `activity` 和 `resolver`。单独试某一节时，先写这几行，再接着写那一节的代码：
@@ -89,7 +87,7 @@ async function pickOne() {
 pickOne();
 ```
 
-**效果**：选了一项时输出 `选了` 和它的地址；不选就关掉时输出 `没有选`。**未在真机验证。**
+**效果**：选了一项时输出 `选了` 和它的地址；不选就关掉时输出 `没有选`。
 
 一个页面上同时只能开一个选择器。上一个还没关时再调，当场抛 `InvalidStateError`；把按钮做成在等结果时不响应，或者等上一个 `Promise` 有了结果再调。
 
@@ -108,7 +106,7 @@ async function pickSeveral() {
 pickSeveral();
 ```
 
-**效果**：用户最多能选 9 项，选中的按点的先后标上序号；点确认的按钮之后，每一项输出一行地址和字节数。**未在真机验证。**
+**效果**：用户最多能选 9 项，选中的按点的先后标上序号；点确认的按钮之后，每一项输出一行地址和字节数。
 
 `maxItems` 不能超过选择器的上限。上限由系统定；超过时当场抛 `RangeError`，报错里写着上限。
 
@@ -123,7 +121,7 @@ async function pickVideo() {
 pickVideo();
 ```
 
-**效果**：第一次打开的选择器只列视频，第二次只列 GIF 动图。用户各选一项之后输出 `1 1`。**未在真机验证。**
+**效果**：第一次打开的选择器只列视频，第二次只列 GIF 动图。用户各选一项之后输出 `1 1`。
 
 给了 `mimeType` 时，选择器不看 `mediaType`。
 
@@ -155,10 +153,10 @@ async function loadAvatar() {
 loadAvatar().then((bitmap) => console.log(bitmap === null ? '没有头像' : bitmap.width));
 ```
 
-**效果**：用户选过头像时，App 重新打开后输出解码出来的宽度（像素）；没选过时输出 `没有头像`。**未在真机验证。**
+**效果**：用户选过头像时，App 重新打开后输出解码出来的宽度（像素）；没选过时输出 `没有头像`。
 
 - 用户换头像时，先用 [`releasePersistableUriPermission()`](../api/content-resolver/releasepersistableuripermission.md) 放掉旧地址的授权，再保留新的。
-- 用户在相册里删了这张照片之后，`read()` 被拒绝。**未在真机验证。** 读之前要有「读不到就当没有头像」这条路。
+- 用户在相册里删了这张照片之后，`read()` 被拒绝。读之前要有「读不到就当没有头像」这条路。
 
 另一种做法是把选中的照片复制一份到 App 自己的文件里：
 
@@ -173,7 +171,7 @@ async function copyAvatar() {
 copyAvatar();
 ```
 
-**效果**：选中的照片存成 App 自己的文件 `files/avatar`，以后用 `application.fileSystem` 读。**未在真机验证。**
+**效果**：选中的照片存成 App 自己的文件 `files/avatar`，以后用 `application.fileSystem` 读。
 
 复制一份不受用户在相册里删改照片的影响，代价是多占一份存储空间。
 
@@ -206,7 +204,7 @@ async function saveToGallery() {
 saveToGallery().then((uri) => console.log('存好了', uri));
 ```
 
-**效果**：控制台输出 `存好了` 和新图片的地址，地址以 `content://media/` 开头。一张 256 × 256 像素的蓝色方块存进共享存储的 `Pictures/MyApp` 目录。在照片选择器、相册 App 里的样子**未在真机验证**。
+**效果**：控制台输出 `存好了` 和新图片的地址，地址以 `content://media/` 开头。一张 256 × 256 像素的蓝色方块存进共享存储的 `Pictures/MyApp` 目录。
 
 - 不用申请权限，也不弹对话框。
 - 记下 `insert()` 兑现的地址：以后改、删这张图片都用它。
@@ -236,7 +234,7 @@ async function saveSafely(/** @type {Blob} */ png) {
 }
 ```
 
-**效果**：写成功时兑现成新图片的地址；写失败时那条记录被删掉，`Promise` 以原来的错误被拒绝。失败的那一支**未在真机验证**。
+**效果**：写成功时兑现成新图片的地址；写失败时那条记录被删掉，`Promise` 以原来的错误被拒绝。
 
 ## 删掉自己存的图片
 
@@ -258,7 +256,7 @@ async function removeSaved(/** @type {string} */ uri) {
 
 | `name` | 什么时候 |
 | --- | --- |
-| `'NotAllowedError'` | 不让这个 App 做：这条记录已经删了，或者改、删别的 App 存的文件（后一种**未在真机验证**） |
+| `'NotAllowedError'` | 不让这个 App 做：这条记录已经删了，或者改、删别的 App 存的文件 |
 | `'NotFoundError'` | 地址上什么都没有 |
 | `'QuotaExceededError'` | 手机的存储空间满了 |
 | `'OperationError'` | 别的原因，比如列的值不对 |

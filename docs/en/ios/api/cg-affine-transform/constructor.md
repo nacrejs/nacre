@@ -46,7 +46,7 @@ const skew = new CGAffineTransform(1, 0, 0.5, 1, 0, 0);
 console.log(String(skew));
 ```
 
-**Result**: logs `CGAffineTransform(1, 0, 0.5, 1, 0, 0)`. Assigned to a view's `transform`, it skews the view horizontally; **how it looks on screen is not verified in the simulator**.
+**Result**: logs `CGAffineTransform(1, 0, 0.5, 1, 0, 0)`. Assigned to a view's `transform`, it skews the view horizontally.
 
 ## Corresponding iOS API
 

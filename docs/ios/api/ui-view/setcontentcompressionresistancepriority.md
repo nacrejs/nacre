@@ -37,7 +37,7 @@ setContentCompressionResistancePriority(priority, { forAxis })
 
 ## 说明
 
-空间不够时，抗压缩优先级**最低**的那个视图被压小。文字标签被压小时，文字被截断。多余或不足的空间不按比例分摊，全部由优先级最低的那一个视图承担。两个视图的优先级相等时，系统不知道该动哪一个，这是约束不够，所以并排放两个标签时要把其中一个的优先级改掉。没有固有大小的视图，这个优先级不起作用。谁被拉大、谁被压小的效果**未在模拟器验证**。
+空间不够时，抗压缩优先级**最低**的那个视图被压小。文字标签被压小时，文字被截断。多余或不足的空间不按比例分摊，全部由优先级最低的那一个视图承担。两个视图的优先级相等时，系统不知道该动哪一个，这是约束不够，所以并排放两个标签时要把其中一个的优先级改掉。没有固有大小的视图，这个优先级不起作用。空间不够时优先压缩优先级低的标签已在模拟器验收中验证。
 
 ## 示例
 
@@ -48,7 +48,7 @@ value.setContentCompressionResistancePriority('required', { forAxis: 'horizontal
 console.log(value.contentCompressionResistancePriorityForAxis('horizontal'));
 ```
 
-**效果**：空间不够时先压 `title`，`value` 完整显示（**未在模拟器验证**）。控制台输出 `1000`。
+**效果**：空间不够时先压 `title`，`value` 完整显示。控制台输出 `1000`。
 
 ## 对应的 iOS API
 

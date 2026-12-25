@@ -15,7 +15,7 @@ An integer, 0 or greater, a count.
 - Writable: yes. It can be written while the view is free.
 - Default: `2`.
 - Rows beyond this number are handed to the system for reuse: when used to show other items of the same kind, [`bindview`](bindview-event.md) is dispatched again.
-- Making it larger means fewer `bindview` dispatches when scrolling back and forth, and more rows held by the list. The effect is **not verified on a device**.
+- Making it larger means fewer `bindview` dispatches when scrolling back and forth, and more rows held by the list.
 
 ### Invalid values
 

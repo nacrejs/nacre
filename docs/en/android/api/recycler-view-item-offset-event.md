@@ -52,7 +52,7 @@ list.addEventListener('itemswipemove', (e) => {
 });
 ```
 
-**Effect**: After the rows are created in `createview` and the list is put in an activity, when the user swipes an item to the left, one line is printed per frame: the item's id, how many dp the row has moved left from its original position (a negative number), and `true` while the finger is down. During the animation where the row slides out or springs back after release, `isActive` is `false`. This point is **not verified on a device**: the acceptance tests verified only that it is `false` during the animation of settling into place after a drag is released.
+**Effect**: After the rows are created in `createview` and the list is put in an activity, when the user swipes an item to the left, one line is printed per frame: the item's id, how many dp the row has moved left from its original position (a negative number), and `true` while the finger is down. During the animation where the row slides out or springs back after release, `isActive` is `false`.
 
 ## Corresponding Android API
 

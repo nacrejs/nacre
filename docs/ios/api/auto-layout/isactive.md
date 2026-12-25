@@ -17,7 +17,7 @@ native: NSLayoutConstraint.active
 | `false` | 约束不起作用 |
 
 - 可读，可写。
-- 新建的约束是 `false`：锚点的方法只创建约束，不激活。这个默认值来自 UIKit 的定义，**未在模拟器验证**。
+- 新建的约束是 `false`：锚点的方法只创建约束，不激活。
 - 写入时按 `Boolean()` 转换。
 - 激活时，系统把约束存放到两端视图最近的共同祖先上，可以从那个视图的 [`constraints`](../ui-view/constraints.md) 读回来。
 - 写入之后视图的 `frame` 不会立刻改变，系统在下一次布局时才计算。要立刻读到结果，先调 [`layoutIfNeeded()`](../ui-view/layoutifneeded.md)。

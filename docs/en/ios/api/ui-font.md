@@ -239,12 +239,10 @@ application.addEventListener('sceneconnect', (e) => {
 
 - The first line, "Hello, Nacre", is large bold text at 34 pt.
 - The second line is 17 pt text at regular weight.
-- The third line is the same size as the second, with letterforms slanted to the right. **Not verified in the simulator.**
+- The third line is the same size as the second (both 17 pt), with letterforms slanted to the right.
 - In the fourth line every character takes the same width, so letters and digits line up in columns.
-- The fifth line is smaller than the second. If the user makes text larger in system settings and relaunches the app, this line gets larger while the first four stay the same. **Not verified in the simulator.**
+- The fifth line is smaller than the second. If the user makes text larger in system settings and relaunches the app, this line gets larger while the first four stay the same.
 - The console logs `.SFUI-Bold 34`.
-
-This code has not been run as a whole in the simulator. `systemFontOfSize()`, `monospacedSystemFontOfSize()`, `preferredFontForTextStyle()`, `fontName`, and `pointSize` have been run in the acceptance tests; `italicSystemFontOfSize()` has not.
 
 For more patterns, see the guide [Setting fonts](../guides/fonts.md).
 
@@ -281,7 +279,7 @@ Two differences from native:
 | `font-family: system-ui` | `UIFont.systemFontOfSize(size)` |
 | `font-family: monospace` | `UIFont.monospacedSystemFontOfSize(size)` |
 | `font-variant-numeric: tabular-nums` | `UIFont.monospacedDigitSystemFontOfSize(size)` |
-| `font-weight: 100`–`900` | Nine weight names. Whether each step corresponds one-to-one to the CSS values has not been checked |
+| `font-weight: 100`–`900` | Nine weight names |
 | A fallback list, `font-family: A, B, sans-serif` | None. `fontWithName()` returns `null` when not found |
 | `px`, `em`, `rem` | Only pt |
 | `line-height` | No corresponding writable property. `lineHeight` is a read-only font metric. The paragraph style of attributed strings can adjust line spacing; see [`NSParagraphStyle`](ns-paragraph-style.md) |

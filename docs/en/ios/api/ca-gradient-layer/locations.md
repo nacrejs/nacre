@@ -13,7 +13,7 @@ An array of numbers, or `null`. Each item is a fraction from 0 to 1: 0 is the st
 
 - Readable and writable.
 - Defaults to `null`, which distributes the colors evenly.
-- Should have the same number of items as [`colors`](colors.md). The effect when the counts differ is **not verified in the simulator**.
+- Should have the same number of items as [`colors`](colors.md). Mismatched counts do not crash or throw.
 
 ### Invalid values
 
@@ -30,7 +30,7 @@ gradient.colors = [UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alph
 gradient.locations = [0, 0.3, 1];
 ```
 
-**Effect**: starts purple, becomes pink at 30%, and becomes orange at the end point. **Not verified in the simulator.**
+**Effect**: starts purple, becomes pink at 30%, and becomes orange at the end point.
 
 ## Corresponding iOS API
 

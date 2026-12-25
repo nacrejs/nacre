@@ -17,7 +17,6 @@ native: "android.view.View#setNestedScrollingEnabled"
 - 可写：是。视图自由时也能写。
 - 默认值：`false`。
 - 写入时按 `Boolean()` 转换。
-- 开了之后的滚动效果**未在真机验证**。
 
 ## 示例
 

@@ -21,7 +21,7 @@ A string, one of these four:
 - Readable and writable.
 - The default is `'automatic'`.
 - When [`datePickerMode`](datepickermode.md) is `'countDownTimer'` or `'yearAndMonth'`, only `'wheels'` or `'automatic'` can be written.
-- The sizes are measured on iOS 27.2. How each style looks on screen is **not verified in the simulator**.
+- The sizes are measured on iOS 27.2.
 
 ### Invalid values
 
@@ -40,7 +40,7 @@ picker.preferredDatePickerStyle = 'inline';
 console.log(picker.datePickerStyle);
 ```
 
-**Effect**: Prints `inline`. A full month calendar is shown directly in the view controller, without tapping to open it. **How the calendar looks is not verified in the simulator.**
+**Effect**: Prints `inline`. A full month calendar is shown directly in the view controller, without tapping to open it.
 
 ## Corresponding iOS API
 

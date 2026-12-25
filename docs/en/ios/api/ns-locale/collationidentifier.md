@@ -13,7 +13,7 @@ A string or `null`, such as `'phonebook'`.
 
 - Read-only. Assigning to it throws `TypeError`, and the value stays unchanged.
 - A collation specified in the identifier with `@collation=` takes precedence: `new NSLocale('de_DE@collation=phonebook')` reads `'phonebook'`.
-- Without one, it reads `'standard'` (measured), not `null`. When it is `null` is **not verified in the simulator**.
+- Without one, it reads `'standard'` (measured), not `null`.
 
 ## Examples
 

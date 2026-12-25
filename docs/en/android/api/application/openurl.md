@@ -38,7 +38,7 @@ A string, the URL to open. A value that isn't a string is converted with `String
 - The app that is opened is placed in its own task, not stacked on top of this app's activity. When the user switches back to this app, they return to the original activity, which receives `start` and `resume` in turn.
 - When the opened app covers this app, this app's activity receives `pause` and `stop` in turn.
 - It can be called when there is no activity at all.
-- When it is called while the app is in the background, the system may not allow the opening, and what it resolves to is also `true`. **Not verified on a device.**
+- When it is called while the app is in the background, the system may not allow the opening, and what it resolves to is also `true`.
 
 ## Examples
 

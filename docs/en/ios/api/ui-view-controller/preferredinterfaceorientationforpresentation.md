@@ -12,7 +12,7 @@ The **`preferredInterfaceOrientationForPresentation`** property is the orientati
 An orientation name: `'portrait'`, `'portraitUpsideDown'`, `'landscapeLeft'`, or `'landscapeRight'`.
 
 - Readable and writable. In the iPhone Air simulator (iOS 27.2), the default is `'portrait'`.
-- Takes effect only when this view controller is presented full screen (`modalPresentationStyle` is `'fullScreen'`). The effect after presentation is **not verified in the simulator**.
+- Takes effect only when this view controller is presented full screen (`modalPresentationStyle` is `'fullScreen'`).
 - Must be consistent with this view controller's [`supportedInterfaceOrientations`](supportedinterfaceorientations.md); otherwise the system goes by the allowed orientations.
 
 Only view controllers created with `new UIViewController()`, `new UINavigationController()`, or `new UITabBarController()` can be written. System view controllers (alerts, the share sheet, the photo picker, the camera) cannot; writing it on them throws `TypeError`: in native development this setting cannot be changed on them either.

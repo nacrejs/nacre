@@ -30,7 +30,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: without location permission, stops updating and prints `没有权限，停止定位`. **Not verified in the simulator.**
+**Effect**: without location permission, stops updating and prints `没有权限，停止定位`.
 
 ## Corresponding iOS API
 

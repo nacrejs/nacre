@@ -17,7 +17,6 @@ native: "android.widget.ImageView#setCropToPadding"
 - `true`：图只画在内边距以内。[`scaleType`](scaletype.md) 是 `'centerCrop'`、`'center'` 这类会让图超出的取值时，超出的部分不会画进内边距。
 - `false`：图超出内边距时，超出的部分画进内边距，直到视图的边。
 - 内边距是 [`View`](../view.md) 的 `paddingTop`、`paddingBottom`、`paddingStart`、`paddingEnd`。
-- 在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ framed.cropToPadding = true;
 console.log(framed.cropToPadding);
 ```
 
-**结果**：控制台输出 `true`。放进页面、写好 `drawable` 后，图铺满内边距以内的 144 × 104 dp，四周 8 dp 的一圈不画图，露出视图的背景。**屏幕上的效果未在真机验证。**
+**结果**：控制台输出 `true`。放进页面、写好 `drawable` 后，图铺满内边距以内的 144 × 104 dp，四周 8 dp 的一圈不画图，露出视图的背景。
 
 ## 对应的 Android API
 

@@ -36,7 +36,7 @@ wifi.addEventListener('click', () => {
 console.log(wifi.stateDescription);
 ```
 
-**Result**: The console prints `On`. After it is put in an activity, the screen reader says "On, Wi-Fi"; after a tap, the state it says becomes "Off", which is **not verified on a device**.
+**Result**: The console prints `On`. After it is put in an activity, the screen reader says "On, Wi-Fi"; after a tap, the state it says becomes "Off".
 
 ## Corresponding Android API
 

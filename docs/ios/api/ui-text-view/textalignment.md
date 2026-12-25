@@ -21,7 +21,6 @@ native: UITextView.textAlignment
 
 - 可读，可写。
 - 默认值是 `'natural'`。
-- 取值的效果**未在模拟器验证**。验收用例验证的是：能写入并读回，写错时属性保持原值并输出一条警告。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -39,7 +38,7 @@ const input = new UITextView();
 input.textAlignment = 'center';
 ```
 
-**效果**：每一行文字水平居中。**未在模拟器验证。**
+**效果**：每一行文字水平居中。
 
 ## 对应的 iOS API
 

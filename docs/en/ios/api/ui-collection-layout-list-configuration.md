@@ -36,7 +36,7 @@ const list = new UICollectionView(
   UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**Effect**: A list whose rows span the full width, with no separators. How it looks on screen is **not verified in the simulator**.
+**Effect**: A list whose rows span the full width, with no separators.
 
 > **Note:** The configuration is copied into the layout at the moment of `layoutWithListConfiguration()`. Changing `config` afterward does not change lists already created.
 

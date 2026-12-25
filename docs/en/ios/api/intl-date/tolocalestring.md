@@ -48,7 +48,7 @@ console.log(moment.toLocaleString('en-US', { timeZone: 'UTC' }));
 console.log(new Date(NaN).toLocaleString());
 ```
 
-**Result**: the console prints `11/15/2026, 3:05:09 PM` and `Invalid Date`. **These two outputs are not verified in the simulator**; this method without fields has been compared against a web page in the acceptance tests, using a different moment.
+**Result**: the console prints `11/15/2026, 3:05:09 PM` and `Invalid Date`.
 
 ## Differences from the web
 

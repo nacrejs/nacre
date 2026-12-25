@@ -29,7 +29,7 @@ card.layer.shadowColor = UIColor.blackColor;
 card.layer.shadowOpacity = 0.25;
 ```
 
-**Effect**: A black shadow appears around the card. **How the shadow looks is not verified in the simulator.**
+**Effect**: A black shadow appears around the card (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

@@ -20,7 +20,7 @@ Creates a tab, optionally with a title, icon, selected icon, tag number, and bad
 
 ## Instance properties
 
-Also inherits the properties of [`UIBarItem`](ui-bar-item.md): [`title`](ui-bar-item/title.md) (the text below the icon), [`image`](ui-bar-item/image.md) (the icon), [`isEnabled`](ui-bar-item/isenabled.md) (when `false`, grayed out and not tappable; how it looks is **not verified in the simulator**), and [`tag`](ui-bar-item/tag.md).
+Also inherits the properties of [`UIBarItem`](ui-bar-item.md): [`title`](ui-bar-item/title.md) (the text below the icon), [`image`](ui-bar-item/image.md) (the icon), [`isEnabled`](ui-bar-item/isenabled.md) (when `false`, grayed out and not tappable), and [`tag`](ui-bar-item/tag.md).
 
 | Property | Description |
 | --- | --- |
@@ -43,7 +43,7 @@ home.tabBarItem.badgeValue = '3';
 console.log(home.tabBarItem.title, home.tabBarItem.badgeValue);
 ```
 
-**Result**: The console prints `Home 3`. After the view controller is put into a tab bar controller, its tab shows a house icon and "Home", with a red badge of 3 in the top-right corner. **How it looks is not verified in the simulator.**
+**Result**: The console prints `Home 3`. After the view controller is put into a tab bar controller, its tab shows a house icon and "Home", with a red badge of 3 in the top-right corner.
 
 ## Corresponding iOS API
 

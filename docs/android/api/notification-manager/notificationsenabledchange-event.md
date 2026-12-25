@@ -19,7 +19,7 @@ application.notificationManager.addEventListener('notificationsenabledchange', (
 
 ## 什么时候派发
 
-- 用户在系统设置里，把本 App 的通知整个关掉或者打开。**未在真机验证。**
+- 用户在系统设置里，把本 App 的通知整个关掉或者打开。
 - 在稍后派发，不在用户改的那一刻。
 - 只在 App 的进程开着、有这个事件的监听器时派发。进程不在时用户改了，事后不补发。
 - 用户关掉或者打开的只是某一个渠道时，不派发这个事件，派发 [`channelblockchange`](channelblockchange-event.md)。
@@ -36,7 +36,7 @@ manager.addEventListener('notificationsenabledchange', () => {
 });
 ```
 
-**效果**：用户在系统设置里关掉本 App 的通知，控制台输出 `通知 关掉了`。**未在真机验证。**
+**效果**：用户在系统设置里关掉本 App 的通知，控制台输出 `通知 关掉了`。
 
 ## 对应的 Android API
 

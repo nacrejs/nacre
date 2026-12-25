@@ -27,7 +27,7 @@ When saving a file, these four columns are usually written:
 | `RELATIVE_PATH` | String | Which directory of shared storage it goes in, such as `'Pictures/MyApp'`. The first part is the directory the collection requires; for images it is `Pictures` |
 | `IS_PENDING` | Integer | `1`: the file is being written and other apps can't see it. Change it to `0` once written, and other apps can see it |
 
-Columns that describe the file's content, such as `SIZE`, `WIDTH`, `HEIGHT` and `DURATION`, are filled in by the system after it reads the file; there is no need to write them. **Not verified on a device.**
+Columns that describe the file's content, such as `SIZE`, `WIDTH`, `HEIGHT` and `DURATION`, are filled in by the system after it reads the file; there is no need to write them.
 
 ### All columns
 
@@ -78,8 +78,6 @@ Columns that describe the file's content, such as `SIZE`, `WIDTH`, `HEIGHT` and 
 | `WRITER` | The writer |
 | `XMP` | The file's XMP metadata, a run of bytes |
 | `YEAR` | The year |
-
-Apart from the four columns in "Columns to write when saving a file" above, whether the other columns can be written, and what happens when they are, is **not verified on a device**.
 
 ## Examples
 

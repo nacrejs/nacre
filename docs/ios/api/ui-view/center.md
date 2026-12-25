@@ -39,7 +39,7 @@ card.center = new CGPoint(size.width / 2, size.height / 2);
 console.log(String(card.frame));
 ```
 
-**结果**：`card` 移到 `parent` 的正中，大小不变。控制台输出 `CGRect(95, 362, 200, 120)`。**未在模拟器验证。**
+**结果**：`card` 移到 `parent` 的正中，大小不变。控制台输出 `CGRect(95, 362, 200, 120)`。
 
 ## 对应的 iOS API
 

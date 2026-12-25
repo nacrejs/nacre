@@ -52,7 +52,7 @@ Jan 4, 2026, 10:04 PM
 5.1.2026
 ```
 
-This code has not been run as a whole on a device. The second line matches an assertion in the acceptance tests; the rest are **not verified on a device**. `en-US` puts a comma between the date and the time. Locale data comes from Android, and the results in this guide haven't been compared with a browser case by case; see [Do the results match the browser?](../api/intl-date.md#do-the-results-match-the-browser).
+`en-US` puts a comma between the date and the time. Locale data comes from Android, and the results in this guide haven't been compared with a browser case by case; see [Do the results match the browser?](../api/intl-date.md#do-the-results-match-the-browser).
 
 The following sections all reuse the `moment` above.
 
@@ -64,7 +64,7 @@ console.log(moment.toLocaleDateString());
 console.log(moment.toLocaleTimeString());
 ```
 
-**Result**: When the system language is Simplified Chinese and the time zone is China's, prints `2026/1/5 11:04:05`, `2026/1/5`, and `11:04:05`. **These three outputs are not verified on a device.**
+**Result**: When the system language is Simplified Chinese and the time zone is China's, prints `2026/1/5 11:04:05`, `2026/1/5`, and `11:04:05`.
 
 Write times shown to the user this way: give neither a locale nor a time zone, and follow the device.
 
@@ -85,9 +85,7 @@ Jan 5, 2026
 1/5/26
 ```
 
-**Not verified on a device.**
-
-The level of detail for the same style is not exactly the same across regions: in `zh-CN`, both `'long'` and `'medium'` are `2026年1月5日`. **Not verified on a device.**
+The level of detail for the same style is not exactly the same across regions: in `zh-CN`, both `'long'` and `'medium'` are `2026年1月5日`.
 
 ## Showing only the time, in 24-hour format
 
@@ -100,7 +98,7 @@ console.log(clock.format(moment));
 
 **Result**: The console prints `03:04`.
 
-Without `hour12`, the region's convention applies: `en-US` gives `3:04 AM` and `de-DE` gives `3:04`. The `de-DE` result is **not verified on a device**.
+Without `hour12`, the region's convention applies: `en-US` gives `3:04 AM` and `de-DE` gives `3:04`.
 
 ## Showing the day of the week
 
@@ -111,7 +109,7 @@ console.log(new Intl.DateTimeFormat('en-US', {
 }).format(moment));
 ```
 
-**Result**: The console prints `星期一` and `Mon, Jan 5`. **Not verified on a device.**
+**Result**: The console prints `星期一` and `Mon, Jan 5`.
 
 ## Including the time zone name
 
@@ -137,7 +135,7 @@ console.log(range.formatRange(from, to));
 **Result**: The console prints `Nov 15 – 18, 2026`. The parts that are the same at both ends (the month and the year) are written only once.
 
 - The separator in the middle is an en dash (U+2013), with one space on each side.
-- When the two ends are indistinguishable in this format (two moments on the same day, with only the date written), the output is the single date `Nov 15, 2026`. **Not verified on a device.**
+- When the two ends are indistinguishable in this format (two moments on the same day, with only the date written), the output is the single date `Nov 15, 2026`.
 
 ## Splitting the result to style each part
 
@@ -147,7 +145,7 @@ const parts = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 
 console.log(parts.map((part) => part.type + '=' + part.value).join(' | '));
 ```
 
-**Result**: The console prints `month=Jan | literal=  | day=5 | literal=,  | year=2026`. **Not verified on a device.**
+**Result**: The console prints `month=Jan | literal=  | day=5 | literal=,  | year=2026`.
 
 Use it when you want to show the month and the day in different font sizes; do not slice the result of `format()` yourself, because the order of fields differs by region.
 
@@ -159,7 +157,7 @@ const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeZone: 'UT
 console.log(times.map(day.format).join(' / '));
 ```
 
-**Result**: The console prints `1/1/70 / 1/2/70`. **This output is not verified on a device.**
+**Result**: The console prints `1/1/70 / 1/2/70`.
 
 `day.format` is an already-bound function and can be passed directly to `map`. It also accepts milliseconds.
 

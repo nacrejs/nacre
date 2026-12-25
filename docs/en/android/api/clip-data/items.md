@@ -20,7 +20,7 @@ A frozen array with at least one item. Each item is a frozen object with three m
 - Readable: yes. The same `ClipData` returns the same array on every read.
 - Writable: no. Assigning to it throws `TypeError`; neither the array nor its items can be changed, and adding to the array throws `TypeError`.
 - For one created with [`new ClipData()`](constructor.md): these are the items given to the constructor, with `null` for members not given.
-- For one read from [`primaryClip`](../clipboard-manager/primaryclip.md): these are the items on the clipboard. For content another app copied, all three members may be `null` (for example, when it put another type of data there). **Not verified on a device.**
+- For one read from [`primaryClip`](../clipboard-manager/primaryclip.md): these are the items on the clipboard. For content another app copied, all three members may be `null` (for example, when it put another type of data there).
 
 ## Examples
 

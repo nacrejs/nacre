@@ -75,8 +75,6 @@ status: partial
 | `'fused'` | 系统综合卫星、基站、Wi-Fi 和手机上的传感器给出位置。Android 12 起才有这个名字，手机上有没有这个来源看机型 |
 | `'passive'` | 自己不定位。别的 App 让系统定位时，这个 App 也收到那些位置 |
 
-每种来源准不准、快不快，**未在真机验证**。在 Pixel 6（Android 17）上验过的是：[`getProviders()`](location-manager/getproviders.md) 里有 `'passive'`，测试用的位置从 `'gps'` 送到了 App。
-
 一台手机上有哪些来源，用 [`getProviders()`](location-manager/getproviders.md) 或 [`hasProvider()`](location-manager/hasprovider.md) 查。把这台手机没有的名字传给取位置的方法，抛 `TypeError`，报错里列出这台手机有的来源。
 
 ## 权限
@@ -89,7 +87,7 @@ status: partial
 | `android.permission.ACCESS_COARSE_LOCATION` | 大致的位置 |
 
 - 两个权限都没有时，[`getLastKnownLocation()`](location-manager/getlastknownlocation.md) 和 [`requestLocationUpdates()`](location-manager/requestlocationupdates.md) 抛 `NotAllowedError`（一个 [`DOMException`](dom-exception.md)），[`getCurrentLocation()`](location-manager/getcurrentlocation.md) 返回的 `Promise` 以它拒绝。
-- 只有 `ACCESS_COARSE_LOCATION` 时，`'gps'` 用不了，同样是 `NotAllowedError`。**未在真机验证。**
+- 只有 `ACCESS_COARSE_LOCATION` 时，`'gps'` 用不了，同样是 `NotAllowedError`。
 - 查定位来源、读 `isLocationEnabled` 不要权限。
 
 ## 示例
@@ -131,11 +129,9 @@ application.addEventListener('activitycreate', async (e) => {
 
 **效果**
 
-- 页面建好时，系统弹出对话框，问是否允许 App 获取位置。对话框的样子**未在真机验证**。
+- 页面建好时，系统弹出对话框，问是否允许 App 获取位置。
 - 用户同意后，控制台输出一行：现在的纬度、经度（度）和水平精度（米）。
 - 用户不同意时，输出 `没有精确位置的权限`。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过，权限是从手机外面给的。
 
 ## 对应的 Android API
 

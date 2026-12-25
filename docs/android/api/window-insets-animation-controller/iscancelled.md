@@ -23,7 +23,7 @@ ctrl.addEventListener('cancel', () => { console.log(ctrl.isCancelled); });
 ac.abort();
 ```
 
-**结果**：`cancel` 事件触发时输出 `true`。**未在真机验证。**
+**结果**：`cancel` 事件触发时输出 `true`。
 
 ## 对应的 Android API
 

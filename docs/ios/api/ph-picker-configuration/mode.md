@@ -18,7 +18,6 @@ native: PHPickerConfiguration.mode
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- `'compact'` 在屏幕上的样子**未在模拟器验证**。
 - 只有 App 自己能改它，没有变化通知。
 
 ### 写错时

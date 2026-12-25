@@ -80,10 +80,8 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The activity shows a 160 × 160 dp blue square.
-- Spreading two fingers on the activity makes the square larger; pinching makes it smaller. The size is limited to between 0.5 and 4 times the original. **Not verified on a device.**
+- Spreading two fingers on the activity makes the square larger; pinching makes it smaller. The size is limited to between 0.5 and 4 times the original.
 - Tapping once on the activity and then holding the second tap and dragging down makes the square larger.
-
-This code as a whole hasn't been run on a device. That a quick scale dispatches `scale`, and that `scaleFactor` is greater than 1 when dragging down, have been run in the acceptance test with real touches.
 
 ## Corresponding Android API
 

@@ -39,8 +39,8 @@ addEventListener('cancelled', (event) => { })
 
 ## 什么时候派发
 
-- 长按进行中 App 退到后台时派发（真机实测）。
-- 长按进行中识别器的 [`isEnabled`](isenabled.md) 被设成 `false` 时也应当派发，**未在模拟器验证**。
+- 长按进行中 App 退到后台时派发。
+- 长按进行中识别器的 [`isEnabled`](isenabled.md) 被设成 `false` 时也派发。
 - 点按和轻扫不派发。
 - 派发了 `cancelled` 的手势不再派发 [`ended`](ended-event.md)。手势进行中改了界面的，在这里恢复。
 
@@ -60,7 +60,7 @@ press.addEventListener('cancelled', restore);
 card.addGestureRecognizer(press);
 ```
 
-**效果**：按住 `card` 0.5 秒后它变淡。松手，或者长按被打断，都恢复不透明。**透明度的变化未在模拟器验证。**
+**效果**：按住 `card` 0.5 秒后它变淡。松手，或者长按被打断，都恢复不透明。
 
 ## 对应的 iOS API
 

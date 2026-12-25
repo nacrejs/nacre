@@ -12,9 +12,9 @@ native: UIView.contentScaleFactor
 数，比例，没有单位。
 
 - 可读，可写。
-- 默认值由屏幕决定，现在的 iPhone 是 3。**未在模拟器验证。**
+- 新建的普通 `UIView` 默认是 `1`；`UILabel` 等文本/系统控件会按屏幕倍数设好（如 iPhone 上是 `3`）。
 - 写入时按 `Number()` 转换，转不出有限的数时抛 `TypeError: contentScaleFactor must be a finite number, got …`。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。写入其他值的效果**未在模拟器验证**。
+- 普通视图不重写 `draw(_:)` 时，改写它没有可见的效果。
 
 ## 示例
 
@@ -23,7 +23,7 @@ const view = new UIView();
 console.log(view.contentScaleFactor);
 ```
 
-**结果**：输出屏幕的倍数。**未在模拟器验证。**
+**结果**：新建普通 `UIView` 输出 `1`（`UILabel` 等控件输出屏幕倍数，如 `3`）。
 
 ## 对应的 iOS API
 

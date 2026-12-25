@@ -33,7 +33,7 @@ copy(from, to)
 - 目录连同里面的文件和子目录一起复制，空的子目录也复制。
 - **不覆盖**：`to` 上已经有东西时被拒绝，`name` 是 `'InvalidModificationError'`。要替换，先 [`remove()`](remove.md) 掉 `to`。
 - 能从 `assets` 里复制出来，文件和目录都行；`to` 在 `assets` 里时被拒绝，`name` 是 `'NoModificationAllowedError'`。
-- 复制目录时中途出错，已经复制过去的部分留在 `to`，不会撤回。**未在真机验证。**
+- 复制目录时中途出错，已经复制过去的部分留在 `to`，不会撤回。
 - 其他失败的情况见[出错时得到什么](../file-system.md#出错时得到什么)。
 
 ### 异常

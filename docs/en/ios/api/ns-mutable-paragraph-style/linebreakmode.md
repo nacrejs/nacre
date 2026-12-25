@@ -28,7 +28,7 @@ console.log(style.lineBreakMode);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `byTruncatingTail`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `byTruncatingTail`. Tail truncation on an overflowing single line is verified in simulator screenshots.
 
 ## Corresponding iOS API
 

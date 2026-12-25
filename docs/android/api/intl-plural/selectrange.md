@@ -37,7 +37,7 @@ try {
 }
 ```
 
-**结果**：输出 `TypeError: Intl.PluralRules.prototype.selectRange is not supported by this runtime`。**未在真机验证。**
+**结果**：输出 `TypeError: Intl.PluralRules.prototype.selectRange is not supported by this runtime`。
 
 ## 参见
 

@@ -25,7 +25,7 @@ layer.cornerRadius = 16;
 layer.masksToBounds = true;
 ```
 
-**Effect**: The parts of sublayers outside the rounded corners aren't displayed. **Not verified in the simulator.**
+**Effect**: The parts of sublayers outside the rounded corners aren't displayed (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

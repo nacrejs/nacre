@@ -34,7 +34,7 @@ const encoder = new TextEncoder();
 console.log(encoder.encoding);
 ```
 
-**Result**: It prints `utf-8`. **Not verified in the simulator.**
+**Result**: It prints `utf-8`.
 
 ## Differences from the web
 

@@ -40,7 +40,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, `●` drops from 300 dp above, bounces a few times at its position and settles. **Not verified on a device.**
+**Effect**: After the activity appears, `●` drops from 300 dp above, bounces a few times at its position and settles.
 
 ## Corresponding Android API
 

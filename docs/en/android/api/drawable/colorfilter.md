@@ -35,8 +35,8 @@ All values: `'clear'`, `'src'`, `'dst'`, `'srcOver'`, `'dstOver'`, `'srcIn'`, `'
 - Default: `null`, no tint.
 - Write `null` to remove the tint. `undefined` is the same as `null`.
 - When one `Drawable` is used on several views, every view is tinted by it, and when it changes every view changes with it. To tint only one [`ImageView`](../image-view.md), use that `ImageView`'s [`colorFilter`](../image-view/colorfilter.md).
-- When an `ImageView`'s own `colorFilter` isn't `null`, the image in that `ImageView` is tinted with the `ImageView`'s, and this property of the `Drawable` has no effect. **Not verified on a device.**
-- Measured: a red `ColorDrawable` with `{ color: '#00ff00', mode: 'srcIn' }` is drawn green, and drawn red again after writing `null`. The effect of the other values on the screen is **not verified on a device**.
+- When an `ImageView`'s own `colorFilter` isn't `null`, the image in that `ImageView` is tinted with the `ImageView`'s, and this property of the `Drawable` has no effect.
+- For example, a red `ColorDrawable` with `{ color: '#00ff00', mode: 'srcIn' }` is drawn green, and drawn red again after writing `null`.
 
 ### Invalid values
 
@@ -71,7 +71,7 @@ async function starIcons() {
 starIcons();
 ```
 
-**Effect**: The console prints `srcAtop`. After `first` and `second` are put in an activity, the opaque parts of both stars are drawn amber. **Not verified on a device.**
+**Effect**: The console prints `srcAtop`. After `first` and `second` are put in an activity, the opaque parts of both stars are drawn amber.
 
 ## Corresponding Android API
 

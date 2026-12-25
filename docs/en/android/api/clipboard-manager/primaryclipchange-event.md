@@ -20,7 +20,7 @@ An [`Event`](../event.md). `target` is `application.clipboardManager`. It can't 
 ## When it is dispatched
 
 - This app wrote [`primaryClip`](primaryclip.md): a `ClipData`, or `null` to clear it.
-- Another app put content on the clipboard. **Not verified on a device.**
+- Another app put content on the clipboard.
 - It is dispatched a moment later, not at the instant the clipboard changes: after the line that writes `primaryClip`, the synchronous code finishes first, and then the event arrives.
 - When writing `primaryClip` threw `TypeError`, the clipboard didn't change and nothing is dispatched.
 - After `removeEventListener`, it is no longer received.

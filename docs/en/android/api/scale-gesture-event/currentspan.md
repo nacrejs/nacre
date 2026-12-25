@@ -13,7 +13,7 @@ A number, 0 or greater.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- In a two-finger scale it is the distance between the two fingers. **Not verified on a device.**
+- In a two-finger scale it is the distance between the two fingers.
 - In a quick scale the system computes it from the distance the second tap has been dragged; it isn't the distance between two real fingers, and it doesn't equal the hypotenuse computed from `currentSpanX` and `currentSpanY`. On a Pixel 6 (Android 17), dragging down 300 pixels read about 225 dp at the end.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.
 

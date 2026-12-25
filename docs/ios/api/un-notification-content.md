@@ -51,7 +51,7 @@ for (const notification of delivered) {
 }
 ```
 
-**效果**：通知中心里这个 App 的每条通知输出一行标题和正文。**未在模拟器验证。**
+**效果**：通知中心里这个 App 的每条通知输出一行标题和正文。
 
 ## 对应的 iOS API
 

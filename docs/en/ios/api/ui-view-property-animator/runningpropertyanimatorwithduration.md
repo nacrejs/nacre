@@ -54,7 +54,7 @@ An exception thrown inside `animations` propagates unchanged to the caller (meas
 
 ## Description
 
-When called inside the `animations` of another animation, it inherits the outer animation's duration, timing curve, and other options, unless `options.options` includes an option such as `'overrideInheritedDuration'`. This comes from iOS's definition and is **not verified in the simulator**.
+When called inside the `animations` of another animation, it inherits the outer animation's duration, timing curve, and other options, unless `options.options` includes an option such as `'overrideInheritedDuration'`.
 
 ## Examples
 

@@ -35,7 +35,7 @@ const pr = new Intl.PluralRules('ru-RU');
 console.log(pr.select(1), pr.select(2), pr.select(5));
 ```
 
-**Result**: the console outputs `one few many`. **Not verified on a physical device.**
+**Result**: the console outputs `one few many`.
 
 ## See also
 

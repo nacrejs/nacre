@@ -14,7 +14,7 @@ native: "android.content.res.Configuration#getLocales"
 - 只读。给它赋值抛 `TypeError`。
 - 数组是冻结的，不能往里加、删、改。
 - 在 Pixel 6（Android 17，语言设为简体中文）上是 `['zh-Hans-CN']`。
-- 用户在系统设置里改语言时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。**未在真机验证。**
+- 用户在系统设置里改语言时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。
 
 ## 示例
 

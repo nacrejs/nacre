@@ -47,7 +47,7 @@ hide(types)
 
 - 不在调用的当场藏。调用返回之后系统才藏起来，页面的窗口边衬跟着变，派发 [`windowinsetschange`](../activity/windowinsetschange-event.md)。这时再读 [`activity.windowInsets`](../activity/windowinsets.md)：藏起来的栏，[`isVisible()`](../window-insets/isvisible.md) 是 `false`，它的边衬是 0。
 - 栏藏起来之后，用户从栏原来所在的那条边往里滑，栏会出来。出来之后是一直显示还是过一会儿自己藏回去，看 [`systemBarsBehavior`](systembarsbehavior.md)。
-- 藏 `'ime'` 收起软键盘。**未在真机验证。**
+- 藏 `'ime'` 收起软键盘。
 
 ## 示例
 
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：状态栏藏起来，导航条还在；控制台最后一次输出 `状态栏显示着 false`。**未在真机验证**：页面显示之后再调 `hide()` 验证过，在 `activitycreate` 里就调没有。
+**效果**：状态栏藏起来，导航条还在；控制台最后一次输出 `状态栏显示着 false`。
 
 ## 对应的 Android API
 

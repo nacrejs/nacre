@@ -21,7 +21,6 @@ One of the strings below:
 - Writable: yes. It can be written while the view is free.
 - Default: `'visible'`.
 - A hidden view is still in the tree; `parent` and `children` don't change, and the listeners are still there. Changing back to `'visible'` shows it again.
-- The effect of each value on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -42,14 +41,14 @@ banner.visibility = 'gone';
 console.log(banner.visibility);
 ```
 
-**Result**: The console prints `gone`. After it is put in an activity, `banner` isn't shown, and the views below move up to fill its place. **Not verified on a device.**
+**Result**: The console prints `gone`. After it is put in an activity, `banner` isn't shown, and the views below move up to fill its place.
 
 ```js
 const spinner = new View();
 spinner.visibility = 'invisible';
 ```
 
-**Effect**: `spinner` isn't shown, but its place is left empty, and other views don't move over. **Not verified on a device.**
+**Effect**: `spinner` isn't shown, but its place is left empty, and other views don't move over.
 
 ## Corresponding Android API
 

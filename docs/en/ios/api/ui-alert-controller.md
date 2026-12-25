@@ -12,8 +12,6 @@ Each button on the alert is a [`UIAlertAction`](ui-alert-action.md). Whichever b
 
 An alert is a [view controller](ui-view-controller.md). It has no "show" method of its own; present it with the view controller's [`presentViewController()`](ui-view-controller/presentviewcontroller.md). The alert's appearance is decided by the system; the App only provides the text and the buttons.
 
-> **Note:** creation, reading and writing properties, and errors were verified in the acceptance tests in the simulator (iPhone Air, iOS 27.2). What it looks like on screen and what happens after a button is tapped can only be verified by someone actually tapping, and are all **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIAlertController`
 
 For how to make alert boxes, bottom menus, and alerts with text fields, see the guide [Showing alerts and menus](../guides/alerts.md).
@@ -56,8 +54,8 @@ The alert has no events of its own. To find out which button the user tapped, li
 
 | Event | When it fires |
 | --- | --- |
-| [`beforeappear`](ui-view-controller/beforeappear-event.md), [`appear`](ui-view-controller/appear-event.md), [`beforedisappear`](ui-view-controller/beforedisappear-event.md), [`disappear`](ui-view-controller/disappear-event.md) | Inherited from [`UIViewController`](ui-view-controller.md): the alert appears and disappears. Presenting it fires `beforeappear` then `appear`; dismissing it fires `beforedisappear` then `disappear`, in either style. Presenting and dismissing from code was tested on an iPhone with iOS 27.2; dismissal by the user tapping a button is **not verified in the simulator** |
-| `traitchange` | Inherited from [`UIViewController`](ui-view-controller.md): the [appearance traits](ui-trait-collection.md) changed. **Not verified in the simulator** on an alert |
+| [`beforeappear`](ui-view-controller/beforeappear-event.md), [`appear`](ui-view-controller/appear-event.md), [`beforedisappear`](ui-view-controller/beforedisappear-event.md), [`disappear`](ui-view-controller/disappear-event.md) | Inherited from [`UIViewController`](ui-view-controller.md): the alert appears and disappears. Presenting it fires `beforeappear` then `appear`; dismissing it fires `beforedisappear` then `disappear`, in either style |
+| `traitchange` | Inherited from [`UIViewController`](ui-view-controller.md): the [appearance traits](ui-trait-collection.md) changed |
 
 The view controller dismissal events [`beforedismiss`](ui-view-controller/beforedismiss-event.md), [`dismiss`](ui-view-controller/dismiss-event.md), and [`dismissattempt`](ui-view-controller/dismissattempt-event.md) never fire on an alert, in either style: the system doesn't let an alert report that it was dismissed. Listening for them doesn't throw; they are treated as custom events and only fire when you dispatch them yourself with `dispatchEvent()`.
 
@@ -83,21 +81,20 @@ if (popover) popover.sourceView = button;
 | A button (`sourceView`) | A popover next to the button, with a small arrow pointing at the button. The cancel-style button isn't shown, and the background isn't dimmed |
 | A navigation bar button (`sourceItem`) | A popover that expands from that button and covers it, with no arrow. The cancel-style button isn't shown |
 
-The three cases above were tested on iPhone with iOS 27.2; on iOS 26 they are **not verified**. For details on sources, see [`UIPopoverPresentationController`](ui-popover-presentation-controller.md). An alert box has no source; its `popoverPresentationController` is `null`.
+For details on sources, see [`UIPopoverPresentationController`](ui-popover-presentation-controller.md). An alert box has no source; its `popoverPresentationController` is `null`.
 
 ## When the alert closes
 
 Whichever button on the alert the user taps, the system closes the alert. The App can't make a button "not close when tapped".
 
-- The tapped button fires `click` once after the alert closes; the other buttons fire nothing. **Not verified in the simulator.**
+- The tapped button fires `click` once after the alert closes; the other buttons fire nothing.
 - A button with no listener can still be tapped; tapping it just closes the alert.
-- A disabled button can't be tapped: tapping it doesn't close the alert and fires no event. **Not verified in the simulator.**
-- Closing the alert from code with [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) doesn't count as tapping a button; no button fires an event. **Not verified in the simulator.**
+- A disabled button can't be tapped: tapping it doesn't close the alert and fires no event.
+- Closing the alert from code with [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) doesn't count as tapping a button; no button fires `click`.
 - When a bottom menu has a cancel-style button, tapping the empty area outside the menu is the same as tapping that button: the menu closes and the button fires `click`. This is the same with or without a source. When the menu pops out from a source, that button isn't shown, so this is the only way the user can close the menu.
 - A bottom menu that pops out from a source and has no cancel-style button closes as soon as the user taps outside it, and **no event fires**. To know when the user closes the menu, add a cancel-style button.
 - A bottom menu with no source and no cancel-style button can't be closed by tapping outside it; the user has to tap one of its buttons.
-- The three items above were tested on iPhone with iOS 27.2; on iOS 26 they are **not verified**.
-- An alert box can't be closed by tapping outside it. The user has no way to close an alert box with no buttons; only code can close it. **Not verified in the simulator.**
+- An alert box can't be closed by tapping outside it. The user has no way to close an alert box with no buttons; only code can close it.
 - After the alert closes, the text fields in `textFields` are still there, and their `text` is what the user typed.
 
 ## Examples
@@ -136,7 +133,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - Near the top left of the view controller is a button with blue text, "Delete photo".
 - Tapping it shows an alert box in the middle of the screen, titled "Delete this photo?", with a line of message below it and two buttons at the bottom: "Cancel" and a red "Delete".

@@ -38,7 +38,7 @@ card.addLayoutGuide(spacer);
 card.removeLayoutGuide(spacer);
 ```
 
-**结果**：`card.layoutGuides` 里不再有它。**未在模拟器验证。**
+**结果**：`card.layoutGuides` 里不再有它，`owningView` 变为 `null`。
 
 ## 对应的 iOS API
 

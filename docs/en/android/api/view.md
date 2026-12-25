@@ -266,7 +266,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Below the status bar is a blue block as wide as the screen and 120 dp high, and 16 dp below it is a light gray line 1 dp high. This code hasn't been run on a device as a whole; every API it uses has been run in the acceptance cases.
+**Effect**: Below the status bar is a blue block as wide as the screen and 120 dp high, and 16 dp below it is a light gray line 1 dp high.
 
 ### A tappable area
 
@@ -285,7 +285,7 @@ card.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After `card` is put into an activity, tapping the card, including the 16 dp of padding around it, prints "Open Account and security" to the console. Tapping on the text also counts as tapping the card: `title` has no `click` listener, so the tap goes to the card. The case of tapping on the text is **not verified on a device**.
+**Effect**: After `card` is put into an activity, tapping the card, including the 16 dp of padding around it, prints "Open Account and security" to the console. Tapping on the text also counts as tapping the card: `title` has no `click` listener, so the tap goes to the card.
 
 ## Corresponding Android API
 

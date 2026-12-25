@@ -13,7 +13,7 @@ An effect object, or `null`. The effect object is one of [`UIBlurEffect`](../ui-
 
 - Readable and writable.
 - The default is the effect given to the constructor, or `null` if none was given.
-- `null` means no effect: the effect view is just a container holding `contentView`. Setting it to `null` leaves `contentView` and its content unchanged. That the panel stops processing what's behind it is **not verified in the simulator**.
+- `null` means no effect: the effect view is just a container holding `contentView`. Setting it to `null` keeps `contentView` and its subviews intact, and the panel stops processing what's behind it.
 - Changing the effect leaves `contentView` and its content unchanged.
 
 Whether it reads back as the object you assigned depends on the kind of effect:
@@ -46,7 +46,7 @@ const panel = new UIVisualEffectView(UIBlurEffect.effectWithStyle('systemMateria
 panel.effect = UIBlurEffect.effectWithStyle('systemThinMaterialDark');
 ```
 
-**Effect**: The panel switches to a thinner blur that is always dark. The content in `contentView` stays. **Not verified in the simulator.**
+**Effect**: The panel switches to a thinner blur that is always dark. The content in `contentView` stays.
 
 ### Glass reads back as a copy
 
@@ -63,7 +63,7 @@ if (current instanceof UIGlassEffect) {
 }
 ```
 
-**Result**: Prints `false` first, then `#34C759`. Only after `glass` is changed and assigned again does the effect view use the new color. That the glass turns green on screen is **not verified in the simulator**.
+**Result**: Prints `false` first, then `#34C759`. Only after `glass` is changed and assigned again does the effect view use the new color, and the glass turns green on screen.
 
 ## Corresponding iOS API
 

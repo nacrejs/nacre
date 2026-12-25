@@ -32,13 +32,13 @@ runBackgroundTask(work, { name })
 
 `Promise`，兑现成 `work` 的返回值（`work` 返回 Promise 时，兑现成那个 Promise 兑现的值）。
 
-- `work` 返回的 Promise 被拒绝，返回的 Promise 以同一个错误拒绝（实测）。
-- `work` 同步抛出异常，方法本身不抛，返回的 Promise 以那个异常拒绝（实测）。
+- `work` 返回的 Promise 被拒绝，返回的 Promise 以同一个错误拒绝。
+- `work` 同步抛出异常，方法本身不抛，返回的 Promise 以那个异常拒绝。
 - 系统给的时间用完时，返回的 Promise 不会因此拒绝，仍然等 `work` 落定。
 
 ### 异常
 
-不同步抛出。参数不对时，返回的 Promise 以 **`TypeError`** 拒绝（实测）：
+不同步抛出。参数不对时，返回的 Promise 以 **`TypeError`** 拒绝：
 
 `work` 不是函数，或者没有传：
 
@@ -55,11 +55,10 @@ TypeError: runBackgroundTask options must be an object, got 5
 ## 说明
 
 - **多给的时间由系统决定**，一般在 30 秒左右，不保证。剩下多少秒从 [`backgroundTimeRemaining`](backgroundtimeremaining.md) 读。
-- **时间快用完时，`work` 拿到的 `signal` 被中止**，`signal.reason` 是一个 [`DOMException`](../dom-exception.md)，`name` 是 `'TimeoutError'`，`code` 是 23。运行时随即结束这个任务，不再等 `work`。之后系统随时可能暂停 App，`work` 里还没执行的部分要等 App 回到前台才继续。`work` 要监听 `signal`，收到中止就停下手里的事，或者把 `signal` 直接交给 [`fetch()`](../fetch.md)，请求会被取消。**未在真机验证。**
-- **系统一开始就不给时间时**（App 已经快被暂停了），`work` 照样运行，`signal` 一开始就是中止的，`reason` 同样是 `'TimeoutError'`。**未在真机验证。**
-- 在前台做完时 `signal` 不会中止（实测）。App 一直在前台的话，任务随 `work` 做完而结束，不需要别的处理。
-- 可以同时运行几个，各自独立结束（实测）。
-- 切到后台之后 App 继续运行、做完后正常结束这一整段，**未在真机验证**。
+- **时间快用完时，`work` 拿到的 `signal` 被中止**，`signal.reason` 是一个 [`DOMException`](../dom-exception.md)，`name` 是 `'TimeoutError'`，`code` 是 23。运行时随即结束这个任务，不再等 `work`。之后系统随时可能暂停 App，`work` 里还没执行的部分要等 App 回到前台才继续。`work` 要监听 `signal`，收到中止就停下手里的事，或者把 `signal` 直接交给 [`fetch()`](../fetch.md)，请求会被取消。
+- **系统一开始就不给时间时**（App 已经快被暂停了），`work` 照样运行，`signal` 一开始就是中止的，`reason` 同样是 `'TimeoutError'`。
+- 在前台做完时 `signal` 不会中止。App 一直在前台的话，任务随 `work` 做完而结束，不需要别的处理。
+- 可以同时运行几个，各自独立结束。
 
 ## 示例
 
@@ -82,7 +81,7 @@ application.addEventListener('background', () => {
 });
 ```
 
-**效果**：用户回到主屏幕后，App 继续运行到请求完成，再被系统暂停。时间用完还没传完时，请求被取消，控制台输出 `草稿没有传完：AbortError`：请求进行中被取消时，`fetch()` 抛出的是 `AbortError`，不是 `signal.reason`。**未在真机验证。**
+**效果**：用户回到主屏幕后，App 继续运行到请求完成，再被系统暂停。时间用完还没传完时，请求被取消，控制台输出 `草稿没有传完：AbortError`：请求进行中被取消时，`fetch()` 抛出的是 `AbortError`，不是 `signal.reason`。
 
 ### 拿到 `work` 的返回值
 

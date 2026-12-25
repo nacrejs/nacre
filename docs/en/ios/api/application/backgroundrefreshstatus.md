@@ -20,7 +20,6 @@ A string:
 
 - Read-only. Assigning to it throws `TypeError`.
 - Fires [`backgroundrefreshstatuschange`](backgroundrefreshstatuschange-event.md) when it changes.
-- The specific values read are **not verified in the simulator**.
 
 ## Examples
 

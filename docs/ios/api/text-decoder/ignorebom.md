@@ -23,7 +23,7 @@ web: TextDecoder.ignoreBOM
 console.log(new TextDecoder('utf-8', { ignoreBOM: true }).ignoreBOM);
 ```
 
-**结果**：输出 `true`。**未在模拟器验证。**
+**结果**：输出 `true`。
 
 ## 和 Web 的差别
 

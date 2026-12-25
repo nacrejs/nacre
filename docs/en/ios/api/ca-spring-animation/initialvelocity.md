@@ -28,7 +28,7 @@ spring.initialVelocity = 5;
 console.log(spring.initialVelocity);
 ```
 
-**Result**: the console prints `5`. Once added to a layer, the layer starts out already moving toward the end value. **The on-screen behavior is not verified in the simulator.**
+**Result**: the console prints `5`. Once added to a layer, the layer starts out already moving toward the end value.
 
 ## Corresponding iOS API
 

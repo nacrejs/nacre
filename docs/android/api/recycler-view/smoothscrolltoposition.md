@@ -42,9 +42,9 @@ smoothScrollToPosition(position)
 
 ## 说明
 
-- 列表朝那一项的方向滚，那一项露出来之后减速、对齐，停下时这一项整个露出来。那一项在上面时，它停在列表的开头；在下面时停在哪里**未在真机验证**。
+- 列表朝那一项的方向滚，那一项露出来之后减速、对齐，停下时这一项整个露出来。那一项在上面时，它停在列表的开头。
 - 滚的时候 [`scrollState`](scrollstate.md) 是 `'settling'`，停下后是 `'idle'`，各派发一次 [`scrollstatechange`](scrollstatechange-event.md)。
-- 中途用手指按住列表，或者调 [`stopScroll()`](stopscroll.md)，滚动停下。手指按住的效果**未在真机验证**。
+- 中途用手指按住列表，或者调 [`stopScroll()`](stopscroll.md)，滚动停下。
 - 要不带动画地直接到，用 [`scrollToPosition()`](scrolltoposition.md)。
 
 ## 示例

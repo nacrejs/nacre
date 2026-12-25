@@ -29,8 +29,7 @@ None.
 
 - Right after the call, [`isPaused`](../value-animator/ispaused.md) is `false`.
 - [`resume`](resume-event.md) is dispatched a little later.
-- What plays on is the remaining part, not a restart from the beginning. The remaining duration is **not verified on a device**.
-- The effect of calling `resume()` when not paused is **not verified on a device**.
+- What plays on is the remaining part, not a restart from the beginning.
 
 ## Examples
 

@@ -16,8 +16,6 @@ native: UIStepper.autorepeat
 | `true` | 按住不放时连续加减 |
 | `false` | 按一次只变一次，按住不放也只变一次 |
 
-两种取值的效果**未在模拟器验证**。
-
 - 可读，可写。
 - 默认值是 `true`。
 - 写入按 JS 的真假值转换。
@@ -31,7 +29,7 @@ const stepper = new UIStepper();
 stepper.autorepeat = false;
 ```
 
-**效果**：按住加号不放，值只加一次。**未在模拟器验证。**
+**效果**：按住加号不放，值只加一次。
 
 ## 对应的 iOS API
 

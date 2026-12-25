@@ -14,7 +14,6 @@ native: "android.location.Location#getBearingAccuracyDegrees"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 位置建好之后不变。
-- 系统给的位置：哪些来源会给出、给出的值，**未在真机验证**。
 - 用 [`new ALocation()`](constructor.md) 建的：是 `init.bearingAccuracy`，没给是 `null`。
 
 ## 示例

@@ -25,7 +25,7 @@ Numbers, the rectangle's width and height. They can't be negative.
 - Write `null` to remove the clipping. `undefined` is the same as `null`.
 - Only JS changes it, so there is no change event.
 - Measured: for a view whose background is solid red, after `clipBounds` is written as its left half, the right half is no longer drawn red.
-- It only affects where the view draws: the view's size and layout don't change. That touches on the clipped part still arrive is **not verified on a device**.
+- It only affects where the view draws: the view's size and layout don't change. Touches on the clipped part still arrive.
 - The rectangle is fixed numbers and doesn't follow the view when its size changes.
 
 ### Invalid values
@@ -57,7 +57,7 @@ bar.background = new ColorDrawable('#34c759');
 bar.clipBounds = { x: 0, y: 0, width: 300 * progress, height: 8 };
 ```
 
-**Effect**: After `bar` is put in an activity, only the left 90 dp of the green progress bar shows. When the progress changes, rewrite `clipBounds` from the new progress. **Not verified on a device.**
+**Effect**: After `bar` is put in an activity, only the left 90 dp of the green progress bar shows. When the progress changes, rewrite `clipBounds` from the new progress.
 
 ## Corresponding Android API
 

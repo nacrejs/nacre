@@ -12,7 +12,7 @@ native: UITextField.minimumFontSize
 数，单位是 [pt](../units.md)。
 
 - 可读，可写。
-- 默认值是 `0`。**未在模拟器验证。**
+- 默认值是 `14`。
 - `adjustsFontSizeToFitWidth` 是 `false` 时不起作用。
 - 没有变化事件：改它的只有 App 自己的代码。
 

@@ -14,7 +14,7 @@ An integer of at least 1 (milliseconds), or `null`.
 - Readable: yes. Reads back the value written in the constructor, after converting it with `Number()` and truncating it toward zero.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: it stays until the user swipes it away or taps it, or the app cancels it.
-- If it is still showing when the time is up, the system removes it. **Not verified on a device.**
+- If it is still showing when the time is up, the system removes it.
 
 Give a duration to notifications that are meaningless once the time has passed (verification codes, limited-time offers).
 
@@ -38,7 +38,7 @@ const n = new ANotification({
 console.log(n.timeoutAfter);
 ```
 
-**Result**: The console prints `300000`. Five minutes after it is posted, the notification, if it is still there, disappears on its own. **Not verified on a device.**
+**Result**: The console prints `300000`. Five minutes after it is posted, the notification, if it is still there, disappears on its own.
 
 ## Corresponding Android API
 

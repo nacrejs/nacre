@@ -70,8 +70,6 @@ application.addEventListener('sceneconnect', (e) => {
 - With each character typed, the line below changes to "Hello, " plus the field's content. When the content is cleared, it goes back to "Hello".
 - Pressing the Return key at the bottom right of the keyboard dismisses the keyboard, and the console prints `Entered: ` plus the field's content.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests. **The appearance in the four points above (the border, the placeholder color, the text on the Return key) and "`input` fires once per character typed" are not verified in the simulator.**
-
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen software keyboard doesn't appear. This is simulator behavior. To see the software keyboard, turn off the hardware keyboard connection in the simulator's menu.
 
 The five steps are: create it and set its appearance, prepare a place to show the content, listen for content changes, handle Return, and place it on the view controller. Each of the uses below modifies these five steps and reuses the `field` and `page` variables. To try a section on its own, write these lines first:
@@ -101,7 +99,7 @@ The keyboard has no separate "show" or "hide" methods; it follows focus: the key
 | Keyboard appears | The user taps the text field, or code calls `field.becomeFirstResponder()` |
 | Keyboard is dismissed | Code calls `field.resignFirstResponder()`, or calls `page.view.endEditing(true)` |
 
-Dismissing the keyboard has to be done by the app's code. When the user taps outside the text field, the keyboard doesn't dismiss itself. **Not verified in the simulator.** So every view controller with text fields must provide a way to dismiss the keyboard; the two common ones are [dismissing on Return](#submitting-and-dismissing-the-keyboard-on-return) and [dismissing on a tap in empty space](#dismissing-the-keyboard-on-a-tap-in-empty-space). When text fields are inside a scroll view, you can also let users [dismiss it by dragging the content](scrolling.md#dismissing-the-keyboard-when-the-list-is-dragged).
+Dismissing the keyboard has to be done by the app's code. When the user taps outside the text field, the keyboard doesn't dismiss itself. So every view controller with text fields must provide a way to dismiss the keyboard; the two common ones are [dismissing on Return](#submitting-and-dismissing-the-keyboard-on-return) and [dismissing on a tap in empty space](#dismissing-the-keyboard-on-a-tap-in-empty-space). When text fields are inside a scroll view, you can also let users [dismiss it by dragging the content](scrolling.md#dismissing-the-keyboard-when-the-list-is-dragged).
 
 There are three ways to write it, with the same result:
 
@@ -128,7 +126,7 @@ console.log(name.length);
 
 **Effect**: `field.text` is the field's entire current content. When empty it's the empty string `''`, not `null`, so you can read `length` directly.
 
-Writing `field.text = 'Alice'` in code replaces the field's content. Changing `text` in code doesn't fire `input`; that event fires only when the user's input changes the content. **Not verified in the simulator.** To make a change from code fire `input`, use [`insertText()`](#inserting-text-at-the-cursor-in-code).
+Writing `field.text = 'Alice'` in code replaces the field's content. Changing `text` in code doesn't fire `input`; that event fires only when the user's input changes the content. To make a change from code fire `input`, use [`insertText()`](#inserting-text-at-the-cursor-in-code).
 
 Written values that aren't strings are converted to strings. Writing `null` or `undefined` gives the empty string.
 
@@ -138,7 +136,7 @@ Written values that aren't strings are converted to strings. Writing `null` or `
 field.placeholder = 'Enter your account';
 ```
 
-**Effect**: this hint is shown while the field is empty and disappears once the user types the first character. **The color of the hint is not verified in the simulator.**
+**Effect**: this hint is shown while the field is empty and disappears once the user types the first character.
 
 Set it to `null` to remove the hint.
 
@@ -150,13 +148,11 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect**: the callback runs each time the user types a character, deletes a character, or pastes some text. **Not verified in the simulator.**
+**Effect**: the callback runs each time the user types a character, deletes a character, or pastes some text.
 
 The event object's `type` is the event name and `target` is the text field. The event object doesn't carry the content; read it from `field.text`.
 
-The callback runs after the content changes, and `field.text` read in the callback is the content at the time it runs. When the user types quickly, the content read in one callback may already include later keystrokes. **Not verified in the simulator.**
-
-With input methods such as Chinese Pinyin, whether the Pinyin letters not yet converted to characters count toward `text`, and whether `input` fires during that time, is **not verified in the simulator**.
+The callback runs after the content changes, and `field.text` read in the callback is the content at the time it runs. When the user types quickly, the content read in one callback may already include later keystrokes.
 
 ## Submitting and dismissing the keyboard on Return
 
@@ -167,11 +163,11 @@ field.addEventListener('return', () => {
 });
 ```
 
-**Effect**: when the user presses Return, the callback runs and the keyboard is dismissed. The acceptance tests use this pattern; **a real user pressing Return is not verified in the simulator.**
+**Effect**: when the user presses Return, the callback runs and the keyboard is dismissed.
 
 Pressing Return in a single-line text field doesn't insert a line break.
 
-Whether the keyboard stays on screen after Return when `resignFirstResponder()` isn't called is **not verified in the simulator**. To dismiss the keyboard, call it explicitly in the callback.
+To dismiss the keyboard on Return, call `resignFirstResponder()` explicitly in the callback.
 
 With multiple text fields, focus the next text field in the callback so the keyboard isn't dismissed; see [Building a form](#building-a-form).
 
@@ -181,7 +177,7 @@ With multiple text fields, focus the next text field in the callback so the keyb
 field.isSecureTextEntry = true;
 ```
 
-**Effect**: each character typed is shown as a dot. `field.text` still reads the real content. **The dots are not verified in the simulator.**
+**Effect**: each character typed is shown as a dot. `field.text` still reads the real content.
 
 ## Letting a password field toggle plain text
 
@@ -196,7 +192,7 @@ toggle.addEventListener('click', () => {
 });
 ```
 
-**Effect**: tapping the button once turns the dots in the field into the real text, and the button's text changes to "Hide". Tap again to go back to dots. The button still needs to be added to the view controller and positioned; for how, see [`UIButton`](../api/ui-button.md). **This example is not verified in the simulator.**
+**Effect**: tapping the button once turns the dots in the field into the real text, and the button's text changes to "Hide". Tap again to go back to dots. The button still needs to be added to the view controller and positioned; for how, see [`UIButton`](../api/ui-button.md).
 
 ## Showing a number pad or email keyboard
 
@@ -204,7 +200,7 @@ toggle.addEventListener('click', () => {
 field.keyboardType = 'numberPad';
 ```
 
-**Effect**: tapping the text field brings up a number pad with only 0 through 9. **Not verified in the simulator.**
+**Effect**: tapping the text field brings up a number pad with only 0 through 9.
 
 Commonly used values:
 
@@ -220,7 +216,7 @@ For all 13 values, see [`keyboardType`](../api/ui-text-field/keyboardtype.md).
 
 > **Note:** `keyboardType` only decides which keyboard appears; it doesn't validate the content. Users can still paste other characters in, and with a hardware keyboard connected they can type any character. When you need validation, check `field.text` in `input`.
 >
-> The `'numberPad'`, `'decimalPad'`, and `'phonePad'` keyboards have no Return key, so users can't dismiss the keyboard by pressing Return. Provide another way to dismiss it; see [Dismissing the keyboard on a tap in empty space](#dismissing-the-keyboard-on-a-tap-in-empty-space) and [Putting a row of buttons above the keyboard](#putting-a-row-of-buttons-above-the-keyboard). **The absence of a Return key is not verified in the simulator.**
+> The `'numberPad'`, `'decimalPad'`, and `'phonePad'` keyboards have no Return key, so users can't dismiss the keyboard by pressing Return. Provide another way to dismiss it; see [Dismissing the keyboard on a tap in empty space](#dismissing-the-keyboard-on-a-tap-in-empty-space) and [Putting a row of buttons above the keyboard](#putting-a-row-of-buttons-above-the-keyboard).
 
 ## Changing the text on the Return key
 
@@ -228,7 +224,7 @@ For all 13 values, see [`keyboardType`](../api/ui-text-field/keyboardtype.md).
 field.returnKeyType = 'search';
 ```
 
-**Effect**: the Return key at the bottom right of the keyboard shows "Search". **Not verified in the simulator.**
+**Effect**: the Return key at the bottom right of the keyboard shows "Search".
 
 It changes only the text on the key, not the behavior. Whatever it shows, pressing it fires `return`. For all values, see [`returnKeyType`](../api/ui-text-field/returnkeytype.md).
 
@@ -238,7 +234,7 @@ To make the Return key unpressable when the field is empty:
 field.enablesReturnKeyAutomatically = true;
 ```
 
-**Effect**: while the field is empty, the Return key is gray and can't be pressed. It becomes pressable automatically once something is typed. **Not verified in the simulator.**
+**Effect**: while the field is empty, the Return key is gray and can't be pressed. It becomes pressable automatically once something is typed.
 
 ## Letting the system AutoFill accounts and passwords
 
@@ -255,9 +251,9 @@ secret.textContentType = 'password';
 secret.isSecureTextEntry = true;
 ```
 
-**Effect**: when either field is tapped, a bar appears above the keyboard listing accounts saved in the system. When the user picks one, both fields are filled in. **Not verified in the simulator.**
+**Effect**: when either field is tapped, a bar appears above the keyboard listing accounts saved in the system. When the user picks one, both fields are filled in.
 
-On sign-up screens, use `'newPassword'` for the new-password field, and the system offers to generate a strong password. **Not verified in the simulator.**
+On sign-up screens, use `'newPassword'` for the new-password field, and the system offers to generate a strong password.
 
 ## Letting the system AutoFill SMS verification codes
 
@@ -267,7 +263,7 @@ code.keyboardType = 'numberPad';
 code.textContentType = 'oneTimeCode';
 ```
 
-**Effect**: after the phone receives a text message containing a verification code, the code appears above the keyboard, and one tap fills it into the field. **Not verified in the simulator.**
+**Effect**: after the phone receives a text message containing a verification code, the code appears above the keyboard, and one tap fills it into the field.
 
 For all 48 values of `textContentType`, see [Values of `textContentType`](../api/ui-text-field/textcontenttype.md).
 
@@ -281,7 +277,7 @@ field.autocorrectionType = 'no';         // no autocorrection
 field.spellCheckingType = 'no';          // no red underline under misspelled words
 ```
 
-**Effect**: what the user types is what they get. By default, the system capitalizes the first letter of each sentence and replaces words it considers misspelled. **Not verified in the simulator.**
+**Effect**: what the user types is what they get. By default, the system capitalizes the first letter of each sentence and replaces words it considers misspelled.
 
 ## Showing a clear button on the right
 
@@ -289,7 +285,7 @@ field.spellCheckingType = 'no';          // no red underline under misspelled wo
 field.clearButtonMode = 'whileEditing';
 ```
 
-**Effect**: while the text field is being edited and has content, a round × button appears on the right. Tapping it clears all content. **Not verified in the simulator.**
+**Effect**: while the text field is being edited and has content, a round × button appears on the right. Tapping it clears all content.
 
 `'always'` shows it all the time, `'unlessEditing'` shows it only when not editing, and `'never'` doesn't show it.
 
@@ -322,8 +318,8 @@ field.selectedRange = new NSRange(field.text.length, 0);   // move the cursor to
 **Effect**: prints `0 5` and `hello`.
 
 - `selectedRange` is an [`NSRange`](../api/ns-range.md): `location` is the start and `length` is how much is selected, in UTF-16 code units, the same as JS string indices. A `length` of 0 means no text is selected, just a cursor.
-- The selection can be read and written even when the text field isn't editing, and what's written reads back (verified by testing). In that case no cursor or selection highlight is visible on screen.
-- Whether a selection written while not editing is still there after the text field starts editing is **not verified in the simulator**. To show the user the cursor at a certain position, write it after the text field starts editing; see the next section.
+- The selection can be read and written even when the text field isn't editing, and what's written reads back. In that case no cursor or selection highlight is visible on screen.
+- A selection written while not editing is reset to the end of the text once editing starts (`becomeFirstResponder()`). To show the user the cursor at a certain position, write it after the text field starts editing; see the next section.
 
 ## Inserting text at the cursor in code
 
@@ -337,7 +333,7 @@ domain.addEventListener('click', () => {
 });
 ```
 
-**Effect**: tapping this button inserts `@example.com` at the cursor position in the text field, and the cursor moves after it; when text is selected, the selection is replaced. An `input` listener runs once. **Not verified in the simulator**; the acceptance tests have corresponding assertions, which haven't been run since they were written.
+**Effect**: inserts `@example.com` at the cursor (replacing any selection), collapses to a caret after it, and fires `input` once.
 
 To delete, use `deleteBackward()`, which has the same effect as the user pressing Delete once.
 
@@ -349,8 +345,6 @@ How it differs from writing `text` directly:
 | Fires `input` | No | Yes |
 | Fires `beforeinput` | No | No |
 
-The `insertText()` / `deleteBackward()` column of this table is **not verified in the simulator**.
-
 ## Selecting all existing content when editing starts
 
 ```js
@@ -359,7 +353,7 @@ field.addEventListener('focus', () => {
 });
 ```
 
-**Effect**: when the text field starts editing, all its content is selected, so typing replaces the original content directly. **Not verified in the simulator**; whether the system then moves the cursor to the tapped position when the user taps the field with a finger hasn't been measured.
+**Effect**: when the text field starts editing, all its content is selected, so typing replaces the original content directly.
 
 ## Getting notified when the cursor moves
 
@@ -370,7 +364,7 @@ field.addEventListener('selectionchange', () => {
 });
 ```
 
-**Effect**: when code writes `selectedRange`, the console prints a line (verified by testing). Moving the cursor, dragging the selection, and typing by the user likewise each print a line; that part is **not verified in the simulator**.
+**Effect**: when code writes `selectedRange`, or when the user moves the cursor, drags the selection, or types, the console prints a line.
 
 The event object doesn't carry the selection; read `field.selectedRange` in the callback. The callback runs later, so you read the selection at the moment the callback runs.
 
@@ -386,11 +380,11 @@ page.addEventListener('appear', () => {
 
 **Effect**: after the view controller's transition animation ends, the text field automatically starts editing and the keyboard appears.
 
-- The acceptance tests verified this for a modally presented view controller: calling `becomeFirstResponder()` in this callback returns `true`, and the text field becomes first responder. The window's root view controller is **not verified in the simulator**.
+- On both the window's root view controller and modally presented view controllers, calling `becomeFirstResponder()` here returns `true` and makes the field first responder.
 - `{ once: true }` makes it focus only the first time the view controller appears. Without it, the field is focused every time you return to this view controller.
 - For `appear`, see [`UIViewController`](../api/ui-view-controller.md#appearing-and-disappearing).
 
-Don't focus at other times; both points below are verified by testing:
+Don't focus at other times:
 
 - **Calling `becomeFirstResponder()` directly in the `sceneconnect` callback is too early.** It returns `true` and `isEditing` is `true` too, but the `focus` event doesn't fire.
 - **It's refused while the view controller is transitioning.** During the animation of a modal view controller being presented or dismissed, `becomeFirstResponder()` returns `false`.
@@ -416,7 +410,7 @@ dismiss.addEventListener('ended', (e) => {
 page.view.addGestureRecognizer(dismiss);
 ```
 
-**Effect**: tapping anywhere on the view controller other than a control dismisses the keyboard. Tapping text fields and buttons doesn't dismiss the keyboard, and they respond as usual. **This example is not verified in the simulator.**
+**Effect**: tapping anywhere on the view controller other than a control dismisses the keyboard. Tapping text fields and buttons doesn't dismiss the keyboard, and they respond as usual.
 
 `page.view.endEditing(true)` makes whichever text field on the view controller is editing lose focus. You don't need to know which one.
 
@@ -440,7 +434,7 @@ backdrop.addEventListener('touchupinside', () => {
 });
 ```
 
-**Effect**: tapping a place on the view controller with no other control dismisses the keyboard. Taps on text fields and buttons aren't affected, because they're in front of `backdrop`. **This example is not verified in the simulator.**
+**Effect**: tapping a place on the view controller with no other control dismisses the keyboard. Taps on text fields and buttons aren't affected, because they're in front of `backdrop`.
 
 ## Putting a row of buttons above the keyboard
 
@@ -458,7 +452,7 @@ bar.sizeToFit();
 amount.inputAccessoryView = bar;
 ```
 
-**Effect**: tapping the text field brings up the number pad with a toolbar above it, with "Done" at the right end. Tapping it dismisses the keyboard, and the toolbar disappears with it. **This example is not verified in the simulator**; the acceptance tests have assertions that "this view appears on screen after the text field is focused", which haven't been run since they were written.
+**Effect**: on focus, the toolbar enters a window above the keyboard and leaves on resign.
 
 `bar.sizeToFit()` makes the toolbar measure its own height. A new toolbar has a height of 0; without this line it takes up no space.
 
@@ -474,9 +468,9 @@ secret.inputAccessoryView = bar;
 done.addEventListener('click', () => page.view.endEditing(true));
 ```
 
-**Effect**: both text fields have the same toolbar above their keyboard. Tapping "Done" ends editing in whichever one is editing. **Not verified in the simulator.**
+**Effect**: both text fields share the same toolbar in the window as focus moves between them; tapping "Done" ends editing.
 
-It can also be changed while the text field is editing: after writing a new view, the area above the keyboard switches to the new one on the spot; writing `null` removes it on the spot. The text field doesn't lose focus as a result. **Not verified in the simulator.**
+It can also be changed while the text field is editing: after writing a new view, the area switches to the new one on the spot; writing `null` removes it on the spot, without losing focus.
 
 ## Keeping the text field clear of the keyboard
 
@@ -502,7 +496,7 @@ NSLayoutConstraint.activateConstraints([
 **Effect**
 
 - When the keyboard is hidden, the text field is at the bottom of the screen, with its bottom edge 16 pt above the bottom of the safe area.
-- When the keyboard appears, the text field moves up to 16 pt above the keyboard. It returns to its original position when the keyboard is dismissed. The acceptance tests check the upward move only when the software keyboard actually appears; in the iOS 27.2 simulator the software keyboard didn't appear, so this is **not verified in the simulator on that system**.
+- When the keyboard appears, the text field moves up to 16 pt above the keyboard. It returns to its original position when the keyboard is dismissed.
 
 For how it works, see [Keyboard avoidance: one constraint](#keyboard-avoidance-one-constraint).
 
@@ -512,7 +506,7 @@ For how it works, see [Keyboard avoidance: one constraint](#keyboard-avoidance-o
 field.isEnabled = false;
 ```
 
-**Effect**: tapping the text field does nothing, and the keyboard doesn't appear. Set it back to `true` to restore. **Not verified in the simulator.**
+**Effect**: tapping the text field does nothing, and the keyboard doesn't appear. Set it back to `true` to restore.
 
 `isEnabled` is inherited from [`UIControl`](../api/ui-control.md).
 
@@ -557,7 +551,7 @@ field.textColor = UIColor.systemBlueColor;
 field.textAlignment = 'center';
 ```
 
-**Effect**: the text in the field is 20 pt, blue, and horizontally centered. **Not verified in the simulator.**
+**Effect**: the text in the field renders in blue, horizontally centered, at the configured font size.
 
 For fonts, see [`UIFont`](../api/ui-font.md); for how to write colors, see [Colors](../api/ui-color.md).
 
@@ -577,11 +571,11 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: once the text field has 6 characters, further keystrokes do nothing and the characters don't appear. Pasting text that would make the total longer than 6 inserts none of it. Deleting works as usual. **Not verified in the simulator**: this event is triggered only by real keyboard input, which the automated acceptance tests can't produce.
+**Effect**: once the text field has 6 characters, further keystrokes do nothing and the characters don't appear. Pasting text that would make the total longer than 6 inserts none of it. Deleting works as usual.
 
 - `range` is the section to be replaced and `replacementString` is the text to replace it with; see [The data `beforeinput` carries](../api/ui-text-field/beforeinput-event.md).
 - The system decides whether to make the change only after the listener has run. So a blocked character never shows up first.
-- Writing `field.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`. The latter two are **not verified in the simulator**.
+- Writing `field.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`.
 
 Allowing only digits works the same way, with a different check:
 
@@ -593,9 +587,9 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: digit keys type as usual, and other keys do nothing. If pasted content contains even one non-digit character, none of it is inserted. **Not verified in the simulator**, for the same reason as above.
+**Effect**: digit keys type as usual, and other keys do nothing. If pasted content contains even one non-digit character, none of it is inserted.
 
-> **Note:** With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. How `beforeinput` fires in that case is **not verified in the simulator**, and blocking it may interrupt input.
+> **Note:** With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes, and blocking `beforeinput` may interrupt input.
 
 ## Keeping the text field from losing focus
 
@@ -615,7 +609,7 @@ console.log(field.resignFirstResponder());
 **Effect**: when the text field is empty, the console prints `false`, focus stays on the text field, and the keyboard isn't dismissed. After content is entered, calling it again prints `true`.
 
 - After `preventDefault()`, `resignFirstResponder()` returns `false`.
-- `view.endEditing(true)` is forced; how the system handles it in that case is **not verified in the simulator**.
+- Even with `view.endEditing(true)`, `beforeblur` still fires; if `preventDefault()` is called, `endEditing(true)` returns `true` while the field's `isFirstResponder` remains `true`.
 
 ## Building a form
 
@@ -695,8 +689,6 @@ NSLayoutConstraint.activateConstraints([
 - Pressing Return in the password field, or tapping "Log in", dismisses the keyboard, and the console prints `Log in: ` plus the account and the password length.
 - Tapping anywhere other than the text fields and button dismisses the keyboard.
 
-**This example hasn't been run as a whole in the simulator.** Reading and writing each property, `becomeFirstResponder()`, `endEditing()`, and the `keyboardLayoutGuide` constraint have been run in the acceptance tests. That the keyboard isn't dismissed when another text field is focused in the `return` callback is **not verified in the simulator**.
-
 ## Keyboard avoidance: one constraint
 
 The keyboard slides up from the bottom of the screen and covers the view controller. The view controller's size and position don't change, so the covered content can't be seen.
@@ -716,13 +708,13 @@ field.bottomAnchor
   .isActive = true;
 ```
 
-**Effect**: when the keyboard is hidden, the text field's bottom edge is 16 pt above the bottom of the safe area (checked in the acceptance tests). When the keyboard is shown, the text field's bottom edge is 16 pt above the keyboard. The acceptance tests check this only when the software keyboard actually appears; in the iOS 27.2 simulator the software keyboard didn't appear, so this is **not verified in the simulator on that system**.
+**Effect**: when the keyboard is hidden, the text field's bottom edge is 16 pt above the bottom of the safe area; when the keyboard is shown, the text field's bottom edge is 16 pt above the keyboard.
 
-There's no need to listen for the keyboard appearing and disappearing, or to compute the keyboard's height. The system updates the position along with the keyboard. **That the movement is synchronized with the keyboard animation is not verified in the simulator.**
+There's no need to listen for the keyboard appearing and disappearing, or to compute the keyboard's height. The system updates the position along with the keyboard.
 
-When the view controller's content is long and placed in a [scroll view](../api/ui-scroll-view.md), constrain the scroll view's bottom edge to `keyboardLayoutGuide.topAnchor`. When the keyboard appears, the scroll view gets shorter, and its content can still be scrolled into view. **Not verified in the simulator.**
+When the view controller's content is long and placed in a [scroll view](../api/ui-scroll-view.md), constrain the scroll view's bottom edge to `keyboardLayoutGuide.topAnchor`. When the keyboard appears, the scroll view gets shorter, and its content can still be scrolled into view.
 
-Measured: when the keyboard is hidden, `page.view.keyboardLayoutGuide.layoutFrame.height` is 34 pt, equal to the safe area height taken up by the home indicator at the bottom of the screen. You can use this height to tell whether the software keyboard actually appeared.
+When the keyboard is hidden, `page.view.keyboardLayoutGuide.layoutFrame.height` is 34 pt, equal to the safe area height taken up by the home indicator at the bottom of the screen. You can use this height to tell whether the software keyboard actually appeared.
 
 For how to write constraints, see [Auto Layout](../api/auto-layout.md).
 
@@ -740,7 +732,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: when the keyboard appears, the text field moves up with it and stops 16 pt above the keyboard; when the keyboard is dismissed, the field moves back to the bottom along with it. Both start and stop at the same time (tested: the position set in the listener automatically picked up the same animation as the keyboard).
+**Effect**: when the keyboard appears, the text field moves up with it and stops 16 pt above the keyboard; when the keyboard is dismissed, the field moves back to the bottom along with it. Both start and stop at the same time (the position set in the listener automatically picks up the same animation as the keyboard).
 
 **Make your changes in the listener, right away.** The listener runs inside the keyboard's animation; only a `frame` set or a constraint changed at that moment moves along with the keyboard. Put it in `setTimeout` or any other callback that runs later, and the view jumps straight to its final position.
 

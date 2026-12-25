@@ -31,8 +31,6 @@ contents.addEventListener('render-process-gone', (event) => {})
 - 这张网页不能再用：加载、执行脚本、`reload()` 这类动作当场抛 `InvalidStateError`，见[网页的进程没了](../web-contents.md#网页的进程没了)。
 - 还没完成的 `loadURL()`、`executeJavaScript()` 以 `AbortError` 拒绝。
 
-这一页的行为**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -53,7 +51,7 @@ function keepAlive(web, url) {
 }
 ```
 
-**效果**：网页的进程没了时，用一个新的 `WebView` 换掉原来的，放在同一个位置，重新加载同一个地址。网页里原来的状态（填到一半的表单、脚本里的变量）不会恢复。**未在真机验证。**
+**效果**：网页的进程没了时，用一个新的 `WebView` 换掉原来的，放在同一个位置，重新加载同一个地址。网页里原来的状态（填到一半的表单、脚本里的变量）不会恢复。
 
 ## 对应的 Android API
 

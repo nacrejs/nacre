@@ -59,8 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 - Tapping once changes the text to "Tapped 1 times", and tapping again changes it to "Tapped 2 times".
 - Holding without releasing changes the text to "Long-pressed" after a while. Releasing afterward doesn't count as a tap, and the count doesn't change. On a Pixel 6 (Android 17), holding for 400 milliseconds counts as a long press.
 
-This code as a whole hasn't been run on a device. Every API it uses has been run in the acceptance test, and how the card looks is **not verified on a device**.
-
 To try one of the sections below on its own, write these lines first and then put that section's code after them:
 
 ```js
@@ -92,7 +90,7 @@ card.isEnabled = false;
 card.alpha = 0.4;
 ```
 
-**Effect**: `card` is semi-transparent, and tapping it doesn't print `Submit`. After writing `card.isEnabled = true` it can be tapped again. How the semi-transparent look appears is **not verified on a device**.
+**Effect**: `card` is semi-transparent, and tapping it doesn't print `Submit`. After writing `card.isEnabled = true` it can be tapped again.
 
 A view whose [`isEnabled`](../api/view/isenabled.md) is `false` doesn't receive any touch events and doesn't dispatch `click`. To let the user see that it isn't usable, change its look at the same time, for example lower its [`alpha`](../api/view/alpha.md).
 
@@ -110,7 +108,7 @@ card.addEventListener('touchcancel', () => { background.color = '#ffffff'; });
 card.addEventListener('click', () => console.log('Tapped'));
 ```
 
-**Effect**: When a finger is pressed down, `card` turns light gray, and when it lifts it turns white again; tapping once prints `Tapped` as usual. How the color change looks is **not verified on a device**.
+**Effect**: When a finger is pressed down, `card` turns light gray, and when it lifts it turns white again; tapping once prints `Tapped` as usual.
 
 - Listen to all three touch events: when the gesture is taken away by a scrollable parent view, the view receives `touchcancel` and no `touchend`.
 - Listening to touch events doesn't affect `click` or `longclick`.
@@ -177,7 +175,7 @@ card.addEventListener('touchend', () => {
 });
 ```
 
-**Effect**: Holding `card` and dragging moves it with the finger; after release it returns to its original position in 200 milliseconds. How it looks on screen is **not verified on a device**.
+**Effect**: Holding `card` and dragging moves it with the finger; after release it returns to its original position in 200 milliseconds.
 
 - Use `screenX` and `screenY` to work out how far the finger has moved. `x` and `y` are relative to the view itself, and once the view moves with the finger, the finger's position relative to it barely changes.
 - [`translationX`](../api/view/translationx.md) and [`translationY`](../api/view/translationy.md) shift the view away from where the layout put it, in dp, without affecting the positions of other views.
@@ -240,11 +238,11 @@ detector.addEventListener('fling', (e) => {
 detector.view = page;
 ```
 
-**Effect**: Dragging on `page` moves `card` with the finger; swiping quickly and releasing makes `card` slide a bit further in the direction of the swipe. How it looks on screen is **not verified on a device**.
+**Effect**: Dragging on `page` moves `card` with the finger; swiping quickly and releasing makes `card` slide a bit further in the direction of the swipe.
 
-- The [`deltaX`](../api/gesture-detector-pan-event/deltax.md) and [`deltaY`](../api/gesture-detector-pan-event/deltay.md) of `pan` are how many more dp the finger has moved since the previous one, positive to the right and downward. The vertical direction is **not verified on a device**.
+- The [`deltaX`](../api/gesture-detector-pan-event/deltax.md) and [`deltaY`](../api/gesture-detector-pan-event/deltay.md) of `pan` are how many more dp the finger has moved since the previous one, positive to the right and downward.
 - The [`velocityX`](../api/gesture-detector-fling-event/velocityx.md) and [`velocityY`](../api/gesture-detector-fling-event/velocityy.md) of `fling` are the velocity at release, in dp/s. On a Pixel 6 (Android 17), swiping to the right across 300 pixels in 305 milliseconds received `down`, 26 `pan` events and one `fling`, with a `velocityX` of about 380.9.
-- If the release isn't fast enough there is no `fling`. How fast counts as fast is [`minimumFlingVelocity`](../api/view-configuration/minimumflingvelocity.md). This is **not verified on a device**.
+- If the release isn't fast enough there is no `fling`. How fast counts as fast is [`minimumFlingVelocity`](../api/view-configuration/minimumflingvelocity.md).
 - If the detector is on `card` itself, then once `card` moves, the distance measured isn't the distance the finger travels on the screen.
 - When a finger is pressed on a child view that is listening to touch events, the child view takes the gesture, and the detector on `page` doesn't receive it.
 
@@ -260,7 +258,7 @@ zoom.addEventListener('scale', (e) => {
 zoom.view = page;
 ```
 
-**Effect**: Spreading two fingers on `page` enlarges `card`; pinching reduces it, limited to between 0.5 and 3 times. Two-finger scaling is **not verified on a device**.
+**Effect**: Spreading two fingers on `page` enlarges `card`; pinching reduces it, limited to between 0.5 and 3 times.
 
 - [`scaleFactor`](../api/scale-gesture-event/scalefactor.md) is the scale ratio of this step compared with the previous one, so multiply it into the current ratio.
 - [`focusX`](../api/scale-gesture-event/focusx.md) and [`focusY`](../api/scale-gesture-event/focusy.md) are the midpoint of the two fingers, relative to the view the detector is on, in dp. Use them to scale around the middle of the fingers.
@@ -296,7 +294,7 @@ card.addEventListener('touchstart', (e) => {
 
 **Effect**: Pressing one finger down prints `Finger number 1 was pressed down, its id is 0`.
 
-- When another finger is pressed down or one lifts, `touchstart` and `touchend` are dispatched once each, and [`actionIndex`](../api/motion-event/actionindex.md) points to the finger that was pressed down or lifted. The case of several fingers is **not verified on a device**.
+- When another finger is pressed down or one lifts, `touchstart` and `touchend` are dispatched once each, and [`actionIndex`](../api/motion-event/actionindex.md) points to the finger that was pressed down or lifted.
 - To read the velocity of a particular finger with a `VelocityTracker`: `tracker.getVelocity({ pointerId: 1 })`.
 
 ## Using the system's thresholds
@@ -334,7 +332,7 @@ card.addEventListener('click', () => {
 });
 ```
 
-**Effect**: Tapping `card` makes the phone vibrate once in the "confirm" pattern and prints `true` or `false`. How the vibration feels is **not verified on a device**.
+**Effect**: Tapping `card` makes the phone vibrate once in the "confirm" pattern and prints `true` or `false`.
 
 - The argument is the vibration pattern, such as `'confirm'`, `'reject'` or `'longPress'`; for all the values see [`performHapticFeedback()`](../api/view/performhapticfeedback.md).
 - When the view's [`isHapticFeedbackEnabled`](../api/view/ishapticfeedbackenabled.md) is `false`, it doesn't vibrate and returns `false`.

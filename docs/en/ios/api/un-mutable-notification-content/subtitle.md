@@ -31,7 +31,7 @@ content.subtitle = 'Order A1024';
 console.log(content.subtitle);
 ```
 
-**Result**: Prints `Order A1024`. The notification gets an extra line "Order A1024" below the title (**not verified in the simulator**).
+**Result**: Prints `Order A1024`. The notification gets an extra line "Order A1024" below the title.
 
 ## Corresponding iOS API
 

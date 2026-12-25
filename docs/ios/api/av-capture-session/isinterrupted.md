@@ -17,9 +17,8 @@ native: AVCaptureSession.isInterrupted
 | `false` | 没被打断 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 新建的会话是 `false`（实测）。
+- 新建的会话是 `false`。
 - 变成 `true` 时派发 [`interrupt`](interrupt-event.md)，变回 `false` 时派发 [`interruptend`](interruptend-event.md)。
-- 它真的变成 `true` 的情形**未在真机验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ session.addEventListener('interruptend', () => {
 });
 ```
 
-**效果**（**未在真机验证**）：会话被打断之后、打断结束时，输出 `打断结束了 false`。
+**效果**：会话被打断之后、打断结束时，输出 `打断结束了 false`。
 
 ## 对应的 iOS API
 

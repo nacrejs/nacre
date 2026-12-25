@@ -19,7 +19,7 @@ A string:
 
 - Readable and writable. The default is `'default'`.
 - After a view controller presented full screen sets it to `'lightContent'`, the status bar style changes accordingly (tested: [`statusBarManager.statusBarStyle`](../ui-status-bar-manager/statusbarstyle.md) becomes `'lightContent'`).
-- After a write, the runtime immediately tells the system to ask again. Which view controller the system asks is the same as for [`prefersStatusBarHidden`](prefersstatusbarhidden.md); the case inside a navigation controller is **not verified in the simulator**.
+- After a write, the runtime immediately tells the system to ask again. Which view controller the system asks is the same as for [`prefersStatusBarHidden`](prefersstatusbarhidden.md).
 
 Only view controllers created with `new UIViewController()`, `new UINavigationController()`, or `new UITabBarController()` can be written. System view controllers (alerts, the share sheet, the photo picker, the camera) cannot; writing it on them throws `TypeError`: in native development this setting cannot be changed on them either.
 

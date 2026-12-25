@@ -39,8 +39,6 @@ A reading from `now()` is a number of milliseconds with a fractional part, such 
 - **A reading isn't a date.** A single reading only tells you how long it's been since startup. To convert it to a date, add `performance.timeOrigin`.
 - **Precision is finer than 1 millisecond.** Readings have a fractional part and aren't rounded to milliseconds (measured). One read takes about 1 microsecond (measured), so the shortest measurable time is on the order of microseconds; smaller differences are meaningless.
 
-Whether readings keep increasing while the device sleeps or the app is suspended by the system is **not verified in the simulator**.
-
 ## Examples
 
 The following code measures how long a loop takes. It needs no UI and runs when written at the top level of `main.js`.

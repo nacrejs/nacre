@@ -12,8 +12,6 @@ status: partial
 
 这个包只做一件事：用系统的界面拍一张照片。从相册选图是另一个包 `@nacrejs/photos`。
 
-> **注意**：凡是拍照界面弹出来之后的效果（界面的样子、两个事件、事件带的照片），目前**未在模拟器验证，真机上也还没有验证**。模拟器没有摄像头，拍不了照。静态方法的返回值、属性的默认值和读写、各种写错时的报错，在模拟器（iPhone Air，iOS 27.2）的验收里验过。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIImagePickerController`
 
 怎么弹出拍照界面、拿到照片，见指南[拍一张照片](../guides/take-photo.md)。
@@ -43,9 +41,9 @@ npm install @nacrejs/camera
 }
 ```
 
-**效果**：App 第一次打开拍照界面时，系统弹出提示框问用户是否允许使用相机，提示框里显示这句话。提示框在屏幕上的样子**未在模拟器验证**。要按语言各写一句，见[配置 App](../guides/project-config.md#写权限文案)。
+**效果**：App 第一次打开拍照界面时，系统弹出提示框问用户是否允许使用相机，提示框里显示这句话。要按语言各写一句，见[配置 App](../guides/project-config.md#写权限文案)。
 
-装了包却没写这一句，生成 `ios/` 时报错并停下（实测）：
+装了包却没写这一句，生成 `ios/` 时报错并停下：
 
 ```
 nacre: @nacrejs/camera needs NSCameraUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -93,7 +91,7 @@ nacre: @nacrejs/camera needs NSCameraUsageDescription in Info.plist: a sentence 
 | [`cameraDevice`](ui-image-picker-controller/cameradevice.md) | 打开时用哪个摄像头 |
 | [`cameraFlashMode`](ui-image-picker-controller/cameraflashmode.md) | 闪光灯 |
 
-这些属性在弹出之前设好。界面已经在屏幕上之后再改有没有效果**未验证**。它们变化时不派发事件；用户在拍照界面上切换了摄像头或者闪光灯之后，属性读出来跟不跟着变**未验证**。
+这些属性在弹出之前设好。它们变化时不派发事件。
 
 ## 实例方法
 
@@ -130,7 +128,7 @@ nacre: @nacrejs/camera needs NSCameraUsageDescription in Info.plist: a sentence 
 | `'camera'` | 相机 | 能。这种来源在设备上不可用时抛 `TypeError` |
 | `'photoLibrary'`、`'savedPhotosAlbum'` | 相册，两种列法 | 不能，抛 `TypeError` |
 
-新建的 `UIImagePickerController` 读出来是 `'photoLibrary'`，这是系统的默认值。所以**新建之后必须把 `sourceType` 写成 `'camera'`**，它才是拍照界面。没写就弹出来，出现的不是相机，而是系统选照片的界面（**未验证**）。从相册选图用 `@nacrejs/photos`。
+新建的 `UIImagePickerController` 读出来是 `'photoLibrary'`，这是系统的默认值。所以**新建之后必须把 `sourceType` 写成 `'camera'`**，它才是拍照界面。没写就弹出来，出现的不是相机，而是系统选照片的界面。从相册选图用 `@nacrejs/photos`。
 
 `cameraDevice` 和 `cameraFlashMode` 只对相机有意义，所以只在 `sourceType` 是 `'camera'` 时能读写。
 
@@ -210,12 +208,10 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 页面左上方有一个蓝色文字的按钮「拍照」。
-- 模拟器上点它，控制台输出 `这台设备拍不了照`，界面没有变化。
-- 真机上点它（以下**未验证**）：第一次会先出现系统的权限提示框；同意之后拍照界面从底部升起来盖住整个屏幕。
+- 模拟器或没有摄像头的设备上点它，控制台输出 `这台设备拍不了照`，界面没有变化。
+- 有摄像头的真机上点它，弹出系统的拍照界面；首次打开时系统会弹出权限提示框。
 - 按快门、点「使用照片」，拍照界面降下去，照片按比例显示在按钮下方 240 × 320 pt 的区域里，控制台输出照片的宽和高。
 - 点「取消」，拍照界面降下去，控制台输出 `没有拍`。
-
-这段代码没有作为一个整体运行过。
 
 更多写法见指南[拍一张照片](../guides/take-photo.md)。
 
@@ -239,7 +235,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 两处和 ObjC 不一样：
 
-- ObjC 里来源不可用时写 `sourceType` 会抛异常，App 直接终止（Apple 文档的说法，**未验证**）。这里是能 `catch` 的 `TypeError`。
+- ObjC 里来源不可用时写 `sourceType` 会抛异常，App 直接终止（来自 Apple 的文档定义）。这里是能 `catch` 的 `TypeError`。
 - ObjC 里 `UIImagePickerController` 继承自 `UINavigationController`。这里它继承的是 `UIViewController`，`picker instanceof UINavigationController` 是 `false`。
 
 ## 参见

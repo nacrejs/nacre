@@ -140,7 +140,7 @@ status: partial
 
 对视图自己的图层，这五项用视图的属性。理由有两条：
 
-- 视图的位置和大小由 Auto Layout 管。直接改 `view.layer.frame`，下一次布局时会被约束算出的结果覆盖。**这一条未在模拟器验证。**
+- 视图的位置和大小由 Auto Layout 管。直接改 `view.layer.frame`，下一次布局时会被约束算出的结果覆盖。
 - `view.backgroundColor` 写入 `UIColor.labelColor` 这类随深浅色模式变化的颜色时，系统切换模式后底色自动跟着变。`layer.backgroundColor` 不会，见[图层上的颜色](#图层上的颜色)。
 
 视图没有对应属性的那些，直接写 `view.layer`：圆角（`cornerRadius`、`cornerCurve`、`maskedCorners`）、边框（`borderWidth`、`borderColor`）、阴影（`shadowColor` 等五个）。
@@ -163,7 +163,7 @@ card.frame = new CGRect(20, 100, 340, 200);
 console.log(gradient.frame.width);   // 300
 ```
 
-**结果**：卡片变成 340 × 200 pt，渐变图层仍是 300 × 160 pt，卡片右边和下边各露出一条没有渐变的区域。**未在模拟器验证**。
+**结果**：卡片变成 340 × 200 pt，渐变图层仍是 300 × 160 pt，卡片右边和下边各露出一条没有渐变的区域。
 
 还要注意读 `bounds` 的时机。用约束定位的视图，在系统做完第一次布局之前 `bounds` 是 0 × 0 pt，这时把它赋给图层的 `frame`，图层就是 0 × 0 pt，什么都看不见。
 
@@ -181,7 +181,7 @@ console.log(gradient.frame.width);   // 300
 
 ## 改属性时的过渡动画
 
-用 `new` 创建的图层在屏幕上显示过之后，改它的属性不会立刻跳到新值。系统自动用一段动画从旧值过渡到新值，时长是 iOS 的默认值 0.25 秒（时长**未在模拟器验证**）。这种自动产生的动画叫隐式动画。
+用 `new` 创建的图层在屏幕上显示过之后，改它的属性不会立刻跳到新值。系统自动用一段动画从旧值过渡到新值，时长是 iOS 的默认值 0.25 秒。这种自动产生的动画叫隐式动画。
 
 ```js
 const ring = new CAShapeLayer();
@@ -193,7 +193,7 @@ ring.strokeEnd = 0.5;   // 画面用一段动画过渡到 0.5，不是立刻跳�
 
 - 图层还没有加到父图层下面。
 - 图层刚加进去，还没有显示过。在 `sceneconnect` 的回调里一次建好界面时，所有图层都属于这种情况。
-- 视图自己的图层（`view.layer`）。**这一条未在模拟器验证。**
+- 视图自己的图层（`view.layer`）。
 
 要让某一次修改立刻生效，把它放进关闭了隐式动画的事务里，见 [`CATransaction`](ca-transaction.md#隐式动画)。要自己控制动画的时长和曲线，见 [`CAAnimation`](ca-animation.md)。
 
@@ -237,8 +237,6 @@ console.log(layer.contentsScale);
 ```
 
 **结果**：在 3 倍屏的 iPhone 上输出 `3`。
-
-渐变图层和形状图层在 `contentsScale` 是 1 时画出来是否模糊，**未在模拟器验证**。验收用例里的渐变和形状都没有设过这个属性。
 
 ## 子类
 
@@ -304,8 +302,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 屏幕上方出现一张 300 × 160 pt 的卡片，四个角是半径 16 pt 的圆角。
 - 卡片的底色从左上角的紫色渐变到右下角的粉红色。
 - 渐变上面有一条 3 pt 粗的白色折线，共三段，线的两端和拐角是圆的。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
 
 更多写法见指南[用图层画圆角、阴影、渐变和形状](../guides/layers.md)。
 

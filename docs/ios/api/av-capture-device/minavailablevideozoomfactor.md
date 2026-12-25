@@ -13,7 +13,7 @@ native: AVCaptureDevice.minAvailableVideoZoomFactor
 
 - 只读。给它赋值抛 `TypeError`。
 - iPhone 14 的后置摄像头上实测是 `1`。
-- 它由系统给出，没有变化事件。要用时再读。它在什么情况下会变**未在真机验证**。
+- 它由系统给出，没有变化事件。要用时再读。
 
 ## 示例
 

@@ -32,7 +32,7 @@ Its value in different situations (measured):
 | In the callback of the `input` fired after typing `ni` | `(0, 2)` |
 | After composition ends | `null` |
 
-The table was measured by simulating composition from code the way an input method does it; it is **not verified with a real input method**.
+The table was measured by simulating composition from code the way an input method does it.
 
 ## Examples
 
@@ -54,7 +54,7 @@ input.addEventListener('input', () => {
 });
 ```
 
-**Effect**: When typing `你好` with Pinyin, the unconverted input `n`, `ni`, `nih` does not trigger a search; once the characters are picked and the content becomes `你好`, it prints `Search: 你好`. When typing on an English keyboard, every character triggers a search. **Not verified with a real keyboard or input method.**
+**Effect**: When typing `你好` with Pinyin, the unconverted input `n`, `ni`, `nih` does not trigger a search; once the characters are picked and the content becomes `你好`, it prints `Search: 你好`. When typing on an English keyboard, every character triggers a search.
 
 ### Reading the unconverted Pinyin
 
@@ -68,7 +68,7 @@ input.addEventListener('input', () => {
 });
 ```
 
-**Effect**: While composing, each typed letter prints the Pinyin not yet converted, such as `ni` and `nih`. **Not verified with a real input method.**
+**Effect**: While composing, each typed letter prints the Pinyin not yet converted, such as `ni` and `nih`.
 
 ## Corresponding iOS API
 

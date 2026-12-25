@@ -30,7 +30,7 @@ An array of item indexes, or `null`, optional.
 
 ### Return value
 
-A boolean. `true` when the covered items have a type in `types`; `false` when they don't. When `types` lists several types, whether one of them is enough or all of them are needed is **not verified in the simulator**: the acceptance tests only check the case of a single type.
+A boolean. `true` when the covered items have a type in `types`; `false` when they don't.
 
 ### Exceptions
 

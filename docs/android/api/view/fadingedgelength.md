@@ -32,7 +32,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**效果**：`scroller` 放进页面后，渐隐从上下两边往里 32 dp。**未在真机验证。**
+**效果**：`scroller` 放进页面后，渐隐从上下两边往里 32 dp。
 
 ## 对应的 Android API
 

@@ -14,7 +14,7 @@ The string `'network'`.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change, and there is no change notification.
-- Less accurate than `'gps'`, and works indoors too. **Not verified on a device.**
+- Less accurate than `'gps'`, and works indoors too.
 - Whether the phone has this provider depends on the model; check with [`getProviders()`](getproviders.md).
 
 ## Examples

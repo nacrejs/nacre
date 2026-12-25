@@ -13,7 +13,7 @@ native: "androidx.recyclerview.widget.RecyclerView.OnScrollListener#onScrolled"
 
 - 只读。给它赋值抛 `TypeError`。
 - 是这一次的距离，不是滚到了哪里。要知道一共滚了多远，读列表的 [`horizontalScrollOffset`](../recycler-view/horizontalscrolloffset.md)，或者自己把每一次的 `dx` 加起来。
-- 正负和 [`scrollBy()`](../recycler-view/scrollby.md) 的 `dx` 是同一个方向。**未在真机验证。**
+- 正负和 [`scrollBy()`](../recycler-view/scrollby.md) 的 `dx` 是同一个方向。
 - 竖着排的列表上是 0：在 Pixel 6（Android 17）上，竖着的列表 `scrollBy(0, 320)` 之后收到的 `dx` 是 `0`。
 - 系统排完版、看得见的范围变了时，列表也派发一次 `scroll`，这时 `dx` 和 `dy` 都是 0。
 - 用 [`new`](constructor.md) 创建时没给，是 `0`。

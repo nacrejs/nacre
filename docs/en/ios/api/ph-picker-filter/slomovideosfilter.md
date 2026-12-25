@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.slomoVideosFilter;
 console.log(PHPickerFilter.slomoVideosFilter === PHPickerFilter.slomoVideosFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only slow-motion videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only slow-motion videos.
 
 ## Corresponding iOS API
 

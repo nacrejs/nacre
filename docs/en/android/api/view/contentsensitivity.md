@@ -24,7 +24,6 @@ One of the strings below:
 - Default: `'auto'`.
 - Only JS changes it, so there is no change event.
 - The system's own screen recorder doesn't hide them: the system's recorder is exempt from this protection (Pixel 6, Android 17).
-- Which views the system counts as sensitive under `'auto'`, and whether they are actually hidden while another App shares or records the screen, are **not verified on a device**.
 
 ### Invalid values
 
@@ -45,7 +44,7 @@ if ('contentSensitivity' in View.prototype) {
 }
 ```
 
-**Result**: From Android 15 the console prints `sensitive`; on older systems it prints nothing. Whether the code is hidden while the user shares the screen is **not verified on a device**.
+**Result**: From Android 15 the console prints `sensitive`; on older systems it prints nothing.
 
 ## Corresponding Android API
 

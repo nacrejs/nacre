@@ -23,7 +23,6 @@ native: "android.view.View#setScrollIndicators"
 - 可读：是。读出来的数组是冻结的，不能改；按写进去的顺序读回。
 - 可写：是。视图自由时也能写。要改，写一个新数组。
 - 默认值：`[]`：哪条边都不画。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -43,7 +42,7 @@ scroller.scrollIndicators = ['top', 'bottom'];
 console.log(scroller.scrollIndicators.join(','));
 ```
 
-**结果**：控制台输出 `top,bottom`。`scroller` 放进页面后，上面还有内容时上边有一条细线，下面还有内容时下边有一条。屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `top,bottom`。`scroller` 放进页面后，上面还有内容时上边有一条细线，下面还有内容时下边有一条。
 
 ## 对应的 Android API
 

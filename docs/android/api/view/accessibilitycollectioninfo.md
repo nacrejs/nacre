@@ -27,7 +27,6 @@ native: "android.view.accessibility.AccessibilityNodeInfo#setCollectionInfo"
 - **Android 15 以前**没有 `itemCount` 和 `importantForAccessibilityItemCount`：写了当成不认识的成员，不报错也不检查，读回的对象里没有这两个成员。
 - 一般的列表写 `rowCount` 是项数、`columnCount` 是 1；网格写行数和列数。
 - [`RecyclerView`](../recycler-view.md) 自己会按排列方式告诉读屏行数和列数，不用写；写了的话，以写的为准。
-- 写进去的值交给系统，在 Pixel 6（Android 17）上验过不报错；读屏念出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -62,7 +61,7 @@ months.accessibilityCollectionInfo = { rowCount: 12, columnCount: 1 };
 console.log(JSON.stringify(months.accessibilityCollectionInfo));
 ```
 
-**效果**：在 Android 17 上，控制台输出 `{"rowCount":12,"columnCount":1,"isHierarchical":false,"selectionMode":"none","itemCount":null,"importantForAccessibilityItemCount":null}`。读屏进入这一块时念它是一个 12 项的列表，停在「二月」上时念它是第 2 项。读屏里的样子**未在真机验证**。
+**效果**：在 Android 17 上，控制台输出 `{"rowCount":12,"columnCount":1,"isHierarchical":false,"selectionMode":"none","itemCount":null,"importantForAccessibilityItemCount":null}`。读屏进入这一块时念它是一个 12 项的列表，停在「二月」上时念它是第 2 项。
 
 ## 对应的 Android API
 

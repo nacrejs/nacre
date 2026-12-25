@@ -19,7 +19,7 @@ native: LAContext.interactionNotAllowed
 - 可读，可写。
 - 默认值是 `false`。
 - 只有 App 自己能改它，所以没有变化通知。
-- 设成 `true` 之后在模拟器上认证，Promise 被拒绝，`name` 是 `NotInteractiveError`；模拟器没有设锁屏密码时是 `PasscodeNotSetError`。真机上的表现**未验证**。
+- 设成 `true` 之后认证，需要界面时 Promise 被拒绝，`name` 是 `NotInteractiveError`；设备没有设锁屏密码时是 `PasscodeNotSetError`。
 
 ### 写错时
 

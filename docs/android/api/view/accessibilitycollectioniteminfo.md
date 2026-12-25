@@ -28,7 +28,6 @@ native: "android.view.accessibility.AccessibilityNodeInfo#setCollectionItemInfo"
 - 这一项选没选中、是不是标题，读屏从视图自己的 [`isSelected`](isselected.md) 和 [`isAccessibilityHeading`](isaccessibilityheading.md) 取，不在这里写。
 - **更老的系统**没有的成员（Android 13 以前的两个标题，Android 16 QPR2 以前的 `sortDirection`）当成不认识的成员：写了不报错也不检查，读回的对象里没有。
 - 列表的格子上，在 [`bindview`](../recycler-view/bindview-event.md) 里按 `position` 写。[`RecyclerView`](../recycler-view.md) 自己会按排列方式告诉读屏每个格子的位置；写了的话，以写的为准。
-- 写进去的值交给系统，在 Pixel 6（Android 17）上验过不报错；读屏念出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -65,7 +64,7 @@ list.addEventListener('bindview', (e) => {
 list.items = ['a', 'b', 'c'];
 ```
 
-**效果**：读屏停在第二个格子上时念它是列表的第 2 项。读屏里的样子**未在真机验证**。
+**效果**：读屏停在第二个格子上时念它是列表的第 2 项。
 
 ## 对应的 Android API
 

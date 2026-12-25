@@ -27,7 +27,6 @@ An object `{ ascent, descent, top, bottom, leading }`, or `null`. All five field
 - When it is written (not `null`), every line leaves at least `ascent` above the baseline and at least `descent` below it, whatever characters the line contains, and `isLocalePreferredLineHeightForMinimumUsed` has no effect. When the characters on a line are taller, the line follows the characters.
 - Numbers in the fields are converted as usual: `'4'` gives 4. Extra fields are ignored and are not read back.
 - It is a fixed dp value that doesn't follow the system's font size setting. When the view is put in an activity, it is converted to pixels with the activity's density, and the runtime converts it again when the user changes the display size.
-- How tall each line is on screen once it is written is **not verified on a device**.
 
 ### Invalid values
 
@@ -48,7 +47,7 @@ if ('minimumFontMetrics' in cell) {
 }
 ```
 
-**Result**: From Android 15 the console prints `{"ascent":-12,"descent":4,"top":-14,"bottom":5,"leading":0}`; on older systems it prints nothing. After being put in an activity, the line leaves at least 12 dp above the baseline and at least 4 dp below it. **Not verified on a device.**
+**Result**: From Android 15 the console prints `{"ascent":-12,"descent":4,"top":-14,"bottom":5,"leading":0}`; on older systems it prints nothing. After being put in an activity, the line leaves at least 12 dp above the baseline and at least 4 dp below it.
 
 ## Corresponding Android API
 

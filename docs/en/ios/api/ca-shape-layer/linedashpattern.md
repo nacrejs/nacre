@@ -30,7 +30,7 @@ shape.strokeColor = UIColor.systemGrayColor;
 shape.lineDashPattern = [6, 3];
 ```
 
-**Effect**: a gray dashed frame. Each dash is 6 pt long with 3 pt gaps. **Not verified in the simulator.**
+**Effect**: a gray dashed frame. Each dash is 6 pt long with 3 pt gaps.
 
 ## Corresponding iOS API
 

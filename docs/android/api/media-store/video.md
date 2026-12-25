@@ -19,7 +19,7 @@ native: android.provider.MediaStore.Video.Media
 - 可读：是。每次读到同一个对象。
 - 可写：否。给 `MediaStore.Video` 赋值抛 `TypeError`；对象是冻结的，给它的成员赋值也抛 `TypeError`。
 - App 运行期间不变，没有变化通知。
-- 这个集合里是视频文件。往里存视频**未在真机验证**。
+- 这个集合里是视频文件。
 
 ### `getContentUri()`
 

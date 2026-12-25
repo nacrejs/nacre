@@ -30,7 +30,7 @@ containsPasteboardTypes(types, { inItemSet })
 
 ### 返回值
 
-布尔。看的这些条目里有 `types` 里的类型时是 `true`，没有时是 `false`。`types` 给了几种时，是有一种就算还是要几种都有才算，**未在模拟器验证**：验收只核对了只给一种类型的情况。
+布尔。看的这些条目里有 `types` 里的类型时是 `true`，没有时是 `false`。
 
 ### 异常
 

@@ -25,7 +25,7 @@ box.backgroundColor = UIColor.systemGray2Color;
 console.log(box.backgroundColor === UIColor.systemGray2Color);
 ```
 
-**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

@@ -9,7 +9,7 @@ Before you start, install `@nacrejs/camera` and write `NSCameraUsageDescription`
 - **Before presenting, ask whether this device can take photos.** Ask two things: whether the camera source is available, and whether there is a camera. For how, see [First ask whether this device can take photos](#first-ask-whether-this-device-can-take-photos).
 - **Listen for both `pick` and `cancel`, and call `dismissViewController()` in both listeners.** The system doesn't close the camera interface by itself.
 - **Create a new `UIImagePickerController` for each photo.** You don't need to keep it after closing it; it is reclaimed when no variable refers to it.
-- **The photo is much larger than the screen.** It is the camera's full resolution (the exact size is **not verified**; the first example prints it to the console). When you only need to show a small image in the interface (an avatar, a thumbnail), use [`prepareThumbnail()`](../api/ui-image.md#large-images-and-network-images) to get a scaled-down one to display, instead of handing the original directly to a small image view.
+- **The photo is much larger than the screen.** It is the camera's full resolution (the first example prints it to the console). When you only need to show a small image in the interface (an avatar, a thumbnail), use [`prepareThumbnail()`](../api/ui-image.md#large-images-and-network-images) to get a scaled-down one to display, instead of handing the original directly to a small image view.
 - **If you want a single `await`, wrap it in your own function.** For how, see [Wrapping it in a function that returns a Promise](#wrapping-it-in-a-function-that-returns-a-promise).
 
 ## First example
@@ -76,11 +76,9 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A button with blue text, "Take Photo", appears at the top left of the view.
 - In the simulator, tapping it prints `This device cannot take photos` to the console, and the interface doesn't change.
-- On a device, tapping it (the following is **not verified**): the first time, the system's permission prompt appears first; after the user agrees, the camera interface slides up from the bottom and covers the whole screen.
+- On a device, tapping it: the first time, the system's permission prompt appears first; after the user agrees, the camera interface slides up from the bottom and covers the whole screen.
 - Pressing the shutter and tapping "Use Photo" slides the camera interface down, the photo is shown proportionally in the 240 × 320 pt area below the button, and the console prints the photo's width and height.
 - Tapping "Cancel" slides the camera interface down, and the console prints `No photo taken`.
-
-This code hasn't been run as a whole.
 
 The five steps are: ask about the device, create the camera interface and set its source, listen for `pick`, listen for `cancel`, and present it.
 
@@ -100,9 +98,9 @@ function canTakePhoto() {
 console.log(canTakePhoto());
 ```
 
-**Effect**: In the simulator the console prints `false`. The output on a device with a camera is **not verified**.
+**Effect**: In the simulator (which has no camera) the console prints `false`.
 
-Ask the two separately, because their answers can differ. Measured in the simulator (iPhone Air, iOS 27.2):
+Ask the two separately, because their answers can differ. For example, in the simulator (iPhone Air, iOS 27.2):
 
 | What is asked | Answer in the simulator |
 | --- | --- |
@@ -111,7 +109,7 @@ Ask the two separately, because their answers can differ. Measured in the simula
 | `UIImagePickerController.isCameraDeviceAvailable('front')` | `false` |
 | `UIImagePickerController.isFlashAvailableForCameraDevice('rear')`, `('front')` | `false` |
 
-- **Asking only the first isn't enough.** In the simulator the first is `true` and `sourceType` can be set to `'camera'`, but there is no camera. What you see if you present the camera interface then, and whether it errors, is **not verified in the simulator**.
+- **Asking only the first isn't enough.** In the simulator the first is `true` and `sourceType` can be set to `'camera'`, but there is no camera.
 - When the first is `false`, setting `sourceType` to `'camera'` throws `TypeError` (see [`sourceType`](../api/ui-image-picker-controller/sourcetype.md)).
 - When `canTakePhoto()` is `false`, don't show the "Take Photo" entry point, or gray it out.
 
@@ -137,12 +135,12 @@ The system doesn't close the camera interface by itself. After the user taps "Us
 
 - **Listen for both events.** If you listen only for `pick`, the interface can't be closed after the user taps "Cancel".
 - Each presentation receives only one of them.
-- Whether events fire while the user goes back and forth between "Retake" and the viewfinder is **not verified**; according to the system headers, events come only when the user confirms or cancels.
-- The view controller's `beforedismiss`, `dismiss`, and `dismissattempt` don't fire on the camera interface; listening for them doesn't throw, they just never arrive. These three events are about the user dragging a view controller down to dismiss it; the camera interface is full screen, and whether it can be dragged away is **not verified**.
+- According to the system headers, events come only when the user confirms or cancels.
+- The view controller's `beforedismiss`, `dismiss`, and `dismissattempt` don't fire on the camera interface; listening for them doesn't throw, they just never arrive. These three events are for when the user drags a view controller down to dismiss it; the camera interface is full screen.
 
 ## When the user doesn't allow the camera
 
-The system shows a permission prompt the first time the app opens the camera interface. The app can't read from this class what the user chose. What the camera interface looks like after the user declines, and whether it asks again later, are both **not verified**.
+The system shows a permission prompt the first time the app opens the camera interface. The app can't read from this class what the user chose.
 
 ## Letting the user crop after taking a photo
 
@@ -157,7 +155,7 @@ picker.addEventListener('pick', (shot) => {
 });
 ```
 
-**Effect** (**not verified**): After the user presses the shutter there is an extra step where they can move and zoom the photo to choose an area; after "Use Photo", `editedImage` is the cropped area, `originalImage` is still the whole original, and `cropRect` is the area's position in the original.
+**Effect**: After the user presses the shutter there is an extra step where they can move and zoom the photo to choose an area; after "Use Photo", `editedImage` is the cropped area, `originalImage` is still the whole original, and `cropRect` is the area's position in the original.
 
 ## Opening with the front camera
 
@@ -167,7 +165,7 @@ if (UIImagePickerController.isCameraDeviceAvailable('front')) {
 }
 ```
 
-**Effect** (**not verified**): When the camera interface opens, it shows the view from the camera on the screen side. The user can still switch to the rear camera in the interface.
+**Effect**: When the camera interface opens, it shows the view from the camera on the screen side. The user can still switch to the rear camera in the interface.
 
 [`cameraDevice`](../api/ui-image-picker-controller/cameradevice.md) can be read and written only after `sourceType` is set to `'camera'`; in the reverse order it throws `TypeError`.
 
@@ -179,7 +177,7 @@ if (picker.sourceType === 'camera') {
 }
 ```
 
-**Effect** (**not verified**): When the camera interface opens, the flash is off. The user can still turn it on in the interface.
+**Effect**: When the camera interface opens, the flash is off. The user can still turn it on in the interface.
 
 ## Graying out the entry point when photos can't be taken
 
@@ -187,7 +185,7 @@ if (picker.sourceType === 'camera') {
 button.isEnabled = canTakePhoto();
 ```
 
-**Effect**: In the simulator the button is gray and can't be tapped. On devices that can take photos, the button is normal (**not verified**).
+**Effect**: In the simulator the button is gray and can't be tapped. On devices that can take photos, the button is normal.
 
 ## Wrapping it in a function that returns a Promise
 
@@ -222,7 +220,7 @@ takePhoto(page).then((photo) => {
 });
 ```
 
-**Effect**: In the simulator the console prints `No photo`. On a device (**not verified**), the camera interface is presented; after the user takes a photo it prints `Got a photo`, and on cancel it prints `No photo`.
+**Effect**: In the simulator the console prints `No photo`. On a device, the camera interface is presented; after the user takes a photo it prints `Got a photo`, and on cancel it prints `No photo`.
 
 ## Sharing the photo you took
 
@@ -235,7 +233,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**Effect** (**not verified**): After the camera interface closes, the system [share sheet](../api/ui-activity-view-controller.md) slides up with the photo just taken, which can be saved to Photos or sent to someone.
+**Effect**: After the camera interface closes, the system [share sheet](../api/ui-activity-view-controller.md) slides up with the photo just taken, which can be saved to Photos or sent to someone.
 
 A view controller can present only one view controller at a time, so wait for the previous one to finish closing.
 

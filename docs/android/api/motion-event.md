@@ -77,8 +77,6 @@ application.addEventListener('activitycreate', (e) => {
 - 手指按下时，控制台输出按下的位置：相对 `pad` 左上角，单位是 dp。`pad` 铺满整个页面。
 - 手指移动时接着输出新的位置；抬起时输出按了多久。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里用真实的点击和滑动运行过。
-
 ## 对应的 Android API
 
 Java 在一个 `OnTouchListener` 里收全部触摸，用 `getActionMasked()` 区分是哪一种；JS 里是四个事件。

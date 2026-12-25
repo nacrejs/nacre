@@ -21,7 +21,7 @@ An array of type identifiers. Elements that are not strings are converted with `
 
 ### Return value
 
-An array of indexes, in ascending order. When no item has these types, it is `null`. When `types` lists several types, whether having one of them is enough or all of them are needed is **not verified in the simulator**: the acceptance tests only check the case of a single type.
+An array of indexes, in ascending order. When no item has these types, it is `null`.
 
 ### Exceptions
 

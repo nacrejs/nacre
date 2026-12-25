@@ -14,7 +14,6 @@ A number, with no unit; it is a multiplier.
 - Readable and writable.
 - The default is `1`.
 - 2 is double speed, halving the duration. 0 stops it.
-- The effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -30,7 +29,7 @@ fade.duration = 1;
 fade.speed = 2;
 ```
 
-**Effect**: After it is added to a layer, the fade-out finishes in 0.5 seconds. **Not verified in the simulator.**
+**Effect**: After it is added to a layer, the fade-out finishes in 0.5 seconds.
 
 ## Corresponding iOS API
 

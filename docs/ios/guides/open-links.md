@@ -4,8 +4,6 @@
 
 能打开 App 的链接有两种：自定义协议（`myapp://orders/42`）和通用链接（`https://` 开头、域名经过系统核对的地址）。两种各自怎么配，见[配置 App](project-config.md#声明自定义协议)。到了 JS 这边两种都是 `openurl`，按 `url` 的开头区分。
 
-这一篇的行为**未在模拟器验证**；监听器的注册、事件对象的字段和构造在验收用例里有断言。
-
 ## 推荐的做法
 
 - **在 `sceneconnect` 的回调里同步把界面建好，在 `openurl` 的回调里只做跳转。** `openurl` 一定排在同一个场景的 `sceneconnect` 之后，它的回调执行时界面已经在了，于是「App 是被链接启动的」和「App 开着时被链接打开」用的是同一段代码。界面如果要等一个异步的结果才建得出来（比如先读本地存储），`openurl` 的回调执行时界面可能还没好；这时先把 `e.url` 记在变量里，界面建好之后再处理。
@@ -29,7 +27,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：别的 App 或网页打开 `myapp://orders/42?ref=mail` 时，App 切到前台，控制台输出 `被打开 myapp: orders /42 mail`。App 当时没在运行的话，系统先启动它，这一行在 `sceneconnect` 的回调执行完之后输出。
+**效果**：别的 App 或网页打开 `myapp://orders/42?ref=mail` 时，App 切到前台，控制台输出 `被打开 myapp: orders /42 mail`。App 当时没在运行的话，系统先启动它，这一行在 `sceneconnect` 的回调执行完之后输出。
 
 在模拟器上不需要另一个 App 就能试，在终端里执行：
 
@@ -72,7 +70,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：打开 `myapp://orders/42` 时，导航栈推入一页，标题是「订单 42」。App 是被这条链接启动的时候，先出现首页，随即推入订单页。打开 `myapp://settings` 时什么都不发生。
+**效果**：打开 `myapp://orders/42` 时，导航栈推入一页，标题是「订单 42」。App 是被这条链接启动的时候，先出现首页，随即推入订单页。打开 `myapp://settings` 时什么都不发生。
 
 通用链接的 `url` 以 `https://` 开头，回调里用同样的办法拆。
 

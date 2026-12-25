@@ -12,8 +12,6 @@ A progress bar doesn't advance on its own. It shows the value the app writes to 
 
 A progress bar is a [view](ui-view.md): position, width, hiding, and opacity come from `UIView`. It isn't a control: the user can't drag it, and it fires no events.
 
-The values and state changes on this page and its member pages (height, defaults, value ranges) were measured in the simulator (iPhone Air, iOS 27.2). How it looks on screen (colors, animation, how images are laid out) is **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIProgressView`
 
 For how to show a task's progress, see the guide [Showing loading and progress](../guides/loading-and-progress.md).
@@ -128,8 +126,6 @@ application.addEventListener('sceneconnect', (e) => {
 - After five seconds the whole line is blue, and it stops.
 
 The safe area is the region of the screen not covered by the notch, the rounded corners, or the home indicator at the bottom; see [`UIView`'s safe area](ui-view.md#safe-area).
-
-This code has not been run as a whole in the simulator.
 
 For more patterns, see the guide [Showing loading and progress](../guides/loading-and-progress.md).
 

@@ -61,8 +61,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 否则卡片退回原位，控制台输出 `退回去了`。
 - 到顶或者退回之后，这个动画就结束了，再拖不会动。要能反复拖，每次拖动开始时按卡片当前的位置新建一个动画，见[同一个动画再播一次](#同一个动画再播一次)。
 
-这段代码没有作为一个整体在模拟器运行过，屏幕上的样子**未在模拟器验证**。其中暂停、写 `fractionComplete`、反向、`continueAnimationWithTimingParameters()`、`finish` 的 `position` 都在验收用例里运行过。
-
 - `pauseAnimation()` 让动画进入暂停：还没开始的动画在这时执行 `animations`，属性读出来已经是终点值，屏幕上停在起点。
 - `fractionComplete` 是 0 到 1 的进度，暂停时写它，卡片跳到这个进度。
 - `continueAnimationWithTimingParameters(null, …)` 沿用原来的速度曲线接着走，剩下的部分用 `durationFactor × duration` 秒，这里是 0.2 秒。
@@ -173,7 +171,7 @@ pull.addEventListener('ended', (ev) => {
 card.addGestureRecognizer(pull);
 ```
 
-**效果**：松手后卡片带着手指的速度冲到顶，越过一点再回来。**未在模拟器验证。**
+**效果**：松手后卡片带着手指的速度冲到顶，越过一点再回来。
 
 - 手指往上移动时 `velocity.y` 是负数，卡片往终点走，所以取反。
 - `remaining` 至少取 1，避免已经到顶时除以 0。

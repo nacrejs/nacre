@@ -9,7 +9,7 @@ native: UISpringTimingParameters.initialVelocity
 
 ## 值
 
-[`CGVector`](../cg-vector.md)。单位是「每秒走完全程的几倍」：1 表示照这个速度，1 秒正好走完全程。`dx`、`dy` 是横、纵两个方向上的初速度。两个分量怎么作用到各个属性上来自 iOS 的定义，**未在模拟器验证**。
+[`CGVector`](../cg-vector.md)。单位是「每秒走完全程的几倍」：1 表示照这个速度，1 秒正好走完全程。`dx`、`dy` 是横、纵两个方向上的初速度。两个分量怎么作用到各个属性上来自 iOS 的文档定义。
 
 - 只读。
 - 默认值是 (0, 0)（实测）。

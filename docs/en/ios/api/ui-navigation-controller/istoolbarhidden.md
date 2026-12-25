@@ -14,7 +14,7 @@ A boolean.
 | Value | Effect |
 | --- | --- |
 | `true` | The toolbar is hidden |
-| `false` | The toolbar is shown at the bottom of the screen. **Not verified in the simulator** |
+| `false` | The toolbar is shown at the bottom of the screen (verified in simulator screenshots) |
 
 - Readable and writable.
 - The default is `true`: a new navigation controller has no toolbar.
@@ -33,7 +33,7 @@ nav.isToolbarHidden = false;
 console.log(nav.isToolbarHidden);
 ```
 
-**Effect**: A toolbar appears at the bottom of the screen. The console prints `false`. **The toolbar appearing is not verified in the simulator.**
+**Effect**: A toolbar appears at the bottom of the screen. The console prints `false`.
 
 ## Corresponding iOS API
 

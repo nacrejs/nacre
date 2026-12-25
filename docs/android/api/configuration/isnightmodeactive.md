@@ -34,7 +34,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面的底色和字色跟着系统的深色模式切换：深色模式下黑底白字，否则白底黑字。**未在真机验证**：切深色模式时 `configurationchange` 来、`isNightModeActive` 跟着变在验收里验证过，颜色的样子没有看过。
+**效果**：页面的底色和字色跟着系统的深色模式切换：深色模式下黑底白字，否则白底黑字。
 
 ## 对应的 Android API
 

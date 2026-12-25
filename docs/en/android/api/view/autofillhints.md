@@ -40,7 +40,6 @@ The names Android defines:
 
 - Autofill services also understand other names, such as the ones AndroidX defines: `'newPassword'` (a new password set when signing up or changing the password) and `'smsOTPCode'` (a verification code sent by SMS). Whether a service understands a name is up to the service.
 - Writing it on a view the service doesn't look at has no use; see [`importantForAutofill`](importantforautofill.md).
-- What the service offers and fills in once the names are written is **not verified on a device**.
 
 ### Invalid values
 
@@ -60,7 +59,7 @@ password.autofillHints = ['password'];
 console.log(JSON.stringify(account.autofillHints), Object.isFrozen(account.autofillHints));
 ```
 
-**Result**: The console prints `["username","emailAddress"] true`. Once the two text fields are put in an activity, the service knows which one takes the account and which one takes the password; this is **not verified on a device**.
+**Result**: The console prints `["username","emailAddress"] true`. Once the two text fields are put in an activity, the service knows which one takes the account and which one takes the password.
 
 ```js
 const field = new EditText();

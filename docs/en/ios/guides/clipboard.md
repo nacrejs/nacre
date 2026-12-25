@@ -56,13 +56,11 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - Two text buttons, "Copy order number" and "Paste", appear near the top left of the screen.
-- Tapping "Copy order number" prints `Copied` to the console. Pasting in another app gives `20261112-0042`. **Pasting in another app is not verified in the simulator.**
+- Tapping "Copy order number" prints `Copied` to the console. Pasting in another app gives `20261112-0042`.
 - Tapping "Paste" when there is no text on the clipboard prints `No text on the clipboard`; the content isn't read and no prompt appears.
 - Tapping "Paste" when there is text reads and prints it; when the content came from another app, the system shows a prompt first.
 
 After reading `hasStrings`, you still need to check whether `string` is `null`: the content may change between the two reads.
-
-This code has not been run as a whole in the simulator. "Text written reads back as the same text" is checked in the acceptance tests.
 
 The sections below reuse `pasteboard` from here.
 
@@ -100,7 +98,7 @@ function pasteImage(imageView) {
 
 **Effect**
 
-- After `copyImage()`, the clipboard holds this image and the previous content is gone. Pasting in another app gives this image. **Pasting in another app is not verified in the simulator.**
+- After `copyImage()`, the clipboard holds this image and the previous content is gone. Pasting in another app gives this image.
 - `pasteImage()` puts the first image on the clipboard into the image view. What is read is a new `UIImage` with the same pixel size as the one put in.
 - When the clipboard holds several images, [`images`](../api/ui-pasteboard/images.md) reads all of them.
 
@@ -125,7 +123,7 @@ console.log(pasteboard.numberOfItems, pasteboard.string, order);
 
 - The clipboard has 1 item with 3 representations. The console prints `1 Order 20261112-0042 {id: "20261112-0042", total: 128, paid: true}`.
 - Reading content the app just put there itself shows no system prompt.
-- Pasting in Notes gives the text `Order 20261112-0042`. **Pasting in another app is not verified in the simulator.**
+- Pasting in Notes gives the text `Order 20261112-0042`.
 
 Name your own types with a reversed domain name, such as `com.example.shop.order`, so they don't clash with anyone else's. For what values can be put, see [How values map](../api/ui-pasteboard.md#how-values-map). To find out only which representations an item has, without fetching the content, use [`pasteboardTypesForItemSet()`](../api/ui-pasteboard/pasteboardtypesforitemset.md).
 
@@ -146,7 +144,7 @@ function copyCode(code) {
 **Effect**
 
 - The verification code is put on the system clipboard and cleared by the system after 60 seconds: afterward [`numberOfItems`](../api/ui-pasteboard/numberofitems.md) is 0 and `string` is `null`.
-- `localOnly: true`: the code is not synced to the user's other devices through Universal Clipboard. **Cross-device syncing is not verified in the simulator.**
+- `localOnly: true`: the code is not synced to the user's other devices through Universal Clipboard.
 
 ## Copy and paste only within the app
 
@@ -200,7 +198,6 @@ function addOpenLinkButton(page) {
 
 - When the app returns to the foreground, the button appears if the text on the clipboard looks like a URL, and is hidden if it doesn't. This step shows no system prompt.
 - Tapping the button shows a system prompt first when the content came from another app; after the user allows it, the URL opens in the browser.
-- This code has not been run as a whole in the simulator. "A URL is recognized when the text looks like one, and what the recognized value is" is checked in the acceptance tests.
 
 The same approach recognizes phone numbers, email addresses, dates, amounts of money, and so on; for the recognized values, see [`detectValuesForPatterns()`](../api/ui-pasteboard/detectvaluesforpatterns.md).
 

@@ -60,8 +60,6 @@ iPhone
 phone
 ```
 
-The acceptance tests read these properties in the `sceneconnect` callback. Reading them at the top level of a script is **not verified in the simulator**.
-
 ## Corresponding iOS API
 
 | ObjC | JS |

@@ -13,7 +13,7 @@ native: UISceneSession.persistentIdentifier
 
 - 只读。给它赋值抛 `TypeError`。
 - 由系统决定，不会变，所以没有变化通知。
-- 场景被销毁重建后保持不变。**未在模拟器验证。**
+- 场景被销毁重建后保持不变。
 
 ## 示例
 
@@ -26,7 +26,7 @@ application.addEventListener('scenedisconnect', (e) => {
 });
 ```
 
-**效果**：场景接入时输出一行 `接入: …`。`scenedisconnect` 的派发**未在模拟器验证**。
+**效果**：场景接入时输出一行 `接入: …`。
 
 ## 对应的 iOS API
 

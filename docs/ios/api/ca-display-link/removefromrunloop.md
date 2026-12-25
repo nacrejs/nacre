@@ -37,7 +37,7 @@ removeFromRunLoop(runLoop[, { forMode }])
 ## 说明
 
 - 加过的 `forMode` 全部取消之后不再回调，它也可以被回收。
-- 和 [`invalidate()`](invalidate.md) 不同，取消之后还能再 `addToRunLoop()`。**未在模拟器验证。**
+- 和 [`invalidate()`](invalidate.md) 不同，取消之后还能再调 `addToRunLoop()` 恢复派发 `tick`。
 
 ## 示例
 
@@ -47,7 +47,7 @@ link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 link.removeFromRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 ```
 
-**效果**：不再派发 `tick`。**未在模拟器验证。**
+**效果**：不再派发 `tick`。
 
 ## 对应的 iOS API
 

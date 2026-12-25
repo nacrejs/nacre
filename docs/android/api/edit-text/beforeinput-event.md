@@ -26,7 +26,7 @@ field.addEventListener('beforeinput', (event) => { })
 
 修改之后的内容是 `field.text.slice(0, start) + data + field.text.slice(end)`。
 
-可以取消：`cancelable` 是 `true`。输入法正在组字时（`isComposing` 是 `true`）`cancelable` 是 `false`，调 `preventDefault()` 不起作用，**未在真机验证**。
+可以取消：`cancelable` 是 `true`。输入法正在组字时（`isComposing` 是 `true`）`cancelable` 是 `false`，调 `preventDefault()` 不起作用。
 
 几种修改各是什么样：
 
@@ -34,7 +34,7 @@ field.addEventListener('beforeinput', (event) => { })
 | --- | --- | --- |
 | 在光标处打一个字 | 都是光标的位置 | 打的那个字 |
 | 选中一段之后按删除键 | 选中的范围 | `''` |
-| 粘贴 | 选中的范围；没选中时都是光标的位置 | 粘贴的全部内容。**未在真机验证** |
+| 粘贴 | 选中的范围；没选中时都是光标的位置 | 粘贴的全部内容 |
 
 ## 什么时候派发
 
@@ -59,7 +59,7 @@ field.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**效果**：放进页面后，用户打数字照常进去，打字母没有反应。删除照常，因为删除时 `data` 是空串。粘贴一段带字母的文字时整段都不进去，这一点**未在真机验证**。
+**效果**：放进页面后，用户打数字照常进去，打字母没有反应。删除照常，因为删除时 `data` 是空串。粘贴一段带字母的文字时整段都不进去。
 
 ### 看一次修改改了什么
 

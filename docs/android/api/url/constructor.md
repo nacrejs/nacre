@@ -40,7 +40,7 @@ new URL(url[, base])
 
 类型检查查不出相对地址的错误：`new URL('/x')` 在类型上合法，运行时才抛。地址来自用户输入或服务器返回、不确定是否合法时，用 [`URL.canParse()`](canparse.md) 或 [`URL.parse()`](parse.md)。
 
-地址里的反斜杠当作 `/`：`https://a.com\evil.com` 解析成功，`host` 是 `a.com`，`pathname` 是 `/evil.com`。非 ASCII 的域名转成 `xn--` 开头的形式，见 [`hostname`](hostname.md)。**未在真机验证。**
+地址里的反斜杠当作 `/`：`https://a.com\evil.com` 解析成功，`host` 是 `a.com`，`pathname` 是 `/evil.com`。非 ASCII 的域名转成 `xn--` 开头的形式，见 [`hostname`](hostname.md)。
 
 ## 示例
 

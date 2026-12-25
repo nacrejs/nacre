@@ -50,7 +50,7 @@ nav.showViewController(detail);
 console.log(nav.viewControllers.length, nav.topViewController === detail);
 ```
 
-**结果**：输出 `2 true`。屏幕上带动画切到 `detail`，**动画未在模拟器验证。**
+**结果**：输出 `2 true`。屏幕上带动画切到 `detail`。
 
 ## 对应的 iOS API
 

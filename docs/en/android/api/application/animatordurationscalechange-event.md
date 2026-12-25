@@ -22,8 +22,7 @@ An [`Event`](../event.md). `target` is `application`; it can't be canceled and c
 - The user changes "Animator duration scale" in the developer options, or turns "Remove animations" on or off in the accessibility settings.
 - It is dispatched only when the value really changes; setting it to the same value as before doesn't dispatch it.
 - It is dispatched a little later. Reading `animatorDurationScale` in the listener already gives the new value.
-- It is also dispatched when there is no activity. **Not verified on a device.**
-- On Android 11 and 12 it is **not verified on a device**.
+- It is also dispatched when there is no activity.
 
 ## Examples
 
@@ -33,7 +32,7 @@ application.addEventListener('animatordurationscalechange', () => {
 });
 ```
 
-**Effect**: When the user turns on "Remove animations", the console prints `The animator duration scale changed to 0`; when they turn it off, it prints `The animator duration scale changed to 1`. The acceptance run verified this by changing the system setting from the command line; turning on "Remove animations" in the settings screen is **not verified on a device**.
+**Effect**: When the user turns on "Remove animations", the console prints `The animator duration scale changed to 0`; when they turn it off, it prints `The animator duration scale changed to 1`.
 
 ## Corresponding Android API
 

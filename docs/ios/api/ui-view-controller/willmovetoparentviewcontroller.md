@@ -33,7 +33,7 @@ willMoveToParentViewController(parent)
 
 - 加入时不用自己调：[`addChildViewController()`](addchildviewcontroller.md) 会自动调 `willMoveToParentViewController(parent)`。
 - 移除时**要自己调** `willMoveToParentViewController(null)`，写在 [`removeFromParentViewController()`](removefromparentviewcontroller.md) 之前。
-- 这个通知是发给系统的，JS 里收不到它：页面上没有对应的事件。漏掉它的后果**未在模拟器验证**。
+- 这个通知是发给系统的，JS 里收不到它：页面上没有对应的事件。
 
 ## 示例
 

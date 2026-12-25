@@ -18,7 +18,7 @@ A boolean.
 
 - Readable and writable.
 - The default is `false`.
-- The effect of setting it to `true` is **not verified in the simulator**.
+- When set to `true` and laid out, the subview inherits larger `directionalLayoutMargins` from its superview.
 - Written values are converted with `Boolean()`: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
 
 ## Examples

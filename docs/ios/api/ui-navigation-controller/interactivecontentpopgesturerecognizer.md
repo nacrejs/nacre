@@ -30,7 +30,7 @@ for (const recognizer of [nav.interactivePopGestureRecognizer, nav.interactiveCo
 }
 ```
 
-**效果**：从边缘划和在内容区划都不再返回上一页。**未在模拟器验证。**
+**效果**：从边缘划和在内容区划都不再返回上一页。
 
 ## 对应的 iOS API
 

@@ -24,7 +24,6 @@ view.addEventListener('accessibilityblur', (event) => { })
 - It does not fire on the spot of the focus leaving: listeners run only after the currently running code has finished. When a listener runs, [`isAccessibilityFocused`](isaccessibilityfocused.md) is already `false`.
 - It fires only for the view the screen reader left, not for its parent view. It never fires while the screen reader is off.
 - Listeners can be added while the view is free, and start receiving the event once it is in an activity.
-- Firing triggered by code removing the focus was verified on a Pixel 6 (Android 17) with the screen reader on; firing triggered by the user swiping away is **not verified on a device**.
 
 ## Examples
 

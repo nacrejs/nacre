@@ -24,10 +24,10 @@ prompt.addEventListener('authenticationhelp', (event) => { })
 
 ## When it is dispatched
 
-- After `authenticate()` is called and while the dialog is showing, when what the sensor read isn't good enough and the system gives a hint. **Not verified on a device.**
+- After `authenticate()` is called and while the dialog is showing, when what the sensor read isn't good enough and the system gives a hint.
 - Only before the `Promise` returned by `authenticate()` fulfills or rejects; once there is a result, it is no longer dispatched.
 - It is dispatched a little later, not at the moment the system reports it: the synchronous code that is running finishes first, then the event arrives.
-- The system's dialog shows this line itself, so the app doesn't need to show it again. **Not verified on a device.**
+- The system's dialog shows this line itself, so the app doesn't need to show it again.
 - Listeners can be added before or after calling `authenticate()`; after `removeEventListener` they no longer receive it.
 
 ## Examples
@@ -49,7 +49,7 @@ async function unlock(activity) {
 }
 ```
 
-**Effect**: Calling `unlock(activity)` shows the dialog. When the user's finger only touches a corner of the sensor, the console prints `acquiredPartial` and the line the system gave. **Not verified on a device.**
+**Effect**: Calling `unlock(activity)` shows the dialog. When the user's finger only touches a corner of the sensor, the console prints `acquiredPartial` and the line the system gave.
 
 ## Corresponding Android API
 

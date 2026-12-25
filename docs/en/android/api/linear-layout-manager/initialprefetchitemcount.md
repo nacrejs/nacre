@@ -15,7 +15,6 @@ An integer, 0 or greater.
 - Writable: yes. It can be written at any time, and what you read back is the truncated value. The value is converted with `Number()`, and a fractional number is truncated toward zero: `4.5` gives 4.
 - Default: `2`.
 - It only matters for a list nested inside another list, for example a horizontal list in each row of a vertical list.
-- The effect is **not verified on a device**.
 
 ### Invalid values
 

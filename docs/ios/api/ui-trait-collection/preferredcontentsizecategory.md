@@ -19,8 +19,7 @@ native: UITraitCollection.preferredContentSizeCategory
 | `'accessibilityMedium'`、`'accessibilityLarge'`、`'accessibilityExtraLarge'`、`'accessibilityExtraExtraLarge'`、`'accessibilityExtraExtraExtraLarge'` | 「辅助功能」里才能选到的更大的五档 |
 | `'unspecified'` | 没有指定 |
 
-- 用户在 App 运行期间改了文字大小，视图、页面、场景派发 `traitchange`，这一点在模拟器上核对过。
-- 模拟器上切到过的最大一档是 `extraExtraLarge`。`accessibility` 开头的几档**未在模拟器验证**。
+- 用户在 App 运行期间改了文字大小，视图、页面、场景派发 `traitchange`。
 - 在模拟器里改文字大小：终端执行 `xcrun simctl ui booted content_size extra-extra-large`。
 
 - 只读。给它赋值抛 `TypeError`。

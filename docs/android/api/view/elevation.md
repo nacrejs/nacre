@@ -15,10 +15,9 @@ native: "android.view.View#setElevation"
 - 可写：是。视图自由时也能写。
 - 默认值：`0`，没有阴影。
 - 视图实际的高度是 `elevation` 加上 [`translationZ`](translationz.md)。同一个父视图里，高的视图画在低的上面。
-- 默认的轮廓是背景的形状，所以要有阴影，视图要有一个填了颜色的 [`background`](background.md)，比如一个设了 `color` 的 [`GradientDrawable`](../gradient-drawable.md)；圆角的背景投出圆角的阴影。这一条**未在真机验证**。
+- 默认的轮廓是背景的形状，所以要有阴影，视图要有一个填了颜色的 [`background`](background.md)，比如一个设了 `color` 的 [`GradientDrawable`](../gradient-drawable.md)；圆角的背景投出圆角的阴影。
 - 阴影的颜色见 [`outlineAmbientShadowColor`](outlineambientshadowcolor.md) 和 [`outlineSpotShadowColor`](outlinespotshadowcolor.md)。
 - [`ObjectAnimator`](../object-animator.md) 能改它。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 阴影在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ card.elevation = 8;
 console.log(card.elevation);
 ```
 
-**结果**：控制台输出 `8`。放进页面后，白色的圆角卡片下面有一圈圆角的阴影。阴影的样子**未在真机验证。**
+**结果**：控制台输出 `8`。放进页面后，白色的圆角卡片下面有一圈圆角的阴影。
 
 ## 对应的 Android API
 

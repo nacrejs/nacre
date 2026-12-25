@@ -37,7 +37,7 @@ The value has already changed when the call returns; you don't need to wait for 
 
 ## Description
 
-Like writing `value`, `setValue()` doesn't fire [`change`](../ui-control/change-event.md). The acceptance tests assert that no `change` is received after the call.
+Like writing `value`, `setValue()` doesn't fire [`change`](../ui-control/change-event.md).
 
 ## Examples
 
@@ -50,7 +50,7 @@ console.log(slider.value);
 
 **Effect**
 
-- The thumb slides to the 80 position. **The animation is not verified in the simulator.**
+- The thumb slides to the 80 position.
 - The console immediately prints `80`.
 
 ## Corresponding iOS API

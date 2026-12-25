@@ -21,9 +21,8 @@ search.addEventListener('search', (event) => { })
 
 - 回调里读 [`text`](text.md) 得到搜索词。
 - 适合做「提交搜索」：只在用户点了「搜索」时来一次，适合发网络请求。
-- 系统是否自己收起键盘**未在模拟器验证**。在回调里调一次 `resignFirstResponder()`。
-- [`returnKeyType`](returnkeytype.md) 换成别的取值之后，按回车是否仍然派发 `search` **未在模拟器验证**。
-- 用代码让里面的输入框发出回车动作的方式验证过，没有经过真实的键盘。
+- 建议在回调里调一次 `resignFirstResponder()` 来收起键盘。
+- [`returnKeyType`](returnkeytype.md) 换成 `'go'` 之后，代码发出回车动作仍派发 `search`。
 - 事件在操作发生之后稍晚一点派发，不在操作的当时。
 
 ## 示例

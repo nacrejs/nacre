@@ -30,7 +30,7 @@ const search = new UISearchBar();
 search.showsCancelButton = true;
 ```
 
-**Effect**: A cancel button appears to the right of the search bar. **Not verified in the simulator.**
+**Effect**: A cancel button appears to the right of the search bar (rendered as a circular × button on iOS 27.2; verified).
 
 ## Corresponding iOS API
 

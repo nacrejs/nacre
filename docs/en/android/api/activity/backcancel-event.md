@@ -21,7 +21,7 @@ A plain [`Event`](../event.md), with no other fields. `target` is the activity. 
 
 A back gesture starts with [`backstart`](backstart-event.md); when it is abandoned it ends with `backcancel`, with no [`back`](back-event.md). The callback runs a little after the thing happened. Restore here any interface you changed following [`backprogress`](backprogress-event.md).
 
-This order was verified on a Pixel 6 (Android 17). Android 13 and earlier don't have this event. **Not verified on a device.**
+Android 13 and earlier don't have this event.
 
 ## Examples
 

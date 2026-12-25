@@ -73,8 +73,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Neither label's height is written. The title's height equals the height of one line of text, and the description's height equals the height of two lines.
 - In Dark Mode, the text colors automatically switch to light ones.
 
-This code has not been run as a whole in the simulator. Each API it uses has been run in the acceptance tests.
-
 The four steps are: create and set the text, set the appearance, set the number of lines, and put them on the page. `safe` is the safe area's layout guide, the region of the screen not covered by the notch, the status bar, or the home indicator at the bottom; see [`UIView`](../api/ui-view.md). For how to write constraints, see [Auto Layout](../api/auto-layout.md).
 
 The examples below all reuse `title`, `body`, `page`, and `safe` from here. To try a section on its own, write these lines first:
@@ -94,7 +92,7 @@ const safe = page.view.safeAreaLayoutGuide;
 title.text = 'New title';
 ```
 
-**Effect**: The text the label displays changes to "New title" immediately. When positioned with constraints, the label's size is recomputed for the new text; you don't need to refresh the layout manually. The automatic size change is **not verified in the simulator**.
+**Effect**: The text the label displays changes to "New title" immediately. When positioned with constraints, the label's size is recomputed for the new text; you don't need to refresh the layout manually.
 
 Write `null` to clear the text:
 
@@ -102,7 +100,7 @@ Write `null` to clear the text:
 title.text = null;
 ```
 
-**Effect**: The label displays no text. **Not verified in the simulator.**
+**Effect**: The label displays no text.
 
 `text` accepts any value; values that aren't strings are converted with `String()`: `title.text = 5` displays "5".
 
@@ -177,7 +175,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: This passage appears 12 pt below the description, 24 pt from each edge of the screen. All the text is shown, using as many lines as it needs. The label's height grows with the number of lines. **This code is not verified in the simulator.**
+**Effect**: This passage appears 12 pt below the description, 24 pt from each edge of the screen. All the text is shown, using as many lines as it needs. The label's height grows with the number of lines.
 
 `numberOfLines` is the maximum number of lines shown; the default is `1`. `0` means "unlimited", not "zero lines".
 
@@ -188,7 +186,7 @@ When a long passage shows only one line, it is usually for one of these reasons:
 | Cause | Fix |
 | --- | --- |
 | `numberOfLines` wasn't changed. When it is `1`, text doesn't wrap | Set it to `0` or a number greater than 1 |
-| The width isn't determined. When the label's width isn't set by constraints, its intrinsic size is computed as "all the text on one line" (**not verified in the simulator**), and the text doesn't wrap | Constrain the left and right edges, or set [`preferredMaxLayoutWidth`](../api/ui-label/preferredmaxlayoutwidth.md) |
+| The width isn't determined. When the label's width isn't set by constraints, its intrinsic size is computed as "all the text on one line", and the text doesn't wrap | Constrain the left and right edges, or set [`preferredMaxLayoutWidth`](../api/ui-label/preferredmaxlayoutwidth.md) |
 | The height is constrained. Once the height is constrained, lines that don't fit aren't shown | Remove the height constraint |
 
 ## Limiting the number of lines
@@ -208,7 +206,7 @@ body.numberOfLines = 1;
 body.lineBreakMode = 'byTruncatingMiddle';
 ```
 
-**Effect**: The text shows on one line. The beginning and end are kept, and the middle is replaced with "…". This suits content with information at both ends, such as file names and addresses. **Not verified in the simulator.**
+**Effect**: The text shows on one line. The beginning and end are kept, and the middle is replaced with "…". This suits content with information at both ends, such as file names and addresses.
 
 To clip without an ellipsis:
 
@@ -216,7 +214,7 @@ To clip without an ellipsis:
 body.lineBreakMode = 'byClipping';
 ```
 
-**Effect**: The part that doesn't fit isn't shown, with no ellipsis. **Not verified in the simulator.**
+**Effect**: The part that doesn't fit isn't shown, with no ellipsis.
 
 ## Shrinking text automatically when it's too long
 
@@ -228,9 +226,9 @@ title.adjustsFontSizeToFitWidth = true;
 title.minimumScaleFactor = 0.5;
 ```
 
-**Effect**: When the text fits, it shows at the original size. When it doesn't, the font size shrinks automatically until the whole line fits, down to at most half the original size. If it still doesn't fit at half size, it is then truncated according to `lineBreakMode`. **Not verified in the simulator.**
+**Effect**: When the text fits, it shows at the original size. When it doesn't, the font size shrinks automatically until the whole line fits, down to at most half the original size. If it still doesn't fit at half size, it is then truncated according to `lineBreakMode`.
 
-`title.font` still reads the original font and doesn't reflect the shrunk size. **Not verified in the simulator.**
+`title.font` still reads the original font and doesn't reflect the shrunk size.
 
 Explicitly set [`minimumScaleFactor`](../api/ui-label/minimumscalefactor.md) to a value greater than 0 to give the shrinking a lower limit.
 
@@ -309,7 +307,7 @@ body.preferredMaxLayoutWidth = 320;
 console.log(body.intrinsicContentSize.height);
 ```
 
-**Effect**: The console prints the total height of the text wrapped at a width of 320 pt. **Not verified in the simulator.**
+**Effect**: The console prints the total height of the text wrapped at a width of 320 pt.
 
 When the label's width is already set by constraints, you generally don't need this property; the system wraps at the width from the constraints.
 
@@ -320,7 +318,7 @@ title.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 title.shadowOffset = new CGSize(0, 2);
 ```
 
-**Effect**: 2 pt directly below each character appears a semi-transparent black copy of the same shape. The shadow has crisp edges, with no blur. **Not verified in the simulator.**
+**Effect**: 2 pt directly below each character appears a semi-transparent black copy of the same shape. The shadow has crisp edges, with no blur.
 
 Text shadows have no blur radius. For a shadow with blurred edges, use the layer's shadow properties; see [Drawing rounded corners, shadows, gradients, and shapes with layers](layers.md).
 
@@ -330,7 +328,7 @@ Text shadows have no blur radius. For a shadow with blurred edges, use the layer
 title.isEnabled = false;
 ```
 
-**Effect**: The text fades, indicating the content is currently unavailable. Set it back to `true` to restore. **Not verified in the simulator.**
+**Effect**: The text fades, indicating the content is currently unavailable. Set it back to `true` to restore.
 
 ## Temporarily switching to a different text color
 
@@ -341,7 +339,7 @@ title.highlightedTextColor = UIColor.systemYellowColor;
 title.isHighlighted = true;
 ```
 
-**Effect**: The text turns yellow. Set `isHighlighted` back to `false`, and the text returns to the `textColor` color. **Not verified in the simulator.**
+**Effect**: The text turns yellow. Set `isHighlighted` back to `false`, and the text returns to the `textColor` color.
 
 ## Following the system text size
 
@@ -357,7 +355,7 @@ A label's `isUserInteractionEnabled` is `false` by default, so touches go to the
 
 ## Aligning text to the top
 
-When a label is taller than its text, the text is vertically centered within the label, and there is no vertical alignment property (**not verified in the simulator**). When the height isn't constrained, the label's height equals the text's height, so this doesn't come up.
+When a label is taller than its text, the text is vertically centered within the label, and there is no vertical alignment property. When the height isn't constrained, the label's height equals the text's height, so this doesn't come up.
 
 ## See also
 

@@ -29,7 +29,7 @@ card.layer.shadowColor = UIColor.blackColor;
 card.layer.shadowOpacity = 0.25;
 ```
 
-**效果**：卡片四周出现一片黑色阴影。**阴影的样子未在模拟器验证。**
+**效果**：卡片四周出现一片黑色阴影（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

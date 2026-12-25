@@ -16,7 +16,7 @@ String, one of the following:
 - `'formSubmitted'`: submitting a form targeting a new window.
 - `'backForward'`: back/forward-triggered navigation.
 - `'reload'`: reload-triggered navigation.
-- `'formResubmitted'`: resubmitting a form (**not verified in simulator**).
+- `'formResubmitted'`: resubmitting a form.
 - `'other'`: anything else, most commonly a script calling `window.open()`.
 - When created with [`new`](constructor.md) without this option, it is `'other'`.
 

@@ -12,9 +12,9 @@ The **`contentScaleFactor`** property is the pixel multiple at which the view's 
 A number, a ratio with no unit.
 
 - Readable and writable.
-- The default is determined by the screen; current iPhones use 3. **Not verified in the simulator.**
+- Defaults to `1` on a newly created plain `UIView`; text/system controls like `UILabel` default to the screen scale (for example `3` on iPhone).
 - Converted with `Number()` on write. If it doesn't convert to a finite number, throws `TypeError: contentScaleFactor must be a finite number, got …`.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The effect of writing other values is **not verified in the simulator**.
+- On plain views without custom `draw(_:)`, changing it has no visible effect.
 
 ## Examples
 
@@ -23,7 +23,7 @@ const view = new UIView();
 console.log(view.contentScaleFactor);
 ```
 
-**Result**: Prints the screen's scale. **Not verified in the simulator.**
+**Result**: Prints `1` on a plain `UIView` (and the screen scale such as `3` on controls like `UILabel`).
 
 ## Corresponding iOS API
 

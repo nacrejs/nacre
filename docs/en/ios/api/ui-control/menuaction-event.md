@@ -23,7 +23,6 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 - No control fires it as a result of a user action.
 - You can listen for it without an error. `sendActionsForControlEvents(['menuaction'])` makes it fire.
-- When it fires is **not verified in the simulator**.
 
 ## Examples
 
@@ -35,7 +34,7 @@ card.addEventListener('menuaction', () => {
 card.sendActionsForControlEvents(['menuaction']);
 ```
 
-**Effect**: The console prints `menuaction`. **Not verified in the simulator.**
+**Effect**: The console prints `menuaction`.
 
 ## Corresponding iOS API
 

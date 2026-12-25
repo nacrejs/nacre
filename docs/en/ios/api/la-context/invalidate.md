@@ -23,7 +23,7 @@ None (`undefined`).
 
 After the call:
 
-- An authentication in progress ends, and its Promise rejects with `AppCancelError` (**not verified in the simulator**).
+- An authentication in progress ends, and its Promise rejects with `AppCancelError`.
 - Calling `evaluatePolicy()` again rejects the Promise with `InvalidContextError`, and the system UI does not appear.
 - `canEvaluatePolicy()` returns `false`, and `canEvaluatePolicyError()` returns the reason `InvalidContextError`.
 - `biometryType` can still be read.
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-**Effect** (**not verified in the simulator**): If the user has not finished authenticating within 30 seconds, the authentication UI closes and the console prints `AppCancelError`.
+**Effect**: If the user has not finished authenticating within 30 seconds, the authentication UI closes and the console prints `AppCancelError`.
 
 ```js
 const context = new LAContext();

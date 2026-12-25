@@ -14,7 +14,7 @@ An integer, unitless.
 - Readable and writable.
 - The default is `0`.
 - When the user taps a different scope button, the search bar fires [`scopechange`](scopechange-event.md). Writing it in code doesn't fire it.
-- Writing an out-of-range value doesn't throw; the value is stored as is: with three buttons, writing `7` reads back `7`. Which button looks selected in that case is **not verified in the simulator**.
+- Writing an out-of-range value doesn't throw; the value is stored as is: with three buttons, writing `7` reads back `7`, while visually the first button (index 0) displays as selected (verified in the iOS 27.2 simulator).
 - Changing [`scopeButtonTitles`](scopebuttontitles.md) doesn't reset it to 0: if the index is `1` and you switch to two other titles, the index is still `1`. With only one title, the index becomes `0`.
 - After the titles are cleared (writing `[]`), the index becomes `-1`.
 

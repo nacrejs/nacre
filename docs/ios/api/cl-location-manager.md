@@ -17,8 +17,6 @@ status: partial
 
 这一组只包括「使用 App 期间」的定位：App 在前台、用户正在用它的时候取位置。
 
-> **注意**：成员的形状、默认值、写错时的报错，以及已经授权时取一次位置、收到位置更新的事件，在模拟器（iPhone Air）的验收里验过。授权提示框、用户拒绝之后的行为、位置多久来一次，来自 Apple 的头文件和文档，逐条标了「未在模拟器验证」。
-
 **继承关系**：`EventTarget` → `NSObject` → `CLLocationManager`
 
 怎么申请授权、取位置、处理出错，见指南[取用户的位置](../guides/get-location.md)。
@@ -194,7 +192,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕中间显示「还没有位置」，下面是蓝色的「我在哪」。
 - 第一次点按钮，系统弹出提示框，里面有 `nacre.config.json` 里写的那句说明。

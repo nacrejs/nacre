@@ -36,7 +36,7 @@ getLastAuthenticationTime(authenticators)
 - 验证发生在这个 App 启动之前时，是负数。
 - 没有验证通过的记录时，是 `null`。
 
-返回的数不会大于调用时的 `performance.now()`。这是系统的记录，不只算这个 App 里的验证：用户用指纹或锁屏密码解锁手机也算。**未在真机验证。**
+返回的数不会大于调用时的 `performance.now()`。这是系统的记录，不只算这个 App 里的验证：用户用指纹或锁屏密码解锁手机也算。
 
 ### 异常
 
@@ -68,7 +68,7 @@ function verifiedRecently() {
 console.log(verifiedRecently());
 ```
 
-**效果**：Android 15 起，用户 30 秒内用强生物识别或锁屏密码验证通过过，控制台输出 `true`，否则输出 `false`。Android 14 及以下总是 `false`。**未在真机验证。**
+**效果**：Android 15 起，用户 30 秒内用强生物识别或锁屏密码验证通过过，控制台输出 `true`，否则输出 `false`。Android 14 及以下总是 `false`。
 
 ### 写错时
 

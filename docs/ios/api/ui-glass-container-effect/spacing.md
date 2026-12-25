@@ -13,7 +13,7 @@ native: UIGlassContainerEffect.spacing
 
 - 可读，可写。
 - 默认值是 `0`。
-- 两块玻璃相距小于这个值时开始融合。融合的样子**未在模拟器验证**。
+- 两块玻璃相距小于这个值时开始融合。
 - 改它不影响已经用了这个效果的视图。效果视图保存的是赋值那一刻的副本，改完要重新赋给 [`effect`](../ui-visual-effect-view/effect.md)。
 
 ### 怎么得知它变了

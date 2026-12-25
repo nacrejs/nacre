@@ -21,7 +21,7 @@ native: UISwipeGestureRecognizer.direction
 - 可读，可写。
 - 默认值是 `['right']`。
 - 读出来的顺序固定是 `right`、`left`、`up`、`down`，和写入的顺序无关。
-- 可以写空数组；空数组时识别器的表现**未在模拟器验证**。
+- 可以写空数组。
 - 写了多个方向时，几个方向都触发同一个 [`ended`](../ui-gesture-recognizer/ended-event.md)，事件不说明认出的是哪一个。要区分方向，每个方向创建一个识别器。
 
 ### 怎么得知它变了

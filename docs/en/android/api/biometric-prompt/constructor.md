@@ -99,7 +99,7 @@ const prompt = new BiometricPrompt({
 console.log(prompt.negativeButtonText);
 ```
 
-**Result**: The console prints `null`. The dialog it shows has no negative button, and has an entry for switching to the screen lock, **not verified on a device**.
+**Result**: The console prints `null`. The dialog it shows has no negative button, and has an entry for switching to the screen lock.
 
 ### Invalid values
 

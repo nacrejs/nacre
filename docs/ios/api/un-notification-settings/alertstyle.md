@@ -19,7 +19,6 @@ native: UNNotificationSettings.alertStyle
 
 - 只读。给它赋值抛 `TypeError`：`alertStyle is read-only`。
 - 由用户在系统的「设置」里选。这是取设置那一刻的快照，用户改了之后要再调一次 `getNotificationSettings()`。
-- 各种情况下的取值**未在模拟器验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.alertStyle);
 ```
 
-**效果**：输出 `none`、`banner` 或 `alert`。**未在模拟器验证。**
+**效果**：输出 `none`、`banner` 或 `alert`。
 
 ## 对应的 iOS API
 

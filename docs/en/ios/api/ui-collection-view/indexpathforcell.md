@@ -27,7 +27,7 @@ An [`NSIndexPath`](../ns-index-path.md), or `null`. Returns `null` when the cell
 
 **`TypeError`**
 
-`cell` isn't a cell (verified by testing).
+`cell` isn't a cell.
 
 ## Examples
 
@@ -51,7 +51,7 @@ list.addEventListener('beforedisplay', (event) => {
 });
 ```
 
-**Effect**: when an item is about to appear, prints its position, such as `NSIndexPath(0, 0)`. **Not verified in the simulator.**
+**Effect**: when an item is about to appear, prints its position, such as `NSIndexPath(0, 0)`.
 
 ## Corresponding iOS API
 

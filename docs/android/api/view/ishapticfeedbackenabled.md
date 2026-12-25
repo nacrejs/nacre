@@ -15,7 +15,6 @@ native: "android.view.View#setHapticFeedbackEnabled"
 - 可写：是。视图自由时也能写。
 - 默认值：`true`。
 - 是 `false` 时，[`performHapticFeedback()`](performhapticfeedback.md) 不震、返回 `false`，除非调用时带 `{ ignoreViewSetting: true }`。
-- 是 `false` 时长按不再震动这一点**未在真机验证**。
 
 ### 写错时
 

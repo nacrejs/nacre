@@ -27,7 +27,7 @@ move.duration = 0.6;
 move.timingFunction = CAMediaTimingFunction.functionWithName('easeOut');
 ```
 
-**Effect**: After it is added to a layer, the layer moves fast at first and slows down as it nears the end. **Not verified in the simulator.**
+**Effect**: After it is added to a layer, the layer moves fast at first and slows down as it nears the end.
 
 ## Corresponding iOS API
 

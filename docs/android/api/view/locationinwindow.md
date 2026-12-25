@@ -20,7 +20,7 @@ native: "android.view.View#getLocationInWindow"
 - 可写：否。给它赋值抛 `TypeError`。读到的对象是冻结的。
 - 视图自由时是 `null`；刚放进页面、还没排过版时也是 `null`，监听 [`layoutchange`](layoutchange-event.md)，事件来了再读。
 - 没有变换、父视图也没滚动时，它等于父视图的 `locationInWindow` 加上自己的 [`frame`](frame.md) 的 `x`、`y`。
-- 和 `frame` 不同，它算上了视图和祖先的平移、缩放、旋转，也减去了祖先的滚动位置：是视图现在画在窗口里的位置。**未在真机验证。**
+- 和 `frame` 不同，它算上了视图和祖先的平移、缩放、旋转，也减去了祖先的滚动位置：是视图现在画在窗口里的位置。
 - 坐标原点是窗口的左上角，x 向右、y 向下增大。内容铺到状态栏底下时，窗口的左上角就是屏幕的左上角。
 - 每次读都问系统一次。没有专门的变化事件：视图自己的 `frame` 变了时它派发 `layoutchange`；只是祖先挪了、它在父视图里的位置没变时，它不派发，监听挪动的那个祖先。
 
@@ -45,7 +45,7 @@ button.addEventListener('click', () => {
 });
 ```
 
-**效果**：`root` 放进页面后，点「更多」，`menu` 挪到按钮正下方，左边和按钮对齐。`root` 是 `FrameLayout`，`menu` 的外边距就是它离 `root` 左上角的距离。这里把 `margin.start` 当成离左边的距离，只在从左往右写的语言里成立。屏幕上的样子**未在真机验证**。
+**效果**：`root` 放进页面后，点「更多」，`menu` 挪到按钮正下方，左边和按钮对齐。`root` 是 `FrameLayout`，`menu` 的外边距就是它离 `root` 左上角的距离。这里把 `margin.start` 当成离左边的距离，只在从左往右写的语言里成立。
 
 ## 对应的 Android API
 

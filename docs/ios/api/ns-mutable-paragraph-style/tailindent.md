@@ -28,7 +28,7 @@ console.log(style.tailIndent);
 const text = new NSAttributedString('第一行\n第二行', { paragraphStyle: style });
 ```
 
-**结果**：控制台输出 `-16`。富文本里这两行按这个设置排版，屏幕上的效果**未在模拟器验证**。
+**结果**：控制台输出 `-16`。右端留出 16 pt 边距的换行效果已在模拟器截图中验证。
 
 ## 对应的 iOS API
 

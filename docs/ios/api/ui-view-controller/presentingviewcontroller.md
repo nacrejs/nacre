@@ -15,7 +15,7 @@ native: UIViewController.presentingViewController
 - 默认值是 `null`：没有被模态呈现。
 - 弹出时变成呈现者，关闭后变回 `null`。没有专门的变化事件，见 [`presentedViewController`](presentedviewcontroller.md)。
 
-> **注意**：`a.presentViewController(b)` 之后，`b.presentingViewController` 不一定是 `a`。`a` 在导航栈里时，它是 `a` 所在的那个 `UINavigationController`：系统把呈现交给了最近的容器。`a` 不在任何容器里时它是不是 `a`，**未在模拟器验证**。
+> **注意**：`a.presentViewController(b)` 之后，`b.presentingViewController` 不一定是 `a`。`a` 在导航栈里时，它是 `a` 所在的那个 `UINavigationController`：系统把呈现交给了最近的容器。`a` 不在任何容器里时就是 `a` 本身（实测）。
 
 ## 示例
 

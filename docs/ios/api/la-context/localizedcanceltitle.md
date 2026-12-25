@@ -15,7 +15,6 @@ native: LAContext.localizedCancelTitle
 - 默认值是 `null`。
 - `null` 和空串都用系统默认的标题。
 - 只有 App 自己能改它，所以没有变化通知。
-- 屏幕上的效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -29,7 +28,7 @@ context.localizedCancelTitle = '以后再说';
 console.log(context.localizedCancelTitle);
 ```
 
-**效果**：输出 `以后再说`。用这个对象认证时，取消按钮的标题是「以后再说」（**未在模拟器验证**）。
+**效果**：输出 `以后再说`。用这个对象认证时，取消按钮的标题是「以后再说」。
 
 ## 对应的 iOS API
 

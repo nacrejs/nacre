@@ -37,7 +37,7 @@ doubleTap.addEventListener('ended', () => {
 card.addGestureRecognizer(doubleTap);
 ```
 
-**效果**：快速连点两下 `card`，输出 `双击`。**未在模拟器验证。**
+**效果**：快速连点两下 `card`，输出 `双击`。
 
 ## 对应的 iOS API
 

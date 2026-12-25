@@ -35,7 +35,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：内容区和 `column` 一样大，和可视区一样宽：只能上下滚动。这五条约束在验收用例里运行过。
+**效果**：内容区和 `column` 一样大，和可视区一样宽：只能上下滚动。
 
 ## 对应的 iOS API
 

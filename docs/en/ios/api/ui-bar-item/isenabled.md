@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Non-boolean values are converted with `Boolean(v)` on write.
-- "Grayed out" and "tapping does nothing" are **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 ## Examples

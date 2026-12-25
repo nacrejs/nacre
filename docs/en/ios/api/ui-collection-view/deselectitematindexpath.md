@@ -28,7 +28,7 @@ A boolean, optional. Defaults to `false`. When `true`, the selection highlight f
 
 None (`undefined`).
 
-Doesn't fire [`itemdeselect`](itemdeselect-event.md) (verified by testing).
+Doesn't fire [`itemdeselect`](itemdeselect-event.md).
 
 ### Exceptions
 
@@ -47,7 +47,7 @@ list.addEventListener('itemselect', (event) => {
 });
 ```
 
-**Effect**: tapping a row makes its highlight fade out. **Not verified in the simulator.**
+**Effect**: tapping a row makes its highlight fade out.
 
 ## Corresponding iOS API
 

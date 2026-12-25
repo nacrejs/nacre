@@ -31,7 +31,7 @@ A boolean. `true` means it played to the end; `false` means it was removed partw
 - An animation with `repeatCount` set to `Infinity` never ends on its own and fires only when removed.
 - The callback does not run synchronously at the moment the animation ends; see [How the runtime works](../how-it-works.md).
 - Add the listener before `addAnimation()`, on the object your code created.
-- To know when a whole group ends, listen on the [`CAAnimationGroup`](../ca-animation-group.md). Whether members in the group fire it is **not verified in the simulator**.
+- To know when a whole group ends, listen on the [`CAAnimationGroup`](../ca-animation-group.md) (the group fires `stop` with `finished: true`, while members inside the group with `beginTime` do not fire it separately).
 
 In the type definitions, an animation object's `addEventListener()` only accepts `'start'` and `'stop'`. At runtime, listening for any other name does not throw: it is treated as a custom event and fires only when you dispatch it yourself with `dispatchEvent()`.
 

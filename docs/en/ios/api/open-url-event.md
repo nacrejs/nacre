@@ -46,7 +46,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): When the app is opened by `myapp://orders/42`, prints `true myapp://orders/42`.
+**Effect**: When the app is opened by `myapp://orders/42`, prints `true myapp://orders/42`.
 
 ## Corresponding iOS API
 

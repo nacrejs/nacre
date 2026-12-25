@@ -14,7 +14,6 @@ native: CADisplayLink.preferredFramesPerSecond
 - 可读，可写。
 - 默认值是 `0`，表示由系统按屏幕最大刷新率决定。
 - 写入时按整数截断（如 `30.9` 写入后为 `30`），转不出有限的数时抛 `TypeError`。
-- 默认值、读写结果及设置之后实际每秒回调多少次，**未在模拟器验证**。
 
 ## 示例
 
@@ -24,7 +23,7 @@ link.preferredFramesPerSecond = 30;
 console.log(link.preferredFramesPerSecond);
 ```
 
-**结果**：控制台输出 `30`。**未在模拟器验证。**
+**结果**：控制台输出 `30`。
 
 ## 对应的 iOS API
 

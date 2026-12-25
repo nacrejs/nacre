@@ -30,7 +30,7 @@ A plain object containing only the components to match. Values are integers: dec
 
 `{ hour: 8, minute: 30 }` matches 8:30 every day; adding `weekday: 2` makes it match only on Mondays.
 
-It uses the calendar and time zone currently set on the user's phone. It doesn't check whether the components can form an actual moment: both `{ hour: 99 }` and `{}` create a trigger, and what happens when it's handed to the system is **not verified in the simulator**.
+It uses the calendar and time zone currently set on the user's phone. It doesn't check whether the components can form an actual moment: both `{ hour: 99 }` and `{}` create a trigger.
 
 **`options.repeats`**
 
@@ -60,7 +60,7 @@ const firstMonday = UNCalendarNotificationTrigger.triggerWithDateMatchingCompone
 console.log(everyMorning.repeats, firstMonday.repeats);
 ```
 
-**Result**: Prints `true false`. `everyMorning` is delivered at 8:30 every day; `firstMonday` is delivered once, at the next "9:00 on the first Monday of the month" (**not verified in the simulator**).
+**Result**: Prints `true false`. `everyMorning` is delivered at 8:30 every day; `firstMonday` is delivered once, at the next "9:00 on the first Monday of the month".
 
 ## Corresponding iOS API
 

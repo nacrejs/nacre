@@ -32,7 +32,7 @@ The same as the items about `locales` in the [constructor](constructor.md#except
 console.log(JSON.stringify(Intl.NumberFormat.supportedLocalesOf(['zh-CN', 'xx', 'en-us'])));
 ```
 
-**Result**: the console prints `["zh-CN","en-US"]`. **Not verified on a device.**
+**Result**: the console prints `["zh-CN","en-US"]`.
 
 ## Differences from the web
 

@@ -40,7 +40,7 @@ All read-only. Also inherits the properties of `NSObject`.
 
 There are two kinds of raw label text:
 
-- **Built-in system labels** store a token, not text for people to read. Several measured on macOS (the same system framework; not verified on iOS): `_$!<Mobile>!$_` (mobile), `_$!<Home>!$_` (home), `_$!<Work>!$_` (work), `_$!<Main>!$_` (main), `_$!<Other>!$_` (other), and `iPhone`.
+- **Built-in system labels** store a token, not text for people to read. Common examples include `_$!<Mobile>!$_` (mobile), `_$!<Home>!$_` (home), `_$!<Work>!$_` (work), `_$!<Main>!$_` (main), `_$!<Other>!$_` (other), and `iPhone`.
 - **Labels the user made up** store exactly the text the user typed.
 
 [`CNLabeledValue.localizedStringForLabel()`](cn-labeled-value/localizedstringforlabel.md) handles both: built-in labels are converted to the form for the current language, and user-made labels are returned unchanged. So run a label through it before displaying it.

@@ -15,7 +15,7 @@ A number between 0 and 1, without a unit.
 - Writable: no. Assigning to it throws `TypeError`.
 - Updated to the value of that moment before each event is dispatched. If you hold the animation object and read it elsewhere, you get the value at the most recent event.
 - On a Pixel 6 (Android 17, Gboard), when the keyboard pops up, it is 0 at `prepare` and `start`, and never decreases in any frame after that.
-- When the keyboard pops up, `ime.bottom` in every frame equals `lowerBound.bottom + (upperBound.bottom − lowerBound.bottom) × interpolatedFraction`, within 1 dp: the system rounds to whole pixels. How it corresponds to `ime.bottom` when hiding is **not verified on a device**; to get the insets of this frame, read the event's `windowInsets` directly.
+- When the keyboard pops up, `ime.bottom` in every frame equals `lowerBound.bottom + (upperBound.bottom − lowerBound.bottom) × interpolatedFraction`, within 1 dp: the system rounds to whole pixels. To get the insets of this frame, read the event's `windowInsets` directly.
 
 ## Examples
 

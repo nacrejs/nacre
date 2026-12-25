@@ -64,7 +64,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**Effect**: After the text field is put in an activity, when the keyboard sends a GIF, the console prints its address and `image/gif`. **Not verified on a device.**
+**Effect**: After the text field is put in an activity, when the keyboard sends a GIF, the console prints its address and `image/gif`.
 
 ## Corresponding Android API
 

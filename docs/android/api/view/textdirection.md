@@ -27,7 +27,6 @@ native: "android.view.View#setTextDirection"
 - 默认值：`'inherit'`。`View` 和 `TextView` 都是。
 - 只有 JS 自己会改它，所以没有变化事件。
 - [`textAlignment`](textalignment.md) 是 `'textStart'`、`'textEnd'` 时，起始的一边按这里的方向算。
-- 除了 `'ltr'`、`'rtl'`，各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -45,7 +44,7 @@ phone.textDirection = 'ltr';
 console.log(phone.textDirection);
 ```
 
-**结果**：控制台输出 `ltr`。系统语言是阿拉伯语时，输入的电话号码也从左往右排。**未在真机验证。**
+**结果**：控制台输出 `ltr`。系统语言是阿拉伯语时，输入的电话号码也从左往右排。
 
 ```js
 const quote = new TextView();

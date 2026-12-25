@@ -20,8 +20,7 @@ search.addEventListener('focus', (event) => { })
 ## When it fires
 
 - Fires when the user taps the search bar.
-- Also fires when code calls `becomeFirstResponder()` and it succeeds. **Not verified in the simulator.**
-- Verified by focusing the inner text field from code, not through a real touch.
+- Also fires when code calls `becomeFirstResponder()` and it succeeds.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples
@@ -33,7 +32,7 @@ search.addEventListener('focus', () => {
 });
 ```
 
-**Effect**: Tapping the search bar slides a cancel button in on the right. **Not verified in the simulator.**
+**Effect**: Tapping the search bar slides a cancel button in on the right.
 
 ## Corresponding iOS API
 

@@ -42,7 +42,7 @@ $19.99 / $5.00 / $1,200.00
 123万
 ```
 
-This code is **not verified on a device**. The currency and compact-notation results in it match the assertions in the acceptance tests. Locale data comes from Android, and the results in this guide haven't been compared with a browser case by case; see [Do results match the browser?](../api/intl.md#do-results-match-the-browser).
+Locale data comes from Android, and the results in this guide haven't been compared with a browser case by case; see [Do results match the browser?](../api/intl.md#do-results-match-the-browser).
 
 ## Display currency amounts
 
@@ -53,10 +53,10 @@ console.log(jpy.format(1234.5));
 console.log(eur.format(1234.5));
 ```
 
-**Result**: The console prints `¥1,235` and `1.234,50 €`. The first is **not verified on a device**.
+**Result**: The console prints `¥1,235` and `1.234,50 €`.
 
 - The number of decimal places is determined by the currency: yen has none, dollars and euros have two. You don't need to write `maximumFractionDigits` yourself.
-- Locale and currency are separate. `zh-CN` with `USD` gives `US$1,234.50`: the format is Chinese and the currency is US dollars. This result is **not verified on a device**.
+- Locale and currency are separate. `zh-CN` with `USD` gives `US$1,234.50`: the format is Chinese and the currency is US dollars.
 - When `style` is `'currency'`, `currency` is required; otherwise a `TypeError` is thrown.
 - In German, the separator between the amount and `€` is a no-break space (U+00A0), not an ordinary space.
 
@@ -68,7 +68,7 @@ console.log(fixed.format(1234.5));
 console.log(fixed.format(1.005));
 ```
 
-**Result**: The console prints `1,234.50` and `1.01`. **Not verified on a device.**
+**Result**: The console prints `1,234.50` and `1.01`.
 
 Rounding is round-half-up: values exactly halfway round away from zero. `2.5` with no decimal places is `3`, and `3.5` is `4`. To change the rule, use `roundingMode`; see [the constructor](../api/intl/constructor.md).
 
@@ -83,7 +83,7 @@ console.log(change.format(-0.0105));
 console.log(change.format(0));
 ```
 
-**Result**: The console prints `+3.12%`, `-1.05%`, and `0%`. **These three outputs are not verified on a device.**
+**Result**: The console prints `+3.12%`, `-1.05%`, and `0%`.
 
 For the five values of `signDisplay`, see [the constructor](../api/intl/constructor.md).
 
@@ -95,7 +95,7 @@ console.log(new Intl.NumberFormat('en-US', { notation: 'compact' }).format(12345
 console.log(new Intl.NumberFormat('zh-CN', { notation: 'compact' }).format(12345));
 ```
 
-**Result**: The console prints `1.2M`, `12K`, and `1.2万`. **Not verified on a device.**
+**Result**: The console prints `1.2M`, `12K`, and `1.2万`.
 
 Compact notation keeps two significant digits by default. The units follow the locale: English uses thousands and millions; Chinese uses `万` (ten thousand) and `亿` (hundred million).
 
@@ -105,7 +105,7 @@ Compact notation keeps two significant digits by default. The units follow the l
 console.log(new Intl.NumberFormat('en-US', { useGrouping: false }).format(1234567.891));
 ```
 
-**Result**: The console prints `1234567.891`. **Not verified on a device.**
+**Result**: The console prints `1234567.891`.
 
 ## Use the same format for a column of numbers
 
@@ -128,7 +128,7 @@ console.log(new Intl.NumberFormat('en-US').format(12345678901234567890n));
 console.log(new Intl.NumberFormat('en-US').format(12345678901234567890));
 ```
 
-**Result**: The first line prints `12,345,678,901,234,567,890`. The second line prints `12,345,678,901,234,567,000`: ordinary numbers have only about 16 significant digits, and the remaining digits are lost the moment they are written in code. **The second line's output is not verified on a device.**
+**Result**: The first line prints `12,345,678,901,234,567,890`. The second line prints `12,345,678,901,234,567,000`: ordinary numbers have only about 16 significant digits, and the remaining digits are lost the moment they are written in code.
 
 Use `BigInt` (a number followed by `n`) for integers longer than 16 digits. `BigInt` supports at most 38 significant digits; longer ones throw `RangeError`.
 

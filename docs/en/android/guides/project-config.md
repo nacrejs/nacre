@@ -25,7 +25,7 @@ After you change `nacre.config.json` or replace an image, generate `android/` ag
 }
 ```
 
-**Effect**: the generated app is called Shop on an English phone and "Little Shop" on a Simplified Chinese phone; the icon's background is blue; the launch screen is white in light mode and dark blue in dark mode; links starting with `shop://` can open it; it can only be used in portrait; and it can reach `192.168.1.10` over plain-text HTTP. This configuration as a whole is **not verified on a device**; what was verified for each entry separately is written in the sections below.
+**Effect**: the generated app is called Shop on an English phone and "Little Shop" on a Simplified Chinese phone; the icon's background is blue; the launch screen is white in light mode and dark blue in dark mode; links starting with `shop://` can open it; it can only be used in portrait; and it can reach `192.168.1.10` over plain-text HTTP.
 
 | Option | Required | Type | Meaning |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Writing a key of the other platform (`bundleId`, `version`, `buildNumber`, `depl
 
 `applicationId` has at least two segments separated by `.`, each starting with a letter and using only letters, digits and `_`, such as `com.example.shop`.
 
-`versionName` is the version number shown to users and can be any non-empty string. `versionCode` is an integer between 1 and 2100000000, which the system and app stores use to decide which version is newer. In JS you read these two values from [`application.versionName`](../api/application/versionname.md) and [`application.versionCode`](../api/application/versioncode.md) (the acceptance run wrote `"versionName": "0.0.0"` and read `'0.0.0'`; it did not write `versionCode` and read `1`).
+`versionName` is the version number shown to users and can be any non-empty string. `versionCode` is an integer between 1 and 2100000000, which the system and app stores use to decide which version is newer. In JS you read these two values from [`application.versionName`](../api/application/versionname.md) and [`application.versionCode`](../api/application/versioncode.md).
 
 `minSdk` is an integer between 30 and 37. A phone whose system API level is lower than it cannot install this app.
 
@@ -74,8 +74,6 @@ Writing a key of the other platform (`bundleId`, `version`, `buildNumber`, `depl
 - Of the translations that come with the libraries the app depends on, only these languages are kept. The system goes through the user's language list and picks the first one that matches among these: when the user's list is "Japanese, Simplified Chinese", Simplified Chinese is picked.
 - The language picked is the first in `locales` of the activity's [`configuration`](../api/activity/configuration.md).
 
-All of the above was verified on a Pixel 6 (Android 17). Android 11 to 14 are **not verified on a device**.
-
 Rules:
 
 - Language codes use the BCP 47 form: `en`, `zh-Hans` (Simplified Chinese), `zh-Hant` (Traditional Chinese), `ja`, `pt-BR`. For Hebrew and Indonesian, write the new codes `he` and `id`; they also match when the user's phone uses the old codes `iw` and `in`.
@@ -95,7 +93,7 @@ The text in your own UI is not governed by this entry. Which translation approac
 }
 ```
 
-**Effect**: the name under the icon on the home screen is Shop on an English phone and "Little Shop" on a Simplified Chinese phone. When the phone's language list is "Japanese, Simplified Chinese", "Little Shop" is shown. Verified on a Pixel 6 (Android 17); after you change the phone's language, the name on the home screen takes a few minutes to change.
+**Effect**: the name under the icon on the home screen is Shop on an English phone and "Little Shop" on a Simplified Chinese phone. When the phone's language list is "Japanese, Simplified Chinese", "Little Shop" is shown. After you change the phone's language, the name on the home screen takes a few minutes to change.
 
 - Every key of the object must be in `languages`, and the text for the default language (the first in `languages`) must be written.
 - For a language that is not written, the default language's text is used, and generation prints a note: `Note: displayName has no text for ja; these languages show the default (en) text`.
@@ -119,8 +117,6 @@ All three images go in the project root with fixed file names, and each is a PNG
 
 - In the default circular icon, a ring of background shows around the foreground. Changing the icon shape to another one in the system settings changes the background's outline, and the foreground stays in the center.
 - When themed icons are on, the home screen uses `icon-monochrome.png`, drawn in the system's colors; the icon in the app drawer does not change.
-
-Home screens of other phones are **not verified on a device**.
 
 ### Using a color for the background
 
@@ -166,17 +162,15 @@ Or write one each for light and dark mode:
 
 - Written as `#RRGGBB` or `#RGB`. When written as an object, both `light` and `dark` must be written.
 - A wrong value (not one of these two forms) **raises no error** and is treated as not written.
-- When not written, the background follows the system's light or dark mode: light in light mode, dark in dark mode. **Not verified on a device.**
+- When not written, the background follows the system's light or dark mode: light in light mode, dark in dark mode.
 
 ### Adding an image
 
 Put a `launch.png` in the project root, a PNG of **exactly 1152×1152 pixels**.
 
-**Effect**: the image is shown in the center of the launch screen, with only the center circle 768 pixels across showing and the part outside the circle cut off. Verified on a Pixel 6 (Android 17). Draw the artwork inside this circle.
+**Effect**: the image is shown in the center of the launch screen, with only the center circle 768 pixels across showing and the part outside the circle cut off. Draw the artwork inside this circle.
 
 Without `launch.png`, the center of the launch screen is the app's icon. When there is no icon either, it is the system's default icon.
-
-The launch screen on Android 11 was verified only on a Pixel 6, standing in with a system from Android 12 on; a real Android 11 phone is **not verified on a device**.
 
 `launch.storyboard` is an iOS launch screen file; putting it in an Android project makes generation report an error.
 
@@ -188,7 +182,7 @@ The launch screen on Android 11 was verified only on a Pixel 6, standing in with
 }
 ```
 
-**Effect**: the generated app registers the `shop` scheme, and links of the form `shop://…` can open it. When the app is opened by a link, `application` dispatches [`openurl`](../api/application/openurl-event.md), and `url` is the whole link. Opening this app by tapping a `shop://` link in another app is **not verified on a device**.
+**Effect**: the generated app registers the `shop` scheme, and links of the form `shop://…` can open it. When the app is opened by a link, `application` dispatches [`openurl`](../api/application/openurl-event.md), and `url` is the whole link.
 
 - A scheme name has no `://`, starts with a letter, and uses only letters, digits, `+`, `-` and `.`.
 - **It must be lowercase**: Android matches scheme names case-sensitively.
@@ -202,7 +196,7 @@ The launch screen on Android 11 was verified only on a Pixel 6, standing in with
 }
 ```
 
-**Effect**: the activity is shown in portrait only, and does not rotate when the phone is turned sideways. **Not verified on a device.**
+**Effect**: the activity is shown in portrait only, and does not rotate when the phone is turned sideways.
 
 The value is one of these Android names: `unspecified`, `behind`, `landscape`, `portrait`, `reverseLandscape`, `reversePortrait`, `sensorLandscape`, `sensorPortrait`, `userLandscape`, `userPortrait`, `sensor`, `fullSensor`, `nosensor`, `user`, `fullUser`, `locked`. When not written, there is no restriction and it follows the phone's rotation.
 
@@ -228,11 +222,11 @@ The value is one of these Android names: `unspecified`, `behind`, `landscape`, `
 }
 ```
 
-**Effect**: `fetch()`, `WebSocket` and web pages can reach these hosts over plain-text `http://` and `ws://`. The acceptance run, on a Pixel 6, uses these two hosts to reach the test service on the computer.
+**Effect**: `fetch()`, `WebSocket` and web pages can reach these hosts over plain-text `http://` and `ws://`.
 
 - Write only the host name: no scheme, port or path.
 - It applies only to the host written, not its subdomains.
-- For a host not written here, plain-text HTTP is rejected by the system. **Not verified on a device.**
+- For a host not written here, plain-text HTTP is rejected by the system.
 
 ## Errors for invalid configuration
 

@@ -21,7 +21,7 @@ A string, one of these three:
 - The default is `'alignBaselines'`.
 - Only takes effect when [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) is `true`.
 
-Neither the default nor the effect is **verified in the simulator**.
+The default is `'alignBaselines'`.
 
 ### Invalid values
 
@@ -39,7 +39,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.baselineAdjustment = 'alignCenters';
 ```
 
-**Effect**: After the font size shrinks, the text is centered vertically in the label. **Not verified in the simulator.**
+**Effect**: After the font size shrinks, the text is centered vertically in the label.
 
 ## Corresponding iOS API
 

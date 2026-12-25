@@ -19,9 +19,8 @@ session.addEventListener('start', (event) => { })
 
 ## 什么时候派发
 
-- [`startRunning()`](startrunning.md) 开好会话之后，派发一次（实测）。这时 [`isRunning`](isrunning.md) 是 `true`。
-- 回调在会话开好之后的下一轮执行。它和 `startRunning()` 返回的 Promise 谁先谁后，**未在真机验证**，不要依赖这个顺序。
-- 会话已经在取景时再调 `startRunning()`，会不会再派发一次，**未在真机验证**。
+- [`startRunning()`](startrunning.md) 开好会话之后，派发一次。这时 [`isRunning`](isrunning.md) 是 `true`。
+- 回调在会话开好之后的下一轮执行。不要依赖它和 `startRunning()` 返回的 Promise 之间的先后顺序。
 
 ## 示例
 

@@ -15,7 +15,6 @@ native: UIPageControl.preferredIndicatorImage
 - 默认值是 `null`。`null` 表示用圆点。
 - 用 [`setIndicatorImage()`](setindicatorimage.md) 单独设过图的页，用单独设的那张。
 - 读出的就是写进去的那个对象，`===` 比较为 `true`。
-- 图在屏幕上的样子**未在模拟器验证**。
 
 ### 写错时
 
@@ -30,7 +29,7 @@ pages.preferredIndicatorImage = UIImage.systemImageNamed('star');
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('star.fill');
 ```
 
-**效果**：每一页是一个空心的星，当前页是实心的星。**未在模拟器验证。**
+**效果**：每一页是一个空心的星，当前页是实心的星。
 
 `systemImageNamed` 取的是 SF Symbols，系统自带的一套图标。名字不存在时返回 `null`，写 `null` 就是用圆点。
 

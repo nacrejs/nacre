@@ -29,7 +29,7 @@ list.addEventListener('bindview', (e) => {
 });
 ```
 
-**Effect**: When the rows created in `createview` are `TextView`s and the list is put in an activity, `a` and `c` have a white background and `b` has a light gray one. If items are removed or inserted later, the rows already on screen aren't filled again, and the background colors get out of step; to keep alternating colors, call [`rebindItems()`](../recycler-view/rebinditems.md) for the later items after adding or removing. The colors on screen are **not verified on a device**.
+**Effect**: When the rows created in `createview` are `TextView`s and the list is put in an activity, `a` and `c` have a white background and `b` has a light gray one. If items are removed or inserted later, the rows already on screen aren't filled again, and the background colors get out of step; to keep alternating colors, call [`rebindItems()`](../recycler-view/rebinditems.md) for the later items after adding or removing.
 
 ## Corresponding Android API
 

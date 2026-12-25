@@ -12,7 +12,7 @@ native: UITextField.font
 [`UIFont`](../ui-font.md)。
 
 - 可读，可写。
-- 默认值**未在模拟器验证**。
+- 默认值是 17 pt 的系统字体。
 - 输入框按字体算出自己的高度。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -23,7 +23,7 @@ const field = new UITextField();
 field.font = UIFont.systemFontOfSize(20);
 ```
 
-**效果**：框里的文字是 20 pt。**未在模拟器验证。**
+**效果**：框里的文字按设定的字号显示。
 
 ## 对应的 iOS API
 

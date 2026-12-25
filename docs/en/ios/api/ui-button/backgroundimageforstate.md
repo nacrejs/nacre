@@ -40,7 +40,7 @@ const button = new UIButton();
 console.log(button.backgroundImageForState('normal'));
 ```
 
-**Result**: Prints `null`. **Not verified in the simulator.**
+**Result**: Prints `null`.
 
 ## Corresponding iOS API
 

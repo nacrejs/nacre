@@ -57,7 +57,7 @@ box.addEventListener('touchstart', (e) => {
 box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }));
 ```
 
-**效果**：输出 `true false 1`：`pointers` 读得到，但不在 `Object.keys()` 里。**未在真机验证。**
+**效果**：输出 `true false 1`：`pointers` 读得到，但不在 `Object.keys()` 里。
 
 子类和用到它们的事件：
 

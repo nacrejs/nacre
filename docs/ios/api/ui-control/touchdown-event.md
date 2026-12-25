@@ -28,19 +28,19 @@ addEventListener('touchdown', (event) => { })
 
 - 手指接触控件的那一刻派发，比松手早。每次触摸一次。
 - 所有控件都派发。
-- 用户连点两下是两次触摸，各派发一次（实测连点两次收到两次 `touchdown`）。
+- 用户连点两下是两次触摸，各派发一次。
 - 回调排在触摸之后执行，回调里读 [`isHighlighted`](ishighlighted.md) 可能已经是 `false`，见[回调的执行时机](../ui-control.md#回调的执行时机)。按下时要改外观，在回调里直接改，在 [`touchupinside`](touchupinside-event.md)、[`touchupoutside`](touchupoutside-event.md)、[`touchcancel`](touchcancel-event.md) 里恢复。
-- 禁用的控件不派发。**未在模拟器验证。**
+- 禁用的控件不派发。
 
 ### 一次触摸的事件序列
 
-普通点击（按下，不移动，松开），在直接创建的 `UIControl` 上实测：
+普通点击（按下，不移动，松开）：
 
 ```
 touchdown → touchupinside
 ```
 
-按下后滑出去再松手，前四步实测，最后一步 `touchupoutside` **未在模拟器验证**：
+按下后滑出去再松手：
 
 ```
 touchdown
@@ -50,7 +50,7 @@ touchdown
 → touchupoutside
 ```
 
-滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。**未在模拟器验证。**
+滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。
 
 ## 示例
 
@@ -69,7 +69,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**效果**：手指按下，`card` 变淡，控制台输出手指在 `card` 里的坐标。手指在 `card` 内松开，恢复不透明。**透明度的变化未在模拟器验证。**
+**效果**：手指按下，`card` 变淡，控制台输出手指在 `card` 里的坐标。手指在 `card` 内松开，恢复不透明。
 
 ## 对应的 iOS API
 

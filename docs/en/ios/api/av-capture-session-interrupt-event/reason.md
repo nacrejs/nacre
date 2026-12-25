@@ -31,7 +31,7 @@ session.addEventListener('interrupt', (e) => {
 });
 ```
 
-**Effect**: when another app takes the camera and the session is interrupted, prints `摄像头被别的 App 占着`. **Not verified on a device.**
+**Effect**: when another app takes the camera and the session is interrupted, prints `摄像头被别的 App 占着`.
 
 ## Corresponding iOS API
 

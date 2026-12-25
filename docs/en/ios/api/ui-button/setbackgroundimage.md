@@ -46,7 +46,7 @@ if (background) {
 }
 ```
 
-**Effect**: The button's background is filled with the `button-bg` image. **Not verified in the simulator.**
+**Effect**: The button's background is filled with the `button-bg` image (rendering the background image behind the title is verified in the simulator using a system image).
 
 ## Corresponding iOS API
 

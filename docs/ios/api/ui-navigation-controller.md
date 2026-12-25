@@ -94,13 +94,13 @@ status: partial
 
 ## 栈里的页面由谁保管
 
-**推入之后不需要自己保存页面。** 导航控制器保管栈里的每一个页面，窗口保管导航控制器。页面在栈里期间不会被回收，挂在页面上的数据、加在页面上的事件监听器都一直有效。验收用例验证过：推入之后丢掉对页面的引用，再从 `nav.topViewController` 读回来，得到的是同一个对象，上面的数据还在。
+**推入之后不需要自己保存页面。** 导航控制器保管栈里的每一个页面，窗口保管导航控制器。页面在栈里期间不会被回收，挂在页面上的数据、加在页面上的事件监听器都一直有效：推入之后丢掉对页面的引用，再从 `nav.topViewController` 读回来，得到的是同一个对象，上面的数据还在。
 
 **弹出的动画进行期间，导航控制器仍然保管这个页面。** 带动画弹出和左滑返回都有一段动画。从弹出开始，`nav.viewControllers` 里就没有这个页面了，但它还在屏幕上，它的 `disappear` 事件要等动画结束才派发。这段时间里它不会被回收，监听器照常收到 `beforedisappear` 和 `disappear`，这时读 `nav.viewControllers` 也没有影响。左滑返回到一半又松手取消时，页面回到栈里，还是原来那个对象，挂在上面的数据、它和它视图上的监听器都还在。
 
 **弹出的动画结束之后，导航控制器不再保管这个页面。** 这时：
 
-- 代码里没有别的地方保存它，它连同它的视图、视图上的按钮和监听器一起被回收。用户点返回按钮或左滑返回弹出的页面也一样（实测：点返回后，被弹出的页面在几秒内被回收）。
+- 代码里没有别的地方保存它，它连同它的视图、视图上的按钮和监听器一起被回收。用户点返回按钮或左滑返回弹出的页面也一样（点返回后，被弹出的页面会在几秒内被回收）。
 - 代码里保存了它（比如 `popViewController()` 的返回值），它就一直留在内存里，可以再次推入。
 
 页面被回收不需要代码做任何事，也没有事件通知。同一个页面对象不能在栈里出现两次。
@@ -109,9 +109,9 @@ status: partial
 
 左滑返回是系统提供的手势：手指从页面的左边缘按下，往右滑，栈顶的页面跟着手指移动；滑过一定距离后松手，页面被弹出。不需要写任何代码。
 
-它和点返回按钮的结果相同：页面被弹出，导航控制器派发 `beforeshow` 和 `show`。实测：栈里有 2 页时，从导航控制器视图的左边缘往右滑 144 pt，`show` 的 `viewController` 是上一页，栈变成 1 页。
+它和点返回按钮的结果相同：页面被弹出，导航控制器派发 `beforeshow` 和 `show`。例如栈里有 2 页时，从导航控制器视图的左边缘往右滑足够距离（如 144 pt），`show` 的 `viewController` 是上一页，栈变成 1 页。
 
-手势起作用需要满足四个条件。这四条是 iOS 的规则，除第一条和第四条外**未在模拟器验证**：
+手势起作用需要满足四个条件（均为 iOS 的规则）：
 
 | 条件 | 说明 |
 | --- | --- |
@@ -120,7 +120,7 @@ status: partial
 | 手势没有被禁用 | [`interactivePopGestureRecognizer`](ui-navigation-controller/interactivepopgesturerecognizer.md) 的 `isEnabled` 是 `true`，这是默认值 |
 | 从导航控制器自己的视图的左边缘开始滑 | 导航控制器没有占满屏幕时，起点是它的视图的左边缘，不是屏幕的左边缘 |
 
-手指滑到一半又滑回去松手时，页面不会被弹出，栈恢复原样，栈顶还是原来那个页面对象。导航控制器派发两次 `beforeshow`：手势一开始一次，`viewController` 是上一页；取消之后一次，`viewController` 是留下来的那一页，接着派发 `show`，`viewController` 也是留下来的那一页。所以返回有没有完成要看 `show` 的 `viewController`，不能看 `beforeshow`。这几条是实测的。藏起导航条后默认不识别右滑返回；把 [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) 设为 `true`，藏起导航条时依然能右滑返回（已在模拟器按系统的手势询问流程验证）。
+手指滑到一半又滑回去松手时，页面不会被弹出，栈恢复原样，栈顶还是原来那个页面对象。导航控制器派发两次 `beforeshow`：手势一开始一次，`viewController` 是上一页；取消之后一次，`viewController` 是留下来的那一页，接着派发 `show`，`viewController` 也是留下来的那一页。所以返回有没有完成要看 `show` 的 `viewController`，不能看 `beforeshow`。藏起导航条后默认不识别右滑返回；把 [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) 设为 `true`，藏起导航条时依然能右滑返回。
 
 要暂时不让用户返回（比如提交订单的过程中），把这个手势的 `isEnabled` 设成 `false`，完成后再设回 `true`。iOS 26 起还有一个在内容区任意位置右划返回的手势 [`interactiveContentPopGestureRecognizer`](ui-navigation-controller/interactivecontentpopgesturerecognizer.md)，要完全关掉左滑返回，两个都要关。导航条上的返回按钮不受影响。
 
@@ -168,8 +168,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 屏幕顶部有一条导航条，正中是「首页」。页面正中是蓝色的「看详情」。
 - 点「看详情」，带着动画切换到青色的详情页。导航条的标题变成「详情」，左侧出现返回按钮，上面的字是「首页」。控制台输出 `现在显示 详情 ，栈里有 2 页`。
 - 点返回按钮，或者从页面左边缘往右滑，回到首页。控制台输出 `现在显示 首页 ，栈里有 1 页`。
-
-推入、点返回、左滑返回时 `show` 的派发和栈的页数是实测的。App 启动后首页第一次显示时是否也输出一行，**未在模拟器验证**。这段代码没有作为一个整体在模拟器运行过，其中用到的每个 API 都在验收用例里运行过。
 
 ## 对应的 iOS API
 

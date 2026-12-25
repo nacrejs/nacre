@@ -37,7 +37,7 @@ const scroller = new UIScrollView();
 scroller.contentInsetAdjustmentBehavior = 'never';
 ```
 
-**效果**：内容的第一行从屏幕最顶端开始，会被刘海挡住。**未在模拟器验证。**
+**效果**：`adjustedContentInset.top` 变为 `0`，系统不再自动加安全区留白（已在全屏弹窗实测）。
 
 ## 对应的 iOS API
 

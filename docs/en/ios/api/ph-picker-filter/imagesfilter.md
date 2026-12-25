@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.imagesFilter;
 console.log(PHPickerFilter.imagesFilter === PHPickerFilter.imagesFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only images, including Live Photos, and no videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only images, including Live Photos, and no videos.
 
 ## Corresponding iOS API
 

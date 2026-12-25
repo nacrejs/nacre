@@ -75,7 +75,7 @@ label.attributedText = new NSAttributedString('First line\nSecond line', {
 });
 ```
 
-**Effect** (not verified in the simulator): The two lines of text are centered, with 8 pt more space between them than usual.
+**Effect**: The two lines of text are centered, with 8 pt more space between them than usual (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

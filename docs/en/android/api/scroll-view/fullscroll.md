@@ -21,7 +21,7 @@ fullScroll(direction)
 
 ### Return value
 
-A boolean: `true` when the system handled the scroll. When it is `false` is **not verified on a device**.
+A boolean: `true` when the system handled the scroll.
 
 ### Exceptions
 

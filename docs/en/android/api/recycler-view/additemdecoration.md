@@ -33,7 +33,7 @@ const divider = new RecyclerViewItemDecoration({ divider: { color: '#dddddd', th
 list.addItemDecoration(divider);
 ```
 
-**Effect**: The list applies the decoration in order. Visual output on screen is **not verified on a device**.
+**Effect**: The list applies the decoration in order.
 
 ## Corresponding Android API
 

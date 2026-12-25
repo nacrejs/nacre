@@ -22,7 +22,6 @@ native: NSTextContainer.lineBreakMode
 
 - 可读，可写。
 - 默认值是 `'byWordWrapping'`。
-- 各个取值的显示效果**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时

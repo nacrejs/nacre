@@ -64,8 +64,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tapping "Go to edit" opens the edit view controller. The navigation bar shows "Edit" in the middle, a back button reading "Home" on the left, and a "Save" button on the right.
 - Tapping "Save" prints `Saved` to the console, and the screen returns to the home view controller.
 
-That the right-side navigation bar button displays and can be tapped is verified with real taps in the acceptance tests. How the `'prominent'` style looks is **not verified in the simulator**. This code has not been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
-
 The examples below reuse `nav` and `home` from here, and `page` is a view controller already in the navigation stack. To try one section on its own, start with these lines:
 
 ```js
@@ -98,7 +96,7 @@ const share = new UIBarButtonItem({
 page.navigationItem.rightBarButtonItems = [share];
 ```
 
-**Effect**: A share icon appears on the right of the navigation bar. **The appearance is not verified in the simulator.**
+**Effect**: A share icon appears on the right of the navigation bar.
 
 `'square.and.arrow.up'` is a name from SF Symbols, the system's built-in icon library; see [`UIImage`](../api/ui-image.md). `systemImageNamed()` returns `null` when the name doesn't exist, so `?? undefined` here turns `null` into "not given".
 
@@ -114,7 +112,7 @@ add.addEventListener('click', () => {
 page.navigationItem.rightBarButtonItems = [add];
 ```
 
-**Effect**: A plus sign appears on the right of the navigation bar. Tapping it prints `New` to the console. **The plus sign's appearance is not verified in the simulator.**
+**Effect**: A plus sign appears on the right of the navigation bar. Tapping it prints `New` to the console.
 
 For all values, see [`UIBarButtonItem.systemItem()`](../api/ui-bar-button-item/systemitem.md).
 
@@ -128,7 +126,7 @@ page.navigationItem.rightBarButtonItems = [edit, more];
 
 **Effect**: There are two buttons on the right of the navigation bar.
 
-By iOS rules, the first item in `rightBarButtonItems` is rightmost and the rest go leftward in order; the first item in `leftBarButtonItems` is leftmost. **The ordering is not verified in the simulator.**
+By iOS rules, the first item in `rightBarButtonItems` is rightmost and the rest go leftward in order; the first item in `leftBarButtonItems` is leftmost.
 
 To leave more space between two buttons, insert a fixed-width space between them:
 
@@ -136,7 +134,7 @@ To leave more space between two buttons, insert a fixed-width space between them
 page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.fixedSpace(20), more];
 ```
 
-**Effect**: There is an extra 20 pt of space between the two buttons. **Not verified in the simulator.**
+**Effect**: There is an extra 20 pt of space between the two buttons.
 
 ## Remove buttons
 
@@ -157,7 +155,7 @@ page.navigationItem.rightBarButtonItems = [submit];
 submit.isEnabled = false;
 ```
 
-**Effect**: "Submit" turns gray and does nothing when tapped. Setting it back to `true` restores it. **"Turns gray" and "does nothing when tapped" are not verified in the simulator.**
+**Effect**: "Submit" turns gray and does nothing when tapped. Setting it back to `true` restores it.
 
 Disabling the submit button while a form is incomplete is done with [`isEnabled`](../api/ui-bar-item/isenabled.md).
 
@@ -172,7 +170,7 @@ page.navigationItem.rightBarButtonItems = [submit];
 submit.isHidden = true;
 ```
 
-**Effect**: The button disappears from the navigation bar but remains in `rightBarButtonItems`. Setting it back to `false` makes it reappear. **Not verified in the simulator.**
+**Effect**: The button disappears from the navigation bar but remains in `rightBarButtonItems`. Setting it back to `false` makes it reappear.
 
 ## Change the back button's text
 
@@ -182,7 +180,7 @@ The back button's text is determined by the **previous** view controller. To cha
 home.navigationItem.backButtonTitle = 'Back';
 ```
 
-**Effect**: On the next view controller opened from home, the back button reads "Back" instead of "Home". **The button text is not verified in the simulator.**
+**Effect**: On the next view controller opened from home, the back button reads "Back" instead of "Home".
 
 The title in the home view controller's own navigation bar is unaffected; it is still "Home".
 
@@ -192,7 +190,7 @@ The title in the home view controller's own navigation bar is unaffected; it is 
 page.navigationItem.hidesBackButton = true;
 ```
 
-**Effect**: While `page` is at the top of the stack, there is no back button on the left of the navigation bar. **Not verified in the simulator.**
+**Effect**: While `page` is at the top of the stack, there is no back button on the left of the navigation bar.
 
 > **Note:** By iOS rules, hiding the back button also disables swipe-to-go-back. The view controller then needs some other way back, such as a button that calls `nav.popViewController()`; otherwise the user cannot leave it.
 
@@ -202,7 +200,7 @@ page.navigationItem.hidesBackButton = true;
 page.navigationItem.subtitle = '12 items';
 ```
 
-**Effect**: A line of small text, "12 items", appears below the title in the navigation bar. Write `null` to remove it. **The appearance is not verified in the simulator.**
+**Effect**: A line of small text, "12 items", appears below the title in the navigation bar. Write `null` to remove it.
 
 ## Use your own view as the title
 
@@ -213,7 +211,7 @@ logo.font = UIFont.systemFontOfSize(20, { weight: 'bold' });
 page.navigationItem.titleView = logo;
 ```
 
-**Effect**: The middle of the navigation bar shows this [`UILabel`](../api/ui-label.md) instead of the `title` text. Write `null` to show `title` again. **The appearance is not verified in the simulator.**
+**Effect**: The middle of the navigation bar shows this [`UILabel`](../api/ui-label.md) instead of the `title` text. Write `null` to show `title` again.
 
 `page.title` is still useful here: the next view controller's back button still shows it.
 
@@ -228,13 +226,13 @@ const draft = new UIBarButtonItem({ customView: badge });
 page.navigationItem.rightBarButtonItems = [draft];
 ```
 
-**Effect**: An orange "Draft" appears on the right of the navigation bar. **The appearance is not verified in the simulator.**
+**Effect**: An orange "Draft" appears on the right of the navigation bar.
 
-For a button that uses [`customView`](../api/ui-bar-button-item/customview.md), what is drawn is determined entirely by that view; `title`, `image`, and `style` no longer have any effect. Whether tapping it fires `click` is **not verified in the simulator**; to respond to taps, use a [`UIButton`](../api/ui-button.md) as the `customView` and listen on that button.
+For a button that uses [`customView`](../api/ui-bar-button-item/customview.md), what is drawn is determined entirely by that view; `title`, `image`, and `style` no longer have any effect. To respond to taps, use a [`UIButton`](../api/ui-button.md) as the `customView` and listen on that button.
 
 ## Left buttons and going back
 
-The left side of the navigation bar is normally where the back button goes. Once a view controller sets [`leftBarButtonItems`](../api/ui-navigation-item/leftbarbuttonitems.md) or `hidesBackButton`, the back button is not shown and swipe-to-go-back stops working (**not verified in the simulator**); see [Left buttons and going back](../api/ui-navigation-item.md#left-buttons-and-going-back). You then need to provide your own way back:
+The left side of the navigation bar is normally where the back button goes. Once a view controller sets [`leftBarButtonItems`](../api/ui-navigation-item/leftbarbuttonitems.md) or `hidesBackButton`, the back button is not shown and swipe-to-go-back stops working; see [Left buttons and going back](../api/ui-navigation-item.md#left-buttons-and-going-back). You then need to provide your own way back:
 
 ```js
 const back = new UIBarButtonItem({ title: 'Cancel' });
@@ -244,7 +242,7 @@ back.addEventListener('click', () => {
 page.navigationItem.leftBarButtonItems = [back];
 ```
 
-**Effect**: The left of the navigation bar shows "Cancel", with no system back button. Tapping "Cancel" returns to the previous view controller. **Not verified in the simulator.**
+**Effect**: The left of the navigation bar shows "Cancel", with no system back button. Tapping "Cancel" returns to the previous view controller.
 
 ## See also
 

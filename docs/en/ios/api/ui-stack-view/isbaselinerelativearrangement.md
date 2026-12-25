@@ -17,7 +17,7 @@ A boolean.
 | `false` | Spacing is measured from the bottom edge of one item to the top edge of the next |
 
 - Readable and writable.
-- The default is `false`. The default and reading/writing were checked in the acceptance tests; the effect of setting it to `true` is **not verified in the simulator**.
+- The default is `false`.
 - This property has no effect in a horizontal arrangement. To align by baseline in a horizontal arrangement, use `'firstBaseline'` or `'lastBaseline'` for [`alignment`](alignment.md).
 - Converted with `Boolean()` on write.
 - No change notification. Only the app's own code can change it.
@@ -31,7 +31,7 @@ column.spacing = 20;
 column.isBaselineRelativeArrangement = true;
 ```
 
-**Effect**: The baselines of adjacent lines of text are 20 pt apart. **Not verified in the simulator.**
+**Effect**: The baselines of adjacent lines of text are 20 pt apart.
 
 ## Corresponding iOS API
 

@@ -30,7 +30,7 @@ attachment.bounds = new CGRect(0, -3, 18, 18);
 console.log(attachment.bounds.y, attachment.bounds.width);
 ```
 
-**效果**：附件画成 18 × 18 pt，比文字的基线低 3 pt。控制台输出 `-3 18`。屏幕上的位置**未在模拟器验证**。
+**效果**：附件画成 18 × 18 pt，比文字的基线低 3 pt。控制台输出 `-3 18`。
 
 ## 对应的 iOS API
 

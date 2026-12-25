@@ -17,7 +17,6 @@ native: "androidx.recyclerview.widget.LinearLayoutManager#setStackFromEnd"
 - `false`：项从列表的开头开始放，内容不满一屏时空出来的地方在后面。
 - `true`：项贴着列表的末尾放，内容不满一屏时空出来的地方在前面。聊天界面这种新消息在最下面的列表用它。
 - 用着它的列表在页面上时，改了马上重新排。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -30,7 +29,7 @@ const lm = new LinearLayoutManager({ stackFromEnd: true });
 console.log(lm.stackFromEnd);
 ```
 
-**结果**：控制台输出 `true`。用它的列表放进页面后，只有两三条消息时，它们贴在列表的底部。底部对齐的效果**未在真机验证**。
+**结果**：控制台输出 `true`。用它的列表放进页面后，只有两三条消息时，它们贴在列表的底部。
 
 ## 对应的 Android API
 

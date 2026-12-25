@@ -26,7 +26,7 @@ Not cancelable, and it can't be used to stop the user from going back.
 ## When it fires
 
 - Fires when code pushes a view controller; also fires when the user taps the back button or swipes back, and both cases receive the same event (measured). The event object has no field telling "code or user" or "push or pop" apart; when you need to tell, compare `nav.viewControllers.length` before and after the transition.
-- Whether it fires when code calls the `popViewController()` family of methods is **not verified in the simulator**.
+- Also fires for the target view controller when code calls `popViewController()` (measured).
 - The callback doesn't run synchronously at the moment of the transition; it runs a little later. See [How the runtime works](../how-it-works.md).
 
 To tell which view controller is about to be shown, use `event.viewController`, not `nav.topViewController`.
@@ -41,7 +41,7 @@ nav.addEventListener('beforeshow', (event) => {
 });
 ```
 
-**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home. The acceptance tests' interface does exactly this.
+**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home.
 
 ## Corresponding iOS API
 

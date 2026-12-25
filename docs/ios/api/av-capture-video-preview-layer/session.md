@@ -12,16 +12,15 @@ native: AVCaptureVideoPreviewLayer.session
 一个 [`AVCaptureSession`](../av-capture-session.md)，或者 `null`。
 
 - 可读，可写。
-- 默认值是构造时传进去的那个会话，读出来是同一个对象（实测）。
-- 写 `null` 清掉，读回来是 `null`；再写一个会话，读回来是那个会话（实测）。
-- 写 `null` 之后图层里显示什么**未在真机验证**。
+- 默认值是构造时传进去的那个会话，读出来是同一个对象。
+- 写 `null` 清掉，读回来是 `null`；再写一个会话，读回来是那个会话。
 - 只有自己的代码会改它，所以没有变化通知。
 
 ### 写错时
 
 **`TypeError`**
 
-- 写的不是原生对象（比如字符串）：`session needs a native object or null, got …`（实测）。
+- 写的不是原生对象（比如字符串）：`session needs a native object or null, got …`。
 - 写的是别的原生对象：`session needs an AVCaptureSession or null`。
 
 ## 示例

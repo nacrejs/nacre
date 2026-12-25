@@ -12,7 +12,7 @@ native: UIButton.imageView
 [`UIImageView`](../ui-image.md)，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- `system` 按钮没设图标时它也有值。其他类型的按钮**未在模拟器验证**。
+- `system` 和 `custom` 按钮没设图标时它也有值；`close`、`contactAdd`、`detailDisclosure`、`infoLight`、`infoDark` 按钮上为 `null`。
 - 类型上它可能是 `null`，用之前先判断。
 - 图标本身用 [`setImage()`](setimage.md) 设，不要直接改 `imageView.image`。
 
@@ -27,7 +27,7 @@ if (view) {
 }
 ```
 
-**效果**：图标按比例缩放显示。**未在模拟器验证。**
+**效果**：图标按比例缩放显示。
 
 ## 对应的 iOS API
 

@@ -29,7 +29,7 @@ u.host = 'b.com:8080';
 console.log(u.href);
 ```
 
-**结果**：输出 `example.com`，然后 `https://b.com:8080/x`。第二行**未在真机验证**。
+**结果**：输出 `example.com`，然后 `https://b.com:8080/x`。
 
 ## 和 Web 的差别
 

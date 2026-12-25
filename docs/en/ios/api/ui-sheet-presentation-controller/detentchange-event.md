@@ -21,7 +21,7 @@ Cannot be canceled.
 
 ## When it fires
 
-- Fires when the user drags the sheet to another detent (interactive dragging with a real finger is **not verified in the simulator**).
+- Fires when the user drags the sheet to another detent.
 - Changing [`selectedDetentIdentifier`](selecteddetentidentifier.md) programmatically does not fire this event (from UIKit's definition).
 - Subscribing does not interfere with modal dismissal events ([`beforedismiss`](../ui-view-controller/beforedismiss-event.md), [`dismiss`](../ui-view-controller/dismiss-event.md), [`dismissattempt`](../ui-view-controller/dismissattempt-event.md)); both share the delegate cleanly.
 - Callbacks do not run synchronously at the moment of change; they run a little later. See [How the runtime works](../how-it-works.md).

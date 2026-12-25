@@ -47,7 +47,7 @@ A contact handed to the app by the system isn't guaranteed to carry every field.
 CNContact.givenName is not available on this contact; check contact.isKeyAvailable("givenName") first
 ```
 
-`givenName`, `familyName`, `organizationName`, `phoneNumbers`, and `emailAddresses` are all checked this way before being read. Whether contacts handed back by the picker always carry these fields is not verified yet; when in doubt, ask with [`isKeyAvailable()`](cn-contact/iskeyavailable.md) first.
+`givenName`, `familyName`, `organizationName`, `phoneNumbers`, and `emailAddresses` are all checked this way before being read. When in doubt about whether a contact carries a field, ask with [`isKeyAvailable()`](cn-contact/iskeyavailable.md) first.
 
 ## Field names
 

@@ -21,11 +21,11 @@ addEventListener('click', (event) => { })
 
 ## 什么时候派发
 
-- [`UIButton`](../ui-button.md) 在被点击时派发（实测）。手指按下后滑到外面再松开不算点击，不派发。**未在模拟器验证。**
-- 直接创建的 [`UIControl`](../ui-control.md) 不派发（实测）。在它上面监听 `click`，回调不会执行，也不会报错。它用 [`touchupinside`](touchupinside-event.md)。
-- 对按钮调用 `sendActionsForControlEvents(['touchupinside'])` 时，按钮的 `click` 也会派发（实测）。
-- 按钮被点击时 `click` 和 `touchupinside` 都派发，**两者的先后未在模拟器验证**。两个选一个监听。
-- 连点两下是两次点击，派发两次。**未在模拟器验证。**
+- [`UIButton`](../ui-button.md) 在被点击时派发。手指按下后滑到外面再松开不算点击，不派发。
+- 直接创建的 [`UIControl`](../ui-control.md) 不派发。在它上面监听 `click`，回调不会执行，也不会报错。它用 [`touchupinside`](touchupinside-event.md)。
+- 对按钮调用 `sendActionsForControlEvents(['touchupinside'])` 时，按钮的 `click` 也会派发。
+- 用 `sendActionsForControlEvents(['touchupinside'])` 触发按钮时 `touchupinside` 先于 `click` 派发。两个选一个监听。
+- 连点两下是两次点击，派发两次。
 
 ## 示例
 

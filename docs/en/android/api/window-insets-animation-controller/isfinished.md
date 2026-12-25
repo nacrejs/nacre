@@ -22,7 +22,7 @@ ctrl.finish(true);
 console.log(ctrl.isFinished);
 ```
 
-**Result**: Prints `true`. **Not verified on a device.**
+**Result**: Prints `true`.
 
 ## Corresponding Android API
 

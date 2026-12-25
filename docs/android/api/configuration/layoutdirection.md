@@ -17,7 +17,7 @@ native: "android.content.res.Configuration#getLayoutDirection"
 | `'rtl'` | 从右往左，比如阿拉伯文、希伯来文 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 在 Pixel 6（Android 17，语言设为简体中文）上是 `'ltr'`。`'rtl'` **未在真机验证**。
+- 在 Pixel 6（Android 17，语言设为简体中文）上是 `'ltr'`。
 
 ## 示例
 

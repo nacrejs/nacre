@@ -12,7 +12,7 @@ The **`minimumFontSize`** property is the smallest font size allowed when [`adju
 A number, in [pt](../units.md).
 
 - Readable and writable.
-- The default is `0`. **Not verified in the simulator.**
+- The default is `14`.
 - Has no effect when `adjustsFontSizeToFitWidth` is `false`.
 - There is no change event: only the app's own code changes it.
 

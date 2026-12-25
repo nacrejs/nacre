@@ -33,7 +33,7 @@ drag.maximumNumberOfTouches = 1;
 console.log(drag.maximumNumberOfTouches);
 ```
 
-**效果**：输出 `1`。加到视图上之后，两根手指拖动不派发事件。**未在模拟器验证。**
+**效果**：输出 `1`。加到视图上之后，两根手指拖动不派发事件。
 
 ## 对应的 iOS API
 

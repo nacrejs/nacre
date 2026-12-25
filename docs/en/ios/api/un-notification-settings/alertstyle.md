@@ -19,7 +19,6 @@ A string, one of these three:
 
 - Read-only. Assigning to it throws `TypeError`: `alertStyle is read-only`.
 - Chosen by the user in the system Settings app. This is a snapshot from the moment the settings were fetched; after the user changes it, call `getNotificationSettings()` again.
-- The values in each situation are **not verified in the simulator**.
 
 ## Examples
 
@@ -29,7 +28,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.alertStyle);
 ```
 
-**Effect**: It prints `none`, `banner`, or `alert`. **Not verified in the simulator.**
+**Effect**: It prints `none`, `banner`, or `alert`.
 
 ## Corresponding iOS API
 

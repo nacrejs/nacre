@@ -12,7 +12,7 @@ native: UIScreen.preferredMode
 [`UIScreenMode`](../ui-screen-mode.md) 或 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 在 iPhone Air 模拟器（iOS 27.2）上读到一个 `UIScreenMode`。什么时候是 `null` **未在模拟器验证**。
+- 在 iPhone Air 模拟器（iOS 27.2）上读到一个 `UIScreenMode`。
 - 没有变化通知。
 
 ## 示例

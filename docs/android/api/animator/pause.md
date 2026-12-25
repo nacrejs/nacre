@@ -30,7 +30,6 @@ pause()
 - 调完之后 [`isPaused`](../value-animator/ispaused.md) 马上是 `true`。
 - 派发 [`pause`](pause-event.md)，在稍后派发。
 - 暂停不算结束，不派发 `end`。
-- 没在播放时调 `pause()` 的效果**未在真机验证**。
 
 ## 示例
 

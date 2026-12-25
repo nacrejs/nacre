@@ -23,7 +23,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when the user taps a notification, prints the data originally put in its content.
+**Effect**: when the user taps a notification, prints the data originally put in its content.
 
 ## Corresponding iOS API
 

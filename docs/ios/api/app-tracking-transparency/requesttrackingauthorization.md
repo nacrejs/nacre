@@ -33,7 +33,7 @@ ATTrackingManager.requestTrackingAuthorization()
 | App 不在活动状态 | [`application.state`](../application.md#前台后台和运行状态) 不是 `'active'`，比如 App 刚启动、界面还没显示出来 |
 | 上一次申请还在等用户答复 | 提示框正显示着 |
 
-提示框和这张表来自 Apple 的文档，**未在模拟器验证**。
+提示框和这张表来自 Apple 的文档。
 
 一个 App 只有一次弹出提示框的机会：用户答复之后，再申请也不会弹出。
 
@@ -57,7 +57,7 @@ ATTrackingManager.requestTrackingAuthorization().then(
 );
 ```
 
-**效果**：状态是 `'notDetermined'` 时弹出系统的提示框，用户答复后输出 `authorized` 或 `denied`；其余情况不弹出提示框，输出现在的状态。Info.plist 里没有 `NSUserTrackingUsageDescription` 时走第二个回调。**未在模拟器验证。**
+**效果**：状态是 `'notDetermined'` 时弹出系统的提示框，用户答复后输出 `authorized` 或 `denied`；其余情况不弹出提示框，输出现在的状态。Info.plist 里没有 `NSUserTrackingUsageDescription` 时走第二个回调。
 
 ## 对应的 iOS API
 

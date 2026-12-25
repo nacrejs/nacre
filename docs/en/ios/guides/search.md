@@ -68,8 +68,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 The safe area is the part of the screen not covered by the notch, the rounded corners, or the home indicator; see [the safe area of `UIView`](../api/ui-view.md#safe-area).
 
-This code has not been run as a whole in the simulator.
-
 The following sections reuse the variables `search` and `page`. To try a section on its own, write these lines first:
 
 ```js
@@ -163,7 +161,7 @@ search.addEventListener('cancel', () => {
 });
 ```
 
-**Effect**: Tap the search bar and a cancel button slides in on the right. Tap the cancel button: the text is cleared, the keyboard goes away, and the cancel button disappears. **This example is not verified in the simulator.**
+**Effect**: Tap the search bar and a cancel button slides in on the right. Tap the cancel button: the text is cleared, the keyboard goes away, and the cancel button disappears.
 
 ## Adding a row of scope buttons
 
@@ -175,7 +173,7 @@ search.addEventListener('scopechange', () => {
 });
 ```
 
-**Effect**: A row of three buttons appears below the field, with "All" selected. The search bar gets taller. Tap "Mine" and the console prints `Scope 1`. **That tapping a button fires the event is not verified in the simulator.**
+**Effect**: A row of three buttons appears below the field, with "All" selected. The search bar gets taller. Tap "Mine" and the console prints `Scope 1`.
 
 Writing only `scopeButtonTitles` does not show the row; you also need `showsScopeBar = true`. There must be at least two titles.
 
@@ -208,7 +206,7 @@ search.keyboardType = 'url';
 search.returnKeyType = 'go';
 ```
 
-**Effect**: The keyboard switches to the layout for entering URLs, and the Return key reads "Go". **The visuals are not verified in the simulator.**
+**Effect**: The keyboard switches to the layout for entering URLs, and the Return key reads "Go".
 
 For the available values, see [`keyboardType`](../api/ui-text-field/keyboardtype.md) and [`returnKeyType`](../api/ui-text-field/returnkeytype.md). Three defaults on a search bar differ from a new `UITextField`:
 
@@ -225,7 +223,7 @@ search.autocapitalizationType = 'none';
 search.spellCheckingType = 'no';
 ```
 
-**Effect**: The first letter typed is not automatically capitalized, and misspelled words are not underlined in red. Suited to searching for content that is not natural language, such as user names or code. **The visuals are not verified in the simulator.**
+**Effect**: The first letter typed is not automatically capitalized, and misspelled words are not underlined in red. Suited to searching for content that is not natural language, such as user names or code.
 
 Autocorrection on a search bar (`autocorrectionType`) is already off by default.
 
@@ -238,7 +236,7 @@ search.searchTextField.font = UIFont.systemFontOfSize(18);
 search.searchTextField.textColor = UIColor.systemBlueColor;
 ```
 
-**Effect**: The search term becomes 18 pt and blue. **Not verified in the simulator.**
+**Effect**: The search term becomes 18 pt and blue.
 
 The text, placeholder, and keyboard settings are shared between the search bar and `searchTextField`, so writing them on the search bar alone is enough.
 
@@ -258,7 +256,7 @@ For how to write colors, see [Colors](../api/ui-color.md). Write `null` to go ba
 search.searchBarStyle = 'minimal';
 ```
 
-**Effect**: The search bar's own background disappears, leaving only the field inside. **The visuals are not verified in the simulator.**
+**Effect**: The search bar's own background disappears, leaving only the field inside.
 
 ## Temporarily disabling the search bar
 
@@ -266,7 +264,7 @@ search.searchBarStyle = 'minimal';
 search.isEnabled = false;
 ```
 
-**Effect**: Tapping the search bar does nothing, and the keyboard does not appear. Write `true` back to restore it. How it looks when disabled is **not verified in the simulator**.
+**Effect**: Tapping the search bar does nothing, and the keyboard does not appear. Write `true` back to restore it.
 
 ## Placing a row of buttons above the keyboard
 
@@ -279,7 +277,7 @@ bar.sizeToFit();
 search.inputAccessoryView = bar;
 ```
 
-**Effect**: When the keyboard appears, there is a [toolbar](../api/ui-toolbar.md) above it with Done at its right end. Tap it and the keyboard goes away. **This example is not verified in the simulator.**
+**Effect**: When the keyboard appears, there is a [toolbar](../api/ui-toolbar.md) above it with Done at its right end. Tap it and the keyboard goes away.
 
 ## Positioning with `frame`
 

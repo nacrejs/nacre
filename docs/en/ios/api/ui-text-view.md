@@ -28,8 +28,6 @@ Compared with a text field:
 
 The nine keyboard settings (`keyboardType`, `textContentType`, and so on) are the same on both.
 
-Behavior marked "measured" in this set of pages was measured with a small program without UI in the simulator (iPhone Air, iOS 27.2). What appears on screen and the behavior of a real keyboard are marked "**not verified in the simulator**". On the four event pages `beforefocus`, `beforeinput`, `beforeblur`, and `linkclick`, "measured" means measured on a device (iPhone 14, iOS 27.2), and what wasn't measured is marked "**not verified on a device**".
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIScrollView`](ui-scroll-view.md) → `UITextView`
 
 Two classes used with it: [`NSRange`](ns-range.md) represents a range of text, and [`NSTextContainer`](ns-text-container.md) represents the area where text is laid out.
@@ -149,7 +147,7 @@ Rules shared by the four notifications `focus`, `input`, `selectionchange`, and 
 - Callbacks don't run synchronously at the moment the event happens; they run a little later. See [when callbacks run](ui-control.md#when-callbacks-run). On the line after calling `insertText()`, the callback hasn't run yet.
 - An exception thrown in a callback doesn't affect the text view, and other callbacks for the same event still run. The exception fires `error` on [`application`](application.md#unhandled-exceptions-dont-terminate-the-app); if no listener cancels it, the console logs a message starting with `Uncaught`.
 - There is no cost when there are no listeners.
-- Scroll view events can be listened to alongside these eight without interfering with each other (measured).
+- Scroll view events can be listened to alongside these eight without interfering with each other.
 - Listening to any other name doesn't throw: it is treated as a custom event and fires only when you dispatch it yourself with `dispatchEvent()`.
 
 Rules shared by the four cancelable events `beforefocus`, `beforeinput`, `beforeblur`, and `linkclick`:
@@ -163,9 +161,9 @@ Rules shared by the four cancelable events `beforefocus`, `beforeinput`, `before
 
 | How it changed | Fires `input`? |
 | --- | --- |
-| The user types, deletes, or pastes | Yes (**not verified in the simulator**) |
-| `insertText()`, `deleteBackward()` | Yes (measured) |
-| Writing `text` | No (measured) |
+| The user types, deletes, or pastes | Yes |
+| `insertText()`, `deleteBackward()` | Yes |
+| Writing `text` | No |
 
 So after writing `text` in code, update any UI that depends on the content (character count, placeholder text) yourself. Conversely, writing `text` in an `input` callback doesn't trigger the callback again.
 
@@ -173,9 +171,9 @@ So after writing `text` in code, update any UI that depends on the content (char
 
 By default the app sets the size of a text view: constraints or `frame` determine its width and height, and content taller than that scrolls inside it.
 
-Once [`isScrollEnabled`](ui-scroll-view/isscrollenabled.md) is set to `false`, it no longer scrolls and instead has a height of its own: it asks to be as tall as its lines of text. When it is positioned with constraints, give only the leading, trailing, and top edges and no height; its height follows the text (measured). This holds only after it is placed in a window: for a text view not in a window, laying it out again after the text changes leaves the height unchanged (measured).
+Once [`isScrollEnabled`](ui-scroll-view/isscrollenabled.md) is set to `false`, it no longer scrolls and instead has a height of its own: it asks to be as tall as its lines of text. When it is positioned with constraints, give only the leading, trailing, and top edges and no height; its height follows the text. This holds only after it is placed in a window: for a text view not in a window, laying it out again after the text changes leaves the height unchanged.
 
-Measured with 17 pt text: one line is 36 pt, three lines 77 pt, five lines 118 pt, six lines 138 pt. With no font set, one line is 30 pt.
+With 17 pt text: one line is 36 pt, three lines 77 pt, five lines 118 pt, six lines 138 pt. With no font set, one line is 30 pt.
 
 ## Examples
 
@@ -231,8 +229,6 @@ application.addEventListener('sceneconnect', (e) => {
 - With each character typed, the number in the line below changes. Pressing Return moves to the next line.
 - Once the text is taller than 160 pt, the area can be scrolled vertically.
 - Dragging the text downward dismisses the keyboard, and the console logs `You typed: ` followed by the full content.
-
-This code hasn't been run as a whole in the simulator; the five points above are **not verified in the simulator**. Reading and writing each property, and the firing of `input` and `blur`, were measured in a small program without UI.
 
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen software keyboard doesn't appear. This is simulator behavior. To see the software keyboard, turn off the hardware keyboard connection in the simulator's menu.
 

@@ -19,7 +19,7 @@ native: "android.view.View#getLocationOnScreen"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。读到的对象是冻结的。
 - 视图自由时是 `null`；刚放进页面、还没排过版时也是 `null`。
-- 页面的窗口铺满整个屏幕时（App 平常的样子），它和 [`locationInWindow`](locationinwindow.md) 相等。窗口不是从屏幕左上角开始时（分屏、小窗），两者差一个窗口的位置。分屏、小窗时的读数**未在真机验证**。
+- 页面的窗口铺满整个屏幕时（App 平常的样子），它和 [`locationInWindow`](locationinwindow.md) 相等。窗口不是从屏幕左上角开始时（分屏、小窗），两者差一个窗口的位置。
 - 每次读都问系统一次。没有专门的变化事件，见 [`locationInWindow`](locationinwindow.md)。
 
 在同一个页面里摆视图，用 `locationInWindow`：浮层和按钮在同一个窗口里，两者的窗口坐标直接能比。要和屏幕本身比（比如判断视图是不是在屏幕下半部分）时用 `locationOnScreen`。

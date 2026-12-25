@@ -14,7 +14,6 @@ A [`UIAlertAction`](../ui-alert-action.md), or `null`.
 - Readable and writable.
 - Defaults to `null`: no bold button.
 - Must be a button already added to this alert with [`addAction()`](addaction.md), so set it after `addAction()`.
-- The bold appearance on screen and the Return key behavior are **not verified in the simulator**.
 - No event fires when it changes: only the App itself can change it.
 
 ### Invalid values
@@ -34,7 +33,7 @@ alert.addAction(save);
 alert.preferredAction = save;
 ```
 
-**Effect** (**not verified in the simulator**): the title of "Save" in the alert box is shown in bold. When a keyboard is attached, pressing Return is the same as tapping it.
+**Effect**: the title of "Save" in the alert box is shown in bold. When a keyboard is attached, pressing Return is the same as tapping it.
 
 ## Corresponding iOS API
 

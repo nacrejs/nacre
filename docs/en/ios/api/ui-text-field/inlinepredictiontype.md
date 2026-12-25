@@ -18,8 +18,7 @@ A string, one of these three:
 | `'yes'` | The predicted continuation is shown |
 
 - Readable and writable.
-- Writing back the value that was read leaves it unchanged (measured).
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its value is written back; the default value and the effect of each value are **not verified in the simulator**. For usage, follow Apple's documentation.
+- Writing back the value that was read leaves it unchanged.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -38,7 +37,7 @@ field.inlinePredictionType = 'no';
 console.log(field.inlinePredictionType);
 ```
 
-**Effect**: The console prints `no`. That nothing is shown is **not verified in the simulator**.
+**Effect**: The console prints `no`, and predicted continuation text is not shown.
 
 ## Corresponding iOS API
 

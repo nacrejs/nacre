@@ -13,14 +13,14 @@ One of the following strings:
 
 | Value | Action | What the system does when the user presses it and no listener cancels |
 | --- | --- | --- |
-| `'unspecified'` | Unspecified, decided by the input method. The default | not verified on a device |
-| `'none'` | No action | not verified on a device |
+| `'unspecified'` | Unspecified, decided by the input method. The default | — |
+| `'none'` | No action | — |
 | `'go'` | Go, such as opening the URL that was entered | Single-line text field: focus moves to the next view that can take focus |
 | `'search'` | Search | Single-line text field: focus moves to the next view that can take focus |
 | `'send'` | Send | Single-line text field: focus moves to the next view that can take focus |
 | `'next'` | Next | Focus moves to the next view that can take focus |
 | `'done'` | Done | The keyboard hides |
-| `'previous'` | Previous | Focus moves to the previous view that can take focus. **Not verified on a device** |
+| `'previous'` | Previous | Focus moves to the previous view that can take focus |
 
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.

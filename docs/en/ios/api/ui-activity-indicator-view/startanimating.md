@@ -41,7 +41,7 @@ spinner.startAnimating();
 console.log(spinner.isAnimating, spinner.isHidden);
 ```
 
-**Result**: First prints `true`; after starting it prints `true false`. What the rotating indicator looks like on screen is **not verified in the simulator**.
+**Result**: First prints `true`; after starting it prints `true false`.
 
 ## Corresponding iOS API
 

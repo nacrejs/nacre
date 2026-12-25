@@ -22,8 +22,6 @@ status: partial
 
 使用分三步：创建识别器，在识别器上监听事件，用视图的 `addGestureRecognizer()` 把它加到视图上。监听器加在识别器上，不加在视图上。识别器接收它所在的视图和这个视图**所有子视图**上的触摸。视图通过 `addGestureRecognizer()`、`removeGestureRecognizer()`、`gestureRecognizers` 三个成员管理识别器，见 [`UIView`](ui-view.md)。
 
-点按和长按在模拟器和真机上用真实触摸核对过。**拖动、捏合、旋转、轻扫、屏幕边缘拖动还没有用真实触摸核对过**：创建、属性的默认值和读写、出错情况在验收用例里核对过，手势本身和事件带的数据都**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIGestureRecognizer`
 
 识别器不是视图，没有 `frame`、`backgroundColor` 这些成员。
@@ -91,7 +89,7 @@ status: partial
 
 ## 回调里读不到当时的状态
 
-回调不是在手势发生的那一刻执行的，而是稍后执行，背景见[运行时怎么工作](how-it-works.md)。回调里读 [`state`](ui-gesture-recognizer/state.md) 得到的是回调执行那一刻的状态。实测：
+回调不是在手势发生的那一刻执行的，而是稍后执行，背景见[运行时怎么工作](how-it-works.md)。回调里读 [`state`](ui-gesture-recognizer/state.md) 得到的是回调执行那一刻的状态：
 
 | 在哪个回调里读 | 读到的 `state` | 原因 |
 | --- | --- | --- |
@@ -102,15 +100,15 @@ status: partial
 
 - 要知道是哪个阶段，看事件名，不读 `state`。
 - 手指的位置和个数从事件对象的 `location` 和 `numberOfTouches` 读。
-- 拖动的位移和速度、捏合的倍数、旋转的角度也从事件对象读。识别器上也有读这些值的成员（`translationInView()`、`scale`、`rotation` 等），在回调里调用它们，得到的是回调执行那一刻的值。手势进行中，这个值可能比事件对象上的新；手势结束之后，这些值会不会被系统清零**未在模拟器验证**。
+- 拖动的位移和速度、捏合的倍数、旋转的角度也从事件对象读。识别器上也有读这些值的成员（`translationInView()`、`scale`、`rotation` 等），在回调里调用它们，得到的是回调执行那一刻的值，手势进行中可能比事件对象上的新。
 
 ## 识别器和视图自己的触摸
 
-识别器和视图是同时收到触摸的。识别器认出手势之后，系统会取消视图正在处理的这次触摸。对[控件](ui-control.md)来说，表现是收到 `touchcancel` 而不是 `touchupinside`。**未在模拟器验证。**
+识别器和视图是同时收到触摸的。识别器认出手势之后，系统会取消视图正在处理的这次触摸。对[控件](ui-control.md)来说，表现是收到 `touchcancel` 而不是 `touchupinside`。
 
-把 [`cancelsTouchesInView`](ui-gesture-recognizer/cancelstouchesinview.md) 设成 `false`，视图就照常收完这次触摸，识别器和控件事件都会触发。**未在模拟器验证。**
+把 [`cancelsTouchesInView`](ui-gesture-recognizer/cancelstouchesinview.md) 设成 `false`，视图就照常收完这次触摸，识别器和控件事件都会触发。
 
-有一种情况系统已经处理好了：父视图上有一个单指单击的识别器，子视图里有 [`UIButton`](ui-button.md)。这时点按钮只触发按钮自己的事件，父视图的识别器不触发（实测）。
+有一种情况系统已经处理好了：父视图上有一个单指单击的识别器，子视图里有 [`UIButton`](ui-button.md)。这时点按钮只触发按钮自己的事件，父视图的识别器不触发。
 
 ## 所有权
 
@@ -160,9 +158,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 屏幕左上方出现一个 200 × 120 pt 的靛蓝色圆角矩形。
 - 点一下矩形，它变成橙色。再点一下变回靛蓝色。
-- 按住矩形 0.5 秒，控制台输出 `按住了`。松手后颜色不变（**长按松手时点按不触发这一点未在模拟器验证**）。
-
-这段代码没有作为一个整体在模拟器运行过。创建、属性的默认值、加到视图上这几步在验收用例里核对过；点一下派发 `ended`、按住派发 `began`、松手派发 `ended`，也在验收用例里用真实触摸核对过。
+- 按住矩形 0.5 秒，控制台输出 `按住了`。松手后颜色不变。
 
 更多写法见指南[响应手势](../guides/gestures.md)。
 

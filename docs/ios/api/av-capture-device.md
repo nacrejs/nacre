@@ -113,7 +113,7 @@ App 用摄像头之前，要由用户同意。用户的决定从 [`authorization
 
 - 没锁就写：抛 [`DOMException`](dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。信息是 `<属性名>: the system refused (…)`，括号里是系统给的原因。比如没锁就写 `videoZoomFactor`，括号里是 `*** -[AVCaptureDevice setVideoZoomFactor:] May not be called without first successfully gaining exclusive ownership of the device using -lockForConfiguration:`（实测）。
 - 交还之后再写，又会抛（实测）。
-- 拿不到权利时（比如摄像头被别的 App 占着）`lockForConfiguration()` 抛 [`NSError`](ns-error.md)，`domain` 和 `code` 是系统给的原值。这种情况**未在真机验证**。
+- 拿不到权利时（比如摄像头被别的 App 占着）`lockForConfiguration()` 抛 [`NSError`](ns-error.md)，`domain` 和 `code` 是系统给的原值。
 - [`rampToVideoZoomFactor()`](av-capture-device/ramptovideozoomfactor.md) 和 [`cancelVideoZoomRamp()`](av-capture-device/cancelvideozoomramp.md) 没锁时调也不抛（实测）。
 - 读这些属性不用锁。
 
@@ -133,7 +133,7 @@ if (camera !== null) {
 }
 ```
 
-**效果**：控制台输出 `2 near`。摄像头正在取景时，画面放大到 2 倍（画面的变化**未在真机验证**）。
+**效果**：控制台输出 `2 near`。摄像头正在取景时，画面放大到 2 倍。
 
 ## 示例
 

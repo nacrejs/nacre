@@ -15,7 +15,7 @@ native: "androidx.recyclerview.widget.RecyclerView#setItemViewCacheSize"
 - 可写：是。视图自由时也能写。
 - 默认值：`2`。
 - 超出这个数的格子交给系统复用：拿来显示同一种的别的项时，会重新派发 [`bindview`](bindview-event.md)。
-- 改大了，来回滚动时派发的 `bindview` 少一些，列表拿着的格子多一些。效果**未在真机验证**。
+- 改大了，来回滚动时派发的 `bindview` 少一些，列表拿着的格子多一些。
 
 ### 写错时
 

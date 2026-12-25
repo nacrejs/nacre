@@ -31,7 +31,7 @@ ctrl.addEventListener('finish', () => {
 ctrl.finish(false);
 ```
 
-**Result**: Prints `Done, isFinished = true`. **Not verified on a device.**
+**Result**: Prints `Done, isFinished = true`.
 
 ## Corresponding Android API
 

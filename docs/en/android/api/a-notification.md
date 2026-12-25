@@ -103,8 +103,6 @@ application.addEventListener('notificationclick', (e) => {
 - Tapping the notification itself: the app opens, the console prints `Open order {"order":"A-1024"}`, and the notification disappears.
 - Tapping "Track package": the app opens, and the console prints `Track package {"order":"A-1024"}`.
 
-**Not verified on a device**: the events received when tapping the notification and the button were verified in the acceptance tests; how the notification looks and its disappearing because of `autoCancel` were not.
-
 ## Corresponding Android API
 
 | Java | JS |

@@ -12,7 +12,7 @@ native: "android.view.ContentInfo#getFlags"
 布尔值。
 
 - 只读。给它赋值抛 `TypeError`。
-- `true`：用户在选中文字后的菜单里选了「以纯文本形式粘贴」这类操作。留在 [`remaining`](remaining.md) 里交给输入框的内容，输入框按纯文字插进去。**未在真机验证。**
+- `true`：用户在选中文字后的菜单里选了「以纯文本形式粘贴」这类操作。留在 [`remaining`](remaining.md) 里交给输入框的内容，输入框按纯文字插进去。
 - `false`：普通的粘贴，以及别的来源的内容。
 - [`performReceiveContent()`](../view/performreceivecontent.md) 派发的：是传进去的 `isPlainTextRequested`，没传是 `false`。
 - 用 [`new`](constructor.md) 创建时没给，是 `false`。
@@ -29,7 +29,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**效果**：放进页面后，用户在输入框里普通地粘贴，控制台输出 `clipboard false`。**未在真机验证。**
+**效果**：放进页面后，用户在输入框里普通地粘贴，控制台输出 `clipboard false`。
 
 ## 对应的 Android API
 

@@ -47,7 +47,7 @@ function onSelect(index) {
 onSelect(2);
 ```
 
-**Effect**: a very light vibration, and the console logs `Selected item 2`. **The vibration is not verified in the simulator.**
+**Effect**: a very light vibration, and the console logs `Selected item 2`.
 
 ## Corresponding iOS API
 

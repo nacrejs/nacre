@@ -42,7 +42,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removePendingNotificationRequestsWithIdentifiers(['water-reminder']);
 ```
 
-**Effect** (**not verified in the simulator**): the notification with identifier `water-reminder` is no longer delivered. No error if there is no such identifier.
+**Effect**: immediately removes the pending request with identifier `water-reminder`, and causes no error if there is no such identifier.
 
 ## Corresponding iOS API
 

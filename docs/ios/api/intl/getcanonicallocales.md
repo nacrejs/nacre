@@ -22,7 +22,7 @@ Intl.getCanonicalLocales(locales)
 
 字符串数组，每个地区标签改成规范的大小写。
 
-只改大小写，不把旧的写法换成新的（`'iw'` 不会变成 `'he'`）。**这一条未在模拟器验证**，来自代码。
+只改大小写，不把旧的写法换成新的（`'iw'` 不会变成 `'he'`）。
 
 ### 异常
 
@@ -40,7 +40,7 @@ console.log(JSON.stringify(Intl.getCanonicalLocales(['EN-us', 'zh-hans-cn'])));
 
 ## 和 Web 的差别
 
-浏览器会把旧的写法换成新的（`'iw'` 变成 `'he'`），这里不换。**未在模拟器验证。**
+浏览器会把旧的写法换成新的（`'iw'` 变成 `'he'`），这里不换。
 
 ## 参见
 

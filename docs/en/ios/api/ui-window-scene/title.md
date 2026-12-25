@@ -12,9 +12,7 @@ The **`title`** property is the title shown on the card in the app switcher. The
 A string, or `null`.
 
 - Readable and writable.
-- The default value is **not verified in the simulator**.
 - Writing `null` clears it.
-- How it looks on the card is **not verified in the simulator**.
 - No event fires when it changes: only the App's own code changes it.
 
 ## Examples

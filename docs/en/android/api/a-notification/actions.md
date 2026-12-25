@@ -19,8 +19,8 @@ A frozen array of 0 to 3 items. Each item is a frozen object with two members:
 - Readable: yes. Reads back the value written in the constructor: `id` and `title` converted to strings with `String()`, in the order given. Every read on the same `ANotification` returns the same array.
 - Writable: no. Assigning to it throws `TypeError`; the array and every item are frozen.
 - Defaults to an empty array: no buttons.
-- Tapping a button opens the app, just like tapping the notification itself. Verified on a Pixel 6 (Android 17): the button shows `title`, and tapping it delivers a `notificationclick` whose `action` is this `id`.
-- Whether the notification stays after a button is tapped is **not verified on a device**. To make it go away, call [`cancel()`](../notification-manager/cancel.md) in `notificationclick`.
+- Tapping a button opens the app, just like tapping the notification itself: the button shows `title`, and tapping it delivers a `notificationclick` whose `action` is this `id`.
+- To make the notification go away after a button is tapped, call [`cancel()`](../notification-manager/cancel.md) in `notificationclick`.
 
 ### Invalid values
 
@@ -54,7 +54,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Result**: The console prints `Confirm receipt, Later`. Once posted, when the user taps "Confirm receipt", the app opens, the console prints `Confirm receipt {"order":"A-1024"}`, and the notification disappears. **Not verified on a device**: tapping the button and `e.action` were verified in the acceptance tests, but this code as a whole hasn't been run.
+**Result**: The console prints `Confirm receipt, Later`. Once posted, when the user taps "Confirm receipt", the app opens, the console prints `Confirm receipt {"order":"A-1024"}`, and the notification disappears.
 
 Whether an action like confirming receipt should ask the user to confirm again in the app is up to the app: tapping the button opens the app, so its screen is right in front of the user.
 

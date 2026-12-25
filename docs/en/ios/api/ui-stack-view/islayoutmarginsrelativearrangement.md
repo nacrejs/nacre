@@ -40,7 +40,7 @@ box.layoutIfNeeded();
 console.log(String(item.frame));
 ```
 
-**Result**: With a left-to-right language, prints `CGRect(20, 10, 140, 60)`; with right-to-left, `CGRect(40, 10, 140, 60)`. The arranged subview is inside the padding: 20 pt left on the left, 10 pt on top, width 200 − 20 − 40, height 100 − 10 − 30. The acceptance tests checked these numbers.
+**Result**: With a left-to-right language, prints `CGRect(20, 10, 140, 60)`; with right-to-left, `CGRect(40, 10, 140, 60)`. The arranged subview is inside the padding: 20 pt left on the left, 10 pt on top, width 200 − 20 − 40, height 100 − 10 − 30.
 
 ## Corresponding iOS API
 

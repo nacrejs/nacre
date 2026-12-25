@@ -22,7 +22,6 @@ One of the strings below:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 - Default: `'auto'`.
-- Whether it actually keeps other accessibility services out is **not verified on a device**.
 
 ### Invalid values
 

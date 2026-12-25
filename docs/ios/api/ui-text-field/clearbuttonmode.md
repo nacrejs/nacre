@@ -20,7 +20,6 @@ native: UITextField.clearButtonMode
 
 - 可读，可写。
 - 默认值是 `'never'`。
-- 各取值的效果**未在模拟器验证**。
 - 用户点清除按钮之前派发 [`beforeclear`](beforeclear-event.md)，可以取消。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -39,7 +38,7 @@ const field = new UITextField();
 field.clearButtonMode = 'whileEditing';
 ```
 
-**效果**：输入框正在输入并且有内容时，右侧出现一个圆形的 × 按钮。点它清空全部内容。**未在模拟器验证。**
+**效果**：正在输入且有内容时，输入框右侧显示圆形的 × 按钮，点击可清空内容。
 
 ## 对应的 iOS API
 

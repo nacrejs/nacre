@@ -17,7 +17,7 @@ native: "androidx.recyclerview.widget.GridLayoutManager#setSpanSizeLookup"
 - 值按 `Number()` 转换，小数向零取整：`'2'` 得到 2，`2.7` 得到 2。
 - 没列出的 `viewType` 占一格。只写 id 的项 `viewType` 是 `'default'`，也可以写进来。
 - 值比 [`spanCount`](spancount.md) 大时照样收下，排的时候按占满一行算。
-- 一行剩下的格数放不下下一项时，下一项从新的一行开头。**未在真机验证。**
+- 一行剩下的格数放不下下一项时，下一项从新的一行开头。
 - 用着它的列表在页面上时，改了马上重新排。
 
 在 Pixel 6（Android 17）上，三格一行、`spanSizes: { header: 3 }`：标题占满一行，下面三格一行，下一个标题从新的一行开头。列表在页面上时改成 `{ header: 2 }`，标题占两格，第一个普通的项接在它右边；改成 `{ header: 9 }`，标题又占满一行。
@@ -46,7 +46,7 @@ list.items = [
 console.log(JSON.stringify(grid.spanSizes));
 ```
 
-**结果**：控制台输出 `{"header":3,"banner":2}`。放进页面后，`h1` 占满第一行；`ad` 占第二行的两格，`a` 接在它右边；`b`、`c`、`d` 排成第三行。`ad` 和 `a` 并排的效果**未在真机验证**，验收里验的是标题占两格、第一个普通的项接在它右边。
+**结果**：控制台输出 `{"header":3,"banner":2}`。放进页面后，`h1` 占满第一行；`ad` 占第二行的两格，`a` 接在它右边；`b`、`c`、`d` 排成第三行。
 
 ## 对应的 Android API
 

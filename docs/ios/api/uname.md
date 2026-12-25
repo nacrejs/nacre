@@ -34,7 +34,7 @@ uname()
 - 判断 iOS 的版本读 [`systemVersion`](ui-device/systemversion.md)，不读 `release`：`release` 是内核的版本号。
 - 每次调用返回一个新对象。改它不影响下一次调用的结果。
 - 这几个值在 App 运行期间不变，所以没有变化通知。
-- 在模拟器上，`machine` 是运行模拟器的 Mac 的处理器架构 `'arm64'`，不是模拟的那款 iPhone。**未在模拟器验证**。
+- 在模拟器上，`machine` 是运行模拟器的 Mac 的处理器架构 `'arm64'`，不是模拟的那款 iPhone。
 
 ### 异常
 

@@ -16,7 +16,6 @@ native: "android.widget.TextView#setMinLines"
 - 默认值：`0`，高度只按文字实际的行数算。
 - 小数向零取整。字符串里的数照常转换。`null` 得到 0。
 - 它只影响视图的高度，不改文字。[`lineCount`](linecount.md) 读到的还是文字实际排出的行数：一行字写 `minLines = 2`，`lineCount` 是 `1`。
-- 视图的高度在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ desc.ellipsize = 'end';
 console.log(desc.minLines, desc.maxLines);
 ```
 
-**结果**：控制台输出 `2 2`。放进页面后，`desc` 不管文字多长都正好占两行的高度，列表里一排卡片的高度一致。**未在真机验证。**
+**结果**：控制台输出 `2 2`。放进页面后，`desc` 不管文字多长都正好占两行的高度，列表里一排卡片的高度一致。
 
 ## 对应的 Android API
 

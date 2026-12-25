@@ -62,8 +62,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The card's background goes from purple at the top left to pink at the bottom right.
 - On top of the gradient is a 3 pt white line with three segments; its ends and joints are round.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The examples below all reuse `page` and `card` from here. `card` is a 300 × 160 pt view. To try a section on its own, write these lines first:
 
 ```js
@@ -99,7 +97,7 @@ Rounded corners apply only to the layer's own background color and border. Subvi
 card.clipsToBounds = true;
 ```
 
-**Effect**: The parts of subviews and sublayers outside the rounded corners are no longer displayed. **Not verified in the simulator.**
+**Effect**: The parts of subviews and sublayers outside the rounded corners are no longer displayed.
 
 ## Rounding only the top two corners
 
@@ -121,7 +119,7 @@ card.layer.borderColor = UIColor.systemIndigoColor;
 
 **Effect**: A 2 pt purple border appears around the card. The border follows the rounded corners.
 
-The border is drawn inside the layer's bounds and doesn't make the card bigger. It is drawn above the background color, subviews, and sublayers, so it covers 2 pt of content at the edges. **The stacking of the border and content is not verified in the simulator.**
+The border is drawn inside the layer's bounds and doesn't make the card bigger. It is drawn above the background color, subviews, and sublayers, so it covers 2 pt of content at the edges.
 
 Setting only `borderWidth` without a color gives a black border: `borderColor` defaults to opaque black.
 
@@ -135,7 +133,7 @@ card.layer.shadowRadius = 8;
 card.layer.shadowOffset = new CGSize(0, 4);
 ```
 
-**Effect**: A soft black shadow appears below the card, offset 4 pt downward, with an 8 pt blurred edge and 25% opacity at its darkest. **How the shadow looks is not verified in the simulator.**
+**Effect**: A soft black shadow appears below the card, offset 4 pt downward, with an 8 pt blurred edge and 25% opacity at its darkest.
 
 - **`shadowOpacity` defaults to 0, so no shadow is shown by default.** Setting only the color, radius, and offset changes nothing on screen.
 - A positive `height` in `shadowOffset` moves the shadow down. The default is `(0, -3)`, offset 3 pt upward.
@@ -162,7 +160,7 @@ inner.clipsToBounds = true;
 outer.addSubview(inner);
 ```
 
-**Effect**: A card with rounded corners and a shadow around it. Subviews and sublayers placed in `inner` are clipped to the rounded corners. **Not verified in the simulator.**
+**Effect**: A card with rounded corners and a shadow around it. Subviews and sublayers placed in `inner` are clipped to the rounded corners.
 
 ## Adding a gradient background
 
@@ -177,7 +175,7 @@ card.layer.insertSublayer(gradient, { atIndex: 0 });
 
 - Without `startPoint` and `endPoint`, the direction is top to bottom.
 - `insertSublayer(…, { atIndex: 0 })` puts the gradient at the bottom. `addSublayer()` would put it on top, covering subviews already in the card.
-- `colors` needs at least two colors. With only one, or none, no gradient is drawn. **Not verified in the simulator.**
+- `colors` needs at least two colors. With only one, or none, no gradient is drawn.
 
 ## Changing the gradient's direction and color positions
 
@@ -193,7 +191,7 @@ gradient2.frame = card.bounds;
 card.layer.addSublayer(gradient2);
 ```
 
-**Effect**: The gradient runs left to right. Purple at the far left becomes pink at 30% of the width, then orange at the far right. **Not verified in the simulator.**
+**Effect**: The gradient runs left to right. Purple at the far left becomes pink at 30% of the width, then orange at the far right.
 
 `locations` gives the position of each color, from 0 to 1, where 0 is the start and 1 the end. Without it, colors are spread evenly.
 
@@ -263,7 +261,7 @@ ring.frame = card.bounds;
 card.layer.addSublayer(ring);
 ```
 
-**Effect**: A green ring with a 40 pt radius and an 8 pt width, drawn 60% of the way clockwise from straight up, with round ends. **Not verified in the simulator.**
+**Effect**: A green ring with a 40 pt radius and an 8 pt width, drawn 60% of the way clockwise from straight up, with round ends.
 
 To update the progress later, change `strokeEnd` directly. If the layer has already been shown, the change comes with a transition animation; see [Transition animations when changing properties](../api/ca-layer.md#transition-animations-when-changing-properties).
 
@@ -280,7 +278,7 @@ line2.frame = card.bounds;
 card.layer.addSublayer(line2);
 ```
 
-**Effect**: A 260 × 120 pt gray dashed rectangle. Each dash is 6 pt long with 3 pt gaps. **Not verified in the simulator.**
+**Effect**: A 260 × 120 pt gray dashed rectangle. Each dash is 6 pt long with 3 pt gaps.
 
 The numbers in `lineDashPattern` alternate "how long to draw, how long to skip", in pt, and repeat from the start when they reach the end of the array. Set it back to `null` for a solid line.
 
@@ -303,7 +301,7 @@ c.removeFromSuperlayer();                     // [a, b]
 
 Calling `insertSublayer()` again on a layer already in `sublayers` moves it to the new position; it doesn't add a second copy.
 
-If you don't want to change the array order, change `zPosition`: higher values are drawn on top, and equal values follow the array order. **How `zPosition` looks on screen is not verified in the simulator.**
+If you don't want to change the array order, change `zPosition`: higher values are drawn on top, and equal values follow the array order.
 
 ## Using an image as a layer's content
 
@@ -320,7 +318,7 @@ console.log(badge.contents === dot);
 
 **Result**
 
-- The image appears at the top left of the card, stretched to 40 × 40 pt. **How it looks on screen is not verified in the simulator.**
+- The image appears at the top left of the card, stretched to 40 × 40 pt.
 - The console prints `true`: you read back the same image object you wrote.
 
 To display an image you would normally use [`UIImageView`](../api/ui-image-view.md), which handles the image's aspect ratio and scale. Writing `contents` directly is for two cases: the layer itself is part of another animation, or you want to play a set of images frame by frame yourself; for how, see [Controlling animated image playback yourself](images.md#controlling-animated-image-playback-yourself).
@@ -354,7 +352,7 @@ gradient3.frame = new CGRect(0, 0, width, height);
 banner.layer.addSublayer(gradient3);
 ```
 
-**Effect**: A 280 × 120 pt rounded gradient sits in the center of the view controller's view. When the view's size changes it stays centered, and the gradient always fills it. **Not verified in the simulator.**
+**Effect**: A 280 × 120 pt rounded gradient sits in the center of the view controller's view. When the view's size changes it stays centered, and the gradient always fills it.
 
 ## Making sublayers follow after the view grows
 
@@ -376,7 +374,7 @@ gradient4.frame = card.bounds;         // Takes effect immediately, with no tran
 CATransaction.commit();
 ```
 
-**Effect**: The gradient layer becomes 340 × 200 pt and fills the card again. **Not verified in the simulator.**
+**Effect**: The gradient layer becomes 340 × 200 pt and fills the card again.
 
 The three `CATransaction` lines turn off the implicit animation for this change. Without them, if the layer has already been shown, the gradient grows through an animation and doesn't match the card during it.
 

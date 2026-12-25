@@ -12,7 +12,7 @@ The **`title`** property is the view controller's title. When the view controlle
 A string, or `null`.
 
 - Readable and writable.
-- The default is `null`. **Not verified in the simulator.**
+- The default is `null`.
 - Converted with `String()` on write; `5` becomes `'5'`. Writing `null` or `undefined` gives `null`.
 - When the view controller is not on a navigation stack, there is no navigation bar and the title is not shown anywhere.
 - No event fires when it changes: only the app's own code can change it.

@@ -22,7 +22,6 @@ Writing a value that isn't in the table doesn't throw: the console logs a warnin
 ```
 [Nacre] returnKeyType has no value "x"; expected one of: …, ignored
 ```
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that values can be written and read back, and that an invalid value leaves the property unchanged and logs a warning.
 - There is no change event: only the app's own code changes it.
 
 ## Examples
@@ -32,7 +31,7 @@ const input = new UITextView();
 input.returnKeyType = 'send';
 ```
 
-**Effect**: the Return key says "Send", and pressing it still inserts a line break. **Not verified in the simulator.**
+**Effect**: the Return key says "Send", and pressing it still inserts a line break.
 
 ## Corresponding iOS API
 

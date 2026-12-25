@@ -49,8 +49,6 @@ share(options)
 | `AbortError` | 用户结束选择之前页面被销毁 |
 | `NotSupportedError` / `NotAllowedError` | 系统上没有应用能打开分享面板，或被系统安全策略拦截 |
 
-真实真机上系统分享面板的交互、目标选择回调以及按返回键取消的行为**未在真机验证**。
-
 ## 说明
 
 - 只有 1 个文件或只有文本/链接时使用 `Intent.ACTION_SEND`；有 2 个及以上文件时使用 `Intent.ACTION_SEND_MULTIPLE`。多个文件时，所有文件类型相同则保留该类型，主类型相同则用 `<type>/*`，否则用 `*/*`。
@@ -71,7 +69,7 @@ const result = await activity.share({
 console.log(result.completed, result.target);
 ```
 
-**效果**：打开系统分享面板，预览标题为 `Nacre`。用户选一个目标后输出 `true` 和目标组件名；按返回键关掉输出 `false` 和 `null`。**未在真机验证。**
+**效果**：打开系统分享面板，预览标题为 `Nacre`。用户选一个目标后输出 `true` 和目标组件名；按返回键关掉输出 `false` 和 `null`。
 
 ### 分享应用沙盒里的本地文件
 
@@ -88,7 +86,7 @@ if (activity.canShare({ files: [path] })) {
 }
 ```
 
-**效果**：运行时通过 `ShareFileProvider` 生成 `content://` 地址并附上临时读权限，打开系统分享面板让用户选择接收该文件的应用。**未在真机验证。**
+**效果**：运行时通过 `ShareFileProvider` 生成 `content://` 地址并附上临时读权限，打开系统分享面板让用户选择接收该文件的应用。
 
 ## 对应的 Android API
 

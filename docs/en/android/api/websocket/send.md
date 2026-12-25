@@ -24,8 +24,6 @@ The content to send:
 | String | A text message |
 | [`Blob`](../blob.md), `ArrayBuffer`, typed array (such as `Uint8Array`) | A binary message |
 
-How large a single message can be is **not verified on a device**.
-
 ### Return value
 
 A Promise. Fulfills with `true` when the message is put in the send queue. It waits neither for the message to go out over the network nor for the server to acknowledge it: fulfillment does not mean the server has received it.
@@ -35,8 +33,8 @@ When the Promise is rejected, the rejection reason is one of these:
 | Rejection reason | `message` | When |
 | --- | --- | --- |
 | A [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` | `send: the socket is not open` | The connection is not open: it is still connecting, closing, or has ended |
-| `TypeError` | `send: expects a string or a Blob` | `data` is not one of the types in the table above. **Not verified on a device** |
-| A [`DOMException`](../dom-exception.md) whose `name` is `'NetworkError'` | `send: the socket is closing or its send queue is full` | The message can't be put in the send queue: the connection is closing, or the send queue is full. There is no `cause`. **Not verified on a device** |
+| `TypeError` | `send: expects a string or a Blob` | `data` is not one of the types in the table above |
+| A [`DOMException`](../dom-exception.md) whose `name` is `'NetworkError'` | `send: the socket is closing or its send queue is full` | The message can't be put in the send queue: the connection is closing, or the send queue is full. There is no `cause` |
 
 ### Exceptions
 

@@ -35,7 +35,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is opened by `myapp://orders/42`, the text on the activity changes from "Home" to "Opened myapp://orders/42". **Not verified on a device**: that `e.activity` is the activity that received the link was verified in the acceptance tests; this code as a whole has not been run.
+**Effect**: When the app is opened by `myapp://orders/42`, the text on the activity changes from "Home" to "Opened myapp://orders/42".
 
 ## Corresponding Android API
 

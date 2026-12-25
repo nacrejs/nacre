@@ -25,7 +25,7 @@ console.log(market.tabBarItem.badgeValue);
 market.tabBarItem.badgeValue = null;
 ```
 
-**效果**：页面放进标签控制器后，它那一格的右上角出现一个红色的圆，里面写着 3；写 `null` 之后角标消失。控制台输出 `3`。**样子未在模拟器验证。**
+**效果**：页面放进标签控制器后，它那一格的右上角出现一个红色的圆，里面写着 3；写 `null` 之后角标消失。控制台输出 `3`。
 
 ## 对应的 iOS API
 

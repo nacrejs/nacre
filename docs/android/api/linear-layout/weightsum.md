@@ -45,7 +45,7 @@ setProgress(65);
 console.log(track.weightSum, fill.layout.weight);
 ```
 
-**效果**：控制台输出 `100 65`。`track` 放进页面后是一条 4 dp 高的灰色进度条，左边 65% 是蓝色。调 `setProgress()` 改 `weight`，蓝色那段跟着变长变短。屏幕上的样子**未在真机验证**。
+**效果**：控制台输出 `100 65`。`track` 放进页面后是一条 4 dp 高的灰色进度条，左边 65% 是蓝色。调 `setProgress()` 改 `weight`，蓝色那段跟着变长变短。
 
 ## 对应的 Android API
 

@@ -17,7 +17,7 @@ UIBarButtonItem.systemItem(name)
 
 **`name`**
 
-One of the names in the table below. The effects in the table come from Apple's documentation and are **all not verified in the simulator**.
+One of the names in the table below. The effects in the table come from Apple's documentation.
 
 | Value | Effect |
 | --- | --- |

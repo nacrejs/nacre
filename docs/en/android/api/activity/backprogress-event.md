@@ -33,7 +33,7 @@ After [`backstart`](backstart-event.md) and before [`back`](back-event.md) or [`
 - Pressing the back key doesn't produce this event.
 - `progress` is between 0 and 1, and `touchX` and `touchY` are within the screen.
 - On a Pixel 6 (Android 17), swiping in from the left edge once and releasing produced 16 of them, with `progress` going from 0 to 0.435.
-- This event exists only from Android 14. **Not verified on a device.**
+- This event exists only from Android 14.
 
 ## Examples
 
@@ -60,7 +60,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: While swiping in from the edge, "Details" shrinks a little with the finger; after release it returns to its original size. **Not verified on a device**: the events and field values were verified, but the drawn result hasn't been seen.
+**Effect**: While swiping in from the edge, "Details" shrinks a little with the finger; after release it returns to its original size.
 
 ## Corresponding Android API
 

@@ -20,7 +20,6 @@ A string, or `null`.
 - Readable and writable.
 - The default is `null`.
 - Only the app itself can change it, so there is no change notification.
-- The on-screen effect and what happens after the user taps the button are **not verified in the simulator**.
 
 ### Invalid values
 
@@ -34,14 +33,14 @@ context.localizedFallbackTitle = 'Enter sign-in password';
 console.log(context.localizedFallbackTitle);
 ```
 
-**Effect**: Prints `Enter sign-in password`. When authenticating with this object, after biometric authentication fails once, a button titled "Enter sign-in password" appears in the UI (**not verified in the simulator**).
+**Effect**: Prints `Enter sign-in password`. When authenticating with this object, after biometric authentication fails once, a button titled "Enter sign-in password" appears in the UI.
 
 ```js
 const context = new LAContext();
 context.localizedFallbackTitle = '';
 ```
 
-**Effect**: After biometric authentication fails, the UI has only the cancel button. **Not verified in the simulator.**
+**Effect**: After biometric authentication fails, the UI has only the cancel button.
 
 ## Corresponding iOS API
 

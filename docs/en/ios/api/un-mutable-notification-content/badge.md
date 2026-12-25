@@ -15,7 +15,6 @@ An integer (a count), or `null`.
 - The default is `null`.
 - `0`: removes the number from the icon on delivery.
 - `null`: leaves the number on the icon unchanged on delivery.
-- The effect on delivery is **not verified in the simulator**.
 - The content is copied when a request is created. Changing this property after the request is created does not change requests already created.
 - Only the app itself can change it; there is no change notification.
 
@@ -35,7 +34,7 @@ content.badge = 3;
 console.log(content.badge);
 ```
 
-**Result**: Prints `3`. When a notification sent with this content is delivered, the top right of the app icon shows 3 (**not verified in the simulator**).
+**Result**: Prints `3`. When a notification sent with this content is delivered, the top right of the app icon shows 3.
 
 ## Corresponding iOS API
 

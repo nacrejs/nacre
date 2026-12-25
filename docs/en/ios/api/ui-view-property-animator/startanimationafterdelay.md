@@ -33,7 +33,7 @@ None (`undefined`).
 
 `delay` is negative: `delay must not be negative, got -1` (measured).
 
-An exception thrown inside `animations` propagates unchanged to the caller. When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `startAnimationAfterDelay: the system refused (…)`. Which cases are refused is **not verified in the simulator**.
+An exception thrown inside `animations` propagates unchanged to the caller. When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `startAnimationAfterDelay: the system refused (…)`.
 
 ## Description
 

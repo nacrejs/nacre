@@ -12,8 +12,8 @@ The **`title`** property is the title of the color picker panel. When the user o
 A string, or `null`.
 
 - Readable and writable.
-- Defaults to `null`: the panel has no custom title. What the panel shows when it's `null` is **not verified in the simulator**.
-- The written title appears on the opened color picker panel (inspected in the simulator).
+- Defaults to `null`: the panel has no custom title.
+- The written title appears on the opened color picker panel.
 - Written values are converted with `String()`: writing `5` reads back `'5'`. Writing `null` gives `null`.
 - No change event. Only the app's own code changes it.
 

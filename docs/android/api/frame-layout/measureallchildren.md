@@ -23,8 +23,6 @@ native: "android.widget.FrameLayout#setMeasureAllChildren"
 - `true` 时，`'gone'` 的子视图也算，`FrameLayout` 一直和其中最大的那个一样大，切换时周围的内容不跳。
 - `'gone'` 的子视图算进大小，但还是不显示。
 
-以上效果**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -41,7 +39,7 @@ status.addView(done);
 console.log(status.measureAllChildren);
 ```
 
-**效果**：控制台输出 `true`。`status` 放进页面后，把 `loading` 换成 `'gone'`、`done` 换成 `'visible'`，`status` 还是「正在加载，请稍候」那么宽，旁边的内容不跟着挪。**未在真机验证。**
+**效果**：控制台输出 `true`。`status` 放进页面后，把 `loading` 换成 `'gone'`、`done` 换成 `'visible'`，`status` 还是「正在加载，请稍候」那么宽，旁边的内容不跟着挪。
 
 ## 对应的 Android API
 

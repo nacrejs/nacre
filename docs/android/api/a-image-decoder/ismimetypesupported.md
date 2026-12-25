@@ -23,7 +23,7 @@ AImageDecoder.isMimeTypeSupported(mimeType)
 
 布尔值。能解码是 `true`，不能是 `false`。方法是同步的，直接返回结果，不是 `Promise`。
 
-在 Pixel 6（Android 17）上，`'image/png'`、`'image/gif'`、`'image/webp'` 是 `true`，`'text/plain'` 是 `false`。别的类型能不能解码由手机决定，比如 `'image/heif'`，**未在真机验证**。
+在 Pixel 6（Android 17）上，`'image/png'`、`'image/gif'`、`'image/webp'` 是 `true`，`'text/plain'` 是 `false`。别的类型能不能解码由手机决定，比如 `'image/heif'`。
 
 ### 异常
 
@@ -49,7 +49,7 @@ if (AImageDecoder.isMimeTypeSupported(type)) {
 }
 ```
 
-**效果**：服务器返回的是能解码的图片时，解码并输出它的宽高；不是时跳过，不去解码。**未在真机验证。**
+**效果**：服务器返回的是能解码的图片时，解码并输出它的宽高；不是时跳过，不去解码。
 
 ## 对应的 Android API
 

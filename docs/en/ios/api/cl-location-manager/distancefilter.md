@@ -20,7 +20,6 @@ A number not less than 0 (meters), or `'none'`.
 - Defaults to `'none'`.
 - Strings that look like numbers are treated as numbers: writing `'50'` reads back as the number `50`.
 - Only the app can change it, so there's no change notification.
-- How many locations are reported and how much power is saved after setting it are **not verified in the simulator**.
 
 ### Invalid values
 
@@ -36,8 +35,6 @@ Writing a negative number or a value that can't be converted to a finite number 
 | --- | --- |
 | A negative number, `-1` | `distanceFilter must be a non-negative number of meters or one of: none` |
 | Can't be converted to a finite number, `NaN`, `undefined` | `distanceFilter must be a finite number, got NaN`. What follows `got` is the written value |
-
-These two errors come from the code and are **not verified in the simulator**.
 
 ## Examples
 

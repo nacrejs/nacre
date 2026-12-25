@@ -14,7 +14,6 @@ A number, with no unit.
 - Readable and writable.
 - Defaults to `1`. On an iPhone screen, 1 pt is 2 or 3 pixels.
 - A view's own layer also reads 1 in the `sceneconnect` callback, so you can't use it to find the screen's scale. Read the screen's scale from [`traitCollection.displayScale`](../ui-trait-collection/displayscale.md).
-- Whether gradient and shape layers look blurry when it is 1 is **not verified in the simulator**.
 
 ### Invalid values
 

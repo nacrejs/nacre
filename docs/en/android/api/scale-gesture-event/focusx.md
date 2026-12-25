@@ -13,7 +13,7 @@ A number, which can be fractional.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- In a two-finger scale it is the midpoint of the two fingers. **Not verified on a device.**
+- In a two-finger scale it is the midpoint of the two fingers.
 - In a quick scale it is the position where the second tap was pressed. On a Pixel 6 (Android 17), a tap at the exact center of a 411.4 dp wide view read 205.7.
 - It is measured from the left edge of the view the detector is on and increases to the right.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.

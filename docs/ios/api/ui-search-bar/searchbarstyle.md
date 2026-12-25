@@ -19,7 +19,6 @@ native: UISearchBar.searchBarStyle
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 各取值在画面上的差别**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +36,7 @@ const search = new UISearchBar();
 search.searchBarStyle = 'minimal';
 ```
 
-**效果**：搜索框自己的背景消失，只剩里面的输入框。**未在模拟器验证。**
+**效果**：搜索框自己的外层背景消失，只剩里面的圆角输入框。
 
 ## 对应的 iOS API
 

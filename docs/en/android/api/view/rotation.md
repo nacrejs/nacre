@@ -16,7 +16,6 @@ A number, in degrees, which can be fractional or negative.
 - Default: `0`.
 - It changes only how the view is drawn, not the layout: the positions of the parent and other child views are not affected.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ arrow.rotation = 45;
 console.log(arrow.rotation);
 ```
 
-**Result**: The console prints `45`. After it is put in an activity, the arrow is rotated 45° clockwise around its own center and points to the lower right. **Not verified on a device.**
+**Result**: The console prints `45`. After it is put in an activity, the arrow is rotated 45° clockwise around its own center and points to the lower right.
 
 ```js
 const chevron = new TextView();
@@ -43,7 +42,7 @@ chevron.addEventListener('click', () => {
 });
 ```
 
-**Effect**: On each tap, `chevron` turns over 200 ms to point down or back to point right. **Not verified on a device.**
+**Effect**: On each tap, `chevron` turns over 200 ms to point down or back to point right.
 
 ## Corresponding Android API
 

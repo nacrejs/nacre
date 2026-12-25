@@ -41,7 +41,7 @@ When it throws, nothing is inserted and the arrangement is unchanged.
 ## Description
 
 - The view also becomes a subview of the stack view, and its `translatesAutoresizingMaskIntoConstraints` is set to `false`, the same as with `addArrangedSubview()`.
-- If the view is already an arranged subview, it is moved to the new position. **Not verified in the simulator.**
+- If the view is already an arranged subview, it is moved to the new position.
 
 ## Examples
 

@@ -26,7 +26,7 @@ picker.addEventListener('contactselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**Effect**: when the user taps a contact, prints the full name. **Not verified in the simulator.**
+**Effect**: when the user taps a contact, prints the full name.
 
 ## Corresponding iOS API
 

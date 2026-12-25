@@ -28,7 +28,6 @@ Writing a value that isn't in the table doesn't throw: the console logs a warnin
 ```
 [Nacre] keyboardAppearance has no value "x"; expected one of: …, ignored
 ```
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that values can be written and read back, and that an invalid value leaves the property unchanged and logs a warning.
 - There is no change event: only the app's own code changes it.
 
 ## Examples
@@ -38,7 +37,7 @@ const input = new UITextView();
 input.keyboardAppearance = 'dark';
 ```
 
-**Effect**: the keyboard is always dark. **Not verified in the simulator.**
+**Effect**: the keyboard is always dark.
 
 ## Corresponding iOS API
 

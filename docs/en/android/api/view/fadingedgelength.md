@@ -32,7 +32,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**Effect**: After `scroller` is in an activity, the fade extends 32 dp in from the top and bottom edges. **Not verified on a device.**
+**Effect**: After `scroller` is in an activity, the fade extends 32 dp in from the top and bottom edges.
 
 ## Corresponding Android API
 

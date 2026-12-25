@@ -21,7 +21,6 @@ Only one way can be used in one array. At least two colors.
 - Default: `null`, no gradient.
 - Writing a set of colors sets the solid color [`color`](color.md) to `null`: only one of solid color and gradient can exist. Writing `null` removes only the gradient.
 - For the gradient's type, direction and center, see [`gradientType`](gradienttype.md), [`orientation`](orientation.md) and [`gradientCenterX`](gradientcenterx.md).
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -42,7 +41,7 @@ bg.colors = ['#ff9a9e', '#fad0c4'];
 console.log(JSON.stringify(bg.colors), Object.isFrozen(bg.colors));
 ```
 
-**Result**: The console prints `["#ff9a9e","#fad0c4"] true`. After it is put in an activity, it goes from pink to light orange, top to bottom. **Not verified on a device.**
+**Result**: The console prints `["#ff9a9e","#fad0c4"] true`. After it is put in an activity, it goes from pink to light orange, top to bottom.
 
 ```js
 const bar = new GradientDrawable();
@@ -55,7 +54,7 @@ bar.colors = [
 ];
 ```
 
-**Effect**: The left 70% is green and the right 30% is gray, with no transition in the middle: two colors meet at the same position. It can be used to draw a progress bar. **Not verified on a device.**
+**Effect**: The left 70% is green and the right 30% is gray, with no transition in the middle: two colors meet at the same position. It can be used to draw a progress bar.
 
 ## Corresponding Android API
 

@@ -82,7 +82,7 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - A rounded card appears on screen with three rows; each row has the product name on top and the status in gray below.
-- Tap a row: it highlights, and the console prints `Tapped A1002`. **Not verified in the simulator**: selection can only be triggered by a real touch.
+- Tap a row: it highlights, and the console prints `Tapped A1002`.
 - After two seconds the first row disappears with an animation, and the two rows below move up.
 
 
@@ -189,7 +189,7 @@ snapshot.appendItemsWithIdentifiers(['A1001', 'A1003'], { intoSectionWithIdentif
 source.applySnapshot(snapshot);
 ```
 
-**Effect**: The list is split into two cards, the first with one row and the second with two. How it looks on screen is **not verified in the simulator**.
+**Effect**: The list is split into two cards, the first with one row and the second with two.
 
 ## Waiting for the list to finish updating
 
@@ -223,7 +223,7 @@ list.addEventListener('itemselect', (event) => {
 });
 ```
 
-**Effect**: Tap a row: `openOrder()` runs and the row's highlight fades out. **Not verified in the simulator**. Replace `openOrder` with the app's own code for opening a detail view controller.
+**Effect**: Tap a row: `openOrder()` runs and the row's highlight fades out. Replace `openOrder` with the app's own code for opening a detail view controller.
 
 `id` may be `null`: the callback runs a little later, and if the data changed in the meantime, there may no longer be an item at that position.
 
@@ -285,7 +285,7 @@ function priceLabelOf(cell) {
 
 In `cellProvider`, after getting the cell, call `priceLabelOf(cell).text = '$128'`.
 
-**Effect**: Each row has a price on its right. How it looks on screen is **not verified in the simulator**; measured: subviews can be added to `contentView`, and when the same cell is gotten again it is the same JS object.
+**Effect**: Each row has a price on its right. Subviews can be added to `contentView`, and when the same cell is gotten again it is the same JS object.
 
 ## Switching to a different appearance
 
@@ -296,7 +296,7 @@ const plainList = new UICollectionView(
   UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**Effect**: A list whose rows span the full width, with no separators. How it looks on screen is **not verified in the simulator**.
+**Effect**: A list whose rows span the full width, with no separators.
 
 > **Note:** The configuration is copied into the layout at the moment of `layoutWithListConfiguration()`. Changing `config` afterward does not change lists already created.
 

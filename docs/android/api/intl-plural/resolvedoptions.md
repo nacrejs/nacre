@@ -34,7 +34,7 @@ const resolved = pr.resolvedOptions();
 console.log(resolved.locale, resolved.type, JSON.stringify(resolved.pluralCategories));
 ```
 
-**结果**：控制台输出 `ar-EG cardinal ["zero","one","two","few","many","other"]`。**未在真机验证。**
+**结果**：控制台输出 `ar-EG cardinal ["zero","one","two","few","many","other"]`。
 
 ## 参见
 

@@ -38,8 +38,6 @@ None of these properties fires an event when it changes: only code changes them.
 
 `navigationItem` exists as soon as the view controller is created, and can be read and written even when the view controller is not on a navigation stack. At that point no navigation bar shows it; the settings are kept and shown when the view controller enters a navigation stack and becomes the top. So the whole configuration can be set before pushing.
 
-Whether the navigation bar updates immediately when you change it while the view controller is on screen is **not verified in the simulator**.
-
 ## The system adds the back button
 
 The back button is not part of the current view controller's configuration. When the navigation stack has more than one view controller, the system automatically puts a back button on the left of the navigation bar; tapping it pops the current view controller.
@@ -51,7 +49,7 @@ The text on the back button comes from the **previous** view controller, not the
 
 ## Two ways to set the title
 
-The navigation bar's title can be written from two properties: the view controller's [`title`](ui-view-controller/title.md) and the `navigationItem`'s [`title`](ui-navigation-item/title.md). They are two separate pieces of data, synced in one direction only (verified by testing):
+The navigation bar's title can be written from two properties: the view controller's [`title`](ui-view-controller/title.md) and the `navigationItem`'s [`title`](ui-navigation-item/title.md). They are two separate pieces of data, synced in one direction only:
 
 | Operation | `page.title` | `page.navigationItem.title` |
 | --- | --- | --- |
@@ -71,7 +69,7 @@ The left side of the navigation bar is normally where the back button goes. By i
 | `leftBarButtonItems` has buttons | Not shown; its place goes to those buttons | Not available |
 | `hidesBackButton` is `true` | Not shown | Not available |
 
-The last two rows are **not verified in the simulator**. Once the left side is replaced with other buttons, the system no longer treats "going back" as the view controller's default action, so the view controller must provide its own way back.
+Once the left side is replaced with other buttons, the system no longer treats "going back" as the view controller's default action, so the view controller must provide its own way back.
 
 ## Examples
 

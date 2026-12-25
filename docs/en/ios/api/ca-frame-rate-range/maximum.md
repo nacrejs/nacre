@@ -9,7 +9,7 @@ The **`maximum`** property is the maximum frame rate.
 
 ## Value
 
-A number, in frames per second. All three fields being 0 means the system decides. How many callbacks per second actually happen after it's set is **not verified in the simulator**.
+A number, in frames per second. All three fields being 0 means the system decides.
 
 - Read-only. Assigning to it throws `TypeError: maximum is read-only: structs are values, assign a whole new one instead`.
 - The value is fixed at construction and doesn't change afterward.

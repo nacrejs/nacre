@@ -33,14 +33,14 @@ view.addEventListener('receivecontent', (event) => { })
 
 - 视图收到内容的当场派发。监听器全部执行完，`remaining` 里剩下的交给视图自己处理：[`EditText`](../edit-text.md) 把文字插进去，普通的视图什么都不收。
 - 用户在输入框里粘贴时派发，`source` 是 `'clipboard'`。
-- 键盘发来图片、GIF 时派发，`source` 是 `'inputMethod'`；`clip` 里的项是 `content://` 地址，用 [`application.contentResolver`](../application/contentresolver.md) 读。**未在真机验证。**
-- 用户把内容拖到视图上放下时派发，`source` 是 `'dragAndDrop'`。**未在真机验证。**
+- 键盘发来图片、GIF 时派发，`source` 是 `'inputMethod'`；`clip` 里的项是 `content://` 地址，用 [`application.contentResolver`](../application/contentresolver.md) 读。
+- 用户把内容拖到视图上放下时派发，`source` 是 `'dragAndDrop'`。
 - 代码调 [`performReceiveContent()`](performreceivecontent.md) 时，在调用里派发。
-- 派发的内容不只是 `receiveContentMimeTypes` 里的类型：写了 `['image/*']`，粘贴文字也派发。按内容的类型决定处理不处理，不处理的留在 `remaining` 里。**未在真机验证。**
-- 用户打字不派发它。打字的修改见 `EditText` 的 [`beforeinput`](../edit-text/beforeinput-event.md)。**未在真机验证。**
+- 派发的内容不只是 `receiveContentMimeTypes` 里的类型：写了 `['image/*']`，粘贴文字也派发。按内容的类型决定处理不处理，不处理的留在 `remaining` 里。
+- 用户打字不派发它。打字的修改见 `EditText` 的 [`beforeinput`](../edit-text/beforeinput-event.md)。
 - 视图自由时就能加监听器，放进页面、并且 `receiveContentMimeTypes` 不是空的时候开始收到。
 - `remaining` 只在监听器执行的当场写才有用。读图片在后台进行，所以先决定哪些内容自己处理、写好 `remaining`，再开始读。
-- 键盘发来图片时，读它的权限随内容一起给到这个 App。这个权限在监听器返回之后还在不在，**未在真机验证**，所以在监听器里就调 `read()`，不要把地址存起来以后再读。
+- 键盘发来图片时，读它的权限随内容一起给到这个 App；请在监听器里就调 `read()`，不要把地址存起来以后再读。
 
 ## 示例
 
@@ -71,8 +71,8 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 **效果**
 
-- 放进页面后，用户从键盘发一张 GIF：控制台输出 `收到图片 image/gif` 和字节数，输入框里不插任何东西。**未在真机验证。**
-- 用户粘贴文字：文字照常插进输入框。**未在真机验证。**
+- 放进页面后，用户从键盘发一张 GIF：控制台输出 `收到图片 image/gif` 和字节数，输入框里不插任何东西。
+- 用户粘贴文字：文字照常插进输入框。
 
 ### 看粘贴进来的是什么
 

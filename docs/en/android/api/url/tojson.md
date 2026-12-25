@@ -32,7 +32,7 @@ const u = new URL('https://a.com/x');
 console.log(JSON.stringify({ link: u }));
 ```
 
-**Result**: Logs `{"link":"https://a.com/x"}`. The address is written into the JSON as a quoted string. **Not verified on a device.**
+**Result**: Logs `{"link":"https://a.com/x"}`. The address is written into the JSON as a quoted string.
 
 ## Differences from the web
 

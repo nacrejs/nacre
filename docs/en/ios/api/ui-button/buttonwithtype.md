@@ -21,13 +21,11 @@ The button type, one of the following strings:
 
 | Value | Effect |
 | --- | --- |
-| `'system'` | A text button with the system appearance: blue title, fades while pressed, grays out when disabled (graying out when disabled is **not verified in the simulator**) |
+| `'system'` | A text button with the system appearance: blue title, grays out when disabled, fades while pressed |
 | `'custom'` | The system draws nothing. Same as [`new UIButton()`](constructor.md) |
 | `'close'` | A round close icon (×) |
-| `'contactAdd'` | A plus icon |
+| `'contactAdd'` | A plus icon (+ inside a circle) |
 | `'detailDisclosure'`, `'infoLight'`, `'infoDark'` | An info icon: an i inside a circle |
-
-How `'close'`, `'contactAdd'`, `'detailDisclosure'`, `'infoLight'`, and `'infoDark'` look is **not verified in the simulator**.
 
 ### Return value
 

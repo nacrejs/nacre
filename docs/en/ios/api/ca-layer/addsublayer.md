@@ -24,7 +24,7 @@ A layer: `CALayer`, `CAGradientLayer`, or `CAShapeLayer`.
 None (`undefined`).
 
 - After it is added, `layer` is at the end of [`sublayers`](sublayers.md) and is drawn above the other sublayers. To put it somewhere else, use [`insertSublayer()`](insertsublayer.md).
-- A layer can have only one superlayer. If `layer` is already under another layer, it is first removed from its previous superlayer. **Not verified in the simulator.**
+- A layer can have only one superlayer. If `layer` is already under another layer, it is first removed from its previous superlayer (measured).
 - Once added, the superlayer keeps it, and it stays on screen until it is removed, or the view its superlayer belongs to is removed.
 
 ### Exceptions

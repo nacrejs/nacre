@@ -12,7 +12,7 @@ The **`wantsSoftwareDimming`** property determines whether the picture is dimmed
 A boolean.
 
 - Readable and writable. Defaults to `false`.
-- `true`: when [`brightness`](brightness.md) is set below the hardware's minimum, the system dims the picture further. According to the iOS documentation, this costs a little performance. **Not verified in the simulator.**
+- `true`: when [`brightness`](brightness.md) is set below the hardware's minimum, the system dims the picture further. According to the iOS documentation, this costs a little performance.
 - `false`: brightness goes no lower than the hardware's minimum.
 - No change notification: only the app itself changes it.
 

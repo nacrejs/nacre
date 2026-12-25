@@ -22,8 +22,8 @@ Not cancelable; `preventDefault()` has no effect.
 ## When it fires
 
 - Fires when the user presses Home to go to the Home Screen or switches to another App, followed by [`background`](background-event.md).
-- Temporary interruptions such as pulling down Notification Center or an incoming call also fire it; in that case there is only `inactive`, with no `background`. **The temporary-interruption case is not verified in the simulator.**
-- [`activationState`](activationstate.md) read in the callback is already `'foregroundInactive'` (measured).
+- Temporary interruptions such as pulling down Notification Center or an incoming call also fire it; in that case there is only `inactive`, with no `background`.
+- [`activationState`](activationstate.md) read in the callback is already `'foregroundInactive'`.
 - The callback runs a little later; see [How the runtime works](../how-it-works.md#events).
 
 Put code that saves data before going to the background here.

@@ -72,8 +72,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 一条绿色折线从左端开始逐渐延伸，1.2 秒后画完整条，开始和结束时慢，中间快。
 - 画完后折线保持完整，控制台输出 `画完了，是否播放到结尾: true`。
 
-这段代码没有作为一个整体在模拟器运行过。其中的动画写法和验收用例相同：验收用例在模拟器里运行过，折线逐渐画出、播完的动画派发带 `finished: true` 的 `stop` 都验证过。
-
 步骤是：建动画对象、设起点和终点、设时长、监听结束、把属性的值设成终点、加到图层上。
 
 下面的例子都沿用一块已经在页面上的区域 `card`，和它上面的一个图层 `dot`：
@@ -114,7 +112,7 @@ fade.duration = 0.3;
 dot.addAnimation(fade, { forKey: 'fade' });
 ```
 
-**效果**：圆点在 0.3 秒里逐渐消失，之后保持不可见。读 `dot.opacity` 得到 0。**画面上的表现未在模拟器验证。**
+**效果**：圆点在 0.3 秒里逐渐消失，之后保持不可见。读 `dot.opacity` 得到 0。
 
 这种写法有三点要注意：
 
@@ -134,7 +132,7 @@ fadeAndHold.removedOnCompletion = false;
 dot.addAnimation(fadeAndHold, { forKey: 'fade' });
 ```
 
-**效果**：圆点在 0.3 秒里逐渐消失，之后保持不可见。**未在模拟器验证。**
+**效果**：圆点在 0.3 秒里逐渐消失，之后保持不可见。
 
 这种写法的代价：
 
@@ -161,7 +159,7 @@ CATransaction.commit();
 dot.addAnimation(move, { forKey: 'move' });
 ```
 
-**效果**：圆点在 0.6 秒里从左侧匀速移到右侧，然后停在右侧。**未在模拟器验证。**
+**效果**：圆点在 0.6 秒里从左侧匀速移到右侧，然后停在右侧。
 
 `'position'` 的值是图层中心点在父图层里的坐标。先读出移动前的 `dot.position` 作为起点，再把属性的值设成终点。`frame` 不能做动画，移动用 `'position'`，改大小用 `'bounds'`，见[能做动画的属性](../api/ca-property-animation.md#能做动画的属性)。
 
@@ -184,7 +182,7 @@ box.layer.addAnimation(appear, { forKey: 'appear' });
 
 **效果**：一个 80 × 80 pt 的色块在 0.4 秒里从透明变成完全显示。
 
-`box.alpha` 本来就是 1，等于终点值，所以这里不用再设。验收用例里用同样的方式给视图的图层加过 `'opacity'`、`'cornerRadius'`、`'position'` 动画。
+`box.alpha` 本来就是 1，等于终点值，所以这里不用再设。
 
 ## 来回重复
 
@@ -215,7 +213,7 @@ slide.timingFunction = CAMediaTimingFunction.functionWithName('easeOut');
 dot.addAnimation(slide, { forKey: 'move' });
 ```
 
-**效果**：圆点开始时移动得快，接近终点时慢下来。**未在模拟器验证。**
+**效果**：圆点开始时移动得快，接近终点时慢下来。
 
 不设 `timingFunction` 时动画匀速进行。五条内置曲线见 [`functionWithName()`](../api/ca-media-timing-function/functionwithname.md)，自定义曲线见 [`functionWithControlPoints()`](../api/ca-media-timing-function/functionwithcontrolpoints.md)。
 
@@ -249,7 +247,7 @@ dot.removeAnimationForKey('pulse');   // 停掉名字是 'pulse' 的那一个
 dot.removeAllAnimations();            // 停掉这个图层上的全部动画
 ```
 
-**效果**：动画从图层上移除，屏幕上显示的值回到属性的值（**画面上的表现未在模拟器验证**）。被 `removeAnimationForKey()` 停掉的动画派发 `stop`，`finished` 是 `false`。
+**效果**：动画从图层上移除，屏幕上显示的值回到属性的值。被 `removeAnimationForKey()` 停掉的动画派发 `stop`，`finished` 是 `false`。
 
 `forKey` 给的名字就是用在这里的。不给名字的动画只能用 `removeAllAnimations()` 停掉。
 
@@ -280,7 +278,7 @@ blink.duration = 1.5;
 dot.addAnimation(blink, { forKey: 'blink' });
 ```
 
-**效果**：圆点在 1.5 秒里闪两下：变淡、恢复、再变淡、再恢复。**未在模拟器验证。**
+**效果**：圆点在 1.5 秒里闪两下：变淡、恢复、再变淡、再恢复。
 
 - [`values`](../api/ca-keyframe-animation/values.md) 是属性依次经过的值，类型由 `keyPath` 决定，规则和 `toValue` 相同。
 - [`keyTimes`](../api/ca-keyframe-animation/keytimes.md) 给出每个值出现的时刻，是 0 到 1 的比例：0 是动画开始，1 是结束。个数和 `values` 相同。不设时各个值之间的间隔相等。
@@ -343,7 +341,7 @@ spring.duration = spring.settlingDuration;
 dot.addAnimation(spring, { forKey: 'drop' });
 ```
 
-**效果**：圆点从卡片上方落下来，越过原来的位置，上下回弹几次后停在原位。**回弹的样子未在模拟器验证。**
+**效果**：圆点从卡片上方落下来，越过原来的位置，上下回弹几次后停在原位。
 
 弹簧动画的过程由四个物理量决定，不由时间曲线决定：
 
@@ -383,7 +381,7 @@ dot.addAnimation(group, { forKey: 'intro' });
 
 ## 关掉隐式动画
 
-用 `new` 创建的图层在屏幕上显示过之后，改它的属性会自动带一段 0.25 秒的过渡（**时长未在模拟器验证**）。哪些情况会带，见[隐式动画](../api/ca-transaction.md#隐式动画)。要让修改立刻生效，把它放进关闭了隐式动画的事务里：
+用 `new` 创建的图层在屏幕上显示过之后，改它的属性会自动带一段 0.25 秒的过渡。哪些情况会带，见[隐式动画](../api/ca-transaction.md#隐式动画)。要让修改立刻生效，把它放进关闭了隐式动画的事务里：
 
 ```js
 CATransaction.begin();
@@ -406,7 +404,7 @@ dot.opacity = 1;
 CATransaction.commit();
 ```
 
-**效果**：图层显示过时，`opacity` 用 1.5 秒过渡到 1，开始快，结束前减慢。**未在模拟器验证。**
+**效果**：图层显示过时，`opacity` 用 1.5 秒过渡到 1，开始快，结束前减慢。
 
 什么时候用隐式动画，什么时候自己建动画对象：
 

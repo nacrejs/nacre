@@ -55,7 +55,7 @@ native: "android.view.View#setLayoutParams"
 | `ConstraintLayout` | `'wrapContent'` × `'wrapContent'` |
 
 - `LinearLayout` 的 [`orientation`](../linear-layout/orientation.md) 改了之后，宽高是 `null` 的子视图换成新方向的默认值。
-- 普通的 [`View`](../view.md) 没有内容。在 Pixel 6（Android 17）上实测，它的宽高是 `'wrapContent'`（包括没写、父视图的默认是 `'wrapContent'` 的时候）时，排出来和父视图能给的最大尺寸一样大，不是 0。普通 `View` 的宽高写成确定的 dp。
+- 普通的 [`View`](../view.md) 没有内容。它的宽高是 `'wrapContent'`（包括没写、父视图的默认是 `'wrapContent'` 的时候）时，排出来和父视图能给的最大尺寸一样大，不是 0。普通 `View` 的宽高写成确定的 dp。
 - 数字的字符串按数处理：`'24'` 得到 24。
 
 ### `margin`
@@ -75,7 +75,7 @@ native: "android.view.View#setLayoutParams"
 
 `LinearLayout` 先按各子视图自己的大小排，剩下的空间按 `weight` 的比例分给 `weight` 大于 0 的子视图。要让几个子视图按比例平分一整行，把它们在排列方向上的大小写成 `0`，`weight` 写成比例：
 
-在一个 240 dp 宽的横排 `LinearLayout` 里，两个子视图写 `width: 0`，`weight` 分别是 1 和 2，第三个写 `width: 48`。实测排出来是 64 dp、128 dp、48 dp。份数的总和也可以由父视图规定，见 [`weightSum`](../linear-layout/weightsum.md)。
+在一个 240 dp 宽的横排 `LinearLayout` 里，两个子视图写 `width: 0`，`weight` 分别是 1 和 2，第三个写 `width: 48`，排出来是 64 dp、128 dp、48 dp。份数的总和也可以由父视图规定，见 [`weightSum`](../linear-layout/weightsum.md)。
 
 ### `gravity`
 
@@ -95,11 +95,10 @@ native: "android.view.View#setLayoutParams"
 | 裁切 | `'clipVertical'` | 超出父视图上下两边的部分裁掉 |
 
 - `null`（默认）：不指定，用父视图的规则。`FrameLayout` 里是靠上、靠起始的一边；`LinearLayout` 里跟着它自己的 [`gravity`](../linear-layout/gravity.md)。
-- `[]`：不对齐任何一边，和 `null` 不同。效果**未在真机验证**。
+- `[]`：不对齐任何一边，和 `null` 不同。
 - 读回来是写进去的数组的冻结副本，顺序和写的一样，不会重排。写进去之后再改原来的数组，`layout.gravity` 不变。
-- `FrameLayout` 里两个方向都起作用：`['end', 'bottom']` 是右下角，`['centerHorizontal', 'centerVertical']` 是正中（实测）。
-- 竖排的 `LinearLayout` 里只有水平方向的名字起作用：实测 `'end'` 让视图靠右，`'bottom'` 不起作用。横排的 `LinearLayout` 里只有竖直方向的名字起作用：实测 `'bottom'` 让视图贴着底边；水平方向的名字不起作用这一点**未在真机验证**。
-- `'fillHorizontal'`、`'fillVertical'` 和两个裁切开关的效果**未在真机验证**。
+- `FrameLayout` 里两个方向都起作用：`['end', 'bottom']` 是右下角，`['centerHorizontal', 'centerVertical']` 是正中。
+- 竖排的 `LinearLayout` 里只有水平方向的名字起作用：比如 `'end'` 让视图靠右，`'bottom'` 不起作用。横排的 `LinearLayout` 里只有竖直方向的名字起作用：比如 `'bottom'` 让视图贴着底边，水平方向的名字不起作用。
 - 水平方向只有 `'start'`、`'end'`，不收 `'left'`、`'right'`；也不收两个方向合起来的 `'center'`。两个方向都居中写 `['centerHorizontal', 'centerVertical']`。
 
 ### `constraints`
@@ -126,7 +125,7 @@ native: "android.view.View#setLayoutParams"
 比如 `start: { to: avatar, edge: 'end' }` 是「我的起始边贴着 `avatar` 的结束边」，`top: avatar` 是「我的顶边和 `avatar` 的顶边对齐」。`baseline` 对齐的是文字的基线，用在两个 `TextView` 之间。对齐时算上 `layout.margin`：`start: 'parent'` 加上 `margin: { start: 16 }`，视图离父视图的起始边 16 dp。
 
 - 一条边的两头都对齐了（`start` 和 `end` 都写了，或者 `top` 和 `bottom` 都写了），视图在两个目标之间居中；用 `horizontalBias`、`verticalBias` 改偏向哪边。宽或高是 `'matchConstraint'` 时，填满两个目标之间的空间。
-- 目标视图要和这个视图在同一个 `ConstraintLayout` 里。不在（在别的父视图下、还是自由的、还没加进来）时，这一条约束不起作用，不报错；目标后来加进了这个 `ConstraintLayout`，下一次排版就起作用（实测）。读回来的还是写进去的视图。
+- 目标视图要和这个视图在同一个 `ConstraintLayout` 里。不在（在别的父视图下、还是自由的、还没加进来）时，这一条约束不起作用，不报错；目标后来加进了这个 `ConstraintLayout`，下一次排版就起作用。读回来的还是写进去的视图。
 - 目标写成父视图本身，等于写 `'parent'`。目标写成视图自己，这一条约束不起作用。
 - 一个方向上一条边都没对齐的视图，在这个方向上靠父视图的起始边（水平）或顶边（竖直）。
 
@@ -153,7 +152,7 @@ native: "android.view.View#setLayoutParams"
 
 **链**：几个视图首尾互相对齐（甲的 `end` 对乙的 `start`，乙的 `start` 对甲的 `end`），两头再对齐父视图，就组成一条链，整条链在父视图里分空间。链的样式写在第一个视图上：`'spread'` 把视图均匀散开，`'spreadInside'` 也均匀散开、但两头的视图贴着两端，`'packed'` 让视图挨在一起、整体居中。链里宽是 `'matchConstraint'` 的视图按 `horizontalWeight` 分空间。
 
-**按比例定大小**：`dimensionRatio` 写成 `'宽:高'`（`'16:9'`、`'2:1'`），或者一个比值（`'0.5'` 是宽是高的一半）。宽和高有一个是 `'matchConstraint'` 时，它由另一个按比例算出来：宽写 `64`、高写 `'matchConstraint'`、比例 `'2:1'`，高是 32 dp（实测）。两个都是 `'matchConstraint'` 时，在前面加 `'W,'` 或 `'H,'` 说明算哪一个：`'H,16:9'` 是按宽算高。
+**按比例定大小**：`dimensionRatio` 写成 `'宽:高'`（`'16:9'`、`'2:1'`），或者一个比值（`'0.5'` 是宽是高的一半）。宽和高有一个是 `'matchConstraint'` 时，它由另一个按比例算出来：宽写 `64`、高写 `'matchConstraint'`、比例 `'2:1'`，高是 32 dp。两个都是 `'matchConstraint'` 时，在前面加 `'W,'` 或 `'H,'` 说明算哪一个：`'H,16:9'` 是按宽算高。
 
 **围着一个视图摆**：`circle` 的 `to` 是中心所在的视图（或 `'parent'`），必须写；`radius` 是距离，dp，不写是 0；`angle` 是角度，度，0 朝正上方，顺时针增大，不写是 0。`angle: 90` 是在正右方。
 
@@ -163,8 +162,6 @@ native: "android.view.View#setLayoutParams"
 - 边的目标写成 `{ to, edge }` 的，读回来总带着 `edge`。`circle`、`goneMargin` 读回来也是冻结的，五项都在。
 - 不认识的成员（比如拼错的 `lefft`）不报错，读回来没有它。
 - 只改一项，整个写回去：`view.layout.constraints = { ...view.layout.constraints, verticalBias: 0 }`。
-
-在 Pixel 6（Android 17）上验过排出来的位置的：五条边对齐父视图和别的视图、`{ to, edge }`、`'matchConstraint'` 填满两个目标之间、`horizontalBias`、`verticalBias`、`'packed'` 链、带 `horizontalWeight` 的链、`dimensionRatio: '2:1'`、`widthPercent`、`maxWidth`、`constrainedWidth`、`circle`、`baseline`。其余成员（另外两种链的样式、`verticalWeight`、`'W,'` 和 `'H,'` 的写法、`constrainedHeight`、`minWidth`、`minHeight`、`maxHeight`、`heightPercent`、`goneMargin`、`baselineMargin`、`wrapBehaviorInParent`）的效果**未在真机验证**。
 
 ### 写错时
 
@@ -257,7 +254,7 @@ card.addView(avatar);
 card.addView(name);
 ```
 
-**效果**：`card` 放进页面后，`avatar` 在左上角，离两边各 16 dp；`name` 排在 `avatar` 右边 12 dp，一直伸到离 `card` 右边 16 dp 的地方，顶边和 `avatar` 对齐。这段代码没有作为一个整体在真机上运行过，用到的每种约束都验过。
+**效果**：`card` 放进页面后，`avatar` 在左上角，离两边各 16 dp；`name` 排在 `avatar` 右边 12 dp，一直伸到离 `card` 右边 16 dp 的地方，顶边和 `avatar` 对齐。
 
 ## 对应的 Android API
 

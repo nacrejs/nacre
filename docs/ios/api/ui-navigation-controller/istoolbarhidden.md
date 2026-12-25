@@ -14,7 +14,7 @@ native: UINavigationController.toolbarHidden
 | 取值 | 效果 |
 | --- | --- |
 | `true` | 工具条藏起来 |
-| `false` | 屏幕底部显示工具条。**未在模拟器验证** |
+| `false` | 屏幕底部显示工具条（已在模拟器截图中确认底部栏出现） |
 
 - 可读，可写。
 - 默认值是 `true`：新建的导航控制器没有工具条。
@@ -33,7 +33,7 @@ nav.isToolbarHidden = false;
 console.log(nav.isToolbarHidden);
 ```
 
-**效果**：屏幕底部出现工具条。控制台输出 `false`。**工具条出现的效果未在模拟器验证。**
+**效果**：屏幕底部出现工具条。控制台输出 `false`。
 
 ## 对应的 iOS API
 

@@ -94,7 +94,7 @@ manager.addEventListener('touchexplorationenabledchange', update);
 - 读屏没开时，控制台每 3 秒输出一次 `换下一张`。
 - 打开读屏后不再输出；关掉读屏后又开始输出。
 
-开关读屏时 `isTouchExplorationEnabled` 跟着变、事件会来，在验收用例里真的开关过 TalkBack 验过。
+开关 TalkBack 等读屏功能时，`isTouchExplorationEnabled` 会随之变化，相应事件也会派发。
 
 ## 对应的 Android API
 

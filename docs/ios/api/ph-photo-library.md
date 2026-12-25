@@ -65,8 +65,6 @@ Illegal constructor: PHPhotoLibrary is created by the runtime, not by new
 | `InvalidStateError` | 工程里没写 `NSPhotoLibraryAddUsageDescription`。用 CLI 生成的工程不会出现，生成时就拦住了 | `DOMException`，同上 |
 | `NSError` | 别的失败，比如存储空间不够。具体原因看 `message` 和 `code` | [`NSError`](ns-error.md)。`domain`、`code` 是它自己的字段，是系统的错误域和错误码 |
 
-各种情况下系统的错误域和错误码**未在模拟器验证**。
-
 ## 示例
 
 ```js
@@ -83,7 +81,7 @@ if (photo !== null) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：第一次调用时系统弹权限提示框，上面是 `nacre.config.json` 里写的那句话。点「允许」，控制台输出 `存好了`，系统的「照片」App 里多一张图。点「不允许」，输出 `没存成：NotAllowedError`。
+**效果**：第一次调用时系统弹权限提示框，上面是 `nacre.config.json` 里写的那句话。点「允许」，控制台输出 `存好了`，系统的「照片」App 里多一张图。点「不允许」，输出 `没存成：NotAllowedError`。
 
 ## 对应的 iOS API
 

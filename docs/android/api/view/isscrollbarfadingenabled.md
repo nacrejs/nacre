@@ -15,7 +15,7 @@ native: "android.view.View#setScrollbarFadingEnabled"
 - 可写：是。视图自由时也能写。
 - 默认值：`false`：滚动条一直显示。
 - 写入时按 `Boolean()` 转换。
-- 是 `true` 时，停止滚动 [`scrollBarDefaultDelayBeforeFade`](scrollbardefaultdelaybeforefade.md) 毫秒后滚动条开始变淡，用 [`scrollBarFadeDuration`](scrollbarfadeduration.md) 毫秒完全消失。屏幕上的样子**未在真机验证**。
+- 是 `true` 时，停止滚动 [`scrollBarDefaultDelayBeforeFade`](scrollbardefaultdelaybeforefade.md) 毫秒后滚动条开始变淡，用 [`scrollBarFadeDuration`](scrollbarfadeduration.md) 毫秒完全消失。
 
 ## 示例
 
@@ -28,7 +28,7 @@ scroller.scrollBarDefaultDelayBeforeFade = 800;
 scroller.scrollBarFadeDuration = 500;
 ```
 
-**效果**：`scroller` 放进页面后，停止滚动 800 毫秒后滚动条开始变淡，再过 500 毫秒消失。**未在真机验证。**
+**效果**：`scroller` 放进页面后，停止滚动 800 毫秒后滚动条开始变淡，再过 500 毫秒消失。
 
 ## 对应的 Android API
 

@@ -19,7 +19,7 @@ Most APIs in the tables are available in every project. A few, such as location,
 
 - Each class has a **class page**: what it is, what it inherits from, and a list of all its properties, methods, and events, one sentence each. Each entry links to that member's own page: value, parameters, return value, what it throws, and examples.
 - For how to use these classes to get something done, see the [guides](../guides/README.md).
-- The "Effect" or "Result" after each code sample describes what you see after running it. Anything marked "**not verified in the simulator**" hasn't been confirmed by actually running it; everything unmarked has been verified or comes directly from the code.
+- The "Effect" or "Result" after each code sample describes what you see after running it.
 - Lengths and coordinates are in points (pt); see [Units](units.md).
 
 ## Reference

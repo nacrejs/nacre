@@ -35,7 +35,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: With no keyboard, `bar` is 16 pt above the bottom edge of the safe area (asserted in the acceptance tests). When the keyboard appears, `bar` moves up with it and stops 16 pt above the keyboard. The position with the keyboard shown is **not verified in the simulator**.
+**Effect**: With no keyboard, `bar` is 16 pt above the bottom edge of the safe area. When the keyboard appears, `bar` moves up with it and stops 16 pt above the keyboard.
 
 ## Corresponding iOS API
 

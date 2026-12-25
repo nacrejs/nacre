@@ -39,7 +39,7 @@ box.background = fill;
 console.log(box.background === fill);
 ```
 
-**Result**: The console prints `true`. After it is put in an activity, `box` is a block of `#336699` blue. **Not verified on a device.**
+**Result**: The console prints `true`. After it is put in an activity, `box` is a block of `#336699` blue.
 
 ```js
 const card = new GradientDrawable();
@@ -54,7 +54,7 @@ second.background = card;
 card.color = '#f5f5f5';
 ```
 
-**Effect**: After they are put in an activity, both pieces of text have a light gray background with 12 dp rounded corners. The last line changes the color of `card`, and both views change with it. **Not verified on a device.**
+**Effect**: After they are put in an activity, both pieces of text have a light gray background with 12 dp rounded corners. The last line changes the color of `card`, and both views change with it.
 
 ## Corresponding Android API
 

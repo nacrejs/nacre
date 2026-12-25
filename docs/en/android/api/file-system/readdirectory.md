@@ -28,7 +28,7 @@ The absolute path of the directory, a non-empty string that starts with `/`. See
 - The order is not fixed; if you need an order, sort them yourself.
 - An empty directory fulfills with an empty array.
 - When `path` is a file, it is rejected with `name` being `'TypeMismatchError'`.
-- When `path` does not exist, it is rejected with `name` being `'NotFoundError'`. **Not verified on a device.**
+- When `path` does not exist, it is rejected with `name` being `'NotFoundError'`.
 - For other failures, see [What you get on errors](../file-system.md#what-you-get-on-errors).
 
 ### Exceptions

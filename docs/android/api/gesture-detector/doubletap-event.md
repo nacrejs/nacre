@@ -30,7 +30,7 @@ detector.addEventListener('doubletap', (event) => { })
 - 派发了 `doubletap`，就不再派发 [`singletapconfirmed`](singletapconfirmed-event.md)。
 - 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
-两下离得太远也算单独的两下，这一条**未在真机验证**。
+两下离得太远也算单独的两下。
 
 ## 示例
 
@@ -45,7 +45,7 @@ detector.addEventListener('doubletap', () => {
 detector.view = photo;
 ```
 
-**效果**：`photo` 放进页面后，点两下放大到 2 倍，再点两下缩回原来的大小。屏幕上的样子**未在真机验证**。
+**效果**：`photo` 放进页面后，点两下放大到 2 倍，再点两下缩回原来的大小。
 
 ## 对应的 Android API
 

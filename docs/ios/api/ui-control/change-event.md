@@ -22,7 +22,7 @@ addEventListener('change', (event) => { })
 ## 什么时候派发
 
 - 有值的控件派发：[`UISwitch`](../ui-switch.md)、[`UISlider`](../ui-slider.md)、[`UIStepper`](../ui-stepper.md)、[`UISegmentedControl`](../ui-segmented-control.md)、[`UIPageControl`](../ui-page-control.md)、[`UIDatePicker`](../ui-date-picker.md)、[`UIColorWell`](../system-controls.md)。回调里读控件的值，得到的是改过之后的值。
-- 代码写值不派发：写 `isOn`、`value`、`selectedSegmentIndex`、`currentPage`、`date`，调 `setOn()`、`setValue()`、`setDate()`，都不派发（验收用例断言过：六个控件在写值之后都没有收到 `change`）。所以按保存的设置恢复界面时可以直接写，不会触发自己的监听器。
+- 代码写值不派发：写 `isOn`、`value`、`selectedSegmentIndex`、`currentPage`、`date`，调 `setOn()`、`setValue()`、`setDate()`，都不派发。所以按保存的设置恢复界面时可以直接写，不会触发自己的监听器。
 - 滑块和步进器在拖动、按住途中连续派发。只要松手时派发一次，把它们的 `isContinuous` 设成 `false`。
 - 对上面这些控件调用 `sendActionsForControlEvents(['change'])`，监听器会收到（实测）。
 - 按钮、直接创建的 `UIControl`、输入框不派发。输入框的文字变了用 [`input`](input-event.md)。

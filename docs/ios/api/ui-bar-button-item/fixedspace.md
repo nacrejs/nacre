@@ -45,7 +45,7 @@ const more = UIBarButtonItem.systemItem('action');
 page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.fixedSpace(20), more];
 ```
 
-**效果**：两个按钮之间多出 20 pt 的空白。**未在模拟器验证。**
+**效果**：两个按钮之间多出 20 pt 的空白。
 
 ## 对应的 iOS API
 

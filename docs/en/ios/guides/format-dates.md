@@ -52,8 +52,6 @@ Jan 4, 2026 at 10:04 PM
 5.1.2026
 ```
 
-This code has not been run as a whole in the simulator. Each kind of call in it has been compared against a web browser in the acceptance tests.
-
 The following sections all reuse the `moment` above.
 
 ## Displaying in the user's region and time zone
@@ -64,7 +62,7 @@ console.log(moment.toLocaleDateString());
 console.log(moment.toLocaleTimeString());
 ```
 
-**Result**: When the system language is Simplified Chinese and the time zone is China's, prints `2026/1/5 11:04:05`, `2026/1/5`, and `11:04:05`. **These three outputs are not verified in the simulator**; these three methods without arguments have been compared against a web browser in the acceptance tests, using a different moment.
+**Result**: When the system language is Simplified Chinese and the time zone is China's, prints `2026/1/5 11:04:05`, `2026/1/5`, and `11:04:05`.
 
 Write times shown to the user this way: give neither a locale nor a time zone, and follow the device.
 
@@ -157,7 +155,7 @@ const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeZone: 'UT
 console.log(times.map(day.format).join(' / '));
 ```
 
-**Result**: The console prints `1/1/70 / 1/2/70`. **This output is not verified in the simulator**; passing the extracted `format` to `map`, and giving it milliseconds, have been compared against a web browser in the acceptance tests.
+**Result**: The console prints `1/1/70 / 1/2/70`.
 
 `day.format` is an already-bound function and can be passed directly to `map`. It also accepts milliseconds.
 

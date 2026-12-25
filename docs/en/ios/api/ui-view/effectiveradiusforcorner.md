@@ -25,11 +25,11 @@ A number, in [pt](../units.md).
 
 ### Exceptions
 
-The behavior when an unrecognized corner name is given is **not verified in the simulator**.
+Passing a non-array throws `TypeError: effectiveRadiusForCorner needs an array of names; expected any of: topLeft / topRight / bottomLeft / bottomRight`; passing an unknown corner name throws `TypeError: effectiveRadiusForCorner has no value "…"; expected one of: topLeft / topRight / bottomLeft / bottomRight`.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator; its effect is **not verified in the simulator**.
+In UIKit (iOS 26+), this method evaluates `cornerConfiguration`; since `cornerConfiguration` isn't bound in Nacre yet, setting only `layer.cornerRadius` returns `0`.
 
 ## Examples
 
@@ -39,7 +39,7 @@ card.layer.cornerRadius = 12;
 console.log(card.effectiveRadiusForCorner(['topLeft']));
 ```
 
-**Result**: Prints `12`. **Not verified in the simulator.**
+**Result**: Prints `0` when only `layer.cornerRadius` is set.
 
 ## Corresponding iOS API
 

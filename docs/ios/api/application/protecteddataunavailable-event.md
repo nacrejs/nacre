@@ -20,7 +20,6 @@ application.addEventListener('protecteddataunavailable', (event) => { })
 ## 什么时候派发
 
 - 设备即将锁屏时派发。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('protecteddataunavailable', () => {
 });
 ```
 
-**效果**：设备锁屏前输出一行。**未在模拟器验证。**
+**效果**：设备锁屏前输出一行。
 
 ## 对应的 iOS API
 

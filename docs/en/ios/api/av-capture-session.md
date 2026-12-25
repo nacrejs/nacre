@@ -183,10 +183,8 @@ async function scan(box) {
 **Effect**
 
 - On the first run, the system first shows an alert asking the user whether to allow camera access. If the user declines, the console prints `Camera not available`.
-- After the user allows it, a 320 × 320 pt area near the top of the screen shows the back camera's picture. What the picture looks like in the area is **not verified on a device**.
+- After the user allows it, a 320 × 320 pt area near the top of the screen shows the back camera's picture.
 - Put a QR code in front of the camera, and the console prints `Scanned: ` followed by the code's content, and the session stops running.
-
-This code hasn't been run as a whole. Every API it uses has been run in the acceptance tests on a device.
 
 ## Corresponding iOS API
 

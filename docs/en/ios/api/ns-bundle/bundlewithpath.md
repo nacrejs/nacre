@@ -29,7 +29,7 @@ None.
 
 ## Description
 
-Passing the path of the app's own bundle gives a bundle with the same contents as [`mainBundle`](mainbundle.md) (the same `bundleIdentifier`); whether it is the same object has not been verified.
+Passing the path of the app's own bundle gives a bundle with the same contents as [`mainBundle`](mainbundle.md) (the same `bundleIdentifier`).
 
 ## Examples
 

@@ -31,7 +31,7 @@ const scroller = new UIScrollView();
 scroller.verticalScrollIndicatorInsets = new UIEdgeInsets(0, 0, 80, 0);
 ```
 
-**效果**：纵向指示条不进入底部 80 pt 的范围。**未在模拟器验证。**
+**效果**：纵向指示条不进入底部 80 pt 的范围。
 
 ## 对应的 iOS API
 

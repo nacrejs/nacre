@@ -27,7 +27,7 @@ None. Calling it when not updating doesn't throw.
 
 ## Description
 
-- After the call, [`locationupdate`](locationupdate-event.md) no longer fires. **Not verified in the simulator.**
+- After the call, [`locationupdate`](locationupdate-event.md) no longer fires.
 - An unsettled `requestLocation()` is rejected with `name` `'AbortError'`.
 - The runtime no longer keeps this `manager` alive on account of continuous updates.
 - Call it when leaving a view controller that uses location; otherwise location stays on.

@@ -40,7 +40,7 @@ config.selection = 'ordered';
 const picker = new PHPickerViewController(config);
 ```
 
-**Effect**: creates a photo picker that, once presented, shows only images, allows up to 9 to be selected, and shows on each selected image the order in which it was selected. The on-screen effect is **not verified in the simulator**.
+**Effect**: creates a photo picker that, once presented, shows only images, allows up to 9 to be selected, and shows on each selected image the order in which it was selected.
 
 ## Corresponding iOS API
 

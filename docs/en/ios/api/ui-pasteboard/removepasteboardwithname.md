@@ -30,8 +30,8 @@ None. When there is no clipboard with this name, it does nothing.
 ## Description
 
 - After removal, [`UIPasteboard.pasteboardWithName()`](pasteboardwithname.md) gets `null` for this name (unless it is called with `{ create: true }` to create a new one).
-- After removal, the `UIPasteboard` object you still hold is no longer the clipboard that can be found by name; don't use it anymore. What reading or writing it does is **not verified in the simulator**.
-- The system clipboard cannot be removed. The effect of passing the system clipboard's name is **not verified in the simulator**.
+- After removal, the `UIPasteboard` object you still hold is no longer the clipboard that can be found by name; don't use it anymore.
+- The system clipboard cannot be removed.
 
 ## Examples
 

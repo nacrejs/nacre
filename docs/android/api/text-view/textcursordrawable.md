@@ -16,7 +16,7 @@ native: "android.widget.TextView#setTextCursorDrawable"
 - 默认值：`null`，用系统主题自带的光标。写回 `null`，换回系统主题自带的光标。
 - 光标只出现在能输入的 [`EditText`](../edit-text.md) 里。光标显不显示由 [`isCursorVisible`](../edit-text/iscursorvisible.md) 决定。
 - 光标的宽度是这个 `Drawable` 自己想要的宽度，比如 `GradientDrawable` 的 [`intrinsicWidth`](../gradient-drawable/intrinsicwidth.md)；高度跟着这一行。
-- 写进去之后再改这个 `Drawable` 的属性，要等光标消失、再画出来时才看得到变化。**未在真机验证。**
+- 写进去之后再改这个 `Drawable` 的属性，要等光标消失、再画出来时才看得到变化。
 
 ### 写错时
 

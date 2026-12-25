@@ -12,8 +12,8 @@ native: UIApplication.backgroundTimeRemaining
 数，单位是秒。
 
 - 只读。给它赋值抛 `TypeError`。
-- App 在前台时是 `Infinity`（实测）。用 [`runBackgroundTask()`](runbackgroundtask.md) 运行任务期间，只要 App 还在前台，也是 `Infinity`（实测）。
-- App 在后台时是剩下的秒数，随时间减少。系统多给的时间一般在 30 秒左右，由系统决定，不保证。**未在真机验证。**
+- App 在前台时是 `Infinity`。用 [`runBackgroundTask()`](runbackgroundtask.md) 运行任务期间，只要 App 还在前台，也是 `Infinity`。
+- App 在后台时是剩下的秒数，随时间减少。系统多给的时间一般在 30 秒左右，由系统决定，不保证。
 - 没有变化事件：它随时间一直在变，要用时读一次。
 
 ## 示例
@@ -28,7 +28,7 @@ application.addEventListener('background', () => {
 });
 ```
 
-**效果**：第一行在前台执行，控制台输出 `Infinity`。App 进入后台后，控制台输出一行 `后台还剩 29 秒` 这样的字，秒数由系统决定。**后台的那一行未在真机验证。**
+**效果**：第一行在前台执行，控制台输出 `Infinity`。App 进入后台后，控制台输出一行 `后台还剩 29 秒` 这样的字，秒数由系统决定。
 
 ## 对应的 iOS API
 

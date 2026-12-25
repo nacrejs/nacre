@@ -36,7 +36,6 @@ All values: `'clear'`, `'src'`, `'dst'`, `'srcOver'`, `'dstOver'`, `'srcIn'`, `'
 - Write `null` to remove the tint.
 - It only affects the [`drawable`](drawable.md), not the view's background.
 - When one animated image is used in several `ImageView`s, each `ImageView`'s `colorFilter` is independent.
-- What each value looks like on the screen is **not verified on a device**.
 
 ### Invalid values
 

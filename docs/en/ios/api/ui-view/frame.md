@@ -17,7 +17,7 @@ A [`CGRect`](../cg-rect.md), in [pt](../units.md). The origin is at the supervie
 - The fields of the struct that reads back are read-only, and each read returns a new object. See [Structs](../structs.md). Writing `view.frame.x = 10` throws `TypeError: x is read-only: structs are values, assign a whole new one instead`; to change it, assign a whole new one.
 - `frame`, [`bounds`](bounds.md), and [`center`](center.md) are the same data: write one, and the other two read back changed accordingly.
 - When [`transform`](transform.md) isn't the identity matrix, it reads back as the bounding rectangle of the transformed shape, no longer the view's original rectangle. In that case don't read or write `frame`; use `bounds` and `center` instead.
-- For a view positioned by constraints ([`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) is `false`), you can read it but shouldn't write it: writing doesn't throw, but on the next layout pass the system overwrites it with the result of the constraints. **"The written `frame` gets overwritten" is not verified in the simulator.** To read the result right after activating constraints, call [`layoutIfNeeded()`](layoutifneeded.md) first.
+- For a view positioned by constraints ([`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) is `false`), you can read it but shouldn't write it: writing doesn't throw, but on the next layout pass the system overwrites it with the result of the constraints. To read the result right after activating constraints, call [`layoutIfNeeded()`](layoutifneeded.md) first.
 - No change notification.
 
 ### Invalid values

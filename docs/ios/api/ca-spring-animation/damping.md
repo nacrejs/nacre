@@ -13,7 +13,7 @@ native: CASpringAnimation.damping
 
 - 可读，可写。
 - 默认值是 `10`。
-- 不能是负数。给负数时的行为**未在模拟器验证**。
+- 不能是负数。
 - 改了它，[`settlingDuration`](settlingduration.md)、[`perceptualDuration`](perceptualduration.md)、[`bounce`](bounce.md) 跟着变。
 
 ### 写错时

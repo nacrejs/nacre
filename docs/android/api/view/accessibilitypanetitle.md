@@ -16,7 +16,7 @@ native: "android.view.View#setAccessibilityPaneTitle"
 - 默认值：`null`，不是浮层。
 - 设在浮层最外面的那个视图上。浮层后面的内容同时设 [`importantForAccessibility`](importantforaccessibility.md) 为 `'noHideDescendants'`，读屏就只在浮层里转。
 - 和 [`contentDescription`](contentdescription.md) 一样，不是空串时会让 `importantForAccessibility` 是 `'auto'` 的视图成为读屏的停留点。
-- 带标题的视图加进已经显示的页面时，TalkBack 念这个标题；拿掉时，TalkBack 念页面所在窗口的标题。标题变了时念不念，**未在真机验证**。
+- 带标题的视图加进已经显示的页面时，TalkBack 念这个标题；拿掉时，TalkBack 念页面所在窗口的标题。
 
 ### 写错时
 
@@ -35,7 +35,7 @@ content.importantForAccessibility = 'noHideDescendants';
 console.log(sheet.accessibilityPaneTitle);
 ```
 
-**结果**：控制台输出 `确认付款`。放进页面后，读屏看不到 `content` 里的东西，只看得到 `sheet` 里的；`content` 被读屏跳过这一点在 Pixel 6（Android 17）的读屏结构里验过，念「确认付款」**未在真机验证**。
+**结果**：控制台输出 `确认付款`。放进页面后，读屏看不到 `content` 里的东西，只看得到 `sheet` 里的。
 
 ## 对应的 Android API
 

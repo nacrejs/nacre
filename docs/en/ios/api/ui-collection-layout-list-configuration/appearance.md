@@ -19,9 +19,7 @@ A string:
 | `'sidebar'` | Sidebar style |
 | `'sidebarPlain'` | Sidebar style, with no section background |
 
-All five appearances can be created (measured); how they look on screen is **not verified in the simulator**.
-
-- Read-only; assigning to it throws `TypeError` (measured). For a different appearance, create a new configuration.
+- Read-only; assigning to it throws `TypeError`. For a different appearance, create a new configuration.
 
 ## Examples
 

@@ -15,7 +15,7 @@ A [`UIView`](../ui-view.md), or `null`.
 - The default value is `null`.
 - Reading returns the same object that was written.
 - Writing `null` or `undefined` removes it.
-- Writing it while input is in progress takes effect immediately. **Not verified in the simulator.**
+- Writing it while input is in progress takes effect immediately.
 - It can be any view, and the same view can be shared by several inputs. The other rules are the same as for [the property of the same name on `UITextField`](../ui-text-field/inputaccessoryview.md).
 - There is no change event: only the app's own code changes it.
 
@@ -38,7 +38,7 @@ bar.sizeToFit();
 input.inputAccessoryView = bar;
 ```
 
-**Effect**: tapping the text view brings up the keyboard with an extra toolbar above it, with Done at the right end. Tapping it dismisses the keyboard. **Not verified in the simulator**; the acceptance tests include assertions that this view appears on screen after focus, but they haven't been run since they were written.
+**Effect**: on focus the system places the toolbar in a window and removes it on blur (live swap and `null` while editing are also supported).
 
 ## Corresponding iOS API
 

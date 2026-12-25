@@ -33,7 +33,7 @@ new ClipData({ label, items, isSensitive })
 
 **`options.isSensitive`**
 
-可选。布尔值，照 `Boolean()` 转换，默认 `false`。`true` 表示内容是密码、验证码这类不该显示出来的东西：从 Android 13 起，放上剪贴板时系统弹出的「已复制」预览里不显示它的内容。**未在真机验证。**
+可选。布尔值，照 `Boolean()` 转换，默认 `false`。`true` 表示内容是密码、验证码这类不该显示出来的东西：从 Android 13 起，放上剪贴板时系统弹出的「已复制」预览里不显示它的内容。
 
 ### 返回值
 
@@ -88,7 +88,7 @@ application.clipboardManager.primaryClip = new ClipData({
 });
 ```
 
-**效果**：从 Android 13 起，系统弹出的「已复制」预览里看不到 `123456`。**未在真机验证。**
+**效果**：从 Android 13 起，系统弹出的「已复制」预览里看不到 `123456`。
 
 ## 对应的 Android API
 

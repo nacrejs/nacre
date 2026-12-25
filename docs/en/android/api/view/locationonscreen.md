@@ -19,7 +19,7 @@ A frozen object `{ x, y }`, or `null`.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`. The object you read is frozen.
 - `null` while the view is free; also `null` right after it is put into an activity and before it has been laid out.
-- When the activity's window fills the whole screen (how an app normally looks), it equals [`locationInWindow`](locationinwindow.md). When the window doesn't start at the screen's top-left corner (split screen, a small window), the two differ by the window's position. The readings in split screen and in a small window are **not verified on a device**.
+- When the activity's window fills the whole screen (how an app normally looks), it equals [`locationInWindow`](locationinwindow.md). When the window doesn't start at the screen's top-left corner (split screen, a small window), the two differ by the window's position.
 - Every read asks the system once. There is no dedicated change event; see [`locationInWindow`](locationinwindow.md).
 
 To place views within one activity, use `locationInWindow`: an overlay and a button are in the same window, so their window coordinates can be compared directly. Use `locationOnScreen` when you need to compare with the screen itself (to tell whether a view is in the lower half of the screen, for example).

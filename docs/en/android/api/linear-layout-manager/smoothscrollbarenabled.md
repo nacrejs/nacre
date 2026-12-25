@@ -16,7 +16,7 @@ A boolean.
 - Default: `true`.
 - It affects the list's [`verticalScrollOffset`](../recycler-view/verticalscrolloffset.md), [`verticalScrollRange`](../recycler-view/verticalscrollrange.md), and [`verticalScrollExtent`](../recycler-view/verticalscrollextent.md), and the three horizontal ones.
 - `true`: estimated from the size of the rows that were laid out. When the rows are all the same height, the three quantities are accurate: on a Pixel 6 (Android 17), for 100 rows 64 dp tall, `verticalScrollRange` was exactly 6400 dp. When the rows differ in height, it is an estimate.
-- `false`: computed from "which item is showing and how many there are in all", without looking at the rows' sizes. **Not verified on a device.**
+- `false`: computed from "which item is showing and how many there are in all", without looking at the rows' sizes.
 - When the list using it is in an activity, a change takes effect immediately.
 
 ### Invalid values

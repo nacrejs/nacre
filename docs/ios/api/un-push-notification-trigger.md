@@ -40,7 +40,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：用户点了一条远程推送的通知时输出它的负载，也就是服务器发出的那个 JSON 对象。
+**效果**：用户点了一条远程推送的通知时输出它的负载，也就是服务器发出的那个 JSON 对象。
 
 ## 对应的 iOS API
 

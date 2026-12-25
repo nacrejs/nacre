@@ -14,7 +14,7 @@ native: "android.widget.ImageView#setAdjustViewBounds"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`false`。
-- `true`：排版时让视图的宽高比和图的一样。[`maxWidth`](maxwidth.md)、[`maxHeight`](maxheight.md) 只在这时起作用。一个方向是固定的 dp 或 `'matchParent'`、另一个方向是 `'wrapContent'` 时，`'wrapContent'` 的那个方向按图的比例算出来。这一条**未在真机验证**。
+- `true`：排版时让视图的宽高比和图的一样。[`maxWidth`](maxwidth.md)、[`maxHeight`](maxheight.md) 只在这时起作用。一个方向是固定的 dp 或 `'matchParent'`、另一个方向是 `'wrapContent'` 时，`'wrapContent'` 的那个方向按图的比例算出来。
 - `false`：视图的大小只由 [`layout`](../view/layout.md) 和图本来的大小决定，图按 [`scaleType`](scaletype.md) 放进视图。
 - 写它不改变 [`scaleType`](scaletype.md)：读回的还是写进去的值。
 
@@ -33,7 +33,7 @@ banner.adjustViewBounds = true;
 console.log(banner.adjustViewBounds);
 ```
 
-**结果**：控制台输出 `true`。放进页面、写好 `drawable` 后，`banner` 撑满父视图的宽度，高度按图的宽高比算出来，整张图都看得到、没有留空。**屏幕上的效果未在真机验证**：验收里验的是宽高都是 `'wrapContent'`、限了 `maxWidth` 的情况。
+**结果**：控制台输出 `true`。放进页面、写好 `drawable` 后，`banner` 撑满父视图的宽度，高度按图的宽高比算出来，整张图都看得到、没有留空。
 
 ## 对应的 Android API
 

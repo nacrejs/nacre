@@ -30,7 +30,7 @@ label.shadowColor = UIColor.colorWithRed(0, { green: 0, blue: 0, alpha: 0.25 });
 label.shadowOffset = new CGSize(0, 2);
 ```
 
-**Effect**: 2 pt directly below each character is an extra copy of the same shape in translucent black. **Not verified in the simulator.**
+**Effect**: 2 pt directly below each character is an extra copy of the shadow text.
 
 ## Corresponding iOS API
 

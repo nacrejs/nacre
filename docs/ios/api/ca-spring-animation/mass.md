@@ -13,7 +13,7 @@ native: CASpringAnimation.mass
 
 - 可读，可写。
 - 默认值是 `1`。
-- 要大于 0。给 0 或负数时的行为**未在模拟器验证**。
+- 要大于 0。
 - 改了它，[`settlingDuration`](settlingduration.md)、[`perceptualDuration`](perceptualduration.md)、[`bounce`](bounce.md) 跟着变。
 
 ### 写错时
@@ -29,7 +29,7 @@ spring.mass = 3;
 console.log(spring.settlingDuration > before);
 ```
 
-**结果**：控制台输出 `true`：质量变大，停下来要更久。**未在模拟器验证。**
+**结果**：控制台输出 `true`：质量变大，停下来要更久。
 
 ## 对应的 iOS API
 

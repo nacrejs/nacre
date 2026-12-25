@@ -42,7 +42,7 @@ Creates a reader for a stream; same effect as `stream.getReader()`.
 | `read()` or `cancel()` is called after `releaseLock()` | The returned `Promise` rejects with `TypeError`; `closed` also rejects with `TypeError` |
 | `releaseLock()` is called while a `read()` is pending | That `read()` rejects with `TypeError`. The chunk it was going to read isn't lost; the next reader reads it |
 
-One kind of interruption can't be detected: the response headers have no `Content-Length`, and the server drops the connection partway through, whether it closes the connection normally or resets it. The system treats this as the content being complete, and `read()` ends normally after reading the part that has arrived, without an error (measured on a device). When you need to confirm the content is complete, have the server provide `Content-Length` and compare it with the bytes read, or include an end marker in the content.
+One kind of interruption can't be detected: the response headers have no `Content-Length`, and the server drops the connection partway through, whether it closes the connection normally or resets it. The system treats this as the content being complete, and `read()` ends normally after reading the part that has arrived, without an error. When you need to confirm the content is complete, have the server provide `Content-Length` and compare it with the bytes read, or include an end marker in the content.
 
 ## Examples
 
@@ -63,7 +63,7 @@ async function main() {
 main();
 ```
 
-**Result**: After 3 seconds it prints `30`. **Not verified in the simulator.**
+**Result**: After 3 seconds it prints `30`.
 
 ## Differences from the web
 

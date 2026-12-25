@@ -33,7 +33,7 @@ function countCrashes(contents) {
 }
 ```
 
-**Effect**: when the web page's process is gone, the console prints the reason; crashes are counted separately. **Not verified on a device.**
+**Effect**: when the web page's process is gone, the console prints the reason; crashes are counted separately.
 
 ## Corresponding Android API
 

@@ -22,7 +22,6 @@ One of the following strings:
 - Writable: yes. It can be written while the view is free.
 - Default: `'auto'`. `EditText` is `'focusableInTouchMode'`, so the user can focus a text field by tapping it.
 - While the user operates the screen with a finger, the window is in touch mode. Then only views that are `'focusableInTouchMode'` can take focus: the user taps them, or code calls [`focus()`](focus.md). With the other three values, `focus()` returns `false`.
-- When the user attaches a hardware keyboard and presses the arrow keys, the window leaves touch mode. The effect of `'auto'` and `'focusable'` then is **not verified on a device**.
 - When [`isTextSelectable`](../text-view/istextselectable.md), inherited from `TextView`, is set to `true`, the system also changes whether the view can take focus. If `focusable` has been written, `focusable` wins.
 - Only JS changes it, and there is no change event.
 
@@ -55,7 +54,7 @@ field.focusable = 'notFocusable';
 console.log(field.focusable);
 ```
 
-**Result**: The console prints `focusableInTouchMode` first, then `notFocusable`. Once it is in an activity, `field.focus()` returns `false` and the keyboard does not slide up for it. Whether the user can take focus by tapping it is **not verified on a device**.
+**Result**: The console prints `focusableInTouchMode` first, then `notFocusable`. Once it is in an activity, `field.focus()` returns `false` and the keyboard does not slide up for it.
 
 ## Corresponding Android API
 

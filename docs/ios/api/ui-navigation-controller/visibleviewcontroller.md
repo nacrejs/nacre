@@ -12,7 +12,7 @@ native: UINavigationController.visibleViewController
 `UIViewController`，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 栈顶的页面模态呈现了另一个页面时，是被呈现的那个；否则和 [`topViewController`](topviewcontroller.md) 相同。前一种情况**未在模拟器验证**。
+- 栈顶的页面模态呈现了另一个页面时，是被呈现的那个；否则和 [`topViewController`](topviewcontroller.md) 相同（两种情况均实测）。
 - 空栈时是 `null`。
 
 ## 示例

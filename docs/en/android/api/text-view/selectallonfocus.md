@@ -16,9 +16,8 @@ A boolean.
 - Default: `false`.
 - `true`: all the text is selected when the view takes focus. On an [`EditText`](../edit-text.md), after calling [`focus()`](../view/focus.md), [`selection`](../edit-text/selection.md) runs from 0 to the length of the text.
 - `false`: taking focus doesn't change the selection.
-- Use it for a text field where typing should replace the old content entirely, such as a search box or an amount: once everything is selected, what the user types replaces the selection. The replacing while typing is **not verified on a device**.
-- It is meant for an `EditText`, where text can be entered. On a `TextView` that can't be edited, it only makes sense when the text can be selected ([`isTextSelectable`](istextselectable.md) is `true`); that case is **not verified on a device**.
-- Whether everything is selected when the user taps the text field to give it focus is **not verified on a device**.
+- Use it for a text field where typing should replace the old content entirely, such as a search box or an amount: once everything is selected, what the user types replaces the selection.
+- It is meant for an `EditText`, where text can be entered. On a `TextView` that can't be edited, it only makes sense when the text can be selected ([`isTextSelectable`](istextselectable.md) is `true`).
 
 ### Invalid values
 

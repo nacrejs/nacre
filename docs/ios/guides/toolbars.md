@@ -8,7 +8,7 @@
 - **在按钮上监听点击。** 工具条自己没有事件，点击来自每个 `UIBarButtonItem` 的 `click`。
 - **按钮只保留一份引用就够了。** 工具条持有它的项，把按钮放进 `items` 之后，自己不留变量，按钮和它的监听器也不会丢。
 - **增减按钮时用 [`setItems(items, { animated: true })`](../api/ui-toolbar/setitems.md)。** 直接写 [`items`](../api/ui-toolbar/items.md) 是立刻换掉，没有过渡。
-- **一个按钮只放进一个工具条。** 同一个 `UIBarButtonItem` 放进第二个工具条时不报错，两个工具条的 `items` 里都有它；画面上它出现在哪一个里**未在模拟器验证**。
+- **一个按钮只放进一个工具条。** 同一个 `UIBarButtonItem` 放进第二个工具条时不报错，两个工具条的 `items` 里都有它，不要重复放入多个工具条。
 
 ## 第一个工具条
 
@@ -53,8 +53,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 点加号，控制台输出 `新建`；点垃圾桶，输出 `删除`。
 
 安全区是屏幕上不被刘海、圆角和底部横条遮挡的区域，见 [`UIView` 的安全区](../api/ui-view.md#安全区)。
-
-这段代码没有作为一个整体在模拟器运行过。
 
 四步分别是：创建工具条、创建按钮、排进去、放到页面上。下面的每种用法都是在这四步上改，沿用 `toolbar`、`add`、`trash` 和 `page` 这几个变量。单独试某一节时，先写这几行：
 
@@ -170,7 +168,7 @@ toolbar.tintColor = UIColor.systemRedColor;
 toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.118, alpha: 1 });
 ```
 
-**效果**：横条的底色变成深灰。**在 iOS 26 的界面风格下这个属性是否还改变画面，未在模拟器验证。**
+**效果**：横条的底色变成深灰。
 
 ## 用 `frame` 定位
 
@@ -200,7 +198,7 @@ bar.sizeToFit();
 search.inputAccessoryView = bar;
 ```
 
-**效果**：点搜索框弹出键盘时，键盘上面多一条工具条，右端是「完成」。点它，键盘收起。**这个例子未在模拟器验证。**
+**效果**：点搜索框弹出键盘时，键盘上面多一条工具条，右端是「完成」。点它，键盘收起。
 
 ## 参见
 

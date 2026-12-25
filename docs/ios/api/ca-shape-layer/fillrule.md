@@ -18,7 +18,6 @@ native: CAShapeLayer.fillRule
 
 - 可读，可写。
 - 默认值是 `'nonZero'`。
-- 两种取值画出来的差别**未在模拟器验证**。
 
 ### 写错时
 
@@ -38,7 +37,7 @@ shape.path = ring;
 shape.fillRule = 'evenOdd';
 ```
 
-**效果**：一个环：外圆填充，里面的圆是空的。**未在模拟器验证。**
+**效果**：一个环：外圆填充，里面的圆是空的。
 
 ## 对应的 iOS API
 

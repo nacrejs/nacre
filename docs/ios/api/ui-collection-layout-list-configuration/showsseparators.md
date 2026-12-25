@@ -28,7 +28,7 @@ config.showsSeparators = false;
 const list = new UICollectionView(UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**效果**：列表的行之间没有分隔线。**未在模拟器验证。**
+**效果**：列表的行之间没有分隔线。
 
 ## 对应的 iOS API
 

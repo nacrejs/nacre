@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.panoramasFilter;
 console.log(PHPickerFilter.panoramasFilter === PHPickerFilter.panoramasFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only panoramas. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only panoramas.
 
 ## Corresponding iOS API
 

@@ -27,7 +27,7 @@ setOn(on[, { animated }])
 
 无（`undefined`）。
 
-值在调用返回时就已经变了，不用等动画结束（实测）。
+值在调用返回时就已经变了，不用等动画结束。
 
 ### 异常
 
@@ -35,7 +35,7 @@ setOn(on[, { animated }])
 
 ## 说明
 
-`setOn()` 和写 `isOn` 一样不派发 [`change`](../ui-control/change-event.md)。所以在 `change` 的回调里调它把开关改回去，不会再触发一次回调。验收用例断言过：调用之后没有收到 `change`。
+`setOn()` 和写 `isOn` 一样不派发 [`change`](../ui-control/change-event.md)。所以在 `change` 的回调里调它把开关改回去，不会再触发一次回调。
 
 ## 示例
 
@@ -47,7 +47,7 @@ console.log(sw.isOn);
 
 **效果**
 
-- 圆钮滑到右边。**动画未在模拟器验证。**
+- 圆钮滑到右边。
 - 控制台立刻输出 `true`。
 
 ## 对应的 iOS API

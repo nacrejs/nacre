@@ -12,7 +12,7 @@ The **`URL`** property is the link's full URL.
 A string.
 
 - Read-only; assigning to it throws `TypeError`.
-- The link's full URL, such as `'https://example.com/x'`. For a link written without a scheme in the text (`example.com`), which scheme the system adds is **not verified in the simulator**.
+- The link's full URL, such as `'https://example.com/x'`.
 - It never changes; there is no change event.
 
 ## Examples

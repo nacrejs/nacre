@@ -21,7 +21,6 @@ native: "android.view.WindowInsetsController#setSystemBarsAppearance"
 - 可读：是。读出的是一个冻结的数组，改它抛 `TypeError`。
 - 可写：是。写一个数组，数组里的每一项按 `String()` 转换，重复的名字只算一次。写空数组 `[]` 把它们全关掉。
 - 默认值：系统按页面的主题给的，运行时不改它。在 Pixel 6（Android 17）上读到 `['lightNavigationBars']`。
-- 打开、关掉之后栏上图标的颜色真的变了，**未在真机验证**。
 - 只有 JS 自己会改它，所以没有变化事件。
 - 页面销毁之后照样能读能写，读回最后写进去的值，但不再起作用。
 
@@ -59,7 +58,7 @@ application.addEventListener('activitycreate', (e) => {
 **效果**
 
 - 控制台输出 `lightStatusBars,lightNavigationBars`。
-- 白色背景上，状态栏的图标和导航条是深色的。**未在真机验证。**
+- 白色背景上，状态栏的图标和导航条是深色的。
 
 ## 对应的 Android API
 

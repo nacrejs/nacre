@@ -45,7 +45,7 @@ application.addEventListener('activitycreate', (e) => {
 - 控制台输出 `出错了 Error: 建界面时出错`。调了 `preventDefault()`，所以没有以 `Uncaught` 开头的那条默认日志。
 - App 继续运行。
 
-验收用例验证过：监听器抛出异常时 `application` 上当场派发 `error`，同一个事件的其余监听器照常执行，调 `dispatchEvent()` 的地方不会收到这个异常。这段代码没有作为一个整体在真机上运行过。
+监听器抛出异常时，`application` 上当场派发 `error`，同一个事件的其余监听器照常执行，调 `dispatchEvent()` 的地方不会收到这个异常。
 
 > **注意**：`error` 的监听器自己抛出异常时，运行时不会为它再派发一次 `error`，只向控制台输出默认日志。
 
@@ -91,7 +91,7 @@ Promise.reject(new Error('没人接的拒绝'));
 
 事件对象的 [`promise`](../api/promise-rejection-event/promise.md) 就是被拒绝的那个 `Promise`，[`reason`](../api/promise-rejection-event/reason.md) 是拒绝的原因。
 
-`async` 函数里抛出、没人 `await` 的异常也走这里。同一轮里就挂上了处理函数的拒绝不会被上报（验收里验证过）。运行时把上报排到任务队列的末尾，拒绝之后用 `setTimeout(fn, 0)` 补挂处理函数也来得及。
+`async` 函数里抛出、没人 `await` 的异常也走这里。同一轮里就挂上了处理函数的拒绝不会被上报。运行时把上报排到任务队列的末尾，拒绝之后用 `setTimeout(fn, 0)` 补挂处理函数也来得及。
 
 ## 上报之后又处理了
 
@@ -137,7 +137,7 @@ application.addEventListener('error', (e) => send('error', e.error));
 application.addEventListener('unhandledrejection', (e) => send('rejection', e.reason));
 ```
 
-**效果**：每个没被捕获的异常和没被处理的拒绝，都以一个 POST 请求发到 `https://example.com/errors`，带上 App 的版本名。没调 `preventDefault()`，控制台照样有默认日志。**未在真机验证。**
+**效果**：每个没被捕获的异常和没被处理的拒绝，都以一个 POST 请求发到 `https://example.com/errors`，带上 App 的版本名。没调 `preventDefault()`，控制台照样有默认日志。
 
 `fetch()` 后面接了 `.catch()`：发送失败时不会再产生一个没被处理的拒绝，也就不会再进 `unhandledrejection`、形成循环。
 

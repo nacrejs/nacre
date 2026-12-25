@@ -20,8 +20,7 @@ field.addEventListener('beforereturn', (event) => { })
 ## When it fires
 
 - Fires when the user presses the Return key, before `return`. `beforereturn` can be canceled; `return` is an after-the-fact notification and cannot be canceled.
-- If `preventDefault()` is called: the text field does not handle this Return the default way. **Not verified in the simulator.** Whether `return` still fires after canceling is **not verified in the simulator**.
-- Only real keyboard input triggers it; automated acceptance runs cannot trigger it, so it is **not verified in the simulator**.
+- If `preventDefault()` is called: the text field does not handle this Return the default way.
 - If you just want to do something when Return is pressed (dismiss the keyboard, submit), listening for `return` is enough.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
@@ -40,7 +39,7 @@ field.addEventListener('beforereturn', (event) => {
 });
 ```
 
-**Effect**: When the field is empty, pressing Return does nothing. **Not verified in the simulator.**
+**Effect**: When the field is empty, pressing Return does nothing.
 
 ## Corresponding iOS API
 

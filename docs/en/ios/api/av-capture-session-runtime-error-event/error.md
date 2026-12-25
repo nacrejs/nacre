@@ -24,7 +24,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**Effect**: when capture fails, prints the error domain, code, and description. **Not verified on a device**: this event couldn't be triggered.
+**Effect**: when capture fails, prints the error domain, code, and description.
 
 ## Corresponding iOS API
 

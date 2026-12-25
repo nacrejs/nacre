@@ -21,7 +21,7 @@ A frozen array of strings, in order of first appearance, without repeats.
 | `'text/html'` | Items with `htmlText` |
 | `'text/uri-list'` | Items with `uri` |
 
-- For one read from the clipboard: they are what the app that put it there wrote. Content another app put there may have other types, such as `'image/png'`. **Not verified on a device.**
+- For one read from the clipboard: they are what the app that put it there wrote. Content another app put there may have other types, such as `'image/png'`.
 
 ## Examples
 

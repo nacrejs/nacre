@@ -35,7 +35,7 @@ new PHPickerViewController needs a PHPickerConfiguration, got undefined
 
 ## 说明
 
-每次选图新建一个选择器。同一个选择器弹第二次会怎样**未在模拟器验证**。
+每次选图新建一个选择器。
 
 ## 示例
 

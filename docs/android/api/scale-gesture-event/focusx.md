@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getFocusX"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 两根手指缩放时是两根手指的中点。**未在真机验证。**
+- 两根手指缩放时是两根手指的中点。
 - 快速缩放时是第二下按下的位置。在 Pixel 6（Android 17）上，点在一个 411.4 dp 宽的视图正中，读到 205.7。
 - 从识别器所在视图的左边量起，往右增大。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。

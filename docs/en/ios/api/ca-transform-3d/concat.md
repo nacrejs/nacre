@@ -55,7 +55,7 @@ card.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0)
   .concat({ ...CATransform3D.identity, m34: -1 / 500 });
 ```
 
-**Effect**: the layer first rotates 45° around its vertical center line, then gets perspective, with one side near and the other far. **How it looks on screen is not verified in the simulator.**
+**Effect**: the layer first rotates 45° around its vertical center line, then gets perspective, with one side near and the other far.
 
 ## Corresponding iOS API
 

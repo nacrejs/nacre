@@ -24,8 +24,6 @@ The name of a location provider, such as `'gps'`. Converted to a string with `St
 An [`ALocation`](../a-location.md), or `null`: this provider hasn't fixed any position yet.
 
 - The position may have been fixed because another app asked the system, and may be from before this app started. Use [`elapsedRealtime`](../a-location/elapsedrealtime.md) to work out how old it is: `performance.now() - location.elapsedRealtime` is the number of milliseconds since.
-- Verified on a Pixel 6 (Android 17): after a test position was sent to `'gps'`, `getLastKnownLocation('gps')` returned that position.
-- What it returns while the provider is off is **not verified on a device**.
 
 ### Exceptions
 

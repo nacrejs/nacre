@@ -13,7 +13,7 @@ The type depends on [`keyPath`](../ca-property-animation/keypath.md); see [Anima
 
 - Readable and writable.
 - Defaults to `null`.
-- When it is not given, the animation ends at the property's value; when only `fromValue` and `byValue` are given, the end value is their sum. **Not verified in the simulator.**
+- When it is not given, the animation ends at the property's value; when only `fromValue` and `byValue` are given, the end value is their sum.
 - Values read back: numbers are numbers; `CGPoint`, `CGSize`, `CGRect`, and `CATransform3D` are the corresponding structs; colors are [`UIColor`](../ui-color.md) instances; paths and images are objects.
 - Colors only accept `UIColor` instances (strings are no longer parsed). A dynamic color written here is stored as a `CGColor` snapshot at assignment time and reads back as a fixed `UIColor` wrapped from that `CGColor`, by the same rules as [Colors on layers](../ca-layer.md#colors-on-layers).
 - Numeric `keyPath`s convert with `Number()`, throwing `TypeError` on non-finite values.
@@ -41,7 +41,7 @@ stroke.duration = 1;
 console.log(stroke.toValue instanceof UIColor);
 ```
 
-**Effect**: once added to a shape layer, the stroke color fades from blue to pink over 1 second (**what appears on screen is not verified in the simulator**). The console logs `true`: reading it back gives a fixed `UIColor` snapshot.
+**Effect**: once added to a shape layer, the stroke color fades from blue to pink over 1 second. The console logs `true`: reading it back gives a fixed `UIColor` snapshot.
 
 ## Corresponding iOS API
 

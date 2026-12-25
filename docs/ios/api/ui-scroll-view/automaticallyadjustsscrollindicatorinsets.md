@@ -28,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.automaticallyAdjustsScrollIndicatorInsets = false;
 ```
 
-**效果**：指示条不再避开刘海和底部横条。**未在模拟器验证。**
+**效果**：指示条不再避开刘海和底部横条。
 
 ## 对应的 iOS API
 

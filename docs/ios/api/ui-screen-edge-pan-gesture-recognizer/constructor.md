@@ -41,7 +41,7 @@ fromRight.addEventListener('began', () => {
 page.addGestureRecognizer(fromRight);
 ```
 
-**效果**：`page` 占满屏幕时，手指从屏幕右边缘向左拖，输出 `从右边缘拖进来了`。从屏幕中间开始拖没有输出。**未在模拟器验证。**
+**效果**：`page` 占满屏幕时，手指从屏幕右边缘向左拖，输出 `从右边缘拖进来了`。从屏幕中间开始拖没有输出。
 
 ## 对应的 iOS API
 

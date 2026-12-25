@@ -12,9 +12,9 @@ The **`attributedText`** property is the styled content of the text view: a piec
 An [`NSAttributedString`](../ns-attributed-string.md), or `null`.
 
 - Readable and writable.
-- An empty text view reads as either `null` or an attributed string of length 0; the acceptance tests accept both.
+- An empty text view reads as either `null` or an attributed string of length 0.
 - The value read is a snapshot and can't be modified (it isn't an `NSMutableAttributedString`).
-- After writing it, [`text`](text.md) reads as its plain text. Writing `text` afterward changes the text and removes the previous styles (measured).
+- After writing it, [`text`](text.md) reads as its plain text. Writing `text` afterward changes the text and removes the previous styles.
 - Writing `null` clears it, and `text` becomes `''`.
 - Writing it in code doesn't fire `input`.
 

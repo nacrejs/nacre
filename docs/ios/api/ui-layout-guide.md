@@ -64,8 +64,6 @@ layout guide 是一个只参与布局、不显示的矩形。它有和视图一�
 | [`view.keyboardLayoutGuide`](ui-view/keyboardlayoutguide.md) | 键盘占的区域。见 [`UIKeyboardLayoutGuide`](ui-keyboard-layout-guide.md) |
 | `scrollView.contentLayoutGuide`、`frameLayoutGuide` | 滚动视图的内容区和可视区。见 [`UIScrollView`](ui-scroll-view.md) |
 
-`layoutMarginsGuide` 和 `readableContentGuide` 的具体范围**未在模拟器验证**。
-
 ### 自己建的 layout guide
 
 用 `new UILayoutGuide()` 创建，再用 `view.addLayoutGuide()` 加到一个视图上。加上去之后才能和它建约束。例子见[用不显示的矩形占位](../guides/auto-layout.md#用不显示的矩形占位)。常见用途：
@@ -110,7 +108,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：一个 80 × 80 pt 的橙色方块，在安全区上半部分的正中。layout guide 本身看不见。**这段代码未在模拟器验证。**
+**效果**：一个 80 × 80 pt 的橙色方块，在安全区上半部分的正中。layout guide 本身看不见。
 
 ## 对应的 iOS API
 

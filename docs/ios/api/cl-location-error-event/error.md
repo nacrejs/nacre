@@ -30,7 +30,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：没有定位权限时，停止定位并输出 `没有权限，停止定位`。**未在模拟器验证。**
+**效果**：没有定位权限时，停止定位并输出 `没有权限，停止定位`。
 
 ## 对应的 iOS API
 

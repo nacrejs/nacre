@@ -28,8 +28,6 @@ PHPhotoLibrary.requestAuthorizationForAccessLevel(accessLevel)
 
 工程里没写 `NSPhotoLibraryAddUsageDescription` 时 Promise 被拒绝，`name` 是 `InvalidStateError`。用 CLI 生成的工程不会出现这种情况，生成时就拦住了。
 
-提示框和兑现的结果**未在模拟器验证**。
-
 ### 异常
 
 **`TypeError`**
@@ -47,7 +45,7 @@ const status = await PHPhotoLibrary.requestAuthorizationForAccessLevel('addOnly'
 console.log(status);
 ```
 
-**效果**（**未在模拟器验证**）：第一次调用时弹提示框。点「允许」输出 `authorized`，点「不允许」输出 `denied`。之后再调不弹，直接输出现在的状态。
+**效果**：第一次调用时弹提示框。点「允许」输出 `authorized`，点「不允许」输出 `denied`。之后再调不弹，直接输出现在的状态。
 
 ## 对应的 iOS API
 

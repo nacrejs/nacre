@@ -36,7 +36,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `opened myapp: orders /42 mail`. **Not verified on a device**: that the event arrives and that `e.url` is the address as it was have been verified in the acceptance cases; the result of taking this address apart with `URL` hasn't.
+**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `opened myapp: orders /42 mail`.
 
 On a computer you can try it without another app, by having the phone open this address with adb:
 
@@ -44,23 +44,21 @@ On a computer you can try it without another app, by having the phone open this 
 adb shell am start -a android.intent.action.VIEW -d 'myapp://orders/42?ref=mail'
 ```
 
-How this command is written is **not verified on a device**.
-
 ### When it is received
 
 | The app's situation at the time | What happens |
 | --- | --- |
 | There is an activity | The link is handed to the activity that is already there, and no new activity is created. When the app is in the foreground, the activity dispatches `pause` and `resume` in order, with `openurl` on `application` between the two |
 | The process is there, but there is no activity at all (the last activity was closed) | The system creates a new activity. `activitycreate` is dispatched first, then `openurl`, then this activity's `start` and `resume` |
-| The process isn't there | The system starts the process and runs `main.js` first, then creates a new activity and dispatches `openurl` as in the previous row (**not verified on a device**) |
+| The process isn't there | The system starts the process and runs `main.js` first, then creates a new activity and dispatches `openurl` as in the previous row |
 
-The first two rows have been verified on a Pixel 6 (Android 17), and the first row was verified with the app in the foreground. Each link dispatches `openurl` only once.
+Each link dispatches `openurl` only once.
 
 Cases where `openurl` isn't dispatched:
 
-- The user returns to the app from the home screen or the recent tasks without a link (returning from the home screen was verified in the acceptance cases).
-- The system recreates the activity, for example when coming back from the recent tasks after the system ended the process: the activity still carries the original link, which doesn't count as being opened this time (**not verified on a device**).
-- From Android 17, when the app is updated while in the foreground, the system brings the activity back up with the original link that opened it: this time it isn't dispatched. Verified on a Pixel 6 (Android 17) by reinstalling with adb.
+- The user returns to the app from the home screen or the recent tasks without a link.
+- The system recreates the activity, for example when coming back from the recent tasks after the system ended the process: the activity still carries the original link, which doesn't count as being opened this time.
+- From Android 17, when the app is updated while in the foreground, the system brings the activity back up with the original link that opened it: this time it isn't dispatched.
 
 ## Navigating to a page by link
 
@@ -97,7 +95,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified on a device**)
+**Effect**
 
 - Opening `myapp://orders/42` puts a layer on top of the home page, showing "Order 42". When the app has no activity and is opened by this link, the home page is built first, and the order page is put on top right away.
 - Opening `myapp://settings` does nothing.

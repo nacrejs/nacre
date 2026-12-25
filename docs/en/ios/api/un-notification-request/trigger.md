@@ -35,7 +35,7 @@ for (const request of requests) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): For each notification that hasn't been delivered yet, prints a line with its identifier and trigger.
+**Effect**: For each notification that hasn't been delivered yet, prints a line with its identifier and trigger (reading pending requests from `getPendingNotificationRequests()` and distinguishing `UNTimeIntervalNotificationTrigger` and `UNCalendarNotificationTrigger` have been verified on a real iPhone 14, iOS 27.2.1).
 
 ## Corresponding iOS API
 

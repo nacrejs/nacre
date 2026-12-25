@@ -17,7 +17,7 @@ playSoundEffect(soundConstant)
 
 **`soundConstant`**
 
-Which sound to play, one of the strings below. Each sound belongs to an occasion; what it actually sounds like is up to the system. Sounds other than `'click'`, `'navigationLeft'` and `'navigationRepeatUp'` are **not verified on a device**.
+Which sound to play, one of the strings below. Each sound belongs to an occasion; what it actually sounds like is up to the system.
 
 | Value | Occasion |
 | --- | --- |

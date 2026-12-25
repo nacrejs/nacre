@@ -28,7 +28,6 @@ application.addEventListener('scenedisconnect', (event) => { })
 - After the app enters the background, the system can destroy scenes to reclaim memory; on iPad, the user can also close one of the app's windows from the multitasking interface.
 - When it fires, the scene has already been removed from [`application.scenes`](scenes.md).
 - After destruction, windows, view controllers, and views the app hasn't kept are reclaimed along with it. When the user returns to the app, the system creates a new scene and fires [`sceneconnect`](sceneconnect-event.md) again.
-- Firing of this event is **not verified in the simulator**: the system never destroyed a scene during acceptance testing.
 
 ## Examples
 
@@ -49,7 +48,7 @@ application.addEventListener('scenedisconnect', (e) => {
 });
 ```
 
-**Effect**: when a scene connects, its navigation controller is recorded in the map; when the scene is destroyed, the entry is deleted, so the map never keeps destroyed scenes. **Not verified in the simulator.**
+**Effect**: when a scene connects, its navigation controller is recorded in the map; when the scene is destroyed, the entry is deleted, so the map never keeps destroyed scenes.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,6 @@ native: CADisplayLink.preferredFrameRateRange
 - 默认值是 `CAFrameRateRange(0, 0, 0)`。三个都是 0 表示由系统决定。
 - 写入时可以给 `CAFrameRateRange`，也可以给有这三个字段的普通对象。
 - 读出来的是一个新的 `CAFrameRateRange`，字段只读，见[结构体](../structs.md)。
-- 设置之后实际每秒回调多少次，**未在模拟器验证**。
 
 ## 示例
 

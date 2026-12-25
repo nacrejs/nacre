@@ -40,7 +40,7 @@ An object with the members in the table below. An overall style (`dateStyle`, `t
 | `second` | `'numeric'`, `'2-digit'` | The second |
 | `fractionalSecondDigits` | `1`, `2`, `3` | How many fractional digits of the second to write; a number of digits |
 | `dayPeriod` | `'long'`, `'short'`, `'narrow'` | Writes the period of the day instead of AM and PM. In `en-US`, 3 o'clock is `3 in the morning` |
-| `timeZoneName` | `'short'`, `'long'`, `'shortOffset'`, `'longOffset'`, `'shortGeneric'`, `'longGeneric'` | How the time zone is written. For New York in winter these are, in order, `EST`, `Eastern Standard Time`, `GMT-5`, `GMT-05:00`, `ET`, `Eastern Time`. **The examples for the last four are not verified in the simulator**; each of the six values has been compared against a web page in the acceptance tests |
+| `timeZoneName` | `'short'`, `'long'`, `'shortOffset'`, `'longOffset'`, `'shortGeneric'`, `'longGeneric'` | How the time zone is written. For New York in winter these are, in order, `EST`, `Eastern Standard Time`, `GMT-5`, `GMT-05:00`, `ET`, `Eastern Time` |
 | `hour12` | Boolean | `true`: 12-hour clock. `false`: 24-hour clock. Omitted: the locale's convention |
 | `hourCycle` | `'h11'`, `'h12'`, `'h23'`, `'h24'` | A finer-grained hour cycle: whether the day is counted from 0 or 1, and whether it counts up to 11, 12, 23, or 24. It has no effect when `hour12` is given |
 | `timeZone` | A time zone name or offset; see [Time zones](../intl-date.md#time-zones) | Which time zone to use. When omitted, the device's current time zone |

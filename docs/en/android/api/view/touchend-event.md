@@ -27,8 +27,8 @@ It can't be canceled: `cancelable` is `false` and `preventDefault()` has no effe
 
 ## When it is dispatched
 
-- When a finger lifts, it is dispatched to the view that took the gesture. It is also dispatched when the finger lifts outside the view; this is **not verified on a device**. For the rules on taking a gesture, see [`touchstart`](touchstart-event.md#when-it-is-dispatched).
-- When several fingers are down, it is dispatched once for each finger that lifts, with `actionIndex` pointing to the one that lifted. **Not verified on a device.**
+- When a finger lifts, it is dispatched to the view that took the gesture. It is also dispatched when the finger lifts outside the view. For the rules on taking a gesture, see [`touchstart`](touchstart-event.md#when-it-is-dispatched).
+- When several fingers are down, it is dispatched once for each finger that lifts, with `actionIndex` pointing to the one that lifted.
 - When the gesture is taken away midway by a scrollable parent view, [`touchcancel`](touchcancel-event.md) is dispatched instead, and there is no `touchend` afterward.
 - The runtime dispatches it on the next turn, not at the moment the system handles the touch.
 

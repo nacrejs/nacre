@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - Defaults to `false`.
-- How the two values look on screen is **not verified in the simulator**.
 - Changing it doesn't affect views already using this effect. The effect view stores a copy taken at the moment of assignment; after the change, assign it to [`effect`](../ui-visual-effect-view/effect.md) again.
 
 ### Observing changes
@@ -33,7 +32,7 @@ glass.isInteractive = true;
 const chip = new UIVisualEffectView(glass);
 ```
 
-**Effect**: the glass reacts when a finger presses on `chip`. **Not verified in the simulator.**
+**Effect**: the glass reacts when a finger presses on `chip`.
 
 ## Corresponding iOS API
 

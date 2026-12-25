@@ -27,7 +27,7 @@ iv.isHighlighted = true;
 iv.isHighlighted = false;
 ```
 
-**效果**：设成 `true` 后显示实心星形，设回 `false` 换回空心星形。**换图的效果未在模拟器验证。**
+**效果**：设成 `true` 后显示实心星形，设回 `false` 换回空心星形。
 
 ## 对应的 iOS API
 

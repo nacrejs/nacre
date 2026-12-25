@@ -44,7 +44,7 @@ When an activity finishes, the system ends the fill on that activity. In an app 
 
 So after a form is submitted successfully, call [`commit()`](autofill-manager/commit.md); the service then offers to save the account and password just entered. When the user abandons the form (closes the sign-in screen and doesn't sign in), call [`cancel()`](autofill-manager/cancel.md), and the service doesn't offer to save. When the submission fails (for example, the password is wrong), call neither; the user corrects it and submits again.
 
-What the service's offer to save looks like is up to the service, and is **not verified on a device**.
+What the service's offer to save looks like is up to the service.
 
 ## After the activity is destroyed
 
@@ -103,8 +103,6 @@ application.addEventListener('activitycreate', (e) => {
 - When the user taps into the email field, the autofill service offers the saved accounts; picking one fills in both the email field and the password field.
 - After the user types them in and signs in successfully, the console prints `Signed in`, and the service offers to save this account and password.
 
-The service offering suggestions, filling them in, and offering to save are **not verified on a device**.
-
 ### Let the user ask to fill
 
 While autofill is on, show "Fill from password manager" below the password field; tapping it offers suggestions right away.
@@ -139,8 +137,6 @@ application.addEventListener('activitycreate', (e) => {
 
 - While autofill is on, "Fill from password manager" is shown; tapping it makes the service offer the saved passwords.
 - When the user turns autofill off in the system settings and comes back to the app, this line is hidden.
-
-**Not verified on a device.**
 
 ## Corresponding Android API
 

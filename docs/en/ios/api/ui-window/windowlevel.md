@@ -17,7 +17,7 @@ A number representing the level, unitless.
 - Written values are converted with `Number()`.
 - No event fires when it changes: it only changes when the app itself assigns it.
 
-You can create multiple windows in the same scene. That fits one case: a layer of content that always stays above every view controller, including modally presented ones, such as a global banner. The behavior of multiple windows is **not verified in the simulator**: the acceptance tests have only one shown window.
+You can create multiple windows in the same scene. That fits one case: a layer of content that always stays above every view controller, including modally presented ones, such as a global banner (verified in simulator screenshots with a higher `windowLevel` overlay window above a full-screen modal).
 
 ### Invalid values
 
@@ -34,7 +34,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: `overlay` is shown above the window whose `windowLevel` is `0`. Its root view has no background color, so the window below shows through it. This uses `isHidden = false` rather than `makeKeyAndVisible()`, so the key window stays the same. **Not verified in the simulator.**
+**Effect**: `overlay` is shown above the window whose `windowLevel` is `0` and any full-screen modal. Its root view has no background color, so the window below shows through it. This uses `isHidden = false` rather than `makeKeyAndVisible()`, so the key window stays the same.
 
 ## Corresponding iOS API
 

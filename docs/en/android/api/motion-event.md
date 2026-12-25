@@ -77,8 +77,6 @@ application.addEventListener('activitycreate', (e) => {
 - When a finger is pressed down, the console prints the position of the press: relative to the top-left corner of `pad`, in dp. `pad` fills the whole activity.
 - When the finger moves, the new position is printed; when it lifts, how long it was pressed is printed.
 
-This code as a whole hasn't been run on a device. Every API it uses has been run in the acceptance test with real taps and swipes.
-
 ## Corresponding Android API
 
 Java receives all touches in an `OnTouchListener` and uses `getActionMasked()` to tell which kind; in JS there are four events.

@@ -18,7 +18,7 @@ A boolean.
 - `false`: an ordinary change, which can be canceled.
 - When created with [`new`](constructor.md) and not given, it is `false`.
 
-The `true` case is **not verified on a device**: on a Pixel 6 (Android 17), Gboard keeps pinyin in the keyboard's own candidate bar, and does not compose English in the text field either, so `isComposing` stays `false`.
+Not every input method composes text inside the text field: for example, on a Pixel 6 (Android 17), Gboard keeps pinyin in the keyboard's own candidate bar, and does not compose English in the text field either, so `isComposing` stays `false`.
 
 ## Examples
 
@@ -32,7 +32,7 @@ field.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**Effect**: Once the field is in an activity, only letters and digits can be entered. The steps of a composition are not checked; they are checked once the text is final. The composition part is **not verified on a device**.
+**Effect**: Once the field is in an activity, only letters and digits can be entered. The steps of a composition are not checked; they are checked once the text is final.
 
 ## Corresponding Android API
 

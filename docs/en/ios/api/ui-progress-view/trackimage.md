@@ -16,7 +16,6 @@ The **`trackImage`** property is the image used for the progress bar's unfilled 
 - It reads back as the same object you wrote.
 - Writing `null` removes the image.
 - Either this or [`trackTintColor`](tracktintcolor.md), not both: writing an image sets `trackTintColor` to `null`; writing a color afterward sets the image to `null`. See [Color or image, not both](../ui-progress-view.md#color-or-image-not-both).
-- How the image is stretched and cropped is **not verified in the simulator**.
 - There is no change event. Only the app's own code changes it.
 
 ### Invalid values

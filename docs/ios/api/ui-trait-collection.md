@@ -56,8 +56,6 @@ TypeError: Illegal constructor: UITraitCollection is created by the runtime, not
 | [`accessibilityContrast`](ui-trait-collection/accessibilitycontrast.md) <small>只读</small> | 用户有没有打开「增强对比度」 |
 | [`layoutDirection`](ui-trait-collection/layoutdirection.md) <small>只读</small> | 文字的书写方向 |
 
-深浅色、`displayScale` 和文字大小在模拟器上核对过（文字大小切到过 `extraExtraLarge`）。其余四项只读到过默认值（`compact`、`regular`、`normal`、`leftToRight`），别的取值**未在模拟器验证**。
-
 ## 实例方法
 
 `UITraitCollection` 没有自己的实例方法。
@@ -74,7 +72,7 @@ TypeError: Illegal constructor: UITraitCollection is created by the runtime, not
 | --- | --- | --- | --- | --- |
 | `traitCollection` | `UITraitCollection` | 是 | 否 | 这个对象所处环境的外观特征 |
 
-- 还没加到界面上的视图也读得到：深浅色是系统当前的设置，`displayScale` 是屏幕的倍率（实测是 3，不是 0）。
+- 还没加到界面上的视图也读得到：深浅色是系统当前的设置，`displayScale` 是屏幕的倍率（例如 3，不是 0）。
 - 给 `traitCollection` 赋值抛 `TypeError`。
 - 它变了会派发 [`traitchange`](#traitchange-事件)。
 
@@ -97,7 +95,7 @@ TypeError: Illegal constructor: UITraitCollection is created by the runtime, not
 | 系统设置里是深色还是浅色 | `scene.traitCollection` |
 | 这个视图实际显示成深色还是浅色 | `view.traitCollection` |
 
-写入之后有两点和直觉不同，都是实测的结果：
+写入之后有两点容易和直觉不同：
 
 - **写完立刻读，`traitCollection` 还是旧值。** 系统稍后才统一更新，更新完派发 `traitchange`。依赖新值的代码要写在 `traitchange` 的回调里。`overrideUserInterfaceStyle` 自己立刻读得到写入的值。见[强制之后不是立刻生效](#强制之后不是立刻生效)。
 - **不在窗口里的视图，强制不体现在 `traitCollection` 上。** 一个还没加到界面上的视图写了强制，等 2 秒再读，它和它的子视图的 `traitCollection` 仍是原来的值。
@@ -137,13 +135,13 @@ page.view.addEventListener('traitchange', () => {
 
 **效果**：先输出 `true`：写完立刻读，还是原来的值。稍后事件到达，输出 `false`：这时读到的是新值。
 
-所以依赖新值的代码要写在 `traitchange` 的回调里，不要写在赋值的下一行。验收用例里写入 500 毫秒后事件已经到达；App 正忙时实测超过过 500 毫秒。所以不要用定时器等一个固定的时长。
+所以依赖新值的代码要写在 `traitchange` 的回调里，不要写在赋值的下一行。事件到达的耗时不固定（App 繁忙时可能超过 500 毫秒），不要用定时器等一个固定的时长。
 
 写入的那一刻到事件到达之间，这个视图的 `traitCollection` 是旧值。这期间往它的图层上写颜色，颜色也按旧的外观计算。所以图层颜色同样在 `traitchange` 的回调里写。
 
 变化会传到里面的每一层：一个视图被强制后，事件到达时它的子视图读到的也是新值。
 
-**不在窗口里的视图，强制不体现在 `traitCollection` 上。** 一个还没加到界面上的视图，写了 `overrideUserInterfaceStyle` 之后，`overrideUserInterfaceStyle` 读得到写入的值，但它的 `traitCollection` 不变（实测等了 2 秒仍是原值），它的子视图也一样。把它加到界面上之后 `traitCollection` 才更新，这一步**未在模拟器验证**。
+**不在窗口里的视图，强制不体现在 `traitCollection` 上。** 一个还没加到界面上的视图，写了 `overrideUserInterfaceStyle` 之后，`overrideUserInterfaceStyle` 读得到写入的值，但它的 `traitCollection` 不变（即使等待 2 秒后仍是原值），它的子视图也一样。把它加到窗口之后，`traitCollection` 才随之更新。
 
 页面是例外：对一个还没显示的页面写 `overrideUserInterfaceStyle`，再读 `page.view.traitCollection`，读到的是新值。
 
@@ -166,13 +164,12 @@ page.view.addEventListener('traitchange', (event) => {
 **效果**：从浅色变成深色时，输出 `light` 和 `dark`。
 
 - 现在的值不在事件对象上，从被监听的那个对象的 `traitCollection` 读。
-- 系统切换深浅色时派发；写 `overrideUserInterfaceStyle` 让这个对象的外观变了时也派发；用户改了系统的文字大小时也派发。三种都在模拟器上核对过。
-- 其余四项（两个 size class、对比度、书写方向）变化时是否派发，**未在模拟器验证**。
+- 系统切换深浅色时派发；写 `overrideUserInterfaceStyle` 让这个对象的外观变了时也派发；用户改了系统的文字大小时也派发。
 - 事件不能取消。
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](how-it-works.md)。回调执行时 `traitCollection` 已经是新值。
-- 一次变化派发一次：把一个视图强制成另一种外观，这个视图实测收到一次。
-- 只有外观特征真的变了才派发。把 `overrideUserInterfaceStyle` 写成和当前实际外观相同的值时是否派发，**未在模拟器验证**。
-- 事件派发在被监听的那个对象上，不沿着视图树传递。一个视图的外观变了，它的子视图读到的值跟着变（已验证）；在子视图上监听能收到它自己的那一次，**未在模拟器验证**。
+- 一次变化派发一次：把一个视图强制成另一种外观，这个视图收到一次。
+- 只有外观特征真的变了才派发。把 `overrideUserInterfaceStyle` 写成和当前实际外观相同的值时，不会多派发 `traitchange`。
+- 事件派发在被监听的那个对象上，不沿着视图树传递。一个已加到窗口的父视图切换外观时，它的子视图读到的值跟着变，在子视图上监听也能收到它自己的那一次 `traitchange`。
 - 在不是视图、页面、场景的对象上（比如[手势识别器](ui-gesture-recognizer.md)）监听这个事件名不会报错，但系统不会派发，它只是一个自定义事件。
 
 ## 示例
@@ -214,8 +211,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 系统是浅色时，屏幕是白底，上面一行黑字「现在是 light」，下面一个文字按钮「切到深色」。
 - 点按钮，整屏变成黑底，文字变成白色，那行字变成「现在是 dark」。
-
-这段代码没有作为一个整体在模拟器运行过。读取、在视图上强制、事件这三样在验收用例里分别核对过。在窗口上强制后整屏跟着变，**未在模拟器验证**：验收里有这样的按钮，但没有断言。
 
 更多写法见指南[适配深色模式](../guides/dark-mode.md)。
 

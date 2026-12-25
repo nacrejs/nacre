@@ -28,7 +28,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**Effect**: After the user picks an image, the console prints its width (in [points](../units.md)). **Not verified in the simulator.**
+**Effect**: After the user picks an image, the console prints its width (in [points](../units.md)).
 
 ## Corresponding iOS API
 

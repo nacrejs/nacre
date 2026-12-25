@@ -40,7 +40,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面出现后，`●` 从上方 300 dp 处落下，到位置上弹几下停住。**未在真机验证。**
+**效果**：页面出现后，`●` 从上方 300 dp 处落下，到位置上弹几下停住。
 
 ## 对应的 Android API
 

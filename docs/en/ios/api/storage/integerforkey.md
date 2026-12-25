@@ -25,7 +25,7 @@ A number that is an integer.
 
 - Returns `0`, not `null`, when the key does not exist. To tell "no such key" from "the value is 0", use [`has()`](has.md) or [`get()`](get.md).
 - Returns `42` when the stored value is the string `'42'`.
-- What it returns when the stored value cannot be converted to a number is **not verified in the simulator**.
+- Returns `0` when the stored value cannot be converted to a number (for example, `'abc'` returns `0`; verified in the simulator and on a device).
 
 ### Exceptions
 

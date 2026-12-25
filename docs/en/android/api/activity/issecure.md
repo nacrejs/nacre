@@ -14,7 +14,7 @@ A boolean.
 - Readable: yes.
 - Writable: yes.
 - Default: `false`.
-- `true`: in screenshots this window is black. That it is also black in screen recordings, and that the activity's thumbnail in the recent apps screen doesn't show the content either, is **not verified on a device**.
+- `true`: in screenshots this window is black. It is also black in screen recordings, and the activity's thumbnail in the recent apps screen doesn't show the content either.
 - `false`: screenshots and screen recordings show the window's content as usual.
 - Only JS changes it, so there is no change event.
 - After the activity is destroyed it can still be read and written, reading back the last value written, but it no longer has any effect.

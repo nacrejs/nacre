@@ -12,7 +12,7 @@ The **`uniqueID`** property is this camera's unique identifier.
 A string, not empty (verified by testing).
 
 - Read-only. Assigning to it throws `TypeError`.
-- On the same device, the same camera keeps the same identifier after the app restarts. This is **not verified on a device**.
+- On the same device, the same camera keeps the same identifier after the app restarts.
 - Use it to remember which camera the user chose last time. Don't use it as a name to show people; that's [`localizedName`](localizedname.md).
 
 ## Examples

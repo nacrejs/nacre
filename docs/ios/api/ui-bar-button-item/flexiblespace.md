@@ -35,7 +35,7 @@ page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.flexibleSpace()
 console.log(page.navigationItem.rightBarButtonItems.length);
 ```
 
-**结果**：控制台输出 `3`。空白在导航条上的效果**未在模拟器验证**。
+**结果**：控制台输出 `3`。
 
 ## 对应的 iOS API
 

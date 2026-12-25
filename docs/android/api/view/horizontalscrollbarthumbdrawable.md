@@ -31,7 +31,7 @@ strip.isHorizontalScrollBarEnabled = true;
 strip.horizontalScrollbarThumbDrawable = new ColorDrawable('#cc3366');
 ```
 
-**效果**：`strip` 放进页面后，横着滚动时底边出现一个红色的滑块。**未在真机验证。**
+**效果**：`strip` 放进页面后，横着滚动时底边出现一个红色的滑块。
 
 ## 对应的 Android API
 

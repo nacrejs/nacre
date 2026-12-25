@@ -44,7 +44,7 @@ button.setTitle('收藏', { forState: ['normal'] });
 button.setImage(UIImage.systemImageNamed('heart'), { forState: ['normal'] });
 ```
 
-**效果**：文字左边出现一个心形图标，颜色和文字一样。只设图标不设文字时，按钮只显示图标。**图标的位置和颜色未在模拟器验证。**
+**效果**：文字左边出现一个心形图标，颜色和文字一样。只设图标不设文字时，按钮只显示图标。
 
 ## 对应的 iOS API
 

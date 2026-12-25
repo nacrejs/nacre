@@ -28,7 +28,6 @@ An object, or `null` (not an item of a list or table):
 - Whether the item is selected and whether it is a heading the screen reader takes from the view's own [`isSelected`](isselected.md) and [`isAccessibilityHeading`](isaccessibilityheading.md); they are not written here.
 - **On older systems**, members they lack (the two titles before Android 13, `sortDirection` before Android 16 QPR2) are treated as unknown members: writing them raises no error and is not checked, and they are not in the object read back.
 - On the cells of a list, write it in [`bindview`](../recycler-view/bindview-event.md) from `position`. [`RecyclerView`](../recycler-view.md) tells the screen reader each cell's position from its layout manager by itself; if you write it, what you write wins.
-- Handing the value to the system was verified on a Pixel 6 (Android 17) to raise no error; what the screen reader says is **not verified on a device**.
 
 ### Invalid values
 
@@ -65,7 +64,7 @@ list.addEventListener('bindview', (e) => {
 list.items = ['a', 'b', 'c'];
 ```
 
-**Effect**: When the screen reader stops on the second cell it says it is item 2 of the list. What the screen reader says is **not verified on a device**.
+**Effect**: When the screen reader stops on the second cell it says it is item 2 of the list.
 
 ## Corresponding Android API
 

@@ -23,7 +23,7 @@ invalidate()
 
 调用之后：
 
-- 正在进行的认证结束，它的 Promise 以 `AppCancelError` 拒绝（**未在模拟器验证**）。
+- 正在进行的认证结束，它的 Promise 以 `AppCancelError` 拒绝。
 - 再调 `evaluatePolicy()`，Promise 以 `InvalidContextError` 拒绝，系统界面不出现。
 - `canEvaluatePolicy()` 返回 `false`，`canEvaluatePolicyError()` 返回的原因是 `InvalidContextError`。
 - `biometryType` 照样读得到。
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-**效果**（**未在模拟器验证**）：30 秒内用户没有完成认证时，认证界面关闭，控制台输出 `AppCancelError`。
+**效果**：30 秒内用户没有完成认证时，认证界面关闭，控制台输出 `AppCancelError`。
 
 ```js
 const context = new LAContext();

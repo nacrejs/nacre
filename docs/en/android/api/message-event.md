@@ -49,7 +49,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**Effect**: once the connection opens it sends `你好`; when the echo arrives, it prints `true wss://echo.websocket.org` and the content received. The value of `origin` is **not verified on a device**.
+**Effect**: once the connection opens it sends `你好`; when the echo arrives, it prints `true wss://echo.websocket.org` and the content received.
 
 ## See also
 

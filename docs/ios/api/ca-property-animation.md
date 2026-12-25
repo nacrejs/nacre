@@ -23,8 +23,8 @@ status: partial
 | 属性 | 说明 |
 | --- | --- |
 | [`keyPath`](ca-property-animation/keypath.md) | 动画改哪个属性 |
-| `isAdditive` | 布尔，默认 `false`。为 `true` 时动画值叠加到属性当前值上（按真假值转换，**未在模拟器验证**） |
-| `isCumulative` | 布尔，默认 `false`。为 `true` 且重复播放时，每轮在上一轮结果基础上累加（按真假值转换，**未在模拟器验证**） |
+| `isAdditive` | 布尔，默认 `false`。为 `true` 时动画值叠加到属性当前值上（按真假值转换） |
+| `isCumulative` | 布尔，默认 `false`。为 `true` 且重复播放时，每轮在上一轮结果基础上累加（按真假值转换） |
 
 ## 事件
 
@@ -55,7 +55,7 @@ status: partial
 几个常被问到的情况：
 
 - **`frame` 不能做动画。** 移动图层用 `'position'`（中心点的坐标），改大小用 `'bounds'`。
-- **只转、只缩放、只平移时，用 `transform` 的分量。** `'transform.rotation.z'` 这类名字只改变换里的一个分量，起点值和终点值各是一个数，不用造整个矩阵。`'transform.rotation'` 和 `'transform.rotation.z'` 相同，都是在屏幕平面里转；`'transform.scale'` 同时改三个方向的倍数。转一整圈写 `toValue = 2 * Math.PI`。**屏幕上的效果未在模拟器验证。**
+- **只转、只缩放、只平移时，用 `transform` 的分量。** `'transform.rotation.z'` 这类名字只改变换里的一个分量，起点值和终点值各是一个数，不用造整个矩阵。`'transform.rotation'` 和 `'transform.rotation.z'` 相同，都是在屏幕平面里转；`'transform.scale'` 同时改三个方向的倍数。转一整圈写 `toValue = 2 * Math.PI`。
 - **整个 `'transform'` 的值是 `CATransform3D`。** 写入时也可以给带齐 16 个字段的普通对象，规则和图层的 [`transform`](ca-layer/transform.md) 相同。
 - **渐变的颜色不能做动画。** 表里没有 `colors` 和 `locations`。
 - **起点值、终点值等的类型必须和 `keyPath` 对应。** 所以要先有 `keyPath` 才能设值。

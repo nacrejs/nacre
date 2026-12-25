@@ -26,7 +26,7 @@ setItems(items, { expirationDate, localOnly })
 
 **`options.localOnly`**
 
-布尔，可选，默认 `false`。`true`：内容只留在这台设备上，不经「通用剪贴板」同步到用户的其他设备（同一个 Apple 账号的 Mac、iPad 在附近时，在一台上复制，能在另一台上粘贴）。跨设备同步这件事**未在模拟器验证**。
+布尔，可选，默认 `false`。`true`：内容只留在这台设备上，不经「通用剪贴板」同步到用户的其他设备（同一个 Apple 账号的 Mac、iPad 在附近时，在一台上复制，能在另一台上粘贴）。
 
 整个 options 传 `null` 或 `undefined` 当成空对象。
 
@@ -49,7 +49,7 @@ setItems(items, { expirationDate, localOnly })
 
 ## 说明
 
-- 过期之后内容被清掉：[`numberOfItems`](numberofitems.md) 变成 0。验收里设了 1 秒后过期，2 秒后读到 0。
+- 过期之后内容被清掉：[`numberOfItems`](numberofitems.md) 变成 0。
 - 过期时间是一个时刻，不是一段时长。要「60 秒后过期」，写 `new Date(Date.now() + 60_000)`。
 
 ## 示例

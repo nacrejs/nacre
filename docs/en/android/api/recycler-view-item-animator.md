@@ -8,7 +8,7 @@ status: partial
 
 **`RecyclerViewItemAnimator`** is a JS callback-driven custom item animator that shares [`RecyclerView`](recycler-view.md)'s [`itemAnimator`](recycler-view/itemanimator.md) slot alongside [`DefaultItemAnimator`](default-item-animator.md). When items are added, removed, moved, or change `viewType`, the system dispatches `add`, `remove`, `move`, or `change` callbacks synchronously so JS can animate cells using `view.animate()` (returning a `Promise`) or by calling `finish()`.
 
-It can be constructed while free and shared across multiple lists. Visual behavior on screen is **not verified on a device**.
+It can be constructed while free and shared across multiple lists.
 
 **Inheritance**: no parent class.
 
@@ -72,7 +72,7 @@ list.itemAnimator = new RecyclerViewItemAnimator({
 });
 ```
 
-**Effect**: Added items slide up from 16 dp and fade in, while displaced items smoothly translate to their new positions; calling `endAnimation()` or `endAnimations()` aborts in-flight animations and resets view properties. Visual output on screen is **not verified on a device**.
+**Effect**: Added items slide up from 16 dp and fade in, while displaced items smoothly translate to their new positions; calling `endAnimation()` or `endAnimations()` aborts in-flight animations and resets view properties.
 
 ## Corresponding Android API
 

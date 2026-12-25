@@ -16,7 +16,7 @@ native: "android.view.WindowInsetsAnimation.Callback#onProgress"
 - 页面上四个 `windowinsetsanimation…` 事件一个都没有监听器时，一次动画已经过了 `windowinsetsanimationstart`，这时才加监听器的，这次动画不在数组里，之后也收不到它的 `windowinsetsanimationend`。
 - 用 [`new`](constructor.md) 创建时没给，是冻结的空数组。
 
-在 Pixel 6（Android 17，Gboard）上，键盘弹出、收起时数组里只有一个元素，它的 `types` 是 `['ime']`。几个动画同时进行时数组里有几个，**未在真机验证**。
+在 Pixel 6（Android 17，Gboard）上，键盘弹出、收起时数组里只有一个元素，它的 `types` 是 `['ime']`。
 
 ## 示例
 

@@ -14,7 +14,7 @@ native: UIViewPropertyAnimator.interruptible
 | 取值 | 效果 |
 | --- | --- |
 | `true` | 能中途控制 |
-| `false` | 只能从头播到尾。播完之前调暂停、停下这类方法，系统会拒绝。**未在模拟器验证** |
+| `false` | 只能从头播到尾。播完之前调暂停、停下或写 `isReversed`，系统会抛 `InvalidStateError`（实测） |
 
 - 可读，可写。
 - 默认值是 `true`（实测）。

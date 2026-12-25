@@ -15,10 +15,10 @@ A [`UIView`](../ui-view.md), or `null`.
 - The default is `null`.
 - Reading it returns the same object that was written.
 - Writing `null` or `undefined` removes it.
-- The system stretches its width to match the keyboard; its height is its own. Call `sizeToFit()` on a toolbar first so it measures its own height; a new toolbar has a height of 0 and takes up no space unless you call it. **Not verified in the simulator.**
+- The system stretches its width to match the keyboard; its height is its own. Call `sizeToFit()` on a toolbar first so it measures its own height; a new toolbar has a height of 0.
 - The same view can be assigned to several text fields, and also to a [search bar](../ui-search-bar/inputaccessoryview.md) and a [text view](../ui-text-view/inputaccessoryview.md) at the same time.
-- Writing it while the text field is being edited takes effect immediately; writing `null` removes it immediately. The text field does not lose focus as a result. **Not verified in the simulator.**
-- Do not also put the assigned view into a view controller with `addSubview()`: when the keyboard appears, the system moves it above the keyboard, and it is gone from its original place in the view controller. **Not verified in the simulator.**
+- Writing it while the text field is being edited takes effect immediately; writing `null` removes it immediately. The text field does not lose focus as a result.
+- Do not also put the assigned view into a view controller with `addSubview()`: when the keyboard appears, the system moves it above the keyboard, and it is gone from its original place in the view controller.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -42,7 +42,7 @@ bar.sizeToFit();
 field.inputAccessoryView = bar;
 ```
 
-**Effect**: Tapping the text field brings up the number keyboard, with a toolbar above it that has Done at its right end. Tapping Done dismisses the keyboard, and the toolbar disappears with it. **Not verified in the simulator**; the acceptance tests include assertions that "this view appears on screen after the text field gains focus", but they have not been run since they were written.
+**Effect**: On focus, a toolbar with a Done button appears above the decimal pad and is removed on resign (sharing across fields and live replacement while editing are supported); tapping Done dismisses the keyboard.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,6 @@ An integer, in frames per second.
 - Readable and writable.
 - Defaults to `0`, meaning the system uses the display's maximum refresh rate.
 - Writes truncate toward zero to an integer (for example, `30.9` becomes `30`); values that cannot convert to a finite number throw `TypeError`.
-- The default value, read/write behavior, and how many callbacks per second actually occur after setting it are **not verified in the simulator**.
 
 ## Examples
 
@@ -24,7 +23,7 @@ link.preferredFramesPerSecond = 30;
 console.log(link.preferredFramesPerSecond);
 ```
 
-**Result**: logs `30` to the console. **Not verified in the simulator.**
+**Result**: logs `30` to the console.
 
 ## Corresponding iOS API
 

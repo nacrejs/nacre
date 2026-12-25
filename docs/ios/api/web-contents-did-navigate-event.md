@@ -46,7 +46,7 @@ contents.addEventListener('did-navigate', (e) => {
 contents.loadURL('https://example.com');
 ```
 
-**效果**：网页加载出来后，输出 `true 200 https://example.com/`。**未在模拟器验证。**
+**效果**：网页加载出来后，输出 `true 200 https://example.com/`。
 
 ## 对应的 iOS API
 

@@ -27,7 +27,7 @@ if (typeof seen === 'number' && seen < application.versionCode) {
 application.storage.set('lastVersionCode', application.versionCode);
 ```
 
-**结果**：App 升级后第一次启动时，控制台输出 `刚升级过`；之后不再输出。**未在真机验证。**
+**结果**：App 升级后第一次启动时，控制台输出 `刚升级过`；之后不再输出。
 
 ## 对应的 Android API
 

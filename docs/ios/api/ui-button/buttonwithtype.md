@@ -21,13 +21,11 @@ UIButton.buttonWithType(type)
 
 | 取值 | 效果 |
 | --- | --- |
-| `'system'` | 系统外观的文字按钮：文字是蓝色，手指按住时变淡，禁用时变灰（禁用时变灰**未在模拟器验证**） |
+| `'system'` | 系统外观的文字按钮：文字是蓝色，禁用时变灰，手指按住时变淡 |
 | `'custom'` | 系统不画任何东西。和 [`new UIButton()`](constructor.md) 相同 |
 | `'close'` | 一个圆形的关闭图标（×） |
-| `'contactAdd'` | 一个加号图标 |
+| `'contactAdd'` | 一个加号图标（圆圈内 +） |
 | `'detailDisclosure'`、`'infoLight'`、`'infoDark'` | 一个圆圈里带 i 的信息图标 |
-
-`'close'`、`'contactAdd'`、`'detailDisclosure'`、`'infoLight'`、`'infoDark'` 画出来的样子**未在模拟器验证**。
 
 ### 返回值
 

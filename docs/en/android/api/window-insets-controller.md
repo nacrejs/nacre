@@ -62,8 +62,6 @@ application.addEventListener('activitycreate', (e) => {
 - Black fills the whole screen, and the status bar and navigation bar aren't shown.
 - Swiping down from the top of the screen brings the status bar out over the black for a moment; after a while it hides again by itself.
 
-**Not verified on a device.**
-
 ### Dark status bar icons on a white background
 
 ```js
@@ -76,7 +74,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: On the white background, the time and battery icons in the status bar and the navigation bar are dark and easy to see. **Not verified on a device.**
+**Effect**: On the white background, the time and battery icons in the status bar and the navigation bar are dark and easy to see.
 
 ## Corresponding Android API
 

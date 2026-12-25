@@ -40,7 +40,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 ctrl.finish(true);
 ```
 
-**Result**: Ends control in the shown state and dispatches the [`finish`](finish-event.md) event afterwards. **Not verified on a device.**
+**Result**: Ends control in the shown state and dispatches the [`finish`](finish-event.md) event afterwards.
 
 ## Corresponding Android API
 

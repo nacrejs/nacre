@@ -32,7 +32,7 @@ spinner.stopAnimating();
 console.log(spinner.isHidden);
 ```
 
-**结果**：输出 `false`。转圈停止旋转，仍然显示在原处。屏幕上的样子**未在模拟器验证**。
+**结果**：输出 `false`。转圈停止旋转，仍然显示在原处。
 
 ## 对应的 iOS API
 

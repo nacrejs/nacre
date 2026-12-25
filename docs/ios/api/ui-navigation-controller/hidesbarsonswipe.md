@@ -13,7 +13,7 @@ native: UINavigationController.hidesBarsOnSwipe
 
 | 取值 | 效果 |
 | --- | --- |
-| `true` | 往上划页面，导航条和工具条藏起来；往下划，它们再出现。**未在模拟器验证** |
+| `true` | 往上划页面，导航条和工具条藏起来；往下划，它们再出现 |
 | `false` | 不自动藏起 |
 
 - 可读，可写。
@@ -33,7 +33,7 @@ nav.hidesBarsOnSwipe = true;
 console.log(nav.hidesBarsOnSwipe);
 ```
 
-**效果**：控制台输出 `true`。之后往上划页面，导航条藏起来。**藏起的效果未在模拟器验证。**
+**效果**：控制台输出 `true`。之后往上划页面，导航条藏起来。
 
 ## 对应的 iOS API
 

@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.timelapseVideosFilter;
 console.log(PHPickerFilter.timelapseVideosFilter === PHPickerFilter.timelapseVideosFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only time-lapse videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only time-lapse videos.
 
 ## Corresponding iOS API
 

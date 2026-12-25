@@ -17,7 +17,7 @@ UISelectionFeedbackGenerator.feedbackGeneratorForView(view)
 
 **`view`**
 
-A [`UIView`](../ui-view.md) or an instance of one of its subclasses. Required; cannot be `null`. It indicates which view the feedback relates to: usually the control that triggers the feedback, or the root view of the view controller when there is no specific control. Whether there is a vibration when the view has not yet been added to the UI is **not verified in the simulator**.
+A [`UIView`](../ui-view.md) or an instance of one of its subclasses. Required; cannot be `null`. It indicates which view the feedback relates to: usually the control that triggers the feedback, or the root view of the view controller when there is no specific control.
 
 ### Return value
 
@@ -37,7 +37,7 @@ const tick = UISelectionFeedbackGenerator.feedbackGeneratorForView(page.view);
 tick.selectionChanged();
 ```
 
-**Effect**: a very light vibration. **Not verified in the simulator.**
+**Effect**: a very light vibration.
 
 ## Corresponding iOS API
 

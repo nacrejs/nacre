@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - When the user taps the results list button, the search bar fires [`resultslistclick`](resultslistclick-event.md).
-- It is independent of [`showsBookmarkButton`](showsbookmarkbutton.md); both can be `true` at once. Which one is shown when both are on is **not verified in the simulator**.
+- It is independent of [`showsBookmarkButton`](showsbookmarkbutton.md); both can be `true` at once. When both are on, the results list icon (downward chevron) is shown.
 - Turning it off doesn't change [`isSearchResultsButtonSelected`](issearchresultsbuttonselected.md) back to `false`.
 - Values of other types are converted to a boolean by truthiness.
 - There is no change event: only the app's own code changes it.
@@ -32,7 +32,7 @@ search.showsSearchResultsButton = true;
 search.addEventListener('resultslistclick', () => console.log('show results list'));
 ```
 
-**Effect**: A results list button appears at the right end of the text field. Tapping it prints `show results list` to the console. **Not verified in the simulator.**
+**Effect**: A results list button appears at the right end of the text field. Tapping it prints `show results list` to the console.
 
 ## Corresponding iOS API
 

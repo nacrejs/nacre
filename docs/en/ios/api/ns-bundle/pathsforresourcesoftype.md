@@ -35,10 +35,6 @@ An array of strings; an empty array if there are none.
 
 None.
 
-## Description
-
-"Subdirectories are not searched" comes from Apple's documentation and is **not verified in the simulator**.
-
 ## Examples
 
 ```js

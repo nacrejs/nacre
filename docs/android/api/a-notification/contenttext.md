@@ -14,7 +14,7 @@ native: "android.app.Notification.Builder#setContentText"
 - 可读：是。读回构造时写的值，别的值照 `String()` 转成了字符串。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：没有正文。
-- 通知收起时正文只显示一行，长的被截掉。要展开之后显示完整的一段，用 [`style`](style.md) 的 `bigText`。**显示的样子未在真机验证。**
+- 通知收起时正文只显示一行，长的被截掉。要展开之后显示完整的一段，用 [`style`](style.md) 的 `bigText`。
 
 ## 示例
 

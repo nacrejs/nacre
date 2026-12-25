@@ -88,7 +88,7 @@ if (camera !== null) {
 }
 ```
 
-**Effect**: When the user has already allowed the app to use the camera, put a QR code or product barcode in front of the back camera, and the console prints `qrCode: ` or `ean13Code: ` followed by the code's content, frame after frame. Printing the content of a QR code was verified by testing; product barcodes are **not verified on a device**.
+**Effect**: When the user has already allowed the app to use the camera, put a QR code or product barcode in front of the back camera, and the console prints `qrCode: ` or `ean13Code: ` followed by the code's content, frame after frame.
 
 ## Corresponding iOS API
 

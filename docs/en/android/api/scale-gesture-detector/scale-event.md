@@ -33,7 +33,6 @@ It can't be canceled.
 
 - Between [`scalebegin`](scalebegin-event.md) and [`scaleend`](scaleend-event.md), it is dispatched once for each move of the fingers.
 - In a quick scale, dragging down enlarges and dragging up reduces. On a Pixel 6 (Android 17), tapping once and dragging the second tap down 300 pixels received 33 `scale` events, all with a `scaleFactor` greater than 1, and the center of the gesture was at the position of the press.
-- Two-finger scaling is **not verified on a device**.
 - It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
@@ -52,7 +51,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, `photo` is enlarged and reduced as you scale, with the original size as the minimum and 4 times as the maximum. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, `photo` is enlarged and reduced as you scale, with the original size as the minimum and 4 times as the maximum.
 
 ## Corresponding Android API
 

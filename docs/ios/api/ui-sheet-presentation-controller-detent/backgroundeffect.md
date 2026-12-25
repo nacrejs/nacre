@@ -22,7 +22,7 @@ const medium = UISheetPresentationControllerDetent.mediumDetent();
 medium.backgroundEffect = UIBlurEffect.effectWithStyle('systemMaterial');
 ```
 
-**效果**：卡片停靠在半屏档位时，应用系统材质模糊背景效果。**此属性实际渲染效果未在模拟器验证。**
+**效果**：卡片停靠在半屏档位时，应用系统材质模糊背景效果。
 
 ## 对应的 iOS API
 

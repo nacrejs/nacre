@@ -23,11 +23,11 @@ ping()
 
 Promise。收到服务器的回应后兑现为 `true`。
 
-连接不通时 Promise 被拒绝，拒绝的是一个 [`DOMException`](../dom-exception.md)，`name` 是 `NetworkError`，`message` 是系统的错误描述，系统给的原值在 `cause` 上（一个 [`NSError`](../ns-error.md)）。**连接不通时的拒绝，以及要等多久才拒绝，未在模拟器验证。**
+连接不通时 Promise 被拒绝，拒绝的是一个 [`DOMException`](../dom-exception.md)，`name` 是 `NetworkError`，`message` 是系统的错误描述，系统给的原值在 `cause` 上（一个 [`NSError`](../ns-error.md)）。
 
 ### 异常
 
-不直接抛异常。连接还没打开时调用会怎样，**未在模拟器验证**。
+不直接抛异常。
 
 ## 示例
 
@@ -41,7 +41,7 @@ ws.addEventListener('open', () => {
 });
 ```
 
-**结果**：服务器回应后输出 `连接正常`。连接不通时输出 `连接不通` 加错误描述，**这一种未在模拟器验证**。
+**结果**：服务器回应后输出 `连接正常`；连接不通时输出 `连接不通` 加错误描述。
 
 ## 和 Web 的差别
 

@@ -14,7 +14,6 @@ A [color](../colors.md) string, or `null`.
 - Readable: yes. Reads back the string written in the constructor, as is: writing `'#1A73E8'` reads back `'#1A73E8'`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: the system's color is used.
-- Which parts of the notification use it, and how it looks, is **not verified on a device**.
 
 ### Invalid values
 

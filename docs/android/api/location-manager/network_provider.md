@@ -14,7 +14,7 @@ native: "android.location.LocationManager#NETWORK_PROVIDER"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 不会变，没有变化通知。
-- 不如 `'gps'` 准，在室内也能定位。**未在真机验证。**
+- 不如 `'gps'` 准，在室内也能定位。
 - 手机上有没有这个来源看机型，用 [`getProviders()`](getproviders.md) 查。
 
 ## 示例

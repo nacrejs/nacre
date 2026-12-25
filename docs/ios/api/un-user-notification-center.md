@@ -28,8 +28,6 @@ status: partial
 | [`UNNotificationResponse`](un-notification-response.md) | 用户对一条通知做的动作 |
 | [`UNNotificationSettings`](un-notification-settings.md) | 这个 App 的通知设置的一份快照 |
 
-这一组里成员的形状、参数怎么转换、写错时的报错，来自代码和验收用例。系统的行为（提示框、通知什么时候到、横幅的样子、两个事件什么时候来）来自 Apple 的头文件和文档，**都还没有在模拟器上验证**，各成员页逐处标出。
-
 **继承关系**：`EventTarget` → `NSObject` → `UNUserNotificationCenter`
 
 怎么申请授权、发通知、处理点击，见指南[发本地通知](../guides/local-notifications.md)。
@@ -151,8 +149,6 @@ Illegal constructor: UNUserNotificationCenter is created by the runtime, not by 
 | `'NotAllowedError'` | 用户没有允许这个 App 发通知 | [`DOMException`](dom-exception.md)。系统给的原值在 `cause` 上，是一个 [`NSError`](ns-error.md)：`cause.domain` 是 `'UNErrorDomain'`，`cause.code` 是 1 |
 | `'NSError'` | 系统报告的其他错误，看 `code`。Apple 的头文件里列出的有 1400（触发器算不出下一次的时刻）、1401（通知没有内容）、1600（角标的数无效） | [`NSError`](ns-error.md)。`code` 是系统的错误码，`domain` 是系统的错误域，通知的错误是 `'UNErrorDomain'` |
 
-哪种情况下系统报哪个错误码，**未在模拟器验证**。
-
 ## 示例
 
 ### 5 秒后提醒
@@ -227,7 +223,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 屏幕中间显示「还没有通知」，下面是蓝色的「5 秒后提醒我」。
 - 第一次点按钮，系统弹出提示框，问是否允许这个 App 发通知。

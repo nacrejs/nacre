@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - Defaults to `false`.
 - Writes are converted by JS truthiness.
-- The on-screen effect of both values is **not verified in the simulator**.
 
 ## Examples
 
@@ -29,7 +28,7 @@ pages.hidesForSinglePage = true;
 pages.numberOfPages = 1;
 ```
 
-**Effect**: The page control isn't shown. Change `numberOfPages` to 2 and it reappears. **Not verified in the simulator.**
+**Effect**: The page control isn't shown for a single page; it reappears once `numberOfPages` is changed to 2 or more.
 
 ## Corresponding iOS API
 

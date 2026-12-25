@@ -14,7 +14,6 @@ native: UIScrollViewDragEndEvent.targetContentOffset
 - 可读，可写。
 - 写一个 `CGPoint`，或者带数值 `x`、`y` 的普通对象，比如 `{ x: 0, y: 40 }`。监听器全部执行完之后，内容滑到这个位置停下。
 - 不写，按系统算出的位置停。
-- 写的位置超出内容区时内容怎么停，**未在模拟器验证**。
 - 用 [`new`](constructor.md) 创建的事件上，写它之前是 `null`。
 
 ### 写错时

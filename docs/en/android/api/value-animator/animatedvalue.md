@@ -14,7 +14,7 @@ A number, a string, or `null`.
 - Readable: yes. Each read is the system's value at that moment.
 - Writable: no. Assigning to it throws `TypeError`.
 - A numeric animation reads a number; a color animation reads a color string in the form `'#rrggbb'` or `'#rrggbbaa'` (lowercase letters, and without the last two digits when opaque).
-- It is `null` when no value has been computed yet. What a newly created animator that has never played reads is **not verified on a device**.
+- It is `null` when no value has been computed yet.
 - Read in an [`update`](../animator/update-event.md) listener during playback, it gives this frame's value.
 - After it finishes it stays at the last value; when canceled with [`cancel()`](../animator/cancel.md) it stays at the value of the moment of cancellation.
 - After writing [`currentPlayTime`](currentplaytime.md) to jump to a moment, it reads that moment's value.

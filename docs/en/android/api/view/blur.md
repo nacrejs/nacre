@@ -33,7 +33,7 @@ Called while the view is free, it throws `InvalidStateError`: `Failed to execute
 - Read [`isFocused`](isfocused.md) right after the call, and it is `false`.
 - The [`blur`](blur-event.md) event does not fire on the spot of the call: listeners run only after `blur()` has returned and the currently running code has finished.
 - When the view that releases focus is an `EditText`, the keyboard hides.
-- When the user has attached a hardware keyboard and pressed the arrow keys, the window is not in touch mode. After the system releases focus then, it hands focus to the first view from the top that can take focus, which may be the same text field again. **Not verified on a device.**
+- When the user has attached a hardware keyboard and pressed the arrow keys, the window is not in touch mode. After the system releases focus then, it hands focus to the first view from the top that can take focus, which may be the same text field again.
 
 ## Examples
 
@@ -53,7 +53,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user taps blank space outside the text field, the text field loses focus and the keyboard hides. This code has not been run on a device as a whole; `blur()` hiding the keyboard was verified in the acceptance tests.
+**Effect**: When the user taps blank space outside the text field, the text field loses focus and the keyboard hides.
 
 ## Corresponding Android API
 

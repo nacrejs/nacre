@@ -22,7 +22,7 @@ const medium = UISheetPresentationControllerDetent.mediumDetent();
 medium.backgroundEffect = UIBlurEffect.effectWithStyle('systemMaterial');
 ```
 
-**Effect**: when the sheet rests at the medium detent, applies the system material blur effect. **The rendered visual appearance is not verified in the simulator.**
+**Effect**: when the sheet rests at the medium detent, applies the system material blur effect.
 
 ## Corresponding iOS API
 

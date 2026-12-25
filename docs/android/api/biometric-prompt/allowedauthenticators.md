@@ -23,7 +23,7 @@ native: "android.hardware.biometrics.BiometricPrompt#getAllowedAuthenticators"
 - 可读：是。每次读到的是同一个数组。
 - 可写：否。给它赋值抛 `TypeError`；数组是冻结的，改里面的项也抛 `TypeError`。
 - 默认值：`['biometricWeak']`。
-- 有 `'deviceCredential'` 时，[`negativeButtonText`](negativebuttontext.md) 是 `null`，对话框上有改用锁屏密码的入口；用户输对锁屏密码时，`authenticate()` 兑现的 `authenticationType` 是 `'deviceCredential'`。**未在真机验证。**
+- 有 `'deviceCredential'` 时，[`negativeButtonText`](negativebuttontext.md) 是 `null`，对话框上有改用锁屏密码的入口；用户输对锁屏密码时，`authenticate()` 兑现的 `authenticationType` 是 `'deviceCredential'`。
 - 写了手机用不了的方式（比如手机没有录入指纹），`authenticate()` 的 `Promise` 被拒绝，`name` 是 `'NotSupportedError'`。弹对话框之前，可以先用 [`canAuthenticate()`](../biometric-manager/canauthenticate.md) 拿同一个数组问一下。
 
 ## 示例

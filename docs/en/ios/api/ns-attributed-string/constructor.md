@@ -66,7 +66,7 @@ const text = new NSAttributedString('Notice', {
 console.log(text.string, text.length);
 ```
 
-**Result**: The console prints `Notice 6`. It displays as six red bold letters, with 2 pt more space than usual between them (**not verified in the simulator**).
+**Result**: The console prints `Notice 6`. It displays as six red bold letters, with 2 pt more space than usual between them.
 
 ## Corresponding iOS API
 

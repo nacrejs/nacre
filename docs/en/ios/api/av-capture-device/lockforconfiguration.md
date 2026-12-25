@@ -25,7 +25,7 @@ None (`undefined`). If it returns, the lock was obtained.
 
 **[`NSError`](../ns-error.md)**
 
-The system refuses: `lockForConfiguration failed: …`, followed by the reason the system gave. The `name` is `'NSError'`, and `domain` and `code` are the system's original values. This happens in situations such as the camera being held by another app. When exactly it can't be obtained is **not verified on a device**.
+The system refuses: `lockForConfiguration failed: …`, followed by the reason the system gave. The `name` is `'NSError'`, and `domain` and `code` are the system's original values. This happens in situations such as the camera being held by another app.
 
 ## Description
 

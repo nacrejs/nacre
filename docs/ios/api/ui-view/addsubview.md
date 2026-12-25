@@ -35,9 +35,9 @@ addSubview(view)
 
 ## 说明
 
-- `view` 已经有父视图时，先从原来的父视图里移除，不会出现在两处。**未在模拟器验证。** 所以要把视图从一个父视图移到另一个，不需要先移除。
-- `view` 已经是调用者的子视图时再加一次的结果，**未在模拟器验证**。
-- 视图树不能成环。把视图加到它自己的后代上（比如 `dot.addSubview(card)`，而 `dot` 是 `card` 的子视图）会怎样，**未在模拟器验证**。可以先用 [`isDescendantOfView()`](isdescendantofview.md) 判断。
+- `view` 已经有父视图时，先从原来的父视图里移除，不会出现在两处。所以要把视图从一个父视图移到另一个，不需要先移除。
+- `view` 已经是调用者的子视图时再加一次，子视图总数不变，这个子视图会移到最上层（`subviews` 的末尾）。
+- 视图树不能成环。把视图加到它自己的后代上（比如 `dot.addSubview(card)`，而 `dot` 是 `card` 的子视图）会抛 `TypeError: addSubview: raised CALayerInvalid: …`，且即使捕获也可能在图层树中留下环路导致后续界面卡死。加入前务必先用 [`isDescendantOfView()`](isdescendantofview.md) 判断。
 - 加到视图树上之后由父视图保管，不需要保存在变量里，见[视图由谁保管](../../guides/views.md#视图由谁保管)。
 
 ## 示例

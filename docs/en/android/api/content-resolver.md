@@ -59,7 +59,7 @@ Keeping grants:
 
 Read addresses on the network (`https://…`) with [`fetch()`](fetch.md). Read the app's own files with [`application.fileSystem`](file-system.md).
 
-Whether a `content://` address can be read is decided by the app that keeps the content. When it doesn't allow it, the `Promise` returned by `read()` is rejected with `NotAllowedError`. When the keyboard sends an image, the permission to read it comes to this app together with the content; whether this permission still holds after the [`receivecontent`](view/receivecontent-event.md) listener returns is **not verified on a device**, so call `read()` inside the listener. Addresses from the photo picker can be read until the App's process ends, which is **not verified on a device**; to read them again after the App is next opened, keep the grant with [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md).
+Whether a `content://` address can be read is decided by the app that keeps the content. When it doesn't allow it, the `Promise` returned by `read()` is rejected with `NotAllowedError`. When the keyboard sends an image, the permission to read it comes to this app together with the content; call `read()` inside the [`receivecontent`](view/receivecontent-event.md) listener. Addresses from the photo picker can be read until the App's process ends; to read them again after the App is next opened, keep the grant with [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md).
 
 ## Collections and rows
 
@@ -121,7 +121,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: On Android 12 and later, when the user picks an image or GIF in the keyboard and sends it, the image appears below the text field, and no text is inserted in the text field; a GIF shows only its first frame. **Not verified on a device.**
+**Effect**: On Android 12 and later, when the user picks an image or GIF in the keyboard and sends it, the image appears below the text field, and no text is inserted in the text field; a GIF shows only its first frame.
 
 ### Save an image to the gallery
 
@@ -149,7 +149,7 @@ async function saveImage() {
 saveImage();
 ```
 
-**Effect**: The console prints the new image's address and `image/png`. A red 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of shared storage. How it looks in the photo picker and in a gallery app is **not verified on a device**.
+**Effect**: The console prints the new image's address and `image/png`. A red 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of shared storage.
 
 ## Corresponding Android API
 

@@ -83,7 +83,7 @@ A connection goes through these four stages only once. After it ends, it cannot 
 ## How a connection ends
 
 - **The app calls `close()`**: both sides complete the closing handshake according to the protocol, `close` fires, and `wasClean` is `true`.
-- **The server closes the connection**: `close` fires, and `code` is the code the server sent. **Not verified on a device.**
+- **The server closes the connection**: `close` fires, and `code` is the code the server sent.
 - **The connection fails, or drops after it was established**: `error` fires first, then `close`, with `code` `1006` and `wasClean` `false`. Whether `open` fired tells these two cases apart.
 
 However the connection ends, `close` fires at the end, exactly once. **A dropped connection does not reconnect automatically.**
@@ -125,8 +125,6 @@ ws.addEventListener('close', (e) => {
 - The server sends `hello` back, and `Received hello` is logged. This service may first send a welcome message of its own when the connection opens; that one is logged too.
 - When closing completes, logs `Closed 1000 true`.
 - If the connection fails, logs `Error` followed by an error description, then `Closed 1006 false`.
-
-This code has not been run as a whole on a device. Each API it uses has been run against the same service in the acceptance tests.
 
 For more patterns, see the guide [Sending and receiving messages with WebSocket](../guides/websocket.md).
 

@@ -27,7 +27,7 @@ if (sheet) {
 }
 ```
 
-**Effect**: the presenting page remains visible and interactive at the medium detent, dimming only when expanded to large. **Background appearance and tap-through are not verified in the simulator.**
+**Effect**: the presenting page remains visible and interactive at the medium detent, dimming only when expanded to large.
 
 ## Corresponding iOS API
 

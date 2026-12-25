@@ -41,7 +41,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：用户点一条通知，输出它的标识。
+**效果**：用户点一条通知，输出它的标识。
 
 ## 对应的 iOS API
 

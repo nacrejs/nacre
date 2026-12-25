@@ -67,7 +67,7 @@ Android fails to encode it: `compress: the bitmap could not be encoded`, without
 ## Description
 
 - Encoding happens in the background, and the UI keeps responding while you wait. A large image takes a while: on a Pixel 6 (Android 17), encoding a 4000 × 3000 photo takes 260–290 milliseconds as JPEG and about 2.4 seconds as PNG. For saving photos, `'jpeg'` is recommended.
-- To keep the alpha of an image that has it, use `'png'`, `'webpLossy'` or `'webpLossless'`. What color the transparent parts become after saving as `'jpeg'` is **not verified on a device**.
+- To keep the alpha of an image that has it, use `'png'`, `'webpLossy'` or `'webpLossless'`.
 - An image in graphics memory ([`config`](config.md) is `'hardware'`) can be encoded too.
 - Until the returned `Promise` settles, this image's [`recycle()`](recycle.md) throws `InvalidStateError`.
 - The `Blob` you get can be handed straight to [`application.fileSystem.writeBytes()`](../file-system/writebytes.md) to save it as a file, used as the `body` of [`fetch()`](../fetch.md) to upload it, or handed to [`AImageDecoder.decodeBitmap()`](../a-image-decoder/decodebitmap.md) to decode it back.

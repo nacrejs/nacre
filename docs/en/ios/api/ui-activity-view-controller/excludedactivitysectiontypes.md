@@ -17,7 +17,7 @@ An array of section names. There is currently only one section name:
 
 - Readable and writable.
 - The default is an empty array: no section is hidden.
-- Set it before presenting. Whether changing it after the share sheet is on screen has any effect is **not verified in the simulator**.
+- Set it before presenting.
 - No event fires when it changes: only the app itself can change it.
 
 ### Invalid values
@@ -32,7 +32,7 @@ const sheet = new UIActivityViewController(['some text']);
 sheet.excludedActivitySectionTypes = ['peopleSuggestions'];
 ```
 
-**Effect** (**not verified in the simulator**): The presented share sheet no longer shows contacts suggested by the system at the top.
+**Effect**: The presented share sheet no longer shows contacts suggested by the system at the top.
 
 ## Corresponding iOS API
 

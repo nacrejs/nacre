@@ -15,7 +15,6 @@ A [`UIBarButtonItem`](../ui-bar-button-item.md), [`UITabBarItem`](../ui-tab-bar-
 - The default is `null`: no source.
 - With a navigation bar button: the popover has no arrow; it expands from that button and covers it. This is true for both bottom menus and share sheets. After that, [`permittedArrowDirections`](permittedarrowdirections.md) becomes an empty array, and later writes have no effect, even after `sourceItem` is cleared.
 - With a view: same effect as writing it into [`sourceView`](sourceview.md); the popover appears next to the view with the arrow pointing at it.
-- With a tab bar item or a layout guide: the effect is **not verified**.
 - The share sheet discards sources it doesn't use, which then read back `null`; the rules are the same as for [`sourceView`](sourceview.md).
 - No event fires when it changes: the system discards a source only at the moment it is written, and at all other times only the App itself can change it.
 

@@ -22,8 +22,7 @@ A plain [`Event`](../event.md). `target` is `application.locationManager`. It ca
 - The user turns location on or off in the system settings or in the pull-down quick settings.
 - It is dispatched a moment later, not at the instant of the system notification. Reading `isLocationEnabled` in the listener already gives the new value.
 - It needs no permission.
-- Verified on a Pixel 6 (Android 17): it was dispatched when location was turned off, and the listener then read `isLocationEnabled` as `false`; it was dispatched again when location was turned back on, reading `true`.
-- How many times it is dispatched for one switch on or off is **not verified on a device**. In the listener, act on the value of `isLocationEnabled`, not on the number of events received.
+- In the listener, act on the value of `isLocationEnabled`, not on the number of events received.
 - After `removeEventListener`, it is no longer received.
 
 ## Examples

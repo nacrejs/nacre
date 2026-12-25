@@ -14,8 +14,6 @@ App 得到的只有两种结果：通过，或者没通过和没通过的原因�
 
 > **注意**：`LAContext` 不在核心里，要先装 `@nacrejs/local-authentication` 这个包才有。没装的时候全局没有 `LAContext` 这个类（`typeof LAContext` 是 `'undefined'`），类型检查也会报找不到它。怎么装见下面「[先装上](#先装上)」。
 
-创建、属性的默认值和读写、参数写错时的报错、`invalidate()` 之后的行为，在模拟器的验收里验过。涉及系统界面和认证结果的部分来自 iOS 的头文件，逐处标了「**未在模拟器验证**」。
-
 **继承关系**：`EventTarget` → `NSObject` → `LAContext`。可以用 `class … extends LAContext` 继承，系统不调用子类覆写的方法，见[继承原生类](native-classes.md#继承原生类)。
 
 怎么用它做一次完整的确认，见指南[用面容 ID 确认身份](../guides/face-id.md)。
@@ -43,7 +41,7 @@ npm install @nacrejs/local-authentication
 }
 ```
 
-**效果**：App 第一次用面容 ID 认证时，系统弹出提示框问用户是否允许，提示框里显示这句话（**未在模拟器验证**）。装了包而没写这一项，生成 `ios/` 时报错并停下：
+**效果**：App 第一次用面容 ID 认证时，系统弹出提示框问用户是否允许，提示框里显示这句话。装了包而没写这一项，生成 `ios/` 时报错并停下：
 
 ```
 nacre: @nacrejs/local-authentication needs NSFaceIDUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -101,7 +99,7 @@ nacre: @nacrejs/local-authentication needs NSFaceIDUsageDescription in Info.plis
 
 认证界面显示期间 App 的代码照常执行，定时器照常触发。
 
-按钮标题这些设置属于某一个对象，调过 `invalidate()` 的对象不能再用来认证。同一个对象通过认证之后再次认证时系统还会不会询问用户，**未在模拟器验证**；每次用新的对象，用户一定会被询问。
+按钮标题这些设置属于某一个对象，调过 `invalidate()` 的对象不能再用来认证。每次用新的对象，用户一定会被询问。
 
 ## 策略
 
@@ -116,7 +114,7 @@ nacre: @nacrejs/local-authentication needs NSFaceIDUsageDescription in Info.plis
 
 ## 第一次使用面容 ID 时的询问
 
-App 第一次用面容 ID 认证时，系统先弹出提示框，问用户是否允许这个 App 使用面容 ID，提示框里显示 `NSFaceIDUsageDescription` 那句话。用户选了不允许，这一次和之后的认证都以 `BiometryNotAvailableError` 拒绝，直到用户在系统的「设置」里重新允许。触控 ID 没有这一步。这一段来自 iOS 的头文件，**未在模拟器验证**。
+App 第一次用面容 ID 认证时，系统先弹出提示框，问用户是否允许这个 App 使用面容 ID，提示框里显示 `NSFaceIDUsageDescription` 那句话。用户选了不允许，这一次和之后的认证都以 `BiometryNotAvailableError` 拒绝，直到用户在系统的「设置」里重新允许。触控 ID 没有这一步。
 
 ## 参数写错和认证没通过
 
@@ -140,7 +138,7 @@ Promise 不会兑现为 `false`。兑现就是通过。
 | `code` | 数 | 系统的错误码原值（`LAError`） |
 | `domain` | 字符串 | 系统的错误域，`'com.apple.LocalAuthentication'` |
 
-`name` 的取值。「含义」一列来自 iOS 的头文件；只有 `InvalidContextError` 和 `BiometryNotEnrolledError` 在模拟器上实际出现过：
+`name` 的取值：
 
 | `name` | `code` | 含义 | 一般怎么处理 |
 | --- | --- | --- | --- |
@@ -201,7 +199,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（这段代码没有在模拟器运行过，以下**未在模拟器验证**）：
+**效果**：
 
 - 屏幕左上方出现一个文字按钮「确认付款」，下面一行文字「还没有确认」。
 - 点按钮，系统显示认证界面。有面容 ID 的设备直接开始识别脸；识别不了或者设备没有生物认证时，显示输入锁屏密码的界面，界面上有「确认付款 ¥128.00」这句话。

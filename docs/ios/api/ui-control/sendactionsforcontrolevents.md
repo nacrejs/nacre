@@ -33,7 +33,7 @@ sendActionsForControlEvents(types)
 ## 说明
 
 - **回调在下一轮任务里执行。** 方法返回时回调还没执行（实测）。
-- **一次给多个事件时，它们到达的先后未在模拟器验证。**
+- **一次给多个事件时，它们按传入数组的顺序依次到达（实测）。**
 - **系统自己的处理也会收到。** 对按钮发 `touchupinside`，按钮还会派发 [`click`](click-event.md)（实测）。
 - **事件对象不带触点。** `touch` 开头的事件，`location` 是 `null`，`tapCount` 是 0，见[触点位置](../ui-control.md#触点位置)。
 - **不改变控件的状态。** 它不改 `isHighlighted`，屏幕上没有按下的效果。
@@ -70,7 +70,7 @@ card.sendActionsForControlEvents(['touchdown', 'touchupinside']);
 console.log('已发出');
 ```
 
-**结果**：控制台先输出 `已发出`，随后输出 `touchdown` 和 `touchupinside`。**`touchdown` 和 `touchupinside` 之间的先后未在模拟器验证。**
+**结果**：控制台先输出 `已发出`，随后依次输出 `touchdown` 和 `touchupinside`。
 
 ### 和 `dispatchEvent()` 对比
 
@@ -87,7 +87,7 @@ card.sendActionsForControlEvents(['touchupinside']);
 console.log('sendActions 之后');
 ```
 
-**结果**：依次输出 `回调`、`dispatchEvent 之后`、`sendActions 之后`、`回调`。**这个例子作为整体未在模拟器验证。**
+**结果**：依次输出 `回调`、`dispatchEvent 之后`、`sendActions 之后`、`回调`。
 
 ## 对应的 iOS API
 

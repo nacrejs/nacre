@@ -15,7 +15,7 @@ A positive integer, in milliseconds.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't need an activity and can be read at any time.
 - After a tap, if this time passes without a second tap, the [`GestureDetector`](../gesture-detector.md) dispatches [`singletapconfirmed`](../gesture-detector/singletapconfirmed-event.md).
-- On a Pixel 6 (Android 17) it is `300`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is `300`.
 
 ## Examples
 

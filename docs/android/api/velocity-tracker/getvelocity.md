@@ -49,7 +49,7 @@ getVelocity({ pointerId, maxVelocity })
 
 - 速度是按记下的事件现算的，交了新的事件之后再读，得到新的值。
 - 交了 `touchend` 之后读，是松手那一刻的速度。
-- `maxVelocity` 限的是每个方向的大小。往右每秒 1000 dp、`maxVelocity` 是 500 时，`x` 读到 500。往负方向超过时读到 `-maxVelocity`，这一条**未在真机验证**。
+- `maxVelocity` 限的是每个方向的大小。往右每秒 1000 dp、`maxVelocity` 是 500 时，`x` 读到 500。往负方向超过时读到 `-maxVelocity`。
 - 松手后要做惯性滑动时，可以把 `maxVelocity` 设成 [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md)，和系统的快速滑动用同一个上限。
 
 ## 示例

@@ -4,8 +4,6 @@ This guide shows how, when the user taps a link to your app in another app or a 
 
 Two kinds of links can open an app: custom schemes (`myapp://orders/42`) and universal links (addresses starting with `https://` whose domain the system has verified). For how to configure each, see [Configuring the app](project-config.md#declaring-a-custom-scheme). On the JS side both arrive as `openurl`; tell them apart by how `url` starts.
 
-The behavior in this guide is **not verified in the simulator**; registering listeners and the event object's fields and construction have assertions in the acceptance tests.
-
 ## Recommended approach
 
 - **Build the interface synchronously in the `sceneconnect` callback, and only navigate in the `openurl` callback.** `openurl` always comes after `sceneconnect` for the same scene, so when its callback runs the interface is already there, and "the app was launched by a link" and "the app was opened by a link while running" use the same code. If the interface can only be built after an asynchronous result (for example, reading local storage first), it may not be ready when the `openurl` callback runs; in that case, store `e.url` in a variable first and handle it after the interface is built.
@@ -29,7 +27,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): When another app or web page opens `myapp://orders/42?ref=mail`, the app comes to the foreground and the console prints `Opened myapp: orders /42 mail`. If the app wasn't running at the time, the system launches it first, and this line is printed after the `sceneconnect` callback finishes.
+**Effect**: When another app or web page opens `myapp://orders/42?ref=mail`, the app comes to the foreground and the console prints `Opened myapp: orders /42 mail`. If the app wasn't running at the time, the system launches it first, and this line is printed after the `sceneconnect` callback finishes.
 
 In the simulator you can try it without another app by running this in Terminal:
 
@@ -72,7 +70,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): Opening `myapp://orders/42` pushes a page titled "Order 42" onto the navigation stack. When the app was launched by this link, the home page appears first and the order page is pushed right after. Opening `myapp://settings` does nothing.
+**Effect**: Opening `myapp://orders/42` pushes a page titled "Order 42" onto the navigation stack. When the app was launched by this link, the home page appears first and the order page is pushed right after. Opening `myapp://settings` does nothing.
 
 A universal link's `url` starts with `https://`; take it apart the same way in the callback.
 

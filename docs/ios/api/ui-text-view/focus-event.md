@@ -19,9 +19,9 @@ input.addEventListener('focus', (event) => { })
 
 ## 什么时候派发
 
-- 用户点它时派发。**未在模拟器验证。**
-- 代码调 `becomeFirstResponder()` 成功时派发（实测）。
-- [`isEditable`](iseditable.md) 是 `false` 时，`becomeFirstResponder()` 仍然返回 `true`，但不派发 `focus`（实测，量的时候没有键盘）。
+- 用户点它时派发。
+- 代码调 `becomeFirstResponder()` 成功时派发。
+- [`isEditable`](iseditable.md) 是 `false` 时，`becomeFirstResponder()` 仍然返回 `true`，但不派发 `focus`。
 - 回调不是在事件发生的那一刻同步执行，而是稍后执行，见[回调的执行时机](../ui-control.md#回调的执行时机)。
 - 回调里抛出异常不影响多行输入，同一事件的其他回调照常执行。
 

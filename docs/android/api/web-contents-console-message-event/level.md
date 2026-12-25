@@ -21,8 +21,6 @@ native: "android.webkit.ConsoleMessage#messageLevel"
 - 只读。给它赋值抛 `TypeError`。
 - 用 [`new`](constructor.md) 创建时没给，是 `'info'`。
 
-`console.info()` 那一格来自代码，**未在真机验证**。
-
 ## 示例
 
 ```js

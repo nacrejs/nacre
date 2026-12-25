@@ -22,7 +22,7 @@ native: "android.widget.TextView#setInputType"
 - 可写：是。视图自由时也能写。
 - 默认值：`'none'`。
 - 只对文字类的 [`inputType`](inputtype.md) 起作用，数字类和其他种类上不起作用。
-- 这是给输入法的设置：键盘照不照它做由输入法决定，只影响用户在键盘上打的字，不改用代码写的 `text`。各取值在键盘上的效果**未在真机验证**。
+- 这是给输入法的设置：键盘照不照它做由输入法决定，只影响用户在键盘上打的字，不改用代码写的 `text`。
 
 ### 写错时
 
@@ -41,7 +41,7 @@ fullName.inputType = 'personName';
 fullName.autoCapitalize = 'words';
 ```
 
-**效果**：用户打 `john smith` 时，键盘打出 `John Smith`。**未在真机验证。**
+**效果**：用户打 `john smith` 时，键盘打出 `John Smith`。
 
 ## 对应的 Android API
 

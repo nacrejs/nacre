@@ -33,7 +33,7 @@ The argument is neither a view controller nor `null`.
 
 - When adding, you do not call it yourself: [`addChildViewController()`](addchildviewcontroller.md) calls `willMoveToParentViewController(parent)` automatically.
 - When removing, **call `willMoveToParentViewController(null)` yourself**, before [`removeFromParentViewController()`](removefromparentviewcontroller.md).
-- This notification is sent to the system; JS cannot receive it, and the view controller has no corresponding event. The consequences of leaving it out are **not verified in the simulator**.
+- This notification is sent to the system; JS cannot receive it, and the view controller has no corresponding event.
 
 ## Examples
 

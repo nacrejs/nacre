@@ -98,8 +98,6 @@ In a vertical arrangement, the cross axis is horizontal:
 | `'trailing'` (`'bottom'`) | Items aligned to the trailing edge. In left-to-right languages, the right |
 | `'firstBaseline'`, `'lastBaseline'` | No effect. To compute spacing from baselines in a vertical arrangement, use `isBaselineRelativeArrangement` |
 
-The effect of `'fill'` was checked in the acceptance tests. The effects of the other values are **not verified in the simulator**.
-
 ### Two aliases
 
 `'top'` and `'leading'` are the same value, and so are `'bottom'` and `'trailing'`. Either name can be written; they always read back as `'leading'` and `'trailing'`.
@@ -141,7 +139,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The three color blocks are 20, 44, and 32 pt tall, and their center lines are on the same horizontal line. **Not verified in the simulator.**
+**Effect**: The three color blocks are 20, 44, and 32 pt tall, and their center lines are on the same horizontal line.
 
 ## Corresponding iOS API
 

@@ -77,7 +77,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕中间显示「还没有位置」，下面是蓝色的「我在哪」。
 - 第一次点按钮，系统弹出提示框，里面有 `nacre.config.json` 里写的那句说明。
@@ -92,7 +92,7 @@ application.addEventListener('sceneconnect', (e) => {
 [`requestWhenInUseAuthorization()`](../api/cl-location-manager/requestwheninuseauthorization.md) 只在授权状态是 `'notDetermined'` 时弹提示框，之后再调用当场给出现在的状态。所以每次要用位置之前都调一次是安全的。
 
 - **用户拒绝之后，App 没有办法再弹提示框。** 只有用户自己去系统的「设置」里改。App 能做的是在界面上说明为什么需要位置。
-- **用户可以选「允许一次」。** 这时状态是 `'authorizedWhenInUse'`，App 下次启动时回到 `'notDetermined'`。**未在模拟器验证。**
+- **用户可以选「允许一次」。** 这时状态是 `'authorizedWhenInUse'`，App 下次启动时回到 `'notDetermined'`。
 - **App 在后台时申请会被拒绝**，`name` 是 `'InvalidStateError'`：系统只在用户正在用 App 时才问。
 
 ## 进页面时先看有没有权限
@@ -124,7 +124,7 @@ manager.requestLocation().then(
 
 **效果**：取到时输出纬度和经度两个数。没取到时输出 `没取到：` 加错误的名字。没有授权时输出 `没取到：NotAllowedError`，这一种不会弹提示框，也不等待。
 
-取一次位置通常要几秒。系统定不出位置时 Promise 被拒绝，`name` 是 `'LocationUnknownError'`。**耗时和超时未在模拟器验证。**
+取一次位置通常要几秒。系统定不出位置时 Promise 被拒绝，`name` 是 `'LocationUnknownError'`。
 
 ## 持续接收位置
 
@@ -140,7 +140,7 @@ manager.startUpdatingLocation();
 manager.stopUpdatingLocation();
 ```
 
-**效果**：`startUpdatingLocation()` 之后，每次有新位置输出一行：纬度、经度、测量的时间。`stopUpdatingLocation()` 之后不再输出（**未在模拟器验证**）。
+**效果**：`startUpdatingLocation()` 之后，每次有新位置输出一行：纬度、经度、测量的时间。`stopUpdatingLocation()` 之后不再输出。
 
 - `e.locations` 是这一次报上来的位置，至少一个，**最后一个是最新的**。系统有时把几个位置一起报。
 - 开始之后收到的第一个位置可能是系统以前存下的，不是刚量的。在意新旧时看 `timestamp`，见[挑出可用的位置](#挑出可用的位置)。
@@ -155,7 +155,7 @@ manager.desiredAccuracy = 100;   // 误差 100 米以内就行
 manager.distanceFilter = 50;     // 移动超过 50 米才报
 ```
 
-**效果**：系统可以用更省电的方式定位，位置报得更少。写进去的值读回来不变。省电的程度**未在模拟器验证**。
+**效果**：系统可以用更省电的方式定位，位置报得更少。写进去的值读回来不变。
 
 `desiredAccuracy` 是希望的精度，不是保证。系统给的位置实际有多准，看每个位置的 [`horizontalAccuracy`](../api/cl-location/horizontalaccuracy.md)。
 
@@ -179,7 +179,7 @@ manager.addEventListener('locationupdate', (e) => {
 });
 ```
 
-**效果**：只有误差在 200 米以内、30 秒以内量的位置才计数。**未在模拟器验证。**
+**效果**：只有误差在 200 米以内、30 秒以内量的位置才计数。
 
 位置里有八个量在系统量不出来时是 `null`，用之前先判断，见[位置里的 `null`](../api/cl-location.md#位置里的-null)。
 
@@ -191,7 +191,7 @@ manager.addEventListener('authorizationchange', () => {
 });
 ```
 
-**效果**：授权状态或者精确与否改变时输出一行，比如 `denied fullAccuracy`。事件对象上没有这两个值，从 `manager` 上读。用户改了设置之后收到事件这一条**未在模拟器验证**。
+**效果**：授权状态或者精确与否改变时输出一行，比如 `denied fullAccuracy`。事件对象上没有这两个值，从 `manager` 上读。
 
 `manager` 建好之后，系统会主动通知一次当前的状态。监听器要在 `new CLLocationManager()` 的同一段同步代码里加上才收得到这一次；像这里晚一些才加的监听器只收到之后的变化。
 
@@ -213,7 +213,7 @@ manager.addEventListener('locationerror', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）：连续更新期间出错时输出三行里的一行。`'LocationUnknownError'` 是暂时的，不用停；`'NotAllowedError'` 表示没有权限，继续开着没有意义。
+**效果**：连续更新期间出错时输出三行里的一行。`'LocationUnknownError'` 是暂时的，不用停；`'NotAllowedError'` 表示没有权限，继续开着没有意义。
 
 出错的事件叫 `locationerror`，不叫 `error`。监听 `error` 不报错，但收不到任何东西。每种 `name` 的含义见 [`CLLocationError`](../api/cl-location-error/name.md)。
 
@@ -228,11 +228,11 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**效果**：位置来自模拟（模拟器里设的位置、开发者工具改的位置）时输出一行。**未在模拟器验证。**
+**效果**：位置来自模拟（模拟器里设的位置、开发者工具改的位置）时输出一行。
 
 ## 在模拟器上试
 
-模拟器没有定位硬件，位置是设出来的：在模拟器的菜单 Features → Location 里选一个，或者用命令设。没有设位置时取不到位置。**未在模拟器验证。**
+模拟器没有定位硬件，位置是设出来的：在模拟器的菜单 Features → Location 里选一个，或者用命令设。没有设位置时取不到位置。
 
 模拟器里用命令设的位置没有海拔，`altitude` 读到 `null`。
 

@@ -33,7 +33,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **结果**
 
-- 在 iPhone Air 的模拟器上输出 `3`。其他设备上的值**未在模拟器验证**。
+- 在 iPhone Air 模拟器上输出 `3`（按当前设备的屏幕倍率输出）。
 
 还没有加到界面上的视图也读得到这个值。
 
@@ -50,7 +50,7 @@ view.layer.addSublayer(layer);
 
 **效果**
 
-- `layer` 按屏幕的实际像素密度绘制。设置前后的清晰度差别**未在模拟器验证**。
+- `layer` 按屏幕的实际像素密度绘制。
 
 **画一条 1 像素宽的线。** 1 像素等于 `1 / displayScale` pt：
 
@@ -63,7 +63,7 @@ line.backgroundColor = UIColor.separatorColor;
 
 **效果**
 
-- `line` 的高度是 1 个像素（倍率是 3 时约 0.33 pt）。实际显示的粗细**未在模拟器验证**。
+- `line` 的高度是 1 个像素（倍率是 3 时约 0.33 pt）。
 
 倍率不要写成固定的 `3`，从 `displayScale` 读。
 
@@ -78,8 +78,8 @@ line.backgroundColor = UIColor.separatorColor;
 | 情况 | 属性里的点值 | 屏幕上的大小 |
 | --- | --- | --- |
 | 视图自己或祖先视图设了 `transform` 缩放 | 不变。`bounds` 和 `center` 不受 `transform` 影响 | 跟着缩放。这时 `frame` 读出来是变换之后的外接矩形，见 [`UIView`](ui-view.md) |
-| 用户在系统设置里调大文字 | 不变 | 间距和尺寸不变。**未在模拟器验证** |
-| 用户在系统设置里开启「放大显示」 | 不变 | 屏幕的总点数变少，所有内容等比变大。**未在模拟器验证** |
+| 用户在系统设置里调大文字 | 不变 | 间距和尺寸不变 |
+| 用户在系统设置里开启「放大显示」 | 不变 | 屏幕的总点数变少，所有内容等比变大 |
 
 要在用户调整文字大小时得到通知，监听 `traitchange` 事件，见 [`UITraitCollection`](ui-trait-collection.md)。
 

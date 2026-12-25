@@ -33,7 +33,7 @@ content.sound = UNNotificationSound.defaultSound;
 console.log(content.sound === UNNotificationSound.defaultSound);
 ```
 
-**结果**：输出 `true`。用这份内容发的通知送达时播放系统默认的通知声音（**未在模拟器验证**）。
+**结果**：输出 `true`。用这份内容发的通知送达时播放系统默认的通知声音。
 
 ## 对应的 iOS API
 

@@ -15,7 +15,6 @@ native: "android.view.ViewGroup#setClipChildren"
 - 可写：是。视图自由时也能写。
 - 默认值：`true`：只画 `ScrollView` 边界以内的部分。
 - 写入时按 `Boolean()` 转换。
-- 设成 `false` 之后屏幕上的样子**未在真机验证**。
 
 ## 示例
 

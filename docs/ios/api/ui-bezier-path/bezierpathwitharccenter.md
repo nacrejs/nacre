@@ -33,7 +33,7 @@ UIBezierPath.bezierPathWithArcCenter(center, { radius, startAngle, endAngle, clo
 
 **`options.clockwise`**
 
-布尔，必填。`true` 沿屏幕上的顺时针方向从起始角度画到结束角度；`false` 沿逆时针方向。同样的两个角度，两种走法得到一个圆上互补的两段弧。**两种走向在屏幕上的样子未在模拟器验证。**
+布尔，必填。`true` 沿屏幕上的顺时针方向从起始角度画到结束角度；`false` 沿逆时针方向。同样的两个角度，两种走法得到一个圆上互补的两段弧。
 
 四个选项都没有默认值。
 

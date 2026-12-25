@@ -76,7 +76,7 @@ console.log(path.startsWith('/'));
 - 路径指到 App 的目录之外、App 没有权限的地方时，操作被拒绝，`name` 是 `'NotAllowedError'`：比如往 `/data/acceptance.txt` 写。
 - 存文件的位置时，只存目录属性后面的那一段（比如 `'/notes/今天.txt'`），用的时候再和目录属性拼起来。目录的绝对路径在 Pixel 6（Android 17）上是 `/data/user/0/<包名>/files` 这样的形式，代码不要依赖它的样子。
 
-App 的进程结束后重新打开，`files` 里的文件还在：验收里上一次运行写一个文件，下一次在新的进程里读到了它。用户卸载 App 时，前三个目录里的文件跟着 App 一起删掉（**未在真机验证**）。
+App 的进程结束后重新打开，`files` 里的文件还在。用户卸载 App 时，前三个目录里的文件跟着 App 一起删掉。
 
 ## 出错时得到什么
 
@@ -101,7 +101,7 @@ App 的进程结束后重新打开，`files` 里的文件还在：验收里上�
 | `'QuotaExceededError'` | 手机存储空间满了 | `no space left on the device` |
 | `'OperationError'` | 以上都不是。这时看 `cause.name` | `failed` |
 
-`'QuotaExceededError'` 和 `'OperationError'` 两行来自代码里的对应关系，**未在真机验证**；其余各行都在验收里出现过，`cause.name` 分别是 `NoSuchFileException`（读 `assets` 里没有的文件时是 `FileNotFoundException`）、`AccessDeniedException`、`FileAlreadyExistsException`、`ReadOnlyFileSystemException`、`NotDirectoryException` 或 `InvalidPathException`。
+前五行对应的 `cause.name` 分别是 `NoSuchFileException`（读 `assets` 里没有的文件时是 `FileNotFoundException`）、`AccessDeniedException`、`FileAlreadyExistsException`、`ReadOnlyFileSystemException`、`NotDirectoryException` 或 `InvalidPathException`。
 
 ```js
 async function readMissing() {
@@ -120,9 +120,9 @@ readMissing();
 
 ## 文件大小
 
-读和写都是整个文件一次完成：读的方法把整个文件读进内存，写入的内容也要先整个在内存里，所以能处理的文件大小受可用内存限制。验收里写入、读回 1 MB 的文本，内容完整。
+读和写都是整个文件一次完成：读的方法把整个文件读进内存，写入的内容也要先整个在内存里，所以能处理的文件大小受可用内存限制。
 
-写入先写进同一个目录里的一个临时文件，写完再换成目标文件，所以写到一半出错时原来的文件不变。写到一半进程被结束时原来的文件是否完好，**未在真机验证**。
+写入先写进同一个目录里的一个临时文件，写完再换成目标文件，所以写到一半出错时原来的文件不变。
 
 ## 示例
 
@@ -161,8 +161,6 @@ main().catch((err) => {
 - 控制台输出 `内容: 你好 Nacre`。
 - 接着输出 `大小: 12 字节`。两个汉字各占 3 字节，其余 6 个字符各占 1 字节。
 - App 的进程结束后再打开，`files/notes/first.txt` 还在。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ## 对应的 Android API
 

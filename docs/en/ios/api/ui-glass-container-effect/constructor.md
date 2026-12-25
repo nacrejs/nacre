@@ -33,7 +33,7 @@ const groupView = new UIVisualEffectView(group);
 groupView.frame = new CGRect(40, 420, 300, 60);
 ```
 
-**Effect**: gives a 300 × 60 pt effect view. Glass effect views placed in its `contentView` are drawn as a group. **Not verified in the simulator.**
+**Effect**: gives a 300 × 60 pt effect view. Glass effect views placed in its `contentView` are drawn as a group.
 
 ## Corresponding iOS API
 

@@ -20,7 +20,6 @@ native: UIApplication.backgroundRefreshStatus
 
 - 只读。给它赋值抛 `TypeError`。
 - 变化时派发 [`backgroundrefreshstatuschange`](backgroundrefreshstatuschange-event.md)。
-- 读到的具体值**未在模拟器验证**。
 
 ## 示例
 

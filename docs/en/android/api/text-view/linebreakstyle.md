@@ -27,7 +27,6 @@ One of the strings below:
 - Default: `'none'`.
 - `'noBreak'` and `'auto'` don't exist on Android 13 and 14; writing them there is a misspelled name.
 - It decides where lines can break; which of those places are used is decided by [`breakStrategy`](breakstrategy.md).
-- Apart from `'loose'` and `'strict'`, the on-screen effect of each value is **not verified on a device**.
 
 ### Invalid values
 

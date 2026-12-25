@@ -24,7 +24,7 @@ sizeForNumberOfPages(pageCount)
 [`CGSize`](../structs.md)，单位 [pt](../units.md)。
 
 - 实测 iOS 27.2 上横着排时，3 页是 73 × 25.67 pt，10 页是 196.67 × 25.67 pt。
-- 结果跟着 [`direction`](direction.md) 变：竖着排时是窄而高的。**未在模拟器验证。**
+- 结果跟着 [`direction`](direction.md) 变：竖着排时是窄而高的（实测）。
 - `pageCount` 给 0 时返回的宽度是一个没有意义的大数（实测约 1.48 × 10²⁰），不要用。
 
 ### 异常

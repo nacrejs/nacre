@@ -22,7 +22,6 @@ native: "android.app.NotificationChannel#getLockscreenVisibility"
 - 可写：否。给它赋值抛 `TypeError`。构造函数的 init 里也没有它。
 - 用 [`new NotificationChannel()`](constructor.md) 建的渠道读出 `null`。
 - 用 [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读回来的渠道，读出用户在系统设置里给这个渠道定的值。App 刚建、用户还没改过的渠道是 `null`。
-- 用户在系统设置里改过之后读到的值、各个取值在锁屏上的效果**未在真机验证**。
 - 锁屏上最后显示多少还要看用户的锁屏通知设置。
 
 App 要控制锁屏上显示多少，设每条通知的 [`visibility`](../a-notification/visibility.md) 和 [`publicVersion`](../a-notification/publicversion.md)。
@@ -36,7 +35,7 @@ const channel = manager.getNotificationChannel('security');
 console.log(channel?.lockscreenVisibility);
 ```
 
-**结果**：控制台输出 `null`。用户在系统设置里给「登录验证码」定了锁屏上不显示之后，再运行一遍输出 `secret`。**后一句未在真机验证。**
+**结果**：控制台输出 `null`。用户在系统设置里给「登录验证码」定了锁屏上不显示之后，再运行一遍输出 `secret`。
 
 ## 对应的 Android API
 

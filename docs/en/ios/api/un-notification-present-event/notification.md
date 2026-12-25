@@ -23,7 +23,7 @@ center.addEventListener('notification', (e) => {
 });
 ```
 
-**Effect**: when a notification arrives while the app is in the foreground, prints `新消息` and the notification body. **Not verified in the simulator.**
+**Effect**: when a notification arrives while the app is in the foreground, prints `新消息` and the notification body.
 
 ## Corresponding iOS API
 

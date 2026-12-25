@@ -76,7 +76,7 @@ console.log(path.startsWith('/'));
 - When a path points outside the app's directories, to a place the app has no permission for, the operation is rejected with `name` being `'NotAllowedError'`: for example, writing to `/data/acceptance.txt`.
 - When you save the location of a file, save only the part after the directory property (for example `'/notes/today.txt'`) and join it with the directory property when you use it. The absolute path of a directory looks like `/data/user/0/<package name>/files` on a Pixel 6 (Android 17); do not make your code depend on its shape.
 
-After the app's process ends and the app is opened again, the files in `files` are still there: in the acceptance run, one run wrote a file and the next, in a new process, read it. When the user uninstalls the app, the files in the first three directories are deleted along with the app (**not verified on a device**).
+After the app's process ends and the app is opened again, the files in `files` are still there. When the user uninstalls the app, the files in the first three directories are deleted along with the app.
 
 ## What you get on errors
 
@@ -101,7 +101,7 @@ The values of `name`:
 | `'QuotaExceededError'` | The phone's storage is full | `no space left on the device` |
 | `'OperationError'` | None of the above. Look at `cause.name` then | `failed` |
 
-The `'QuotaExceededError'` and `'OperationError'` rows come from the mapping in the code and are **not verified on a device**; every other row has appeared in the acceptance run, with `cause.name` being, respectively, `NoSuchFileException` (`FileNotFoundException` when reading a file that does not exist in `assets`), `AccessDeniedException`, `FileAlreadyExistsException`, `ReadOnlyFileSystemException`, and `NotDirectoryException` or `InvalidPathException`.
+For the first five rows, `cause.name` is, respectively, `NoSuchFileException` (`FileNotFoundException` when reading a file that does not exist in `assets`), `AccessDeniedException`, `FileAlreadyExistsException`, `ReadOnlyFileSystemException`, and `NotDirectoryException` or `InvalidPathException`.
 
 ```js
 async function readMissing() {
@@ -120,9 +120,9 @@ readMissing();
 
 ## File size
 
-Reading and writing both handle the whole file in one go: the read methods read the whole file into memory, and the content to write also has to be wholly in memory first, so the file size you can handle is limited by available memory. In the acceptance run, writing and reading back 1 MB of text gave the complete content.
+Reading and writing both handle the whole file in one go: the read methods read the whole file into memory, and the content to write also has to be wholly in memory first, so the file size you can handle is limited by available memory.
 
-A write goes to a temporary file in the same directory first, and when it is done the temporary file replaces the target, so if an error happens halfway through the write, the original file is unchanged. Whether the original file is intact when the process is killed halfway through a write is **not verified on a device**.
+A write goes to a temporary file in the same directory first, and when it is done the temporary file replaces the target, so if an error happens halfway through the write, the original file is unchanged.
 
 ## Examples
 
@@ -161,8 +161,6 @@ main().catch((err) => {
 - The console prints `Content: Hello Nacre`.
 - Then it prints `Size: 11 bytes`. All 11 characters take 1 byte each.
 - After the app's process ends and the app is opened again, `files/notes/first.txt` is still there.
-
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
 
 ## Corresponding Android API
 

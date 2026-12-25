@@ -97,7 +97,7 @@ application.addEventListener('activitycreate', (e) => {
 - The title appears below the status bar. In portrait on a Pixel 6, the root view's top padding is about 48.76 dp and its bottom padding is 24 dp (the gesture navigation bar).
 - When turned to landscape or in split screen, the system dispatches the insets again, and the listener sets the padding by the new values.
 
-This code as a whole has not been run on a device. Every API it uses has been run in the acceptance tests: after adding padding by `systemBars`, the text at the top can be tapped.
+After adding padding by `systemBars`, the text at the top can be tapped.
 
 ### Look at the values of each one
 

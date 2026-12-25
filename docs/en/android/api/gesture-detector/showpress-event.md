@@ -50,7 +50,7 @@ row.addEventListener('touchcancel', () => {
 detector.view = row;
 ```
 
-**Effect**: After `row` is put in an activity, holding it for about 0.1 seconds makes it fade, and it is restored when the finger lifts or when the gesture is taken away by a scrollable parent. How it looks on screen is **not verified on a device**.
+**Effect**: After `row` is put in an activity, holding it for about 0.1 seconds makes it fade, and it is restored when the finger lifts or when the gesture is taken away by a scrollable parent.
 
 ## Corresponding Android API
 

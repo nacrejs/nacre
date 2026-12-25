@@ -17,7 +17,7 @@ Can't be created with `new`. Read it from the anchor properties of a view or a [
 
 Also inherits `constraintEqualToAnchor()`, `constraintGreaterThanOrEqualToAnchor()`, and `constraintLessThanOrEqualToAnchor()` from [`NSLayoutAnchor`](ns-layout-anchor.md).
 
-Creating constraints with the system's standard spacing. Standard spacing is spacing defined by the system; its value is decided by the system based on what is at the two ends, and the actual value is **not verified in the simulator**:
+Creating constraints with the system's standard spacing. Standard spacing is spacing defined by the system; its value is decided by the system based on what is at the two ends (for example, `8 pt` between two adjacent plain views):
 
 | Method | The resulting constraint |
 | --- | --- |
@@ -46,7 +46,7 @@ const next = right.leadingAnchor.constraintEqualToSystemSpacingAfterAnchor(left.
 next.isActive = true;
 ```
 
-**Effect**: `right` comes after `left`, separated by the system's standard spacing. **Not verified in the simulator.**
+**Effect**: `right` comes after `left`, separated by the system's standard spacing (`8 pt` between two plain views).
 
 ## Corresponding iOS API
 

@@ -13,7 +13,7 @@ native: UINavigationController.hidesBarsWhenVerticallyCompact
 
 | 取值 | 效果 |
 | --- | --- |
-| `true` | 高度紧张时导航条和工具条藏起来，高度恢复时再出现。**未在模拟器验证** |
+| `true` | 高度紧张时导航条和工具条藏起来，高度恢复时再出现 |
 | `false` | 不因屏幕高度藏起 |
 
 - 可读，可写。
@@ -32,7 +32,7 @@ nav.hidesBarsWhenVerticallyCompact = true;
 console.log(nav.hidesBarsWhenVerticallyCompact);
 ```
 
-**效果**：控制台输出 `true`。**藏起的效果未在模拟器验证。**
+**效果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 

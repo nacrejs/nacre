@@ -14,8 +14,7 @@ native: "android.widget.TextView#setTextColor"
 - 可读：是。读回的是写进去的字符串，大小写和空格都不变：写 `'#369'` 读回 `'#369'`。
 - 可写：是。视图自由时也能写。
 - 默认值：`'#000000de'`，不透明度约 87% 的黑色。
-- 颜色是一个固定的值：不随系统的深色模式变化，视图禁用（[`isEnabled`](../view/isenabled.md) 是 `false`）时也不会自动变浅。要跟着深色模式换颜色，在页面的 [`configurationchange`](../activity/configurationchange-event.md) 事件里重新写。视图禁用时不变浅这一点**未在真机验证**。
-- 屏幕上的颜色**未在真机验证**。
+- 颜色是一个固定的值：不随系统的深色模式变化，视图禁用（[`isEnabled`](../view/isenabled.md) 是 `false`）时也不会自动变浅。要跟着深色模式换颜色，在页面的 [`configurationchange`](../activity/configurationchange-event.md) 事件里重新写。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ label.textColor = '#666666';
 console.log(label.textColor);
 ```
 
-**结果**：控制台输出 `#666666`。放进页面后文字是灰色的，屏幕上的颜色**未在真机验证**。
+**结果**：控制台输出 `#666666`。放进页面后文字是灰色的。
 
 ```js
 const hint = new TextView();

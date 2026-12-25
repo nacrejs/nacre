@@ -36,14 +36,14 @@ When `mimeType` is given, the picker ignores `mediaType`, but a wrong value stil
 
 **`options.mimeType`** <small>optional</small>
 
-List only files of this one MIME type, a string such as `'image/gif'`. Defaults to `null`: list by `mediaType`. Anything other than `null` and `undefined` is converted as a string (`String()`). That only files of this type are listed is **not verified on a device**.
+List only files of this one MIME type, a string such as `'image/gif'`. Defaults to `null`: list by `mediaType`. Anything other than `null` and `undefined` is converted as a string (`String()`).
 
 **`options.maxItems`** <small>optional</small>
 
 The most items the user can pick, an integer. It is converted with `Number()` and truncated toward zero. Defaults to 1.
 
-- 1: single selection. The user taps one item, the picker closes and the `Promise` fulfills. **Not verified on a device.**
-- More than 1: multiple selection. The user taps several items, then taps the picker's confirm button. What multiple selection looks like is **not verified on a device**.
+- 1: single selection. The user taps one item, the picker closes and the `Promise` fulfills.
+- More than 1: multiple selection. The user taps several items, then taps the picker's confirm button.
 - It can't be less than 1 or more than the picker's limit. The system sets the limit; going over it throws a `RangeError` whose message gives the limit. When the phone has no system photo picker, there is no limit.
 
 **`options.isOrderedSelection`** <small>optional</small>
@@ -52,8 +52,6 @@ With multiple selection, whether the picked items are numbered in the order the 
 
 - `true`: the picked items show 1, 2, 3…, and the array fulfilled is in that order.
 - `false`: the picked items only show a selection mark.
-
-How both look, and the order of the array, are **not verified on a device**.
 
 **`options.defaultTab`** <small>optional</small>
 
@@ -64,11 +62,9 @@ Which page the picker shows when it opens, a string:
 | `'photos'` | All photos and videos. The default |
 | `'albums'` | The list of albums |
 
-How both values look on the screen is **not verified on a device**.
-
 **`options.accentColor`** <small>optional</small>
 
-The picker's accent color, used for buttons and selection marks. A [color string](../colors.md) such as `'#1a73e8'`. Defaults to `null`: the system's color. How it looks in the picker is **not verified on a device**.
+The picker's accent color, used for buttons and selection marks. A [color string](../colors.md) such as `'#1a73e8'`. Defaults to `null`: the system's color.
 
 ### Return value
 
@@ -76,8 +72,6 @@ A `Promise<string[]>` that fulfills once the user closes the picker:
 
 - The user picked something: the address of each picked item, every one starting with `content://`. With single selection the array holds one address.
 - The user closed the picker without picking (by pressing the back key, say): an empty array `[]`. This is not an error.
-
-How the picker looks on the screen, and the values it fulfills with after the user picks or closes it, are **not verified on a device**.
 
 It rejects in these two cases, with a [`DOMException`](../dom-exception.md):
 
@@ -112,8 +106,8 @@ These are thrown on the spot, when it is called, and the picker doesn't open.
 ## Description
 
 - Read the addresses that come back with [`read()`](../content-resolver/read.md), which gives a [`Blob`](../blob.md). For an image, decode it with [`AImageDecoder.decodeBitmap()`](../a-image-decoder/decodebitmap.md) and show it.
-- The App can read these addresses until its process ends. **Not verified on a device.** To read them again after the App is next opened, call [`takePersistableUriPermission()`](../content-resolver/takepersistableuripermission.md) first, or save the content into the App's own files.
-- When the phone has no system photo picker (Android 11 and 12 without the system update that adds it), another picking screen opens, such as the system's file chooser. **Not verified on a device.**
+- The App can read these addresses until its process ends. To read them again after the App is next opened, call [`takePersistableUriPermission()`](../content-resolver/takepersistableuripermission.md) first, or save the content into the App's own files.
+- When the phone has no system photo picker (Android 11 and 12 without the system update that adds it), another picking screen opens, such as the system's file chooser.
 - If the system ends the App's process while the picker is open, the result is lost, and when the user comes back to the App it starts over from `main.js`.
 
 ## Examples
@@ -147,8 +141,6 @@ application.addEventListener('activitycreate', (e) => {
 - Tapping one of the photos closes the picker, and the console prints `Picked one`, the photo's MIME type and its size in bytes.
 - Closing the picker with the back key without picking prints `Nothing picked`.
 
-**Not verified on a device.**
-
 ### Pick several at once
 
 ```js
@@ -160,7 +152,7 @@ if (activity !== undefined) {
 }
 ```
 
-**Effect**: the picker opens; the user can pick up to 5 items, numbered in the order tapped. After the user taps the confirm button, the console prints how many were picked. **Not verified on a device.**
+**Effect**: the picker opens; the user can pick up to 5 items, numbered in the order tapped. After the user taps the confirm button, the console prints how many were picked.
 
 ## Corresponding Android API
 

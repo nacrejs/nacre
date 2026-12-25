@@ -16,7 +16,6 @@ native: "android.view.View#setVerticalFadingEdgeEnabled"
 - 默认值：`false`。
 - 写入时按 `Boolean()` 转换。
 - 渐隐的长度是 [`fadingEdgeLength`](fadingedgelength.md)。
-- 屏幕上的样子**未在真机验证**。
 
 ## 示例
 
@@ -26,7 +25,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**效果**：`scroller` 放进页面后，还能往下滚时，内容在底边的 32 dp 里渐渐变淡；滚过顶部之后上边也一样。**未在真机验证。**
+**效果**：`scroller` 放进页面后，还能往下滚时，内容在底边的 32 dp 里渐渐变淡；滚过顶部之后上边也一样。
 
 ## 对应的 Android API
 

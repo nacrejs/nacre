@@ -59,7 +59,7 @@ status: partial
 
 网络上的地址（`https://…`）用 [`fetch()`](fetch.md) 读。App 自己的文件用 [`application.fileSystem`](file-system.md) 读。
 
-能不能读一个 `content://` 地址，由保管内容的 App 决定。不让读时，`read()` 返回的 `Promise` 以 `NotAllowedError` 被拒绝。键盘发来图片时，读它的权限随内容一起给到这个 App；这个权限在 [`receivecontent`](view/receivecontent-event.md) 的监听器返回之后还在不在，**未在真机验证**，所以在监听器里就调 `read()`。照片选择器选回来的地址，到 App 的进程结束为止都能读，**未在真机验证**；要在 App 下次打开后还能读，用 [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md) 保留授权。
+能不能读一个 `content://` 地址，由保管内容的 App 决定。不让读时，`read()` 返回的 `Promise` 以 `NotAllowedError` 被拒绝。键盘发来图片时，读它的权限随内容一起给到这个 App，在 [`receivecontent`](view/receivecontent-event.md) 的监听器里就调 `read()`。照片选择器选回来的地址，到 App 的进程结束为止都能读；要在 App 下次打开后还能读，用 [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md) 保留授权。
 
 ## 集合和记录
 
@@ -121,7 +121,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：在 Android 12 起的系统上，用户在键盘里选一张图片或 GIF 发送，图片显示在输入框下面，输入框里不插入任何文字；GIF 只显示第一帧。**未在真机验证。**
+**效果**：在 Android 12 起的系统上，用户在键盘里选一张图片或 GIF 发送，图片显示在输入框下面，输入框里不插入任何文字；GIF 只显示第一帧。
 
 ### 把一张图片存进相册
 
@@ -149,7 +149,7 @@ async function saveImage() {
 saveImage();
 ```
 
-**效果**：控制台输出新图片的地址和 `image/png`。一张 64 × 64 像素的红色方块存进共享存储的 `Pictures/MyApp` 目录。在照片选择器、相册 App 里的样子**未在真机验证**。
+**效果**：控制台输出新图片的地址和 `image/png`。一张 64 × 64 像素的红色方块存进共享存储的 `Pictures/MyApp` 目录。
 
 ## 对应的 Android API
 

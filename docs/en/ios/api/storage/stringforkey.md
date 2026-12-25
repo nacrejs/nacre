@@ -24,7 +24,7 @@ The key name, a string.
 A string, or `null`.
 
 - Returns `null` when the key does not exist.
-- What it returns when the stored value is not a string is **not verified in the simulator**.
+- Converts a stored number to a string (for example, `42` returns `'42'`), and returns `null` for objects (verified in the simulator and on a device).
 
 ### Exceptions
 

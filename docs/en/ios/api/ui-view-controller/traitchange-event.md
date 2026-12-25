@@ -39,7 +39,7 @@ page.addEventListener('traitchange', (event) => {
 page.overrideUserInterfaceStyle = 'dark';
 ```
 
-**Effect**: When the view controller is on screen and was light, prints `light → dark`. **Not verified in the simulator.**
+**Effect**: When the view controller is on screen and changes from light to dark, the `traitchange` callback reads the updated `userInterfaceStyle` `'dark'` (measured).
 
 ## Corresponding iOS API
 

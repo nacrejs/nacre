@@ -25,7 +25,7 @@ A `Promise` that fulfills with `undefined` once the system accepts the request. 
 
 - If the identifier matches an existing one, that one is replaced.
 - The system limits how many pending notifications it holds for one app at a time; Apple's documentation does not give the number.
-- When the user has not allowed notifications, the promise is rejected with `name` `'NotAllowedError'`. **Not verified in the simulator.**
+- When the user has not allowed notifications, the promise is rejected with `name` `'NotAllowedError'`.
 - For other rejections, see [Errors](../un-user-notification-center.md#errors).
 
 ### Exceptions
@@ -53,7 +53,7 @@ try {
 }
 ```
 
-**Effect** (**not verified in the simulator**): without `trigger`, the notification is delivered immediately, and the console logs `Handed to the system`. Whether it is shown while the app is in the foreground depends on [`foregroundPresentationOptions`](foregroundpresentationoptions.md). When the user has not allowed notifications, logs `Not sent: NotAllowedError`.
+**Effect**: without `trigger`, the notification is delivered immediately, and the console logs `Handed to the system`. Whether it is shown while the app is in the foreground depends on [`foregroundPresentationOptions`](foregroundpresentationoptions.md). When the user has not allowed notifications, logs `Not sent: NotAllowedError`.
 
 ## Corresponding iOS API
 

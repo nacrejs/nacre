@@ -43,7 +43,7 @@ An array of corner names; only the listed corners are rounded. To round all four
 
 **`options.cornerRadii`**
 
-A `CGSize`, given together with `byRoundingCorners`. `width` is the horizontal radius of the rounded corners and `height` is the vertical radius, in pt. When the two differ, the corner is an elliptical arc; **this shape is not verified in the simulator**.
+A `CGSize`, given together with `byRoundingCorners`. `width` is the horizontal radius of the rounded corners and `height` is the vertical radius, in pt. When the two differ, the corner is an elliptical arc.
 
 ### Return value
 
@@ -79,7 +79,7 @@ const tab = UIBezierPath.bezierPathWithRoundedRect(new CGRect(0, 0, 120, 60), {
 });
 ```
 
-**Result**: The top two corners are rounded with a radius of 12 pt, and the bottom two are square. **Not verified in the simulator.**
+**Result**: The top two corners are rounded with a radius of 12 pt, and the bottom two are square.
 
 ## Corresponding iOS API
 

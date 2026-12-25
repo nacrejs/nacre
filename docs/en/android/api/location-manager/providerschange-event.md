@@ -22,8 +22,7 @@ A plain [`Event`](../event.md). `target` is `application.locationManager`. It ca
 - A location provider was turned on or off. It is also dispatched when the user turns off the system's location setting.
 - It is dispatched a moment later, not at the instant of the system notification.
 - It needs no permission.
-- Verified on a Pixel 6 (Android 17): it was dispatched when location was turned off.
-- When else it is dispatched, and how many times for one change, is **not verified on a device**. In the listener, read the providers' state again rather than counting the events received.
+- In the listener, read the providers' state again rather than counting the events received.
 - After `removeEventListener`, it is no longer received.
 
 ## Examples

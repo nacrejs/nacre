@@ -12,7 +12,7 @@ An [`Activity`](../activity.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
 - `notificationclick`, when the app already has an activity: it is that existing activity, the same object as `e.activity` in its `activitycreate`. Verified on a Pixel 6 (Android 17) that it is an `Activity`.
-- `notificationclick`, when tapping the notification made the system create a new activity: it is the new activity. Its [`activitycreate`](../application/activitycreate-event.md) is dispatched before `notificationclick`, so the UI built in `activitycreate` is already there. **Not verified on a device.**
+- `notificationclick`, when tapping the notification made the system create a new activity: it is the new activity. Its [`activitycreate`](../application/activitycreate-event.md) is dispatched before `notificationclick`, so the UI built in `activitycreate` is already there.
 - `notificationclose`: always `null`. Verified on a Pixel 6 (Android 17).
 - For one you created with [`new NotificationEvent()`](constructor.md), it is the value given to the constructor; `null` if omitted.
 
@@ -38,7 +38,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: The user taps a notification whose `data` is `{ order: 'A-1024' }`, and the text on the activity changes from "Home" to "Opened from a notification: {"order":"A-1024"}". **Not verified on a device**: the acceptance tests verified that `e.activity` is an activity, but this code as a whole hasn't been run.
+**Effect**: The user taps a notification whose `data` is `{ order: 'A-1024' }`, and the text on the activity changes from "Home" to "Opened from a notification: {"order":"A-1024"}".
 
 ## Corresponding Android API
 

@@ -27,14 +27,13 @@ A string, one of these twelve:
 | `'inputPriority'` | The session doesn't set the quality; the camera's current format decides it |
 
 - Readable and writable.
-- The default is `'high'` (verified by testing).
+- The default is `'high'`.
 - Whether a preset can be used depends on the camera and outputs connected to the session. Ask with [`canSetSessionPreset()`](cansetsessionpreset.md) before writing.
 - It changes only when the app itself writes it, so there is no change event.
-- What each preset looks like in the preview layer is **not verified on a device**.
 
 ### Invalid values
 
-- Writing a name that isn't in the table: no exception; the console prints a warning listing all valid values, and `sessionPreset` keeps its previous value (verified by testing).
+- Writing a name that isn't in the table: no exception; the console prints a warning listing all valid values, and `sessionPreset` keeps its previous value.
 - Writing a preset that's in the table but can't be used right now (`canSetSessionPreset()` is `false`): throws `TypeError` with the message `sessionPreset "…" is not supported by this session's current inputs and outputs`, and the value is unchanged.
 
 ## Examples
@@ -47,7 +46,7 @@ if (session.canSetSessionPreset('medium')) {
 console.log(session.sessionPreset);
 ```
 
-**Result**: prints `medium` (verified by testing).
+**Result**: prints `medium`.
 
 ## Corresponding iOS API
 

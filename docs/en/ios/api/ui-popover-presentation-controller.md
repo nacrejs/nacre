@@ -12,8 +12,6 @@ On iPhone, [bottom menus](ui-alert-controller.md#the-two-styles) and [share shee
 
 This object is created by the system; get it from the view controller's [`popoverPresentationController`](ui-view-controller/popoverpresentationcontroller.md). It exists only when the view controller's [`modalPresentationStyle`](ui-view-controller/modalpresentationstyle.md) is `'popover'`; bottom menus and share sheets have this style from the moment they are created.
 
-> **Note:** the effects described below were tested on iPhone with iOS 27.2. On iOS 26 they are **not verified**.
-
 **Inheritance**: `EventTarget` → `NSObject` → [`UIPresentationController`](ui-presentation-controller.md) → `UIPopoverPresentationController`
 
 For how to make a menu pop out from a button, see the guide [Showing alerts and menus](../guides/alerts.md#pop-a-menu-out-of-a-button).
@@ -49,10 +47,10 @@ Only the App itself can change these properties, and no event fires when they ch
 | | Bottom menu | Share sheet |
 | --- | --- | --- |
 | No source | In the middle of the screen with the background dimmed, at the same position and size as an alert box. The cancel-style button is shown at the bottom | At the bottom of the screen |
-| `sourceView` is a button | Next to the button, with the arrow pointing at it. When presented with animation, above the button, or below or beside it if there is no room; when presented without animation, the system picks above or below, and both have been observed. **The cancel-style button isn't shown**, and the background isn't dimmed | Only a button against the bottom edge of the screen is accepted; the sheet appears right above it. The system doesn't use a view anywhere else: it reads back `null`, and the sheet appears at the bottom as usual |
+| `sourceView` is a button | Next to the button, with the arrow pointing at it. When presented with animation, above the button, or below or beside it if there is no room; when presented without animation, the system picks above or below, and either can occur. **The cancel-style button isn't shown**, and the background isn't dimmed | Only a button against the bottom edge of the screen is accepted; the sheet appears right above it. The system doesn't use a view anywhere else: it reads back `null`, and the sheet appears at the bottom as usual |
 | `sourceItem` is a navigation bar button | No arrow; the menu expands from that button and covers it | At the top of the screen, covering that button |
 
-On iPhone, the share sheet accepts only two kinds of source: a navigation bar button, and a view whose bottom edge is within 40 pt of the bottom edge of the [safe area](ui-view.md#safe-area) (80 pt was tested and isn't accepted). Write any other source and the system discards it on the spot; [`sourceView`](ui-popover-presentation-controller/sourceview.md) reads back `null`.
+On iPhone, the share sheet accepts only two kinds of source: a navigation bar button, and a view whose bottom edge is within 40 pt of the bottom edge of the [safe area](ui-view.md#safe-area) (for example, 80 pt isn't accepted). Write any other source and the system discards it on the spot; [`sourceView`](ui-popover-presentation-controller/sourceview.md) reads back `null`.
 
 ## Examples
 

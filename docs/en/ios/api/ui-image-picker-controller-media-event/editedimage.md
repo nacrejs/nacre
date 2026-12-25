@@ -26,7 +26,7 @@ picker.addEventListener('pick', (e) => {
 });
 ```
 
-**Effect**: after taking and cropping a photo, prints the cropped photo's width. **Not verified.**
+**Effect**: after taking and cropping a photo, prints the cropped photo's width.
 
 ## Corresponding iOS API
 

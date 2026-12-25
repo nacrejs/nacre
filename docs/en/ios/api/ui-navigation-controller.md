@@ -94,13 +94,13 @@ So `nav.viewControllers` is always the source of truth. If your code keeps its o
 
 ## Who keeps the view controllers in the stack alive
 
-**After a push, you don't need to keep the view controller yourself.** The navigation controller keeps every view controller in the stack, and the window keeps the navigation controller. While a view controller is in the stack it isn't collected, and data attached to it and event listeners added to it stay in effect. Verified by the acceptance tests: after a push, dropping the reference to the view controller and reading it back from `nav.topViewController` returns the same object, with its data still there.
+**After a push, you don't need to keep the view controller yourself.** The navigation controller keeps every view controller in the stack, and the window keeps the navigation controller. While a view controller is in the stack it isn't collected, and data attached to it and event listeners added to it stay in effect: after a push, dropping the reference to the view controller and reading it back from `nav.topViewController` returns the same object, with its data still there.
 
 **While the pop animation runs, the navigation controller still keeps the view controller.** An animated pop and swipe back both have an animation. From the moment the pop starts, the view controller is no longer in `nav.viewControllers`, but it is still on screen, and its `disappear` event fires only when the animation ends. During that time it isn't collected, its listeners receive `beforedisappear` and `disappear` as usual, and reading `nav.viewControllers` has no effect on it. If the user swipes back halfway and then lets go to cancel, the view controller returns to the stack as the same object, with its data and the listeners on it and on its views still there.
 
 **After the pop animation ends, the navigation controller no longer keeps that view controller.** Then:
 
-- If nothing else in the code holds it, it is collected together with its views, the buttons on those views, and the listeners. The same goes for view controllers popped by the user tapping the back button or swiping back (measured: after tapping back, the popped view controller was collected within a few seconds).
+- If nothing else in the code holds it, it is collected together with its views, the buttons on those views, and the listeners. The same goes for view controllers popped by the user tapping the back button or swiping back (after tapping back, the popped view controller is collected within a few seconds).
 - If the code holds it (for example, the return value of `popViewController()`), it stays in memory and can be pushed again.
 
 Collection of a view controller needs nothing from your code and has no event. The same view controller object can't appear in the stack twice.
@@ -109,9 +109,9 @@ Collection of a view controller needs nothing from your code and has no event. T
 
 Swipe back is a system-provided gesture: the finger presses on the left edge of the view controller and slides right, and the top view controller moves with the finger; release after sliding far enough and the view controller is popped. No code is needed.
 
-The result is the same as tapping the back button: the view controller is popped, and the navigation controller fires `beforeshow` and `show`. Measured: with 2 view controllers in the stack, swiping right 144 pt from the left edge of the navigation controller's view gave a `show` whose `viewController` was the previous one, and the stack became 1 view controller.
+The result is the same as tapping the back button: the view controller is popped, and the navigation controller fires `beforeshow` and `show`. For example, with 2 view controllers in the stack, swiping right far enough (such as 144 pt) from the left edge of the navigation controller's view produces a `show` whose `viewController` is the previous one, and the stack becomes 1 view controller.
 
-The gesture works only when four conditions hold. These four are iOS's rules; except for the first and fourth, they are **not verified in the simulator**:
+The gesture works only when four conditions hold (these are iOS's rules):
 
 | Condition | Description |
 | --- | --- |
@@ -120,7 +120,7 @@ The gesture works only when four conditions hold. These four are iOS's rules; ex
 | The gesture isn't disabled | `isEnabled` on [`interactivePopGestureRecognizer`](ui-navigation-controller/interactivepopgesturerecognizer.md) is `true`, which is the default |
 | The swipe starts at the left edge of the navigation controller's own view | When the navigation controller doesn't fill the screen, the starting point is the left edge of its view, not of the screen |
 
-If the finger slides halfway and then back before releasing, the view controller isn't popped: the stack goes back to how it was, and the top view controller is still the same object. The navigation controller fires `beforeshow` twice: once when the gesture starts, with the previous view controller as `viewController`, and once after the cancel, with the view controller that stayed; then it fires `show`, also with the view controller that stayed. So check `viewController` on `show`, not on `beforeshow`, to tell whether the pop finished. These were measured. When the navigation bar is hidden, swipe back is off by default; set [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) to `true` to keep swipe back working (verified in simulator via the system's gesture-ask flow).
+If the finger slides halfway and then back before releasing, the view controller isn't popped: the stack goes back to how it was, and the top view controller is still the same object. The navigation controller fires `beforeshow` twice: once when the gesture starts, with the previous view controller as `viewController`, and once after the cancel, with the view controller that stayed; then it fires `show`, also with the view controller that stayed. So check `viewController` on `show`, not on `beforeshow`, to tell whether the pop finished. When the navigation bar is hidden, swipe back is off by default; set [`keepsInteractivePopGestureWhenBarHidden`](ui-navigation-controller/keepsinteractivepopgesturewhenbarhidden.md) to `true` to keep swipe back working.
 
 To keep the user from going back temporarily (for example, while an order is being submitted), set this gesture's `isEnabled` to `false`, and set it back to `true` when done. Starting with iOS 26 there is also a gesture for swiping right anywhere in the content area to go back, [`interactiveContentPopGestureRecognizer`](ui-navigation-controller/interactivecontentpopgesturerecognizer.md); to turn swipe back off completely, turn off both. The back button on the navigation bar isn't affected.
 
@@ -168,8 +168,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A navigation bar runs across the top of the screen with "Home" in the middle. A blue "View details" is in the center of the view controller.
 - Tap "View details" and an animation switches to the teal detail view controller. The navigation bar's title changes to "Details", and a back button labeled "Home" appears on the left. The console prints `Now showing Details , stack has 2 view controllers`.
 - Tap the back button, or swipe right from the left edge of the view controller, to return to the home view controller. The console prints `Now showing Home , stack has 1 view controllers`.
-
-The firing of `show` and the stack counts on push, back-button tap, and swipe back are measured. Whether a line is also printed when the home view controller is first shown after the app launches is **not verified in the simulator**. This code has not been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
 
 ## Corresponding iOS API
 

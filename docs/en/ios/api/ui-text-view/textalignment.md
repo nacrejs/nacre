@@ -21,7 +21,6 @@ A string, one of the following:
 
 - Readable and writable.
 - The default value is `'natural'`.
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that values can be written and read back, and that an invalid value leaves the property unchanged and logs a warning.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -39,7 +38,7 @@ const input = new UITextView();
 input.textAlignment = 'center';
 ```
 
-**Effect**: each line of text is centered horizontally. **Not verified in the simulator.**
+**Effect**: each line of text is centered horizontally.
 
 ## Corresponding iOS API
 

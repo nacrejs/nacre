@@ -39,7 +39,7 @@ label.text = 'The quick brown fox';
 label.font = UIFont.italicSystemFontOfSize(17);
 ```
 
-**Effect**: the text becomes 17 pt italic, with letterforms slanted to the right. **Not verified in the simulator.**
+**Effect**: the text becomes 17 pt italic, with letterforms slanted to the right.
 
 ## Corresponding iOS API
 

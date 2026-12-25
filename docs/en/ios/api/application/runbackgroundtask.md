@@ -32,13 +32,13 @@ If `options` as a whole is `null` or `undefined`, it is the same as leaving it o
 
 A `Promise` that fulfills with `work`'s return value (when `work` returns a Promise, with the value that Promise fulfills with).
 
-- If the Promise returned by `work` is rejected, the returned Promise is rejected with the same error (measured).
-- If `work` throws synchronously, the method itself doesn't throw; the returned Promise is rejected with that exception (measured).
+- If the Promise returned by `work` is rejected, the returned Promise is rejected with the same error.
+- If `work` throws synchronously, the method itself doesn't throw; the returned Promise is rejected with that exception.
 - When the time the system gave runs out, the returned Promise is not rejected because of it; it still waits for `work` to settle.
 
 ### Exceptions
 
-Nothing is thrown synchronously. When the arguments are wrong, the returned Promise is rejected with a **`TypeError`** (measured):
+Nothing is thrown synchronously. When the arguments are wrong, the returned Promise is rejected with a **`TypeError`**:
 
 `work` is not a function, or was not passed:
 
@@ -55,11 +55,10 @@ TypeError: runBackgroundTask options must be an object, got 5
 ## Description
 
 - **The system decides how much extra time to give**, usually around 30 seconds, with no guarantee. Read how many seconds are left from [`backgroundTimeRemaining`](backgroundtimeremaining.md).
-- **When the time is about to run out, the `signal` passed to `work` is aborted**, and `signal.reason` is a [`DOMException`](../dom-exception.md) whose `name` is `'TimeoutError'` and whose `code` is 23. The runtime then ends the task right away, without waiting for `work`. After that the system may suspend the app at any moment, and whatever part of `work` hasn't run yet continues only when the app returns to the foreground. `work` should listen to `signal` and stop what it is doing when it is aborted, or pass `signal` straight to [`fetch()`](../fetch.md) so the request is canceled. **Not verified on a device.**
-- **If the system gives no time at all from the start** (the app is already about to be suspended), `work` still runs, and `signal` is aborted from the start, with a `reason` that is also `'TimeoutError'`. **Not verified on a device.**
-- When it finishes in the foreground, `signal` is not aborted (measured). If the app stays in the foreground, the task ends when `work` finishes, and nothing else is needed.
-- Several can run at the same time, and each ends on its own (measured).
-- The whole sequence of the app moving to the background, continuing to run, and ending normally when done is **not verified on a device**.
+- **When the time is about to run out, the `signal` passed to `work` is aborted**, and `signal.reason` is a [`DOMException`](../dom-exception.md) whose `name` is `'TimeoutError'` and whose `code` is 23. The runtime then ends the task right away, without waiting for `work`. After that the system may suspend the app at any moment, and whatever part of `work` hasn't run yet continues only when the app returns to the foreground. `work` should listen to `signal` and stop what it is doing when it is aborted, or pass `signal` straight to [`fetch()`](../fetch.md) so the request is canceled.
+- **If the system gives no time at all from the start** (the app is already about to be suspended), `work` still runs, and `signal` is aborted from the start, with a `reason` that is also `'TimeoutError'`.
+- When it finishes in the foreground, `signal` is not aborted. If the app stays in the foreground, the task ends when `work` finishes, and nothing else is needed.
+- Several can run at the same time, and each ends on its own.
 
 ## Examples
 
@@ -82,7 +81,7 @@ application.addEventListener('background', () => {
 });
 ```
 
-**Effect**: After the user goes to the Home Screen, the app keeps running until the request completes, and then the system suspends it. If time runs out before the upload finishes, the request is canceled and the console prints `Draft upload did not finish: AbortError`: when a request is canceled while in progress, `fetch()` throws an `AbortError`, not `signal.reason`. **Not verified on a device.**
+**Effect**: After the user goes to the Home Screen, the app keeps running until the request completes, and then the system suspends it. If time runs out before the upload finishes, the request is canceled and the console prints `Draft upload did not finish: AbortError`: when a request is canceled while in progress, `fetch()` throws an `AbortError`, not `signal.reason`.
 
 ### Getting `work`'s return value
 

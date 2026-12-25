@@ -49,7 +49,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**效果**：连接打开后发出 `你好`，收到回声时输出 `true wss://echo.websocket.org` 和收到的内容。`origin` 的值**未在模拟器验证**。
+**效果**：连接打开后发出 `你好`，收到回声时输出 `true wss://echo.websocket.org` 和收到的内容。
 
 ## 对应的 iOS API
 

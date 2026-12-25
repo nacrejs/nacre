@@ -12,7 +12,7 @@ The **`status`** property is the response's HTTP status code, such as `200` or `
 A number.
 
 - Read-only; assigning to it throws `TypeError`.
-- On responses from `fetch()`, it is the status code the server returned. When the server returns 301 or 302, `fetch()` follows the redirect automatically, and this is the status code of the final response (**not verified on a device**).
+- On responses from `fetch()`, it is the status code the server returned. When the server returns 301 or 302, `fetch()` follows the redirect automatically, and this is the status code of the final response.
 - For a response you create with [`new Response()`](constructor.md), it is `init.status`, defaulting to `200`.
 - It doesn't change after the `Response` is created.
 

@@ -17,7 +17,6 @@ native: "android.widget.TextView#setElegantTextHeight"
 - `true`：用原样的字形，每行的上下留出更多空间。
 - `false`：用压扁的字形，行高和拉丁字母的行差不多。
 - 从 Android 16 起，系统不理会这个属性，总是按 `true` 画。写 `false` 读回的是 `false`，但不起作用。
-- 两种取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -33,7 +32,7 @@ thai.isElegantTextHeight = true;
 console.log(thai.isElegantTextHeight);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，泰文按原样的字形画，行比 `false` 时高。Android 11 到 14 上才和默认不同。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，泰文按原样的字形画，行比 `false` 时高。Android 11 到 14 上才和默认不同。
 
 ## 对应的 Android API
 

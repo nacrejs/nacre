@@ -16,7 +16,7 @@ native: "android.view.View#isFocused"
 - 视图自由时是 `null`。从页面上拿下来之后也是 `null`。
 - 在页面上时：有焦点是 `true`，没有是 `false`。
 - [`focus()`](focus.md) 返回 `true` 之后马上读，是 `true`。[`blur()`](blur.md) 之后马上读，是 `false`。用户点输入框拿到焦点之后，也是 `true`。
-- 只看视图自己：容器里的子视图有焦点时，容器读到的是 `false`。**未在真机验证。**
+- 只看视图自己：容器里的子视图有焦点时，容器读到的是 `false`。
 - 变了的时候派发 [`focus`](focus-event.md) 和 [`blur`](blur-event.md)。
 
 ## 示例

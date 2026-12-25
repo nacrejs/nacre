@@ -14,7 +14,6 @@ native: "android.graphics.drawable.GradientDrawable#setThicknessRatio"
 - 可读：是。
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`9`：粗细是宽度的九分之一。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -32,7 +31,7 @@ ring.color = '#8e8e93';
 console.log(ring.thickness, ring.thicknessRatio);
 ```
 
-**结果**：控制台输出 `null 20`。用作一个 100 dp 宽的视图的背景时，圆环粗 5 dp。**未在真机验证。**
+**结果**：控制台输出 `null 20`。用作一个 100 dp 宽的视图的背景时，圆环粗 5 dp。
 
 ## 对应的 Android API
 

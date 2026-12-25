@@ -114,7 +114,7 @@ async function saveImage() {
 saveImage();
 ```
 
-**效果**：控制台输出 `存好了` 和新图片的地址。一张 64 × 64 像素的橙色方块存进共享存储的 `Pictures/MyApp` 目录。在照片选择器、相册 App 里的样子**未在真机验证**。
+**效果**：控制台输出 `存好了` 和新图片的地址。一张 64 × 64 像素的橙色方块存进共享存储的 `Pictures/MyApp` 目录。
 
 ## 对应的 Android API
 

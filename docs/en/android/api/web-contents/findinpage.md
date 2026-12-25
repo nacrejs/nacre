@@ -92,7 +92,7 @@ async function findApple(contents) {
 **Result**
 
 - The console prints `1 / 3`: `apple` and `Apple` both count, 3 places in all, and the current one is the first.
-- The three places found are highlighted on the web page. **Not verified on a device.**
+- The three places found are highlighted on the web page.
 
 ### Moving to the next and previous match
 

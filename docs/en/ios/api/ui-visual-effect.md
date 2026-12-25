@@ -37,7 +37,7 @@ function describe(view) {
 console.log(describe(new UIVisualEffectView(UIBlurEffect.effectWithStyle('dark'))));
 ```
 
-**Result**: Prints `blur`. **Checking the kind of effect with `instanceof` is not verified in the simulator.**
+**Result**: Prints `blur`.
 
 ## Corresponding iOS API
 

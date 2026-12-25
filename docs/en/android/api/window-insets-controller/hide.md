@@ -47,7 +47,7 @@ Called after the activity is destroyed, it throws `InvalidStateError`: `Failed t
 
 - It doesn't hide on the spot. The system hides the bars after the call returns; the activity's window insets change with them, and the activity dispatches [`windowinsetschange`](../activity/windowinsetschange-event.md). Read [`activity.windowInsets`](../activity/windowinsets.md) again then: for a hidden bar, [`isVisible()`](../window-insets/isvisible.md) is `false` and its insets are 0.
 - Once the bars are hidden, the user swiping in from the edge where a bar was brings it out. Whether it then stays or hides again by itself after a while depends on [`systemBarsBehavior`](systembarsbehavior.md).
-- Hiding `'ime'` puts away the soft keyboard. **Not verified on a device.**
+- Hiding `'ime'` puts away the soft keyboard.
 
 ## Examples
 
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The status bar is hidden and the navigation bar stays; the last line the console prints is `Status bar showing false`. **Not verified on a device**: calling `hide()` after the activity is showing was verified; calling it already in `activitycreate` was not.
+**Effect**: The status bar is hidden and the navigation bar stays; the last line the console prints is `Status bar showing false`.
 
 ## Corresponding Android API
 

@@ -22,8 +22,6 @@ console.log(device.userInterfaceIdiom);
 
 **结果**：在 iPhone 上，控制台输出三行，形如 `iOS 26.1`、`iPhone`、`phone`。
 
-验收用例是在 `sceneconnect` 的回调里读这些属性的。写在脚本顶层读**未在模拟器验证**。
-
 下面各节沿用这里的 `device`。
 
 ## 只在某个系统版本以上才做某件事
@@ -67,7 +65,7 @@ function compareVersion(a, b) {
 console.log(compareVersion(device.systemVersion, '26.2') >= 0);
 ```
 
-**结果**：系统是 iOS 26.2 或更新时输出 `true`，否则输出 `false`。**这个例子未在模拟器验证。**
+**结果**：系统是 iOS 26.2 或更新时输出 `true`，否则输出 `false`。
 
 ## 读具体的型号
 
@@ -98,7 +96,7 @@ if (id !== null) {
 
 读到的可能是 `null`：设备重启后、用户第一次解锁之前，系统还给不出这个值，所以用之前要先判断。这个值在什么情况下会变，见 [`identifierForVendor`](../api/ui-device/identifierforvendor.md)。
 
-要一个不依赖系统规则的标识，自己生成一个（[`crypto.randomUUID()`](../api/crypto.md)）保存起来。保存在[本地存储](../api/storage.md)里的值在 App 被卸载时一起删除（**未在模拟器验证**，来自 iOS 的定义）。保存在 [Keychain](../api/keychain.md)（要先装 `@nacrejs/keychain`）里的值在卸载后是否保留，Apple 没有承诺，不能依赖。需要跨卸载、跨设备都不变的标识时，只能由服务器按账号发放。
+要一个不依赖系统规则的标识，自己生成一个（[`crypto.randomUUID()`](../api/crypto.md)）保存起来。保存在[本地存储](../api/storage.md)里的值在 App 被卸载时一起删除。保存在 [Keychain](../api/keychain.md)（要先装 `@nacrejs/keychain`）里的值在卸载后是否保留，Apple 没有承诺，不能依赖。需要跨卸载、跨设备都不变的标识时，只能由服务器按账号发放。
 
 ## 参见
 

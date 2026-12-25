@@ -18,7 +18,7 @@ popToViewController(viewController, { animated })
 
 **`viewController`**
 
-要回到的页面，必须在栈里。不在栈里时的结果**未在模拟器验证**。
+要回到的页面，必须在栈里。不在栈里时什么也不弹出，返回空数组 `[]`（实测）。
 
 **`options.animated`**
 

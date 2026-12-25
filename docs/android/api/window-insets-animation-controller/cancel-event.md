@@ -33,7 +33,7 @@ ctrl.addEventListener('cancel', () => {
 ac.abort();
 ```
 
-**结果**：输出 `已取消，isCancelled = true`。**未在真机验证。**
+**结果**：输出 `已取消，isCancelled = true`。
 
 ## 对应的 Android API
 

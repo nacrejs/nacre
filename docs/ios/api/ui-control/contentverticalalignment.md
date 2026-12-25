@@ -19,8 +19,7 @@ native: UIControl.contentVerticalAlignment
 | `'fill'` | 内容在垂直方向拉伸到和控件一样高 |
 
 - 可读，可写。
-- 默认值是 `'center'`。**默认值未在模拟器验证。**
-- 各取值的显示效果**未在模拟器验证**。
+- 默认值是 `'center'`。
 - 直接创建的 `UIControl` 自己不显示内容，这个属性对它没有可见效果。
 
 ### 怎么得知它变了
@@ -44,7 +43,7 @@ tall.contentVerticalAlignment = 'top';
 tall.frame = { x: 20, y: 100, width: 200, height: 120 };
 ```
 
-**效果**：按钮高 120 pt，文字贴着按钮的上边缘。**未在模拟器验证。**
+**效果**：按钮高 120 pt，文字贴着按钮的上边缘。
 
 ## 对应的 iOS API
 

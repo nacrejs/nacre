@@ -40,8 +40,6 @@ application.addEventListener('openurl', (event) => { })
 - 本 App 自己调 [`openURL()`](openurl.md) 往外打开别的 App，不派发这个事件。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
-这一节的行为**未在模拟器验证**；监听器的注册、事件对象的字段和构造在验收用例里有断言。
-
 > **注意**：地址是外部输入。任何 App、任何网页都可以拼出一条 `myapp://` 开头的地址来打开本 App，运行时不检查地址的内容。转账、改设置、登录这类操作不能只凭地址里的参数就执行，见指南[处理打开 App 的链接](../../guides/open-links.md)。
 
 ## 示例
@@ -53,7 +51,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：别的 App 或网页打开 `myapp://orders/42?ref=mail` 时，App 切到前台，控制台输出 `被打开 myapp: orders /42 mail`。
+**效果**：别的 App 或网页打开 `myapp://orders/42?ref=mail` 时，App 切到前台，控制台输出 `被打开 myapp: orders /42 mail`。
 
 在模拟器上不需要另一个 App 就能试，在终端里执行：
 

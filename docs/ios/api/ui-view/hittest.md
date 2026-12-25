@@ -33,7 +33,7 @@ hitTest(point)
 
 ## 说明
 
-- 按 iOS 的规则，隐藏的视图、`isUserInteractionEnabled` 为 `false` 的视图、`alpha` 低于 0.01 的视图不会被命中。**未在模拟器验证。**
+- 按 iOS 的规则，隐藏的视图、`isUserInteractionEnabled` 为 `false` 的视图、`alpha` 低于 0.01 的视图不会被命中。
 - 调用它不产生任何事件，也不改变视图。
 
 ## 示例
@@ -51,7 +51,7 @@ if (hit) {
 }
 ```
 
-**结果**：`(50, 130)` 在 `card` 内，输出 `true`。**未在模拟器验证。**
+**结果**：`(50, 130)` 在 `card` 内，输出 `true`。
 
 ## 对应的 iOS API
 

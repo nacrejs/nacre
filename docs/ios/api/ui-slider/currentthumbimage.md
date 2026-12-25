@@ -13,7 +13,7 @@ native: UISlider.currentThumbImage
 
 - 只读。给它赋值抛 `TypeError`。
 - 没有用 [`setThumbImage()`](setthumbimage.md) 换过图时是 `null`，表示使用系统画的样子。
-- 设过圆钮的图之后，读到什么**未在模拟器验证**：实测没有放进窗口的滑块读到的仍然是 `null`，也有读到设进去的那张的时候。要知道设的是哪张，用 [`thumbImageForState()`](thumbimageforstate.md)。
+- 设过圆钮的图之后，无论滑块是否在窗口里，在 iOS 27.2 模拟器上读到的 `currentThumbImage` 仍然是 `null`（即使画面上圆钮已显示为设置的图；已实测）。要知道设的是哪张，用 [`thumbImageForState()`](thumbimageforstate.md)。
 
 它跟着状态变化，没有单独的变化通知。
 

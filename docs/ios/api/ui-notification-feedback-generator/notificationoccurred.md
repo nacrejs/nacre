@@ -17,7 +17,7 @@ notificationOccurred(type)
 
 **`type`**
 
-结果的类型，下面几个字符串之一。三种的震动节奏不同，**震感未在模拟器验证**：
+结果的类型，下面几个字符串之一。三种的震动节奏不同：
 
 | 取值 | 含义 | 什么场合用 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ const result = UINotificationFeedbackGenerator.feedbackGeneratorForView(page.vie
 result.notificationOccurred('warning');
 ```
 
-**效果**：手机按系统给「需要注意」规定的节奏震动。**未在模拟器验证。**
+**效果**：手机按系统给「需要注意」规定的节奏震动。
 
 ## 对应的 iOS API
 

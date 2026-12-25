@@ -25,7 +25,7 @@ native: UIViewController.supportedInterfaceOrientations
 - 不写时是系统的默认值。在 iPhone Air 模拟器（iOS 27.2）上，默认四个方向都允许。
 - 写入后运行时马上通知系统重新来问，系统按新的值决定要不要转。
 - App 最多允许哪些方向由 `nacre.config.json` 的 [`orientations`](../../guides/project-config.md#声明-app-允许的方向) 决定；这里是在那个范围里再收窄。两者没有交集时，系统会报错。
-- 页面在导航控制器里时，系统问的是导航控制器，要设在导航控制器上（实测：窗口的根页面是导航控制器时，设在它上面，转屏的请求按它的值被允许或拒绝）。标签控制器的情况**未在模拟器验证**。
+- 页面在导航控制器里时，系统问的是导航控制器，要设在导航控制器上（实测：窗口的根页面是导航控制器时，设在它上面，转屏的请求按它的值被允许或拒绝）。
 
 只有用 `new UIViewController()`、`new UINavigationController()`、`new UITabBarController()` 建的页面能写。系统的页面（弹窗、分享面板、选图、拍照）不能写，写了抛 `TypeError`：原生开发时也改不了它们的这一项。
 

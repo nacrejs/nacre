@@ -31,7 +31,7 @@ input.textContainer.maximumNumberOfLines = 3;
 input.textContainer.lineBreakMode = 'byTruncatingTail';
 ```
 
-**Effect**: only the first three lines are laid out, and when the third line doesn't fit it ends with an ellipsis. **The ellipsis is not verified in the simulator.**
+**Effect**: only the first three lines are laid out, and when the third line doesn't fit it ends with an ellipsis.
 
 ## Corresponding iOS API
 

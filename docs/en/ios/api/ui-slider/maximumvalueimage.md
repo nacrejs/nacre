@@ -15,7 +15,7 @@ The **`maximumValueImage`** property is an image drawn outside the right end of 
 - Defaults to `null`: no image.
 - The object you write reads back as is: what you read is the same `UIImage` you wrote.
 - Writing `null` removes the image.
-- After an image is set, the track gets shorter to make room for it. Read the image's position with [`maximumValueImageRectForBounds()`](maximumvalueimagerectforbounds.md). **The shortened track is not verified in the simulator.**
+- After an image is set, the track gets shorter to make room for it (verified by `trackRectForBounds` width and simulator screenshots). Read the image's position with [`maximumValueImageRectForBounds()`](maximumvalueimagerectforbounds.md).
 
 This property has no change notification; only your code changes it.
 
@@ -34,7 +34,7 @@ const slider = new UISlider();
 slider.maximumValueImage = UIImage.systemImageNamed('speaker.wave.3.fill');
 ```
 
-**Effect**: Outside the right end of the track is a speaker with sound waves, and the track is shortened accordingly. **Not verified in the simulator.**
+**Effect**: Outside the right end of the track is a speaker with sound waves, and the track is shortened accordingly.
 
 `systemImageNamed()` gets an SF Symbol, the system's built-in set of icons; see [`UIImage`](../ui-image.md).
 

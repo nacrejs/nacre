@@ -27,8 +27,8 @@ nav.addEventListener('show', (event) => { })
 
 - 代码推入页面时派发；用户点返回按钮、左滑返回时也派发，两种情况收到的事件相同（实测）。需要区分推入还是弹出时，比较切换前后 `nav.viewControllers.length` 的变化。
 - 派发时 `nav.viewControllers` 已经是切换之后的栈（实测）。所以代码里另外记的「当前路径」「第几层」，在这里按 `nav.viewControllers` 重新对齐。
-- 代码调用 `popViewController()` 一组方法时是否派发，**未在模拟器验证**。
-- App 启动后栈底页面第一次显示时是否派发，**未在模拟器验证**。
+- 代码调用 `popViewController()` 弹出页面时也会派发（实测）。
+- 栈底页面随导航控制器首次呈现时也会派发（实测）。
 - 回调不是在切换发生的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。
 
 ## 示例

@@ -19,7 +19,7 @@ screen.addEventListener('referencedisplaymodestatuschange', (event) => { })
 
 ## 什么时候派发
 
-[`referenceDisplayModeStatus`](referencedisplaymodestatus.md) 变了时派发：用户在系统设置里打开或关闭参考显示模式，或者设备过热、电量不足让它暂时做不到准确显示。不支持参考显示模式的屏幕不会派发。**未在模拟器验证。**
+[`referenceDisplayModeStatus`](referencedisplaymodestatus.md) 变了时派发：用户在系统设置里打开或关闭参考显示模式，或者设备过热、电量不足让它暂时做不到准确显示。不支持参考显示模式的屏幕不会派发。
 
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 - 没有监听器时没有开销。
@@ -35,7 +35,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：状态变了时，输出新的状态和最多能有的亮度余量。**未在模拟器验证。**
+**效果**：状态变了时，输出新的状态和最多能有的亮度余量。
 
 ## 对应的 iOS API
 

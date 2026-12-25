@@ -35,7 +35,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting);
 ```
 
-**Effect**: logs the authorization status and the status of the sound setting. The values when authorization has never been requested are **not verified in the simulator**.
+**Effect**: logs the authorization status and the status of the sound setting (when authorized, logs `authorized enabled`).
 
 ## Corresponding iOS API
 

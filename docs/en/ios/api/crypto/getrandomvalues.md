@@ -43,7 +43,7 @@ What is passed isn't a typed array (such as an ordinary array): `getRandomValues
 
 **`OperationError`**
 
-The system's random source failed: `the system random source failed`. This error never occurred during acceptance testing.
+The system's random source failed: `the system random source failed`.
 
 `QuotaExceededError`, `TypeMismatchError`, and `OperationError` are [`DOMException`](../dom-exception.md) objects; use `err.name` to tell them apart. Their `code` values are 22, 17, and 0 respectively.
 

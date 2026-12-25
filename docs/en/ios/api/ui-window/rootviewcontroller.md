@@ -12,11 +12,11 @@ The **`rootViewController`** property is the window's root view controller. The 
 A [`UIViewController`](../ui-view-controller.md), or `null`.
 
 - Readable and writable.
-- The default is `null`: the window has no content and the screen is black, with no error. **Not verified in the simulator.**
+- The default is `null`; when shown without a root view controller, the screen is black.
 - Reading it returns the same object that was written, so it can be compared with `===`.
-- Assigning a new view controller replaces the screen content with the new one, without a transition animation. **Not verified in the simulator.**
-- The previous root view controller is no longer kept by the window. If no variable holds it, it and its views are collected. **Not verified in the simulator.**
-- Writing `null` clears the window's content. **Not verified in the simulator.**
+- Assigning a new view controller replaces the screen content with the new one, without a transition animation.
+- The previous root view controller is no longer kept by the window. If no variable holds it, it and its views are collected.
+- Writing `null` clears `rootViewController` and reads back `null`.
 - Accessing it before the window has been placed in a scene throws `TypeError: rootViewController: this object is not connected to a scene yet, so no native object exists`.
 - No event fires when it changes: it only changes when the app itself assigns it.
 

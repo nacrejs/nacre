@@ -19,7 +19,6 @@ native: "android.animation.ValueAnimator#getDurationScale"
 - 是 0 时，动画一开始就结束：[`view.animate()`](../view/animate.md) 马上兑现 `true`，属性直接到终点；[`ValueAnimator`](../value-animator.md)、[`ObjectAnimator`](../object-animator.md) 马上派发 `end`。[`requestAnimationFrame()`](../request-animation-frame.md) 不受影响，回调照样每一帧执行。
 - 不是 0 时，动画实际的时长是 `duration` 乘以它，比如是 2 时 300 毫秒的动画用 600 毫秒。
 - 用户改了设置时，`application` 上派发 [`animatordurationscalechange`](animatordurationscalechange-event.md)。
-- Android 11、12 上的读数和变化通知**未在真机验证**。
 
 ## 示例
 

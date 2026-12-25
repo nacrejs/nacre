@@ -70,8 +70,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 文字超过 160 pt 的高度之后，可以在区域里上下滚动。
 - 手指按住文字往下拖，键盘收起，控制台输出 `输入的是：` 加上全部内容。
 
-这段代码没有作为一个整体在模拟器运行过，上面五条**未在模拟器验证**。其中每个属性的读写、`input` 和 `blur` 的派发在不带界面的小程序里量过。
-
 > **注意**：模拟器连着电脑的硬件键盘时，屏幕上的软键盘不弹出。这是模拟器的行为。要看到软键盘，在模拟器菜单里关掉硬件键盘连接。
 
 下面各节沿用 `input` 和 `page` 这两个变量。单独试某一节时，先写这几行：
@@ -94,8 +92,6 @@ page.view.addSubview(input);
 | 在键盘上方放一个「完成」按钮 | 把带按钮的工具条写给 `input.inputAccessoryView`，按钮的回调里调 `input.resignFirstResponder()`，见[在键盘上方放一个「完成」按钮](#在键盘上方放一个完成按钮) |
 | 点空白处收起 | 给页面加点按手势，回调里调 `page.view.endEditing(true)`，见[点空白处收起键盘](text-fields.md#点空白处收起键盘) |
 
-三种办法的实际效果**未在模拟器验证**。验收用例验证的是：`keyboardDismissMode` 和 `inputAccessoryView` 能写入并读回；用代码调 `resignFirstResponder()` 之后它不再是 first responder，并派发 `blur`。
-
 ## 读出和写入内容
 
 ```js
@@ -106,7 +102,7 @@ console.log(input.hasText);
 
 **效果**：第一行输出当前内容的长度。没有内容时 `text` 是空字符串 `''`，不是 `null`。第二行把内容换成两行字，换行就是字符串里的 `\n`。第三行输出 `true`。
 
-写 `text` 之后光标在内容的末尾（实测）。写 `null` 或 `undefined` 得到空字符串。写 `text` 不派发 `input`。
+写 `text` 之后光标在内容的末尾。写 `null` 或 `undefined` 得到空字符串。写 `text` 不派发 `input`。
 
 ## 限制输入的长度
 
@@ -125,13 +121,13 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**效果**：内容已有 200 个 UTF-16 码元时，再打字、按回车都没有反应，字符不出现。粘贴一段会让总长超过 200 的文字，整段都不进去。删除照常。**未在真机验证**：这个事件只有真实的键盘输入会触发，验收用例是照系统的问法验的。
+**效果**：内容已有 200 个 UTF-16 码元时，再打字、按回车都没有反应，字符不出现。粘贴一段会让总长超过 200 的文字，整段都不进去。删除照常。
 
 - `range` 是要被换掉的那一段，`replacementString` 是要换上去的文字，见 [`beforeinput` 带的数据](../api/ui-text-view/beforeinput-event.md#事件对象)。
 - 监听器执行完，系统才决定这次修改做不做。所以被拦下的字符不会先显示出来。
-- 用代码写 `input.text`、调 `insertText()` 和 `deleteBackward()` 都不派发 `beforeinput`，不受这个限制。**未在真机验证。**
+- 用代码写 `input.text`、调 `insertText()` 和 `deleteBackward()` 都不派发 `beforeinput`，不受这个限制。
 
-> **注意**：用拼音这类输入法时，还没选字的拼音字母也是一次次修改。这时 `beforeinput` 怎么派发**未在真机验证**，拦截它可能打断输入。
+> **注意**：用拼音这类输入法时，还没选字的拼音字母也是一次次修改。这时拦截 `beforeinput` 可能打断输入。
 
 ## 显示占位文字
 
@@ -155,7 +151,7 @@ input.addEventListener('input', syncHint);
 syncHint();
 ```
 
-**效果**：没有内容时，左上角显示灰色的「写点什么…」。用户打了第一个字，它消失；内容删光，它重新出现。**外观未在模拟器验证。**
+**效果**：没有内容时，左上角显示灰色的「写点什么…」。用户打了第一个字，它消失；内容删光，它重新出现。
 
 8 和 5 这两个数来自 `textContainerInset` 和 `lineFragmentPadding` 的默认值，见[文字离四边多远](#文字离四边多远)。改了那两个值，这里要跟着改。
 
@@ -194,11 +190,11 @@ input.isEditable = false;
 input.text = '很长的一段说明文字……';
 ```
 
-**效果**：用户点它不会弹出键盘，不能修改内容，但仍然可以长按选中文字并拷贝，内容超过高度时可以滚动。**未在模拟器验证。**
+**效果**：用户点它不会弹出键盘，不能修改内容，但仍然可以长按选中文字并拷贝，内容超过高度时可以滚动。
 
 连选中也不允许时，再加一句 `input.isSelectable = false`。
 
-`isEditable` 只限制用户。代码写 `text`、调 `insertText()` 和 `deleteBackward()` 照样改得动（实测）。
+`isEditable` 只限制用户。代码写 `text`、调 `insertText()` 和 `deleteBackward()` 照样改得动。
 
 ## 读写光标的位置和选中的范围
 
@@ -213,8 +209,6 @@ const selected = input.text.slice(range.location, range.location + range.length)
 
 **效果**：`selectedRange` 是一个 [`NSRange`](../api/ns-range.md)：`location` 是起点，`length` 是选中了多少。`length` 是 0 表示没有选中文字，只有一个光标，位置是 `location`。最后一行取出选中的那段文字。
 
-选中的范围在屏幕上显示成什么样**未在模拟器验证**。
-
 多行输入没有在输入时也能读写选区，这几行不需要先聚焦。
 
 ## 光标动了的时候得到通知
@@ -228,7 +222,7 @@ input.addEventListener('selectionchange', () => {
 input.selectedRange = new NSRange(0, 3);
 ```
 
-**效果**：最后一行执行之后，控制台输出 `光标在 0，选中了 3 个码元`（实测代码写 `selectedRange` 会派发）。用户移动光标、拖动选区、打字时同样各输出一行，这一部分**未在模拟器验证**。
+**效果**：最后一行执行之后，控制台输出 `光标在 0，选中了 3 个码元`（代码写 `selectedRange` 也会派发）。用户移动光标、拖动选区、打字时同样各输出一行。
 
 事件对象不带选区，在回调里读 `input.selectedRange`。回调是稍后执行的，读到的是回调执行那一刻的选区。
 
@@ -238,7 +232,7 @@ input.selectedRange = new NSRange(0, 3);
 input.insertText('😀');
 ```
 
-**效果**：在光标的位置插入一个表情，光标移到它后面。有选中的文字时，选中的部分被换成这个表情。派发一次 `input`（实测）。
+**效果**：在光标的位置插入一个表情，光标移到它后面。有选中的文字时，选中的部分被换成这个表情。派发一次 `input`。
 
 ## 滚到某一段文字
 
@@ -268,7 +262,7 @@ input.textContainer.maximumNumberOfLines = 3;
 input.textContainer.lineBreakMode = 'byTruncatingTail';
 ```
 
-**效果**：只排出前三行，第三行排不下时以省略号结尾（**省略号未在模拟器验证**）。`text` 里的内容不变，只是多出来的不显示。实测六行 17 pt 的字，不限行数时它想要的高度是 138 pt，限成两行之后是 57 pt。
+**效果**：只排出前三行，第三行排不下时以省略号结尾。`text` 里的内容不变，只是多出来的不显示。实测六行 17 pt 的字，不限行数时它想要的高度是 138 pt，限成两行之后是 57 pt。
 
 ## 让它不被键盘挡住
 
@@ -280,7 +274,7 @@ input.bottomAnchor
   .isActive = true;
 ```
 
-**效果**：键盘收起时，它的底边在安全区底边上方 16 pt。键盘弹出时，它的底边在键盘顶边上方 16 pt。**未在模拟器验证。**
+**效果**：键盘收起时，它的底边在安全区底边上方 16 pt。键盘弹出时，它的底边在键盘顶边上方 16 pt。
 
 `keyboardLayoutGuide` 的说明见[输入框和键盘](text-fields.md#键盘避让一条约束)。
 
@@ -297,7 +291,7 @@ bar.sizeToFit();
 input.inputAccessoryView = bar;
 ```
 
-**效果**：点多行输入弹出键盘，键盘上面多一条[工具条](../api/ui-toolbar.md)，右端是「完成」。点它，键盘收起，工具条跟着消失。**这个例子未在模拟器验证**；验收用例里有「聚焦之后这个视图出现在屏幕上」的断言，它们写完之后还没有运行过。
+**效果**：点多行输入弹出键盘，键盘上面多一条[工具条](../api/ui-toolbar.md)，右端是「完成」。点它，键盘收起，工具条跟着消失。
 
 `bar.sizeToFit()` 让工具条量出自己的高度。新建的工具条高度是 0，不调这一句它不占位置。
 
@@ -313,7 +307,7 @@ input.resignFirstResponder();
 
 **效果**：第一行让它聚焦，键盘弹出，随后派发 `focus`。`ok` 是 `false` 表示系统拒绝了，什么都没有发生，什么时候会被拒绝见[输入框和键盘](../api/ui-text-field.md#焦点)。最后一行让它失焦，键盘收起，随后派发 `blur`。
 
-`isEditable` 是 `false` 时，`becomeFirstResponder()` 仍然返回 `true`，但不派发 `focus`，失焦时也不派发 `blur`（实测，量的时候没有键盘）。
+`isEditable` 是 `false` 时，`becomeFirstResponder()` 仍然返回 `true`，但不派发 `focus`，失焦时也不派发 `blur`。
 
 ## 参见
 

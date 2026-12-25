@@ -39,7 +39,7 @@ page.addEventListener('traitchange', (event) => {
 page.overrideUserInterfaceStyle = 'dark';
 ```
 
-**效果**：页面在屏幕上、原来是浅色时，输出 `light → dark`。**未在模拟器验证。**
+**效果**：页面在屏幕上、原来是浅色时，`traitchange` 回调里读到新的 `userInterfaceStyle` 为 `'dark'`（实测）。
 
 ## 对应的 iOS API
 

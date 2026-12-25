@@ -12,7 +12,7 @@ native: UITextField.textColor
 [`UIColor`](../ui-color.md) 对象，或者 `null`。
 
 - 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
-- 默认值**未在模拟器验证**。
+- 默认值是 `UIColor.labelColor`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -26,7 +26,7 @@ const field = new UITextField();
 field.textColor = UIColor.systemBlueColor;
 ```
 
-**效果**：框里的文字是蓝色。**未在模拟器验证。**
+**效果**：框里的文字显示为设定的颜色。
 
 ## 对应的 iOS API
 

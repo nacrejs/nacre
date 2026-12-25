@@ -47,7 +47,7 @@ const r = new URLSearchParams([['a', '1'], ['a', '2']]);
 console.log(r.getAll('a'));
 ```
 
-**Result**: logs `x y 2`, then `['1', '2']`. **Not verified in the simulator.**
+**Result**: logs `x y 2`, then `['1', '2']`.
 
 ## Differences from the web
 

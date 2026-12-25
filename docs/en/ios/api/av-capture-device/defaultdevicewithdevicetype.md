@@ -44,7 +44,6 @@ The `AVCaptureDevice` found, or `null` when this device doesn't have one.
 
 - `'builtInWideAngleCamera'` with `{ mediaType: 'video', position: 'front' }` finds the front camera, which is a different object from the one [`defaultDeviceWithMediaType('video')`](defaultdevicewithmediatype.md) returns (verified by testing).
 - Passing only the type also finds a camera (verified by testing).
-- Which types are found and which are `null` on each model is **not verified on a device**.
 
 ### Exceptions
 

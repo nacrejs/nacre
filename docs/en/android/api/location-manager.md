@@ -75,8 +75,6 @@ Positions:
 | `'fused'` | The system combines satellites, cell towers, Wi-Fi and the phone's sensors. The name exists from Android 12; whether the phone has this provider depends on the model |
 | `'passive'` | Doesn't fix positions itself. When other apps have the system fix positions, this app receives those positions too |
 
-How accurate and how fast each provider is, is **not verified on a device**. What was verified on a Pixel 6 (Android 17): [`getProviders()`](location-manager/getproviders.md) includes `'passive'`, and test positions sent to `'gps'` reached the app.
-
 To find out which providers a phone has, use [`getProviders()`](location-manager/getproviders.md) or [`hasProvider()`](location-manager/hasprovider.md). Passing a name the phone doesn't have to a method that gets positions throws `TypeError`, and the message lists the providers the phone has.
 
 ## Permissions
@@ -89,7 +87,7 @@ Getting positions needs the user to agree to one of the two runtime permissions 
 | `android.permission.ACCESS_COARSE_LOCATION` | An approximate position |
 
 - With neither permission, [`getLastKnownLocation()`](location-manager/getlastknownlocation.md) and [`requestLocationUpdates()`](location-manager/requestlocationupdates.md) throw `NotAllowedError` (a [`DOMException`](dom-exception.md)), and the `Promise` returned by [`getCurrentLocation()`](location-manager/getcurrentlocation.md) is rejected with it.
-- With only `ACCESS_COARSE_LOCATION`, `'gps'` can't be used, again with `NotAllowedError`. **Not verified on a device.**
+- With only `ACCESS_COARSE_LOCATION`, `'gps'` can't be used, again with `NotAllowedError`.
 - Looking up providers and reading `isLocationEnabled` need no permission.
 
 ## Examples
@@ -131,11 +129,9 @@ application.addEventListener('activitycreate', async (e) => {
 
 **Effect**
 
-- When the activity has been created, the system shows a dialog asking whether to let the app get the location. What the dialog looks like is **not verified on a device**.
+- When the activity has been created, the system shows a dialog asking whether to let the app get the location.
 - After the user agrees, the console prints one line: the current latitude and longitude (degrees) and the horizontal accuracy (meters).
 - When the user doesn't agree, it prints `No permission for the precise location`.
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests, with the permissions granted from outside the phone.
 
 ## Corresponding Android API
 

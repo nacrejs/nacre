@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - It can be changed at any time, which is how a "show password" toggle works.
-- Showing as dots is **not verified in the simulator**.
+- When `true`, content renders as dots on screen.
 - Values of other types are converted to a boolean by truthiness: `0` becomes `false` and `'false'` becomes `true`.
 - There is no change event: only the app's own code changes it.
 
@@ -31,7 +31,7 @@ field.isSecureTextEntry = true;
 field.textContentType = 'password';
 ```
 
-**Effect**: Each typed character is shown as a dot. **Not verified in the simulator.**
+**Effect**: The content renders as dots.
 
 ## Corresponding iOS API
 

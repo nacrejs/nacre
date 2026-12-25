@@ -48,7 +48,7 @@ console.log(slider.minimumTrackImageForState('highlighted') === dot);
 **Effect**
 
 - Prints `true` twice: `highlighted` hasn't been set separately, so it uses the `normal` image.
-- The left track is displayed as this image. **Not verified in the simulator.**
+- The left track is displayed as this image (verified in simulator screenshots using a system image).
 
 ## Corresponding iOS API
 

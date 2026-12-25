@@ -19,8 +19,7 @@ native: UITextField.keyboardAppearance
 | `'alert'` | `'dark'` 的旧名字，效果相同。写得进去，读出来是 `'dark'` |
 
 - 可读，可写。
-- 默认值是 `'default'`。**未在模拟器验证。**
-- 各取值的效果**未在模拟器验证**。
+- 默认值是 `'default'`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -39,7 +38,7 @@ field.keyboardAppearance = 'alert';
 console.log(field.keyboardAppearance);
 ```
 
-**效果**：控制台输出 `dark`。键盘一直是深色的，**未在模拟器验证**。
+**效果**：控制台输出 `dark`，键盘一直是深色的。
 
 ## 对应的 iOS API
 

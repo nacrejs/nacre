@@ -23,12 +23,12 @@ None (`undefined`).
 
 ### Exceptions
 
-Whether calling it on a view without a superview throws is **not verified in the simulator**.
+Calling it on a view with no superview doesn't throw.
 
 ## Description
 
-- Whether the view still exists after removal depends on whether the app's code holds a reference to it. If a variable holds it, the view stays alive with all its properties, and you can add it back with `addSubview()` (**adding it back is not verified in the simulator**). If no variable holds it, the view is reclaimed together with its subviews and event listeners; you don't need to call `removeEventListener()` first.
-- Constraints involving it are removed along with it. **Not verified in the simulator.**
+- Whether the view still exists after removal depends on whether the app's code holds a reference to it. If a variable holds it, the view stays alive with all its properties, and you can add it back with `addSubview()` with all properties preserved. If no variable holds it, the view is reclaimed together with its subviews and event listeners; you don't need to call `removeEventListener()` first.
+- Constraints linking it to ancestors are deactivated and removed along with it.
 - Use this method to remove an arranged subview of a [`UIStackView`](../ui-stack-view.md) too; it also takes the view out of the arrangement.
 
 ## Examples

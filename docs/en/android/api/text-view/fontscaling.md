@@ -17,7 +17,7 @@ A boolean.
 - `true`: [`textSize`](textsize.md), [`lineHeight`](lineheight.md), [`firstBaselineToTopHeight`](firstbaselinetotopheight.md), [`lastBaselineToBottomHeight`](lastbaselinetobottomheight.md) and the text sizes in [`autoSize`](autosize.md) scale with the system's font size. The number you write is in dp for when the system font size is at its default.
 - `false`: these are fixed dp, no matter how large the user makes the system font.
 - These properties always read back the number you wrote, and it doesn't change with the system's font size. For the text size actually used to draw, read [`resolvedTextSize`](resolvedtextsize.md).
-- From Android 14 the scaling isn't proportional: large text is scaled less. On a Pixel 6 (Android 17), with the system font set to 2 times, 14 dp text is drawn at 26 dp and 100 dp text stays 100 dp. How much it scales on systems before Android 14 is **not verified on a device**.
+- From Android 14 the scaling isn't proportional: large text is scaled less. On a Pixel 6 (Android 17), with the system font set to 2 times, 14 dp text is drawn at 26 dp and 100 dp text stays 100 dp.
 - After the user changes the system's font size, the runtime hands these properties of every `TextView` on the activity to the system again with the new setting, and your code doesn't need to handle it. A view put in an activity later is the same size as those already there.
 - The system's font size is read from the activity configuration's [`fontScale`](../configuration/fontscale.md), where 1 is the default.
 
@@ -50,7 +50,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user sets the font to 2 times in the system settings and returns to the app, the console prints `2 26` (on a Pixel 6). `body.textSize` is still the default 14. That `configurationchange` is dispatched when the font size changes is **not verified on a device**.
+**Effect**: When the user sets the font to 2 times in the system settings and returns to the app, the console prints `2 26` (on a Pixel 6). `body.textSize` is still the default 14.
 
 ## Corresponding Android API
 

@@ -26,7 +26,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): Finds the navigation controller recorded earlier for the scene. For the complete pattern, see the guide [Handling links that open the app](../../guides/open-links.md).
+**Effect**: Finds the navigation controller recorded earlier for the scene. For the complete pattern, see the guide [Handling links that open the app](../../guides/open-links.md).
 
 ## Corresponding iOS API
 

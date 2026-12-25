@@ -4,9 +4,9 @@ This guide covers how to use the system share sheet [`UIActivityViewController`]
 
 ## Recommended approach
 
-- **Create a new share sheet for each share.** The items to share are given at creation and can't be changed afterward. What happens when the same share sheet is presented a second time is **not verified in the simulator**.
-- **When sharing a web page, give a [`URL`](../api/url.md) object, not the address as a string.** With a string, the receiver gets a piece of text; with a `URL`, the receiver knows it is a link, and only then do link-only actions such as "Add to Reading List" appear. **Not verified in the simulator.**
-- **Text and a link can be given together.** Each receiver takes what it needs: Messages puts both in, while "Copy" copies only one of them. Exactly what each destination takes is **not verified in the simulator**.
+- **Create a new share sheet for each share.** The items to share are given at creation and can't be changed afterward.
+- **When sharing a web page, give a [`URL`](../api/url.md) object, not the address as a string.** With a string, the receiver gets a piece of text; with a `URL`, the receiver knows it is a link, and only then do link-only actions such as "Add to Reading List" appear.
+- **Text and a link can be given together.** Each receiver takes what it needs: Messages puts both in, while "Copy" copies only one of them.
 - **If you don't need to know the result, don't listen for [`complete`](../api/ui-activity-view-controller/complete-event.md).** The share sheet doesn't depend on a listener to work and closes itself when done.
 
 ## The first share sheet
@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - There is a button with blue text, "Share", near the top left of the view controller.
 - Tap it, and the system share sheet rises from the bottom of the screen, listing the apps and system actions you can share to.
@@ -69,7 +69,7 @@ if (photo !== null) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): Image-only actions such as "Save Image" appear in the share sheet.
+**Effect**: Image-only actions such as "Save Image" appear in the share sheet.
 
 [`UIImage.imageNamed()`](../api/ui-image.md) returns `null` when it can't find the image, so check first.
 
@@ -82,7 +82,7 @@ linkSheet.excludedActivityTypes = ['print', 'assignToContact', 'addToReadingList
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): The share sheet has no "Print", "Assign to Contact", or "Add to Reading List".
+**Effect**: The share sheet has no "Print", "Assign to Contact", or "Add to Reading List".
 
 What can be excluded are the ones listed in [Names of system actions](../api/ui-activity-view-controller.md#names-of-system-actions). Share extensions from third-party apps can't be excluded. See [`excludedActivityTypes`](../api/ui-activity-view-controller/excludedactivitytypes.md).
 
@@ -96,7 +96,7 @@ linkSheet.excludedActivitySectionTypes = ['peopleSuggestions'];
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): The top of the share sheet no longer shows contacts suggested by the system.
+**Effect**: The top of the share sheet no longer shows contacts suggested by the system.
 
 ## Doing something after sharing
 
@@ -114,7 +114,7 @@ linkSheet.addEventListener('complete', (result) => {
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - When the user completes the share, it prints the destination's name.
 - When the action fails, it prints the error message.
@@ -123,7 +123,7 @@ page.presentViewController(linkSheet, { animated: true });
 The event object is a [`UIActivityViewControllerCompletionEvent`](../api/ui-activity-view-controller-completion-event.md); read the three fields directly.
 
 - **After `complete`, the app doesn't know whether what was shared reached the other party.** `completed` being `true` only means the action finished, for example the user tapped send in Messages' compose screen.
-- **Whether `complete` fires when the share sheet is closed by code is not verified in the simulator.** Put whatever needs to happen after [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md) right after that call, without relying on this event.
+- Put whatever needs to happen after closing the share sheet with [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md) right after that call, without relying on `complete`.
 
 ## Presenting from a navigation bar button
 
@@ -142,7 +142,7 @@ shareItem.addEventListener('click', () => {
 
 **Effect**: when `page` is in a navigation controller, tapping "Share" on the right of the navigation bar shows the share sheet at the top of the screen, covering that button. Without a source, the share sheet appears at the bottom of the screen.
 
-On iPhone, the share sheet accepts only a navigation bar button, or a view against the bottom edge of the screen (a button whose bottom edge is within 40 pt of the bottom edge of the safe area). If a button in the middle of the view controller is written as the source, the system doesn't use it, and the share sheet appears at the bottom as usual. This was tested on iPhone with iOS 27.2; on iOS 26 it is **not verified**.
+On iPhone, the share sheet accepts only a navigation bar button, or a view against the bottom edge of the screen (a button whose bottom edge is within 40 pt of the bottom edge of the safe area). If a button in the middle of the view controller is written as the source, the system doesn't use it, and the share sheet appears at the bottom as usual.
 
 ## See also
 

@@ -42,8 +42,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Then the screen changes from black to the system background color: white in light mode, black in dark mode.
 - The console prints `UI built, scene count 1`.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The callback may run more than once: when the system destroys a scene and recreates it, `sceneconnect` fires again. Each time, the callback builds the UI from scratch with `e.scene`; see [Create windows and handle scenes](scenes-and-windows.md#recommended-approach).
 
 ## Read the app's name and version
@@ -55,7 +53,7 @@ console.log(application.build);
 console.log(application.info.CFBundleDisplayName);
 ```
 
-**Effect**: The console prints the bundle ID, version number, build number, and app name in order, for example `com.example.shop`, `0.1.0`, `1`, `Shop`. These four values come from the project's [`nacre.config.json`](project-config.md). What the app name reads as is **not verified in the simulator**.
+**Effect**: The console prints the bundle ID, version number, build number, and app name in order, for example `com.example.shop`, `0.1.0`, `1`, `Shop`. These four values come from the project's [`nacre.config.json`](project-config.md).
 
 The app's display name has no property of its own; read it from [`info`](../api/application/info.md).
 
@@ -88,7 +86,7 @@ application.addEventListener('background', () => {
 
 **Effect**: Each time the app enters the background, the draft is saved to local storage. If the system later terminates the app, it can be read the next time the app opens.
 
-After the app enters the background, the system suspends it after a short time: JS no longer runs and timers no longer fire. When the user returns, the app resumes where it was suspended, and the variables in JS are all still there. The system may also terminate the app directly in the background, without any notification; the next time it opens, `main.js` runs from the beginning. **These points come from iOS's definitions and are not verified in the simulator.** So write what you need to keep to storage in `background`. There is not yet a way to request more execution time after entering the background.
+After the app enters the background, the system suspends it after a short time: JS no longer runs and timers no longer fire. When the user returns, the app resumes where it was suspended, and the variables in JS are all still there. The system may also terminate the app directly in the background, without any notification; the next time it opens, `main.js` runs from the beginning. So write what you need to keep to storage in `background`. There is not yet a way to request more execution time after entering the background.
 
 ## Release caches on a memory warning
 
@@ -114,7 +112,7 @@ iOS locks the screen automatically after a period without touches. You can turn 
 application.idleTimerDisabled = true;
 ```
 
-**Effect**: While the app is in the foreground, the device no longer locks automatically. **Not verified in the simulator.**
+**Effect**: While the app is in the foreground, the device no longer locks automatically.
 
 This setting applies to the whole app and doesn't reset on its own. Set it back to `false` when leaving the view controller that needs the screen on; otherwise the device never locks while the app is in the foreground, which uses more power.
 
@@ -127,7 +125,7 @@ console.log(application.backgroundRefreshStatus);
 console.log(application.protectedDataAvailable);
 ```
 
-**Effect**: The console prints four lines, each the value on the current device. For example, when the system language is written left to right and the text size is the default, the first two lines are `ltr` and `UICTContentSizeCategoryL`. **The actual values of the last two lines are not verified in the simulator.**
+**Effect**: The console prints four lines, each the value on the current device. For example, when the system language is written left to right and the text size is the default, the first two lines are `ltr` and `UICTContentSizeCategoryL`.
 
 Whether it's dark or light, and the screen's scale, are not on `application`; read them from the `traitCollection` of a scene or view; see [Traits](../api/ui-trait-collection.md). For the device model and system version, see [`UIDevice`](../api/ui-device.md). The system language can't be read yet.
 

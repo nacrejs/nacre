@@ -30,8 +30,6 @@ The item the user picked, a [`CNContactProperty`](../cn-contact-property.md): wh
 - When [`contactsselect`](contactsselect-event.md) is also listened for, the picker uses multiple selection and this event doesn't arrive.
 - Each time a picker is presented, it fires at most once.
 
-These behaviors are **not verified in the simulator**.
-
 ## Examples
 
 ```js

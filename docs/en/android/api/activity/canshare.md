@@ -52,7 +52,7 @@ if (activity.canShare(options)) {
 }
 ```
 
-**Effect**: if the file exists inside a shareable sandbox root, `canShare()` returns `true` and the share sheet opens; if the file was deleted or points outside shareable roots, `canShare()` returns `false` without opening the chooser. **Not verified on a device.**
+**Effect**: if the file exists inside a shareable sandbox root, `canShare()` returns `true` and the share sheet opens; if the file was deleted or points outside shareable roots, `canShare()` returns `false` without opening the chooser.
 
 ## Corresponding Android API
 

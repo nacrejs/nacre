@@ -31,7 +31,7 @@ input.textContainer.maximumNumberOfLines = 3;
 input.textContainer.lineBreakMode = 'byTruncatingTail';
 ```
 
-**效果**：只排出前三行，第三行排不下时以省略号结尾。**省略号未在模拟器验证。**
+**效果**：只排出前三行，第三行排不下时以省略号结尾。
 
 ## 对应的 iOS API
 

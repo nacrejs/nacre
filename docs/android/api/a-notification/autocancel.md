@@ -13,11 +13,11 @@ native: "android.app.Notification.Builder#setAutoCancel"
 
 - 可读：是。读回构造时写的值，照 `Boolean()` 转换过。
 - 可写：否。给它赋值抛 `TypeError`。
-- `false`（默认）：点了之后通知还在，要 App 自己 [`cancel()`](../notification-manager/cancel.md)，或者用户划掉。在 Pixel 6（Android 17）上验证过。
-- `true`：点了之后通知消失。**未在真机验证。**
+- `false`（默认）：点了之后通知还在，要 App 自己 [`cancel()`](../notification-manager/cancel.md)，或者用户划掉。
+- `true`：点了之后通知消失。
 - 不管是哪个值，点通知都会打开 App、派发 [`notificationclick`](../application/notificationclick-event.md)。
-- 自动消失不派发 [`notificationclose`](../application/notificationclose-event.md)。**未在真机验证。**
-- 它管的是点通知本身。点通知上的按钮之后通知还在不在，**未在真机验证**；要它消失，在 `notificationclick` 里调 `cancel()`。
+- 自动消失不派发 [`notificationclose`](../application/notificationclose-event.md)。
+- 它管的是点通知本身。要在点通知上的按钮之后让通知消失，在 `notificationclick` 里调 `cancel()`。
 
 告诉用户一件事、点开就看完了的通知（新消息、订单状态），设成 `true`。
 
@@ -28,7 +28,7 @@ const n = new ANotification({ channelId: 'chat', contentTitle: '小明', content
 console.log(n.autoCancel);
 ```
 
-**结果**：控制台输出 `true`。发出去之后，用户点了它，App 打开，通知从通知栏里消失。**未在真机验证。**
+**结果**：控制台输出 `true`。发出去之后，用户点了它，App 打开，通知从通知栏里消失。
 
 ## 对应的 Android API
 

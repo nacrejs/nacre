@@ -13,7 +13,6 @@ native: NSItemProvider.registeredTypeIdentifiers
 
 - 只读。给它赋值抛 `TypeError`。
 - 提供者建好之后内容不变，没有变化通知。
-- 选中的照片具体给出哪几个，**未在模拟器验证**。
 
 ## 示例
 
@@ -27,7 +26,7 @@ picker.addEventListener('pick', (event) => {
 });
 ```
 
-**效果**：用户选好之后，每一项输出一行它的格式，比如 `public.heic, public.jpeg`。**未在模拟器验证。**
+**效果**：用户选好之后，每一项输出一行它的格式，比如 `public.heic, public.jpeg`。
 
 ## 对应的 iOS API
 

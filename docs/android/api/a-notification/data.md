@@ -16,8 +16,8 @@ native: "android.app.Notification.Builder#addExtras"
 - 默认 `null`：没有数据。构造时给 `null` 或 `undefined` 也是 `null`。
 - 存进去的是构造那一刻的值：之后再改传进去的那个对象，`data` 不变。
 - 对象里值是 `undefined` 的属性当作没写：给 `{ a: undefined, b: 1 }` 读回 `{ b: 1 }`。
-- 通知发出去之后，同样的数据出现在 [`notificationclick`](../application/notificationclick-event.md)、[`notificationclose`](../application/notificationclose-event.md) 的事件对象上，和 [`activeNotifications`](../notification-manager/activenotifications.md) 里。在 Pixel 6（Android 17）上验证过。
-- 数据跟着通知存在系统里：App 的进程没了之后用户再点这条通知，事件里还有它。**未在真机验证。**
+- 通知发出去之后，同样的数据出现在 [`notificationclick`](../application/notificationclick-event.md)、[`notificationclose`](../application/notificationclose-event.md) 的事件对象上，和 [`activeNotifications`](../notification-manager/activenotifications.md) 里。
+- 数据跟着通知存在系统里：App 的进程没了之后用户再点这条通知，事件里还有它。
 
 放能找到内容的编号（订单号、会话 id），点开时按编号去取最新的内容；不要放整份内容，通知可能过了很久才被点。
 

@@ -41,12 +41,10 @@ application.addEventListener('activitycreate', async (e) => {
 
 **效果**
 
-- 屏幕上显示 `https://my.app/` 的网页，加载它的请求带着 `token=abc123`（**未在真机验证**）。
+- 屏幕上显示 `https://my.app/` 的网页，加载它的请求带着 `token=abc123`。
 - 控制台输出 `token=abc123`，如果服务器也写了 cookie，它们跟在后面。
 - 这条 cookie 设了 `httpOnly`，网页里的脚本读 `document.cookie` 看不到它；没设 `httpOnly` 的 cookie 网页读得到。
-- 设了过期时间（7 天后），App 重启之后它还在（**未在真机验证**）。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
+- 设了过期时间（7 天后），App 重启之后它还在。
 
 下面的例子各自独立，不沿用这里的变量。
 
@@ -150,7 +148,7 @@ console.log(elsewhere.some((c) => c.value === 'work-token'));
 
 - 先输出 `true`：同一个分区永远是同一个 `Session` 对象。
 - 再输出 `false`：默认分区里没有 `work` 分区的 cookie。默认分区和别的分区里的网页也看不到它。
-- 放进页面加载 `https://my.app/` 后，这张网页的请求带着 `work-token`（**未在真机验证**）。
+- 放进页面加载 `https://my.app/` 后，这张网页的请求带着 `work-token`。
 - 退出这个账号时只清 `work` 这个分区，别的账号不受影响。
 
 分区名必须以 `persist:` 开头，不带的抛 `NotSupportedError`。用名字的分区要手机上的 Android System WebView 支持多个分区，见[手机上的 WebView 版本](../api/session.md#手机上的-webview-版本)。

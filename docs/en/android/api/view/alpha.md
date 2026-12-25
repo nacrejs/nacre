@@ -16,7 +16,6 @@ A number, 0 to 1, which can be fractional.
 - Default: `1`.
 - Writing 0 only makes it invisible; the view still takes up its place in the layout. To remove the place too, use [`visibility`](visibility.md).
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 

@@ -17,14 +17,14 @@ native: AVCaptureDevice.focusPointOfInterest
 - 默认值是 (0.5, 0.5)，画面正中（实测）。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。摄像头要支持指定对焦点，见 [`isFocusPointOfInterestSupported`](isfocuspointofinterestsupported.md)。
 - 写了之后读回来是写入的值（实测）。
-- 写了之后，再写一次 [`focusMode`](focusmode.md)，摄像头才按新的对焦点对焦。对焦的效果**未在真机验证**。
+- 写了之后，再写一次 [`focusMode`](focusmode.md)，摄像头才按新的对焦点对焦。
 - 它由 App 自己写，变的时候没有事件。
 
 ### 写错时
 
 - 没锁就写：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。信息是 `focusPointOfInterest: the system refused (…)`，括号里是系统给的原因，说的是要先锁（`-lockForConfiguration:`）。
 - 写的不是对象：抛 `TypeError`：`focusPointOfInterest needs an object with all of: x, y`（实测）。
-- 摄像头不支持指定对焦点：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。**未在真机验证。**
+- 摄像头不支持指定对焦点：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。
 
 ## 示例
 
@@ -43,7 +43,7 @@ if (device !== null && device.isFocusPointOfInterestSupported) {
 }
 ```
 
-**效果**：控制台输出 `0.25 0.75`。摄像头对准那一处对一次焦，画面上的效果**未在真机验证**。
+**效果**：控制台输出 `0.25 0.75`，摄像头对准那一处对一次焦。
 
 ## 对应的 iOS API
 

@@ -19,7 +19,6 @@ A string, one of:
 
 - Readable and writable.
 - The default is `'default'`.
-- The on-screen differences between the values are **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ const search = new UISearchBar();
 search.searchBarStyle = 'minimal';
 ```
 
-**Effect**: The search bar's own background disappears, leaving only the inner text field. **Not verified in the simulator.**
+**Effect**: The search bar's own outer background disappears, leaving only the inner text field.
 
 ## Corresponding iOS API
 

@@ -22,7 +22,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 ## When it fires
 
 - Fired by controls that have a value: [`UISwitch`](../ui-switch.md), [`UISlider`](../ui-slider.md), [`UIStepper`](../ui-stepper.md), [`UISegmentedControl`](../ui-segmented-control.md), [`UIPageControl`](../ui-page-control.md), [`UIDatePicker`](../ui-date-picker.md), and [`UIColorWell`](../system-controls.md). Reading the control's value in the callback gives the value after the change.
-- Writing a value from code does not fire it: writing `isOn`, `value`, `selectedSegmentIndex`, `currentPage`, or `date`, or calling `setOn()`, `setValue()`, or `setDate()`, does not fire it (asserted in the acceptance tests: none of the six controls received `change` after a value was written). So when restoring the UI from saved settings, you can write values directly without triggering your own listeners.
+- Writing a value from code does not fire it: writing `isOn`, `value`, `selectedSegmentIndex`, `currentPage`, or `date`, or calling `setOn()`, `setValue()`, or `setDate()`, does not fire it. So when restoring the UI from saved settings, you can write values directly without triggering your own listeners.
 - Sliders and steppers fire it continuously while being dragged or held. To fire only once on release, set their `isContinuous` to `false`.
 - Calling `sendActionsForControlEvents(['change'])` on the controls above reaches the listeners (measured).
 - Buttons, a `UIControl` created directly, and text fields do not fire it. For text field text changes, use [`input`](input-event.md).

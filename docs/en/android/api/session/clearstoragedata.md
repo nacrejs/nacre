@@ -39,11 +39,11 @@ A `Promise` that fulfills with `undefined`. What each combination clears and whe
 | Written as | What it clears | When it fulfills |
 | --- | --- | --- |
 | No `storages`, no `origin` | All of this partition's cookies, cache, and data web pages stored | Once cleared. Reading `localStorage` right away in a web page that is already open finds nothing |
-| No `storages`, `origin` given | This site's cookies, cache, and data web pages stored (including `localStorage` and origins with a port). The scope is counted by registrable domain: `a.example.com` also clears `example.com` and its other subdomains (subdomain scope **not verified on a device**) | Once cleared |
+| No `storages`, `origin` given | This site's cookies, cache, and data web pages stored (including `localStorage` and origins with a port). The scope is counted by registrable domain: `a.example.com` also clears `example.com` and its other subdomains | Once cleared |
 | `storages` contains `'cookies'`, no `origin` | All of this partition's cookies | Once cleared |
 | `storages` contains `'cookies'`, `origin` given | The cookies that requests sent to this host (`https` and `http`) would carry, including ones written on a parent domain. Other sites' are untouched | Once cleared |
 | `storages` contains the kinds web pages store, no `origin` | All the data web pages stored in this partition | May not be finished yet: reading right away in a web page that is already open still gives the old value, and within a second it becomes unreadable; after a reload it is unreadable |
-| `storages` contains the other kinds web pages store (except `'localstorage'`), `origin` given | Data for the two origins `https://` and `http://` (preserving any port, such as `http://127.0.0.1:47831`). `'cachestorage'`, `'filesystem'`, and `'serviceworkers'` are **not verified on a device** | Same as above |
+| `storages` contains the other kinds web pages store (except `'localstorage'`), `origin` given | Data for the two origins `https://` and `http://` (preserving any port, such as `http://127.0.0.1:47831`) | Same as above |
 
 When `storages` is an empty array, nothing is cleared.
 

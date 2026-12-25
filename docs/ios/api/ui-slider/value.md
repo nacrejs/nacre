@@ -9,7 +9,7 @@ native: UISlider.value
 
 ## 值
 
-数，没有单位。单精度浮点数：写 0.3 读回来是 0.30000001192092896（实测）。显示之前先取整或者保留固定的小数位；比较两个值时不要用 `===` 比小数。
+数，没有单位。单精度浮点数：写 0.3 读回来是 0.30000001192092896。显示之前先取整或者保留固定的小数位；比较两个值时不要用 `===` 比小数。
 
 - 可读，可写。
 - 默认值是 0。
@@ -19,7 +19,7 @@ native: UISlider.value
 
 ### 怎么得知它变了
 
-用户拖动时派发 [`change`](../ui-control/change-event.md)，什么时候派发由 [`isContinuous`](iscontinuous.md) 决定。代码写 `value` 不派发 `change`，所以在 `change` 的回调里写 `value` 不会循环。验收用例断言过：写入之后没有收到 `change`。
+用户拖动时派发 [`change`](../ui-control/change-event.md)，什么时候派发由 [`isContinuous`](iscontinuous.md) 决定。代码写 `value` 不派发 `change`，所以在 `change` 的回调里写 `value` 不会循环。
 
 ### 写错时
 

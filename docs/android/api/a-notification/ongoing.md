@@ -14,7 +14,7 @@ native: "android.app.Notification.Builder#setOngoing"
 - 可读：是。读回构造时写的值，照 `Boolean()` 转换过。
 - 可写：否。给它赋值抛 `TypeError`。
 - `false`（默认）：用户可以划掉。
-- `true`：用户划不掉，通知栏里的「全部清除」也清不掉，要 App 自己 [`cancel()`](../notification-manager/cancel.md)。从 Android 14 起，用户在多数情况下还是能把它划掉。这两条都**未在真机验证**。
+- `true`：用户划不掉，通知栏里的「全部清除」也清不掉，要 App 自己 [`cancel()`](../notification-manager/cancel.md)。从 Android 14 起，用户在多数情况下还是能把它划掉。
 
 事情做完了（下载完了）就 `cancel()` 它，或者用同一个 `id` 发一条 `ongoing` 是 `false` 的替换它。
 

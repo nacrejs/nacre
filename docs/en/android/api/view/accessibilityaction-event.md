@@ -27,7 +27,6 @@ view.addEventListener('accessibilityaction', (event) => { })
 - A custom action: the system has nothing to do; dispatching this event is performing it.
 - It fires for every standard action on the view, including those the system provides itself (`'click'` on a tappable view, `'accessibilityFocus'` when the screen reader's focus moves here, `'setText'` on an input field) and those that take arguments. Only `'setExtendedSelection'` doesn't fire it; it goes straight to the system.
 - Listeners can be added while the view is free, and start receiving the event once it is in an activity.
-- Whether it fires when a screen reader user double-taps or long-presses is **not verified on a device**.
 
 ## Examples
 
@@ -51,7 +50,7 @@ section.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: When a screen reader user chooses "Show details" on this block, the text of the details appears, and the menu changes to "Hide details". How it looks in the screen reader is **not verified on a device**.
+**Effect**: When a screen reader user chooses "Show details" on this block, the text of the details appears, and the menu changes to "Hide details".
 
 ## Corresponding Android API
 

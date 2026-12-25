@@ -16,7 +16,6 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Accepts only a `UIColor` object or `null` on write; reading returns a `UIColor` object (writing `null` restores the default color, and reading afterward returns `UIColor.secondaryLabelColor`).
 - Changing the style doesn't change the color.
 - There's no change event. Only the app's own code changes it.
-- What the color looks like on screen is **not verified in the simulator**.
 
 ### Invalid values
 

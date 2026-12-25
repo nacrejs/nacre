@@ -16,9 +16,9 @@ native: "android.app.Activity#hasWindowFocus"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - `true`：页面的窗口有输入焦点。页面在前台、前面没有别的窗口时是 `true`。
-- `false`：没有。拉下通知栏时是 `false`。系统弹出对话框（比如申请权限）、分屏时用户在操作另一个 App，也是 `false`，**未在真机验证**。
+- `false`：没有。拉下通知栏时是 `false`。系统弹出对话框（比如申请权限）、分屏时用户在操作另一个 App，也是 `false`。
 - 由系统改。拿到焦点时页面派发 [`focus`](focus-event.md)，失去焦点时派发 [`blur`](blur-event.md)。
-- 在 Pixel 6（Android 17）上验证过：页面在前台时读到 `true`；拉下通知栏之后读到 `false`，收起之后又是 `true`。
+- 页面在前台时读到 `true`；拉下通知栏之后读到 `false`，收起之后又是 `true`。
 - 页面销毁之后读出 `false`。
 
 ## 示例

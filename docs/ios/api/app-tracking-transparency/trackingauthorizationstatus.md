@@ -19,8 +19,8 @@ native: ATTrackingManager.trackingAuthorizationStatus
 | `'authorized'` | 用户同意了 |
 
 - 只读。给它赋值抛 `TypeError`，状态不变。
-- 没有默认值，由系统记录。App 第一次运行、还没申请过时是 `'notDetermined'`（**未在模拟器验证**）。
-- 可以在任何时候读，包括脚本顶层。写在脚本顶层读**未在模拟器验证**。
+- 没有默认值，由系统记录。App 第一次运行、还没申请过时是 `'notDetermined'`。
+- 可以在任何时候读，包括脚本顶层。
 
 ### 怎么得知它变了
 
@@ -50,7 +50,7 @@ application.addEventListener('active', () => {
 });
 ```
 
-**效果**：用户切到系统的「设置」里改了对这个 App 的授权再切回来，控制台输出一行，比如 `授权状态从 authorized 变成了 denied`。没改就什么都不输出。**未在模拟器验证。**
+**效果**：用户切到系统的「设置」里改了对这个 App 的授权再切回来，控制台输出一行，比如 `授权状态从 authorized 变成了 denied`。没改就什么都不输出。
 
 ## 对应的 iOS API
 

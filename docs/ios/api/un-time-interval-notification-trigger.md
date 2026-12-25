@@ -47,7 +47,7 @@ const hourly = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(3600, {
 console.log(hourly.timeInterval, hourly.repeats);
 ```
 
-**结果**：输出 `3600 true`。用它建的请求一小时后送达，之后每小时一次，直到被撤销（**未在模拟器验证**）。
+**结果**：输出 `3600 true`。用它建的请求一小时后送达，之后每小时一次，直到被撤销。
 
 ## 对应的 iOS API
 

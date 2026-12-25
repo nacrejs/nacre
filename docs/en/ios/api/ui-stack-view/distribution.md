@@ -76,9 +76,7 @@ All of the diagrams below are horizontal arrangements in which the three items' 
 | `'fill'`, `'fillEqually'`, `'fillProportionally'` | The spacing between adjacent items is exactly this value |
 | `'equalSpacing'`, `'equalCentering'` | The spacing between adjacent items is at least this value |
 
-When the stack view is narrower than the items together, the items are squeezed. Which is squeezed first is decided by another priority; see [`setContentCompressionResistancePriority()`](../ui-view/setcontentcompressionresistancepriority.md). The squeezing effect is **not verified in the simulator**.
-
-Of the five values, the effect of `'fillEqually'` was checked in the acceptance tests. The effects of the other four are **not verified in the simulator**.
+When the stack view is narrower than the items together, the items are squeezed. Which is squeezed first is decided by another priority; see [`setContentCompressionResistancePriority()`](../ui-view/setcontentcompressionresistancepriority.md).
 
 > **Note:** `distribution` has only these five values; there is no value for "items packed at one end" or "centered as a group". To center a group of views or pack them at one end, do not let the stack view fill the space; use constraints to place the stack view itself in the center or at that end, and let its content decide its width.
 

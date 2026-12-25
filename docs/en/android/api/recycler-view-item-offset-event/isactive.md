@@ -13,7 +13,7 @@ A boolean.
 
 - Read-only. Assigning to it throws `TypeError`.
 - `true`: the finger is still on the screen, and the row follows the finger.
-- `false`: the finger has lifted, and the row is playing the animation after release. On a Pixel 6 (Android 17), when an item was long-pressed, dragged, and released, `itemdragmove` was first received with `isActive` `true`, and during the animation of the row settling into its new position after release it was `false`. During a swipe, it is also `false` in the animation of springing back to its original position when it wasn't swiped far enough and in the animation of sliding off screen when swiped away, which is **not verified on a device**.
+- `false`: the finger has lifted, and the row is playing the animation after release. On a Pixel 6 (Android 17), when an item was long-pressed, dragged, and released, `itemdragmove` was first received with `isActive` `true`, and during the animation of the row settling into its new position after release it was `false`. During a swipe, it is also `false` in the animation of springing back to its original position when it wasn't swiped far enough and in the animation of sliding off screen when swiped away.
 - When created with [`new`](constructor.md) without giving it, it is `false`.
 
 ## Examples

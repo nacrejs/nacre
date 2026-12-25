@@ -13,7 +13,7 @@ native: UIVisualEffectView.effect
 
 - 可读，可写。
 - 默认值是构造时给的效果，没给是 `null`。
-- `null` 表示没有效果：效果视图只是一个装着 `contentView` 的容器。设成 `null` 时 `contentView` 和里面的内容不变。面板不再处理后面的画面**未在模拟器验证**。
+- `null` 表示没有效果：效果视图只是一个装着 `contentView` 的容器。设成 `null` 时 `contentView` 和里面的子视图保持不变，面板不再处理后面的画面。
 - 换效果时 `contentView` 和里面的内容不变。
 
 读回来的是不是写进去的那个对象，取决于效果的种类：
@@ -46,7 +46,7 @@ const panel = new UIVisualEffectView(UIBlurEffect.effectWithStyle('systemMateria
 panel.effect = UIBlurEffect.effectWithStyle('systemThinMaterialDark');
 ```
 
-**效果**：面板换成较薄的、固定为深色的模糊。`contentView` 里的内容还在。**未在模拟器验证。**
+**效果**：面板换成较薄的、固定为深色的模糊。`contentView` 里的内容还在。
 
 ### 玻璃读回来是副本
 
@@ -63,7 +63,7 @@ if (current instanceof UIGlassEffect) {
 }
 ```
 
-**结果**：先输出 `false`，再输出 `#34C759`。改了 `glass` 之后重新赋一次，效果视图才用上新的颜色。屏幕上玻璃变成绿色**未在模拟器验证**。
+**结果**：先输出 `false`，再输出 `#34C759`。改了 `glass` 之后重新赋一次，效果视图才用上新的颜色，屏幕上玻璃变成绿色。
 
 ## 对应的 iOS API
 

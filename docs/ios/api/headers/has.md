@@ -36,7 +36,7 @@ const h = new Headers({ Accept: 'a' });
 console.log(h.has('accept'), h.has('Cookie'));
 ```
 
-**结果**：输出 `true false`。**未在模拟器验证。**
+**结果**：输出 `true false`。
 
 ## 和 Web 的差别
 

@@ -18,13 +18,12 @@ native: UICollectionLayoutListConfiguration.headerMode
 
 - 可读，可写。
 - 默认值是 `'none'`。
-- 头显示成什么样**未在模拟器验证**。
 - 配置在交给 `layoutWithListConfiguration()` 的那一刻被复制进布局。之后再改它，已经建好的列表不变。
 
 ### 写错时
 
-- 写 `'supplementary'`（头是单独的视图）：还不支持，抛 `TypeError`（实测）。
-- 写别的不认识的值：不抛异常，控制台输出一条警告，值不变（实测）。
+- 写 `'supplementary'`（头是单独的视图）：还不支持，抛 `TypeError`。
+- 写别的不认识的值：不抛异常，控制台输出一条警告，值不变。
 
 ## 示例
 

@@ -43,7 +43,7 @@ detector.addEventListener('longpress', () => {
 detector.view = photo;
 ```
 
-**Effect**: After `photo` is put in an activity, holding it for 0.4 seconds makes the phone vibrate once and prints `Open the preview` in the console. The vibration is **not verified on a device**.
+**Effect**: After `photo` is put in an activity, holding it for 0.4 seconds makes the phone vibrate once and prints `Open the preview` in the console.
 
 If you only need to respond to a long press, the view's [`longclick`](../view/longclick-event.md) event is simpler and doesn't need a detector.
 

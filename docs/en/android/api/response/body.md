@@ -19,7 +19,7 @@ A [`ReadableStream`](../readable-stream.md), or `null`.
 
 `body` and the four reading methods read the same content and exclude each other; for the rules, see [The body can be read only once](../response.md#the-body-can-be-read-only-once). Only accessing the `body` property, without getting a reader, has no effect.
 
-When the connection drops partway through the download (the server closes or resets the connection, with or without `Content-Length` in the headers), the content that arrived before the drop is read as usual, then `read()` rejects with a `TypeError` whose `message` starts with `Network request failed` (measured on a device).
+When the connection drops partway through the download (the server closes or resets the connection, with or without `Content-Length` in the headers), the content that arrived before the drop is read as usual, then `read()` rejects with a `TypeError` whose `message` starts with `Network request failed`.
 
 ### Memory
 
@@ -45,7 +45,7 @@ async function main() {
 main();
 ```
 
-**Result**: This test URL sends 30 bytes gradually over 3 seconds. After 3 seconds it prints `30`. **Not verified on a device.**
+**Result**: This test URL sends 30 bytes gradually over 3 seconds. After 3 seconds it prints `30`.
 
 ### A response you created yourself
 

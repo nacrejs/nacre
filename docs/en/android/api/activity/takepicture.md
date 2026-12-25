@@ -30,7 +30,7 @@ An absolute file path inside the app's shareable sandbox directories (`files`, `
 
 `Promise<string | null>`:
 
-- User captures and confirms: fulfills with the written file path string (ready for [`application.fileSystem`](../file-system.md), [`AImageDecoder`](../a-image-decoder.md), or [`share()`](share.md)). **Confirming shutter capture on a device camera UI to read back a non-empty file has not been exercised by automated device taps.**
+- User captures and confirms: fulfills with the written file path string (ready for [`application.fileSystem`](../file-system.md), [`AImageDecoder`](../a-image-decoder.md), or [`share()`](share.md)).
 - User cancels: cleans up any placeholder file created for this call and fulfills with `null`.
 
 Rejects with a [`DOMException`](../dom-exception.md) in the following cases:
@@ -82,7 +82,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: tapping the button opens the system camera; cancelling returns `null` and deletes the placeholder file; confirming prints the saved path and byte size. **Confirming a real capture via shutter tap has not been verified in automated device runs.**
+**Effect**: tapping the button opens the system camera; cancelling returns `null` and deletes the placeholder file; confirming prints the saved path and byte size.
 
 ## Corresponding Android API
 

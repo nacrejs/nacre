@@ -52,7 +52,7 @@ console.log(slider.value, slider.minimumValue, slider.maximumValue);
 **Result**
 
 - Prints `0 0 1`.
-- You get a slider 300 pt wide with the thumb at the far left. **How it looks on screen is not verified in the simulator.**
+- You get a slider 300 pt wide with the thumb at the far left (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

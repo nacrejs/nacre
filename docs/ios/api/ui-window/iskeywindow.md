@@ -33,7 +33,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**结果**：先输出 `false`，再输出 `true`。第一行的值**未在模拟器验证**。
+**结果**：先输出 `false`，再输出 `true`。
 
 ## 对应的 iOS API
 

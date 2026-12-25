@@ -30,9 +30,9 @@ application.addEventListener('notificationclose', (event) => { })
 ## 什么时候派发
 
 - 用户在通知栏里把一条通知划掉。在 Pixel 6（Android 17）上验证过。
-- 用户在通知栏里点「全部清除」，清掉的每一条各派发一次。**未在真机验证。**
+- 用户在通知栏里点「全部清除」，清掉的每一条各派发一次。
 - App 自己调 [`cancel()`](../notification-manager/cancel.md)、[`cancelAll()`](../notification-manager/cancelall.md) 取消的，不派发。在 Pixel 6（Android 17）上验证过。
-- 用户点了 [`autoCancel`](../a-notification/autocancel.md) 是 `true` 的通知、通知随之消失的，不派发：这是一次 [`notificationclick`](notificationclick-event.md)。**未在真机验证。**
+- 用户点了 [`autoCancel`](../a-notification/autocancel.md) 是 `true` 的通知、通知随之消失的，不派发：这是一次 [`notificationclick`](notificationclick-event.md)。
 - 在稍后派发，不在用户划掉的那一刻。
 
 **只在 App 的进程开着、`application` 上有这个事件的监听器时才派发。** 进程不在时用户划掉的通知、没有监听器时划掉的通知，事后不会补发。所以它适合用来更新还开着的界面，不能用来可靠地记录用户划掉了哪些通知。

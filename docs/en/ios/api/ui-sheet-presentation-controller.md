@@ -89,7 +89,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: tapping the button presents a sheet with a drag grabber and three detents (260 pt, medium, large), keeping the background undimmed at the 260 pt detent. Dragging between detents prints the new detent identifier (interactive dragging with a real finger is **not verified in the simulator**).
+**Effect**: tapping the button presents a sheet with a drag grabber and three detents (260 pt, medium, large), keeping the background undimmed at the 260 pt detent. Dragging between detents prints the new detent identifier.
 
 ## Corresponding iOS API
 

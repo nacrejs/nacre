@@ -23,7 +23,7 @@ The key name, a string.
 
 An array of strings, or `null`.
 
-- Returns `null` when the key does not exist (**not verified in the simulator**).
+- Returns `null` when the key does not exist.
 - Returns `null` when the array contains an element that is not a string.
 
 ### Exceptions

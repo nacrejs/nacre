@@ -27,7 +27,7 @@ The full destination path including the file name, a non-empty string. Not the d
 
 A Promise that fulfills with `undefined`. When it completes, there is no longer a file at the original location.
 
-- The result when a file already exists at the destination is **not verified in the simulator**.
+- When a file already exists at the destination, the Promise is rejected with `name` set to `'InvalidModificationError'` (`cause.code` is `516`; verified in the simulator and on a device).
 - For failure cases, see [What you get on failure](../filesystem.md#what-you-get-on-failure).
 
 ### Exceptions

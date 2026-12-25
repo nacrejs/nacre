@@ -20,7 +20,6 @@ native: CLLocationManager.distanceFilter
 - 默认值是 `'none'`。
 - 看起来像数的字符串按数处理：写 `'50'` 读回数 `50`。
 - 只有 App 自己能改，所以没有变化通知。
-- 设了之后位置报得多少、省多少电**未在模拟器验证**。
 
 ### 写错时
 
@@ -36,8 +35,6 @@ native: CLLocationManager.distanceFilter
 | --- | --- |
 | 负数，`-1` | `distanceFilter must be a non-negative number of meters or one of: none` |
 | 转不成有限的数，`NaN`、`undefined` | `distanceFilter must be a finite number, got NaN`。`got` 后面是写入的值 |
-
-这两条报错来自代码，**未在模拟器验证**。
 
 ## 示例
 

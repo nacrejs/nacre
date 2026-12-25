@@ -27,7 +27,7 @@ picker.addEventListener('contactpropertyselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**效果**：用户在联系人详情里点了一个电话号码，输出这个号码；点别的项不输出。**未在模拟器验证。**
+**效果**：用户在联系人详情里点了一个电话号码，输出这个号码；点别的项不输出。
 
 ## 对应的 iOS API
 

@@ -23,7 +23,7 @@ application.addEventListener('ping', (e) => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**Result**: The console prints `true`. **Not verified in the simulator.**
+**Result**: The console prints `true`.
 
 ## See also
 

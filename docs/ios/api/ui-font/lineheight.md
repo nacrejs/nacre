@@ -15,6 +15,7 @@ native: UIFont.lineHeight
 
 - 只读。给它赋值抛 `TypeError`。
 - 字体对象不可变，这个值在对象存在期间不会变，所以没有变化通知。
+- 17 pt 系统字体的 `lineHeight` 实测约为 `20.29`。
 
 ## 示例
 

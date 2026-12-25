@@ -23,7 +23,6 @@ native: "android.widget.TextView#setShadowLayer"
 - 默认值：`null`，没有阴影。
 - 四项都要写。要去掉阴影，写 `null`。
 - 偏移和半径是 dp，不跟着系统的字体大小变化。
-- 屏幕上的样子**未在真机验证**，`radius` 是 0 时的样子也是。
 
 ### 写错时
 
@@ -45,7 +44,7 @@ const shadow = caption.textShadow;
 if (shadow !== null) console.log(shadow.radius, shadow.color);
 ```
 
-**结果**：控制台输出 `4 #00000080`。放进页面后，白字的四周有一圈往下偏 1 dp 的半透明黑色阴影，压在浅色的图片上也看得清。**未在真机验证。**
+**结果**：控制台输出 `4 #00000080`。放进页面后，白字的四周有一圈往下偏 1 dp 的半透明黑色阴影，压在浅色的图片上也看得清。
 
 ```js
 const title = new TextView();

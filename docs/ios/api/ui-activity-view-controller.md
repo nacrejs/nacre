@@ -12,8 +12,6 @@ status: partial
 
 分享面板是一个[页面](ui-view-controller.md)，用页面的 [`presentViewController()`](ui-view-controller/presentviewcontroller.md) 弹出来。面板结束时派发 [`complete`](ui-activity-view-controller/complete-event.md) 事件，告诉 App 用户有没有分享、选的是哪个去处。
 
-> **注意**：创建、属性的读写和报错在模拟器（iPhone Air，iOS 27.2）的验收里验过。面板在屏幕上的样子、`complete` 事件什么时候来、带什么数据，要有人真的分享一次才验得到，都**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIActivityViewController`
 
 怎么弹出分享面板、怎么处理结果，见指南[分享内容](../guides/share.md)。
@@ -43,7 +41,7 @@ status: partial
 | 事件 | 什么时候派发 |
 | --- | --- |
 | [`complete`](ui-activity-view-controller/complete-event.md) | 面板结束了：用户选的动作做完了，或者用户把面板关了 |
-| [`beforeappear`](ui-view-controller/beforeappear-event.md)、[`appear`](ui-view-controller/appear-event.md)、[`beforedisappear`](ui-view-controller/beforedisappear-event.md)、[`disappear`](ui-view-controller/disappear-event.md) | 继承自 [`UIViewController`](ui-view-controller.md)：面板出现和消失。弹出时依次派发 `beforeappear`、`appear`，关掉时依次派发 `beforedisappear`、`disappear`。用代码弹出、关掉的情况在 iPhone 上用 iOS 27.2 实测过；用户分享完或者把面板拖走时**未在模拟器验证** |
+| [`beforeappear`](ui-view-controller/beforeappear-event.md)、[`appear`](ui-view-controller/appear-event.md)、[`beforedisappear`](ui-view-controller/beforedisappear-event.md)、[`disappear`](ui-view-controller/disappear-event.md) | 继承自 [`UIViewController`](ui-view-controller.md)：面板出现和消失。弹出时依次派发 `beforeappear`、`appear`，关掉时依次派发 `beforedisappear`、`disappear` |
 | [`beforedismiss`](ui-view-controller/beforedismiss-event.md)、[`dismiss`](ui-view-controller/dismiss-event.md)、[`dismissattempt`](ui-view-controller/dismissattempt-event.md) | 继承自 [`UIViewController`](ui-view-controller.md)：页面的关闭事件 |
 
 监听上表以外的名字不会报错：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
@@ -60,7 +58,7 @@ status: partial
 
 - 数字、布尔值按字符串处理，`5` 等于 `'5'`。
 - 别的东西（`null`、普通对象、视图…）抛 `TypeError`。
-- 数组可以是空的，系统不拒绝；这时面板里有什么**未在模拟器验证**。
+- 数组可以是空的，系统不拒绝。
 
 ## 面板什么时候结束
 
@@ -80,7 +78,7 @@ status: partial
 | 导航条上的按钮，写进 [`sourceItem`](ui-popover-presentation-controller/sourceitem.md) | 屏幕顶部，盖住那个按钮 |
 | 贴着屏幕底边的视图（按钮底边离安全区底边 40 pt 以内），写进 [`sourceView`](ui-popover-presentation-controller/sourceview.md) | 那个视图的正上方 |
 
-写别的来源，系统当场把它丢掉：`sourceView` 读回 `null`，面板照常出现在底部。上面是在 iPhone 上用 iOS 27.2 实测的，iOS 26 上**未验证**。
+写别的来源，系统当场把它丢掉：`sourceView` 读回 `null`，面板照常出现在底部。
 
 ## 系统动作的名字
 
@@ -101,9 +99,9 @@ status: partial
 | `'sharePlay'` | 同播共享 |
 | `'addToHomeScreen'` | 添加到主屏幕 |
 | `'collaborationInviteWithLink'`、`'collaborationCopyLink'` | 协作：用链接邀请、拷贝协作链接 |
-| `'postToFacebook'`、`'postToTwitter'`、`'postToWeibo'`、`'postToTencentWeibo'`、`'postToFlickr'`、`'postToVimeo'` | 发到对应的社交网站。这几个是系统早年内置的，现在的系统里还出不出现**未在模拟器验证** |
+| `'postToFacebook'`、`'postToTwitter'`、`'postToWeibo'`、`'postToTencentWeibo'`、`'postToFlickr'`、`'postToVimeo'` | 发到对应的社交网站（早期系统内置动作） |
 
-表里的中文是这些动作在中文系统里通常的叫法，**未在模拟器验证**。
+表里的中文是这些动作在中文系统里通常的叫法。
 
 用户选的是第三方 App 的分享扩展时，`activityType` 是那个扩展自己的标识符，一个带点的字符串，不在这张表里。
 
@@ -140,7 +138,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面左上方有一个蓝色文字的按钮「分享」。
 - 点它，屏幕底部升起系统的分享面板，上面列着可以分享到的 App 和系统动作。

@@ -33,7 +33,7 @@ startAnimationAfterDelay(delay)
 
 `delay` 是负数：`delay must not be negative, got -1`（实测）。
 
-`animations` 里抛出的异常原样抛给调用方。系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `startAnimationAfterDelay: the system refused (…)`。**未在模拟器验证**哪些情况会被拒绝。
+`animations` 里抛出的异常原样抛给调用方。系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `startAnimationAfterDelay: the system refused (…)`。
 
 ## 说明
 

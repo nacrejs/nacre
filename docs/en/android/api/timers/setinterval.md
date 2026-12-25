@@ -48,7 +48,7 @@ A number, this timer's ID: an increasing integer starting from 1. Pass it to [`c
 
 **An interval of 0**: Still repeats. When `delay` is 0, omitted, or a value treated as 0, after each run the callback goes back to the end of the queue and runs again after the events and interface refreshes ahead of it are handled. There is no minimum interval; it isn't lengthened to some fixed number of milliseconds.
 
-> **Note:** A `setInterval()` with an interval of 0 keeps the main thread running until it is canceled with `clearInterval()`. It doesn't freeze the interface: the interface refreshes as usual and touches are still handled. These conclusions are **not verified on a device**. To run once per frame, use [`requestAnimationFrame()`](../request-animation-frame.md); to wait for a condition, give a real interval; see [Waiting for a condition](../../guides/timers.md#waiting-for-a-condition).
+> **Note:** A `setInterval()` with an interval of 0 keeps the main thread running until it is canceled with `clearInterval()`. It doesn't freeze the interface: the interface refreshes as usual and touches are still handled. To run once per frame, use [`requestAnimationFrame()`](../request-animation-frame.md); to wait for a condition, give a real interval; see [Waiting for a condition](../../guides/timers.md#waiting-for-a-condition).
 
 ## Examples
 

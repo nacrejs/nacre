@@ -13,8 +13,8 @@ A boolean (starting in iOS 26.0), or `undefined` when read on older iOS versions
 
 | Value | Effect |
 | --- | --- |
-| `true` | The panel has an eyedropper button (inspected in the simulator) |
-| `false` | The panel has no eyedropper button. **Not verified in the simulator** |
+| `true` | The panel has an eyedropper button |
+| `false` | The panel has no eyedropper button |
 
 - Readable and writable.
 - Defaults to `true`.

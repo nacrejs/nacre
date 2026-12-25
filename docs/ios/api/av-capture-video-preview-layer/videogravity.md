@@ -18,16 +18,15 @@ native: AVCaptureVideoPreviewLayer.videoGravity
 | `'resize'` | 把画面拉伸到和图层一样大，比例会变 |
 
 - 可读，可写。
-- 默认值是 `'resizeAspect'`（实测）。
-- 写 `'resizeAspectFill'`，读回来是 `'resizeAspectFill'`（实测）。
-- 三种取值在屏幕上的效果**未在真机验证**。
+- 默认值是 `'resizeAspect'`。
+- 写 `'resizeAspectFill'`，读回来是 `'resizeAspectFill'`。
 - 只有自己的代码会改它，所以没有变化通知。
 
 扫码的取景框一般用 `'resizeAspectFill'`：画面铺满，没有空白。被裁掉的部分不在屏幕上，用户看不见那里的码。
 
 ### 写错时
 
-写入表里没有的值：不抛异常，控制台输出一条警告，列出全部可用的值，`videoGravity` 保持原来的值（实测）。
+写入表里没有的值：不抛异常，控制台输出一条警告，列出全部可用的值，`videoGravity` 保持原来的值。
 
 ## 示例
 
@@ -37,7 +36,7 @@ preview.videoGravity = 'resizeAspectFill';
 console.log(preview.videoGravity);
 ```
 
-**效果**：控制台输出 `resizeAspectFill`。会话取景时，画面按比例铺满图层（**未在真机验证**）。
+**效果**：控制台输出 `resizeAspectFill`。会话取景时，画面按比例铺满图层。
 
 ## 对应的 iOS API
 

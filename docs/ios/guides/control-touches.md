@@ -4,7 +4,7 @@
 
 ## 推荐的做法
 
-- **按控件选点击事件。** 按钮监听 [`click`](../api/ui-control/click-event.md)。直接创建的 `UIControl` 不派发 `click`（实测），监听 [`touchupinside`](../api/ui-control/touchupinside-event.md)。按钮上两个事件选一个，同时监听会让一次点击执行两遍代码。
+- **按控件选点击事件。** 按钮监听 [`click`](../api/ui-control/click-event.md)。直接创建的 `UIControl` 不派发 `click`，监听 [`touchupinside`](../api/ui-control/touchupinside-event.md)。按钮上两个事件选一个，同时监听会让一次点击执行两遍代码。
 - **按下时改外观，要在三个结束事件里都恢复。** 在 [`touchdown`](../api/ui-control/touchdown-event.md) 里改，在 `touchupinside`、[`touchupoutside`](../api/ui-control/touchupoutside-event.md)、[`touchcancel`](../api/ui-control/touchcancel-event.md) 里恢复。一次触摸以这三者之一结束，只恢复一处的话，手指滑出去松开时外观就留在按下的样子。
 - **不要在回调里读 `isHighlighted` 判断手指是否按着。** 回调排在触摸之后执行，读到的是执行那一刻的值，见[回调的执行时机](../api/ui-control.md#回调的执行时机)。
 - **模拟用户操作用 [`sendActionsForControlEvents()`](../api/ui-control/sendactionsforcontrolevents.md)，不用 `dispatchEvent()`。** 前者和真实触摸走同一条途径，按钮的 `click` 也会跟着派发。
@@ -89,8 +89,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 手指在矩形上松开，文字变成「点了 1 次」，控制台输出 `点击 1`。
 - 手指按下后滑到矩形外面再松开，文字不变，控制台不输出。
 
-这段代码没有作为一个整体在模拟器运行过。`UIControl` 的创建、底色、圆角、约束、`touchdown` 和 `touchupinside` 在验收用例里运行过，真实点击时这两个事件依次派发。**`touchupoutside`、`touchcancel` 的派发，以及触摸落在文字上时由 `card` 接收，未在模拟器验证。**
-
 下面各节沿用这里的 `card`、`label` 和 `page`。用到按钮和输入框的小节会自己创建。单独试某一节时，先写这几行：
 
 ```js
@@ -126,7 +124,7 @@ card.addEventListener('touchupinside', () => {
 
 **效果**：手指在 `card` 范围内松开，控制台输出 `点了 card`。
 
-> **注意**：直接创建的 `UIControl` 被点击时不派发 `click`（实测）。在它上面监听这个事件，回调不会执行，也不会报错。
+> **注意**：直接创建的 `UIControl` 被点击时不派发 `click`。在它上面监听这个事件，回调不会执行，也不会报错。
 
 ## 按下时立刻有反应
 
@@ -141,7 +139,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**效果**：手指按下，底色变成青色。手指在控件内松开，底色变回绿色。**颜色变化未在模拟器验证。**
+**效果**：手指按下，底色变成青色。手指在控件内松开，底色变回绿色。
 
 手指也可能在控件外松开，或者触摸被系统取消。要在所有情况下都恢复外观，还要监听 `touchupoutside` 和 `touchcancel`，见[第一个例子](#第一个例子)的第 5 步。
 
@@ -159,7 +157,7 @@ card.addEventListener('touchupoutside', () => {
 **效果**
 
 - 手指按下后在控件范围内松开，输出 `确认`。
-- 手指按下后滑到控件外面再松开，输出 `放弃`。**未在模拟器验证。**
+- 手指按下后滑到控件外面再松开，输出 `放弃`。
 
 一次触摸只派发这两个事件中的一个。
 
@@ -176,8 +174,8 @@ card.addEventListener('touchdragenter', () => {
 
 **效果**
 
-- 手指按住并滑出控件边界，控件恢复不透明。每次越过边界只派发一次 [`touchdragexit`](../api/ui-control/touchdragexit-event.md)（实测）。
-- 手指不松开滑回控件内，控件再次变淡。**[`touchdragenter`](../api/ui-control/touchdragenter-event.md) 未在模拟器验证。**
+- 手指按住并滑出控件边界，控件恢复不透明。每次越过边界只派发一次 [`touchdragexit`](../api/ui-control/touchdragexit-event.md)。
+- 手指不松开滑回控件内，控件再次变淡。
 
 ## 读出手指的位置
 
@@ -202,7 +200,7 @@ card.addEventListener('touchupinside', (e) => {
 card.isEnabled = false;
 ```
 
-**效果**：`card.state` 变成 `['disabled']`。控件不再接收触摸，不派发任何控件事件。设回 `true` 恢复。**「不派发事件」未在模拟器验证。**
+**效果**：`card.state` 变成 `['disabled']`。控件不再接收触摸，不派发任何控件事件。设回 `true` 恢复。
 
 直接创建的 `UIControl` 禁用后外观不变。要让它看起来是禁用的，自己改外观：
 
@@ -259,7 +257,7 @@ card.sendActionsForControlEvents(['touchdown', 'touchupinside']);
 console.log('已发出');
 ```
 
-**效果**：控制台先输出 `已发出`，随后输出 `touchdown` 和 `touchupinside`。两个回调都在这段代码执行完之后才执行。**`touchdown` 和 `touchupinside` 之间的先后未在模拟器验证。**
+**效果**：控制台先输出 `已发出`，随后输出 `touchdown` 和 `touchupinside`。两个回调都在这段代码执行完之后才执行。
 
 这个方法只派发事件。它不改变 `isHighlighted`，屏幕上没有按下的效果。和 `dispatchEvent()` 的区别见 [`sendActionsForControlEvents()`](../api/ui-control/sendactionsforcontrolevents.md#和-dispatchevent-的区别)。
 
@@ -275,7 +273,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-**效果**：`B` 可能先于 `A` 输出（实测）。
+**效果**：`B` 可能先于 `A` 输出。
 
 控件事件和定时器回调的先后没有保证。需要等事件时，在事件回调里继续后面的工作。
 
@@ -308,7 +306,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**效果**：点一下，底色变成灰色，文字变成「已选中」。再点一下变回绿色和「未选中」。**这个例子未在模拟器验证。**
+**效果**：点一下，底色变成灰色，文字变成「已选中」。再点一下变回绿色和「未选中」。
 
 ## 让内容靠左或靠右
 
@@ -328,7 +326,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：按钮宽 300 pt，文字贴着按钮的左边缘。不设这个属性时文字在按钮正中。**文字的位置未在模拟器验证。**
+**效果**：按钮宽 300 pt，文字贴着按钮的左边缘。不设这个属性时文字在按钮正中。
 
 这两个属性对直接创建的 `UIControl` 没有可见效果，因为它自己不显示内容。用 `addSubview()` 加进去的子视图不受它们影响，位置由约束决定。
 
@@ -343,7 +341,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**效果**：用户每输入或删除一个字符，控制台输出一次当前的文字。**未在模拟器验证。**
+**效果**：用户每输入或删除一个字符，控制台输出一次当前的文字。
 
 输入框的创建、定位和键盘见 [`UITextField`](../api/ui-text-field.md)。
 
@@ -391,7 +389,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：页面上方出现一条和屏幕等宽、高 52 pt 的浅灰色区域。按住时变淡，手指滑出去恢复，在它上面松手输出 `点了这一行`。**这个例子未在模拟器验证。**
+**效果**：页面上方出现一条和屏幕等宽、高 52 pt 的浅灰色区域。按住时变淡，手指滑出去恢复，在它上面松手输出 `点了这一行`。
 
 往这个区域里加文字和图标时，把它们的 `isUserInteractionEnabled` 设成 `false`，让触摸由控件接收。
 

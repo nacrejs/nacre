@@ -41,10 +41,9 @@ The last four aren't in WAI-ARIA; the names were made up here, and they are all 
 - Default: `null`. The screen reader judges by what the view itself is: for example, [`EditText`](../edit-text.md) is an input field, and no type is said for [`View`](../view.md) and [`TextView`](../text-view.md).
 - `'none'` also removes the view's own type: for an `EditText` with `'none'` written, the screen reader no longer says that it is an input field.
 - The checkable ones (`'checkbox'`, `'radio'`, `'switch'`, `'togglebutton'`) are used together with [`accessibilityChecked`](accessibilitychecked.md); only then does the screen reader say whether it is checked.
-- `'switch'` with `accessibilityChecked` set to `true` or `false` is read with the words the system's own switch uses, "On" and "Off" (in the system language), the same as a system switch. If you write [`stateDescription`](statedescription.md), yours is read instead; reading `stateDescription` back still gives what you wrote, `null` if you wrote nothing. This was checked by listening with TalkBack on a Pixel 6 (Android 17).
+- `'switch'` with `accessibilityChecked` set to `true` or `false` is read with the words the system's own switch uses, "On" and "Off" (in the system language), the same as a system switch. If you write [`stateDescription`](statedescription.md), yours is read instead; reading `stateDescription` back still gives what you wrote, `null` if you wrote nothing.
 - It only changes how the screen reader reads the view, not how the view looks or behaves: a view with `'button'` written doesn't become tappable because of it; to make it tappable, still add a [`click`](click-event.md) listener.
 - A view with it written (any value but `null`) is always a focus point for the screen reader, even when [`importantForAccessibility`](importantforaccessibility.md) is `'auto'`, and stays one from then on; only `'no'` makes the screen reader skip it.
-- Apart from `'button'`, `'checkbox'` and `'switch'`, the type word the screen reader actually says is **not verified on a device**.
 
 ### Invalid values
 

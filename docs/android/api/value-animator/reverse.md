@@ -36,7 +36,7 @@ reverse()
 ## 说明
 
 - 播完时 [`animatedValue`](animatedvalue.md) 是 [`values`](values.md) 的第一个值，派发 [`end`](../animator/end-event.md)。
-- 正在播放时调用，从当前的位置掉头往回播。**未在真机验证。**
+- 正在播放时调用，从当前的位置掉头往回播。
 
 ## 示例
 

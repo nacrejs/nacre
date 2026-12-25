@@ -55,7 +55,7 @@ if (grid !== null) {
 }
 ```
 
-**Result**: logs `true`. Segment 1 shows a grid icon. **How the icon looks is not verified in the simulator.**
+**Result**: logs `true`. Segment 1 shows a grid icon.
 
 ## Corresponding iOS API
 

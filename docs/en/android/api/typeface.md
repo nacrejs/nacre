@@ -58,7 +58,7 @@ All are read-only; assigning to them throws `TypeError`.
 
 The weight is an integer from 1 to 1000; the larger the number, the bolder. 400 is regular and 700 is bold. `Typeface.DEFAULT` is 400.
 
-Which weights a font file itself provides is decided by the font. What a weight the font doesn't have looks like on the screen is **not verified on a device**.
+Which weights a font file itself provides is decided by the font.
 
 ## Examples
 
@@ -95,12 +95,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**
-
-- Below the status bar is the bold "Install", and below it a line with the command in a monospace typeface.
-- How the two typefaces look on the screen is **not verified on a device**.
-
-This code hasn't been run on a device as a whole. Each API it uses has been run in the acceptance tests.
+**Effect**: Below the status bar is the bold "Install", and below it a line with the command in a monospace typeface.
 
 ### Using a font file from the project
 

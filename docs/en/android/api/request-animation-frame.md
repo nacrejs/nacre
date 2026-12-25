@@ -76,7 +76,7 @@ None. An unknown handle, a callback that has already run, or no argument all do 
 - `time` is not later than the moment the callback actually starts: reading `performance.now()` in the callback gives a number larger than `time`. On a Pixel 6 (Android 17) the two differ by less than 100 ms.
 - The interval between two frames is determined by the screen's refresh rate. On a Pixel 6 (Android 17, 90 Hz screen), the average interval over 30 consecutive frames is 11.07 ms.
 - The system's animator duration scale ([`application.animatorDurationScale`](application/animatordurationscale.md)) does not affect it: with a scale of 0, callbacks still run on every frame.
-- While the app is in the background the system does not draw frames; callbacks wait until the app returns to the foreground. **Not verified on a device.**
+- While the app is in the background the system does not draw frames; callbacks wait until the app returns to the foreground.
 
 ## Examples
 
@@ -112,8 +112,6 @@ application.addEventListener('activitycreate', (e) => {
 - After the activity appears, "Moving text" moves right at a constant speed and stops 200 dp to the right of its original position after 2 seconds.
 - The position is computed from time, not from the frame count: if one frame comes late, the next frame draws straight to where the text should be.
 
-Changing a view property frame by frame and reading it back has been run in the acceptance cases. This code as a whole is **not verified on a device**.
-
 ### Stopping
 
 ```js
@@ -131,7 +129,7 @@ setTimeout(() => {
 }, 1000);
 ```
 
-**Result**: It stops after 1 second, and the console prints how many times the callback ran in that second. On a 90 Hz screen that is about 90. **Not verified on a device.**
+**Result**: It stops after 1 second, and the console prints how many times the callback ran in that second. On a 90 Hz screen that is about 90.
 
 Every request has a different handle, so to cancel, use the handle returned by the most recent request.
 

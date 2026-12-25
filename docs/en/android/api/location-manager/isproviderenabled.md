@@ -26,7 +26,6 @@ A boolean: `true` when the provider is on, `false` when it is off.
 - Every call asks the system for the current state.
 - When a provider is turned on or off, [`providerschange`](providerschange-event.md) is dispatched.
 - It needs no permission; it can be called without a location permission.
-- What each provider reads after the system's location setting is turned off is **not verified on a device**.
 
 ### Exceptions
 

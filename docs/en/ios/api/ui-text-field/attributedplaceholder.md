@@ -31,7 +31,7 @@ field.attributedPlaceholder = new NSAttributedString('Enter your phone number', 
 console.log(field.placeholder);
 ```
 
-**Effect**: When the text field is empty, it shows "Enter your phone number" in orange. The console prints `Enter your phone number`. The orange color is **not verified in the simulator**.
+**Effect**: When the text field is empty, it shows "Enter your phone number" in orange. The console prints `Enter your phone number`.
 
 ## Corresponding iOS API
 

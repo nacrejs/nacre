@@ -35,8 +35,6 @@ const timer = setInterval(() => {
 
 **Result**: the console prints a line roughly every second, counting down from `4 seconds left`, and finally prints `Time is up`, after which nothing more is printed. The interval between lines isn't guaranteed to be exactly 1000 milliseconds.
 
-This code hasn't been run as a whole on a device. Every API it uses has been run in the acceptance tests.
-
 ## Running once after a delay
 
 ```js
@@ -129,7 +127,7 @@ function stopPolling() {
 }
 ```
 
-**Result**: each request is sent 5000 milliseconds after the previous one ends, so at most one request is in flight at any time. After `stopPolling()` is called, no more are sent. **This code is not verified on a device.**
+**Result**: each request is sent 5000 milliseconds after the previous one ends, so at most one request is in flight at any time. After `stopPolling()` is called, no more are sent.
 
 ## Waiting for a condition
 
@@ -161,7 +159,7 @@ waitUntil(() => loaded, 5000).then((ok) => {
 });
 ```
 
-**Result**: prints `Ready` after about 300 milliseconds. If the condition stays false for 5000 milliseconds, prints `Timed out`. **This example is not verified on a device.**
+**Result**: prints `Ready` after about 300 milliseconds. If the condition stays false for 5000 milliseconds, prints `Timed out`.
 
 Give the check interval a real value (50 milliseconds here). A `setInterval()` with an interval of 0 keeps the main thread busy all the time; see [`setInterval()`](../api/timers/setinterval.md#description).
 
@@ -194,7 +192,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: each time the user comes back to this app from another app, logs a line such as `Stayed in the background for 5230 ms`. This code is **not verified on a device**.
+**Result**: each time the user comes back to this app from another app, logs a line such as `Stayed in the background for 5230 ms`.
 
 Don't count with `setInterval()`: the number of times a timer fires isn't the time that passed.
 

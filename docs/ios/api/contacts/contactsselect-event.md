@@ -19,7 +19,7 @@ picker.addEventListener('contactsselect', (event) => { })
 
 **[`contacts`](../cn-contact-picker-contacts-event/contacts.md)**
 
-用户勾选的联系人，[`CNContact`](../cn-contact.md) 的数组。一个都没勾就点「完成」时是不是空数组，没有验证。
+用户勾选的联系人，[`CNContact`](../cn-contact.md) 的数组。
 
 `target` 是这个选择器。不能取消，`preventDefault()` 不起作用。
 
@@ -28,8 +28,6 @@ picker.addEventListener('contactsselect', (event) => { })
 - 用户点了「完成」。选择器随即由系统关掉。
 - 监听了它，选择器就是多选的：每个联系人前面有一个勾选框。同时监听的 [`contactselect`](contactselect-event.md)、[`contactpropertyselect`](contactpropertyselect-event.md) 不会来。
 - 一个选择器弹出一次，最多派发一次。
-
-这些行为**未在模拟器验证**。
 
 ## 示例
 

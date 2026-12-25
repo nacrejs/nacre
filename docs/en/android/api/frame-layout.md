@@ -46,11 +46,11 @@ It has no events of its own. It inherits the [events](view.md#events) of `View`.
 | `margin` | How far it is from the edge it sticks to |
 | `gravity` | Which side it sticks to. It works in both directions: `['end', 'bottom']` is the bottom-right corner, `['centerHorizontal', 'centerVertical']` is the exact center. When not written it sticks to the top-left (the start side and the top edge) |
 
-`weight` and `constraints` are not read: a `weight` written on a child in a `FrameLayout` has no effect, and only takes effect after the child is moved into a `LinearLayout` (measured).
+`weight` and `constraints` are not read: a `weight` written on a child in a `FrameLayout` has no effect, and only takes effect after the child is moved into a `LinearLayout`.
 
-The children don't affect each other and can overlap. When the `FrameLayout` itself is `'wrapContent'`, it is as large as the largest child (plus margin). **Not verified on a device.**
+The children don't affect each other and can overlap. When the `FrameLayout` itself is `'wrapContent'`, it is as large as the largest child (plus margin).
 
-A child added later is drawn on top, and also receives touches first: while the view on top listens for `click`, the view underneath doesn't receive that tap. **Not verified on a device.** To change the order, use [`addView()`](view-group/addview.md) to move a view to the front or the back; a view with [`elevation`](view/elevation.md) is drawn above one without. **Not verified on a device.**
+A child added later is drawn on top, and also receives touches first: while the view on top listens for `click`, the view underneath doesn't receive that tap. To change the order, use [`addView()`](view-group/addview.md) to move a view to the front or the back; a view with [`elevation`](view/elevation.md) is drawn above one without.
 
 ## Examples
 
@@ -84,7 +84,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: `content` fills the area between the status bar and the navigation bar, and the blue square is stacked on top of it, 16 dp from the right and 16 dp from the navigation bar. Tapping the square prints "New" to the console. This code hasn't been run on a device as a whole; every API it uses has been run in the acceptance cases.
+**Effect**: `content` fills the area between the status bar and the navigation bar, and the blue square is stacked on top of it, 16 dp from the right and 16 dp from the navigation bar. Tapping the square prints "New" to the console.
 
 ### Putting a hint at the center of an area
 

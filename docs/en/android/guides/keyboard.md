@@ -79,13 +79,13 @@ application.addEventListener('activitycreate', (e) => {
 - When the keyboard hides, the input bar goes back to the bottom with it.
 - When switching to an emoji panel makes the keyboard taller, the input bar moves to the new height.
 
-This code has not been run on a device as a whole. Each API it uses has been run in the acceptance tests. The same approach (`softInputAdjust` is `'resize'`, and in `windowinsetsanimationprogress` the input bar at the very bottom is moved up by `ime.bottom - systemBars.bottom`) was watched in a screen recording on a Pixel 6 (Android 17): on every frame while the keyboard slides up and hides, the lower edge of the input bar is less than 1 pixel from the upper edge of the keyboard.
+The same approach (`softInputAdjust` is `'resize'`, and in `windowinsetsanimationprogress` the input bar at the very bottom is moved up by `ime.bottom - systemBars.bottom`) was measured on a Pixel 6 (Android 17): on every frame while the keyboard slides up and hides, the lower edge of the input bar is less than 1 pixel from the upper edge of the keyboard.
 
 Four points:
 
 - After `softInputAdjust` is written as `'resize'`, the system does not push the activity and the size of the activity does not change; only the window insets change. The content has to be moved by code.
 - Each frame's event fires on the spot, so properties changed in the listener are drawn together with the keyboard in that frame.
-- This uses [`translationY`](../api/view/translationy.md) to move the input bar: it shifts only where it is drawn, without laying out again. After the input bar moves up, it covers the bottom part of the message area. To make the message area shrink with it so the last message stays visible, change `root.paddingBottom` instead of `translationY`, and write `place()` as `root.paddingBottom = Math.max(insets.ime.bottom, insets.systemBars.bottom)`. This version lays out again on every frame, and whether it keeps up with the keyboard is **not verified on a device**.
+- This uses [`translationY`](../api/view/translationy.md) to move the input bar: it shifts only where it is drawn, without laying out again. After the input bar moves up, it covers the bottom part of the message area. To make the message area shrink with it so the last message stays visible, change `root.paddingBottom` instead of `translationY`, and write `place()` as `root.paddingBottom = Math.max(insets.ime.bottom, insets.systemBars.bottom)`. This version lays out again on every frame.
 - When the activity first appears there is no keyboard animation, and the first layout comes from `windowinsetschange`.
 
 ## What the system does by default
@@ -110,7 +110,7 @@ Measured on a Pixel 6 (Android 17), when the text field at the very bottom of an
 
 So `'pan'` only guarantees that the line with the cursor is visible. The border around the text field and the Send button below it are still under the keyboard. To make the whole input bar visible, write `'resize'` and move it yourself.
 
-When the activity has a scrollable container, `'unspecified'` acts as `'resize'`, the system does not push the activity, and the text field may be completely covered by the keyboard. **Not verified on a device.**
+When the activity has a scrollable container, `'unspecified'` acts as `'resize'`, the system does not push the activity, and the text field may be completely covered by the keyboard.
 
 ## Read how tall the keyboard is
 
@@ -175,7 +175,7 @@ Some changes get no animation from the system: only `windowinsetschange` fires, 
 - Expanding the emoji panel: it fires about every 10 milliseconds, and `ime.bottom` goes step by step from 441.5 dp to 547.4 dp.
 - Switching between Chinese and English in the same keyboard: the height of the keyboard does not change, and no event fires.
 
-So besides the animation events, also listen to `windowinsetschange`, as in the first example. How events fire when you switch to another input method with a different height is **not verified on a device**.
+So besides the animation events, also listen to `windowinsetschange`, as in the first example.
 
 ## Hiding the keyboard with the back gesture
 

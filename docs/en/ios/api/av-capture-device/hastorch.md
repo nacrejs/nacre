@@ -12,7 +12,7 @@ The **`hasTorch`** property indicates whether this camera has a torch. The torch
 A boolean.
 
 - `true`: it has a torch, which can be turned on with [`torchMode`](torchmode.md). The rear camera of an iPhone 14 is `true` (verified by testing).
-- `false`: no torch. Writing `torchMode` as `'on'` is then refused by the system and throws a `DOMException` whose `name` is `'InvalidStateError'` (**not verified on a device**).
+- `false`: no torch. Writing `torchMode` as `'on'` is then refused by the system and throws a `DOMException` whose `name` is `'InvalidStateError'`.
 - Read-only. Assigning to it throws `TypeError`.
 - This value never changes for a given camera, so there is no change event.
 

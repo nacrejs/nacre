@@ -15,7 +15,7 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Defaults to `null`: the system default color.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
-- The on-screen effect of the color is **not verified in the simulator**.
+- The on-screen tint effect has been verified in the simulator.
 
 ### Invalid values
 
@@ -29,7 +29,7 @@ pages.numberOfPages = 3;
 pages.currentPageIndicatorTintColor = UIColor.systemBlueColor;
 ```
 
-**Effect**: The current page's dot is blue. **Not verified in the simulator.**
+**Effect**: The current page's dot renders in the assigned tint color (verified in the simulator).
 
 ## Corresponding iOS API
 

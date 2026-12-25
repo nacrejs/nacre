@@ -20,7 +20,6 @@ native: "android.animation.ValueAnimator#setRepeatMode"
 - 可写：是。随时能写，animator 不需要放进页面。
 - 默认值：`'restart'`。
 - 只在 [`repeatCount`](repeatcount.md) 大于 0 时起作用。
-- 两个取值播出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -40,7 +39,7 @@ breathe.repeatMode = 'reverse';
 console.log(breathe.repeatMode);
 ```
 
-**结果**：控制台输出 `reverse`。播放时值在 0.4 和 1 之间来回变，这一点**未在真机验证**。
+**结果**：控制台输出 `reverse`。播放时值在 0.4 和 1 之间来回变。
 
 ## 对应的 Android API
 

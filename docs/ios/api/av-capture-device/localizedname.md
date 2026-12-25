@@ -12,7 +12,7 @@ native: AVCaptureDevice.localizedName
 字符串，不是空串（实测）。
 
 - 只读。给它赋值抛 `TypeError`。
-- 由系统给出，按系统的语言。iPhone 14 的后置摄像头上实测是 `Back Camera`。别的语言下的写法**未在真机验证**。
+- 由系统给出，按系统的语言。iPhone 14 的后置摄像头上实测是 `Back Camera`。
 - 名字会随语言变，不要拿它判断是哪个摄像头。判断用 [`position`](position.md)，记住用 [`uniqueID`](uniqueid.md)。
 
 ## 示例

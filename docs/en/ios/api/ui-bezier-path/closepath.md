@@ -44,7 +44,7 @@ triangle.addLineToPoint(new CGPoint(0, 80));
 triangle.closePath();
 ```
 
-**Result**: A triangle. `closePath()` adds the third edge, from (0, 80) back to the start point (50, 0). **The effect of closing on stroke and fill is not verified in the simulator.**
+**Result**: A triangle. `closePath()` adds the third edge, from (0, 80) back to the start point (50, 0).
 
 ## Corresponding iOS API
 

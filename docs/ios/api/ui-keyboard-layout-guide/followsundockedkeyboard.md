@@ -12,7 +12,7 @@ native: UIKeyboardLayoutGuide.followsUndockedKeyboard
 布尔。
 
 - 可读，可写。
-- 默认值是 `false`。读写和默认值在验收用例里断言过。
+- 默认值是 `false`。
 - 没有变化通知。只有 App 自己的代码会改它。
 
 | 取值 | 效果 |
@@ -20,7 +20,7 @@ native: UIKeyboardLayoutGuide.followsUndockedKeyboard
 | `true` | 键盘离开屏幕底部时（iPad 上可以浮动、拆分的键盘）也跟随它 |
 | `false` | 键盘离开屏幕底部时当作没有键盘 |
 
-只和 iPad 上可以浮动、拆分的键盘有关。Nacre 只支持 iPhone，在 iPhone 上设它的效果**未在模拟器验证**。
+只和 iPad 上可以浮动、拆分的键盘有关（Nacre 目前仅支持 iPhone）。
 
 - 写入时按 `Boolean()` 转换。
 

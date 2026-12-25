@@ -13,7 +13,7 @@ A string.
 
 - Read-only; assigning to it throws `TypeError`.
 - Decided by the system and never changes, so there is no change notification.
-- Stays the same after the scene is destroyed and re-created. **Not verified in the simulator.**
+- Stays the same after the scene is destroyed and re-created.
 
 ## Examples
 
@@ -26,7 +26,7 @@ application.addEventListener('scenedisconnect', (e) => {
 });
 ```
 
-**Effect**: When the scene connects, it prints a line `connected: …`. The firing of `scenedisconnect` is **not verified in the simulator**.
+**Effect**: When the scene connects, it prints a line `connected: …`.
 
 ## Corresponding iOS API
 

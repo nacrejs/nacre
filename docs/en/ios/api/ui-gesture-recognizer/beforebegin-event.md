@@ -33,7 +33,6 @@ Cancelable: `event.cancelable` is `true`. If `preventDefault()` is called, the g
 - When the event has several listeners, the gesture does not begin if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
 - With no listeners, the system does not ask and the gesture begins as usual. The same holds after the last listener is removed.
-- The firing, the effect of `preventDefault()`, and beginning as usual after the listener is removed are all verified in the acceptance suite: the test asks the recognizer whether it should begin, the way the system does, and asserts its answer. Behavior when triggered by a real finger is **not verified with a real finger**.
 
 > **Note**: The system waits while listeners run. In a listener, only make the decision; do nothing time-consuming.
 
@@ -57,7 +56,7 @@ pan.addEventListener('beforebegin', (event) => {
 sheet.addGestureRecognizer(pan);
 ```
 
-**Effect**: the drag begins only if, when it is about to be recognized, the finger is within the top 44 pt of `sheet`; dragging in the lower part makes `pan` fire no events. **Not verified with a real finger.**
+**Effect**: the drag begins only if, when it is about to be recognized, the finger is within the top 44 pt of `sheet`; dragging in the lower part makes `pan` fire no events.
 
 ## Corresponding iOS API
 

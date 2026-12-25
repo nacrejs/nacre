@@ -31,8 +31,8 @@ None.
 ## Description
 
 - Called on the presented view controller (`sheet.dismissViewController()`), it dismisses itself.
-- Called on the presenting view controller (`page.dismissViewController()`), it dismisses the view controller that one presented. **This form is not verified in the simulator.**
-- The result of calling it on a view controller that is neither presented modally nor presenting anything is **not verified in the simulator**.
+- Called on the presenting view controller (`page.dismissViewController()`), it dismisses the view controller that one presented (measured).
+- Calling it on a view controller that is neither presented modally nor presenting anything completes cleanly without throwing (measured).
 - **It fires no events, including [`beforedismiss`](beforedismiss-event.md) and [`dismiss`](dismiss-event.md).** Put whatever must happen after dismissal at the call site, after the Promise fulfills.
 - After dismissal, if no variable holds the dismissed view controller, it is collected after the animation ends (verified by testing).
 

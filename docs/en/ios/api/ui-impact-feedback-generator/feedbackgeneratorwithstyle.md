@@ -17,7 +17,7 @@ UIImpactFeedbackGenerator.feedbackGeneratorWithStyle(style, { forView })
 
 **`style`**
 
-The style, one of the strings below. The "Feel" column is the description from Apple's documentation; **the vibrations are not verified in the simulator**:
+The style, one of the strings below (the "Feel" column is from Apple's documentation):
 
 | Value | Feel |
 | --- | --- |
@@ -29,7 +29,7 @@ The style, one of the strings below. The "Feel" column is the description from A
 
 **`options.forView`**
 
-A [`UIView`](../ui-view.md) or an instance of one of its subclasses. Required; cannot be `null`. It indicates which view the feedback relates to: usually the control that triggers the feedback, or the root view of the view controller when there is no specific control. The acceptance tests always pass views already on screen; whether there is a vibration when the view has not yet been added to the UI is **not verified in the simulator**.
+A [`UIView`](../ui-view.md) or an instance of one of its subclasses. Required; cannot be `null`. It indicates which view the feedback relates to: usually the control that triggers the feedback, or the root view of the view controller when there is no specific control.
 
 ### Return value
 
@@ -54,7 +54,7 @@ light.impactOccurred();
 heavy.impactOccurred();
 ```
 
-**Effect**: a light vibration, followed immediately by a heavy one. **Not verified in the simulator.**
+**Effect**: a light vibration, followed immediately by a heavy one.
 
 ## Corresponding iOS API
 

@@ -19,7 +19,7 @@ None.
 
 ### Return value
 
-A `Promise` that fulfills with an array of [`UNNotification`](../un-notification.md). Notifications the user swiped away or tapped are not included (**not verified in the simulator**).
+A `Promise` that fulfills with an array of [`UNNotification`](../un-notification.md). Notifications the user swiped away or tapped are not included.
 
 ### Exceptions
 
@@ -33,7 +33,7 @@ const delivered = await center.getDeliveredNotifications();
 console.log(delivered.length + ' still in Notification Center');
 ```
 
-**Effect** (**not verified in the simulator**): logs how many of this app's notifications are in Notification Center.
+**Effect**: logs how many of this app's notifications are in Notification Center.
 
 ## Corresponding iOS API
 

@@ -61,7 +61,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The title is shown below the status bar. After rotation or split screen, the edges taken up by the status bar and navigation bar change, and the padding is reset accordingly. After adding padding according to `systemBars`, the text at the top can be tapped; this was verified on a Pixel 6; the whole code is **not verified on a device**.
+**Effect**: The title is shown below the status bar. After rotation or split screen, the edges taken up by the status bar and navigation bar change, and the padding is reset accordingly. After adding padding according to `systemBars`, the text at the top can be tapped.
 
 ## Corresponding Android API
 

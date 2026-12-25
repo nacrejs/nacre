@@ -33,7 +33,7 @@ press.numberOfTouchesRequired = 2;
 console.log(press.numberOfTouchesRequired);
 ```
 
-**Effect**: Prints `2`. Once the recognizer is added to a view, the gesture is recognized only when two fingers are held down together. **Not verified in the simulator.**
+**Effect**: Prints `2`. Once the recognizer is added to a view, the gesture is recognized only when two fingers are held down together.
 
 ## Corresponding iOS API
 

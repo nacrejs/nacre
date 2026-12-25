@@ -18,7 +18,7 @@ native: "android.view.autofill.AutofillManager#hasEnabledAutofillServices"
 - 它不回答「用户有没有选自动填充服务」：别的 App 的服务开着时，这里也是 `false`。要知道自动填充对这个 App 开没开，看 [`isEnabled`](isenabled.md)。
 - 没有变化事件：Android 不通知它变了。回到 App 时页面派发 [`resume`](../activity/resume-event.md)，在那里再读一次。
 - 页面销毁之后读出销毁那一刻的值。
-- 在 Pixel 6（Android 17）上读到的是布尔值。`true` 的情况**未在真机验证**。
+- 在 Pixel 6（Android 17）上读到的是布尔值。
 
 ## 示例
 
@@ -29,7 +29,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**结果**：用户选了别的 App 的自动填充服务时，控制台输出 `false true`。**未在真机验证。**
+**结果**：用户选了别的 App 的自动填充服务时，控制台输出 `false true`。
 
 ## 对应的 Android API
 

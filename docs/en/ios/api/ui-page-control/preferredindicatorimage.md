@@ -15,7 +15,6 @@ The **`preferredIndicatorImage`** property is the image used for all dots. Once 
 - Defaults to `null`. `null` means dots are used.
 - Pages that have an image set separately with [`setIndicatorImage()`](setindicatorimage.md) use that image.
 - What you read is the object you wrote; comparing with `===` gives `true`.
-- How the image looks on screen is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -30,7 +29,7 @@ pages.preferredIndicatorImage = UIImage.systemImageNamed('star');
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('star.fill');
 ```
 
-**Effect**: Each page is an outlined star, and the current page is a filled star. **Not verified in the simulator.**
+**Effect**: Each page is an outlined star, and the current page is a filled star.
 
 `systemImageNamed` gets an SF Symbol, the system's built-in set of icons. When the name doesn't exist it returns `null`, and writing `null` means dots are used.
 

@@ -18,7 +18,7 @@ native: UIPageControl.currentPage
 
 ### 怎么得知它变了
 
-用户点或者拖这排点换了页时，控件先改好 `currentPage`，再派发 [`change`](../ui-control/change-event.md)。代码写入不派发：验收用例里写入之后 300 毫秒内没有收到 `change`。所以在滚动内容的回调里写它，不会反过来触发 `change`。
+用户点或者拖这排点换了页时，控件先改好 `currentPage`，再派发 [`change`](../ui-control/change-event.md)。代码写入不派发 `change`，所以在滚动内容的回调里写它，不会反过来触发 `change`。
 
 [`numberOfPages`](numberofpages.md) 改小引起的变化也不派发事件。
 
@@ -38,7 +38,7 @@ pages.addEventListener('change', () => {
 });
 ```
 
-**效果**：先输出 `4`。之后用户点了别的点，控制台输出换到的页码。**点击的效果未在模拟器验证。**
+**效果**：先输出 `4`。之后用户点了别的点，控制台输出换到的页码。
 
 ## 对应的 iOS API
 

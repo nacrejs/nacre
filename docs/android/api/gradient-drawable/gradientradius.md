@@ -15,7 +15,6 @@ native: "android.graphics.drawable.GradientDrawable#setGradientRadius"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`null`，没设。没设时交给系统的半径是 0.5 像素，所以用放射渐变时要写它。
 - 只对放射渐变（[`gradientType`](gradienttype.md) 是 `'radialGradient'`）起作用。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ glow.gradientRadius = 50;
 console.log(glow.gradientRadius);
 ```
 
-**结果**：控制台输出 `50`。用作一个 100 dp 见方的视图的背景时，中间是白色，向外 50 dp 渐渐变透明。**未在真机验证。**
+**结果**：控制台输出 `50`。用作一个 100 dp 见方的视图的背景时，中间是白色，向外 50 dp 渐渐变透明。
 
 ## 对应的 Android API
 

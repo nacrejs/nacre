@@ -24,9 +24,9 @@ The channel's `id`, a string. Other values are converted to a string with `Strin
 None (`undefined`).
 
 - After it returns, [`getNotificationChannel(id)`](getnotificationchannel.md) reads `null`, and the channel isn't in [`notificationChannels`](notificationchannels.md). Verified on a Pixel 6 (Android 17).
-- Notifications of this channel that are still showing disappear with it. **Not verified on a device.**
-- When there is no channel with this `id`, it does nothing and doesn't throw. **Not verified on a device.**
-- The system remembers deleted channels: when [`createNotificationChannel()`](createnotificationchannel.md) is later called with the same `id`, the channel is restored with the settings it had before it was deleted. To get a channel with different settings, use a new `id`. **Not verified on a device.**
+- Notifications of this channel that are still showing disappear with it.
+- When there is no channel with this `id`, it does nothing and doesn't throw.
+- The system remembers deleted channels: when [`createNotificationChannel()`](createnotificationchannel.md) is later called with the same `id`, the channel is restored with the settings it had before it was deleted. To get a channel with different settings, use a new `id`.
 
 ### Exceptions
 

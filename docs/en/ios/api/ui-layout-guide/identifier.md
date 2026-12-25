@@ -12,7 +12,6 @@ The **`identifier`** property is a name given to the layout guide, used only to 
 A string.
 
 - Readable and writable.
-- The default value is **not verified in the simulator**.
 - Writing `null` or `undefined` gives `''`; other values are converted to strings. Unlike a constraint's [`identifier`](../auto-layout/identifier.md), it is never `null`.
 
 ## Examples

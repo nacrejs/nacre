@@ -19,7 +19,7 @@ native: PHPickerConfiguration.preferredAssetRepresentationMode
 
 - 可读，可写。
 - 默认值是 `'automatic'`。
-- 取成 `UIImage` 时三种取值看起来没有区别（**未在模拟器验证**）：`UIImage` 两种格式都认。
+- 取成 `UIImage` 时三种取值看起来没有区别：`UIImage` 两种格式都认。
 - 只有 App 自己能改它，没有变化通知。
 
 ### 写错时

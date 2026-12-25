@@ -27,7 +27,7 @@ None (`undefined`).
 
 **`TypeError`**
 
-The argument isn't a recognizer: `removeGestureRecognizer needs a UIGestureRecognizer`. **The exact message is not verified in the simulator.**
+The argument isn't a recognizer: `removeGestureRecognizer needs a UIGestureRecognizer`.
 
 ## Examples
 

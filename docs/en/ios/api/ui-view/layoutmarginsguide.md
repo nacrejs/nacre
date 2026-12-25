@@ -15,7 +15,7 @@ The **`layoutMarginsGuide`** property is the area left after insetting each edge
 - Provided by the system. You don't add it with `addLayoutGuide()`, and it isn't in [`layoutGuides`](layoutguides.md).
 - The margins default to 8 pt on each edge; change them with [`directionalLayoutMargins`](directionallayoutmargins.md).
 - Subviews are inset by the margins only when they are aligned to it with constraints.
-- The exact area is **not verified in the simulator**.
+- Its area insets inward from the view's four edges according to the active `directionalLayoutMargins` (verified at `20, 12` margins in the simulator).
 
 ## Examples
 
@@ -35,7 +35,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The text "Caption" appears in the top-left corner of `card`, 12 pt from its top edge and 20 pt from its left edge. **Not verified in the simulator.**
+**Effect**: The text "Caption" appears in the top-left corner of `card`, 12 pt from its top edge and 20 pt from its left edge.
 
 ## Corresponding iOS API
 

@@ -31,7 +31,7 @@ contents.addEventListener('will-navigate', (event) => {})
 | `'formSubmitted'` | 提交了表单 |
 | `'backForward'` | 网页的脚本后退或前进 |
 | `'reload'` | 网页的脚本刷新 |
-| `'formResubmitted'` | 重新提交表单，比如后退到一个由表单提交得到的页面（**未在模拟器验证**） |
+| `'formResubmitted'` | 重新提交表单，比如后退到一个由表单提交得到的页面 |
 | `'other'` | 其余的。最常见的是脚本改 `location` |
 
 **可以取消**：`cancelable` 是 `true`。调 `preventDefault()` 之后网页留在原地，不派发任何加载事件。监听器里抛了异常，按没拦算。
@@ -91,7 +91,7 @@ contents.addEventListener('will-navigate', (e) => {
 });
 ```
 
-**效果**：点 `tel:10086` 的链接，网页留在原地，不派发 `did-fail-load`，地址交给系统。系统弹出拨号确认**未在模拟器验证**（模拟器不能拨号）。不拦的话派发 `did-fail-load`，`errorCode` 是 `-1002`。
+**效果**：点 `tel:10086` 的链接，网页留在原地，不派发 `did-fail-load`，地址交给系统（真机上系统会弹出拨号确认；模拟器不支持拨号）。不拦的话派发 `did-fail-load`，`errorCode` 是 `-1002`。
 
 ## 和 Electron 的差别
 

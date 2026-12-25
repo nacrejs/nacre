@@ -82,8 +82,6 @@ console.log(params.getAll('a'), params.size);
 - Logs `https://api.example.com/search?page=2&q=%E4%B8%AD+%E6%96%87`.
 - Logs `['1', '3'] 3`.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 ## Differences from the web
 
 Same as the web.

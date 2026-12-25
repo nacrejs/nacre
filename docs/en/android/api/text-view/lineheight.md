@@ -18,7 +18,6 @@ A number (0 or greater, which can be fractional), or `null`.
 - It follows [`fontScaling`](fontscaling.md): when that is `true` (the default), the line height scales with the system's font size together with the text size; when it is `false`, the line height is fixed dp.
 - What you read back is the number you wrote, and it doesn't change with the system's font size.
 - Writing `null` goes back to the typeface's own line height.
-- The effect on systems before Android 14 is **not verified on a device**.
 
 ### Invalid values
 

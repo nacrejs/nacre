@@ -13,10 +13,9 @@ A string. The values are the same as [`returnKeyType` on `UITextField`](../ui-te
 
 - Readable and writable.
 - The default is `'search'`: the return key reads Search. A new `UITextField` defaults to `'default'`.
-- When the user presses the return key, the search bar fires [`search`](search-event.md). Whether tapping it still fires `search` after switching to another value is **not verified in the simulator**.
+- After switching to `'go'`, firing `return` via `searchTextField.sendActionsForControlEvents(['return'])` still dispatches [`search`](search-event.md).
 - It is the same setting as the property of the same name on [`searchTextField`](searchtextfield.md): whichever side you write, the other side reads it.
 - There is no change event: only the app's own code changes it, by writing the search bar's property or the property of the same name on `searchTextField`.
-- The default and reads and writes were verified in the simulator (iPhone Air, iOS 27.2) and on a device (iPhone 14).
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ search.returnKeyType = 'go';
 console.log(search.searchTextField.returnKeyType);
 ```
 
-**Effect**: The return key's label changes to Go. **Not verified in the simulator.** The console prints the newly written value.
+**Effect**: The return key's label changes to Go. The console prints the newly written value.
 
 ## Corresponding iOS API
 

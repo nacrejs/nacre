@@ -19,7 +19,7 @@ A string, one of the following three:
 
 - Readable and writable.
 - Defaults to `'automatic'`.
-- When retrieving as `UIImage`, the three values look no different (**not verified in the simulator**): `UIImage` accepts both formats.
+- When retrieving as `UIImage`, the three values look no different: `UIImage` accepts both formats.
 - Only the app can change it; there's no change notification.
 
 ### Invalid values

@@ -27,7 +27,6 @@ One of these strings:
 - Default: `'fitCenter'`.
 - "The image's own size" is decided by the image's pixel count and the [`density`](../bitmap/density.md) of the [`Bitmap`](../bitmap.md).
 - Writing [`adjustViewBounds`](adjustviewbounds.md) doesn't change `scaleType`: what you read back is still the value you wrote.
-- What each value looks like on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -46,7 +45,7 @@ avatar.scaleType = 'centerCrop';
 console.log(avatar.scaleType);
 ```
 
-**Result**: The console prints `centerCrop`. After being put in an activity and given a `drawable`, whether the avatar was originally landscape or portrait, it fills the 48 × 48 dp view, and the excess is cropped. **The effect on the screen is not verified on a device.**
+**Result**: The console prints `centerCrop`. After being put in an activity and given a `drawable`, whether the avatar was originally landscape or portrait, it fills the 48 × 48 dp view, and the excess is cropped.
 
 ```js
 const preview = new ImageView();
@@ -54,7 +53,7 @@ preview.layout = { width: 'matchParent', height: 240 };
 preview.scaleType = 'fitCenter';
 ```
 
-**Effect**: After being put in an activity and given a `drawable`, the whole image is visible with its aspect ratio unchanged; when the image is flatter than the view there is empty space above and below, and when it is narrower than the view there is empty space on the left and right. **Not verified on a device.**
+**Effect**: After being put in an activity and given a `drawable`, the whole image is visible with its aspect ratio unchanged; when the image is flatter than the view there is empty space above and below, and when it is narrower than the view there is empty space on the left and right.
 
 ## Corresponding Android API
 

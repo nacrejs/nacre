@@ -28,7 +28,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: Each time there is a new location with a measured speed, prints the speed converted to kilometers per hour. **Not verified in the simulator.**
+**Effect**: Each time there is a new location with a measured speed, prints the speed converted to kilometers per hour.
 
 ## Corresponding iOS API
 

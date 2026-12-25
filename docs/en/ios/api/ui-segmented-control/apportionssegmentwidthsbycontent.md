@@ -20,7 +20,6 @@ A boolean.
 - The default is `false`.
 - Written values are converted by JS truthiness.
 - A segment given a width with [`setWidth()`](setwidth.md) is shown at that width.
-- How each value looks on screen is **not verified in the simulator**.
 
 ## Examples
 
@@ -29,7 +28,7 @@ const seg = new UISegmentedControl(['All', 'Unread', 'Marked as important']);
 seg.apportionsSegmentWidthsByContent = true;
 ```
 
-**Effect**: the "Marked as important" segment is wider than the other two. **Not verified in the simulator.**
+**Effect**: the "Marked as important" segment is wider than the other two.
 
 ## Corresponding iOS API
 

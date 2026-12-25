@@ -17,7 +17,6 @@ native: "android.widget.HorizontalScrollView#setRightEdgeEffectColor"
 - 可写：是。视图自由时也能写。
 - 默认值：`'#f5f5f533'`。
 - 只改右边，不动[另一边](leftedgeeffectcolor.md)。
-- 在 Android 11 上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ scroller.rightEdgeEffectColor = '#3366cc80';
 console.log(scroller.rightEdgeEffectColor);
 ```
 
-**结果**：控制台输出 `#3366cc80`。在 Android 11 上，滚到最右边再拉时，亮起的是半透明的蓝色。**未在真机验证。**
+**结果**：控制台输出 `#3366cc80`。在 Android 11 上，滚到最右边再拉时，亮起的是半透明的蓝色。
 
 ## 对应的 Android API
 

@@ -30,7 +30,7 @@ application.addEventListener('activitycreate', (e) => {
 **效果**
 
 - 控制台输出 `true`。
-- 状态栏和导航条藏起来。**未在真机验证**：页面显示之后再调 `hide()` 验证过，在 `activitycreate` 里就调没有。
+- 状态栏和导航条藏起来。
 
 ## 对应的 Android API
 

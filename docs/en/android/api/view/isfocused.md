@@ -16,7 +16,7 @@ A boolean, or `null`.
 - It is `null` while the view is free. It is also `null` after the view is removed from an activity.
 - While in an activity: `true` if it has focus, `false` if not.
 - Read right after [`focus()`](focus.md) returns `true`, it is `true`. Read right after [`blur()`](blur.md), it is `false`. After the user taps a text field and it takes focus, it is also `true`.
-- It looks only at the view itself: when a child view inside a container has focus, the container reads `false`. **Not verified on a device.**
+- It looks only at the view itself: when a child view inside a container has focus, the container reads `false`.
 - [`focus`](focus-event.md) and [`blur`](blur-event.md) fire when it changes.
 
 ## Examples

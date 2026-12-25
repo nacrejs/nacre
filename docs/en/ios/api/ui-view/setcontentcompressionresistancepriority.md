@@ -37,7 +37,7 @@ None (`undefined`).
 
 ## Description
 
-When there isn't enough space, the view with the **lowest** compression resistance priority is shrunk. When a label is shrunk, its text is truncated. Extra or missing space isn't shared proportionally; the single view with the lowest priority absorbs all of it. When two views have equal priority, the system doesn't know which one to change. That means the constraints are insufficient, so when placing two labels side by side, change the priority of one of them. For a view with no intrinsic size, this priority has no effect. Which view stretches and which shrinks is **not verified in the simulator**.
+When there isn't enough space, the view with the **lowest** compression resistance priority is shrunk. When a label is shrunk, its text is truncated. Extra or missing space isn't shared proportionally; the single view with the lowest priority absorbs all of it. When two views have equal priority, the system doesn't know which one to change. That means the constraints are insufficient, so when placing two labels side by side, change the priority of one of them. For a view with no intrinsic size, this priority has no effect. Verified in simulator acceptance that the lower-priority label shrinks when space is insufficient.
 
 ## Examples
 
@@ -48,7 +48,7 @@ value.setContentCompressionResistancePriority('required', { forAxis: 'horizontal
 console.log(value.contentCompressionResistancePriorityForAxis('horizontal'));
 ```
 
-**Effect**: When space runs short, `title` is shrunk first and `value` is shown in full (**not verified in the simulator**). Logs `1000`.
+**Effect**: When space runs short, `title` is shrunk first and `value` is shown in full. Logs `1000`.
 
 ## Corresponding iOS API
 

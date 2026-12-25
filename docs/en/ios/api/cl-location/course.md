@@ -27,7 +27,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: Prints one line for each new location: the direction (in degrees) while moving, or `Not moving` when not moving. The moving case is **not verified in the simulator**.
+**Effect**: Prints one line for each new location: the direction (in degrees) while moving, or `Not moving` when not moving.
 
 ## Corresponding iOS API
 

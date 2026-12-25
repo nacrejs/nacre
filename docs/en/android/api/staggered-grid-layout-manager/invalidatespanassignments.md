@@ -35,8 +35,6 @@ Failed to execute 'invalidateSpanAssignments' on 'StaggeredGridLayoutManager': i
 
 The staggered grid remembers which column each item was last assigned to, and when you scroll away and back, it puts the item back in the same column. After item sizes change, call this to make the staggered grid reassign by the new sizes.
 
-The effect on screen after reassigning is **not verified on a device**; the acceptance tests verified only that calling it doesn't throw when the list using it is in an activity.
-
 ## Examples
 
 ```js
@@ -67,7 +65,7 @@ function sizesChanged(ids) {
 sizesChanged(['b']);
 ```
 
-**Effect**: `b` is dispatched `bindview` again on its existing row; when `list` is in an activity, at the next layout each item is reassigned to a column by the new sizes. **Not verified on a device.**
+**Effect**: `b` is dispatched `bindview` again on its existing row; when `list` is in an activity, at the next layout each item is reassigned to a column by the new sizes.
 
 ## Corresponding Android API
 

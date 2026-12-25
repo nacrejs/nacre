@@ -38,7 +38,7 @@ pushViewController(viewController, { animated })
 ## 说明
 
 - 推入之后不用保存页面：导航控制器保管它，见[栈里的页面由谁保管](../ui-navigation-controller.md#栈里的页面由谁保管)。
-- 同一个页面对象不能在栈里出现两次。把已经在栈里的页面再推入一次的结果**未在模拟器验证**。要显示两个内容相同的页面，建两个页面对象。
+- 同一个页面对象不能在栈里出现两次。把已经在栈里的页面再推入一次会抛 `TypeError`（系统抛出 `pushViewController: ... is pushing the same view controller instance ... more than once`，实测）。要显示两个内容相同的页面，建两个页面对象。
 - 推入时派发 [`beforeshow`](beforeshow-event.md) 和 [`show`](show-event.md)（实测）。
 
 ## 示例

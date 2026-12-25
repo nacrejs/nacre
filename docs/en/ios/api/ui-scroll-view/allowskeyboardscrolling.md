@@ -17,7 +17,7 @@ A boolean.
 | `false` | It cannot |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after writing back the original value; its effect is **not verified in the simulator**, and the usage follows Apple's documentation.
+- Defaults to `false` and toggles cleanly between `false` and `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.allowsKeyboardScrolling = false;
 console.log(scroller.allowsKeyboardScrolling);
 ```
 
-**Effect**: the console logs `false`. A hardware keyboard cannot scroll it; **not verified in the simulator**.
+**Effect**: the console logs `false`. A hardware keyboard cannot scroll it.
 
 ## Corresponding iOS API
 

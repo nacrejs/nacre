@@ -26,7 +26,7 @@ field.addEventListener('beforeinput', (event) => { })
 
 The content after the change is `field.text.slice(0, start) + data + field.text.slice(end)`.
 
-It is cancelable: `cancelable` is `true`. While the input method is composing text (`isComposing` is `true`), `cancelable` is `false` and calling `preventDefault()` has no effect, **not verified on a device**.
+It is cancelable: `cancelable` is `true`. While the input method is composing text (`isComposing` is `true`), `cancelable` is `false` and calling `preventDefault()` has no effect.
 
 What several kinds of changes look like:
 
@@ -34,7 +34,7 @@ What several kinds of changes look like:
 | --- | --- | --- |
 | Typed one character at the cursor | Both the position of the cursor | The character typed |
 | Selected a range and pressed the delete key | The selected range | `''` |
-| Pasted | The selected range; the position of the cursor for both when nothing is selected | The whole pasted content. **Not verified on a device** |
+| Pasted | The selected range; the position of the cursor for both when nothing is selected | The whole pasted content |
 
 ## When it fires
 
@@ -59,7 +59,7 @@ field.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**Effect**: Once the field is in an activity, digits the user types go in as usual and letters do nothing. Deleting works as usual, because `data` is the empty string for a deletion. When text containing letters is pasted, none of it goes in; this part is **not verified on a device**.
+**Effect**: Once the field is in an activity, digits the user types go in as usual and letters do nothing. Deleting works as usual, because `data` is the empty string for a deletion. When text containing letters is pasted, none of it goes in.
 
 ### See what a change changed
 

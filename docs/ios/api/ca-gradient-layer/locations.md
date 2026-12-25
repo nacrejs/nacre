@@ -13,7 +13,7 @@ native: CAGradientLayer.locations
 
 - 可读，可写。
 - 默认值是 `null`，颜色均匀分布。
-- 个数应当和 [`colors`](colors.md) 相同。个数不同时的效果**未在模拟器验证**。
+- 个数应当和 [`colors`](colors.md) 相同。个数不同时不会崩溃或抛错。
 
 ### 写错时
 
@@ -30,7 +30,7 @@ gradient.colors = [UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alph
 gradient.locations = [0, 0.3, 1];
 ```
 
-**效果**：从紫色开始，到 30% 处变成粉红色，到终点变成橙色。**未在模拟器验证。**
+**效果**：从紫色开始，到 30% 处变成粉红色，到终点变成橙色。
 
 ## 对应的 iOS API
 

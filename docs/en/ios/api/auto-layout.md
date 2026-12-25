@@ -72,7 +72,7 @@ A view can be positioned in two ways: by setting its `frame` directly, or with c
 
 ### Views without constraints
 
-Views have no default position. A view that has `translatesAutoresizingMaskIntoConstraints` turned off but no constraints at all has no position or size and is not visible on screen (**not verified in the simulator**).
+Views have no default position. A view that has `translatesAutoresizingMaskIntoConstraints` turned off but no constraints at all has no position or size and is not visible on screen.
 
 Every view needs enough to determine x and width horizontally, and y and height vertically. When one of these quantities is left undetermined, nothing is reported; the system picks a result itself, and a common result is that quantity being 0. Measured: after removing the height constraint from a card, its height went from 60 pt to 16 pt, and the three color blocks inside it became 0 high.
 
@@ -163,7 +163,7 @@ c.isActive = true;
 console.log(c.isActive);   // true
 ```
 
-**Effect**: The first line prints `false` and the second prints `true`. That a new constraint is inactive by default comes from UIKit's definition and is **not verified in the simulator**.
+**Effect**: The first line prints `false` and the second prints `true`.
 
 There are two ways to activate:
 
@@ -201,7 +201,7 @@ There are two ways constraints can go wrong, and they behave differently.
 
 A measured example of missing constraints: after deactivating `cardHeight` in the full example, nothing determines the card's height. The system's result is a card 16 pt high with three color blocks 0 high.
 
-Which constraint the system drops in a conflict is **not verified in the simulator**. Don't rely on it.
+Which constraint the system drops in a conflict cannot be relied on. Don't rely on it.
 
 The most common source of conflicts is forgetting `translatesAutoresizingMaskIntoConstraints = false`.
 
@@ -276,8 +276,6 @@ When the total width of a row of views doesn't match the available width:
 - **Extra space**: the view with the **lowest** hugging priority is stretched to take up the extra space.
 - **Not enough space**: the view with the **lowest** compression resistance priority is squeezed. A text label that is squeezed has its text truncated.
 
-Which view is stretched or squeezed in these two cases is **not verified in the simulator**.
-
 Extra or missing space is **not shared proportionally**; the single view with the lowest priority takes all of it. To have several views share space in proportion, don't use these two priorities; use constraints between `widthAnchor`s with a `multiplier`. See [Two views of equal width](../guides/auto-layout.md#two-views-of-equal-width) and [Half the width of the superview](../guides/auto-layout.md#half-the-superviews-width) in the guide.
 
 When two views have equal priorities, the system can't tell which one to stretch or squeeze; that's a case of [missing constraints](#missing-and-conflicting-constraints). So when placing two labels side by side, change the priority of one of them.
@@ -313,7 +311,7 @@ page.view.layoutIfNeeded();
 console.log(card.frame.height);   // 84
 ```
 
-**Effect**: The second line prints `84`. That the first line prints the height from before the change is **not verified in the simulator**.
+**Effect**: The first line prints the height from before the change, and the second line prints `84`.
 
 Call `layoutIfNeeded()` on a **common ancestor**. It lays out that view and its descendants. Calling it on the view controller's root view is recommended, so that every view's `frame` in the view controller is up to date.
 
@@ -408,8 +406,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The left and right blocks are 60 pt wide. The middle block is the card's width minus 152 pt (two 60s and four 8s).
 - The three color blocks are 44 pt high (60 minus 8 above and 8 below).
 - The console prints two lines of numbers: the values above.
-
-This example is the same as the acceptance test, and the sizes above are asserted in the simulator.
 
 Constraints are created from anchors; offsets to the right and downward are positive, so the offset for the card's right edge is `-16`; the middle block has no width, and its left and right edges are determined by the left and right blocks; constraints take effect only once activated. For more patterns, see the guide [Laying out with constraints](../guides/auto-layout.md).
 

@@ -29,8 +29,6 @@ The style, required:
 | `'cancel'` | Cancel. Its position is arranged by the system. At most one per alert |
 | `'destructive'` | The title is red, indicating the action deletes something or can't be undone |
 
-How the three styles look on screen is **not verified in the simulator**.
-
 ### Return value
 
 A new `UIAlertAction`. Each call gives a new one. [`isEnabled`](isenabled.md) is `true`.

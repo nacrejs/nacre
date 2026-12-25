@@ -19,7 +19,6 @@ A number, 0 or greater.
 - When it is 0, an animation ends as soon as it starts: [`view.animate()`](../view/animate.md) fulfills with `true` right away and the properties go straight to their end values; [`ValueAnimator`](../value-animator.md) and [`ObjectAnimator`](../object-animator.md) dispatch `end` right away. [`requestAnimationFrame()`](../request-animation-frame.md) is not affected: its callbacks still run on every frame.
 - When it isn't 0, the animation's actual duration is `duration` multiplied by it; for example, when it is 2, a 300-millisecond animation takes 600 milliseconds.
 - When the user changes the setting, [`animatordurationscalechange`](animatordurationscalechange-event.md) is dispatched on `application`.
-- The reading and the change notification on Android 11 and 12 are **not verified on a device**.
 
 ## Examples
 

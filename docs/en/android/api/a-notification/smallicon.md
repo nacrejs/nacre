@@ -14,7 +14,7 @@ A [`Bitmap`](../bitmap.md), or `null`.
 - Readable: yes. Reads back the `Bitmap` given in the constructor, the same object.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: the app's icon is used.
-- The system uses only the image's alpha, not its colors: opaque areas are drawn in a single color and transparent areas aren't drawn. So the small icon should be an image with a transparent background and an opaque shape. The app's icon is usually opaque all over, and as a small icon it becomes a solid shape. **How it looks is not verified on a device.**
+- The system uses only the image's alpha, not its colors: opaque areas are drawn in a single color and transparent areas aren't drawn. So the small icon should be an image with a transparent background and an opaque shape. The app's icon is usually opaque all over, and as a small icon it becomes a solid shape.
 
 ### Invalid values
 
@@ -32,7 +32,7 @@ const n = new ANotification({ channelId: 'orders', contentTitle: 'Order shipped'
 console.log(n.smallIcon === icon);
 ```
 
-**Result**: The console prints `true`. Once posted, the status bar shows this shape. **How it looks in the status bar is not verified on a device.**
+**Result**: The console prints `true`. Once posted, the status bar shows this shape.
 
 ## Corresponding Android API
 

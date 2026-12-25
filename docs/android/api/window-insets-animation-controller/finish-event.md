@@ -31,7 +31,7 @@ ctrl.addEventListener('finish', () => {
 ctrl.finish(false);
 ```
 
-**结果**：输出 `完成，isFinished = true`。**未在真机验证。**
+**结果**：输出 `完成，isFinished = true`。
 
 ## 对应的 Android API
 

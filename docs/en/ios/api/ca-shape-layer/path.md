@@ -14,7 +14,7 @@ A [`UIBezierPath`](../ui-bezier-path.md), or `null`.
 - Readable and writable.
 - Defaults to `null`, which draws nothing.
 - Coordinates in the path are in the layer's own coordinate system, with the origin at the layer's top-left corner, in [pt](../units.md).
-- The layer does not resize itself to fit the path. Parts of the path outside the layer's `frame` are drawn as usual, unless `masksToBounds` is `true`. **Not verified in the simulator.**
+- The layer does not resize itself to fit the path. Parts of the path outside the layer's `frame` are drawn as usual, unless `masksToBounds` is `true`.
 - Reading returns the same object that was written.
 - **Modifying the path after writing it does not change the layer.** The layer stores the shape at the moment of writing. After changing the path, assign it again.
 
@@ -33,7 +33,7 @@ shape.path = path;                            // now the layer shows two segment
 console.log(shape.path === path);
 ```
 
-**Effect**: only after the second assignment does the layer draw the newly added segment. **Not verified in the simulator.** The console logs `true`.
+**Effect**: only after the second assignment does the layer's backing `CGPath` snapshot update. The console logs `true`.
 
 ## Corresponding iOS API
 

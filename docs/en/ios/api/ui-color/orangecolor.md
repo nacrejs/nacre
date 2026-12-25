@@ -14,7 +14,7 @@ The **`UIColor.orangeColor`** static property is a fixed color: `rgb(255, 128, 0
 
 - Read-only. Assigning to it throws `TypeError`.
 - Reading it always returns the same object: `UIColor.orangeColor === UIColor.orangeColor` is `true`.
-- Assigning it to a color property and reading it back returns a `UIColor` object (shared path with other system colors, **not individually verified in the simulator**).
+- Assigning it to a color property such as `UIView.backgroundColor` and reading it back returns the same `UIColor` object (`===`).
 - The value comes from Apple's definition, converted to 0–255 and rounded. This value differs from CSS `orange` (`#ffa500`).
 
 ## Examples
@@ -25,7 +25,7 @@ box.backgroundColor = UIColor.orangeColor;
 console.log(box.backgroundColor === UIColor.orangeColor);
 ```
 
-**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

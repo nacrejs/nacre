@@ -19,7 +19,7 @@ update(uri, values)
 
 The address of the row to change, a string, usually the one [`insert()`](insert.md) fulfilled with. It is converted as a string (`String()`) first.
 
-There is no filter here: given a row's address, it changes that one row. Given a whole collection's address, which rows change is decided by the app that keeps the content, which is **not verified on a device**; only give a row's address.
+There is no filter here: given a row's address, it changes that one row. Given a whole collection's address, which rows change is decided by the app that keeps the content; only give a row's address.
 
 **`values`**
 
@@ -35,7 +35,7 @@ When the row can't be changed, the `Promise` is rejected with a [`DOMException`]
 
 | `name` | When | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | The app that keeps the content doesn't let this App change it. In the system's media store, a row that has already been deleted gives this too. Changing a file another app saved gives this too, which is **not verified on a device** | `update: this App may not do this: <address>` |
+| `'NotAllowedError'` | The app that keeps the content doesn't let this App change it. In the system's media store, a row that has already been deleted gives this too, as does changing a file another app saved | `update: this App may not do this: <address>` |
 | `'NotFoundError'` | The app that keeps the content says there is nothing at this address | `update: there is nothing at this address: <address>` |
 | `'QuotaExceededError'` | The phone's storage is full | `update: no space left on the device: <address>` |
 | `'OperationError'` | Another reason, such as no app being behind the address, or a wrong column value | `update: the provider refused: <address>` |
@@ -79,7 +79,7 @@ async function saveBlueSquare() {
 saveBlueSquare();
 ```
 
-**Effect**: The console prints `1`. Once `IS_PENDING` is 0, other apps can see the image; how it looks in the photo picker and in a gallery app is **not verified on a device**.
+**Effect**: The console prints `1`. Once `IS_PENDING` is 0, other apps can see the image.
 
 ### Change a row after it was deleted
 

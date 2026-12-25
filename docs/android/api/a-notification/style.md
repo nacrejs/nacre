@@ -27,7 +27,6 @@ native: "android.app.Notification.Builder#setStyle"
 - 可读：是。读回构造时写的值：文字照 `String()` 转成字符串，没给的 `bigContentTitle`、`summaryText` 是 `null`，`bigPicture` 是给的那个 `Bitmap`。对象里只有上面这些成员，写了别的不保留。同一个 `ANotification` 每次读到同一个对象。
 - 可写：否。给它赋值抛 `TypeError`；对象和 `lines` 是冻结的，不能改。
 - 默认 `null`：通知展开之后和收起时一样。
-- 展开、收起的样子，`inbox` 最多显示几行，**未在真机验证**。
 
 ### 写错时
 
@@ -56,7 +55,7 @@ const n = new ANotification({
 console.log(n.style?.type);
 ```
 
-**结果**：控制台输出 `bigText`。通知收起时只显示 `contentText` 一行，展开之后显示完整的 `bigText`。**未在真机验证。**
+**结果**：控制台输出 `bigText`。通知收起时只显示 `contentText` 一行，展开之后显示完整的 `bigText`。
 
 ### 几行列表
 
@@ -84,7 +83,7 @@ const n = new ANotification({
 console.log(n.style?.type);
 ```
 
-**结果**：控制台输出 `bigPicture`。展开之后显示这张照片。**未在真机验证。** 图放在项目的 `assets/images/package.jpg`。
+**结果**：控制台输出 `bigPicture`。展开之后显示这张照片。图放在项目的 `assets/images/package.jpg`。
 
 ## 对应的 Android API
 

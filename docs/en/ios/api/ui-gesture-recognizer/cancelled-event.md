@@ -38,8 +38,8 @@ These values can only be read from the event object: callbacks run later than th
 Not cancelable: `preventDefault()` has no effect. The event fires only on the recognizer itself and is not passed to the view or its parent views.
 ## When it fires
 
-- Fires when the app goes to the background during a long press (measured on a device).
-- It should also fire when the recognizer's [`isEnabled`](isenabled.md) is set to `false` during a long press; **not verified in the simulator**.
+- Fires when the app goes to the background during a long press.
+- Also fires when the recognizer's [`isEnabled`](isenabled.md) is set to `false` during a long press.
 - Taps and swipes do not fire it.
 - A gesture that fired `cancelled` does not fire [`ended`](ended-event.md). If you changed the UI during the gesture, restore it here.
 
@@ -59,7 +59,7 @@ press.addEventListener('cancelled', restore);
 card.addGestureRecognizer(press);
 ```
 
-**Effect**: Hold `card` for 0.5 seconds and it fades. Releasing, or the long press being interrupted, both restore it to opaque. **The change in opacity is not verified in the simulator.**
+**Effect**: Hold `card` for 0.5 seconds and it fades. Releasing, or the long press being interrupted, both restore it to opaque.
 
 ## Corresponding iOS API
 

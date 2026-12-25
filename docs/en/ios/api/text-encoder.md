@@ -56,7 +56,7 @@ const bytes = encoder.encode('你好');
 console.log(bytes.length, Array.from(bytes));
 ```
 
-**Result**: It prints `6 [228,189,160,229,165,189]`: the two Chinese characters take 3 bytes each. **Not verified in the simulator.**
+**Result**: It prints `6 [228,189,160,229,165,189]`: the two Chinese characters take 3 bytes each.
 
 ## Differences from the web
 

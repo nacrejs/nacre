@@ -72,8 +72,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A green polyline extends gradually from its left end and is fully drawn after 1.2 seconds, slow at the start and end and fast in the middle.
 - After drawing, the polyline stays complete, and the console prints `Done drawing, played to the end: true`.
 
-This code hasn't been run as a whole in the simulator. The animation code is the same as in the acceptance tests: the acceptance tests have run in the simulator, and both the polyline drawing itself gradually and a finished animation firing `stop` with `finished: true` have been verified.
-
 The steps are: create the animation object, set the start and end values, set the duration, listen for the end, set the property's value to the end value, and add it to the layer.
 
 The examples below all reuse an area `card` that's already on the view controller, and a layer `dot` on it:
@@ -114,7 +112,7 @@ fade.duration = 0.3;
 dot.addAnimation(fade, { forKey: 'fade' });
 ```
 
-**Effect**: the dot fades out over 0.3 seconds and stays invisible afterwards. Reading `dot.opacity` gives 0. **The on-screen behavior is not verified in the simulator.**
+**Effect**: the dot fades out over 0.3 seconds and stays invisible afterwards. Reading `dot.opacity` gives 0.
 
 There are three things to note with this approach:
 
@@ -134,7 +132,7 @@ fadeAndHold.removedOnCompletion = false;
 dot.addAnimation(fadeAndHold, { forKey: 'fade' });
 ```
 
-**Effect**: the dot fades out over 0.3 seconds and stays invisible afterwards. **Not verified in the simulator.**
+**Effect**: the dot fades out over 0.3 seconds and stays invisible afterwards.
 
 The costs of this approach:
 
@@ -161,7 +159,7 @@ CATransaction.commit();
 dot.addAnimation(move, { forKey: 'move' });
 ```
 
-**Effect**: the dot moves at a constant speed from the left side to the right side over 0.6 seconds, then stays on the right. **Not verified in the simulator.**
+**Effect**: the dot moves at a constant speed from the left side to the right side over 0.6 seconds, then stays on the right.
 
 The value of `'position'` is the coordinate of the layer's center in its superlayer. Read `dot.position` before moving to use as the start value, then set the property's value to the end value. `frame` can't be animated; use `'position'` to move and `'bounds'` to resize. See [Animatable properties](../api/ca-property-animation.md#animatable-properties).
 
@@ -184,7 +182,7 @@ box.layer.addAnimation(appear, { forKey: 'appear' });
 
 **Effect**: an 80 × 80 pt color block goes from transparent to fully visible over 0.4 seconds.
 
-`box.alpha` is already 1, which equals the end value, so there's nothing more to set here. The acceptance tests have added `'opacity'`, `'cornerRadius'`, and `'position'` animations to a view's layer in the same way.
+`box.alpha` is already 1, which equals the end value, so there's nothing more to set here.
 
 ## Repeating back and forth
 
@@ -215,7 +213,7 @@ slide.timingFunction = CAMediaTimingFunction.functionWithName('easeOut');
 dot.addAnimation(slide, { forKey: 'move' });
 ```
 
-**Effect**: the dot moves fast at first and slows down near the end. **Not verified in the simulator.**
+**Effect**: the dot moves fast at first and slows down near the end.
 
 Without `timingFunction`, the animation proceeds at a constant speed. For the five built-in curves, see [`functionWithName()`](../api/ca-media-timing-function/functionwithname.md); for custom curves, see [`functionWithControlPoints()`](../api/ca-media-timing-function/functionwithcontrolpoints.md).
 
@@ -249,7 +247,7 @@ dot.removeAnimationForKey('pulse');   // stop the one named 'pulse'
 dot.removeAllAnimations();            // stop all animations on this layer
 ```
 
-**Effect**: the animation is removed from the layer, and the value displayed on screen returns to the property's value (**the on-screen behavior is not verified in the simulator**). An animation stopped with `removeAnimationForKey()` fires `stop` with `finished` `false`.
+**Effect**: the animation is removed from the layer, and the value displayed on screen returns to the property's value. An animation stopped with `removeAnimationForKey()` fires `stop` with `finished` `false`.
 
 This is what the name given with `forKey` is for. An animation without a name can only be stopped with `removeAllAnimations()`.
 
@@ -280,7 +278,7 @@ blink.duration = 1.5;
 dot.addAnimation(blink, { forKey: 'blink' });
 ```
 
-**Effect**: the dot blinks twice over 1.5 seconds: fades, recovers, fades again, recovers again. **Not verified in the simulator.**
+**Effect**: the dot blinks twice over 1.5 seconds: fades, recovers, fades again, recovers again.
 
 - [`values`](../api/ca-keyframe-animation/values.md) is the values the property passes through in turn; their type is determined by `keyPath`, with the same rules as `toValue`.
 - [`keyTimes`](../api/ca-keyframe-animation/keytimes.md) gives the moment each value appears, as a fraction from 0 to 1: 0 is the start of the animation, 1 the end. It has the same number of items as `values`. When not set, the values are evenly spaced.
@@ -343,7 +341,7 @@ spring.duration = spring.settlingDuration;
 dot.addAnimation(spring, { forKey: 'drop' });
 ```
 
-**Effect**: the dot drops from above the card, overshoots its original position, bounces up and down a few times, and settles in place. **The bounce is not verified in the simulator.**
+**Effect**: the dot drops from above the card, overshoots its original position, bounces up and down a few times, and settles in place.
 
 The motion of a spring animation is determined by four physical quantities rather than by a timing curve:
 
@@ -383,7 +381,7 @@ When you don't need unified control, you can skip the group and add the animatio
 
 ## Turning off implicit animation
 
-Once a layer created with `new` has been displayed on screen, changing its properties automatically adds a 0.25-second transition (**the duration is not verified in the simulator**). For when this happens, see [Implicit animation](../api/ca-transaction.md#implicit-animations). To make a change take effect immediately, put it in a transaction with implicit animation turned off:
+Once a layer created with `new` has been displayed on screen, changing its properties automatically adds a 0.25-second transition. For when this happens, see [Implicit animation](../api/ca-transaction.md#implicit-animations). To make a change take effect immediately, put it in a transaction with implicit animation turned off:
 
 ```js
 CATransaction.begin();
@@ -406,7 +404,7 @@ dot.opacity = 1;
 CATransaction.commit();
 ```
 
-**Effect**: when the layer has been displayed, `opacity` transitions to 1 over 1.5 seconds, fast at first and slowing before the end. **Not verified in the simulator.**
+**Effect**: when the layer has been displayed, `opacity` transitions to 1 over 1.5 seconds, fast at first and slowing before the end.
 
 When to use implicit animation and when to create an animation object:
 

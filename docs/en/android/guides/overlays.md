@@ -101,13 +101,11 @@ application.addEventListener('activitycreate', (e) => {
 - Tapping "Delete" in the box prints "Deleted" to the console and closes the box.
 - While the box is open, the screen reader can't reach the "Delete" behind it and stays inside the box.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 What each part does:
 
 - `overlay` has no `layout` written, so in a `FrameLayout` it fills the whole `root` by default, and its background is the scrim. `'#00000066'` is black with alpha `66` (about 40%); see [Colors](../api/colors.md).
-- `overlay` listens for `click`, so touches that land on the scrim are taken by it and don't reach the content behind. **Not verified on a device.**
-- `panel.isClickable = true`: a tap on an empty part of the white box is taken by the box and doesn't fall through to the scrim and close the box. **Not verified on a device.**
+- `overlay` listens for `click`, so touches that land on the scrim are taken by it and don't reach the content behind.
+- `panel.isClickable = true`: a tap on an empty part of the white box is taken by the box and doesn't fall through to the scrim and close the box.
 - `open()` and `close()` check first at the start, so calling them repeatedly causes no error: removing a view that is no longer there throws `NotFoundError`.
 
 To try one of the sections below on its own, first write these lines and then append that section's code after them:
@@ -156,7 +154,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**: When the overlay is open, pressing back closes the overlay first; when the app's own page stack still has pages, pressing back goes back one level; when there are none left, `handlesBack` returns to `false`, and the next back press is handled by the system.
 
 - The system needs to know who handles this back before the user starts going back, so change `handlesBack` to the right value right after opening or closing the overlay; you can't wait and decide inside `back`.
-- When `handlesBack` is `true`, pressing the back key dispatches `back`, and the app doesn't leave the foreground (verified in the acceptance cases).
+- When `handlesBack` is `true`, pressing the back key dispatches `back`, and the app doesn't leave the foreground.
 - For all the back events and for animating along with the back gesture, see [Handling the back key and the back gesture](back.md).
 
 ## Keeping the screen reader inside the overlay
@@ -178,7 +176,7 @@ content.importantForAccessibility = 'auto';
 
 **Effect**
 
-- After opening, `content` and the views inside it disappear from the screen reader, which stays inside the overlay; after switching back to `'auto'` they can be reached again. This was verified in the screen reader's tree on a Pixel 6 (Android 17).
+- After opening, `content` and the views inside it disappear from the screen reader, which stays inside the overlay; after switching back to `'auto'` they can be reached again.
 - When the overlay appears, the screen reader says the title written in [`accessibilityPaneTitle`](../api/view/accessibilitypanetitle.md); when it disappears, the screen reader says the title of the activity's window.
 
 The default of [`importantForAccessibility`](../api/view/importantforaccessibility.md) is `'auto'`; if you have written another value on `content`, switch back to that value when closing. For details, see [Making the screen reader read your interface correctly](accessibility.md#when-an-overlay-pops-up).
@@ -237,7 +235,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**Effect**: The scrim fades in, and at the same time the white panel rises from 48 dp below to sit against the bottom edge of the screen. The panel is as wide as the screen, and its bottom padding includes the height of the navigation bar, so the last item isn't covered by the navigation bar. How it looks on the screen is **not verified on a device**.
+**Effect**: The scrim fades in, and at the same time the white panel rises from 48 dp below to sit against the bottom edge of the screen. The panel is as wide as the screen, and its bottom padding includes the height of the navigation bar, so the last item isn't covered by the navigation bar.
 
 - `gravity: ['bottom']` makes the panel stick to the bottom edge inside the scrim.
 - [`translationY`](../api/view/translationy.md) only changes where it is drawn, not the laid-out position; at the end of the animation it is 0, and the panel is back at the position layout gave it.
@@ -284,7 +282,7 @@ overlay.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After `root` is put into an activity, tapping "More" makes the menu appear right below it, with its left edge aligned to it; tapping anywhere outside the menu closes the menu. Here the scrim is fully transparent and is only used to catch "tap outside". How it looks on the screen is **not verified on a device**.
+**Effect**: After `root` is put into an activity, tapping "More" makes the menu appear right below it, with its left edge aligned to it; tapping anywhere outside the menu closes the menu. Here the scrim is fully transparent and is only used to catch "tap outside".
 
 - [`locationInWindow`](../api/view/locationinwindow.md) is the position of the view's top-left corner in the window (dp). Subtracting the positions of two views gives the distance of one relative to the other.
 - `menu` is in `overlay`, a `FrameLayout`, and without `gravity` it sticks to the top-left, so its margin is its distance from `overlay`'s top-left corner. `overlay` fills `root`, so its top-left corner coincides with `root`'s.
@@ -318,11 +316,11 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: 64 dp up from the bottom of the activity, horizontally centered, a "Copied" with a dark gray background and white text appears, and disappears after 3 seconds. How it looks on the screen is **not verified on a device**.
+**Effect**: 64 dp up from the bottom of the activity, horizontally centered, a "Copied" with a dark gray background and white text appears, and disappears after 3 seconds.
 
-- The hint doesn't block the content behind it: it doesn't listen for `click` and has no scrim, so the content behind can be tapped as usual. **Not verified on a device.**
+- The hint doesn't block the content behind it: it doesn't listen for `click` and has no scrim, so the content behind can be tapped as usual.
 - [`getRecommendedTimeoutMillis()`](../api/accessibility-manager/getrecommendedtimeoutmillis.md) returns a duration longer than 3000 milliseconds when the user has adjusted "Time to take action" in the accessibility settings; when they haven't, it returns 3000 as is.
-- With [`accessibilityLiveRegion`](../api/view/accessibilityliveregion.md) written as `'polite'`, the screen reader says this hint after it finishes what it is reading. **Not verified on a device.**
+- With [`accessibilityLiveRegion`](../api/view/accessibilityliveregion.md) written as `'polite'`, the screen reader says this hint after it finishes what it is reading.
 - The hint is a view in the activity and is only shown in this activity.
 
 ## See also

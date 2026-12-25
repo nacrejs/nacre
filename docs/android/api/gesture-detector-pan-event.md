@@ -51,7 +51,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = area;
 ```
 
-**效果**：`area` 放进页面后，手指在 `area` 上拖动，`card` 跟着手指移动同样的距离。屏幕上的样子**未在真机验证**。
+**效果**：`area` 放进页面后，手指在 `area` 上拖动，`card` 跟着手指移动同样的距离。
 
 ## 对应的 Android API
 

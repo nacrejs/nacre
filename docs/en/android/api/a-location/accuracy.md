@@ -14,7 +14,7 @@ A number, in meters; or `null`: the location provider didn't give it.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change once the position is created.
-- For positions from the system: verified on a Pixel 6 (Android 17), it is present when a test position comes from `'gps'`. Its value during real positioning depends on the provider and the surroundings and is **not verified on a device**.
+- For positions from the system: its value depends on the provider and the surroundings.
 - For positions created with [`new ALocation()`](constructor.md): `init.accuracy`, `null` when not given.
 
 ## Examples

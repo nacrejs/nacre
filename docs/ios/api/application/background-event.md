@@ -20,10 +20,10 @@ application.addEventListener('background', (event) => { })
 ## 什么时候派发
 
 - 用户回到主屏幕或切到别的 App 时，在 [`inactive`](inactive-event.md) 之后派发。它只在 App 确实进了后台时派发，来电这类临时打断不派发。
-- 事件到达时 [`state`](state.md) 是 `'background'`（实测）。
+- 事件到达时 [`state`](state.md) 是 `'background'`。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
-进入后台后，系统会在一小段时间之后暂停 App：JS 不再执行，定时器不再触发。用户回到 App 时从暂停的地方继续，JS 里的变量都还在。系统也可能在后台直接结束 App，这时不会有任何通知，下次打开时 `main.js` 从头执行。**这几条来自 iOS 的定义，未在模拟器验证。** 进入后台时还没完成的网络请求会怎样，**未在模拟器验证**。
+进入后台后，系统会在一小段时间之后暂停 App：JS 不再执行，定时器不再触发。用户回到 App 时从暂停的地方继续，JS 里的变量都还在。系统也可能在后台直接结束 App，这时不会有任何通知，下次打开时 `main.js` 从头执行。
 
 需要保留的数据在这个事件里保存完，写进 [`application.storage`](storage.md)。不要等 [`beforeterminate`](beforeterminate-event.md)。
 

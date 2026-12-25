@@ -30,8 +30,6 @@ picker.addEventListener('contactselect', (event) => { })
 - 同时监听了 [`contactpropertyselect`](contactpropertyselect-event.md) 时系统怎么选，Apple 的文档没有说明。
 - 一个选择器弹出一次，最多派发一次。
 
-这些行为**未在模拟器验证**。
-
 ## 示例
 
 ```js

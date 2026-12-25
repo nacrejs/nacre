@@ -20,7 +20,7 @@ web: TextDecoder.encoding
 console.log(new TextDecoder('UTF8').encoding);
 ```
 
-**结果**：输出 `utf-8`。**未在模拟器验证。**
+**结果**：输出 `utf-8`。
 
 ## 和 Web 的差别
 

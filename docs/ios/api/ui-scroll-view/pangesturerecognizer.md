@@ -12,9 +12,8 @@ native: UIScrollView.panGestureRecognizer
 [`UIPanGestureRecognizer`](../ui-gesture-recognizer.md)，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 读两次是同一个对象（实测）。
-- 是一个 `UIPanGestureRecognizer`（实测）。
-- 拿到它之后能做什么（读拖动的速度、和别的手势配合），**未在模拟器验证**。
+- 读两次是同一个对象。
+- 是一个 `UIPanGestureRecognizer`。
 
 ## 示例
 

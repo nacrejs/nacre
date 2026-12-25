@@ -20,7 +20,6 @@ native: android.provider.MediaStore.Downloads
 - 可写：否。给 `MediaStore.Downloads` 赋值抛 `TypeError`；对象是冻结的，给它的成员赋值也抛 `TypeError`。
 - App 运行期间不变，没有变化通知。
 - 和图片、视频、音频不同，成员直接在 `MediaStore.Downloads` 上，中间没有 `Media`。
-- 往里存文件**未在真机验证**。
 
 ### `getContentUri()`
 

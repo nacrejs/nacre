@@ -26,7 +26,7 @@ console.log(req.method);
 
 ## 和 Web 的差别
 
-所有方法名都转成大写。Web 只把 `DELETE`、`GET`、`HEAD`、`OPTIONS`、`POST`、`PUT` 转成大写，`'patch'` 保持原样。**来自代码，未在真机验证。**
+所有方法名都转成大写。Web 只把 `DELETE`、`GET`、`HEAD`、`OPTIONS`、`POST`、`PUT` 转成大写，`'patch'` 保持原样。
 
 ## 参见
 

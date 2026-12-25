@@ -31,7 +31,7 @@ animation.addEventListener('stop', (event) => { })
 - `repeatCount` 是 `Infinity` 的动画不会自己结束，只在被移除时派发。
 - 回调不是在动画结束的那一刻同步执行的，见[运行时怎么工作](../how-it-works.md)。
 - 监听器要在 `addAnimation()` 之前加，并且加在代码创建的那个对象上。
-- 要知道整组何时结束，在 [`CAAnimationGroup`](../ca-animation-group.md) 上监听。组里的成员是否派发，**未在模拟器验证**。
+- 要知道整组何时结束，在 [`CAAnimationGroup`](../ca-animation-group.md) 上监听（组会派发 `finished: true` 的 `stop`，组里带 `beginTime` 的成员不会单独派发）。
 
 类型定义里，动画对象的 `addEventListener()` 只接受 `'start'` 和 `'stop'`。运行时监听别的名字不会报错：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 

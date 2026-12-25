@@ -38,7 +38,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removeDeliveredNotificationsWithIdentifiers(['order-A1024']);
 ```
 
-**Effect** (**not verified in the simulator**): the notification with identifier `order-A1024` disappears from Notification Center.
+**Effect**: the notification with identifier `order-A1024` disappears from Notification Center.
 
 ## Corresponding iOS API
 

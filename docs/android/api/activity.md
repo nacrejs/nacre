@@ -218,8 +218,6 @@ application.addEventListener('activitycreate', (e) => {
 - 屏幕左上角、状态栏下面显示 `Hello`，控制台输出 `到前台了 resumed`。
 - 用户切到别的 App 时输出 `看不见了 created`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 对应的 Android API
 
 JS 不写页面的子类：Java 里覆写的回调，这里是事件；Java 里在 `onCreate()` 里做的事，这里在 `application` 的 `activitycreate` 里做。

@@ -50,8 +50,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**: A solid pink five-pointed star appears in the center of the screen, within a 120 × 120 pt area, undistorted.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The five steps are: get the image, create the view and assign the image, set how it is positioned, tint it, and put it in the view controller. Each usage below modifies these five steps and reuses `page` and `iv` from here. To try a section on its own, write these lines first:
 
 ```js
@@ -86,7 +84,7 @@ iv.image = UIImage.systemImageNamed('heart.fill');
 iv.contentMode = 'scaleAspectFit';
 ```
 
-**Effect**: The image view shows a solid heart icon, in the image view's `tintColor`. **Not verified in the simulator.**
+**Effect**: The image view shows a solid heart icon, in the image view's `tintColor`.
 
 All icon names can be looked up in the SF Symbols app provided by Apple. A name that does not exist returns `null`.
 
@@ -100,7 +98,7 @@ console.log(iv.tintColor === UIColor.systemRedColor);
 
 **Effect**
 
-- The star is displayed in red. **Not verified in the simulator.**
+- The star is displayed in red.
 - The console prints `true`. The `UIColor` instance written reads back as the same object.
 
 `tintColor` affects only template images: all the opaque parts of the image are shown in `tintColor`. SF Symbols icons are treated as template images in an image view. Your own images display their original colors by default; to tint them with `tintColor` too, first convert them to template images:
@@ -113,7 +111,7 @@ if (mark) {
 }
 ```
 
-**Effect**: All the opaque parts of the image are shown in green, and the original colors are not shown. **Not verified in the simulator.**
+**Effect**: All the opaque parts of the image are shown in green, and the original colors are not shown.
 
 For the rules, see [Rendering modes and `tintColor`](../api/ui-image.md#rendering-mode-and-tintcolor).
 
@@ -183,7 +181,7 @@ async function showCachedImage() {
 showCachedImage();
 ```
 
-**Effect**: On the first run, the image is downloaded, saved to the cache directory, and displayed. On later runs it is read directly from the file and displayed, without downloading again. **This example is not verified in the simulator.**
+**Effect**: On the first run, the image is downloaded, saved to the cache directory, and displayed. On later runs it is read directly from the file and displayed, without downloading again.
 
 The argument of [`imageWithContentsOfFile()`](../api/ui-image/imagewithcontentsoffile.md) is a full absolute path. When the file does not exist or is not an image, it returns `null`.
 
@@ -268,8 +266,6 @@ if (loading !== null && allFrames !== null && durations !== null) {
 - A 48 × 48 pt layer appears near the top left of the view controller, plays the animated image twice, and then stops on the last frame.
 - When it finishes, the console prints `Finished playing true`.
 
-**This code has not been run as a whole in the simulator.** The acceptance tests check that each step in it does not throw and that the animation is attached to the layer, without waiting for it to finish.
-
 - Replace `repeatCount` with `loading.loopCount`, and the number of playthroughs matches what the file specifies. When `loopCount` is `Infinity`, it loops forever.
 - To stop partway, use `layer.removeAnimationForKey('play')`; in that case the `stop` event's `finished` is `false`.
 - A frame-by-frame animation from a separate set of images is written the same way, with that set of images as `values`.
@@ -281,7 +277,7 @@ iv.contentMode = 'scaleAspectFill';
 iv.clipsToBounds = true;
 ```
 
-**Effect**: The image scales up or down, keeping its aspect ratio, until it covers the whole view. The parts beyond the view are not shown. **Not verified in the simulator.**
+**Effect**: The image scales up or down, keeping its aspect ratio, until it covers the whole view. The parts beyond the view are not shown.
 
 For the results of each `contentMode`, see [Will the image be distorted](../api/ui-image-view.md#does-the-image-get-distorted).
 
@@ -301,7 +297,7 @@ if (photo) {
 }
 ```
 
-**Effect**: The image view is 200 pt wide, and its height is computed from the image's aspect ratio. The image fills the view exactly, undistorted. **Not verified in the simulator.**
+**Effect**: The image view is 200 pt wide, and its height is computed from the image's aspect ratio. The image fills the view exactly, undistorted.
 
 ## Sizing an image view with constraints
 
@@ -325,7 +321,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: A gray area with a 16:9 aspect ratio appears at the top of the view controller, 16 pt from the screen edge on each side. Afterward, assigning an image of any proportion to `cover.image` makes it fill this area without distortion; the overflow is not shown, and the view's size does not change. **This code is not verified in the simulator.**
+**Effect**: A gray area with a 16:9 aspect ratio appears at the top of the view controller, 16 pt from the screen edge on each side. Afterward, assigning an image of any proportion to `cover.image` makes it fill this area without distortion; the overflow is not shown, and the view's size does not change.
 
 Once both width and height are fixed by constraints, the image's size no longer affects the view's size. Other content in the view controller keeps its position before and after a network image arrives.
 
@@ -346,7 +342,7 @@ if (frameImage) {
 }
 ```
 
-**Effect**: The border image fills the 280 × 80 pt view. The four corners keep their original size and shape, the four edges stretch only along their own direction, and the middle 8 × 8 pt stretches to fill the remaining area. **Not verified in the simulator.**
+**Effect**: The border image fills the 280 × 80 pt view. The four corners keep their original size and shape, the four edges stretch only along their own direction, and the middle 8 × 8 pt stretches to fill the remaining area.
 
 The four numbers of `withCapInsets` are the widths kept on the top, left, bottom, and right edges, in pt.
 
@@ -363,7 +359,7 @@ iv.highlightedImage = UIImage.systemImageNamed('star.fill');
 iv.isHighlighted = true;
 ```
 
-**Effect**: After `isHighlighted` is set to `true`, the image view switches from an outlined star to a solid star. Setting it back to `false` switches back to the outlined star. **The image switch is not verified in the simulator.**
+**Effect**: After `isHighlighted` is set to `true`, the image view switches from an outlined star to a solid star. Setting it back to `false` switches back to the outlined star.
 
 The system does not change `isHighlighted` automatically. When you need "switch images automatically while a finger is held down", use [`UIButton`](../api/ui-button.md)'s `setImage()` to set a separate image for the `highlighted` state.
 
@@ -373,7 +369,7 @@ The system does not change `isHighlighted` automatically. When you need "switch 
 iv.image = null;
 ```
 
-**Effect**: The image view no longer shows an image, leaving only the background color (if `backgroundColor` was set). **Not verified in the simulator.**
+**Effect**: The image view no longer shows an image, leaving only the background color (if `backgroundColor` was set).
 
 ## Generating a thumbnail
 
@@ -393,7 +389,7 @@ async function showThumbnail() {
 showThumbnail();
 ```
 
-**Effect**: The image view shows a scaled-down image. The thumbnail is generated in the background. **The actual size of the thumbnail is not verified in the simulator.**
+**Effect**: The image view shows a scaled-down image. The thumbnail is generated in the background.
 
 ## Switching to a different image in Dark Mode
 

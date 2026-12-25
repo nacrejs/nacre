@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.cinematicVideosFilter;
 console.log(PHPickerFilter.cinematicVideosFilter === PHPickerFilter.cinematicVideosFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only videos shot in Cinematic mode. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only videos shot in Cinematic mode.
 
 ## Corresponding iOS API
 

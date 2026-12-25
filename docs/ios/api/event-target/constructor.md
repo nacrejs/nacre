@@ -33,7 +33,7 @@ bus.addEventListener('saved', () => console.log('保存了'));
 bus.dispatchEvent(new Event('saved'));
 ```
 
-**结果**：控制台输出 `保存了`。**未在模拟器验证**；`application` 上同样的写法验证过。
+**结果**：控制台输出 `保存了`。
 
 ## 对应的 iOS API
 

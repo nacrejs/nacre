@@ -27,8 +27,6 @@ evaluatePolicy(policy, { localizedReason })
 - 面容 ID 的界面一般不显示它，设置了 [`localizedFallbackTitle`](localizedfallbacktitle.md) 时才显示。
 - 界面的标题是 App 的名字，这句话里不用再写。
 
-在界面上怎么显示，**未在模拟器验证**。
-
 ### 返回值
 
 `Promise<true>`。
@@ -67,7 +65,7 @@ try {
 }
 ```
 
-**效果**（**未在模拟器验证**）：系统显示认证界面。通过时输出 `通过`；用户点了取消输出 `没有通过：UserCancelError`；设备没有设锁屏密码时不显示界面，输出 `没有通过：PasscodeNotSetError`。
+**效果**：系统显示认证界面。通过时输出 `通过`；用户点了取消输出 `没有通过：UserCancelError`；设备没有设锁屏密码时不显示界面，输出 `没有通过：PasscodeNotSetError`。
 
 ## 对应的 iOS API
 

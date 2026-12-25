@@ -20,9 +20,9 @@ native: UIView.semanticContentAttribute
 | `'forceRightToLeft'` | 总是按从右往左排 |
 
 - 可读，可写。
-- 默认值**未在模拟器验证**，按 Apple 的文档是 `'unspecified'`。
+- 默认值是 `'unspecified'`。
 - 设了之后的实际结果从 [`effectiveUserInterfaceLayoutDirection`](effectiveuserinterfacelayoutdirection.md) 读。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。各取值的效果**未在模拟器验证**，含义来自 Apple 的文档。
+- `'forceRightToLeft'` 会让 `effectiveUserInterfaceLayoutDirection` 变为 `'rightToLeft'` 并翻转 `leadingAnchor` / `trailingAnchor`。
 
 ### 写错时
 
@@ -35,7 +35,7 @@ const controls = new UIStackView();
 controls.semanticContentAttribute = 'playback';
 ```
 
-**效果**：在从右往左书写的语言里，这一排播放按钮不翻转。**未在模拟器验证。**
+**效果**：在从右往左书写的语言里，这一排播放按钮不翻转。
 
 ## 对应的 iOS API
 

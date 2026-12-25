@@ -28,7 +28,7 @@ parent.addSubview(box);
 box.heightAnchor.constraintEqualToAnchor(box.widthAnchor, { multiplier: 9 / 16 }).isActive = true;
 ```
 
-**效果**：`box` 的高始终是宽的 9/16。**未在模拟器验证。**
+**效果**：`box` 的高始终是宽的 9/16。
 
 ## 对应的 iOS API
 

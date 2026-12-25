@@ -44,7 +44,7 @@ ipcRenderer.addListener('theme', (event, name) => {
 });
 ```
 
-**Effect**: The same as registering with `on()`. **Not verified in the simulator.**
+**Effect**: The same as registering with `on()`.
 
 ## Differences from Electron
 

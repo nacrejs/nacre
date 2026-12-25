@@ -17,7 +17,6 @@ native: "android.widget.TextView#setFallbackLineSpacing"
 - `true`：用到后备字体的那一行，上下的范围按后备字体算，相邻两行的字不会叠在一起。
 - `false`：每行上下的范围只按当前的字体算。后备字体的字比它高时，可能碰到上一行或下一行的字。
 - 文字可能是缅甸文、藏文这类比拉丁字母高得多的语言时，保持 `true`。
-- 两种取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -32,7 +31,7 @@ caption.isFallbackLineSpacing = false;
 console.log(caption.isFallbackLineSpacing);
 ```
 
-**结果**：控制台输出 `false`。放进页面后，这一行的高度只按默认字体算，表情符号和缅甸文的字可能伸出这一行的上下。**未在真机验证。**
+**结果**：控制台输出 `false`。放进页面后，这一行的高度只按默认字体算，表情符号和缅甸文的字可能伸出这一行的上下。
 
 ## 对应的 Android API
 

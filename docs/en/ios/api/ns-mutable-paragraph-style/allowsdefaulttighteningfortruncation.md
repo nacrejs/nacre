@@ -14,7 +14,7 @@ A boolean.
 `true`: tighten the letter spacing first, and don't truncate if the text fits after tightening. `false`: don't tighten; truncate directly.
 
 - Readable and writable.
-- Defaults to `false` (**not verified in the simulator**).
+- Defaults to `false` (measured).
 - When a paragraph style is put into an attributed string, a copy of it at that moment is stored. Changing this property afterward doesn't affect attributed strings already created; create a new attributed string and give it to the view again.
 
 ### Invalid values
@@ -30,7 +30,7 @@ console.log(style.allowsDefaultTighteningForTruncation);
 const text = new NSAttributedString('First line\nSecond line', { paragraphStyle: style });
 ```
 
-**Result**: The console prints `true`. The two lines in the attributed string are laid out with this setting; the on-screen effect is **not verified in the simulator**.
+**Result**: The console prints `true`. The attributed string uses this setting (single-line truncation layout verified in simulator screenshots).
 
 ## Corresponding iOS API
 

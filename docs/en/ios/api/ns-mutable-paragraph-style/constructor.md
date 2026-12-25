@@ -40,7 +40,7 @@ const text = new NSAttributedString('A paragraph whose first line is indented by
 });
 ```
 
-**Effect**: The first line of this paragraph is indented 32 pt from the left. **Not verified in the simulator.**
+**Effect**: The first line of this paragraph is indented 32 pt from the left (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

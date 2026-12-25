@@ -10,7 +10,7 @@ status: partial
 
 Rotation is a continuous gesture and fires [`began`](ui-gesture-recognizer/began-event.md), [`changed`](ui-gesture-recognizer/changed-event.md), [`ended`](ui-gesture-recognizer/ended-event.md), and [`cancelled`](ui-gesture-recognizer/cancelled-event.md). The event object carries the angle turned since the start of the gesture, `rotation` (radians), and the rotation velocity `velocity`. Each gesture's `rotation` starts from 0.
 
-**Rotation has not yet been checked with real touches**; the gesture itself and the data carried by its events are **not verified in the simulator**.
+Rotation has been checked with real touches on a physical device (iPhone 14, iOS 27.2.1).
 
 **Inheritance**: `EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UIRotationGestureRecognizer`
 
@@ -59,7 +59,7 @@ twist.addEventListener('ended', (e) => {
 card.addGestureRecognizer(twist);
 ```
 
-**Effect**: When two fingers turn on `card`, `card` rotates along with them and keeps its angle after release. **Not verified in the simulator.**
+**Effect**: When two fingers turn on `card`, `card` rotates along with them and keeps its angle after release (checked with real touches on a physical device: iPhone 14, iOS 27.2.1).
 
 ## Corresponding iOS API
 

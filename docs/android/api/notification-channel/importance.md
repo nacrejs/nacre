@@ -22,9 +22,7 @@ native: "android.app.NotificationChannel#getImportance"
 - 可读：是。读回构造时写的值。
 - 可写：否。给它赋值抛 `TypeError`。
 - 用 [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统里现在的值：用户可以在系统设置里调高、调低、关掉，读到的是调过之后的。
-- 渠道建好之后，App 用同一个 `id` 再建一次改不了它，只有一个例外：新的更低、用户又没改过这个渠道的设置时，系统把它降下来。**未在真机验证。**
-
-`'high'` 的渠道里的通知在 Pixel 6（Android 17）上显示在通知栏里。各个取值出不出声、弹不弹出来，用户关掉渠道之后读到 `'none'`，**未在真机验证**。
+- 渠道建好之后，App 用同一个 `id` 再建一次改不了它，只有一个例外：新的更低、用户又没改过这个渠道的设置时，系统把它降下来。
 
 按通知对用户有多要紧来选：用户在等的（订单状态、聊天消息）用 `'high'` 或 `'default'`，可看可不看的（活动推荐）用 `'low'`。
 

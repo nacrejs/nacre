@@ -16,7 +16,7 @@ native: "android.view.View#setVerticalScrollbarTrackDrawable"
 - 可读：是。读回的是写进去的同一个对象。
 - 可写：是。视图自由时也能写。
 - 默认值：`null`。
-- 是 `null` 时没有轨道，只画滑块。屏幕上的样子**未在真机验证**。
+- 是 `null` 时没有轨道，只画滑块。
 - 要看得见，还要把 [`isVerticalScrollBarEnabled`](isverticalscrollbarenabled.md) 设成 `true`。
 
 ### 写错时
@@ -32,7 +32,7 @@ scroller.verticalScrollbarThumbDrawable = new ColorDrawable('#888888');
 scroller.verticalScrollbarTrackDrawable = new ColorDrawable('#00000010');
 ```
 
-**效果**：`scroller` 放进页面后，右边有一条很淡的灰色轨道，灰色的滑块在上面移动。**未在真机验证。**
+**效果**：`scroller` 放进页面后，右边有一条很淡的灰色轨道，灰色的滑块在上面移动。
 
 ## 对应的 Android API
 

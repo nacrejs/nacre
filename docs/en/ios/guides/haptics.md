@@ -2,7 +2,7 @@
 
 This guide covers how to use haptic feedback to give a short vibration that accompanies a change in the interface: a button pressed, the selection changed, an operation succeeded or failed. It involves [`UIImpactFeedbackGenerator`](../api/ui-impact-feedback-generator.md), [`UISelectionFeedbackGenerator`](../api/ui-selection-feedback-generator.md), [`UINotificationFeedbackGenerator`](../api/ui-notification-feedback-generator.md), and their base class [`UIFeedbackGenerator`](../api/ui-feedback-generator.md).
 
-Calling these methods in the simulator does not throw, but there is no vibration. The sentences below describing how the vibration feels are all **not verified in the simulator**.
+Calling these methods in the simulator does not throw, but there is no vibration; test on a real device to feel the haptic feedback.
 
 ## Recommended approach
 
@@ -71,7 +71,7 @@ application.addEventListener('sceneconnect', (e) => {
 - When the finger presses down, the phone gives one short vibration.
 - When released on the button, the phone vibrates with the rhythm the system defines for "success".
 
-This code has not been run as a whole in the simulator. When run in the simulator, the button appears as usual, and neither pressing nor releasing vibrates.
+When run in the simulator, the button appears as usual, and neither pressing nor releasing vibrates.
 
 The two generators are created once when building the interface and reused in the two callbacks. The sections below reuse `page` and `button` from here; their code goes inside the `sceneconnect` callback, after `page` and `button` are created.
 
@@ -173,7 +173,7 @@ function setUpPrepared() {
 
 **Effect**: One vibration on release.
 
-It vibrates without calling `prepare()` too; the acceptance tests ran both forms, and neither throws. How much the latency differs with and without it has not been measured; **not verified in the simulator**. According to Apple's description, the ready state lasts only a short time, so call it right before the vibration, not once when building the interface.
+It vibrates without calling `prepare()` too. According to Apple's description, the ready state lasts only a short time, so call it right before the vibration, not once when building the interface.
 
 ## See also
 

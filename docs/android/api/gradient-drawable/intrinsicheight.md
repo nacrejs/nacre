@@ -16,7 +16,6 @@ native: "android.graphics.drawable.GradientDrawable#setSize"
 - 默认值：`null`：没有想要的高度，大小完全由用它的视图决定。
 - 交给系统时按四舍五入换成整数像素，不是 0 的至少 1 像素。
 - 宽度是 [`intrinsicWidth`](intrinsicwidth.md)。
-- 用作背景时，视图按内容排出来比它矮，视图会不会撑到这个高度，**未在真机验证**。
 
 ### 写错时
 

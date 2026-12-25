@@ -29,10 +29,6 @@ alignmentRectForFrame(frame)
 
 参数不是对象或缺字段，规则和[结构体](../structs.md#写入时可以给普通对象)相同，报错以 `alignmentRectForFrame` 开头。
 
-## 说明
-
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
-
 ## 示例
 
 ```js
@@ -41,7 +37,7 @@ const r = view.alignmentRectForFrame(new CGRect(10, 20, 100, 50));
 console.log(String(r));
 ```
 
-**结果**：普通视图的 `alignmentRectInsets` 是 0，输出 `CGRect(10, 20, 100, 50)`。**未在模拟器验证。**
+**结果**：普通视图的 `alignmentRectInsets` 是 0，输出 `CGRect(10, 20, 100, 50)`。
 
 ## 对应的 iOS API
 

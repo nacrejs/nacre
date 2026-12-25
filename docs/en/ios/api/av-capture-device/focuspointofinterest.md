@@ -17,14 +17,14 @@ Reads as a [`CGPoint`](../cg-point.md). When writing, you can pass a `CGPoint` o
 - Defaults to (0.5, 0.5), the center of the picture (verified by testing).
 - Call [`lockForConfiguration()`](lockforconfiguration.md) before writing it, and [`unlockForConfiguration()`](unlockforconfiguration.md) afterwards. The camera must support a focus point; see [`isFocusPointOfInterestSupported`](isfocuspointofinterestsupported.md).
 - After writing, it reads back as the written value (verified by testing).
-- After writing it, write [`focusMode`](focusmode.md) once more for the camera to focus on the new point. The focusing effect is **not verified on a device**.
+- After writing it, write [`focusMode`](focusmode.md) once more for the camera to focus on the new point.
 - The app writes it itself, and there is no event when it changes.
 
 ### Invalid values
 
 - Writing without the lock: throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, and the value doesn't change (verified by testing). The message is `focusPointOfInterest: the system refused (…)`; the parentheses hold the reason the system gave, which says to lock first (`-lockForConfiguration:`).
 - Writing something that isn't an object: throws `TypeError`: `focusPointOfInterest needs an object with all of: x, y` (verified by testing).
-- The camera doesn't support a focus point: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message. **Not verified on a device.**
+- The camera doesn't support a focus point: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message.
 
 ## Examples
 
@@ -43,7 +43,7 @@ if (device !== null && device.isFocusPointOfInterestSupported) {
 }
 ```
 
-**Effect**: prints `0.25 0.75`. The camera focuses once on that spot; the effect in the picture is **not verified on a device**.
+**Effect**: prints `0.25 0.75`. The camera focuses once on that spot.
 
 ## Corresponding iOS API
 

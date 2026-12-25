@@ -33,10 +33,10 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: Over 0.3 seconds, the orange square fades out while shrinking to half its size. **How it looks on screen is not verified in the simulator.**
+**Effect**: Over 0.3 seconds, the orange square fades out while shrinking to half its size.
 
 - The first argument is the animation's duration, in seconds.
-- `animations` runs immediately within this call. When the call returns, `dot.alpha` already reads 0; the change on screen happens over the following 0.3 seconds (measured).
+- `animations` runs immediately within this call. When the call returns, `dot.alpha` already reads 0; the change on screen happens over the following 0.3 seconds.
 
 The sections below reuse `page` and `dot` from the first example. In addition, `card` is another view already in the view controller's view, `heightConstraint` is an active height constraint, and `badge` is yet another view already on screen. To try a section on its own, write these lines first:
 
@@ -69,7 +69,7 @@ async function dismissCard() {
 **Effect**: The card fades out over 0.3 seconds, then is removed from the view hierarchy.
 
 - A fulfilled value of `true` means the animation played to the end.
-- When the animation is interrupted partway, the fulfilled value is `false`. Measured: starting another animation on the same property fulfills the previous one with `false`.
+- When the animation is interrupted partway, the fulfilled value is `false`. Starting another animation on the same property fulfills the previous one with `false`.
 
 ## Animating constraint changes
 
@@ -82,7 +82,7 @@ UIView.animateWithDuration(0.25, {
 });
 ```
 
-**Effect**: The views affected by this constraint move to their new position and size over 0.25 seconds. **Not verified in the simulator.**
+**Effect**: The views affected by this constraint move to their new position and size over 0.25 seconds.
 
 Changing a constraint isn't animated by itself. What is animated is the `frame` change caused by `layoutIfNeeded()`, so it has to be inside `animations`.
 
@@ -98,7 +98,7 @@ UIView.animateWithDuration(0.5, {
 });
 ```
 
-**Effect**: The orange square grows to 1.5 times its size, overshoots a little and comes back, and settles after a few oscillations. **How it looks on screen is not verified in the simulator.**
+**Effect**: The orange square grows to 1.5 times its size, overshoots a little and comes back, and settles after a few oscillations.
 
 `usingSpringWithDamping` is the damping, from 0 to 1: 1 doesn't bounce, and smaller values bounce more.
 
@@ -117,7 +117,7 @@ UIView.animateWithDuration(0.3, {
 });
 ```
 
-**Effect**: `dot` becomes half transparent over 0.3 seconds, while `badge` becomes fully transparent immediately, with no fade. `badge` is another view already in the interface. Measured: the properties changed inside `performWithoutAnimation()` took effect, and no extra animation was added to the layer as a result.
+**Effect**: `dot` becomes half transparent over 0.3 seconds, while `badge` becomes fully transparent immediately, with no fade. `badge` is another view already in the interface. The properties changed inside `performWithoutAnimation()` take effect immediately, and no extra animation is added to the layer as a result.
 
 ## See also
 

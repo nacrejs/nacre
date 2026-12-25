@@ -19,7 +19,7 @@ native: UIControl.enabled
 - 可读，可写。
 - 默认值是 `true`。
 - 写入按 JS 的真假值转换：`'false'` 这个字符串是非空字符串，得到 `true`；`0` 得到 `false`。
-- 「禁用后不派发控件事件」**未在模拟器验证**。
+- 代码主动调用 `sendActionsForControlEvents()` 在禁用时仍会派发。
 
 ### 怎么得知它变了
 

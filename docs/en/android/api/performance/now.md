@@ -25,7 +25,6 @@ A number in milliseconds, with a fractional part, such as `85.3271`.
 - Readings aren't affected by changes to the system time.
 - Readings aren't rounded to milliseconds (measured).
 - Use it only to compute the difference between two readings. A single reading has no meaning as a date; to convert it to a date, add [`timeOrigin`](timeorigin.md).
-- Whether readings keep increasing while the device sleeps or the system freezes the app's process is **not verified on a device**.
 
 ### Exceptions
 

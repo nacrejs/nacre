@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.screenshotsFilter;
 console.log(PHPickerFilter.screenshotsFilter === PHPickerFilter.screenshotsFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only screenshots. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only screenshots.
 
 ## Corresponding iOS API
 

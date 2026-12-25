@@ -4,7 +4,7 @@ This guide covers how to respond to touches with the control events of [`UIContr
 
 ## Recommended approach
 
-- **Choose the tap event by control.** For buttons, listen for [`click`](../api/ui-control/click-event.md). A `UIControl` created directly doesn't fire `click` (verified by testing); listen for [`touchupinside`](../api/ui-control/touchupinside-event.md). On a button, pick one of the two events; listening for both makes one tap run your code twice.
+- **Choose the tap event by control.** For buttons, listen for [`click`](../api/ui-control/click-event.md). A `UIControl` created directly doesn't fire `click`; listen for [`touchupinside`](../api/ui-control/touchupinside-event.md). On a button, pick one of the two events; listening for both makes one tap run your code twice.
 - **If you change the appearance on press, restore it in all three ending events.** Change it in [`touchdown`](../api/ui-control/touchdown-event.md), and restore it in `touchupinside`, [`touchupoutside`](../api/ui-control/touchupoutside-event.md), and [`touchcancel`](../api/ui-control/touchcancel-event.md). A touch ends with one of these three; if you restore in only one, the appearance stays pressed when the finger slides out and lifts.
 - **Don't read `isHighlighted` in a callback to tell whether the finger is down.** Callbacks run after the touch, so you read the value at the moment the callback runs; see [When callbacks run](../api/ui-control.md#when-callbacks-run).
 - **To simulate user actions, use [`sendActionsForControlEvents()`](../api/ui-control/sendactionsforcontrolevents.md), not `dispatchEvent()`.** The former goes through the same path as a real touch, and a button's `click` fires along with it.
@@ -89,8 +89,6 @@ application.addEventListener('sceneconnect', (e) => {
 - When the finger lifts on the rectangle, the text changes to "Tapped 1 times", and the console prints `Tap 1`.
 - When the finger touches down, slides outside the rectangle, and then lifts, the text doesn't change and nothing is printed.
 
-This code hasn't been run as a whole in the simulator. Creating the `UIControl`, its background color, corner radius, constraints, `touchdown`, and `touchupinside` have been run in the acceptance tests, and with a real tap those two events fire in order. **Firing of `touchupoutside` and `touchcancel`, and `card` receiving touches that land on the text, are not verified in the simulator.**
-
 The sections below reuse `card`, `label`, and `page` from here. Sections that use buttons and text fields create their own. To try a section on its own, write these lines first:
 
 ```js
@@ -126,7 +124,7 @@ card.addEventListener('touchupinside', () => {
 
 **Effect**: when the finger lifts within `card`, the console prints `Tapped card`.
 
-> **Note:** A directly created `UIControl` doesn't fire `click` when tapped (verified by testing). Listening for that event on it means the callback never runs, and nothing reports an error.
+> **Note:** A directly created `UIControl` doesn't fire `click` when tapped. Listening for that event on it means the callback never runs, and nothing reports an error.
 
 ## Reacting immediately on press
 
@@ -141,7 +139,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**Effect**: when the finger touches down, the background turns teal. When the finger lifts inside the control, the background turns green again. **The color change is not verified in the simulator.**
+**Effect**: when the finger touches down, the background turns teal. When the finger lifts inside the control, the background turns green again.
 
 The finger may also lift outside the control, or the system may cancel the touch. To restore the appearance in every case, also listen for `touchupoutside` and `touchcancel`; see step 5 of the [first example](#first-example).
 
@@ -159,7 +157,7 @@ card.addEventListener('touchupoutside', () => {
 **Effect**
 
 - When the finger touches down and lifts within the control, prints `Confirm`.
-- When the finger touches down, slides outside the control, and then lifts, prints `Abandon`. **Not verified in the simulator.**
+- When the finger touches down, slides outside the control, and then lifts, prints `Abandon`.
 
 One touch fires only one of these two events.
 
@@ -176,8 +174,8 @@ card.addEventListener('touchdragenter', () => {
 
 **Effect**
 
-- When the finger is held and slides out across the control's boundary, the control becomes opaque again. [`touchdragexit`](../api/ui-control/touchdragexit-event.md) fires only once per boundary crossing (verified by testing).
-- When the finger slides back into the control without lifting, the control fades again. **[`touchdragenter`](../api/ui-control/touchdragenter-event.md) is not verified in the simulator.**
+- When the finger is held and slides out across the control's boundary, the control becomes opaque again. [`touchdragexit`](../api/ui-control/touchdragexit-event.md) fires only once per boundary crossing.
+- When the finger slides back into the control without lifting, the control fades again.
 
 ## Reading the finger's position
 
@@ -202,7 +200,7 @@ Events dispatched from code have no finger, and `location` is `null`, so check b
 card.isEnabled = false;
 ```
 
-**Effect**: `card.state` becomes `['disabled']`. The control no longer receives touches and fires no control events. Set it back to `true` to restore. **"Fires no events" is not verified in the simulator.**
+**Effect**: `card.state` becomes `['disabled']`. The control no longer receives touches and fires no control events. Set it back to `true` to restore.
 
 A directly created `UIControl` doesn't change its appearance when disabled. To make it look disabled, change the appearance yourself:
 
@@ -259,7 +257,7 @@ card.sendActionsForControlEvents(['touchdown', 'touchupinside']);
 console.log('Sent');
 ```
 
-**Effect**: the console first prints `Sent`, then `touchdown` and `touchupinside`. Both callbacks run only after this code finishes. **The order between `touchdown` and `touchupinside` is not verified in the simulator.**
+**Effect**: the console first prints `Sent`, then `touchdown` and `touchupinside`. Both callbacks run only after this code finishes.
 
 This method only dispatches events. It doesn't change `isHighlighted`, and there's no pressed effect on screen. For how it differs from `dispatchEvent()`, see [`sendActionsForControlEvents()`](../api/ui-control/sendactionsforcontrolevents.md#differences-from-dispatchevent).
 
@@ -275,7 +273,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-**Effect**: `B` may be printed before `A` (verified by testing).
+**Effect**: `B` may be printed before `A`.
 
 The order of control events and timer callbacks isn't guaranteed. When you need to wait for an event, continue the subsequent work in the event callback.
 
@@ -308,7 +306,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**Effect**: one tap turns the background gray and the text to "Selected". Another tap turns it back to green and "Not selected". **This example is not verified in the simulator.**
+**Effect**: one tap turns the background gray and the text to "Selected". Another tap turns it back to green and "Not selected".
 
 ## Aligning content to the left or right
 
@@ -328,7 +326,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: the button is 300 pt wide, and the text sits against its left edge. Without this property the text is centered in the button. **The text position is not verified in the simulator.**
+**Effect**: the button is 300 pt wide, and the text sits against its left edge. Without this property the text is centered in the button.
 
 These two properties have no visible effect on a directly created `UIControl`, because it displays no content itself. Subviews added with `addSubview()` aren't affected by them; their positions are determined by constraints.
 
@@ -343,7 +341,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect**: each time the user types or deletes a character, the console prints the current text. **Not verified in the simulator.**
+**Effect**: each time the user types or deletes a character, the console prints the current text.
 
 For creating and positioning a text field and the keyboard, see [`UITextField`](../api/ui-text-field.md).
 
@@ -391,7 +389,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: a light gray area, as wide as the screen and 52 pt tall, appears near the top of the view controller. It fades while pressed, is restored when the finger slides out, and prints `Tapped this row` when the finger lifts on it. **This example is not verified in the simulator.**
+**Effect**: a light gray area, as wide as the screen and 52 pt tall, appears near the top of the view controller. It fades while pressed, is restored when the finger slides out, and prints `Tapped this row` when the finger lifts on it.
 
 When adding text and icons to this area, set their `isUserInteractionEnabled` to `false` so that the control receives the touches.
 

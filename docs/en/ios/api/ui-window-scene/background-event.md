@@ -21,8 +21,7 @@ Not cancelable.
 
 ## When it fires
 
-- When the user presses Home to go to the Home Screen or switches to another App, it fires after [`inactive`](inactive-event.md). The order of the two is **not verified in the simulator** on the scene; it was measured on the events of the same names on `application`.
-- The value of [`activationState`](activationstate.md) read in the callback is **not verified in the simulator**.
+- When the user presses Home to go to the Home Screen or switches to another App, it fires after [`inactive`](inactive-event.md).
 - The callback runs a little later; see [How the runtime works](../how-it-works.md#events).
 
 ## Examples

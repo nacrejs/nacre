@@ -18,7 +18,7 @@ isDestroyed()
 
 ### 返回值
 
-布尔值。调过 [`close()`](close.md) 之后是 `true`，调用之后马上就是 `true`，不用等 [`destroyed`](destroyed-event.md) 事件。网页随页面一起销毁之后也是 `true`（**未在真机验证**）。其余时候是 `false`，视图自由时也是 `false`。
+布尔值。调过 [`close()`](close.md) 之后是 `true`，调用之后马上就是 `true`，不用等 [`destroyed`](destroyed-event.md) 事件。网页随页面一起销毁之后也是 `true`。其余时候是 `false`，视图自由时也是 `false`。
 
 是 `true` 时除了 `isDestroyed()`、`isCrashed()`、`close()`，网页的方法都当场抛 `InvalidStateError`。
 

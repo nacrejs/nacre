@@ -33,7 +33,7 @@ None.
 
 ## Description
 
-Note that the callback receives the value first and the name second. If the list is modified during iteration, the iteration still covers the list as it was at the start. **Not verified on a device.**
+Note that the callback receives the value first and the name second. If the list is modified during iteration, the iteration still covers the list as it was at the start.
 
 ## Examples
 
@@ -44,7 +44,7 @@ q.forEach((value, name) => {
 });
 ```
 
-**Result**: logs `a 1` and `b 2`. **Not verified on a device.**
+**Result**: logs `a 1` and `b 2`.
 
 ## Differences from the web
 

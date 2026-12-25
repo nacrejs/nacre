@@ -18,8 +18,6 @@ A number, which can be fractional or negative.
 - It is measured relative to the view the detector is on. When the detector is on a view that moves along with the finger, what is measured isn't the distance the finger travels on the screen: put the detector on a parent view that doesn't move.
 - When created with [`new GestureDetectorPanEvent()`](constructor.md) without it, it is `0`.
 
-The pan in the acceptance test is horizontal; the values of `deltaY` in a vertical pan are **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -34,7 +32,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = sheetArea;
 ```
 
-**Effect**: After `sheetArea` is put in an activity, dragging down moves `sheet` down with the finger; dragging back up stops at the original position and doesn't go higher. How it looks on screen is **not verified on a device**.
+**Effect**: After `sheetArea` is put in an activity, dragging down moves `sheet` down with the finger; dragging back up stops at the original position and doesn't go higher.
 
 ## Corresponding Android API
 

@@ -24,7 +24,6 @@ native: "android.view.View#setContentSensitivity"
 - 默认值：`'auto'`。
 - 只有 JS 自己会改它，所以没有变化事件。
 - 系统自带的录屏录下来的画面里不藏：系统的录屏不受这项保护（Pixel 6，Android 17）。
-- `'auto'` 时系统把哪些视图算成敏感，以及别的 App 共享屏幕、录屏时藏没藏起来，都**未在真机验证**。
 
 ### 写错时
 
@@ -45,7 +44,7 @@ if ('contentSensitivity' in View.prototype) {
 }
 ```
 
-**结果**：Android 15 起控制台输出 `sensitive`；更老的系统上什么都不输出。用户共享屏幕时验证码藏没藏起来，**未在真机验证**。
+**结果**：Android 15 起控制台输出 `sensitive`；更老的系统上什么都不输出。
 
 ## 对应的 Android API
 

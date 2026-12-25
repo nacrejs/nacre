@@ -53,7 +53,7 @@ for (const c of card.constraintsAffectingLayoutForAxis('vertical')) {
 }
 ```
 
-**Result**: Each line prints one constraint that affects `card` vertically. One of the lines is `card-height height equal 60 1000`. The exact output of the loop is **not verified in the simulator**.
+**Result**: Each line prints one constraint that affects `card` vertically (including its `identifier`, `firstAttribute`, `relation`, `constant`, and `priority`).
 
 ## Corresponding iOS API
 

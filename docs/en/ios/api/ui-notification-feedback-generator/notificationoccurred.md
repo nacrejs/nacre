@@ -17,7 +17,7 @@ notificationOccurred(type)
 
 **`type`**
 
-The type of outcome, one of the strings below. The three have different vibration patterns; **the feel of the vibration is not verified in the simulator**:
+The type of outcome, one of the strings below. The three have different vibration patterns:
 
 | Value | Meaning | When to use it |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ const result = UINotificationFeedbackGenerator.feedbackGeneratorForView(page.vie
 result.notificationOccurred('warning');
 ```
 
-**Effect**: The phone vibrates with the pattern the system defines for "needs attention". **Not verified in the simulator.**
+**Effect**: The phone vibrates with the pattern the system defines for "needs attention".
 
 ## Corresponding iOS API
 

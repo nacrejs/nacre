@@ -46,7 +46,7 @@ write(uri, data, options)
 
 | `name` | 什么时候 | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | 保管内容的 App 不让这个 App 写，比如照片选择器选回来的地址只能读。**未在真机验证** | `write: this App may not do this: <地址>` |
+| `'NotAllowedError'` | 保管内容的 App 不让这个 App 写，比如照片选择器选回来的地址只能读 | `write: this App may not do this: <地址>` |
 | `'NotFoundError'` | 地址上什么都没有，比如没有这个地址指的 App | `write: there is nothing at this address: <地址>` |
 | `'QuotaExceededError'` | 手机的存储空间满了 | `write: no space left on the device: <地址>` |
 | `'OperationError'` | 别的原因 | `write: the provider refused: <地址>` |

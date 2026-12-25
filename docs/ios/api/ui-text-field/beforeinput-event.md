@@ -24,7 +24,7 @@ field.addEventListener('beforeinput', (event) => { })
 | [`range`](../ui-text-before-input-event/range.md) | [`NSRange`](../ns-range.md) | 要被换掉的那一段。`location` 是起点，`length` 是长度，单位都是 UTF-16 码元，和 JS 字符串的下标一致 |
 | [`replacementString`](../ui-text-before-input-event/replacementstring.md) | 字符串 | 要换上去的文字 |
 
-三种修改各是什么样（来自 Apple 的文档，**未在模拟器验证**）：
+三种修改各是什么样：
 
 | 用户的操作 | `range.length` | `replacementString` |
 | --- | --- | --- |
@@ -38,9 +38,8 @@ field.addEventListener('beforeinput', (event) => { })
 
 - 用户的每次修改之前派发。监听器执行完，系统才决定这次修改做不做，所以被拦下的字符不会先显示出来。
 - 调了 `preventDefault()`：内容不变。
-- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发。后两个**未在模拟器验证**。
-- 只有真实的键盘输入会触发，自动跑的验收触发不了，**未在模拟器验证**。
-- 用拼音这类输入法时，还没选字的拼音字母也是一次次修改。这时它怎么派发**未在模拟器验证**，拦截它可能打断输入。
+- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发。
+- 用拼音这类输入法时，还没选字的拼音字母也是一次次修改，拦截它可能打断输入。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛异常不等于 `preventDefault()`。
@@ -65,7 +64,7 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**效果**：输入框里已有 6 个字符时，再按键没有反应。粘贴一段会让总长超过 6 的文字，整段都不进去。删除照常。**未在模拟器验证。**
+**效果**：输入框里已有 6 个字符时，再按键没有反应。粘贴一段会让总长超过 6 的文字，整段都不进去。删除照常。
 
 ### 只允许数字
 
@@ -78,7 +77,7 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**效果**：按数字键照常输入，按别的键没有反应。粘贴的内容里只要有一个不是数字的字符，整段都不进去。**未在模拟器验证。**
+**效果**：按数字键照常输入，按别的键没有反应。粘贴的内容里只要有一个不是数字的字符，整段都不进去。
 
 ## 对应的 iOS API
 

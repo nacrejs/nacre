@@ -18,7 +18,6 @@ A string, or `null`.
 - Any other string: the address of a sound, starting with `content://`.
 - Whether it makes a sound also depends on [`importance`](importance.md): `'low'` and `'min'` channels make no sound.
 - The user can replace this channel's sound in the system settings; what [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the sound after that.
-- The sound actually played is **not verified on a device**.
 
 ### Invalid values
 

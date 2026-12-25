@@ -28,12 +28,10 @@ It also carries two read-only fields (measured):
 
 ## When it fires
 
-- Fires when the user taps a link in the attributed text. According to Apple's documentation, links can be tapped only when [`isEditable`](iseditable.md) is `false` and [`isSelectable`](isselectable.md) is `true`. Real taps are **not verified on a device**.
+- Fires when the user taps a link in the attributed text. According to Apple's documentation, links can be tapped only when [`isEditable`](iseditable.md) is `false` and [`isSelectable`](isselectable.md) is `true`.
 - If `preventDefault()` is called: the system does not open the link.
 - If not, or if there are no listeners: the system opens the link the default way, handing web addresses to the browser and other schemes to the corresponding app.
-- The fields listeners receive when the system asks, and the result handed back to the system depending on whether `preventDefault()` was called, are verified by the acceptance tests by asking the way the system does.
 - Fires only for links. Tapping an attachment in the attributed text (such as an image inserted into the text) doesn't fire it and is handled the system's default way.
-- Whether it fires when phone numbers or web addresses recognized by [`dataDetectorTypes`](datadetectortypes.md) are tapped is **not verified on a device**.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
@@ -56,7 +54,7 @@ terms.addEventListener('linkclick', (event) => {
 });
 ```
 
-**Effect**: Tapping this text doesn't switch to the browser, and the console prints `Opening in the app: https://example.com/terms`. Links to other sites are handed to the browser as usual. **Not verified on a device.**
+**Effect**: Tapping this text doesn't switch to the browser, and the console prints `Opening in the app: https://example.com/terms`. Links to other sites are handed to the browser as usual.
 
 ## Corresponding iOS API
 

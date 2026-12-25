@@ -21,7 +21,7 @@ setProgress(progress[, { animated }])
 
 **`options.animated`**
 
-布尔，可选。`true` 时填满的那一段滑到新位置；不传、`false`、`undefined` 时直接跳到新位置。整个 options 传 `null` 视为没带。动画在屏幕上的样子和持续多久**未在模拟器验证**。
+布尔，可选。`true` 时填满的那一段滑到新位置；不传、`false`、`undefined` 时直接跳到新位置。整个 options 传 `null` 视为没带。
 
 ### 返回值
 

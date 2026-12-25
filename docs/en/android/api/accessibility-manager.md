@@ -94,7 +94,7 @@ manager.addEventListener('touchexplorationenabledchange', update);
 - While the screen reader is off, the console prints `Next slide` every 3 seconds.
 - After the screen reader is turned on, it stops printing; after the screen reader is turned off, it starts printing again.
 
-When the screen reader is switched on and off, `isTouchExplorationEnabled` changes and the event arrives. This was verified by actually switching TalkBack on and off in an acceptance case.
+When a screen reader such as TalkBack is switched on and off, `isTouchExplorationEnabled` changes and the event arrives.
 
 ## Corresponding Android API
 

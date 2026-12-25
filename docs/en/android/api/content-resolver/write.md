@@ -46,7 +46,7 @@ When the content can't be written, the `Promise` is rejected with a [`DOMExcepti
 
 | `name` | When | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | The app that keeps the content doesn't let this App write it; addresses from the photo picker, for example, can only be read. **Not verified on a device** | `write: this App may not do this: <address>` |
+| `'NotAllowedError'` | The app that keeps the content doesn't let this App write it; addresses from the photo picker, for example, can only be read | `write: this App may not do this: <address>` |
 | `'NotFoundError'` | There is nothing at the address, such as when no app is behind it | `write: there is nothing at this address: <address>` |
 | `'QuotaExceededError'` | The phone's storage is full | `write: no space left on the device: <address>` |
 | `'OperationError'` | Another reason | `write: the provider refused: <address>` |

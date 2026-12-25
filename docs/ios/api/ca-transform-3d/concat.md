@@ -55,7 +55,7 @@ card.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0)
   .concat({ ...CATransform3D.identity, m34: -1 / 500 });
 ```
 
-**效果**：图层先绕竖直的中线转 45°，再加上透视，一侧近一侧远。**屏幕上的样子未在模拟器验证。**
+**效果**：图层先绕竖直的中线转 45°，再加上透视，一侧近一侧远。
 
 ## 对应的 iOS API
 

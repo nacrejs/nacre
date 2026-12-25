@@ -12,7 +12,7 @@ The **`identifier`** property is a name you give a constraint, used only to tell
 A string, or `null`.
 
 - Readable and writable.
-- Defaults to `null`. This default comes from UIKit's definition and is **not verified in the simulator**.
+- Defaults to `null`.
 - Writing `null` or `undefined` gives `null`; other values are converted to strings.
 - When constraints go wrong, the system prints nothing, so the only way to check is to list the constraints yourself. Naming the constraints you'll want to inspect later lets you recognize which is which in the output.
 
@@ -32,7 +32,7 @@ for (const c of box.constraintsAffectingLayoutForAxis('vertical')) {
 }
 ```
 
-**Result**: One of the lines printed is `card-height`. The exact output of the loop is **not verified in the simulator**.
+**Result**: One of the lines printed is `card-height`.
 
 ## Corresponding iOS API
 

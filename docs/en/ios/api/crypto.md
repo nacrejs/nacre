@@ -35,7 +35,7 @@ It can't be created with `new`: `new Crypto()` throws `TypeError: Illegal constr
 `crypto`'s random numbers come from the random source iOS provides for cryptographic use, and can be used to generate keys and sign-in tokens.
 
 - **No initialization and no seed.** It can't be made to reproduce the same sequence.
-- **When the system's random source fails, it throws rather than switching to another source.** The thrown error's `name` is `OperationError` and its `message` is `the system random source failed`. So if you get a result, it came from the system's random source. This error never occurred during acceptance testing.
+- **When the system's random source fails, it throws rather than switching to another source.** The thrown error's `name` is `OperationError` and its `message` is `the system random source failed`. So if you get a result, it came from the system's random source.
 - **It is fast.** Filling 32 bytes takes about 0.67 microseconds (measured, average of 1000 runs).
 
 ## What is thrown on error

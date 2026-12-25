@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.minimumTrackTintColor = UIColor.systemOrangeColor;
 ```
 
-**Effect**: The track to the left of the thumb is orange. **Not verified in the simulator.**
+**Effect**: The track to the left of the thumb is orange.
 
 ## Corresponding iOS API
 

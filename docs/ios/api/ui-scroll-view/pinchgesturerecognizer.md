@@ -12,8 +12,8 @@ native: UIScrollView.pinchGestureRecognizer
 [`UIPinchGestureRecognizer`](../ui-gesture-recognizer.md)，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 不能缩放时（最小和最大比例都是 `1`）可能是 `null`。验收用例两种都接受。
-- [`minimumZoomScale`](minimumzoomscale.md) 小于 [`maximumZoomScale`](maximumzoomscale.md) 时不是 `null`，设没设 [`viewForZooming`](viewforzooming.md) 都一样（实测）。没有 `viewForZooming` 时它在，但捏合不缩放。
+- 不能缩放时（最小和最大比例都是 `1`）可能是 `null`，也可能是手势识别器对象。
+- [`minimumZoomScale`](minimumzoomscale.md) 小于 [`maximumZoomScale`](maximumzoomscale.md) 时不是 `null`，设没设 [`viewForZooming`](viewforzooming.md) 都一样。没有 `viewForZooming` 时它在，但捏合不缩放。
 
 ## 示例
 
@@ -24,7 +24,7 @@ scroller.maximumZoomScale = 4;
 console.log(scroller.pinchGestureRecognizer === null);
 ```
 
-**结果**：输出 `false`（实测，滚动视图在显示着的页面里）。
+**结果**：滚动视图在显示着的页面里时，输出 `false`。
 
 ## 对应的 iOS API
 

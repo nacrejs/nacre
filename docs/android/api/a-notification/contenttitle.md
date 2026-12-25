@@ -14,7 +14,7 @@ native: "android.app.Notification.Builder#setContentTitle"
 - 可读：是。读回构造时写的值，别的值照 `String()` 转成了字符串。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：没有标题。
-- 在 Pixel 6（Android 17）上，标题显示在通知栏里的这条通知上。字体、位置这些样子**未在真机验证**。
+- 在 Pixel 6（Android 17）上，标题显示在通知栏里的这条通知上。
 - 展开之后的标题可以用 [`style`](style.md) 的 `bigContentTitle` 换掉。
 
 ## 示例

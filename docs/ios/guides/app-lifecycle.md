@@ -42,8 +42,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 随后屏幕从黑色变成系统背景色：浅色模式下是白色，深色模式下是黑色。
 - 控制台输出 `界面建好了，场景个数 1`。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 回调可能执行不止一次：系统销毁场景后又重建时，`sceneconnect` 再派发一次。回调里每次都用 `e.scene` 从头建一遍界面，见[建窗口和处理场景](scenes-and-windows.md#推荐的做法)。
 
 ## 读 App 的名字和版本
@@ -55,7 +53,7 @@ console.log(application.build);
 console.log(application.info.CFBundleDisplayName);
 ```
 
-**效果**：控制台依次输出包名、版本号、构建号、App 的名字，比如 `com.example.shop`、`0.1.0`、`1`、`Shop`。这四个值来自项目的 [`nacre.config.json`](project-config.md)。App 的名字读到什么**未在模拟器验证**。
+**效果**：控制台依次输出包名、版本号、构建号、App 的名字，比如 `com.example.shop`、`0.1.0`、`1`、`Shop`。这四个值来自项目的 [`nacre.config.json`](project-config.md)。
 
 App 的显示名称没有单独的属性，从 [`info`](../api/application/info.md) 里读。
 
@@ -88,7 +86,7 @@ application.addEventListener('background', () => {
 
 **效果**：每次进入后台时把草稿存进本地存储。App 之后被系统结束，下次打开时能读到它。
 
-进入后台后，系统会在一小段时间之后暂停 App：JS 不再执行，定时器不再触发。用户回到 App 时从暂停的地方继续，JS 里的变量都还在。系统也可能在后台直接结束 App，这时不会有任何通知，下次打开时 `main.js` 从头执行。**这几条来自 iOS 的定义，未在模拟器验证。** 所以要保留的东西在 `background` 里写进存储。进入后台后申请更多执行时间的能力还没有。
+进入后台后，系统会在一小段时间之后暂停 App：JS 不再执行，定时器不再触发。用户回到 App 时从暂停的地方继续，JS 里的变量都还在。系统也可能在后台直接结束 App，这时不会有任何通知，下次打开时 `main.js` 从头执行。所以要保留的东西在 `background` 里写进存储。进入后台后申请更多执行时间的能力还没有。
 
 ## 收到内存警告时释放缓存
 
@@ -114,7 +112,7 @@ iOS 在一段时间没有触摸后会自动锁屏。播放视频、显示二维�
 application.idleTimerDisabled = true;
 ```
 
-**效果**：App 在前台期间设备不再自动锁屏。**未在模拟器验证。**
+**效果**：App 在前台期间设备不再自动锁屏。
 
 这个设置对整个 App 生效，不会自动恢复。离开需要常亮的页面时设回 `false`，否则设备在 App 位于前台期间一直不锁屏，耗电增加。
 
@@ -127,7 +125,7 @@ console.log(application.backgroundRefreshStatus);
 console.log(application.protectedDataAvailable);
 ```
 
-**效果**：控制台输出四行，每行是当前设备上的值。例如系统语言是从左往右书写、字体大小是默认档时，前两行是 `ltr` 和 `UICTContentSizeCategoryL`。**后两行的具体值未在模拟器验证。**
+**效果**：控制台输出四行，每行是当前设备上的值。例如系统语言是从左往右书写、字体大小是默认档时，前两行是 `ltr` 和 `UICTContentSizeCategoryL`。
 
 深色还是浅色、屏幕是几倍的，不在 `application` 上，从场景或视图的 `traitCollection` 读，见[外观特征](../api/ui-trait-collection.md)。设备型号和系统版本见 [`UIDevice`](../api/ui-device.md)。系统语言还读不到。
 

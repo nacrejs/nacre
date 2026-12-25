@@ -18,7 +18,7 @@ None.
 
 ### Return value
 
-A boolean. After [`close()`](close.md) has been called it is `true`, right after the call, without waiting for the [`destroyed`](destroyed-event.md) event. It is also `true` after the web page was destroyed along with its activity (**not verified on a device**). At all other times it is `false`, including while the view is free.
+A boolean. After [`close()`](close.md) has been called it is `true`, right after the call, without waiting for the [`destroyed`](destroyed-event.md) event. It is also `true` after the web page was destroyed along with its activity. At all other times it is `false`, including while the view is free.
 
 When it is `true`, apart from `isDestroyed()`, `isCrashed()`, and `close()`, the web page's methods throw `InvalidStateError` immediately.
 

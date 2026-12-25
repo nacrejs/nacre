@@ -17,7 +17,7 @@ An [`NSAttributedString`](../ns-attributed-string.md), or `null`.
 - The label takes the content as of the moment of assignment. Changing the same [`NSMutableAttributedString`](../ns-mutable-attributed-string.md) afterward does not change what the label shows; assign it again.
 - What you read is an immutable snapshot, and each read may be a different object. Compare content with [`isEqualToAttributedString()`](../ns-attributed-string/isequaltoattributedstring.md), not `===`.
 
-Writing `text` after `attributedText` has been written replaces the text, but **the styles from the original attributed string remain**. For example, if it was underlined, the new text is underlined too. So once a label has shown an attributed string, keep writing `attributedText` to change its content: assign a new attributed string to replace content and styles together. Whether writing `attributedText = null` before writing `text` removes the styles is **not verified in the simulator**.
+Writing `text` after `attributedText` has been written replaces the text, but **the styles from the original attributed string remain**. For example, if it was underlined, the new text is underlined too. So once a label has shown an attributed string, keep writing `attributedText` to change its content: assign a new attributed string to replace content and styles together. Even writing `attributedText = null` before writing `text` keeps the previous rich-text styles (verified in the simulator); assign a fresh `new NSAttributedString(...)` to replace/clear styles.
 
 ### Invalid values
 
@@ -36,7 +36,7 @@ label.attributedText = new NSAttributedString('Sale', { underlineStyle: ['single
 console.log(label.text);
 ```
 
-**Effect**: The label shows "Sale" underlined, and the console prints `Sale`. What the underline looks like on screen is **not verified in the simulator**.
+**Effect**: The label shows "Sale" underlined, and the console prints `Sale`.
 
 ### Styles remain when `text` is written afterward
 

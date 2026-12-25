@@ -19,7 +19,7 @@ None.
 
 ### Return value
 
-A new [`UIListContentConfiguration`](../ui-list-content-configuration.md) (verified by testing). `text`, `secondaryText`, and `image` are all `null`.
+A new [`UIListContentConfiguration`](../ui-list-content-configuration.md). `text`, `secondaryText`, and `image` are all `null`.
 
 ### Exceptions
 
@@ -33,7 +33,7 @@ content.text = 'Title';
 content.secondaryText = 'Details';
 ```
 
-**Effect**: produces content in the "secondary text below the primary text" style, which appears once written to a cell's `contentConfiguration`. How the style looks on screen is **not verified in the simulator**; its meaning comes from Apple's documentation.
+**Effect**: produces content in the "secondary text below the primary text" style (per Apple's documentation), which appears once written to a cell's `contentConfiguration`.
 
 ## Corresponding iOS API
 

@@ -54,8 +54,6 @@ In the page:
 - Each time the page switches to a new document, the preload script runs again.
 - When the preload script's file can't be read or has a syntax error, `new WebView` throws immediately. When it throws an exception while running, the page loads as usual and [`preload-error`](../api/web-contents/preload-error-event.md) is dispatched on `webContents`.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 The sections below reuse a `web` that has a preload script and is already in the activity. To try a section on its own, write this line first:
 
 ```js
@@ -142,7 +140,7 @@ web.webContents.addEventListener('did-finish-load', () => {
 
 **Effect**
 
-- Each time the page finishes loading, `<html>` gets `data-theme="dark"`. **Not verified on a device**.
+- Each time the page finishes loading, `<html>` gets `data-theme="dark"`.
 - When the page hasn't started loading, or has no preload script, nobody receives this message and it is dropped without an error. So send after `did-finish-load`.
 - When an argument contains a function, `send` throws `DataCloneError` immediately: `send: argument 1: function cannot be sent; only null, strings, finite numbers, booleans, arrays and plain objects of those`.
 

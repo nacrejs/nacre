@@ -16,9 +16,7 @@ A string. It starts with `/`, does not end with `/`, and differs from the other 
 - Whether the system deletes files in it: no.
 - Whether it is backed up: yes.
 
-The two items "whether the system deletes" and "whether it is backed up" come from the iOS definition and are **not verified in the simulator**.
-
-Whether this directory already exists the first time the app runs is **not verified in the simulator**. Before writing files into it, call [`makeDirectory(fs.applicationSupport)`](makedirectory.md) once; the call does not fail if the directory already exists.
+This directory may not exist yet the first time the app runs. Before writing files into it, call [`makeDirectory(fs.applicationSupport)`](makedirectory.md) once; the call does not fail if the directory already exists.
 
 ## Examples
 

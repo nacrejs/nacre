@@ -14,7 +14,6 @@ native: "android.graphics.drawable.RippleDrawable#RippleDrawable(ColorStateList,
 - 可读：是。读回的是写进去的那个对象。
 - 可写：是。随时能写，包括 `RippleDrawable` 已经用在视图上的时候。
 - 默认值：`null`：水波限在 [`content`](content.md) 的范围里；也没有 `content` 时，限在视图的范围里。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ ripple.mask = shape;
 console.log(ripple.mask === shape, ripple.content);
 ```
 
-**结果**：控制台输出 `true null`。用作背景时平时透明，按下时蓝色的水波限在 8 dp 的圆角矩形里。**未在真机验证。**
+**结果**：控制台输出 `true null`。用作背景时平时透明，按下时蓝色的水波限在 8 dp 的圆角矩形里。
 
 ## 对应的 Android API
 

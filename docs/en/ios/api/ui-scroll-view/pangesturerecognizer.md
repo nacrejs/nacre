@@ -12,9 +12,8 @@ The **`panGestureRecognizer`** property is the gesture recognizer the scroll vie
 A [`UIPanGestureRecognizer`](../ui-gesture-recognizer.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
-- Reading it twice gives the same object (verified by testing).
-- It is a `UIPanGestureRecognizer` (verified by testing).
-- What you can do with it once you have it (reading drag velocity, coordinating with other gestures) is **not verified in the simulator**.
+- Reading it twice gives the same object.
+- It is a `UIPanGestureRecognizer`.
 
 ## Examples
 

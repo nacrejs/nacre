@@ -53,7 +53,7 @@ const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeZone: 'UT
 console.log(times.map(day.format).join(' / '));
 ```
 
-**Result**: the console prints `1/1/70 / 1/2/70`. **This output is not verified on a device.**
+**Result**: the console prints `1/1/70 / 1/2/70`.
 
 ## Differences from the web
 

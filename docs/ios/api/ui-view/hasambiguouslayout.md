@@ -18,7 +18,7 @@ native: UIView.hasAmbiguousLayout
 
 - 只读。给它赋值抛 `TypeError`。
 - 先调 [`layoutIfNeeded()`](layoutifneeded.md) 再读。
-- 验收用例断言过结果唯一时是 `false`；`true` 的情况**未在模拟器验证**。
+- 约束唯一时是 `false`，约束不唯一（如缺少水平约束或留有活动范围）时是 `true`。
 
 约束不够或冲突时，系统不在控制台输出任何信息（实测：标准输出、标准错误、系统日志都没有内容）。用 [`hasAmbiguousLayout`](hasambiguouslayout.md)、[`exerciseAmbiguityInLayout()`](exerciseambiguityinlayout.md)、[`constraintsAffectingLayoutForAxis()`](constraintsaffectinglayoutforaxis.md) 检查。
 

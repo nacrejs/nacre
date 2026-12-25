@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.videosFilter;
 console.log(PHPickerFilter.videosFilter === PHPickerFilter.videosFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only videos.
 
 ## Corresponding iOS API
 

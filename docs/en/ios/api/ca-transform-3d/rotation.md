@@ -66,7 +66,7 @@ const card = new CALayer();
 card.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0);
 ```
 
-**Effect**: the layer rotates 45° around its vertical center line. There is no perspective, so on screen it only becomes narrower; to make near things larger and far things smaller, see [Perspective](../ca-transform-3d.md#perspective). **How it looks on screen is not verified in the simulator.**
+**Effect**: the layer rotates 45° around its vertical center line. There is no perspective, so on screen it only becomes narrower; to make near things larger and far things smaller, see [Perspective](../ca-transform-3d.md#perspective).
 
 ## Corresponding iOS API
 

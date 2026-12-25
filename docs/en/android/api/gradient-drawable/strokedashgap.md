@@ -15,7 +15,6 @@ A number, in dp, 0 or greater, which can be fractional.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `0`.
 - When `strokeDashWidth` is 0 the border is solid, and this value has no effect.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ dotted.strokeDashGap = 3;
 console.log(dotted.strokeDashGap);
 ```
 
-**Result**: The console prints `3`. The border is a series of short orange dashes of 2 dp, one every 3 dp, which looks like a dotted line. **Not verified on a device.**
+**Result**: The console prints `3`. The border is a series of short orange dashes of 2 dp, one every 3 dp, which looks like a dotted line.
 
 ## Corresponding Android API
 

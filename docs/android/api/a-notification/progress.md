@@ -21,7 +21,6 @@ native: "android.app.Notification.Builder#setProgress"
 - 可写：否。给它赋值抛 `TypeError`；对象是冻结的，不能改。
 - 默认 `null`：没有进度条。
 - `max` 和 `progress` 是比例，没有单位：`{ max: 100, progress: 30 }` 和 `{ max: 10, progress: 3 }` 画出来一样长。
-- 进度条的样子**未在真机验证**。
 
 要让进度条往前走，用同一个 `id` 和 `tag` 发一条新的通知替换它，并设 [`onlyAlertOnce`](onlyalertonce.md)，不然每更新一次就提醒一次。
 

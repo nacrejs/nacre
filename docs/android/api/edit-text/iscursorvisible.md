@@ -16,7 +16,6 @@ native: "android.widget.TextView#setCursorVisible"
 - 默认值：`true`。
 - `true`：有焦点时显示光标。
 - `false`：不显示光标。用户照样能打字，[`selection`](selection.md) 照常记着光标的位置。
-- 两种取值在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 

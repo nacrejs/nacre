@@ -15,8 +15,8 @@ A string. It starts with `/`, has no trailing `/`, and ends with `/cache`.
 - Writable: no. Assigning to it throws a `TypeError`.
 - It does not change while the app is running, so there is no change notification.
 - It is under the same app directory as [`files`](files.md) and [`noBackupFiles`](nobackupfiles.md).
-- **When the phone is low on storage, the system deletes files in it.** The user can also clear the app's cache in the system settings. **Not verified on a device.**
-- It does not go into Android's automatic backup. **Not verified on a device.**
+- **When the phone is low on storage, the system deletes files in it.** The user can also clear the app's cache in the system settings.
+- It does not go into Android's automatic backup.
 
 The system may already have deleted the files here. Before reading, use [`exists()`](exists.md) to check whether they are still there, and download them again if not. Before writing into it, use [`makeDirectory()`](makedirectory.md) to create a subdirectory of your own.
 

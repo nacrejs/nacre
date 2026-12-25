@@ -12,7 +12,7 @@ native: UIViewController.title
 字符串，或者 `null`。
 
 - 可读，可写。
-- 默认值是 `null`。**未在模拟器验证。**
+- 默认值是 `null`。
 - 写入时按 `String()` 转换，`5` 得到 `'5'`。写 `null` 或 `undefined` 得到 `null`。
 - 页面不在导航栈里时没有导航条，标题不显示在任何地方。
 - 变化时不派发事件：它只能被 App 的代码修改。

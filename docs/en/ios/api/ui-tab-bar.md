@@ -35,7 +35,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 ```
 
-**Effect**: The selected tab (icon and text) is pink, and the others are gray. **How the colors actually look is not verified in the simulator**; reading and writing both properties has been checked.
+**Effect**: The selected tab (icon and text) is pink, and the others are gray.
 
 ## Corresponding iOS API
 

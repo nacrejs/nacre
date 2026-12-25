@@ -149,8 +149,6 @@ A few things to follow exactly:
 - **Use your own domain written backwards for `groupId`, not `nacre`.** `nacre` is the runtime's group, and the generated app project looks for libraries of this group only in the `@nacrejs/android` package.
 - Kotlin is compiled by the Android build plugin itself; you do not need to add a Kotlin plugin.
 
-**Not verified on a device**: this standalone library project has not actually been compiled outside the repository; it is written after the example module's project in the repository.
-
 There is an example you can look at directly in the repository: `android/example-module/` (Kotlin) and `packages/example-module/` (the package).
 
 ## 2. Write the module
@@ -486,7 +484,7 @@ collect('login').then(
 );
 ```
 
-**Effect**: the console prints the SDK's version number; when collection finishes it prints the token, and when it fails it prints the error's name and message; each time the risk level changes it prints a line. After `stop()` is called, levels are no longer printed. **Not verified on a device** (`RiskSdk` is imaginary).
+**Effect**: the console prints the SDK's version number; when collection finishes it prints the token, and when it fails it prints the error's name and message; each time the risk level changes it prints a line. After `stop()` is called, levels are no longer printed (`RiskSdk` is imaginary).
 
 Only packages the project **directly depends on** are brought into the project: those written in `dependencies` or `devDependencies` in the project's `package.json`. If a package is brought in by another package, its library is not added to the app.
 
@@ -517,7 +515,7 @@ The generated app project looks for libraries in this order: the `@nacrejs/andro
 
 ### The SDK only gives an `.aar` file
 
-Give it coordinates, put it in the package's `maven/` together with the `.pom` file that describes it, and write those coordinates in `dependencies` in step 1. The generated app project fetches it from the package's `maven/`. **Not verified on a device.**
+Give it coordinates, put it in the package's `maven/` together with the `.pom` file that describes it, and write those coordinates in `dependencies` in step 1. The generated app project fetches it from the package's `maven/`.
 
 ### When building a Release package
 

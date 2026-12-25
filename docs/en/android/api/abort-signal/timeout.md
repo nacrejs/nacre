@@ -51,7 +51,7 @@ main();
 ## Differences from the web
 
 - When the time is up, `fetch()` throws `AbortError`. On the web it throws `TimeoutError`.
-- When `ms` doesn't convert to a number, it is treated as 0. On the web it throws `TypeError`. **From the code; not verified on a device.**
+- When `ms` doesn't convert to a number, it is treated as 0. On the web it throws `TypeError`.
 
 ## See also
 

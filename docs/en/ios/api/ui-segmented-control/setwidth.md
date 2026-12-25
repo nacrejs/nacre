@@ -43,7 +43,7 @@ seg.setWidth(120, { forSegmentAtIndex: 0 });
 console.log(seg.widthForSegmentAtIndex(0));
 ```
 
-**Effect**: logs `120`. Segment 0 is 120 pt wide, and the other segments share the remaining width equally. **The on-screen width is not verified in the simulator.**
+**Effect**: logs `120`. Segment 0 is 120 pt wide, and the other segments share the remaining width equally.
 
 ## Corresponding iOS API
 

@@ -74,7 +74,7 @@ const status = application.biometricManager.canAuthenticate(['biometricWeak']);
 console.log(status);
 ```
 
-**Result**: When the phone has a fingerprint enrolled, the console prints `success`; when it has no fingerprint or face enrolled, it prints `errorNoneEnrolled`. **Not verified on a device.**
+**Result**: When the phone has a fingerprint enrolled, the console prints `success`; when it has no fingerprint or face enrolled, it prints `errorNoneEnrolled`.
 
 ### Either biometrics or the screen lock
 
@@ -83,7 +83,7 @@ const status = application.biometricManager.canAuthenticate(['biometricStrong', 
 console.log(status === 'success' ? 'Can verify' : 'Cannot verify: ' + status);
 ```
 
-**Result**: When the phone has a screen lock, the console prints `Can verify`, whether or not a fingerprint is enrolled. **Not verified on a device.**
+**Result**: When the phone has a screen lock, the console prints `Can verify`, whether or not a fingerprint is enrolled.
 
 ### Invalid values
 

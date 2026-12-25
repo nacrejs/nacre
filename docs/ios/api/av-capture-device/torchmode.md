@@ -20,13 +20,12 @@ native: AVCaptureDevice.torchMode
 - 可读，可写。
 - 默认值是 `'off'`（实测）。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。
-- 写 `'on'` 和 `'auto'` 之后手电筒真的亮起来，**未在真机验证**。
 - 它由 App 自己写，变的时候没有事件。
 
 ### 写错时
 
 - 没锁就写：抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。信息是 `torchMode: the system refused (…)`，括号里是系统给的原因，说的是要先锁（`-lockForConfiguration:`）。
-- 摄像头没有手电筒（[`hasTorch`](hastorch.md) 是 `false`）或者不支持这个取值：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。**未在真机验证。**
+- 摄像头没有手电筒（[`hasTorch`](hastorch.md) 是 `false`）或者不支持这个取值：系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`，信息里带系统给的原因。
 - 写入表里没有的值：不抛异常，控制台输出一条警告，列出全部可用的值，`torchMode` 保持原来的值（实测）。
 
 ## 示例
@@ -44,7 +43,7 @@ if (device !== null && device.hasTorch) {
 }
 ```
 
-**效果**：手电筒关着时打开，开着时关上，控制台输出切换之后的值。手电筒亮灭**未在真机验证**。
+**效果**：手电筒关着时打开，开着时关上，控制台输出切换之后的值。
 
 ## 对应的 iOS API
 

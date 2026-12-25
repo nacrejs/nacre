@@ -45,7 +45,6 @@ isVisible(type)
 - `WindowInsets` 是快照，同一个对象上调几次结果都一样。栏藏起来、出来，键盘弹出、收起之后，页面派发 [`windowinsetschange`](../activity/windowinsetschange-event.md)，这时重新读 [`activity.windowInsets`](../activity/windowinsets.md) 才是新的结果。
 - 用 [`hide()`](../window-insets-controller/hide.md) 藏起状态栏之后，`isVisible('statusBars')` 是 `false`；[`show()`](../window-insets-controller/show.md) 之后又是 `true`。
 - 手机上 `isVisible('systemBars')` 读到 `false`，状态栏、导航条都显示着也一样（在 Pixel 6 上实测）：`'systemBars'` 包括标题栏，标题栏只有以桌面窗口显示的窗口才有。要知道状态栏、导航条在不在，分开问 `'statusBars'` 和 `'navigationBars'`。
-- `'displayCutout'`、`'systemGestures'`、`'tappableElement'` 读到的值**未在真机验证**。
 
 ## 示例
 
@@ -61,7 +60,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**结果**：状态栏藏起来之后，控制台输出 `false false`。页面上有输入框时，点输入框弹出键盘，输出 `false true`。**未在真机验证**：页面显示之后再调 `hide()`、读 `isVisible('statusBars')` 验证过，在 `activitycreate` 里就调 `hide()` 和 `'ime'` 的结果没有。
+**结果**：状态栏藏起来之后，控制台输出 `false false`。页面上有输入框时，点输入框弹出键盘，输出 `false true`。
 
 ## 对应的 Android API
 

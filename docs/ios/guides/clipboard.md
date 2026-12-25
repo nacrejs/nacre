@@ -56,13 +56,11 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 屏幕左上方出现两个文字按钮「复制订单号」和「粘贴」。
-- 点「复制订单号」，控制台输出 `已复制`。切到别的 App 粘贴，出现 `20261112-0042`。**切到别的 App 粘贴未在模拟器验证。**
+- 点「复制订单号」，控制台输出 `已复制`。切到别的 App 粘贴，出现 `20261112-0042`。
 - 剪贴板里没有文字时点「粘贴」，输出 `剪贴板里没有文字`，不读内容，不会有提示。
 - 有文字时点「粘贴」，读出来并输出；内容来自别的 App 时，系统先弹出提示。
 
 读 `hasStrings` 之后仍然要判断 `string` 是不是 `null`：两次读之间内容可能变了。
-
-这段代码没有作为一个整体在模拟器运行过。「写进去再读出来是同一段文字」在验收用例里核对过。
 
 下面各节沿用这里的 `pasteboard`。
 
@@ -100,7 +98,7 @@ function pasteImage(imageView) {
 
 **效果**
 
-- `copyImage()` 之后，剪贴板里是这张图片，原来的内容没了。在别的 App 里粘贴得到这张图片。**在别的 App 里粘贴未在模拟器验证。**
+- `copyImage()` 之后，剪贴板里是这张图片，原来的内容没了。在别的 App 里粘贴得到这张图片。
 - `pasteImage()` 把剪贴板里的第一张图片放进图片视图。读出来的是一张新的 `UIImage`，像素尺寸和放进去的一样。
 - 剪贴板里有几张图片时，[`images`](../api/ui-pasteboard/images.md) 读出全部。
 
@@ -125,7 +123,7 @@ console.log(pasteboard.numberOfItems, pasteboard.string, order);
 
 - 剪贴板里有 1 条内容，带 3 种表示。控制台输出 `1 订单 20261112-0042 {id: "20261112-0042", total: 128, paid: true}`。
 - 读自己刚放进去的内容不会弹出系统提示。
-- 在备忘录里粘贴得到文字 `订单 20261112-0042`。**在别的 App 里粘贴未在模拟器验证。**
+- 在备忘录里粘贴得到文字 `订单 20261112-0042`。
 
 自己定义的类型用反写的域名起名，比如 `com.example.shop.order`，免得和别人的撞上。值能放什么，见[值怎么对应](../api/ui-pasteboard.md#值怎么对应)。只想知道某条有哪几种表示、不取内容，用 [`pasteboardTypesForItemSet()`](../api/ui-pasteboard/pasteboardtypesforitemset.md)。
 
@@ -146,7 +144,7 @@ function copyCode(code) {
 **效果**
 
 - 验证码放进系统剪贴板，60 秒后被系统清掉：之后 [`numberOfItems`](../api/ui-pasteboard/numberofitems.md) 是 0，`string` 是 `null`。
-- `localOnly: true`：不经「通用剪贴板」同步到用户的其他设备。**跨设备同步未在模拟器验证。**
+- `localOnly: true`：不经「通用剪贴板」同步到用户的其他设备。
 
 ## 只在 App 里面复制粘贴
 
@@ -200,7 +198,6 @@ function addOpenLinkButton(page) {
 
 - App 回到前台时，剪贴板里的文字像一个网址，按钮出现；不像，按钮藏起来。这一步没有系统提示。
 - 点按钮，内容来自别的 App 时系统先弹出提示；用户允许之后，用浏览器打开这个网址。
-- 这段代码没有作为一个整体在模拟器运行过。「像网址时认得出来、认出来的值是什么」在验收用例里核对过。
 
 同样的办法能认出电话号码、邮箱地址、日期、金额这些，认出来的值见 [`detectValuesForPatterns()`](../api/ui-pasteboard/detectvaluesforpatterns.md)。
 

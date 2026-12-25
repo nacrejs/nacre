@@ -59,7 +59,7 @@ function closeFindBar(contents) {
 }
 ```
 
-**效果**：网页上查找的高亮去掉了。**未在真机验证。**
+**效果**：网页上查找的高亮去掉了。
 
 ## 对应的 Android API
 

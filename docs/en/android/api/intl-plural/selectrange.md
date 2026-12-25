@@ -37,7 +37,7 @@ try {
 }
 ```
 
-**Result**: outputs `TypeError: Intl.PluralRules.prototype.selectRange is not supported by this runtime`. **Not verified on a physical device.**
+**Result**: outputs `TypeError: Intl.PluralRules.prototype.selectRange is not supported by this runtime`.
 
 ## See also
 

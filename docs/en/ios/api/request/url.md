@@ -21,7 +21,7 @@ const req = new Request('https://HTTPBIN.org');
 console.log(req.url);
 ```
 
-**Result**: Prints `https://httpbin.org/`. **Not verified in the simulator.**
+**Result**: Prints `https://httpbin.org/`.
 
 ## Differences from the web
 

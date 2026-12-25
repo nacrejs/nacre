@@ -20,7 +20,6 @@ A boolean.
 - Defaults to `false` (measured).
 - Converted with `Boolean()` on write.
 - No event fires when it changes: only code changes it.
-- The effect of the two values on touches comes from iOS's definition and is **not verified in the simulator**.
 
 ## Examples
 

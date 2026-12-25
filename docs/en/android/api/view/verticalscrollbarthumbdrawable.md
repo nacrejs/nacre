@@ -34,7 +34,7 @@ thumb.cornerRadius = 3;
 scroller.verticalScrollbarThumbDrawable = thumb;
 ```
 
-**Effect**: After `scroller` is put in an activity, a blue rounded thumb appears on the right while scrolling. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity, a blue rounded thumb appears on the right while scrolling.
 
 ## Corresponding Android API
 

@@ -23,7 +23,6 @@ One of these strings:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `'insideOverlay'`.
-- What the four values look like on screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -41,7 +40,7 @@ scroller.paddingEnd = 16;
 scroller.scrollBarStyle = 'outsideOverlay';
 ```
 
-**Effect**: After `scroller` is put in an activity and its scroll bar is turned on, the scroll bar sits against the right edge of the view, not separated by the 16 dp of padding. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity and its scroll bar is turned on, the scroll bar sits against the right edge of the view, not separated by the 16 dp of padding.
 
 ## Corresponding Android API
 

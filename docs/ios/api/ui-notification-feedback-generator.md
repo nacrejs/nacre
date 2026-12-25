@@ -38,7 +38,7 @@ const alarm = UINotificationFeedbackGenerator.feedbackGeneratorForView(page.view
 alarm.notificationOccurred('error');
 ```
 
-**效果**：手机按系统给「失败」规定的节奏震动，和「成功」的节奏不同。**震感未在模拟器验证。**
+**效果**：手机按系统给「失败」规定的节奏震动，和「成功」的节奏不同。
 
 ## 对应的 iOS API
 

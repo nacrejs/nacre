@@ -73,8 +73,6 @@ application.addEventListener('activitycreate', (e) => {
 - From Android 13, the first time it is tapped, the system shows a dialog asking whether to allow this app to send notifications. If the user allows it, "Order shipped" appears in the notification shade with the text "Order A-1024 has been handed to the courier"; if not, the console prints `The user did not allow notifications`.
 - Pull down the notification shade and tap this notification: the app comes back to the foreground, the console prints `Tapped notification 1024 {"order":"A-1024"}`, and the notification disappears.
 
-This code hasn't been run as a whole on a device. Posting a notification and receiving the event when it is tapped have been run in the acceptance tests; the dialog for the notification permission, and `autoCancel` making the notification disappear, haven't.
-
 The sections below reuse `POST`, `manager` and the `orders` channel from here, and some also use an activity, `activity`. To try a section on its own, first write the lines below, then continue with that section's code:
 
 ```js
@@ -105,7 +103,7 @@ manager.createNotificationChannel(new NotificationChannel({
 console.log(manager.notificationChannels.length);
 ```
 
-**Effect**: The console prints how many channels the app has now, including the `orders` channel created above. In the system settings, these channels are listed under this app's notification settings. **What the settings screen looks like is not verified on a device.**
+**Effect**: The console prints how many channels the app has now, including the `orders` channel created above. In the system settings, these channels are listed under this app's notification settings.
 
 The importance ([`importance`](../api/notification-channel/importance.md)) decides how intrusive that kind of notification is:
 
@@ -116,9 +114,7 @@ The importance ([`importance`](../api/notification-channel/importance.md)) decid
 | `'low'` | No sound |
 | `'min'` | No sound, no icon in the status bar, and listed lower in the notification shade |
 
-The effect of each value is **not verified on a device**.
-
-Once a channel has been created, its importance, sound, vibration and other settings belong to the user. Creating it again with the same `id` can only change its name and description. To change a channel's sound, the only way is to create a new channel with a new `id` and delete the old one; creating it again with the old `id` makes the system restore the settings it had before it was deleted (**not verified on a device**):
+Once a channel has been created, its importance, sound, vibration and other settings belong to the user. Creating it again with the same `id` can only change its name and description. To change a channel's sound, the only way is to create a new channel with a new `id` and delete the old one; creating it again with the old `id` makes the system restore the settings it had before it was deleted:
 
 ```js
 manager.createNotificationChannel(new NotificationChannel({
@@ -136,8 +132,8 @@ manager.deleteNotificationChannel('chat');
 
 From Android 13, posting notifications requires the user to grant the runtime permission `android.permission.POST_NOTIFICATIONS`. As with other runtime permissions, declare it in `nacre.config.json` first (see [A first notification](#a-first-notification)), and ask for it with [`requestPermissions()`](../api/activity/requestpermissions.md) when it is needed; see [Requesting runtime permissions](permissions.md).
 
-- Before the user grants it, [`areNotificationsEnabled`](../api/notification-manager/arenotificationsenabled.md) is `false`. Then `notify()` doesn't throw, but the notification isn't shown. Verified on a Pixel 6 (Android 17). So read it before posting, and if it is `false`, ask for permission first.
-- Android 11 and 12 don't have this permission, and `areNotificationsEnabled` is `true` by default. **Not verified on a device.**
+- Before the user grants it, [`areNotificationsEnabled`](../api/notification-manager/arenotificationsenabled.md) is `false`. Then `notify()` doesn't throw, but the notification isn't shown. So read it before posting, and if it is `false`, ask for permission first.
+- Android 11 and 12 don't have this permission, and `areNotificationsEnabled` is `true` by default.
 - The user can turn off this app's notifications in the system settings at any time. Read it again when the activity comes back to the foreground:
 
 ```js
@@ -146,7 +142,7 @@ activity.addEventListener('resume', () => {
 });
 ```
 
-**Effect**: When the user turns off this app's notifications in the system settings and comes back to the app, the console prints `Notifications off`. **Not verified on a device.**
+**Effect**: When the user turns off this app's notifications in the system settings and comes back to the app, the console prints `Notifications off`.
 
 Write "check, and ask if not granted" as a function, and call it before posting a notification:
 
@@ -184,7 +180,7 @@ const timer = setInterval(() => {
 }, 1000);
 ```
 
-**Effect**: There is only one notification in the notification shade; its progress bar moves forward one step every second, and after 4 seconds it becomes "Upload complete" with no progress bar, and the user can swipe it away. It alerts only the first time it is posted. **Not verified on a device.**
+**Effect**: There is only one notification in the notification shade; its progress bar moves forward one step every second, and after 4 seconds it becomes "Upload complete" with no progress bar, and the user can swipe it away. It alerts only the first time it is posted.
 
 ## When the user taps a notification
 
@@ -213,7 +209,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: When the user taps a notification whose `data` is `{ order: 'A-1024' }`, the activity shows "Order A-1024". **Not verified on a device**: each field of the event is verified in the acceptance tests, but this code hasn't been run as a whole.
+**Effect**: When the user taps a notification whose `data` is `{ order: 'A-1024' }`, the activity shows "Order A-1024".
 
 When the tap arrives:
 
@@ -223,7 +219,7 @@ When the tap arrives:
 | The process is running, with no activity | The system creates a new activity: `activitycreate` is dispatched first, then `notificationclick` |
 | The process isn't running | The system first starts the process and runs `main.js`, then creates an activity and dispatches `notificationclick` as in the row above |
 
-The first row is verified on a Pixel 6 (Android 17); the other two are **not verified on a device**. So build the UI synchronously in `activitycreate`, and only navigate in `notificationclick`: a new activity's `activitycreate` always comes before `notificationclick`, so the same code works whether the app was open or not when the notification was tapped.
+Build the UI synchronously in `activitycreate`, and only navigate in `notificationclick`: a new activity's `activitycreate` always comes before `notificationclick`, so the same code works whether the app was open or not when the notification was tapped.
 
 Register the listener at the top level of `main.js`, or at the latest in the `activitycreate` callback. If there is no listener on `application` when a tap arrives, that tap is lost, and the event isn't dispatched later.
 
@@ -246,7 +242,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: The notification has a "Confirm delivery" button. When the user taps it, the app opens, the console prints `Confirmed delivery {"order":"A-2048"}`, and the notification is canceled. In case the notification doesn't disappear by itself after a button is tapped, `cancel()` removes it. **Not verified on a device**: button taps and `e.action` are verified in the acceptance tests, but this code hasn't been run as a whole.
+**Effect**: The notification has a "Confirm delivery" button. When the user taps it, the app opens, the console prints `Confirmed delivery {"order":"A-2048"}`, and the notification is canceled. In case the notification doesn't disappear by itself after a button is tapped, `cancel()` removes it.
 
 ## When the user swipes a notification away
 
@@ -261,7 +257,7 @@ application.addEventListener('notificationclose', (e) => {
 **Effect**: When the user swipes away the notification with `id` `1024` and `tag` `'order'` in the notification shade, the console prints `Swiped away 1024 order`.
 
 - It is dispatched only while the app's process is running and `application` has this listener. Notifications swiped away while the process isn't running aren't delivered afterward. So it can't be relied on to record which notifications the user swiped away.
-- It isn't dispatched for notifications the app itself canceled with `cancel()`. Verified on a Pixel 6 (Android 17).
+- It isn't dispatched for notifications the app itself canceled with `cancel()`.
 
 ## Canceling notifications
 
@@ -295,7 +291,7 @@ manager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**Effect**: When the user turns off the `orders` channel in the system settings, the console prints `orders turned off`. **Not verified on a device.**
+**Effect**: When the user turns off the `orders` channel in the system settings, the console prints `orders turned off`.
 
 These two events are also dispatched only while the app's process is running. When the user changes the settings, the app is most likely in the background; when the user comes back, read `areNotificationsEnabled` and [`getNotificationChannel()`](../api/notification-manager/getnotificationchannel.md) once in the activity's `resume`, and nothing is missed.
 

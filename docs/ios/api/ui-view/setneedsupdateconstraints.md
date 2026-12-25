@@ -27,7 +27,7 @@ setNeedsUpdateConstraints()
 
 ## 说明
 
-效果**未在模拟器验证**。
+已在模拟器验证调用后 `needsUpdateConstraints()` 变为 `true`。
 
 ## 示例
 
@@ -36,7 +36,7 @@ const view = new UIView();
 view.setNeedsUpdateConstraints();
 ```
 
-**效果**：没有可见的变化。**未在模拟器验证。**
+**效果**：没有可见的变化。
 
 ## 对应的 iOS API
 

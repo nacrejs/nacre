@@ -25,7 +25,6 @@ native: "android.widget.TextView#setHyphenationFrequency"
 - 要配合 [`breakStrategy`](breakstrategy.md) 是 `'highQuality'` 或 `'balanced'`。`breakStrategy` 是 `'simple'`（默认）时，只在一个词一整行都放不下时才断字。
 - 按文字的语言（[`textLocales`](textlocales.md)）的规则断字。
 - `'normalFast'`、`'fullFast'` 在 Android 11、12 上没有，写它们算写错。
-- 除了 `'none'`、`'full'`，各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

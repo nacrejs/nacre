@@ -91,7 +91,7 @@ An error reported by the native side is an `Error` on the JS side: thrown by a s
 | `domain` | String | When the error comes from iOS or a third-party SDK | The iOS error domain, such as `'NSCocoaErrorDomain'`. Together with `code`, it identifies the kind of error |
 
 - When `name` is `'TypeError'` or `'RangeError'`, the error object is an instance of that class, and `err instanceof TypeError` holds. With any other name it's an instance of `Error`; tell them apart by `err.name`.
-- If the native method throws an ObjC exception, JS also gets an `Error` whose `name` is the exception's name. The app doesn't exit. **Not verified in the simulator.**
+- If the native method throws an ObjC exception, JS also gets an `Error` whose `name` is the exception's name. The app doesn't exit.
 - The module keeps working after an error.
 
 ## Examples

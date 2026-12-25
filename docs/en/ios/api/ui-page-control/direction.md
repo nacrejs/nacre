@@ -21,8 +21,7 @@ A string, one of these five:
 
 - Readable and writable.
 - Defaults to `'natural'`.
-- When laid out vertically, the size given by [`sizeForNumberOfPages()`](sizefornumberofpages.md) also becomes narrow and tall; use it to set `frame` again. **Not verified in the simulator.**
-- The on-screen effect of each value is **not verified in the simulator**.
+- When laid out vertically, the size given by [`sizeForNumberOfPages()`](sizefornumberofpages.md) also becomes narrow and tall; use it to set `frame` again.
 
 ### Invalid values
 
@@ -38,7 +37,7 @@ const size = pages.sizeForNumberOfPages(4);
 pages.frame = new CGRect(0, 0, size.width, size.height);
 ```
 
-**Effect**: The dots are arranged in a column from top to bottom, with page 0 at the top. **Not verified in the simulator.**
+**Effect**: The dots are arranged in a vertical column from top to bottom.
 
 ## Corresponding iOS API
 

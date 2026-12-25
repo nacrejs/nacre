@@ -14,7 +14,6 @@ native: "android.app.Notification.Builder#setLargeIcon"
 - 可读：是。读回构造时给的那个 `Bitmap`，是同一个对象。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：没有大图。
-- 显示的位置、大小**未在真机验证**。
 
 ### 写错时
 

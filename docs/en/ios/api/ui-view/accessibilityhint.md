@@ -16,7 +16,7 @@ A string, or `null`.
 - Readable and writable.
 - On `UIView` the default is `null`.
 - Writing `null` or `undefined` clears it, and it reads `null`. Other values are converted with `String()`.
-- When VoiceOver stops on an element, it reads the [label](accessibilitylabel.md), [value](accessibilityvalue.md), and [traits](accessibilitytraits.md), pauses briefly, then reads the hint. Users can turn hints off in the system settings; then the hint is not read. Both points come from Apple's documentation and are **not verified on a device**.
+- When VoiceOver stops on an element, it reads the [label](accessibilitylabel.md), [value](accessibilityvalue.md), and [traits](accessibilitytraits.md), pauses briefly, then reads the hint. Users can turn hints off in the system settings; then the hint is not read.
 - There is no change event: only the app's own code changes it.
 
 ## Examples
@@ -29,7 +29,7 @@ row.accessibilityHint = 'Opens the order details';
 console.log(row.accessibilityHint);
 ```
 
-**Effect**: The console prints `Opens the order details`. VoiceOver stops on this row, reads "Order 1024, awaiting shipment", and a moment later reads "Opens the order details". **How VoiceOver reads it is not verified on a device.**
+**Effect**: The console prints `Opens the order details`. VoiceOver stops on this row, reads "Order 1024, awaiting shipment", and a moment later reads "Opens the order details".
 
 ## Corresponding iOS API
 

@@ -37,7 +37,7 @@ function describe(view) {
 console.log(describe(new UIVisualEffectView(UIBlurEffect.effectWithStyle('dark'))));
 ```
 
-**结果**：输出 `模糊`。**用 `instanceof` 判断效果的种类未在模拟器验证。**
+**结果**：输出 `模糊`。
 
 ## 对应的 iOS API
 

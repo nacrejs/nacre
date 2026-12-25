@@ -205,7 +205,7 @@ The difference between constructors and "giving a plain object when writing" lie
 
 A struct's fields are ordinary JS numbers (64-bit floating point). Integer values read back as the same number after being written.
 
-Values with fractions may come back differing from the written value in the last few digits after going through the system's calculations. The acceptance tests compare round trips of transform matrices only to 4 decimal places; exact equality is **not verified in the simulator**. Leave a tolerance when comparing fields with fractions:
+Values with fractions may come back differing from the written value in the last few digits after going through the system's calculations. Leave a tolerance when comparing fields with fractions:
 
 ```js
 box.transform = CGAffineTransform.rotation(Math.PI / 6);

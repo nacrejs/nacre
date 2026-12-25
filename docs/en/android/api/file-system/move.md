@@ -32,7 +32,6 @@ For both paths, see [Paths](../file-system.md#paths).
 - After the move, `from` is gone and the content is at `to`.
 - **It does not overwrite**: when there is already something at `to`, it is rejected with `name` being `'InvalidModificationError'`, and neither side changes. To replace it, [`remove()`](remove.md) `to` first.
 - When `from` or `to` is in [`assets`](assets.md), it is rejected with `name` being `'NoModificationAllowedError'`, and the files in `assets` are still there. To take something out of `assets`, use [`copy()`](copy.md).
-- Moving a directory is **not verified on a device**.
 - For other failures, see [What you get on errors](../file-system.md#what-you-get-on-errors).
 
 ### Exceptions

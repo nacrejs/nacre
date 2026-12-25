@@ -14,7 +14,7 @@ The **`UIColor.systemGreenColor`** static property is the green among the system
 
 - Read-only. Assigning to it throws `TypeError`.
 - Reading it always returns the same object: `UIColor.systemGreenColor === UIColor.systemGreenColor` is `true`.
-- Assigning it to a color property and reading it back returns a `UIColor` object (shared path with other system colors, **not individually verified in the simulator**).
+- Assigning it to a color property such as `UIView.backgroundColor` and reading it back returns the same `UIColor` object (`===`).
 - The exact value is not documented.
 
 ## Examples
@@ -25,7 +25,7 @@ box.backgroundColor = UIColor.systemGreenColor;
 console.log(box.backgroundColor === UIColor.systemGreenColor);
 ```
 
-**Result**: The console prints `true`. The on-screen color is **not verified in the simulator**.
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

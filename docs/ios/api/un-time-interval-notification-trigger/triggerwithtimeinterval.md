@@ -45,7 +45,7 @@ const hourly = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(3600, {
 console.log(soon.timeInterval, hourly.repeats);
 ```
 
-**结果**：输出 `5 true`。用 `soon` 建的请求 5 秒后送达一次；用 `hourly` 建的一小时后送达，之后每小时一次（**未在模拟器验证**）。
+**结果**：输出 `5 true`。用 `soon` 建的请求 5 秒后送达一次；用 `hourly` 建的一小时后送达，之后每小时一次。
 
 ## 对应的 iOS API
 

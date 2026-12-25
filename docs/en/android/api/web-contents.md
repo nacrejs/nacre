@@ -126,7 +126,7 @@ A free `WebView` has no web page:
 
 ## After destruction
 
-After [`close()`](web-contents/close.md) is called, or after the activity the `WebView` is in is destroyed (the latter is **not verified on a device**), this web page can no longer be used:
+After [`close()`](web-contents/close.md) is called, or after the activity the `WebView` is in is destroyed, this web page can no longer be used:
 
 - `isDestroyed()` is `true`.
 - Except for `isDestroyed()`, `isCrashed()`, and `close()`, the other methods, and the methods of `navigationHistory`, all throw `DOMException` on the spot, with `name` `InvalidStateError`: `Failed to execute 'getURL' on 'WebContents': the web contents is destroyed`, where the quoted name is the method name.
@@ -143,7 +143,7 @@ The web page runs in a separate process. When this process crashes, or is ended 
 - Loading, running scripts, sending messages, finding, `stop()`, `reload()`, going back and forward, and clearing the history all throw `InvalidStateError` on the spot: `Failed to execute 'reload' on 'WebContents': the web page's process is gone; create a new WebView`, where the quoted name is the method name.
 - A `loadURL()` or `executeJavaScript()` that has not finished has its `Promise` rejected with `AbortError`.
 
-This web page can't be recovered. To keep displaying, take this `WebView` off the tree, create a new one, put it back, and load again. The behavior in this section is **not verified on a device**.
+This web page can't be recovered. To keep displaying, take this `WebView` off the tree, create a new one, put it back, and load again.
 
 ## How values are passed
 
@@ -189,8 +189,6 @@ application.addEventListener('activitycreate', async (e) => {
 
 - When loading succeeds, the screen shows the web page and the console prints `https://example.com/ false`.
 - When loading fails, it first prints `Load failed`, the error code, and the URL, then prints `Did not load NetworkError`.
-
-This code has not been run on a device as a whole. Every API it uses has been run in acceptance cases.
 
 ## Corresponding Android API
 

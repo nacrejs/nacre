@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log('键盘收起时底边', ctrl.hiddenStateInsets.bottom);
 ```
 
-**结果**：输出 `0`。**未在真机验证。**
+**结果**：输出 `0`。
 
 ## 对应的 Android API
 

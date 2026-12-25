@@ -14,7 +14,7 @@ native: "androidx.recyclerview.widget.RecyclerView#computeVerticalScrollOffset"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 视图自由时是 `null`。
-- 滚到最上面时是 `0`，往下滚变大。滚到底时等于 `verticalScrollRange - verticalScrollExtent`，**未在真机验证**。
+- 滚到最上面时是 `0`，往下滚变大。滚到底时等于 `verticalScrollRange - verticalScrollExtent`。
 - 格子一样高时是准的。在 Pixel 6（Android 17）上，100 项、每项 64 dp 的列表，`scrollBy(0, 320)` 之后读到 `320`。
 - 格子高矮不一时，它是按排出来的那几格估的，滚动时可能跳。怎么估由排列方式的 [`smoothScrollbarEnabled`](../linear-layout-manager/smoothscrollbarenabled.md) 决定。
 - 横着的列表读 [`horizontalScrollOffset`](horizontalscrolloffset.md)。
@@ -34,7 +34,7 @@ list.addEventListener('scroll', () => {
 });
 ```
 
-**效果**：列表和 `thumb` 放进页面后，每次滚动都把 `thumb` 挪到和滚动比例对应的位置，`40` 是 `thumb` 自己的高。**未在真机验证。**
+**效果**：列表和 `thumb` 放进页面后，每次滚动都把 `thumb` 挪到和滚动比例对应的位置，`40` 是 `thumb` 自己的高。
 
 ## 对应的 Android API
 

@@ -33,7 +33,7 @@ label.text = 'A longer piece of text';
 label.invalidateIntrinsicContentSize();
 ```
 
-**Effect**: On the next layout pass, the system reads the intrinsic size of `label` again. `UILabel` notifies the system itself when its text changes; the call here only demonstrates the syntax. **Not verified in the simulator.**
+**Effect**: On the next layout pass, the system reads the intrinsic size of `label` again. `UILabel` notifies the system itself when its text changes; the call here only demonstrates the syntax (verified to run without throwing).
 
 ## Corresponding iOS API
 

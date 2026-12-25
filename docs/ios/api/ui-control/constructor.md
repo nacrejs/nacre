@@ -27,9 +27,9 @@ new UIControl()
 
 ## 说明
 
-直接创建的 `UIControl` 被点击时派发 [`touchupinside`](touchupinside-event.md)，不派发 [`click`](click-event.md)（实测）。响应点击监听 `touchupinside`。
+直接创建的 `UIControl` 被点击时派发 [`touchupinside`](touchupinside-event.md)，不派发 [`click`](click-event.md)。响应点击监听 `touchupinside`。
 
-往控件里加的文字和图标，把它们的 `isUserInteractionEnabled` 设成 `false`，让触摸由控件接收。**触摸落在子视图上时由控件接收，未在模拟器验证。**
+往控件里加的文字和图标，把它们的 `isUserInteractionEnabled` 设成 `false`，让触摸由控件接收。
 
 可以用 `class … extends UIControl` 继承，系统不调用子类覆写的方法，见[继承原生类](../native-classes.md#继承原生类)。
 

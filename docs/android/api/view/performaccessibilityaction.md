@@ -53,7 +53,7 @@ performAccessibilityAction(action, arguments)
 | 操作 | 默认的那一步 |
 | --- | --- |
 | `'click'` | 能点的视图上派发 [`click`](click-event.md)，返回 `true`；不能点的返回 `false` |
-| `'longClick'` | 能长按的视图上派发 [`longclick`](longclick-event.md)，返回 `true`；不能的返回 `false`。**未在真机验证** |
+| `'longClick'` | 能长按的视图上派发 [`longclick`](longclick-event.md)，返回 `true`；不能的返回 `false` |
 | `'accessibilityFocus'` | 读屏开着时把读屏的焦点移到这个视图，返回 `true`；读屏没开时返回 `false` |
 | `'clearAccessibilityFocus'` | 读屏的焦点在这个视图上时拿掉，返回 `true` |
 

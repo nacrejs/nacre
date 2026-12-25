@@ -12,9 +12,8 @@ native: UIView.largeContentImageInsets
 [`UIEdgeInsets`](../ui-edge-insets.md)，单位 [pt](../units.md)。
 
 - 可读，可写。
-- 默认值**未在模拟器验证**。
+- 默认值是 `(0, 0, 0, 0)`。
 - 写入时可以给 `UIEdgeInsets`，也可以给四个字段齐全的普通对象。读出来的结构体字段只读，每次读得到一个新对象，见[结构体](../structs.md)。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -30,7 +29,7 @@ item.largeContentImageInsets = new UIEdgeInsets(4, 4, 4, 4);
 console.log(String(item.largeContentImageInsets));
 ```
 
-**结果**：输出 `UIEdgeInsets(4, 4, 4, 4)`。**未在模拟器验证。**
+**结果**：输出 `UIEdgeInsets(4, 4, 4, 4)`。
 
 ## 对应的 iOS API
 

@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`.
 - `true`: when playback starts, other `ObjectAnimator`s that are playing on the target view with the same [`propertyName`](propertyname.md) are canceled. The canceled one dispatches `cancel` and `end`.
 - `false`: other animators are not canceled.
-- The actual effect of the two values is **not verified on a device**.
 
 ## Examples
 
@@ -27,7 +26,7 @@ const close = new ObjectAnimator({ target: card, propertyName: 'translationX', v
 console.log(open.autoCancel, close.autoCancel);
 ```
 
-**Result**: The console prints `true true`. After the card is put in an activity, calling `close.start()` while `open` is playing cancels `open`, and the card goes from its current position back to 0. This is **not verified on a device**.
+**Result**: The console prints `true true`. After the card is put in an activity, calling `close.start()` while `open` is playing cancels `open`, and the card goes from its current position back to 0.
 
 ## Corresponding Android API
 

@@ -15,7 +15,6 @@ native: UIPopoverPresentationController.sourceItem
 - 默认值是 `null`：没有来源。
 - 写导航条上的按钮：气泡没有箭头，从那个按钮展开，盖住它。底部菜单和分享面板都是这样。写过之后，[`permittedArrowDirections`](permittedarrowdirections.md) 变成空数组，之后再写不生效，把 `sourceItem` 清掉也一样。
 - 写视图：和写进 [`sourceView`](sourceview.md) 的效果一样，气泡在视图旁边，箭头指着它。
-- 写标签栏的项、布局参考线：效果**未验证**。
 - 分享面板丢掉它不用的来源，读回 `null`，规则和 [`sourceView`](sourceview.md) 一样。
 - 变化时不派发事件：系统只在写入的那一刻丢掉来源，其余时候它只有 App 自己能改。
 

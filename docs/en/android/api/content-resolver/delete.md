@@ -19,14 +19,13 @@ delete(uri)
 
 The address of the row to delete, a string, usually the one [`insert()`](insert.md) fulfilled with. It is converted as a string (`String()`) first.
 
-There is no filter here: given a row's address, it deletes that one row. Given a whole collection's address, which rows are deleted is decided by the app that keeps the content, which is **not verified on a device**; only give a row's address.
+There is no filter here: given a row's address, it deletes that one row. Given a whole collection's address, which rows are deleted is decided by the app that keeps the content; only give a row's address.
 
 ### Return value
 
 A `Promise<number>` that fulfills with how many rows were deleted.
 
 - One row deleted: `1`. After that, [`read()`](read.md) on this address rejects with `NotFoundError`, and [`update()`](update.md) rejects with `NotAllowedError`.
-- What deleting the same address a second time does is **not verified on a device**.
 
 Together with `insert()`, `update()` and `write()`, it runs in the background one after another, in the order called; the interface keeps responding meanwhile.
 
@@ -34,7 +33,7 @@ When the row can't be deleted, the `Promise` is rejected with a [`DOMException`]
 
 | `name` | When | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | The app that keeps the content doesn't let this App delete it, such as deleting a file another app saved to the media store. **Not verified on a device** | `delete: this App may not do this: <address>` |
+| `'NotAllowedError'` | The app that keeps the content doesn't let this App delete it, such as deleting a file another app saved to the media store | `delete: this App may not do this: <address>` |
 | `'NotFoundError'` | The app that keeps the content says there is nothing at this address | `delete: there is nothing at this address: <address>` |
 | `'OperationError'` | Another reason, such as no app being behind the address | `delete: the provider refused: <address>` |
 

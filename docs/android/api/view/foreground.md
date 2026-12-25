@@ -15,7 +15,6 @@ native: "android.view.View#setForeground"
 - 可写：是。视图自由时也能写。
 - 默认值：`null`，没有前景。
 - 前景铺满视图的整个范围。同一个 `Drawable` 可以同时用在几个视图上，改了它的属性，每个视图都跟着变。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -29,7 +28,7 @@ photo.foreground = new ColorDrawable('#00000040');
 console.log(photo.foreground instanceof ColorDrawable);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，图片上盖着一层 25% 不透明的黑色，看起来变暗了。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，图片上盖着一层 25% 不透明的黑色，看起来变暗了。
 
 ```js
 const row = new TextView();
@@ -40,7 +39,7 @@ row.addEventListener('click', () => {
 });
 ```
 
-**效果**：放进页面后，按下 `row` 时，文字上面出现灰色的水波。**未在真机验证。**
+**效果**：放进页面后，按下 `row` 时，文字上面出现灰色的水波。
 
 ## 对应的 Android API
 

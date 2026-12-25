@@ -20,7 +20,6 @@ application.addEventListener('protecteddataavailable', (event) => { })
 ## When it fires
 
 - After the device is unlocked.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('protecteddataavailable', () => {
 });
 ```
 
-**Effect**: prints `Encrypted files readable true` after the device is unlocked. **Not verified in the simulator.**
+**Effect**: prints `Encrypted files readable true` after the device is unlocked.
 
 ## Corresponding iOS API
 

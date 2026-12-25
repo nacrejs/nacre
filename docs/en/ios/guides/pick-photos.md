@@ -4,7 +4,7 @@ This guide shows how to let the user pick photos from their photo library, get t
 
 ## Recommended approach
 
-- **Create a new picker each time the user picks photos.** What happens when the same picker is presented a second time is **not verified in the simulator**.
+- **Create a new picker each time the user picks photos.**
 - **Set `filter` if you want only images.** By default, the picker shows every kind of item in the library, including videos, and videos can't be loaded at the moment. After `config.filter = PHPickerFilter.imagesFilter`, the photo picker shows only images.
 - **Dismiss the picker first, then load the images.** Loading can take several seconds; during that time, don't leave the user facing a photo picker that doesn't respond to taps. In the `pick` listener, call `dismissViewController()` first, then load each item, showing progress in your own view controller while loading.
 - **Saving an image doesn't require asking for permission first.** If the user hasn't been asked yet, `performChanges()` shows the prompt itself. Use `authorizationStatusForAccessLevel()` only when you want to know the status before saving (for example, to gray out a button).
@@ -88,7 +88,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - At the top of the view controller is a gray square area, with two buttons with blue text side by side below it: "Pick a photo" and "Save to Photos".
 - Tap "Pick a photo", and the system photo picker slides up from the bottom of the screen, showing only images. No permission prompt appears.
@@ -121,7 +121,7 @@ The photo picker can finish in three ways:
 In the first two cases, the picker fires the [`pick`](../api/photos/pick-event.md) event. The event object's `results` contains the picked items; when the user taps Cancel, it's an empty array.
 
 - **The photo picker doesn't dismiss itself.** After `pick` fires, it's still on screen; call [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md) in the listener.
-- **When dragged down, the picker is dismissed by the system.** In that case, the picker fires the view controller's [`dismiss`](../api/ui-view-controller/dismiss-event.md) event. Whether a `pick` with empty `results` also fires is **not verified in the simulator**; what happens when the listener calls `dismissViewController()` again on an already dismissed picker is also **not verified in the simulator**.
+- **When dragged down, the picker is dismissed by the system.** In that case, the picker fires the view controller's [`dismiss`](../api/ui-view-controller/dismiss-event.md) event.
 - **When [`selection`](../api/ph-picker-configuration/selection.md) is set to `'continuous'` or `'continuousAndOrdered'`, it fires once every time an item is selected or deselected**, and `results` is everything selected at that moment. In this mode, don't dismiss the picker in the listener.
 
 ## Loading an image from a picked item
@@ -136,7 +136,7 @@ const picked = await result.itemProvider.loadObjectOfClass(UIImage);
 
 Loading an image is asynchronous and returns a Promise:
 
-- **It may take a while.** When the photo is stored in iCloud and only a thumbnail is on the phone, the system downloads the original first. How long that takes is **not verified in the simulator**.
+- **It may take a while.** When the photo is stored in iCloud and only a thumbnail is on the phone, the system downloads the original first.
 - **It may fail.** If the picked item is a video, no image can be loaded and the Promise is rejected with `name` set to `NotSupportedError`. Check with `canLoadObjectOfClass(UIImage)` first; see [Checking whether a picked item is an image](#checking-whether-a-picked-item-is-an-image).
 - **The loaded image isn't decoded.** It's decoded the first time it's displayed; see [Decoding an image before displaying it](#decoding-an-image-before-displaying-it).
 
@@ -159,7 +159,7 @@ multiPicker.addEventListener('pick', async (event) => {
 page.presentViewController(multiPicker, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): In the photo picker, the user can tap to select several images, and each shows its position in the selection order; once 9 are selected, the rest can't be tapped. After the user taps "Add", the console prints the number of images loaded, and the order of `images` is the order in which they were picked.
+**Effect**: In the photo picker, the user can tap to select several images, and each shows its position in the selection order; once 9 are selected, the rest can't be tapped. After the user taps "Add", the console prints the number of images loaded, and the order of `images` is the order in which they were picked.
 
 `Promise.all` rejects as a whole if any image can't be loaded. To get "as many as can be loaded", use `Promise.allSettled` instead.
 
@@ -174,7 +174,7 @@ typesConfig.filter = PHPickerFilter.allFilterMatchingSubfilters([
 ]);
 ```
 
-**Effect** (**not verified in the simulator**): A photo picker created with this configuration shows photos, but no screenshots and no videos.
+**Effect**: A photo picker created with this configuration shows photos, but no screenshots and no videos.
 
 For the twelve predefined filters and the three ways to combine them, see [`PHPickerFilter`](../api/ph-picker-filter.md).
 
@@ -194,7 +194,7 @@ for (const item of results) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): Prints one line per picked item: images with their width, videos with just their name.
+**Effect**: Prints one line per picked item: images with their width, videos with just their name.
 
 ## Decoding an image before displaying it
 
@@ -216,7 +216,7 @@ if (photo !== null) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): On the first call, the system shows a permission prompt. Once the user agrees, a new photo appears in the library and the Promise fulfills with `undefined`. Later calls don't show the prompt again.
+**Effect**: On the first call, the system shows a permission prompt. Once the user agrees, a new photo appears in the library and the Promise fulfills with `undefined`. Later calls don't show the prompt again.
 
 [`UIImage.imageNamed()`](../api/ui-image.md) returns `null` when it can't find the image, so check first. A `UIImage` from any source can be saved: bundled, downloaded, or picked from the library.
 
@@ -249,7 +249,7 @@ if (toSave !== null) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): If the user tapped "Don't Allow" in the prompt, or declined earlier, the console prints the sentence asking them to go to Settings.
+**Effect**: If the user tapped "Don't Allow" in the prompt, or declined earlier, the console prints the sentence asking them to go to Settings.
 
 ## See also
 

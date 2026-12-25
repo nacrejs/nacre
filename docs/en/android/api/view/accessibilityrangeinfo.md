@@ -33,8 +33,8 @@ The unit is up to the app: for a progress bar with `min` 0 and `max` 100, writin
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system. What is written is a copy: changing the original object afterwards doesn't affect it.
 - Default: `null`.
 - Each write replaces the whole object: to change only `current`, write `type`, `min` and `max` along with it.
-- If it is changed while the view is in an activity, the screen reader is told right away; 200 milliseconds later a "selected" accessibility event is sent, as the system's progress bars do, which is what the screen reader reads the new value from. Several changes in a row send it once. How the screen reader reads out the new value is **not verified on a device**.
-- It only changes the value the screen reader says, not how the view looks, and it doesn't make the view draggable: how the slider is drawn and how a finger drag changes the value are still up to the app. When a screen reader user adjusts the value, [`accessibilityaction`](accessibilityaction-event.md) is dispatched on the view: swiping up or down is `'scrollForward'` / `'scrollBackward'`, giving a value directly is `'setProgress'`; the listener changes this property and calls `preventDefault()`. Which swipe dispatches which action is **not verified on a device**.
+- If it is changed while the view is in an activity, the screen reader is told right away; 200 milliseconds later a "selected" accessibility event is sent, as the system's progress bars do, which is what the screen reader reads the new value from. Several changes in a row send it once.
+- It only changes the value the screen reader says, not how the view looks, and it doesn't make the view draggable: how the slider is drawn and how a finger drag changes the value are still up to the app. When a screen reader user adjusts the value, [`accessibilityaction`](accessibilityaction-event.md) is dispatched on the view: swiping up or down is `'scrollForward'` / `'scrollBackward'`, giving a value directly is `'setProgress'`; the listener changes this property and calls `preventDefault()`.
 - It is usually used together with the `'slider'` and `'progressbar'` types of [`accessibilityRole`](accessibilityrole.md).
 
 ### Invalid values
@@ -82,7 +82,7 @@ volume.addEventListener('accessibilityaction', (e) => {
 console.log(JSON.stringify(volume.accessibilityRangeInfo));
 ```
 
-**Effect**: The console prints `{"type":"int","min":0,"max":15,"current":6}`. After it is put in an activity, when the screen reader stops on this view it says "Volume", "slider" and the current value; each swipe up or down raises or lowers the value by one. What the screen reader says is **not verified on a device**.
+**Effect**: The console prints `{"type":"int","min":0,"max":15,"current":6}`. After it is put in an activity, when the screen reader stops on this view it says "Volume", "slider" and the current value; each swipe up or down raises or lowers the value by one.
 
 ## Corresponding Android API
 

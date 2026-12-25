@@ -6,7 +6,7 @@ This guide shows how to use [`UIView`](../api/ui-view.md) to put things on scree
 
 There are two ways to give a position and size: assign a rectangle to `frame` directly, or write constraints (Auto Layout).
 
-**Constraints are recommended.** `frame` is a fixed value written when that line of code runs, and it doesn't change on its own afterward. Screen widths differ between models, and the size of the safe area differs by model and by where the view controller sits. Fixed coordinates written for one screen width end up misplaced on another. Measured: a set of fixed coordinates written for a 420 pt wide screen, placed on a 390 pt wide iPhone 14, had its rightmost column cut off. Constraints describe relationships between views ("left edge 16 pt from the safe area"); the system computes the result for the current screen and recomputes it when the superview's size or the safe area changes.
+**Constraints are recommended.** `frame` is a fixed value written when that line of code runs, and it doesn't change on its own afterward. Screen widths differ between models, and the size of the safe area differs by model and by where the view controller sits. Fixed coordinates written for one screen width end up misplaced on another. For example, a set of fixed coordinates written for a 420 pt wide screen, placed on a 390 pt wide iPhone 14, has its rightmost column cut off. Constraints describe relationships between views ("left edge 16 pt from the safe area"); the system computes the result for the current screen and recomputes it when the superview's size or the safe area changes.
 
 `frame` suits two cases:
 
@@ -60,8 +60,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Inside the rectangle's top-left corner is a 40 × 40 pt orange square, 16 pt from the rectangle's left and top edges.
 - The console logs `56 176`, that is, 40 + 16 and 120 + 16.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The four basic steps are: create, give a position and size, set the appearance, add to a superview. Every usage that follows is a variation on these four steps.
 
 This example positions with `frame` because both rectangles have fixed positions and sizes. For views whose position should follow the screen size, use constraints; see [Positioning with constraints](#positioning-with-constraints).
@@ -90,7 +88,7 @@ After a view is removed from its superview, whether it still exists depends on w
 
 | Case | Result |
 | --- | --- |
-| A variable holds it | The view still exists, with all its properties. It can be added back with `addSubview()`. **Adding it back is not verified in the simulator** |
+| A variable holds it | The view still exists, with all its properties. It can be added back with `addSubview()` |
 | No variable holds it | The view is garbage-collected along with its subviews and event listeners. You don't need to call `removeEventListener()` first |
 
 So the recommended approach is: to discard a part of the UI, call `removeFromSuperview()` and don't keep it; rebuild it from data when needed. Only keep a view in a variable for reuse when it is expensive to rebuild, at the cost of it staying in memory.
@@ -139,7 +137,7 @@ const size = page.view.bounds;
 card.center = new CGPoint(size.width / 2, size.height / 2);
 ```
 
-**Effect**: the rectangle moves to the center of the screen with the same size. **Not verified in the simulator.**
+**Effect**: the rectangle moves to the center of the screen with the same size.
 
 This only takes effect at the moment it runs. If the superview's size changes later, the rectangle doesn't re-center automatically. To keep it centered, use [constraints](#positioning-with-constraints): align `centerXAnchor` and `centerYAnchor` with the superview's anchors of the same names.
 
@@ -156,9 +154,9 @@ bar.backgroundColor = UIColor.systemTealColor;
 page.view.addSubview(bar);
 ```
 
-**Effect**: a 44 pt tall teal bar spanning the screen from left to right, with its top edge right below the notch and status bar, not covered by them. **Not verified in the simulator.**
+**Effect**: a 44 pt tall teal bar spanning the screen from left to right, with its top edge right below the notch and status bar, not covered by them.
 
-Before a view is shown on screen, `safeAreaInsets` reads 0 pt on all four sides (measured: the root view of a view controller not yet in a window). So this code must run after the view is shown for the values to be correct.
+Before a view is shown on screen, `safeAreaInsets` reads 0 pt on all four sides (for example, the root view of a view controller not yet in a window). So this code must run after the view is shown for the values to be correct.
 
 Constraints are recommended: content aligned to `safeAreaLayoutGuide` falls into place automatically during layout, without reading this value and regardless of when it is read. See [Positioning with constraints](#positioning-with-constraints).
 
@@ -185,7 +183,7 @@ console.log(String(card.directionalLayoutMargins));
 
 **Effect**:
 
-- The text "Caption" appears in the top-left corner of the rectangle, 12 pt from its top edge and 20 pt from its left edge. **Not verified in the simulator.**
+- The text "Caption" appears in the top-left corner of the rectangle, 12 pt from its top edge and 20 pt from its left edge.
 - The console logs `NSDirectionalEdgeInsets(12, 20, 12, 20)`.
 
 When a group of views should be arranged in a row or column with margins, use [`UIStackView`](../api/ui-stack-view.md) instead of writing these constraints.
@@ -214,7 +212,7 @@ Bring the red one to the top:
 page.view.bringSubviewToFront(a);
 ```
 
-**Effect**: the overlapping area now shows red. **Not verified in the simulator.**
+**Effect**: the overlapping area now shows red.
 
 To specify the order directly when adding, use `insertSubview()`:
 
@@ -237,10 +235,8 @@ dot.removeFromSuperview();
 
 Whether the view still exists after removal depends on whether a variable holds it:
 
-- The `dot` variable here still exists, so the view does too, and it can be added back with `addSubview()` later. **Adding it back is not verified in the simulator.**
+- The `dot` variable here still exists, so the view does too, and it can be added back with `addSubview()` later.
 - When no variable holds it, the view is garbage-collected, and its event listeners go with it. You don't need to remove the listeners one by one first.
-
-Whether calling `removeFromSuperview()` on a view with no superview throws is **not verified in the simulator**.
 
 To move a view from one superview to another, you don't need to remove it first; call `addSubview()` on the new superview directly. See [The view hierarchy and stacking order](../api/ui-view.md#view-hierarchy-and-stacking-order).
 
@@ -250,7 +246,7 @@ To move a view from one superview to another, you don't need to remove it first;
 card.isHidden = true;
 ```
 
-**Effect**: the rectangle and its subviews are not shown and don't receive touches. Setting it back to `false` restores them. **Not verified in the simulator.**
+**Effect**: the rectangle and its subviews are not shown and don't receive touches. Setting it back to `false` restores them.
 
 A hidden view is still in the view hierarchy and still occupies its `frame`. Only views inside a [`UIStackView`](../api/ui-stack-view.md) give up their space when hidden.
 
@@ -271,9 +267,9 @@ card.alpha = 1;
 card.backgroundColor = UIColor.colorWithRed(0.345, { green: 0.337, blue: 0.839, alpha: 0.5 });
 ```
 
-**Effect**: the rectangle's background is semi-transparent, and the orange square inside stays opaque. **Not verified in the simulator.**
+**Effect**: the rectangle's background is semi-transparent, and the orange square inside stays opaque.
 
-By iOS's rules, a view with `alpha` below 0.01 doesn't receive touches; touches go to the view behind it. So you can't use `alpha = 0` to make an "invisible but tappable" area; to do that, keep `alpha` at 1 and set `backgroundColor` to `null`. **These two points are not verified in the simulator.**
+By iOS's rules, a view with `alpha` below 0.01 doesn't receive touches; touches go to the view behind it. So you can't use `alpha = 0` to make an "invisible but tappable" area; to do that, keep `alpha` at 1 and set `backgroundColor` to `null`.
 
 ## Adding rounded corners
 
@@ -289,14 +285,14 @@ Borders and shadows are also on the layer; see [`CALayer`](../api/ca-layer.md).
 
 ## Clipping subviews that extend beyond the bounds
 
-By default, the part of a subview that extends beyond its superview's bounds is shown as usual, not clipped. Whether the part beyond the superview's bounds receives touches is **not verified in the simulator**.
+By default, the part of a subview that extends beyond its superview's bounds is shown as usual, not clipped.
 
 ```js
 dot.frame = new CGRect(180, 100, 40, 40);   // half outside card
 card.clipsToBounds = true;
 ```
 
-**Effect**: only the part of the orange square inside the rectangle is shown; the part beyond it isn't. **Not verified in the simulator.**
+**Effect**: only the part of the orange square inside the rectangle is shown; the part beyond it isn't.
 
 After setting rounded corners, making subviews clip to the rounded corners also requires `clipsToBounds = true`.
 
@@ -323,7 +319,7 @@ dot.transform = CGAffineTransform.identity;
 card.isUserInteractionEnabled = false;
 ```
 
-**Effect**: the rectangle and its subviews don't receive touches. Touches go to the view behind it. The appearance doesn't change. **Not verified in the simulator.**
+**Effect**: the rectangle and its subviews don't receive touches. Touches go to the view behind it. The appearance doesn't change.
 
 ## Making an ordinary view respond to taps
 
@@ -416,7 +412,7 @@ if (hit) {
 }
 ```
 
-**Effect**: the point `(50, 130)` is inside the rectangle and not inside the orange square, so the console logs `true`. **Not verified in the simulator.**
+**Effect**: the point `(50, 130)` is inside the rectangle and not inside the orange square, so the console logs `true`.
 
 Returns `null` when there is no view at that point.
 

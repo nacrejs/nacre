@@ -16,7 +16,6 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` restores the system default color.
 - Either this or [`progressImage`](progressimage.md), not both: writing a color sets `progressImage` to `null`. Writing `null` to the color doesn't affect the image; see [Color or image, not both](../ui-progress-view.md#color-or-image-not-both).
-- How the color looks on screen is **not verified in the simulator**.
 - There is no change event. Only the app's own code changes it.
 
 ### Invalid values

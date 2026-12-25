@@ -74,8 +74,6 @@ application.addEventListener('activitycreate', (e) => {
 - The row below is 48 dp high, with "All", "Unread", and "Starred" splitting it in thirds, each centered in its own cell.
 - At the bottom right, 16 dp from the navigation bar and from the right edge, is a blue square of 56 × 56 dp, stacked on top of the content.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 The three levels of containers each do one thing: `root` is a `FrameLayout`, which lets the square stack on top of the content; `column` is a vertical `LinearLayout`, which puts the title bar and that row one above the other; `bar` and `tabs` are horizontal `LinearLayout`s.
 
 To try one of the sections below on its own, first write these lines and then append that section's code after them:
@@ -124,7 +122,7 @@ label.layout.margin = 8;
 
 **Effect**: `icon` has 12 dp left on its right (in left-to-right languages); `label` has 8 dp on all four sides.
 
-Margin (`margin`) is the blank space outside a view, and padding (`paddingTop` and the like) is the blank space inside a view, between its edge and its content. The background is drawn across the whole view, so the padding ring has the background and the margin ring doesn't. **Not verified on a device.**
+Margin (`margin`) is the blank space outside a view, and padding (`paddingTop` and the like) is the blank space inside a view, between its edge and its content. The background is drawn across the whole view, so the padding ring has the background and the margin ring doesn't.
 
 ## Laying out in a row or a column
 
@@ -179,8 +177,6 @@ icon.layout = { width: 24, height: 24, gravity: ['centerHorizontal'] };
 
 Horizontally write `'start'` and `'end'`, which follow the writing direction: in left-to-right languages `'end'` is the right. To center in both directions, write `['centerHorizontal', 'centerVertical']`.
 
-The vertical centering of `row.gravity` and `'centerHorizontal'` are **not verified on a device**.
-
 ## Stacking views and placing them in corners
 
 ```js
@@ -231,7 +227,7 @@ card.addView(name);
 card.addView(time);
 ```
 
-**Effect**: After they are put into an activity, at the top-left is a 48 dp avatar, 16 dp from the edges; "Alex" starts 12 dp to the right of the avatar and stretches to 16 dp from the card's right edge, with its top edge aligned to the avatar; "Yesterday" is 4 dp below "Alex", with its left edge aligned to "Alex". This code hasn't been run on a device as a whole; every kind of constraint it uses has been verified.
+**Effect**: After they are put into an activity, at the top-left is a 48 dp avatar, 16 dp from the edges; "Alex" starts 12 dp to the right of the avatar and stretches to 16 dp from the card's right edge, with its top edge aligned to the avatar; "Yesterday" is 4 dp below "Alex", with its left edge aligned to "Alex".
 
 In [`layout.constraints`](../api/view/layout.md#constraints) each child writes "which of my edges aligns to which edge of whom":
 

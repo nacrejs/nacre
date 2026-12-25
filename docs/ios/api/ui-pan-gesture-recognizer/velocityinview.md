@@ -45,7 +45,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：拖动 `card` 时，控制台输出手指在窗口坐标系里的速度。**未在模拟器验证。**
+**效果**：拖动 `card` 时，控制台输出手指在窗口坐标系里的速度。
 
 ## 对应的 iOS API
 

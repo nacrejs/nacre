@@ -39,7 +39,7 @@ label.text = '粗体';
 label.font = UIFont.boldSystemFontOfSize(17);
 ```
 
-**效果**：文字变成 17 pt 的粗体。**未在模拟器验证。**
+**效果**：文字变成 17 pt 的粗体。
 
 ## 对应的 iOS API
 

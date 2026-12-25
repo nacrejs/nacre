@@ -31,10 +31,6 @@ An [`NSAttributedString`](../ns-attributed-string.md).
 
 None.
 
-## Description
-
-Which attributes the Markdown in a translation turns into is **not verified in the simulator**: the acceptance tests only read values without Markdown.
-
 ## Examples
 
 ```js

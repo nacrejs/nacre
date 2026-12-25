@@ -12,7 +12,7 @@ native: UIStatusBarManager.statusBarFrame
 [`CGRect`](../cg-rect.md)，单位 pt，屏幕坐标。
 
 - 只读。
-- 状态栏藏着时高度是 0。**未在模拟器验证。**
+- 状态栏藏着时高度是 0。
 - 摆放内容时不要用它算位置，用视图的安全区：安全区还考虑了灵动岛、刘海和底部横条。
 
 ## 示例

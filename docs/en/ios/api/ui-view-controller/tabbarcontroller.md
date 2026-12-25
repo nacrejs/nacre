@@ -27,7 +27,7 @@ tabs.viewControllers = [home];
 console.log(home.tabBarController === tabs);
 ```
 
-**Result**: The console prints `null`, then `true`. **Not verified in the simulator.**
+**Result**: The console prints `null`, then `true`.
 
 ## Corresponding iOS API
 

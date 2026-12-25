@@ -27,8 +27,8 @@ view.addEventListener('touchend', (event) => { })
 
 ## 什么时候派发
 
-- 手指抬起时，派发给拿下了这次手势的视图。手指在视图外抬起也派发，这一点**未在真机验证**。拿下手势的规则见 [`touchstart`](touchstart-event.md#什么时候派发)。
-- 有几根手指按着时，每抬起一根派发一次，`actionIndex` 指向抬起的那根。**未在真机验证。**
+- 手指抬起时，派发给拿下了这次手势的视图。手指在视图外抬起也派发。拿下手势的规则见 [`touchstart`](touchstart-event.md#什么时候派发)。
+- 有几根手指按着时，每抬起一根派发一次，`actionIndex` 指向抬起的那根。
 - 手势被能滚动的父视图中途拿走时，派发的是 [`touchcancel`](touchcancel-event.md)，之后没有 `touchend`。
 - 运行时在下一轮派发，不在系统处理触摸的那一刻派发。
 

@@ -127,7 +127,7 @@ Views not in a stack view do not behave this way; after being hidden they still 
 
 ### Only one row or one column
 
-A stack view does not wrap. When a row does not fit, the items are squeezed narrower; they do not wrap to the next line (the squeezing effect is **not verified in the simulator**). When you need multiple rows, JS decides how many items go in each row; see [Arranging in multiple rows](../guides/stack-views.md#multiple-rows) in the guide.
+A stack view does not wrap. When a row does not fit, the items are squeezed narrower; they do not wrap to the next line. When you need multiple rows, JS decides how many items go in each row; see [Arranging in multiple rows](../guides/stack-views.md#multiple-rows) in the guide.
 
 A stack view does not scroll when its content goes past the screen; put it in a [`UIScrollView`](ui-scroll-view.md).
 
@@ -188,8 +188,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 16 pt below the text is a row of three color blocks: red, orange, teal. Each is 44 pt tall.
 - The three blocks have the same width, with 12 pt between each pair. The row is 16 pt from the screen edge on each side.
 - Each block's width is (row width − 2 × 12) ÷ 3.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests, and "three equal widths" and the width calculation were checked there.
 
 The four steps are: create the stack view, add the arranged subviews, nest another stack view, and position the outermost one with constraints. For the constraints in step 4 and `safeAreaLayoutGuide` (the safe area, the region of the screen not covered by the notch or the home indicator), see [`NSLayoutConstraint`](auto-layout.md) and [`UIView`](ui-view.md).
 

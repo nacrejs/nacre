@@ -36,7 +36,7 @@ stepper.stepValue = 0.5;
 stepper.value = 1;
 ```
 
-**Effect**: tapping plus once changes the value from 1 to 1.5. **Not verified in the simulator.**
+**Effect**: tapping plus once changes the value from 1 to 1.5.
 
 ## Corresponding iOS API
 

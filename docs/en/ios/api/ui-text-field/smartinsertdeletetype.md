@@ -18,8 +18,8 @@ A string, one of these three:
 | `'yes'` | Spaces are added or removed automatically |
 
 - Readable and writable.
-- All three values can be written and read back (measured).
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its value is written back; the default value and the effect of each value are **not verified in the simulator**. For usage, follow Apple's documentation.
+- All three values can be written and read back.
+- The default value and the behavior of each option follow Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -38,7 +38,7 @@ field.smartInsertDeleteType = 'no';
 console.log(field.smartInsertDeleteType);
 ```
 
-**Effect**: The console prints `no`. That spaces are not adjusted is **not verified in the simulator**.
+**Effect**: The console prints `no`, and spaces are not adjusted automatically.
 
 ## Corresponding iOS API
 

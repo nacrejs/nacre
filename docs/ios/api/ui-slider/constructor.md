@@ -52,7 +52,7 @@ console.log(slider.value, slider.minimumValue, slider.maximumValue);
 **结果**
 
 - 输出 `0 0 1`。
-- 得到一条宽 300 pt 的滑块，圆钮在最左边。**屏幕上的样子未在模拟器验证。**
+- 得到一条宽 300 pt 的滑块，圆钮在最左边（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

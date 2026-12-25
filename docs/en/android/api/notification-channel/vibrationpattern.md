@@ -16,8 +16,7 @@ A frozen array whose items are milliseconds (integers not less than 0); or `null
 - Defaults to `null`: no vibration.
 - `[]`: vibrates, using the system's default vibration.
 - A non-empty array: the first number is how long to wait before vibrating, the second how long to vibrate, the third how long to wait again, and so on in turn. `[0, 100, 50, 100]` vibrates right away for 100 milliseconds, pauses 50 milliseconds, then vibrates 100 milliseconds again.
-- What [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the system's current setting: when the user turned off this channel's vibration, it reads `null`. **Not verified on a device.**
-- How the phone actually vibrates is **not verified on a device**.
+- What [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the system's current setting: when the user turned off this channel's vibration, it reads `null`.
 
 ### Invalid values
 

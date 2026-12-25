@@ -30,8 +30,6 @@ manager.addEventListener('locationerror', (event) => { })
 
 事件名是 `locationerror`，不是 `error`。监听 `error` 不报错，但收不到任何东西。
 
-这个事件的实际派发**未在模拟器验证**。
-
 ## 示例
 
 ```js
@@ -48,7 +46,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**（未在模拟器验证）：没有授权时输出 `没有权限，停止定位`；别的错误输出错误的名字、系统的错误域和错误码。
+**效果**：没有授权时输出 `没有权限，停止定位`；别的错误输出错误的名字、系统的错误域和错误码。
 
 ## 对应的 iOS API
 

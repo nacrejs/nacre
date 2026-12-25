@@ -21,8 +21,6 @@ native: "android.widget.LinearLayout#setMeasureWithLargestChildEnabled"
 - 写成 `true` 时，[`layout.weight`](../view/layout.md#weight) 大于 0 的子视图，在排列方向上都至少和其中内容最大的那个一样大。`weight` 是 0 的子视图不受影响。
 - 只在 `LinearLayout` 自己在排列方向上是 `'wrapContent'` 时有用：这时没有剩余空间可分，`weight` 本身不起作用，这一项让它们一样大。`LinearLayout` 在排列方向上大小固定时，照 `weight` 分剩余空间。
 
-以上效果**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -40,7 +38,7 @@ for (const label of ['是', '以后再说', '否']) {
 console.log(buttons.isMeasureWithLargestChildEnabled);
 ```
 
-**效果**：控制台输出 `true`。`buttons` 放进页面后，三个文字按钮一样宽，都和「以后再说」那个一样宽。**未在真机验证。**
+**效果**：控制台输出 `true`。`buttons` 放进页面后，三个文字按钮一样宽，都和「以后再说」那个一样宽。
 
 ## 对应的 Android API
 

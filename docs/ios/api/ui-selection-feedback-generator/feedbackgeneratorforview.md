@@ -17,7 +17,7 @@ UISelectionFeedbackGenerator.feedbackGeneratorForView(view)
 
 **`view`**
 
-一个 [`UIView`](../ui-view.md) 或它的子类的对象，必填，不能是 `null`。表示这次反馈和哪个视图有关：通常给触发反馈的那个控件；没有明确的控件时给页面的根视图。给一个还没加到界面上的视图时是否有震动，**未在模拟器验证**。
+一个 [`UIView`](../ui-view.md) 或它的子类的对象，必填，不能是 `null`。表示这次反馈和哪个视图有关：通常给触发反馈的那个控件；没有明确的控件时给页面的根视图。
 
 ### 返回值
 
@@ -37,7 +37,7 @@ const tick = UISelectionFeedbackGenerator.feedbackGeneratorForView(page.view);
 tick.selectionChanged();
 ```
 
-**效果**：很轻地震一下。**未在模拟器验证。**
+**效果**：很轻地震一下。
 
 ## 对应的 iOS API
 

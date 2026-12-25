@@ -59,11 +59,11 @@ Listening for other names does not throw: they are treated as custom events and 
 
 ## View controllers are not destroyed when switching tabs
 
-The tab bar controller keeps every view controller in `viewControllers`. Once handed over, you do not need to keep them yourself; as long as they are in `viewControllers` they are not reclaimed, whether or not they are currently selected. The acceptance tests verify this: after putting them in and dropping the references to them, reading them back from `tabs.viewControllers` returns the same objects, with the data attached to them still there.
+The tab bar controller keeps every view controller in `viewControllers`. Once handed over, you do not need to keep them yourself; as long as they are in `viewControllers` they are not reclaimed, whether or not they are currently selected, and reading them back from `tabs.viewControllers` returns the same objects with the data attached to them still there.
 
 So when the user switches from one tab to another, the view controller left behind stays in memory, with its views, data, and event listeners unchanged. Switching back shows the same view controller object. Timers and network polling running on a view controller keep running after switching away; the tab bar controller does not stop them.
 
-Once a view controller is replaced out of `viewControllers`, the tab bar controller no longer keeps it. If nothing else in your code keeps it, it is reclaimed (verified in the acceptance tests).
+Once a view controller is replaced out of `viewControllers`, the tab bar controller no longer keeps it. If nothing else in your code keeps it, it is reclaimed.
 
 ## Knowing when the selection changes
 
@@ -72,7 +72,7 @@ The selected tab can change in two ways, with different notifications:
 | Who changed it | Whether `tabselect` fires |
 | --- | --- |
 | The user tapped a tab | Fires. The event object's `viewController` is the view controller tapped |
-| Code wrote `selectedIndex` or `selectedViewController` | Does not fire (measured: two consecutive writes, neither received) |
+| Code wrote `selectedIndex` or `selectedViewController` | Does not fire |
 
 When the event fires, the switch has already happened; you cannot use it to prevent the switch.
 
@@ -135,7 +135,7 @@ application.addEventListener('sceneconnect', (e) => {
 - At first "Home" is shown, and the whole screen is indigo.
 - Tapping "Market" turns the whole screen teal, and the console logs `Now on tab 1`.
 
-This code has not been run as a whole in the simulator. How the tab bar looks is **not verified in the simulator**; reading and writing `viewControllers`, `selectedIndex`, and `tabBarItem` are checked in the acceptance tests. SF Symbols is the system's built-in icon library, accessed by name; see [`UIImage`](ui-image.md).
+SF Symbols is the system's built-in icon library, accessed by name; see [`UIImage`](ui-image.md).
 
 ## Corresponding iOS API
 

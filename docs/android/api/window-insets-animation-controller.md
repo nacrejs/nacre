@@ -58,7 +58,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**结果**：把软键盘移到一半高度、半透明，随后完成到显示状态并输出 `动画结束`。**未在真机验证。**
+**结果**：把软键盘移到一半高度、半透明，随后完成到显示状态并输出 `动画结束`。
 
 ## 对应的 Android API
 

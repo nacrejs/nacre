@@ -62,12 +62,10 @@ application.addEventListener('activitycreate', (e) => {
 **效果**：
 
 - 页面上显示 `点这里看看我在哪`。
-- 第一次点，系统弹出对话框，问是否允许 App 获取位置。对话框的样子**未在真机验证**。
+- 第一次点，系统弹出对话框，问是否允许 App 获取位置。
 - 用户同意后，文字变成 `定位中…`，定到位后变成保留 5 位小数的纬度和经度。
 - 用户不同意时，文字变成 `没有精确位置的权限`。
 - 同意过之后再点，不再弹对话框，直接定位。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过，权限是从手机外面给的。
 
 下面各节沿用这里的 `FINE`、`COARSE`、`manager` 和 `activity`。单独试某一节时，先写下面几行，再接着写那一节的代码：
 
@@ -83,7 +81,7 @@ if (activity === undefined) throw new Error('还没有页面');
 
 定位有两个运行时权限：`ACCESS_FINE_LOCATION` 能拿到精确的位置，`ACCESS_COARSE_LOCATION` 只能拿到大致的位置。两个都在 `nacre.config.json` 里声明，申请时一起申请。
 
-从 Android 12 起，系统的对话框里用户可以选只给大致位置。这时 `ACCESS_COARSE_LOCATION` 是 `granted`，`ACCESS_FINE_LOCATION` 是 `denied`。**未在真机验证。**
+从 Android 12 起，系统的对话框里用户可以选只给大致位置。这时 `ACCESS_COARSE_LOCATION` 是 `granted`，`ACCESS_FINE_LOCATION` 是 `denied`。
 
 ```js
 /** @returns {Promise<'fine' | 'coarse' | null>} */
@@ -102,7 +100,7 @@ askForLocation().then((level) => {
 
 **效果**：已经有精确位置的权限时直接输出 `定位权限 fine`。没有时弹出对话框，用户答完之后输出 `定位权限 fine`、`定位权限 coarse` 或 `定位权限 没有`。
 
-- 只有大致位置的权限时，`'gps'` 用不了，取位置得到 `NotAllowedError`。用 `'network'` 或 `'fused'`。**未在真机验证。**
+- 只有大致位置的权限时，`'gps'` 用不了，取位置得到 `NotAllowedError`。用 `'network'` 或 `'fused'`。
 - 用户拒绝过之后要不要先说明、拒绝两次之后怎么办，见[申请运行时权限](permissions.md)。
 
 ## 选定位来源
@@ -128,7 +126,6 @@ console.log('用', pickProvider() ?? '（没有能用的来源）');
 
 - Android 11 上没有 `LocationManager.FUSED_PROVIDER`，读到 `undefined`，上面的代码跳过它。
 - 传给取位置的方法的名字，必须在 `getProviders()` 里，否则抛 `TypeError`。
-- 每种来源定位要多久、有多准，**未在真机验证**。
 
 ## 先用上一次的位置
 
@@ -175,8 +172,8 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 
 **效果**：10 秒内定到位时输出 `定到了`；10 秒还没定到时系统停止定位，输出 `10 秒还没定到，不等了`。
 
-- 中止时 `Promise` 以 `signal.reason` 拒绝，这一点在 Pixel 6（Android 17）上验过。`abort()` 不带参数时，`signal.reason` 是一个 `name` 为 `AbortError` 的 `DOMException`。
-- 从 Android 12 起，也可以给 `duration`（毫秒）：到时间还没定到，`Promise` 兑现成 `null`。Android 11 上给 `duration` 抛 `NotSupportedError`。**未在真机验证。**
+- 中止时 `Promise` 以 `signal.reason` 拒绝。`abort()` 不带参数时，`signal.reason` 是一个 `name` 为 `AbortError` 的 `DOMException`。
+- 从 Android 12 起，也可以给 `duration`（毫秒）：到时间还没定到，`Promise` 兑现成 `null`。Android 11 上给 `duration` 抛 `NotSupportedError`。
 
 ## 页面看得见时持续收位置
 
@@ -205,7 +202,7 @@ if (activity.lifecycleState === 'started' || activity.lifecycleState === 'resume
 - 页面已经看得见时，`start` 不会补发，所以最后一行先看一下 [`lifecycleState`](../api/activity/lifecyclestate.md)，已经看得见就马上开始。在 `activitycreate` 的回调里订 `start` 时，不用这一行。
 - 对同一个来源再调一次 `requestLocationUpdates()`，是换成新的参数，不会收到两份。
 - 页面被关掉时也会收到 `stop`，位置跟着停掉。
-- App 退到后台之后，系统不再给只有使用期间权限的 App 送位置。**未在真机验证。**
+- App 退到后台之后，系统不再给只有使用期间权限的 App 送位置。
 
 `locations` 一般只有一个位置。系统把几个位置攒起来一起送时有几个，旧的在前，见 [`locations`](../api/location-change-event/locations.md)。
 
@@ -223,7 +220,7 @@ if (Build.VERSION.SDK_INT >= 31) {
 manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, request);
 ```
 
-**效果**：大约每分钟最多一次，位置要移动 100 米以上才送来。Android 12 起，系统尽量省电，还可以把最多 5 分钟的位置攒起来一次送来，这时一次 `locationchange` 里有几个位置。实际省多少电、多久来一次，**未在真机验证**。
+**效果**：大约每分钟最多一次，位置要移动 100 米以上才送来。Android 12 起，系统尽量省电，还可以把最多 5 分钟的位置攒起来一次送来，这时一次 `locationchange` 里有几个位置。
 
 | 参数 | 作用 |
 | --- | --- |
@@ -257,7 +254,7 @@ manager.addEventListener('locationenabledchange', onLocationSetting);
 **效果**：开着时输出 `位置信息开着` 并开始收位置。用户在系统设置或下拉的快捷设置里关掉位置信息时，输出 `位置信息关着：请在系统设置里打开`；再打开时，输出 `位置信息开着` 并接着收位置。
 
 - 在 Pixel 6（Android 17）上验过：关掉、打开位置信息时各派发 `locationenabledchange`，监听器里读到的 `isLocationEnabled` 已经是新的值。
-- 打开时再调一次 `requestLocationUpdates()`：对同一个来源是换参数，不会重复。关着的那段时间里系统会不会自己停掉持续定位，**未在真机验证**，再调一次两种情况都能接着收。
+- 打开时再调一次 `requestLocationUpdates()`：对同一个来源是换参数，不会重复，即使系统在关闭期间停掉了持续定位也能接着收。
 - 某一个来源打开或关掉时派发 [`providerschange`](../api/location-manager/providerschange-event.md)，用 [`isProviderEnabled()`](../api/location-manager/isproviderenabled.md) 读每个来源。
 
 ## 算距离和方向

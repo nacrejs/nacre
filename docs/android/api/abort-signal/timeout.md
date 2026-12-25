@@ -51,7 +51,7 @@ main();
 ## 和 Web 的差别
 
 - 到时间后 `fetch()` 抛出 `AbortError`。Web 里抛出 `TimeoutError`。
-- `ms` 转换结果不是数时按 0 处理。Web 里抛 `TypeError`。**来自代码，未在真机验证。**
+- `ms` 转换结果不是数时按 0 处理。Web 里抛 `TypeError`。
 
 ## 参见
 

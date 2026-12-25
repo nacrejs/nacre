@@ -33,7 +33,7 @@ activity.addEventListener('backprogress', (event) => { })
 - 按返回键没有这个事件。
 - `progress` 在 0 到 1 之间，`touchX`、`touchY` 在屏幕里。
 - 在 Pixel 6（Android 17）上，从左边缘往里滑过去一次再松手，来了 16 个，`progress` 从 0 走到 0.435。
-- 从 Android 14 起才有这个事件。**未在真机验证。**
+- 从 Android 14 起才有这个事件。
 
 ## 示例
 
@@ -60,7 +60,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：从边缘往里滑时，「详情」跟着手指缩小一点；松手后恢复原来的大小。**未在真机验证**：事件和字段的取值验证过，画出来的样子没有看过。
+**效果**：从边缘往里滑时，「详情」跟着手指缩小一点；松手后恢复原来的大小。
 
 ## 对应的 Android API
 

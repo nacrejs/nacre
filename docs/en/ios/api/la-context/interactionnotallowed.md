@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Only the app itself can change it, so there is no change notification.
-- After setting it to `true`, authenticating in the simulator rejects the Promise with `name` `NotInteractiveError`; when the simulator has no passcode set, it is `PasscodeNotSetError`. Behavior on a device is **not verified**.
+- After setting it to `true`, authenticating when UI is needed rejects the Promise with `name` `NotInteractiveError`; when the device has no passcode set, it is `PasscodeNotSetError`.
 
 ### Invalid values
 

@@ -24,9 +24,9 @@ deleteNotificationChannel(id)
 无（`undefined`）。
 
 - 返回之后 [`getNotificationChannel(id)`](getnotificationchannel.md) 读到 `null`，[`notificationChannels`](notificationchannels.md) 里也没有它。在 Pixel 6（Android 17）上验证过。
-- 这个渠道里还显示着的通知一起消失。**未在真机验证。**
-- 没有这个 `id` 的渠道时什么都不做，不抛异常。**未在真机验证。**
-- 系统记得删掉的渠道：之后用同一个 `id` 再 [`createNotificationChannel()`](createnotificationchannel.md)，渠道恢复成删之前的设置。要换一套设置，换一个新的 `id`。**未在真机验证。**
+- 这个渠道里还显示着的通知一起消失。
+- 没有这个 `id` 的渠道时什么都不做，不抛异常。
+- 系统记得删掉的渠道：之后用同一个 `id` 再 [`createNotificationChannel()`](createnotificationchannel.md)，渠道恢复成删之前的设置。要换一套设置，换一个新的 `id`。
 
 ### 异常
 

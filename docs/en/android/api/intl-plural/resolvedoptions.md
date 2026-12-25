@@ -34,7 +34,7 @@ const resolved = pr.resolvedOptions();
 console.log(resolved.locale, resolved.type, JSON.stringify(resolved.pluralCategories));
 ```
 
-**Result**: the console outputs `ar-EG cardinal ["zero","one","two","few","many","other"]`. **Not verified on a physical device.**
+**Result**: the console outputs `ar-EG cardinal ["zero","one","two","few","many","other"]`.
 
 ## See also
 

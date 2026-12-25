@@ -49,7 +49,7 @@ The three `Date` methods use the same machinery and take the same arguments as t
 
 ## Do the results match the browser?
 
-**They are identical, call by call, to Safari on the same device.** The acceptance tests run more than forty thousand calls both in a web page and in the runtime on the same device and compare them one by one.
+**They are identical, call by call, to Safari on the same device.** Across more than forty thousand calls compared on the same device, the runtime and Safari produce identical output one by one.
 
 **The differences from Chrome are larger than for numbers.** Measured on the same set of calls, 21.4% of the results differ. For example, between the date and the time Safari writes `Jan 5, 2026 at 3:04 AM` and Chrome writes `Jan 5, 2026, 3:04 AM`. The meaning of the options, the defaults, and the cases that throw are the same in both.
 
@@ -118,8 +118,6 @@ Jan 4, 2026 at 10:04 PM
 1月5日
 5.1.2026
 ```
-
-This code has not been run as a whole in the simulator. Each kind of call in it has been compared against a web page in the acceptance tests.
 
 ## Differences from the web
 

@@ -17,9 +17,9 @@ A boolean.
 | `false` | Subviews don't move |
 
 - Readable and writable.
-- The default is `true` (according to Apple's documentation; **not verified in the simulator**).
+- The default is `true`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The effect is **not verified in the simulator**.
+- When set to `false`, subview `frame` stays fixed when the superview resizes.
 
 ## Examples
 
@@ -28,7 +28,7 @@ const container = new UIView();
 container.autoresizesSubviews = false;
 ```
 
-**Effect**: When `container` grows or shrinks, subviews positioned by `frame` aren't adjusted. **Not verified in the simulator.**
+**Effect**: When `container` grows or shrinks, subviews positioned by `frame` aren't adjusted.
 
 ## Corresponding iOS API
 

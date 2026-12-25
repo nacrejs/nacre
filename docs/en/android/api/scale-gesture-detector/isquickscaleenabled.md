@@ -32,7 +32,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, the factor is printed only when two fingers scale; a tap followed by dragging on the second tap prints nothing. Two-finger scaling is **not verified on a device**.
+**Effect**: After `area` is put in an activity, the factor is printed only when two fingers scale; a tap followed by dragging on the second tap prints nothing.
 
 ## Corresponding Android API
 

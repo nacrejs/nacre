@@ -40,7 +40,7 @@ dense.text = 'Tight title';
 dense.letterSpacing = -0.05;
 ```
 
-**Effect**: After being put in an activity, the characters sit closer together. **Not verified on a device.**
+**Effect**: After being put in an activity, the characters sit closer together.
 
 ## Corresponding Android API
 

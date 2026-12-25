@@ -28,7 +28,6 @@ native: UITextField.returnKeyType
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 各取值显示的字**未在模拟器验证**。
 - 它只改键上的字，不改行为。不管显示什么字，按下去都是派发 `return`。单行输入框里按回车不会插入换行。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -47,7 +46,7 @@ const field = new UITextField();
 field.returnKeyType = 'search';
 ```
 
-**效果**：键盘右下角的回车键上显示「搜索」。**未在模拟器验证。**
+**效果**：键盘右下角的回车键上显示「搜索」。
 
 ## 对应的 iOS API
 

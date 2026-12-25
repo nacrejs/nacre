@@ -33,7 +33,7 @@ tap.numberOfTouchesRequired = 2;
 console.log(tap.numberOfTouchesRequired);
 ```
 
-**Effect**: Prints `2`. Once added to a view, it is recognized only when two fingers tap together. **Not verified in the simulator.**
+**Effect**: Prints `2`. Once added to a view, it is recognized only when two fingers tap together.
 
 ## Corresponding iOS API
 

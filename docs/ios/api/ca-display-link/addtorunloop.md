@@ -29,8 +29,6 @@ addToRunLoop(runLoop[, { forMode }])
 | `'default'` | 平时回调，用户拖动滚动视图期间暂停 |
 | `'tracking'` | 只在用户拖动滚动视图期间回调 |
 
-三种取值在滚动期间的差别来自 iOS 的定义，**未在模拟器验证**。验收用例只用了 `'common'`。
-
 ### 返回值
 
 无（`undefined`）。

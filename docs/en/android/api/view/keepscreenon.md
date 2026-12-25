@@ -14,7 +14,7 @@ A boolean.
 - Readable: yes.
 - Writable: yes. It can be written while the view is free, and takes effect once the view is in an activity.
 - Default: `false`.
-- When it is `true`, the screen doesn't turn off after the system's auto-lock time as long as this view is in an activity and that activity is showing in the foreground. Once the view is taken out of the activity, or the activity goes to the background, the screen turns off according to the system settings. **Not verified on a device.**
+- When it is `true`, the screen doesn't turn off after the system's auto-lock time as long as this view is in an activity and that activity is showing in the foreground. Once the view is taken out of the activity, or the activity goes to the background, the screen turns off according to the system settings.
 - Only JS changes it, so there is no change event.
 
 ### Invalid values
@@ -35,7 +35,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The console prints `true`.
-- While this activity is in the foreground, the screen doesn't turn off even if nobody touches it. **Not verified on a device.**
+- While this activity is in the foreground, the screen doesn't turn off even if nobody touches it.
 
 ## Corresponding Android API
 

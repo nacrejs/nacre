@@ -14,7 +14,7 @@ A number, greater than 0, with no unit.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - Each step is relative to the previous step. Multiplying the `scaleFactor` of every step from `scalebegin` on gives the total factor from the start of the scale to now.
-- In a two-finger scale it is roughly `currentSpan / previousSpan`. **Not verified on a device.**
+- In a two-finger scale it is roughly `currentSpan / previousSpan`.
 - In a quick scale it is greater than 1 when dragging down and less than 1 when dragging up. It isn't the ratio of two distances, and it can't be derived from `currentSpan` and `previousSpan`. On a Pixel 6 (Android 17), tapping once and dragging the second tap down 300 pixels gave a `scaleFactor` of 1.0145 for the last `scale`.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `1`.
 

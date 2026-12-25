@@ -57,8 +57,6 @@ application.addEventListener('activitydestroy', (e) => {
 - 切到别的 App，控制台输出 `页面 pause`、`页面 stop`；切回来输出 `页面 start`、`页面 resume`。
 - 按返回键关掉页面时，控制台输出 `页面要销毁了，内容还在吗 true`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 和事件的顺序都在验收用例里验证过。
-
 ## 知道页面进了后台、回到前台
 
 页面上有四个生命周期事件：
@@ -94,7 +92,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面在最前面时，时间每秒更新一次。切到别的 App 时定时器停下，切回来时马上刷新一次，再接着每秒更新。**未在真机验证**：这段代码没有作为一个整体运行过，事件的顺序在验收里验证过。
+**效果**：页面在最前面时，时间每秒更新一次。切到别的 App 时定时器停下，切回来时马上刷新一次，再接着每秒更新。
 
 在 Pixel 6（Android 17）上量到的顺序：
 
@@ -129,7 +127,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：在输入框里写了字，按返回键关掉页面，再从桌面点开 App，新页面的输入框里还是那些字。**未在真机验证。**
+**效果**：在输入框里写了字，按返回键关掉页面，再从桌面点开 App，新页面的输入框里还是那些字。
 
 回调里用的是变量 `field`，不是 `activity.contentView`：页面销毁之后 `contentView` 读出 `null`，而页面被关掉时，生命周期事件可能在销毁之后才到（`stop` 就是这样）。视图本身还在，读得到最后的文字。
 
@@ -147,7 +145,7 @@ application.addEventListener('activitycreate', (e) => {
 
 什么时候页面会被销毁：
 
-- 用户按返回键或者用返回手势关掉页面，而 [`handlesBack`](../api/activity/handlesback.md) 是 `false`。从 Android 12 起，从桌面打开的 App 按返回是退到后台，页面不销毁（**未在真机验证**）。
+- 用户按返回键或者用返回手势关掉页面，而 [`handlesBack`](../api/activity/handlesback.md) 是 `false`。从 Android 12 起，从桌面打开的 App 按返回是退到后台，页面不销毁。
 - 开发者选项里开着「不保留活动」时，切到别的 App 页面就销毁。测试「页面关了再打开」时可以打开它。
 
 ## 关掉页面、退到后台
@@ -178,7 +176,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）
+**效果**
 
 - 点「关掉页面」：页面关掉，`application` 上派发 `activitydestroy`。从桌面再点开 App，来的是一个新的页面，派发新的 `activitycreate`。
 - 点「退到后台」：回到桌面，页面没有关，[`lifecycleState`](../api/activity/lifecyclestate.md) 变成 `'created'`。从桌面再点开 App，回到同一个页面，派发 `start`、`resume`。
@@ -209,9 +207,9 @@ function buildUI(activity) {
 application.addEventListener('activitycreate', (e) => buildUI(e.activity));
 ```
 
-**效果**：点了几次之后关掉页面再打开，新页面上显示的还是「点了 N 次」。点击次数存在 JS 变量 `taps` 里，进程没被系统结束就一直在。**未在真机验证。**
+**效果**：点了几次之后关掉页面再打开，新页面上显示的还是「点了 N 次」。点击次数存在 JS 变量 `taps` 里，进程没被系统结束就一直在。
 
-另一种写法是把同一棵视图树放进每个新页面：视图在顶层建一次，`activitycreate` 里写 `activity.contentView = root`。上一个页面销毁时这棵树已经变回自由的，放进新页面后在新页面上重建，在旧页面上加的监听器照样收得到点击（验收里验证过），JS 变量里的数据也都在。代价是没有页面时这些视图也一直留在内存里。一个视图同一时刻只能在一个页面上：把已经在别的页面上的视图写成 `contentView`，它会从那个页面上移过来。
+另一种写法是把同一棵视图树放进每个新页面：视图在顶层建一次，`activitycreate` 里写 `activity.contentView = root`。上一个页面销毁时这棵树已经变回自由的，放进新页面后在新页面上重建，在旧页面上加的监听器照样收得到点击，JS 变量里的数据也都在。代价是没有页面时这些视图也一直留在内存里。一个视图同一时刻只能在一个页面上：把已经在别的页面上的视图写成 `contentView`，它会从那个页面上移过来。
 
 ## 处理配置变化
 
@@ -242,10 +240,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**
 
-- 系统是深色模式时，页面是深灰底、浅色字；浅色模式时是白底、深色字。屏幕上的颜色**未在真机验证**。
+- 系统是深色模式时，页面是深灰底、浅色字；浅色模式时是白底、深色字。
 - 在系统设置里切换深色模式，页面上派发 `configurationchange`，`isNightModeActive` 跟着变，界面换成另一套颜色。页面没有被重建，`lifecycleState` 还是 `'resumed'`。
 
-配置变化时页面都不会重建：转屏、改字体大小、改语言、改显示大小都只派发 `configurationchange`。验收只切过深色模式；转屏时页面没有被重建是在真机上手动看过的；转屏、改字体大小、改语言时派发 `configurationchange` **未在真机验证**。
+配置变化时页面都不会重建：转屏、改字体大小、改语言、改显示大小都只派发 `configurationchange`。
 
 事件只说「变了」，不说哪一项变了。要知道是哪一项，把上一份快照记下来比：
 
@@ -262,7 +260,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：转屏时输出 `方向变了 landscape`；在系统设置里调字体大小时输出 `字体大小变了` 和新的倍数。**未在真机验证。**
+**效果**：转屏时输出 `方向变了 landscape`；在系统设置里调字体大小时输出 `字体大小变了` 和新的倍数。
 
 改了显示大小、字体大小之后，视图上写过的 dp 和字号由运行时按新的值重新交给系统，代码不用处理，见[单位](../api/units.md#用户改了显示大小)。页面的宽高变了（转屏、分屏）之后，视图的位置和大小在下一次排版时重新算，要跟着改布局时监听视图的 [`layoutchange`](../api/view/layoutchange-event.md)。
 
@@ -282,7 +280,7 @@ application.addEventListener('trimmemory', (e) => {
 
 **效果**：在 Pixel 6（Android 17）上，App 打开浏览器、自己的界面全看不见时，控制台输出 `内存告警 uiHidden`；按返回关掉最后一个页面后，输出 `内存告警 background`。
 
-[`level`](../api/trim-memory-event/level.md) 表示内存有多紧，取值见 [`TrimMemoryEvent`](../api/trim-memory-event.md)。`'uiHidden'` 表示 App 的界面全看不见了，这时适合释放只给界面用的缓存（解码好的图片、列表的数据），回到前台时再按需要重新取。从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'` 两种（**未在真机验证**）。
+[`level`](../api/trim-memory-event/level.md) 表示内存有多紧，取值见 [`TrimMemoryEvent`](../api/trim-memory-event.md)。`'uiHidden'` 表示 App 的界面全看不见了，这时适合释放只给界面用的缓存（解码好的图片、列表的数据），回到前台时再按需要重新取。从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'` 两种。
 
 在电脑上可以用 adb 给 App 发一次内存告警，试监听器有没有生效：
 

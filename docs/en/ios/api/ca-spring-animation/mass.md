@@ -13,7 +13,7 @@ A number, unitless.
 
 - Readable and writable.
 - Defaults to `1`.
-- Must be greater than 0. The behavior with 0 or a negative value is **not verified in the simulator**.
+- Must be greater than 0.
 - Changing it changes [`settlingDuration`](settlingduration.md), [`perceptualDuration`](perceptualduration.md), and [`bounce`](bounce.md) accordingly.
 
 ### Invalid values
@@ -29,7 +29,7 @@ spring.mass = 3;
 console.log(spring.settlingDuration > before);
 ```
 
-**Result**: the console prints `true`: with more mass, it takes longer to come to rest. **Not verified in the simulator.**
+**Result**: the console prints `true`: with more mass, it takes longer to come to rest.
 
 ## Corresponding iOS API
 

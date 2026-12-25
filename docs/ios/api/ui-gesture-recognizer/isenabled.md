@@ -19,7 +19,6 @@ native: UIGestureRecognizer.enabled
 - 可读，可写。
 - 默认值是 `true`。
 - 写入按 JS 的真假值转换。
-- 设成 `false` 之后不再响应**未在模拟器验证**；长按进行中设成 `false` 时派发 `cancelled` **未在模拟器验证**。
 
 ### 怎么得知它变了
 
@@ -33,7 +32,7 @@ tap.isEnabled = false;
 console.log(tap.isEnabled);
 ```
 
-**效果**：输出 `false`。加到视图上之后，点视图不再有反应；设回 `true` 后恢复。**未在模拟器验证。**
+**效果**：输出 `false`。加到视图上之后，点视图不再有反应；设回 `true` 后恢复。
 
 ## 对应的 iOS API
 

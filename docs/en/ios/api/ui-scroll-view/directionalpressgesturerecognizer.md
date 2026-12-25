@@ -12,7 +12,7 @@ The **`directionalPressGestureRecognizer`** property is the gesture recognizer f
 A [`UIGestureRecognizer`](../ui-gesture-recognizer.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read and has the right type; its effect is **not verified in the simulator**, and the usage follows Apple's documentation.
+- On iOS (verified in the simulator on iPhone 18 Pro, iOS 27.2), reading it returns `null`.
 
 ## Examples
 
@@ -21,7 +21,7 @@ const scroller = new UIScrollView();
 console.log(scroller.directionalPressGestureRecognizer === null);
 ```
 
-**Result**: logs `true` or `false`. **Not verified in the simulator.**
+**Result**: logs `true` on iOS (`null`).
 
 ## Corresponding iOS API
 

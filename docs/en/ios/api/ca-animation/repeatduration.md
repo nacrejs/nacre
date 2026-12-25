@@ -15,7 +15,6 @@ A number, in seconds.
 - The default is `0`.
 - Can be `Infinity`.
 - Use either this or [`repeatCount`](repeatcount.md), not both.
-- The effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ blink.duration = 0.5;
 blink.repeatDuration = 3;
 ```
 
-**Effect**: After it is added to a layer, the 0.5-second fade-out plays over and over for 3 seconds in total. **Not verified in the simulator.**
+**Effect**: After it is added to a layer, the 0.5-second fade-out plays over and over for 3 seconds in total.
 
 ## Corresponding iOS API
 

@@ -16,7 +16,7 @@ An integer, or `null`.
 - It is `null` while the view is free.
 - It is `null` when `snap` is `'none'`, and also `null` when there are no items.
 - When `snap` is `'page'`, it is the page that now fills the list; when it is `'center'`, it is the item whose center is closest to the list's center line.
-- To know where it finally stopped, read it in [`scrollstatechange`](scrollstatechange-event.md) when [`scrollState`](scrollstate.md) becomes `'idle'`. Which item you read while it is scrolling is **not verified on a device**.
+- To know where it finally stopped, read it in [`scrollstatechange`](scrollstatechange-event.md) when [`scrollState`](scrollstate.md) becomes `'idle'`.
 
 On a Pixel 6 (Android 17): a paging list read `0` when it had just been put in an activity; after a flick to the next page, it read `1` once stopped.
 

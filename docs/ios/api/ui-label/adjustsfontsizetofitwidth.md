@@ -17,7 +17,7 @@ native: UILabel.adjustsFontSizeToFitWidth
 - `false`：字号不变，放不下就按 `lineBreakMode` 处理。
 - 缩小之后，[`font`](font.md) 读出来的仍然是原来的字体。
 
-默认值和效果都**未在模拟器验证**。
+默认值是 `false`。
 
 ## 示例
 
@@ -29,7 +29,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.minimumScaleFactor = 0.5;
 ```
 
-**效果**：文字放得下时按原字号显示。放不下时字号自动缩小，直到整行放得下，最小缩到原字号的一半。**未在模拟器验证。**
+**效果**：文字放得下时按原字号显示。放不下时字号自动缩小，直到整行放得下，最小缩到原字号的一半。
 
 ## 对应的 iOS API
 

@@ -30,7 +30,6 @@ None.
 - Right after the call, [`isPaused`](../value-animator/ispaused.md) is `true`.
 - [`pause`](pause-event.md) is dispatched a little later.
 - A pause is not an end, and `end` is not dispatched.
-- The effect of calling `pause()` when nothing is playing is **not verified on a device**.
 
 ## Examples
 

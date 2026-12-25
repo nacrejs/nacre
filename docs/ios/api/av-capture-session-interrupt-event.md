@@ -46,7 +46,7 @@ session.addEventListener('interrupt', (e) => {
 });
 ```
 
-**效果**：取景被打断时，输出 `true` 和原因。**未在真机验证。**
+**效果**：取景被打断时，输出 `true` 和原因。
 
 ## 对应的 iOS API
 

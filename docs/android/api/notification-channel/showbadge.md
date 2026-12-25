@@ -16,7 +16,6 @@ native: "android.app.NotificationChannel#canShowBadge"
 - `true`（默认）：可以显示圆点。显不显示还要看用户的设置和桌面程序。
 - `false`：这一类通知不让图标显示圆点。
 - 用户可以在系统设置里改，[`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是改过之后的。
-- 圆点的样子、长按图标时显示的个数（[`ANotification.number`](../a-notification/number.md)）**未在真机验证**。
 
 ## 示例
 

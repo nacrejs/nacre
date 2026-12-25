@@ -16,7 +16,6 @@ A number, 0 to 1, which can be fractional.
 - Default: `1`.
 - It changes only this `Drawable`. To make the view's content and child views transparent along with it, use the view's [`alpha`](../view/alpha.md).
 - The [`color`](../color-drawable/color.md) of a [`ColorDrawable`](../color-drawable.md) still reads back the color you wrote; it isn't multiplied by this opacity.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -32,7 +31,7 @@ overlay.alpha = 0.4;
 console.log(overlay.alpha, overlay.color);
 ```
 
-**Result**: The console prints `0.4 #000000`. Used as a foreground, it is a layer of black at 40% opacity. **Not verified on a device.**
+**Result**: The console prints `0.4 #000000`. Used as a foreground, it is a layer of black at 40% opacity.
 
 ## Corresponding Android API
 

@@ -21,7 +21,7 @@ getPendingNotificationRequests()
 
 `Promise`，兑现成 [`UNNotificationRequest`](../un-notification-request.md) 的数组。
 
-- 立刻送达的通知（没有 `trigger`）不会出现在这里（**未在模拟器验证**）。
+- 立刻送达的通知（没有 `trigger`）不会出现在这里。
 - 读回来的请求和当初交出去的那个不是同一个对象，内容相同。比较用 `identifier`。
 - 刚撤销的通知可能还在里面，见 [`removePendingNotificationRequestsWithIdentifiers()`](removependingnotificationrequestswithidentifiers.md)。
 
@@ -37,7 +37,7 @@ const requests = await center.getPendingNotificationRequests();
 console.log(requests.map((request) => request.identifier).join(', '));
 ```
 
-**效果**（**未在模拟器验证**）：输出所有还没到的通知的标识。
+**效果**：输出所有还没到的通知的标识。
 
 ## 对应的 iOS API
 

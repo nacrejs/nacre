@@ -43,7 +43,7 @@ localizedStringForKey(key[, { value, table, localizations }])
 
 ## 说明
 
-Nacre 生成的工程里没有 `Localizable.strings`，App 的界面文案一般放在 JS 里。这个方法用来读原生模块或者第三方的包里带的译文。读到真实译文的情况**未在模拟器验证**。
+Nacre 生成的工程里没有 `Localizable.strings`，App 的界面文案一般放在 JS 里。这个方法用来读原生模块或者第三方的包里带的译文。
 
 ## 示例
 

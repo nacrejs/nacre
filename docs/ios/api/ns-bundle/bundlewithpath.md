@@ -29,7 +29,7 @@ NSBundle.bundleWithPath(path)
 
 ## 说明
 
-传 App 自己的包的路径，得到的包和 [`mainBundle`](mainbundle.md) 的内容相同（`bundleIdentifier` 相同），是不是同一个对象没有验证。
+传 App 自己的包的路径，得到的包和 [`mainBundle`](mainbundle.md) 的内容相同（`bundleIdentifier` 相同）。
 
 ## 示例
 

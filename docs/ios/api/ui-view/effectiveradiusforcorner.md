@@ -25,11 +25,11 @@ effectiveRadiusForCorner(corner)
 
 ### 异常
 
-写了不认识的角的名字时的行为**未在模拟器验证**。
+传入的不是数组时抛 `TypeError: effectiveRadiusForCorner needs an array of names; expected any of: topLeft / topRight / bottomLeft / bottomRight`；有不认识的角名时抛 `TypeError: effectiveRadiusForCorner has no value "…"; expected one of: topLeft / topRight / bottomLeft / bottomRight`。
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+在 UIKit（iOS 26 起）中这个方法读取的是 `cornerConfiguration`，当前 Nacre 尚未接入 `cornerConfiguration`，仅设置 `layer.cornerRadius` 时返回 `0`。
 
 ## 示例
 
@@ -39,7 +39,7 @@ card.layer.cornerRadius = 12;
 console.log(card.effectiveRadiusForCorner(['topLeft']));
 ```
 
-**结果**：输出 `12`。**未在模拟器验证。**
+**结果**：仅设置 `layer.cornerRadius` 时输出 `0`。
 
 ## 对应的 iOS API
 

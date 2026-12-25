@@ -30,8 +30,6 @@ The contact the user picked, a [`CNContact`](../cn-contact.md).
 - Apple's documentation doesn't say how the system selects when [`contactpropertyselect`](contactpropertyselect-event.md) is also listened for.
 - Each time a picker is presented, it fires at most once.
 
-These behaviors are **not verified in the simulator**.
-
 ## Examples
 
 ```js

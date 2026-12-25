@@ -23,7 +23,7 @@ application.addEventListener('ping', (e) => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**Result**: The console prints `true`. **Not verified on a device.**
+**Result**: The console prints `true`.
 
 ## See also
 

@@ -34,7 +34,7 @@ tap.impactOccurred();
 tap.impactOccurred();
 ```
 
-**效果**：连续震两下。生成器可以反复触发。**震感未在模拟器验证。**
+**效果**：连续震两下。生成器可以反复触发。
 
 ## 对应的 iOS API
 

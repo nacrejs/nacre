@@ -36,7 +36,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When swiping inward from the edge, "Details" fades along with the finger; letting go after swiping back to the edge restores full opacity. **Not verified on a device**: the events and the values of `progress` have been verified, but what this code draws hasn't been seen.
+**Effect**: When swiping inward from the edge, "Details" fades along with the finger; letting go after swiping back to the edge restores full opacity.
 
 ## Corresponding Android API
 

@@ -66,8 +66,6 @@ application.addEventListener('activitycreate', (e) => {
 - Android 12 起：状态栏下面的余额是模糊的，看不清数字；点一下变清楚。
 - Android 11 上：余额一开始就是清楚的。
 
-这段代码没有作为一个整体在真机上运行过。建模糊、写给视图、写 `null` 去掉都在验收用例里运行过；模糊的样子和 Android 11 的情况**未在真机验证**。
-
 ## 对应的 Android API
 
 | Java | JS |

@@ -45,7 +45,7 @@ When the animation is already running, an exception thrown inside the function p
 ## Description
 
 - Before the animation starts, the function is **stored, not run** (measured). When the animation starts, all stored functions run in the order they were added (measured).
-- When added while the animation is already running, the function runs right there during this call (measured), and the changes in it animate from how the views look right now. How it looks on screen is **not verified in the simulator**.
+- When added while the animation is already running, the function runs right there during this call (measured), and the changes in it animate from how the views look right now.
 - After the animation ends, the functions that ran are not kept. To play it again, first add new functions, then call [`startAnimation()`](startanimation.md): the new functions run in that call, and when it finishes playing, the same `finish` listener receives it again (measured).
 
 ## Examples
@@ -59,7 +59,7 @@ animator.addAnimations(() => { subtitle.alpha = 1; }, { delayFactor: 0.5 });
 animator.startAnimation();
 ```
 
-**Effect**: `title` fades in over 0.6 seconds; `subtitle` waits 0.3 seconds, then fades in over 0.3 seconds. The timing of the two parts comes from iOS's definition and is **not verified in the simulator**.
+**Effect**: `title` fades in over 0.6 seconds; `subtitle` waits 0.3 seconds, then fades in over 0.3 seconds.
 
 ## Corresponding iOS API
 

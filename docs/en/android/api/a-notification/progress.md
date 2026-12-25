@@ -21,7 +21,6 @@ A frozen object, or `null`. The object has three members:
 - Writable: no. Assigning to it throws `TypeError`; the object is frozen and can't be changed.
 - Defaults to `null`: no progress bar.
 - `max` and `progress` are a ratio with no unit: `{ max: 100, progress: 30 }` and `{ max: 10, progress: 3 }` draw the same length.
-- How the progress bar looks is **not verified on a device**.
 
 To move the progress bar forward, post a new notification with the same `id` and `tag` to replace it, and set [`onlyAlertOnce`](onlyalertonce.md); otherwise it alerts on every update.
 

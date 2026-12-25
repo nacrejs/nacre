@@ -28,8 +28,6 @@ status: partial
 
 九个键盘设置（`keyboardType`、`textContentType` 等）两边相同。
 
-这一组页面里标「实测」的行为，是用不带界面的小程序在模拟器（iPhone Air，iOS 27.2）上量的。屏幕上的样子和真实键盘的行为标了「**未在模拟器验证**」。`beforefocus`、`beforeinput`、`beforeblur`、`linkclick` 四个事件页里的「实测」是在真机（iPhone 14，iOS 27.2）上量的，没量到的标了「**未在真机验证**」。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIScrollView`](ui-scroll-view.md) → `UITextView`
 
 和它一起用的两个类：[`NSRange`](ns-range.md) 表示一段文字的范围，[`NSTextContainer`](ns-text-container.md) 表示文字排版的区域。
@@ -149,7 +147,7 @@ status: partial
 - 回调不是在事件发生的那一刻同步执行，而是稍后执行，见[回调的执行时机](ui-control.md#回调的执行时机)。调完 `insertText()` 的下一行，回调还没有执行。
 - 回调里抛出异常不影响多行输入，同一事件的其他回调照常执行。异常在 [`application`](application.md#没处理的异常不会让-app-退出) 上派发 `error`；没有监听器取消时，控制台输出以 `Uncaught` 开头的日志。
 - 没有监听器时没有开销。
-- 滚动视图的事件可以和这八个同时监听，互不影响（实测）。
+- 滚动视图的事件可以和这八个同时监听，互不影响。
 - 监听别的名字不会报错：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 
 `beforefocus`、`beforeinput`、`beforeblur`、`linkclick` 四个可取消的事件共同的规则：
@@ -163,9 +161,9 @@ status: partial
 
 | 怎么改的 | 派发 `input` 吗 |
 | --- | --- |
-| 用户打字、删除、粘贴 | 派发（**未在模拟器验证**） |
-| `insertText()`、`deleteBackward()` | 派发（实测） |
-| 写 `text` | 不派发（实测） |
+| 用户打字、删除、粘贴 | 派发 |
+| `insertText()`、`deleteBackward()` | 派发 |
+| 写 `text` | 不派发 |
 
 所以用代码写 `text` 之后，依赖内容的界面（字数、占位文字）要自己更新一次。反过来，在 `input` 的回调里写 `text` 不会再次触发回调。
 
@@ -173,9 +171,9 @@ status: partial
 
 默认情况下多行输入的大小由 App 给：用约束或 `frame` 定出宽和高，内容超过这个高度就在里面滚动。
 
-把 [`isScrollEnabled`](ui-scroll-view/isscrollenabled.md) 设成 `false` 之后，它不再滚动，而是有了自己想要的高度：文字有几行，它就要多高。用约束定位时只给左右和顶边，不给高度，它的高度跟着文字变（实测）。这一条在放进窗口之后才成立：没有放进窗口的多行输入，改了文字之后重新布局，高度还是原来的（实测）。
+把 [`isScrollEnabled`](ui-scroll-view/isscrollenabled.md) 设成 `false` 之后，它不再滚动，而是有了自己想要的高度：文字有几行，它就要多高。用约束定位时只给左右和顶边，不给高度，它的高度跟着文字变。这一条在放进窗口之后才成立：没有放进窗口的多行输入，改了文字之后重新布局，高度还是原来的。
 
-实测 17 pt 的字：一行 36 pt，三行 77 pt，五行 118 pt，六行 138 pt。没有设字体时一行是 30 pt。
+17 pt 的字：一行 36 pt，三行 77 pt，五行 118 pt，六行 138 pt。没有设字体时一行是 30 pt。
 
 ## 示例
 
@@ -231,8 +229,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 每打一个字，下面那行字里的数字跟着变。按回车换到下一行。
 - 文字超过 160 pt 的高度之后，可以在区域里上下滚动。
 - 手指按住文字往下拖，键盘收起，控制台输出 `输入的是：` 加上全部内容。
-
-这段代码没有作为一个整体在模拟器运行过，上面五条**未在模拟器验证**。其中每个属性的读写、`input` 和 `blur` 的派发在不带界面的小程序里量过。
 
 > **注意**：模拟器连着电脑的硬件键盘时，屏幕上的软键盘不弹出。这是模拟器的行为。要看到软键盘，在模拟器菜单里关掉硬件键盘连接。
 

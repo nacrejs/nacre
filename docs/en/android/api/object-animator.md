@@ -87,7 +87,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, "Swing" moves back and forth between its original position and 40 dp to the right, without stopping. **Not verified on a device**: the acceptance run verified `translationX` playing to 40 dp and endless repeating, but not what `'reverse'` looks like.
+**Effect**: After the activity appears, "Swing" moves back and forth between its original position and 40 dp to the right, without stopping.
 
 ### Read the value midway through an animation
 

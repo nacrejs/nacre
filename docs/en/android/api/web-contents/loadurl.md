@@ -75,7 +75,7 @@ Optional. A string, converted with `String()`; it must be a complete address. It
 | Superseded by another load (two `loadURL()` calls in a row) | The earlier one rejects with a `DOMException` whose `name` is `'AbortError'`; the later one fulfills as usual |
 | Destroyed by [`close()`](close.md) midway through loading | Rejects with a `DOMException` whose `name` is `'AbortError'` |
 | The activity was destroyed midway through loading | Rejects with a `DOMException` whose `name` is `'AbortError'` |
-| The web page's process went away midway through loading | Rejects with a `DOMException` whose `name` is `'AbortError'`. **Not verified on a device** |
+| The web page's process went away midway through loading | Rejects with a `DOMException` whose `name` is `'AbortError'` |
 
 The `cause` of a `NetworkError` is an `Error` that carries the system's original values:
 

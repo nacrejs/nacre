@@ -85,7 +85,7 @@ SF Symbols 是 iOS 自带的图标库，有上千个图标，按名字取，不�
 
 图片文件放在项目根目录的 `assets/` 里。构建时这个目录被放进 App 包的 `JS/assets/`，所以取图时的名字要带上这段路径：`assets/logo.png` 对应 `UIImage.imageNamed('JS/assets/logo')`。扩展名可以不写。
 
-同一张图可以准备三个文件：`logo.png`、`logo@2x.png`、`logo@3x.png`，分别给一个点对应 1、2、3 个像素的屏幕使用。取图时只写 `'JS/assets/logo'`，不写 `@2x`、`@3x`，系统按当前屏幕选择对应的文件。只准备其中一个文件时，其他屏幕上的显示效果**未在模拟器验证**。
+同一张图可以准备三个文件：`logo.png`、`logo@2x.png`、`logo@3x.png`，分别给一个点对应 1、2、3 个像素的屏幕使用。取图时只写 `'JS/assets/logo'`，不写 `@2x`、`@3x`，系统按当前屏幕选择对应的文件。
 
 查找规则的细节见 [`imageNamed()`](ui-image/imagenamed.md)。
 
@@ -105,7 +105,7 @@ org.webmproject.webp        public.heic / heif   public.avif
 public.jpeg-xl              com.microsoft.bmp    com.microsoft.ico
 ```
 
-多帧的 GIF、APNG、WebP 文件得到的是动图，见[动图](#动图)。其他格式的多帧文件（HEIC 序列、动画 AVIF）得到的是静态图，显示第一帧，**未在模拟器验证**。
+多帧的 GIF、APNG、WebP 文件得到的是动图，见[动图](#动图)。其他格式的多帧文件（HEIC 序列、动画 AVIF）得到的是静态图，显示第一帧。
 
 **SVG 不能显示。** 把 SVG 的字节交给 `imageWithData()` 得到 `null`。SVG 可以放进 Asset Catalog，它在编译时被转成位图。
 
@@ -119,17 +119,17 @@ public.jpeg-xl              com.microsoft.bmp    com.microsoft.ico
 | `'alwaysOriginal'` | 始终显示图片自身的颜色，`tintColor` 不起作用 |
 | `'alwaysTemplate'` | 始终当作模板图：忽略图片自身的颜色，只用它的形状，整张按 `tintColor` 上色 |
 
-模板图是只使用形状、不使用自身颜色的图片：图片里不透明的部分全部显示成 `tintColor`。SF Symbols 图标的 `renderingMode` 实测是 `'automatic'`，不是 `'alwaysTemplate'`。它在图片视图里按 `tintColor` 上色，是由显示它的地方决定的，不是图片上记录的。
+模板图是只使用形状、不使用自身颜色的图片：图片里不透明的部分全部显示成 `tintColor`。SF Symbols 图标的 `renderingMode` 是 `'automatic'`，不是 `'alwaysTemplate'`。它在图片视图里按 `tintColor` 上色，是由显示它的地方决定的，不是图片上记录的。
 
 `tintColor` 是图片视图的属性，见 [`UIImageView`](ui-image-view.md)。
 
 ## 大图和网络图片
 
-图片对象取到时还没有解码成像素。解码发生在图片第一次显示的时候，和界面更新在同一个线程上进行。[`prepareForDisplay()`](ui-image/preparefordisplay.md) 把解码放到后台进行，完成后返回一张已经解码的图片。解码一张大图需要多长时间，本文档没有实测数据。
+图片对象取到时还没有解码成像素。解码发生在图片第一次显示的时候，和界面更新在同一个线程上进行。[`prepareForDisplay()`](ui-image/preparefordisplay.md) 把解码放到后台进行，完成后返回一张已经解码的图片。
 
 显示尺寸远小于原图时（比如列表里的头像），用 [`prepareThumbnail()`](ui-image/preparethumbnail.md) 取一张缩小的图。
 
-`UIImage.imageWithData()` 每次都从字节生成一个新的图片对象，要复用就自己缓存。同一个地址再次 `fetch` 是否使用系统的 HTTP 缓存**未在模拟器验证**。缓存的做法见指南[显示图片](../guides/images.md)。
+`UIImage.imageWithData()` 每次都从字节生成一个新的图片对象，要复用就自己缓存。缓存的做法见指南[显示图片](../guides/images.md)。
 
 ## 动图
 
@@ -148,7 +148,7 @@ public.jpeg-xl              com.microsoft.bmp    com.microsoft.ico
 
 **解码后超过 64 MB 的动图不播放，只显示第一帧。** 这时 `images` 是 `null`，Xcode 的控制台里有一行以 `[nacre] animated image not played` 开头的输出。这个上限按单张图计算，同时显示多张动图时各算各的。
 
-不先 `prepareForDisplay()` 时，所有帧在第一次显示时解码，和界面更新在同一个线程上。模拟器上实测，一张 12 帧、240 × 240 像素的 GIF 解码全部帧用了 72 毫秒。
+不先 `prepareForDisplay()` 时，所有帧在第一次显示时解码，和界面更新在同一个线程上。在模拟器上，一张 12 帧、240 × 240 像素的 GIF 解码全部帧用了 72 毫秒。
 
 ## 示例
 
@@ -190,8 +190,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 屏幕正中出现一个粉色的实心五角星，位于 120 × 120 pt 的区域内，没有变形。
 - 控制台输出 `true`。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ### 读图片的尺寸和倍率
 

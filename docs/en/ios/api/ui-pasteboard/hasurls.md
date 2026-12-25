@@ -25,7 +25,7 @@ console.log(scratch.hasURLs, scratch.hasStrings);
 UIPasteboard.removePasteboardWithName(scratch.name);
 ```
 
-**Result**: The first value is `true`. The second value (whether a clipboard holding only a URL counts as having text) is decided by the system; **not verified in the simulator**.
+**Result**: The first value is `true`. The second value (whether a clipboard holding only a URL counts as having text) is decided by the system.
 
 ## Corresponding iOS API
 

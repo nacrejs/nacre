@@ -20,11 +20,11 @@ native: UIViewPropertyAnimator.reversed
 - 默认值是 `false`（实测）。
 - 写入时按 `Boolean()` 转换。
 - 它只由代码改，变的时候没有事件。
-- 验收用例里是在暂停时改它，再调 [`startAnimation()`](startanimation.md) 或 [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md)。动画走着时改它的效果**未在模拟器验证**。
+- 可以在暂停时改它，再调 [`startAnimation()`](startanimation.md) 或 [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md)。
 
 ### 写错时
 
-系统拒绝这次写入时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `isReversed: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些情况会被拒绝。
+系统拒绝这次写入时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`（如在 `isInterruptible = false` 的运行中动画上写它会抛此错，实测）。
 
 ## 示例
 

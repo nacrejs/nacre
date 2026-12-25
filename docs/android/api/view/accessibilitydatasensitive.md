@@ -22,7 +22,6 @@ native: "android.view.View#setAccessibilityDataSensitive"
 - 可读：是。
 - 可写：是。视图自由时也能写，放进页面时交给系统。
 - 默认值：`'auto'`。
-- 有没有挡住别的无障碍服务，**未在真机验证**。
 
 ### 写错时
 

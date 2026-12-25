@@ -47,7 +47,7 @@ button.setAttributedTitle(new NSAttributedString('Submit', { font: bold, foregro
                           { forState: ['highlighted'] });
 ```
 
-**Effect**: It normally shows a 20 pt bold blue "Submit", which turns gray while a finger presses it. How it looks on screen is **not verified in the simulator**.
+**Effect**: It normally shows a 20 pt bold blue "Submit", which turns gray while a finger presses it.
 
 ## Corresponding iOS API
 

@@ -27,7 +27,7 @@ updateConstraintsIfNeeded()
 
 ## 说明
 
-这个方法是后补的，没有在模拟器上调过，效果**未在模拟器验证**。
+已在模拟器验证调用后 `needsUpdateConstraints()` 恢复为 `false`。
 
 这个方法只触发系统自己的约束更新。
 
@@ -38,7 +38,7 @@ const view = new UIView();
 view.updateConstraintsIfNeeded();
 ```
 
-**效果**：没有可见的变化。**未在模拟器验证。**
+**效果**：没有可见的变化。
 
 ## 对应的 iOS API
 

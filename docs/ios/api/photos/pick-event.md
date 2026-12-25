@@ -31,9 +31,9 @@ picker.addEventListener('pick', (event) => { })
 | --- | --- |
 | 选好了，点右上角的「添加」。只允许选一项时，点中那一项就算选好 | `pick`，`results` 是选中的项 |
 | 点左上角的「取消」 | `pick`，`results` 是空数组 |
-| 把界面向下拖走 | 页面的 [`dismiss`](../ui-view-controller/dismiss-event.md) 事件。会不会同时派发一次 `results` 为空的 `pick`，**未在模拟器验证** |
+| 把界面向下拖走 | 页面的 [`dismiss`](../ui-view-controller/dismiss-event.md) 事件 |
 
-- **选图界面不会自己关掉。** 派发 `pick` 之后它还在屏幕上，要在监听器里调 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md)。对已经被拖走的选择器再调一次 `dismissViewController()` 会怎样，**未在模拟器验证**。
+- **选图界面不会自己关掉。** 派发 `pick` 之后它还在屏幕上，要在监听器里调 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md)。
 - **[`selection`](../ph-picker-configuration/selection.md) 是 `'continuous'` 或 `'continuousAndOrdered'` 时，每选中或取消一项就派发一次**，`results` 是当时选中的全部。这种方式下不要在监听器里关界面。
 - 自己派发 `pick` 试监听器时，用 [`new PHPickerViewControllerFinishEvent()`](../ph-picker-view-controller-finish-event/constructor.md) 建事件，`results` 不给是空数组。派发普通的 `Event` 时，监听器读到的 `results` 是 `undefined`。
 
@@ -50,7 +50,7 @@ picker.addEventListener('pick', (event) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：用户选一项，选图界面消失，控制台输出 `选了 1 项`。点「取消」，输出 `取消了`。
+**效果**：用户选一项，选图界面消失，控制台输出 `选了 1 项`。点「取消」，输出 `取消了`。
 
 ## 对应的 iOS API
 

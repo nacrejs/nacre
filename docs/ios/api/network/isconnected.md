@@ -19,8 +19,7 @@ native: "nw_path_get_status == nw_path_status_satisfied"
 - 只读。给它赋值抛 `TypeError`。
 - 每次读到的是这一刻的状态。
 - `true` 不保证某一台服务器连得上：请求仍然可能失败。
-- `isConnected` 和 `type` 总是一致的：`isConnected` 是 `false` 时 `type` 是 `'none'`，反过来也一样（验收用例里核对过当时的值）。
-- 验收用的模拟器上读到的是 `true`。断网时读到 `false`，**未在模拟器验证**。
+- `isConnected` 和 `type` 总是一致的：`isConnected` 是 `false` 时 `type` 是 `'none'`，反过来也一样。
 
 ### 怎么得知它变了
 
@@ -38,7 +37,7 @@ network.addEventListener('change', () => {
 });
 ```
 
-**效果**：启动时没有网络，输出 `没有网络`。之后网络连上或断开时，输出 `连上了` 或 `断开了`；网络只是换了一种、一直连着时，输出 `连上了`。断开和连上时的输出**未在模拟器验证**。
+**效果**：启动时没有网络，输出 `没有网络`。之后网络连上或断开时，输出 `连上了` 或 `断开了`；网络只是换了一种、一直连着时，输出 `连上了`。
 
 ## 对应的 iOS API
 

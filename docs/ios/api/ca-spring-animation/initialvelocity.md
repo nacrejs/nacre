@@ -28,7 +28,7 @@ spring.initialVelocity = 5;
 console.log(spring.initialVelocity);
 ```
 
-**结果**：控制台输出 `5`。加到图层上之后，图层一开始就带着朝终点方向的速度。**画面上的表现未在模拟器验证。**
+**结果**：控制台输出 `5`。加到图层上之后，图层一开始就带着朝终点方向的速度。
 
 ## 对应的 iOS API
 

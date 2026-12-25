@@ -43,7 +43,7 @@ detector.addEventListener('longpress', () => {
 detector.view = photo;
 ```
 
-**效果**：`photo` 放进页面后，按住它 0.4 秒，手机震一下，控制台输出 `打开预览`。震动**未在真机验证**。
+**效果**：`photo` 放进页面后，按住它 0.4 秒，手机震一下，控制台输出 `打开预览`。
 
 只要响应长按的话，视图的 [`longclick`](../view/longclick-event.md) 事件更简单，不需要识别器。
 

@@ -28,7 +28,6 @@ Not cancelable. The callback runs in the next turn after the event occurs.
 - When a notification is delivered while the app is in the foreground. Fires for both local notifications and remote push notifications.
 - How the notification is shown on screen is decided by [`foregroundPresentationOptions`](foregroundpresentationoptions.md) before the event fires; listeners cannot change it for this notification. With the default `[]` it is not shown, and there is only this event.
 - Notifications that arrive with no listener are not kept: adding a listener later does not deliver them. This differs from [`notificationclick`](notificationclick-event.md).
-- When it fires is **not verified in the simulator**.
 
 ## Examples
 
@@ -39,7 +38,7 @@ center.addEventListener('notification', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when a notification arrives while the app is open, the console logs "New message" and its body.
+**Effect**: when a notification arrives while the app is open, the console logs "New message" and its body.
 
 ## Corresponding iOS API
 

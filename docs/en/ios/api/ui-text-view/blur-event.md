@@ -19,9 +19,9 @@ input.addEventListener('blur', (event) => { })
 
 ## When it fires
 
-- Fires when code calls `resignFirstResponder()` (measured).
-- Fires when the user drags the content to dismiss the keyboard ([`keyboardDismissMode`](../ui-scroll-view/keyboarddismissmode.md) is `'onDrag'`). **Not verified in the simulator.**
-- Doesn't fire when [`isEditable`](iseditable.md) is `false` (measured, without a keyboard).
+- Fires when code calls `resignFirstResponder()`.
+- Fires when the user drags the content to dismiss the keyboard ([`keyboardDismissMode`](../ui-scroll-view/keyboarddismissmode.md) is `'onDrag'`).
+- Doesn't fire when [`isEditable`](iseditable.md) is `false`.
 - Callbacks don't run synchronously at the moment the event happens; they run a little later. See [when callbacks run](../ui-control.md#when-callbacks-run).
 - An exception thrown in a callback doesn't affect the text view, and other callbacks for the same event still run.
 

@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - The default is `true`.
-- The on-screen difference between the two values is **not verified in the simulator**.
 - Values of other types are converted to a boolean by truthiness: `0` is `false`, `'false'` is `true`.
 - There is no change event: only the app's own code changes it.
 

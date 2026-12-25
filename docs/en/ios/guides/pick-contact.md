@@ -4,17 +4,15 @@ This guide covers how to use [`CNContactPickerViewController`](../api/contacts.m
 
 Before you start, install `@nacrejs/contacts`; see [Installation](../api/contacts.md#installation). This package needs no usage description.
 
-What the picker does after it is presented requires someone to operate it, so every effect involving it in this guide is **not verified in the simulator**.
-
 ## Recommended approach
 
-- **Create a new picker for each pick.** What happens when a used picker is presented a second time hasn't been verified.
+- **Create a new picker for each pick.**
 - **Listen before presenting, and listen for only one of the three "selected" events.** Which event you listen for decides how the picker picks; see [Ways of picking](../api/contacts.md#selection-modes).
 - **When you need only one number, use "pick one property", not single selection.** A contact can have several phone numbers. Single selection gives you the whole contact, and the app still has to ask which number the user meant; "pick one property" lets the user tap that number directly in the system's detail view. For how, see [Letting the user pick a phone number](#letting-the-user-pick-a-phone-number).
 - **To display names, use [`CNContactFormatter.stringFromContact()`](../api/cn-contact-formatter/stringfromcontact.md); don't join the family and given names yourself.** Chinese and Japanese put the family name first, English puts the given name first, and whether there is a space between them differs too. This method joins them based on the script of the name itself and the user's settings.
 - **Before displaying a phone label, convert it with [`CNLabeledValue.localizedStringForLabel()`](../api/cn-labeled-value/localizedstringforlabel.md).** The system's built-in labels are stored as tokens (the Mobile label is stored as `_$!<Mobile>!$_`) and can't be shown to the user directly.
 - **Normalize numbers yourself before using them.** `stringValue` is the raw text the user entered in Contacts, and may include spaces, hyphens, parentheses, and country codes.
-- **After picking, first show the result on the current view controller.** Whether the picker has fully closed when the event fires hasn't been verified, so presenting another view controller immediately after picking may not work.
+- **After picking, first show the result on the current view controller.** Presenting another view controller immediately after picking may not work.
 
 ## First example
 

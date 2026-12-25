@@ -16,7 +16,7 @@ A `Drawable`, or `null` (the handle that comes with the system theme).
 - Default: `null`, the handle that comes with the system theme. Writing `null` back restores the system theme's handle.
 - It appears only in an [`EditText`](../edit-text.md), where text can be entered. The handles at the two ends of a selection are [`textSelectHandleLeft`](textselecthandleleft.md) and [`textSelectHandleRight`](textselecthandleright.md).
 - The handle's size is the width and height this `Drawable` wants for itself, such as the [`intrinsicWidth`](../gradient-drawable/intrinsicwidth.md) and [`intrinsicHeight`](../gradient-drawable/intrinsicheight.md) of a `GradientDrawable`.
-- If you change this `Drawable`'s properties after writing it, the change is visible only after the handle disappears and is drawn again. **Not verified on a device.**
+- If you change this `Drawable`'s properties after writing it, the change is visible only after the handle disappears and is drawn again.
 
 ### Invalid values
 

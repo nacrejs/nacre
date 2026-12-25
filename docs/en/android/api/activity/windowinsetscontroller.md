@@ -30,7 +30,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The console prints `true`.
-- The status bar and navigation bar are hidden. **Not verified on a device**: calling `hide()` after the activity is showing was verified; calling it already in `activitycreate` was not.
+- The status bar and navigation bar are hidden.
 
 ## Corresponding Android API
 

@@ -16,7 +16,7 @@ An [`Insets`](../insets.md) whose four edges are in [dp](../units.md) and can be
 - All four edges are numbers not less than 0.
 - `WindowInsets` is a snapshot, and a value you have obtained doesn't change. When the insets change, the activity dispatches [`windowinsetschange`](../activity/windowinsetschange-event.md).
 
-Place buttons that sit at the edge of the screen and are meant to be tapped inside this area. What it is under three-button navigation and under gesture navigation is **not verified on a device**.
+Place buttons that sit at the edge of the screen and are meant to be tapped inside this area.
 
 ## Examples
 

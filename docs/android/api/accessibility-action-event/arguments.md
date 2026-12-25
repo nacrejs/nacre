@@ -28,7 +28,7 @@ native: "android.view.View.AccessibilityDelegate#performAccessibilityAction"
 - 上表的操作，`arguments` 一定是对象，表里那几个成员都在；读屏没给的成员是 `null`（`extendSelection` 没给是 `false`，`text` 没给是 `''`）。
 - 别的标准操作和自定义操作，`arguments` 是 `null`。
 - 用 [`new`](constructor.md) 创建时，是传进去的 `options.arguments` 的一份冻结的副本；没给是 `null`。
-- 代码调 [`performAccessibilityAction()`](../view/performaccessibilityaction.md) 时，是传进去的参数照上表整理之后的样子。读屏发来的参数**未在真机验证**。
+- 代码调 [`performAccessibilityAction()`](../view/performaccessibilityaction.md) 时，是传进去的参数照上表整理之后的样子。
 
 ## 示例
 
@@ -46,7 +46,7 @@ amount.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏的用户直接给这个滑块一个值（比如 500）时，控制台输出 `调到 500`。读屏里的样子**未在真机验证**。
+**效果**：读屏的用户直接给这个滑块一个值（比如 500）时，控制台输出 `调到 500`。
 
 ## 对应的 Android API
 

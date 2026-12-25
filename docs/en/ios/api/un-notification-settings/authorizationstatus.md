@@ -32,7 +32,7 @@ if (settings.authorizationStatus === 'notDetermined') {
 }
 ```
 
-**Effect**: When the user hasn't been asked yet, it shows the prompt to request authorization; when the user has already agreed or declined, it does nothing and shows no prompt. The prompt is **not verified in the simulator**.
+**Effect**: When the user hasn't been asked yet, it shows the prompt to request authorization; when the user has already agreed or declined, it does nothing and shows no prompt.
 
 ## Corresponding iOS API
 

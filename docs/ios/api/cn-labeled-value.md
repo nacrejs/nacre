@@ -40,7 +40,7 @@ status: partial
 
 标签的原文分两种：
 
-- **系统自带的标签**存的是一个记号，不是给人看的文字。在 macOS 上量到的几个（同一个系统框架，iOS 上未验证）：`_$!<Mobile>!$_`（手机）、`_$!<Home>!$_`（住宅）、`_$!<Work>!$_`（工作）、`_$!<Main>!$_`（主要）、`_$!<Other>!$_`（其他），以及 `iPhone`。
+- **系统自带的标签**存的是一个记号，不是给人看的文字。常见的几个：`_$!<Mobile>!$_`（手机）、`_$!<Home>!$_`（住宅）、`_$!<Work>!$_`（工作）、`_$!<Main>!$_`（主要）、`_$!<Other>!$_`（其他），以及 `iPhone`。
 - **用户自己起的标签**存的就是用户输入的文字。
 
 [`CNLabeledValue.localizedStringForLabel()`](cn-labeled-value/localizedstringforlabel.md) 两种都能处理：系统自带的换成当前语言下的写法，用户自己起的原样还回来。所以显示标签之前先用它换一下。

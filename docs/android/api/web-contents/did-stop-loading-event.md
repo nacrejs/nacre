@@ -25,7 +25,7 @@ contents.addEventListener('did-stop-loading', (event) => {})
 | --- | --- |
 | 加载完 | [`did-finish-load`](did-finish-load-event.md) |
 | 加载失败 | [`did-fail-load`](did-fail-load-event.md) |
-| 被 [`stop()`](stop.md) 停掉 | 都没有（**未在真机验证**） |
+| 被 [`stop()`](stop.md) 停掉 | 都没有 |
 
 派发之后 [`isLoading()`](isloading.md) 是 `false`。要显示和隐藏加载指示，用这个事件和 `did-start-loading`；要区分成功和失败，用 `did-finish-load` 和 `did-fail-load`。
 

@@ -27,7 +27,7 @@ const toolbar = new UIToolbar();
 toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.12, alpha: 1 });
 ```
 
-**效果**：横条的底色变成深灰。**在 iOS 26 的界面风格下这个属性是否还改变画面，未在模拟器验证。**
+**效果**：横条的底色变成深灰。
 
 ## 对应的 iOS API
 

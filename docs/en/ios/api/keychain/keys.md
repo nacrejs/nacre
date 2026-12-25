@@ -19,7 +19,7 @@ None.
 
 ### Return value
 
-A Promise that fulfills with an array of strings. An empty array when there are no keys. The order is **not verified in the simulator**.
+A Promise that fulfills with an array of strings. An empty array when there are no keys. The order is not guaranteed.
 
 Only this app's own items are included. Rejects when the query fails; see [What you get on error](../keychain.md#what-you-get-on-error).
 

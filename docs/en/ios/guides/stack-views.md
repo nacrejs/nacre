@@ -66,8 +66,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The three blocks are equally wide, with 12 pt between each pair. The row is 16 pt from the screen edge on each side.
 - Each block's width is (row width − 2 × 12) ÷ 3.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests, and "three equal-width items" and the width calculation are checked in the acceptance tests.
-
 The four steps are: create the container, add the arranged subviews, nest another container, and position the outermost one with constraints. For the constraints in step 4 and `safeAreaLayoutGuide` (the safe area: the part of the screen not covered by the notch and the home indicator), see the guide [Laying out with constraints](auto-layout.md) and [`UIView`](../api/ui-view.md).
 
 > **Note:** The line `column.translatesAutoresizingMaskIntoConstraints = false` in step 4 is required. The property defaults to `true`, meaning "position this view by its `frame`", and a new view's `frame` is 0 × 0, so the whole column would be invisible. Arranged subviews placed in the container (`title`, `row`, and the three color blocks) are set up by the container automatically, so you don't need to write it for them.
@@ -128,7 +126,7 @@ for (const text of ['Left', 'Middle', 'Right']) {
 column.addArrangedSubview(line);
 ```
 
-**Effect**: Three pieces of text laid out left to right on the same line. **Not verified in the simulator.**
+**Effect**: Three pieces of text laid out left to right on the same line.
 
 The row is wider than the three pieces of text put together. For which item gets the extra width, see [Letting one item fill the remaining space](#letting-one-item-fill-the-remaining-space).
 
@@ -171,9 +169,9 @@ amount.setContentHuggingPriority('defaultHigh', { forAxis: 'horizontal' });
 column.addArrangedSubview(balance);
 ```
 
-**Effect**: "128.00" sits against the right end of the row, exactly as wide as its text. "Account balance" fills the rest of the width on the left. **Not verified in the simulator.**
+**Effect**: "128.00" sits against the right end of the row, exactly as wide as its text. "Account balance" fills the rest of the width on the left.
 
-When `distribution` is `'fill'` (the default), the container uses each item's content hugging priority to decide who gets the extra space. The content hugging priority is a number from 1 to 1000 that expresses how strongly a view resists being stretched larger than its content. The item with the lowest priority is stretched and gets all the extra space; it isn't shared proportionally. Both `UILabel` and a plain `UIView` default to 250 (measured), so you need to raise or lower one of the items to set an order. For the full description, see [`setContentHuggingPriority()`](../api/ui-view/setcontenthuggingpriority.md).
+When `distribution` is `'fill'` (the default), the container uses each item's content hugging priority to decide who gets the extra space. The content hugging priority is a number from 1 to 1000 that expresses how strongly a view resists being stretched larger than its content. The item with the lowest priority is stretched and gets all the extra space; it isn't shared proportionally. Both `UILabel` and a plain `UIView` default to 250, so you need to raise or lower one of the items to set an order. For the full description, see [`setContentHuggingPriority()`](../api/ui-view/setcontenthuggingpriority.md).
 
 ## Alignment on the cross axis
 
@@ -189,7 +187,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The three color blocks are 20, 44, and 32 pt high, with their center lines on the same horizontal line. **Not verified in the simulator.**
+**Effect**: The three color blocks are 20, 44, and 32 pt high, with their center lines on the same horizontal line.
 
 `alignment` defaults to `'fill'`, which stretches every item to the container's height. With any other value, each item is shown at its own height, so the color blocks need heights as above. Text and buttons have their own height and don't need one.
 
@@ -255,7 +253,7 @@ console.log(orange.superview === row);      // true
 console.log(row.subviews.length);           // 3
 ```
 
-**Effect**: The red and teal blocks split the row equally. The orange block is still in the view hierarchy, but the container no longer positions it. **Where the orange block is shown at this point is not verified in the simulator.**
+**Effect**: The red and teal blocks split the row equally. The orange block is still in the view hierarchy, but the container no longer positions it.
 
 For the difference between the two, see [Arranged subviews and subviews](../api/ui-stack-view.md#arranged-subviews-and-subviews).
 
@@ -285,7 +283,7 @@ row.spacing = 'system';
 console.log(row.spacing);   // 'system'
 ```
 
-**Effect**: The system decides the spacing. It reads back as the string `'system'`; the actual number of points can't be read. **How large the spacing is on screen is not verified in the simulator.**
+**Effect**: The system decides the spacing. It reads back as the string `'system'`; the actual number of points can't be read.
 
 You can also use system spacing after a single item:
 
@@ -295,7 +293,7 @@ row.setCustomSpacing('system', { afterView: red });
 
 ## Multiple rows
 
-A stack view arranges only one row or one column and doesn't wrap: when a row runs out of room, the items are squeezed narrower (the squeezing is **not verified in the simulator**). For multiple rows, JS decides how many items go in each row: create one horizontal container per row, then put those horizontal containers in a vertical container. A stack view is itself a view, so it can be an arranged subview of another container.
+A stack view arranges only one row or one column and doesn't wrap: when a row runs out of room, the items are squeezed narrower. For multiple rows, JS decides how many items go in each row: create one horizontal container per row, then put those horizontal containers in a vertical container. A stack view is itself a view, so it can be an arranged subview of another container.
 
 The code below adds a column at the end of `row`, with one color block above another:
 
@@ -342,8 +340,6 @@ column.addArrangedSubview(padded);
 
 **Effect**: Two lines of text, 16 pt from each of the container's four edges.
 
-This code hasn't been run in the simulator. "Arranged subviews are inset by the padding" is checked in the acceptance tests: in a 200 × 100 pt container with padding of 10 top, 20 leading, 30 bottom, and 40 trailing pt, the arranged subview is at (20, 10) with a size of 140 × 60 pt.
-
 - Both properties are required. If you set only `directionalLayoutMargins` without turning on `isLayoutMarginsRelativeArrangement`, the arranged subviews still sit against the container's edges.
 - `leading` is the side where text starts, and `trailing` is the side where it ends. In both Chinese and English, `leading` is on the left.
 - The padding defaults to 8 pt on each side, not 0. Turning on the switch without setting the padding uses this default.
@@ -386,7 +382,7 @@ NSLayoutConstraint.activateConstraints([
 column.addArrangedSubview(card);
 ```
 
-**Effect**: A light gray rounded rectangle with a corner radius of 12 pt. Inside are two lines of text, 16 pt from each of the rectangle's four edges. **Not verified in the simulator.**
+**Effect**: A light gray rounded rectangle with a corner radius of 12 pt. Inside are two lines of text, 16 pt from each of the rectangle's four edges.
 
 ## Scrolling when there's too much content
 

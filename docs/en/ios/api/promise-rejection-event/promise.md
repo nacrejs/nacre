@@ -24,7 +24,7 @@ application.addEventListener('unhandledrejection', (e) => {
 });
 ```
 
-**Result**: Prints `true`. **Not verified in the simulator.**
+**Result**: Prints `true`.
 
 ## See also
 

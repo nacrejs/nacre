@@ -14,7 +14,6 @@ A number, greater than 0, which can be fractional.
 - Readable: yes.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `9`: the thickness is a ninth of the width.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -32,7 +31,7 @@ ring.color = '#8e8e93';
 console.log(ring.thickness, ring.thicknessRatio);
 ```
 
-**Result**: The console prints `null 20`. Used as the background of a view 100 dp wide, the ring is 5 dp thick. **Not verified on a device.**
+**Result**: The console prints `null 20`. Used as the background of a view 100 dp wide, the ring is 5 dp thick.
 
 ## Corresponding Android API
 

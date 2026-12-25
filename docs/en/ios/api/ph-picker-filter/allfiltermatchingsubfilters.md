@@ -41,7 +41,7 @@ config.filter = PHPickerFilter.allFilterMatchingSubfilters([
 ]);
 ```
 
-**Effect**: The photo picker shows photos, but no screenshots and no videos. **Not verified in the simulator.**
+**Effect**: The photo picker shows photos, but no screenshots and no videos.
 
 ## Corresponding iOS API
 

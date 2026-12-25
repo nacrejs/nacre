@@ -24,7 +24,6 @@ application.network.addEventListener('change', (event) => { })
 - App 启动时拿到第一份网络状态，不算变化，不派发。
 - 在事情发生之后、当前这段 JS 执行完之后派发。回调不会在一次读属性的中途被调用。
 - 没有监听器时不派发。属性照样随时读得到最新的状态。
-- 监听 `change` 不报错，这一点在验收用例里验证过。断网、连上网络、换一种网络时事件来不来，**未在模拟器验证**：模拟器跟着运行它的 Mac 的网络走，验收改不了网络。
 
 ## 示例
 
@@ -36,7 +35,7 @@ const onChange = () => {
 network.addEventListener('change', onChange);
 ```
 
-**效果**：关掉 Wi-Fi 改走蜂窝数据时，输出一行 `网络变了: true cellular true`。**未在模拟器验证。**
+**效果**：关掉 Wi-Fi 改走蜂窝数据时，输出一行 `网络变了: true cellular true`。
 
 不再需要时用 `network.removeEventListener('change', onChange)` 移除。
 

@@ -16,7 +16,7 @@ A string, one of:
 - `'formSubmitted'`: a form was submitted.
 - `'backForward'`: the page's script went back or forward.
 - `'reload'`: the page's script reloaded.
-- `'formResubmitted'`: a form was resubmitted (**not verified in the simulator**).
+- `'formResubmitted'`: a form was resubmitted.
 - `'other'`: anything else; most often a script changing `location`.
 - When the event is created with [`new`](constructor.md) without it, it is `'other'`.
 

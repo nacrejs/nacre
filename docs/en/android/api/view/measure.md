@@ -56,8 +56,8 @@ The measured size is decided by the view itself, and differs between kinds of vi
 
 - A plain `View` has no content. When unlimited it measures to its minimum size ([`minimumWidth`](minimumwidth.md), [`minimumHeight`](minimumheight.md)), and when given an upper limit it measures to the limit.
 - When `width` / `height` is given, it measures to exactly that, and the minimum size has no effect.
-- [`TextView`](../text-view.md) measures by its text: when `maxWidth` is given, the text wraps within that width, and the measured height is the height after wrapping. **Not verified on a device.**
-- A container measures by its children, and the children's [`layout`](layout.md) takes effect as usual. **Not verified on a device.**
+- [`TextView`](../text-view.md) measures by its text: when `maxWidth` is given, the text wraps within that width, and the measured height is the height after wrapping.
+- A container measures by its children, and the children's [`layout`](layout.md) takes effect as usual.
 
 `measure()` only asks once and doesn't change the layout: the view's laid-out [`frame`](frame.md) doesn't change, and the next layout still follows its `layout`.
 

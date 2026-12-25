@@ -23,7 +23,6 @@ The **`textShadow`** property is the shadow of the text: behind each character, 
 - Default: `null`, no shadow.
 - All four members have to be written. To remove the shadow, write `null`.
 - The offsets and radius are in dp and don't change with the system's font size.
-- How it looks on the screen is **not verified on a device**, and neither is how it looks when `radius` is 0.
 
 ### Invalid values
 
@@ -45,7 +44,7 @@ const shadow = caption.textShadow;
 if (shadow !== null) console.log(shadow.radius, shadow.color);
 ```
 
-**Result**: The console prints `4 #00000080`. After being put in an activity, the white text has a semi-transparent black shadow around it, offset 1 dp downward, so it stays readable on a light image. **Not verified on a device.**
+**Result**: The console prints `4 #00000080`. After being put in an activity, the white text has a semi-transparent black shadow around it, offset 1 dp downward, so it stays readable on a light image.
 
 ```js
 const title = new TextView();

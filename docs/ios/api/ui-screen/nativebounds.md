@@ -13,7 +13,7 @@ native: UIScreen.nativeBounds
 
 - 只读。给它赋值抛 `TypeError`。
 - 在 iPhone Air 模拟器（iOS 27.2）上是 `1260 × 2736`，等于 [`bounds`](bounds.md) 乘 [`nativeScale`](nativescale.md)。
-- 按 iOS 的定义，它总是按竖屏给，不随横竖屏变化。**未在模拟器验证。**
+- 按 iOS 的定义，它总是按竖屏给，不随横竖屏变化。
 - 没有变化通知。
 
 ## 示例

@@ -8,7 +8,7 @@ status: partial
 
 **`UIScreen`** represents a screen: its size, pixel density, brightness, refresh rate, and whether it is being recorded right now.
 
-Read the screen from a scene: [`scene.screen`](ui-window-scene/screen.md). An iPhone has only one screen, and every scene reads that one. With an external display connected, scenes shown on that display read a different screen. **External displays are not verified in the simulator.**
+Read the screen from a scene: [`scene.screen`](ui-window-scene/screen.md). An iPhone has only one screen, and every scene reads that one. With an external display connected, scenes shown on that display read a different screen.
 
 The screen's size is the extent of the whole screen, including the areas occupied by the status bar and the home indicator at the bottom. Lay out content using the view's safe area, not by calculating from the screen's size.
 
@@ -119,7 +119,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: the screen goes to maximum brightness, and the console logs the original brightness. According to the iOS documentation, brightness reverts to the system setting after the device locks. The screen brightening is **not verified in the simulator**.
+**Effect**: the screen goes to maximum brightness, and the console logs the original brightness. According to the iOS documentation, brightness reverts to the system setting after the device locks.
 
 An example that covers sensitive content during recording is in [`capturedchange`](ui-screen/capturedchange-event.md).
 

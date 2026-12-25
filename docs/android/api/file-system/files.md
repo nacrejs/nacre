@@ -17,8 +17,8 @@ native: "android.content.Context#getFilesDir"
 - 在 Pixel 6（Android 17）上是 `/data/user/0/<包名>/files`。和 [`noBackupFiles`](nobackupfiles.md)、[`cache`](cache.md) 在同一个 App 目录下。
 - 这个目录已经在了，可以直接往里写文件。
 - 里面的文件，系统不会删，App 的进程结束后再打开还在。
-- 默认进入 Android 的自动备份。**未在真机验证。**
-- 只有这个 App 能读写，别的 App 读不到。**未在真机验证。**
+- 默认进入 Android 的自动备份。
+- 只有这个 App 能读写，别的 App 读不到。
 
 不想进入备份的文件（比如这台手机专用的标识、能重新登录拿到的令牌）放在 [`noBackupFiles`](nobackupfiles.md)。
 

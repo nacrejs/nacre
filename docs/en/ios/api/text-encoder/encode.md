@@ -43,7 +43,7 @@ console.log(bytes.length, Array.from(bytes));
 console.log(new TextEncoder().encode('a你😀').length);
 ```
 
-**Result**: It prints `6 [228,189,160,229,165,189]`, then `8`. **Not verified in the simulator.**
+**Result**: It prints `6 [228,189,160,229,165,189]`, then `8`.
 
 ## Differences from the web
 

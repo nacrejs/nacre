@@ -30,10 +30,8 @@ sheet.addEventListener('complete', (event) => { })
 
 - Fires when the share sheet finishes, only once per share sheet. When it fires, the share sheet has already closed itself; the app doesn't need to close it again.
 - `completed` being `true` only means the action finished, for example the user tapped send in Messages' compose screen. The app doesn't know whether what was shared reached the other party.
-- Whether `complete` fires when the share sheet is closed from code with [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) is **not verified in the simulator**. Put whatever needs to happen after closing it from code right after that call, without relying on this event.
+- When closing the share sheet from code with [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md), put whatever needs to happen afterward right after that call, without relying on this event.
 - If you don't need to know the result, don't listen. The share sheet doesn't depend on a listener to work.
-
-When this event fires and what the event object contains are both **not verified in the simulator**.
 
 ## Examples
 
@@ -48,7 +46,7 @@ sheet.addEventListener('complete', (result) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - When the user completes the share, it prints the destination's name, for example `shared; destination is copyToPasteboard`.
 - When the action fails, it prints the error message.

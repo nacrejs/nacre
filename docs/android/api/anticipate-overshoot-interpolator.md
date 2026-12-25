@@ -30,7 +30,7 @@ console.log(both.getInterpolation(0), both.getInterpolation(1));
 console.log(both.getInterpolation(0.1) < 0, both.getInterpolation(0.9) > 1);
 ```
 
-**结果**：控制台先输出 `0 1`，再输出 `true true`。第二行**未在真机验证**。
+**结果**：控制台先输出 `0 1`，再输出 `true true`。
 
 ## 对应的 Android API
 

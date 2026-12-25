@@ -27,7 +27,6 @@ Writing a value that isn't in the table doesn't throw: the console logs a warnin
 ```
 [Nacre] spellCheckingType has no value "x"; expected one of: …, ignored
 ```
-- The effect of each value is **not verified in the simulator**. The acceptance tests verify that values can be written and read back, and that an invalid value leaves the property unchanged and logs a warning.
 - There is no change event: only the app's own code changes it.
 
 ## Examples
@@ -37,7 +36,7 @@ const input = new UITextView();
 input.spellCheckingType = 'no';
 ```
 
-**Effect**: misspelled words aren't underlined in red. **Not verified in the simulator.**
+**Effect**: misspelled words aren't underlined in red.
 
 ## Corresponding iOS API
 

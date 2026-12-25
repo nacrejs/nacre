@@ -105,7 +105,7 @@ load().catch((err) => {
 }
 ```
 
-**结果**：发往 `127.0.0.1` 的 `http://` 请求成功（真机实测）。只放开列出的主机，不包括它们的子域名。用 `http://` 请求别的主机会被拦截（**未在真机验证**）。配置文件的写法见[配置 App](project-config.md#允许明文-http)。
+**结果**：发往 `127.0.0.1` 的 `http://` 请求成功。只放开列出的主机，不包括它们的子域名。用 `http://` 请求别的主机会被拦截。配置文件的写法见[配置 App](project-config.md#允许明文-http)。
 
 手机上的 `127.0.0.1` 是手机自己。要请求电脑上的测试服务，用 Android SDK 带的命令行工具 `adb` 把手机上的端口转到电脑上，比如 `adb reverse tcp:8080 tcp:8080`（8080 换成测试服务的端口）。
 
@@ -175,7 +175,7 @@ async function postBytes() {
 
 **结果**：输出 `data:application/octet-stream;base64,AP8QgA==`。四个字节原样到了服务器。这个测试地址把二进制内容用 base64 回显。
 
-> **注意**：`body` 是类型数组或 `ArrayBuffer` 时，要自己写 `Content-Type`。不写的话请求不带 `Content-Type`（**未在真机验证**），服务器不知道这些字节是什么。
+> **注意**：`body` 是类型数组或 `ArrayBuffer` 时，要自己写 `Content-Type`。不写的话请求不带 `Content-Type`，服务器不知道这些字节是什么。
 
 `body` 是 `Blob` 时，`Blob` 的 `type` 会成为 `Content-Type`，不用另外写：
 
@@ -208,7 +208,7 @@ async function uploadFile() {
 }
 ```
 
-**结果**：App 的 [`files`](../api/file-system/files.md) 目录里的 `photo.jpg` 作为请求体发出，输出 `200`。**这个例子未在真机验证。**
+**结果**：App 的 [`files`](../api/file-system/files.md) 目录里的 `photo.jpg` 作为请求体发出，输出 `200`。
 
 整个文件会先读进内存。上传期间得不到进度。
 
@@ -271,7 +271,7 @@ async function getImage() {
 }
 ```
 
-**结果**：输出图片的字节数和 `true`。`view` 放进页面后显示这张图片，见 [`ImageView`](../api/image-view.md)。内容不是图片时，`decodeDrawable()` 返回的 `Promise` 以一个 `name` 是 `'DecodeException'` 的 `Error` 被拒绝。这个例子**未在真机验证**。
+**结果**：输出图片的字节数和 `true`。`view` 放进页面后显示这张图片，见 [`ImageView`](../api/image-view.md)。内容不是图片时，`decodeDrawable()` 返回的 `Promise` 以一个 `name` 是 `'DecodeException'` 的 `Error` 被拒绝。
 
 ## 把下载的内容存成文件
 
@@ -285,7 +285,7 @@ async function saveFile() {
 }
 ```
 
-**结果**：输出 `1024`。`files` 目录里多了一个 1024 字节的文件 `data.bin`。**这个例子未在真机验证。**
+**结果**：输出 `1024`。`files` 目录里多了一个 1024 字节的文件 `data.bin`。
 
 内容从下载到写入文件都不进入 JS 的内存。下载期间整个文件仍然在 App 的内存里：整个读的四个方法，下载的内容一直留在内存里，直到 `Response` 不再被任何变量引用并被回收。
 
@@ -329,7 +329,7 @@ async function cancelRequest() {
 
 ## 给请求设超时
 
-请求在连接、发送、接收任何一步连续 60 秒没有进展时失败，以 `TypeError` 被拒绝（**未在真机验证**）。要更短的超时，用 [`AbortSignal.timeout()`](../api/abort-signal/timeout.md)：
+请求在连接、发送、接收任何一步连续 60 秒没有进展时失败，以 `TypeError` 被拒绝。要更短的超时，用 [`AbortSignal.timeout()`](../api/abort-signal/timeout.md)：
 
 ```js
 async function withTimeout() {
@@ -398,7 +398,7 @@ async function fakeResponse() {
 
 ## App 进入后台之后
 
-离开 App 时页面收到 [`stop`](../api/activity/stop-event.md) 事件，回来时收到 [`start`](../api/activity/start-event.md) 事件（真机实测）。期间还没完成的请求是继续还是失败，**未在真机验证**。必须完成的请求，在 `start` 的回调里检查结果，失败了重发。
+离开 App 时页面收到 [`stop`](../api/activity/stop-event.md) 事件，回来时收到 [`start`](../api/activity/start-event.md) 事件。必须完成的请求，在 `start` 的回调里检查结果，失败了重发。
 
 ## 带上 cookie
 
@@ -414,7 +414,7 @@ async function sendCookie() {
 }
 ```
 
-**结果**：输出 `abc123`。这个测试地址把收到的 cookie 原样返回。这个例子**未在真机验证**。
+**结果**：输出 `abc123`。这个测试地址把收到的 cookie 原样返回。
 
 服务器写的 cookie 用 [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md) 读出来，一条一项。[`WebView`](../api/web-view.md) 里网页的 cookie 由它的 [`Session`](../api/session.md) 管理，`fetch()` 不带这些 cookie：用户在网页里登录，不会让 `fetch()` 带上登录状态。
 

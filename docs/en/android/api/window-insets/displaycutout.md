@@ -41,7 +41,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: In both portrait and landscape, the content of `root` isn't covered by the status bar, the navigation bar or the cutout. In landscape, the side with the cutout gets extra padding. **Not verified on a device.**
+**Effect**: In both portrait and landscape, the content of `root` isn't covered by the status bar, the navigation bar or the cutout. In landscape, the side with the cutout gets extra padding.
 
 ## Corresponding Android API
 

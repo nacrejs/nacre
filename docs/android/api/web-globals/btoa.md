@@ -46,7 +46,7 @@ console.log(btoa(binary));
 console.log(btoa('hello'));
 ```
 
-**结果**：输出 `SGn/`，然后 `aGVsbG8=`。**未在真机验证。**
+**结果**：输出 `SGn/`，然后 `aGVsbG8=`。
 
 ## 和 Web 的差别
 

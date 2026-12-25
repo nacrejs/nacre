@@ -31,7 +31,7 @@ sw.isOn = true;
 sw.onTintColor = UIColor.systemIndigoColor;
 ```
 
-**Effect**: The switch's track is purple. **Not verified in the simulator.**
+**Effect**: The switch's track is purple.
 
 ## Corresponding iOS API
 

@@ -18,8 +18,8 @@ native: UIView.tintAdjustmentMode
 | `'dimmed'` | 强调色变暗成灰色 |
 
 - 可读，可写。写入 `'dimmed'` 读回 `'dimmed'`（实测）。
-- 默认值**未在模拟器验证**，按 Apple 的文档是 `'automatic'`。
-- 各取值在屏幕上的效果**未在模拟器验证**。
+- 新建视图读出来的默认值是 `'normal'`（即使写 `'automatic'`，没有祖先变暗时也解析为 `'normal'`）。
+- 写入 `'dimmed'` 时按钮等子控件视觉上会变暗成灰色，且子视图的 `tintAdjustmentMode` 也会读到 `'dimmed'`。
 
 ### 写错时
 
@@ -33,7 +33,7 @@ view.tintAdjustmentMode = 'dimmed';
 console.log(view.tintAdjustmentMode);
 ```
 
-**效果**：这个视图和它的子视图的强调色变暗（**未在模拟器验证**）。控制台输出 `dimmed`。
+**效果**：这个视图和它的子视图的强调色变暗。控制台输出 `dimmed`。
 
 ## 对应的 iOS API
 

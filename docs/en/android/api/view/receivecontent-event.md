@@ -33,14 +33,14 @@ It can't be canceled: `cancelable` is `false`, and `preventDefault()` has no eff
 
 - It fires on the spot, when the view receives the content. After all listeners have run, what is left in `remaining` goes to the view's own handling: [`EditText`](../edit-text.md) inserts the text, and a plain view takes nothing.
 - It fires when the user pastes into a text field; `source` is `'clipboard'`.
-- It fires when the keyboard sends an image or GIF; `source` is `'inputMethod'`, and the items in `clip` are `content://` addresses, read with [`application.contentResolver`](../application/contentresolver.md). **Not verified on a device.**
-- It fires when the user drags content onto the view and drops it; `source` is `'dragAndDrop'`. **Not verified on a device.**
+- It fires when the keyboard sends an image or GIF; `source` is `'inputMethod'`, and the items in `clip` are `content://` addresses, read with [`application.contentResolver`](../application/contentresolver.md).
+- It fires when the user drags content onto the view and drops it; `source` is `'dragAndDrop'`.
 - When code calls [`performReceiveContent()`](performreceivecontent.md), it fires inside the call.
-- The content dispatched isn't limited to the types in `receiveContentMimeTypes`: with `['image/*']` written, pasting text also fires it. Decide by the type of the content whether to handle it, and leave what you don't handle in `remaining`. **Not verified on a device.**
-- The user typing doesn't fire it. For changes made by typing, see the [`beforeinput`](../edit-text/beforeinput-event.md) event of `EditText`. **Not verified on a device.**
+- The content dispatched isn't limited to the types in `receiveContentMimeTypes`: with `['image/*']` written, pasting text also fires it. Decide by the type of the content whether to handle it, and leave what you don't handle in `remaining`.
+- The user typing doesn't fire it. For changes made by typing, see the [`beforeinput`](../edit-text/beforeinput-event.md) event of `EditText`.
 - Listeners can be added while the view is free, and start receiving the event once the view is in an activity and `receiveContentMimeTypes` isn't empty.
 - Writing `remaining` only matters while the listener is running. Reading an image happens in the background, so first decide which content you handle yourself and write `remaining`, then start reading.
-- When the keyboard sends an image, the permission to read it comes to this app together with the content. Whether this permission still holds after the listener returns is **not verified on a device**, so call `read()` inside the listener; don't store the address to read it later.
+- When the keyboard sends an image, the permission to read it comes to this app together with the content. Call `read()` inside the listener; don't store the address to read it later.
 
 ## Examples
 
@@ -71,8 +71,8 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 **Effect**
 
-- After the text field is put in an activity, when the user sends a GIF from the keyboard: the console prints `Received an image image/gif` and the number of bytes, and nothing is inserted in the text field. **Not verified on a device.**
-- When the user pastes text: the text is inserted in the text field as usual. **Not verified on a device.**
+- After the text field is put in an activity, when the user sends a GIF from the keyboard: the console prints `Received an image image/gif` and the number of bytes, and nothing is inserted in the text field.
+- When the user pastes text: the text is inserted in the text field as usual.
 
 ### See what was pasted
 

@@ -48,8 +48,6 @@ This is the only name the system fires. Listening for other names doesn't throw:
 | `'cancel'` | Cancel. Its position is arranged by the system, not by the order buttons were added. At most one per alert. In an action sheet, tapping outside the menu is the same as tapping it; for what tapping outside does when an action sheet has none, see [When the alert closes](ui-alert-controller.md#when-the-alert-closes) |
 | `'destructive'` | The title is red, indicating the action deletes something or can't be undone |
 
-How the three styles look on screen is **not verified in the simulator**.
-
 ## Examples
 
 ```js
@@ -64,7 +62,7 @@ alert.addAction(UIAlertAction.actionWithTitle('Cancel', { style: 'cancel' }));
 alert.addAction(remove);
 ```
 
-**Effect** (**not verified in the simulator**): Once presented, the bottom of the alert has "Cancel" and a red "Delete". Tap "Delete": the alert disappears and the console prints `photo deleted`.
+**Effect**: Once presented, the bottom of the alert has "Cancel" and a red "Delete". Tap "Delete": the alert disappears and the console prints `photo deleted`.
 
 ## Corresponding iOS API
 

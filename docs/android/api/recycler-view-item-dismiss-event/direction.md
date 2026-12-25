@@ -22,7 +22,6 @@ native: "androidx.recyclerview.widget.ItemTouchHelper.Callback#onSwiped"
 
 - 只读。给它赋值抛 `TypeError`。
 - 列表派发 `itemdismiss` 时，是这一次划走的方向。在 Pixel 6（Android 17）上，往左划走报 `'left'`，往右划走报 `'right'`。
-- `swipeDirections` 里写的是 `'start'`、`'end'` 时，报的是哪个名字**未在真机验证**。
 - 用 [`new`](constructor.md) 创建时必传，检查是上面六个方向名之一。
 
 ## 示例

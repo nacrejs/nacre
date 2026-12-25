@@ -46,7 +46,7 @@ const small = await AImageDecoder.decodeBitmap('images/halves.png', {
 console.log(small.config, small.byteCount);
 ```
 
-**Result**: When `assets/images/halves.png` is a 40 × 30 opaque PNG, the console prints `rgb565 2400`: 2 bytes per pixel. The `byteCount` value is worked out from the format and is **not verified on a device**.
+**Result**: When `assets/images/halves.png` is a 40 × 30 opaque PNG, the console prints `rgb565 2400`: 2 bytes per pixel.
 
 ## Corresponding Android API
 

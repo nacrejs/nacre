@@ -22,7 +22,7 @@ It can't be canceled.
 ## When it is dispatched
 
 - Quick scale: it is dispatched when the second tap lifts. Measured on a Pixel 6 (Android 17), it is the last event of this scale.
-- Two-finger scale: it is dispatched when one finger lifts and only one is left. **Not verified on a device.**
+- Two-finger scale: it is dispatched when one finger lifts and only one is left.
 - Each [`scalebegin`](scalebegin-event.md) is followed by one `scaleend`.
 - It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
@@ -41,7 +41,7 @@ scaler.addEventListener('scaleend', () => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, scaling `photo` smaller than its original size and releasing makes it spring back to the original size in 0.2 seconds. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, scaling `photo` smaller than its original size and releasing makes it spring back to the original size in 0.2 seconds.
 
 ## Corresponding Android API
 

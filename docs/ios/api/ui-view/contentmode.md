@@ -17,9 +17,9 @@ native: UIView.contentMode
 | `'scaleAspectFit'` | 保持宽高比缩放，直到内容完整地放进视图。两边可能留空 |
 | `'scaleAspectFill'` | 保持宽高比缩放，直到内容盖满视图。超出的部分画在视图外面，要裁剪需设 `clipsToBounds = true` |
 | `'center'` | 不缩放，内容按原始大小居中 |
-| `'top'`、`'bottom'`、`'left'`、`'right'` | 不缩放，内容贴着对应的那条边，在另一个方向上居中。**未在模拟器验证** |
-| `'topLeft'`、`'topRight'`、`'bottomLeft'`、`'bottomRight'` | 不缩放，内容贴着对应的那个角。**未在模拟器验证** |
-| `'redraw'` | 视图大小变化时重新绘制内容，不做缩放。**未在模拟器验证** |
+| `'top'`、`'bottom'`、`'left'`、`'right'` | 不缩放，内容贴着对应的那条边，在另一个方向上居中 |
+| `'topLeft'`、`'topRight'`、`'bottomLeft'`、`'bottomRight'` | 不缩放，内容贴着对应的那个角 |
+| `'redraw'` | 视图大小变化时重新绘制内容，不做缩放 |
 
 - 可读，可写。
 - 默认值是 `'scaleToFill'`。

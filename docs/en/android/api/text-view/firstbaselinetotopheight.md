@@ -20,7 +20,7 @@ A number (0 or greater, which can be fractional), or `null`.
 - After [`textSize`](textsize.md) or [`typeface`](typeface.md) changes, the distance is still the number you wrote and doesn't need to be rewritten.
 - It follows [`fontScaling`](fontscaling.md): when that is `true` (the default), the distance scales with the system's font size together with the text size; when it is `false`, it is fixed dp.
 - What you read back is the number you wrote. For the actual position of the first line's baseline after layout, read [`baseline`](baseline.md); converted to screen pixels it is rounded, so it can differ from the number you wrote by less than 1 pixel.
-- When the distance you write is smaller than the height the typeface needs above the baseline anyway, the top padding is 0 and the baseline lands where the typeface itself puts it, lower than the number you wrote. **Not verified on a device.**
+- When the distance you write is smaller than the height the typeface needs above the baseline anyway, the top padding is 0 and the baseline lands where the typeface itself puts it, lower than the number you wrote.
 
 ### Invalid values
 

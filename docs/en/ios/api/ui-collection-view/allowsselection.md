@@ -29,7 +29,7 @@ const list = new UICollectionView(
 list.allowsSelection = false;
 ```
 
-**Effect**: tapping a row does nothing. **Not verified in the simulator.**
+**Effect**: tapping a row does nothing.
 
 ## Corresponding iOS API
 

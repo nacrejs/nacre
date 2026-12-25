@@ -21,11 +21,11 @@ captureDevicePointOfInterestForPoint(point)
 
 ### 返回值
 
-一个 [`CGPoint`](../cg-point.md)（实测），数值是 0 到 1 的比例，见[画面里的坐标](../av-capture-metadata-output.md#画面里的坐标)。
+一个 [`CGPoint`](../cg-point.md)，数值是 0 到 1 的比例，见[画面里的坐标](../av-capture-metadata-output.md#画面里的坐标)。
 
-实测：会话在取景、画面铺满 180 × 240 pt 的图层时，图层正中 `(90, 120)` 换算成 `(0.5, 0.5)`。
+例如，会话在取景、画面铺满 180 × 240 pt 的图层时，图层正中 `(90, 120)` 换算成 `(0.5, 0.5)`。
 
-结果取决于会话现在的画面，在会话开始取景之后再算。开始取景之前算出来的值**未在真机验证**。
+结果取决于会话现在的画面，在会话开始取景之后再算。
 
 反过来换算用 [`pointForCaptureDevicePointOfInterest()`](pointforcapturedevicepointofinterest.md)。
 
@@ -33,7 +33,7 @@ captureDevicePointOfInterestForPoint(point)
 
 **`TypeError`**
 
-- `point` 不是对象：`captureDevicePointOfInterestForPoint needs an object with all of: x, y`（实测传数时抛）。
+- `point` 不是对象：`captureDevicePointOfInterestForPoint needs an object with all of: x, y`。
 - 少了某个字段，或者某个字段不是有限数：`captureDevicePointOfInterestForPoint is missing …, or it is not a finite number`。
 
 ## 示例

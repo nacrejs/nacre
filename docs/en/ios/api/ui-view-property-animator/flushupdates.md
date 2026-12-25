@@ -20,7 +20,6 @@ The **`flushUpdates`** property determines whether, when the animation starts an
 - Defaults to `false` (measured).
 - Converted with `Boolean()` on write.
 - No event fires when it changes: only code changes it.
-- The difference between the two values comes from iOS's definition and is **not verified in the simulator**.
 
 ## Examples
 

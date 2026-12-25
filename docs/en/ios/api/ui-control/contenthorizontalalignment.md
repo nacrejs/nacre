@@ -22,7 +22,6 @@ A string, one of the following:
 
 - Readable and writable.
 - Defaults to `'center'`.
-- The visual effect of each value is **not verified in the simulator**.
 - A `UIControl` created directly displays no content of its own, so this property has no visible effect on it. Subviews added with `addSubview()` are not affected by it; their position is determined by constraints.
 
 ### Observing changes
@@ -46,7 +45,7 @@ wide.contentHorizontalAlignment = 'leading';
 wide.frame = { x: 20, y: 100, width: 300, height: 44 };
 ```
 
-**Effect**: The button is 300 pt wide, and the text sits against the button's left edge. Without this property, the text is in the center of the button. **The text position is not verified in the simulator.**
+**Effect**: The button is 300 pt wide, and the text sits against the button's left edge. Without this property, the text is in the center of the button.
 
 ## Corresponding iOS API
 

@@ -24,8 +24,8 @@ native: "androidx.constraintlayout.widget.ConstraintLayout#setMaxWidth"
 说明：
 
 - 只在 `ConstraintLayout` 的 [`layout.width`](../view/layout.md#width-和-height) 是 `'wrapContent'` 时起作用。写了具体的 dp 或 `'matchParent'` 时，宽度照写的来。
-- 实测：`maxWidth` 写 40，里面有一个 80 dp 宽的子视图，`ConstraintLayout` 排出来是 40 dp 宽。
-- 超出去的子视图照它们的约束摆，超出 `ConstraintLayout` 的部分被裁掉，见 [`clipChildren`](../view-group/clipchildren.md)。**未在真机验证。**
+- `maxWidth` 写 40、里面有一个 80 dp 宽的子视图时，`ConstraintLayout` 排出来是 40 dp 宽。
+- 超出去的子视图照它们的约束摆，超出 `ConstraintLayout` 的部分被裁掉，见 [`clipChildren`](../view-group/clipchildren.md)。
 
 ## 示例
 

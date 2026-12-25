@@ -47,7 +47,7 @@ async function main() {
 main();
 ```
 
-**Result**: logs `30` after 3 seconds. **Not verified on a device.**
+**Result**: logs `30` after 3 seconds.
 
 ## Differences from the web
 

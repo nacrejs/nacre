@@ -21,7 +21,6 @@ application.addEventListener('beforeterminate', (event) => { })
 
 - 系统即将结束 App 时派发。
 - App 在后台被系统结束时，这个事件不一定派发。所以不要靠它保存数据，保存数据用 [`background`](background-event.md)。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -31,7 +30,7 @@ application.addEventListener('beforeterminate', () => {
 });
 ```
 
-**效果**：系统结束 App 之前输出一行。**未在模拟器验证。**
+**效果**：系统结束 App 之前输出一行。
 
 ## 对应的 iOS API
 

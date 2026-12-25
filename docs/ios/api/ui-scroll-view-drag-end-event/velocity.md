@@ -12,7 +12,7 @@ native: UIScrollViewDragEndEvent.velocity
 [`CGPoint`](../cg-point.md)，单位是 [pt](../units.md) 每毫秒。
 
 - 只读。给它赋值抛 `TypeError`。
-- 正负号表示方向，和 `contentOffset` 变化的方向一致：`y` 为正时，内容往 `contentOffset.y` 增大的方向滑。**未用真实的手指验证。**
+- 正负号表示方向，和 `contentOffset` 变化的方向一致：`y` 为正时，内容往 `contentOffset.y` 增大的方向滑。
 - 松手时手指不动，是 `(0, 0)`。
 - 用 [`new`](constructor.md) 创建时没给，是 `null`。
 

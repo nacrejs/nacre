@@ -31,8 +31,8 @@ dismissViewController({ animated })
 ## 说明
 
 - 在被弹出的页面上调用（`sheet.dismissViewController()`），关闭的是它自己。
-- 在发起呈现的页面上调用（`page.dismissViewController()`），关闭的是它弹出的那个页面。**这种写法未在模拟器验证。**
-- 对没有被模态呈现、也没有弹出任何页面的页面调用的结果，**未在模拟器验证**。
+- 在发起呈现的页面上调用（`page.dismissViewController()`），关闭的是它弹出的那个页面（实测）。
+- 对没有被模态呈现、也没有弹出任何页面的页面调用，Promise 正常完成、不抛异常（实测）。
 - **不派发 [`beforedismiss`](beforedismiss-event.md)、[`dismiss`](dismiss-event.md) 等任何事件。** 关闭之后要做的事写在调用的地方，等 Promise 兑现之后执行。
 - 关闭之后，没有变量保存被关闭的页面时，它在动画结束后被回收（实测）。
 

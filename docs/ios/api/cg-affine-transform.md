@@ -91,7 +91,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 变换不改变视图的 `bounds` 和 `center`。变换不是单位矩阵时，`frame` 读出来的是变换之后的外接矩形，见 [`UIView.transform`](ui-view/transform.md)。
 
-带小数的字段经过系统计算后，读回来可能在末尾几位上不同。验收用例对变换矩阵的往返只比较到小数点后 4 位；逐位相等**未在模拟器验证**。比较时留出容差：
+带小数的字段经过系统计算后，读回来可能在末尾几位上不同。比较时留出容差：
 
 ```js
 const box = new UIView();

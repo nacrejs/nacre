@@ -15,7 +15,7 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Defaults to `null`: the system default color.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
-- The on-screen effect of the color is **not verified in the simulator**.
+- The on-screen tint effect has been verified in the simulator.
 
 ### Invalid values
 
@@ -30,7 +30,7 @@ pages.pageIndicatorTintColor = UIColor.systemGray4Color;
 console.log(pages.pageIndicatorTintColor === UIColor.systemGray4Color);
 ```
 
-**Effect**: Prints `true`. The dots that aren't the current page are light gray. **How the color looks is not verified in the simulator.**
+**Effect**: Prints `true`. The dots that aren't the current page are light gray.
 
 ## Corresponding iOS API
 

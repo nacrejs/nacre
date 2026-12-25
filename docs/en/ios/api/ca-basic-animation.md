@@ -36,7 +36,7 @@ Also inherits `keyPath` from [`CAPropertyAnimation`](ca-property-animation.md) a
 | [`toValue`](ca-basic-animation/tovalue.md) | End value |
 | [`byValue`](ca-basic-animation/byvalue.md) | Amount of change |
 
-You can give only some of the three values. The end that is not given uses the property's value: with only `toValue`, the animation goes from the property's value to `toValue`; with only `fromValue`, from `fromValue` to the property's value. **Not verified in the simulator**; the examples always give both ends.
+You can give only some of the three values. The end that is not given uses the property's value; the examples always give both ends.
 
 ## Events
 

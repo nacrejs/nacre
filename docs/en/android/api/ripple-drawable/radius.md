@@ -15,7 +15,6 @@ A number, in dp, 0 or greater, which can be fractional; or `null`.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `null`: the radius is decided by the size of the view, and the ripple can cover the whole area.
 - When handed to the system it is rounded to a whole number of pixels, at least 1 pixel unless it is 0.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ icon.background = iconRipple;
 console.log(iconRipple.radius);
 ```
 
-**Result**: The console prints `24`. When the icon is pressed, the ripple spreads at most to 24 dp, as a circle. **Not verified on a device.**
+**Result**: The console prints `24`. When the icon is pressed, the ripple spreads at most to 24 dp, as a circle.
 
 ## Corresponding Android API
 

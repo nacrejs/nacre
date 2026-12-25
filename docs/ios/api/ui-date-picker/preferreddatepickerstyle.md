@@ -21,7 +21,7 @@ native: UIDatePicker.preferredDatePickerStyle
 - 可读，可写。
 - 默认值是 `'automatic'`。
 - [`datePickerMode`](datepickermode.md) 是 `'countDownTimer'` 或 `'yearAndMonth'` 时，只能写 `'wheels'` 或 `'automatic'`。
-- 尺寸是 iOS 27.2 上的实测值。各样式在屏幕上的样子**未在模拟器验证**。
+- 尺寸是 iOS 27.2 上的实测值。
 
 ### 写错时
 
@@ -40,7 +40,7 @@ picker.preferredDatePickerStyle = 'inline';
 console.log(picker.datePickerStyle);
 ```
 
-**效果**：输出 `inline`。页面上直接显示一整块月历，不用点开。**月历的样子未在模拟器验证。**
+**效果**：输出 `inline`。页面上直接显示一整块月历，不用点开。
 
 ## 对应的 iOS API
 

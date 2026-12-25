@@ -18,7 +18,6 @@ A string:
 | `'none'` | There is no edge; the back button was pressed |
 
 - Read-only. Assigning to it throws `TypeError`.
-- `'left'` and `'none'` have been verified on a Pixel 6 (Android 17); `'right'` is **not verified on a device**.
 
 ## Examples
 

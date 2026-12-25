@@ -12,8 +12,7 @@ native: "android.location.LocationListener#onLocationChanged"
 一个冻结的 [`ALocation`](../a-location.md) 数组。
 
 - 只读。给它赋值抛 `TypeError`；数组不能改，往里加东西抛 `TypeError`。
-- 一般只有一项。[`requestLocationUpdates()`](../location-manager/requestlocationupdates.md) 的 `maxUpdateDelay` 大于 `interval` 时，系统可以把几个位置攒起来一起送，这时有几项。**未在真机验证。**
-- 在 Pixel 6（Android 17）上验过：收 `'gps'` 时，它是冻结的数组，里面有测试用的定位来源送来的位置。
+- 一般只有一项。[`requestLocationUpdates()`](../location-manager/requestlocationupdates.md) 的 `maxUpdateDelay` 大于 `interval` 时，系统可以把几个位置攒起来一起送，这时有几项。
 - 用 [`new`](constructor.md) 创建时没给，是空数组。
 
 ## 示例

@@ -17,7 +17,7 @@ setTitle(value, { forState })
 
 **`value`**
 
-要显示的文字，字符串。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。**传 `null` 的效果未在模拟器验证。**
+要显示的文字，字符串。传 `null` 去掉这几个状态的设置，它们回到使用 `normal` 的。
 
 **`options.forState`**
 

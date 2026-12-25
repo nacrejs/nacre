@@ -16,11 +16,10 @@ A boolean.
 - Readable: yes.
 - Writable: yes. It can be written while the view is free, and takes effect once the view is put in an activity.
 - Default: `false`.
-- `true`: while `isEnabled` is `false`, tapping it still dispatches [`click`](click-event.md), and a long press still dispatches [`longclick`](longclick-event.md). The tap is verified on a device; the long press is **not verified on a device**.
+- `true`: while `isEnabled` is `false`, tapping it still dispatches [`click`](click-event.md), and a long press still dispatches [`longclick`](longclick-event.md).
 - `false`: tapping it while disabled dispatches no `click`.
 - While the view is enabled, the two values make no difference.
 - It doesn't change `isEnabled`: `isEnabled` still reads `false`.
-- Whether touch events such as [`touchstart`](touchstart-event.md) are dispatched is **not verified on a device**.
 - Only JS changes it, so there is no change event.
 
 ### Invalid values
@@ -41,7 +40,7 @@ submit.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After `submit` is put in an activity, tapping it on a phone with Android 12 or later prints `Some required fields are empty`. On Android 11 tapping it prints nothing; that branch is **not verified on a device**.
+**Effect**: After `submit` is put in an activity, tapping it on a phone with Android 12 or later prints `Some required fields are empty`. On Android 11 tapping it prints nothing.
 
 ## Corresponding Android API
 

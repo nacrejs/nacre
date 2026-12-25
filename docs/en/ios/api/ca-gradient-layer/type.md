@@ -20,7 +20,6 @@ A string:
 - Readable and writable.
 - Defaults to `'axial'`.
 - For what `startPoint` and `endPoint` mean with each value, see [Unit coordinates](../ca-gradient-layer.md#unit-coordinates).
-- How `'radial'` and `'conic'` look when drawn is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -40,7 +39,7 @@ gradient.endPoint = new CGPoint(1, 1);
 console.log(gradient.type);
 ```
 
-**Result**: the console prints `radial`. The colors change outward from the center of the layer; **not verified in the simulator**.
+**Result**: the console prints `radial`.
 
 ## Corresponding iOS API
 

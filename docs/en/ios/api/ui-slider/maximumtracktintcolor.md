@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.maximumTrackTintColor = UIColor.systemGrayColor;
 ```
 
-**Effect**: The track to the right of the thumb is gray. **Not verified in the simulator.**
+**Effect**: The track to the right of the thumb is gray.
 
 ## Corresponding iOS API
 

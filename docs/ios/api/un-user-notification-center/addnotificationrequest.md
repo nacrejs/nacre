@@ -25,7 +25,7 @@ addNotificationRequest(request)
 
 - 标识和已有的一条相同时，替换那一条。
 - 系统对一个 App 同时保管的「还没到」的通知有数量上限，Apple 的文档没有给出这个数。
-- 用户没有允许通知时，Promise 被拒绝，`name` 是 `'NotAllowedError'`。**未在模拟器验证。**
+- 用户没有允许通知时，Promise 被拒绝，`name` 是 `'NotAllowedError'`。
 - 其他被拒绝的情况见[错误](../un-user-notification-center.md#错误)。
 
 ### 异常
@@ -53,7 +53,7 @@ try {
 }
 ```
 
-**效果**（**未在模拟器验证**）：不带 `trigger`，通知立刻送达，控制台输出 `交给系统了`。App 在前台时显不显示看 [`foregroundPresentationOptions`](foregroundpresentationoptions.md)。用户没有允许通知时输出 `没发出去：NotAllowedError`。
+**效果**：不带 `trigger`，通知立刻送达，控制台输出 `交给系统了`。App 在前台时显不显示看 [`foregroundPresentationOptions`](foregroundpresentationoptions.md)。用户没有允许通知时输出 `没发出去：NotAllowedError`。
 
 ## 对应的 iOS API
 

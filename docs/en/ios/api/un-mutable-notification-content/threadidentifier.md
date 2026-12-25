@@ -13,7 +13,6 @@ A string.
 
 - Readable and writable.
 - The default is `''`: not specified, grouped by app.
-- How groups look on screen is **not verified in the simulator**.
 - The content is copied when a request is created. Changing this property after the request is created does not change requests already created.
 - Only the app itself can change it; there is no change notification.
 
@@ -31,7 +30,7 @@ content.title = 'Alex: What should we have for dinner?';
 content.threadIdentifier = 'chat-alex';
 ```
 
-**Effect**: Notifications from the same conversation stack into one group in Notification Center (**not verified in the simulator**).
+**Effect**: Notifications from the same conversation stack into one group in Notification Center.
 
 ## Corresponding iOS API
 

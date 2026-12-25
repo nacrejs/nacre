@@ -23,7 +23,6 @@ One of the strings below, or `null`:
 - Writable: yes. It can be written while the view is free.
 - Default: `null`.
 - Text doesn't fit only when the number of lines is limited: use it together with [`maxLines`](maxlines.md).
-- The on-screen effect of each value is **not verified on a device**.
 
 ### Invalid values
 
@@ -38,7 +37,7 @@ name.maxLines = 1;
 name.ellipsize = 'end';
 ```
 
-**Effect**: After being put in an activity, only one line is shown, ending in `…`. **Not verified on a device.**
+**Effect**: After being put in an activity, only one line is shown, ending in `…`.
 
 ```js
 const path = new TextView();
@@ -47,7 +46,7 @@ path.maxLines = 1;
 path.ellipsize = 'middle';
 ```
 
-**Effect**: Only one line is shown, the middle part is replaced with `…`, and both the leading directories and the trailing file name are visible. **Not verified on a device.**
+**Effect**: Only one line is shown, the middle part is replaced with `…`, and both the leading directories and the trailing file name are visible.
 
 ## Corresponding Android API
 

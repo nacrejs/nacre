@@ -17,7 +17,6 @@ native: "androidx.recyclerview.widget.StaggeredGridLayoutManager#setReverseLayou
 - `false`：竖着排时从上往下排。
 - `true`：竖着排时从下往上排。
 - 用着它的列表在页面上时，改了马上重新排。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

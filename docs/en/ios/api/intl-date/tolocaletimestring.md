@@ -49,7 +49,7 @@ const moment = new Date(Date.UTC(2026, 10, 15, 15, 5, 9));
 console.log(moment.toLocaleTimeString('en-US', { timeZone: 'UTC' }));
 ```
 
-**Result**: the console prints `3:05:09 PM`. **This output is not verified in the simulator**; this method without fields has been compared against a web page in the acceptance tests, using a different moment.
+**Result**: the console prints `3:05:09 PM`.
 
 ## Differences from the web
 

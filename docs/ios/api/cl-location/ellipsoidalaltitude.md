@@ -13,7 +13,6 @@ native: CLLocation.ellipsoidalAltitude
 
 - 只读。给它赋值抛 `TypeError`。
 - 系统量不出海拔时是 `null`，和 [`altitude`](altitude.md)、[`verticalAccuracy`](verticalaccuracy.md) 一起是 `null`。
-- 海拔有值的情况**未在模拟器验证**。
 
 ## 示例
 

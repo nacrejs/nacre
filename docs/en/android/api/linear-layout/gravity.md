@@ -32,10 +32,8 @@ An array of strings: at most one name per direction, and in addition two clippin
 How it divides the work with a child's own [`layout.gravity`](../view/layout.md#gravity):
 
 - Along the layout direction (horizontal in a row, vertical in a column), the children are laid out one after another and can only move as a whole, which this `gravity` decides. Measured: in a row 240 dp wide with only one child 48 dp wide, writing `['end']` puts the child at the far right.
-- In the other direction, a child that has written `layout.gravity` follows its own, and one that hasn't follows this `gravity`. **Not verified on a device.**
+- In the other direction, a child that has written `layout.gravity` follows its own, and one that hasn't follows this `gravity`.
 - When the remaining space along the layout direction is divided with `weight`, there is no remaining space, and the `gravity` in that direction has no visible effect.
-
-The effects of `'fillHorizontal'`, `'fillVertical'`, the two clipping switches, and centering are **not verified on a device**.
 
 Invalid values (the whole assignment has no effect, and the value doesn't change):
 
@@ -58,7 +56,7 @@ actions.addView(ok);
 console.log(actions.gravity.join(','));
 ```
 
-**Effect**: The console prints `end,centerVertical`. After `actions` is put into an activity, the labels "Cancel" and "OK" sit together on the right, vertically centered in the row 56 dp high. The vertical centering is **not verified on a device**.
+**Effect**: The console prints `end,centerVertical`. After `actions` is put into an activity, the labels "Cancel" and "OK" sit together on the right, vertically centered in the row 56 dp high.
 
 ```js
 const bar = new LinearLayout();

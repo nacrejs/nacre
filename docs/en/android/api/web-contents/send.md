@@ -68,7 +68,7 @@ ipcRenderer.on('theme', (event, name, options) => {
 });
 ```
 
-**Effect**: After each load finishes, the web page's `<html>` has `data-theme="dark"` and the font size is enlarged to 120%. **Not verified on a device**.
+**Effect**: After each load finishes, the web page's `<html>` has `data-theme="dark"` and the font size is enlarged to 120%.
 
 Convert values such as dates yourself first:
 

@@ -52,7 +52,7 @@ console.log(row.subviews.length);
 **Result**
 
 - Prints `2`, `true`, `3` in order.
-- The red and teal blocks split the whole row. The orange block is still in the view hierarchy, but the stack view no longer positions it. **Where the orange block is shown at this point is not verified in the simulator.**
+- The red and teal blocks split the whole row. The orange block is still in the view hierarchy, but the stack view no longer positions it.
 
 ## Corresponding iOS API
 

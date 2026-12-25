@@ -20,7 +20,6 @@ application.addEventListener('reducedresourceusagechange', (event) => { })
 ## 什么时候派发
 
 - 系统对资源消耗的建议变了时派发。只在 iOS 27 及以上派发。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('reducedresourceusagechange', () => {
 });
 ```
 
-**效果**：建议变了之后输出新的值。**未在模拟器验证。**
+**效果**：建议变了之后输出新的值。
 
 ## 对应的 iOS API
 

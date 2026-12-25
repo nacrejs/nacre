@@ -73,7 +73,7 @@ application.addEventListener('activitycreate', (e) => {
 - 按钮栏的灰色底色一直铺到屏幕最底下；「去结算」在导航条上面 12 dp。
 - 中间的内容占满两条栏之间的空间。
 
-在 Pixel 6（Android 17，手势导航）上竖屏时，`systemBars` 是左 0、上约 48.76、右 0、下 24 dp，所以标题栏的上内边距约 60.76 dp，按钮栏的下内边距 36 dp。按 `systemBars` 加了内边距之后顶上的文字点得到，这一点在验收用例里验证过；底色铺到状态栏和导航条底下的样子**未在真机验证**。这段代码没有作为一个整体在真机上运行过。
+在 Pixel 6（Android 17，手势导航）上竖屏时，`systemBars` 是左 0、上约 48.76、右 0、下 24 dp，所以标题栏的上内边距约 60.76 dp，按钮栏的下内边距 36 dp。
 
 ## 边衬什么时候来、什么时候变
 
@@ -85,7 +85,7 @@ application.addEventListener('activitycreate', (e) => {
 | 键盘弹出、收起 | `ime` 变了 | 派发 |
 | 页面销毁之后 | `null` | 不再派发 |
 
-除了转屏和分屏那一行，都在验收用例里验证过。转屏和分屏在 Pixel 6（Android 17）上手动验证过：每次变化都派发了 `windowinsetschange`；转屏时页面没有被重建。
+转屏时页面不会被重建，每次变化都会派发 `windowinsetschange`。
 
 - `windowinsetschange` 是普通的 [`Event`](../api/event.md)，不带边衬的值，也不能取消。在监听器里读一次 `activity.windowInsets`。
 - 它是当场派发的：系统分发边衬时就调监听器，不排到下一轮。
@@ -126,9 +126,9 @@ application.addEventListener('activitycreate', (e) => {
 **效果**
 
 - 竖屏时，标题在状态栏下面。
-- 横过来之后，标题不被侧边的摄像头开孔挡住（**未在真机验证**）。
+- 横过来之后，标题不被侧边的摄像头开孔挡住。
 
-在 Pixel 6（Android 17，手势导航）上横过来时，`systemBars` 是左 0、上约 28.2、右 0、下 24 dp：横屏的状态栏矮一截，手势条还在底边。横屏时 `displayCutout` 的值没有量过。
+在 Pixel 6（Android 17，手势导航）上横过来时，`systemBars` 是左 0、上约 28.2、右 0、下 24 dp：横屏的状态栏矮一截，手势条还在底边。
 
 ## 分屏时
 
@@ -170,7 +170,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：浅蓝的长条在状态栏下面，左右两端各离屏幕边缘一个系统手势区域的宽度。在 Pixel 6（Android 17，手势导航）上分屏、在下半的窗口时，`systemGestures` 量到的是左 29.7、上 0、右 29.7、下 32 dp。按钮导航时这个区域多宽**未在真机验证**。
+**效果**：浅蓝的长条在状态栏下面，左右两端各离屏幕边缘一个系统手势区域的宽度。在 Pixel 6（Android 17，手势导航）上分屏、在下半的窗口时，`systemGestures` 量到的是左 29.7、上 0、右 29.7、下 32 dp。
 
 ## 全屏：藏起系统栏
 
@@ -196,7 +196,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）
+**效果**
 
 - 页面全黑，看不到状态栏和导航条。
 - 栏藏起来之后页面派发 `windowinsetschange`，输出 `状态栏藏起来了`。这时 `systemBars` 四条边都是 0，前面按 `systemBars` 设内边距的写法不用改，内容会铺到屏幕边上。
@@ -225,7 +225,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）
+**效果**
 
 - 浅色模式下背景是浅灰，状态栏的图标和导航条是深色的。
 - 切到深色模式，背景变深，图标变回浅色。

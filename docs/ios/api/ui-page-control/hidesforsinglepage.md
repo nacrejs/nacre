@@ -19,7 +19,6 @@ native: UIPageControl.hidesForSinglePage
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 JS 的真假值转换。
-- 两种取值在屏幕上的效果**未在模拟器验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ pages.hidesForSinglePage = true;
 pages.numberOfPages = 1;
 ```
 
-**效果**：页码不显示。把 `numberOfPages` 改成 2，它又出现。**未在模拟器验证。**
+**效果**：只有 1 页时不显示；把 `numberOfPages` 改成 2 及以上后会重新出现。
 
 ## 对应的 iOS API
 

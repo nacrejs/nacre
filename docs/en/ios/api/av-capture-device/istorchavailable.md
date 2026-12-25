@@ -12,7 +12,7 @@ The **`isTorchAvailable`** property indicates whether this camera's torch can be
 A boolean.
 
 - `true`: it can be used now.
-- `false`: it can't be used now. A camera without a torch is always `false`; for one with a torch, the system temporarily disables it when the device gets too hot, and it's `false` then too. How this value changes as the device heats up is **not verified on a device**.
+- `false`: it can't be used now. A camera without a torch is always `false`; for one with a torch, the system temporarily disables it when the device gets too hot, and it's `false` then too.
 - Read-only. Assigning to it throws `TypeError`.
 - The system changes it, and there is no event when it changes. Read it again right before turning on the torch.
 

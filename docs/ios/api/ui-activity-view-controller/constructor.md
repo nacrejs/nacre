@@ -26,7 +26,7 @@ new UIActivityViewController(activityItems)
 | [`UIImage`](../ui-image.md) | 一张图片 |
 
 - 数字、布尔值按字符串处理，`5` 等于 `'5'`。
-- 数组可以是空的，系统不拒绝；这时面板里有什么**未在模拟器验证**。
+- 数组可以是空的，系统不拒绝。
 
 ### 返回值
 

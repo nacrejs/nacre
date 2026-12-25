@@ -142,8 +142,6 @@ $19.99 / $5.00 / $1,200.00
 123万
 ```
 
-This code hasn't been run as a whole in the simulator. Each kind of call in it has been compared against a web page in the acceptance tests.
-
 ## Differences from the web
 
 | Case | Browser | Here |

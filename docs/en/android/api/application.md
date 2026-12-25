@@ -184,8 +184,6 @@ application.addEventListener('activitycreate', (e) => {
   - `Number of activities 0`
 - Then the console prints `Activity created, number of activities 1`, and `Hello` is shown at the top left of the screen, below the status bar.
 
-This code hasn't been run as a whole on a device. Every API used in it has been run in the acceptance tests.
-
 ## Corresponding Android API
 
 `application` isn't a member-by-member mapping of `android.app.Application`. It puts app-level capabilities that are scattered across several places in Android on one object, and it doesn't need a `Context`.

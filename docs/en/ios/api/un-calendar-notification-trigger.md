@@ -48,7 +48,7 @@ const everyMorning = UNCalendarNotificationTrigger.triggerWithDateMatchingCompon
 console.log(JSON.stringify(everyMorning.dateComponents));
 ```
 
-**Result**: Prints `{"hour":8,"minute":30}`. A request created with it is delivered at 8:30 every day (**not verified in the simulator**).
+**Result**: Prints `{"hour":8,"minute":30}`. A request created with it is delivered at 8:30 every day.
 
 ## Corresponding iOS API
 

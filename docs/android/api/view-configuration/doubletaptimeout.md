@@ -15,7 +15,7 @@ native: "android.view.ViewConfiguration#getDoubleTapTimeout"
 - 可写：否。给它赋值抛 `TypeError`。
 - 不需要页面，什么时候都能读。
 - 轻点一下之后，过了这个时间还没有第二下，[`GestureDetector`](../gesture-detector.md) 派发 [`singletapconfirmed`](../gesture-detector/singletapconfirmed-event.md)。
-- 在 Pixel 6（Android 17）上是 `300`。别的设备上的值**未在真机验证**。
+- 在 Pixel 6（Android 17）上是 `300`。
 
 ## 示例
 

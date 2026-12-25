@@ -62,7 +62,7 @@ native: "android.view.accessibility.AccessibilityNodeInfo#addAction"
 - 默认值：空数组。
 - 写一次换掉整张表；写空数组是清空。
 - 视图自己就有的操作（能点的视图有 `'click'`）不写也在。写进表里只是换掉读屏念的词。
-- 拿掉的操作只是读屏不提供了，视图照样会做：代码调 [`performAccessibilityAction()`](performaccessibilityaction.md) 照样做得成，手指点也照样派发 [`click`](click-event.md)。拿掉 `'click'`、`'longClick'`、`'contextClick'` 时，读屏也不再把视图当成能点、能长按、能打开上下文菜单的；拿掉了全部滚动的操作（`'scrollForward'`、`'scrollBackward'`、四个方向、四个翻页、`'scrollToPosition'`、`'scrollInDirection'`）时，读屏也不再把它当成能滚的。这几样在 Pixel 6（Android 17）的读屏结构里验过。
+- 拿掉的操作只是读屏不提供了，视图照样会做：代码调 [`performAccessibilityAction()`](performaccessibilityaction.md) 照样做得成，手指点也照样派发 [`click`](click-event.md)。拿掉 `'click'`、`'longClick'`、`'contextClick'` 时，读屏也不再把视图当成能点、能长按、能打开上下文菜单的；拿掉了全部滚动的操作（`'scrollForward'`、`'scrollBackward'`、四个方向、四个翻页、`'scrollToPosition'`、`'scrollInDirection'`）时，读屏也不再把它当成能滚的。
 - 拿掉一个视图本来就没有的操作，什么都不发生。
 - 表里的标准操作视图本来不会做（比如普通的视图上的 `'expand'`），App 要监听 [`accessibilityaction`](accessibilityaction-event.md) 自己做，并调 `preventDefault()` 告诉系统已经做了。
 - 同一张表里，同一个标准名、同一个自定义名只能出现一次，加上和拿掉也算同一个名字。标准名和自定义名一样不算重复。
@@ -124,7 +124,7 @@ banner.addEventListener('click', () => console.log('点了'));
 banner.accessibilityActions = [{ action: 'click', remove: true }];
 ```
 
-**效果**：手指点这一行，控制台照样输出「点了」；读屏不再提示「点两下即可激活」，读屏结构里它也不再是能点的。读屏念出来的样子**未在真机验证**。
+**效果**：手指点这一行，控制台照样输出「点了」；读屏不再提示「点两下即可激活」，读屏结构里它也不再是能点的。
 
 ## 对应的 Android API
 

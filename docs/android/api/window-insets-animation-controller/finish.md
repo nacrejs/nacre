@@ -40,7 +40,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 ctrl.finish(true);
 ```
 
-**结果**：结束控制并停在软键盘完全显示的状态，之后派发 [`finish`](finish-event.md) 事件。**未在真机验证。**
+**结果**：结束控制并停在软键盘完全显示的状态，之后派发 [`finish`](finish-event.md) 事件。
 
 ## 对应的 Android API
 

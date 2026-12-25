@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-If the list is modified during iteration, the iteration still covers the list as it was at the start. **Not verified in the simulator.**
+If the list is modified during iteration, the iteration still covers the list as it was at the start.
 
 ## Examples
 
@@ -36,7 +36,7 @@ const q = new URLSearchParams('a=1&b=2&a=3');
 console.log(Array.from(q.values()));
 ```
 
-**Result**: logs `['1', '2', '3']`. **Not verified in the simulator.**
+**Result**: logs `['1', '2', '3']`.
 
 ## Differences from the web
 

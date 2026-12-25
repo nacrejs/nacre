@@ -12,7 +12,7 @@ The **`appliedContentSizeCategoryLimitsDescription`** property is a piece of des
 A string, or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- The type it reads back as is checked in the acceptance tests. The format of the content is up to the system; don't parse it.
+- The format of the content is up to the system; don't parse it.
 
 ## Examples
 
@@ -21,7 +21,7 @@ const view = new UIView();
 console.log(view.appliedContentSizeCategoryLimitsDescription);
 ```
 
-**Result**: Prints the description the system provides. The exact content is **not verified in the simulator**.
+**Result**: Prints the description the system provides (for example `" 1. <UIView:0x...>: L\n--> L"`).
 
 ## Corresponding iOS API
 

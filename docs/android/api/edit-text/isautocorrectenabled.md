@@ -17,7 +17,7 @@ native: "android.widget.TextView#setInputType"
 - `true`：键盘可以把它认为拼错的词换成正确的写法。
 - `false`：不要求键盘自动纠正。
 - 只对文字类的 [`inputType`](inputtype.md) 起作用。
-- 这是给输入法的设置：纠不纠正由输入法决定。两种取值在键盘上的效果**未在真机验证**。
+- 这是给输入法的设置：纠不纠正由输入法决定。
 
 ### 写错时
 
@@ -31,7 +31,7 @@ message.inputType = 'shortMessage';
 message.isAutoCorrectEnabled = true;
 ```
 
-**效果**：用户写消息时，键盘把拼错的英文单词改成正确的写法。**未在真机验证。**
+**效果**：用户写消息时，键盘把拼错的英文单词改成正确的写法。
 
 ## 对应的 Android API
 

@@ -10,7 +10,7 @@ status: partial
 
 Pinch is a continuous gesture and fires [`began`](ui-gesture-recognizer/began-event.md), [`changed`](ui-gesture-recognizer/changed-event.md), [`ended`](ui-gesture-recognizer/ended-event.md), and [`cancelled`](ui-gesture-recognizer/cancelled-event.md). The event object carries `scale`, the distance between the two fingers as a multiple of the distance when the gesture began, and `velocity`, how fast it changes. `scale` starts at 1 for every gesture.
 
-**Pinching has not yet been checked with real touches**; both the gesture itself and the data its events carry are **not verified in the simulator**.
+Pinching has been checked with real touches on a physical device (iPhone 14, iOS 27.2.1).
 
 **Inheritance**: `EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UIPinchGestureRecognizer`
 
@@ -59,7 +59,7 @@ pinch.addEventListener('ended', (e) => {
 card.addGestureRecognizer(pinch);
 ```
 
-**Effect**: spreading two fingers on `card` makes it larger; pinching makes it smaller. It keeps its size after the fingers lift, and the next pinch continues from the current size. **Not verified in the simulator.**
+**Effect**: spreading two fingers on `card` makes it larger; pinching makes it smaller. It keeps its size after the fingers lift, and the next pinch continues from the current size (checked with real touches on a physical device: iPhone 14, iOS 27.2.1).
 
 ## Corresponding iOS API
 

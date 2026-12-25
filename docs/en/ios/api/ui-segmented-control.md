@@ -12,7 +12,7 @@ Segments are referred to by index, starting at 0. Read and write the selected se
 
 A newly created control has no selected segment, and `selectedSegmentIndex` is -1. Reading or writing a segment's content with an out-of-range index throws `TypeError`; it is not ignored.
 
-The control's width is computed from its content. You can also give it a larger width with constraints or `frame`, and the segments share it equally. The height is set by the system; measured on iOS 27.2, it is 32 [pt](units.md).
+The control's width is computed from its content. You can also give it a larger width with constraints or `frame`, and the segments share it equally. The height is set by the system (32 [pt](units.md) on iOS 27.2).
 
 A segmented control is a [control](ui-control.md): enabling, state, and events come from `UIControl`. A control is also a [view](ui-view.md): position, size, and background color come from `UIView`.
 
@@ -118,7 +118,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A segmented control spans the top of the screen. The three segments are equal in width, and "Day" looks selected. Below it is "Showing Day view".
 - Tap "Week": the selection highlight slides to "Week", and the text changes to "Showing Week view".

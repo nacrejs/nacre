@@ -32,7 +32,6 @@ An array of strings. Each direction takes at most one name, and you can add two 
 - When only one direction is written, the other direction is the system default: start horizontally, top vertically.
 - `[]` means both directions use the system default.
 - How multi-line text is aligned within a line is also affected by [`textAlignment`](../view/textalignment.md). When it is the default `'gravity'`, it follows the horizontal direction here.
-- The on-screen effect of each name is **not verified on a device**.
 
 ### Invalid values
 

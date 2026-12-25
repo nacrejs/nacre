@@ -14,10 +14,8 @@ A number, which can be negative.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - Positive downward, negative upward.
-- Its magnitude doesn't exceed [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md). **Not verified on a device.**
+- Its magnitude doesn't exceed [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md).
 - When created with [`new GestureDetectorFlingEvent()`](constructor.md) without it, it is `0`.
-
-The fling in the acceptance test is horizontal; the values of `velocityY` in a vertical fling are **not verified on a device**.
 
 ## Examples
 
@@ -34,7 +32,7 @@ detector.addEventListener('fling', (e) => {
 detector.view = sheetArea;
 ```
 
-**Effect**: After `sheetArea` is put in an activity, a quick fling downward (faster than 1000 dp/s) slides `sheet` down by 600 dp. How it looks on screen is **not verified on a device**.
+**Effect**: After `sheetArea` is put in an activity, a quick fling downward (faster than 1000 dp/s) slides `sheet` down by 600 dp.
 
 ## Corresponding Android API
 

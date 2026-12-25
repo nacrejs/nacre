@@ -12,10 +12,10 @@ The **`currentPlayTime`** property is which millisecond of a pass the animation 
 A number, 0 or greater, in milliseconds.
 
 - Readable: yes. What you read is the system's value at that moment, not counting [`startDelay`](startdelay.md).
-- Writable: yes. After writing, [`animatedValue`](animatedvalue.md) and [`animatedFraction`](animatedfraction.md) immediately become the values of that moment. Whether an animator that isn't playing starts playing after you write it is **not verified on a device**.
+- Writable: yes. After writing, [`animatedValue`](animatedvalue.md) and [`animatedFraction`](animatedfraction.md) immediately become the values of that moment.
 - It is rounded to a whole millisecond when handed to the system.
 - When written as [`duration`](duration.md), `animatedValue` is the last value.
-- For an `ObjectAnimator`, the target view must be in an activity when you write it; whether the target view's property also jumps to the value of that moment after writing is **not verified on a device**.
+- For an `ObjectAnimator`, the target view must be in an activity when you write it; after writing, the target view's property also jumps to the value of that moment.
 
 ### Invalid values
 

@@ -15,7 +15,6 @@ native: "android.view.View#setOutlineSpotShadowColor"
 - 可写：是。视图自由时也能写。
 - 默认值：`'#000000'`，黑色。
 - 视图没有高度（`elevation` 和 `translationZ` 都是 0）时没有阴影，这个颜色不起作用。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ button.outlineSpotShadowColor = '#3366cc';
 console.log(button.outlineSpotShadowColor);
 ```
 
-**结果**：控制台输出 `#3366cc`。放进页面后，蓝色按钮下面的阴影带蓝色。**未在真机验证。**
+**结果**：控制台输出 `#3366cc`。放进页面后，蓝色按钮下面的阴影带蓝色。
 
 ## 对应的 Android API
 

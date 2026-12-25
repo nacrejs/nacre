@@ -21,7 +21,7 @@ None.
 
 A new `CNContactPickerViewController`. Each call returns a new object. It hasn't been presented yet (`presentingViewController` is `null`), and [`displayedPropertyKeys`](displayedpropertykeys.md) is `null`.
 
-Each picker is used once. What happens if you present it a second time after using it is not verified; create a new one every time.
+Each picker is used once; create a new one every time.
 
 ### Exceptions
 

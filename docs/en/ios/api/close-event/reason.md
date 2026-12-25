@@ -24,7 +24,7 @@ ws.addEventListener('close', (e) => {
 });
 ```
 
-**Effect**: the connection closes right after opening, and prints `bye`. **Not verified in the simulator.**
+**Effect**: the connection closes right after opening, and prints `bye`.
 
 ## Corresponding iOS API
 

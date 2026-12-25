@@ -13,7 +13,7 @@ type: reference
 - 可读，可写。
 - 默认值是 `1048576`（1 MB）。
 - 文本消息按 UTF-8 编码后的字节数算。
-- 收到的消息超过这个长度时，这条消息不派发 [`message`](message-event.md)，连接断开：先派发 [`error`](error-event.md)，`message` 是 `message of … bytes exceeds maximumMessageSize (…)`，再派发 [`close`](close-event.md)，`code` 是 `1006`。**超过时的这些行为未在真机验证**，只验证了这个值能读能写。
+- 收到的消息超过这个长度时，这条消息不派发 [`message`](message-event.md)，连接断开：先派发 [`error`](error-event.md)，`message` 是 `message of … bytes exceeds maximumMessageSize (…)`，再派发 [`close`](close-event.md)，`code` 是 `1006`。
 - 只有 App 自己会改它，所以没有变化的事件。
 
 ### 写错时

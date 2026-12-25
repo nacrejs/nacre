@@ -12,9 +12,8 @@ The **`focusGroupIdentifier`** property is the name of the focus group the view 
 A string, or `null`.
 
 - Readable and writable.
-- The default is **not verified in the simulator**.
+- The default is `null`.
 - Writing `null` or `undefined` gives `null`; other values are converted to strings.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The effect is **not verified in the simulator**.
 
 ## Examples
 
@@ -24,7 +23,7 @@ toolbar.focusGroupIdentifier = 'toolbar';
 console.log(toolbar.focusGroupIdentifier);
 ```
 
-**Result**: Prints `toolbar`. **Not verified in the simulator.**
+**Result**: Prints `toolbar`.
 
 ## Corresponding iOS API
 

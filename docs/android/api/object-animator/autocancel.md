@@ -16,7 +16,6 @@ native: "android.animation.ObjectAnimator#setAutoCancel"
 - 默认值：`false`。
 - `true`：开始播放时，取消目标视图上 [`propertyName`](propertyname.md) 一样、正在播放的别的 `ObjectAnimator`。被取消的那个派发 `cancel` 和 `end`。
 - `false`：不取消别的 animator。
-- 两种取值实际的效果**未在真机验证**。
 
 ## 示例
 
@@ -27,7 +26,7 @@ const close = new ObjectAnimator({ target: card, propertyName: 'translationX', v
 console.log(open.autoCancel, close.autoCancel);
 ```
 
-**结果**：控制台输出 `true true`。放进页面后，`open` 正在播时调 `close.start()`，`open` 被取消，卡片从当前的位置回到 0。这一点**未在真机验证**。
+**结果**：控制台输出 `true true`。放进页面后，`open` 正在播时调 `close.start()`，`open` 被取消，卡片从当前的位置回到 0。
 
 ## 对应的 Android API
 

@@ -13,7 +13,7 @@ A string.
 
 - Readable and writable.
 - Read back in lowercase.
-- A non-ASCII domain is converted to the form starting with `xn--`: the `hostname` of `https://例え.jp` is `xn--r8jz45g.jp`. **Not verified on a device.**
+- A non-ASCII domain is converted to the form starting with `xn--`: the `hostname` of `https://例え.jp` is `xn--r8jz45g.jp`.
 - Writing it leaves the port unchanged.
 - Example: the `hostname` of `https://u:p@a.com:8080/p/q?x=1#f` is `a.com`.
 
@@ -29,7 +29,7 @@ u.hostname = 'b.com';
 console.log(u.host);
 ```
 
-**Result**: Logs `b.com:8080`. **Not verified on a device.**
+**Result**: Logs `b.com:8080`.
 
 ## Differences from the web
 

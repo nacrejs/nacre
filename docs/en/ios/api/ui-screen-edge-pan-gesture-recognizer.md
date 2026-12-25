@@ -18,8 +18,6 @@ Three defaults differ from the parent class:
 | [`delaysTouchesBegan`](ui-gesture-recognizer/delaystouchesbegan.md) | `false` | `true` |
 | [`edges`](ui-screen-edge-pan-gesture-recognizer/edges.md) | No such property | `[]` |
 
-**Screen-edge dragging has not been checked with real touches**, and the gesture itself is **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → [`UIPanGestureRecognizer`](ui-pan-gesture-recognizer.md) → `UIScreenEdgePanGestureRecognizer`
 
 For how to use it, see the guide [Responding to gestures](../guides/gestures.md).
@@ -61,7 +59,7 @@ fromRight.addEventListener('began', () => {
 page.addGestureRecognizer(fromRight);
 ```
 
-**Effect**: when `page` fills the screen, dragging a finger left from the right edge of the screen logs `Dragged in from the right edge`. A drag that starts in the middle of the screen logs nothing. **Not verified in the simulator.**
+**Effect**: when `page` fills the screen, dragging a finger left from the right edge of the screen logs `Dragged in from the right edge`. A drag that starts in the middle of the screen logs nothing.
 
 ## Corresponding iOS API
 

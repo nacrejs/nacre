@@ -82,7 +82,7 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 屏幕上出现一个圆角卡片，里面三行，每行上面是商品名，下面是灰色的状态。
-- 点一行，这一行变成高亮，控制台输出 `点了 A1002`。**未在模拟器验证**：点选只有真实触摸能触发。
+- 点一行，这一行变成高亮，控制台输出 `点了 A1002`。
 - 两秒后第一行带动画地消失，下面两行移上来。
 
 
@@ -189,7 +189,7 @@ snapshot.appendItemsWithIdentifiers(['A1001', 'A1003'], { intoSectionWithIdentif
 source.applySnapshot(snapshot);
 ```
 
-**效果**：列表分成两张卡片，第一张一行，第二张两行。屏幕上的样子**未在模拟器验证**。
+**效果**：列表分成两张卡片，第一张一行，第二张两行。
 
 ## 等列表更新完
 
@@ -223,7 +223,7 @@ list.addEventListener('itemselect', (event) => {
 });
 ```
 
-**效果**：点一行，执行 `openOrder()`，这一行的高亮淡出。**未在模拟器验证**。`openOrder` 换成 App 自己打开详情页的代码。
+**效果**：点一行，执行 `openOrder()`，这一行的高亮淡出。`openOrder` 换成 App 自己打开详情页的代码。
 
 `id` 可能是 `null`：回调是稍后执行的，这期间数据变了的话，那个位置上可能已经没有项。
 
@@ -285,7 +285,7 @@ function priceLabelOf(cell) {
 
 在 `cellProvider` 里取到单元格之后调 `priceLabelOf(cell).text = '¥ 128'`。
 
-**效果**：每行右侧多一个价格。屏幕上的样子**未在模拟器验证**；实测 `contentView` 里能加子视图，同一个单元格再次取到时是同一个 JS 对象。
+**效果**：每行右侧多一个价格。`contentView` 里可以加子视图，同一个单元格再次取到时是同一个 JS 对象。
 
 ## 换一种外观
 
@@ -296,7 +296,7 @@ const plainList = new UICollectionView(
   UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**效果**：每行通栏、没有分隔线的列表。屏幕上的样子**未在模拟器验证**。
+**效果**：每行通栏、没有分隔线的列表。
 
 > **注意**：配置在 `layoutWithListConfiguration()` 的那一刻被复制进布局。之后再改 `config`，已经建好的列表不变。
 

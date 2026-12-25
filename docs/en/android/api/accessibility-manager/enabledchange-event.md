@@ -21,7 +21,6 @@ An [`Event`](../event.md). `target` is `application.accessibilityManager`. It ca
 
 - Accessibility services went from none on to some on, or the other way around.
 - It is dispatched a moment later, not at the instant of the system notification.
-- On a Pixel 6 (Android 17) it was dispatched at least once while TalkBack was turned on and off. How many times it is dispatched for turning on and for turning off is **not verified on a device**.
 - After `removeEventListener`, it is no longer received.
 
 ## Examples

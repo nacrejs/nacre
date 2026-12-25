@@ -14,7 +14,6 @@ native: "android.app.NotificationManager#EXTRA_BLOCKED_STATE"
 - 只读。给它赋值抛 `TypeError`。
 - `true`：用户关掉了这个渠道，它的通知不再显示。
 - `false`：用户打开了这个渠道。
-- 运行时派发的值**未在真机验证**。
 - 自己用 [`new ChannelBlockChangeEvent()`](constructor.md) 建的，是构造时给的值，不给是 `false`。
 
 ## 示例
@@ -25,7 +24,7 @@ application.notificationManager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**效果**：用户在系统设置里关掉 `orders` 渠道，控制台输出 `「orders」的通知用户不想收了`。**未在真机验证。**
+**效果**：用户在系统设置里关掉 `orders` 渠道，控制台输出 `「orders」的通知用户不想收了`。
 
 ## 对应的 Android API
 

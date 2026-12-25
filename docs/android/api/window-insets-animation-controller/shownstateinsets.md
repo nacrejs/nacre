@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log('键盘完全弹出高度', ctrl.shownStateInsets.bottom);
 ```
 
-**结果**：输出软键盘完全显示时的底边高度（dp）。**未在真机验证。**
+**结果**：输出软键盘完全显示时的底边高度（dp）。
 
 ## 对应的 Android API
 

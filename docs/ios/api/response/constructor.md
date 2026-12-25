@@ -66,7 +66,7 @@ main();
 
 ## 和 Web 的差别
 
-- `init.status` 不检查范围。Web 在状态码不在 200 到 599 之间时抛 `RangeError`。**来自代码，未在模拟器验证。**
+- `init.status` 不检查范围。Web 在状态码不在 200 到 599 之间时抛 `RangeError`。
 - 其余和 Web 相同。
 
 ## 参见

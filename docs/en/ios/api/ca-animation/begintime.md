@@ -14,7 +14,7 @@ A number, in seconds.
 - Readable and writable.
 - The default is `0`, meaning it starts as soon as it is added to the layer.
 - The reference is the layer's own time, not "the moment it was added to the layer". There is no way yet to read the layer's current time, so a standalone animation cannot use `beginTime` to say "start after 0.5 seconds". To delay the start, delay the `addAnimation()` call with a [timer](../timers.md); see [Delaying the start](../../guides/animation.md#delaying-the-start).
-- For an animation inside a [`CAAnimationGroup`](../ca-animation-group.md), `beginTime` is relative to the start of the group and can be used to start the members one after another. **Not verified in the simulator.**
+- For an animation inside a [`CAAnimationGroup`](../ca-animation-group.md), `beginTime` is relative to the start of the group and can be used to start the members one after another.
 
 ### Invalid values
 
@@ -39,7 +39,7 @@ group.animations = [radius, appear];
 group.duration = 1.2;
 ```
 
-**Effect**: After the group is added to a layer, the corner radius grows during the first 0.6 seconds, and the layer fades in during the next 0.6 seconds. **Not verified in the simulator.**
+**Effect**: After the group is added to a layer, the corner radius grows during the first 0.6 seconds, and the layer fades in during the next 0.6 seconds.
 
 ## Corresponding iOS API
 

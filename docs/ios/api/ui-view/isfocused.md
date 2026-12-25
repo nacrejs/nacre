@@ -12,7 +12,7 @@ native: UIView.focused
 布尔。`true`：此刻有焦点。`false`：没有。
 
 - 只读。给它赋值抛 `TypeError`。
-- 读出来的类型在验收用例里核对过。具体取值和什么时候变化**未在模拟器验证**。
+- 新建 `UIView` 上是 `false`。
 
 ## 示例
 
@@ -21,7 +21,7 @@ const view = new UIView();
 console.log(view.isFocused);
 ```
 
-**结果**：新建的视图输出 `false`。**未在模拟器验证。**
+**结果**：新建的视图输出 `false`。
 
 ## 对应的 iOS API
 

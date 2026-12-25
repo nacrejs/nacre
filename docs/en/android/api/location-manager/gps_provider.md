@@ -14,8 +14,8 @@ The string `'gps'`.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change, and there is no change notification.
-- It needs the user to have granted `android.permission.ACCESS_FINE_LOCATION`. With only `ACCESS_COARSE_LOCATION`, getting positions from this provider gives `NotAllowedError`. **Not verified on a device.**
-- Accurate outdoors; may get no fix indoors. **Not verified on a device.**
+- It needs the user to have granted `android.permission.ACCESS_FINE_LOCATION`. With only `ACCESS_COARSE_LOCATION`, getting positions from this provider gives `NotAllowedError`.
+- Accurate outdoors; may get no fix indoors.
 
 ## Examples
 

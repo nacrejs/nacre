@@ -22,7 +22,7 @@ win.addEventListener('becomevisible', (event) => { })
 ## 什么时候派发
 
 - 调 [`makeKeyAndVisible()`](../ui-window/makekeyandvisible.md) 时派发，接着派发 [`becomekey`](becomekey-event.md)。
-- 把 `isHidden` 从 `true` 设成 `false` 时派发。**未在模拟器验证。**
+- 把 `isHidden` 从 `true` 设成 `false` 时派发（实测）。
 - **监听器要在 `makeKeyAndVisible()` 之前注册。** 之后注册的收不到已经派发过的事件。
 - 回调不是在变化发生的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。回调里读到的属性是执行回调时的值。实测：这个回调里 `isKeyWindow` 已经是 `true`，因为那时窗口也已经成为 key window 了。
 - 事件只表示窗口显示了。页面的内容在调 `makeKeyAndVisible()` 之前就可以加，不需要等这个事件。

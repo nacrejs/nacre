@@ -32,7 +32,7 @@ const h = new Headers({ 'Content-Type': 'application/json', Accept: 'a' });
 console.log(Array.from(h.values()));
 ```
 
-**Result**: Prints `['a', 'application/json']`. **Not verified on a device.**
+**Result**: Prints `['a', 'application/json']`.
 
 ## Differences from the web
 

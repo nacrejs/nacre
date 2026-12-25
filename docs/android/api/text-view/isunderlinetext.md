@@ -17,7 +17,6 @@ native: "android.widget.TextView#setPaintFlags"
 - `true`：每一行文字下面都有一条下划线。
 - `false`：没有下划线。
 - 可以和 [`isStrikeThruText`](isstrikethrutext.md) 同时是 `true`。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ link.addEventListener('click', () => {
 });
 ```
 
-**效果**：放进页面后，「查看用户协议」是带下划线的蓝字，点一下控制台输出 `打开协议`。下划线的样子**未在真机验证**。
+**效果**：放进页面后，「查看用户协议」是带下划线的蓝字，点一下控制台输出 `打开协议`。
 
 ## 对应的 Android API
 

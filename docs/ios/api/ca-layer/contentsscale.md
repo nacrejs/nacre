@@ -14,7 +14,6 @@ native: CALayer.contentsScale
 - 可读，可写。
 - 默认值是 `1`。iPhone 的屏幕上 1 pt 是 2 或 3 个像素。
 - 视图自己的图层，在 `sceneconnect` 的回调里读到的也是 1，所以不能用它来读屏幕是几倍的。屏幕的倍数从 [`traitCollection.displayScale`](../ui-trait-collection/displayscale.md) 读。
-- 渐变图层和形状图层在它是 1 时画出来是否模糊，**未在模拟器验证**。
 
 ### 写错时
 

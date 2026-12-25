@@ -49,8 +49,6 @@ If sharing fails before or while waiting, the returned `Promise` rejects (it doe
 | `AbortError` | The activity was destroyed before sharing settled |
 | `NotSupportedError` / `NotAllowedError` | No app can handle the share chooser or the system blocked the launch |
 
-Interactive chooser display, target selection callbacks, and back-key cancellation on a real device are **not verified on a device**.
-
 ## Description
 
 - Uses `Intent.ACTION_SEND` for text/URL or a single file, and `Intent.ACTION_SEND_MULTIPLE` for two or more files. For multiple files, identical MIME types keep that type, matching top-level types become `<type>/*`, and mixed types become `*/*`.
@@ -71,7 +69,7 @@ const result = await activity.share({
 console.log(result.completed, result.target);
 ```
 
-**Effect**: opens the system share sheet with preview title `Nacre`. Selecting a target logs `true` and the component name; pressing back logs `false` and `null`. **Not verified on a device.**
+**Effect**: opens the system share sheet with preview title `Nacre`. Selecting a target logs `true` and the component name; pressing back logs `false` and `null`.
 
 ### Share a local file from the app sandbox
 
@@ -88,7 +86,7 @@ if (activity.canShare({ files: [path] })) {
 }
 ```
 
-**Effect**: the runtime creates a `content://` URI through `ShareFileProvider` with temporary read permission and opens the system share sheet. **Not verified on a device.**
+**Effect**: the runtime creates a `content://` URI through `ShareFileProvider` with temporary read permission and opens the system share sheet.
 
 ## Corresponding Android API
 

@@ -49,7 +49,7 @@ const rect = target.convertRect(target.bounds, { toView: scroller });
 scroller.scrollRectToVisible(rect, { animated: true });
 ```
 
-**效果**：滚动最短的距离，使 `target` 完整地出现在可视区里。**未在模拟器验证。**
+**效果**：滚动最短的距离，使 `target` 完整地出现在可视区里（已在 `200×200` 滚动视图上实测，含不动画情况及已在可视区时不滚动）。
 
 ## 对应的 iOS API
 

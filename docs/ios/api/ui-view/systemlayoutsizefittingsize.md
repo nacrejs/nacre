@@ -22,7 +22,7 @@ systemLayoutSizeFittingSize(size, { withHorizontalFittingPriority, verticalFitti
 
 **`options.withHorizontalFittingPriority`**、**`options.verticalFittingPriority`**
 
-数或优先级的名字（`'required'`（1000）、`'defaultHigh'`（750）、`'dragThatCanResizeScene'`（510）、`'sceneSizeStayPut'`（500）、`'dragThatCannotResizeScene'`（490）、`'defaultLow'`（250）、`'fittingSizeLevel'`（50）），两个要一起传。`'required'` 表示这个方向必须正好等于 `size` 里的值，`'fittingSizeLevel'` 表示这个方向尽量小。常见用法是固定宽度、求高度：`{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }`。带优先级的版本**未在模拟器验证**。
+数或优先级的名字（`'required'`（1000）、`'defaultHigh'`（750）、`'dragThatCanResizeScene'`（510）、`'sceneSizeStayPut'`（500）、`'dragThatCannotResizeScene'`（490）、`'defaultLow'`（250）、`'fittingSizeLevel'`（50）），两个要一起传。`'required'` 表示这个方向必须正好等于 `size` 里的值，`'fittingSizeLevel'` 表示这个方向尽量小。常见用法是固定宽度、求高度：`{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }`。已在模拟器验证传 `{ withHorizontalFittingPriority: 'required', verticalFittingPriority: 'fittingSizeLevel' }` 按给定宽度计算高度。
 
 ### 返回值
 

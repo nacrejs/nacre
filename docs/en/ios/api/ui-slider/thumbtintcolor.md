@@ -29,7 +29,7 @@ const slider = new UISlider();
 slider.thumbTintColor = UIColor.whiteColor;
 ```
 
-**Effect**: The thumb is white. **Not verified in the simulator.**
+**Effect**: The thumb is white.
 
 ## Corresponding iOS API
 

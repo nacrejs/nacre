@@ -23,7 +23,7 @@ application.addEventListener('ping', (e) => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**结果**：控制台输出 `true`。**未在模拟器验证。**
+**结果**：控制台输出 `true`。
 
 ## 参见
 

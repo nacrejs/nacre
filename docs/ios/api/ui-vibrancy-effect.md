@@ -34,7 +34,7 @@ const vivid = new UIVisualEffectView(
 panel.contentView.addSubview(vivid);
 ```
 
-**效果**：放进 `vivid.contentView` 的文字带上面板后面画面的颜色。**未在模拟器验证。**
+**效果**：放进 `vivid.contentView` 的文字带上面板后面画面的颜色。
 
 ## 对应的 iOS API
 

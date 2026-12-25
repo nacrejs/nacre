@@ -40,7 +40,7 @@ nav.setNavigationBarHidden(true, { animated: true });
 console.log(nav.isNavigationBarHidden);
 ```
 
-**Effect**: The navigation bar disappears with an animation. The console prints `true`. **The animation is not verified in the simulator.**
+**Effect**: The navigation bar disappears with an animation. The console prints `true`.
 
 ## Corresponding iOS API
 

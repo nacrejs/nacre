@@ -16,9 +16,7 @@ native: "NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, …)
 - 系统会不会删里面的文件：不会。
 - 是否进入备份：是。
 
-「系统会不会删」和「是否进入备份」两条来自 iOS 的定义，**未在模拟器验证**。
-
-这个目录在 App 第一次运行时是否已经存在，**未在模拟器验证**。往里面写文件之前先调一次 [`makeDirectory(fs.applicationSupport)`](makedirectory.md)，目录已经存在时这个调用不报错。
+App 第一次运行时该目录不一定已经存在。往里面写文件之前先调一次 [`makeDirectory(fs.applicationSupport)`](makedirectory.md)，目录已经存在时这个调用不报错。
 
 ## 示例
 

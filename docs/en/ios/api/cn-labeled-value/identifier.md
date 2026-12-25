@@ -26,7 +26,7 @@ picker.addEventListener('contactpropertyselect', (event) => {
 });
 ```
 
-**Effect**: When the user taps a phone number in the details, it finds the same item in the contact's `phoneNumbers` and prints its number. **Not verified in the simulator.**
+**Effect**: When the user taps a phone number in the details, it finds the same item in the contact's `phoneNumbers` and prints its number.
 
 ## Corresponding iOS API
 

@@ -38,7 +38,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removeDeliveredNotificationsWithIdentifiers(['order-A1024']);
 ```
 
-**效果**（**未在模拟器验证**）：通知中心里标识是 `order-A1024` 的那条消失。
+**效果**：通知中心里标识是 `order-A1024` 的那条消失。
 
 ## 对应的 iOS API
 

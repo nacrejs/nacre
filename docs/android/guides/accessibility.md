@@ -4,8 +4,6 @@
 
 **读屏**（TalkBack）是 Android 自带的屏幕阅读器，给看不清屏幕的用户用。它开着时，用户的手指摸到屏幕上的哪个视图，读屏就停在那里，把它念出来；点两下才是点击。读屏停下来的地方叫**停留点**。
 
-这一篇里的属性都在验收用例里运行过。TalkBack 实际念出来的内容，没听过的在各处标出。
-
 ## 推荐的做法
 
 - **只有图标、没有文字的按钮，一定写 `contentDescription`。** 否则读屏没有字可念。名字说它是什么（「刷新余额」），不写「按钮」这类类型。
@@ -78,8 +76,6 @@ application.addEventListener('activitycreate', (e) => {
 - 屏幕上从上到下是标题「我的账户」、一行「余额 ¥ 1,280.00」、一个 ↻ 符号；点 ↻ 后，余额变成 ¥ 1,300.00，下面出现「余额已更新」。
 - 开着读屏时：「我的账户」被标成标题；余额那一行停一次，两段文字一起念；停在 ↻ 上时念「刷新余额，按钮」，不念那个符号；点了刷新之后，读屏自己念出「余额已更新」。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过；读屏实际念出来的内容**未在真机验证**。
-
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
 
 ```js
@@ -101,7 +97,7 @@ icon.addEventListener('click', () => {
 **效果**：读屏停在 `icon` 上时，念「刷新余额」。
 
 - [`contentDescription`](../api/view/contentdescription.md) 是读屏念的**名字**：这个视图是什么。
-- 有名字的视图一定是停留点，哪怕它不能点、也没有文字；名字清掉（写 `null` 或 `''`）之后，又由系统决定停不停。这一条在 Pixel 6（Android 17）的读屏结构里验过。
+- 有名字的视图一定是停留点，哪怕它不能点、也没有文字；名字清掉（写 `null` 或 `''`）之后，又由系统决定停不停。
 - 视图自由时就能写，放进页面时交给系统。
 
 ## 说明它是什么
@@ -123,8 +119,7 @@ toggle.addEventListener('click', () => {
 - 类型的名字照网页 WAI-ARIA 的 `role`：`'button'`、`'checkbox'`、`'radio'`、`'switch'`、`'img'` 等，全部见 `accessibilityRole`。
 - 表里没有的类型（标签页、链接、卡片），用 [`accessibilityRoleDescription`](../api/view/accessibilityroledescription.md) 写读屏念的词：`tab.accessibilityRoleDescription = '标签页'`，读屏念「标签页」，不念类型自己的说法。
 - 它们只改读屏怎么念，不改样子和行为：开关的样子、点了之后做什么，还是 App 自己做。
-- 每种类型交给系统的类名、勾选状态在 Pixel 6（Android 17）的读屏结构里验过。
-- 列表的格子上，在 [`bindview`](../api/recycler-view/bindview-event.md) 里写。读屏开着时，已经显示的格子在 `bindview` 和 `createview` 以外第一次写，要等这个格子滚出去、再被拿来填别的项时才生效。这一条**未在真机验证**。
+- 列表的格子上，在 [`bindview`](../api/recycler-view/bindview-event.md) 里写。读屏开着时，已经显示的格子在 `bindview` 和 `createview` 以外第一次写，要等这个格子滚出去、再被拿来填别的项时才生效。
 
 ## 念出会变的状态
 
@@ -139,7 +134,7 @@ download.addEventListener('click', () => {
 });
 ```
 
-**效果**：读屏停在 `download` 上时先念「未下载」，再念「离线地图」；点一下之后念的状态变成「下载中」，这一点**未在真机验证**。
+**效果**：读屏停在 `download` 上时先念「未下载」，再念「离线地图」；点一下之后念的状态变成「下载中」。
 
 状态变了要自己写新的值。列表里「第 1 项，共 3 项」这类位置，用下面[列表和表格](#列表和表格)那一节的写法，读屏自己念。
 
@@ -166,7 +161,7 @@ for (const name of ['账单', '统计']) {
 }
 ```
 
-**效果**：读屏停在「账单」上时念它是选中的标签页；点「统计」之后，选中的换成「统计」。读屏念出来的样子**未在真机验证**。
+**效果**：读屏停在「账单」上时念它是选中的标签页；点「统计」之后，选中的换成「统计」。
 
 - 写父视图时，里面的视图跟着变，和 Android 一样：标签由图标和文字两个视图拼成时，写外层就行。
 - 只改状态，不改样子：选中的标签画成什么样由 App 自己画。
@@ -193,7 +188,7 @@ more.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏念这一块「已收起」；用户选「展开」，说明出现，读屏念「已展开」。**未在真机验证。**
+**效果**：读屏念这一块「已收起」；用户选「展开」，说明出现，读屏念「已展开」。
 
 `accessibilityExpanded` 是 Android 16 起才有的，所以先判断 `'accessibilityExpanded' in more`；更老的系统上读屏不念展开状态，操作照样能用。
 
@@ -221,7 +216,7 @@ brightness.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏念「亮度」「滑块」和现在的百分比；用户上下滑，值加减 10；直接给一个值时调到那个值。读屏念出来的样子**未在真机验证**。
+**效果**：读屏念「亮度」「滑块」和现在的百分比；用户上下滑，值加减 10；直接给一个值时调到那个值。
 
 - 直接给一个值的操作是 `'setProgress'`，值在事件的 [`arguments`](../api/accessibility-action-event/arguments.md) 里。要写进 `accessibilityActions`，读屏才知道能这样调。
 - 在页面上改了值，运行时等 200 毫秒告诉读屏一次，和系统的进度条一样。
@@ -243,7 +238,7 @@ steps.accessibilityCollectionInfo = { rowCount: 3, columnCount: 1 };
 });
 ```
 
-**效果**：读屏进入这一块时念它是一个 3 项的列表，停在「核对」上时念第 2 项。**未在真机验证。**
+**效果**：读屏进入这一块时念它是一个 3 项的列表，停在「核对」上时念第 2 项。
 
 `RecyclerView` 自己会告诉读屏行数和每个格子的位置，不用写；要改的话（比如不把标题行算进去），在列表上写 `accessibilityCollectionInfo`、在 [`bindview`](../api/recycler-view/bindview-event.md) 里写格子的 `accessibilityCollectionItemInfo`。
 
@@ -255,7 +250,7 @@ section.text = '最近交易';
 section.isAccessibilityHeading = true;
 ```
 
-**效果**：`section` 被标成标题。用读屏的用户可以从一个标题直接跳到下一个标题，快速找到页面上的各个部分。**未在真机验证。**
+**效果**：`section` 被标成标题。用读屏的用户可以从一个标题直接跳到下一个标题，快速找到页面上的各个部分。
 
 ## 把一行当成一样东西
 
@@ -273,7 +268,7 @@ tradeRow.addView(what);
 tradeRow.addView(howMuch);
 ```
 
-**效果**：读屏停在这一行上，一次念完「超市购物」和「-¥ 86.50」。**未在真机验证。**
+**效果**：读屏停在这一行上，一次念完「超市购物」和「-¥ 86.50」。
 
 ## 给读屏加操作
 
@@ -309,7 +304,7 @@ sparkle.text = '✦';
 sparkle.importantForAccessibility = 'no';
 ```
 
-**效果**：读屏跳过 `sparkle`。**未在真机验证。**
+**效果**：读屏跳过 `sparkle`。
 
 - `TextView`（连同 `EditText`）和 `RecyclerView` 默认是 `'yes'`；别的视图默认是 `'auto'`，由系统按能不能点、有没有文字、有没有名字决定。
 - `'no'` 只管这个视图自己，它里面的子视图照常。要连里面的一起跳过，用 `'noHideDescendants'`。
@@ -414,7 +409,7 @@ leftValue.accessibilityTraversalBefore = rightTitle;
 icon.tooltipText = '刷新余额';
 ```
 
-**效果**：用户长按 `icon` 时，旁边显示「刷新余额」，这一点**未在真机验证**。视图没有 `contentDescription` 时，读屏念这行字。
+**效果**：用户长按 `icon` 时，旁边显示「刷新余额」。视图没有 `contentDescription` 时，读屏念这行字。
 
 只有图标的按钮，名字还是写在 `contentDescription` 里；[`tooltipText`](../api/view/tooltiptext.md) 是给看得见屏幕的用户的补充。
 
@@ -429,7 +424,7 @@ if ('accessibilityDataSensitive' in View.prototype) {
 }
 ```
 
-**效果**：Android 14 起，`cardNumber` 的内容对读屏以外的无障碍服务隐藏；Android 11 到 13 上什么都不做。**未在真机验证。**
+**效果**：Android 14 起，`cardNumber` 的内容对读屏以外的无障碍服务隐藏；Android 11 到 13 上什么都不做。
 
 Android 11 到 13 上视图没有 [`accessibilityDataSensitive`](../api/view/accessibilitydatasensitive.md) 这个属性，用之前先判断。
 
@@ -446,7 +441,7 @@ update();
 manager.addEventListener('touchexplorationenabledchange', update);
 ```
 
-**效果**：先输出现在的状态；用户打开或关掉读屏时，再输出一次。在 Pixel 6（Android 17）上开关 TalkBack 验过。
+**效果**：先输出现在的状态；用户打开或关掉读屏时，再输出一次。
 
 - 判断读屏，看 [`isTouchExplorationEnabled`](../api/accessibility-manager/istouchexplorationenabled.md)。
 - [`isEnabled`](../api/accessibility-manager/isenabled.md) 是「有没有任何一个无障碍服务开着」，密码管理器这类开着时也是 `true`，用户不一定在用读屏。
@@ -478,7 +473,7 @@ const manager = application.accessibilityManager;
 manager.interrupt();
 ```
 
-**效果**：读屏停下正在念的内容。没开任何无障碍服务时什么都不做。读屏是不是真的停下了，**未在真机验证**。
+**效果**：读屏停下正在念的内容。没开任何无障碍服务时什么都不做。
 
 要让读屏念出一段新内容，用前面的[`accessibilityLiveRegion`](#内容变了时让读屏念出来)。
 

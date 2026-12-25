@@ -91,7 +91,7 @@ status: partial
 | `domain` | 字符串 | 错误是 iOS 或第三方 SDK 产生的时候 | iOS 的错误域，比如 `'NSCocoaErrorDomain'`。它和 `code` 一起确定是哪一种错误 |
 
 - `name` 是 `'TypeError'` 或 `'RangeError'` 时，错误对象是对应的那个类的实例，`err instanceof TypeError` 成立。别的名字都是 `Error` 的实例，靠 `err.name` 区分。
-- 原生的方法执行时抛出了 ObjC 异常，JS 这边同样得到一个 `Error`，`name` 是异常的名字。App 不会因此退出。**未在模拟器验证。**
+- 原生的方法执行时抛出了 ObjC 异常，JS 这边同样得到一个 `Error`，`name` 是异常的名字。App 不会因此退出。
 - 报错之后模块照常能用。
 
 ## 示例

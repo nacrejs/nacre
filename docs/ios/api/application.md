@@ -229,8 +229,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 随后屏幕从黑色变成系统背景色：浅色模式下是白色，深色模式下是黑色。
 - 控制台输出 `界面建好了，场景个数 1`。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 对应的 iOS API
 
 `application` 不是 `UIApplication` 的逐项映射。它把 iOS 里分散在几处的 App 级能力放在一个对象上。

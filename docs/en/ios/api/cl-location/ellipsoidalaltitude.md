@@ -13,7 +13,6 @@ A number (meters), or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
 - `null` when the system cannot measure altitude, together with [`altitude`](altitude.md) and [`verticalAccuracy`](verticalaccuracy.md).
-- The case where altitude has a value is **not verified in the simulator**.
 
 ## Examples
 

@@ -21,9 +21,8 @@ scene.addEventListener('active', (event) => { })
 
 ## 什么时候派发
 
-- 用户从桌面切回 App 时，在 [`foreground`](foreground-event.md) 之后派发。两条的先后顺序**未在模拟器验证**。
-- 临时打断（比如下拉通知中心）结束时也派发。**未在模拟器验证。**
-- App 启动时场景接入之后是否也派发，**未在模拟器验证**。
+- 用户从桌面切回 App 时，在 [`foreground`](foreground-event.md) 之后派发。
+- 临时打断（比如下拉通知中心）结束时也派发。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
 回到前台要刷新的数据，写在这里。

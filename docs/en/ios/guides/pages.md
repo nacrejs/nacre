@@ -7,7 +7,7 @@ This guide shows how to use [`UIViewController`](../api/ui-view-controller.md) t
 - **Write a function that builds the view controller.** In the function, call `new UIViewController()`, put content in its [`view`](../api/ui-view-controller/view.md), and return it. You can also subclass it with `class … extends UIViewController`; the system doesn't call methods the subclass overrides. See [Subclassing native classes](../api/native-classes.md#subclassing-native-classes).
 - **Don't keep view controllers around.** A view controller on screen is kept by whatever holds it: a window, a navigation stack, a presenter, a parent controller. Create one when needed and let it be garbage-collected after leaving; the next time you need to show the same content, build a new one from the data. Only keep a view controller in a variable for reuse when it is expensive to rebuild, at the cost of it and all its views staying in memory. See [Who keeps a view controller](../api/ui-view-controller.md#who-keeps-a-view-controller-alive).
 - **Don't store view controllers outside the `sceneconnect` callback.** When the system destroys a scene, the windows, view controllers, and views that weren't stored elsewhere are garbage-collected together; ones stored outside are not. See [`UIWindowScene`](../api/ui-window-scene.md).
-- **Give the root view a background color.** A view controller's root view is transparent by default. Without a background color, a root view controller shows a black screen, and a modal view controller lets the content beneath it show through. **Neither is verified in the simulator.**
+- **Give the root view a background color.** A view controller's root view is transparent by default. Without a background color, a root view controller shows a black screen, and a modal view controller lets the content beneath it show through.
 
 ## First view controller
 
@@ -87,7 +87,7 @@ page.addEventListener('appear', () => {
 }, { once: true });
 ```
 
-**Effect**: after the view controller's transition animation ends, the text field starts editing and the keyboard comes up. Calling `becomeFirstResponder()` in this callback returns `true` (measured).
+**Effect**: after the view controller's transition animation ends, the text field starts editing and the keyboard comes up. Calling `becomeFirstResponder()` in this callback returns `true`.
 
 `{ once: true }` makes it focus only the first time the view controller appears. Without it, the field is focused every time you return to this view controller.
 
@@ -184,7 +184,7 @@ NSLayoutConstraint.activateConstraints([
 
 **Effect**: the bottom of `panel`'s safe area is 44 pt above the bottom of its view. The bottom of that line of text is 52 pt from the bottom of `panel`'s view (44 plus the 8 in the constraint), and the 44 pt left empty below is reserved for the parent to cover.
 
-> **Note:** before the view controller is shown on screen, `panel.view.safeAreaInsets` reads 0 on all four sides, even after `additionalSafeAreaInsets` is written. It is correct only after the view controller is shown and laid out once (measured). Content constrained to `safeAreaLayoutGuide` is not affected.
+> **Note:** before the view controller is shown on screen, `panel.view.safeAreaInsets` reads 0 on all four sides, even after `additionalSafeAreaInsets` is written. It is correct only after the view controller is shown and laid out once. Content constrained to `safeAreaLayoutGuide` is not affected.
 
 ## See also
 

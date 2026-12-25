@@ -33,7 +33,7 @@ swipe.numberOfTouchesRequired = 2;
 console.log(swipe.numberOfTouchesRequired);
 ```
 
-**Effect**: Prints `2`. Once the recognizer is added to a view, the gesture is recognized only when two fingers swipe together. **Not verified in the simulator.**
+**Effect**: Prints `2`. Once the recognizer is added to a view, the gesture is recognized only when two fingers swipe together.
 
 ## Corresponding iOS API
 

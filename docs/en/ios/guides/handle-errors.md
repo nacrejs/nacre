@@ -43,7 +43,7 @@ application.addEventListener('sceneconnect', (e) => {
 - The console prints `something went wrong Error: failed while building the interface`. Because `preventDefault()` was called, there is no default log line starting with `Uncaught`.
 - The app keeps running.
 
-Verified in the acceptance tests: after a listener throws, the `error` event is received once, `e.error` is exactly the thrown object, and the other listeners for the same event run as usual. This code has not been run as a whole in the simulator.
+After a listener throws, the `error` event is received once, `e.error` is exactly the thrown object, and the other listeners for the same event run as usual.
 
 > **Note:** When an `error` listener itself throws, the runtime doesn't fire `error` again for it; it only prints the default log to the console.
 

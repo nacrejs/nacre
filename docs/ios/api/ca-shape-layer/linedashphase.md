@@ -28,7 +28,7 @@ shape.lineDashPhase = 3;
 console.log(shape.lineDashPhase);
 ```
 
-**结果**：控制台输出 `3`。虚线从图案的第 3 pt 处开始画，**未在模拟器验证**。
+**结果**：控制台输出 `3`。虚线从图案的第 3 pt 处开始画。
 
 ## 对应的 iOS API
 

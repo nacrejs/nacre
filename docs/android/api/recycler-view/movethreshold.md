@@ -15,7 +15,6 @@ native: "androidx.recyclerview.widget.ItemTouchHelper.Callback#getMoveThreshold"
 - 可写：是。视图自由时也能写。
 - 默认值：`0.5`：拖过旁边那项一半，就换位置，派发 [`itemmove`](itemmove-event.md)。
 - 改小，稍微一拖就换；改大，要拖得更远。
-- 改了之后拖起来的手感**未在真机验证**。
 
 ### 写错时
 

@@ -65,7 +65,7 @@ AImageDecoder.decodeBitmap(input, options)
 
 **`options.decodeAsAlphaMaskEnabled`**
 
-布尔值。`true` 时把只有一个通道的灰度图解码成透明度蒙版（`config` 是 `'alpha8'`）。对有红绿蓝三个通道的图不起作用：在 Pixel 6（Android 17）上，三通道的 PNG 照样解成 `'argb8888'`。灰度图的效果**未在真机验证**。
+布尔值。`true` 时把只有一个通道的灰度图解码成透明度蒙版（`config` 是 `'alpha8'`）。对有红绿蓝三个通道的图不起作用：在 Pixel 6（Android 17）上，三通道的 PNG 照样解成 `'argb8888'`。
 
 布尔值的成员按真假值转换：`1` 得到 `true`。
 

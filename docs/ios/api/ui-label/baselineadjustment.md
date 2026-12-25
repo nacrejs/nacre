@@ -21,7 +21,7 @@ native: UILabel.baselineAdjustment
 - 默认值是 `'alignBaselines'`。
 - 只在 [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) 是 `true` 时起作用。
 
-默认值和效果都**未在模拟器验证**。
+默认值是 `'alignBaselines'`。
 
 ### 写错时
 
@@ -39,7 +39,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.baselineAdjustment = 'alignCenters';
 ```
 
-**效果**：字号缩小之后，文字在标签内垂直居中。**未在模拟器验证。**
+**效果**：字号缩小之后，文字在标签内垂直居中。
 
 ## 对应的 iOS API
 

@@ -16,7 +16,6 @@ A boolean.
 - Default: `true`.
 - `true`: the cursor is shown while the field has focus.
 - `false`: the cursor is not shown. The user can still type, and [`selection`](selection.md) still keeps track of the cursor position.
-- How the two values look on the screen is **not verified on a device**.
 
 ### Invalid values
 

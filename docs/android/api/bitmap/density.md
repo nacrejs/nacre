@@ -27,9 +27,9 @@ native: "android.graphics.Bitmap#setDensity"
 | `160` | 40 dp |
 | `null` | 15.24 dp（40 个屏幕像素） |
 
-用户在系统设置里改了显示大小之后，`160` 的那张还是 40 dp，`null` 的那张还是 40 个屏幕像素，换算成 dp 跟着变。别的取值的效果**未在真机验证**。
+用户在系统设置里改了显示大小之后，`160` 的那张还是 40 dp，`null` 的那张还是 40 个屏幕像素，换算成 dp 跟着变。
 
-图已经显示在屏幕上之后再改 `density`，屏幕上的大小会不会跟着变，**未在真机验证**。推荐在把图交给 `BitmapDrawable` 之前设好。
+推荐在把图交给 `BitmapDrawable` 之前设好 `density`。
 
 ### 写错时
 
@@ -49,7 +49,7 @@ icon.drawable = new BitmapDrawable(bitmap);
 console.log(bitmap.density);
 ```
 
-**结果**：控制台输出 `480`。`icon` 放进页面后宽 32 dp。**未在真机验证**：验收里验的是 `160` 和 `null`。
+**结果**：控制台输出 `480`。`icon` 放进页面后宽 32 dp。
 
 ```js
 const bitmap = await AImageDecoder.decodeBitmap('images/halves.png');

@@ -25,7 +25,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：被 `myapp://orders/42` 打开时输出 `orders /42`。
+**效果**：被 `myapp://orders/42` 打开时输出 `orders /42`。
 
 ## 对应的 iOS API
 

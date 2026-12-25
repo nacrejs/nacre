@@ -36,7 +36,7 @@ None (`undefined`).
 ## Description
 
 - When it finishes, [`animatedValue`](animatedvalue.md) is the first value of [`values`](values.md), and [`end`](../animator/end-event.md) is dispatched.
-- Called while playing, it turns around from the current position and plays back. **Not verified on a device.**
+- Called while playing, it turns around from the current position and plays back.
 
 ## Examples
 

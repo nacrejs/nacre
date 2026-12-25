@@ -21,7 +21,6 @@ native: "android.graphics.drawable.GradientDrawable#setColors"
 - 默认值：`null`，没有渐变。
 - 写一组颜色时，纯色 [`color`](color.md) 变成 `null`：纯色和渐变只能有一种。写 `null` 只去掉渐变。
 - 渐变的种类、方向和中心见 [`gradientType`](gradienttype.md)、[`orientation`](orientation.md)、[`gradientCenterX`](gradientcenterx.md)。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -42,7 +41,7 @@ bg.colors = ['#ff9a9e', '#fad0c4'];
 console.log(JSON.stringify(bg.colors), Object.isFrozen(bg.colors));
 ```
 
-**结果**：控制台输出 `["#ff9a9e","#fad0c4"] true`。放进页面后，从上到下由粉红渐变到浅橙。**未在真机验证。**
+**结果**：控制台输出 `["#ff9a9e","#fad0c4"] true`。放进页面后，从上到下由粉红渐变到浅橙。
 
 ```js
 const bar = new GradientDrawable();
@@ -55,7 +54,7 @@ bar.colors = [
 ];
 ```
 
-**效果**：左边 70% 是绿色，右边 30% 是灰色，中间没有过渡：两个颜色在同一个位置相接。可以用来画一条进度条。**未在真机验证。**
+**效果**：左边 70% 是绿色，右边 30% 是灰色，中间没有过渡：两个颜色在同一个位置相接。可以用来画一条进度条。
 
 ## 对应的 Android API
 

@@ -14,8 +14,7 @@ native: "android.app.NotificationChannel#getDescription"
 - 可读：是。读回构造时写的值。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：没有说明。
-- 渠道建好之后也能改：用同一个 `id`、新的 `description` 再 [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) 一次。**未在真机验证。**
-- 在系统设置里显示的样子**未在真机验证**。
+- 渠道建好之后也能改：用同一个 `id`、新的 `description` 再 [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) 一次。
 
 ## 示例
 

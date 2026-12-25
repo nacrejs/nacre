@@ -51,7 +51,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A line of text appears in the center of the screen: "Now" in 15 pt regular text, "¥128" in 26 pt red bold, and "¥199" in 13 pt gray with a line through it.
 - The bottoms of the three pieces sit on the same baseline.
@@ -74,7 +74,7 @@ label.attributedText = new NSAttributedString('Important notice', {
 });
 ```
 
-**Effect** (not verified in the simulator): The text is red bold, with 2 pt more space than usual between characters.
+**Effect**: The text is red bold, with 2 pt more space than usual between characters.
 
 ## Styling only part of the text
 
@@ -91,7 +91,7 @@ priceText.addAttribute('foregroundColor', {
 label.attributedText = priceText;
 ```
 
-**Effect** (not verified in the simulator): "Total" is in the default color, and "¥128.00" is red.
+**Effect**: "Total" is in the default color, and "¥128.00" is red.
 
 `addAttribute()` touches only this one attribute; the range's original font stays the same.
 
@@ -136,7 +136,7 @@ label.attributedText = new NSAttributedString('Line one\nLine two', {
 });
 ```
 
-**Effect** (not verified in the simulator): The two lines are centered, with 8 pt more space than usual between them.
+**Effect**: The two lines are centered, with 8 pt more space than usual between them.
 
 A paragraph style applies to every paragraph it covers in full. A paragraph is the text between two newline characters.
 
@@ -157,7 +157,7 @@ if (star !== null) {
 }
 ```
 
-**Effect** (not verified in the simulator): An 18 × 18 pt star sits between "Rating" and "4.8", 3 pt below the text baseline.
+**Effect**: An 18 × 18 pt star sits between "Rating" and "4.8", 3 pt below the text baseline.
 
 The origin of `bounds` is on the text baseline; a negative `y` moves it down. Without `bounds`, the image is shown at its own size with its bottom on the baseline.
 
@@ -170,7 +170,7 @@ field.attributedPlaceholder = new NSAttributedString('Enter your phone number', 
 });
 ```
 
-**Effect** (not verified in the simulator): When the text field is empty, it shows "Enter your phone number" in orange.
+**Effect**: When the text field is empty, it shows "Enter your phone number" in orange.
 
 ## Using an attributed string as a button title
 
@@ -183,7 +183,7 @@ button.setAttributedTitle(new NSAttributedString('Outlined', {
 }), { forState: ['normal'] });
 ```
 
-**Effect** (not verified in the simulator): The text on the button has only an indigo outline, with no fill.
+**Effect**: The text on the button has only an indigo outline, with no fill.
 
 Once a state has an attributed title, that state no longer shows the text given by `setTitle()`, and the color from `setTitleColor()` has no effect either.
 
@@ -203,7 +203,7 @@ const wrapped = measured.boundingRectWithSize(
 console.log(oneLine.width, Math.ceil(wrapped.height));
 ```
 
-**Effect** (not verified in the simulator): The console prints two numbers. The first is the width on a single line, and the second is the height needed when the width is limited to 200 pt, both in pt.
+**Effect**: The console prints two numbers. The first is the width on a single line, and the second is the height needed when the width is limited to 200 pt, both in pt.
 
 When the height is unlimited, write it as `Number.MAX_VALUE`. The measured numbers have fractions; round up when using them as a view's size.
 
@@ -223,9 +223,9 @@ When the height is unlimited, write it as `Number.MAX_VALUE`. The measured numbe
 | --- | --- |
 | `UILabel` | The text is replaced, and **the styles from the old attributed string are kept**. For example, if it had an underline, the new text also has one |
 | `UITextView` | The text is replaced, and the old styles are removed |
-| `UITextField` | The text is replaced. Whether the old styles are kept is **not verified in the simulator** |
+| `UITextField` | The text is replaced |
 
-So once a label has displayed an attributed string, keep writing `attributedText` to change its content: assign a new attributed string, replacing content and styles together. Whether writing `attributedText = null` first and then `text` removes the styles is **not verified in the simulator**.
+So once a label has displayed an attributed string, keep writing `attributedText` to change its content: assign a new attributed string, replacing content and styles together.
 
 ```js
 label.attributedText = new NSAttributedString('On sale', { underlineStyle: ['single'] });

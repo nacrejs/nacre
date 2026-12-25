@@ -53,7 +53,7 @@ What the default step is for a few common actions:
 | Action | Default step |
 | --- | --- |
 | `'click'` | On a tappable view, dispatches [`click`](click-event.md) and returns `true`; on a view that can't be tapped, returns `false` |
-| `'longClick'` | On a view that can be long-pressed, dispatches [`longclick`](longclick-event.md) and returns `true`; otherwise returns `false`. **Not verified on a device** |
+| `'longClick'` | On a view that can be long-pressed, dispatches [`longclick`](longclick-event.md) and returns `true`; otherwise returns `false` |
 | `'accessibilityFocus'` | While the screen reader is on, moves the screen reader's focus to this view and returns `true`; while the screen reader is off, returns `false` |
 | `'clearAccessibilityFocus'` | When the screen reader's focus is on this view, removes it and returns `true` |
 

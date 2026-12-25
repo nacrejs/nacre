@@ -56,8 +56,6 @@ The eleven settings from `alertSetting` to `directMessagesSetting` all take one 
 | `'disabled'` | Off |
 | `'notSupported'` | This app doesn't have this setting: it was never requested, or the device doesn't support it |
 
-The values of each setting when authorization has never been requested are **not verified in the simulator**.
-
 ## Examples
 
 ```js
@@ -66,7 +64,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting, settings.alertStyle);
 ```
 
-**Effect**: It prints the authorization status, the state of the sound setting, and how notifications appear, such as `authorized enabled banner`. The specific values are **not verified in the simulator**.
+**Effect**: It prints the authorization status, the state of the sound setting, and how notifications appear, such as `authorized enabled banner`.
 
 ## Corresponding iOS API
 

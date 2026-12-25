@@ -24,8 +24,6 @@ send(data)
 | 字符串 | 文本消息 |
 | [`Blob`](../fetch.md)、`ArrayBuffer`、类型数组（比如 `Uint8Array`） | 二进制消息 |
 
-单条消息能发多大，**未在模拟器验证**。
-
 ### 返回值
 
 Promise。消息交给网络发出后兑现为 `true`。它不等服务器确认：兑现不表示服务器已经收到。
@@ -36,7 +34,7 @@ Promise 被拒绝时，拒绝的是一个 [`DOMException`](../dom-exception.md)�
 | --- | --- | --- |
 | `InvalidStateError` | `send: the socket is not open` | 连接没有打开：还在连接、正在关闭或已经结束 |
 | `InvalidStateError` | `send: expects a string or a Blob` | `data` 不是上表里的类型 |
-| `NetworkError` | 系统的错误描述 | 发送过程中网络出错。系统给的原值在 `cause` 上，是一个 [`NSError`](../ns-error.md)。**未在真机验证** |
+| `NetworkError` | 系统的错误描述 | 发送过程中网络出错。系统给的原值在 `cause` 上，是一个 [`NSError`](../ns-error.md) |
 
 ### 异常
 

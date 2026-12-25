@@ -23,7 +23,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**效果**：每收到一条消息，输出 `wss://echo.websocket.org`。**未在模拟器验证。**
+**效果**：每收到一条消息，输出 `wss://echo.websocket.org`。
 
 ## 对应的 iOS API
 

@@ -39,7 +39,7 @@ console.log(URL.canParse('https://a.com/x'));
 console.log(URL.canParse('/x', 'https://a.com'));
 ```
 
-**Result**: Logs `false`, `true`, `true` in order. The third line is **not verified in the simulator**.
+**Result**: Logs `false`, `true`, `true` in order.
 
 ## Differences from the web
 

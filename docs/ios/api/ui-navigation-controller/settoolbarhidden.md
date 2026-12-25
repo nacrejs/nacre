@@ -40,7 +40,7 @@ nav.setToolbarHidden(false, { animated: true });
 console.log(nav.isToolbarHidden);
 ```
 
-**效果**：工具条带着动画从底部出现。控制台输出 `false`。**动画未在模拟器验证。**
+**效果**：工具条带着动画从底部出现。控制台输出 `false`。
 
 ## 对应的 iOS API
 

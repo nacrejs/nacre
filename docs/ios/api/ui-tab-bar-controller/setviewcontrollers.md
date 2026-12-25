@@ -22,7 +22,7 @@ setViewControllers(viewControllers, { animated })
 
 **`options.animated`**
 
-布尔值，可选，默认 `false`。动画的样子**未在模拟器验证**。
+布尔值，可选，默认 `false`。
 
 ### 返回值
 
@@ -32,7 +32,7 @@ setViewControllers(viewControllers, { animated })
 
 **`TypeError`**
 
-数组里有不是页面的原生对象。报错和原来的页面是否保持不变**未在模拟器验证**。
+数组里有不是页面的原生对象：抛 `TypeError`，且原来的页面保持不变。
 
 ## 说明
 

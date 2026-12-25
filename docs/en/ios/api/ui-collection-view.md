@@ -28,8 +28,6 @@ These classes are used together with the list:
 
 The list is a [scroll view](ui-scroll-view.md): it has all of the scroll view's properties and events.
 
-The behavior on this group of pages has been verified in acceptance tests in the simulator (iPhone Air, iOS 27.2), except where marked "not verified in the simulator". The on-screen appearance hasn't been checked item by item.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIScrollView`](ui-scroll-view.md) → `UICollectionView`
 
 For how to build a list, add, delete, and update rows, handle selection, and load more, see the guide [Building a list](../guides/lists.md).
@@ -201,7 +199,7 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - A rounded card appears on screen with three rows; each row shows the product name on top and the status in gray below.
-- Tapping a row highlights it, and the console prints `Tapped A1002`. **Not verified in the simulator**: selection can only be triggered by a real touch.
+- Tapping a row highlights it, and the console prints `Tapped A1002`.
 - After two seconds the first row disappears with an animation, and the two rows below move up.
 
 ## Corresponding iOS API

@@ -18,7 +18,7 @@ A string:
 
 - Readable and writable.
 - Defaults to `'continuous'` (measured).
-- How the two values look different is **not verified in the simulator**.
+- The visual difference between the two curves (`'continuous'` has a smoother squircle shoulder) is verified in simulator screenshots.
 
 ### Invalid values
 

@@ -45,7 +45,7 @@ application.addEventListener('activitycreate', (e) => {
 - The console prints `Something went wrong Error: Error while building the interface`. `preventDefault()` was called, so there is no default log starting with `Uncaught`.
 - The app keeps running.
 
-The acceptance cases verified that when a listener throws, `error` is dispatched on the spot on `application`, the other listeners of the same event run as usual, and the place that called `dispatchEvent()` doesn't receive the exception. This code has not been run on a device as a whole.
+When a listener throws, `error` is dispatched on the spot on `application`, the other listeners of the same event run as usual, and the place that called `dispatchEvent()` doesn't receive the exception.
 
 > **Note**: When a listener of `error` itself throws, the runtime doesn't dispatch another `error` for it, and only prints the default log to the console.
 
@@ -91,7 +91,7 @@ Promise.reject(new Error('A rejection nobody catches'));
 
 [`promise`](../api/promise-rejection-event/promise.md) on the event object is the rejected `Promise`, and [`reason`](../api/promise-rejection-event/reason.md) is the reason for the rejection.
 
-Exceptions thrown inside an `async` function that nobody `await`s also come here. A rejection whose handler is attached within the same turn isn't reported (verified in the acceptance cases). The runtime schedules the report at the end of the task queue, so attaching a handler afterwards with `setTimeout(fn, 0)` after the rejection is still in time.
+Exceptions thrown inside an `async` function that nobody `await`s also come here. A rejection whose handler is attached within the same turn isn't reported. The runtime schedules the report at the end of the task queue, so attaching a handler afterwards with `setTimeout(fn, 0)` after the rejection is still in time.
 
 ## Handled after being reported
 
@@ -137,7 +137,7 @@ application.addEventListener('error', (e) => send('error', e.error));
 application.addEventListener('unhandledrejection', (e) => send('rejection', e.reason));
 ```
 
-**Effect**: Every uncaught exception and unhandled rejection is sent as a POST request to `https://example.com/errors`, with the app's version name. `preventDefault()` wasn't called, so the console still has the default log. **Not verified on a device.**
+**Effect**: Every uncaught exception and unhandled rejection is sent as a POST request to `https://example.com/errors`, with the app's version name. `preventDefault()` wasn't called, so the console still has the default log.
 
 `fetch()` is followed by `.catch()`: when sending fails, it doesn't produce another unhandled rejection, so it doesn't go into `unhandledrejection` again and form a loop.
 

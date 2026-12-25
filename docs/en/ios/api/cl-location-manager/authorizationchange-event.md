@@ -22,8 +22,8 @@ Not cancelable. `target` is the `manager`.
 ## When it fires
 
 - After `new CLLocationManager()`, the system proactively reports the current status once, whatever it is. A listener receives this one only if it's added in the same synchronous code as the `new`; listeners added later receive only subsequent changes.
-- After the user makes a choice in the prompt. **Not verified in the simulator.**
-- After the user changes the authorization or precision in the system Settings app. **Not verified in the simulator.**
+- After the user makes a choice in the prompt.
+- After the user changes the authorization or precision in the system Settings app.
 - The callback runs on the turn after the system's notification.
 
 A `manager` with only this listener attached and nothing else going on is collected when no variable points to it, and the listener disappears with it. To keep receiving this event, store the `manager` in a long-lived variable.

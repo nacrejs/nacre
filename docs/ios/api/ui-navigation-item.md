@@ -38,8 +38,6 @@ status: partial
 
 `navigationItem` 在页面创建时就有，页面不在导航栈里时也可以读写。这时没有导航条显示它，设置的内容被保存下来，页面进入导航栈、成为栈顶时显示。所以配置可以在推入之前全部设好。
 
-页面已经显示在屏幕上时再改，导航条是否立刻更新，**未在模拟器验证**。
-
 ## 返回按钮是系统加的
 
 返回按钮不属于当前页面的配置。导航栈里不止一页时，系统自动在导航条左侧放一个返回按钮，点它弹出当前页面。
@@ -51,7 +49,7 @@ status: partial
 
 ## 标题的两个入口
 
-导航条的标题可以从两个属性写：页面的 [`title`](ui-view-controller/title.md) 和 `navigationItem` 的 [`title`](ui-navigation-item/title.md)。它们是两份数据，同步是单向的（实测）：
+导航条的标题可以从两个属性写：页面的 [`title`](ui-view-controller/title.md) 和 `navigationItem` 的 [`title`](ui-navigation-item/title.md)。它们是两份数据，同步是单向的：
 
 | 操作 | `page.title` | `page.navigationItem.title` |
 | --- | --- | --- |
@@ -71,7 +69,7 @@ status: partial
 | `leftBarButtonItems` 里有按钮 | 不显示，位置让给这些按钮 | 不可用 |
 | `hidesBackButton` 是 `true` | 不显示 | 不可用 |
 
-后两行**未在模拟器验证**。左侧换成别的按钮之后，系统不再认为「往回走」是这个页面默认的操作，所以页面要自己提供返回的方式。
+左侧换成别的按钮之后，系统不再认为「往回走」是这个页面默认的操作，所以页面要自己提供返回的方式。
 
 ## 示例
 

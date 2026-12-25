@@ -17,7 +17,7 @@ A string:
 | `'rtl'` | Right to left, such as Arabic and Hebrew |
 
 - Read-only. Assigning to it throws `TypeError`.
-- On a Pixel 6 (Android 17, language set to Simplified Chinese) it is `'ltr'`. `'rtl'` is **not verified on a device**.
+- On a Pixel 6 (Android 17, language set to Simplified Chinese) it is `'ltr'`.
 
 ## Examples
 

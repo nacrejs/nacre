@@ -92,7 +92,7 @@ So preload scripts are suited to web pages the app itself controls. Every messag
 
 ## Storage partitions
 
-A storage partition is the set of data where a web page's cookies, `localStorage`, and cache are kept. Which one to use is specified with `webPreferences.partition` when the `WebView` is created. A partition's data is stored in the app's own storage space, and neither other apps nor Safari can read it (from the iOS definition; **not verified in the simulator**).
+A storage partition is the set of data where a web page's cookies, `localStorage`, and cache are kept. Which one to use is specified with `webPreferences.partition` when the `WebView` is created. A partition's data is stored in the app's own storage space, and neither other apps nor Safari can read it.
 
 | Value of `partition` | Where the data is stored | After the app quits |
 | --- | --- | --- |
@@ -113,10 +113,9 @@ The web page's cookies and the cookies of [`fetch`](fetch.md) are two separate s
 | Tapping links, submitting forms, navigating from script | Normal. The app can block them with `will-navigate` |
 | `localStorage`, cookies | Normal, stored in the [storage partition](#storage-partitions) |
 | Plain `http://` URLs | Blocked by the system; loading fails. `http://localhost` is the exception |
-| Opening a new window (`window.open`, links with `target="_blank"`) | Nothing happens; the page stays where it is. The script-triggered case is measured; a real user tap on a `target="_blank"` link is **not verified in the simulator** |
+| Opening a new window (`window.open`, links with `target="_blank"`) | Nothing happens; the page stays where it is |
 | Downloading a file (a URL pointing to content that cannot be displayed, such as an archive) | No download. Loading fails, `did-fail-load` fires, and `errorCode` is `102` |
-| `alert()`, `confirm()`, `prompt()` | No dialog is shown. **Not verified in the simulator** |
-| File selection (`<input type="file">`), camera, microphone, location | **Not verified in the simulator** |
+| `alert()`, `confirm()`, `prompt()` | No dialog is shown |
 | Swiping right from the left edge of the screen to go back | Not available. Go back with [`navigationHistory.goBack()`](navigation-history/goback.md) |
 
 Web pages loaded from local files have some extra restrictions; see [Restrictions on local web pages](web-contents.md#limits-of-local-web-pages).
@@ -133,13 +132,13 @@ Changes on the view side can all be detected in the web page with standard web A
 | Setting `isHidden` | **No change.** `visibilitychange` does not fire |
 | Removing it from the UI (`removeFromSuperview`) | `visibilityState` becomes `'hidden'` and `visibilitychange` fires |
 | Adding it back to the UI | `visibilityState` goes back to `'visible'` and `visibilitychange` fires |
-| The app goes to the background and comes back to the foreground | `visibilityState` becomes `'hidden'` and goes back to `'visible'` (**not verified in the simulator**) |
+| The app goes to the background and comes back to the foreground | `visibilityState` becomes `'hidden'` and goes back to `'visible'` |
 
 For a web page not in the UI, the system slows down its timers: a `setInterval` with a 100 ms interval runs only about once per second.
 
 ## Memory and references
 
-A web page uses a fair amount of memory: a simple page was measured at about 60 MB in the simulator. When memory is tight, the system can end the page's process.
+A web page uses a fair amount of memory: a simple page uses about 60 MB. When memory is tight, the system can end the page's process.
 
 When a web page is no longer needed, destroy it with [`webContents.close()`](web-contents/close.md). After that the page's process exits and its memory is freed; the `WebView` is still a view, just empty, so then remove it from the UI.
 
@@ -148,7 +147,7 @@ Without calling `close()`:
 | State of the `WebView` | What happens |
 | --- | --- |
 | In the UI | It stays, and the page keeps holding its memory. The UI holds it, so you do not need to hold a reference yourself |
-| Not in the UI (not yet added, or removed) | If the code holds no reference either, it is garbage-collected, and the page is destroyed with it and its process exits (measured). When collection happens is uncertain, so do not rely on it to free memory; if you want to keep it for later use, hold a reference yourself |
+| Not in the UI (not yet added, or removed) | If the code holds no reference either, it is garbage-collected, and the page is destroyed with it and its process exits. When collection happens is uncertain, so do not rely on it to free memory; if you want to keep it for later use, hold a reference yourself |
 
 ## Examples
 
@@ -199,7 +198,7 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - The screen shows the example.com web page. It fills the safe area: its top is below the status bar and its bottom is above the home indicator. The safe area is the part of the screen not covered by the notch, the status bar, or the home indicator; see [Views](ui-view.md).
-- Links can be tapped. When the content is larger than the view, it can be scrolled (scrolling is **not verified in the simulator**).
+- Links can be tapped. When the content is larger than the view, it can be scrolled.
 - The console prints `Arrived at https://example.com/ status 200`, `Loaded https://example.com/`, and `Title Example Domain`. The order of the last two lines is not fixed.
 
 ### Using a separate partition

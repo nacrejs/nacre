@@ -15,7 +15,7 @@ The **`minimumValueImage`** property is an image drawn outside the left end of t
 - Defaults to `null`: no image.
 - The object you write reads back as is: what you read is the same `UIImage` you wrote.
 - Writing `null` removes the image.
-- After an image is set, the track gets shorter to make room for it. Read the image's position with [`minimumValueImageRectForBounds()`](minimumvalueimagerectforbounds.md). **The shortened track is not verified in the simulator.**
+- After an image is set, the track gets shorter to make room for it (verified by `trackRectForBounds` width and simulator screenshots). Read the image's position with [`minimumValueImageRectForBounds()`](minimumvalueimagerectforbounds.md).
 
 This property has no change notification; only your code changes it.
 
@@ -34,7 +34,7 @@ const slider = new UISlider();
 slider.minimumValueImage = UIImage.systemImageNamed('speaker.fill');
 ```
 
-**Effect**: Outside the left end of the track is a small speaker, and the track is shortened accordingly. **Not verified in the simulator.**
+**Effect**: Outside the left end of the track is a small speaker, and the track is shortened accordingly.
 
 `systemImageNamed()` gets an SF Symbol, the system's built-in set of icons; see [`UIImage`](../ui-image.md).
 

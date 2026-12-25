@@ -18,8 +18,8 @@ A string, one of the following three:
 | `'dimmed'` | The tint color is dimmed to gray |
 
 - Readable and writable. Writing `'dimmed'` reads back `'dimmed'` (verified by testing).
-- The default is **not verified in the simulator**; according to Apple's documentation it is `'automatic'`.
-- The on-screen effect of each value is **not verified in the simulator**.
+- The default read from a new view is `'normal'` (when no ancestor is dimmed, `'automatic'` resolves to `'normal'`).
+- When set to `'dimmed'`, child controls such as buttons appear dimmed gray on screen and subviews also read `'dimmed'`.
 
 ### Invalid values
 
@@ -33,7 +33,7 @@ view.tintAdjustmentMode = 'dimmed';
 console.log(view.tintAdjustmentMode);
 ```
 
-**Effect**: The tint color of this view and its subviews is dimmed (**not verified in the simulator**). Logs `dimmed`.
+**Effect**: The tint color of this view and its subviews is dimmed. Logs `dimmed`.
 
 ## Corresponding iOS API
 

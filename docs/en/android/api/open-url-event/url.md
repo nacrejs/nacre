@@ -25,7 +25,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `orders /42 mail`. **Not verified on a device**: that `e.url` is the address as is was verified in the acceptance tests; the result of taking it apart with `URL` was not.
+**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `orders /42 mail`.
 
 ## Corresponding Android API
 

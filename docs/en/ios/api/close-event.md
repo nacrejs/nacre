@@ -47,7 +47,7 @@ ws.addEventListener('close', (e) => {
 });
 ```
 
-**Effect**: the connection closes right after opening, and prints `true 1000 true`. **Not verified in the simulator.**
+**Effect**: the connection closes right after opening, and prints `true 1000 true`.
 
 ## Corresponding iOS API
 

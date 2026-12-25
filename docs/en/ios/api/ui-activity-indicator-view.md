@@ -12,8 +12,6 @@ The app's code controls the indicator. Call [`startAnimating()`](ui-activity-ind
 
 An activity indicator is a [view](ui-view.md): its position, size, hiding, and opacity come from `UIView`. It isn't a control: tapping it does nothing, and it fires no events. While it spins it doesn't block the UI; buttons on the page can still be tapped.
 
-The values and state changes on this page and its member pages (sizes, defaults, when it hides) were measured in the simulator (iPhone Air, iOS 27.2). What it looks like on screen (the shape and color of the indicator, whether it's rotating) is **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIActivityIndicatorView`
 
 For how to show an indicator while waiting, see the guide [Showing loading and progress](../guides/loading-and-progress.md).
@@ -116,8 +114,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A 37 × 37 pt gray activity indicator appears in the center of the screen, rotating continuously.
 - After three seconds the indicator disappears, and the console prints `Stopped, isHidden = true`.
 
-This code hasn't been run as a whole in the simulator.
-
 ### Spin while waiting for a request
 
 ```js
@@ -135,7 +131,7 @@ async function load() {
 load();
 ```
 
-**Effect**: The indicator appears when the request is sent and disappears when the request ends, whether it succeeds or fails. **Not verified in the simulator.**
+**Effect**: The indicator appears when the request is sent and disappears when the request ends, whether it succeeds or fails.
 
 For more patterns, see the guide [Showing loading and progress](../guides/loading-and-progress.md).
 

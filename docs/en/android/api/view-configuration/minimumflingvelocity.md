@@ -16,7 +16,7 @@ A number, in [dp/s](../units.md#speed-dp-per-second).
 - It is a value in a snapshot read from [`activity.viewConfiguration`](../activity/viewconfiguration.md) and doesn't change once read. Reading `activity.viewConfiguration` after the activity is destroyed gives the values as they were when it was destroyed.
 - The [`GestureDetector`](../gesture-detector.md) uses it to judge whether a release counts as a [`fling`](../gesture-detector/fling-event.md).
 - The system stores it in whole pixels, so after conversion to dp it can have a fractional part.
-- On a Pixel 6 (Android 17) it is about `49.9`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is about `49.9`.
 
 ## Examples
 
@@ -38,7 +38,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Dragging on `list`, stopping and then releasing prints `Just released`; swiping across quickly and releasing prints `Flung`. **Not verified on a device.**
+**Effect**: Dragging on `list`, stopping and then releasing prints `Just released`; swiping across quickly and releasing prints `Flung`.
 
 ## Corresponding Android API
 

@@ -20,7 +20,6 @@ A string, one of the following four:
 
 - Readable and writable.
 - Defaults to `'default'`.
-- The on-screen effect of each value is **not verified in the simulator**.
 - Only the app can change it; there's no change notification.
 
 ### Invalid values
@@ -35,7 +34,7 @@ config.selectionLimit = 0;
 config.selection = 'ordered';
 ```
 
-**Effect**: a photo picker created with this configuration has no limit on the number of images, shows a sequence number on each selected image, and orders `results` by selection order. **Not verified in the simulator.**
+**Effect**: a photo picker created with this configuration has no limit on the number of images, shows a sequence number on each selected image, and orders `results` by selection order.
 
 ## Corresponding iOS API
 

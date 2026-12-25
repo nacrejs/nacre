@@ -15,7 +15,6 @@ native: UISegmentedControl.selectedSegmentTintColor
 - 默认值是 `null`：系统默认的颜色。
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 回到系统默认的颜色。
-- 颜色在屏幕上的效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -30,7 +29,7 @@ seg.selectedSegmentTintColor = UIColor.systemBlueColor;
 console.log(seg.selectedSegmentTintColor === UIColor.systemBlueColor);
 ```
 
-**结果**：输出 `true`。选中的那一段底下是蓝色。**颜色的样子未在模拟器验证。**
+**结果**：输出 `true`。选中的那一段底下是蓝色。
 
 ## 对应的 iOS API
 

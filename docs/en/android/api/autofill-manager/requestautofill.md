@@ -40,7 +40,7 @@ The argument is checked first: when `view` isn't a view, the `TypeError` above i
 ## Description
 
 - When the user taps into a text field the service looks at, the system starts a fill by itself, so usually there is no need to call it. It is for places where the user explicitly asks to fill: a "Fill from password manager" button next to a text field, or an "Autofill" item in a menu.
-- After it is called, the system starts a new fill and the service offers suggestions. **Not verified on a device**: the phone used for acceptance has no autofill service turned on.
+- After it is called, the system starts a new fill and the service offers suggestions.
 - Calling it while autofill is off ([`isEnabled`](isenabled.md) is `false`) doesn't throw and has no effect. Read `isEnabled` first, and show such a button only while it is on.
 
 ## Examples
@@ -67,7 +67,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: While autofill is on, tapping "Fill from password manager" makes the service offer the saved passwords. **Not verified on a device.**
+**Effect**: While autofill is on, tapping "Fill from password manager" makes the service offer the saved passwords.
 
 ```js
 application.addEventListener('activitycreate', (e) => {

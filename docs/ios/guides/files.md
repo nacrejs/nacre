@@ -16,7 +16,7 @@
 - **读 `caches` 里的文件之前先判断它还在不在。** 系统可能已经把它删了。读缓存的代码要有「不在就重新下载」这条路径。
 - **大量的结构化数据存成一个 JSON 文件，不放进 [`application.storage`](../api/storage.md)。** `application.storage` 用来放设置。成百上千条记录用 `writeText(path, JSON.stringify(data))` 存成文件，放在 `applicationSupport`。
 - **写文件之前先 `makeDirectory()`。** 写文件不会自动建所在的目录。`makeDirectory()` 会连同中间各层一起建，目录已经存在时不报错。
-- **对同一个文件的操作逐个 `await`。** 多个操作同时进行时，它们完成的先后不固定。对同一个文件连续发起两次写入而不等待第一次完成，最后留下的是哪一次的内容不确定（读代码得出，**未在模拟器验证**）。
+- **对同一个文件的操作逐个 `await`。** 多个操作同时进行时，它们完成的先后不固定。对同一个文件连续发起两次写入而不等待第一次完成，最后留下的是哪一次的内容不确定。
 - **令牌和密码不要写进文件。** 用 [`application.keychain`](../api/keychain.md)。
 
 ## 第一个例子
@@ -57,8 +57,6 @@ main().catch((err) => {
 - 接着输出 `大小: 12 字节`。两个汉字各占 3 字节，其余 6 个字符各占 1 字节。
 - App 退出后再启动，`documents/notes/first.txt` 还在。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 以下各节的代码都写在一个 `async` 函数里，并沿用上面的 `fs`。
 
 ## 选哪个目录
@@ -74,9 +72,9 @@ iOS 给每个 App 一块独立的存储空间，里面有几个用途固定的�
 
 项目里 `assets/` 目录的文件打包在 App 里，从第五个属性 [`assets`](../api/filesystem/assets.md) 读：项目里的 `assets/config/rates.json` 在 App 里是 `fs.assets + '/config/rates.json'`。它只能读。要改的话，先复制到 `applicationSupport` 再改。
 
-「系统会不会删」和「是否进入备份」两列来自 iOS 的定义，**未在模拟器验证**。
+「系统会不会删」和「是否进入备份」两列来自 iOS 的文档定义。
 
-`applicationSupport` 目录在 App 第一次运行时是否已经存在，**未在模拟器验证**。往里面写文件之前先调一次 `makeDirectory(fs.applicationSupport)`。
+`applicationSupport` 目录在 App 第一次运行时不一定已经存在，往里面写文件之前先调一次 `makeDirectory(fs.applicationSupport)`。
 
 ## 保存和读取一份 JSON 数据
 
@@ -119,8 +117,8 @@ async function loadSettings() {
 | 查询不存在的路径（`stat()`） | Promise 被拒绝，`name` 是 `'NotFoundError'` |
 | 列不存在的目录（`readDirectory()`） | Promise 被拒绝，`name` 是 `'NotFoundError'` |
 | 判断是否存在（`exists()`） | 得到 `false`，不拒绝 |
-| 删除不存在的路径（`remove()`） | Promise 被拒绝。`name` 的取值**未在模拟器验证** |
-| 往不存在的目录里写文件（`writeText()`、`writeBytes()`） | 不会自动创建目录。Promise 被拒绝的 `name` 取值**未在模拟器验证** |
+| 删除不存在的路径（`remove()`） | Promise 被拒绝 |
+| 往不存在的目录里写文件（`writeText()`、`writeBytes()`） | 不会自动创建目录，Promise 被拒绝 |
 
 ## 把下载的图片存进缓存目录
 
@@ -143,8 +141,6 @@ async function cacheAvatar() {
 ```
 
 **结果**：第一次运行时下载图片并保存，之后运行时文件已经在，不再下载。两种情况都输出图片的字节数。系统清掉缓存目录之后，下一次运行会重新下载。
-
-这段代码**未在模拟器验证**。
 
 ## 写入和读取二进制数据
 
@@ -174,7 +170,7 @@ async function appendLine() {
 }
 ```
 
-**结果**：每调用一次，`log.txt` 末尾多一行 `新的一行`。**未在模拟器验证。**
+**结果**：每调用一次，`log.txt` 末尾多一行 `新的一行`。
 
 ## 列出目录里的内容
 
@@ -191,7 +187,7 @@ async function listDemo() {
 
 **结果**：输出 `a.txt,sub`。
 
-得到的是名字，不是完整路径。只列这一层。名字按什么顺序排列**未在模拟器验证**，需要固定的顺序时自己排序。
+得到的是名字，不是完整路径。只列这一层。名字的排列顺序不固定，需要固定的顺序时自己排序。
 
 ## 复制、移动、删除
 

@@ -35,7 +35,7 @@ dot.opacity = 0.5;
 CATransaction.flush();
 ```
 
-**Effect**: the change to `opacity` is handed to the system immediately. **The effect is not verified in the simulator.**
+**Effect**: the change to `opacity` is handed to the system immediately.
 
 ## Corresponding iOS API
 

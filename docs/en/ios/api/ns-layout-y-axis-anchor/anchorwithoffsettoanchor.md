@@ -29,7 +29,7 @@ An [`NSLayoutDimension`](../ns-layout-dimension.md) that represents the distance
 
 **`TypeError`**
 
-`other` is a different kind of anchor, or not an anchor. The error message is the same as for [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md). **This case is not verified in the simulator.**
+`other` is a different kind of anchor (cross-axis calls were verified to throw), or not an anchor. The error message is the same as for [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md).
 
 ## Examples
 
@@ -48,7 +48,7 @@ const gapB = middle.bottomAnchor.anchorWithOffsetToAnchor(right.topAnchor);
 gapA.constraintEqualToAnchor(gapB).isActive = true;
 ```
 
-**Effect**: the gap from `left` to `middle` equals the gap from `middle` to `right`. **Not verified in the simulator.**
+**Effect**: the gap from `left` to `middle` equals the gap from `middle` to `right`.
 
 ## Corresponding iOS API
 

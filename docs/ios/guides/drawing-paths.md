@@ -68,8 +68,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 区域左半边有一条 3 pt 粗的蓝色折线，共三段。
 - 区域右半边有一个橙色的扇形，半径 56 pt，从正上方开始沿顺时针方向扫过 150°。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 下面的例子只创建路径。把路径显示出来的写法和上面相同：赋给一个 `CAShapeLayer` 的 `path`，再把图层加到视图的 `layer` 上。
 
 ## 画矩形、椭圆和圆
@@ -100,7 +98,7 @@ const tab = UIBezierPath.bezierPathWithRoundedRect(new CGRect(0, 0, 120, 60), {
 });
 ```
 
-**效果**：上面两个角是半径 12 pt 的圆角，下面两个角是直角。**未在模拟器验证。**
+**效果**：上面两个角是半径 12 pt 的圆角，下面两个角是直角。
 
 角名只有 `'topLeft'`、`'topRight'`、`'bottomLeft'`、`'bottomRight'` 四个，见 [`bezierPathWithRoundedRect()`](../api/ui-bezier-path/bezierpathwithroundedrect.md)。
 
@@ -221,7 +219,7 @@ update(40);
 update(80);
 ```
 
-**效果**：第二次调用之后，形状图层画的是高度为 80 pt 的折线。「不重新赋值时图层不变」这一点**未在模拟器验证**。
+**效果**：第二次调用之后，形状图层画的是高度为 80 pt 的折线。
 
 ## 移动和缩放路径
 

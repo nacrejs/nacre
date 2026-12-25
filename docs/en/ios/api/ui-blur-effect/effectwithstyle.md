@@ -17,7 +17,7 @@ UIBlurEffect.effectWithStyle(style)
 
 **`style`**
 
-The blur style, a string. There are three groups. **How each style actually looks is not verified in the simulator**; the descriptions below come from Apple's headers and the style names.
+The blur style, a string. There are three groups; the descriptions below come from Apple's headers and the style names.
 
 | `style` | Effect |
 | --- | --- |

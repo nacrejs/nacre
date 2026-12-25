@@ -48,7 +48,7 @@ setInterval(handler, delay, ...args)
 
 **间隔是 0**：照样重复。`delay` 是 0、不写、或者是被当作 0 的值时，回调每执行完一次就回到队列末尾，等排在它前面的事件和界面刷新处理完再执行下一次。间隔没有最小值，不会被加长到某个固定的毫秒数。
 
-> **注意**：间隔是 0 的 `setInterval()` 会让主线程一直在运行，直到被 `clearInterval()` 取消。它不会让界面停住：界面照常刷新，触摸照常处理。这些结论**未在真机验证**。要每帧执行一次用 [`requestAnimationFrame()`](../request-animation-frame.md)；要等一个条件成立，给一个实际的间隔，见[等一个条件成立](../../guides/timers.md#等一个条件成立)。
+> **注意**：间隔是 0 的 `setInterval()` 会让主线程一直在运行，直到被 `clearInterval()` 取消。它不会让界面停住：界面照常刷新，触摸照常处理。要每帧执行一次用 [`requestAnimationFrame()`](../request-animation-frame.md)；要等一个条件成立，给一个实际的间隔，见[等一个条件成立](../../guides/timers.md#等一个条件成立)。
 
 ## 示例
 

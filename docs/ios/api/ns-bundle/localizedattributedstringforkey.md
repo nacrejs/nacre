@@ -31,10 +31,6 @@ localizedAttributedStringForKey(key[, { value, table }])
 
 无。
 
-## 说明
-
-译文里的 Markdown 变成了哪些属性**未在模拟器验证**：验收只读过没有 Markdown 的值。
-
 ## 示例
 
 ```js

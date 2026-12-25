@@ -21,7 +21,6 @@ A boolean.
 - Values of other types are converted to a boolean by truthiness.
 - It is the same setting as the property of the same name on [`searchTextField`](searchtextfield.md): whichever side you write, the other side reads it.
 - There is no change event: only the app's own code changes it, by writing the search bar's property or the property of the same name on `searchTextField`.
-- The default and reads and writes were verified in the simulator (iPhone Air, iOS 27.2) and on a device (iPhone 14).
 
 ## Examples
 
@@ -31,7 +30,7 @@ search.enablesReturnKeyAutomatically = false;
 console.log(search.searchTextField.enablesReturnKeyAutomatically);
 ```
 
-**Effect**: Search can be pressed even when nothing has been typed. **Not verified in the simulator.** The console prints the newly written value.
+**Effect**: Search can be pressed even when nothing has been typed. The console prints the newly written value.
 
 ## Corresponding iOS API
 

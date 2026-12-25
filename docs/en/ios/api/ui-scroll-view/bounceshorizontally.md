@@ -17,7 +17,7 @@ A boolean.
 | `false` | It stops at the end horizontally |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after writing back the original value; its effect is **not verified in the simulator**, and the usage follows Apple's documentation.
+- Defaults to `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.bouncesHorizontally = false;
 console.log(scroller.bouncesHorizontally);
 ```
 
-**Effect**: the console logs `false`. It stops at the end horizontally; **not verified in the simulator**.
+**Effect**: the console logs `false`, and it stops at the end horizontally.
 
 ## Corresponding iOS API
 

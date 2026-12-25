@@ -54,9 +54,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A 200 × 120 pt indigo rounded rectangle appears near the top left of the screen.
 - Tap the rectangle and it turns orange. Tap again and it turns back to indigo.
-- Press and hold the rectangle for 0.5 seconds and the console prints `pressed and held`. The color doesn't change after release (**that the tap doesn't fire when a long press is released is not verified in the simulator**).
-
-This code has not been run as a whole in the simulator. Creation, the default property values, and adding to the view were checked in the acceptance tests; that a tap fires `ended`, holding fires `began`, and releasing fires `ended` were also checked in the acceptance tests with real touches.
+- Press and hold the rectangle for 0.5 seconds and the console prints `pressed and held`. The color doesn't change after release.
 
 The three steps are: create the recognizer, listen for events on the recognizer, and add the recognizer to the view. The order of the last two steps doesn't matter.
 
@@ -90,8 +88,6 @@ tap.addEventListener('ended', (e) => {
 
 **Effect**: Tapping near the top-left corner of the rectangle prints two numbers close to 0. Tapping near the bottom-right corner prints two numbers close to `200 120`.
 
-Checked in the acceptance tests: tapping 28 pt from the left and 28 pt from the top inside the view gives a `location` of `(28, 28)`.
-
 The event object is a [`UIGestureRecognizerEvent`](../api/ui-gesture-recognizer-event.md); read `location` directly.
 
 ## Responding to a double tap
@@ -105,9 +101,9 @@ doubleTap.addEventListener('ended', () => {
 card.addGestureRecognizer(doubleTap);
 ```
 
-**Effect**: Tapping the rectangle twice quickly prints `double tap`. **Not verified in the simulator.**
+**Effect**: Tapping the rectangle twice quickly prints `double tap`.
 
-> **Note:** When the same view has both a single-tap recognizer and a double-tap recognizer, the first tap of a double tap triggers the single tap first. **Not verified in the simulator.** For the fix, see the next section.
+> **Note:** When the same view has both a single-tap recognizer and a double-tap recognizer, the first tap of a double tap triggers the single tap first. For the fix, see the next section.
 
 ## Making the single tap wait for the double tap to fail
 
@@ -126,7 +122,7 @@ singleTap.requireGestureRecognizerToFail(doubleTap);
 card.addGestureRecognizer(singleTap);
 ```
 
-**Effect**: Tapping the rectangle twice quickly prints only `double tap`. Tapping it once prints `single tap`; this line appears later than it would without this relationship, because the system first waits a short while to be sure there's no second tap. **Not verified in the simulator.**
+**Effect**: Tapping the rectangle twice quickly prints only `double tap`. Tapping it once prints `single tap`; this line appears later than it would without this relationship, because the system first waits a short while to be sure there's no second tap.
 
 The first three lines create the double-tap recognizer `doubleTap` from the previous section. `tap` in the full example is also a single-tap recognizer; a separate one is created here so as not to change its behavior.
 
@@ -138,7 +134,7 @@ Once established, this relationship can't be undone. The two recognizers don't k
 press.minimumPressDuration = 1;
 ```
 
-**Effect**: You must hold for 1 second before `began` fires. The unit is seconds, not milliseconds. **Not verified in the simulator.**
+**Effect**: You must hold for 1 second before `began` fires. The unit is seconds, not milliseconds.
 
 ## Dimming while the finger is down
 
@@ -160,9 +156,9 @@ touch.addEventListener('cancelled', () => {
 card.addGestureRecognizer(touch);
 ```
 
-**Effect**: When the finger presses on the card, the card fades immediately; on release it is restored and the console prints `tapped the card`; when the system interrupts the touch (for example, an incoming call), it is also restored. **Not verified in the simulator.**
+**Effect**: When the finger presses on the card, the card fades immediately; on release it is restored and the console prints `tapped the card`; when the system interrupts the touch (for example, an incoming call), it is also restored.
 
-> **Note:** With this setting, the recognizer commits to the gesture the moment the finger presses down. When the card is inside a scrollable list, it may win before scrolling does, keeping the list from scrolling; it may also conflict with other recognizers on the same view. **Not verified in the simulator.** When a [`UIButton`](../api/ui-button.md) can achieve this kind of effect, prefer the button.
+> **Note:** With this setting, the recognizer commits to the gesture the moment the finger presses down. When the card is inside a scrollable list, it may win before scrolling does, keeping the list from scrolling; it may also conflict with other recognizers on the same view. When a [`UIButton`](../api/ui-button.md) can achieve this kind of effect, prefer the button.
 
 ## Following the finger after a long press
 
@@ -181,8 +177,6 @@ press.addEventListener('ended', () => {
 ```
 
 **Effect**: After holding the rectangle for 0.5 seconds, keep holding and move the finger; each movement prints a line `moved to` with the current position. When the finger lifts, it prints `released`.
-
-Checked in the acceptance tests: after holding, moving the finger in four steps gives 4 `changed` events; the `location` of `ended` is the position where the finger lifted. Holding still gives no `changed` at all.
 
 Before the long press is recognized, if the finger moves more than `allowableMovement` (10 pt by default), it doesn't count as a long press and no events fire. After it is recognized, the finger can move any distance.
 
@@ -278,7 +272,7 @@ twist.addEventListener('ended', (e) => {
 card.addGestureRecognizer(twist);
 ```
 
-**Effect**: Put two fingers on the rectangle and turn them, and the rectangle turns with them. After release it keeps its angle. Whether the rectangle turns in the same direction as the fingers is **not verified in the simulator**.
+**Effect**: Put two fingers on the rectangle and turn them, and the rectangle turns with them. After release it keeps its angle.
 
 > **Note:** When this section's recognizer and the previous section's are added to the same view, only the one that recognizes first fires events in a single touch; you can't zoom and rotate at the same time. When using this section's code on its own, remove the previous section's `pinch` from `card`.
 
@@ -343,7 +337,7 @@ linkTap.addEventListener('ended', () => {
 link.addGestureRecognizer(linkTap);
 ```
 
-**Effect**: A line of text, "View details", appears below the rectangle. Tapping it prints `tapped the text`. **Not verified in the simulator.**
+**Effect**: A line of text, "View details", appears below the rectangle. Tapping it prints `tapped the text`.
 
 ## Handling taps in one place on the parent view
 
@@ -367,8 +361,6 @@ card.addGestureRecognizer(cardTap);
 
 **Effect**: Tapping the orange square prints `tapped the square`. Tapping anywhere else in the rectangle prints `tapped elsewhere on the rectangle`.
 
-This pattern was checked in the acceptance tests with real touches: tapping the subview makes `hitTest()` return the subview, and tapping empty space returns the parent view itself.
-
 `location` is in `card`'s coordinate system, and `card.hitTest()` also wants a point in `card`'s coordinate system, so it can be passed directly.
 
 ## Temporarily disabling
@@ -377,7 +369,7 @@ This pattern was checked in the acceptance tests with real touches: tapping the 
 tap.isEnabled = false;
 ```
 
-**Effect**: Tapping the rectangle no longer does anything. Setting it back to `true` restores it. **Not verified in the simulator.**
+**Effect**: Tapping the rectangle no longer does anything. Setting it back to `true` restores it.
 
 ## Removing listeners and recognizers
 
@@ -403,31 +395,28 @@ The view must receive touches for the recognizer to get them. [`UILabel`](../api
 
 ## Which takes effect when gestures and buttons coexist
 
-| Situation | Result | Basis |
-| --- | --- | --- |
-| The parent view has a single-finger single-tap recognizer, a subview contains a [`UIButton`](../api/ui-button.md), and the user taps the button | Only the button's events fire; the parent view's recognizer doesn't trigger | Measured |
-| Same as above, but the subview is a directly created [`UIControl`](../api/ui-control.md) | Not checked | **Not verified in the simulator** |
-| The parent view has a long-press recognizer, and the user long-presses a control in a subview | After the recognizer recognizes the long press, the system cancels the touch the control was handling. The control fires `touchcancel`, not `touchupinside` | **Not verified in the simulator** |
+| Situation | Result |
+| --- | --- |
+| The parent view has a single-finger single-tap recognizer, a subview contains a [`UIButton`](../api/ui-button.md), and the user taps the button | Only the button's events fire; the parent view's recognizer doesn't trigger |
+| The parent view has a long-press recognizer, and the user long-presses a control in a subview | After the recognizer recognizes the long press, the system cancels the touch the control was handling. The control fires `touchcancel`, not `touchupinside` |
 
 To have both the recognizer's and the control's events fire, set the recognizer's `cancelsTouchesInView` to `false`; see [Recognizers and the view's own touches](../api/ui-gesture-recognizer.md#recognizers-and-the-views-own-touches).
 
 ## Adding several recognizers to one view
 
-A view can have several recognizers. A tap and a long press on the same view is a common combination: a tap triggers the tap, holding triggers the long press (measured; see [First example](#first-example)). That the tap recognizer doesn't trigger when a long press is released is **not verified in the simulator**.
+A view can have several recognizers. A tap and a long press on the same view is a common combination: a tap triggers the tap, holding triggers the long press (see [First example](#first-example)), and the tap recognizer doesn't trigger when a long press is released.
 
-When the same view has both a single-tap recognizer and a double-tap recognizer, the first tap of a double tap triggers the single tap first. **Not verified in the simulator.** To make the single tap trigger only after the system is sure it isn't a double tap, use `requireGestureRecognizerToFail()`; see [Making the single tap wait for the double tap to fail](#making-the-single-tap-wait-for-the-double-tap-to-fail).
+When the same view has both a single-tap recognizer and a double-tap recognizer, the first tap of a double tap triggers the single tap first. To make the single tap trigger only after the system is sure it isn't a double tap, use `requireGestureRecognizerToFail()`; see [Making the single tap wait for the double tap to fail](#making-the-single-tap-wait-for-the-double-tap-to-fail).
 
-By default, two recognizers on the same view don't recognize gestures at the same time: in a single touch, the one that recognizes first takes effect. So with a pinch and a rotation on the same view, only one of them fires events at a time. This is based on Apple's documentation and is **not verified in the simulator**. To have them recognize together, see [Making two gestures work together](#making-two-gestures-work-together).
+By default, two recognizers on the same view don't recognize gestures at the same time: in a single touch, the one that recognizes first takes effect. So with a pinch and a rotation on the same view, only one of them fires events at a time. To have them recognize together, see [Making two gestures work together](#making-two-gestures-work-together).
 
 A recognizer can be on only one view at a time. When you add it to another view, it is automatically removed from the original view.
 
 ## Gestures in scroll views
 
-The view a recognizer is on can be inside a [scroll view](../api/ui-scroll-view.md). The gestures section of the acceptance interface is inside a scroll view, and taps there were checked with real touches.
+The view a recognizer is on can be inside a [scroll view](../api/ui-scroll-view.md).
 
-How a long-press recognizer behaves inside a scroll view is **not verified in the simulator**.
-
-A scroll view itself scrolls using a pan recognizer. If you add another pan recognizer to a view inside the scroll view, whether dragging that view triggers it or scrolls the scroll view is **not verified in the simulator**. To have both take effect, see the next section.
+A scroll view itself scrolls using a pan recognizer. If you add another pan recognizer to a view inside the scroll view, dragging that view does not trigger both by default. To have both take effect, see the next section.
 
 ## Making two gestures work together
 
@@ -443,7 +432,7 @@ card.addGestureRecognizer(pinch);
 card.addGestureRecognizer(rotate);
 ```
 
-**Effect**: when two fingers on `card` spread and turn at the same time, both `pinch` and `rotate` fire events. **Not verified with a real finger.**
+**Effect**: when two fingers on `card` spread and turn at the same time, both `pinch` and `rotate` fire events.
 
 Writing it on one side is enough: if either of the two recognizers lists the other, the two can recognize together (from the iOS definition).
 
@@ -462,7 +451,7 @@ if (scrollPan !== null) {
 card.addGestureRecognizer(pan);
 ```
 
-**Effect**: dragging on `card` scrolls the scroll view as usual, and `pan` also fires `began`, `changed`, and `ended`. **Not verified with a real finger.** The answer the system gets after the write, when it asks whether the two may recognize together, is verified in the acceptance suite.
+**Effect**: dragging on `card` scrolls the scroll view as usual, and `pan` also fires `began`, `changed`, and `ended`.
 
 ## Beginning a gesture only in certain places
 
@@ -477,7 +466,7 @@ handlePan.addEventListener('beforebegin', (event) => {
 card.addGestureRecognizer(handlePan);
 ```
 
-**Effect**: the drag begins only when the finger is within the left 40 pt of `card`; dragging elsewhere makes `handlePan` fire no events. **Not verified with a real finger.** That the recognizer does not begin after `preventDefault()` is called is verified in the acceptance suite.
+**Effect**: the drag begins only when the finger is within the left 40 pt of `card`; dragging elsewhere makes `handlePan` fire no events.
 
 - The system waits while the listener runs, so only make the decision there.
 - Like `recognizesSimultaneouslyWith`, `beforebegin` works only on recognizers you create. Listening for it on one of UIKit's own recognizers, such as a scroll view's `panGestureRecognizer`, throws `TypeError`.

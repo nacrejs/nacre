@@ -47,7 +47,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `cover` is half as wide as `parent`, and its height is 9/16 of its width. **Not verified in the simulator.**
+**Effect**: `cover` is half as wide as `parent`, and its height is 9/16 of its width.
 
 ## Corresponding iOS API
 

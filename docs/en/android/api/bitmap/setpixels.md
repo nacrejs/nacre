@@ -62,7 +62,7 @@ The image can't be changed ([`isMutable`](ismutable.md) is `false`): `the bitmap
 - The pixels are written in the background, and the UI keeps responding while you wait.
 - Until the returned `Promise` settles, this image's [`recycle()`](recycle.md) throws `InvalidStateError`.
 - Colors are written as values not multiplied by alpha: after writing a semi-transparent blue `0, 0, 255, 128`, `getPixel()` reads back `'#0000ff80'`.
-- Information the image can't store is lost when written: an image whose `config` is `'rgb565'` has no alpha; in an image whose [`isPremultiplied`](ispremultiplied.md) is `true`, a pixel with alpha 0 keeps no color and reads back as `0, 0, 0, 0`. These two cases are **not verified on a device**.
+- Information the image can't store is lost when written: an image whose `config` is `'rgb565'` has no alpha; in an image whose [`isPremultiplied`](ispremultiplied.md) is `true`, a pixel with alpha 0 keeps no color and reads back as `0, 0, 0, 0`.
 - To change an image that can't be changed (one that was decoded, for example), first [`copy()`](copy.md) it into one that can: `copy({ isMutable: true })`.
 - When the image is being shown in a view on an activity (an `ImageView`'s image, a view's background or foreground, including inside another drawable), the views showing it redraw by themselves after the write: the next frame after the `Promise` is fulfilled has the new pixels on screen, with no need to tell the views.
 

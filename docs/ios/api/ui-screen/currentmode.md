@@ -13,7 +13,7 @@ native: UIScreen.currentMode
 
 - 可读，可写。
 - 在 iPhone Air 模拟器（iOS 27.2）上读到一个 `UIScreenMode`，它的 [`size`](../ui-screen-mode/size.md) 和 [`nativeBounds`](nativebounds.md) 一样大。
-- 写入用来给外接显示器换分辨率，值从 [`availableModes`](availablemodes.md) 里挑。手机自己的屏幕只有一种模式，写入没有可换的。写入的效果**未在模拟器验证**。
+- 写入用来给外接显示器换分辨率，值从 [`availableModes`](availablemodes.md) 里挑。手机自己的屏幕只有一种模式，写入没有可换的。
 - 变了派发 [`modechange`](modechange-event.md) 事件。
 
 ### 写错时

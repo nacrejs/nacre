@@ -52,9 +52,7 @@ application.addEventListener('activitycreate', async (e) => {
 **效果**
 
 - 页面一出来，状态栏下面是一块撑满宽度、200 dp 高的空白，下面是「本周推荐」。
-- 解码完成后图出现在空白处，保持宽高比铺满这块地方，多出的部分裁掉。`'centerCrop'` 在屏幕上的样子**未在真机验证**。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
+- 解码完成后图出现在空白处，保持宽高比铺满这块地方，多出的部分裁掉。
 
 单独试下面某一节时，先写这一行，再把那一节的代码接在后面：
 
@@ -85,7 +83,7 @@ try {
 }
 ```
 
-**效果**：`assets/images/cover.jpg` 不存在时，控制台输出 `图没解出来：FileNotFoundException`，`photo` 显示一块浅灰色。内容不是图片时输出的是 `DecodeException`。浅灰色在屏幕上的样子**未在真机验证**。
+**效果**：`assets/images/cover.jpg` 不存在时，控制台输出 `图没解出来：FileNotFoundException`，`photo` 显示一块浅灰色。内容不是图片时输出的是 `DecodeException`。
 
 ## 图和视图比例不一样时怎么摆
 
@@ -103,7 +101,7 @@ photo.layout = { width: 64, height: 64 };
 photo.scaleType = 'centerCrop';
 ```
 
-**效果**：不管原图是横的还是竖的，`photo` 都铺满 64 × 64 dp，多出的部分裁掉。**未在真机验证。**
+**效果**：不管原图是横的还是竖的，`photo` 都铺满 64 × 64 dp，多出的部分裁掉。
 
 要在图的四周留一圈边、又不让 `'centerCrop'` 的图画进这一圈，设内边距，再把 [`cropToPadding`](../api/image-view/croptopadding.md) 写成 `true`。
 
@@ -116,7 +114,7 @@ photo.layout = { width: 'matchParent', height: 'wrapContent' };
 photo.adjustViewBounds = true;
 ```
 
-**效果**：`photo` 撑满父视图的宽度，高度按图的宽高比算出来，整张图都看得到、上下不留空。**未在真机验证。**
+**效果**：`photo` 撑满父视图的宽度，高度按图的宽高比算出来，整张图都看得到、上下不留空。
 
 [`adjustViewBounds`](../api/image-view/adjustviewbounds.md) 是 `true` 时，[`maxWidth`](../api/image-view/maxwidth.md)、[`maxHeight`](../api/image-view/maxheight.md) 限制视图最大能有多大，另一个方向按比例跟着变小：
 
@@ -138,7 +136,7 @@ photo.maxWidth = 50;
 | `160` | 1 dp | 40 dp |
 | `480` | 1/3 dp | 13.33 dp |
 
-`480` 那一行是按比例算出来的，**未在真机验证**。
+`480` 那一行是按比例算出来的。
 
 设计稿按 3 倍图出的图标，解码后把 `density` 写成 480，在每台手机上都显示成设计稿上的 dp 大小：
 
@@ -149,7 +147,7 @@ photo.layout = { width: 'wrapContent', height: 'wrapContent' };
 photo.drawable = new BitmapDrawable(bitmap);
 ```
 
-**效果**：`icon@3x.png` 是 96 像素宽时，`photo` 宽 32 dp。**未在真机验证。**
+**效果**：`icon@3x.png` 是 96 像素宽时，`photo` 宽 32 dp。
 
 宽高写成固定的 dp、`scaleType` 是 `'centerCrop'`、`'fitCenter'` 这类缩放的取值时，图缩放到视图的大小，`density` 不影响它在屏幕上多大。
 
@@ -180,7 +178,7 @@ const bitmap = await decodeForView('images/photo.jpg', 120, 120, density);
 photo.drawable = new BitmapDrawable(bitmap);
 ```
 
-**效果**：`photo` 放进页面后，在 1 dp 是 2.625 个像素的屏幕上，4000 × 3000 的照片按 1/9 解码，解出来的图约 444 × 333 像素，占的内存是完整解码的 1/81 左右。**这几个具体的数未在真机验证**：验收里验的是 `targetSampleSize: 2` 把 40 × 30 的图解成 20 × 15。
+**效果**：`photo` 放进页面后，在 1 dp 是 2.625 个像素的屏幕上，4000 × 3000 的照片按 1/9 解码，解出来的图约 444 × 333 像素，占的内存是完整解码的 1/81 左右。
 
 - [`decodeHeader()`](../api/a-image-decoder/decodeheader.md) 只读图的开头，不解码像素。
 - `targetSampleSize` 是 n 时解出原图宽高的 1/n，宽高比不变。
@@ -225,8 +223,6 @@ try {
 - 下载、解码完成后换成图片，铺满 200 dp 高的视图。
 - 网络出错、服务器返回的不是 2xx、内容不是图片时，控制台输出原因，占位留着。
 
-这段代码没有作为一个整体在真机上运行过。下载成 `Blob`、从 `Blob` 解码，都在验收用例里运行过。
-
 - `blob()` 读成的 `Blob`，内容不进入 JS 的内存，直接交给 `decodeBitmap()`。`arrayBuffer()` 读成的 `ArrayBuffer` 也能直接交给它。
 - 视图的大小先定好，图到达时视图不会变大变小。
 - 大图同样按显示的大小解码：`decodeHeader()` 也收 `Blob`，见上一节的 `decodeForView()`，把路径换成 `Blob` 即可。
@@ -250,8 +246,6 @@ photo.drawable = new BitmapDrawable(bitmap);
 
 **效果**：第一次运行时下载头像存进缓存目录，再显示；之后直接从缓存目录读。缓存目录在存储空间不够时会被系统清掉，清掉之后下次运行重新下载。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 播放动图
 
 GIF、动图 WebP 这类动图用 [`decodeDrawable()`](../api/a-image-decoder/decodedrawable.md) 解码，得到 [`AnimatedImageDrawable`](../api/animated-image-drawable.md)，写进视图，再调 [`start()`](../api/animated-image-drawable/start.md)：
@@ -266,7 +260,6 @@ if (d instanceof AnimatedImageDrawable) d.start();
 **效果**：`photo` 放进页面后，64 × 64 dp 的视图里播放 `loading.gif`，按文件里写的次数循环。
 
 - `decodeDrawable()` 对动图返回 `AnimatedImageDrawable`，对别的图返回 `BitmapDrawable`，两种都能直接写进 `drawable`。只有动图需要 `start()`，用 `instanceof` 判断。
-- 动图 WebP 和动图 HEIF 解出来的结果**未在真机验证**，验收里验的动图是 GIF。
 - 只要一张静态的图时用 `decodeBitmap()`，它对动图只解第一帧。
 
 ## 让动图只播几遍、停下
@@ -302,7 +295,7 @@ if (spinner instanceof AnimatedImageDrawable) {
 }
 ```
 
-**效果**：请求期间动图一直转；请求完成后停下，控制台输出状态码和 `false`。停下后显示哪一帧**未在真机验证**。
+**效果**：请求期间动图一直转；请求完成后停下，控制台输出状态码和 `false`。
 
 ## 一个动图用在好几个地方
 
@@ -333,7 +326,7 @@ photo.drawable = new BitmapDrawable(icon);
 photo.colorFilter = { color: '#e53935' };
 ```
 
-**效果**：图标不透明的部分画成红色，透明的部分还是透明。**未在真机验证。**
+**效果**：图标不透明的部分画成红色，透明的部分还是透明。
 
 `colorFilter` 写 `null` 去掉上色。`mode` 可以换成别的混合方式，比如 `'multiply'` 让颜色和图相乘，见 [`colorFilter`](../api/image-view/colorfilter.md)。
 
@@ -343,7 +336,7 @@ photo.colorFilter = { color: '#e53935' };
 photo.imageAlpha = 0.4;
 ```
 
-**效果**：图只有 40% 的不透明度，视图的背景不受影响。**未在真机验证。**
+**效果**：图只有 40% 的不透明度，视图的背景不受影响。
 
 ## 用图片做背景、平铺
 
@@ -361,9 +354,9 @@ panel.layout = { width: 'matchParent', height: 300 };
 panel.background = pattern;
 ```
 
-**效果**：`panel` 放进页面后，`pattern.png` 按每个像素 1 dp 的大小铺满 300 dp 高的背景。**未在真机验证。**
+**效果**：`panel` 放进页面后，`pattern.png` 按每个像素 1 dp 的大小铺满 300 dp 高的背景。
 
-不写平铺时，背景上的图拉伸成视图的大小，这一点**未在真机验证**。圆角、边框、渐变这类背景见[设置背景、圆角、边框和阴影](appearance.md)。
+不写平铺时，背景上的图拉伸成视图的大小。圆角、边框、渐变这类背景见[设置背景、圆角、边框和阴影](appearance.md)。
 
 ## 读一个像素的颜色
 

@@ -22,7 +22,6 @@ A string, one of the direction names used by [`swipeDirections`](../recycler-vie
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the list dispatches `itemdismiss`, it is the direction of this swipe-away. On a Pixel 6 (Android 17), swiping away to the left reported `'left'`, and swiping away to the right reported `'right'`.
-- When `'start'` and `'end'` are written in `swipeDirections`, which name is reported is **not verified on a device**.
 - Required when created with [`new`](constructor.md), and checked to be one of the six direction names above.
 
 ## Examples

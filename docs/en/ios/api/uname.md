@@ -34,7 +34,7 @@ A plain object with five fields, all strings. The fields are in the order of the
 - To check the iOS version, read [`systemVersion`](ui-device/systemversion.md), not `release`: `release` is the kernel's version number.
 - Each call returns a new object. Changing it doesn't affect what the next call returns.
 - These values don't change while the app is running, so there is no change notification.
-- In the simulator, `machine` is the processor architecture of the Mac running the simulator, `'arm64'`, not the iPhone being simulated. **Not verified in the simulator**.
+- In the simulator, `machine` is the processor architecture of the Mac running the simulator, `'arm64'`, not the iPhone being simulated.
 
 ### Exceptions
 

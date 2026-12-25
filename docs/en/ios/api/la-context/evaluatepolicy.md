@@ -27,8 +27,6 @@ Why authentication is needed, a sentence shown to the user. A string; required; 
 - The Face ID UI usually does not show it; it is shown only when [`localizedFallbackTitle`](localizedfallbacktitle.md) is set.
 - The UI's title is the app's name, so the sentence does not need to repeat it.
 
-How it appears in the UI is **not verified in the simulator**.
-
 ### Return value
 
 `Promise<true>`.
@@ -67,7 +65,7 @@ try {
 }
 ```
 
-**Effect** (**not verified in the simulator**): The system shows the authentication UI. On success, prints `Passed`; if the user taps Cancel, prints `Did not pass: UserCancelError`; if the device has no passcode set, no UI is shown and it prints `Did not pass: PasscodeNotSetError`.
+**Effect**: The system shows the authentication UI. On success, prints `Passed`; if the user taps Cancel, prints `Did not pass: UserCancelError`; if the device has no passcode set, no UI is shown and it prints `Did not pass: PasscodeNotSetError`.
 
 ## Corresponding iOS API
 

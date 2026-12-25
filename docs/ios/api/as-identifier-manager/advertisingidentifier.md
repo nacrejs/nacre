@@ -22,8 +22,6 @@ native: ASIdentifierManager.advertisingIdentifier
 - 用户拒绝了
 - 设备上的配置限制了广告标识
 
-前两种在模拟器上验过，后两种来自 Apple 的文档，**未在模拟器验证**。
-
 ### 怎么得知它变了
 
 这个值变化时没有事件。它跟着[授权状态](../app-tracking-transparency/trackingauthorizationstatus.md)走，在授权状态可能变了的时候重新读，比如 App 回到活动状态时。用户收回授权之后再读，得到的是全零，所以不要把读到的值长期保存下来当成一直有效。
@@ -42,7 +40,7 @@ function advertisingId() {
 console.log(advertisingId());
 ```
 
-**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID。其余情况输出 `null`。真机上的输出**未验证**。
+**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID。其余情况输出 `null`。
 
 ## 对应的 iOS API
 

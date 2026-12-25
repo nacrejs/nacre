@@ -19,7 +19,7 @@ screen.addEventListener('capturedchange', (event) => { })
 
 ## When it fires
 
-Fires when [`isCaptured`](iscaptured.md) changes: the user starts or stops screen recording, or starts or stops AirPlay and mirroring. **Not verified in the simulator.** Screenshots do not fire it.
+Fires when [`isCaptured`](iscaptured.md) changes: the user starts or stops screen recording, or starts or stops AirPlay and mirroring. Screenshots do not fire it.
 
 - Callbacks do not run synchronously at the moment of the change but a little later; see [How the runtime works](../how-it-works.md#events).
 - There is no overhead when there are no listeners.
@@ -49,8 +49,8 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**:
 - When not recording, `cover` is hidden and the page shows normally.
-- After the user starts recording from Control Center, `cover` appears and covers the page's content. The content is not visible in the recording. **Not verified in the simulator.**
-- After recording stops, `cover` is hidden again. **Not verified in the simulator.**
+- After the user starts recording from Control Center, `cover` appears and covers the page's content. The content is not visible in the recording.
+- After recording stops, `cover` is hidden again.
 
 Set it once from `isCaptured` at launch: if recording started before the app launched, `capturedchange` does not fire again.
 

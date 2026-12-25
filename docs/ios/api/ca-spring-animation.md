@@ -15,7 +15,7 @@ status: partial
 - `mass`（质量）越大，动得越慢，回弹持续得越久。
 - `initialVelocity`（初速度）是动画开始时已有的速度。
 
-弹簧停下来需要多久由这四个量算出，读 [`settlingDuration`](ca-spring-animation/settlingduration.md) 得到。推荐把 `duration` 设成 `settlingDuration`。`duration` 和 `settlingDuration` 不一致时动画怎么表现，**未在模拟器验证**。
+弹簧停下来需要多久由这四个量算出，读 [`settlingDuration`](ca-spring-animation/settlingduration.md) 得到。推荐把 `duration` 设成 `settlingDuration`。
 
 **继承关系**：`EventTarget` → `NSObject` → [`CAAnimation`](ca-animation.md) → [`CAPropertyAnimation`](ca-property-animation.md) → [`CABasicAnimation`](ca-basic-animation.md) → `CASpringAnimation`
 
@@ -73,7 +73,7 @@ spring.duration = spring.settlingDuration;
 dot.addAnimation(spring, { forKey: 'drop' });
 ```
 
-**效果**：图层显示在屏幕上之后，从上方落下来，越过原来的位置，上下回弹几次后停在原位。**回弹的样子未在模拟器验证。**
+**效果**：图层显示在屏幕上之后，从上方落下来，越过原来的位置，上下回弹几次后停在原位。
 
 ## 对应的 iOS API
 

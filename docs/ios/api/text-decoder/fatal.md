@@ -23,7 +23,7 @@ web: TextDecoder.fatal
 console.log(new TextDecoder().fatal, new TextDecoder('utf-8', { fatal: true }).fatal);
 ```
 
-**结果**：输出 `false true`。**未在模拟器验证。**
+**结果**：输出 `false true`。
 
 ## 和 Web 的差别
 

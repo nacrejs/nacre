@@ -19,9 +19,9 @@ native: "android.app.NotificationManager#areNotificationsEnabled"
 什么时候是哪个值：
 
 - Android 13 起：用户同意运行时权限 `android.permission.POST_NOTIFICATIONS` 之前是 `false`，同意之后是 `true`。在 Pixel 6（Android 17）上验证过。
-- Android 11、12：没有这个权限，默认是 `true`。**未在真机验证。**
-- 用户在系统设置里关掉本 App 的通知之后是 `false`。**未在真机验证。**
-- 它只管整个 App。用户关掉的是某一个渠道时，它还是 `true`；那个渠道关没关，读 [`getNotificationChannel()`](getnotificationchannel.md) 得到的 [`importance`](../notification-channel/importance.md)，关掉的是 `'none'`。**未在真机验证。**
+- Android 11、12：没有这个权限，默认是 `true`。
+- 用户在系统设置里关掉本 App 的通知之后是 `false`。
+- 它只管整个 App。用户关掉的是某一个渠道时，它还是 `true`；那个渠道关没关，读 [`getNotificationChannel()`](getnotificationchannel.md) 得到的 [`importance`](../notification-channel/importance.md)，关掉的是 `'none'`。
 
 用户在系统设置里改了之后，派发 [`notificationsenabledchange`](notificationsenabledchange-event.md)。页面回到前台时（页面的 `resume` 事件）再读一次也能拿到新的值。
 

@@ -15,7 +15,7 @@ native: "androidx.recyclerview.widget.ItemTouchHelper.Callback#onChildDraw"
 - 往下是正数，往上是负数。
 - 量的是离格子**现在的**位置多远，不是离开始拖的地方多远。拖着一项越过旁边那项时，这一项换到新位置上，`dy` 随之回落。所以一直往下拖，`dy` 也不会超过一格多：在 Pixel 6（Android 17）上，把 64 dp 高的一项往下拖过两格半，`dy` 一直在一格多一点以内。
 - 没有取消这一帧时，系统按它平移格子，格子的 [`translationY`](../view/translationy.md) 跟着变。调了 `preventDefault()`，这一帧格子不平移。
-- 只能横着划的列表上，`itemswipemove` 的 `dy` 是 0。**未在真机验证。**
+- 只能横着划的列表上，`itemswipemove` 的 `dy` 是 0。
 - 用 [`new`](constructor.md) 创建时没给，是 `0`。
 
 ## 示例
@@ -33,7 +33,7 @@ list.addEventListener('itemdragmove', (e) => {
 });
 ```
 
-**效果**：格子在 `createview` 里建好、列表放进页面后，拖着一项上下移动时，格子稍微放大，控制台每一帧输出它离现在位置的竖直距离；松手后的落位动画里格子恢复原来的大小。屏幕上的样子**未在真机验证**。
+**效果**：格子在 `createview` 里建好、列表放进页面后，拖着一项上下移动时，格子稍微放大，控制台每一帧输出它离现在位置的竖直距离；松手后的落位动画里格子恢复原来的大小。
 
 ## 对应的 Android API
 

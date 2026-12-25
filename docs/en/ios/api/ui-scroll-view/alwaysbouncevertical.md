@@ -28,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.alwaysBounceVertical = true;
 ```
 
-**Effect**: Even when the content is less than a screen, it can be pulled a little up and down and springs back on release. **Not verified in the simulator.**
+**Effect**: Even when the content is less than a screen, it can be pulled a little up and down and springs back on release.
 
 ## Corresponding iOS API
 

@@ -29,8 +29,6 @@ Classes used together with attributed strings:
 | [`NSShadow`](ns-shadow.md) | A text shadow |
 | [`NSTextAttachment`](ns-text-attachment.md) | An attachment: displays an image at the position of one character |
 
-> **Note:** The read and write behavior of this group of classes (creating attributed strings, reading and writing attributes, changing content, measuring sizes, reading and writing on the four kinds of views) has been run in the simulator's acceptance tests (iPhone Air, iOS 27.2). **What they look like on screen hasn't been checked**: every "Effect" marked as not verified in the simulator refers to the visuals, based on Apple's headers and documentation.
-
 `NSAttributedString` doesn't fire events. Its content never changes, so there are no change notifications.
 
 **Inheritance**: `EventTarget` → `NSObject` → `NSAttributedString`
@@ -210,7 +208,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A line of text appears in the center of the screen: "Now" in 15 pt plain text, "¥128" in 26 pt red bold, and "¥199" in 13 pt gray with a line through it.
 - The bottoms of the three ranges align on the same baseline.

@@ -22,8 +22,6 @@ The picker is a [view controller](ui-view-controller.md), presented with the vie
 
 > **Note:** The contact picker isn't in the core; it is only available after you install the `@nacrejs/contacts` package. Without it, none of the classes above exist globally, and type checking reports `Cannot find name`. For how to install it, see [Installation](#installation) below.
 
-> **Note:** Creating the picker, the default values and reading and writing of its properties, and the errors for invalid values have been verified in the acceptance tests in the simulator (iPhone Air). Everything after the picker is presented (how it looks on screen, when the four events arrive, the contacts the events carry) requires a person to operate it and is **not verified in the simulator**; the pages in this group don't repeat this note item by item.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `CNContactPickerViewController`
 
 For how to let the user pick a contact, a phone number, or several people, see the guide [Letting the user pick a contact](../guides/pick-contact.md).
@@ -70,7 +68,7 @@ It has no methods of its own. To present and dismiss it, use the methods inherit
 | What you want to do | How |
 | --- | --- |
 | Present it | [`page.presentViewController(picker, { animated: true })`](ui-view-controller/presentviewcontroller.md) |
-| Dismiss it from code | [`picker.dismissViewController({ animated: true })`](ui-view-controller/dismissviewcontroller.md). Whether `cancel` fires when it is dismissed from code is not verified; put whatever should happen after dismissal directly after this line |
+| Dismiss it from code | [`picker.dismissViewController({ animated: true })`](ui-view-controller/dismissviewcontroller.md). Put whatever should happen after dismissal directly after this line |
 
 ## Events
 
@@ -100,7 +98,7 @@ The picker has three selection modes. Which one is used isn't set by a property;
 
 - **Listen for only one of the three events.** When you listen for `contactsselect` together with either of the others, the picker uses multiple selection and the other two events don't arrive. Apple's documentation doesn't say how the system selects when you listen for both `contactselect` and `contactpropertyselect`.
 - **Listen before presenting.** There's no basis for whether the selection mode changes if you add a listener after the picker is already on screen.
-- **What the picker looks like when none of the three is listened for** is not verified. Listen for at least one of them before presenting the picker.
+- **Listen for at least one of the three before presenting the picker.**
 
 The fourth event, `cancel`, has nothing to do with the selection mode.
 
@@ -113,7 +111,7 @@ The picker finishes in one of two ways:
 
 In both cases the system dismisses the picker; the app doesn't need to call [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md).
 
-- **Whether the picker is fully dismissed when the event fires is not verified.** A view controller can present only one view controller at a time, so whether presenting another one (such as a confirmation dialog) immediately after picking works can only be known by trying it. An approach that doesn't depend on this is to show the result on the current view controller first.
+- **A view controller can present only one view controller at a time.** If you want to present another view controller (such as a confirmation dialog) right after picking, an approach that doesn't depend on when dismissal finishes is to show the result on the current view controller first.
 - **After the user picks, the contact the app holds is a copy from that moment.** If the user later edits this contact in Contacts, the app's copy doesn't change, and the app isn't notified.
 
 ## Examples

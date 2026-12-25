@@ -39,7 +39,7 @@ label.text = 'The quick brown fox';
 label.font = UIFont.italicSystemFontOfSize(17);
 ```
 
-**效果**：文字变成 17 pt 的斜体，字形向右倾斜。**未在模拟器验证。**
+**效果**：文字变成 17 pt 的斜体，字形向右倾斜。
 
 ## 对应的 iOS API
 

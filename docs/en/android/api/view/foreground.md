@@ -15,7 +15,6 @@ A `Drawable`, or `null`.
 - Writable: yes. It can be written while the view is free.
 - Default: `null`, no foreground.
 - The foreground fills the whole area of the view. The same `Drawable` can be used on several views at once, and when you change its properties, every view changes with it.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -29,7 +28,7 @@ photo.foreground = new ColorDrawable('#00000040');
 console.log(photo.foreground instanceof ColorDrawable);
 ```
 
-**Result**: The console prints `true`. After it is put in an activity, the image is covered with a layer of black at 25% opacity and looks darker. **Not verified on a device.**
+**Result**: The console prints `true`. After it is put in an activity, the image is covered with a layer of black at 25% opacity and looks darker.
 
 ```js
 const row = new TextView();
@@ -40,7 +39,7 @@ row.addEventListener('click', () => {
 });
 ```
 
-**Effect**: After it is put in an activity, when `row` is pressed, a gray ripple appears over the text. **Not verified on a device.**
+**Effect**: After it is put in an activity, when `row` is pressed, a gray ripple appears over the text.
 
 ## Corresponding Android API
 

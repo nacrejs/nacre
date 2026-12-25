@@ -19,7 +19,7 @@ screen.addEventListener('modechange', (event) => { })
 
 ## 什么时候派发
 
-[`currentMode`](currentmode.md) 变了时派发，一般发生在外接显示器换分辨率时。手机自己的屏幕只有一种模式，不会派发。**未在模拟器验证。**
+[`currentMode`](currentmode.md) 变了时派发，一般发生在外接显示器换分辨率时。手机自己的屏幕只有一种模式，不会派发。
 
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 - 没有监听器时没有开销。
@@ -36,7 +36,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：屏幕换了显示模式时，输出新模式的像素大小。**未在模拟器验证。**
+**效果**：屏幕换了显示模式时，输出新模式的像素大小。
 
 ## 对应的 iOS API
 

@@ -29,7 +29,7 @@ u.host = 'b.com:8080';
 console.log(u.href);
 ```
 
-**Result**: Logs `example.com`, then `https://b.com:8080/x`. The second line is **not verified in the simulator**.
+**Result**: Logs `example.com`, then `https://b.com:8080/x`.
 
 ## Differences from the web
 

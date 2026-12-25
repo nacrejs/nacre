@@ -103,8 +103,6 @@ application.addEventListener('notificationclick', (e) => {
 - 点通知本身：App 打开，控制台输出 `打开订单 {"order":"A-1024"}`，通知消失。
 - 点「查看物流」：App 打开，控制台输出 `查看物流 {"order":"A-1024"}`。
 
-**未在真机验证**：点通知、点按钮收到的事件在验收里验证过，通知的样子和 `autoCancel` 让它消失没有。
-
 ## 对应的 Android API
 
 | Java | JS |

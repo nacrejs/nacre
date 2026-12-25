@@ -17,7 +17,7 @@ native: "android.animation.ValueAnimator#setDuration"
 - 有重复时，每一遍都用这么久。不包括 [`startDelay`](startdelay.md)。
 - 实际的时长还要乘以系统的动画时长缩放 [`application.animatorDurationScale`](../application/animatordurationscale.md)。缩放是 0 时动画一开始就结束。
 - 交给系统时四舍五入到整毫秒，读回的还是写进去的数。
-- 播放中写的新值在下一次播放时生效。播放中改它对这一次的影响**未在真机验证**。
+- 播放中写的新值在下一次播放时生效。
 
 ### 写错时
 

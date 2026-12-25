@@ -13,7 +13,7 @@ native: UINavigationController.hidesBarsWhenKeyboardAppears
 
 | 取值 | 效果 |
 | --- | --- |
-| `true` | 页面里的输入框弹出键盘时，导航条和工具条藏起来。**未在模拟器验证** |
+| `true` | 页面里的输入框弹出键盘时，导航条和工具条藏起来 |
 | `false` | 键盘出现不影响导航条 |
 
 - 可读，可写。
@@ -32,7 +32,7 @@ nav.hidesBarsWhenKeyboardAppears = true;
 console.log(nav.hidesBarsWhenKeyboardAppears);
 ```
 
-**效果**：控制台输出 `true`。之后键盘出现时导航条藏起来。**藏起的效果未在模拟器验证。**
+**效果**：控制台输出 `true`。之后键盘出现时导航条藏起来。
 
 ## 对应的 iOS API
 

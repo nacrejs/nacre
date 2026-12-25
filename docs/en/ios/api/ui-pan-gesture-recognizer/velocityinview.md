@@ -45,7 +45,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**Effect**: While you drag `card`, the console prints the finger's velocity in the window's coordinate system. **Not verified in the simulator.**
+**Effect**: While you drag `card`, the console prints the finger's velocity in the window's coordinate system.
 
 ## Corresponding iOS API
 

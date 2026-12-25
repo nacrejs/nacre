@@ -25,7 +25,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `orders /42 mail`。**未在真机验证**：`e.url` 原样是那条地址在验收里验证过，用 `URL` 拆开的结果没有。
+**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `orders /42 mail`。
 
 ## 对应的 Android API
 

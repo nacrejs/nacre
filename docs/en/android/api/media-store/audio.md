@@ -19,7 +19,7 @@ A frozen object with one member, `Media`. `MediaStore.Audio.Media` is also a fro
 - Readable: yes. Each read returns the same object.
 - Writable: no. Assigning to `MediaStore.Audio` throws `TypeError`; the objects are frozen, and assigning to their members also throws `TypeError`.
 - It doesn't change while the App runs, and there is no change notification.
-- This collection holds audio files: music, recordings, ringtones. Saving audio to it is **not verified on a device**.
+- This collection holds audio files: music, recordings, ringtones.
 
 ### `getContentUri()`
 

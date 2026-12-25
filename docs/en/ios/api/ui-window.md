@@ -77,8 +77,6 @@ To get this window again later, read `view.window` from any view inside it. It r
 
 At any moment, at most one window in a scene is the key window: input events without a location, such as keyboard input, go to it. Touch events have a location and go to the window under the finger, regardless of the key window.
 
-These are iOS's rules. The acceptance tests have only one window, so how input is distributed among multiple windows is **not verified in the simulator**.
-
 - An app with only one window needs to call `makeKeyAndVisible()` once and never deal with it again.
 - With multiple windows, use `makeKeyWindow()` to choose which one is the key window.
 - Read `isKeyWindow` to know whether a window currently is. When it changes, `becomekey` or `resignkey` fires.

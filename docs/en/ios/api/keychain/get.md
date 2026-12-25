@@ -26,9 +26,9 @@ A Promise that fulfills with:
 - A string: this key's value.
 - `null`: the key doesn't exist. "The key doesn't exist" isn't an error; the Promise doesn't reject.
 
-Items stored with [`setBytes()`](setbytes.md) should be read with [`getBytes()`](getbytes.md). Reading one with `get` gives `null` when the bytes aren't valid UTF-8 text, indistinguishable from "the key doesn't exist" (derived from reading the code; **not verified in the simulator**).
+Items stored with [`setBytes()`](setbytes.md) should be read with [`getBytes()`](getbytes.md). Reading one with `get` gives `null` when the bytes aren't valid UTF-8 text, indistinguishable from "the key doesn't exist".
 
-When reading fails, the Promise rejects; for the rejection value, see [What you get on error](../keychain.md#what-you-get-on-error). For example, reading an item that requires unlocking while the device is locked gives `name` `'NotAllowedError'` (**not verified in the simulator**).
+When reading fails, the Promise rejects; for the rejection value, see [What you get on error](../keychain.md#what-you-get-on-error). For example, reading an item that requires unlocking while the device is locked gives `name` `'NotAllowedError'`.
 
 ### Exceptions
 

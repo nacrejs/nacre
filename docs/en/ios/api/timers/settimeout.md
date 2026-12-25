@@ -87,7 +87,7 @@ setTimeout(() => console.log('B'), 10);
 - A string of code as the first argument: browsers run the string as code; here it throws `TypeError`.
 - The return value is a number, not Node's `Timeout` object; there are no methods like `unref()`.
 - When a single callback runs for more than 50 milliseconds, a warning is printed to the console here; browsers give no indication.
-- After the app goes to the background, the system suspends it and callbacks don't run; browsers throttle them instead. **Not verified in the simulator.**
+- After the app goes to the background, the system suspends it and callbacks don't run; browsers throttle them instead.
 
 ## See also
 

@@ -33,7 +33,7 @@ ctrl.addEventListener('cancel', () => {
 ac.abort();
 ```
 
-**Result**: Prints `Cancelled, isCancelled = true`. **Not verified on a device.**
+**Result**: Prints `Cancelled, isCancelled = true`.
 
 ## Corresponding Android API
 

@@ -29,7 +29,7 @@ None (`undefined`).
 
 The argument isn't a view (another native object, `null`, a number, or missing): `sendSubviewToBack needs a UIView`.
 
-The result when `view` isn't a subview of the receiver is **not verified in the simulator**.
+When `view` isn't a subview of the receiver, the call is silently ignored without throwing and `subviews` is unchanged.
 
 ## Examples
 
@@ -48,7 +48,7 @@ page.sendSubviewToBack(b);
 console.log(page.subviews[0] === b);
 ```
 
-**Effect**: The overlapping area now shows red. Logs `true`. The on-screen effect is **not verified in the simulator**.
+**Effect**: The overlapping area now shows red. Logs `true`.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,6 @@ native: UITextView.textColor
 - 可读，可写。写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 默认值是 `UIColor.labelColor`。
 - 写 `null` 之后读出来是 `null`。
-- 取值在画面上的效果**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时

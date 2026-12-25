@@ -20,7 +20,6 @@ native: LAContext.localizedFallbackTitle
 - 可读，可写。
 - 默认值是 `null`。
 - 只有 App 自己能改它，所以没有变化通知。
-- 屏幕上的效果和用户点了按钮之后的结果，**未在模拟器验证**。
 
 ### 写错时
 
@@ -34,14 +33,14 @@ context.localizedFallbackTitle = '输入登录密码';
 console.log(context.localizedFallbackTitle);
 ```
 
-**效果**：输出 `输入登录密码`。用这个对象认证、生物认证失败一次之后，界面上出现标题是「输入登录密码」的按钮（**未在模拟器验证**）。
+**效果**：输出 `输入登录密码`。用这个对象认证、生物认证失败一次之后，界面上出现标题是「输入登录密码」的按钮。
 
 ```js
 const context = new LAContext();
 context.localizedFallbackTitle = '';
 ```
 
-**效果**：生物认证失败之后，界面上只有取消按钮。**未在模拟器验证。**
+**效果**：生物认证失败之后，界面上只有取消按钮。
 
 ## 对应的 iOS API
 

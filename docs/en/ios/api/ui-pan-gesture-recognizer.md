@@ -10,9 +10,7 @@ status: partial
 
 Pan is a continuous gesture: [`began`](ui-gesture-recognizer/began-event.md) fires once the finger has moved a short distance, [`changed`](ui-gesture-recognizer/changed-event.md) fires on every move after that, and [`ended`](ui-gesture-recognizer/ended-event.md) fires when all fingers lift. The event object carries the translation accumulated since the gesture began, `translation`, and the velocity, `velocity`.
 
-**Panning hasn't been checked with real touches yet.** Both the gesture itself and the data on its events are **not verified in the simulator**.
-
-[`UIScrollView`](ui-scroll-view.md) scrolls using a pan recognizer of its own: its `gestureRecognizers` contains a `UIPanGestureRecognizer` (checked in the acceptance tests). The subclass [`UIScreenEdgePanGestureRecognizer`](ui-screen-edge-pan-gesture-recognizer.md) recognizes only pans that start at the edge of the screen.
+[`UIScrollView`](ui-scroll-view.md) scrolls using a pan recognizer of its own: its `gestureRecognizers` contains a `UIPanGestureRecognizer`. The subclass [`UIScreenEdgePanGestureRecognizer`](ui-screen-edge-pan-gesture-recognizer.md) recognizes only pans that start at the edge of the screen.
 
 **Inheritance**: `EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UIPanGestureRecognizer`
 
@@ -73,7 +71,7 @@ drag.addEventListener('changed', (e) => {
 card.addGestureRecognizer(drag);
 ```
 
-**Effect**: When you press on `card` and move your finger, `card` follows the finger. When you lift your finger, it stays where you released it. **Not verified in the simulator.**
+**Effect**: When you press on `card` and move your finger, `card` follows the finger. When you lift your finger, it stays where you released it.
 
 ## Corresponding iOS API
 

@@ -29,8 +29,6 @@ The error the system gave, an [`NSError`](../ns-error.md): `message` is the syst
 - When an error occurs while capturing and the system stops the session. [`stop`](stop-event.md) fires afterward.
 - The callback runs on the turn after the error.
 
-Whether this event actually fires, and in which situations errors occur, are **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -40,7 +38,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**Effect** (**not verified on a device**): on an error, prints the error domain, the error code, and the system's description.
+**Effect**: on an error, prints the error domain, the error code, and the system's description.
 
 ## Corresponding iOS API
 

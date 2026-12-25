@@ -25,7 +25,7 @@ console.log(market.tabBarItem.badgeValue);
 market.tabBarItem.badgeValue = null;
 ```
 
-**Effect**: After the view controller is put into a tab bar controller, a red circle with 3 in it appears in the top-right corner of its tab; after writing `null`, the badge disappears. The console prints `3`. **How it looks is not verified in the simulator.**
+**Effect**: After the view controller is put into a tab bar controller, a red circle with 3 in it appears in the top-right corner of its tab; after writing `null`, the badge disappears. The console prints `3`.
 
 ## Corresponding iOS API
 

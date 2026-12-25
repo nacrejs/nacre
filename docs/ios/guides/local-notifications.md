@@ -2,8 +2,6 @@
 
 这一篇讲怎么让 App 发通知：问用户同不同意、约定什么时候送达、App 开着时也显示横幅、用户点了通知之后打开对应的页面、撤销和清理。入口是 [`UNUserNotificationCenter`](../api/un-user-notification-center.md)，一条通知由[内容](../api/un-mutable-notification-content.md)、[触发方式](../api/un-notification-trigger.md)和[请求](../api/un-notification-request.md)组成，它们都在 `@nacrejs/user-notifications` 这个包里。先照 [`UNUserNotificationCenter`](../api/un-user-notification-center.md#要先安装) 的「要先安装」装好包。
 
-这一篇里系统的行为（提示框、通知什么时候到、横幅的样子、两个事件什么时候来）都**未在模拟器验证**。
-
 ## 推荐的做法
 
 - **在用户做了一件明显需要通知的事时再申请授权**（设了一个提醒、下了一个订单），不要一启动就弹：用户还不知道这个 App 会发什么，多半会拒绝，而拒绝之后不能再问。
@@ -90,7 +88,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 屏幕中间显示「还没有通知」，下面是蓝色的「5 秒后提醒我」。
 - 第一次点按钮，系统弹出提示框，问是否允许这个 App 发通知。

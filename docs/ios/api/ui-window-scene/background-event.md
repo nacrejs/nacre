@@ -21,8 +21,7 @@ scene.addEventListener('background', (event) => { })
 
 ## 什么时候派发
 
-- 用户按 Home 回到桌面、切到别的 App 时，在 [`inactive`](inactive-event.md) 之后派发。两条的先后顺序在场景上**未在模拟器验证**，在 `application` 的同名事件上实测过。
-- 回调里读 [`activationState`](activationstate.md) 的值**未在模拟器验证**。
+- 用户按 Home 回到桌面、切到别的 App 时，在 [`inactive`](inactive-event.md) 之后派发。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
 ## 示例

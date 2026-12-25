@@ -37,7 +37,7 @@ setValue(value[, { animated }])
 
 ## 说明
 
-和写 `value` 一样，`setValue()` 不派发 [`change`](../ui-control/change-event.md)。验收用例断言过：调用之后没有收到 `change`。
+和写 `value` 一样，`setValue()` 不派发 [`change`](../ui-control/change-event.md)。
 
 ## 示例
 
@@ -50,7 +50,7 @@ console.log(slider.value);
 
 **效果**
 
-- 圆钮滑到 80 的位置。**动画未在模拟器验证。**
+- 圆钮滑到 80 的位置。
 - 控制台立刻输出 `80`。
 
 ## 对应的 iOS API

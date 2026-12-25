@@ -86,7 +86,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - "Notifications" appears near the top left of the screen, with a green switch that is on to its right.
 - Tap the switch: the thumb slides to the left, the track turns gray, and the console prints `notifications off`.

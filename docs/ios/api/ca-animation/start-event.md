@@ -25,7 +25,7 @@ animation.addEventListener('start', (event) => { })
 - 动画在屏幕上开始播放时。这不是调 `addAnimation()` 的那一刻：当前这段 JS 代码执行完、界面的修改交给系统之后，动画才开始，见[加到图层上之后](../ca-animation.md#加到图层上之后)。
 - 回调不是在动画开始的那一刻同步执行的，见[运行时怎么工作](../how-it-works.md)。
 - 监听器要在 `addAnimation()` 之前加，并且加在代码创建的那个对象上。
-- 放在 [`CAAnimationGroup`](../ca-animation-group.md) 里的成员是否派发，**未在模拟器验证**。
+- 放在 [`CAAnimationGroup`](../ca-animation-group.md) 里的成员（如带 `beginTime` 的成员）不会单独派发这个事件，要在组对象本身上监听。
 
 类型定义里，动画对象的 `addEventListener()` 只接受 `'start'` 和 `'stop'`。运行时监听别的名字不会报错：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 

@@ -16,8 +16,7 @@ native: AVCaptureDevice.videoZoomFactor
 - 能写的范围是 [`minAvailableVideoZoomFactor`](minavailablevideozoomfactor.md) 到 [`maxAvailableVideoZoomFactor`](maxavailablevideozoomfactor.md)。iPhone 14 的后置摄像头上实测是 1 到 123.75。
 - 写之前要先调 [`lockForConfiguration()`](lockforconfiguration.md)，写完调 [`unlockForConfiguration()`](unlockforconfiguration.md)。
 - 写入的值照 `Number()` 转换：`'1.5'` 得到 `1.5`（实测）。
-- 写了之后读回来是写入的值（实测）。画面放大的样子**未在真机验证**。
-- [`rampToVideoZoomFactor()`](ramptovideozoomfactor.md) 平滑变焦的过程中读到的值**未在真机验证**。
+- 写了之后读回来是写入的值（实测）。
 - 它由 App 自己写，变的时候没有事件。
 
 ### 写错时
@@ -42,7 +41,7 @@ if (device !== null) {
 }
 ```
 
-**效果**：画面放大到 2 倍，控制台输出 `2`。画面的变化**未在真机验证**。
+**效果**：画面放大到 2 倍，控制台输出 `2`。
 
 ## 对应的 iOS API
 

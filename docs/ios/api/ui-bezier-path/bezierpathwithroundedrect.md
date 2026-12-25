@@ -43,7 +43,7 @@ UIBezierPath.bezierPathWithRoundedRect(rect, { byRoundingCorners, cornerRadii })
 
 **`options.cornerRadii`**
 
-`CGSize`，和 `byRoundingCorners` 一起给。`width` 是圆角的横向半径，`height` 是纵向半径，单位是 pt。两个值不同时圆角是一段椭圆弧，**这种形状未在模拟器验证**。
+`CGSize`，和 `byRoundingCorners` 一起给。`width` 是圆角的横向半径，`height` 是纵向半径，单位是 pt。两个值不同时圆角是一段椭圆弧。
 
 ### 返回值
 
@@ -79,7 +79,7 @@ const tab = UIBezierPath.bezierPathWithRoundedRect(new CGRect(0, 0, 120, 60), {
 });
 ```
 
-**结果**：上面两个角是半径 12 pt 的圆角，下面两个角是直角。**未在模拟器验证。**
+**结果**：上面两个角是半径 12 pt 的圆角，下面两个角是直角。
 
 ## 对应的 iOS API
 

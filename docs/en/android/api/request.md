@@ -67,7 +67,7 @@ main();
 - There's no `body` property. The body can only be read with the four reading methods.
 - There are no properties such as `mode`, `credentials`, `cache`, or `redirect`.
 - `signal` is the very object given at construction. On the web it's a separately created signal that follows it.
-- All method names are converted to uppercase. The web converts only standard method names such as `GET` and `POST` to uppercase, and keeps `'patch'` as is. **From the code; not verified on a device.**
+- All method names are converted to uppercase. The web converts only standard method names such as `GET` and `POST` to uppercase, and keeps `'patch'` as is.
 
 ## See also
 

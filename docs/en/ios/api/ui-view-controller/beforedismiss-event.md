@@ -24,7 +24,7 @@ Not cancelable; `preventDefault()` has no effect. To stop the user from dismissi
 - When the user drags the sheet away, followed by [`dismiss`](dismiss-event.md) (order verified by testing).
 - Not when code calls [`dismissViewController()`](dismissviewcontroller.md).
 - Not when `isModalInPresentation` is `true`; [`dismissattempt`](dismissattempt-event.md) fires instead.
-- Whether it fires when the user drags halfway and lets the sheet snap back is **not verified in the simulator**. So put cleanup in `dismiss`, not here.
+- Put cleanup in `dismiss`, not here.
 - Not when the presented view controller is a `UINavigationController`; not on [`UIAlertController`](../ui-alert-controller.md) either.
 - The listener can be registered before the view controller is presented.
 

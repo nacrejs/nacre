@@ -18,7 +18,6 @@ An [`NSRange`](../ns-range.md): `location` is the start and `length` is the leng
 - It can be read and written even when input isn't in progress; there's no need to focus first.
 - After writing [`text`](text.md), the cursor is at the end (measured).
 - [`selectionchange`](selectionchange-event.md) fires when the selection changes.
-- How the selected range looks on screen is **not verified in the simulator**.
 
 Writing a range beyond the content doesn't throw (measured, with 10 characters of content):
 

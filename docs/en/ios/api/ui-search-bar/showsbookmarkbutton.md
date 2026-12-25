@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - When the user taps the bookmark button, the search bar fires [`bookmarkclick`](bookmarkclick-event.md).
-- It is independent of [`showsSearchResultsButton`](showssearchresultsbutton.md); both can be `true` at once. Which one is shown when both are on is **not verified in the simulator**.
+- It is independent of [`showsSearchResultsButton`](showssearchresultsbutton.md); both can be `true` at once. When both are on, the search results icon (downward chevron) is shown rather than the bookmark icon.
 - Values of other types are converted to a boolean by truthiness.
 - There is no change event: only the app's own code changes it.
 
@@ -31,7 +31,7 @@ search.showsBookmarkButton = true;
 search.addEventListener('bookmarkclick', () => console.log('open bookmarks'));
 ```
 
-**Effect**: A bookmark icon appears at the right end of the text field. Tapping it prints `open bookmarks` to the console. **Not verified in the simulator.**
+**Effect**: A bookmark icon appears at the right end of the text field. Tapping it prints `open bookmarks` to the console.
 
 ## Corresponding iOS API
 

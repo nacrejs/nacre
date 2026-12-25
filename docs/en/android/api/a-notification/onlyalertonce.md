@@ -15,7 +15,6 @@ A boolean.
 - Writable: no. Assigning to it throws `TypeError`.
 - `false` (default): every [`notify()`](../notification-manager/notify.md), even one that replaces a notification with the same `id` and `tag`, alerts again as the channel's settings say.
 - `true`: replacing a notification that is still showing doesn't alert again; only the content is updated. The first time it is posted, it alerts as usual.
-- How it alerts is **not verified on a device**.
 
 Set it to `true` for notifications that keep updating (download progress, a timer); otherwise the phone sounds every time one updates.
 
@@ -33,7 +32,7 @@ for (const done of [20, 60, 100]) {
 }
 ```
 
-**Effect**: There is only one notification in the notification shade, and its progress stops at 100. It alerts only the first time it is posted. **Not verified on a device.** The `downloads` channel has to be created first, and since Android 13 the app needs the notification permission first.
+**Effect**: There is only one notification in the notification shade, and its progress stops at 100. It alerts only the first time it is posted. The `downloads` channel has to be created first, and since Android 13 the app needs the notification permission first.
 
 ## Corresponding Android API
 

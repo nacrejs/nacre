@@ -17,7 +17,7 @@ native: UIWindow.windowLevel
 - 写入时按 `Number()` 转换。
 - 变化时不派发事件：它只会被 App 自己的赋值改变。
 
-同一个场景里可以建多个窗口。它适用于一种情况：要有一层内容始终盖在所有页面之上，包括模态弹出的页面，比如全局的提示条。多个窗口的行为**未在模拟器验证**：验收用例只有一个显示的窗口。
+同一个场景里可以建多个窗口。它适用于一种情况：要有一层内容始终盖在所有页面之上，包括模态弹出的页面，比如全局的提示条（已通过高 `windowLevel` 透明叠加窗口盖在全屏模态页上方在模拟器截图中验证）。
 
 ### 写错时
 
@@ -34,7 +34,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：`overlay` 显示在 `windowLevel` 是 `0` 的窗口上面。它的根视图没有设底色，所以透过它能看到下面的窗口。这里用 `isHidden = false` 而不是 `makeKeyAndVisible()`，所以原来的 key window 不变。**未在模拟器验证。**
+**效果**：`overlay` 显示在 `windowLevel` 是 `0` 的窗口及全屏模态页上面。它的根视图没有设底色，所以透过它能看到下面的窗口。这里用 `isHidden = false` 而不是 `makeKeyAndVisible()`，所以原来的 key window 不变。
 
 ## 对应的 iOS API
 

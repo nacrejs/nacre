@@ -24,7 +24,6 @@ view.addEventListener('accessibilityblur', (event) => { })
 - 不在焦点离开的当场派发：当前正在执行的代码结束之后，才执行监听器。监听器执行时 [`isAccessibilityFocused`](isaccessibilityfocused.md) 已经是 `false`。
 - 只派发给读屏离开的那个视图，不派发给它的父视图。读屏没开时不会派发。
 - 视图自由时就能加监听器，放进页面后开始收到。
-- 代码拿掉焦点触发的，在 Pixel 6（Android 17）开着读屏时验过；用户滑走触发的，**未在真机验证**。
 
 ## 示例
 

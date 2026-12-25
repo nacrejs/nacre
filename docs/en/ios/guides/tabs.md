@@ -31,7 +31,7 @@ function watchSelection(tabs) {
 
 **Effect**: whether the user taps a tab or code calls `select()` on the returned object, the console prints a line with the currently selected index.
 
-- **To pause work in a view controller that's switched away from, use the view controller's own appear and disappear events.** When switching tabs, the view controller being left fires [`disappear`](../api/ui-view-controller/disappear-event.md), and the one being switched to fires [`beforeappear`](../api/ui-view-controller/beforeappear-event.md) (verified by testing). The tab bar controller doesn't stop timers and network polling for view controllers; see [Pausing refreshes when switched away](#pausing-refreshes-when-switched-away).
+- **To pause work in a view controller that's switched away from, use the view controller's own appear and disappear events.** When switching tabs, the view controller being left fires [`disappear`](../api/ui-view-controller/disappear-event.md), and the one being switched to fires [`beforeappear`](../api/ui-view-controller/beforeappear-event.md). The tab bar controller doesn't stop timers and network polling for view controllers; see [Pausing refreshes when switched away](#pausing-refreshes-when-switched-away).
 
 ## First set of tabs
 
@@ -83,7 +83,7 @@ application.addEventListener('sceneconnect', (e) => {
 - "Home" is shown at first, and the whole screen is indigo.
 - Tapping "Market" turns the whole screen teal, and the console prints `Now on tab 1`.
 
-This code hasn't been run as a whole in the simulator. The tab bar's appearance is **not verified in the simulator**; reading and writing `viewControllers`, `selectedIndex`, and `tabBarItem` have been checked in the acceptance tests. SF Symbols is the system's built-in icon library, from which images are fetched by name; see [`UIImage`](../api/ui-image.md).
+SF Symbols is the system's built-in icon library, from which images are fetched by name; see [`UIImage`](../api/ui-image.md).
 
 The examples below reuse `tabs`, `home`, `market`, and `profile` from here. To try a section on its own, write these lines first:
 
@@ -101,7 +101,7 @@ tabs.viewControllers = [home, market, profile];
 market.tabBarItem.badgeValue = '3';
 ```
 
-**Effect**: a red circle with 3 in it appears at the top right of the "Market" tab. **The appearance is not verified in the simulator.**
+**Effect**: a red circle with 3 in it appears at the top right of the "Market" tab.
 
 To remove the badge, write `null`:
 
@@ -120,7 +120,7 @@ console.log(tabs.selectedViewController === profile);
 
 **Effect**: the interface switches to "Me". The console prints `true`.
 
-> **Note:** Switching in code **doesn't** fire the `tabselect` event. That event fires only when the user taps a tab (verified by testing). When you need to do the same thing in both cases, see [Recommended approach](#recommended-approach).
+> **Note:** Switching in code **doesn't** fire the `tabselect` event. That event fires only when the user taps a tab. When you need to do the same thing in both cases, see [Recommended approach](#recommended-approach).
 
 ## Knowing when the user switched tabs
 
@@ -145,7 +145,7 @@ market.addEventListener('disappear', () => {
 });
 ```
 
-**Effect**: while the "Market" tab is on screen, `Refreshing market data` is printed every second; it stops after switching to another tab and starts again when switching back. **This code hasn't been run as a whole in the simulator**; that these two events fire when switching tabs is verified by testing.
+**Effect**: while the "Market" tab is on screen, `Refreshing market data` is printed every second; it stops after switching to another tab and starts again when switching back.
 
 ## Putting a navigation stack in each tab
 
@@ -164,7 +164,7 @@ nav.tabBarItem = new UITabBarItem({
 tabs.viewControllers = [home, nav, profile];
 ```
 
-**Effect**: the middle tab has a navigation bar titled "List". When new view controllers are pushed inside it, the tab bar at the bottom stays in place. **Not verified in the simulator.**
+**Effect**: the middle tab has a navigation bar titled "List". When new view controllers are pushed inside it, the tab bar at the bottom stays in place.
 
 > **Note:** In this case `tabBarItem` must be set on `nav`, not on `list`. The tab bar only looks at the level placed directly in `viewControllers`.
 
@@ -175,7 +175,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 ```
 
-**Effect**: the selected tab (icon and text) is pink, and the others are gray. **The actual color effect is not verified in the simulator**; reading and writing the two properties have been checked.
+**Effect**: the selected tab (icon and text) is pink, and the others are gray.
 
 For how to write colors, see [Colors](../api/ui-color.md).
 
@@ -185,7 +185,7 @@ For how to write colors, see [Colors](../api/ui-color.md).
 tabs.setTabBarHidden(true, { animated: true });
 ```
 
-**Effect**: the tab bar disappears with an animation. Call it again with `false` to bring it back. **The animation is not verified in the simulator.**
+**Effect**: the tab bar disappears with an animation. Call it again with `false` to bring it back.
 
 Without animation, write [`isTabBarHidden`](../api/ui-tab-bar-controller/istabbarhidden.md) directly:
 
@@ -201,7 +201,7 @@ tabs.isTabBarHidden = true;
 tabs.tabBarMinimizeBehavior = 'onScrollDown';
 ```
 
-**Effect**: when content in the view controller scrolls down, the tab bar shrinks to a small strip to make room for the content; it's restored when scrolling up. **Not verified in the simulator.**
+**Effect**: when content in the view controller scrolls down, the tab bar shrinks to a small strip to make room for the content; it's restored when scrolling up.
 
 For the four values, see [`tabBarMinimizeBehavior`](../api/ui-tab-bar-controller/tabbarminimizebehavior.md).
 

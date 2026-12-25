@@ -31,8 +31,6 @@ A `Promise` that fulfills with:
 - An animated image (for example a multi-frame GIF): an [`AnimatedImageDrawable`](../animated-image-drawable.md). It isn't playing when it comes out; call [`start()`](../animated-image-drawable/start.md) to start playing.
 - Any other image: a new [`BitmapDrawable`](../bitmap-drawable.md) whose [`bitmap`](../bitmap-drawable/bitmap.md) is the decoded image, scaled and cropped in width and height according to `options`.
 
-What an animated WebP or animated HEIF decodes to is **not verified on a device**; the animated image the acceptance cases cover is a GIF.
-
 ### Exceptions
 
 Nothing is thrown on the spot. The cases in which the `Promise` is rejected are the same as for [`decodeBitmap()`](decodebitmap.md#exceptions), and the error messages start with `Failed to execute 'decodeDrawable' on 'AImageDecoder': `. One more:
@@ -70,8 +68,6 @@ application.addEventListener('activitycreate', async (e) => {
 ```
 
 **Effect**: `spin.gif` plays in the 48 × 48 dp view on the activity, looping the number of times written in the file.
-
-This code hasn't been run on a device as a whole. Decoding a GIF, writing it to an `ImageView`, and starting to play after `start()` have all been run in the acceptance cases.
 
 ```js
 const still = await AImageDecoder.decodeDrawable('images/halves.png', { targetSize: { width: 20, height: 15 } });

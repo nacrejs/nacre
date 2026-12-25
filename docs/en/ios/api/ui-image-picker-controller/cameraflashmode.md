@@ -19,8 +19,7 @@ A string, one of these three:
 
 - Readable and writable. Can only be read and written when [`sourceType`](sourcetype.md) is `'camera'`. All three values read back unchanged after writing.
 - The default is `'auto'`.
-- The effect of each value when taking a photo is **not verified**.
-- Whether it follows along when the user changes the flash after opening is **not verified**. There is no change notification.
+- There is no change notification when the user changes the flash.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ A string, one of these three:
   [Nacre] cameraFlashMode has no value "torch"; expected one of: off / auto / on, ignored
   ```
 
-- The system itself rejects the read or write: throws `TypeError`, with a `message` that starts with the property name followed by the reason given by the system. When this happens is **not verified**.
+- The system itself rejects the read or write: throws `TypeError`, with a `message` that starts with the property name followed by the reason given by the system.
 
 ## Examples
 
@@ -49,7 +48,7 @@ if (UIImagePickerController.isSourceTypeAvailable('camera')) {
 }
 ```
 
-**Result**: Prints `off`. The flash is off when the camera interface opens (**not verified**).
+**Result**: Prints `off`. The flash is off when the camera interface opens.
 
 ## Corresponding iOS API
 

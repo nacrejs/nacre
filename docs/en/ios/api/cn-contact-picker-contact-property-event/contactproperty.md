@@ -27,7 +27,7 @@ picker.addEventListener('contactpropertyselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**Effect**: when the user taps a phone number in a contact's details, prints the number; tapping other items prints nothing. **Not verified in the simulator.**
+**Effect**: when the user taps a phone number in a contact's details, prints the number; tapping other items prints nothing.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,6 @@ native: UIAlertController.message
 - 可读，可写。
 - 默认值是创建时 `options.message` 给的；没给是 `null`。
 - `null` 是没有说明文字。写入不是字符串的值时转成字符串。
-- 弹窗已经在屏幕上时改它，屏幕上跟不跟着变**未在模拟器验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ## 示例

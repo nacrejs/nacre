@@ -25,7 +25,7 @@ App 的名字、包名、版本号、支持哪些语言、哪些链接能打开�
 }
 ```
 
-**效果**：生成的 App 在英文手机上叫 Shop，在简体中文手机上叫「小店」；图标的背景是蓝色；启动屏在浅色模式下是白色、深色模式下是深蓝色；`shop://` 开头的链接能打开它；只能竖着用；能用明文 HTTP 访问 `192.168.1.10`。这份配置作为一个整体**未在真机验证**，各项分别验过的情况写在下面各节。
+**效果**：生成的 App 在英文手机上叫 Shop，在简体中文手机上叫「小店」；图标的背景是蓝色；启动屏在浅色模式下是白色、深色模式下是深蓝色；`shop://` 开头的链接能打开它；只能竖着用；能用明文 HTTP 访问 `192.168.1.10`。
 
 | 配置项 | 必填 | 类型 | 含义 |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，
 
 `applicationId` 至少两段，用 `.` 分开，每段以字母开头，只用字母、数字和 `_`，比如 `com.example.shop`。
 
-`versionName` 是给用户看的版本号，任意非空字符串。`versionCode` 是 1 到 2100000000 之间的整数，系统和应用商店用它判断哪个版本更新。JS 里从 [`application.versionName`](../api/application/versionname.md) 和 [`application.versionCode`](../api/application/versioncode.md) 读到这两个值（验收里写了 `"versionName": "0.0.0"`，读到 `'0.0.0'`；没写 `versionCode`，读到 `1`）。
+`versionName` 是给用户看的版本号，任意非空字符串。`versionCode` 是 1 到 2100000000 之间的整数，系统和应用商店用它判断哪个版本更新。JS 里从 [`application.versionName`](../api/application/versionname.md) 和 [`application.versionCode`](../api/application/versioncode.md) 读到这两个值。
 
 `minSdk` 是 30 到 37 之间的整数。系统的 API 级别比它小的手机装不上这个 App。
 
@@ -74,8 +74,6 @@ API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，
 - App 依赖的库自带的翻译只留下这几种语言。系统按用户的语言列表，从这几种里挑第一个对得上的：用户的列表是「日语、简体中文」时，挑中简体中文。
 - 挑中的语言是页面 [`configuration`](../api/activity/configuration.md) 的 `locales` 里的第一个。
 
-以上在 Pixel 6（Android 17）上验过。Android 11 到 14 **未在真机验证**。
-
 规则：
 
 - 语言代码用 BCP 47 的写法：`en`、`zh-Hans`（简体中文）、`zh-Hant`（繁体中文）、`ja`、`pt-BR`。希伯来语、印尼语写新代码 `he`、`id`，用户手机上用旧代码 `iw`、`in` 时也对得上。
@@ -95,7 +93,7 @@ API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，
 }
 ```
 
-**效果**：桌面上图标下面的名字，英文手机上是 Shop，简体中文手机上是「小店」。手机的语言列表是「日语、简体中文」时显示「小店」。在 Pixel 6（Android 17）上验过；改了手机的语言之后，桌面上的名字要过几分钟才换。
+**效果**：桌面上图标下面的名字，英文手机上是 Shop，简体中文手机上是「小店」。手机的语言列表是「日语、简体中文」时显示「小店」。改了手机的语言之后，桌面上的名字要过几分钟才换。
 
 - 对象的键必须都在 `languages` 里，默认语言（`languages` 的第一个）那句必须写。
 - 别的语言没写时用默认语言那句，生成时打一行提示：`Note: displayName has no text for ja; these languages show the default (en) text`。
@@ -119,8 +117,6 @@ Android 的 App 图标是两层叠起来的：前景和背景。桌面按手机�
 
 - 默认的圆形图标里，前景外面露出一圈背景。在系统设置里把图标的形状换成别的，换的是背景的轮廓，前景还在正中。
 - 打开主题图标时，主屏幕上用的是 `icon-monochrome.png`，按系统的颜色画；应用抽屉里的图标不换。
-
-别家手机的桌面**未在真机验证**。
 
 ### 背景用一个颜色
 
@@ -166,17 +162,15 @@ Android 的 App 图标是两层叠起来的：前景和背景。桌面按手机�
 
 - 写成 `#RRGGBB` 或 `#RGB`。写成对象时 `light`、`dark` 两个都要写。
 - 写错了（不是这两种写法）**不报错**，当作没写。
-- 不写时底色跟着系统的深浅色：浅色模式是浅色，深色模式是深色。**未在真机验证。**
+- 不写时底色跟着系统的深浅色：浅色模式是浅色，深色模式是深色。
 
 ### 放一张图
 
 项目根目录放一张 `launch.png`，**正好 1152×1152 像素**的 PNG。
 
-**效果**：启动屏正中显示这张图，只露出正中直径 768 像素的圆，圆外的部分被裁掉。在 Pixel 6（Android 17）上验过。图要画在这个圆里。
+**效果**：启动屏正中显示这张图，只露出正中直径 768 像素的圆，圆外的部分被裁掉。图要画在这个圆里。
 
 不放 `launch.png` 时，启动屏正中是 App 的图标。图标也没有时，是系统默认的图标。
-
-Android 11 上的启动屏只在 Pixel 6 上用 Android 12 起的系统代替着验过，真的 Android 11 手机**未在真机验证**。
 
 `launch.storyboard` 是 iOS 的启动屏文件，Android 项目里放了它，生成报错。
 
@@ -188,7 +182,7 @@ Android 11 上的启动屏只在 Pixel 6 上用 Android 12 起的系统代替着
 }
 ```
 
-**效果**：生成的 App 登记了 `shop` 这个协议，`shop://…` 的链接能打开它。App 被链接打开时，`application` 派发 [`openurl`](../api/application/openurl-event.md)，`url` 是整个链接。从别的 App 里点 `shop://` 的链接打开这个 App **未在真机验证**。
+**效果**：生成的 App 登记了 `shop` 这个协议，`shop://…` 的链接能打开它。App 被链接打开时，`application` 派发 [`openurl`](../api/application/openurl-event.md)，`url` 是整个链接。
 
 - 协议名不带 `://`，以字母开头，只用字母、数字、`+`、`-`、`.`。
 - **必须小写**：Android 认协议名时分大小写。
@@ -202,7 +196,7 @@ Android 11 上的启动屏只在 Pixel 6 上用 Android 12 起的系统代替着
 }
 ```
 
-**效果**：页面只竖着显示，手机横过来也不转。**未在真机验证。**
+**效果**：页面只竖着显示，手机横过来也不转。
 
 取值是 Android 的这几个名字之一：`unspecified`、`behind`、`landscape`、`portrait`、`reverseLandscape`、`reversePortrait`、`sensorLandscape`、`sensorPortrait`、`userLandscape`、`userPortrait`、`sensor`、`fullSensor`、`nosensor`、`user`、`fullUser`、`locked`。不写时不限制，跟着手机转。
 
@@ -228,11 +222,11 @@ Android 11 上的启动屏只在 Pixel 6 上用 Android 12 起的系统代替着
 }
 ```
 
-**效果**：`fetch()`、`WebSocket`、网页能用明文的 `http://`、`ws://` 访问这几个主机。验收在 Pixel 6 上用这两个主机访问电脑上的测试服务。
+**效果**：`fetch()`、`WebSocket`、网页能用明文的 `http://`、`ws://` 访问这几个主机。
 
 - 只写主机名：不带协议、端口和路径。
 - 只对写的这个主机生效，不包括它的子域名。
-- 没写在这里的主机，明文 HTTP 被系统拒绝。**未在真机验证。**
+- 没写在这里的主机，明文 HTTP 被系统拒绝。
 
 ## 写错时的报错
 

@@ -17,8 +17,7 @@ A boolean.
 | `false` | Keeps the existing content |
 
 - Readable and writable.
-- The default is `false`. **Not verified in the simulator.**
-- The effect of both values is **not verified in the simulator**.
+- The default is `false`.
 - Values of other types are converted to a boolean by truthiness: `0` becomes `false` and `'false'` becomes `true`.
 - There is no change event: only the app's own code changes it.
 
@@ -29,7 +28,7 @@ const field = new UITextField();
 field.clearsOnBeginEditing = true;
 ```
 
-**Effect**: Each time the user taps the text field to begin editing, the previous content is cleared. **Not verified in the simulator.**
+**Effect**: Each time the user taps the text field to begin editing, the previous content is cleared.
 
 ## Corresponding iOS API
 

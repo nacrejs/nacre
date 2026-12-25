@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - Defaults to `true`.
-- The effects of both values are **not verified in the simulator**.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.canCancelContentTouches = false;
 ```
 
-**Effect**: a drag that starts on a button does not scroll the scroll view. **Not verified in the simulator.**
+**Effect**: a drag that starts on a button does not scroll the scroll view.
 
 ## Corresponding iOS API
 

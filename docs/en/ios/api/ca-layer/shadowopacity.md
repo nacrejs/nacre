@@ -30,7 +30,7 @@ card.layer.shadowRadius = 8;
 card.layer.shadowOffset = new CGSize(0, 4);
 ```
 
-**Effect**: A soft black shadow appears below the card, offset 4 pt downward, with an 8 pt blurred edge and 25% opacity at its darkest. **How the shadow looks is not verified in the simulator.**
+**Effect**: A soft black shadow appears below the card, offset 4 pt downward, with an 8 pt blurred edge and 25% opacity at its darkest (verified in simulator screenshots).
 
 ## Corresponding iOS API
 

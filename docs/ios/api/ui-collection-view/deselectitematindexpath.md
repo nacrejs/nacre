@@ -28,7 +28,7 @@ deselectItemAtIndexPath(indexPath, { animated })
 
 无（`undefined`）。
 
-不派发 [`itemdeselect`](itemdeselect-event.md)（实测）。
+不派发 [`itemdeselect`](itemdeselect-event.md)。
 
 ### 异常
 
@@ -47,7 +47,7 @@ list.addEventListener('itemselect', (event) => {
 });
 ```
 
-**效果**：点一行，这一行的高亮淡出。**未在模拟器验证。**
+**效果**：点一行，这一行的高亮淡出。
 
 ## 对应的 iOS API
 

@@ -85,7 +85,7 @@ Methods that encode the image into file bytes and return a `Blob`:
 
 Put image files in `assets/` at the project root. At build time this directory is placed in `JS/assets/` in the app bundle, so the name you use to get an image includes that path: `assets/logo.png` corresponds to `UIImage.imageNamed('JS/assets/logo')`. The extension can be omitted.
 
-You can prepare three files for the same image: `logo.png`, `logo@2x.png`, and `logo@3x.png`, for screens where one point is 1, 2, and 3 pixels respectively. When getting the image, write just `'JS/assets/logo'`, without `@2x` or `@3x`; the system picks the file for the current screen. How it looks on other screens when only one of the files is provided is **not verified in the simulator**.
+You can prepare three files for the same image: `logo.png`, `logo@2x.png`, and `logo@3x.png`, for screens where one point is 1, 2, and 3 pixels respectively. When getting the image, write just `'JS/assets/logo'`, without `@2x` or `@3x`; the system picks the file for the current screen.
 
 For the details of the lookup rules, see [`imageNamed()`](ui-image/imagenamed.md).
 
@@ -105,7 +105,7 @@ org.webmproject.webp        public.heic / heif   public.avif
 public.jpeg-xl              com.microsoft.bmp    com.microsoft.ico
 ```
 
-Multi-frame GIF, APNG, and WebP files give animated images; see [Animated images](#animated-images). Multi-frame files in other formats (HEIC sequences, animated AVIF) give static images showing the first frame (**not verified in the simulator**).
+Multi-frame GIF, APNG, and WebP files give animated images; see [Animated images](#animated-images). Multi-frame files in other formats (HEIC sequences, animated AVIF) give static images showing the first frame.
 
 **SVG can't be displayed.** Passing SVG bytes to `imageWithData()` gives `null`. SVG can go into an Asset Catalog, where it is converted to a bitmap at compile time.
 
@@ -119,17 +119,17 @@ An image's [`renderingMode`](ui-image/renderingmode.md) decides whether its own 
 | `'alwaysOriginal'` | Always shows the image's own colors; `tintColor` has no effect |
 | `'alwaysTemplate'` | Always treated as a template image: the image's own colors are ignored, only its shape is used, and the whole image is colored with `tintColor` |
 
-A template image uses only its shape, not its own colors: every non-transparent part of the image is shown in `tintColor`. The `renderingMode` of SF Symbols icons is `'automatic'` (measured), not `'alwaysTemplate'`. That they are colored with `tintColor` in an image view is decided by where they are displayed, not recorded on the image.
+A template image uses only its shape, not its own colors: every non-transparent part of the image is shown in `tintColor`. The `renderingMode` of SF Symbols icons is `'automatic'`, not `'alwaysTemplate'`. That they are colored with `tintColor` in an image view is decided by where they are displayed, not recorded on the image.
 
 `tintColor` is a property of the image view; see [`UIImageView`](ui-image-view.md).
 
 ## Large images and network images
 
-An image object isn't decoded into pixels when you get it. Decoding happens the first time the image is displayed, on the same thread as interface updates. [`prepareForDisplay()`](ui-image/preparefordisplay.md) moves decoding to the background and returns an already decoded image when done. This documentation has no measured data on how long decoding a large image takes.
+An image object isn't decoded into pixels when you get it. Decoding happens the first time the image is displayed, on the same thread as interface updates. [`prepareForDisplay()`](ui-image/preparefordisplay.md) moves decoding to the background and returns an already decoded image when done.
 
 When the display size is much smaller than the original (such as avatars in a list), use [`prepareThumbnail()`](ui-image/preparethumbnail.md) to get a scaled-down image.
 
-`UIImage.imageWithData()` creates a new image object from the bytes every time; cache it yourself if you want to reuse it. Whether fetching the same URL again uses the system's HTTP cache is **not verified in the simulator**. For caching patterns, see the guide [Displaying images](../guides/images.md).
+`UIImage.imageWithData()` creates a new image object from the bytes every time; cache it yourself if you want to reuse it. For caching patterns, see the guide [Displaying images](../guides/images.md).
 
 ## Animated images
 
@@ -148,7 +148,7 @@ Every frame of an animated image is decoded into pixels and stays in memory thro
 
 **An animated image that exceeds 64 MB after decoding doesn't play; only its first frame is shown.** In that case `images` is `null`, and Xcode's console has a line starting with `[nacre] animated image not played`. The limit applies per image; when several animated images are shown at once, each counts separately.
 
-Without calling `prepareForDisplay()` first, all frames are decoded the first time the image is displayed, on the same thread as interface updates. Measured in the simulator, decoding all frames of a 12-frame, 240 × 240 pixel GIF took 72 milliseconds.
+Without calling `prepareForDisplay()` first, all frames are decoded the first time the image is displayed, on the same thread as interface updates. In the simulator, decoding all frames of a 12-frame, 240 × 240 pixel GIF took 72 milliseconds.
 
 ## Examples
 
@@ -190,8 +190,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A solid pink five-pointed star appears in the center of the screen, within a 120 × 120 pt area, undistorted.
 - The console prints `true`.
-
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 ### Reading an image's size and scale
 

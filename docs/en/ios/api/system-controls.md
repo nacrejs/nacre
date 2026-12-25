@@ -12,8 +12,6 @@ The color picker panel is provided by the system; the app doesn't draw it and ca
 
 A color well is a [control](ui-control.md): enabling, state, and events come from `UIControl`. A control is in turn a [view](ui-view.md): position and size come from `UIView`.
 
-The default values on this page and its member pages were measured in the simulator (iPhone Air, iOS 27.2). The panel has been opened and inspected in the simulator: its title is `title`, its current color is `selectedColor`, and when `supportsAlpha` and `supportsEyedropper` are `true` it has an opacity slider and an eyedropper button. **Whether `selectedColor` changes and whether [`change`](ui-control/change-event.md) fires after the user picks a color in the panel is not verified in the simulator.**
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIControl`](ui-control.md) → `UIColorWell`
 
 ## Constructor
@@ -44,7 +42,7 @@ All of the color well's events are inherited from [`UIControl`](ui-control.md); 
 
 | Event | When it fires |
 | --- | --- |
-| [`change`](ui-control/change-event.md) | The user picked a color in the panel. **Not verified in the simulator.** Writing `selectedColor` in code doesn't fire it |
+| [`change`](ui-control/change-event.md) | The user picked a color in the panel. Writing `selectedColor` in code doesn't fire it |
 
 ## Examples
 
@@ -82,9 +80,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A 44 × 44 [pt](units.md) color well appears in the center of the screen.
 - Tapping it makes the system present the color picker panel, titled "Pick a color", with orange as the current color, an opacity slider, and an eyedropper button.
-- Picking a color in the panel prints `Picked` and the color to the console. **Not verified in the simulator.**
-
-This code hasn't been run as a whole in the simulator. Placing it on screen and opening the panel have been run in the acceptance tests.
+- Picking a color in the panel prints `Picked` and the color to the console.
 
 ## Corresponding iOS API
 

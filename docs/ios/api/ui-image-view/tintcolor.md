@@ -12,7 +12,7 @@ native: UIImageView.tintColor
 [`UIColor`](../ui-color.md) 对象（可写 `null`）。
 
 - 可读，可写。
-- 默认值是系统默认的强调色。默认值读出来的 `UIColor` 对象**未在模拟器验证**。
+- 默认值是系统默认的强调色。
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。写 `null` 恢复成默认值。
 - 只对模板图起作用。SF Symbols 图标在图片视图里按模板图处理；自己的图片默认显示原来的颜色，要先用 [`imageWithRenderingMode('alwaysTemplate')`](../ui-image/imagewithrenderingmode.md) 转成模板图。图片的 `renderingMode` 是 `'alwaysOriginal'` 时这个颜色不起作用。见[渲染模式和 `tintColor`](../ui-image.md#渲染模式和-tintcolor)。
 
@@ -31,7 +31,7 @@ console.log(iv.tintColor === UIColor.systemRedColor);
 
 **效果**
 
-- 星形显示为红色。**未在模拟器验证。**
+- 星形显示为红色。
 - 控制台输出 `true`。
 
 ## 对应的 iOS API

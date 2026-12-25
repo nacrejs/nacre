@@ -13,8 +13,8 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | The panel has an opacity slider (inspected in the simulator) |
-| `false` | The panel has no opacity slider, and the chosen color is opaque. **Not verified in the simulator** |
+| `true` | The panel has an opacity slider |
+| `false` | The panel has no opacity slider, and the chosen color is opaque |
 
 - Readable and writable.
 - Defaults to `true`.

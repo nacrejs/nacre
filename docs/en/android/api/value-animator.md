@@ -91,7 +91,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, the number starts rising from 0, slow then fast then slow, and stops at `1280` after 1 second. **Not verified on a device.**
+**Effect**: After the activity appears, the number starts rising from 0, slow then fast then slow, and stops at `1280` after 1 second.
 
 ### Fading between two colors
 
@@ -106,7 +106,7 @@ tint.addEventListener('update', () => {
 tint.start();
 ```
 
-**Effect**: After `title` is put in an activity, the text color fades from blue to magenta over 0.8 seconds. How the colors look on the screen is **not verified on a device**.
+**Effect**: After `title` is put in an activity, the text color fades from blue to magenta over 0.8 seconds.
 
 ## Corresponding Android API
 

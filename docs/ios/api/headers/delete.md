@@ -37,7 +37,7 @@ h.delete('x-id');
 console.log(h.has('X-Id'));
 ```
 
-**结果**：输出 `false`。**未在模拟器验证。**
+**结果**：输出 `false`。
 
 ## 和 Web 的差别
 

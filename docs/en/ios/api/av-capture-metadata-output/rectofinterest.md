@@ -14,7 +14,6 @@ A [`CGRect`](../cg-rect.md) whose numbers are fractions from 0 to 1, not pt. For
 - Readable and writable. It reads as a `CGRect` (verified by testing). When writing, you can give a `CGRect` or a plain object with the four numbers `x`, `y`, `width`, `height`.
 - The default is the whole picture, `(0, 0, 1, 1)` (verified by testing).
 - Writing `{ x: 0.1, y: 0.2, width: 0.5, height: 0.6 }` reads back as the same four numbers (verified by testing).
-- That only codes inside it are recognized after writing it is **not verified on a device**.
 - Only your own code changes it, so there is no change notification.
 
 Don't compute the four numbers yourself. The scanning frame on screen is a rectangle in the preview layer; convert it with the preview layer's [`metadataOutputRectOfInterestForRect()`](../av-capture-video-preview-layer/metadataoutputrectofinterestforrect.md), after the session has started capturing.
@@ -35,7 +34,7 @@ const area = output.rectOfInterest;
 console.log(area.x, area.y, area.width, area.height);
 ```
 
-**Effect**: The console prints `0.25 0.25 0.5 0.5`. The output looks only in the middle part of the picture that is half as wide and half as tall (**not verified on a device**).
+**Effect**: The console prints `0.25 0.25 0.5 0.5`. The output looks only in the middle part of the picture that is half as wide and half as tall.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,7 @@ new CNContactPickerViewController()
 
 新建的 `CNContactPickerViewController`。每次调用得到一个新的对象。它还没有被弹出（`presentingViewController` 是 `null`），[`displayedPropertyKeys`](displayedpropertykeys.md) 是 `null`。
 
-一个选择器用一次。用过一次之后再弹第二次会怎样没有验证，每次选都新建一个。
+一个选择器只用一次，每次选都新建一个。
 
 ### 异常
 

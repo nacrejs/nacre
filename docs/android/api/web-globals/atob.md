@@ -49,7 +49,7 @@ console.log(binary.length, Array.from(bytes));
 console.log(atob('aGVs bG8'));
 ```
 
-**结果**：输出 `3 [72,105,255]`，然后 `hello`：空格被去掉，结尾的 `=` 可以不写。**未在真机验证。**
+**结果**：输出 `3 [72,105,255]`，然后 `hello`：空格被去掉，结尾的 `=` 可以不写。
 
 ## 和 Web 的差别
 

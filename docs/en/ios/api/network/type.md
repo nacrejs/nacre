@@ -23,7 +23,6 @@ A string, one of five values:
 - Each read gives the status at that moment.
 - When the network uses several kinds at once, the first one in use in the order `'wifi'`, `'cellular'`, `'wired'` is given.
 - `type` being `'none'` and `isConnected` being `false` always hold together.
-- On the simulator used for acceptance it reads `'wifi'`. The values `'cellular'`, `'wired'`, `'other'`, and `'none'` are **not verified in the simulator**.
 
 ### Observing changes
 
@@ -41,7 +40,7 @@ showType();
 network.addEventListener('change', showType);
 ```
 
-**Effect**: `label` shows the current network, such as `Network: wifi`; it updates when the network switches, and shows `No network` when the network goes down. At launch, on the simulator used for acceptance, it shows `Network: wifi`; the updates are **not verified in the simulator**.
+**Effect**: `label` shows the current network, such as `Network: wifi`; it updates when the network switches, and shows `No network` when the network goes down.
 
 ## Corresponding iOS API
 

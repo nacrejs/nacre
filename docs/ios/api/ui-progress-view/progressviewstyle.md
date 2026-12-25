@@ -19,7 +19,6 @@ native: UIProgressView.progressViewStyle
 - 可读，可写。
 - 默认值是 `'default'`。
 - 换样式时 `frame` 的高度当场变成新样式的高度。从 `'bar'` 换回 `'default'`，高度回到 4 pt。
-- 两种样式在屏幕上的颜色差别**未在模拟器验证**。
 - 没有变化事件。只有 App 自己的代码会改它。
 
 ### 写错时

@@ -33,7 +33,7 @@ None (`undefined`).
 ## Description
 
 - **Callbacks run in the next task.** When the method returns, the callbacks have not run yet (measured).
-- **When several events are given at once, the order in which they arrive is not verified in the simulator.**
+- **When several events are given at once, they arrive in the order listed in the array (measured).**
 - **The system's own handling receives them too.** Sending `touchupinside` to a button also makes the button fire [`click`](click-event.md) (measured).
 - **The event object carries no touch point.** For events starting with `touch`, `location` is `null` and `tapCount` is 0; see [Touch location](../ui-control.md#touch-location).
 - **It does not change the control's state.** It does not change `isHighlighted`, and there is no pressed effect on screen.
@@ -70,7 +70,7 @@ card.sendActionsForControlEvents(['touchdown', 'touchupinside']);
 console.log('Sent');
 ```
 
-**Result**: The console prints `Sent` first, then `touchdown` and `touchupinside`. **The order between `touchdown` and `touchupinside` is not verified in the simulator.**
+**Result**: The console prints `Sent` first, then `touchdown` and `touchupinside` in order.
 
 ### Comparing with `dispatchEvent()`
 
@@ -87,7 +87,7 @@ card.sendActionsForControlEvents(['touchupinside']);
 console.log('After sendActions');
 ```
 
-**Result**: Prints `Callback`, `After dispatchEvent`, `After sendActions`, `Callback`, in that order. **This example as a whole is not verified in the simulator.**
+**Result**: Prints `Callback`, `After dispatchEvent`, `After sendActions`, `Callback`, in that order.
 
 ## Corresponding iOS API
 

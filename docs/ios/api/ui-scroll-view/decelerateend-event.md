@@ -19,8 +19,8 @@ scroller.addEventListener('decelerateend', (event) => { })
 
 ## 什么时候派发
 
-- 在 `deceleratebegin` 之后（实测）。
-- 松手时内容已经停住的话，不派发（**未在模拟器验证**）。这时在 [`dragend`](dragend-event.md) 里判断。
+- 在 `deceleratebegin` 之后。
+- 松手时内容已经停住的话，不派发。这时在 [`dragend`](dragend-event.md) 里判断。
 - `setContentOffset()` 的动画结束时派发的是 [`scrollanimationend`](scrollanimationend-event.md)，不是它。
 - 在事情发生之后、当前这段 JS 执行完之后派发。回调执行时滚动视图的状态已经是新的。
 - 没有监听器时没有开销。
@@ -36,7 +36,7 @@ scroller.addEventListener('decelerateend', () => {
 });
 ```
 
-**效果**：横向翻页的滚动视图每次停下时，输出当前是第几页（从 0 开始）。**未在模拟器验证。**
+**效果**：横向翻页的滚动视图每次停下时，输出当前是第几页（从 0 开始）。
 
 ## 对应的 iOS API
 

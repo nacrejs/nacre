@@ -14,7 +14,7 @@ A number, in meters per second; or `null`: the location provider didn't give it.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change once the position is created.
-- For positions from the system: 0 or more. The range, and which providers give it and when, are **not verified on a device**.
+- For positions from the system: 0 or more.
 - For positions created with [`new ALocation()`](constructor.md): `init.speed`, `null` when not given. The range is not checked on creation.
 
 ## Examples

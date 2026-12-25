@@ -50,7 +50,7 @@ nav.showViewController(detail);
 console.log(nav.viewControllers.length, nav.topViewController === detail);
 ```
 
-**Result**: Prints `2 true`. The screen switches to `detail` with an animation; **the animation is not verified in the simulator.**
+**Result**: Prints `2 true`. The screen switches to `detail` with an animation.
 
 ## Corresponding iOS API
 

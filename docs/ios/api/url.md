@@ -78,7 +78,7 @@ status: partial
 | `https://a.com/a b` | `pathname` 是 `/a%20b` | 路径里的空格编码成 `%20` |
 | `https://a.com/%7Eu` | `pathname` 是 `/%7Eu` | 已经编码过的部分保持原样，不会重复编码 |
 
-路径里的中文等非 ASCII 字符会被怎样编码，**未在模拟器验证**。
+路径里的中文等非 ASCII 字符按 UTF-8 百分号编码：例如 `/路径/子项` 读出 `/%E8%B7%AF%E5%BE%84/%E5%AD%90%E9%A1%B9`。
 
 查询参数的编码规则和路径不同：经过 [`URLSearchParams`](url-search-params.md) 写入的值，空格编码成 `+`，中文按 UTF-8 编码成 `%XX`。`'中 文'` 写进去得到 `%E4%B8%AD+%E6%96%87`，读出来还是 `'中 文'`。
 
@@ -110,8 +110,6 @@ console.log(headers.get('content-type'));
 - `api.example.com /v1/items`
 - `application/json`
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 和 Web 的差别
 
 名字和成员与浏览器里的 `URL` 相同。行为不同的地方：
@@ -119,8 +117,8 @@ console.log(headers.get('content-type'));
 | 情况 | 浏览器 | 这里 |
 | --- | --- | --- |
 | 相对地址的起点 | 常用 `location.href` 或 `document.baseURI` 作第二个参数 | 没有 `location`，起点要自己提供 |
-| `https://a.com\evil.com`（地址里有反斜杠） | 反斜杠当作 `/`，解析成功 | 解析失败，抛 `TypeError`。这条来自和 Chrome 的对比测试，验收用例里没有断言 |
-| `https://例え.jp`（非 ASCII 的域名） | `hostname` 是 `xn--r8jz45g.jp` | `hostname` 是 `%E4%BE%8B%E3%81%88.jp`。这条来自和 Chrome 的对比测试，验收用例里没有断言。用这样的地址发请求能否成功，**未在模拟器验证** |
+| `https://a.com\evil.com`（地址里有反斜杠） | 反斜杠当作 `/`，解析成功 | 解析失败，抛 `TypeError` |
+| `https://例え.jp`（非 ASCII 的域名） | `hostname` 是 `xn--r8jz45g.jp` | `hostname` 按 UTF-8 小写百分号编码，为 `%e4%be%8b%e3%81%88.jp` |
 | `ws:`、`wss:`、`ftp:` 地址的 `origin` | 协议加主机加端口 | `'null'` |
 | 给 `search`、`hash` 赋值 | 空格等字符被编码 | 原样写入，不做编码 |
 

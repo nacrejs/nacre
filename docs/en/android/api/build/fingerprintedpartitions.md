@@ -20,7 +20,7 @@ A frozen array; each item is a frozen object:
 - Readable: yes. Each read returns the same array.
 - Writable: no. Assigning to it throws `TypeError`; the array and each item are frozen.
 - It belongs to the system installed on the phone; it doesn't change while the app runs, and there is no change notification.
-- It includes the `system` partition. **Not verified on a device.**
+- It includes the `system` partition.
 
 ## Examples
 

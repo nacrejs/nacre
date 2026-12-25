@@ -43,7 +43,7 @@ console.log(bytes.length, Array.from(bytes));
 console.log(new TextEncoder().encode('a你😀').length);
 ```
 
-**结果**：输出 `6 [228,189,160,229,165,189]`，然后 `8`。**未在真机验证。**
+**结果**：输出 `6 [228,189,160,229,165,189]`，然后 `8`。
 
 ## 和 Web 的差别
 

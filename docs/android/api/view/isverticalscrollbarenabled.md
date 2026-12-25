@@ -30,7 +30,7 @@ thumb.cornerRadius = 3;
 scroller.verticalScrollbarThumbDrawable = thumb;
 ```
 
-**效果**：`scroller` 放进页面后，滚动时右边出现一个蓝色的圆角滑块。**未在真机验证。**
+**效果**：`scroller` 放进页面后，滚动时右边出现一个蓝色的圆角滑块。
 
 ## 对应的 Android API
 

@@ -17,7 +17,7 @@ native: UIControl.touchInside
 | `false` | 手指此刻在控件范围外，或者没有触摸在进行 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 默认值是 `false`。**默认值未在模拟器验证。**
+- 默认值是 `false`。
 
 ### 怎么得知它变了
 
@@ -32,7 +32,7 @@ card.addEventListener('touchdraginside', () => {
 });
 ```
 
-**效果**：手指按住在 `card` 里移动时，控制台输出 `true`。回调排在触摸之后执行，手指快速移出时读到的可能已经是 `false`。**未在模拟器验证。**
+**效果**：手指按住在 `card` 里移动时，控制台输出 `true`。回调排在触摸之后执行，手指快速移出时读到的可能已经是 `false`。
 
 ## 对应的 iOS API
 

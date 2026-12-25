@@ -9,7 +9,7 @@ The **`cropRect`** property is the part of the original photo the user cropped t
 
 ## Value
 
-A [`CGRect`](../cg-rect.md) or `null`. It is `null` when [`allowsEditing`](../ui-image-picker-controller/allowsediting.md) is off. The unit of the values is **not verified**.
+A [`CGRect`](../cg-rect.md) or `null`. It is `null` when [`allowsEditing`](../ui-image-picker-controller/allowsediting.md) is off.
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the event is created with [`new`](constructor.md) without it, it is `null`.
@@ -25,7 +25,7 @@ picker.addEventListener('pick', (e) => {
 });
 ```
 
-**Effect**: after taking and cropping a photo, prints the width and height of the crop rectangle. **Not verified.**
+**Effect**: after taking and cropping a photo, prints the width and height of the crop rectangle.
 
 ## Corresponding iOS API
 

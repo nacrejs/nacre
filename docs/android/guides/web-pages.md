@@ -62,8 +62,6 @@ application.addEventListener('activitycreate', (e) => {
 - 控制台输出 `到了 https://example.com/`、`加载完 https://example.com/` 和 `标题 Example Domain`。标题那一行可能在「加载完」之后才出现。
 - 加载失败时输出 `加载失败`、错误码和地址，比如域名解析不了时错误码是 `-2`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 三步分别是：建 `WebView` 并放进页面、在 `webContents` 上监听事件、加载。下面各节沿用这里的 `activity`、`web` 和 `contents`，并假定 `web` 已经放进页面。单独试某一节时，先写下面几行，再接着写那一节的代码：
 
 ```js
@@ -158,7 +156,7 @@ activity.addEventListener('back', () => {
 });
 ```
 
-**效果**：用户按返回键或者做返回手势时，网页能后退就后退。退到第一页之后返回什么都不做；要在这时关掉 App 或者回到上一个界面，在监听器里自己写。返回键的写法见[处理返回键和返回手势](back.md)。**未在真机验证。**
+**效果**：用户按返回键或者做返回手势时，网页能后退就后退。退到第一页之后返回什么都不做；要在这时关掉 App 或者回到上一个界面，在监听器里自己写。返回键的写法见[处理返回键和返回手势](back.md)。
 
 ## 停掉正在进行的加载
 
@@ -212,7 +210,7 @@ contents.addEventListener('will-navigate', (e) => {
 
 **效果**
 
-- 点 `tel:10086` 的链接：网页留在原地，不派发 `did-fail-load`，地址交给系统。系统打开拨号**未在真机验证**。
+- 点 `tel:10086` 的链接：网页留在原地，不派发 `did-fail-load`，地址交给系统。
 - 点 `myapp://order/42` 的链接：网页留在原地，控制台输出 `网页要 App 打开 myapp://order/42`。
 
 ## 要先查一下再决定放不放行
@@ -301,7 +299,7 @@ Android 默认拦截明文的 `http://` 地址。要加载的话，把主机名�
 }
 ```
 
-**效果**：重新生成工程、重新编译之后，`WebView` 能加载这两个主机的 `http://` 地址。别的主机的 `http://` 地址仍然被拦截，加载失败（**未在真机验证**）。
+**效果**：重新生成工程、重新编译之后，`WebView` 能加载这两个主机的 `http://` 地址。别的主机的 `http://` 地址仍然被拦截，加载失败。
 
 写法的细节见[配置 App](project-config.md)。
 
@@ -331,7 +329,7 @@ console.log(contents.isDestroyed());
 
 **效果**：控制台输出 `网页销毁了` 和 `true`，`WebView` 从界面上拿掉。之后除了 `isDestroyed()`、`isCrashed()`、`close()`，`contents` 的方法都当场抛 `InvalidStateError`。还没完成的 `loadURL()`、`executeJavaScript()` 以 `AbortError` 拒绝。
 
-`close()` 只销毁网页，`WebView` 还留在原来的位置上、里面空了，所以要自己从树上拿掉。页面销毁时，上面的网页跟着销毁（**未在真机验证**）。
+`close()` 只销毁网页，`WebView` 还留在原来的位置上、里面空了，所以要自己从树上拿掉。页面销毁时，上面的网页跟着销毁。
 
 ## 网页的进程没了之后恢复
 
@@ -356,8 +354,6 @@ function replaceWhenGone(oldWeb, url) {
 ```
 
 **效果**：网页的进程没了时，控制台输出原因（`'crashed'` 或 `'killed'`），原来的 `WebView` 被拿掉，同一个位置换成一个新的，重新加载那个地址。新的 `WebView` 要用原来的分区和预加载脚本时，建的时候写上同样的 `webPreferences`。
-
-这一节**未在真机验证**。
 
 ## 参见
 

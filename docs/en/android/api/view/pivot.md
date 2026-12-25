@@ -20,7 +20,6 @@ The **`pivot`** property is the center point of scaling and rotation: [`scaleX`]
 - Writable: yes. It can be written while the view is free.
 - Default: `null`, the center point is in the middle of the view, and stays in the middle when the view's size changes.
 - `x` and `y` can be fractional or negative, and can also be outside the view.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -41,7 +40,7 @@ needle.rotation = 30;
 console.log(JSON.stringify(needle.pivot));
 ```
 
-**Result**: The console prints `{"x":0,"y":0}`. After it is put in an activity, `needle` is rotated 30° clockwise around its own top-left corner. **Not verified on a device.**
+**Result**: The console prints `{"x":0,"y":0}`. After it is put in an activity, `needle` is rotated 30° clockwise around its own top-left corner.
 
 ```js
 const needle2 = new View();

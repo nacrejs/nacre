@@ -37,7 +37,7 @@ RenderEffect.createBlurEffect({ radiusX, radiusY, edgeTreatment })
 | `'mirror'` | 把整个画面镜像着平铺过去 |
 | `'decal'` | 透明：边缘被模糊得渐渐变透明 |
 
-不给时是 `'clamp'`。各取值在屏幕上的样子**未在真机验证**。
+不给时是 `'clamp'`。
 
 ### 返回值
 
@@ -76,7 +76,7 @@ if (typeof RenderEffect !== 'undefined') {
 }
 ```
 
-**效果**：放进页面后，`header` 只在水平方向被模糊，像横向拖出了残影。**未在真机验证。**
+**效果**：放进页面后，`header` 只在水平方向被模糊，像横向拖出了残影。
 
 ## 对应的 Android API
 

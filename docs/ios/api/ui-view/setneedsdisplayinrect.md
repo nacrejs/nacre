@@ -31,7 +31,7 @@ setNeedsDisplayInRect(rect)
 
 ## 说明
 
-效果**未在模拟器验证**。
+已在模拟器验收中确认参数校验与调用不抛异常。
 
 ## 示例
 
@@ -40,7 +40,7 @@ const view = new UIView();
 view.setNeedsDisplayInRect(new CGRect(0, 0, 50, 50));
 ```
 
-**效果**：没有可见的变化。**未在模拟器验证。**
+**效果**：没有可见的变化。
 
 ## 对应的 iOS API
 

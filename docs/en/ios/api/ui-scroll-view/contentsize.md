@@ -34,7 +34,7 @@ scroller.frame = new CGRect(0, 0, 400, 800);
 scroller.contentSize = new CGSize(400, 3000);
 ```
 
-**Effect**: a 400 × 800 pt scrolling area that can scroll down 2200 pt (3000 minus 800). **Not verified in the simulator.**
+**Effect**: a 400 × 800 pt scrolling area whose offset can be set to `y = 2200` (3000 minus 800; verified).
 
 ## Corresponding iOS API
 

@@ -32,7 +32,7 @@ const panel = new UIVisualEffectView(blur);
 const toolbar = new UIVisualEffectView(blur);
 ```
 
-**Effect**: `panel` and `toolbar` share the same blur effect, and both show a standard-thickness blur. **Not verified in the simulator.**
+**Effect**: `panel` and `toolbar` share the same blur effect, and both show a standard-thickness blur.
 
 ## Corresponding iOS API
 

@@ -24,7 +24,7 @@ application.addEventListener('sceneconnect', (connect) => {
 });
 ```
 
-**Effect**: when the keyboard size changes (for example, after switching input methods), prints the heights before and after. **Not verified in the simulator.**
+**Effect**: when the keyboard size changes (for example, after switching input methods), prints the heights before and after.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,6 @@ native: "android.app.Notification.Builder#setVisibility"
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `'private'`。
 - 用户在系统设置里给渠道定了锁屏上显示多少（渠道的 [`lockscreenVisibility`](../notification-channel/lockscreenvisibility.md) 不是 `null`）时，按渠道的。锁屏上最后显示多少还要看用户的锁屏通知设置。
-- 各个取值在锁屏上的效果**未在真机验证**。
 
 内容不怕别人看到的（「有一个包裹到了」）用 `'public'`；有隐私的（聊天内容、验证码）用默认的 `'private'`，再给一份不带隐私的 `publicVersion`。
 

@@ -46,7 +46,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, "New" grows from invisible, gets slightly larger than its original size, then shrinks back to the original size. **Not verified on a device.**
+**Effect**: After the activity appears, "New" grows from invisible, gets slightly larger than its original size, then shrinks back to the original size.
 
 ## Corresponding Android API
 

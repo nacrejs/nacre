@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable. Non-boolean values written are converted by truthiness.
 - Bottom menus default to `false`; share sheets default to `true`.
-- The difference between the two values on screen is **not verified**.
 - No event fires when it changes: only the App itself can change it.
 
 ## Examples

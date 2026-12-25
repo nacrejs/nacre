@@ -27,7 +27,6 @@ One of the strings below:
 - Default: `'inherit'`, for both `View` and `TextView`.
 - Only JS changes it, so there is no change event.
 - When [`textAlignment`](textalignment.md) is `'textStart'` or `'textEnd'`, the starting side is worked out from the direction here.
-- Apart from `'ltr'` and `'rtl'`, the effect of each value on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -45,7 +44,7 @@ phone.textDirection = 'ltr';
 console.log(phone.textDirection);
 ```
 
-**Result**: The console prints `ltr`. When the system language is Arabic, the phone number being typed still goes left to right. **Not verified on a device.**
+**Result**: The console prints `ltr`. When the system language is Arabic, the phone number being typed still goes left to right.
 
 ```js
 const quote = new TextView();

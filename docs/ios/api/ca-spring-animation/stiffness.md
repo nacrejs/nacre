@@ -13,7 +13,7 @@ native: CASpringAnimation.stiffness
 
 - 可读，可写。
 - 默认值是 `100`。
-- 要大于 0。给 0 或负数时的行为**未在模拟器验证**。
+- 要大于 0。
 - 改了它，[`settlingDuration`](settlingduration.md)、[`perceptualDuration`](perceptualduration.md)、[`bounce`](bounce.md) 跟着变。
 
 ### 写错时

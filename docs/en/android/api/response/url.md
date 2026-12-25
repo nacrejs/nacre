@@ -12,7 +12,7 @@ The **`url`** property is the URL the response came from.
 A string.
 
 - Read-only; assigning to it throws `TypeError`.
-- On responses from `fetch()`, it is the request URL. When a redirect happened, it is the final URL (**not verified on a device**).
+- On responses from `fetch()`, it is the request URL. When a redirect happened, it is the final URL.
 - On responses you create with [`new Response()`](constructor.md), it is the empty string.
 
 ## Examples

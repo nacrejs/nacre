@@ -42,7 +42,7 @@ ipcRenderer.on('theme', onTheme);
 ipcRenderer.removeListener('theme', onTheme);
 ```
 
-**效果**：App 再发 `theme` 消息，`onTheme` 不再被调用。**未在模拟器验证。**
+**效果**：App 再发 `theme` 消息，`onTheme` 不再被调用。
 
 ## 和 Electron 的差别
 

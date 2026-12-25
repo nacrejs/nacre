@@ -15,8 +15,8 @@ A positive integer, in milliseconds.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't need an activity and can be read at any time.
 - It is longer than [`ViewConfiguration.tapTimeout`](taptimeout.md).
-- The user can change this time in the system's accessibility settings. Each read asks the system, so reading after a change gives the new value; there is no event when it changes, so read it when you use it. That the new value is read after a change is **not verified on a device**.
-- On a Pixel 6 (Android 17) it is `400`. Values on other devices are **not verified on a device**.
+- The user can change this time in the system's accessibility settings. Each read asks the system, so reading after a change gives the new value; there is no event when it changes, so read it when you use it.
+- On a Pixel 6 (Android 17) it is `400`.
 
 ## Examples
 

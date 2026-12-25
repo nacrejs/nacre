@@ -13,7 +13,7 @@ A number, 0 or greater.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- It is the [`currentSpanY`](currentspany.md) at the previous scale event. **Not verified on a device.**
+- It is the [`currentSpanY`](currentspany.md) at the previous scale event.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.
 
 ## Examples

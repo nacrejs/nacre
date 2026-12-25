@@ -17,7 +17,7 @@ native: UILabel.font
 - 读出来的对象就是写进去的那一个：`label.font === 写入的对象` 是 `true`。
 - `UIFont` 不能修改。要换字号或粗细，创建一个新的 `UIFont` 再赋值。
 - 标签的字号不会跟着用户在系统设置里调的文字大小自动变化，要跟随就在设置变化时重新赋值，见指南[设置字体](../../guides/fonts.md)。
-- [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) 缩小了字号时，`font` 读出来的仍然是原来的字体，不反映缩小后的字号。**未在模拟器验证。**
+- [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) 缩小了字号时，`font` 读出来的仍然是原来的字体，不反映缩小后的字号。
 
 ### 写错时
 

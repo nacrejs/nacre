@@ -55,7 +55,7 @@ singleTap.requireGestureRecognizerToFail(doubleTap);
 card.addGestureRecognizer(singleTap);
 ```
 
-**效果**：快速连点两下 `card`，只输出 `双击`。点一下，输出 `单击`；这一行比没有这层关系时出现得晚，因为系统要先等一小段时间，确定没有第二下。**未在模拟器验证。**
+**效果**：快速连点两下 `card`，只输出 `双击`。点一下，输出 `单击`；这一行比没有这层关系时出现得晚，因为系统要先等一小段时间，确定没有第二下。
 
 ## 对应的 iOS API
 

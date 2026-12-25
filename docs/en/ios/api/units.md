@@ -33,7 +33,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Result**
 
-- Prints `3` in the iPhone Air simulator. Values on other devices are **not verified in the simulator**.
+- Prints `3` in the iPhone Air simulator (varies with the current device's screen scale).
 
 A view that hasn't been added to the UI yet can also read this value.
 
@@ -50,7 +50,7 @@ view.layer.addSublayer(layer);
 
 **Effect**
 
-- `layer` is drawn at the screen's actual pixel density. The difference in sharpness before and after setting it is **not verified in the simulator**.
+- `layer` is drawn at the screen's actual pixel density.
 
 **Drawing a 1-pixel-wide line.** 1 pixel equals `1 / displayScale` pt:
 
@@ -63,7 +63,7 @@ line.backgroundColor = UIColor.separatorColor;
 
 **Effect**
 
-- The height of `line` is 1 pixel (about 0.33 pt at a scale of 3). The actual thickness as displayed is **not verified in the simulator**.
+- The height of `line` is 1 pixel (about 0.33 pt at a scale of 3).
 
 Don't hard-code the scale as `3`; read it from `displayScale`.
 
@@ -78,8 +78,8 @@ A point value you write reads back as the same number; the system doesn't change
 | Case | Point value in the property | Size on screen |
 | --- | --- | --- |
 | The view itself or an ancestor has a scaling `transform` | Unchanged. `bounds` and `center` aren't affected by `transform` | Scales with it. In this case `frame` reads back as the bounding rectangle after the transform; see [`UIView`](ui-view.md) |
-| The user makes text larger in system settings | Unchanged | Spacing and sizes don't change. **Not verified in the simulator** |
-| The user turns on Display Zoom in system settings | Unchanged | The screen has fewer points in total, and all content gets proportionally larger. **Not verified in the simulator** |
+| The user makes text larger in system settings | Unchanged | Spacing and sizes don't change |
+| The user turns on Display Zoom in system settings | Unchanged | The screen has fewer points in total, and all content gets proportionally larger |
 
 To be notified when the user adjusts the text size, listen for the `traitchange` event; see [`UITraitCollection`](ui-trait-collection.md).
 

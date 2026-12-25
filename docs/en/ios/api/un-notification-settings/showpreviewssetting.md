@@ -19,7 +19,6 @@ A string, one of these three:
 
 - Read-only. Assigning to it throws `TypeError`: `showPreviewsSetting is read-only`.
 - Chosen by the user in the system Settings app. This is a snapshot from the moment the settings were fetched; after the user changes it, call `getNotificationSettings()` again.
-- The values in each situation are **not verified in the simulator**.
 
 ## Examples
 
@@ -31,7 +30,7 @@ if (settings.showPreviewsSetting !== 'always') {
 }
 ```
 
-**Effect**: When the user has set it to show only after unlocking, or never, it prints this line. **Not verified in the simulator.**
+**Effect**: When the user has set it to show only after unlocking, or never, it prints this line.
 
 ## Corresponding iOS API
 

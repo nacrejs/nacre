@@ -14,7 +14,7 @@ A boolean.
 | Value | Effect |
 | --- | --- |
 | `true` | Can be controlled partway |
-| `false` | Can only play from start to end. Calling methods such as pause or stop before it finishes is refused by the system. **Not verified in the simulator** |
+| `false` | Can only play from start to end. Calling pause, stop, or writing `isReversed` before it finishes throws `InvalidStateError` (measured) |
 
 - Readable and writable.
 - Defaults to `true` (measured).

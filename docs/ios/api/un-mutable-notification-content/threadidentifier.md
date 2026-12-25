@@ -13,7 +13,6 @@ native: UNMutableNotificationContent.threadIdentifier
 
 - 可读，可写。
 - 默认值是 `''`：不指定，按 App 分组。
-- 分组在屏幕上的样子**未在模拟器验证**。
 - 建请求时内容被复制一份。建好请求之后再改这个属性，已经建好的请求不变。
 - 只有 App 自己能改它，没有变化通知。
 
@@ -31,7 +30,7 @@ content.title = '张三：晚上吃什么';
 content.threadIdentifier = 'chat-zhangsan';
 ```
 
-**效果**：同一个会话的通知在通知中心里叠成一组（**未在模拟器验证**）。
+**效果**：同一个会话的通知在通知中心里叠成一组。
 
 ## 对应的 iOS API
 

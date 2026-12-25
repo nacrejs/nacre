@@ -20,7 +20,6 @@ application.addEventListener('screenshot', (event) => { })
 ## When it fires
 
 - After the user takes a screenshot. The screenshot has already been taken and can't be prevented.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('screenshot', () => {
 });
 ```
 
-**Effect**: prints one line after the user takes a screenshot. **Not verified in the simulator.**
+**Effect**: prints one line after the user takes a screenshot.
 
 ## Corresponding iOS API
 

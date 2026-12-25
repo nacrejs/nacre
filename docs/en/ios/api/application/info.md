@@ -24,7 +24,7 @@ It's the Info.plist the runtime reads, not the source file in the project:
 - The system also computes a `CFBundleNumericVersion`.
 - Values that can't be represented in JSON (dates, binary data) are converted to strings.
 
-The app's display name has no dedicated property; read it from `info.CFBundleDisplayName`. The value it returns is **not verified in the simulator**; it comes from the project configuration.
+The app's display name has no dedicated property; read it from `info.CFBundleDisplayName`, whose value comes from the project configuration.
 
 ## Examples
 
@@ -36,7 +36,7 @@ console.log(Object.isFrozen(application.info));
 
 **Result**
 
-- The first line prints the number of keys. For the acceptance app it's `26`.
+- The first line prints the number of keys.
 - The second line prints the minimum system version the app requires, as a string.
 - The third line prints `true`.
 

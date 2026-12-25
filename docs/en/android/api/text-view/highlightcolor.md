@@ -16,7 +16,6 @@ A [color](../colors.md) string.
 - Default: `'#00857766'`, teal at 40% opacity.
 - With a semi-transparent color, the selected text can still be read through it.
 - The color is a fixed value and doesn't change with the system's dark mode.
-- The color on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ orderNo.highlightColor = 'rgba(51, 102, 204, 0.3)';
 console.log(orderNo.highlightColor);
 ```
 
-**Result**: The console prints `rgba(51, 102, 204, 0.3)`. After being put in an activity, the text the user selects with a long press has a semi-transparent blue behind it. **Not verified on a device.**
+**Result**: The console prints `rgba(51, 102, 204, 0.3)`. After being put in an activity, the text the user selects with a long press has a semi-transparent blue behind it.
 
 ## Corresponding Android API
 

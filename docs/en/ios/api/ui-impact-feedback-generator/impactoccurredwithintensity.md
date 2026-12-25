@@ -40,7 +40,7 @@ const distance = 400; // drag distance, in pt
 pull.impactOccurredWithIntensity(Math.min(1, Math.max(0, distance / 200)));
 ```
 
-**Effect**: one vibration with the `heavy` feel. 400 pt computes to 2, which is clamped to 1, so it is at full intensity. **The vibration is not verified in the simulator.**
+**Effect**: one vibration with the `heavy` feel. 400 pt computes to 2, which is clamped to 1, so it is at full intensity.
 
 ## Corresponding iOS API
 

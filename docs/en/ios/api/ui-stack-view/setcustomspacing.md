@@ -45,7 +45,7 @@ When it throws, the spacing is unchanged.
 
 ## Description
 
-After a view is removed from the arrangement, the spacing set for it no longer applies. When an arranged subview changes position in the arrangement, the spacing moves with it. **Neither is verified in the simulator.**
+After a view is removed from the arrangement, the spacing set for it no longer applies. When an arranged subview changes position in the arrangement, the spacing moves with it.
 
 ## Examples
 

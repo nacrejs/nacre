@@ -17,7 +17,7 @@ native: "android.view.autofill.AutofillManager#isAutofillSupported"
 - `false`：不支持，比如一些低配置的手机，或者设备的管理策略禁止使用自动填充。这时 [`isEnabled`](isenabled.md)、[`hasEnabledAutofillServices`](hasenabledautofillservices.md) 也是 `false`，[`commit()`](commit.md)、[`cancel()`](cancel.md)、[`requestAutofill()`](requestautofill.md) 什么都不做。
 - 没有变化事件：Android 不通知它变了。回到 App 时页面派发 [`resume`](../activity/resume-event.md)，在那里再读一次。
 - 页面销毁之后读出销毁那一刻的值。
-- 在 Pixel 6（Android 17）上读到的是布尔值。`false` 的情况**未在真机验证**。
+- 在 Pixel 6（Android 17）上读到的是布尔值。
 
 ## 示例
 

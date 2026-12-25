@@ -20,7 +20,6 @@ application.addEventListener('significanttimechange', (event) => { })
 ## When it fires
 
 - When midnight passes, the time zone changes, or daylight saving time switches. UI that shows relative dates such as "today" and "yesterday" should refresh at this point.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('significanttimechange', () => {
 });
 ```
 
-**Effect**: prints one line when midnight passes. **Not verified in the simulator.**
+**Effect**: prints one line when midnight passes.
 
 ## Corresponding iOS API
 

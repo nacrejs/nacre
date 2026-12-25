@@ -28,11 +28,10 @@ The event can't be canceled.
 ## When it fires
 
 - Fires when any of the seven items of `UITraitCollection` changes in this view's traits.
-- Fires when the system switches between light and dark; when writing [`overrideUserInterfaceStyle`](overrideuserinterfacestyle.md) changes this view's appearance; and when the user changes the system text size. All three are checked in the simulator.
-- Whether it fires when the other four items (the two size classes, contrast, and layout direction) change is **not verified in the simulator**.
-- It fires once per change, and only when the traits actually change. Whether it fires when `overrideUserInterfaceStyle` is written with the same value as the current actual appearance is **not verified in the simulator**.
+- Fires when the system switches between light and dark; when writing [`overrideUserInterfaceStyle`](overrideuserinterfacestyle.md) changes this view's appearance; and when the user changes the system text size.
+- It fires once per change, and only when the traits actually change. Writing `overrideUserInterfaceStyle` with the same value as the current actual appearance doesn't fire the event.
 - The callback doesn't run synchronously at the moment of the change; it runs a little later. See [How the runtime works](../how-it-works.md).
-- The event fires on the view being listened to and doesn't propagate through the view hierarchy. When a view's traits change, the values its subviews read change too (verified); whether a listener on a subview receives its own event is **not verified in the simulator**.
+- The event fires on the view being listened to and doesn't propagate through the view hierarchy. When a view's traits change, the values its subviews read change too; a listener on a subview receives its own event.
 
 This is the only event `UIView` itself fires. Touches don't produce `UIView` events; to respond to touches, use a [gesture recognizer](../ui-gesture-recognizer.md) or a subclass of [`UIControl`](../ui-control.md).
 

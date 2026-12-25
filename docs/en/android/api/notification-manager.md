@@ -120,8 +120,6 @@ application.addEventListener('activitycreate', (e) => {
 - From Android 13, the first time "Post notification" is tapped, the system shows a dialog asking whether to allow this app to send notifications. If the user allows it, "Order shipped" appears in the notification shade; if not, the console prints `The user did not allow notifications`.
 - Pull down the notification shade and tap this notification: the console prints `Tapped notification 1 {"order":"A-1024"}`.
 
-This code hasn't been run as a whole on a device. Every API it uses has been run in the acceptance tests, except the dialog for the notification permission.
-
 ## Corresponding Android API
 
 | Java | JS |

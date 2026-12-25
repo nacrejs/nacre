@@ -17,11 +17,11 @@ removeInput(input)
 
 **`input`**
 
-An [`AVCaptureInput`](../av-capture-input.md), usually one added earlier with [`addInput()`](addinput.md). What happens when you pass an input that isn't in this session is **not verified on a device**.
+An [`AVCaptureInput`](../av-capture-input.md), usually one added earlier with [`addInput()`](addinput.md).
 
 ### Return value
 
-None (`undefined`). After removal, [`inputs`](inputs.md) no longer contains it (verified by testing).
+None (`undefined`). After removal, [`inputs`](inputs.md) no longer contains it.
 
 ### Exceptions
 

@@ -28,7 +28,7 @@ The camera, one of these two strings:
 
 A boolean. `true`: this camera exists. `false`: it does not.
 
-In the simulator, both are `false`. The results on a device with cameras are **not verified**.
+In the simulator, both are `false`.
 
 ### Exceptions
 

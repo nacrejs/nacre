@@ -15,8 +15,8 @@ A [`CALayer`](../ca-layer.md) (including [`CAShapeLayer`](../ca-shape-layer.md) 
 - Defaults to `null`, meaning no mask; the whole layer is shown as usual.
 - You read back the same object you wrote. Write `null` to remove the mask.
 - The layer keeps its mask: once written, you don't need to keep your own reference to the mask layer.
-- Only the opacity at each point of the mask layer matters, not its color: where the mask is opaque, this layer is shown; where it is transparent, it isn't; where it is translucent, the layer is shown translucent. **The on-screen effect is not verified in the simulator.**
-- The mask layer's `frame` is in this layer's own coordinate system, the same as for a sublayer. The mask layer is not added under any superlayer. **Not verified in the simulator.**
+- Only the opacity at each point of the mask layer matters, not its color: where the mask is opaque, this layer is shown; where it is transparent, it isn't.
+- The mask layer's `frame` is in this layer's own coordinate system, the same as for a sublayer. The mask layer is not added under any superlayer.
 
 To do the same thing on a view, use [`UIView.maskView`](../ui-view/maskview.md), where the mask is a view.
 
@@ -58,7 +58,7 @@ console.log(avatar.mask === circle);
 **Effect**
 
 - The console prints `true`.
-- The layer shows only the part inside the circle; the four corners aren't shown. A shape layer's fill color is black by default, which is opaque, so everything inside the circle is shown. **How it looks on screen is not verified in the simulator.**
+- The layer shows only the part inside the circle; the four corners aren't shown. A shape layer's fill color is black by default, which is opaque, so everything inside the circle is shown.
 
 If you only need rounded corners, use [`cornerRadius`](cornerradius.md) with [`masksToBounds`](maskstobounds.md); no mask is needed.
 

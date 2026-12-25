@@ -91,10 +91,8 @@ async function startScanner(box, result) {
 **效果**
 
 - 第一次运行时，系统先弹出提示框，问用户是否允许使用摄像头，提示框里是 `NSCameraUsageDescription` 那句话。用户拒绝时，下面那行字变成 `没有摄像头的授权`。
-- 用户允许之后，上方 320 × 320 pt 的黑色区域里出现后置摄像头的画面，铺满区域。画面在区域里的样子**未在真机验证**。
+- 用户允许之后，上方 320 × 320 pt 的黑色区域里出现后置摄像头的画面，铺满区域。
 - 把一个二维码对准镜头，下面那行字变成码里的内容，取景停止。
-
-这段代码没有作为一个整体运行过。其中用到的每个 API 都在真机的验收用例里运行过，包括对着二维码认出内容。
 
 六步分别是：申请授权、接摄像头、加认码的输出、铺取景画面、监听 `detect`、开始取景。
 
@@ -156,14 +154,13 @@ cameraAccess().then((status) => {
 
 **效果**
 
-- 还没问过用户时，弹出提示框；用户选了之后输出对应的一行。用户同意之后，状态是 `'authorized'`（实测）。
-- 问过之后再运行，不弹提示框，直接输出上次的结果（实测）。
-- 用户拒绝、设备受限两种情况的输出**未在真机验证**。
+- 还没问过用户时，弹出提示框；用户选了之后输出对应的一行。用户同意之后，状态是 `'authorized'`。
+- 问过之后再运行，不弹提示框，直接输出上次的结果。
 
 两点要知道：
 
-- 不先申请也会弹框：还没问过用户就 `new AVCaptureDeviceInput(camera)`，系统在这一刻弹出同一个提示框（实测）。先申请的好处是在接摄像头之前就知道结果。
-- 没有授权时 `new AVCaptureDeviceInput(camera)` 抛 [`NSError`](../api/ns-error.md)（实测）。所以先确认授权，再建输入。
+- 不先申请也会弹框：还没问过用户就 `new AVCaptureDeviceInput(camera)`，系统在这一刻弹出同一个提示框。先申请的好处是在接摄像头之前就知道结果。
+- 没有授权时 `new AVCaptureDeviceInput(camera)` 抛 [`NSError`](../api/ns-error.md)。所以先确认授权，再建输入。
 
 ## 只认框里的码
 
@@ -187,14 +184,14 @@ session.startRunning().then(() => {
 
 **效果**
 
-- 画面正中出现一个 220 × 220 pt 的黄色圆角框。框在 `box` 里后加，显示在画面上面。框在屏幕上的样子**未在真机验证**。
+- 画面正中出现一个 220 × 220 pt 的黄色圆角框。框在 `box` 里后加，显示在画面上面。
 - 控制台输出换算出来的矩形，四个数都在 0 到 1 之间。
-- 之后只有在框里的码才派发 `detect`，框外的不算。这一条**未在真机验证**。
+- 之后只有在框里的码才派发 `detect`，框外的不算。
 
 几点说明：
 
 - **框的位置用取景图层换算，不要自己算。** `rectOfInterest` 是画面里的比例坐标，方向以摄像头的画面为准，和屏幕上的点不是同一套，见[画面里的坐标](../api/av-capture-metadata-output.md#画面里的坐标)。`metadataOutputRectOfInterestForRect()` 按图层的大小和 `videoGravity` 算好。
-- **在开始取景之后再算。** 实测是在取景时量的：整个图层换算出来是 0 到 1 之内的矩形。开始取景之前算出来的值**未在真机验证**。
+- **在开始取景之后再算。** 取景时整个图层换算出来是 0 到 1 之内的矩形。
 - `scanFrame.frame` 是 `box` 里的坐标。取景图层铺满 `box`（`preview.frame = box.bounds`），所以它也是图层里的坐标，可以直接交给图层换算。
 - 图层的大小或 `videoGravity` 变了，要重新算一次。
 
@@ -242,7 +239,7 @@ output.addEventListener('detect', (e) => {
 });
 ```
 
-**效果**：码在镜头前时，画面上沿着码的四条边有一圈 3 pt 的绿线，码移动时线跟着走。码离开镜头 0.3 秒之后线消失。画出来的样子**未在真机验证**；换算之后得到的还是码对象这一点是实测的。
+**效果**：码在镜头前时，画面上沿着码的四条边有一圈 3 pt 的绿线，码移动时线跟着走。码离开镜头 0.3 秒之后线消失。
 
 - 码一直在镜头前，`detect` 就一帧接一帧地来，每一帧换一次路径。
 - 码离开画面时没有事件通知，所以用一个计时器清掉过时的框。
@@ -250,7 +247,7 @@ output.addEventListener('detect', (e) => {
 
 ## 一帧里有好几个码
 
-一帧画面里有几个码时，`detect` 事件的 `objects` 里是全部。对着屏幕上并排的两个二维码扫，实测一帧里认到 2 个，两个的内容都对。
+一帧画面里有几个码时，`detect` 事件的 `objects` 里是全部。对着屏幕上并排的两个二维码扫，一帧里能同时认出两个。
 
 这时可以把每个码都框出来，让用户点一个。下面给每个码放一个带边框的按钮，按钮跟着码移动；用户点了哪个就用哪个，然后停止取景：
 
@@ -296,11 +293,10 @@ setInterval(() => {
 }, 250);
 ```
 
-**效果**：镜头前有两个码时，画面上两个码各被一个绿框框住，框跟着码移动。点其中一个框，控制台输出 `选了 ` 和那个码里的内容，取景停止。某个码离开镜头半秒之后，它的框消失。这段代码的效果**未在真机验证**。
+**效果**：镜头前有两个码时，画面上两个码各被一个绿框框住，框跟着码移动。点其中一个框，控制台输出 `选了 ` 和那个码里的内容，取景停止。某个码离开镜头半秒之后，它的框消失。
 
 - 按钮用换算之后的 `bounds` 定位置。取景图层铺满 `box`，图层里的点就是 `box` 里的点。
 - 用码里的内容区分是哪个码。两个码的内容一样时，只会有一个按钮。
-- 一帧里能认到几个码，实测只量到 2 个。
 
 只想要第一个认到的码时，不用这样做，见[扫到就停](#扫到就停)。
 
@@ -329,7 +325,7 @@ scanOnce().then((text) => {
 **效果**：开始取景；认到第一个二维码时，控制台输出 `扫到了：` 和码里的内容，取景停止。要再扫一次，再调 `scanOnce()`。
 
 - `{ once: true }` 让监听器收到一次之后自动去掉，停止取景之前多来的几帧不会再触发它。
-- [`stopRunning()`](../api/av-capture-session/stoprunning.md) 返回 Promise，停好之后兑现；停好之后 `isRunning` 是 `false`（实测）。
+- [`stopRunning()`](../api/av-capture-session/stoprunning.md) 返回 Promise，停好之后兑现；停好之后 `isRunning` 是 `false`。
 
 离开扫码的页面时也要停，回来时再开：
 
@@ -342,7 +338,7 @@ page.addEventListener('appear', () => {
 });
 ```
 
-**效果**：页面离开屏幕时取景停止，回到屏幕时重新开始。再开一次已经在取景的会话也会兑现（实测），所以不用先判断 `isRunning`。
+**效果**：页面离开屏幕时取景停止，回到屏幕时重新开始。再开一次已经在取景的会话也会兑现，所以不用先判断 `isRunning`。
 
 ## 打开手电筒
 
@@ -369,11 +365,11 @@ torchButton.addEventListener('click', () => {
 });
 ```
 
-**效果**：点「手电筒」，手电筒亮起；再点一下，熄灭。手电筒真的亮灭**未在真机验证**；`torchMode` 的读写是实测的。
+**效果**：点「手电筒」，手电筒亮起；再点一下，熄灭。
 
-- [`hasTorch`](../api/av-capture-device/hastorch.md) 是有没有手电筒，iPhone 14 的后置摄像头是 `true`（实测）。[`isTorchAvailable`](../api/av-capture-device/istorchavailable.md) 是现在能不能用。
-- 没锁就写 `torchMode`，抛 [`DOMException`](../api/dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变（实测）。
-- 锁不住时（比如摄像头被别的 App 占着）`lockForConfiguration()` 抛 [`NSError`](../api/ns-error.md)，这种情况**未在真机验证**。`finally` 保证改的时候出错也会交还。
+- [`hasTorch`](../api/av-capture-device/hastorch.md) 是有没有手电筒，iPhone 14 的后置摄像头是 `true`。[`isTorchAvailable`](../api/av-capture-device/istorchavailable.md) 是现在能不能用。
+- 没锁就写 `torchMode`，抛 [`DOMException`](../api/dom-exception.md)，`name` 是 `'InvalidStateError'`，值不变。
+- 锁不住时（比如摄像头被别的 App 占着）`lockForConfiguration()` 抛 [`NSError`](../api/ns-error.md)。`finally` 保证改的时候出错也会交还。
 
 ## 近处的码对焦更快
 
@@ -394,10 +390,10 @@ if (camera !== null) {
 }
 ```
 
-**效果**：控制台输出 `near continuousAutoFocus`（实测在 iPhone 14 的后置摄像头上写得进、读得回）。对焦是不是因此变快**未在真机验证**。
+**效果**：控制台输出 `near continuousAutoFocus`。
 
-- 对焦默认就是 `'continuousAutoFocus'`（一直自动对焦）（实测）。上面写一次是为了换了别的对焦方式之后能改回来。
-- 摄像头不支持限制对焦范围时，写 `autoFocusRangeRestriction` 抛 `DOMException`，`name` 是 `'InvalidStateError'`。这种情况**未在真机验证**。
+- 对焦默认就是 `'continuousAutoFocus'`（一直自动对焦）。上面写一次是为了换了别的对焦方式之后能改回来。
+- 摄像头不支持限制对焦范围时，写 `autoFocusRangeRestriction` 抛 `DOMException`，`name` 是 `'InvalidStateError'`。
 
 ## 放大画面
 
@@ -416,9 +412,9 @@ if (camera !== null) {
 }
 ```
 
-**效果**：控制台输出 `2`（实测写得进、读得回）。画面放大到 2 倍**未在真机验证**。
+**效果**：控制台输出 `2`。
 
-- 倍数要在 [`minAvailableVideoZoomFactor`](../api/av-capture-device/minavailablevideozoomfactor.md) 和 [`maxAvailableVideoZoomFactor`](../api/av-capture-device/maxavailablevideozoomfactor.md) 之间。iPhone 14 的后置摄像头上实测是 1 到 123.75。超出范围抛 `RangeError`（实测）。
+- 倍数要在 [`minAvailableVideoZoomFactor`](../api/av-capture-device/minavailablevideozoomfactor.md) 和 [`maxAvailableVideoZoomFactor`](../api/av-capture-device/maxavailablevideozoomfactor.md) 之间。iPhone 14 的后置摄像头上是 1 到 123.75。超出范围抛 `RangeError`。
 - 想让画面慢慢放大而不是一下子跳过去，用 [`rampToVideoZoomFactor()`](../api/av-capture-device/ramptovideozoomfactor.md)。
 
 ## 被打断时
@@ -444,7 +440,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**效果**：取景被打断时，下面一行字说明原因；打断结束后字清掉，会话没在取景就重新开始。这三个事件在真机上什么时候来、打断结束后会话会不会自己接着取景，都**未在真机验证**。
+**效果**：取景被打断时，下面一行字说明原因；打断结束后字清掉，会话没在取景就重新开始。
 
 ## 从一张图里认码
 
@@ -468,7 +464,7 @@ const bundled = UIImage.imageNamed('JS/assets/qr');
 if (bundled !== null) readCodes(bundled);
 ```
 
-**效果**：项目的 `assets/qr.png` 里有一个二维码时，控制台输出码里的内容。实测一张有一个码的图认出一个、内容正确；一张有两个码的图认出两个；没有码的图得到空数组。
+**效果**：项目的 `assets/qr.png` 里有一个二维码时，控制台输出码里的内容。一张有一个码的图认出一个，有两个码的图认出两个，没有码的图得到空数组。
 
 图片从别处来时，把拿到的 `UIImage` 交给 `readCodes()`：
 

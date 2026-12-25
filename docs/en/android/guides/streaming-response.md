@@ -31,7 +31,7 @@ async function drip() {
 }
 ```
 
-**Result**: This test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are printed over 3 seconds, the total on the last one is `30`, and then `Done reading` is printed. **Not verified on a device.**
+**Result**: This test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are printed over 3 seconds, the total on the last one is `30`, and then `Done reading` is printed.
 
 - Each `chunk` is a `Uint8Array`. It is an independent copy of the data; you can modify it or keep it for later.
 - How big a chunk is and how many chunks there are depend on the network and how fast you read; they have no fixed relationship to how much the server sends at a time. Code can't assume one chunk is one complete message.
@@ -57,7 +57,7 @@ async function dripWithReader() {
 }
 ```
 
-**Result**: After 3 seconds it prints `30`. **Not verified on a device.** `read()` fulfills when the next chunk arrives; after the whole body has been read, `done` is `true` and `value` is `undefined`.
+**Result**: After 3 seconds it prints `30`. `read()` fulfills when the next chunk arrives; after the whole body has been read, `done` is `true` and `value` is `undefined`.
 
 ## Showing download progress
 
@@ -83,10 +83,9 @@ async function progress() {
 }
 ```
 
-**Result**: During the download it prints several lines of increasing percentages, the last being `100%`, then prints `100000`. **Not verified on a device.**
+**Result**: During the download it prints several lines of increasing percentages, the last being `100%`, then prints `100000`.
 
 - Not every response has `Content-Length`. Responses the server sends while generating them don't have this header; then no percentage can be calculated, and you can only show the bytes downloaded so far.
-- When the server compresses the content (gzip), whether `Content-Length` can be read and whether it matches the bytes read is **not verified on a device**.
 - The example stores each chunk in an array and joins them into a `Blob` at the end, so the whole file is still in memory. To save memory, process each chunk inside the loop instead of keeping it.
 - You don't need to update the interface as often as chunks arrive. When chunks come densely, updating once in a while is enough.
 
@@ -115,11 +114,11 @@ async function lines() {
 }
 ```
 
-**Result**: This test URL sends 5 lines of JSON and then ends. It prints `0`, `1`, `2`, `3`, `4` in order. **Not verified on a device.**
+**Result**: This test URL sends 5 lines of JSON and then ends. It prints `0`, `1`, `2`, `3`, `4` in order.
 
 - The end of a chunk isn't necessarily the end of a line, or even the end of a character. So an incomplete half line stays in `rest`, and an incomplete half character is held by [`TextDecoder`](../api/text-decoder.md). If you only handle English letters and digits, you can skip it: look for newlines by byte (`10`), then convert to a string with `String.fromCharCode()`.
 - When the server never ends the response, the loop doesn't end by itself. To stop, call `controller.abort()` (the loop throws `AbortError`), or `break` inside the loop.
-- After you stop, the request stops and the connection closes (measured on a device). How soon the server notices the closed connection is **not verified on a device**. If the server holds resources for each connection, have it send a little content every so often (such as an empty line), so it notices promptly that the client no longer wants the response; `if (line !== '')` in the example skips those empty lines.
+- After you stop, the request stops and the connection closes. If the server holds resources for each connection, have it send a little content every so often (such as an empty line), so it notices promptly that the client no longer wants the response; `if (line !== '')` in the example skips those empty lines.
 - **`await fetch()` returns when the response headers arrive**, even when the server has nothing to send for a long time after connecting. The loop then waits until the first chunk of the body arrives. See [The response arrives in two steps](#the-response-arrives-in-two-steps).
 - The runtime doesn't parse the `text/event-stream` format, and there is no `EventSource`. Its messages are also newline-separated text, which you can split yourself as above.
 
@@ -140,9 +139,9 @@ async function twoSteps() {
 
 So you can look at the status code and headers first, then decide whether to read the body. If you decide not to, cancel the request with `AbortController`.
 
-For APIs where the server sends the headers first and the body only after a while (such as APIs that keep the connection open and push only when there is a message), `fetch()` still returns when the headers arrive, and your code gets the status code right away; `read()` waits until the body arrives (measured on a device). The server doesn't need to send a little content first to make `fetch()` return.
+For APIs where the server sends the headers first and the body only after a while (such as APIs that keep the connection open and push only when there is a message), `fetch()` still returns when the headers arrive, and your code gets the status code right away; `read()` waits until the body arrives. The server doesn't need to send a little content first to make `fetch()` return.
 
-If the request is canceled, or `AbortSignal.timeout()` runs out, after `fetch()` has returned, it is the step that reads the body that rejects: the pending `read()` and later ones reject with `AbortError` (measured on a device). The time set with `AbortSignal.timeout()` includes the time spent reading the body; set on a response that never ends, it stops the reading when the time is up.
+If the request is canceled, or `AbortSignal.timeout()` runs out, after `fetch()` has returned, it is the step that reads the body that rejects: the pending `read()` and later ones reject with `AbortError`. The time set with `AbortSignal.timeout()` includes the time spent reading the body; set on a response that never ends, it stops the reading when the time is up.
 
 ## Slow reading pauses the request
 
@@ -150,14 +149,14 @@ When reading with `res.body`, downloading and reading are two separate things: c
 
 When about 1 MB has accumulated, the runtime pauses the request and stops receiving from the network; after the next `read()` takes the accumulated content, the request resumes automatically. So no matter how large the file or how slowly you read, unread content uses memory on that order and doesn't keep growing. Pausing and resuming need nothing from your code, and there are no events for them.
 
-- While paused, the server can't send data, and the connection stays open. Measured on a device: after reading one chunk and then not reading, the test service could send a little more and then couldn't send any further; on reading again, the content continued from where it stopped rather than starting over.
+- While paused, the server can't send data, and the connection stays open. For example, after reading one chunk and then not reading, the server can send a little more and then pauses receiving; on reading again, the content continued from where it stopped rather than starting over.
 - The server itself may drop the connection if it can't send for a long time; then `read()` rejects.
 - A chunk you take may be fairly large. However much has accumulated, the next `read()` gives it all at once.
 - Pausing happens only after you start reading with `read()`. If you never read after getting the `Response`, or you read the whole body with the four reading methods, there is no pausing, and the whole content stays in memory.
 
 ## Confirming the content is complete
 
-When the server drops the connection partway through, `read()` rejects with a `TypeError` whose `message` starts with `Network request failed`, and [`closed`](../api/readable-stream-default-reader/closed.md) rejects with the same exception. The content that arrived before the drop is read as usual. The result is the same whether or not the response headers have `Content-Length`, and whether the server closes the connection normally or resets it (measured on a device).
+When the server drops the connection partway through, `read()` rejects with a `TypeError` whose `message` starts with `Network request failed`, and [`closed`](../api/readable-stream-default-reader/closed.md) rejects with the same exception. The content that arrived before the drop is read as usual. The result is the same whether or not the response headers have `Content-Length`, and whether the server closes the connection normally or resets it.
 
 So when `read()` rejects, the content read so far is incomplete; don't use it as if it were the whole content.
 

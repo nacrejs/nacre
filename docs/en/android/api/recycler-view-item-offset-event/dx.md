@@ -14,7 +14,7 @@ A number, which can be fractional or negative.
 - Read-only. Assigning to it throws `TypeError`.
 - Left is negative and right is positive. On a Pixel 6 (Android 17), with a finger swiping an item to the left, the `dx` of `itemswipemove` reached below -100.
 - When this frame isn't canceled, the system translates the row by it, and the row's [`translationX`](../view/translationx.md) changes accordingly: what you read in a listener is the on-screen value. If `preventDefault()` was called, the row doesn't move (`translationX` stays 0), `dx` still reports where the finger took it, and the item can still be swiped away.
-- On a list that can only be dragged vertically, the `dx` of `itemdragmove` is 0. **Not verified on a device.**
+- On a list that can only be dragged vertically, the `dx` of `itemdragmove` is 0.
 - When created with [`new`](constructor.md) without giving it, it is `0`.
 
 ## Examples

@@ -25,8 +25,6 @@ application.remoteNotifications.addEventListener('tokenchange', (event) => { })
 - 在令牌到了之后、当前这段 JS 执行完之后派发。
 - 没有监听器时不派发，之后加监听器也不补发。`token` 照样随时读得到最新的值。
 
-以上各条在验收用例里验证过。用例里系统送来令牌的那一步是模拟的。
-
 ## 示例
 
 ```js

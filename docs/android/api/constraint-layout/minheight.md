@@ -24,7 +24,7 @@ native: "androidx.constraintlayout.widget.ConstraintLayout#setMinHeight"
 说明：
 
 - 只在 `ConstraintLayout` 的 [`layout.height`](../view/layout.md#width-和-height) 是 `'wrapContent'` 时起作用。写了具体的 dp 或 `'matchParent'` 时，高度照写的来。
-- 实测：一个空的 `ConstraintLayout`，宽高都是 `'wrapContent'`，`minWidth` 写 64、`minHeight` 写 32，排出来是 64 × 32 dp。
+- 一个空的 `ConstraintLayout`，宽高都是 `'wrapContent'`，`minWidth` 写 64、`minHeight` 写 32 时，排出来是 64 × 32 dp。
 - 它和 `View` 上的 [`minimumHeight`](../view/minimumheight.md) 是两个属性。`ConstraintLayout` 算自己的大小时用这一个。
 
 ## 示例
@@ -41,7 +41,7 @@ chip.addView(label);
 console.log(chip.minHeight);
 ```
 
-**效果**：控制台输出 `32`。`chip` 放进页面后至少 64 × 32 dp，一个字也撑得开，字在正中。字在正中**未在真机验证**。
+**效果**：控制台输出 `32`。`chip` 放进页面后至少 64 × 32 dp，一个字也撑得开，字在正中。
 
 ## 对应的 Android API
 

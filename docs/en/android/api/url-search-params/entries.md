@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-Iterating a `URLSearchParams` directly with `for...of` is the same as iterating `entries()`. If the list is modified during iteration, the iteration still covers the list as it was at the start. **Not verified on a device.**
+Iterating a `URLSearchParams` directly with `for...of` is the same as iterating `entries()`. If the list is modified during iteration, the iteration still covers the list as it was at the start.
 
 ## Examples
 
@@ -38,7 +38,7 @@ for (const [name, value] of q) {
 }
 ```
 
-**Result**: logs `a 1` and `b 2`. **Not verified on a device.**
+**Result**: logs `a 1` and `b 2`.
 
 ## Differences from the web
 

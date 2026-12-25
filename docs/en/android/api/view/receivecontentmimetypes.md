@@ -21,8 +21,8 @@ A frozen array of strings, each a MIME type.
 When it isn't an empty array:
 
 - Content the view receives first dispatches [`receivecontent`](receivecontent-event.md). The part the listener leaves in [`remaining`](../receive-content-event/remaining.md) then goes to the view's own handling.
-- Content dispatched to the listener isn't limited to these types. For example, with `['image/*']` written, the user pasting text also dispatches it, and the listener has to decide by the type of the content whether to handle it. **Not verified on a device.**
-- On a text field, the keyboard sees these types and offers to send such content; for example, with `'image/*'` written, images and GIFs in the keyboard can be sent straight in. What exactly is offered is up to the keyboard. **Not verified on a device.**
+- Content dispatched to the listener isn't limited to these types. For example, with `['image/*']` written, the user pasting text also dispatches it, and the listener has to decide by the type of the content whether to handle it.
+- On a text field, the keyboard sees these types and offers to send such content; for example, with `'image/*'` written, images and GIFs in the keyboard can be sent straight in. What exactly is offered is up to the keyboard.
 
 When it is an empty array: `receivecontent` isn't dispatched, and all content goes to the view's own handling: a text field inserts the text, and a plain view takes nothing.
 

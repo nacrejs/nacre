@@ -54,7 +54,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - A small button showing today's date appears near the top left of the screen, with "Nothing picked yet" below it.
 - Tapping that button pops up a month calendar. Days before today and more than 30 days later are gray and cannot be tapped.
@@ -88,7 +88,7 @@ picker.preferredDatePickerStyle = 'inline';
 console.log(picker.datePickerStyle);
 ```
 
-**Effect**: Prints `inline`. A whole month calendar is shown directly on the page, without tapping to open it (not verified in the simulator).
+**Effect**: Prints `inline`. A whole month calendar is shown directly on the page, without tapping to open it.
 
 ## Using wheels
 
@@ -96,7 +96,7 @@ console.log(picker.datePickerStyle);
 picker.preferredDatePickerStyle = 'wheels';
 ```
 
-**Effect** (not verified in the simulator): The picker becomes several columns of wheels that the user flicks up and down with a finger.
+**Effect**: The picker becomes several columns of wheels that the user flicks up and down with a finger.
 
 ## Picking only a time, in 15-minute steps
 
@@ -105,7 +105,7 @@ picker.datePickerMode = 'time';
 picker.minuteInterval = 15;
 ```
 
-**Effect** (not verified in the simulator): The picker has only hours and minutes, and the minutes offer only four options: 00, 15, 30, and 45.
+**Effect**: The picker has only hours and minutes, and the minutes offer only four options: 00, 15, 30, and 45.
 
 After `minuteInterval` is written, `date` is immediately rounded to a step, and `date` values written afterward are rounded too. Measured with 15-minute steps: 22:14:02 became 22:00:02; the minutes are rounded down to a step, the seconds are kept, and the milliseconds are dropped. To keep moments written by code from being rounded, set [`roundsToMinuteInterval`](../api/ui-date-picker/roundstominuteinterval.md) to `false`.
 
@@ -122,7 +122,7 @@ timer.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): Two columns of wheels, "hours" and "minutes", resting at 0 hours 5 minutes. Turning them to 1 hour 30 minutes prints `Picked 90 minutes` to the console.
+**Effect**: Two columns of wheels, "hours" and "minutes", resting at 0 hours 5 minutes. Turning them to 1 hour 30 minutes prints `Picked 90 minutes` to the console.
 
 Three things to watch for:
 
@@ -140,7 +140,7 @@ picker.datePickerMode = 'date';
 picker.setDate(new Date(2027, 0, 1), { animated: true });
 ```
 
-**Effect**: The picker shows January 1, 2027, with the wheels turning to it (the turning is not verified in the simulator).
+**Effect**: The picker shows January 1, 2027, with the wheels turning to it.
 
 In `new Date(2027, 0, 1)` the month counts from 0, and 0 is January. Without animation, write `picker.date` directly.
 

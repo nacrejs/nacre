@@ -65,8 +65,6 @@ application.addEventListener('activitycreate', (e) => {
 - Tapping a photo closes the picker, and the photo fills the area below.
 - Closing the picker with the back key without picking leaves the page unchanged.
 
-**Not verified on a device.**
-
 To decode a large photo at the size it is displayed, see [Showing images](images.md#decoding-to-the-displayed-size).
 
 The sections below keep using `activity` and `resolver`. To try a section on its own, write these lines first, then that section's code:
@@ -89,7 +87,7 @@ async function pickOne() {
 pickOne();
 ```
 
-**Effect**: when one item is picked, it logs `Picked` and its address; when the picker is closed without picking, it logs `Nothing picked`. **Not verified on a device.**
+**Effect**: when one item is picked, it logs `Picked` and its address; when the picker is closed without picking, it logs `Nothing picked`.
 
 Only one picker can be open on a page at a time. Calling it again while the previous one is still open throws `InvalidStateError` right away. Make the button ignore taps while it waits for a result, or call it again only after the previous `Promise` has settled.
 
@@ -108,7 +106,7 @@ async function pickSeveral() {
 pickSeveral();
 ```
 
-**Effect**: the user can pick up to 9 items, numbered in the order they were tapped. After the confirm button is tapped, it logs one line per item with the address and the size in bytes. **Not verified on a device.**
+**Effect**: the user can pick up to 9 items, numbered in the order they were tapped. After the confirm button is tapped, it logs one line per item with the address and the size in bytes.
 
 `maxItems` can't exceed the picker's limit. The system sets the limit; going over it throws `RangeError` right away, and the error message states the limit.
 
@@ -123,7 +121,7 @@ async function pickVideo() {
 pickVideo();
 ```
 
-**Effect**: the first picker lists only videos, and the second lists only animated GIFs. After the user picks one item in each, it logs `1 1`. **Not verified on a device.**
+**Effect**: the first picker lists only videos, and the second lists only animated GIFs. After the user picks one item in each, it logs `1 1`.
 
 When `mimeType` is given, the picker ignores `mediaType`.
 
@@ -155,10 +153,10 @@ async function loadAvatar() {
 loadAvatar().then((bitmap) => console.log(bitmap === null ? 'No avatar' : bitmap.width));
 ```
 
-**Effect**: if the user has picked an avatar, after the App reopens it logs the decoded width in pixels; if not, it logs `No avatar`. **Not verified on a device.**
+**Effect**: if the user has picked an avatar, after the App reopens it logs the decoded width in pixels; if not, it logs `No avatar`.
 
 - When the user changes the avatar, first release the old address's grant with [`releasePersistableUriPermission()`](../api/content-resolver/releasepersistableuripermission.md), then keep the new one.
-- After the user deletes the photo in the gallery, `read()` is rejected. **Not verified on a device.** Before reading, have a path that treats "can't read it" as "no avatar".
+- After the user deletes the photo in the gallery, `read()` is rejected. Before reading, have a path that treats "can't read it" as "no avatar".
 
 Another approach is to copy the picked photo into the App's own files:
 
@@ -173,7 +171,7 @@ async function copyAvatar() {
 copyAvatar();
 ```
 
-**Effect**: the picked photo is saved as the App's own file `files/avatar`, to be read later with `application.fileSystem`. **Not verified on a device.**
+**Effect**: the picked photo is saved as the App's own file `files/avatar`, to be read later with `application.fileSystem`.
 
 A copy isn't affected when the user deletes or edits the photo in the gallery, at the cost of taking up storage a second time.
 
@@ -206,7 +204,7 @@ async function saveToGallery() {
 saveToGallery().then((uri) => console.log('Saved', uri));
 ```
 
-**Effect**: the console logs `Saved` and the new image's address, which starts with `content://media/`. A 256 × 256 pixel blue square is saved in the `Pictures/MyApp` directory of shared storage. How it looks in the photo picker and in a gallery App is **not verified on a device**.
+**Effect**: the console logs `Saved` and the new image's address, which starts with `content://media/`. A 256 × 256 pixel blue square is saved in the `Pictures/MyApp` directory of shared storage.
 
 - No permission is requested, and no dialog appears.
 - Keep the address `insert()` fulfills with: you use it to change or delete this image later.
@@ -236,7 +234,7 @@ async function saveSafely(/** @type {Blob} */ png) {
 }
 ```
 
-**Effect**: when the write succeeds, it fulfills with the new image's address; when the write fails, the row is deleted and the `Promise` is rejected with the original error. The failure branch is **not verified on a device**.
+**Effect**: when the write succeeds, it fulfills with the new image's address; when the write fails, the row is deleted and the `Promise` is rejected with the original error.
 
 ## Deleting an image the App saved
 
@@ -258,7 +256,7 @@ async function removeSaved(/** @type {string} */ uri) {
 
 | `name` | When |
 | --- | --- |
-| `'NotAllowedError'` | The App isn't allowed to do this: the row has already been deleted, or the App is changing or deleting a file another App saved (the latter is **not verified on a device**) |
+| `'NotAllowedError'` | The App isn't allowed to do this: the row has already been deleted, or the App is changing or deleting a file another App saved |
 | `'NotFoundError'` | There is nothing at the address |
 | `'QuotaExceededError'` | The phone's storage is full |
 | `'OperationError'` | Any other reason, such as a column value the system doesn't accept |

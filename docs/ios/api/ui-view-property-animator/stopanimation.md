@@ -30,7 +30,7 @@ stopAnimation(withoutFinishing)
 
 ### 异常
 
-系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `stopAnimation: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些情况会被拒绝。
+系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `stopAnimation: the system refused (…)`，括号里是系统给的原因。
 
 ## 说明
 

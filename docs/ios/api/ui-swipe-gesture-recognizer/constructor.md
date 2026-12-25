@@ -40,7 +40,7 @@ swipe.addEventListener('ended', () => {
 card.addGestureRecognizer(swipe);
 ```
 
-**效果**：手指在 `card` 上向右快速划过，输出 `向右扫`。慢慢移动不算轻扫，没有输出。**未在模拟器验证。**
+**效果**：手指在 `card` 上向右快速划过，输出 `向右扫`。慢慢移动不算轻扫，没有输出。
 
 ## 对应的 iOS API
 

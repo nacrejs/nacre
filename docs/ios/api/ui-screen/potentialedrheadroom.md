@@ -14,7 +14,7 @@ native: UIScreen.potentialEDRHeadroom
 - 只读。给它赋值抛 `TypeError`。
 - `1` 表示这块屏幕不能显示比普通白色更亮的内容。在 iPhone Air 模拟器（iOS 27.2）上是 `1`。
 - 不小于 [`currentEDRHeadroom`](currentedrheadroom.md)。
-- 按 iOS 的说明，参考显示模式的状态变了时它可能跟着变，可以在 [`referencedisplaymodestatuschange`](referencedisplaymodestatuschange-event.md) 里重新读。**未在模拟器验证。**
+- 按 iOS 的说明，参考显示模式的状态变了时它可能跟着变，可以在 [`referencedisplaymodestatuschange`](referencedisplaymodestatuschange-event.md) 里重新读。
 
 ## 示例
 

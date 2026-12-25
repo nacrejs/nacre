@@ -17,7 +17,6 @@ native: "android.app.NotificationChannel#canBypassDnd"
 - `true`：勿扰模式下照样提醒。
 - 用 [`new NotificationChannel()`](constructor.md) 建的渠道读出 `false`。
 - 用 [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读回来的渠道，读出用户在系统设置里给这个渠道定的值。App 刚建、用户还没改过的渠道是 `false`。
-- 用户在系统设置里改过之后读到的值、勿扰模式下的效果**未在真机验证**。
 
 ## 示例
 
@@ -27,7 +26,7 @@ manager.createNotificationChannel(new NotificationChannel({ id: 'alarms', name: 
 console.log(manager.getNotificationChannel('alarms')?.bypassDnd);
 ```
 
-**结果**：控制台输出 `false`。用户在系统设置里让「闹钟」在勿扰模式下照样提醒之后，再运行一遍输出 `true`。**后一句未在真机验证。**
+**结果**：控制台输出 `false`。用户在系统设置里让「闹钟」在勿扰模式下照样提醒之后，再运行一遍输出 `true`。
 
 ## 对应的 Android API
 

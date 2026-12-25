@@ -17,7 +17,6 @@ A string, or `null`. The values are the same as [`textContentType` on `UITextFie
 - It doesn't change how the keyboard looks.
 - It is the same setting as the property of the same name on [`searchTextField`](searchtextfield.md): whichever side you write, the other side reads it.
 - There is no change event: only the app's own code changes it, by writing the search bar's property or the property of the same name on `searchTextField`.
-- The default and reads and writes were verified in the simulator (iPhone Air, iOS 27.2) and on a device (iPhone 14).
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ search.textContentType = 'username';
 console.log(search.searchTextField.textContentType);
 ```
 
-**Effect**: The system treats this search bar as a place to enter a username and may offer saved accounts above the keyboard. **Not verified in the simulator.** The console prints the newly written value.
+**Effect**: The system treats this search bar as a place to enter a username and may offer saved accounts above the keyboard. The console prints the newly written value.
 
 ## Corresponding iOS API
 

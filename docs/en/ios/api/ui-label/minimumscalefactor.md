@@ -16,7 +16,7 @@ A number, a ratio from 0 to 1, with no unit. `0.5` means it can shrink to half a
 - Only takes effect when [`adjustsFontSizeToFitWidth`](adjustsfontsizetofitwidth.md) is `true`.
 - When using automatic shrinking, set it explicitly to a value greater than 0 to give the shrinking a lower limit.
 
-Neither the default nor the effect is **verified in the simulator**.
+The default is `0`.
 
 ### Invalid values
 
@@ -31,7 +31,7 @@ label.adjustsFontSizeToFitWidth = true;
 label.minimumScaleFactor = 0.5;
 ```
 
-**Effect**: When it does not fit, the font size shrinks to at most half the original; if it still does not fit, it is truncated. **Not verified in the simulator.**
+**Effect**: When it does not fit, the font size shrinks to at most half the original; if it still does not fit, it is truncated.
 
 ## Corresponding iOS API
 

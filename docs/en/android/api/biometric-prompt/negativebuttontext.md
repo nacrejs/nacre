@@ -15,9 +15,9 @@ A string or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - No default; it depends on [`allowedAuthenticators`](allowedauthenticators.md):
   - Without `'deviceCredential'`, it must be given at creation and reads a non-empty string.
-  - With `'deviceCredential'`, it can't be given at creation and reads `null`. The dialog then has no negative button, and has an entry for switching to the screen lock. **Not verified on a device.**
+  - With `'deviceCredential'`, it can't be given at creation and reads `null`. The dialog then has no negative button, and has an entry for switching to the screen lock.
 
-When the user taps the negative button (**not verified on a device**):
+When the user taps the negative button:
 
 - The dialog closes and the `Promise` from `authenticate()` is rejected with a `DOMException` whose `name` is `'NotAllowedError'`.
 - The error's `cause.code` is `'negativeButton'`, and `cause.message` is `The user pressed the negative button`.
@@ -41,7 +41,7 @@ async function signIn(activity) {
 }
 ```
 
-**Effect**: Calling `signIn(activity)` shows the dialog; when the user taps "Use password", the console prints `Show password sign-in`. **Not verified on a device.**
+**Effect**: Calling `signIn(activity)` shows the dialog; when the user taps "Use password", the console prints `Show password sign-in`.
 
 ## Corresponding Android API
 

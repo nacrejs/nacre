@@ -22,7 +22,7 @@ ctrl.setInsetsAndAlpha({ bottom: 100 }, 0.5, 0.5);
 console.log(ctrl.currentInsets.bottom);
 ```
 
-**Result**: Prints a value close to `100` (rounded to pixels and converted back to dp). **Not verified on a device.**
+**Result**: Prints a value close to `100` (rounded to pixels and converted back to dp).
 
 ## Corresponding Android API
 

@@ -23,7 +23,6 @@ native: "android.view.View#setScrollBarStyle"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`'insideOverlay'`。
-- 四种取值在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -41,7 +40,7 @@ scroller.paddingEnd = 16;
 scroller.scrollBarStyle = 'outsideOverlay';
 ```
 
-**效果**：`scroller` 放进页面、打开滚动条后，滚动条贴着视图的右边，不隔那 16 dp 的内边距。**未在真机验证。**
+**效果**：`scroller` 放进页面、打开滚动条后，滚动条贴着视图的右边，不隔那 16 dp 的内边距。
 
 ## 对应的 Android API
 

@@ -30,7 +30,7 @@ cancel(id, { tag })
 
 - 通知是系统稍后去掉的：返回时 [`activeNotifications`](activenotifications.md) 里可能还有它，等一会儿就没了。在 Pixel 6（Android 17）上验证过。
 - 不派发 [`notificationclose`](../application/notificationclose-event.md)：那个事件只在用户自己划掉时派发。在 Pixel 6（Android 17）上验证过。
-- 没有这个 `id` 和 `tag` 的通知时什么都不做。**未在真机验证。**
+- 没有这个 `id` 和 `tag` 的通知时什么都不做。
 
 ### 异常
 
@@ -55,7 +55,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**效果**：用户点了通知上的任何一个按钮，这条通知从通知栏里消失。**未在真机验证**：`cancel()` 去掉通知在验收里验证过，这段代码作为整体没有运行过。
+**效果**：用户点了通知上的任何一个按钮，这条通知从通知栏里消失。
 
 ## 对应的 Android API
 

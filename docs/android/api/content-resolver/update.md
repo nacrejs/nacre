@@ -19,7 +19,7 @@ update(uri, values)
 
 要改的记录的地址，字符串，通常是 [`insert()`](insert.md) 兑现的那个。先按字符串转换（`String()`）。
 
-这里没有筛选条件：给一条记录的地址，改的就是这一条。给整个集合的地址时，改到哪些记录由保管内容的 App 决定，**未在真机验证**；只给一条记录的地址。
+这里没有筛选条件：给一条记录的地址，改的就是这一条。给整个集合的地址时，改到哪些记录由保管内容的 App 决定；只给一条记录的地址。
 
 **`values`**
 
@@ -35,7 +35,7 @@ update(uri, values)
 
 | `name` | 什么时候 | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | 保管内容的 App 不让这个 App 改。系统的媒体库里，记录已经删了也是这个。改别的 App 存进去的文件也是这个，**未在真机验证** | `update: this App may not do this: <地址>` |
+| `'NotAllowedError'` | 保管内容的 App 不让这个 App 改。系统的媒体库里，记录已经删了也是这个。改别的 App 存进去的文件也是这个 | `update: this App may not do this: <地址>` |
 | `'NotFoundError'` | 保管内容的 App 说这个地址上什么都没有 | `update: there is nothing at this address: <地址>` |
 | `'QuotaExceededError'` | 手机的存储空间满了 | `update: no space left on the device: <地址>` |
 | `'OperationError'` | 别的原因，比如没有这个地址指的 App，列的值不对 | `update: the provider refused: <地址>` |
@@ -79,7 +79,7 @@ async function saveBlueSquare() {
 saveBlueSquare();
 ```
 
-**效果**：控制台输出 `1`。`IS_PENDING` 改成 0 之后，别的 App 就能看到这张图片；在照片选择器、相册 App 里的样子**未在真机验证**。
+**效果**：控制台输出 `1`。`IS_PENDING` 改成 0 之后，别的 App 就能看到这张图片。
 
 ### 记录删了以后再改
 

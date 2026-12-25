@@ -17,7 +17,7 @@ native: "android.view.ViewParent#requestDisallowInterceptTouchEvent"
 - 可写：是。视图自由时也能写。
 - 默认值：`false`。
 - 它在手指按下的那一刻起作用，管的是这一次手势。手势进行中改它，从下一次按下开始生效。
-- 手指要按在这个视图上才起作用。按在它的子视图上时起不起作用**未在真机验证**。
+- 手指要按在这个视图上才起作用。
 
 ### 写错时
 

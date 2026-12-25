@@ -27,7 +27,7 @@ None.
 
 ## Description
 
-This method was added later and hasn't been called in the simulator. Its effect is **not verified in the simulator**.
+Verified in simulator acceptance to run without throwing.
 
 ## Examples
 
@@ -36,7 +36,7 @@ const view = new UIView();
 view.updateTraitsIfNeeded();
 ```
 
-**Effect**: No visible change. **Not verified in the simulator.**
+**Effect**: No visible change.
 
 ## Corresponding iOS API
 

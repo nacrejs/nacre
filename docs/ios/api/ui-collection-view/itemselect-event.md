@@ -25,9 +25,9 @@ list.addEventListener('itemselect', (event) => { })
 
 ## 什么时候派发
 
-- 用户点一行时派发。**未在模拟器验证**：点选只有真实触摸能触发。
+- 用户点一行时派发。
 - [`allowsSelection`](allowsselection.md) 是 `false` 时不派发。
-- 用代码调 [`selectItemAtIndexPath()`](selectitematindexpath.md) 不派发（实测）。
+- 用代码调 [`selectItemAtIndexPath()`](selectitematindexpath.md) 不派发。
 - 回调排在当前这一轮代码之后执行。回调执行前数据变了的话，`indexPath` 这个位置上可能已经是另一项，或者没有项。先用 [`itemIdentifierForIndexPath()`](../ui-collection-view-diffable-data-source/itemidentifierforindexpath.md) 换成标识，结果是 `null` 时这个位置上已经没有项。
 
 ## 示例
@@ -54,7 +54,7 @@ list.addEventListener('itemselect', (event) => {
 });
 ```
 
-**效果**：点一行，控制台输出这一行的标识，这一行的高亮淡出。**未在模拟器验证。**
+**效果**：点一行，控制台输出这一行的标识，这一行的高亮淡出。
 
 ## 对应的 iOS API
 

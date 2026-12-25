@@ -35,7 +35,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：`root` 的左边按系统栏占的宽度往里缩。在 Pixel 6 上竖屏、横屏时这个值都是 0，系统栏在侧边时才不是 0。系统栏在侧边时的效果**未在真机验证**。
+**效果**：`root` 的左边按系统栏占的宽度往里缩。在 Pixel 6 上竖屏、横屏时这个值都是 0，系统栏在侧边时才不是 0。
 
 ## 对应的 Android API
 

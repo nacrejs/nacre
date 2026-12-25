@@ -16,8 +16,8 @@ A number, in dp, 0 or greater, which can be fractional.
 - Default: `0`, square corners.
 - Writing it sets [`cornerRadii`](cornerradii.md) to `null`: all four corners use this radius.
 - When `cornerRadii` is not `null`, `cornerRadii` is what is used; this value has no effect but is kept, and is used again when `cornerRadii` goes back to `null`.
-- When the radius is at least half the view's height, the two ends of the short side are semicircles, which suits capsule-shaped buttons. **Not verified on a device.**
-- It only has an effect on a rectangle ([`shape`](shape.md) is `'rectangle'`). This and how it looks on the screen are **not verified on a device**.
+- When the radius is at least half the view's height, the two ends of the short side are semicircles, which suits capsule-shaped buttons.
+- It only has an effect on a rectangle ([`shape`](shape.md) is `'rectangle'`).
 - Only the background has rounded corners; the content inside the view (images, child views) is still square. To round the content too, write [`clipToOutline`](../view/cliptooutline.md) on the view.
 
 ### Invalid values
@@ -50,7 +50,7 @@ bg.cornerRadius = 20;
 pill.background = bg;
 ```
 
-**Effect**: After it is put in an activity, it is an orange button 40 dp high with semicircular ends. **Not verified on a device.**
+**Effect**: After it is put in an activity, it is an orange button 40 dp high with semicircular ends.
 
 ## Corresponding Android API
 

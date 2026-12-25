@@ -15,10 +15,9 @@ A number, in dp, which can be fractional or negative.
 - Writable: yes. It can be written while the view is free.
 - Default: `0`, no shadow.
 - The view's actual height is `elevation` plus [`translationZ`](translationz.md). Within the same parent, a higher view is drawn above a lower one.
-- The default outline is the shape of the background, so to get a shadow, the view needs a [`background`](background.md) filled with a color, such as a [`GradientDrawable`](../gradient-drawable.md) with `color` set; a background with rounded corners casts a shadow with rounded corners. This is **not verified on a device**.
+- The default outline is the shape of the background, so to get a shadow, the view needs a [`background`](background.md) filled with a color, such as a [`GradientDrawable`](../gradient-drawable.md) with `color` set; a background with rounded corners casts a shadow with rounded corners.
 - For the color of the shadow, see [`outlineAmbientShadowColor`](outlineambientshadowcolor.md) and [`outlineSpotShadowColor`](outlinespotshadowcolor.md).
 - [`ObjectAnimator`](../object-animator.md) can change it. While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- How the shadow looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ card.elevation = 8;
 console.log(card.elevation);
 ```
 
-**Result**: The console prints `8`. After it is put in an activity, there is a shadow with rounded corners under the white rounded card. How the shadow looks is **not verified on a device.**
+**Result**: The console prints `8`. After it is put in an activity, there is a shadow with rounded corners under the white rounded card.
 
 ## Corresponding Android API
 

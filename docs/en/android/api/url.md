@@ -77,9 +77,9 @@ When parsing, `URL` normalizes the address, so the parts you read back may diffe
 | `https://a.com` | `pathname` is `/` | An empty path becomes `/` |
 | `https://a.com/a b` | `pathname` is `/a%20b` | Spaces in the path are encoded as `%20` |
 | `https://a.com/%7Eu` | `pathname` is `/%7Eu` | Parts that are already encoded are kept as-is and not encoded twice |
-| `https://a.com/中` | `pathname` is `/%E4%B8%AD` | Non-ASCII characters such as Chinese in the path are encoded as UTF-8 `%XX`. **Not verified on a device** |
-| `https://a.com\evil.com` | `host` is `a.com`, `pathname` is `/evil.com` | A backslash is treated as `/`. **Not verified on a device** |
-| `https://例え.jp` | `hostname` is `xn--r8jz45g.jp` | A non-ASCII domain is converted to the form starting with `xn--`. **Not verified on a device** |
+| `https://a.com/中` | `pathname` is `/%E4%B8%AD` | Non-ASCII characters such as Chinese in the path are encoded as UTF-8 `%XX` |
+| `https://a.com\evil.com` | `host` is `a.com`, `pathname` is `/evil.com` | A backslash is treated as `/` |
+| `https://例え.jp` | `hostname` is `xn--r8jz45g.jp` | A non-ASCII domain is converted to the form starting with `xn--` |
 
 Query parameters are encoded differently from the path: values written through [`URLSearchParams`](url-search-params.md) have spaces encoded as `+` and Chinese characters encoded as UTF-8 `%XX`. Writing `'中 文'` gives `%E4%B8%AD+%E6%96%87`, and reading it back gives `'中 文'` again.
 
@@ -110,8 +110,6 @@ console.log(headers.get('content-type'));
 - `https://api.example.com/v1/items?page=3&q=%E4%B8%AD+%E6%96%87`
 - `api.example.com /v1/items`
 - `application/json`
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
 
 ## Differences from the web
 

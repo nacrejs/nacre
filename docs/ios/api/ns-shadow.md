@@ -46,7 +46,7 @@ const label = new UILabel();
 label.attributedText = new NSAttributedString('带阴影', { shadow });
 ```
 
-**效果**（未在模拟器验证）：文字下方 1 pt 处有一层淡淡的、边缘模糊的黑色阴影。
+**效果**：文字下方 1 pt 处有一层淡淡的、边缘模糊的黑色阴影。
 
 ## 对应的 iOS API
 

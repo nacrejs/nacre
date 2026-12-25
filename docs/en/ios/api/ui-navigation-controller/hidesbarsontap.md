@@ -13,7 +13,7 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | A tap on the content hides the navigation bar and toolbar; another tap brings them back. **Not verified in the simulator** |
+| `true` | A tap on the content hides the navigation bar and toolbar; another tap brings them back |
 | `false` | Tapping the content doesn't affect the navigation bar |
 
 - Readable and writable.
@@ -33,7 +33,7 @@ nav.hidesBarsOnTap = true;
 console.log(nav.hidesBarsOnTap);
 ```
 
-**Effect**: The console prints `true`. After that, a tap on the content hides the navigation bar. **The hiding effect is not verified in the simulator.**
+**Effect**: The console prints `true`. After that, a tap on the content hides the navigation bar.
 
 ## Corresponding iOS API
 

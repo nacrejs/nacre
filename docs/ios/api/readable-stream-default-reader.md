@@ -42,7 +42,7 @@ web: ReadableStreamDefaultReader
 | 调过 `releaseLock()` 之后调 `read()`、`cancel()` | 返回的 `Promise` 以 `TypeError` 被拒绝；`closed` 也以 `TypeError` 被拒绝 |
 | 有 `read()` 正在等待时调 `releaseLock()` | 那个 `read()` 以 `TypeError` 被拒绝。它要读的那一块不会丢，下一个读取器会读到 |
 
-有一种中断发现不了：响应头里没有 `Content-Length`，服务器发到一半断开了连接，正常关闭和连接被重置都一样。系统把它当作内容发完了，`read()` 读到已经到达的部分之后正常结束，不报错（真机实测）。需要确认内容完整时，让服务器给出 `Content-Length` 并和读到的字节数比对，或者在内容里自带结束标记。
+有一种中断发现不了：响应头里没有 `Content-Length`，服务器发到一半断开了连接，正常关闭和连接被重置都一样。系统把它当作内容发完了，`read()` 读到已经到达的部分之后正常结束，不报错。需要确认内容完整时，让服务器给出 `Content-Length` 并和读到的字节数比对，或者在内容里自带结束标记。
 
 ## 示例
 
@@ -63,7 +63,7 @@ async function main() {
 main();
 ```
 
-**结果**：3 秒后输出 `30`。**未在模拟器验证。**
+**结果**：3 秒后输出 `30`。
 
 ## 和 Web 的差别
 

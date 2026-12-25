@@ -19,7 +19,7 @@ native: UITextField.writingToolsBehavior
 | `'limited'` | 只提供有限的写作工具，结果在单独的面板里显示 |
 
 - 可读，可写。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
+- 默认值与各取值的行为遵循 Apple 文档。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +37,7 @@ const field = new UITextField();
 field.writingToolsBehavior = 'none';
 ```
 
-**效果**：选中文字后，编辑菜单里没有写作工具。**未在模拟器验证。**
+**效果**：选中文字后，编辑菜单里没有写作工具。
 
 ## 对应的 iOS API
 

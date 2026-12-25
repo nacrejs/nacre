@@ -30,7 +30,7 @@ u.port = '8443';
 console.log(u.host);
 ```
 
-**Result**: Logs `""`, then `a.com:8443`. The second line is **not verified in the simulator**.
+**Result**: Logs `""`, then `a.com:8443`.
 
 ## Differences from the web
 

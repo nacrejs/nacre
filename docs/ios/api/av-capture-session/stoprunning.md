@@ -22,12 +22,9 @@ stopRunning()
 `Promise`，会话停好之后兑现，值是 `undefined`。
 
 - 停会话要一段时间，这段时间里界面照常响应，不会卡住。
-- 兑现之后 [`isRunning`](isrunning.md) 是 `false`（实测）。
-- 会话还会派发一次 [`stop`](stop-event.md) 事件（实测）。
-- 会话没在取景时调它会怎样，**未在真机验证**。
+- 兑现之后 [`isRunning`](isrunning.md) 是 `false`。
+- 会话还会派发一次 [`stop`](stop-event.md) 事件。
 - 停了之后输入、输出、取景图层都还在，再调 [`startRunning()`](startrunning.md) 就能接着取景。
-
-停下之后取景图层里显示什么（最后一帧还是空白），**未在真机验证**。
 
 ### 异常
 

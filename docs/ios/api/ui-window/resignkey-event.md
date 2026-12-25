@@ -22,7 +22,7 @@ win.addEventListener('resignkey', (event) => { })
 ## 什么时候派发
 
 - 另一个窗口成为 key window 时，原来的 key window 派发。
-- 这个事件的派发**未在模拟器验证**。
+- 另一个窗口成为 key window 时原窗口会派发此事件（实测）。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md)。
 
 ## 示例
@@ -42,7 +42,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：`overlay` 成为 key window 后，控制台输出 `不再是 key window`。**未在模拟器验证。**
+**效果**：`overlay` 成为 key window 后，控制台输出 `不再是 key window`。
 
 ## 对应的 iOS API
 

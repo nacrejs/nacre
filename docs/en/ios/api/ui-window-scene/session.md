@@ -13,7 +13,7 @@ A [`UISceneSession`](../ui-scene-session.md).
 
 - Read-only. Assigning to it throws `TypeError`.
 - Determined by the system. Every read on the same scene returns the same object.
-- When the system destroys the scene and creates a new scene object, the new scene's `session` represents the same UI: `persistentIdentifier` is the same, and the data stored in `userInfo` is still there. **Not verified in the simulator.**
+- When the system destroys the scene and creates a new scene object, the new scene's `session` represents the same UI: `persistentIdentifier` is the same, and the data stored in `userInfo` is still there.
 
 ## Examples
 

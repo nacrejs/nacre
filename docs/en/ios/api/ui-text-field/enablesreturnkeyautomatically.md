@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - The default is `false`.
-- The effect of both values is **not verified in the simulator**.
 - Values of other types are converted to a boolean by truthiness: `0` becomes `false` and `'false'` becomes `true`.
 - There is no change event: only the app's own code changes it.
 
@@ -29,7 +28,7 @@ const field = new UITextField();
 field.enablesReturnKeyAutomatically = true;
 ```
 
-**Effect**: When the field is empty, the Return key is gray and cannot be pressed. **Not verified in the simulator.**
+**Effect**: When the field is empty, the Return key is gray and cannot be pressed.
 
 ## Corresponding iOS API
 

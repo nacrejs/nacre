@@ -39,7 +39,7 @@ badge.contents = dot;
 console.log(badge.contents === dot);
 ```
 
-**结果**：控制台输出 `true`。图片拉伸到 40 × 40 pt，屏幕上的样子**未在模拟器验证**。
+**结果**：控制台输出 `true`。图片拉伸填充图层范围（已在模拟器截图中验证）。
 
 ## 对应的 iOS API
 

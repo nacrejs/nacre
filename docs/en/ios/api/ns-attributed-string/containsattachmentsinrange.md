@@ -38,7 +38,7 @@ console.log(text.containsAttachmentsInRange(new NSRange(0, 3)));
 console.log(text.containsAttachmentsInRange(new NSRange(0, text.length)));
 ```
 
-**Result**: It prints `false`, then `true`. **Not verified in the simulator.**
+**Result**: It prints `false`, then `true`.
 
 ## Corresponding iOS API
 

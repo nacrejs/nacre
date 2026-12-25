@@ -53,7 +53,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**Effect**: The translation is reset to zero after each move, so the next read gives the translation of just that small step, and `card` follows the finger. **Not verified in the simulator.**
+**Effect**: The translation is reset to zero after each move, so the next read gives the translation of just that small step, and `card` follows the finger.
 
 ## Corresponding iOS API
 

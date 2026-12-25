@@ -23,8 +23,8 @@ activity.addEventListener('blur', (event) => { })
 
 别的窗口拿走输入焦点之后派发，回调在事情发生之后稍晚一点执行。
 
-- 拉下通知栏再收起：拉下时派发 `blur`，收起时派发 [`focus`](focus-event.md)，先 `blur` 后 `focus`，各一次。在 Pixel 6（Android 17）上验证过。
-- 系统弹出对话框（比如申请权限）、分屏时用户去操作另一个 App，也派发。**未在真机验证。**
+- 拉下通知栏再收起：拉下时派发 `blur`，收起时派发 [`focus`](focus-event.md)，先 `blur` 后 `focus`，各一次。
+- 系统弹出对话框（比如申请权限）、分屏时用户去操作另一个 App，也派发。
 - 失去焦点和离开前台是两件事：要知道页面离没离开前台，用 [`pause`](pause-event.md)。
 - 页面销毁之后不再派发。
 

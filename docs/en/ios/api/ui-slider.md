@@ -132,7 +132,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - "Volume 40" appears near the top of the screen, with a slider spanning the screen below it and the thumb toward the left.
 - Dragging the thumb changes the number in the label.

@@ -14,7 +14,7 @@ An [`NSRange`](../ns-range.md): `location` is the start and `length` is the leng
 - Readable and writable.
 - Each read returns a new `NSRange` whose fields are read-only.
 - When writing, you can pass an `NSRange` or a plain object `{ location, length }`. The fields are converted to integers, with fractions truncated toward zero.
-- It can be read and written even when the text field is not being edited, and a written value reads back (measured). In that case no cursor or selection highlight is visible on screen.
+- It can be read and written even when the text field is not being edited, and a written value reads back. In that case no cursor or selection highlight is visible on screen.
 - [`selectionchange`](selectionchange-event.md) fires when the selection changes.
 
 Its value in different situations:
@@ -25,9 +25,9 @@ Its value in different situations:
 | Writing `(0, 3)` while not editing | Reads back as `(0, 3)` |
 | While editing | The cursor position on screen, or the selected stretch |
 
-Whether a selection written while not editing is kept once the text field begins editing, and where the selection ends up after editing ends, is **not verified in the simulator**; do not rely on it. To control the cursor position the user sees, write it after the text field begins editing: after `becomeFirstResponder()` returns `true`, or in the `focus` callback.
+A selection written while not editing is reset to the end of the text once `becomeFirstResponder()` runs (for example `(6, 0)` on a 6-char string); do not rely on where it lands after editing ends with non-empty text. To set the visible cursor, write it after `becomeFirstResponder()` returns `true` or inside `focus`.
 
-Writing a range beyond the content does not throw (measured, while editing):
+Writing a range beyond the content does not throw (while editing):
 
 | Written when the content is 10 code units | Reads back as |
 | --- | --- |

@@ -92,7 +92,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - "Quantity 1" appears near the top left of the screen, with a stepper with minus and plus buttons to its right. The minus button is gray.
 - Tapping plus changes the text to "Quantity 2", and the minus button becomes enabled.

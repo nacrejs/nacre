@@ -48,7 +48,7 @@ console.log(slider.thumbImageForState('highlighted') === dot);
 **效果**
 
 - 输出两次 `true`：`highlighted` 没有单独设过，使用 `normal` 的那张。
-- 圆钮显示成这张图。**未在模拟器验证。**
+- 圆钮显示成这张图（已在模拟器截图中用系统图标验证）。
 
 ## 对应的 iOS API
 

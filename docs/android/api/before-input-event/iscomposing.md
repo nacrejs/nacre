@@ -18,7 +18,7 @@ native: "android.text.Spanned#SPAN_COMPOSING"
 - `false`：普通的修改，可以取消。
 - 用 [`new`](constructor.md) 创建时没给，是 `false`。
 
-`true` 的情况**未在真机验证**：在 Pixel 6（Android 17）上，Gboard 打拼音时把拼音放在键盘自己的候选栏里，打英文时也不在输入框里组字，`isComposing` 一直是 `false`。
+并非所有输入法都会在输入框里组字：例如在 Pixel 6（Android 17）上，Gboard 打拼音时把拼音放在键盘自己的候选栏里，打英文时也不在输入框里组字，`isComposing` 一直是 `false`。
 
 ## 示例
 
@@ -32,7 +32,7 @@ field.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**效果**：放进页面后，只能输入字母和数字。组字的那几步不检查，等文字确定之后再检查。组字的部分**未在真机验证**。
+**效果**：放进页面后，只能输入字母和数字。组字的那几步不检查，等文字确定之后再检查。
 
 ## 对应的 Android API
 

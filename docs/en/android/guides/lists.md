@@ -74,8 +74,6 @@ application.addEventListener('activitycreate', (e) => {
 - Below the status bar is a column of products. Each row is 64 dp high and as wide as the screen, with a name like "Product 1" on the first line and a gray price on the second.
 - Swipe up and down and the list scrolls with your finger. The system dispatches `createview` only for as many rows as fit on the screen; when you scroll, it takes the rows that scrolled out and dispatches `bindview` for them, to show the newly revealed products.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 What each part does:
 
 - [`layoutManager`](../api/recycler-view/layoutmanager.md) decides how the items are arranged. [`LinearLayoutManager`](../api/linear-layout-manager.md) arranges them in a column. Without it, the list arranges nothing.
@@ -241,8 +239,6 @@ list.addEventListener('scroll', async (e) => {
 ```
 
 **Effect**: After the list is in an activity, when you scroll down until only the last few items are left, the next page of data is fetched, the new items are appended at the end, and you can keep scrolling down.
-
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
 
 - The `scroll` event carries how far this scroll went: a positive `dy` means scrolling down (looking at later items), in dp. Swiping, flinging, and calling `scrollBy()` in code all dispatch it.
 - `scroll` is dispatched one turn later, and one scroll produces many of them. `loading` makes sure only one page is fetched at a time.

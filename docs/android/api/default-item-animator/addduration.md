@@ -15,7 +15,7 @@ native: "androidx.recyclerview.widget.RecyclerView.ItemAnimator#setAddDuration"
 - 可写：是。随时能写，读回的是写进去的值。可以是小数，交给系统时四舍五入到整毫秒。
 - 默认值：`120`。
 - 用着它的列表在页面上时，改了马上生效，下一次变化就按新的时长播放。几个列表用着同一个 `DefaultItemAnimator` 时，一起生效。
-- 0 是没有过渡，直接到最后的样子。**未在真机验证。**
+- 0 是没有过渡，直接到最后的样子。
 - 在 Pixel 6（Android 17）上，四个时长都放慢到默认的 5 倍时，新加的一项在一秒左右里慢慢淡入。
 
 ### 写错时

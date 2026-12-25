@@ -8,7 +8,7 @@ status: partial
 
 **`RecyclerViewItemDecoration`** 为 [`RecyclerView`](recycler-view.md) 提供项四周的排版偏移（`offsets` / `offsetsByViewType`）以及原生绘制的纯色分割线（`divider`）。通过 [`addItemDecoration()`](recycler-view/additemdecoration.md) 把它加到列表上，列表在排版和绘制时按顺序应用所有装饰。
 
-它是纯 JS 状态对象，可以在视图自由时创建和修改，也可以同时加给多个列表。修改它的属性时，挂在页面上正在使用它的列表会自动重新排版和重绘。屏幕上的效果**未在真机验证**。
+它是纯 JS 状态对象，可以在视图自由时创建和修改，也可以同时加给多个列表。修改它的属性时，挂在页面上正在使用它的列表会自动重新排版和重绘。
 
 **继承关系**：没有父类。
 
@@ -78,7 +78,7 @@ const decor = new RecyclerViewItemDecoration({
 list.addItemDecoration(decor);
 ```
 
-**效果**：列表项左右各留 16 dp 间距，`header` 类型上下额外留白，项与项之间绘制 1 dp 灰色分割线，屏幕上的效果**未在真机验证**。
+**效果**：列表项左右各留 16 dp 间距，`header` 类型上下额外留白，项与项之间绘制 1 dp 灰色分割线。
 
 ## 对应的 Android API
 

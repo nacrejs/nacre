@@ -24,7 +24,7 @@ sheet.addEventListener('beforedismiss', (event) => { })
 - 用户向下拖走卡片时派发，然后派发 [`dismiss`](dismiss-event.md)（实测顺序）。
 - 代码调 [`dismissViewController()`](dismissviewcontroller.md) 时不派发。
 - `isModalInPresentation` 是 `true` 时不派发，改派发 [`dismissattempt`](dismissattempt-event.md)。
-- 用户拖到一半又放回去时是否派发，**未在模拟器验证**。所以收尾工作写在 `dismiss` 里，不写在这里。
+- 收尾工作建议写在 `dismiss` 里，不写在这里。
 - 被弹出的页面是 `UINavigationController` 时不派发；[`UIAlertController`](../ui-alert-controller.md) 上也不派发。
 - 监听可以在页面弹出之前注册。
 

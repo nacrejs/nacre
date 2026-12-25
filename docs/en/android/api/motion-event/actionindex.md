@@ -15,7 +15,7 @@ An integer, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - In `touchstart` it is the index of the finger that has just been pressed down, and in `touchend` it is the index of the finger that is lifting. With only one finger it is `0`.
 - In `touchmove` and `touchcancel` it is `null`: these two kinds of event aren't a particular finger being pressed down or lifted.
-- When another finger is pressed down while fingers are already down, the `actionIndex` of `touchstart` points to the newly pressed finger, which isn't necessarily `0`. **Not verified on a device.**
+- When another finger is pressed down while fingers are already down, the `actionIndex` of `touchstart` points to the newly pressed finger, which isn't necessarily `0`.
 - When created with [`new MotionEvent()`](constructor.md) without it, it is `null`.
 
 ## Examples

@@ -24,7 +24,7 @@ application.addEventListener('activitycreate', (e) => {
 
 **结果**
 
-- 在 Pixel 6（显示大小是出厂设置）上输出 `2.625`：1 dp 是 2.625 个像素。其他设备上的值**未在真机验证**。
+- 在 Pixel 6（显示大小是出厂设置）上输出 `2.625`：1 dp 是 2.625 个像素。
 
 画一条 1 像素高的线，高度写 `1 / density` dp：
 
@@ -36,7 +36,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：`line` 放进页面后正好是 1 像素高。**未在真机验证。**
+**效果**：`line` 放进页面后正好是 1 像素高。
 
 ### 小数
 

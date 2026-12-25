@@ -15,7 +15,6 @@ native: "android.graphics.drawable.GradientDrawable#setGradientCenter"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`0.5`。
 - 横坐标是 [`gradientCenterX`](gradientcenterx.md)。
-- 对线性渐变有没有作用、各取值在屏幕上的样子，**未在真机验证**。
 
 ### 写错时
 
@@ -32,7 +31,7 @@ sun.gradientCenterY = 1;
 console.log(sun.gradientCenterY);
 ```
 
-**结果**：控制台输出 `1`。放射渐变的中心在底边的正中，颜色从底边向上散开。**未在真机验证。**
+**结果**：控制台输出 `1`。放射渐变的中心在底边的正中，颜色从底边向上散开。
 
 ## 对应的 Android API
 

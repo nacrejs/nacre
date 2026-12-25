@@ -44,7 +44,7 @@ seg.setEnabled(false, { forSegmentAtIndex: 2 });
 console.log(seg.isEnabledForSegmentAtIndex(2), seg.isEnabledForSegmentAtIndex(1));
 ```
 
-**Effect**: logs `false true`. Segment 2 is dimmed and does not respond to taps. **The dimming and the lack of response to taps are not verified in the simulator.**
+**Effect**: logs `false true`. Segment 2 is dimmed and does not respond to taps.
 
 ## Corresponding iOS API
 

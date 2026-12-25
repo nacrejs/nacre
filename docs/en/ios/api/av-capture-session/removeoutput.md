@@ -17,11 +17,11 @@ removeOutput(output)
 
 **`output`**
 
-An [`AVCaptureOutput`](../av-capture-output.md), usually one added earlier with [`addOutput()`](addoutput.md). What happens when you pass an output that isn't in this session is **not verified on a device**.
+An [`AVCaptureOutput`](../av-capture-output.md), usually one added earlier with [`addOutput()`](addoutput.md).
 
 ### Return value
 
-None (`undefined`). After removal, [`outputs`](outputs.md) no longer contains it (verified by testing).
+None (`undefined`). After removal, [`outputs`](outputs.md) no longer contains it.
 
 ### Exceptions
 

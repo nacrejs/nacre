@@ -17,7 +17,7 @@ Every list starts with a `DefaultItemAnimator` of its own; read `list.itemAnimat
 | An item whose position changed | Moves from the old position to the new one | [`moveDuration`](default-item-animator/moveduration.md) |
 | An item whose id is unchanged but whose `viewType` changed | The old row and the new row cross-fade | [`changeDuration`](default-item-animator/changeduration.md) |
 
-A removed item fading out is **not verified on a device**. [`rebindItems()`](recycler-view/rebinditems.md) refills in the existing row and plays no animation.
+[`rebindItems()`](recycler-view/rebinditems.md) refills in the existing row and plays no animation.
 
 It is not a view. The properties are plain JS state that can be read and written at any time, and what you read back is what you wrote. One `DefaultItemAnimator` can be used by several lists at once; when you change its properties, the lists that use it and are in an activity play with the new values immediately. It dispatches no events.
 
@@ -78,7 +78,7 @@ const list = new RecyclerView();
 list.itemAnimator = null;
 ```
 
-**Effect**: When `items` changes, items appear directly at their new positions, without fading in or out and without moving. The effect on screen is **not verified on a device**.
+**Effect**: When `items` changes, items appear directly at their new positions, without fading in or out and without moving.
 
 ## Corresponding Android API
 

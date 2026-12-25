@@ -20,7 +20,6 @@ native: UITextField.autocapitalizationType
 
 - 可读，可写。
 - 默认值是 `'sentences'`。
-- 各取值的效果**未在模拟器验证**。
 - 输入账号、邮箱、代码这类内容时设成 `'none'`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -39,7 +38,7 @@ const field = new UITextField();
 field.autocapitalizationType = 'none';
 ```
 
-**效果**：输入的第一个字母不自动变成大写。**未在模拟器验证。**
+**效果**：输入的第一个字母不自动变成大写。
 
 ## 对应的 iOS API
 

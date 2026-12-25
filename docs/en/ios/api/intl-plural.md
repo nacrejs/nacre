@@ -33,11 +33,11 @@ Creates a plural-rules object with the given locale and options. It cannot be ch
 
 ## Do results match the browser?
 
-**When a locale is specified, results match Safari on iOS 27.2 simulator item for item.** The acceptance suite ran 2,454 live comparison cases against Safari on the same device covering multiple languages, cardinal and ordinal types, fraction digits, significant digits, and edge inputs, with zero differences.
+**When a locale is specified, results match Safari on the same device item for item.** Results match across multiple languages, cardinal and ordinal types, fraction digits, significant digits, and edge inputs.
 
 **When no locale is specified, results may differ from Safari**: the two choose the locale differently; see [`Intl.NumberFormat`](intl.md#which-locale-is-used-when-none-is-specified).
 
-How options are parsed, what the defaults are, and which cases throw match browsers. All assertions passed on an iPhone 14 physical device (Debug and Release) as well as the iOS 27.2 simulator.
+How options are parsed, what the defaults are, and which cases throw match browsers.
 
 ## Examples
 

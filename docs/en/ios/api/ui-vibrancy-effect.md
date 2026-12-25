@@ -34,7 +34,7 @@ const vivid = new UIVisualEffectView(
 panel.contentView.addSubview(vivid);
 ```
 
-**Effect**: Text placed in `vivid.contentView` picks up the colors of the content behind the panel. **Not verified in the simulator.**
+**Effect**: Text placed in `vivid.contentView` picks up the colors of the content behind the panel.
 
 ## Corresponding iOS API
 
