@@ -10,7 +10,6 @@
     Event,
     EventTarget,
     WebSocketClass,
-    answerInvoke,
     disown,
     dispatchEventOn,
     extendNativePrototype,
@@ -28,8 +27,6 @@
     ownAll,
     ownOne,
     parentControllerOf,
-    preloadPaths,
-    sessionCookies,
     toPoint,
     toRect,
     native,
@@ -132,17 +129,9 @@
   // Native calls back here when it wants to dispatch an event to a particular object itself (scene
   // lifecycle events go this way)
   const alwaysEmitted = new Set(['UIWindow', 'WebSocket']);
-  //
-  // Return value: whether a listener canceled the event's default action. Only the events in the
-  // table below are cancelable: native has deferred the default action until after this dispatch,
-  // so preventDefault() really can stop it. For other native events the default action is long done
-  // by the time they happen; they are created not cancelable, and preventDefault() silently has no
-  // effect, per the standard
-  const cancelableNativeEvents = new Set(['will-navigate']);
   // When an event's fields need converting to another type, register a converter here: event class
-  // name -> (init, the object firing the event) => init. The text field's beforeinput uses it to
-  // turn range into an NSRange. Unregistered ones are used as is; values that are exactly { x, y }
-  // are first all turned into CGPoint
+  // name -> (init, the object firing the event) => init. Unregistered ones are used as is; values
+  // that are exactly { x, y } are first all turned into CGPoint
   const eventFieldConverters = new Map();
   ctx.eventFieldConverters = eventFieldConverters;
   // Keyboard: the two positions are CGRects
@@ -155,11 +144,6 @@
     try { origin = new URL(socket.url).origin; } catch (err) { origin = ''; }
     return { ...init, origin };
   });
-  // The preload script threw while running: provide the path and the error, per Electron
-  eventFieldConverters.set('WebContentsPreloadErrorEvent', (init, contents) => ({
-    preloadPath: preloadPaths.get(contents) || '',
-    error: new Error(typeof init.message === 'string' ? init.message : ''),
-  }));
   // A domain's own internal events: names start with @, they aren't dispatched to listeners but
   // handed straight to the registered handler (wrapper, payload). For cases where "the system asks
   // for something on the spot": native fires an @-prefixed event with NacreEmitEventSync and the
@@ -210,19 +194,6 @@
       internal(wrapper, payload);
       return false;
     }
-    if (type === '@cookies-changed') {
-      // The system says a partition's cookies changed. The event is dispatched on that partition's
-      // cookies object and carries no data: the system doesn't say which one
-      const jar = sessionCookies.get(wrapper);
-      if (jar !== undefined) dispatchEventOn(jar, new Event('changed'));
-      return false;
-    }
-    if (type === '@ipc-invoke') {
-      // The web page called ipcRenderer.invoke once. Not an event but a request: find the handler
-      // and reply
-      answerInvoke(wrapper, payload);
-      return false;
-    }
     let EventClass = Event;
     if (typeof eventClass === 'string') {
       const found = ctx.eventClasses.get(eventClass);
@@ -253,7 +224,7 @@
     }
     const convert = eventFieldConverters.get(eventClass);
     if (convert !== undefined) init = convert(init, wrapper);
-    init.cancelable = cancelable === true || cancelableNativeEvents.has(type);
+    init.cancelable = cancelable === true;
     const event = new EventClass(type, init);
     dispatchEventOn(wrapper, event);
     if (typeof answerField === 'string') {

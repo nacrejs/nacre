@@ -11,7 +11,6 @@
 export function stepUpperLayer(ctx) {
   const { assert } = ctx;
   console.log('--- 上层的类不继承 NSObject ---');
-  const web = new WebView();
   const socket = new WebSocket('wss://echo.websocket.org');
   socket.close();
   // Those that dispatch events: inherit directly from EventTarget
@@ -19,7 +18,6 @@ export function stepUpperLayer(ctx) {
   const withEvents = [
     ['WebSocket', WebSocket, socket],
     ['Network', Network, application.network],
-    ['WebContents', WebContents, web.webContents],
   ];
   for (const [name, cls, instance] of withEvents) {
     assert('上层：' + name + ' 的父类是 EventTarget',
@@ -33,7 +31,6 @@ export function stepUpperLayer(ctx) {
     ['FileSystem', FileSystem, application.fileSystem],
     ['Keychain', Keychain, application.keychain],
     ['NativeModules', NativeModules, application.nativeModules],
-    ['Session', Session, web.webContents.session],
     ['Blob', Blob, new Blob(['x'])],
   ];
   for (const [name, cls, instance] of withoutEvents) {

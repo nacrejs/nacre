@@ -33,7 +33,7 @@ const OUT = path.join(REPO, 'ios', 'build', 'bindgen');
 // The lowest iOS version we support. Members marked in headers as available only on later versions
 // are left out of the draft
 const DEPLOYMENT_TARGET = '18.0';
-const FRAMEWORKS = ['Foundation', 'CoreGraphics', 'QuartzCore', 'UIKit',
+const FRAMEWORKS = ['Foundation', 'CoreGraphics', 'QuartzCore', 'UIKit', 'WebKit',
                     'LocalAuthentication', 'AppTrackingTransparency', 'AdSupport', 'Photos', 'PhotosUI',
                     'CoreLocation', 'Contacts', 'ContactsUI', 'UserNotifications'];
 
@@ -138,7 +138,7 @@ function runNative(args) {
     protectedCtor: [...new Set([...(baseOverrides.protectedCtor || []), ...(mo.protectedCtor || [])])],
     unconstructableHint: { ...(baseOverrides.unconstructableHint || {}), ...(mo.unconstructableHint || {}) },
   };
-  const isManifest = manifest && (manifest.include || manifest.extraDts || manifest.customCtor || manifest.preambleDts || manifest.classes || manifest.overrides || manifest.events || manifest.eventClasses);
+  const isManifest = manifest && (manifest.include || manifest.extraDts || manifest.customCtor || manifest.preambleDts || manifest.imports || manifest.classes || manifest.overrides || manifest.events || manifest.eventClasses);
   const include = isManifest ? (manifest.include || null) : manifest;
   const outDts = path.join(REPO, 'packages', 'types', 'ios', domain + '.d.ts');
   const hand = readHandwritten(handwrittenFiles().filter((f) => path.resolve(f) !== outDts));
@@ -155,6 +155,7 @@ function runNative(args) {
     extraDts: (isManifest && manifest.extraDts) || {},
     customCtor: (isManifest && manifest.customCtor) || {},
     preambleDts: (isManifest && manifest.preambleDts) || [],
+    imports: (isManifest && manifest.imports) || [],
     events: (isManifest && manifest.events) || {},
     eventClasses: (isManifest && manifest.eventClasses) || {},
   });

@@ -96,7 +96,7 @@ The names in the `fetch` group of APIs are the same as on the web. The differenc
 - [`URL`](url.md) and [`Headers`](headers.md): URLs and request headers
 - [`UIImage`](ui-image.md): turning a downloaded `Blob` into an image
 - [File system](filesystem.md): writing a downloaded `Blob` to a file, and reading a file to upload
-- [`WebView`](web-view.md): use it when you need to display web pages. Its cookies aren't shared with `fetch()`
+- [`WKWebView`](wk-web-view.md): use it when you need to display web pages. Its cookies aren't shared with `fetch()`
 - [WebSocket](websocket.md): use it when the server needs to push data
 - [Timers](timers.md): timing other than `AbortSignal.timeout()`
 - [How the runtime works](how-it-works.md): why requests don't freeze the interface

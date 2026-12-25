@@ -63,19 +63,15 @@ const CLASSES = [
   // ---- Animation ----
   ['CAAnimationEvent', 'Event', { finished: true }, ['finished'], []],
   ['CADisplayLinkEvent', 'Event', { frame: { timestamp: 1, duration: 0.016, targetTimestamp: 1.016 } }, ['frame'], []],
-  // ---- Web content ----
-  ['WebContentsWillNavigateEvent', 'Event', { url: 'https://example.com', isMainFrame: true, navigationType: 'other' },
+  // ---- Web content (native WebKit) ----
+  ['WKNavigationActionEvent', 'Event', { url: 'https://example.com', isMainFrame: true, navigationType: 'other' },
     ['url', 'isMainFrame', 'navigationType'], []],
-  ['WebContentsDidNavigateEvent', 'Event', { url: 'https://example.com', httpResponseCode: 200 },
-    ['url', 'httpResponseCode'], []],
-  ['WebContentsDidFailLoadEvent', 'Event',
-    { errorCode: -1003, errorDescription: 'd', validatedURL: 'https://example.com', isMainFrame: true },
-    ['errorCode', 'errorDescription', 'validatedURL', 'isMainFrame'], []],
-  ['WebContentsIpcMessageEvent', 'Event', { channel: 'c', args: [1] }, ['channel', 'args'], []],
-  ['WebContentsPreloadErrorEvent', 'Event', { preloadPath: 'p.js', error: null }, ['preloadPath', 'error'], []],
-  ['WebContentsPageTitleUpdatedEvent', 'Event', { title: 't' }, ['title'], []],
-  ['WebContentsConsoleMessageEvent', 'Event', { level: 'info', message: 'm', lineNumber: 1, sourceId: 's' },
-    ['level', 'message', 'lineNumber', 'sourceId'], []],
+  ['WKNavigationCommitEvent', 'Event', { statusCode: 200 }, ['statusCode'], []],
+  ['WKNavigationFailEvent', 'Event',
+    { errorCode: -1003, errorDescription: 'd', url: 'https://example.com' },
+    ['errorCode', 'errorDescription', 'url'], []],
+  ['WKScriptMessageEvent', 'Event', { name: 'c', body: { ok: true }, webView: null, isMainFrame: true },
+    ['name', 'body', 'webView', 'isMainFrame'], []],
 ];
 
 /** @param {import("../main.js").StepContext} ctx */
@@ -187,11 +183,9 @@ export async function stepEvents(ctx) {
   assert('转换：viewController 给页面原样收下', new UINavigationControllerEvent('show', { viewController: page }).viewController, page);
   assert('转换：SceneEvent.scene 给字符串抛 TypeError',
          thrown(() => new g2.SceneEvent('sceneconnect', { scene: 'main' })), 'TypeError');
-  // Arrays: must be convertible to an array (iterable); anything else throws TypeError
-  assert('转换：WebContentsIpcMessageEvent.args 给 Set 转成数组',
-         JSON.stringify(new WebContentsIpcMessageEvent('ipc-message', { args: /** @type {any} */ (new Set([1, 2])) }).args), '[1,2]');
-  assert('转换：args 给数抛 TypeError',
-         thrown(() => new WebContentsIpcMessageEvent('ipc-message', { args: /** @type {any} */ (5) })), 'TypeError');
+  // WKScriptMessageEvent.webView enforces WKWebView class
+  assert('转换：WKScriptMessageEvent.webView 给普通对象抛 TypeError',
+         thrown(() => new WKScriptMessageEvent('scriptmessage', { webView: /** @type {any} */ ({}) })), 'TypeError');
   // Any value: as is
   const detail = { a: 1 };
   assert('转换：CustomEvent.detail 原样', new CustomEvent('c', { detail }).detail, detail);

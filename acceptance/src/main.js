@@ -436,11 +436,19 @@ application.addEventListener('sceneconnect', (e) => {
       if (!all.includes(name)) console.log('  ✗ 没有这个步骤：' + name);
     }
   }
+  /** @type {Promise<unknown> | null} */
+  let activePending = null;
   const runLater = (/** @type {number} */ index) => {
     if (index >= later.length) { finish(); return; }
     const pending = /** @type {any} */ (run(later[index][0], later[index][1]));
-    const next = () => { setTimeout(() => runLater(index + 1), 0); };
+    const next = () => {
+      activePending = null;
+      setTimeout(() => runLater(index + 1), 0);
+    };
     if (pending !== undefined && pending !== null && typeof pending.then === 'function') {
+      // Hold the active step promise from the outer closure so V8 cannot collect a suspended
+      // async frame during GC while it awaits an unrooted target.
+      activePending = pending;
       // An async step that throws halfway rejects its Promise: record a failure, like a synchronous
       // step. With then(next, next) the rejection would be swallowed, and the assertions after that
       // point in the step not running would go unnoticed

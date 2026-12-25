@@ -91,6 +91,7 @@ function valueKindOf(type, ctx) {
  * @param {Record<string, string[]>} [input.extraDts] extra member declarations per class
  * @param {Record<string, string>} [input.customCtor] external C++ ctor function name per class
  * @param {string[]} [input.preambleDts] extra declarations emitted before generated classes
+ * @param {string[]} [input.imports] extra ObjC #import directives for *Gen.mm
  * @param {Record<string, object>} [input.events] structured per-class event map & dispatch specs
  * @param {Record<string, object>} [input.eventClasses] structured Event subclass specs
  */
@@ -106,6 +107,7 @@ export function generateNative({
   extraDts = {},
   customCtor = {},
   preambleDts = [],
+  imports = [],
   events = {},
   eventClasses = {},
 }) {
@@ -361,7 +363,7 @@ export function generateNative({
   return {
     files: {
       ['ios/Runtime/Bridge/Nacre' + domain + 'Gen.mm']: renderNativeMM(
-        domain, domainName, plans, usedEnums, usedMasks, { deploymentTarget, sdkMaxVersion, classResolvers, backOwnSlots }),
+        domain, domainName, plans, usedEnums, usedMasks, { deploymentTarget, sdkMaxVersion, classResolvers, backOwnSlots, imports }),
       ['packages/types/ios/' + domainName + '.d.ts']: renderNativeDTS(
         plans, usedEnums, usedMasks, preambleDts, api, hand, validatedEvents),
     },
@@ -802,9 +804,11 @@ function renderMethodArgExtraction(m, domain) {
 }
 
 function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
+  const extraImports = (availOpts.imports || []).map((inc) => '#import ' + inc);
   const out = [
     '// ' + GEN_HEADER,
     '#import "NacreBridge.h"',
+    ...extraImports,
     '',
     'namespace nacre_bridge {',
     '',

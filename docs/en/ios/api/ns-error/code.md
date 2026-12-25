@@ -20,7 +20,7 @@ Some common values:
 | `domain` | `code` | Meaning |
 | --- | --- | --- |
 | `'NSCocoaErrorDomain'` | 260 | The file to read doesn't exist (measured) |
-| `'NSURLErrorDomain'` | -999 | Loading was canceled, for example by calling [`stop()`](../web-contents/stop.md) (measured) |
+| `'NSURLErrorDomain'` | -999 | Loading was canceled, for example by calling `stopLoading()` on [`WKWebView`](../wk-web-view.md) (measured) |
 | `'NSURLErrorDomain'` | -1100 | The local file to load doesn't exist (measured) |
 | `'kCLErrorDomain'` | 1 | No location authorization |
 | `'com.apple.LocalAuthentication'` | -8 | Biometrics locked after too many failed attempts |

@@ -29,18 +29,8 @@
 @class NacreBlob;
 // Only mentioned in declarations; files that use them #import <WebKit/WebKit.h> themselves
 @class WKWebView;
-@class WKWebsiteDataStore;
 typedef void (^NacreWebSocketEmit)(id task, NSString* type, NSString* json,
                                    NacreBlob* blob, const char* eventClass);
-
-// The web page's event outlet, same approach. A nil json means no payload
-typedef void (^NacreWebContentsEmit)(id contents, NSString* type, NSString* json,
-                                     const char* eventClass);
-// Outlet for cancelable web page events: after dispatch, answer hands back whether a listener
-// canceled it. **answer must be called exactly once**: it is wired to a system callback, and if
-// that callback is never answered, WebKit throws an exception
-typedef void (^NacreWebContentsAsk)(id contents, NSString* type, NSString* json,
-                                    const char* eventClass, void (^answer)(BOOL prevented));
 
 // So it provides a singleton itself as the native pointer in the wrapper table.
 @interface NacreDisplayLinkTarget : NSObject
@@ -604,14 +594,7 @@ bool LayerCallMethod(id object, NSString* sel, const NacreArgs& args,
                      std::string* out, std::string* error);
 
 // ---- WebView ----
-void WebViewSetEmitter(NacreWebContentsEmit emit);
-void WebViewSetAsker(NacreWebContentsAsk ask);
-void WebExecuteJavaScript(WKWebView* webView, NSString* code, BOOL isExpression,
-                          NacreAsyncDone done);
-
-// ---- Session (NacreWebSession.mm): partitions, cookies, clearing data ----
-WKWebsiteDataStore* WebStoreForPartition(NSString* partition);
-void WebSessionSetEmitter(NacreWebContentsEmit emit);
+void WebEvaluateJavaScript(WKWebView* webView, NSString* code, NacreAsyncDone done);
 
 // ---- WebSocket ----
 bool WebSocketCallMethod(id object, NSString* sel, const NacreArgs& args,

@@ -23,7 +23,7 @@ The error domains each API gives:
 | `'kCLErrorDomain'` | Location ([`CLLocationManager`](../cl-location-manager.md)) |
 | `'com.apple.LocalAuthentication'` | Face ID ([`LAContext`](../la-context.md)) |
 | `'UNErrorDomain'` | Notifications ([`UNUserNotificationCenter`](../un-user-notification-center.md)) |
-| `'NSURLErrorDomain'` | Web page loading ([`webContents`](../web-contents.md)) |
+| `'NSURLErrorDomain'` | Web page loading ([`WKWebView`](../wk-web-view.md)) |
 | An empty string | `new` [`AVCaptureDeviceInput`](../av-capture-device-input.md)`()` failing to open the camera |
 
 The table shows the usual cases; the system can also give a domain not listed here. When checking an error code, compare `domain` first.

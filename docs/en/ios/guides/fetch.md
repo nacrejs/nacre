@@ -400,7 +400,7 @@ iOS suspends an app soon after it goes into the background, and requests that ha
 
 ## Requests carry cookies automatically
 
-Cookies the server sets with `Set-Cookie` are saved by the system, and later requests to the same site carry them automatically. These cookies and the cookies of web pages in a [`WebView`](../api/web-view.md) are two separate sets: a user signing in on a web page does not make `fetch()` carry the signed-in state, and vice versa.
+Cookies the server sets with `Set-Cookie` are saved by the system, and later requests to the same site carry them automatically. These cookies and the cookies of web pages in a [`WKWebView`](../api/wk-web-view.md) are two separate sets: a user signing in on a web page does not make `fetch()` carry the signed-in state, and vice versa.
 
 ## See also
 

@@ -1,0 +1,184 @@
+{
+  "imports": [
+    "<WebKit/WebKit.h>"
+  ],
+  "classes": [
+    "WKUserScript",
+    "WKUserContentController",
+    "WKWebpagePreferences",
+    "NSHTTPCookie",
+    "WKHTTPCookieStore",
+    "WKWebsiteDataStore",
+    "WKWebViewConfiguration",
+    "WKWebView"
+  ],
+  "include": {
+    "WKUserScript": [
+      "source",
+      "injectionTime",
+      "isForMainFrameOnly"
+    ],
+    "WKUserContentController": [
+      "removeAllUserScripts"
+    ],
+    "WKWebpagePreferences": [
+      "allowsContentJavaScript"
+    ],
+    "NSHTTPCookie": [
+      "name",
+      "value",
+      "domain",
+      "path",
+      "isSessionOnly",
+      "isSecure",
+      "isHTTPOnly"
+    ],
+    "WKHTTPCookieStore": [],
+    "WKWebsiteDataStore": [
+      "isPersistent",
+      "httpCookieStore"
+    ],
+    "WKWebViewConfiguration": [
+      "userContentController",
+      "websiteDataStore",
+      "defaultWebpagePreferences"
+    ],
+    "WKWebView": [
+      "configuration",
+      "title",
+      "isLoading",
+      "canGoBack",
+      "canGoForward",
+      "scrollView",
+      "stopLoading"
+    ]
+  },
+  "customCtor": {
+    "WKUserScript": "NacreWeb_WKUserScript_Ctor",
+    "NSHTTPCookie": "NacreWeb_NSHTTPCookie_Ctor",
+    "WKWebView": "NacreWeb_WKWebView_Ctor"
+  },
+  "overrides": {
+    "nonConstructable": [
+      "WKHTTPCookieStore",
+      "WKWebsiteDataStore"
+    ],
+    "unconstructableHint": {
+      "WKHTTPCookieStore": "get it from WKWebsiteDataStore.httpCookieStore",
+      "WKWebsiteDataStore": "use WKWebsiteDataStore.defaultDataStore, nonPersistentDataStore(), or dataStoreForIdentifier()"
+    }
+  },
+  "preambleDts": [
+    "type WKNavigationType = 'linkActivated' | 'formSubmitted' | 'backForward' | 'reload' | 'formResubmitted' | 'other';",
+    "interface NSHTTPCookieProperties {",
+    "  name: string;",
+    "  value: string;",
+    "  domain?: string;",
+    "  path?: string;",
+    "  originURL?: string | URL;",
+    "  secure?: boolean;",
+    "  expiresDate?: Date;",
+    "  sameSitePolicy?: 'strict' | 'lax';",
+    "}"
+  ],
+  "eventClasses": {
+    "WKScriptMessageEvent": {
+      "fields": {
+        "name": "string",
+        "body": "unknown",
+        "webView": "WKWebView | null",
+        "isMainFrame": "boolean"
+      }
+    },
+    "WKNavigationActionEvent": {
+      "fields": {
+        "url": "string",
+        "isMainFrame": "boolean",
+        "navigationType": "WKNavigationType"
+      }
+    },
+    "WKNavigationCommitEvent": {
+      "fields": {
+        "statusCode": "number"
+      }
+    },
+    "WKNavigationFailEvent": {
+      "fields": {
+        "errorCode": "number",
+        "errorDescription": "string",
+        "url": "string"
+      }
+    }
+  },
+  "events": {
+    "WKUserContentController": {
+      "types": {
+        "scriptmessage": { "event": "WKScriptMessageEvent", "dispatch": "async" }
+      }
+    },
+    "WKHTTPCookieStore": {
+      "types": {
+        "change": { "dispatch": "async" }
+      }
+    },
+    "WKWebView": {
+      "extends": "UIViewEventMap",
+      "types": {
+        "beforenavigate": {
+          "event": "WKNavigationActionEvent",
+          "dispatch": "sync-cancel",
+          "delegate": "WKNavigationDelegate#webView:decidePolicyForNavigationAction:decisionHandler:",
+          "onPrevent": "custom"
+        },
+        "start": { "dispatch": "async" },
+        "commit": { "event": "WKNavigationCommitEvent", "dispatch": "async" },
+        "finish": { "dispatch": "async" },
+        "fail": { "event": "WKNavigationFailEvent", "dispatch": "async" },
+        "terminate": { "dispatch": "async" },
+        "createwebview": { "event": "WKNavigationActionEvent", "dispatch": "async" },
+        "titlechange": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "WKUserScript": [
+      "constructor(source: string, options: { injectionTime: WKUserScriptInjectionTime; forMainFrameOnly: boolean });"
+    ],
+    "WKUserContentController": [
+      "readonly userScripts: readonly WKUserScript[];",
+      "addUserScript(userScript: WKUserScript): void;",
+      "addScriptMessageHandler(name: string): void;",
+      "removeScriptMessageHandlerForName(name: string): void;",
+      "removeAllScriptMessageHandlers(): void;"
+    ],
+    "NSHTTPCookie": [
+      "constructor(properties: NSHTTPCookieProperties);",
+      "readonly expiresDate: Date | null;",
+      "readonly sameSitePolicy: 'strict' | 'lax' | null;"
+    ],
+    "WKHTTPCookieStore": [
+      "getAllCookies(): Promise<NSHTTPCookie[]>;",
+      "setCookie(cookie: NSHTTPCookie): Promise<void>;",
+      "deleteCookie(cookie: NSHTTPCookie): Promise<void>;"
+    ],
+    "WKWebsiteDataStore": [
+      "static readonly defaultDataStore: WKWebsiteDataStore;",
+      "static nonPersistentDataStore(): WKWebsiteDataStore;",
+      "static dataStoreForIdentifier(identifier: string): WKWebsiteDataStore;",
+      "static allWebsiteDataTypes(): string[];",
+      "readonly identifier: string | null;",
+      "removeDataOfTypes(dataTypes: readonly string[], options?: { modifiedSince?: Date }): Promise<void>;"
+    ],
+    "WKWebView": [
+      "constructor(configuration?: WKWebViewConfiguration);",
+      "readonly URL: string | null;",
+      "loadRequest(request: string | URL | Request): void;",
+      "loadFileURL(url: string | URL, options: { allowingReadAccessToURL: string | URL }): void;",
+      "loadHTMLString(string: string, options?: { baseURL?: string | URL | null }): void;",
+      "goBack(): void;",
+      "goForward(): void;",
+      "reload(): void;",
+      "evaluateJavaScript(javaScriptString: string): Promise<unknown>;"
+    ]
+  }
+}

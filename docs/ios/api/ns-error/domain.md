@@ -23,7 +23,7 @@ native: NSError.domain
 | `'kCLErrorDomain'` | 定位（[`CLLocationManager`](../cl-location-manager.md)） |
 | `'com.apple.LocalAuthentication'` | 面容 ID（[`LAContext`](../la-context.md)） |
 | `'UNErrorDomain'` | 通知（[`UNUserNotificationCenter`](../un-user-notification-center.md)） |
-| `'NSURLErrorDomain'` | 网页加载（[`webContents`](../web-contents.md)） |
+| `'NSURLErrorDomain'` | 网页加载（[`WKWebView`](../wk-web-view.md)） |
 | 空串 | `new` [`AVCaptureDeviceInput`](../av-capture-device-input.md)`()` 打不开摄像头 |
 
 上表是一般情况，系统也可能给出表里没有的错误域。按错误码判断时，先比对 `domain`。

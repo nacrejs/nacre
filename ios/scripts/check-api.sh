@@ -469,7 +469,7 @@ for macro, tsname in [('TextAlignment', 'NSTextAlignment'),
                       ('IndicatorStyle', 'UIScrollViewIndicatorStyle'),
                       ('ContentInsetAdjustmentBehavior',
                        'UIScrollViewContentInsetAdjustmentBehavior'),
-                      ('WebNavigationType', 'WebNavigationType'),
+                      ('WebNavigationType', 'WKNavigationType'),
                       ('KeychainAccessible', 'KeychainAccessible')]:
     compare(tsname, mm_enum(macro), dts_union(tsname))
 
@@ -556,12 +556,6 @@ for tsname, outer, inner in [
      r'BarButtonEventNamesList\(void\).*?names = @\[(.*?)\];', r'@"(\w+)"'),
     ('UIPresentationEventType',
      r'PresentationEventNamesList\(void\).*?names = @\[(.*?)\];', r'@"(\w+)"'),
-    # Kinds of data clearStorageData can clear: in native a dictionary of "name -> system data type"
-    ('SessionStorageType', r'SessionStorageTable\(void\).*?table = @\{(.*?)\};',
-     r'@"(\w+)":'),
-    # Web view event names contain hyphens, so the inner regex differs from other event tables
-    ('WebContentsEventType',
-     r'WebContentsEventNamesList\(void\).*?names = @\[(.*?)\];', r'@"([\w-]+)"'),
     ('UIBarButtonItemStyle',
      r'BarButtonItemStylePairs\(void\)(.*?)\n\}', r'@\[\s*@"(\w+)"'),
 ]:
@@ -1288,7 +1282,6 @@ def _verify_sync_event_claim(fname, cls_expr, ev_name, expected_dispatch):
 
 _native_sync_skip = {
     'NacreExtension.h', 'NacreBridge.h', 'NacreRegistry.mm', 'NacreRuntime.mm',
-    'NacreWebView.mm', 'NacreWebSession.mm', 'NacreWebScript.mm',
 }
 for _nf in NATIVE_FILES:
     _base = _os.path.basename(_nf)

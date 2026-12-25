@@ -513,47 +513,6 @@ nacre::NativeObjectRef CreateBlob(
         [strongSelf emitEvent:type from:task className:"WebSocket" then:nil];
       }
     });
-    // Web view event outlet, same as above
-    WebViewSetEmitter(^(id contents, NSString* type, NSString* json, const char* eventClass) {
-      NacreRuntime* strongSelf = weakSelf;
-      if (strongSelf == nil) return;
-      if (json != nil) {
-        [strongSelf emitEvent:type
-                         from:contents
-                    className:"WebContents"
-                         json:json.UTF8String
-                   eventClass:eventClass];
-      } else {
-        [strongSelf emitEvent:type from:contents className:"WebContents" then:nil];
-      }
-    });
-    // Session's event outlet (cookies changed). Same approach
-    WebSessionSetEmitter(^(id session, NSString* type, NSString* json, const char* eventClass) {
-      [weakSelf emitEvent:type from:session className:"Session" then:nil];
-    });
-    // The cancelable one (will-navigate): after dispatching, hand back "was it canceled". It goes
-    // through postToJS, so `answer` is always called; if the engine is gone, it counts as not
-    // canceled
-    WebViewSetAsker(^(id contents, NSString* type, NSString* json, const char* eventClass,
-                      void (^answer)(BOOL prevented)) {
-      NacreRuntime* strongSelf = weakSelf;
-      if (strongSelf == nil) {
-        answer(NO);
-        return;
-      }
-      auto engine = strongSelf->_engine;
-      std::string t = type.UTF8String;
-      std::string payload = json.UTF8String ?: "null";
-      std::string eventCls = eventClass != nullptr ? eventClass : "";
-      [strongSelf postToJS:^{
-        BOOL prevented = NO;
-        if (*engine) {
-          prevented = (*engine)->EmitObjectEventWithJSON(
-              {NacreKeep(contents), "WebContents"}, t, payload, false, eventCls);
-        }
-        answer(prevented);
-      }];
-    });
     host.read_class_object_property = [](const std::string& className,
                                          const std::string& name) {
       return Guarded(name.c_str(), nullptr, [&] {

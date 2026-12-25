@@ -95,13 +95,10 @@ button.sendActionsForControlEvents(['touchupinside']);
 | [`CAAnimationEvent`](ca-animation-event.md) | `CAAnimation` 的 `stop` |
 | [`CADisplayLinkEvent`](ca-display-link-event.md) | `CADisplayLink` 的 `tick` |
 | **网页** | |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | `will-navigate` |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | `did-navigate` |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | `did-fail-load` |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | `ipc-message` |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | `preload-error` |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | `page-title-updated` |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | `console-message` |
+| [`WKScriptMessageEvent`](wk-script-message-event.md) | `WKUserContentController` 的 `scriptmessage` |
+| [`WKNavigationActionEvent`](wk-navigation-action-event.md) | `WKWebView` 的 `beforenavigate`、`createwebview` |
+| [`WKNavigationCommitEvent`](wk-navigation-commit-event.md) | `WKWebView` 的 `commit` |
+| [`WKNavigationFailEvent`](wk-navigation-fail-event.md) | `WKWebView` 的 `fail` |
 | **能力包** | |
 | [`AVCaptureMetadataOutputDetectEvent`](av-capture-metadata-output-detect-event.md) | `AVCaptureMetadataOutput` 的 `detect` |
 | [`AVCaptureSessionInterruptEvent`](av-capture-session-interrupt-event.md) | `AVCaptureSession` 的 `interrupt` |

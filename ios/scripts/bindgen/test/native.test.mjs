@@ -367,5 +367,5 @@ test('all domain manifests pass events schema validation and support externalMap
     }
   }
   assert.ok(totalEvents > 0);
-  assert.equal(syncCancelCount, 10);
+  assert.equal(syncCancelCount, 11);
 });

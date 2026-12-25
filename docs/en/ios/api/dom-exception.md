@@ -56,7 +56,7 @@ The `DOMException`s the runtime gives use only these names:
 
 | `name` | `code` | When it occurs |
 | --- | --- | --- |
-| `'AbortError'` | 20 | A request canceled by an [`AbortController`](abort-controller.md); the default abort reason of an [`AbortSignal`](abort-signal.md); a one-time location request on [`CLLocationManager`](cl-location-manager.md) canceled; a [`webContents`](web-contents.md) load stopped |
+| `'AbortError'` | 20 | A request canceled by an [`AbortController`](abort-controller.md); the default abort reason of an [`AbortSignal`](abort-signal.md); a one-time location request on [`CLLocationManager`](cl-location-manager.md) canceled |
 | `'TimeoutError'` | 23 | The abort reason when [`AbortSignal.timeout()`](abort-signal/timeout.md) expires; [`runBackgroundTask()`](application/runbackgroundtask.md) running out of time |
 | `'NotFoundError'` | 8 | [`application.fileSystem`](filesystem.md) can't find a file or directory |
 | `'NotAllowedError'` | 0 | No permission: file access, the [keychain](keychain.md), location, [saving images](ph-photo-library.md), [notifications](un-user-notification-center.md) |
@@ -73,7 +73,7 @@ The `DOMException`s the runtime gives use only these names:
 | `'InvalidAccessError'` | 15 | [`crypto.subtle`](subtle-crypto.md): the key's algorithm doesn't match the operation, its usages don't include the operation, or exporting a non-extractable key |
 | `'DataError'` | 0 | [`crypto.subtle`](subtle-crypto.md): wrong key bytes or JWK on import, such as an AES key that isn't 16, 24 or 32 bytes |
 | `'InvalidCharacterError'` | 5 | [`atob()` and `btoa()`](web-globals.md) meeting a character they can't handle |
-| `'DataCloneError'` | 25 | [`structuredClone()`](web-globals/structuredclone.md) meeting a value it can't copy; the places that hand data to the system meeting a value that can't be handed over: `set()` of [`application.storage`](storage.md), [`webContents.send()`](web-contents/send.md), `call()` and `callAsync()` of a [native module](native-module.md), and `userInfo` of [`UISceneSession`](ui-scene-session.md) and of [notification content](un-mutable-notification-content.md) |
+| `'DataCloneError'` | 25 | [`structuredClone()`](web-globals/structuredclone.md) meeting a value it can't copy; the places that hand data to the system meeting a value that can't be handed over: `set()` of [`application.storage`](storage.md), `call()` and `callAsync()` of a [native module](native-module.md), and `userInfo` of [`UISceneSession`](ui-scene-session.md) and of [notification content](un-mutable-notification-content.md) |
 
 Exactly when each name occurs, and the text of each `message`, is on each API's page.
 
