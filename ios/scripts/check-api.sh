@@ -1149,6 +1149,180 @@ for _f in _part_files + _cap_part_files:
             complain('event calls', f'{_f}:{_i} uses .{_m.group(2)}; use ctx.{_m.group(2)}On(target, …) so '
                                     'an override or replacement of the method doesn\'t intercept the runtime')
 
+# ------------- 14. bindgen events manifests <-> d.ts EventMap <-> native sync events
+# Every bindgen domain manifest's `events` / `eventClasses` must validate cleanly, match its
+# generated `.d.ts` EventMap & listener overloads, and account for all non-internal public
+# `NacreEmitEventSync` / `NacreEmitEventForAnswer` calls in the native runtime.
+_manifest_dir = 'ios/scripts/bindgen/domains'
+_manifest_files = sorted(glob.glob(_manifest_dir + '/*.json'))
+_manifest_events = {}       # (cls, ev) -> spec
+_manifest_sync_seen = set() # (cls, ev) seen in native sync calls
+_valid_dispatches = {'async', 'sync-now', 'sync-cancel', 'sync-answer'}
+_valid_on_prevent = {'returnFalse', 'returnNil', 'custom'}
+
+for _mf in _manifest_files:
+    _mname = _os.path.splitext(_os.path.basename(_mf))[0]
+    _m = _json.load(open(_mf))
+    _mclasses = set(_m.get('classes') or [])
+    _mdts_path = f'packages/types/ios/{_mname}.d.ts'
+    _mdts = open(_mdts_path).read() if _os.path.exists(_mdts_path) else ''
+
+    for _ec_name, _ec_spec in (_m.get('eventClasses') or {}).items():
+        if not re.search(rf'\bdeclare class {_ec_name}\b', _mdts):
+            complain('events', f'{_mdts_path} is missing declared event class {_ec_name} from {_mf}')
+        if _ec_name not in EVENT_CLASSES:
+            complain('events', f'{_ec_name} declared in {_mf} is not defined via ctx.defineEventClass in builtin scripts')
+
+    for _cls, _ev_cfg in (_m.get('events') or {}).items():
+        if _cls not in _mclasses:
+            complain('events', f'{_mf}: events.{_cls} references unknown class')
+            continue
+        _map_name = _ev_cfg.get('mapName') or f'{_cls}EventMap'
+        _cls_m = re.search(rf'\bdeclare class _?{_cls}\b[^{{]*\{{(.*?)\n\}}', _mdts, re.S)
+        if _cls_m is None or f'keyof {_map_name}' not in _cls_m.group(1):
+            complain('events', f'{_mdts_path}: class {_cls} is missing addEventListener<K extends keyof {_map_name}>')
+        if _ev_cfg.get('externalMap') is True:
+            continue
+        _types = _ev_cfg.get('types')
+        if not isinstance(_types, dict):
+            complain('events', f'{_mf}: events.{_cls}.types must be an object')
+            continue
+
+        _map_m = re.search(rf'\binterface {_map_name}\b[^{{]*\{{(.*?)\n\}}', _mdts, re.S)
+        _dts_entries = {}
+        if _map_m is None:
+            complain('events', f'{_mdts_path}: missing interface {_map_name} declared in {_mf}')
+        else:
+            for _em in re.finditer(r"'([^']+)'\s*:\s*([A-Za-z_]\w*)\s*;", _map_m.group(1)):
+                _dts_entries[_em.group(1)] = _em.group(2)
+
+        for _ev_name, _ev_spec in _types.items():
+            _disp = (_ev_spec or {}).get('dispatch')
+            if _disp not in _valid_dispatches:
+                complain('events', f'{_mf}: events.{_cls}.types.{_ev_name} has invalid dispatch {_disp!r}')
+                continue
+            if _disp == 'sync-cancel':
+                if not (_ev_spec.get('delegate') or '').strip():
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-cancel) missing delegate')
+                if _ev_spec.get('onPrevent') not in _valid_on_prevent:
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-cancel) invalid onPrevent {_ev_spec.get("onPrevent")!r}')
+                if 'answerField' in _ev_spec:
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-cancel) must not set answerField')
+            elif _disp == 'sync-answer':
+                if not (_ev_spec.get('delegate') or '').strip():
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-answer) missing delegate')
+                if not (_ev_spec.get('answerField') or '').strip():
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-answer) missing answerField')
+                if 'onPrevent' in _ev_spec:
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} (sync-answer) must not set onPrevent')
+            else:
+                if 'onPrevent' in _ev_spec or 'answerField' in _ev_spec:
+                    complain('events', f'{_mf}: {_cls}.{_ev_name} ({_disp}) must not set onPrevent/answerField')
+
+            _expected_ec = _ev_spec.get('event') or 'Event'
+            _manifest_events[(_cls, _ev_name)] = _ev_spec
+            if _map_m is not None:
+                if _ev_name not in _dts_entries:
+                    complain('events', f'{_mdts_path}: {_map_name} is missing {_ev_name!r} from {_mf}')
+                elif _dts_entries[_ev_name] != _expected_ec:
+                    complain('events', f'{_mdts_path}: {_map_name}[{_ev_name!r}] is {_dts_entries[_ev_name]}, manifest expects {_expected_ec}')
+
+        if _map_m is not None:
+            _extra_dts_ev = set(_dts_entries) - set(_types)
+            if _extra_dts_ev:
+                complain('events', f'{_mdts_path}: {_map_name} has extra events not in {_mf}: {sorted(_extra_dts_ev)}')
+
+def _split_call_args(text, open_paren_idx):
+    args, buf = [], []
+    depth = 1
+    i = open_paren_idx + 1
+    in_str = None
+    while i < len(text) and depth > 0:
+        ch = text[i]
+        if in_str:
+            buf.append(ch)
+            if ch == '\\' and i + 1 < len(text):
+                i += 1
+                buf.append(text[i])
+            elif ch == in_str:
+                in_str = None
+        else:
+            if ch in ('"', "'"):
+                in_str = ch
+                buf.append(ch)
+            elif ch in ('(', '[', '{'):
+                depth += 1
+                buf.append(ch)
+            elif ch in (')', ']', '}'):
+                depth -= 1
+                if depth == 0:
+                    args.append(''.join(buf).strip())
+                    break
+                buf.append(ch)
+            elif ch == ',' and depth == 1:
+                args.append(''.join(buf).strip())
+                buf = []
+            else:
+                buf.append(ch)
+        i += 1
+    return args
+
+def _verify_sync_event_claim(fname, cls_expr, ev_name, expected_dispatch):
+    if ev_name.startswith('@'):
+        return
+    cls_m = re.fullmatch(r'"(\w+)"', cls_expr)
+    if cls_m:
+        cls_name = cls_m.group(1)
+        spec = _manifest_events.get((cls_name, ev_name))
+        if spec is None or spec.get('dispatch') != expected_dispatch:
+            complain('sync events', f'{fname}: {cls_name} fires {ev_name!r} ({expected_dispatch}) without matching manifest entry')
+        else:
+            _manifest_sync_seen.add((cls_name, ev_name))
+        return
+    matches = [(c, s) for (c, e), s in _manifest_events.items() if e == ev_name and s.get('dispatch') == expected_dispatch]
+    if not matches:
+        complain('sync events', f'{fname}: fires {ev_name!r} ({expected_dispatch}) without any matching manifest entry')
+    else:
+        for c, _ in matches:
+            _manifest_sync_seen.add((c, ev_name))
+
+_native_sync_skip = {
+    'NacreExtension.h', 'NacreBridge.h', 'NacreRegistry.mm', 'NacreRuntime.mm',
+    'NacreWebView.mm', 'NacreWebSession.mm', 'NacreWebScript.mm',
+}
+for _nf in NATIVE_FILES:
+    _base = _os.path.basename(_nf)
+    if _base in _native_sync_skip or not _nf.endswith('.mm'):
+        continue
+    _ntext = open(_nf).read()
+    for _cm in re.finditer(r'\b(NacreEmitEventSync|NacreEmitEventForAnswer)\(', _ntext):
+        _fn = _cm.group(1)
+        _expected_disp = 'sync-cancel' if _fn == 'NacreEmitEventSync' else 'sync-answer'
+        _args = _split_call_args(_ntext, _cm.end() - 1)
+        if len(_args) < 3:
+            complain('sync events', f'{_nf}: could not parse {_fn} arguments')
+            continue
+        _cls_expr, _type_expr = _args[1], _args[2]
+        _lit = re.fullmatch(r'@"([^"]+)"', _type_expr)
+        if _lit:
+            _verify_sync_event_claim(_nf, _cls_expr, _lit.group(1), _expected_disp)
+            continue
+        # Helper method pattern (e.g. - (BOOL)ask:(NSString*)type ...) within the enclosing @implementation
+        _impl_start = _ntext.rfind('@implementation', 0, _cm.start())
+        _impl_end = _ntext.find('@end', _cm.end())
+        if _impl_start >= 0 and _impl_end > _cm.end() and re.fullmatch(r'[A-Za-z_]\w*', _type_expr):
+            _impl_body = _ntext[_impl_start:_impl_end]
+            _ask_calls = re.findall(r'\[\s*self\s+ask\s*:\s*@"([^"]+)"', _impl_body)
+            if _ask_calls:
+                for _ev_name in _ask_calls:
+                    _verify_sync_event_claim(_nf, _cls_expr, _ev_name, _expected_disp)
+                continue
+        complain('sync events', f'{_nf}: {_fn} uses dynamic type expression {_type_expr!r} without literal @"..." or [self ask:@"..."] callers')
+
+for (_cls, _ev), _spec in sorted(_manifest_events.items()):
+    if _spec.get('dispatch') in ('sync-cancel', 'sync-answer') and (_cls, _ev) not in _manifest_sync_seen:
+        complain('sync events', f'{_cls}.{_ev} is marked {_spec["dispatch"]} in manifest, but no native NacreEmitEventSync/ForAnswer call emits it')
+
 # ------------------------------------------------------------------ report
 if problems:
     print('API three-way check: %d inconsistencies found\n' % len(problems))
