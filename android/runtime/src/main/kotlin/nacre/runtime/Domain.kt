@@ -21,6 +21,8 @@ internal class DomainHost(
     val settle: Settle,
     // Where events go out (dispatched on the next turn)
     val emitter: NativeBridge.Emitter,
+    // Called after queuing any JS trimmemory event when the system signals memory pressure
+    val onMemoryPressure: () -> Unit = {},
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

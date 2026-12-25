@@ -187,24 +187,34 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
         }
     }
 
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
 
-    init {
-        host.app.registerActivityLifecycleCallbacks(activityCallbacks)
-    }
-
-    // ---- Memory warnings: an App-wide matter, subscribed on the App, they arrive even without an
-    // activity ----
-
+    private var closed = false
     private var trimSubscribed = false
     private val trimCallbacks = object : ComponentCallbacks2 {
         override fun onTrimMemory(level: Int) {
-            host.emitter.json(host.app, "trimmemory", JSONObject().put("level", trimLevelName(level)).toString(),
-                              "TrimMemoryEvent")
+            if (closed) return
+            if (trimSubscribed) {
+                host.emitter.json(host.app, "trimmemory", JSONObject().put("level", trimLevelName(level)).toString(),
+                                  "TrimMemoryEvent")
+            }
+            if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+                host.onMemoryPressure()
+            }
         }
         override fun onConfigurationChanged(newConfig: Configuration) {}
         @Deprecated("Deprecated in Java")
-        override fun onLowMemory() {}
+        override fun onLowMemory() {
+            if (!closed) host.onMemoryPressure()
+        }
+    }
+
+    // Always registered so V8 collects on system memory pressure even if JS did not subscribe to
+    // trimmemory. When JS does subscribe, its event is queued first so listeners can drop caches
+    // before V8 runs GC
+    init {
+        host.app.registerActivityLifecycleCallbacks(activityCallbacks)
+        host.app.registerComponentCallbacks(trimCallbacks)
     }
 
     // ---- Properties, methods, events ----
@@ -254,8 +264,6 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
     override fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         if (target is Application) {
             if (type != "trimmemory") return false
-            if (on && !trimSubscribed) target.registerComponentCallbacks(trimCallbacks)
-            if (!on && trimSubscribed) target.unregisterComponentCallbacks(trimCallbacks)
             trimSubscribed = on
             return true
         }
@@ -294,8 +302,10 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
     }
 
     override fun close() {
+        if (closed) return
+        closed = true
         host.app.unregisterActivityLifecycleCallbacks(activityCallbacks)
-        if (trimSubscribed) host.app.unregisterComponentCallbacks(trimCallbacks)
+        host.app.unregisterComponentCallbacks(trimCallbacks)
         trimSubscribed = false
         for (page in pages.values) page.close()
         pages.clear()

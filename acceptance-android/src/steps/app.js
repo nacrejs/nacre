@@ -140,17 +140,20 @@ function recordOpenURL(e) {
   push('openurl', e, null);
 }
 
+/** @param {Event} e */
+function recordTrimMemory(e) {
+  console.log('  application 收到 trimmemory，level = ' + /** @type {any} */ (e).level +
+              '，此刻有 ' + application.activities.length + ' 个页面');
+  push('trimmemory', e, null);
+}
+
 // Called in the listener of the first activitycreate: records the values read at this moment and
 // subscribes to every event of this group
 /** @param {Activity} activity */
 export function watchApp(activity) {
   watchActivity(activity);
   application.addEventListener('activitycreate', (e) => watchActivity(/** @type {ActivityEvent} */ (e).activity));
-  application.addEventListener('trimmemory', (e) => {
-    console.log('  application 收到 trimmemory，level = ' + /** @type {any} */ (e).level +
-                '，此刻有 ' + application.activities.length + ' 个页面');
-    push('trimmemory', e, null);
-  });
+  application.addEventListener('trimmemory', recordTrimMemory);
   application.addEventListener('openurl', recordOpenURL);
 }
 
@@ -415,7 +418,49 @@ export async function stepApp(ctx) {
   assert('切深色模式没有重建页面，lifecycleState 还是 resumed', activity.lifecycleState, 'resumed');
 
   // ===== Memory warning =====
+  /**
+   * Create a TextView, attach it once so native creates a stand-in, then detach it.
+   * Returned inside a holder when `keep` is true so a listener can release it on trimmemory.
+   * @param {Activity} page
+   * @param {boolean} keep
+   */
+  function detachedViewProbe(page, keep) {
+    let collected = false;
+    const registry = new FinalizationRegistry(() => { collected = true; });
+    /** @type {TextView | null} */
+    let held = (() => {
+      const v = new TextView();
+      v.text = 'trimmemory-probe';
+      if (page.contentView instanceof ViewGroup) {
+        page.contentView.addView(v);
+        page.contentView.removeView(v);
+      } else {
+        const prev = page.contentView;
+        const box = new FrameLayout();
+        page.contentView = box;
+        box.addView(v);
+        box.removeView(v);
+        page.contentView = prev;
+      }
+      registry.register(v, 'probe');
+      return v;
+    })();
+    const ref = new WeakRef(held);
+    if (!keep) held = null;
+    return {
+      registry,
+      isCollected: () => collected,
+      deref: () => ref.deref(),
+      release: () => { held = null; },
+    };
+  }
+
+  const droppedInListener = detachedViewProbe(activity, true);
+  await sleep(50);
   pending = next('trimmemory', 10000);
+  application.addEventListener('trimmemory', () => {
+    droppedInListener.release();
+  }, { once: true });
   console.log('[acceptance] trim-memory RUNNING_LOW');
   e = await pending;
   assert('发 RUNNING_LOW，application 上来了 trimmemory', e !== null, true);
@@ -426,6 +471,21 @@ export async function stepApp(ctx) {
     assert('trimmemory 不可取消', t.cancelable, false);
     assert('trimmemory 的 target 是 application', t.target === application, true);
   }
+  await sleep(100);
+  assert('trimmemory 监听器里释放的离屏视图，随即被主动 GC 回收',
+         droppedInListener.isCollected() && droppedInListener.deref() === undefined, true);
+
+  // Even without any JS trimmemory listener, memory pressure still triggers V8 collection.
+  // Android rejects send-trim-memory at the same or lower level in the same process, so step up
+  // from RUNNING_LOW (10) to RUNNING_CRITICAL (15, still below UI_HIDDEN=20 and COMPLETE=80).
+  application.removeEventListener('trimmemory', recordTrimMemory);
+  const unsubscribedProbe = detachedViewProbe(activity, false);
+  await sleep(50);
+  console.log('[acceptance] trim-memory RUNNING_CRITICAL');
+  for (let i = 0; i < 50 && !unsubscribedProbe.isCollected(); i++) await sleep(200);
+  application.addEventListener('trimmemory', recordTrimMemory);
+  assert('未订阅 trimmemory 时发 RUNNING_CRITICAL，离屏视图照样被主动 GC 回收',
+         unsubscribedProbe.isCollected() && unsubscribedProbe.deref() === undefined, true);
 
   // ===== openURL opens a browser: leave the App, then return =====
   activity.handlesBack = false;
