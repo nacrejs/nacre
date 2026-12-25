@@ -18,8 +18,6 @@ A boolean.
 | `true` | VoiceOver skips the elements in this view's siblings (the other subviews of the same superview) and stops only on the elements inside this view |
 | `false` | VoiceOver stops on all visible elements as usual |
 
-The effects of both values come from Apple's documentation and are **not verified on a device**.
-
 - Readable and writable.
 - The default is `false`.
 - Only the elements in sibling views are skipped. According to Apple's documentation, siblings of the superview are not affected: add the overlay directly to the superview of the views it should cover, such as the page's root view.
@@ -38,7 +36,7 @@ page.view.addSubview(sheet);
 console.log(sheet.accessibilityViewIsModal);
 ```
 
-**Effect**: The console prints `true`. Once the overlay `sheet` is added to the page's root view, VoiceOver stops only on the elements inside `sheet` and skips the buttons and text on the page that it covers. **The VoiceOver effect is not verified on a device.**
+**Effect**: The console prints `true`. Once the overlay `sheet` is added to the page's root view, VoiceOver stops only on the elements inside `sheet` and skips the buttons and text on the page that it covers.
 
 ## Corresponding iOS API
 

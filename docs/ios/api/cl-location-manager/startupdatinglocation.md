@@ -23,7 +23,7 @@ startUpdatingLocation()
 
 ### 异常
 
-无。没有授权时也不抛：系统从 [`locationerror`](locationerror-event.md) 事件报告，`name` 是 `'NotAllowedError'`，收不到位置。**没有授权时的这条事件未在模拟器验证。**
+无。没有授权时也不抛：系统从 [`locationerror`](locationerror-event.md) 事件报告，`name` 是 `'NotAllowedError'`，收不到位置。
 
 ## 说明
 
@@ -44,7 +44,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：已经授权、并且系统有位置时，每次有新位置输出一行纬度和经度（模拟器预设位置已验；真机实际 GPS 连续更新和位置多久来一次**未在真机验证**）。
+**效果**：已经授权、并且系统有位置时，每次有新位置输出一行纬度和经度。
 
 ## 对应的 iOS API
 

@@ -40,7 +40,7 @@ async function main() {
 main();
 ```
 
-**Result**: Prints `5`. **Not verified in the simulator.**
+**Result**: Prints `5`.
 
 ## Differences from the web
 

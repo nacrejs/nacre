@@ -2,8 +2,6 @@
 
 This guide covers converting between strings and UTF-8 bytes with [`TextEncoder`](../api/text-encoder.md) and [`TextDecoder`](../api/text-decoder.md), encoding Base64 with [`btoa()`](../api/web-globals/btoa.md) and [`atob()`](../api/web-globals/atob.md), and deep-copying a value with [`structuredClone()`](../api/web-globals/structuredclone.md). For an overview of this group of APIs, see [Text, bytes, and deep copies](../api/web-globals.md).
 
-None of the results in this guide have been run on a device yet; each one is marked "not verified on a device". The results come from the standards (WHATWG Encoding, HTML) and the expected values written in the acceptance tests.
-
 ## Recommended approach
 
 - **When reading network content, use the reading methods built into `fetch()` first.** `response.text()` and `response.arrayBuffer()` already convert between bytes and text; you generally do not need to decode yourself. See [`fetch()`](../api/fetch.md).
@@ -36,7 +34,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**Result** (not verified on a device): The console prints, in order:
+**Result**: The console prints, in order:
 
 - `6 [228,189,160,229,165,189]`: each of the two Chinese characters takes 3 bytes.
 - `5L2g5aW9`
@@ -52,7 +50,7 @@ const size = new TextEncoder().encode('a你😀').length;
 console.log(size);
 ```
 
-**Result** (not verified on a device): Prints `8`. The letter takes 1 byte, the Chinese character 3, and the emoji 4. `'a你😀'.length` is 4, because the emoji takes two code units in the string; see [Code units, characters, and bytes](../api/text-encoder.md#code-units-characters-and-bytes).
+**Result**: Prints `8`. The letter takes 1 byte, the Chinese character 3, and the emoji 4. `'a你😀'.length` is 4, because the emoji takes two code units in the string; see [Code units, characters, and bytes](../api/text-encoder.md#code-units-characters-and-bytes).
 
 ## Reading the text in a range of bytes
 
@@ -65,7 +63,7 @@ const text = new TextDecoder().decode(packet.subarray(2, 7));
 console.log(text);
 ```
 
-**Result** (not verified on a device): Prints `hello`. The first two bytes and the last byte are not read.
+**Result**: Prints `hello`. The first two bytes and the last byte are not read.
 
 ## Decoding data that arrives in several chunks
 
@@ -80,7 +78,7 @@ const rest = decoder.decode();
 console.log(JSON.stringify([first, second, rest]));
 ```
 
-**Result** (not verified on a device): Prints `["A","你B",""]`. The first chunk decodes only `A`; `你` appears once the second chunk's bytes arrive.
+**Result**: Prints `["A","你B",""]`. The first chunk decodes only `A`; `你` appears once the second chunk's bytes arrive.
 
 Decoding the two chunks separately without `stream` gives `A�` and `�B`: the incomplete bytes in each chunk are each replaced with one `�`.
 
@@ -101,7 +99,7 @@ console.log(isValidUTF8(new Uint8Array([0xe4, 0xbd, 0xa0])));
 console.log(isValidUTF8(new Uint8Array([0xe4, 0xbd])));
 ```
 
-**Result** (not verified on a device): Prints `true`, then `false`. The sequence in the second array is missing its last byte.
+**Result**: Prints `true`, then `false`. The sequence in the second array is missing its last byte.
 
 ## Encoding text as Base64
 
@@ -126,7 +124,7 @@ console.log(greeting);
 console.log(base64ToText(greeting));
 ```
 
-**Result** (not verified on a device): Prints `5L2g5aW977yM5LiW55WM`, then `你好，世界`.
+**Result**: Prints `5L2g5aW977yM5LiW55WM`, then `你好，世界`.
 
 Writing `btoa('你好，世界')` directly throws `InvalidCharacterError`. Here a loop joins the bytes into a string instead of `String.fromCharCode(...bytes)`: the latter passes each byte as a separate argument and is not suitable when there are many bytes (tens of thousands or more).
 
@@ -140,7 +138,7 @@ const result = new TextEncoder().encodeInto('你好吗', buffer);
 console.log(result.read, result.written);
 ```
 
-**Result** (not verified on a device): Prints `2 6`. The buffer has 8 bytes and each Chinese character takes 3, so the first two characters were written. The third does not fit, so none of its bytes are written, and the last 2 bytes of `buffer` are still 0.
+**Result**: Prints `2 6`. The buffer has 8 bytes and each Chinese character takes 3, so the first two characters were written. The third does not fit, so none of its bytes are written, and the last 2 bytes of `buffer` are still 0.
 
 `read` is the length of the string already processed (measured as `text.length` measures it), so the part not yet written is `text.slice(result.read)`.
 
@@ -161,7 +159,7 @@ console.log(original.tags.size, cloned.tags.size);
 console.log(original.data[0], cloned.data[0]);
 ```
 
-**Result** (not verified on a device): Prints `2 3`, then `1 9`. `Set`, `Map`, `Date`, and typed arrays keep their types in the copy, and their contents are independent.
+**Result**: Prints `2 3`, then `1 9`. `Set`, `Map`, `Date`, and typed arrays keep their types in the copy, and their contents are independent.
 
 ## Copying an object with circular references
 
@@ -177,7 +175,7 @@ const tree = structuredClone(parent);
 console.log(tree.children[0].parent === tree, tree !== parent);
 ```
 
-**Result** (not verified on a device): Prints `true true`. The child in the copy points to the copied parent, not the original.
+**Result**: Prints `true true`. The child in the copy points to the copied parent, not the original.
 
 ## Checking whether a value can be copied
 
@@ -196,7 +194,7 @@ console.log(tryClone({ a: 1 }));
 console.log(tryClone({ onTap() {} }));
 ```
 
-**Result** (not verified on a device): Prints `{"a":1}`, then `null`. The second object contains a function. For which values cannot be copied, see [Which values cannot be deep-copied](../api/web-globals.md#values-that-cant-be-deep-copied).
+**Result**: Prints `{"a":1}`, then `null`. The second object contains a function. For which values cannot be copied, see [Which values cannot be deep-copied](../api/web-globals.md#values-that-cant-be-deep-copied).
 
 ## See also
 

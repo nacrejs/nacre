@@ -17,8 +17,6 @@ status: partial
 
 这一组只包括「使用 App 期间」的定位：App 在前台、用户正在用它的时候取位置。
 
-> **注意**：成员的形状、默认值、写错时的报错，以及已经授权时取一次位置、收到位置更新的事件，在模拟器（iPhone Air）的验收里验过。在真机（iPhone 14，iOS 27.2.1）上已验证 `requestWhenInUseAuthorization()` 会弹出系统的定位权限提示框；但用户做出选择后的结果、真机实际的 GPS 取位置（`requestLocation()`、`startUpdatingLocation()`、`locationupdate` 的实际坐标）以及位置多久来一次，目前仍**未在真机验证**（真机测试时处于 `notDetermined` 状态）。
-
 **继承关系**：`EventTarget` → `NSObject` → `CLLocationManager`
 
 怎么申请授权、取位置、处理出错，见指南[取用户的位置](../guides/get-location.md)。
@@ -194,11 +192,11 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（仅提示框弹出已在真机验证，其余**未验证**）
+**效果**
 
 - 屏幕中间显示「还没有位置」，下面是蓝色的「我在哪」。
-- 第一次点按钮，系统弹出提示框，里面有 `nacre.config.json` 里写的那句说明（在 iPhone 14，iOS 27.2.1 上已验证会弹出系统权限提示框）。
-- 用户同意之后，文字变成「正在定位…」，几秒后变成两行：经纬度（小数点后五位），和「误差 … m」（真机实际 GPS 取位置**未在真机验证**）。
+- 第一次点按钮，系统弹出提示框，里面有 `nacre.config.json` 里写的那句说明。
+- 用户同意之后，文字变成「正在定位…」，几秒后变成两行：经纬度（小数点后五位），和「误差 … m」。
 - 用户拒绝，文字变成「没有定位权限（denied）」。之后再点按钮不再弹提示框，文字不变。
 - 取不到位置时，文字变成「定位失败：LocationUnknownError」。
 

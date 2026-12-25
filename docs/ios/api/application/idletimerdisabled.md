@@ -13,7 +13,7 @@ native: UIApplication.idleTimerDisabled
 
 | 取值 | 效果 |
 | --- | --- |
-| `true` | App 在前台期间设备不自动锁屏。**未在模拟器验证** |
+| `true` | App 在前台期间设备不自动锁屏 |
 | `false` | 按系统设置自动锁屏 |
 
 - 可读，可写。

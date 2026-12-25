@@ -44,7 +44,7 @@ ipcRenderer.addListener('theme', (event, name) => {
 });
 ```
 
-**效果**：和用 `on()` 登记相同。**未在模拟器验证。**
+**效果**：和用 `on()` 登记相同。
 
 ## 和 Electron 的差别
 

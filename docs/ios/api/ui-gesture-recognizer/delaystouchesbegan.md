@@ -19,7 +19,6 @@ native: UIGestureRecognizer.delaysTouchesBegan
 - 可读，可写。
 - 默认值是 `false`。[`UIScreenEdgePanGestureRecognizer`](../ui-screen-edge-pan-gesture-recognizer.md) 的默认值是 `true`。
 - 写入按 JS 的真假值转换。
-- 设成 `true` 之后的效果**未在模拟器验证**。
 
 ### 怎么得知它变了
 

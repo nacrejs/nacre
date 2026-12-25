@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`.
 - `false`: the rows stay as they are when the list is removed.
 - `true`: when the list is removed, the system returns the rows to the reuse pool. Rows the pool can't hold are dropped and become free views again.
-- The effect is **not verified on a device**.
 
 ### Invalid values
 

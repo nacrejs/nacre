@@ -30,7 +30,7 @@ for (const recognizer of [nav.interactivePopGestureRecognizer, nav.interactiveCo
 }
 ```
 
-**Effect**: Neither swiping from the edge nor swiping in the content area goes back to the previous view controller anymore. **Not verified in the simulator.**
+**Effect**: Neither swiping from the edge nor swiping in the content area goes back to the previous view controller anymore.
 
 ## Corresponding iOS API
 

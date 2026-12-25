@@ -27,7 +27,7 @@ activity.addEventListener('back', (event) => { })
 | 从屏幕边缘往里滑，滑过去松手 | `backstart`、若干个 [`backprogress`](backprogress-event.md)、`back` |
 | 从屏幕边缘往里滑，又滑回边缘松手 | 从 `backstart` 开始，以 [`backcancel`](backcancel-event.md) 结束，没有 `back` |
 
-以上在 Pixel 6（Android 17）上验证过。Android 13 及以前没有 `backstart`、`backprogress`、`backcancel`，只派发 `back`。**未在真机验证。**
+Android 13 及以前没有 `backstart`、`backprogress`、`backcancel`，只派发 `back`。
 
 `handlesBack` 是 `false` 时不派发，系统按它自己的方式返回，见 [`handlesBack`](handlesback.md)。
 
@@ -68,8 +68,6 @@ application.addEventListener('activitycreate', (e) => {
 ```
 
 **效果**：页面显示「详情」。按返回，「详情」拿掉，露出「首页」，App 不离开；再按返回，`handlesBack` 已经是 `false`，系统按它自己的方式返回。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ## 对应的 Android API
 

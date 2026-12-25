@@ -33,7 +33,7 @@ const press = new UILongPressGestureRecognizer();
 press.allowableMovement = 30;
 ```
 
-**Effect**: While the finger is held, it can wobble up to 30 pt and still count as a long press. **Not verified in the simulator.**
+**Effect**: While the finger is held, it can wobble up to 30 pt and still count as a long press.
 
 ## Corresponding iOS API
 

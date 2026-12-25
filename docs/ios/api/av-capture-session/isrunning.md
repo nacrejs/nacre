@@ -16,11 +16,11 @@ native: AVCaptureSession.isRunning
 | `true` | 在取景：摄像头开着，元数据输出在识别 |
 | `false` | 没在取景 |
 
-- 只读。给它赋值抛 `TypeError`（实测）。
+- 只读。给它赋值抛 `TypeError`。
 - 新建的会话是 `false`。
-- [`startRunning()`](startrunning.md) 兑现之后是 `true`，[`stopRunning()`](stoprunning.md) 兑现之后是 `false`（实测）。
+- [`startRunning()`](startrunning.md) 兑现之后是 `true`，[`stopRunning()`](stoprunning.md) 兑现之后是 `false`。
 - 变成 `true` 时派发 [`start`](start-event.md)，变成 `false` 时派发 [`stop`](stop-event.md)。
-- 会话被打断（来电、App 到后台）时它变不变，**未在真机验证**。被打断看 [`isInterrupted`](isinterrupted.md)。
+- 判断会话是否被系统打断（来电、App 到后台），看 [`isInterrupted`](isinterrupted.md)。
 
 ## 示例
 

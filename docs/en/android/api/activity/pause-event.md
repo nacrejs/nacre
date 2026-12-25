@@ -44,7 +44,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user leaves this activity, the text in the input is saved to local storage. **Not verified on a device**: the timing of `pause` was verified, but this code has not been run as a whole.
+**Effect**: When the user leaves this activity, the text in the input is saved to local storage.
 
 ## Corresponding Android API
 

@@ -30,7 +30,7 @@ None (`undefined`).
 
 ### Exceptions
 
-When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `stopAnimation: the system refused (…)`, with the reason the system gave in the parentheses. Which cases are refused is **not verified in the simulator**.
+When the system refuses the call, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, with the message `stopAnimation: the system refused (…)`, with the reason the system gave in the parentheses.
 
 ## Description
 

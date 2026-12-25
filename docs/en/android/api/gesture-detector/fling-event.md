@@ -58,7 +58,7 @@ detector.addEventListener('fling', (e) => {
 detector.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, a finger drags `card` left and right; when it is flung out quickly, `card` slides a bit further in that direction, and the faster the fling, the further it slides. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, a finger drags `card` left and right; when it is flung out quickly, `card` slides a bit further in that direction, and the faster the fling, the further it slides.
 
 ## Corresponding Android API
 

@@ -17,7 +17,6 @@ A view, or `null`.
 - Writable: yes. It can be written while the view is free, and the view pointed to can also be free.
 - Default: `null`, the default order.
 - It takes effect only when both views are in the same activity. When the view pointed to isn't in this activity, it doesn't report an error and has no effect.
-- The actual order the screen reader uses is **not verified on a device**.
 
 ### Invalid values
 
@@ -34,7 +33,7 @@ answer.accessibilityTraversalAfter = question;
 console.log(answer.accessibilityTraversalAfter === question);
 ```
 
-**Result**: The console prints `true`. After the two views are put in the same activity, the screen reader says "Turn on notifications?" first, then "On". The order it speaks in is **not verified on a device**.
+**Result**: The console prints `true`. After the two views are put in the same activity, the screen reader says "Turn on notifications?" first, then "On".
 
 ## Corresponding Android API
 

@@ -23,7 +23,6 @@ A number, which can be fractional or negative.
 - When the user changes the display size in the system settings, the scroll position is kept in dp, with a difference of less than 1 dp before and after.
 - The [`scroll`](scroll-event.md) event is dispatched when it changes. Writing the same value as the current one doesn't dispatch it.
 - Writing it on a `ScrollView` cancels a scroll that was recorded with [`scrollToDescendant()`](../scroll-view/scrolltodescendant.md) while free and hasn't run yet.
-- What the screen looks like after writing it on a view that isn't a `ScrollView` or `HorizontalScrollView` is **not verified on a device**.
 
 ### Invalid values
 

@@ -15,7 +15,6 @@ A number, in dp, 0 or greater, which can be fractional.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `0`, a solid line.
 - When it isn't 0 the border is dashed. When [`strokeWidth`](strokewidth.md) is 0 there is no border, and this value has no effect.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ dropZone.strokeDashGap = 4;
 console.log(dropZone.strokeDashWidth, dropZone.strokeDashGap);
 ```
 
-**Result**: The console prints `6 4`. The border is a gray dashed line: 6 dp per dash, with 4 dp between. **Not verified on a device.**
+**Result**: The console prints `6 4`. The border is a gray dashed line: 6 dp per dash, with 4 dp between.
 
 ## Corresponding Android API
 

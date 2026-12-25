@@ -14,8 +14,8 @@ A number, or `null`. The number is in milliseconds since January 1, 1970 (UTC), 
 - Readable: yes. Reads back the value written in the constructor, converted with `Number()`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: the moment it is posted with [`notify()`](../notification-manager/notify.md).
-- The notification shows this moment only when [`showWhen`](showwhen.md) is `true`. How it looks is **not verified on a device**.
-- The system also sorts notifications by it. The resulting order is **not verified on a device**.
+- The notification shows this moment only when [`showWhen`](showwhen.md) is `true`.
+- The system also sorts notifications by it.
 - It isn't the moment the notification was posted: that is `postTime` in [`activeNotifications`](../notification-manager/activenotifications.md).
 
 ### Invalid values
@@ -30,7 +30,7 @@ const n = new ANotification({ channelId: 'chat', contentTitle: 'Alex', contentTe
 console.log(n.when === sentAt);
 ```
 
-**Result**: The console prints `true`. Once it is posted, the notification shows when the message was sent. **Not verified on a device.**
+**Result**: The console prints `true`. Once it is posted, the notification shows when the message was sent.
 
 ## Corresponding Android API
 

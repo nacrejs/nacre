@@ -20,7 +20,6 @@ A string, one of the following:
 
 - Readable and writable.
 - Defaults to `'center'`.
-- The visual effect of `'top'` (and the default `'center'`) is verified in the simulator; the visual effects of the other values are **not verified in the simulator**.
 - A `UIControl` created directly displays no content of its own, so this property has no visible effect on it.
 
 ### Observing changes

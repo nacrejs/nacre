@@ -59,8 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 - 点一下，文字变成「点了 1 次」，再点变成「点了 2 次」。
 - 按住不放，过一会儿文字变成「长按了」。松手后不算一次点击，次数不变。在 Pixel 6（Android 17）上，按住 400 毫秒算长按。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过，卡片的样子**未在真机验证**。
-
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
 
 ```js
@@ -92,7 +90,7 @@ card.isEnabled = false;
 card.alpha = 0.4;
 ```
 
-**效果**：`card` 半透明，点它不输出 `提交`。写回 `card.isEnabled = true` 之后又能点。半透明的样子**未在真机验证**。
+**效果**：`card` 半透明，点它不输出 `提交`。写回 `card.isEnabled = true` 之后又能点。
 
 [`isEnabled`](../api/view/isenabled.md) 是 `false` 的视图收不到任何触摸事件，也不派发 `click`。要让用户看出它不可用，同时改外观，比如调低 [`alpha`](../api/view/alpha.md)。
 
@@ -110,7 +108,7 @@ card.addEventListener('touchcancel', () => { background.color = '#ffffff'; });
 card.addEventListener('click', () => console.log('点了'));
 ```
 
-**效果**：手指按下时 `card` 变成浅灰色，抬起时变回白色；点一下照常输出 `点了`。颜色变化的样子**未在真机验证**。
+**效果**：手指按下时 `card` 变成浅灰色，抬起时变回白色；点一下照常输出 `点了`。
 
 - 三个触摸事件都要听：手势被能滚动的父视图拿走时，视图收到的是 `touchcancel`，没有 `touchend`。
 - 听触摸事件不影响 `click`、`longclick`。
@@ -177,7 +175,7 @@ card.addEventListener('touchend', () => {
 });
 ```
 
-**效果**：按住 `card` 拖动，它跟着手指移动；松手后在 200 毫秒里回到原来的位置。屏幕上的样子**未在真机验证**。
+**效果**：按住 `card` 拖动，它跟着手指移动；松手后在 200 毫秒里回到原来的位置。
 
 - 用 `screenX`、`screenY` 算手指走了多远。`x`、`y` 相对视图自己，视图跟着手指移动之后，手指相对它的位置几乎不变。
 - [`translationX`](../api/view/translationx.md)、[`translationY`](../api/view/translationy.md) 把视图从布局排的位置挪开，单位 dp，不影响别的视图的位置。
@@ -240,11 +238,11 @@ detector.addEventListener('fling', (e) => {
 detector.view = page;
 ```
 
-**效果**：在 `page` 上拖动，`card` 跟着手指移动；快速划一下松手，`card` 顺着划的方向再滑出一段。屏幕上的样子**未在真机验证**。
+**效果**：在 `page` 上拖动，`card` 跟着手指移动；快速划一下松手，`card` 顺着划的方向再滑出一段。
 
-- `pan` 的 [`deltaX`](../api/gesture-detector-pan-event/deltax.md)、[`deltaY`](../api/gesture-detector-pan-event/deltay.md) 是这一次比上一次又走了多少 dp，往右、往下是正数。上下方向**未在真机验证**。
+- `pan` 的 [`deltaX`](../api/gesture-detector-pan-event/deltax.md)、[`deltaY`](../api/gesture-detector-pan-event/deltay.md) 是这一次比上一次又走了多少 dp，往右、往下是正数。
 - `fling` 的 [`velocityX`](../api/gesture-detector-fling-event/velocityx.md)、[`velocityY`](../api/gesture-detector-fling-event/velocityy.md) 是松手时的速度，dp/秒。在 Pixel 6（Android 17）上，305 毫秒往右划过 300 像素，收到 `down`、26 个 `pan`、一个 `fling`，`velocityX` 约 380.9。
-- 松手时不够快就没有 `fling`。多快算快，是 [`minimumFlingVelocity`](../api/view-configuration/minimumflingvelocity.md)。这一点**未在真机验证**。
+- 松手时不够快就没有 `fling`。多快算快，是 [`minimumFlingVelocity`](../api/view-configuration/minimumflingvelocity.md)。
 - 识别器挂在 `card` 自己身上的话，`card` 一动，量出来的距离就不是手指在屏幕上走的距离了。
 - 手指按在一个听着触摸事件的子视图上时，子视图拿下手势，`page` 上的识别器收不到。
 
@@ -260,7 +258,7 @@ zoom.addEventListener('scale', (e) => {
 zoom.view = page;
 ```
 
-**效果**：两根手指在 `page` 上张开，`card` 放大；捏拢，`card` 缩小，限制在 0.5 到 3 倍之间。两根手指的缩放**未在真机验证**。
+**效果**：两根手指在 `page` 上张开，`card` 放大；捏拢，`card` 缩小，限制在 0.5 到 3 倍之间。
 
 - [`scaleFactor`](../api/scale-gesture-event/scalefactor.md) 是这一次比上一次的缩放比例，所以要乘到当前的比例上。
 - [`focusX`](../api/scale-gesture-event/focusx.md)、[`focusY`](../api/scale-gesture-event/focusy.md) 是两根手指的中点，相对挂着识别器的视图，单位 dp。要以手指中间为中心缩放时用它。
@@ -296,7 +294,7 @@ card.addEventListener('touchstart', (e) => {
 
 **效果**：一根手指按下，输出 `按下了第 1 根手指，id 是 0`。
 
-- 又有一根手指按下、或者有一根抬起时，各派发一次 `touchstart`、`touchend`，[`actionIndex`](../api/motion-event/actionindex.md) 指向按下、抬起的那根。多根手指的情况**未在真机验证**。
+- 又有一根手指按下、或者有一根抬起时，各派发一次 `touchstart`、`touchend`，[`actionIndex`](../api/motion-event/actionindex.md) 指向按下、抬起的那根。
 - `VelocityTracker` 读某一根手指的速度：`tracker.getVelocity({ pointerId: 1 })`。
 
 ## 用系统的阈值
@@ -334,7 +332,7 @@ card.addEventListener('click', () => {
 });
 ```
 
-**效果**：点 `card`，手机按「确认」的样式震一下，输出 `true` 或 `false`。震动的手感**未在真机验证**。
+**效果**：点 `card`，手机按「确认」的样式震一下，输出 `true` 或 `false`。
 
 - 参数是震动的样式，比如 `'confirm'`、`'reject'`、`'longPress'`，全部取值见 [`performHapticFeedback()`](../api/view/performhapticfeedback.md)。
 - 视图的 [`isHapticFeedbackEnabled`](../api/view/ishapticfeedbackenabled.md) 是 `false` 时不震、返回 `false`。

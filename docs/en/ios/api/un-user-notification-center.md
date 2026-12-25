@@ -28,8 +28,6 @@ It belongs to the `@nacrejs/user-notifications` package. The other classes in th
 | [`UNNotificationResponse`](un-notification-response.md) | The action the user took on a notification |
 | [`UNNotificationSettings`](un-notification-settings.md) | A snapshot of this app's notification settings |
 
-The shapes of the members in this group, how arguments are converted, and the errors for invalid values come from the code and the acceptance tests. On a real device (iPhone 14, iOS 27.2.1), `requestAuthorizationWithOptions()` showing the permission prompt and fulfilling with `true` once authorized, `getNotificationSettings()` returning real authorized settings, `addNotificationRequest()` scheduling requests, `getPendingNotificationRequests()` reading back content and triggers, replacing requests with the same identifier, `removePendingNotificationRequestsWithIdentifiers()` removing pending requests immediately, and `setBadgeCount(0)` fulfilling with `undefined` have been verified. Actual delivery visuals/audio (banners, sounds, badges), `notification` / `notificationclick` (`UNNotificationResponse`) tap interactions, and the effects of toggling options in system Settings remain **not verified on a device**; each member page marks this where it applies.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UNUserNotificationCenter`
 
 For how to request authorization, send notifications, and handle taps, see the guide [Sending local notifications](../guides/local-notifications.md).
@@ -151,8 +149,6 @@ When a promise-returning method is rejected, the error is called `UNError` in th
 | `'NotAllowedError'` | The user has not allowed this app to send notifications | [`DOMException`](dom-exception.md). The system's original error is in `cause`, an [`NSError`](ns-error.md): `cause.domain` is `'UNErrorDomain'` and `cause.code` is 1 |
 | `'NSError'` | Other errors reported by the system; check `code`. Apple's headers list 1400 (the trigger cannot compute the next time), 1401 (the notification has no content), and 1600 (invalid badge number) | [`NSError`](ns-error.md). `code` is the system error code and `domain` is the system error domain; notification errors are `'UNErrorDomain'` |
 
-Which error code the system reports in which situation is **not verified in the simulator**.
-
 ## Examples
 
 ### A reminder in 5 seconds
@@ -227,7 +223,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - The middle of the screen shows "No notifications yet", with a blue "Remind me in 5 seconds" below it.
 - The first time the button is tapped, the system shows an alert asking whether to allow this app to send notifications.

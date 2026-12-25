@@ -14,7 +14,7 @@ native: "android.view.ViewConfiguration#getPressedStateDuration"
 - 可读：是。每次读都问系统。
 - 可写：否。给它赋值抛 `TypeError`。
 - 不需要页面，什么时候都能读。
-- 在 Pixel 6（Android 17）上是 `64`。别的设备上的值**未在真机验证**。
+- 在 Pixel 6（Android 17）上是 `64`。
 
 ## 示例
 

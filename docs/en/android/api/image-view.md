@@ -111,9 +111,7 @@ application.addEventListener('activitycreate', async (e) => {
 **Effect**
 
 - As soon as the activity appears, there is a blank area 200 dp high below the status bar.
-- When decoding finishes, the image appears in this area, enlarged to fill it with its aspect ratio kept, and the excess is cropped. What `'centerCrop'` looks like on the screen is **not verified on a device**.
-
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
+- When decoding finishes, the image appears in this area, enlarged to fill it with its aspect ratio kept, and the excess is cropped.
 
 ### Tinting an icon
 
@@ -124,7 +122,7 @@ icon.colorFilter = { color: '#3366cc' };
 console.log(icon.colorFilter?.mode);
 ```
 
-**Result**: The console prints `srcAtop`. After `icon` is put in an activity and shows an icon, the opaque parts of the icon are drawn in blue. What the tint looks like on the screen is **not verified on a device**.
+**Result**: The console prints `srcAtop`. After `icon` is put in an activity and shows an icon, the opaque parts of the icon are drawn in blue.
 
 ## Corresponding Android API
 

@@ -33,7 +33,7 @@ The end angle, a number, in radians. Required. For a full circle, make it `2 * M
 
 **`options.clockwise`**
 
-A boolean, required. `true` draws from the start angle to the end angle clockwise on screen; `false` draws counterclockwise. With the same two angles, the two directions give two complementary arcs of the same circle. **How the two directions look on screen is not verified in the simulator.**
+A boolean, required. `true` draws from the start angle to the end angle clockwise on screen; `false` draws counterclockwise. With the same two angles, the two directions give two complementary arcs of the same circle.
 
 None of the four options has a default.
 

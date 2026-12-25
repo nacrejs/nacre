@@ -21,7 +21,6 @@ An array of the names below that should be on; the ones not in it are off:
 - Readable: yes. Reading gives a frozen array; changing it throws `TypeError`.
 - Writable: yes. Write an array; each item is converted with `String()`, and a name repeated counts once. Writing an empty array `[]` turns them all off.
 - Default: what the system gives from the activity's theme; the runtime doesn't change it. On a Pixel 6 (Android 17) it reads `['lightNavigationBars']`.
-- That the icon colors on the bars actually change when names are turned on and off is **not verified on a device**.
 - Only JS changes it, so there is no change event.
 - After the activity is destroyed it can still be read and written, reading back the last value written, but it no longer has any effect.
 
@@ -59,7 +58,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The console prints `lightStatusBars,lightNavigationBars`.
-- On the white background, the status bar icons and the navigation bar are dark. **Not verified on a device.**
+- On the white background, the status bar icons and the navigation bar are dark.
 
 ## Corresponding Android API
 

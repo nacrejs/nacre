@@ -14,8 +14,7 @@ A string, or `null`.
 - Readable: yes. Reads back the value written in the constructor.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: no description.
-- It can be changed after the channel is created: call [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) again with the same `id` and a new `description`. **Not verified on a device.**
-- How it looks in the system settings is **not verified on a device**.
+- It can be changed after the channel is created: call [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) again with the same `id` and a new `description`.
 
 ## Examples
 

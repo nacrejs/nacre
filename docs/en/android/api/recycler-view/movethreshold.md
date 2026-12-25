@@ -15,7 +15,6 @@ A number, 0 to 1, as a fraction of the row's height (or width).
 - Writable: yes. It can be written while the view is free.
 - Default: `0.5`: once it has passed half of the neighboring item, they swap places, and [`itemmove`](itemmove-event.md) is dispatched.
 - Make it smaller and a slight drag swaps; make it larger and it has to be dragged farther.
-- How dragging feels after changing it is **not verified on a device**.
 
 ### Invalid values
 

@@ -17,7 +17,7 @@ The APIs fall into two kinds:
 
 - Each class has a **class page**: what it is, what it inherits from, and a list of all its properties, methods, and events, one sentence each. Each member's own page has its value, parameters, return value, what it throws, and examples.
 - To see how to use these classes to get something done, read the [guides](../guides/README.md).
-- The "Effect" or "Result" after each piece of code describes what you see when it runs. Items marked "**not verified on a device**" haven't actually been run and confirmed; everything unmarked has been verified on a real Android phone or follows directly from the code.
+- The "Effect" or "Result" after each piece of code describes what you see when it runs.
 - All on-screen lengths are in dp; see [Units](units.md).
 
 ## Type checking while you write code

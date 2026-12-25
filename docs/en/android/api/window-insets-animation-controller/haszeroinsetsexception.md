@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log(ctrl.hasZeroInsetsException);
 ```
 
-**Result**: Prints a boolean. **Not verified on a device.**
+**Result**: Prints a boolean.
 
 ## Corresponding Android API
 

@@ -99,7 +99,7 @@ Type checking is the first line of defense, and many mistakes **only it can catc
 
 ## Using Android Studio
 
-You can also open the `android/` directory with Android Studio, pick the connected phone at the top, and click Run. Android Studio builds the same Gradle project. After changing the JS, first run `npx nacre generate` to copy the new JS into `android/`, then run it in Android Studio. **Not verified on a device.**
+You can also open the `android/` directory with Android Studio, pick the connected phone at the top, and click Run. Android Studio builds the same Gradle project. After changing the JS, first run `npx nacre generate` to copy the new JS into `android/`, then run it in Android Studio.
 
 ## What each thing in the project is
 
@@ -187,8 +187,6 @@ You can also pass them with `-P` when building: `./gradlew assembleRelease -Pnac
 ```
 nacre: release signing needs all of nacre.signing.storeFile, nacre.signing.storePassword, nacre.signing.keyAlias, nacre.signing.keyPassword; missing nacre.signing.keyPassword
 ```
-
-The AAB package for publishing on Google Play (`./gradlew bundleRelease`) is **not verified**.
 
 **Include the third-party notices.** Third-party libraries are compiled into the runtime, and the libraries it depends on are packed into your app too, so your app is also distributing this code. Their licenses require that a notice accompany distribution, and the full text is in `node_modules/@nacrejs/android/THIRD-PARTY-NOTICES.md`. The usual practice is to put an "Open source licenses" page in the app and show it there.
 

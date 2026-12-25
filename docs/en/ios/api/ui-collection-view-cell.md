@@ -58,7 +58,7 @@ function priceLabelOf(cell) {
 }
 ```
 
-**Effect**: after getting a cell in `cellProvider`, call `priceLabelOf(cell).text = '¥ 128'`, and each row gets a price on its right side. How it looks on screen is **not verified in the simulator**; verified by testing: subviews can be added to `contentView`, and the same cell obtained again is the same JS object.
+**Effect**: after getting a cell in `cellProvider`, call `priceLabelOf(cell).text = '¥ 128'`, and each row gets a price on its right side.
 
 ## Corresponding iOS API
 

@@ -27,7 +27,7 @@ if (typeof seen === 'number' && seen < application.versionCode) {
 application.storage.set('lastVersionCode', application.versionCode);
 ```
 
-**Result**: The first time the app starts after an upgrade, the console prints `Just upgraded`; it doesn't print it afterward. **Not verified on a device.**
+**Result**: The first time the app starts after an upgrade, the console prints `Just upgraded`; it doesn't print it afterward.
 
 ## Corresponding Android API
 

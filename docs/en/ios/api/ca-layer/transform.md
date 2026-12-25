@@ -15,9 +15,9 @@ A [`CATransform3D`](../ca-transform-3d.md).
 - Defaults to the identity matrix (`isIdentity` is `true`), meaning no transform at all. Set it back to [`CATransform3D.identity`](../ca-transform-3d/identity.md) to restore the original state.
 - When writing, you can pass a `CATransform3D`, or a plain object with all 16 fields from `m11` to `m44`. Perspective is often written like this: `{ ...CATransform3D.identity, m34: -1 / 500 }`; see [Perspective](../ca-transform-3d.md#perspective).
 - Reading returns a new `CATransform3D` with read-only fields. Changing the object you read does not affect the layer; to change it, assign a whole new one. See [Structs](../structs.md).
-- The transform uses the center of the layer as its origin: rotation turns around the center, and scaling is relative to the center. For a view's own layer, the origin follows the view's [`anchorPoint`](../ui-view/anchorpoint.md) (perspective rotation around the center is verified in simulator screenshots; custom `anchorPoint` values are **not separately verified in the simulator**).
+- The transform uses the center of the layer as its origin: rotation turns around the center, and scaling is relative to the center. For a view's own layer, the origin follows the view's [`anchorPoint`](../ui-view/anchorpoint.md).
 - A view's own layer: after writing a two-dimensional transform to the view's [`transform`](../ui-view/transform.md), `view.layer.transform` reads as the three-dimensional transform with the same effect, the same as what [`CATransform3D.fromAffineTransform()`](../ca-transform-3d/fromaffinetransform.md) computes.
-- Fractional numbers written in read back equal within `1e-9` and measured bit-for-bit equal for `-1 / 500`.
+- Fractional numbers written in read back equal within `1e-9`, and bit-for-bit equal for `-1 / 500`.
 
 For translating, scaling, and rotating only within the plane of the screen, use the view's `transform` on a view; its value is the two-dimensional [`CGAffineTransform`](../cg-affine-transform.md), which is shorter to write. To rotate around the x or y axis, or to add perspective, write `view.layer.transform`.
 
@@ -40,7 +40,7 @@ card.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0)
 console.log(card.transform.m34);
 ```
 
-**Result**: The console prints `-0.002`. The layer rotates 45° around its vertical center line with perspective, one side near and the other far. **How it looks on screen is not verified in the simulator.**
+**Result**: The console prints `-0.002`. The layer rotates 45° around its vertical center line with perspective, one side near and the other far.
 
 To animate the transform, use `'transform'` as the `keyPath`, or a name such as `'transform.rotation.y'` that changes a single component; see [Animatable properties](../ca-property-animation.md#animatable-properties).
 

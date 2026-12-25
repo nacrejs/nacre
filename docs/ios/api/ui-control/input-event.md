@@ -21,7 +21,7 @@ addEventListener('input', (event) => { })
 
 ## 什么时候派发
 
-- [`UITextField`](../ui-text-field.md) 派发。用户每输入或删除一个字符派发一次。**未在模拟器验证。**
+- [`UITextField`](../ui-text-field.md) 派发。用户每输入或删除一个字符派发一次。
 - 回调里读 `text` 得到改过之后的文字。
 - 要在文字改变之前拦住，用输入框可以取消的 [`beforeinput`](../ui-text-field/beforeinput-event.md)。
 
@@ -34,7 +34,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**效果**：用户每输入或删除一个字符，控制台输出一次当前的文字。**未在模拟器验证。**
+**效果**：用户每输入或删除一个字符，控制台输出一次当前的文字。
 
 ## 对应的 iOS API
 

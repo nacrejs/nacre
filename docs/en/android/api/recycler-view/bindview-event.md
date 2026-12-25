@@ -73,7 +73,7 @@ list.addEventListener('bindview', (e) => {
 });
 ```
 
-**Effect**: After the list is put in an activity, two items are shown, and "Pay the electric bill" has a strikethrough. `isStrikeThruText` is set every time: when a row is reused, the strikethrough left by the previous item is cleared. How the strikethrough looks on screen is **not verified on a device**.
+**Effect**: After the list is put in an activity, two items are shown, and "Pay the electric bill" has a strikethrough. `isStrikeThruText` is set every time: when a row is reused, the strikethrough left by the previous item is cleared.
 
 ## Corresponding Android API
 

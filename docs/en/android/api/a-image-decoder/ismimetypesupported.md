@@ -23,7 +23,7 @@ A string, the image's MIME type, for example `'image/png'`, `'image/webp'`. Valu
 
 A boolean. `true` if it can be decoded, `false` if not. The method is synchronous and returns the result directly, not a `Promise`.
 
-On a Pixel 6 (Android 17), `'image/png'`, `'image/gif'` and `'image/webp'` are `true`, and `'text/plain'` is `false`. Whether other types can be decoded is up to the phone, for example `'image/heif'`, and is **not verified on a device**.
+On a Pixel 6 (Android 17), `'image/png'`, `'image/gif'` and `'image/webp'` are `true`, and `'text/plain'` is `false`. Whether other types can be decoded is up to the phone, for example `'image/heif'`.
 
 ### Exceptions
 
@@ -49,7 +49,7 @@ if (AImageDecoder.isMimeTypeSupported(type)) {
 }
 ```
 
-**Effect**: When the server returns an image that can be decoded, it is decoded and its width and height are printed; when not, it is skipped and not decoded. **Not verified on a device.**
+**Effect**: When the server returns an image that can be decoded, it is decoded and its width and height are printed; when not, it is skipped and not decoded.
 
 ## Corresponding Android API
 

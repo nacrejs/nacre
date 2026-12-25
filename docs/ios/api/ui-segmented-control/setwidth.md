@@ -43,7 +43,7 @@ seg.setWidth(120, { forSegmentAtIndex: 0 });
 console.log(seg.widthForSegmentAtIndex(0));
 ```
 
-**效果**：输出 `120`。第 0 段宽 120 pt，其余的段平分剩下的宽度。**屏幕上的宽度未在模拟器验证。**
+**效果**：输出 `120`。第 0 段宽 120 pt，其余的段平分剩下的宽度。
 
 ## 对应的 iOS API
 

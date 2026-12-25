@@ -13,7 +13,7 @@ A number, unitless.
 
 - Readable and writable.
 - Defaults to `10`.
-- Can't be negative. The behavior with a negative value is **not verified in the simulator**.
+- Can't be negative.
 - Changing it changes [`settlingDuration`](settlingduration.md), [`perceptualDuration`](perceptualduration.md), and [`bounce`](bounce.md) accordingly.
 
 ### Invalid values

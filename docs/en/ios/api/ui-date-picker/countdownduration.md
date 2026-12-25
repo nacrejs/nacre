@@ -19,7 +19,7 @@ A number, in seconds.
 
 ### Observing changes
 
-[`change`](../ui-control/change-event.md) fires when the user turns the wheels. **Not verified in the simulator.**
+[`change`](../ui-control/change-event.md) fires when the user turns the wheels.
 
 ### Invalid values
 
@@ -40,7 +40,7 @@ timer.addEventListener('change', () => {
 });
 ```
 
-**Effect**: Two columns of wheels, hours and minutes, stopped at 0 hours 5 minutes. Turn them to 1 hour 30 minutes and the console prints `chose 90 minutes`. **Not verified in the simulator.**
+**Effect**: Two columns of wheels, hours and minutes, stopped at 0 hours 5 minutes. Turn them to 1 hour 30 minutes and the console prints `chose 90 minutes`.
 
 ## Corresponding iOS API
 

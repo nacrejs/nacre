@@ -57,7 +57,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: At the top-left of the activity, 16 dp from both edges, is a light blue square of 48 × 48 dp, and the text "Someone" is 12 dp to its right, aligned to the square's top and bottom edges, so it is vertically centered in the square's height. Part of the square may be under the status bar; to avoid that, see [Avoiding the system bars and the cutout](../../guides/window-insets.md). How it looks on the screen is **not verified on a device**.
+**Effect**: At the top-left of the activity, 16 dp from both edges, is a light blue square of 48 × 48 dp, and the text "Someone" is 12 dp to its right, aligned to the square's top and bottom edges, so it is vertically centered in the square's height. Part of the square may be under the status bar; to avoid that, see [Avoiding the system bars and the cutout](../../guides/window-insets.md).
 
 ## Corresponding Android API
 

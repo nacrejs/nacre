@@ -25,7 +25,7 @@ When a scroll view won't scroll, nothing is printed to the console. First call `
 | `contentSize` reads | Cause | Fix |
 | --- | --- | --- |
 | `(0, 0)`, and nothing inside is displayed | The container holding the content didn't set `translatesAutoresizingMaskIntoConstraints` to `false` | Add that line for the container. See [Common reason content doesn't show](#content-doesnt-show) |
-| `0` in one direction, or doesn't change with the content | Constraints don't pin down the content area's size. Commonly the container is aligned with `contentLayoutGuide` only on the top, left, and right, missing the bottom. **Not verified in the simulator** | Align all four edges of the container with `contentLayoutGuide`, and give the content inside the container a definite height |
+| `0` in one direction, or doesn't change with the content | Constraints don't pin down the content area's size. Commonly the container is aligned with `contentLayoutGuide` only on the top, left, and right, missing the bottom | Align all four edges of the container with `contentLayoutGuide`, and give the content inside the container a definite height |
 | No larger than the width and height of `bounds` | The content simply doesn't extend beyond the visible area | This is normal. To let it be pulled a little anyway, see [Letting little content be pulled](#letting-little-content-be-pulled) |
 
 Also, when `isScrollEnabled` is `false`, the user can't drag it either.
@@ -90,8 +90,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A thin indicator appears on the right while scrolling and disappears when it stops.
 - It can't be dragged left or right.
 
-This code hasn't been run as a whole in the simulator. The same structure (a vertical stack view inside a scroll view, with the same five constraints between the stack and the two guides) has been run in the acceptance tests, asserting that the content area's height equals the sum of the line heights plus spacing and that its width equals the visible area's width. The dragging, momentum, bounce, and indicator listed above are the system's default behavior, checked by swiping by hand during acceptance.
-
 The four steps are: create the scroll view, create the container for the content, add the content, and use constraints to specify sizes. For the "content area" and "visible area" in step 4, see [Three basic concepts](../api/ui-scroll-view.md#three-basic-concepts).
 
 The lines of text have no constraints of their own; the stack view arranges their positions and sizes. `column` has no height set; its height is the height of 40 lines plus 39 spacings, and the content area's height follows it.
@@ -137,7 +135,7 @@ scroller.addEventListener('scroll', () => {
 });
 ```
 
-**Effect**: When the content is scrolled to within 100 pt of the bottom, the console prints `Reached the bottom`. It prints again on every `scroll` as scrolling continues, so when using it to trigger "load the next page", keep your own "loading" flag to avoid triggering repeatedly. **Not verified in the simulator.**
+**Effect**: When the content is scrolled to within 100 pt of the bottom, the console prints `Reached the bottom`. It prints again on every `scroll` as scrolling continues, so when using it to trigger "load the next page", keep your own "loading" flag to avoid triggering repeatedly.
 
 `adjustedContentInset.bottom` is subtracted because the system may have added space below the content (see [Safe area](../api/ui-scroll-view.md#safe-area)), and that space isn't content. The margin (100 pt here) starts loading before the user actually sees the bottom.
 
@@ -166,7 +164,7 @@ const top = -scroller.adjustedContentInset.top;
 scroller.setContentOffset(new CGPoint(0, top), { animated: true });
 ```
 
-**Effect**: It scrolls smoothly back to the very top. **Not verified in the simulator.**
+**Effect**: It scrolls smoothly back to the very top.
 
 The top isn't necessarily `0`. With a safe area the system adds space above, and the top corresponds to a negative number, so subtract `adjustedContentInset.top`.
 
@@ -179,7 +177,7 @@ const rect = target.convertRect(target.bounds, { toView: scroller });
 scroller.scrollRectToVisible(rect, { animated: true });
 ```
 
-**Effect**: It scrolls the shortest distance so that line 30 appears fully on screen. If it is already fully visible, nothing happens. **Not verified in the simulator.**
+**Effect**: It scrolls the shortest distance so that line 30 appears fully on screen. If it is already fully visible, nothing happens.
 
 The rectangle `scrollRectToVisible()` wants is relative to the content area's top-left corner. When `target` is a direct subview of the scroll view, you can pass `target.frame` directly. Here `target` is inside the stack view, so it is converted with `convertRect()`.
 
@@ -201,7 +199,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: Content is laid out from left to right and can be dragged left and right, but not up and down. **Not verified in the simulator.**
+**Effect**: Content is laid out from left to right and can be dragged left and right, but not up and down.
 
 The rule: in whichever direction the size equals the visible area, that direction can't scroll.
 
@@ -227,7 +225,7 @@ for (const card of cards) {
 
 **Effect**: After each swipe and release, it stops where one card exactly fills the screen, never between two cards.
 
-Calculate the current page when scrolling stops. If the content has already stopped at release, there is no `decelerateend` (**not verified in the simulator**), so listen for both events:
+Calculate the current page when scrolling stops. If the content has already stopped at release, there is no `decelerateend`, so listen for both events:
 
 ```js
 function reportPage() {
@@ -239,8 +237,6 @@ scroller.addEventListener('dragend', () => {
   if (!scroller.isDecelerating) reportPage();
 });
 ```
-
-**This carousel example is not verified in the simulator.**
 
 ## Stopping on whole rows
 
@@ -254,7 +250,7 @@ scroller.addEventListener('beforedragend', (e) => {
 });
 ```
 
-**Effect**: after every drag and release, the content stops at a position where `contentOffset.y` is a multiple of 80. When the system computes a stop at 123, the content stops at 160. The position handed back to the system is verified in the acceptance suite; how the content slides there is **not verified with a real finger**.
+**Effect**: after every drag and release, the content stops at a position where `contentOffset.y` is a multiple of 80. When the system computes a stop at 123, the content stops at 160.
 
 - Round the position the system computed, not the current `contentOffset`. The computed position already accounts for the velocity at release: the harder the flick, the farther it stops.
 - When each page is exactly the size of the visible area, use `isPagingEnabled` from the previous section; no listener is needed.
@@ -268,9 +264,9 @@ scroller.addEventListener('dragend', () => console.log('Released'));
 scroller.addEventListener('decelerateend', () => console.log('Fully stopped'));
 ```
 
-**Effect**: When the user drags and releases, it prints `Drag began`, `Released`, then `Fully stopped` (the measured order).
+**Effect**: When the user drags and releases, it prints `Drag began`, `Released`, then `Fully stopped`.
 
-If the finger has no velocity at release, the content doesn't keep gliding, so there is no `Fully stopped` (**not verified in the simulator**). To detect this:
+If the finger has no velocity at release, the content doesn't keep gliding, so there is no `Fully stopped`. To detect this:
 
 ```js
 scroller.addEventListener('dragend', () => {
@@ -297,14 +293,14 @@ photoScroller.maximumZoomScale = 4;
 page.view.addSubview(photoScroller);
 ```
 
-**Effect**: spreading two fingers on the teal area zooms it in, up to 4 times; when zoomed in you can drag to see each part; pinching back shrinks it to its original size. Pinching is **not verified in the simulator**.
+**Effect**: spreading two fingers on the teal area zooms it in, up to 4 times; when zoomed in you can drag to see each part; pinching back shrinks it to its original size.
 
 When zooming doesn't work, check these two:
 
 - **`viewForZooming` isn't set.** It defaults to `null`: the scroll view doesn't zoom, a pinch does nothing, and `setZoomScale()` has no effect either.
 - **`minimumZoomScale` and `maximumZoomScale` are both the default `1`.** The range is a single point, so nothing can zoom.
 
-While zooming, the system resizes `photo` directly and sets `contentSize` to the zoomed size; there is nothing to compute yourself (verified by testing).
+While zooming, the system resizes `photo` directly and sets `contentSize` to the zoomed size; there is nothing to compute yourself.
 
 To zoom from code, for example on a double tap:
 
@@ -312,7 +308,7 @@ To zoom from code, for example on a double tap:
 photoScroller.setZoomScale(2, { animated: true });
 ```
 
-**Effect**: animates to twice the size (verified by testing). To zoom in on one part, use [`zoomToRect()`](../api/ui-scroll-view/zoomtorect.md): pass a rectangle on `photo`, and it zooms until that rectangle fills the visible area.
+**Effect**: animates to twice the size. To zoom in on one part, use [`zoomToRect()`](../api/ui-scroll-view/zoomtorect.md): pass a rectangle on `photo`, and it zooms until that rectangle fills the visible area.
 
 ## Knowing how far it is zoomed
 
@@ -325,7 +321,7 @@ photoScroller.addEventListener('zoomend', () => {
 });
 ```
 
-**Effect**: logs the current scale while zooming; when a pinch or an animated zoom ends, logs `Stopped at` and the final scale (animated zooms verified by testing; pinching **not verified in the simulator**). A non-animated `setZoomScale()` fires only `zoom`, with no `zoomend`.
+**Effect**: logs the current scale while zooming; when a pinch or an animated zoom ends, logs `Stopped at` and the final scale. A non-animated `setZoomScale()` fires only `zoom`, with no `zoomend`.
 
 ## Disabling scrolling
 
@@ -351,7 +347,7 @@ When the content doesn't extend beyond the visible area, it can't be dragged by 
 scroller.alwaysBounceVertical = true;
 ```
 
-**Effect**: When the content is less than one screen, it can still be pulled a little up and down, and springs back on release. **Not verified in the simulator.**
+**Effect**: When the content is less than one screen, it can still be pulled a little up and down, and springs back on release.
 
 ## Hiding the scroll indicator
 
@@ -367,7 +363,7 @@ scroller.showsVerticalScrollIndicator = false;
 scroller.contentInset = new UIEdgeInsets(20, 0, 80, 0);   // Top, left, bottom, right
 ```
 
-**Effect**: The content gets 20 pt of extra space at the top and 80 pt at the bottom, and the space scrolls with the content. When there is a floating button at the bottom, use it to keep the last line from being covered. **Not verified in the simulator.**
+**Effect**: The content gets 20 pt of extra space at the top and 80 pt at the bottom, and the space scrolls with the content. When there is a floating button at the bottom, use it to keep the last line from being covered.
 
 All four fields must be given; you can also write a plain object `{ top: 20, left: 0, bottom: 80, right: 0 }`. A missing field throws `TypeError`.
 
@@ -396,8 +392,6 @@ field.addEventListener('focus', () => {
 
 **Effect**: When the keyboard appears, the scroll view's visible area shrinks to above the keyboard, with no content under the keyboard. When the text field gains focus it scrolls into the visible area. When the keyboard hides, the visible area is restored. No keyboard events need to be listened for, and no keyboard height needs to be calculated.
 
-Constraining "a view's bottom edge to the top edge of `keyboardLayoutGuide`" has been asserted in the acceptance tests for its position while the keyboard is hidden. The effect when the keyboard appears and the scrolling into the visible area are **not verified in the simulator**.
-
 For `keyboardLayoutGuide`, see [Auto Layout](../api/ui-keyboard-layout-guide.md); for text fields, see [Building a text field](text-fields.md).
 
 ## Dismissing the keyboard when the list is dragged
@@ -415,7 +409,7 @@ column.insertArrangedSubview(field, { atIndex: 0 });
 scroller.keyboardDismissMode = 'onDrag';
 ```
 
-**Effect**: Tapping the text field brings up the keyboard. As soon as a finger starts dragging on the scroll view, the keyboard is dismissed, and the text field ends editing and fires `blur`. **Not verified in the simulator**; the acceptance tests verify that this property can be written and read back on a scroll view.
+**Effect**: Tapping the text field brings up the keyboard. As soon as a finger starts dragging on the scroll view, the keyboard is dismissed, and the text field ends editing and fires `blur`.
 
 This property dismisses whatever keyboard is currently shown, regardless of whether the text field being edited is a subview of the scroll view.
 
@@ -437,7 +431,7 @@ box.backgroundColor = UIColor.systemRedColor;
 scroller.addSubview(box);
 ```
 
-**Effect**: A 400 × 800 pt scrolling area that can scroll down 2200 pt (3000 minus 800). Near the bottom you see a red square. **Not verified in the simulator.**
+**Effect**: A 400 × 800 pt scrolling area that can scroll down 2200 pt (3000 minus 800). Near the bottom you see a red square.
 
 ## Content doesn't show
 
@@ -448,9 +442,6 @@ scroller.addSubview(box);
 This property defaults to `true`, meaning "position this view by its `frame`". The container's `frame` defaults to 0 × 0, so the system pins it to zero size, and the content area becomes zero too. Every view positioned with constraints needs it set to `false`.
 
 `addArrangedSubview()` sets it automatically for the subviews it adds, but not for the container itself. When the scroll view itself is positioned with constraints, it needs this line too.
-
-This was measured in the simulator: the system prints nothing.
-
 
 ## See also
 

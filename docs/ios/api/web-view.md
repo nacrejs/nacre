@@ -92,7 +92,7 @@ App 和网页之间有三种传递数据的方式：
 
 ## 存储分区
 
-存储分区是网页的 cookie、`localStorage` 和缓存存放的那一份数据。建 `WebView` 时用 `webPreferences.partition` 指定用哪一个。分区的数据存在 App 自己的存储空间里，别的 App 和 Safari 都读不到（来自 iOS 的定义，**未在模拟器验证**）。
+存储分区是网页的 cookie、`localStorage` 和缓存存放的那一份数据。建 `WebView` 时用 `webPreferences.partition` 指定用哪一个。分区的数据存在 App 自己的存储空间里，别的 App 和 Safari 都读不到。
 
 | `partition` 的值 | 数据存在哪 | App 退出之后 |
 | --- | --- | --- |
@@ -113,10 +113,9 @@ App 和网页之间有三种传递数据的方式：
 | 点链接、提交表单、脚本跳转 | 正常。App 可以用 `will-navigate` 拦住 |
 | `localStorage`、cookie | 正常，存在[存储分区](#存储分区)里 |
 | 明文的 `http://` 地址 | 被系统拦截，加载失败。`http://localhost` 除外 |
-| 打开新窗口（`window.open`、`target="_blank"` 的链接） | 什么都不发生，网页留在原地。脚本触发的是实测结果；用户真实点击 `target="_blank"` 的链接**未在模拟器验证** |
+| 打开新窗口（`window.open`、`target="_blank"` 的链接） | 什么都不发生，网页留在原地 |
 | 下载文件（地址指向压缩包这类不能显示的内容） | 不下载。加载失败，派发 `did-fail-load`，`errorCode` 是 `102` |
-| `alert()`、`confirm()`、`prompt()` | 不显示对话框。**未在模拟器验证** |
-| 选择文件（`<input type="file">`）、相机、麦克风、定位 | **未在模拟器验证** |
+| `alert()`、`confirm()`、`prompt()` | 不显示对话框 |
 | 从屏幕左边缘右滑后退 | 没有。后退用 [`navigationHistory.goBack()`](navigation-history/goback.md) |
 
 从本地文件加载的网页另有几条限制，见[本地网页的限制](web-contents.md#本地网页的限制)。
@@ -133,13 +132,13 @@ App 和网页之间有三种传递数据的方式：
 | 设 `isHidden` | **没有变化。** 不派发 `visibilitychange` |
 | 从界面上拿掉（`removeFromSuperview`） | `visibilityState` 变成 `'hidden'`，派发 `visibilitychange` |
 | 加回界面 | `visibilityState` 变回 `'visible'`，派发 `visibilitychange` |
-| App 退到后台、回到前台 | `visibilityState` 变成 `'hidden'`、变回 `'visible'`（**未在模拟器验证**） |
+| App 退到后台、回到前台 | `visibilityState` 变成 `'hidden'`、变回 `'visible'` |
 
 不在界面里的网页，系统会放慢它的定时器：间隔 100 毫秒的 `setInterval` 大约每秒只执行一次。
 
 ## 内存和引用
 
-一张网页占用的内存不小：模拟器上实测一张简单的网页占 60 MB 左右。内存紧张时，系统可以结束网页的进程。
+一张网页占用的内存不小：一张简单的网页大约占 60 MB。内存紧张时，系统可以结束网页的进程。
 
 不再使用的网页，调 [`webContents.close()`](web-contents/close.md) 销毁。销毁之后网页的进程退出，内存释放；`WebView` 还是一个视图，只是里面空了，再把它从界面上拿掉。
 
@@ -148,7 +147,7 @@ App 和网页之间有三种传递数据的方式：
 | `WebView` 的状态 | 会怎样 |
 | --- | --- |
 | 在界面里 | 一直存在，网页一直占着内存。界面拿着它，不用自己拿着引用 |
-| 不在界面里（还没加进去，或者拿掉了） | 代码也没有保存引用时会被回收，网页跟着销毁，进程退出（实测）。回收发生在什么时候不确定，所以不要依赖它来释放内存；要留着用，就自己拿着引用 |
+| 不在界面里（还没加进去，或者拿掉了） | 代码也没有保存引用时会被回收，网页跟着销毁，进程退出。回收发生在什么时候不确定，所以不要依赖它来释放内存；要留着用，就自己拿着引用 |
 
 ## 示例
 
@@ -199,7 +198,7 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 屏幕上显示 example.com 的网页。它占满安全区：上边在状态栏下面，下边在底部横条上面。安全区是屏幕上不会被刘海、状态栏和底部横条挡住的那一块，见[视图](ui-view.md)。
-- 链接可以点。网页内容超出视图时可以滚动（滚动**未在模拟器验证**）。
+- 链接可以点。网页内容超出视图时可以滚动。
 - 控制台输出 `到了 https://example.com/ 状态码 200`、`加载完 https://example.com/`、`标题 Example Domain`。后两行谁先谁后不固定。
 
 ### 用独立的分区

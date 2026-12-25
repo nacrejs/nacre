@@ -18,7 +18,6 @@ native: UIActivityViewController.allowsProminentActivity
 
 - 可读，可写。
 - 默认值是 `true`。
-- 两种取值在屏幕上的效果**未在模拟器验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ## 示例

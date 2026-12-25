@@ -12,7 +12,7 @@ The read-only **`helpString`** property is a line the system gives the user: it 
 A string.
 
 - Read-only. Assigning to it throws `TypeError`.
-- In events the runtime dispatches, it is the system's own words; `''` when the system gave none. The actual text is **not verified on a device.**
+- In events the runtime dispatches, it is the system's own words; `''` when the system gave none.
 - When creating one with [`new`](constructor.md) without it, it is `''`; given `null`, it is `''` too.
 - To do different things in different cases, look at [`helpCode`](helpcode.md), not at this line: it changes with the phone's language.
 

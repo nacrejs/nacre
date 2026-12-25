@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log('Hidden keyboard bottom', ctrl.hiddenStateInsets.bottom);
 ```
 
-**Result**: Prints `0`. **Not verified on a device.**
+**Result**: Prints `0`.
 
 ## Corresponding Android API
 

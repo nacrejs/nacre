@@ -27,14 +27,13 @@ native: AVCaptureSession.sessionPreset
 | `'inputPriority'` | 会话不定画质，由摄像头当前的格式决定 |
 
 - 可读，可写。
-- 默认值是 `'high'`（实测）。
+- 默认值是 `'high'`。
 - 一个档位能不能用，取决于会话里接的摄像头和输出。写之前用 [`canSetSessionPreset()`](cansetsessionpreset.md) 问。
 - 只有 App 自己写时它才变，所以没有变化事件。
-- 各档位在取景图层里的样子**未在真机验证**。
 
 ### 写错时
 
-- 写入表里没有的名字：不抛异常，控制台输出一条警告，列出全部可用的值，`sessionPreset` 保持原来的值（实测）。
+- 写入表里没有的名字：不抛异常，控制台输出一条警告，列出全部可用的值，`sessionPreset` 保持原来的值。
 - 写入表里有、但现在不能用的档位（`canSetSessionPreset()` 是 `false`）：抛 `TypeError`，信息是 `sessionPreset "…" is not supported by this session's current inputs and outputs`，值不变。
 
 ## 示例
@@ -47,7 +46,7 @@ if (session.canSetSessionPreset('medium')) {
 console.log(session.sessionPreset);
 ```
 
-**结果**：输出 `medium`（实测）。
+**结果**：输出 `medium`。
 
 ## 对应的 iOS API
 

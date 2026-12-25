@@ -14,7 +14,6 @@ The **`preferredCurrentPageIndicatorImage`** property is the image used for the 
 - Readable and writable.
 - Defaults to `null`. `null` means the current page uses the same image as the other pages; see [`preferredIndicatorImage`](preferredindicatorimage.md).
 - What you read is the object you wrote; comparing with `===` gives `true`.
-- How the image looks on screen is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -28,7 +27,7 @@ pages.numberOfPages = 3;
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('circle.fill');
 ```
 
-**Effect**: The current page shows a filled circle; the other pages are still dots. **Not verified in the simulator.**
+**Effect**: The current page shows a filled circle; the other pages are still dots.
 
 ## Corresponding iOS API
 

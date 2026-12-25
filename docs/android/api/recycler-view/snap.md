@@ -21,7 +21,6 @@ native: "androidx.recyclerview.widget.SnapHelper#attachToRecyclerView"
 - 可写：是。视图自由时也能写。
 - 默认值：`'none'`。
 - 列表的中线从内边距里面算起。
-- `'page'` 时格子比列表小，停下时那一项对齐在哪里**未在真机验证**。
 - 停在了第几项，在 [`scrollstatechange`](scrollstatechange-event.md) 报告 `scrollState` 变成 `'idle'` 时读 [`snapPosition`](snapposition.md)。
 - 用代码滚（`smoothScrollBy()`）停下时也一样对齐。
 

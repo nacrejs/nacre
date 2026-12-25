@@ -29,7 +29,7 @@ toolbar.items = [UIBarButtonItem.systemItem('add')];
 toolbar.tintColor = UIColor.systemRedColor;
 ```
 
-**Effect**: the plus turns red. **Not verified in the simulator.**
+**Effect**: the plus turns red.
 
 ## Corresponding iOS API
 

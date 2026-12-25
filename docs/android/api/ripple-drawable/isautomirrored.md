@@ -17,7 +17,6 @@ native: "android.graphics.drawable.LayerDrawable#setAutoMirrored"
 - `true`：视图的 [`layoutDirection`](../view/layoutdirection.md) 算出来是从右往左时（写了 `'rtl'`，或者跟着从右往左写的系统语言），左右翻过来画；从左往右时照原样画。
 - `false`：不管方向，都照原样画。
 - 只有 JS 自己会改它，所以没有变化事件。
-- 翻转在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

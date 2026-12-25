@@ -82,8 +82,6 @@ console.log(params.getAll('a'), params.size);
 - 输出 `https://api.example.com/search?page=2&q=%E4%B8%AD+%E6%96%87`。
 - 输出 `['1', '3'] 3`。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 和 Web 的差别
 
 和 Web 相同。

@@ -69,7 +69,7 @@ console.log(manager.getNotificationChannel('promotions')?.importance);
 
 - 控制台输出 `high content://settings/system/notification_sound`：没写 `sound` 时用系统的通知提示音。
 - 接着输出 `low`。
-- 系统设置里本 App 的通知设置下出现「订单」「活动」两个渠道。**设置界面的样子未在真机验证。**
+- 系统设置里本 App 的通知设置下出现「订单」「活动」两个渠道。
 
 ## 对应的 Android API
 

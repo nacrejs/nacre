@@ -12,7 +12,7 @@ The **`string`** property is the first piece of text on the clipboard. Reading i
 A string or `null`.
 
 - Readable and writable.
-- When the clipboard has several pieces of text, it reads the first one; read all of them from [`strings`](strings.md). Reads `null` when there is no text on the clipboard. Reads `null` when the clipboard holds only an image; **not verified in the simulator**.
+- When the clipboard has several pieces of text, it reads the first one; read all of them from [`strings`](strings.md). Reads `null` when there is no text on the clipboard, or when the clipboard holds only an image.
 - Writing a piece of text replaces the existing content of the clipboard. Writing needs no user consent and shows no system prompt. Once the assignment line has run, the text is on the clipboard.
 - Writing `null` clears the clipboard: afterward `string` reads `null` and [`hasStrings`](hasstrings.md) is `false`. It clears all the content of this clipboard; on the system clipboard, that includes content the user copied in another app.
 - Every write (including writing `null`) increases [`changeCount`](changecount.md) and fires the [`change`](change-event.md) event. There is no event when another app changes the content; see [`changeCount`](changecount.md).

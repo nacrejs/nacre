@@ -48,7 +48,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: After the first layout, the console prints `true`, followed by `panel`'s distance from the top edge of the activity and the activity's width, in dp. When rotating the screen or split screen changes the activity's size, the new values are printed again. The rotation and split-screen cases are **not verified on a device**.
+**Result**: After the first layout, the console prints `true`, followed by `panel`'s distance from the top edge of the activity and the activity's width, in dp. When rotating the screen or split screen changes the activity's size, the new values are printed again.
 
 ```js
 const square = new View();
@@ -60,7 +60,7 @@ square.addEventListener('layoutchange', () => {
 });
 ```
 
-**Effect**: After `square` is put into a vertical `LinearLayout`, its height follows its width and it is a square. After the first layout the height is changed to the width, and laying out again produces a second event; width and height are equal by then, nothing is changed again, and the events stop. **Not verified on a device.**
+**Effect**: After `square` is put into a vertical `LinearLayout`, its height follows its width and it is a square. After the first layout the height is changed to the width, and laying out again produces a second event; width and height are equal by then, nothing is changed again, and the events stop.
 
 ## Corresponding Android API
 

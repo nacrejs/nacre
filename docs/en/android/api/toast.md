@@ -67,7 +67,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Tapping "Save" shows a line reading "Saved" on screen, which goes away after about 2 seconds. Tapping several times quickly shows the toasts one after another. The position and look of the toast are **not verified on a device**.
+**Effect**: Tapping "Save" shows a line reading "Saved" on screen, which goes away after about 2 seconds. Tapping several times quickly shows the toasts one after another.
 
 ### Do the next thing after the toast goes away
 

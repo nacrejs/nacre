@@ -24,7 +24,6 @@ native: "android.widget.TextView#setLineBreakWordStyle"
 - 默认值：`'none'`。
 - 支不支持按词组换行，看文字的语言：[`textLocales`](textlocales.md) 写的语言，没写时是系统的语言。
 - `'auto'` 在 Android 13、14 上没有，写它算写错。
-- 除了 `'none'`、`'phrase'`，各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

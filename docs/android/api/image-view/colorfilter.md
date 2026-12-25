@@ -36,7 +36,6 @@ native: "android.widget.ImageView#setColorFilter"
 - 写 `null` 去掉上色。
 - 只作用于 [`drawable`](drawable.md)，不影响视图的背景。
 - 同一个动图用在好几个 `ImageView` 上时，每个 `ImageView` 的 `colorFilter` 各管各的。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

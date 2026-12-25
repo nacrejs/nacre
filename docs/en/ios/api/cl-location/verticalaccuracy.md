@@ -26,7 +26,7 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**Effect**: When the altitude was measured, prints the altitude and its error, such as `Altitude 45 ± 3 m`. **Not verified in the simulator.**
+**Effect**: When the altitude was measured, prints the altitude and its error, such as `Altitude 45 ± 3 m`.
 
 ## Corresponding iOS API
 

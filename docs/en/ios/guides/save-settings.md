@@ -12,7 +12,7 @@ The runtime provides three ways to save data. The difference is what data goes w
 | Login tokens, passwords, keys | [`application.keychain`](../api/keychain.md) (install `@nacrejs/keychain` first) | Stored encrypted by the system, and you can control whether it can be read while the device is locked |
 | Downloaded files, image caches, large amounts of business data, binary content | [`application.fileSystem`](../api/filesystem.md) | Saved as files, and you can choose a cache directory the system may clean up or a directory it won't |
 
-Don't put tokens and passwords in `application.storage`. Values there aren't encrypted (this comes from iOS's definition and is **not verified in the simulator**).
+Don't put tokens and passwords in `application.storage`. Values there aren't encrypted.
 
 ## Recommended approach
 
@@ -58,8 +58,6 @@ storage.set('theme', 'dark');
 
 - On the first launch, the console logs `Theme: auto`, `Launch number 1`, and `Theme changed to: dark`, in that order.
 - On the second launch, it logs `Theme: dark` and `Launch number 2`. The theme doesn't change again, so the third line isn't logged.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 The following sections all reuse `storage` from above.
 

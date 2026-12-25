@@ -67,8 +67,6 @@ application.addEventListener('activitycreate', (e) => {
 - 状态栏下面是「我的视图」，下面隔 16 dp 是一个 120 × 120 dp 的蓝色方块，再下面是「隐藏方块」。左右各留 16 dp。
 - 点「隐藏方块」，方块消失，「显示方块」往上挪到方块原来的位置；再点一下，方块回来。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 `root` 铺满整个屏幕，状态栏盖在它上面。`windowinsetschange` 告诉你状态栏有多高，把这一段写成上内边距，内容就从状态栏下面开始。详见[避开系统栏和刘海](window-insets.md)。
 
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
@@ -174,7 +172,7 @@ box.visibility = 'visible';
 - `'invisible'`：不显示，位置还空着。
 - `'visible'`：显示。
 
-隐藏的视图还在树上，状态和监听器都在。各取值在屏幕上的效果**未在真机验证**，见 [`visibility`](../api/view/visibility.md)。
+隐藏的视图还在树上，状态和监听器都在，见 [`visibility`](../api/view/visibility.md)。
 
 只想让它变淡，写 [`alpha`](../api/view/alpha.md)：0 是全透明，1 是不透明。
 

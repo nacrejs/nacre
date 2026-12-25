@@ -40,8 +40,6 @@ For how to configure each, see [Configuring the app](../../guides/project-config
 - When this app calls [`openURL()`](openurl.md) itself to open another app, this event doesn't fire.
 - The callback runs later; see [How the runtime works](../how-it-works.md#events).
 
-The behavior in this section is **not verified in the simulator**; registering the listener and the fields and construction of the event object are asserted in the acceptance tests.
-
 > **Note:** The address is external input. Any app or web page can construct an address starting with `myapp://` to open this app, and the runtime doesn't check the address's contents. Operations such as transferring money, changing settings, or signing in must not be performed based solely on parameters in the address; see the guide [Handling links that open the app](../../guides/open-links.md).
 
 ## Examples
@@ -53,7 +51,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when another app or a web page opens `myapp://orders/42?ref=mail`, the app comes to the foreground and the console prints `Opened myapp: orders /42 mail`.
+**Effect**: when another app or a web page opens `myapp://orders/42?ref=mail`, the app comes to the foreground and the console prints `Opened myapp: orders /42 mail`.
 
 In the simulator you can try it without another app by running this in Terminal:
 

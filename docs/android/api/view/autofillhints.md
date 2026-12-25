@@ -40,7 +40,6 @@ Android 定义的名字：
 
 - 自动填充服务还认别的名字，比如 AndroidX 定义的 `'newPassword'`（注册、改密码时设的新密码）、`'smsOTPCode'`（短信验证码）。一个名字服务认不认，由服务决定。
 - 服务不看的视图写了也没用，见 [`importantForAutofill`](importantforautofill.md)。
-- 写了名字之后，服务给出什么候选、填进去什么，**未在真机验证。**
 
 ### 写错时
 
@@ -60,7 +59,7 @@ password.autofillHints = ['password'];
 console.log(JSON.stringify(account.autofillHints), Object.isFrozen(account.autofillHints));
 ```
 
-**结果**：控制台输出 `["username","emailAddress"] true`。两个输入框放进页面后，服务知道哪个填账号、哪个填密码，**未在真机验证**。
+**结果**：控制台输出 `["username","emailAddress"] true`。两个输入框放进页面后，服务知道哪个填账号、哪个填密码。
 
 ```js
 const field = new EditText();

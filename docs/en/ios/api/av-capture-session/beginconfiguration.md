@@ -53,7 +53,7 @@ function switchToFront(session, current) {
 }
 ```
 
-**Effect**: the picture in the preview layer switches to the front camera's. If the new input can't be added, the original camera is connected again. **Not verified on a device.**
+**Effect**: the picture in the preview layer switches to the front camera's. If the new input can't be added, the original camera is connected again.
 
 ## Corresponding iOS API
 

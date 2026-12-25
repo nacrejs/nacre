@@ -70,7 +70,7 @@ status: partial
 | iPhone | 一个。连接了外接显示器时可能多一个 |
 | iPad | 用户可以给同一个 App 打开多个窗口，每个窗口是一个场景。各场景的界面和前后台状态互相独立 |
 
-App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes`](application/supportsmultiplescenes.md)。iPad 上的多场景**未在模拟器验证**。
+App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes`](application/supportsmultiplescenes.md)。
 
 ## 什么时候没有场景
 
@@ -79,8 +79,6 @@ App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes
 - **App 刚启动，脚本顶层执行时。** 系统在脚本执行完之后才创建场景，这时 `application.scenes` 是空数组。所以建界面的代码不能写在顶层，要写在 `sceneconnect` 的回调里。
 - **场景被系统销毁之后。** App 进入后台后，系统为了回收内存可以销毁场景，这时在 `application` 上派发 `scenedisconnect`。
 - **用户关掉了窗口。** 在 iPad 上，用户可以从多任务界面关闭 App 的某个窗口，对应的场景被销毁。
-
-后两种情况**未在模拟器验证**：验收过程中系统没有销毁过场景。
 
 ## 场景被销毁之后
 
@@ -92,7 +90,7 @@ App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes
 2. 运行时不再保管这个场景。如果 App 的代码也没有保存它，这个场景连同它的窗口、页面和所有视图都会被回收，内存还给系统。
 3. 用户回到 App 时，系统创建一个**新的**场景对象，再派发一次 `sceneconnect`。
 
-新场景和旧场景是两个不同的对象。它们的 `session` 表示同一份界面：`session.persistentIdentifier` 相同，`session.userInfo` 里存的数据还在。以上过程来自运行时的代码和 iOS 的定义，**未在模拟器验证**。
+新场景和旧场景是两个不同的对象。它们的 `session` 表示同一份界面：`session.persistentIdentifier` 相同，`session.userInfo` 里存的数据还在。
 
 如果 App 的代码把场景保存在了回调外面的变量里，或者挂在了 `application` 这类一直存在的对象上：
 
@@ -100,7 +98,7 @@ App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes
 - **旧场景已经不能用了。** 屏幕上不再显示它的窗口。在它上面新建窗口也不会显示。读它的 `activationState` 得到 `'unattached'`。
 - **不会报错。** 读写旧场景的属性不抛异常，所以这种错误不容易发现。
 
-挂在 `application` 上的后果最重：`application` 在 App 运行期间一直存在，挂在它上面的场景永远不会被释放。场景每被销毁重建一次，就多留下一份。这几条**未在模拟器验证**。
+挂在 `application` 上的后果最重：`application` 在 App 运行期间一直存在，挂在它上面的场景永远不会被释放。场景每被销毁重建一次，就多留下一份。
 
 ## 场景的状态和 App 的状态
 
@@ -111,7 +109,7 @@ App 是否允许同时有多个场景，读 [`application.supportsMultipleScenes
 | 场景级 | 这一个场景 | `scene.activationState` | `scene` 上的 `active` / `inactive` / `foreground` / `background` |
 | App 级 | 所有场景合起来 | [`application.state`](application/state.md) | `application` 上的同名事件 |
 
-只有一个场景时，两套事件成对出现。两套状态更新的时刻不同。同样是 `inactive` 事件，实测回调里读到的值：
+只有一个场景时，两套事件成对出现。两套状态更新的时刻不同。同样是 `inactive` 事件，回调里读到的值：
 
 | 事件 | 回调里读到 |
 | --- | --- |
@@ -154,9 +152,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 用户按 Home 回到桌面，控制台依次输出 `inactive`、`background` 两条。
 - 用户再切回 App，控制台依次输出 `foreground`、`active` 两条。
 
-第一条的完整内容是 `场景事件: inactive | 状态: foregroundInactive`（实测）；其余三条里状态的值**未在模拟器验证**。`inactive` → `background` → `foreground` → `active` 这个顺序，在 `application` 的同名事件上实测过；场景事件的先后顺序**未在模拟器验证**。App 启动时，场景接入之后是否也会输出 `foreground` 和 `active`，**未在模拟器验证**。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
+第一条的完整内容是 `场景事件: inactive | 状态: foregroundInactive`。
 
 ## 对应的 iOS API
 

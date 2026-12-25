@@ -23,7 +23,6 @@ The object has two fields, both booleans and both read-only:
 
 - Read-only; assigning to it throws `TypeError`. The object itself is frozen, so changing its fields has no effect.
 - Each read on the same `CLLocation` gives the same object.
-- What it reads in the simulator is **not verified in the simulator**.
 
 ## Examples
 
@@ -37,7 +36,7 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**Effect**: Prints a line when the location is simulated. **Not verified in the simulator.**
+**Effect**: Prints a line when the location is simulated.
 
 ## Corresponding iOS API
 

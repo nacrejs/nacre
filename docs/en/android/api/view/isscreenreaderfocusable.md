@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 - Default: `false`.
 - `true`: the screen reader stops on this view and reads what is inside together. `false`: the system decides.
-- Where the screen reader actually stops and what it says is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ row.isScreenReaderFocusable = true;
 console.log(row.isScreenReaderFocusable);
 ```
 
-**Result**: The console prints `true`. After it is put in an activity, the screen reader stops once on this row and says "Salary card, $ 3,200.00". **Not verified on a device.**
+**Result**: The console prints `true`. After it is put in an activity, the screen reader stops once on this row and says "Salary card, $ 3,200.00".
 
 ## Corresponding Android API
 

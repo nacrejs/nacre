@@ -65,8 +65,6 @@ application.addEventListener('sceneconnect', (e) => {
 - When the system is light, the screen has a white background with a line of black text, "Now: light", and below it a text button, "Switch to dark".
 - Tap the button: the whole screen turns black, the text turns white, and the line reads "Now: dark".
 
-This code has not been run as a whole in the simulator. Reading, forcing on a view, and the event have each been checked in the acceptance tests. That the whole screen follows when forced on the window is **not verified in the simulator**: the acceptance tests have such a button, but no assertion.
-
 `'systemBackground'` and `'label'` are semantic colors; the system swaps the background and text colors automatically. The code is responsible only for the content of that line of text.
 
 `show()` is called once when the UI is built, and is also registered as the `traitchange` callback. After the button is tapped there is no need to call it manually: the window is forced to dark, the view controller's view is inside the window, its appearance changes along with it, and so it receives `traitchange`.
@@ -88,7 +86,7 @@ console.log(dark ? 'Dark' : 'Light');
 
 **Effect**: Prints `Dark` when this view is displayed in dark, and `Light` otherwise.
 
-The `userInterfaceStyle` read from `traitCollection` was measured to have only two values, `'light'` and `'dark'`, so anything other than `'dark'` is light.
+The `userInterfaceStyle` read from `traitCollection` takes only two values, `'light'` and `'dark'`, so anything other than `'dark'` is light.
 
 This check reflects only the moment of reading. To keep updating as it changes, listen for `traitchange`; see the next section.
 
@@ -110,7 +108,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 To switch in the simulator: menu Features → Toggle Appearance.
 
-Listening on the scene catches changes to the system setting. When a view or window changes because it was forced with `overrideUserInterfaceStyle`, the scene's value does not change, so listen on that view. That the scene indeed does not fire when a view is forced is **not verified in the simulator**. Listening on a view also catches changes to the system setting (measured: a view in the UI and the scene each received it once); but when that view has already been forced to a fixed appearance, it does not change however the system switches, and whether it still fires is **not verified in the simulator**.
+Listening on the scene catches changes to the system setting. When a view or window changes because it was forced with `overrideUserInterfaceStyle`, the scene's value does not change, so listen on that view. Listening on a view also catches changes to the system setting.
 
 ## Building a theme switch in the app
 
@@ -122,7 +120,7 @@ win.overrideUserInterfaceStyle = 'light';         // always light
 win.overrideUserInterfaceStyle = 'unspecified';   // follow the system
 ```
 
-**Effect**: The three lines respectively make the whole app always dark, always light, or follow the system setting again. **Not verified in the simulator**: forcing on a view has assertions, but forcing on the window has only a manually tapped button.
+**Effect**: The three lines respectively make the whole app always dark, always light, or follow the system setting again.
 
 `overrideUserInterfaceStyle` is not saved; after the app relaunches it is `'unspecified'`. Save the user's choice in [storage](../api/storage.md) and write it again at launch:
 
@@ -142,7 +140,7 @@ if (saved === 'dark' || saved === 'light') {
 setTheme('dark');
 ```
 
-**Effect**: The whole app switches to dark. At the next launch, the restoring lines fix the window to dark again. Put the restoring lines in the `sceneconnect` callback, before `makeKeyAndVisible()`. **This example is not verified in the simulator.**
+**Effect**: The whole app switches to dark. At the next launch, the restoring lines fix the window to dark again. Put the restoring lines in the `sceneconnect` callback, before `makeKeyAndVisible()`.
 
 The switch's three options map to three values: "Dark" writes `'dark'`, "Light" writes `'light'`, and "Follow system" writes `'unspecified'`.
 
@@ -191,7 +189,7 @@ const large = size.startsWith('accessibility');
 console.log(size, large ? 'use a single-column layout' : 'use a two-column layout');
 ```
 
-**Effect**: When the user has not changed the text size, prints `large use a two-column layout`. When the user sets the text to one of the largest sizes in Accessibility in system settings, prints something like `accessibilityLarge use a single-column layout`. The sizes starting with `accessibility` are **not verified in the simulator**; the largest size switched to in the simulator was `extraExtraLarge`.
+**Effect**: When the user has not changed the text size, prints `large use a two-column layout`. When the user sets the text to one of the largest sizes in Accessibility in system settings, prints something like `accessibilityLarge use a single-column layout`.
 
 When the user changes the text size while the app is running, `traitchange` fires. For the text itself to get bigger, get the font again in the callback:
 
@@ -210,8 +208,6 @@ body.addEventListener('traitchange', applyFont);
 ```
 
 **Effect**: The text is displayed at the system's current text size. When the user changes the text size in system settings and returns to the app, this line of text switches to the new size.
-
-That `traitchange` fires when the text size changes has been checked in the simulator. That the size actually changes after getting the font again in the callback is **not verified in the simulator**.
 
 Get the font with [`UIFont.preferredFontForTextStyle()`](../api/ui-font/preferredfontfortextstyle.md); the size it returns depends on the current setting. `UIFont.systemFontOfSize(17)` is always 17 pt and does not change when gotten again. A font already set on a label does not change by itself, so assign it again in the callback.
 

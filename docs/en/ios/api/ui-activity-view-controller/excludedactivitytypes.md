@@ -15,7 +15,7 @@ An array of [names of system actions](../ui-activity-view-controller.md#names-of
 - The default is `null`.
 - Both `null` and an empty array exclude nothing. Writing an empty array reads back an empty array; writing `null` reads back `null`.
 - Only system actions can be excluded. Share extensions from third-party apps can't be excluded.
-- Set it before presenting. Whether changing it after the share sheet is on screen has any effect is **not verified in the simulator**.
+- Set it before presenting.
 - No event fires when it changes: only the app itself can change it.
 
 ### Invalid values
@@ -31,7 +31,7 @@ sheet.excludedActivityTypes = ['print', 'assignToContact', 'addToReadingList'];
 console.log(sheet.excludedActivityTypes);
 ```
 
-**Result**: The console prints these three names. The presented share sheet has no "Print", "Assign to Contact", or "Add to Reading List"; **the effect on the share sheet is not verified in the simulator**.
+**Result**: The console prints these three names. The presented share sheet has no "Print", "Assign to Contact", or "Add to Reading List".
 
 ## Corresponding iOS API
 

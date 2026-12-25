@@ -12,7 +12,7 @@ native: UIView.appliedContentSizeCategoryLimitsDescription
 字符串，或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 读出来的类型在验收用例里核对过。内容的格式由系统决定，不要解析它。
+- 内容的格式由系统决定，不要解析它。
 
 ## 示例
 

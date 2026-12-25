@@ -15,8 +15,7 @@ A number, 0 to 1, as a fraction of the row's width (or height).
 - Writable: yes. It can be written while the view is free.
 - Default: `0.5`: letting go after swiping out more than half swipes the item away; letting go before half makes it spring back.
 - Make it smaller and the item is removed with a smaller swipe; make it larger and it has to be swiped farther.
-- On a quick flick, the item may be swiped away even if it didn't reach this fraction. **Not verified on a device.**
-- How swiping feels after changing it is **not verified on a device**.
+- On a quick flick, the item may be swiped away even if it didn't reach this fraction.
 
 ### Invalid values
 

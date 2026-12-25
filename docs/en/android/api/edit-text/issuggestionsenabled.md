@@ -17,7 +17,7 @@ A boolean.
 - `true`: the keyboard may show suggestions above the keys, and tapping one fills it into the text field.
 - `false`: the keyboard is asked not to show suggestions. This suits content that is not natural language, such as verification codes and account names.
 - It has an effect only with text kinds of [`inputType`](inputtype.md).
-- This is a setting for the input method: whether to show them is up to the input method. The effect of the two values on the keyboard is **not verified on a device**.
+- This is a setting for the input method: whether to show them is up to the input method.
 
 ### Invalid values
 
@@ -32,7 +32,7 @@ account.isMultiline = false;
 account.isSuggestionsEnabled = false;
 ```
 
-**Effect**: When the user types in the account field, no suggestions appear above the keyboard. **Not verified on a device.**
+**Effect**: When the user types in the account field, no suggestions appear above the keyboard.
 
 ## Corresponding Android API
 

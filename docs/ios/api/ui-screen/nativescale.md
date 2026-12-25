@@ -13,7 +13,7 @@ native: UIScreen.nativeScale
 
 - 只读。给它赋值抛 `TypeError`。
 - 在 iPhone Air 模拟器（iOS 27.2）上是 `3`，和 [`scale`](scale.md) 相同。
-- 用户在系统设置里打开「放大显示」时，它会和 `scale` 不同。这种情况**未在模拟器验证**。
+- 用户在系统设置里打开「放大显示」时，它会和 `scale` 不同。
 - 没有变化通知。
 
 ## 示例

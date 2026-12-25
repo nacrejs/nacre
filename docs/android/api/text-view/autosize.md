@@ -31,8 +31,6 @@ native: "android.widget.TextView#setAutoSizeTextTypeUniformWithConfiguration"
 
 按视图的大小算。常用的写法是 [`maxLines`](maxlines.md) 写 `1`、宽度跟着父视图：一行放不下时缩小，放得下时用最大的字号。在 Pixel 6（Android 17）上，一句一行放不下的长英文从 40 dp 缩到了 11.8 dp。
 
-没有限制行数、高度又随内容变时，文字会换行变高，这时缩不缩小**未在真机验证**。
-
 ### 写错时
 
 写错时抛异常，值不变。

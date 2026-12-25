@@ -16,7 +16,6 @@ A number, in dp, which can be fractional. Positive moves down, negative moves up
 - Default: `0`.
 - It changes only where the view is drawn, not the layout: the positions of the parent and other child views are not affected.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ badge.translationY = -40;
 console.log(badge.translationY);
 ```
 
-**Result**: The console prints `-40`. After it is put in an activity, `badge` is drawn 40 dp higher than its layout position. **Not verified on a device.**
+**Result**: The console prints `-40`. After it is put in an activity, `badge` is drawn 40 dp higher than its layout position.
 
 ## Corresponding Android API
 

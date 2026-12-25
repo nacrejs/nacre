@@ -43,7 +43,7 @@ application.notificationManager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**效果**：用户在系统设置里关掉了 `orders` 渠道，控制台输出 `true orders true`。**未在真机验证。**
+**效果**：用户在系统设置里关掉了 `orders` 渠道，控制台输出 `true orders true`。
 
 ## 对应的 Android API
 

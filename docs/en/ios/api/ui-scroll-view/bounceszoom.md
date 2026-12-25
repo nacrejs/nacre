@@ -17,7 +17,7 @@ A boolean.
 | `false` | Zooming stops at the edge of the range |
 
 - Readable and writable.
-- Defaults to `true` and reads back `false` when set to `false` (verified); zoom bounce behavior under a real pinch gesture is **not verified in the simulator**.
+- Defaults to `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.bouncesZoom = false;
 console.log(scroller.bouncesZoom);
 ```
 
-**Effect**: the console logs `false`. Zooming stops at the edge of the range; **not verified in the simulator**.
+**Effect**: the console logs `false`, and zooming stops at the edge of the range.
 
 ## Corresponding iOS API
 

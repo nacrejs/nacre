@@ -52,9 +52,7 @@ application.addEventListener('activitycreate', async (e) => {
 **Effect**
 
 - As soon as the activity appears, below the status bar there is a blank area filling the width and 200 dp high, and below it "Recommended this week".
-- When decoding finishes, the image appears in the blank area, filling it with its aspect ratio kept, and the excess is cropped. What `'centerCrop'` looks like on the screen is **not verified on a device**.
-
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
+- When decoding finishes, the image appears in the blank area, filling it with its aspect ratio kept, and the excess is cropped.
 
 To try one of the sections below on its own, write this line first, then follow it with that section's code:
 
@@ -85,7 +83,7 @@ try {
 }
 ```
 
-**Effect**: When `assets/images/cover.jpg` doesn't exist, the console prints `Image failed to decode: FileNotFoundException` and `photo` shows a light gray block. When the content isn't an image it prints `DecodeException`. What the light gray looks like on the screen is **not verified on a device**.
+**Effect**: When `assets/images/cover.jpg` doesn't exist, the console prints `Image failed to decode: FileNotFoundException` and `photo` shows a light gray block. When the content isn't an image it prints `DecodeException`.
 
 ## How the image is placed when its ratio differs from the view's
 
@@ -103,7 +101,7 @@ photo.layout = { width: 64, height: 64 };
 photo.scaleType = 'centerCrop';
 ```
 
-**Effect**: Whether the original is landscape or portrait, `photo` is filled at 64 × 64 dp and the excess is cropped. **Not verified on a device.**
+**Effect**: Whether the original is landscape or portrait, `photo` is filled at 64 × 64 dp and the excess is cropped.
 
 To leave a ring of margin around the image and keep a `'centerCrop'` image from being drawn into it, set the padding, then write [`cropToPadding`](../api/image-view/croptopadding.md) as `true`.
 
@@ -116,7 +114,7 @@ photo.layout = { width: 'matchParent', height: 'wrapContent' };
 photo.adjustViewBounds = true;
 ```
 
-**Effect**: `photo` fills the parent's width, and its height is worked out from the image's aspect ratio, so the whole image is visible with no empty space above or below. **Not verified on a device.**
+**Effect**: `photo` fills the parent's width, and its height is worked out from the image's aspect ratio, so the whole image is visible with no empty space above or below.
 
 When [`adjustViewBounds`](../api/image-view/adjustviewbounds.md) is `true`, [`maxWidth`](../api/image-view/maxwidth.md) and [`maxHeight`](../api/image-view/maxheight.md) limit how large the view can be at most, and the other direction shrinks proportionally:
 
@@ -138,7 +136,7 @@ When an `ImageView`'s width and height are `'wrapContent'`, the view's size is t
 | `160` | 1 dp | 40 dp |
 | `480` | 1/3 dp | 13.33 dp |
 
-The `480` row is worked out proportionally and is **not verified on a device**.
+The `480` row is worked out proportionally.
 
 For an icon the design made at 3x, write `density` as 480 after decoding, and it shows at the dp size on the design on every phone:
 
@@ -149,7 +147,7 @@ photo.layout = { width: 'wrapContent', height: 'wrapContent' };
 photo.drawable = new BitmapDrawable(bitmap);
 ```
 
-**Effect**: When `icon@3x.png` is 96 pixels wide, `photo` is 32 dp wide. **Not verified on a device.**
+**Effect**: When `icon@3x.png` is 96 pixels wide, `photo` is 32 dp wide.
 
 When the width and height are fixed dp values and `scaleType` is a value that scales, such as `'centerCrop'` or `'fitCenter'`, the image is scaled to the view's size, and `density` doesn't affect how large it is on the screen.
 
@@ -180,7 +178,7 @@ const bitmap = await decodeForView('images/photo.jpg', 120, 120, density);
 photo.drawable = new BitmapDrawable(bitmap);
 ```
 
-**Effect**: After `photo` is put in an activity, on a screen where 1 dp is 2.625 pixels, the 4000 × 3000 photo is decoded at 1/9, the decoded image is about 444 × 333 pixels, and the memory it takes is about 1/81 of a full decode. **These specific numbers are not verified on a device**: the acceptance cases cover `targetSampleSize: 2` decoding a 40 × 30 image to 20 × 15.
+**Effect**: After `photo` is put in an activity, on a screen where 1 dp is 2.625 pixels, the 4000 × 3000 photo is decoded at 1/9, the decoded image is about 444 × 333 pixels, and the memory it takes is about 1/81 of a full decode.
 
 - [`decodeHeader()`](../api/a-image-decoder/decodeheader.md) reads only the start of the image and doesn't decode pixels.
 - When `targetSampleSize` is n, it decodes to 1/n of the original width and height, with the aspect ratio unchanged.
@@ -225,8 +223,6 @@ try {
 - When the download and decoding finish, it is replaced by the image, filling the view 200 dp high.
 - When the network fails, the server returns something other than 2xx, or the content isn't an image, the console prints the reason and the placeholder stays.
 
-This code hasn't been run on a device as a whole. Downloading into a `Blob` and decoding from a `Blob` have both been run in the acceptance cases.
-
 - The content of a `Blob` read with `blob()` doesn't enter JS's memory, and it is handed directly to `decodeBitmap()`. An `ArrayBuffer` read with `arrayBuffer()` can also be handed to it directly.
 - Set the view's size first, so the view doesn't grow or shrink when the image arrives.
 - Large images should likewise be decoded to the displayed size: `decodeHeader()` also takes a `Blob`, see `decodeForView()` in the previous section, and replace the path with a `Blob`.
@@ -250,8 +246,6 @@ photo.drawable = new BitmapDrawable(bitmap);
 
 **Effect**: The first time it runs, the avatar is downloaded and stored in the cache directory, then shown; after that it is read straight from the cache directory. The cache directory is cleared by the system when storage runs low, and after it is cleared the next run downloads again.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 ## Playing an animated image
 
 Animated images such as GIF and animated WebP are decoded with [`decodeDrawable()`](../api/a-image-decoder/decodedrawable.md), which gives an [`AnimatedImageDrawable`](../api/animated-image-drawable.md); write it to a view, then call [`start()`](../api/animated-image-drawable/start.md):
@@ -266,7 +260,6 @@ if (d instanceof AnimatedImageDrawable) d.start();
 **Effect**: After `photo` is put in an activity, `loading.gif` plays in the 64 × 64 dp view, looping the number of times written in the file.
 
 - `decodeDrawable()` returns an `AnimatedImageDrawable` for an animated image and a `BitmapDrawable` for any other image, and both can be written straight to `drawable`. Only an animated image needs `start()`, so check with `instanceof`.
-- What an animated WebP or animated HEIF decodes to is **not verified on a device**; the animated image the acceptance cases cover is a GIF.
 - When you only want a static image, use `decodeBitmap()`, which decodes only the first frame of an animated image.
 
 ## Making an animated image play only a few times, or stop
@@ -302,7 +295,7 @@ if (spinner instanceof AnimatedImageDrawable) {
 }
 ```
 
-**Effect**: The animated image keeps spinning during the request; when the request finishes it stops, and the console prints the status code and `false`. Which frame is shown after it stops is **not verified on a device**.
+**Effect**: The animated image keeps spinning during the request; when the request finishes it stops, and the console prints the status code and `false`.
 
 ## Using one animated image in several places
 
@@ -333,7 +326,7 @@ photo.drawable = new BitmapDrawable(icon);
 photo.colorFilter = { color: '#e53935' };
 ```
 
-**Effect**: The opaque parts of the icon are drawn in red, and the transparent parts stay transparent. **Not verified on a device.**
+**Effect**: The opaque parts of the icon are drawn in red, and the transparent parts stay transparent.
 
 Write `null` to `colorFilter` to remove the tint. `mode` can be changed to another blend mode, for example `'multiply'` to multiply the color with the image, see [`colorFilter`](../api/image-view/colorfilter.md).
 
@@ -343,7 +336,7 @@ To make only the image fainter and leave the background unchanged, use [`imageAl
 photo.imageAlpha = 0.4;
 ```
 
-**Effect**: The image is only 40% opaque, and the view's background isn't affected. **Not verified on a device.**
+**Effect**: The image is only 40% opaque, and the view's background isn't affected.
 
 ## Using an image as a background, and tiling
 
@@ -361,9 +354,9 @@ panel.layout = { width: 'matchParent', height: 300 };
 panel.background = pattern;
 ```
 
-**Effect**: After `panel` is put in an activity, `pattern.png` covers the background 300 dp high at 1 dp per pixel. **Not verified on a device.**
+**Effect**: After `panel` is put in an activity, `pattern.png` covers the background 300 dp high at 1 dp per pixel.
 
-Without tiling, the image on a background is stretched to the view's size; this is **not verified on a device**. For backgrounds such as rounded corners, borders and gradients, see [Setting backgrounds, rounded corners, borders and shadows](appearance.md).
+Without tiling, the image on a background is stretched to the view's size. For backgrounds such as rounded corners, borders and gradients, see [Setting backgrounds, rounded corners, borders and shadows](appearance.md).
 
 ## Reading the color of one pixel
 

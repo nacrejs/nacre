@@ -14,7 +14,7 @@ A [`CGPoint`](../cg-point.md) whose two fields are both ratios: `(0, 0)` is the 
 - Readable and writable.
 - The default is `(0.5, 0.5)`, so [`transform`](transform.md) uses the center as its origin by default.
 - On write you can pass a `CGPoint` or `{ x, y }`. The fields of the struct that reads back are read-only, and each read returns a new object. See [Structs](../structs.md).
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Changing `anchorPoint` shifts `frame.origin` proportionally (keeping the layer's anchor position fixed in the superview).
+- Changing `anchorPoint` shifts `frame.origin` proportionally (keeping the layer's anchor position fixed in the superview).
 
 ### Invalid values
 

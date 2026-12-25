@@ -14,7 +14,6 @@ A boolean.
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`.
-- Whether it sounds when the user has turned off touch sounds in the system settings is **not verified on a device**.
 
 ### Invalid values
 

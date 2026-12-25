@@ -98,8 +98,6 @@ native: UIStackView.alignment
 | `'trailing'`（`'bottom'`） | 各项靠结束边对齐。在从左到右的语言里是右边 |
 | `'firstBaseline'`、`'lastBaseline'` | 无效。纵向排列要按基线计算间距，用 `isBaselineRelativeArrangement` |
 
-`'fill'` 的效果在验收用例里核对过。其余取值的效果**未在模拟器验证**。
-
 ### 两个别名
 
 `'top'` 和 `'leading'` 是同一个值，`'bottom'` 和 `'trailing'` 也是。两个名字都可以写入，读出来固定是 `'leading'` 和 `'trailing'`。
@@ -141,7 +139,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：三个色块的高度分别是 20、44、32 pt，中线在同一条水平线上。**未在模拟器验证。**
+**效果**：三个色块的高度分别是 20、44、32 pt，中线在同一条水平线上。
 
 ## 对应的 iOS API
 

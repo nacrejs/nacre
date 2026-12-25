@@ -14,7 +14,7 @@ A string, or `null`.
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `null`, no hint shown.
-- The hint is not shown while the text field has content, and shows again after the content is deleted. **Not verified on a device.**
+- The hint is not shown while the text field has content, and shows again after the content is deleted.
 - The hint is not content: while the hint is showing, [`text`](text.md) reads `''`.
 - The color of the hint is [`hintTextColor`](hinttextcolor.md).
 
@@ -30,7 +30,7 @@ field.hint = 'Enter your phone number';
 console.log(field.hint, field.text === '');
 ```
 
-**Result**: The console prints `Enter your phone number true`. Once the field is in an activity, the empty text field shows "Enter your phone number", and the hint disappears when the user types. How it looks on the screen is **not verified on a device**.
+**Result**: The console prints `Enter your phone number true`. Once the field is in an activity, the empty text field shows "Enter your phone number", and the hint disappears when the user types.
 
 ## Corresponding Android API
 

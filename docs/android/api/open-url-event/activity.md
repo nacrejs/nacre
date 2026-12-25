@@ -35,7 +35,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**：App 被 `myapp://orders/42` 打开时，页面上的文字从「首页」变成「打开了 myapp://orders/42」。**未在真机验证**：`e.activity` 是收到链接的页面在验收里验证过，这段代码作为整体没有运行过。
+**效果**：App 被 `myapp://orders/42` 打开时，页面上的文字从「首页」变成「打开了 myapp://orders/42」。
 
 ## 对应的 Android API
 

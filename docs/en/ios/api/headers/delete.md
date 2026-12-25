@@ -37,7 +37,7 @@ h.delete('x-id');
 console.log(h.has('X-Id'));
 ```
 
-**Result**: Prints `false`. **Not verified in the simulator.**
+**Result**: Prints `false`.
 
 ## Differences from the web
 

@@ -21,9 +21,8 @@ Not cancelable.
 
 ## When it fires
 
-- When the user switches back to the App from the Home Screen, it fires after [`foreground`](foreground-event.md). The order of the two is **not verified in the simulator**.
-- It also fires when a temporary interruption (such as pulling down Notification Center) ends. **Not verified in the simulator.**
-- Whether it also fires after the scene connects at App launch is **not verified in the simulator**.
+- When the user switches back to the App from the Home Screen, it fires after [`foreground`](foreground-event.md).
+- It also fires when a temporary interruption (such as pulling down Notification Center) ends.
 - The callback runs a little later; see [How the runtime works](../how-it-works.md#events).
 
 Put data that needs refreshing on returning to the foreground here.

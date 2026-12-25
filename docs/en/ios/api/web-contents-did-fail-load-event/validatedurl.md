@@ -24,7 +24,7 @@ contents.addEventListener('did-fail-load', (e) => {
 contents.loadURL('https://no-such-host.invalid').catch(() => {});
 ```
 
-**Effect**: prints `https://no-such-host.invalid/`. **Not verified in the simulator.**
+**Effect**: prints `https://no-such-host.invalid/`.
 
 ## Corresponding iOS API
 

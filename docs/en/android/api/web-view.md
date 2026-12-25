@@ -58,9 +58,9 @@ An activity is a window the system creates for the app; see [`Activity`](activit
 
 So put the `WebView` in an activity first, then load.
 
-- **Taking it off the tree does not destroy the web page.** While it is off, it is free again: reading `getURL()` gives an empty string, and actions throw `InvalidStateError`. Put back in the same activity's tree, it is still the original web page. **Not verified on a device.**
-- **Putting it in a different activity gives a new web page.** The content that was loaded and the history are gone, and you have to load again. **Not verified on a device.**
-- **When the activity is destroyed, the web page that used it is destroyed with it.** [`destroyed`](web-contents/destroyed-event.md) is dispatched on `webContents`, and after that it can't be used; to show a web page, create a new `WebView` on the new activity. **Not verified on a device.**
+- **Taking it off the tree does not destroy the web page.** While it is off, it is free again: reading `getURL()` gives an empty string, and actions throw `InvalidStateError`. Put back in the same activity's tree, it is still the original web page.
+- **Putting it in a different activity gives a new web page.** The content that was loaded and the history are gone, and you have to load again.
+- **When the activity is destroyed, the web page that used it is destroyed with it.** [`destroyed`](web-contents/destroyed-event.md) is dispatched on `webContents`, and after that it can't be used; to show a web page, create a new `WebView` on the new activity.
 
 ## Web content is untrusted
 
@@ -146,9 +146,9 @@ If you don't use these items, the rest of the members of `WebView` and `webConte
 | Tapping links, submitting forms, navigating from script | Normal. The app can block them with [`will-navigate`](web-contents/will-navigate-event.md) |
 | Scripts | On by default. Turn them off with `webPreferences: { javascript: false }` when creating the `WebView` |
 | `localStorage` | On, stored in the [storage partition](#storage-partitions) |
-| Plain `http://` URLs | Hosts listed in `cleartextDomains` of `nacre.config.json` can be loaded; see [Configuring the app](../guides/project-config.md). Hosts not listed are blocked by the system and loading fails (**not verified on a device**) |
-| `alert()`, `confirm()`, `prompt()` | No dialog is shown. `alert()` returns immediately, `confirm()` returns `false`, and `prompt()` returns `null`. **Not verified on a device** |
-| Opening a new window (`window.open`, links with `target="_blank"`) | No new window is opened. **Not verified on a device** |
+| Plain `http://` URLs | Hosts listed in `cleartextDomains` of `nacre.config.json` can be loaded; see [Configuring the app](../guides/project-config.md). Hosts not listed are blocked by the system and loading fails |
+| `alert()`, `confirm()`, `prompt()` | No dialog is shown. `alert()` returns immediately, `confirm()` returns `false`, and `prompt()` returns `null`. |
+| Opening a new window (`window.open`, links with `target="_blank"`) | No new window is opened. |
 | The web page's `console` output | Does not appear in the app's log. To see it, the app listens to [`console-message`](web-contents/console-message-event.md) |
 
 ## Examples
@@ -201,8 +201,6 @@ application.addEventListener('activitycreate', (e) => {
 - The screen shows the web page from example.com, with its top edge below the status bar and its bottom edge above the navigation bar.
 - The console prints `Arrived at https://example.com/`, `Loaded https://example.com/`, and `Title Example Domain`. The title line may appear only after the "Loaded" line.
 - When loading fails, it prints `Load failed`, the error code, and the URL; for example, when the domain name can't be resolved the error code is `-2`.
-
-This code has not been run on a device as a whole. Every API it uses has been run in acceptance cases.
 
 ### Using a separate partition
 

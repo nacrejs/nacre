@@ -28,7 +28,7 @@ readDirectory(path)
 - 顺序不固定，要按顺序用，自己排序。
 - 空目录兑现成空数组。
 - `path` 是一个文件时被拒绝，`name` 是 `'TypeMismatchError'`。
-- `path` 不存在时被拒绝，`name` 是 `'NotFoundError'`。**未在真机验证。**
+- `path` 不存在时被拒绝，`name` 是 `'NotFoundError'`。
 - 其他失败的情况见[出错时得到什么](../file-system.md#出错时得到什么)。
 
 ### 异常

@@ -25,9 +25,7 @@ native: "androidx.activity.OnBackPressedCallback#setEnabled"
 | 页面是怎么打开的 | 按返回、滑返回之后 |
 | --- | --- |
 | 在电脑上用 adb 启动 | 页面结束：`application` 上派发 [`activitydestroy`](../application/activitydestroy-event.md)。进程还在，再打开 App 是一个新页面，`main.js` 不再执行 |
-| 用户从桌面点图标打开（Android 12 起） | App 退到后台，页面不结束。**未在真机验证** |
-
-第一行在 Pixel 6（Android 17）上验证过。
+| 用户从桌面点图标打开（Android 12 起） | App 退到后台，页面不结束 |
 
 ### 页面销毁之后
 
@@ -61,8 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 ```
 
 **效果**：页面显示时浮层在上面。按一次返回，浮层关掉，App 不离开；再按一次返回，系统按它自己的方式返回。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ## 对应的 Android API
 

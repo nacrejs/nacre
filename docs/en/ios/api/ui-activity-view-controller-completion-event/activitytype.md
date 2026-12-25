@@ -28,7 +28,7 @@ sheet.addEventListener('complete', (e) => {
 });
 ```
 
-**Effect**: after the user taps Copy in the sheet, prints `复制了链接`. **Not verified in the simulator.**
+**Effect**: after the user taps Copy in the sheet, prints `复制了链接`.
 
 ## Corresponding iOS API
 

@@ -30,7 +30,6 @@ On an invalid write, the clipboard does not change. The messages are the same as
 ## Description
 
 - The items are added at the end: with 1 item there before and 2 added, there are 3 afterward, and the new ones have indexes 1 and 2.
-- If the existing content had an expiration time set (with [`setItems()`](setitems.md)), whether the added items expire along with it is **not verified in the simulator**.
 
 ## Examples
 

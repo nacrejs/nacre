@@ -18,8 +18,8 @@ A string, one of the following:
 | `'scaleAspectFill'` | Scales while keeping the aspect ratio until the content covers the view. The excess is drawn outside the view; to clip it, set `clipsToBounds = true` |
 | `'center'` | No scaling; the content is centered at its original size |
 | `'top'`, `'bottom'`, `'left'`, `'right'` | No scaling; the content is placed against the corresponding edge and centered along the other axis |
-| `'topLeft'`, `'topRight'`, `'bottomLeft'`, `'bottomRight'` | No scaling; the content is placed in the corresponding corner (`'topLeft'` and `'bottomRight'` verified in simulator; `'topRight'` and `'bottomLeft'` not screenshot individually) |
-| `'redraw'` | Redraws the content when the view's size changes, without scaling. **Not verified in the simulator** |
+| `'topLeft'`, `'topRight'`, `'bottomLeft'`, `'bottomRight'` | No scaling; the content is placed in the corresponding corner |
+| `'redraw'` | Redraws the content when the view's size changes, without scaling |
 
 - Readable and writable.
 - The default is `'scaleToFill'`.

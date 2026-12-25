@@ -15,7 +15,6 @@ A boolean.
 - Writable: no. Assigning to it throws `TypeError`.
 - Right after [`start()`](../animator/start.md) it is `true`, without waiting for the `start` event.
 - After it finishes or is canceled it is `false`.
-- What it reads while paused is **not verified on a device**.
 
 ## Examples
 

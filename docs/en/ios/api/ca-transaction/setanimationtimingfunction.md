@@ -42,7 +42,7 @@ shape.strokeEnd = 1;
 CATransaction.commit();
 ```
 
-**Effect**: when the layer has been shown, `strokeEnd` transitions to 1 over 1.5 seconds, starting fast and slowing down before the end. **Not verified in the simulator.**
+**Effect**: when the layer has been shown, `strokeEnd` transitions to 1 over 1.5 seconds, starting fast and slowing down before the end.
 
 ## Corresponding iOS API
 

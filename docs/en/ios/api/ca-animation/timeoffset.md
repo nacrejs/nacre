@@ -13,7 +13,6 @@ A number, in seconds.
 
 - Readable and writable.
 - The default is `0`.
-- The effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -29,7 +28,7 @@ fade.duration = 1;
 fade.timeOffset = 0.5;
 ```
 
-**Effect**: After it is added to a layer, playback starts halfway through the fade-out. **Not verified in the simulator.**
+**Effect**: After it is added to a layer, playback starts halfway through the fade-out.
 
 ## Corresponding iOS API
 

@@ -41,7 +41,7 @@ nav.addEventListener('beforeshow', (event) => {
 });
 ```
 
-**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home. The acceptance tests' interface does exactly this.
+**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home.
 
 ## Corresponding iOS API
 

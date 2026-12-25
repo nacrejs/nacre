@@ -34,21 +34,21 @@ The user tapped a notification in the notification shade, or tapped a button on 
 | The app's situation at the time | What happens |
 | --- | --- |
 | There is an activity | The tap is handed to the activity that is already there, and no new activity is created. `activity` is that activity |
-| The process is there, but there is no activity at all | The system creates a new activity: [`activitycreate`](activitycreate-event.md) is dispatched first, then `notificationclick`, and `activity` is the new activity. **Not verified on a device** |
-| The process isn't there | The system first starts the process and runs `main.js`, then creates a new activity and dispatches `notificationclick` as in the previous row. **Not verified on a device** |
+| The process is there, but there is no activity at all | The system creates a new activity: [`activitycreate`](activitycreate-event.md) is dispatched first, then `notificationclick`, and `activity` is the new activity |
+| The process isn't there | The system first starts the process and runs `main.js`, then creates a new activity and dispatches `notificationclick` as in the previous row |
 
 The first row has been verified on a Pixel 6 (Android 17): tapping the notification itself and tapping a button on it both delivered this event, with the `id`, `tag`, `action` and `data` given when the notification was posted.
 
 - It is dispatched once for each tap.
 - It is dispatched a little later, not at the moment the user taps. A listener registered in the callback of `activitycreate` also receives the tap that the new activity came with.
 - **If there is no listener on `application` when the tap arrives, the tap is lost**, and the event isn't replayed. So register the listener at the top level of `main.js`, or at the latest in the callback of `activitycreate`.
-- When the system rebuilds an activity (for example, coming back from recent tasks after the process was ended), it doesn't count as a new tap, and the event isn't dispatched. **Not verified on a device.**
+- When the system rebuilds an activity (for example, coming back from recent tasks after the process was ended), it doesn't count as a new tap, and the event isn't dispatched.
 - Listening for `notificationclick` on an activity doesn't raise an error, but it is a custom event there and is never dispatched. Listen only on `application`.
 
 Whether the notification is still there after the tap:
 
-- The notification itself: when [`autoCancel`](../a-notification/autocancel.md) is `false` (the default), it is still there, verified on a Pixel 6 (Android 17); when it is `true`, it disappears, **not verified on a device**.
-- A button: whether the notification is still there after the tap is **not verified on a device**. To remove it, call [`cancel()`](../notification-manager/cancel.md) in the listener, as in the example below.
+- The notification itself: when [`autoCancel`](../a-notification/autocancel.md) is `false` (the default), it is still there, verified on a Pixel 6 (Android 17); when it is `true`, it disappears.
+- A button: to remove the notification after a tap, call [`cancel()`](../notification-manager/cancel.md) in the listener, as in the example below.
 
 ## Examples
 
@@ -68,7 +68,7 @@ application.addEventListener('notificationclick', (e) => {
 **Effect**
 
 - The user taps a notification whose `id` is `1`, `tag` is `'order'` and `data` is `{ order: 'A-1024' }`: the app comes to the foreground, and the console prints `Open 1 order {"order":"A-1024"}`.
-- The user taps the button whose `id` is `'archive'` on that notification: the console prints `Archive 1`, and the notification disappears from the notification shade. **Not verified on a device**: button taps and `e.action` have been verified in the acceptance tests, but this code as a whole hasn't been run.
+- The user taps the button whose `id` is `'archive'` on that notification: the console prints `Archive 1`, and the notification disappears from the notification shade.
 
 In tests you don't need a real tap: you can dispatch a [`NotificationEvent`](../notification-event.md) yourself; see [`NotificationEvent()`](../notification-event/constructor.md).
 

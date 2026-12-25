@@ -32,7 +32,7 @@ UIAlertController.alertControllerWithTitle(title, { message, preferredStyle })
 | `'alert'` | 提示框，出现在屏幕中间，可以带输入框 |
 | `'actionSheet'` | 底部菜单，不能带输入框。给了来源（见 [`popoverPresentationController`](../ui-view-controller/popoverpresentationcontroller.md)）就从来源弹出，没给就出现在屏幕中间 |
 
-样式之后不能改，见 [`preferredStyle`](preferredstyle.md)。两种样式在屏幕上的样子**未在模拟器验证**。
+样式之后不能改，见 [`preferredStyle`](preferredstyle.md)。
 
 ### 返回值
 

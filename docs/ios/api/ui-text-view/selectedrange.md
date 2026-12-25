@@ -18,7 +18,6 @@ native: UITextView.selectedRange
 - 没有在输入时也能读写，不需要先聚焦。
 - 写 [`text`](text.md) 之后光标在末尾（实测）。
 - 选区变了时派发 [`selectionchange`](selectionchange-event.md)。
-- 选中的范围在屏幕上显示成什么样**未在模拟器验证**。
 
 写入超出内容的范围不抛错（实测，内容是 10 个字符时）：
 

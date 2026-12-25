@@ -9,7 +9,7 @@ The **`value`** property is the slider's current value: the number corresponding
 
 ## Value
 
-A number, unitless. Single-precision float: writing 0.3 reads back 0.30000001192092896 (measured). Round it or fix the number of decimal places before displaying it; don't compare two values with `===` when they have fractions.
+A number, unitless. Single-precision float: writing 0.3 reads back 0.30000001192092896. Round it or fix the number of decimal places before displaying it; don't compare two values with `===` when they have fractions.
 
 - Readable and writable.
 - Defaults to 0.
@@ -19,7 +19,7 @@ A number, unitless. Single-precision float: writing 0.3 reads back 0.30000001192
 
 ### Observing changes
 
-When the user drags, [`change`](../ui-control/change-event.md) fires; when it fires is determined by [`isContinuous`](iscontinuous.md). Writing `value` from code doesn't fire `change`, so writing `value` inside a `change` callback doesn't loop. The acceptance tests assert that no `change` is received after a write.
+When the user drags, [`change`](../ui-control/change-event.md) fires; when it fires is determined by [`isContinuous`](iscontinuous.md). Writing `value` from code doesn't fire `change`, so writing `value` inside a `change` callback doesn't loop.
 
 ### Invalid values
 

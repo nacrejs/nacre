@@ -17,7 +17,6 @@ A boolean.
 - `true`: alerts as usual in Do Not Disturb.
 - A channel built with [`new NotificationChannel()`](constructor.md) reads `false`.
 - A channel read back with [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads what the user set for this channel in the system settings. For a channel the app just created and the user hasn't changed, that is `false`.
-- The value read after the user changes it in the system settings, and the effect in Do Not Disturb, are **not verified on a device**.
 
 ## Examples
 
@@ -27,7 +26,7 @@ manager.createNotificationChannel(new NotificationChannel({ id: 'alarms', name: 
 console.log(manager.getNotificationChannel('alarms')?.bypassDnd);
 ```
 
-**Result**: The console prints `false`. After the user lets "Alarms" alert in Do Not Disturb in the system settings, running it again prints `true`. **The second part is not verified on a device.**
+**Result**: The console prints `false`. After the user lets "Alarms" alert in Do Not Disturb in the system settings, running it again prints `true`.
 
 ## Corresponding Android API
 

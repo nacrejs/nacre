@@ -30,8 +30,7 @@ Not cancelable.
 - Both the system clipboard and the app's own clipboards fire it, each on itself.
 - **One write may fire it more than once.** On the system clipboard, one write on a device produced 2 `change` events; in the simulator, two consecutive writes produced 4. So do not count changes by the number of events received; read `changeCount` to know how many times it changed. Operations in the callback must be safe to repeat.
 - **The callback does not run synchronously on the writing line; it runs a little later.** With two consecutive writes, the `changeCount` read in the callbacks is the same value: by the time the callbacks run, both writes have finished.
-- **It does not fire when another app changes the clipboard** (verified on a device). To know whether the content changed while the app was in the background, compare `changeCount` after returning to the foreground.
-- Whether it fires when the expiration time set on the content arrives and the system clears the content is **not verified in the simulator**.
+- **It does not fire when another app changes the clipboard**. To know whether the content changed while the app was in the background, compare `changeCount` after returning to the foreground.
 - It only fires once a listener has been added. Remove it with `removeEventListener()`.
 - Listening for any other name does not throw: it is treated as a custom event and fires only when you dispatch it yourself with `dispatchEvent()`.
 

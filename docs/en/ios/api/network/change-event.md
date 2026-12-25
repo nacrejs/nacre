@@ -24,7 +24,6 @@ application.network.addEventListener('change', (event) => { })
 - Getting the first network status when the app launches does not count as a change and does not fire.
 - Fires after the change, once the current JS finishes running. A callback is never called in the middle of reading a property.
 - Does not fire when there are no listeners. The properties can still be read for the latest status at any time.
-- Listening for `change` does not throw; this is verified in the acceptance suite. Whether the event fires when the network goes down, comes up, or switches kind is **not verified in the simulator**: the simulator follows the network of the Mac running it, and the acceptance run cannot change the network.
 
 ## Examples
 
@@ -36,7 +35,7 @@ const onChange = () => {
 network.addEventListener('change', onChange);
 ```
 
-**Effect**: when Wi-Fi is turned off and the device switches to cellular data, prints one line `Network changed: true cellular true`. **Not verified in the simulator.**
+**Effect**: when Wi-Fi is turned off and the device switches to cellular data, prints one line `Network changed: true cellular true`.
 
 When it is no longer needed, remove it with `network.removeEventListener('change', onChange)`.
 

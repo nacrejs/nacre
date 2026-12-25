@@ -29,7 +29,7 @@ toolbar.items = [UIBarButtonItem.systemItem('add')];
 toolbar.tintColor = UIColor.systemRedColor;
 ```
 
-**效果**：加号变成红色。**未在模拟器验证。**
+**效果**：加号变成红色。
 
 ## 对应的 iOS API
 

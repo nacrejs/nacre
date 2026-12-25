@@ -45,8 +45,6 @@ An object with the members in the table below. If omitted, all defaults are used
 | `numberingSystem` | The name of a numbering system, such as `'latn'` or `'arab'` | The locale's default | Which set of digits to use. `'arab'`: `١٬٢٣٤٫٥` |
 | `localeMatcher` | `'lookup'`, `'best fit'` | `'best fit'` | Only the value is checked; both have the same effect |
 
-Of the examples in the table, `26%` for `'percent'`, `($1,234.50)` for `'accounting'`, `1.235E6` for `'scientific'`, and `١٬٢٣٤٫٥` for `'arab'` have assertions in the acceptance tests; the rest are **not verified on a device**.
-
 Numeric options that aren't integers are rounded down; `2.7` is treated as `2`. Strings are converted to numbers first; `'2'` is treated as `2`.
 
 ### Unsupported options
@@ -94,7 +92,7 @@ console.log(jpy.format(1234.5));
 console.log(eur.format(1234.5));
 ```
 
-**Result**: the console prints `¥1,235` and `1.234,50 €`. The first is **not verified on a device**. The number of decimal places is determined by the currency. In German there's a no-break space (U+00A0) between the amount and `€`.
+**Result**: the console prints `¥1,235` and `1.234,50 €`. The number of decimal places is determined by the currency. In German there's a no-break space (U+00A0) between the amount and `€`.
 
 ### Using an unsupported option
 

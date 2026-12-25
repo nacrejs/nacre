@@ -22,7 +22,6 @@ One of the strings below:
 - Default: `'simple'`, on both `TextView` and [`EditText`](../edit-text.md).
 - Automatic hyphenation (splitting a word across two lines with a hyphen at the end of the first) also needs [`hyphenationFrequency`](hyphenationfrequency.md). `'highQuality'` and `'balanced'` hyphenate according to it; `'simple'` hyphenates only when a single word doesn't fit on a whole line.
 - It chooses which of the possible break points to use. Where breaks are possible is decided by [`lineBreakStyle`](linebreakstyle.md) and [`lineBreakWordStyle`](linebreakwordstyle.md).
-- Apart from `'simple'` and `'balanced'`, the on-screen effect of each value is **not verified on a device**.
 
 ### Invalid values
 

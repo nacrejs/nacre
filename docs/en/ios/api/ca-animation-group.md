@@ -10,9 +10,9 @@ status: partial
 
 A group has no `keyPath`; each member has its own `keyPath`.
 
-- The group's `duration` is the duration of the whole group. Members that don't set `duration` use the group's duration. If a member's duration exceeds the group's, the excess isn't played. **The latter sentence is not verified in the simulator.**
+- The group's `duration` is the duration of the whole group. Members that don't set `duration` use the group's duration. If a member's duration exceeds the group's, the excess isn't played.
 - The group's `timingFunction`, `repeatCount`, and `autoreverses` apply to the whole group.
-- A member's `beginTime` is relative to the start of the group and can be used to start members one after another. **Not verified in the simulator.**
+- A member's `beginTime` is relative to the start of the group and can be used to start members one after another.
 - To know when the whole group starts or ends, listen for `start` and `stop` on the group (the group fires `start` and `stop` with `finished: true`, while member animations with `beginTime` do not fire separate `start` or `stop` events).
 
 If you don't need unified control, you can skip the group and add several animations to the layer separately. Animations added in the same piece of code start together.

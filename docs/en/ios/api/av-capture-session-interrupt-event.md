@@ -46,7 +46,7 @@ session.addEventListener('interrupt', (e) => {
 });
 ```
 
-**Effect**: when the session is interrupted, prints `true` and the reason. **Not verified on a device.**
+**Effect**: when the session is interrupted, prints `true` and the reason.
 
 ## Corresponding iOS API
 

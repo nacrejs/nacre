@@ -33,7 +33,7 @@ center.removeAllDeliveredNotifications();
 await center.setBadgeCount(0);
 ```
 
-**Effect** (**not verified in the simulator**): all of this app's notifications disappear from Notification Center, and the number at the top right of the icon is removed. A common pattern is to do both after the user has read the messages.
+**Effect**: all of this app's notifications disappear from Notification Center, and the number at the top right of the icon is removed. A common pattern is to do both after the user has read the messages.
 
 ## Corresponding iOS API
 

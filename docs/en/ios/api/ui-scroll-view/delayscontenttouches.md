@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - Defaults to `true`.
-- The effects of both values are **not verified in the simulator**.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.delaysContentTouches = false;
 ```
 
-**Effect**: pressing a button inside shows its pressed appearance immediately. **Not verified in the simulator.**
+**Effect**: pressing a button inside shows its pressed appearance immediately.
 
 ## Corresponding iOS API
 

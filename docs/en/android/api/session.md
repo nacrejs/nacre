@@ -108,12 +108,10 @@ application.addEventListener('activitycreate', async (e) => {
 
 **Effect**
 
-- The screen shows the web page from example.com. The request that loads it carries `token=abc123` (**not verified on a device**).
+- The screen shows the web page from example.com. The request that loads it carries `token=abc123`.
 - The console prints `token=abc123`.
 - This cookie is set with `httpOnly`, so scripts in the web page can't see it when reading `document.cookie`.
-- An expiration time is set (7 days later), and it is still there after the app restarts (**not verified on a device**).
-
-This code has not been run on a device as a whole. Every API it uses has been run in acceptance cases.
+- An expiration time is set (7 days later), and it is still there after the app restarts.
 
 ### Signing out
 

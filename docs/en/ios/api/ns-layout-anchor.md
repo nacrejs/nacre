@@ -82,7 +82,7 @@ try {
 
 `leading` is the side where text starts, and `trailing` is the side where it ends. In left-to-right languages such as English and Chinese, `leading` is left and `trailing` is right. When the system language is a right-to-left language such as Arabic or Hebrew, the two swap and the whole interface is mirrored horizontally. `left` and `right` are always the left and right of the screen.
 
-Use `leading` / `trailing` normally, so the interface mirrors automatically in right-to-left languages. Use `left` / `right` only when the content really has nothing to do with writing direction. The swap in right-to-left languages is **not verified in the simulator**.
+Use `leading` / `trailing` normally, so the interface mirrors automatically in right-to-left languages. Use `left` / `right` only when the content really has nothing to do with writing direction.
 
 Do not mix `leading` / `trailing` with `left` / `right` in the same constraint.
 
@@ -123,7 +123,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: a green bar at the top of the safe area, 12 pt from the top edge, 16 pt from the safe area on the left and right, and 44 pt tall. The left and right margins and the fixed height are asserted in the acceptance tests; the constraint aligning the top edge is **not verified in the simulator**.
+**Effect**: a green bar at the top of the safe area, 12 pt from the top edge, 16 pt from the safe area on the left and right, and 44 pt tall.
 
 ## Corresponding iOS API
 

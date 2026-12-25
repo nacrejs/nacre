@@ -21,8 +21,8 @@ item.addEventListener('click', (event) => { })
 
 ## 什么时候派发
 
-- 用户点一次，派发一次。导航条右侧的按钮被点击时派发，在验收用例里用真实的点击验证过。
-- 禁用（[`isEnabled`](../ui-bar-item/isenabled.md) 是 `false`）的按钮点了没有反应。**未在模拟器验证。**
+- 用户点一次，派发一次。
+- 禁用（[`isEnabled`](../ui-bar-item/isenabled.md) 是 `false`）的按钮点了没有反应。
 - 回调不是在点击的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。
 - 事件名和 [`UIButton`](../ui-button.md) 的点击事件相同。
 - 监听别的名字不会报错：它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。

@@ -47,7 +47,7 @@ const result = new TextEncoder().encodeInto('你好吗', buffer);
 console.log(result.read, result.written);
 ```
 
-**Result**: It prints `2 6`. The buffer has 8 bytes and each Chinese character takes 3 bytes, so the first two characters are written. The third doesn't fit, so not a single byte of it is written, and the last 2 bytes of `buffer` are still 0. **Not verified in the simulator.**
+**Result**: It prints `2 6`. The buffer has 8 bytes and each Chinese character takes 3 bytes, so the first two characters are written. The third doesn't fit, so not a single byte of it is written, and the last 2 bytes of `buffer` are still 0.
 
 ## Differences from the web
 

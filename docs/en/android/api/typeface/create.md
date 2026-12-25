@@ -60,8 +60,6 @@ The typeface object returned is immutable. To get several weights of the same ty
 
 The `Typeface` you get doesn't belong to any view or activity; you can keep it in a variable and write it to any number of `TextView`s.
 
-What it looks like on the screen when the typeface itself doesn't have the weight you gave is **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -79,7 +77,7 @@ title.text = 'Title';
 title.typeface = Typeface.create(null, { weight: 700 });
 ```
 
-**Effect**: After being put in an activity, `title` is shown in the bold of the system's default font family. How it looks on the screen is **not verified on a device**.
+**Effect**: After being put in an activity, `title` is shown in the bold of the system's default font family.
 
 ```js
 try {

@@ -37,7 +37,7 @@ Intl.PluralRules.supportedLocalesOf(locales, options)
 console.log(JSON.stringify(Intl.PluralRules.supportedLocalesOf(['zh-CN', 'xx', 'en-us'])));
 ```
 
-**结果**：控制台输出 `["zh-CN","en-US"]`。**未在真机验证。**
+**结果**：控制台输出 `["zh-CN","en-US"]`。
 
 ## 参见
 

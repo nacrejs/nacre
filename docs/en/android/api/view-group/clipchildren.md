@@ -25,8 +25,6 @@ After writing `false`, the part beyond is drawn outside the container. But that 
 
 It only affects drawing, not tapping: the part drawn outside the container can't be tapped.
 
-The effects above are **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -40,7 +38,7 @@ card.clipChildren = false;
 console.log(card.clipChildren);
 ```
 
-**Effect**: The console prints `false`. After `card` is put into an activity, half of the red badge shows outside the card's top-right corner; `card`'s parent also has to write `clipChildren = false` for the part sticking out to be visible. **Not verified on a device.**
+**Effect**: The console prints `false`. After `card` is put into an activity, half of the red badge shows outside the card's top-right corner; `card`'s parent also has to write `clipChildren = false` for the part sticking out to be visible.
 
 ## Corresponding Android API
 

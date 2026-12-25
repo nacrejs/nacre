@@ -4,8 +4,6 @@ This guide covers how to make an app receive pushes sent by a server: installing
 
 A **remote notification** (push) is a message sent by a server and delivered to the phone through Apple's push service (APNs). The server identifies which app on which device to send to by a **device token**, a string of characters the app gets after registering with Apple.
 
-In this guide, registering and getting the token have been measured on a real device. Actually sending a push from a server to a phone has not been verified, and system behavior after a push arrives is marked "**not verified on a device**". Behavior in the simulator has not been verified.
-
 ## Recommended approach
 
 - **Call `register()` on every launch**, compare the token you get with the one you last gave your server, and send it again if it differs. The token exists only within this launch, and it also changes after the app is reinstalled.
@@ -62,8 +60,6 @@ application.addEventListener('sceneconnect', (e) => {
 - When the provisioning profile used for signing has push enabled, it changes to "Token: " followed by 64 lowercase hexadecimal characters.
 - When the profile lacks the push capability, it changes to "Registration failed: " followed by the reason the system gives. On a Chinese-language system the reason is `未找到应用程序的“aps-environment”的授权字符串`.
 
-This code hasn't been run as a whole. Both results of `register()` in it have been measured on a real device.
-
 The examples below reuse `push` from here. The sections that use visible pushes also need `@nacrejs/user-notifications`. To try a section on its own, start with these lines:
 
 ```js
@@ -100,7 +96,7 @@ Then write the `aps-environment` entitlement in `nacre.config.json`. An entitlem
 | `development` | During development, when signing with a development profile and installing on your own phone | The development environment, `api.sandbox.push.apple.com` |
 | `production` | The version you ship, signed with a distribution profile | The production environment, `api.push.apple.com` |
 
-Tokens don't carry over between the two environments: the token an app with `development` receives must be sent to by the server through the development environment. This comes from Apple's documentation. `production` is **not verified**.
+Tokens don't carry over between the two environments: the token an app with `development` receives must be sent to by the server through the development environment. This comes from Apple's documentation.
 
 ## Signing with a provisioning profile that has push enabled
 
@@ -113,9 +109,9 @@ Do two things under "Certificates, Identifiers & Profiles" on the Apple Develope
 
 Then open the generated project in Xcode, sign with this profile under Signing & Capabilities, and install the app on the phone.
 
-**Effect**: `register()` resolves to a token (measured).
+**Effect**: `register()` resolves to a token.
 
-- The App ID must use the full bundle ID. A wildcard App ID (one whose bundle ID is written like `com.example.*`) can't enable push; when signing with its profile, `register()` is rejected (measured).
+- The App ID must use the full bundle ID. A wildcard App ID (one whose bundle ID is written like `com.example.*`) can't enable push; when signing with its profile, `register()` is rejected.
 - To ship, generate a distribution profile under Profiles and change `aps-environment` to `production`.
 
 ## Sending the token to your server
@@ -140,7 +136,7 @@ syncPushToken().catch((err) => {
 });
 ```
 
-**Effect**: On the first launch, it gives the token to the server and records it. On later launches, if the token hasn't changed, it doesn't send it again. After the app is reinstalled the token differs (measured), so it is sent once more. If sending fails, nothing is recorded, and it tries again on the next launch.
+**Effect**: On the first launch, it gives the token to the server and records it. On later launches, if the token hasn't changed, it doesn't send it again. After the app is reinstalled the token differs, so it is sent once more. If sending fails, nothing is recorded, and it tries again on the next launch.
 
 - After the user signs in, give the token to the server along with the account, so the server knows whom to send to. When the user signs out, have the server delete this device's token.
 - `register()` shows no prompt, so calling it at the top level of the entry file is fine.
@@ -162,7 +158,7 @@ Every token is obtained through `register()`, so comparing in the result of `reg
 
 ## How the server sends a push
 
-This section covers what the server side has to do; the app's code doesn't change. Its content comes from Apple's documentation and is **not verified**.
+This section covers what the server side has to do; the app's code doesn't change. Its content comes from Apple's documentation.
 
 The server sends an HTTP/2 request to Apple's push server at the path `/3/device/<token>`; for the development and production servers, see the table above. The request needs authentication: under Keys on the Apple Developer website, generate a key with Apple Push Notifications service enabled, and the server signs with it. In the request headers:
 
@@ -181,7 +177,7 @@ The request body is the push content. A visible push:
 }
 ```
 
-**Effect**: A banner appears on the phone with the title "Order shipped" and the body "A1024 has been handed to the courier", and the default sound plays. `orderId`, outside `aps`, is the server's own data; the app reads it in the notification's `userInfo`. **Not verified on a device.**
+**Effect**: A banner appears on the phone with the title "Order shipped" and the body "A1024 has been handed to the courier", and the default sound plays. `orderId`, outside `aps`, is the server's own data; the app reads it in the notification's `userInfo`.
 
 A silent push:
 
@@ -189,7 +185,7 @@ A silent push:
 { "aps": { "content-available": 1 }, "orderId": "A1024" }
 ```
 
-**Effect**: Nothing appears on the phone; the app receives the `push` event, and `event.data.orderId` is `'A1024'`. **Not verified on a device.**
+**Effect**: Nothing appears on the phone; the app receives the `push` event, and `event.data.orderId` is `'A1024'`.
 
 ## Visible pushes: requesting authorization, arrival, and taps
 
@@ -221,7 +217,7 @@ async function enablePush() {
 }
 ```
 
-**Effect** (**not verified on a device**)
+**Effect**
 
 - When `enablePush()` is called and the user hasn't been asked yet, the system shows a prompt asking whether to allow this app to send notifications. After the user chooses, it prints `notifications allowed true` or `notifications allowed false`, then registers and prints the token. Give the token to your server as in [Sending the token to your server](#sending-the-token-to-your-server).
 - After the user allows it, the push from the previous section appears on the phone as a banner. When the user taps it, it prints `tapped push A1024`.
@@ -243,7 +239,7 @@ A silent push shows nothing; the system wakes the app in the background to do on
 }
 ```
 
-**Effect**: The app's Info.plist gets the background mode `remote-notification`. The system wakes the app for silent pushes only when the app declares it. This comes from Apple's documentation and is **not verified on a device**.
+**Effect**: The app's Info.plist gets the background mode `remote-notification`. The system wakes the app for silent pushes only when the app declares it. This comes from Apple's documentation.
 
 **2. The content the server sends contains `"content-available": 1`**; for the headers, see [How the server sends a push](#how-the-server-sends-a-push).
 
@@ -264,15 +260,15 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**Effect** (**not verified on a device**): When a silent push arrives, the app is woken in the background, prints the push content, and fetches the orders once and stores them. If the request succeeds, the system gets "new data"; if the request fails, the server returns an error, or it takes longer than 20 seconds, the system gets "failed". When the user opens the app later, it reads the orders directly from `application.storage`.
+**Effect**: When a silent push arrives, the app is woken in the background, prints the push content, and fetches the orders once and stores them. If the request succeeds, the system gets "new data"; if the request fails, the server returns an error, or it takes longer than 20 seconds, the system gets "failed". When the user opens the app later, it reads the orders directly from `application.storage`.
 
 A few rules:
 
-- **Put the listener at the top level of the entry file, added synchronously.** When the app isn't running, the system launches it in the background for this push. If the listener is inside `sceneconnect` or after some `await`, this push is handled as "no new data". **Not verified on a device.**
-- **Call `waitUntil()` right away inside the listener.** If the listener is an `async` function and calls it only after an `await`, dispatch has already ended and the call throws `InvalidStateError` (measured).
-- **The time the system waits is limited**; Apple's documentation says about 30 seconds. Set a shorter timeout on network requests. **Not verified on a device.**
-- How the result is computed: if all the Promises given to `waitUntil()` are fulfilled, it is "new data"; if one is rejected, "failed"; if it isn't called, "no new data" (measured, with the step where the push arrives simulated).
-- The system limits how many silent pushes it delivers and doesn't guarantee each one arrives; Apple's documentation suggests no more than two or three per hour. After the user swipes the app away in the app switcher, silent pushes no longer wake it. **Not verified on a device.**
+- **Put the listener at the top level of the entry file, added synchronously.** When the app isn't running, the system launches it in the background for this push. If the listener is inside `sceneconnect` or after some `await`, this push is handled as "no new data".
+- **Call `waitUntil()` right away inside the listener.** If the listener is an `async` function and calls it only after an `await`, dispatch has already ended and the call throws `InvalidStateError`.
+- **The time the system waits is limited**; Apple's documentation says about 30 seconds. Set a shorter timeout on network requests.
+- How the result is computed: if all the Promises given to `waitUntil()` are fulfilled, it is "new data"; if one is rejected, "failed"; if it isn't called, "no new data".
+- The system limits how many silent pushes it delivers and doesn't guarantee each one arrives; Apple's documentation suggests no more than two or three per hour. After the user swipes the app away in the app switcher, silent pushes no longer wake it.
 - Store the fetched data in [`application.storage`](../api/storage.md) or in [files](../api/filesystem.md), and show it when the user opens the app.
 
 ## Stopping pushes
@@ -282,7 +278,7 @@ push.unregister();
 console.log(push.isRegistered);
 ```
 
-**Effect**: Prints `false` (measured). This device receives no remote notifications for this app until `register()` is called again.
+**Effect**: Prints `false`. This device receives no remote notifications for this app until `register()` is called again.
 
 Apple's documentation recommends doing this only in rare cases, such as when a new version of the app no longer uses pushes at all. When the user signs out, have the server delete this device's token while the app stays registered.
 

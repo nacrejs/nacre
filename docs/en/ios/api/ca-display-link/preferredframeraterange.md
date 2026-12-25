@@ -21,7 +21,6 @@ A `CAFrameRateRange` with three fields, all in frames per second:
 - Defaults to `CAFrameRateRange(0, 0, 0)`. All three being 0 means the system decides.
 - Writes accept a `CAFrameRateRange` or a plain object with these three fields.
 - Reads return a new `CAFrameRateRange` whose fields are read-only; see [Structs](../structs.md).
-- How many callbacks per second actually happen after setting it is **not verified in the simulator**.
 
 ## Examples
 

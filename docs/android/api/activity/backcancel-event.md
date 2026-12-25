@@ -21,7 +21,7 @@ activity.addEventListener('backcancel', (event) => { })
 
 一次返回手势从 [`backstart`](backstart-event.md) 开始，放弃时以 `backcancel` 结束，没有 [`back`](back-event.md)。回调在事情发生之后稍晚一点执行。跟着 [`backprogress`](backprogress-event.md) 改过的界面，在这里恢复原样。
 
-这个顺序在 Pixel 6（Android 17）上验证过。Android 13 及以前没有这个事件。**未在真机验证。**
+Android 13 及以前没有这个事件。
 
 ## 示例
 

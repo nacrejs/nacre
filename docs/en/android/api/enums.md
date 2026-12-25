@@ -93,7 +93,7 @@ label.gravity = ['centerHorizontal', 'bottom'];
 console.log(label.gravity.join(', '));
 ```
 
-**Result**: The console prints `centerHorizontal, bottom`. The text is horizontally centered in the view and sits against the bottom edge. **The on-screen effect is not verified on a device.**
+**Result**: The console prints `centerHorizontal, bottom`. The text is horizontally centered in the view and sits against the bottom edge.
 
 - What you read back is a frozen copy of the array you wrote, in the same order. Changing the original array after writing doesn't change the property.
 - An empty array means none is chosen.

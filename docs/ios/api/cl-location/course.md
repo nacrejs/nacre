@@ -27,7 +27,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：每次有新位置输出一行：在移动时输出方向（度），没在移动时输出 `没在移动`。在移动的那一种**未在模拟器验证**。
+**效果**：每次有新位置输出一行：在移动时输出方向（度），没在移动时输出 `没在移动`。
 
 ## 对应的 iOS API
 

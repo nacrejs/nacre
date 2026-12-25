@@ -14,7 +14,6 @@ native: AVCaptureMetadataOutput.rectOfInterest
 - 可读，可写。读出来是 `CGRect`（实测）。写的时候可以给 `CGRect`，也可以给带 `x`、`y`、`width`、`height` 四个数的普通对象。
 - 默认值是整个画面 `(0, 0, 1, 1)`（实测）。
 - 写 `{ x: 0.1, y: 0.2, width: 0.5, height: 0.6 }`，读回来是同样的四个数（实测）。
-- 写了之后只认框里的码，这个效果**未在真机验证**。
 - 只有自己的代码会改它，所以没有变化通知。
 
 不要自己算这四个数。屏幕上的扫描框是取景图层里的一个矩形，用取景图层的 [`metadataOutputRectOfInterestForRect()`](../av-capture-video-preview-layer/metadataoutputrectofinterestforrect.md) 换算，在会话开始取景之后再算。
@@ -35,7 +34,7 @@ const area = output.rectOfInterest;
 console.log(area.x, area.y, area.width, area.height);
 ```
 
-**效果**：控制台输出 `0.25 0.25 0.5 0.5`。输出只在画面正中占一半宽、一半高的那一块里找（**未在真机验证**）。
+**效果**：控制台输出 `0.25 0.25 0.5 0.5`。输出只在画面正中占一半宽、一半高的那一块里找。
 
 ## 对应的 iOS API
 

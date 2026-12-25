@@ -104,7 +104,7 @@ application.locationManager.getCurrentLocation(LocationManager.GPS_PROVIDER).the
 });
 ```
 
-**Effect**: Once the app has the precise location permission, the console prints one line: the latitude and longitude to 5 decimal places and the error in meters; when the position carries a speed, kilometers per hour follow. Which quantities are given and their values are **not verified on a device**.
+**Effect**: Once the app has the precise location permission, the console prints one line: the latitude and longitude to 5 decimal places and the error in meters; when the position carries a speed, kilometers per hour follow.
 
 ## Corresponding Android API
 

@@ -21,7 +21,7 @@ The button type, one of the following strings:
 
 | Value | Effect |
 | --- | --- |
-| `'system'` | A text button with the system appearance: blue title, grays out when disabled (verified), fades while pressed (fading while pressed is **not verified in the simulator**) |
+| `'system'` | A text button with the system appearance: blue title, grays out when disabled, fades while pressed |
 | `'custom'` | The system draws nothing. Same as [`new UIButton()`](constructor.md) |
 | `'close'` | A round close icon (×) |
 | `'contactAdd'` | A plus icon (+ inside a circle) |

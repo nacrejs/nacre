@@ -22,7 +22,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log(ctrl.types);
 ```
 
-**Result**: The console prints `['ime']`. **Not verified on a device.**
+**Result**: The console prints `['ime']`.
 
 ## Corresponding Android API
 

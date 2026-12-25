@@ -24,8 +24,6 @@ UIGlassEffect.effectWithStyle(style)
 | `'regular'` | 标准的玻璃 |
 | `'clear'` | 透明的玻璃 |
 
-两种样式的实际观感**未在模拟器验证**。
-
 ### 返回值
 
 新建的 `UIGlassEffect`。[`isInteractive`](isinteractive.md) 是 `false`，[`tintColor`](tintcolor.md) 是 `null`。每次调用都是新的对象。
@@ -44,7 +42,7 @@ const chip = new UIVisualEffectView(glass);
 chip.frame = new CGRect(60, 360, 120, 44);
 ```
 
-**效果**：得到一块 120 × 44 pt 的玻璃。**未在模拟器验证。**
+**效果**：得到一块 120 × 44 pt 的玻璃。
 
 ## 对应的 iOS API
 

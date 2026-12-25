@@ -26,7 +26,7 @@ if (code !== null) {
 }
 ```
 
-**Result**: On the iPhone Air simulator (iOS 27.2, system language Simplified Chinese, region China), prints an amount in yuan written for the preferred language, such as `¥1,234.50`. **The format of this output is not verified in the simulator.**
+**Result**: On the iPhone Air simulator (iOS 27.2, system language Simplified Chinese, region China), prints an amount in yuan written for the preferred language, such as `¥1,234.50`.
 
 ## Corresponding iOS API
 

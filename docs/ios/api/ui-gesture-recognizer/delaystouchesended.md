@@ -19,7 +19,6 @@ native: UIGestureRecognizer.delaysTouchesEnded
 - 可读，可写。
 - 默认值是 `true`。
 - 写入按 JS 的真假值转换。
-- 设成 `false` 之后的效果**未在模拟器验证**。
 
 ### 怎么得知它变了
 

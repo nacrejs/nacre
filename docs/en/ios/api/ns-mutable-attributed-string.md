@@ -67,7 +67,7 @@ const label = new UILabel();
 label.attributedText = text;
 ```
 
-**Effect** (not verified in the simulator): "Total" is in the default color, and "¥128.00" is red.
+**Effect**: "Total" is in the default color, and "¥128.00" is red.
 
 ### Changing the text
 

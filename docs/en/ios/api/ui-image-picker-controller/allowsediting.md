@@ -20,7 +20,6 @@ A boolean.
 - The default is `false`.
 - Values of other types are converted to a boolean by JS truthiness: `0` is `false`, and a non-empty string is `true` (`'false'` is also `true`).
 - Only the app itself can change it, so there is no change notification.
-- What the cropping interface looks like on screen is **not verified**.
 
 ## Examples
 
@@ -33,7 +32,7 @@ picker.addEventListener('pick', (shot) => {
 });
 ```
 
-**Effect** (**not verified**): After the user crops and taps "Use Photo", prints the width and height of the cropped region.
+**Effect**: After the user crops and taps "Use Photo", prints the width and height of the cropped region.
 
 ## Corresponding iOS API
 

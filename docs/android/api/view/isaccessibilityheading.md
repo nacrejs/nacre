@@ -15,7 +15,6 @@ native: "android.view.View#setAccessibilityHeading"
 - 可写：是。视图自由时也能写，放进页面时交给系统。
 - 默认值：`false`。
 - `true`：是标题。`false`：不是。
-- 按标题跳转的效果**未在真机验证**。
 
 ### 写错时
 

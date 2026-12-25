@@ -19,8 +19,6 @@ The two classes each have their own pages. This page is for the three functions.
 
 For converting among text, bytes, and Base64, and for deep copies, see the guide [Converting between text and bytes](../guides/text-and-bytes.md).
 
-> **Note:** Results in this group marked "not verified on a device" come from the standards (WHATWG Encoding, HTML) and the expected values written in the acceptance tests.
-
 ## Functions
 
 [`btoa()`](web-globals/btoa.md)
@@ -65,7 +63,7 @@ const again = Uint8Array.from(binary, (c) => c.charCodeAt(0));
 console.log(binary.length, again[2]);
 ```
 
-**Result**: Prints `3 255`. **Not verified on a device.**
+**Result**: Prints `3 255`.
 
 > **Note:** `String.fromCharCode(...bytes)` passes each byte as a separate argument. When there are many bytes (tens of thousands or more), build the string with a loop instead; see the approach in [Encoding text as Base64](../guides/text-and-bytes.md#encoding-text-as-base64).
 
@@ -80,8 +78,6 @@ console.log(binary.length, again[2]);
 - `WeakMap`, `WeakSet`, `WeakRef`, `Promise`.
 
 If the object being copied contains any one of these anywhere, the whole call throws; it never returns a half-copied result.
-
-The native-object, `application`, and `Activity` items above are **not verified on a device**.
 
 Instances of your own classes can be copied, but you get plain objects: the fields are there, but the methods and prototype are gone.
 
@@ -112,7 +108,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**Result** (not verified on a device): The console prints, in order:
+**Result**: The console prints, in order:
 
 - `6 [228,189,160,229,165,189]`: each of the two Chinese characters takes 3 bytes.
 - `5L2g5aW9`

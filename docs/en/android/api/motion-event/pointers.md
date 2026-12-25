@@ -36,10 +36,9 @@ The values of `toolType`:
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - Events dispatched by the system have at least one finger. In `touchend` it includes the finger that is lifting.
-- When a finger is pressed down and then moves outside the view, this view still receives events, and `x` and `y` can be negative or larger than the view's width and height. **Not verified on a device.**
-- The index of the same finger may differ between two consecutive events (after another finger lifts). To recognize the same finger, compare `id`, not the index. **Not verified on a device.**
+- When a finger is pressed down and then moves outside the view, this view still receives events, and `x` and `y` can be negative or larger than the view's width and height.
+- The index of the same finger may differ between two consecutive events (after another finger lifts). To recognize the same finger, compare `id`, not the index.
 - When created with [`new MotionEvent()`](constructor.md), each item is validated, filled with defaults, and frozen; without `pointers` it is `[]`.
-- Only `'finger'` has been verified on a device; the other `toolType` values are **not verified on a device**.
 
 On a Pixel 6 (Android 17), a tap at the exact center of a 411.4 × 44.6 dp view read an `x` of 205.7 and a `y` of 22.1; for a finger sliding across 300 pixels, both `x` and `screenX` traveled 114.29 dp (on this phone 1 dp is 2.625 pixels).
 

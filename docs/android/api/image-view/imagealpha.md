@@ -16,7 +16,6 @@ native: "android.widget.ImageView#setImageAlpha"
 - 默认值：`1`。
 - 视图的 [`alpha`](../view/alpha.md) 让整个视图（背景和图）一起变透明；`imageAlpha` 只让图变透明，背景不变。
 - 同一个动图用在好几个 `ImageView` 上时，每个 `ImageView` 的 `imageAlpha` 各管各的。
-- 在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

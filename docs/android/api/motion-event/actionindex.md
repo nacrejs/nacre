@@ -15,7 +15,7 @@ native: "android.view.MotionEvent#getActionIndex"
 - 可写：否。给它赋值抛 `TypeError`。
 - `touchstart` 里是刚按下的那根手指的下标，`touchend` 里是正在抬起的那根手指的下标。只有一根手指时是 `0`。
 - `touchmove`、`touchcancel` 里是 `null`：这两种事件不是某一根手指按下或抬起。
-- 已经有手指按着时又一根手指按下，`touchstart` 的 `actionIndex` 指向新按下的那一根，不一定是 `0`。**未在真机验证。**
+- 已经有手指按着时又一根手指按下，`touchstart` 的 `actionIndex` 指向新按下的那一根，不一定是 `0`。
 - 用 [`new MotionEvent()`](constructor.md) 创建时没给，是 `null`。
 
 ## 示例

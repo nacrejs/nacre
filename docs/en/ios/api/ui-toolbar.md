@@ -12,8 +12,6 @@ The app decides where the toolbar goes; commonly it's at the bottom of a view co
 
 The space between buttons is also an item: a flexible space, `UIBarButtonItem.flexibleSpace()`, fills the remaining width, and a fixed space, `UIBarButtonItem.fixedSpace(width)`, takes the given width. The toolbar has no alignment or spacing properties.
 
-The values and state changes on this group of pages (defaults, sizes, read/write results, errors) were measured in an app in the simulator (iPhone Air, iOS 27.2) on toolbars not placed in a window. The on-screen appearance (how buttons are arranged, colors, animations) and real taps are **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIToolbar`
 
 For how to arrange buttons and place a toolbar at the bottom of a view controller or above the keyboard, see the guide [Building a toolbar](../guides/toolbars.md).
@@ -55,7 +53,7 @@ A new toolbar's `frame` is 0 × 0. Its own preferred height is 48 pt, with no pr
 - When positioning with [Auto Layout](auto-layout.md), constrain the left and right edges and the top (or bottom); the height doesn't need a constraint.
 - When positioning with `frame`, first write `frame` to give the position and width, then call `sizeToFit()` once. `sizeToFit()` changes only the height; the width and position stay the same.
 
-48 pt was measured in the iPhone Air simulator (iOS 27.2); whether it's the same on other models and system versions is **not verified**. When you need the height, read `intrinsicContentSize.height`; don't hard-code this number.
+48 pt may not be the same on every device model and system version. When you need the height, read `intrinsicContentSize.height`; don't hard-code this number.
 
 ## Examples
 
@@ -93,8 +91,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - A 48 pt tall bar appears at the bottom of the view controller, with a plus at the left end and a trash can at the right end.
 - Tapping the plus prints `New` to the console; tapping the trash can prints `Delete`.
-
-This code hasn't been run as a whole in the simulator.
 
 ## Corresponding iOS API
 

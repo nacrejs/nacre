@@ -28,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.automaticallyAdjustsScrollIndicatorInsets = false;
 ```
 
-**Effect**: the indicators no longer avoid the notch and the home indicator. **Not verified in the simulator.**
+**Effect**: the indicators no longer avoid the notch and the home indicator.
 
 ## Corresponding iOS API
 

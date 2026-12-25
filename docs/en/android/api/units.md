@@ -24,7 +24,7 @@ application.addEventListener('activitycreate', (e) => {
 
 **Result**
 
-- On a Pixel 6 (with the display size at the factory setting) it prints `2.625`: 1 dp is 2.625 pixels. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (with the display size at the factory setting) it prints `2.625`: 1 dp is 2.625 pixels.
 
 To draw a line 1 pixel high, write the height as `1 / density` dp:
 
@@ -36,7 +36,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After `line` is put in an activity, it is exactly 1 pixel high. **Not verified on a device.**
+**Effect**: After `line` is put in an activity, it is exactly 1 pixel high.
 
 ### Fractions
 

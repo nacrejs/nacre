@@ -31,7 +31,7 @@ The direction decides these things:
 - `'viewStart'` and `'viewEnd'` of [`textAlignment`](textalignment.md).
 - A `Drawable` whose [`isAutoMirrored`](../bitmap-drawable/isautomirrored.md) is `true` is drawn flipped left to right.
 
-The on-screen effects of the third and fourth are **not verified on a device**. Which side a run of text starts from is decided by [`textDirection`](textdirection.md).
+Which side a run of text starts from is decided by [`textDirection`](textdirection.md).
 
 ### Invalid values
 

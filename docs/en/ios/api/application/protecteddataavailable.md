@@ -18,7 +18,6 @@ A boolean.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Fires [`protecteddataavailable`](protecteddataavailable-event.md) and [`protecteddataunavailable`](protecteddataunavailable-event.md) when it changes.
-- The specific values read are **not verified in the simulator**.
 
 ## Examples
 

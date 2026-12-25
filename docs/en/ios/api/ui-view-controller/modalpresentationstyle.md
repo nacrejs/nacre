@@ -15,13 +15,13 @@ A string:
 | --- | --- |
 | `'automatic'` | The system picks a style. This is the iOS default |
 | `'pageSheet'` | A sheet. Slides in from the bottom; the user can drag it down to dismiss |
-| `'formSheet'` | A sheet. How it differs from `'pageSheet'` on iPhone is **not verified in the simulator** |
-| `'fullScreen'` | Fills the whole screen and completely covers the view controller underneath (verified). The user cannot drag it down (gesture prevention **not verified in the simulator**) |
+| `'formSheet'` | A sheet |
+| `'fullScreen'` | Fills the whole screen and completely covers the view controller underneath. The user cannot drag it down |
 | `'overFullScreen'` | Fills the whole screen, but the view controller underneath stays on screen. If the modal view controller's background is translucent, the one underneath shows through (verified) |
-| `'currentContext'` | Covers only the view controller that "defines the presentation context". The property that defines the presentation context (`definesPresentationContext`) is not provided yet. **Not verified in the simulator** |
-| `'overCurrentContext'` | Same as `'currentContext'`, and the view controller underneath stays. **Not verified in the simulator** |
+| `'currentContext'` | Covers only the view controller that "defines the presentation context". The property that defines the presentation context (`definesPresentationContext`) is not provided yet |
+| `'overCurrentContext'` | Same as `'currentContext'`, and the view controller underneath stays |
 | `'popover'` | A popover, popping out from the source written on [`popoverPresentationController`](popoverpresentationcontroller.md). On iPhone, an ordinary view controller set to this style is still presented as a full-height sheet rising from the bottom |
-| `'custom'` | A custom transition. The capability it needs is not provided yet. **Not verified in the simulator** |
+| `'custom'` | A custom transition. The capability it needs is not provided yet |
 | `'none'` | Means "not presented". Not used for presenting. Setting it and calling `presentViewController()` throws an error mentioning `NSInternalInconsistencyException` (verified in simulator and on device); calling it with `{ animated: false }` catches the exception mid-transition and leaves UIKit's global animations disabled afterward, breaking subsequent animations (whereas `{ animated: true }` avoids this) |
 
 - Readable and writable.

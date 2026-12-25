@@ -16,7 +16,7 @@ native: "androidx.recyclerview.widget.SnapHelper#findSnapView"
 - 视图自由时是 `null`。
 - `snap` 是 `'none'` 时是 `null`；没有项时也是 `null`。
 - `snap` 是 `'page'` 时，是现在铺满列表的那一页；是 `'center'` 时，是中线离列表中线最近的那一项。
-- 要知道最后停在哪，在 [`scrollstatechange`](scrollstatechange-event.md) 里等 [`scrollState`](scrollstate.md) 变成 `'idle'` 时读。滚动的过程中读到的是哪一项**未在真机验证**。
+- 要知道最后停在哪，在 [`scrollstatechange`](scrollstatechange-event.md) 里等 [`scrollState`](scrollstate.md) 变成 `'idle'` 时读。
 
 在 Pixel 6（Android 17）上：翻页的列表刚放进页面时读到 `0`；甩一下翻到下一页、停下时读到 `1`。
 

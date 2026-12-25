@@ -42,7 +42,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**效果**：用户选好之后，选中的每一张图输出一行宽和高（单位是[点](units.md)）。**未在模拟器验证。**
+**效果**：用户选好之后，选中的每一张图输出一行宽和高（单位是[点](units.md)）。
 
 ## 对应的 iOS API
 

@@ -41,7 +41,7 @@ native: AVCaptureMetadataOutput.metadataObjectTypes
 - 只能写 [`availableMetadataObjectTypes`](availablemetadataobjecttypes.md) 里有的名字。输出加进接好摄像头的会话之前，那里是空的，这时写任何名字都抛 `TypeError`（实测）。
 - 写入的数组被复制一份。之后改原来的数组不影响输出，读出来每次是一个新数组。
 - 写 `['qrCode', 'ean13Code']`，读回来是 `['qrCode', 'ean13Code']`（实测）。
-- 认到码时得到 [`AVMetadataMachineReadableCodeObject`](../av-metadata-machine-readable-code-object.md)，认到别的种类时得到 [`AVMetadataObject`](../av-metadata-object.md)。码以外的种类的识别效果**未在真机验证**。
+- 认到码时得到 [`AVMetadataMachineReadableCodeObject`](../av-metadata-machine-readable-code-object.md)，认到别的种类时得到 [`AVMetadataObject`](../av-metadata-object.md)。
 - 只有自己的代码会改它，所以没有变化通知。
 
 只写真正要找的种类。种类越少，认得越快、误认越少；扫二维码就只写 `['qrCode']`。

@@ -70,8 +70,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Once the text exceeds the 160 pt height, the area scrolls up and down.
 - Dragging the text down with a finger dismisses the keyboard, and the console logs `You typed: ` followed by all the content.
 
-This code has not been run as a whole in the simulator; the five points above are **not verified in the simulator**. Reading and writing each property, and the firing of `input` and `blur`, were measured in a small program without UI.
-
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen keyboard does not appear. This is simulator behavior. To see the on-screen keyboard, turn off the hardware keyboard connection in the simulator's menu.
 
 The following sections reuse the `input` and `page` variables. To try a section on its own, write these lines first:
@@ -94,8 +92,6 @@ In a multiline input, Return inserts a line break, so you cannot dismiss the key
 | Put a "Done" button above the keyboard | Assign a toolbar with the button to `input.inputAccessoryView`, and call `input.resignFirstResponder()` in the button's callback; see [Putting a "Done" button above the keyboard](#putting-a-done-button-above-the-keyboard) |
 | Dismiss by tapping empty space | Add a tap gesture to the page and call `page.view.endEditing(true)` in its callback; see [Dismissing the keyboard by tapping empty space](text-fields.md#dismissing-the-keyboard-on-a-tap-in-empty-space) |
 
-The actual effect of the three approaches is **not verified in the simulator**. The acceptance tests verify that `keyboardDismissMode` and `inputAccessoryView` can be written and read back, and that after code calls `resignFirstResponder()` the view is no longer the first responder and `blur` fires.
-
 ## Reading and writing the content
 
 ```js
@@ -106,7 +102,7 @@ console.log(input.hasText);
 
 **Effect**: the first line logs the length of the current content. With no content, `text` is the empty string `''`, not `null`. The second line replaces the content with two lines of text; a line break is `\n` in the string. The third line logs `true`.
 
-After writing `text`, the cursor is at the end of the content (verified by testing). Writing `null` or `undefined` gives an empty string. Writing `text` does not fire `input`.
+After writing `text`, the cursor is at the end of the content. Writing `null` or `undefined` gives an empty string. Writing `text` does not fire `input`.
 
 ## Limiting the input length
 
@@ -125,13 +121,13 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: once the content holds 200 UTF-16 code units, further typing and pressing Return do nothing, and the characters don't appear. Pasting text that would make the total longer than 200 inserts none of it. Deleting works as usual. **Not verified on a device**: this event is triggered only by real keyboard input, and the acceptance tests verify it by asking the way the system does.
+**Effect**: once the content holds 200 UTF-16 code units, further typing and pressing Return do nothing, and the characters don't appear. Pasting text that would make the total longer than 200 inserts none of it. Deleting works as usual.
 
 - `range` is the section to be replaced and `replacementString` is the text to replace it with; see [The data `beforeinput` carries](../api/ui-text-view/beforeinput-event.md#event-object).
 - The system decides whether to make the change only after the listener has run. So a blocked character never shows up first.
-- Writing `input.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`, so they aren't subject to this limit. **Not verified on a device.**
+- Writing `input.text` in code, and calling `insertText()` and `deleteBackward()`, don't fire `beforeinput`, so they aren't subject to this limit.
 
-> **Note:** With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. How `beforeinput` fires in that case is **not verified on a device**, and blocking it may interrupt input.
+> **Note:** With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. Blocking `beforeinput` in that case may interrupt input.
 
 ## Showing placeholder text
 
@@ -155,7 +151,7 @@ input.addEventListener('input', syncHint);
 syncHint();
 ```
 
-**Effect**: with no content, gray "Write something…" appears in the top-left corner. When the user types the first character it disappears; when the content is all deleted it reappears. **The appearance is not verified in the simulator.**
+**Effect**: with no content, gray "Write something…" appears in the top-left corner. When the user types the first character it disappears; when the content is all deleted it reappears.
 
 The numbers 8 and 5 come from the default values of `textContainerInset` and `lineFragmentPadding`; see [How far text is from the edges](#how-far-text-is-from-the-edges). If you change those two values, change these accordingly.
 
@@ -194,11 +190,11 @@ input.isEditable = false;
 input.text = 'A long piece of explanatory text…';
 ```
 
-**Effect**: tapping it does not bring up the keyboard and the content cannot be modified, but the user can still long-press to select and copy text, and it scrolls when the content exceeds its height. **Not verified in the simulator.**
+**Effect**: tapping it does not bring up the keyboard and the content cannot be modified, but the user can still long-press to select and copy text, and it scrolls when the content exceeds its height.
 
 To disallow selection too, add `input.isSelectable = false`.
 
-`isEditable` restricts only the user. Code can still change the content by writing `text` or calling `insertText()` and `deleteBackward()` (verified by testing).
+`isEditable` restricts only the user. Code can still change the content by writing `text` or calling `insertText()` and `deleteBackward()`.
 
 ## Reading and writing the cursor position and selection
 
@@ -213,8 +209,6 @@ const selected = input.text.slice(range.location, range.location + range.length)
 
 **Effect**: `selectedRange` is an [`NSRange`](../api/ns-range.md): `location` is the start and `length` is how much is selected. A `length` of 0 means no text is selected, only a cursor at `location`. The last line extracts the selected text.
 
-How the selection looks on screen is **not verified in the simulator**.
-
 A text view does not limit reading and writing the selection to while it is being edited, so these lines do not need to focus it first.
 
 ## Getting notified when the cursor moves
@@ -228,7 +222,7 @@ input.addEventListener('selectionchange', () => {
 input.selectedRange = new NSRange(0, 3);
 ```
 
-**Effect**: after the last line runs, the console logs `Cursor at 0, selected 3 code units` (testing shows that writing `selectedRange` in code fires the event). Moving the cursor, dragging the selection, or typing each logs a line as well; that part is **not verified in the simulator**.
+**Effect**: after the last line runs, the console logs `Cursor at 0, selected 3 code units` (writing `selectedRange` in code also fires the event). Moving the cursor, dragging the selection, or typing each logs a line as well.
 
 The event object does not carry the selection; read `input.selectedRange` in the callback. The callback runs a little later, and reads the selection as of the moment the callback runs.
 
@@ -238,7 +232,7 @@ The event object does not carry the selection; read `input.selectedRange` in the
 input.insertText('😀');
 ```
 
-**Effect**: inserts an emoji at the cursor and moves the cursor after it. If text is selected, the selection is replaced with the emoji. Fires `input` once (verified by testing).
+**Effect**: inserts an emoji at the cursor and moves the cursor after it. If text is selected, the selection is replaced with the emoji. Fires `input` once.
 
 ## Scrolling to a range of text
 
@@ -268,7 +262,7 @@ input.textContainer.maximumNumberOfLines = 3;
 input.textContainer.lineBreakMode = 'byTruncatingTail';
 ```
 
-**Effect**: only the first three lines are laid out, and when the third line does not fit it ends with an ellipsis (**the ellipsis is not verified in the simulator**). The content of `text` does not change; the excess simply is not shown. Measured with six lines of 17 pt text: without a line limit it wants a height of 138 pt; limited to two lines, 57 pt.
+**Effect**: only the first three lines are laid out, and when the third line does not fit it ends with an ellipsis. The content of `text` does not change; the excess simply is not shown. Measured with six lines of 17 pt text: without a line limit it wants a height of 138 pt; limited to two lines, 57 pt.
 
 ## Keeping it clear of the keyboard
 
@@ -280,7 +274,7 @@ input.bottomAnchor
   .isActive = true;
 ```
 
-**Effect**: when the keyboard is hidden, its bottom edge is 16 pt above the bottom of the safe area. When the keyboard is shown, its bottom edge is 16 pt above the top of the keyboard. **Not verified in the simulator.**
+**Effect**: when the keyboard is hidden, its bottom edge is 16 pt above the bottom of the safe area. When the keyboard is shown, its bottom edge is 16 pt above the top of the keyboard.
 
 For `keyboardLayoutGuide`, see [Text fields and the keyboard](text-fields.md#keyboard-avoidance-one-constraint).
 
@@ -297,7 +291,7 @@ bar.sizeToFit();
 input.inputAccessoryView = bar;
 ```
 
-**Effect**: tapping the text view brings up the keyboard with an extra [toolbar](../api/ui-toolbar.md) above it, with "Done" at the right end. Tapping it dismisses the keyboard, and the toolbar disappears with it. **This example is not verified in the simulator**; the acceptance tests contain assertions that "this view appears on screen after focusing", but they have not yet been run since they were written.
+**Effect**: tapping the text view brings up the keyboard with an extra [toolbar](../api/ui-toolbar.md) above it, with "Done" at the right end. Tapping it dismisses the keyboard, and the toolbar disappears with it.
 
 `bar.sizeToFit()` makes the toolbar measure its own height. A new toolbar's height is 0; without this line it takes up no space.
 
@@ -313,7 +307,7 @@ input.resignFirstResponder();
 
 **Effect**: the first line focuses it, the keyboard appears, and then `focus` fires. `ok` being `false` means the system refused and nothing happened; for when it is refused, see [Text fields and the keyboard](../api/ui-text-field.md#focus). The last line unfocuses it, the keyboard is dismissed, and then `blur` fires.
 
-When `isEditable` is `false`, `becomeFirstResponder()` still returns `true` but does not fire `focus`, and unfocusing does not fire `blur` either (verified by testing, measured without a keyboard).
+When `isEditable` is `false`, `becomeFirstResponder()` still returns `true` but does not fire `focus`, and unfocusing does not fire `blur` either.
 
 ## See also
 

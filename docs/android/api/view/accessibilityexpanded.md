@@ -23,7 +23,6 @@ native: "android.view.accessibility.AccessibilityNodeInfo#setExpandedState"
 - 默认值：`null`。
 - **Android 16 以前没有这个属性**：`'accessibilityExpanded' in view` 是 `false`，读出来是 `undefined`，写了不生效。要按版本做的，先判断有没有这个属性。
 - 只改读屏念的状态，不改视图的样子，也不加操作：读屏的「展开」「收起」两个操作要写进 [`accessibilityActions`](accessibilityactions.md)（`'expand'`、`'collapse'`），在 [`accessibilityaction`](accessibilityaction-event.md) 里自己展开、收起。
-- 写进去的值交给系统，在 Pixel 6（Android 17）上验过不报错；读屏念出来的样子**未在真机验证**。
 
 ### 写错时
 
@@ -56,7 +55,7 @@ faq.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏停在这一块上时念「已收起」；用户选「展开」之后，说明的文字出现，读屏念「已展开」，操作菜单里换成「收起」。在 Android 16 以前的系统上，只是不念展开状态。读屏里的样子**未在真机验证**。
+**效果**：读屏停在这一块上时念「已收起」；用户选「展开」之后，说明的文字出现，读屏念「已展开」，操作菜单里换成「收起」。在 Android 16 以前的系统上，只是不念展开状态。
 
 ## 对应的 Android API
 

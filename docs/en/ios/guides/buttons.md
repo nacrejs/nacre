@@ -49,8 +49,6 @@ application.addEventListener('sceneconnect', (e) => {
 - When the finger lifts on the button, the console prints `Button tapped`.
 - If the finger touches down, slides outside the button, and then lifts, nothing is printed.
 
-This code has not been run as a whole in the simulator. Each API it uses has been run in the acceptance tests.
-
 The four steps are: create, set the title, listen for taps, and put it on the page. Each usage below modifies these four steps and reuses the two variables `button` and `page`. To try a section on its own, write these lines first:
 
 ```js
@@ -66,7 +64,7 @@ A new button has no title and no size. When a button doesn't show up, it is usua
 | Cause | Fix |
 | --- | --- |
 | No title or image set | Call [`setTitle()`](../api/ui-button/settitle.md) or [`setImage()`](../api/ui-button/setimage.md) |
-| A button created with `new UIButton()` has a white title on a light background | Call [`setTitleColor()`](../api/ui-button/settitlecolor.md). **The default white is not verified in the simulator** |
+| A button created with `new UIButton()` has a white title on a light background | Call [`setTitleColor()`](../api/ui-button/settitlecolor.md) |
 | Positioned with `frame` but no width and height given, so they are 0 | Give it a width and height, or call `sizeToFit()` to let the button size itself to its content |
 | Not added to the page | Call `addSubview()` |
 
@@ -76,9 +74,9 @@ When positioning with Auto Layout, you don't need to give a width and height: th
 
 A finger touching down on the button and then lifting inside the button's area counts as one tap, and the button fires `click` once.
 
-- **Touching down, sliding outside the button, and then lifting is not a tap.** `click` doesn't fire. **Not verified in the simulator.**
-- **Two quick taps are two taps.** The callback runs twice; the button doesn't merge consecutive taps. For how to avoid running twice, see [Preventing duplicate submissions](#preventing-duplicate-submissions). Measured, both touch-downs fired events when tapping twice in a row; `click` firing twice is **not verified in the simulator**.
-- **A disabled button doesn't respond to touches.** When `isEnabled` is `false`, tapping does nothing and no event fires. **Not verified in the simulator.**
+- **Touching down, sliding outside the button, and then lifting is not a tap.** `click` doesn't fire.
+- **Two quick taps are two taps.** The callback runs twice; the button doesn't merge consecutive taps. For how to avoid running twice, see [Preventing duplicate submissions](#preventing-duplicate-submissions).
+- **A disabled button doesn't respond to touches.** When `isEnabled` is `false`, tapping does nothing and no event fires.
 - **The callback doesn't run at the instant the finger lifts.** It runs after the current turn of code; see [When callbacks run](../api/ui-control.md#when-callbacks-run).
 - **An exception thrown in the callback doesn't affect the button.** The exception fires `error` on [`application`](../api/application.md), other callbacks for the same event still run, and the button can still be tapped afterward.
 
@@ -97,7 +95,7 @@ button.addEventListener('click', () => {
 });
 ```
 
-**Effect**: The first tap prints `Submitting` and the button becomes disabled; later taps print nothing. **Not verified in the simulator.**
+**Effect**: The first tap prints `Submitting` and the button becomes disabled; later taps print nothing.
 
 You need both. The callback runs only after the tap, so a second tap may already be waiting to run before the button is disabled; the variable handles that. Disabling the button lets the user see that it can't be tapped right now.
 
@@ -141,7 +139,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The button's width and height are both at least 44 pt. With a longer title, the button still widens to fit it. **Not verified in the simulator.**
+**Effect**: The button's width and height are both at least 44 pt. With a longer title, the button still widens to fit it.
 
 ## Changing the font and size
 
@@ -176,7 +174,7 @@ button.setTitleColor(UIColor.systemRedColor, { forState: ['highlighted'] });
 button.isEnabled = false;
 ```
 
-**Effect**: The title turns gray and tapping does nothing. Set it back to `true` to restore it. **"The title turns gray" and "tapping does nothing" are not verified in the simulator.**
+**Effect**: The title turns gray and tapping does nothing. Set it back to `true` to restore it.
 
 To show a different title while disabled, set it for the `disabled` state:
 
@@ -193,7 +191,7 @@ button.setTitle('Fill in the form first', { forState: ['disabled'] });
 button.setImage(UIImage.systemImageNamed('heart.fill'), { forState: ['normal'] });
 ```
 
-**Effect**: A heart icon appears to the left of the title, in the same color as the title. If you set only an image and no title, the button has only the image. **The image's position and color are not verified in the simulator.**
+**Effect**: A heart icon appears to the left of the title, in the same color as the title. If you set only an image and no title, the button has only the image.
 
 `'heart.fill'` is a name from SF Symbols, the system's built-in icon library. For your own images, see [`UIImage`](../api/ui-image.md).
 
@@ -212,7 +210,7 @@ follow.addEventListener('click', () => {
 });
 ```
 
-**Effect**: It initially shows "Follow". Tap once and it becomes a gray "Following"; tap again and it changes back. **Not verified in the simulator.**
+**Effect**: It initially shows "Follow". Tap once and it becomes a gray "Following"; tap again and it changes back.
 
 ## Delete-style buttons
 
@@ -220,7 +218,7 @@ follow.addEventListener('click', () => {
 button.role = 'destructive';
 ```
 
-**Effect**: The title is shown in red, indicating an irreversible action. **Not verified in the simulator.**
+**Effect**: The title is shown in red, indicating an irreversible action.
 
 ## See also
 

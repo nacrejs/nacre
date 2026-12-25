@@ -49,7 +49,7 @@ console.log(range.formatRange(from, to));
 console.log(range.formatRange(from, from));
 ```
 
-**结果**：控制台输出 `Nov 15 – 18, 2026` 和 `Nov 15, 2026`。第二个**未在真机验证**。
+**结果**：控制台输出 `Nov 15 – 18, 2026` 和 `Nov 15, 2026`。
 
 ## 和 Web 的差别
 

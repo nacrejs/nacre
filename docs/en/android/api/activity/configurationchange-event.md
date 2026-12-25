@@ -21,9 +21,8 @@ A plain [`Event`](../event.md), which doesn't carry the new configuration. `targ
 
 Dispatched after the system has changed the activity's configuration; the callback runs a little after the thing happened.
 
-- **The activity is not recreated.** The activity, its content, and the state in JS are all still there; there is only this one extra event. Verified by switching dark mode on a Pixel 6 (Android 17): after the dispatch the activity was still in the foreground.
+- **The activity is not recreated.** The activity, its content, and the state in JS are all still there; there is only this one extra event.
 - It is this one event no matter which item changed. To know which one changed, compare with the [`Configuration`](../configuration.md) you read earlier.
-- Switching dark mode was verified on a Pixel 6 (Android 17). Screen rotation, split screen, font size change, language change, and display size change are **not verified on a device**.
 
 ## Examples
 

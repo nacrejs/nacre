@@ -54,7 +54,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 ctrl.setInsetsAndAlpha({ bottom: ctrl.shownStateInsets.bottom * 0.5 }, 0.8, 0.5);
 ```
 
-**结果**：软键盘定位在半高、不透明度 0.8。**未在真机验证。**
+**结果**：软键盘定位在半高、不透明度 0.8。
 
 ## 对应的 Android API
 

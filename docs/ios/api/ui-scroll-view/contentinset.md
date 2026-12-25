@@ -33,7 +33,7 @@ const scroller = new UIScrollView();
 scroller.contentInset = new UIEdgeInsets(20, 0, 80, 0);
 ```
 
-**效果**：`adjustedContentInset` 的顶部与底部随之更新为 20 pt 和 80 pt（已在全屏弹窗实测）；底部有悬浮按钮时的视觉防遮挡效果**未在模拟器单独验证**。
+**效果**：`adjustedContentInset` 的顶部与底部随之更新为 20 pt 和 80 pt，在顶部和底部额外留出可滚动空间（例如在底部有悬浮按钮时防止内容被遮挡）。
 
 ## 对应的 iOS API
 

@@ -51,7 +51,7 @@ seg.insertSegmentWithTitle('Year', { atIndex: 3, animated: true });
 console.log(seg.numberOfSegments, seg.titleForSegmentAtIndex(3));
 ```
 
-**Effect**: logs `4 Year`. A "Year" segment appears on the far right, animated. **The animation is not verified in the simulator.**
+**Effect**: logs `4 Year`. A "Year" segment appears on the far right, animated.
 
 ## Corresponding iOS API
 

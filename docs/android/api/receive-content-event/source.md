@@ -22,7 +22,6 @@ native: "android.view.ContentInfo#getSource"
 
 - 只读。给它赋值抛 `TypeError`。
 - 用户粘贴时是 `'clipboard'`。
-- `'inputMethod'`、`'dragAndDrop'`、`'autofill'`、`'processText'` 由系统给出时的情况，**未在真机验证**。
 - [`performReceiveContent()`](../view/performreceivecontent.md) 派发的：是传进去的 `source`，没传是 `'app'`。
 - 用 [`new`](constructor.md) 创建的：是给的值。
 

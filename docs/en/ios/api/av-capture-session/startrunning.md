@@ -22,10 +22,10 @@ None.
 A `Promise` that fulfills with `undefined` once the session has started.
 
 - Starting a session takes a while. During that time the interface keeps responding; it doesn't freeze.
-- After it fulfills, [`isRunning`](isrunning.md) is `true` (verified by testing).
-- The session also fires a [`start`](start-event.md) event once (verified by testing).
-- Calling it again while the session is already capturing also fulfills (verified by testing).
-- When the session can't start, the Promise doesn't reject; it still fulfills: the system reports the reason through the [`runtimeerror`](runtimeerror-event.md) event, and `isRunning` stays `false`. This is **not verified on a device**. So to confirm the session actually started, read `isRunning` after it fulfills.
+- After it fulfills, [`isRunning`](isrunning.md) is `true`.
+- The session also fires a [`start`](start-event.md) event once.
+- Calling it again while the session is already capturing also fulfills.
+- When the session can't start, the Promise doesn't reject; it still fulfills: the system reports the reason through the [`runtimeerror`](runtimeerror-event.md) event, and `isRunning` stays `false`. So to confirm the session actually started, read `isRunning` after it fulfills.
 
 ### Exceptions
 

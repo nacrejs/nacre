@@ -17,7 +17,7 @@ status: partial
 | 位置变了的项 | 从原来的位置挪到新位置 | [`moveDuration`](default-item-animator/moveduration.md) |
 | id 没变、`viewType` 变了的项 | 旧格子和新格子交叉淡入淡出 | [`changeDuration`](default-item-animator/changeduration.md) |
 
-删掉的项淡出**未在真机验证**。[`rebindItems()`](recycler-view/rebinditems.md) 在原来的格子上重新填，不播放动画。
+[`rebindItems()`](recycler-view/rebinditems.md) 在原来的格子上重新填，不播放动画。
 
 它不是视图，属性是普通的 JS 状态，随时能读能写，读回的就是写进去的值。一个 `DefaultItemAnimator` 可以同时给几个列表用；改了它的属性，用着它的、放在页面上的列表马上按新的值播放。它不派发事件。
 
@@ -78,7 +78,7 @@ const list = new RecyclerView();
 list.itemAnimator = null;
 ```
 
-**效果**：`items` 变了时，项直接出现在新的位置上，不淡入淡出，也不挪动。屏幕上的效果**未在真机验证**。
+**效果**：`items` 变了时，项直接出现在新的位置上，不淡入淡出，也不挪动。
 
 ## 对应的 Android API
 

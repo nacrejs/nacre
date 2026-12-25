@@ -17,7 +17,6 @@ A `Drawable`, or `null` (the handle that comes with the system theme).
 - The handle at the start is [`textSelectHandleLeft`](textselecthandleleft.md). The two are usually written as a pair.
 - It appears in an [`EditText`](../edit-text.md), and in a `TextView` whose [`isTextSelectable`](istextselectable.md) is `true`.
 - The handle's size is the width and height this `Drawable` wants for itself, such as the [`intrinsicWidth`](../gradient-drawable/intrinsicwidth.md) and [`intrinsicHeight`](../gradient-drawable/intrinsicheight.md) of a `GradientDrawable`.
-- Which handle each end uses in text written right to left (Arabic, Hebrew) is **not verified on a device**.
 
 ### Invalid values
 
@@ -39,7 +38,7 @@ field.textSelectHandleRight = knob;
 console.log(field.textSelectHandleRight === knob);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, when the user selects some text, the end of the selection is a green rounded rectangle 16 × 24 dp. The start still uses the system theme's handle, which is **not verified on a device**.
+**Result**: The console prints `true`. After being put in an activity, when the user selects some text, the end of the selection is a green rounded rectangle 16 × 24 dp. The start still uses the system theme's handle.
 
 ## Corresponding Android API
 

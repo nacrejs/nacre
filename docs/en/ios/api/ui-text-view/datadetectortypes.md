@@ -24,8 +24,8 @@ An array of strings, each one of the following:
 | `'physicalValue'` | Quantities with units |
 
 - Readable and writable. Reading returns an array of names.
-- According to Apple's documentation, detected content is tappable only when [`isEditable`](iseditable.md) is `false`. **Not verified in the simulator.**
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
+- According to Apple's documentation, detected content is tappable only when [`isEditable`](iseditable.md) is `false`.
+- The default value and the behavior of each option follow Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -41,7 +41,7 @@ input.dataDetectorTypes = ['phoneNumber', 'link'];
 input.text = 'Phone 010-12345678, website https://example.com';
 ```
 
-**Effect**: when `isEditable` is `false`, the phone number and URL render as underlined blue links (tap interaction was not tested in simulator).
+**Effect**: when `isEditable` is `false`, the phone number and URL render as underlined blue links.
 
 ## Corresponding iOS API
 

@@ -13,7 +13,7 @@ native: CAAnimation.duration
 
 - 可读，可写。
 - 默认值是 `0`。
-- **0 不表示「没有动画」。** 加到图层上时，0 被换成当前[事务](../ca-transaction.md)的时长，没有设过就是 iOS 的默认值 0.25 秒。**未在模拟器验证。**
+- **0 不表示「没有动画」。** 加到图层上时，0 被换成当前[事务](../ca-transaction.md)的时长，没有设过就是 iOS 的默认值 0.25 秒。
 - [`autoreverses`](autoreverses.md) 是 `true` 时，一遍的时长变成 `duration` 的两倍。
 - 放在 [`CAAnimationGroup`](../ca-animation-group.md) 里的动画没有设 `duration` 时，用组的时长。
 - 对 [`CASpringAnimation`](../ca-spring-animation.md)，弹簧停下来需要多久由物理量算出，读 [`settlingDuration`](../ca-spring-animation/settlingduration.md)。

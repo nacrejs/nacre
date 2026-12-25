@@ -23,8 +23,8 @@ Also inherits the properties of [`CAAnimation`](ca-animation.md); the commonly u
 | Property | Description |
 | --- | --- |
 | [`keyPath`](ca-property-animation/keypath.md) | Which property the animation changes |
-| `isAdditive` | Boolean, defaults to `false`. When `true`, the animation's value is added to the property's current value (converted by truthiness; **not verified in the simulator**) |
-| `isCumulative` | Boolean, defaults to `false`. When `true` and repeating, each cycle accumulates on top of the previous cycle (**not verified in the simulator**) |
+| `isAdditive` | Boolean, defaults to `false`. When `true`, the animation's value is added to the property's current value (converted by truthiness) |
+| `isCumulative` | Boolean, defaults to `false`. When `true` and repeating, each cycle accumulates on top of the previous cycle |
 
 ## Events
 
@@ -55,7 +55,7 @@ The names `keyPath` accepts, and the value type for each name:
 A few frequently asked cases:
 
 - **`frame` cannot be animated.** To move a layer use `'position'` (the coordinates of its center); to change its size use `'bounds'`.
-- **To only rotate, scale, or translate, use a component of `transform`.** Names such as `'transform.rotation.z'` change only one component of the transform; the from and to values are each a single number, so you don't need to build a whole matrix. `'transform.rotation'` is the same as `'transform.rotation.z'`: both rotate within the plane of the screen. `'transform.scale'` changes the multiple in all three directions at once. For a full turn, write `toValue = 2 * Math.PI`. **The on-screen effect is not verified in the simulator.**
+- **To only rotate, scale, or translate, use a component of `transform`.** Names such as `'transform.rotation.z'` change only one component of the transform; the from and to values are each a single number, so you don't need to build a whole matrix. `'transform.rotation'` is the same as `'transform.rotation.z'`: both rotate within the plane of the screen. `'transform.scale'` changes the multiple in all three directions at once. For a full turn, write `toValue = 2 * Math.PI`.
 - **The value of the whole `'transform'` is a `CATransform3D`.** When writing, you can also pass a plain object with all 16 fields; the rules are the same as for the layer's [`transform`](ca-layer/transform.md).
 - **Gradient colors cannot be animated.** `colors` and `locations` are not in the table.
 - **The types of the from value, to value, and so on must match `keyPath`.** So `keyPath` must be set before the values.

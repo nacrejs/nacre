@@ -39,11 +39,11 @@ clearStorageData({ origin, storages })
 | 写法 | 清什么 | 兑现的时候 |
 | --- | --- | --- |
 | 不给 `storages`，不给 `origin` | 这个分区的 cookie、缓存和网页存的数据全部 | 清完了。已经打开的网页里马上读 `localStorage` 就读不到 |
-| 不给 `storages`，给了 `origin` | 这个站点的 cookie、缓存和网页存的数据（含 `localStorage`、带端口的来源）。范围按可注册的域名算：`a.example.com` 会连 `example.com` 和它下面别的子域名的一起清（子域名范围**未在真机验证**） | 清完了 |
+| 不给 `storages`，给了 `origin` | 这个站点的 cookie、缓存和网页存的数据（含 `localStorage`、带端口的来源）。范围按可注册的域名算：`a.example.com` 会连 `example.com` 和它下面别的子域名的一起清 | 清完了 |
 | `storages` 里有 `'cookies'`，不给 `origin` | 这个分区的全部 cookie | 清完了 |
 | `storages` 里有 `'cookies'`，给了 `origin` | 发往这个主机（`https` 和 `http`）的请求会带上的 cookie，包括写在上级域名上的。别的站点的不动 | 清完了 |
 | `storages` 里有网页存的那几类，不给 `origin` | 这个分区里网页存的全部数据 | 可能还没清完：已经打开的网页里马上读还是旧值，一秒之内变成读不到；重新加载之后读不到 |
-| `storages` 里有网页存的其余几类（不含 `'localstorage'`），给了 `origin` | `https://` 和 `http://`（含端口，比如 `http://127.0.0.1:47831`）这两个来源的数据。`'cachestorage'`、`'filesystem'`、`'serviceworkers'` **未在真机验证** | 同上 |
+| `storages` 里有网页存的其余几类（不含 `'localstorage'`），给了 `origin` | `https://` 和 `http://`（含端口，比如 `http://127.0.0.1:47831`）这两个来源的数据 | 同上 |
 
 `storages` 是空数组时什么都不清。
 

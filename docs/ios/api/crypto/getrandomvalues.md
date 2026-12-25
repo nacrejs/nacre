@@ -43,7 +43,7 @@ crypto.getRandomValues(array)
 
 **`OperationError`**
 
-系统的随机源失败：`the system random source failed`。验收过程中没有出现过这个错误。
+系统的随机源失败：`the system random source failed`。
 
 `QuotaExceededError`、`TypeMismatchError`、`OperationError` 是 [`DOMException`](../dom-exception.md)，用 `err.name` 区分。它们的 `code` 依次是 22、17、0。
 

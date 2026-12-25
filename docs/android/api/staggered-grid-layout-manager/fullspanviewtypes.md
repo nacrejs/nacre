@@ -35,7 +35,7 @@ list.items = [{ id: 'h', viewType: 'header' }, 'a', 'b', 'c', { id: 'ad', viewTy
 console.log(lm.fullSpanViewTypes.join(','));
 ```
 
-**结果**：控制台输出 `header,banner`。放进页面后，`h` 和 `ad` 各占满一整行，`a`、`b`、`c` 和 `d`、`e` 分两列排。`ad` 这种排在中间的横跨项**未在真机验证**，验收里验的是标题横跨。
+**结果**：控制台输出 `header,banner`。放进页面后，`h` 和 `ad` 各占满一整行，`a`、`b`、`c` 和 `d`、`e` 分两列排。
 
 ## 对应的 Android API
 

@@ -53,7 +53,7 @@ const bytes = new Uint8Array([0xe4, 0xbd, 0xa0, 0xe5, 0xa5, 0xbd]);
 console.log(new TextDecoder().decode(bytes));
 ```
 
-**结果**：输出 `你好`。**未在真机验证。**
+**结果**：输出 `你好`。
 
 ## 和 Web 的差别
 

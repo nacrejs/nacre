@@ -40,7 +40,7 @@ Thrown when the address can't be parsed.
 
 Type checking can't catch errors with relative addresses: `new URL('/x')` is valid as far as types go and only throws at runtime. When the address comes from user input or a server response and might not be valid, use [`URL.canParse()`](canparse.md) or [`URL.parse()`](parse.md).
 
-A backslash in the address is treated as `/`: `https://a.com\evil.com` parses successfully, with `host` `a.com` and `pathname` `/evil.com`. A non-ASCII domain is converted to the form starting with `xn--`; see [`hostname`](hostname.md). **Not verified on a device.**
+A backslash in the address is treated as `/`: `https://a.com\evil.com` parses successfully, with `host` `a.com` and `pathname` `/evil.com`. A non-ASCII domain is converted to the form starting with `xn--`; see [`hostname`](hostname.md).
 
 ## Examples
 

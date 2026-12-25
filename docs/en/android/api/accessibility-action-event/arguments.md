@@ -28,7 +28,7 @@ A frozen object, or `null`.
 - For the actions in the table, `arguments` is always an object with all the members listed; a member the screen reader didn't give is `null` (`extendSelection` not given is `false`, `text` not given is `''`).
 - For the other standard actions and for custom actions, `arguments` is `null`.
 - Created with [`new`](constructor.md), it is a frozen copy of the `options.arguments` passed in; not given, it is `null`.
-- When code calls [`performAccessibilityAction()`](../view/performaccessibilityaction.md), it is the arguments passed in, tidied up as in the table. The arguments the screen reader sends are **not verified on a device**.
+- When code calls [`performAccessibilityAction()`](../view/performaccessibilityaction.md), it is the arguments passed in, tidied up as in the table.
 
 ## Examples
 
@@ -46,7 +46,7 @@ amount.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: When a screen reader user gives this slider a value directly (500, say), the console prints `set to 500`. What the screen reader does is **not verified on a device**.
+**Effect**: When a screen reader user gives this slider a value directly (500, say), the console prints `set to 500`.
 
 ## Corresponding Android API
 

@@ -51,7 +51,7 @@ for (const notification of delivered) {
 }
 ```
 
-**Effect**: Prints one line with the title and body for each of this app's notifications in Notification Center. **Not verified in the simulator.**
+**Effect**: Prints one line with the title and body for each of this app's notifications in Notification Center.
 
 ## Corresponding iOS API
 

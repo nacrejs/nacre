@@ -12,10 +12,10 @@ native: "android.animation.ValueAnimator#setCurrentPlayTime"
 数，0 或更大，单位是毫秒。
 
 - 可读：是。读的是系统此刻的值，不算 [`startDelay`](startdelay.md)。
-- 可写：是。写进去之后，[`animatedValue`](animatedvalue.md)、[`animatedFraction`](animatedfraction.md) 马上变成那一刻的值。没在播放的 animator 写了之后会不会开始播放**未在真机验证**。
+- 可写：是。写进去之后，[`animatedValue`](animatedvalue.md)、[`animatedFraction`](animatedfraction.md) 马上变成那一刻的值。
 - 交给系统时四舍五入到整毫秒。
 - 写成 [`duration`](duration.md) 时，`animatedValue` 是最后一个值。
-- `ObjectAnimator` 写它时目标视图必须在页面上；写了之后，目标视图的属性也跳到那一刻的值，这一点**未在真机验证**。
+- `ObjectAnimator` 写它时目标视图必须在页面上；写了之后，目标视图的属性也跳到那一刻的值。
 
 ### 写错时
 

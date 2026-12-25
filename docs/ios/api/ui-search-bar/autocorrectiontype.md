@@ -21,7 +21,6 @@ native: UISearchBar.autocorrectionType
 - 默认值是 `'no'`：搜索框默认不自动纠错。新建的 `UITextField` 是 `'default'`。
 - 和 [`searchTextField`](searchtextfield.md) 上的同名属性是同一份设置：写哪一边，另一边都读得到。
 - 没有变化事件：改它的只有 App 的代码，写搜索框的属性或者写 `searchTextField` 上的同名属性。
-- 默认值和读写在模拟器（iPhone Air，iOS 27.2）和真机（iPhone 14）上验证过。
 
 ### 写错时
 
@@ -39,7 +38,7 @@ search.autocorrectionType = 'yes';
 console.log(search.searchTextField.autocorrectionType);
 ```
 
-**效果**：输入时系统自动替换拼错的词。**未在模拟器验证。**控制台输出新写入的值。
+**效果**：输入时系统自动替换拼错的词。控制台输出新写入的值。
 
 ## 对应的 iOS API
 

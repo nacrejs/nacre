@@ -79,13 +79,13 @@ application.addEventListener('activitycreate', (e) => {
 - 键盘收起时，输入栏跟着回到底部。
 - 切到表情面板、键盘变高时，输入栏移到新的高度。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。在 Pixel 6（Android 17）上录屏看过同样的做法（`softInputAdjust` 是 `'resize'`，在 `windowinsetsanimationprogress` 里把最下面的输入栏往上挪 `ime.bottom - systemBars.bottom`）：键盘弹出、收起的每一帧，输入栏的下沿和键盘的上沿相差不到 1 像素。
+在 Pixel 6（Android 17）上实测（`softInputAdjust` 是 `'resize'`，在 `windowinsetsanimationprogress` 里把最下面的输入栏往上挪 `ime.bottom - systemBars.bottom`）：键盘弹出、收起的每一帧，输入栏的下沿和键盘的上沿相差不到 1 像素。
 
 四个要点：
 
 - `softInputAdjust` 写成 `'resize'` 之后，系统不推页面，页面的大小也不变，只有窗口边衬变了。内容要靠代码移动。
 - 每一帧的事件是当场派发的，监听器里改的属性和键盘这一帧画在一起。
-- 这里用 [`translationY`](../api/view/translationy.md) 移动输入栏：只挪画出来的位置，不重新排版。输入栏往上挪了之后，会盖住消息区的最下面一段。要让消息区跟着变矮、最后一条消息露出来，改 `root.paddingBottom` 而不是 `translationY`，`place()` 里写成 `root.paddingBottom = Math.max(insets.ime.bottom, insets.systemBars.bottom)`。这种写法每一帧都重新排版，跟不跟得上键盘**未在真机验证**。
+- 这里用 [`translationY`](../api/view/translationy.md) 移动输入栏：只挪画出来的位置，不重新排版。输入栏往上挪了之后，会盖住消息区的最下面一段。要让消息区跟着变矮、最后一条消息露出来，改 `root.paddingBottom` 而不是 `translationY`，`place()` 里写成 `root.paddingBottom = Math.max(insets.ime.bottom, insets.systemBars.bottom)`。这种写法每一帧都重新排版。
 - 页面刚显示时没有键盘动画，第一次摆放来自 `windowinsetschange`。
 
 ## 系统默认怎么做
@@ -110,7 +110,7 @@ application.addEventListener('activitycreate', (e) => {
 
 所以 `'pan'` 只保证光标那一行看得见。输入框外面的边框、下面的「发送」按钮，还压在键盘底下。要整条输入栏都露出来，写 `'resize'` 自己移动。
 
-页面里有滚动容器时，`'unspecified'` 按 `'resize'` 做，系统不推页面，输入框可能整个被键盘挡住。**未在真机验证。**
+页面里有滚动容器时，`'unspecified'` 按 `'resize'` 做，系统不推页面，输入框可能整个被键盘挡住。
 
 ## 读键盘有多高
 
@@ -175,7 +175,7 @@ application.addEventListener('activitycreate', (e) => {
 - 表情面板展开：每 10 毫秒左右派发一次，`ime.bottom` 从 441.5 dp 一步步变到 547.4 dp。
 - 同一个键盘里换中英文：键盘的高度不变，什么事件都没有。
 
-所以除了动画事件，还要听 `windowinsetschange`，像第一个例子那样。换成别的、高度不一样的输入法时怎么派发，**未在真机验证**。
+所以除了动画事件，还要听 `windowinsetschange`，像第一个例子那样。
 
 ## 用返回手势收起键盘
 

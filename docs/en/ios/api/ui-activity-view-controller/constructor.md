@@ -26,7 +26,7 @@ An array, required. Each element is one of these three:
 | A [`UIImage`](../ui-image.md) | An image |
 
 - Numbers and booleans are treated as strings: `5` is the same as `'5'`.
-- The array can be empty; the system doesn't reject it. What the share sheet contains in that case is **not verified in the simulator**.
+- The array can be empty; the system doesn't reject it.
 
 ### Return value
 

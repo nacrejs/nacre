@@ -15,7 +15,7 @@ An integer, 1 or greater.
 - Writable: yes. It can be written at any time, and what you read back is the truncated value. The value is converted with `Number()`, and a fractional number is truncated toward zero.
 - Default: none. It must be given at construction.
 - Each item is put in whichever column is shortest at that moment. When the list has no left or right padding and the row's width is written as `'matchParent'`, each column is the list's width divided by `spanCount`. On a Pixel 6 (Android 17), with `spanCount` 2 each column is half the list's width, and items 0 and 1 are each at the top of a column.
-- When the list using it is in an activity, a change immediately lays it out again. **Not verified on a device.**
+- When the list using it is in an activity, a change immediately lays it out again.
 
 ### Invalid values
 

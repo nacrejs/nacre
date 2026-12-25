@@ -20,8 +20,6 @@ Children are normally laid out inside the padding, and only reach into it when t
 
 It is most often used on scrollable views: the content is laid out inside the padding and, when scrolling, slides into the padding, all the way to the edge. That use is written on [`ScrollView`](../scroll-view.md)'s `clipToPadding`, which is a separate property from this one.
 
-The effects above are **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -35,7 +33,7 @@ frame.addView(photo);
 console.log(frame.clipToPadding);
 ```
 
-**Effect**: The console prints `false`. After `frame` is put into an activity, `photo` reaches into the padding at the top-left, against `frame`'s top-left corner, and the whole block is drawn. When written as `true`, the strip that reaches into the padding is clipped. **Not verified on a device.**
+**Effect**: The console prints `false`. After `frame` is put into an activity, `photo` reaches into the padding at the top-left, against `frame`'s top-left corner, and the whole block is drawn. When written as `true`, the strip that reaches into the padding is clipped.
 
 ## Corresponding Android API
 

@@ -26,7 +26,7 @@ A `Date`, optional. At this moment, the system clears the content written by thi
 
 **`options.localOnly`**
 
-A boolean, optional; defaults to `false`. `true`: the content stays on this device only and is not synced to the user's other devices through Universal Clipboard (when a Mac or iPad signed in to the same Apple Account is nearby, what is copied on one can be pasted on the other). Cross-device syncing is **not verified in the simulator**.
+A boolean, optional; defaults to `false`. `true`: the content stays on this device only and is not synced to the user's other devices through Universal Clipboard (when a Mac or iPad signed in to the same Apple Account is nearby, what is copied on one can be pasted on the other).
 
 Passing `null` or `undefined` for the whole options is treated as an empty object.
 
@@ -49,7 +49,7 @@ A value is something the clipboard cannot hold; the messages are the same as for
 
 ## Description
 
-- After expiring, the content is cleared: [`numberOfItems`](numberofitems.md) becomes 0. The acceptance tests set an expiration 1 second ahead and read 0 after 2 seconds.
+- After expiring, the content is cleared: [`numberOfItems`](numberofitems.md) becomes 0.
 - The expiration time is a moment, not a duration. For "expire in 60 seconds", write `new Date(Date.now() + 60_000)`.
 
 ## Examples

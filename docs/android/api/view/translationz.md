@@ -16,7 +16,6 @@ native: "android.view.View#setTranslationZ"
 - 默认值：`0`。
 - `elevation` 是视图静止时的高度，`translationZ` 适合用来做临时的抬起，比如按住时浮起来、松手后落回去。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -31,7 +30,7 @@ card.translationZ = 2;
 console.log(card.elevation + card.translationZ);
 ```
 
-**结果**：控制台输出 `6`。放进页面后，`card` 按 6 dp 的高度投阴影。**未在真机验证。**
+**结果**：控制台输出 `6`。放进页面后，`card` 按 6 dp 的高度投阴影。
 
 ```js
 const tile = new TextView();
@@ -42,7 +41,7 @@ tile.addEventListener('longclick', () => {
 });
 ```
 
-**效果**：长按 `tile` 时，它在 150 毫秒里再抬高 8 dp，阴影变大。**未在真机验证。**
+**效果**：长按 `tile` 时，它在 150 毫秒里再抬高 8 dp，阴影变大。
 
 ## 对应的 Android API
 

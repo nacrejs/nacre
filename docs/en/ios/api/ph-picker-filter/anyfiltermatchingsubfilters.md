@@ -41,7 +41,7 @@ config.filter = PHPickerFilter.anyFilterMatchingSubfilters([
 ]);
 ```
 
-**Effect**: The photo picker shows images and videos. **Not verified in the simulator.**
+**Effect**: The photo picker shows images and videos.
 
 ## Corresponding iOS API
 

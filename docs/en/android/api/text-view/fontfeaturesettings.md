@@ -22,11 +22,10 @@ A string or `null`. The string is written the same way as CSS `font-feature-sett
 - Default: `null`, which uses the typeface's default features.
 - The typeface itself has to include the feature for it to have an effect.
 - `undefined` is the same as `null`. A value of any other type is converted to a string with `String()`.
-- The effect of each feature on the screen is **not verified on a device**.
 
 ### Invalid values
 
-The runtime doesn't check the syntax and prints no warning. The string you wrote is passed to the system as it is and read back as it is. What the system does with a string of the wrong syntax once the view is in an activity is **not verified on a device**.
+The runtime doesn't check the syntax and prints no warning. The string you wrote is passed to the system as it is and read back as it is.
 
 ## Examples
 
@@ -37,7 +36,7 @@ clock.fontFeatureSettings = "'tnum'";
 console.log(clock.fontFeatureSettings);
 ```
 
-**Result**: The console prints `'tnum'`. After being put in an activity, every digit takes the same width, so the text doesn't shift left and right as the time changes. **Not verified on a device.**
+**Result**: The console prints `'tnum'`. After being put in an activity, every digit takes the same width, so the text doesn't shift left and right as the time changes.
 
 ```js
 const price = new TextView();

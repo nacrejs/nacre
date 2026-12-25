@@ -93,7 +93,7 @@ label.gravity = ['centerHorizontal', 'bottom'];
 console.log(label.gravity.join(', '));
 ```
 
-**结果**：控制台输出 `centerHorizontal, bottom`。文字在视图里水平居中、贴着底边。**屏幕上的效果未在真机验证。**
+**结果**：控制台输出 `centerHorizontal, bottom`。文字在视图里水平居中、贴着底边。
 
 - 读回的是写进去的数组的冻结副本，顺序和写的一样。写进去之后再改原来的数组，属性不变。
 - 空数组表示一个都不选。

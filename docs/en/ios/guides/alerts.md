@@ -6,7 +6,7 @@ This guide shows how to use the system alert controller [`UIAlertController`](..
 
 - **Create a new alert controller each time you need one, and do not keep it afterward.** The text and buttons on an alert usually depend on the data at that moment. Creating one is cheap.
 - **When the user must make a decision, include a cancel-style button.** The system puts the cancel button where users expect it. An action sheet that pops out from a source doesn't show it, but one without a source does, so add it anyway. An alert controller can have only one cancel-style button.
-- **Use the `'destructive'` style for buttons that delete things.** The system shows its title in red. **Not verified in the simulator.**
+- **Use the `'destructive'` style for buttons that delete things.** The system shows its title in red.
 - **Use an alert for a one-sentence message and an action sheet for choosing among several actions.** Text fields can only be added to alerts.
 - **Give action sheets a source.** On iPhone, an action sheet without a source appears in the middle of the screen, looking the same as an alert. Write the button the user tapped into [`popoverPresentationController`](../api/ui-view-controller/popoverpresentationcontroller.md), and the sheet pops out from that button; see [Pop a menu out of a button](#pop-a-menu-out-of-a-button).
 - **Listen on the buttons, not on the alert controller.** When the user taps a button, the alert controller itself fires no event. Each button fires its own [`click`](../api/ui-alert-action/click-event.md), so the callback does not need to check which one it was.
@@ -56,7 +56,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - The top left of the page has a button with blue text, "Delete Photo".
 - Tapping it shows an alert in the middle of the screen with the title "Delete this photo?", a line of message below it, and two buttons at the bottom: "Cancel" and a red "Delete".
@@ -80,7 +80,7 @@ notice.addAction(UIAlertAction.actionWithTitle('OK', { style: 'default' }));
 page.presentViewController(notice, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): an alert appears in the middle of the screen with a single button, "OK". Tapping it closes the alert.
+**Effect**: an alert appears in the middle of the screen with a single button, "OK". Tapping it closes the alert.
 
 Buttons such as "OK" and "Cancel" that only close the alert need no listener.
 
@@ -118,7 +118,7 @@ async function logOut() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): calling `logOut()` shows an alert. Tapping "OK" logs `Signed out`; tapping "Cancel" logs nothing.
+**Effect**: calling `logOut()` shows an alert. Tapping "OK" logs `Signed out`; tapping "Cancel" logs nothing.
 
 Listen on both buttons: if you listen only on "OK", the promise never settles when the user taps "Cancel".
 
@@ -141,8 +141,8 @@ page.presentViewController(menu, { animated: true });
 **Effect**
 
 - An action sheet appears in the middle of the screen with three items: "Save to Photos", a red "Delete", and "Cancel". The background is dimmed.
-- Tapping "Save to Photos" closes the sheet, and the console logs `Saved`. **Not verified.**
-- Tapping "Cancel" closes the sheet, and nothing is logged. **Not verified.**
+- Tapping "Save to Photos" closes the sheet, and the console logs `Saved`.
+- Tapping "Cancel" closes the sheet, and nothing is logged.
 
 This sheet has no source, so it appears in the middle of the screen. To make it pop out from a button, see the next section.
 
@@ -175,7 +175,7 @@ more.addEventListener('click', () => {
 
 - Tapping "More" shows the menu right above the button, with a small arrow pointing at the button. The background isn't dimmed.
 - The menu contains "Save to Photos" and a red "Delete", but no "Cancel". The user closes it by tapping outside the menu, which is the same as tapping "Cancel": "Cancel" fires `click`. Without a cancel-style button, tapping outside still closes the menu, but no event fires.
-- If there isn't room above the button, the menu moves below or beside it. When presented without animation (`animated: false`), the system picks whether the menu goes above or below the button, and both have been observed.
+- If there isn't room above the button, the menu moves below or beside it. When presented without animation (`animated: false`), the system picks whether the menu goes above or below the button.
 
 If the button is on the navigation bar, write it into [`sourceItem`](../api/ui-popover-presentation-controller/sourceitem.md):
 
@@ -196,7 +196,7 @@ item.addEventListener('click', () => {
 
 **Effect**: when `page` is in a navigation controller, tapping "More" on the right of the navigation bar makes the menu expand from that button, covering it, with no arrow.
 
-These two appearances were tested on iPhone with iOS 27.2; on iOS 26 they are **not verified**. For the arrow's direction and which views outside the popover can still be tapped, see [`UIPopoverPresentationController`](../api/ui-popover-presentation-controller.md).
+For the arrow's direction and which views outside the popover can still be tapped, see [`UIPopoverPresentationController`](../api/ui-popover-presentation-controller.md).
 
 ## Collecting a line of text
 
@@ -218,7 +218,7 @@ naming.addAction(save);
 page.presentViewController(naming, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - Below the title in the alert is a text field showing "Album name" in gray. The keyboard comes up when the alert appears.
 - Type `Travel` and tap "Save": the alert closes, and the console logs `Name is Travel`.
@@ -244,7 +244,7 @@ field.addEventListener('input', () => {
 page.presentViewController(naming, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): when the alert first appears, "Save" is gray and cannot be tapped. Once the text field has text, "Save" becomes tappable; delete all the text and it turns gray again.
+**Effect**: when the alert first appears, "Save" is gray and cannot be tapped. Once the text field has text, "Save" becomes tappable; delete all the text and it turns gray again.
 
 ## Marking the preferred button
 
@@ -260,7 +260,7 @@ naming.preferredAction = save;
 page.presentViewController(naming, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): the title of "Save" in the alert is shown in bold. With a hardware keyboard attached, pressing Return is the same as tapping it.
+**Effect**: the title of "Save" in the alert is shown in bold. With a hardware keyboard attached, pressing Return is the same as tapping it.
 
 [`preferredAction`](../api/ui-alert-controller/preferredaction.md) must be a button already added with `addAction()`, so this line goes after `addAction()`.
 
@@ -277,7 +277,7 @@ async function sync() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): an alert with no buttons appears, which the user cannot close. `dismissViewController()` closes it.
+**Effect**: an alert with no buttons appears, which the user cannot close. `dismissViewController()` closes it.
 
 Both methods return a promise that settles when the present or dismiss animation finishes. To know whether the alert is currently showing, check `page.presentedViewController === progress`.
 

@@ -13,7 +13,7 @@ A string, one of the values of [`imeAction`](../edit-text/imeaction.md): `'unspe
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the action key on the on-screen keyboard is pressed, it is the action of that key, which is the `imeAction` of the text field. If `imeAction` is changed while the field has focus, the new value is reported.
-- When the Enter key of a hardware keyboard is pressed: on a multiline text field it is `'unspecified'`; on a single-line text field it is the `imeAction` of the text field, **not verified on a device**.
+- When the Enter key of a hardware keyboard is pressed: on a multiline text field it is `'unspecified'`; on a single-line text field it is the `imeAction` of the text field.
 - When created with [`new`](constructor.md) and not given, it is `'unspecified'`.
 
 ## Examples

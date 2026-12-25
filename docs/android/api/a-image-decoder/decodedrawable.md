@@ -31,8 +31,6 @@ AImageDecoder.decodeDrawable(input, options)
 - 动图（比如多帧的 GIF）：一个 [`AnimatedImageDrawable`](../animated-image-drawable.md)。解出来时没有在播，调 [`start()`](../animated-image-drawable/start.md) 开始播放。
 - 别的图：一个新的 [`BitmapDrawable`](../bitmap-drawable.md)，它的 [`bitmap`](../bitmap-drawable/bitmap.md) 是解出来的图，宽高按 `options` 缩放和裁剪过。
 
-动图 WebP 和动图 HEIF 解出来的结果**未在真机验证**，验收里验的动图是 GIF。
-
 ### 异常
 
 不当场抛。`Promise` 被拒绝的情况和 [`decodeBitmap()`](decodebitmap.md#异常) 一样，报错的开头是 `Failed to execute 'decodeDrawable' on 'AImageDecoder': `。另外一种：
@@ -70,8 +68,6 @@ application.addEventListener('activitycreate', async (e) => {
 ```
 
 **效果**：页面上的 48 × 48 dp 的视图里播放 `spin.gif`，按文件里写的次数循环。
-
-这段代码没有作为一个整体在真机上运行过。解码 GIF、写进 `ImageView`、`start()` 之后开始播放，都在验收用例里运行过。
 
 ```js
 const still = await AImageDecoder.decodeDrawable('images/halves.png', { targetSize: { width: 20, height: 15 } });

@@ -17,7 +17,6 @@ A boolean.
 - `true`: the extra space is left, giving room to glyphs that extend beyond the normal height. The text gets a little more blank space above and below.
 - `false`: it isn't left. The text has less blank space above and below, and the view is shorter.
 - When [`firstBaselineToTopHeight`](firstbaselinetotopheight.md) or [`lastBaselineToBottomHeight`](lastbaselinetobottomheight.md) is written, the distance from the baseline to the edge is still the number you wrote and isn't affected by this property.
-- How much the two values differ on the screen, and how glyphs that extend beyond the normal height are drawn when it is `false`, is **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ tag.includeFontPadding = false;
 console.log(tag.includeFontPadding);
 ```
 
-**Result**: The console prints `false`. After being put in an activity, `tag` has no extra font space above and below, and the view is shorter than with the default. **Not verified on a device.**
+**Result**: The console prints `false`. After being put in an activity, `tag` has no extra font space above and below, and the view is shorter than with the default.
 
 ## Corresponding Android API
 

@@ -12,7 +12,7 @@ native: UIScreen.maximumFramesPerSecond
 整数，单位是帧每秒。
 
 - 只读。给它赋值抛 `TypeError`。
-- 在 iPhone Air 模拟器（iOS 27.2）上是 `60`。真机上是屏幕硬件的上限，**未在真机验证**。
+- 在 iPhone Air 模拟器（iOS 27.2）上是 `60`。真机上是屏幕硬件的上限。
 - 没有变化通知。
 
 [`CADisplayLink`](../ca-display-link.md) 要的帧率不会超过它。

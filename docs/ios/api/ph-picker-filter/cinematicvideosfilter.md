@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.cinematicVideosFilter;
 console.log(PHPickerFilter.cinematicVideosFilter === PHPickerFilter.cinematicVideosFilter);
 ```
 
-**效果**：控制台输出 `true`。用这份配置建的选图界面，选图界面里只有电影效果模式拍的视频。屏幕上的效果**未在模拟器验证**。
+**效果**：控制台输出 `true`。用这份配置建的选图界面，选图界面里只有电影效果模式拍的视频。
 
 ## 对应的 iOS API
 

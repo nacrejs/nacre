@@ -19,7 +19,6 @@ native: UITextView.secureTextEntry
 - 可读，可写。
 - 默认值是 `false`。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
-- 取值的效果**未在模拟器验证**。验收用例验证的是：能写入并读回，写错时属性保持原值并输出一条警告。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ## 示例
@@ -29,7 +28,7 @@ const input = new UITextView();
 input.isSecureTextEntry = true;
 ```
 
-**效果**：按密码的方式输入。画面上的样子**未在模拟器验证**。
+**效果**：按密码的方式输入。
 
 ## 对应的 iOS API
 

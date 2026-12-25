@@ -39,7 +39,7 @@ status: partial
 
 返回手势结束的 [`back`](activity/back-event.md)、[`backcancel`](activity/backcancel-event.md) 是普通的 [`Event`](event.md)，不带这些字段。
 
-`backstart`、`backprogress` 从 Android 14 起才有。Android 13 及以前只派发 `back`。**未在真机验证。**
+`backstart`、`backprogress` 从 Android 14 起才有。Android 13 及以前只派发 `back`。
 
 运行时派发的 `backstart`、`backprogress` 不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。`target` 是页面。
 

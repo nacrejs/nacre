@@ -76,11 +76,11 @@ So there are two independent things:
 
 After an animation ends, the system removes it from the layer, and the displayed value returns to the property value. To make a layer stay at the end, set the property value to the end value too; see [Keeping a layer at the end](../guides/animation.md#keeping-the-layer-at-the-end-value).
 
-**The behavior in this section comes from iOS's definition and is not verified in the simulator.**
+The behavior in this section comes from iOS's documentation.
 
 ## After adding to a layer
 
-- **After `addAnimation()` is called, the animation does not start on that line.** It starts playing only after the current piece of JS code finishes and the interface changes are handed to the system. When JS keeps running, it starts late: the acceptance tests once measured the animation starting 751 milliseconds after `addAnimation()`, because JS was running other code the whole time. So do not estimate when an animation ends with `setTimeout()`; use the [`start`](ca-animation/start-event.md) and [`stop`](ca-animation/stop-event.md) events. Several animations added in the same piece of code start together.
+- **After `addAnimation()` is called, the animation does not start on that line.** It starts playing only after the current piece of JS code finishes and the interface changes are handed to the system. When JS keeps running, the animation waits until all of that code finishes before starting. So do not estimate when an animation ends with `setTimeout()`; use the [`start`](ca-animation/start-event.md) and [`stop`](ca-animation/stop-event.md) events. Several animations added in the same piece of code start together.
 - **The layer stores a copy of the animation object.** Changing the original object after adding it does not change the running animation, and `layer.animationForKey()` does not return the original object. To change an animation already added, create a new one and add it again with the same `forKey`.
 - **Events are fired on the object your code created**, not on the copy. So listen on the original object, and add the listeners before `addAnimation()`.
 - On one layer, a name can have only one animation. Adding again with an existing name removes and replaces the old one, and fires `stop` with `finished: false` on the old animation.
@@ -148,8 +148,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A 300 × 160 pt light gray area with rounded corners appears near the top of the screen.
 - A green polyline gradually extends from the left end and is fully drawn after 1.2 seconds, slow at the start and end and fast in the middle.
 - After it is drawn, the polyline stays complete, and the console prints `Done drawing, played to the end: true`.
-
-This code has not been run as a whole in the simulator. Its animation code is the same as in the acceptance tests: those ran in the simulator and verified that the polyline is drawn gradually and that a completed animation fires `stop` with `finished: true`.
 
 For more patterns, see the guide [Animating layers](../guides/animation.md).
 

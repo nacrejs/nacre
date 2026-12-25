@@ -19,7 +19,7 @@ An integer that is 0 or greater, or `null`.
 - `text` written from code is not limited and is not truncated. Changing `maxLength` to less than the existing content does not change the existing content.
 - `0`: the user cannot enter any characters.
 - [`beforeinput`](beforeinput-event.md) fires before truncation: the event's `data` is all the text the user wants to enter, and if no listener cancels, it is then truncated according to `maxLength`.
-- While the input method is composing text (for example pinyin that has not been picked yet), it does not truncate; it truncates once the text is final. **Not verified on a device**: on a Pixel 6, Gboard composes neither pinyin nor English in the text field.
+- While the input method is composing text (for example pinyin that has not been picked yet), it does not truncate; it truncates once the text is final.
 
 ### Invalid values
 

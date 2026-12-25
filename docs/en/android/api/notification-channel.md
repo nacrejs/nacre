@@ -69,7 +69,7 @@ console.log(manager.getNotificationChannel('promotions')?.importance);
 
 - The console prints `high content://settings/system/notification_sound`: without `sound`, the system's notification sound is used.
 - Then it prints `low`.
-- The two channels "Orders" and "Promotions" appear under the app's notification settings in the system settings. **What the settings screen looks like is not verified on a device.**
+- The two channels "Orders" and "Promotions" appear under the app's notification settings in the system settings.
 
 ## Corresponding Android API
 

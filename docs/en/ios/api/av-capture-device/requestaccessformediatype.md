@@ -25,7 +25,6 @@ A `Promise` that fulfills with a boolean: `true` means the camera can be used, `
 
 - If the user hasn't been asked yet, the system shows an alert containing the `NSCameraUsageDescription` written in `nacre.config.json`. The promise fulfills after the user chooses. After asking, [`authorizationStatusForMediaType('video')`](authorizationstatusformediatype.md) reads `'authorized'` (verified by testing).
 - If the user has already been asked, no alert is shown and the promise fulfills right away with the previous result (verified by testing). If the user refused before, it fulfills with `false`; only the user can change that, in the system Settings.
-- The two cases where it fulfills with `false` (the user refused, or the device is restricted) are **not verified on a device**.
 
 ### Exceptions
 

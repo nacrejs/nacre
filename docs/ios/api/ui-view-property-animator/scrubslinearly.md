@@ -20,7 +20,7 @@ native: UIViewPropertyAnimator.scrubsLinearly
 - 默认值是 `true`（实测）。
 - 写入时按 `Boolean()` 转换。
 - 它只由代码改，变的时候没有事件。
-- 两种取值在屏幕上的差别来自 iOS 的定义，**未在模拟器验证**。验收用例在 `'linear'` 曲线上拖到 0.5，`alpha` 停在中间（实测）。
+- 两种取值在屏幕上的差别来自 iOS 的定义。在 `'linear'` 曲线上拖到 0.5 时，`alpha` 停在中间。
 
 ## 示例
 

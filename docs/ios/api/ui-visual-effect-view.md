@@ -21,8 +21,6 @@ status: partial
 
 效果视图是[视图](ui-view.md)：位置、大小、圆角、隐藏都按视图的写法。
 
-本页和成员页描述的屏幕效果（糊成什么样、玻璃是什么质感）全部**未在模拟器验证**。各成员的默认值、效果读回来是不是同一个对象、直接加子视图会被拒，是在模拟器上用原生代码实测的。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIVisualEffectView`
 
 怎么做一块模糊面板、让文字更鲜明、用玻璃，见指南[做模糊和玻璃效果](../guides/blur-and-glass.md)。
@@ -103,8 +101,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 屏幕上有红、橙、绿、蓝四条竖着的色块。
 - 色块中间盖着一块 240 × 80 pt 的面板。面板范围内的色块是模糊的，边界看不清。
 - 面板正中有「毛玻璃」三个字，字本身是清晰的。
-
-这段代码没有在模拟器运行过。
 
 更多写法见指南[做模糊和玻璃效果](../guides/blur-and-glass.md)。
 

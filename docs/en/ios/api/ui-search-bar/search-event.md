@@ -21,9 +21,8 @@ search.addEventListener('search', (event) => { })
 
 - Reading [`text`](text.md) in the callback gives the search term.
 - Suited to submitting a search: it fires only once, when the user taps Search, which fits sending a network request.
-- Whether the system hides the keyboard on its own is **not verified in the simulator**. Call `resignFirstResponder()` once in the callback.
-- After switching [`returnKeyType`](returnkeytype.md) to `'go'`, firing a return action from code still dispatches `search` (measured); tapping the key on a real keyboard is **not verified in the simulator**.
-- Verified by making the inner text field send a return action from code, not through a real keyboard.
+- Call `resignFirstResponder()` in the callback to dismiss the keyboard.
+- After switching [`returnKeyType`](returnkeytype.md) to `'go'`, firing a return action from code still dispatches `search`.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples

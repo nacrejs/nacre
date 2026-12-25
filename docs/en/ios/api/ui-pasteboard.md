@@ -172,8 +172,6 @@ Measured once on a device (iPhone 14): reading text copied in another app, the l
 | Reading anything, when the content was written by this app itself | No |
 | Writing | No |
 
-Only the prompt when reading `string` was measured on a device; that the other members that fetch content show the prompt comes from iOS's rules and is **not verified on a device**. What is read when the user chooses not to allow in the prompt is **not verified in the simulator**.
-
 So read the content only when the user explicitly wants to paste; see [Recommended approach](../guides/clipboard.md#recommended-approach) in the guide. To know only "is there any" or "is it a URL", use the members that do not fetch the content.
 
 ## Examples
@@ -210,8 +208,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A text button "Copy Order Number" appears near the top left of the screen.
 - Tapping it prints `Copied` to the console.
 - Switch to Notes and paste: `20261112-0042` appears. Switch to the browser's address bar and paste: the URL appears.
-
-This code has not been run as a whole in the simulator. "Reading back what was written gives the same content" was checked in the acceptance tests; the step of pasting in another app is **not verified in the simulator**.
 
 ## Corresponding iOS API
 

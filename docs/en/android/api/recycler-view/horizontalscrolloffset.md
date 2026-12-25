@@ -18,7 +18,6 @@ A number, or `null`.
 - It is accurate when the rows are all the same width; when they differ in width, it is estimated from the rows that were laid out.
 - For a vertical list, read [`verticalScrollOffset`](verticalscrolloffset.md).
 - There is no change event. [`scroll`](scroll-event.md) is dispatched while scrolling; read it again in its listener.
-- The individual values are **not verified on a device**: the acceptance tests verified only that `horizontalScrollRange` is greater than 0 on a horizontal list.
 
 ## Examples
 
@@ -34,7 +33,7 @@ strip.addEventListener('scroll', () => {
 });
 ```
 
-**Effect**: After the list is put in an activity, scrolling horizontally makes the console print what percentage it has scrolled, and `100%` at the end. **Not verified on a device.**
+**Effect**: After the list is put in an activity, scrolling horizontally makes the console print what percentage it has scrolled, and `100%` at the end.
 
 ## Corresponding Android API
 

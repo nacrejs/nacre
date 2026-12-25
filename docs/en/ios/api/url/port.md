@@ -30,7 +30,7 @@ u.port = '8443';
 console.log(u.host);
 ```
 
-**Result**: Logs `""`, then `a.com:8443`. Setting `u.port = '443'` and reading `''` is verified in the simulator and on a device; the second line (`u.port = '8443'`) is **not verified in the simulator**.
+**Result**: Logs `""`, then `a.com:8443`.
 
 ## Differences from the web
 

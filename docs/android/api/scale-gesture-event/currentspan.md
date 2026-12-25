@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getCurrentSpan"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 两根手指缩放时是两根手指之间的距离。**未在真机验证。**
+- 两根手指缩放时是两根手指之间的距离。
 - 快速缩放时由系统按第二下拖动的距离算出，不是真的两根手指的距离，也不等于 `currentSpanX`、`currentSpanY` 算出的斜边。在 Pixel 6（Android 17）上，往下拖 300 像素时最后读到约 225 dp。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。
 

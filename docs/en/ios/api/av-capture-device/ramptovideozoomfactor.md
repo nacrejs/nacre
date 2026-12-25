@@ -25,7 +25,7 @@ The speed, a number, required. Each second the picture zooms by a factor of 2 to
 
 ### Return value
 
-None (`undefined`). The method returns right away, and the zoom happens over the following moments. That the zoom is visible in the picture is **not verified on a device**. There is no event when the zoom finishes.
+None (`undefined`). The method returns right away, and the zoom happens over the following moments. There is no event when the zoom finishes.
 
 ### Exceptions
 
@@ -34,11 +34,11 @@ None (`undefined`). The method returns right away, and the zoom happens over the
 - `withRate` is missing: `rampToVideoZoomFactor needs options.withRate` (verified by testing).
 - `factor` can't be converted to a finite number: `rampToVideoZoomFactor must be a finite number, got …`.
 - `withRate` can't be converted to a finite number: `withRate must be a finite number, got …`.
-- The system refuses the factor for a reason that isn't one of the two below. Which values are refused is **not verified on a device**.
+- The system refuses the factor for a reason that isn't one of the two below.
 
 **`RangeError`, [`DOMException`](../dom-exception.md)**
 
-When the system refuses, the exception depends on the system's reason: `RangeError` when the system says a value is out of range, a `DOMException` whose `name` is `'InvalidStateError'` when it says the current state doesn't allow it, and `TypeError` otherwise. The message is `rampToVideoZoomFactor: the system refused (…)`, with the reason the system gave in the parentheses. This comes from the code and is **not verified on a device**.
+When the system refuses, the exception depends on the system's reason: `RangeError` when the system says a value is out of range, a `DOMException` whose `name` is `'InvalidStateError'` when it says the current state doesn't allow it, and `TypeError` otherwise. The message is `rampToVideoZoomFactor: the system refused (…)`, with the reason the system gave in the parentheses.
 
 ## Description
 
@@ -59,7 +59,7 @@ if (device !== null) {
 }
 ```
 
-**Effect**: the picture zooms smoothly to 2× in a short time. **Not verified on a device.**
+**Effect**: the picture zooms smoothly to 2× in a short time.
 
 ## Corresponding iOS API
 

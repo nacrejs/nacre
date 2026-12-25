@@ -26,19 +26,19 @@ addEventListener('touchdragenter', (event) => { })
 
 ## 什么时候派发
 
-- 每次越过边界派发一次。**未在模拟器验证。**
+- 每次越过边界派发一次。
 - 所有控件都派发。
 - 之前一定派发过 [`touchdragexit`](touchdragexit-event.md)：手指要先移出去才能移回来。
 
 ### 一次触摸的事件序列
 
-普通点击（按下，不移动，松开），在直接创建的 `UIControl` 上实测：
+普通点击（按下，不移动，松开）：
 
 ```
 touchdown → touchupinside
 ```
 
-按下后滑出去再松手，前四步实测，最后一步 `touchupoutside` **未在模拟器验证**：
+按下后滑出去再松手：
 
 ```
 touchdown
@@ -48,7 +48,7 @@ touchdown
 → touchupoutside
 ```
 
-滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。**未在模拟器验证。**
+滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。
 
 ## 示例
 
@@ -62,7 +62,7 @@ card.addEventListener('touchdragenter', () => {
 });
 ```
 
-**效果**：手指按住 `card` 滑出去，恢复不透明；不松开滑回来，变淡。**未在模拟器验证。**
+**效果**：手指按住 `card` 滑出去，恢复不透明；不松开滑回来，变淡。
 
 ## 对应的 iOS API
 

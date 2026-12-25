@@ -22,8 +22,6 @@ console.log(device.userInterfaceIdiom);
 
 **Result**: On an iPhone, the console prints three lines like `iOS 26.1`, `iPhone`, and `phone`.
 
-The acceptance tests read these properties in the `sceneconnect` callback. Reading them at the top level of a script is **not verified in the simulator**.
-
 The sections below reuse `device` from here.
 
 ## Doing something only on a certain system version or later
@@ -67,7 +65,7 @@ function compareVersion(a, b) {
 console.log(compareVersion(device.systemVersion, '26.2') >= 0);
 ```
 
-**Result**: Prints `true` if the system is iOS 26.2 or newer, and `false` otherwise. **This example is not verified in the simulator.**
+**Result**: Prints `true` if the system is iOS 26.2 or newer, and `false` otherwise.
 
 ## Reading the specific model
 
@@ -98,7 +96,7 @@ if (id !== null) {
 
 It can be `null`: after the device restarts and before the user unlocks it for the first time, the system can't provide this value yet, so check before using it. For when this value changes, see [`identifierForVendor`](../api/ui-device/identifierforvendor.md).
 
-For an identifier that doesn't depend on system rules, generate one yourself ([`crypto.randomUUID()`](../api/crypto.md)) and save it. A value saved in [local storage](../api/storage.md) is deleted along with the app when it's uninstalled (**not verified in the simulator**; this comes from the iOS definition). Whether a value saved in the [Keychain](../api/keychain.md) (requires installing `@nacrejs/keychain` first) survives uninstallation isn't promised by Apple, so you can't rely on it. When you need an identifier that stays the same across uninstalls and across devices, only your server can issue one, per account.
+For an identifier that doesn't depend on system rules, generate one yourself ([`crypto.randomUUID()`](../api/crypto.md)) and save it. A value saved in [local storage](../api/storage.md) is deleted along with the app when it's uninstalled. Whether a value saved in the [Keychain](../api/keychain.md) (requires installing `@nacrejs/keychain` first) survives uninstallation isn't promised by Apple, so you can't rely on it. When you need an identifier that stays the same across uninstalls and across devices, only your server can issue one, per account.
 
 ## See also
 

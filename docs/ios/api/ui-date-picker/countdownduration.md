@@ -19,7 +19,7 @@ native: UIDatePicker.countDownDuration
 
 ### 怎么得知它变了
 
-用户拨了滚轮时派发 [`change`](../ui-control/change-event.md)。**未在模拟器验证。**
+用户拨了滚轮时派发 [`change`](../ui-control/change-event.md)。
 
 ### 写错时
 
@@ -40,7 +40,7 @@ timer.addEventListener('change', () => {
 });
 ```
 
-**效果**：两列滚轮，「小时」和「分钟」，停在 0 小时 5 分钟。拨到 1 小时 30 分钟，控制台输出 `选了 90 分钟`。**未在模拟器验证。**
+**效果**：两列滚轮，「小时」和「分钟」，停在 0 小时 5 分钟。拨到 1 小时 30 分钟，控制台输出 `选了 90 分钟`。
 
 ## 对应的 iOS API
 

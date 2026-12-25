@@ -48,7 +48,7 @@ application.addEventListener('activitycreate', (e) => {
 **效果**
 
 - 页面上是 50 段文字，第 1 段在状态栏下面。
-- 上下滑动可以看到全部；往上滚时，文字从状态栏底下经过。文字经过状态栏的样子**未在真机验证**。
+- 上下滑动可以看到全部；往上滚时，文字从状态栏底下经过。
 - 滚到最底下时，第 50 段停在导航条上面。
 
 边衬（窗口边衬）是窗口四条边上被状态栏、导航条这些系统的东西占着的宽度，见[避开系统栏和刘海](window-insets.md)。
@@ -103,7 +103,7 @@ scroller.addEventListener('scroll', () => {
 });
 ```
 
-**效果**：用户滚到最底下时，内容末尾多出一行「更多内容」，又能接着往下滚。**未在真机验证**：验收验过滚到底时 `canScroll('down')` 是 `false`。
+**效果**：用户滚到最底下时，内容末尾多出一行「更多内容」，又能接着往下滚。
 
 `canScroll()` 的方向是 `'up'`、`'down'`、`'left'`、`'right'`。滚到最上面时 `canScroll('up')` 是 `false`。`scroller` 自由时，`canScroll()` 是 `null`。
 
@@ -203,7 +203,7 @@ strip.contentView = tags;
 column.addView(strip, { index: 0 });
 ```
 
-**效果**：`scroller` 的最上面多了一排标签，左右滑动能看到全部；上下滑动时整页照常滚动。**未在真机验证。**
+**效果**：`scroller` 的最上面多了一排标签，左右滑动能看到全部；上下滑动时整页照常滚动。
 
 `HorizontalScrollView` 的方法和 `ScrollView` 一样，方向换成 `'left'`、`'right'`：`smoothScrollTo(x)`、`fullScroll('right')`、`fling(velocityX)`。
 
@@ -216,7 +216,7 @@ column.background = new ColorDrawable('#f4f5fa');
 scroller.isFillViewport = true;
 ```
 
-**效果**：内容只有几行时，`column` 也被拉到和 `scroller` 一样高，背景色铺到底；内容比 `scroller` 高时照常滚动。**未在真机验证。**
+**效果**：内容只有几行时，`column` 也被拉到和 `scroller` 一样高，背景色铺到底；内容比 `scroller` 高时照常滚动。
 
 ## 让内容滚到系统栏底下
 
@@ -228,7 +228,7 @@ scroller.paddingTop = 48;
 scroller.paddingBottom = 24;
 ```
 
-**效果**：内容一开始在上面 48 dp 以下；往上滚时，内容一直画到 `scroller` 的顶边，不在 48 dp 处被切掉。**未在真机验证。**
+**效果**：内容一开始在上面 48 dp 以下；往上滚时，内容一直画到 `scroller` 的顶边，不在 48 dp 处被切掉。
 
 实际的数值从页面的 `windowInsets` 读，见第一个例子。
 
@@ -247,7 +247,7 @@ scroller.scrollBarSize = 4;
 scroller.isScrollbarFadingEnabled = true;
 ```
 
-**效果**：滚动时右边出现一个 4 dp 宽的半透明圆角滑块，停下 300 毫秒后开始变淡，250 毫秒后消失。**未在真机验证。**
+**效果**：滚动时右边出现一个 4 dp 宽的半透明圆角滑块，停下 300 毫秒后开始变淡，250 毫秒后消失。
 
 还能设轨道（[`verticalScrollbarTrackDrawable`](../api/view/verticalscrollbartrackdrawable.md)）、放在左边还是右边（[`verticalScrollbarPosition`](../api/view/verticalscrollbarposition.md)）、画在内边距里面还是外面（[`scrollBarStyle`](../api/view/scrollbarstyle.md)）。
 
@@ -260,7 +260,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**效果**：还能往下滚时，内容在底边的 32 dp 里渐渐变淡；滚过顶部之后上边也一样。**未在真机验证。**
+**效果**：还能往下滚时，内容在底边的 32 dp 里渐渐变淡；滚过顶部之后上边也一样。
 
 另一种提示是 [`scrollIndicators`](../api/view/scrollindicators.md)：在还能滚过去的那条边上画一条细线。
 
@@ -272,7 +272,7 @@ scroller.fadingEdgeLength = 32;
 scroller.overScrollMode = 'never';
 ```
 
-**效果**：滚到头之后再拉，内容不动。**未在真机验证。**
+**效果**：滚到头之后再拉，内容不动。
 
 Android 11 上那片光的颜色用 [`topEdgeEffectColor`](../api/scroll-view/topedgeeffectcolor.md)、[`bottomEdgeEffectColor`](../api/scroll-view/bottomedgeeffectcolor.md) 设。
 

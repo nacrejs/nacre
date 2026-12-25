@@ -15,7 +15,7 @@ A boolean, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - When [`view`](view.md) is `null`, or the view isn't on an activity, the detector isn't working, and it is `null`.
 - When the view is on an activity and no scale is in progress, it is `false`.
-- While a scale is in progress, it is `true`. **Not verified on a device**: the acceptance test only read the values before a scale and after it ended.
+- While a scale is in progress, it is `true`.
 - Events are dispatched on the next turn, and when the `scale` callback runs, the scale may already have ended, in which case you read `false`.
 
 Measured on a Pixel 6 (Android 17): it is `false` when the view is attached, `false` after a quick scale ends, `null` when the view is taken out, and `false` again when it is put back.

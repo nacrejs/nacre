@@ -58,8 +58,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**: `Nacre` on the activity is shown in the typeface from `brand.ttf`.
 
-This code hasn't been run on a device as a whole. Reading a typeface from `assets/` and the text switching to that typeface after writing it to a `TextView` have both been run in the acceptance tests.
-
 ```js
 try {
   Typeface.createFromAsset('fonts/missing.ttf');

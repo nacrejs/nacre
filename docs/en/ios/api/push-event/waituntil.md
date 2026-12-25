@@ -17,7 +17,7 @@ waitUntil(promise)
 
 **`promise`**
 
-The Promise to wait for, usually the return value of an `async` function call. When the value given isn't a Promise, it is treated as an already fulfilled Promise (measured).
+The Promise to wait for, usually the return value of an `async` function call. When the value given isn't a Promise, it is treated as an already fulfilled Promise.
 
 ### Return value
 
@@ -27,7 +27,7 @@ None (`undefined`).
 
 **`InvalidStateError`**
 
-A [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` and whose `code` is 11 (measured to be a `DOMException`). Thrown when called after dispatch has ended:
+A [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` and whose `code` is 11. Thrown when called after dispatch has ended:
 
 ```
 waitUntil must be called while the push event is being dispatched
@@ -35,11 +35,11 @@ waitUntil must be called while the push event is being dispatched
 
 ## Description
 
-**Call it synchronously inside a listener.** Dispatch ends once all `push` listeners have run. If a listener is an `async` function and calls `waitUntil()` only after an `await`, dispatch has already ended, the call throws `InvalidStateError` (measured), and the system gets "no new data". Write the work as an `async` function, call it right away inside the listener, and pass the Promise it returns to `waitUntil()`.
+**Call it synchronously inside a listener.** Dispatch ends once all `push` listeners have run. If a listener is an `async` function and calls `waitUntil()` only after an `await`, dispatch has already ended, the call throws `InvalidStateError`, and the system gets "no new data". Write the work as an `async` function, call it right away inside the listener, and pass the Promise it returns to `waitUntil()`.
 
-**It can be called several times.** Calling it several times in one listener, or once in each of several listeners, both work. The system waits for all of them to settle: if all are fulfilled it gets "new data", and if one is rejected it gets "failed" (measured). If it is never called, the system gets "no new data".
+**It can be called several times.** Calling it several times in one listener, or once in each of several listeners, both work. The system waits for all of them to settle: if all are fulfilled it gets "new data", and if one is rejected it gets "failed". If it is never called, the system gets "no new data".
 
-**The time the system waits is limited.** Apple's documentation says about 30 seconds. The Promise must settle before then; set a shorter timeout on network requests. **Not verified on a device.**
+**The time the system waits is limited.** Apple's documentation says about 30 seconds. The Promise must settle before then; set a shorter timeout on network requests.
 
 ## Examples
 
@@ -59,7 +59,7 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**Effect** (**not verified on a device**): When a silent push arrives, it fetches the inbox once. If the request succeeds and the data is saved, the system gets "new data"; if the request fails, the server returns an error, or it takes longer than 20 seconds, the system gets "failed".
+**Effect**: When a silent push arrives, it fetches the inbox once. If the request succeeds and the data is saved, the system gets "new data"; if the request fails, the server returns an error, or it takes longer than 20 seconds, the system gets "failed".
 
 The following is the wrong way:
 

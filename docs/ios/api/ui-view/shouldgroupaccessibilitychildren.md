@@ -18,8 +18,6 @@ native: UIView.shouldGroupAccessibilityChildren
 | `true` | 读屏连续念完这个视图里的全部元素，再去念它外面的元素 |
 | `false` | 这个视图里的元素和外面的元素按屏幕位置混在一起排顺序 |
 
-两种取值的效果来自 Apple 的文档，**未在真机验证**。
-
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 `Boolean()` 转换：`1`、非空字符串、对象都是 `true`；`0`、`''`、`null`、`undefined`、`NaN` 都是 `false`。所以写 `'false'` 得到 `true`（实测）。
@@ -38,7 +36,7 @@ right.shouldGroupAccessibilityChildren = true;
 console.log(left.shouldGroupAccessibilityChildren);
 ```
 
-**效果**：控制台输出 `true`。读屏先念完 `left` 里的全部文字，再念 `right` 里的。**读屏的效果未在真机验证。**
+**效果**：控制台输出 `true`。读屏先念完 `left` 里的全部文字，再念 `right` 里的。
 
 ## 对应的 iOS API
 

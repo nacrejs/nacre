@@ -17,7 +17,6 @@ A boolean.
 - `true`: uses the original glyphs, and each line leaves more room above and below.
 - `false`: uses the compacted glyphs, and the line height is close to that of Latin text.
 - From Android 16 the system ignores this property and always draws as if it were `true`. Writing `false` reads back `false`, but has no effect.
-- The on-screen effect of both values is **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ thai.isElegantTextHeight = true;
 console.log(thai.isElegantTextHeight);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, the Thai text is drawn with the original glyphs, and the line is taller than with `false`. It differs from the default only on Android 11 to 14. **Not verified on a device.**
+**Result**: The console prints `true`. After being put in an activity, the Thai text is drawn with the original glyphs, and the line is taller than with `false`. It differs from the default only on Android 11 to 14.
 
 ## Corresponding Android API
 

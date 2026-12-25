@@ -80,8 +80,6 @@ for (const [name, value] of headers) {
 - `a, b`
 - `accept a, b`, `authorization Bearer abc`, `content-type application/json`: names are lowercase, in alphabetical order.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 ## Differences from the web
 
 | Case | Browser | Here |

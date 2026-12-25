@@ -32,7 +32,7 @@ None.
 
 ## Description
 
-The returned view is not yet in any view hierarchy; to show it, add it to some view. It is suited to covering the original content before a transition and removing it afterward. The size and contents of the captured view are **not verified in the simulator**; only that a `UIView` is returned is verified.
+The returned view is not yet in any view hierarchy; to show it, add it to some view. It is suited to covering the original content before a transition and removing it afterward.
 
 ## Examples
 

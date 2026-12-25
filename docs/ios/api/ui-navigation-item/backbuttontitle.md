@@ -14,7 +14,6 @@ native: UINavigationItem.backButtonTitle
 - 可读，可写。
 - 默认值是 `null`，下一页的返回按钮上用这一页的标题。
 - 写入的不是字符串时按 `String()` 转；写 `null` 或 `undefined` 得到 `null`。
-- 读写在验收用例里核对过，按钮上的字在屏幕上的效果**未在模拟器验证**。
 - 变化时不派发事件：它只会被代码改变。
 
 想改「从详情页返回」那个按钮上的字，要改的是列表页的 `backButtonTitle`。

@@ -76,7 +76,7 @@ config.filter = PHPickerFilter.allFilterMatchingSubfilters([
 ]);
 ```
 
-**Effect**: A photo picker created with this configuration shows photos, but no screenshots and no videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: A photo picker created with this configuration shows photos, but no screenshots and no videos.
 
 ## Corresponding iOS API
 

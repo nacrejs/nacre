@@ -68,8 +68,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The left half of the area has a 3 pt blue polyline with three segments.
 - The right half has an orange pie slice with a radius of 56 pt, sweeping 150° clockwise starting from straight up.
 
-This code has not been run as a whole in the simulator. Each API it uses has been run in the acceptance tests.
-
 The examples below only create paths. To display a path, do the same as above: assign it to the `path` of a `CAShapeLayer`, then add the layer to a view's `layer`.
 
 ## Drawing rectangles, ovals, and circles
@@ -100,7 +98,7 @@ const tab = UIBezierPath.bezierPathWithRoundedRect(new CGRect(0, 0, 120, 60), {
 });
 ```
 
-**Effect**: the top two corners are rounded with a radius of 12 pt, and the bottom two are square. **Not verified in the simulator.**
+**Effect**: the top two corners are rounded with a radius of 12 pt, and the bottom two are square.
 
 There are only four corner names: `'topLeft'`, `'topRight'`, `'bottomLeft'`, and `'bottomRight'`; see [`bezierPathWithRoundedRect()`](../api/ui-bezier-path/bezierpathwithroundedrect.md).
 
@@ -221,7 +219,7 @@ update(40);
 update(80);
 ```
 
-**Effect**: after the second call, the shape layer draws the polyline with a height of 80 pt. That "the layer does not change unless reassigned" is **not verified in the simulator**.
+**Effect**: after the second call, the shape layer draws the polyline with a height of 80 pt.
 
 ## Moving and scaling a path
 

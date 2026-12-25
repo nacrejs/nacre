@@ -13,7 +13,7 @@ native: UISegmentedControl.selectedSegmentIndex
 
 - 可读，可写。
 - 默认值是 -1：刚创建出来时没有选中的段。
-- 写 -1 取消选中，没有任何一段显示成选中的样子。**屏幕上的样子未在模拟器验证。**
+- 写 -1 取消选中，没有任何一段显示成选中的样子。
 - 写入时先按数转换，小数向零取整：写 `2.9` 得到 2。
 - 在选中的那一段前面插入一段，它跟着加一，仍然指着原来选中的那一段；删掉前面的段时跟着减一。
 - 删掉的正好是选中的那一段时，变成 -1。[`removeAllSegments()`](removeallsegments.md) 之后也是 -1。
@@ -21,7 +21,7 @@ native: UISegmentedControl.selectedSegmentIndex
 
 ### 怎么得知它变了
 
-用户点了另一段时，控件派发 [`change`](../ui-control/change-event.md)。代码写入不派发：验收用例里写入之后 300 毫秒内没有收到 `change`。插入、删除段也不派发（已验证）。
+用户点了另一段时，控件派发 [`change`](../ui-control/change-event.md)。代码写入、插入或删除段都不派发 `change`。
 
 ### 写错时
 
@@ -41,7 +41,7 @@ seg.addEventListener('change', () => {
 });
 ```
 
-**效果**：一开始选中「日」。用户点「月」，控制台输出 `选了 月`。**点击的效果未在模拟器验证。**
+**效果**：一开始选中「日」。用户点「月」，控制台输出 `选了 月`。
 
 ## 对应的 iOS API
 

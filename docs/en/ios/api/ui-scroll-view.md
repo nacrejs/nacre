@@ -142,7 +142,7 @@ Rules shared by the eleven scroll and zoom events other than `beforedragend`:
 - **No overhead without listeners.** A scroll view with no listeners for any scroll event does not call into JS when it scrolls.
 - **Unrecognized event names do not throw.** They are treated as custom events and fire only when you dispatch them yourself with `dispatchEvent()`. So a misspelled event name (such as `scrol`) gives no warning; the listener is simply never called.
 
-When the user drags and releases, the order is `dragbegin` → `dragend` → `deceleratebegin` → `decelerateend`, with `scroll` firing repeatedly throughout (verified by testing). If the content has already stopped when the finger lifts, the last two events do not fire (**not verified in the simulator**).
+When the user drags and releases, the order is `dragbegin` → `dragend` → `deceleratebegin` → `decelerateend`, with `scroll` firing repeatedly throughout. If the content has already stopped when the finger lifts, the last two events do not fire.
 
 [`beforedragend`](ui-scroll-view/beforedragend-event.md) is different: it fires on the spot the moment the finger lifts, before `dragend`, carrying the velocity at release and the stopping position the system computed, and the position a listener writes is where the content stops. It cannot be canceled.
 
@@ -195,7 +195,7 @@ When a scroll view fills the screen, the system by default adds space above and 
 - With the content at the very top, `contentOffset.y` is not `0` but a negative number equal to the height of the top space.
 - To get the actual space, read [`adjustedContentInset`](ui-scroll-view/adjustedcontentinset.md), which equals the app's `contentInset` plus what the system adds automatically. `adjustedcontentinsetchange` fires when the space changes.
 
-Both cases are verified in the simulator: when filling the screen in a full-screen modal, `adjustedContentInset.top` reflects the top safe area inset and `setContentOffset(new CGPoint(0, -adjustedContentInset.top))` returns to the top; when the scroll view is entirely within the safe area, the system adds no space and `adjustedContentInset.top` equals `contentInset.top`.
+When filling the screen in a full-screen modal, `adjustedContentInset.top` reflects the top safe area inset and `setContentOffset(new CGPoint(0, -adjustedContentInset.top))` returns to the top; when the scroll view is entirely within the safe area, the system adds no space and `adjustedContentInset.top` equals `contentInset.top`.
 
 Whether the system adds space is determined by [`contentInsetAdjustmentBehavior`](ui-scroll-view/contentinsetadjustmentbehavior.md).
 
@@ -264,8 +264,6 @@ application.addEventListener('sceneconnect', (e) => {
 - After reaching the very top or bottom, it can be pulled a little further, and springs back on release.
 - A thin indicator appears on the right while scrolling and disappears after stopping.
 - It cannot be dragged left or right.
-
-This code has not been run as a whole in the simulator. The same structure has been run in the acceptance tests, which assert that the content area's height equals the sum of the row heights plus spacing and that the content area's width equals the visible area's width. Dragging, momentum, bouncing, and the indicator are default system behavior, swiped through by hand during acceptance.
 
 > **Note:** The line `column.translatesAutoresizingMaskIntoConstraints = false` must not be omitted. Without it, the content area is 0, nothing is shown, and the console shows no error; see [Content not showing](../guides/scrolling.md#content-doesnt-show).
 

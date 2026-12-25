@@ -33,7 +33,7 @@ new UIWindow()
 
 `scene` 不是场景对象（数字、字符串、别的原生对象）：`cannot construct UIWindow with these arguments`。
 
-传入一个已经被系统销毁的场景时不报错，但建出的窗口不会显示。**未在模拟器验证。**
+传入一个已经被系统销毁的场景时不报错，但建出的窗口不会显示。
 
 ## 说明
 

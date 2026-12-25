@@ -29,7 +29,7 @@ application.addEventListener('trimmemory', (event) => { })
 
 - 它是整个 App 的事：一个页面都没有时也会来。
 - 在 Pixel 6（Android 17）上量到的：App 打开浏览器、自己的界面全看不见时，来一次 `'uiHidden'`；按返回关掉最后一个页面后，来一次 `'background'`。
-- 从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'` 两种。**未在真机验证。**
+- 从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'` 两种。
 
 回调里适合释放能重新取回来的东西：解码好的图片、列表的数据、网络请求的缓存。
 

@@ -12,7 +12,7 @@ The **`startTimeZone`** property is the time zone of the start time, as a time z
 A string or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
-- The time zone of the start time, as a time zone identifier such as `'America/Los_Angeles'`. When the text does not state a time zone, it is `null`. When the system gives a time zone is **not verified in the simulator**.
+- The time zone of the start time, as a time zone identifier such as `'America/Los_Angeles'`. When the text does not state a time zone, it is `null`.
 - It never changes; there is no change event.
 
 ## Examples

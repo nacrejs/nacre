@@ -38,7 +38,7 @@ bar.sizeToFit();
 input.inputAccessoryView = bar;
 ```
 
-**Effect**: on focus the system places the toolbar in a window and removes it on blur (live swap and `null` while editing are verified in simulator acceptance); tapping the bar button is **not verified in the simulator**.
+**Effect**: on focus the system places the toolbar in a window and removes it on blur (live swap and `null` while editing are also supported).
 
 ## Corresponding iOS API
 

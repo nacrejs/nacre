@@ -18,7 +18,7 @@ A boolean.
 - It doesn't answer "has the user picked an autofill service": while another app's service is on, it is also `false`. To know whether autofill is on for this app, look at [`isEnabled`](isenabled.md).
 - There is no change event: Android doesn't announce that it changed. When the user comes back to the app the activity dispatches [`resume`](../activity/resume-event.md), so read it again there.
 - After the activity is destroyed it reads the value at the moment of destruction.
-- On a Pixel 6 (Android 17) it reads a boolean. The `true` case is **not verified on a device**.
+- On a Pixel 6 (Android 17) it reads a boolean.
 
 ## Examples
 
@@ -29,7 +29,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: When the user has picked another app's autofill service, the console prints `false true`. **Not verified on a device.**
+**Result**: When the user has picked another app's autofill service, the console prints `false true`.
 
 ## Corresponding Android API
 

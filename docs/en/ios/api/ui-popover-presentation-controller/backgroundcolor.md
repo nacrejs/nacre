@@ -13,7 +13,7 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 
 - Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - The default is `null`: the system's background color.
-- When the content inside the popover has its own background color, this color isn't visible. The effect on bottom menus and share sheets is **not verified**.
+- When the content inside the popover has its own background color, this color isn't visible.
 - No event fires when it changes: only the App itself can change it.
 
 ### Invalid values

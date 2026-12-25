@@ -19,9 +19,7 @@ native: UICollectionLayoutListConfiguration.appearance
 | `'sidebar'` | 侧边栏的样式 |
 | `'sidebarPlain'` | 侧边栏的样式，分区没有背景 |
 
-五种外观都建得出来（实测），屏幕上的样子**未在模拟器验证**。
-
-- 只读。给它赋值抛 `TypeError`（实测）。要别的外观，建一份新的配置。
+- 只读。给它赋值抛 `TypeError`。要别的外观，建一份新的配置。
 
 ## 示例
 

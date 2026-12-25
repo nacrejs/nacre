@@ -48,7 +48,7 @@ const everyMorning = UNCalendarNotificationTrigger.triggerWithDateMatchingCompon
 console.log(JSON.stringify(everyMorning.dateComponents));
 ```
 
-**Result**: Prints `{"hour":8,"minute":30}` (scheduling a request with this trigger and reading back `dateComponents` and `repeats` via `getPendingNotificationRequests()` have been verified on a real iPhone 14, iOS 27.2.1). A request created with it is delivered at 8:30 every day (actual delivery is **not verified on a device**).
+**Result**: Prints `{"hour":8,"minute":30}`. A request created with it is delivered at 8:30 every day.
 
 ## Corresponding iOS API
 

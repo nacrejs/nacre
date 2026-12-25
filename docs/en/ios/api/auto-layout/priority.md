@@ -14,7 +14,7 @@ Written as a number or a priority name; always reads back as a number. Numbers r
 - Readable and writable.
 - Defaults to `1000` (`'required'`, must be satisfied).
 - Below 1000 means "satisfy if possible": the system first satisfies all constraints at 1000, then tries to satisfy the rest from highest to lowest priority. One it can't satisfy doesn't count as a conflict.
-- What happens when you write a number outside 1 to 1000 is **not verified in the simulator**. Don't do it.
+- Don't write a number outside 1 to 1000.
 - There's no change notification. Only the app's own code changes it.
 
 The seven names:

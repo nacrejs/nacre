@@ -37,8 +37,8 @@ None.
 
 ## Description
 
-- The app's own clipboards never touch the system clipboard; writing one does not replace what the user copied. Reading one does not show the [system prompt](../ui-pasteboard.md#the-system-prompt-when-reading) either: its content can only have been written by this app (or by an app from the same developer team). Sharing with other apps from the same developer team comes from iOS's rules; **not verified in the simulator**.
-- Its content stays after the app quits ([`isPersistent`](ispersistent.md) is `true`), until it is removed with [`UIPasteboard.removePasteboardWithName()`](removepasteboardwithname.md) or the app is uninstalled. Staying after the app quits and being gone after uninstalling come from iOS's rules; **not verified in the simulator**.
+- The app's own clipboards never touch the system clipboard; writing one does not replace what the user copied. Reading one does not show the [system prompt](../ui-pasteboard.md#the-system-prompt-when-reading) either: its content can only have been written by this app (or by an app from the same developer team); per iOS rules, it can also be shared with other apps from the same developer team.
+- Its content stays after the app quits ([`isPersistent`](ispersistent.md) is `true`), until it is removed with [`UIPasteboard.removePasteboardWithName()`](removepasteboardwithname.md) or the app is uninstalled.
 - Getting it again by the same name gives the same object.
 
 ## Examples

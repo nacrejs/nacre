@@ -64,7 +64,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**效果**：放进页面后，键盘发来一张 GIF 时，控制台输出它的地址和 `image/gif`。**未在真机验证。**
+**效果**：放进页面后，键盘发来一张 GIF 时，控制台输出它的地址和 `image/gif`。
 
 ## 对应的 Android API
 

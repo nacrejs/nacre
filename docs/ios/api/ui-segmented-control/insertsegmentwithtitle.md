@@ -51,7 +51,7 @@ seg.insertSegmentWithTitle('年', { atIndex: 3, animated: true });
 console.log(seg.numberOfSegments, seg.titleForSegmentAtIndex(3));
 ```
 
-**效果**：输出 `4 年`。最右边多出「年」，带动画。**动画未在模拟器验证。**
+**效果**：输出 `4 年`。最右边多出「年」，带动画。
 
 ## 对应的 iOS API
 

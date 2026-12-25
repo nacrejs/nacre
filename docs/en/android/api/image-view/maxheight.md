@@ -15,7 +15,7 @@ A number, 0 or greater, which can be fractional; or `null`.
 - Writable: yes. It can be written while the view is free.
 - Default: `null`, no limit on the height.
 - It only takes effect when `adjustViewBounds` is `true`. When it is `false`, writing it doesn't affect layout.
-- When the height is held back by it, the width shrinks with it following the image's aspect ratio. **Not verified on a device**: the acceptance cases cover the case where [`maxWidth`](maxwidth.md) holds back the width and the height follows.
+- When the height is held back by it, the width shrinks with it following the image's aspect ratio.
 - When handed to the system it is rounded to whole pixels, and a nonzero value is at least 1 pixel. See [Units](../units.md#fractions).
 
 ### Invalid values

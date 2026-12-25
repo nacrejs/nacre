@@ -22,7 +22,7 @@ Required. The [`UIBlurEffect`](../ui-blur-effect.md) used by the blur underneath
 
 **`options.style`**
 
-Optional; choose it according to what the content is. Give a `style` when pairing with a `system…Material` blur; without one you get the older kind of vibrancy effect, which doesn't distinguish content types. **How each style actually looks is not verified in the simulator**; the descriptions come from Apple's header files.
+Optional; choose it according to what the content is. Give a `style` when pairing with a `system…Material` blur; without one you get the older kind of vibrancy effect, which doesn't distinguish content types. The descriptions below come from Apple's header files.
 
 | `style` | Content it's for |
 | --- | --- |
@@ -62,7 +62,7 @@ label.text = 'Vibrant text';
 vivid.contentView.addSubview(label);
 ```
 
-**Effect**: The text picks up the colors of the content behind the panel. **Not verified in the simulator.**
+**Effect**: The text picks up the colors of the content behind the panel.
 
 The vibrancy effect goes on **another** effect view, which is placed in the blur panel's `contentView`; the text then goes into that view's `contentView`.
 

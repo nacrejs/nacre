@@ -31,9 +31,9 @@ status: partial
 
 ## 读剪贴板时用户会看到提示
 
-从 Android 12 起，读 [`primaryClip`](clipboard-manager/primaryclip.md) 取到的内容是别的 App 放上去的时，系统在屏幕底部提示用户「这个 App 读了剪贴板」。只想知道剪贴板上有没有文字（比如决定显不显示「粘贴」按钮）时，读 [`primaryClipDescription`](clipboard-manager/primaryclipdescription.md)，它不取内容，不会有提示。**未在真机验证。**
+从 Android 12 起，读 [`primaryClip`](clipboard-manager/primaryclip.md) 取到的内容是别的 App 放上去的时，系统在屏幕底部提示用户「这个 App 读了剪贴板」。只想知道剪贴板上有没有文字（比如决定显不显示「粘贴」按钮）时，读 [`primaryClipDescription`](clipboard-manager/primaryclipdescription.md)，它不取内容，不会有提示。
 
-App 不在前台、没有焦点时，读 `primaryClip` 得到 `null`。**未在真机验证。**
+App 不在前台、没有焦点时，读 `primaryClip` 得到 `null`。
 
 ## 示例
 
@@ -59,7 +59,7 @@ if (clip !== null) {
 
 - 控制台输出 `订单号 A-1024`。
 - 接着输出 `剪贴板变了`。
-- 在别的 App 里长按输入框选「粘贴」，粘贴出来的是 `A-1024`。**未在真机验证。**
+- 在别的 App 里长按输入框选「粘贴」，粘贴出来的是 `A-1024`。
 
 ## 对应的 Android API
 

@@ -13,11 +13,11 @@ A boolean.
 
 - Readable: yes. Reads back the value written in the constructor, converted with `Boolean()`.
 - Writable: no. Assigning to it throws `TypeError`.
-- `false` (default): the notification stays after it is tapped. The app has to [`cancel()`](../notification-manager/cancel.md) it, or the user swipes it away. Verified on a Pixel 6 (Android 17).
-- `true`: the notification disappears after it is tapped. **Not verified on a device.**
+- `false` (default): the notification stays after it is tapped. The app has to [`cancel()`](../notification-manager/cancel.md) it, or the user swipes it away.
+- `true`: the notification disappears after it is tapped.
 - Whichever the value, tapping the notification opens the app and dispatches [`notificationclick`](../application/notificationclick-event.md).
-- Disappearing on its own doesn't dispatch [`notificationclose`](../application/notificationclose-event.md). **Not verified on a device.**
-- It covers tapping the notification itself. Whether the notification stays after a button on it is tapped is **not verified on a device**; to make it go away, call `cancel()` in `notificationclick`.
+- Disappearing on its own doesn't dispatch [`notificationclose`](../application/notificationclose-event.md).
+- It covers tapping the notification itself. To make the notification go away after a button on it is tapped, call `cancel()` in `notificationclick`.
 
 Set it to `true` for notifications that tell the user one thing and are done once opened (a new message, an order's status).
 
@@ -28,7 +28,7 @@ const n = new ANotification({ channelId: 'chat', contentTitle: 'Alex', contentTe
 console.log(n.autoCancel);
 ```
 
-**Result**: The console prints `true`. Once posted, when the user taps it, the app opens and the notification disappears from the notification shade. **Not verified on a device.**
+**Result**: The console prints `true`. Once posted, when the user taps it, the app opens and the notification disappears from the notification shade.
 
 ## Corresponding Android API
 

@@ -75,7 +75,7 @@ loadURL(url, { extraHeaders, httpReferrer, postData, baseURLForDataURL })
 | 被另一次加载取代（连着调两次 `loadURL()`） | 前一次以 `DOMException` 拒绝，`name` 是 `'AbortError'`；后一次照常兑现 |
 | 加载中途被 [`close()`](close.md) 销毁 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'` |
 | 加载中途网页所在的页面关闭了 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'` |
-| 加载中途网页的进程没了 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'`。**未在真机验证** |
+| 加载中途网页的进程没了 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'` |
 
 `NetworkError` 的 `cause` 是一个 `Error`，带着系统给的原值：
 

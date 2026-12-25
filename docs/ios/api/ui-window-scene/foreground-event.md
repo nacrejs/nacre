@@ -21,8 +21,7 @@ scene.addEventListener('foreground', (event) => { })
 
 ## 什么时候派发
 
-- 用户从桌面切回 App 时派发，接着派发 [`active`](active-event.md)。两条的先后顺序**未在模拟器验证**。
-- App 启动时场景接入之后是否也派发，**未在模拟器验证**。
+- 用户从桌面切回 App 时派发，接着派发 [`active`](active-event.md)。
 - 回调稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 
 ## 示例

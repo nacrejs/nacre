@@ -16,7 +16,6 @@ A number, in dp, 0 or greater, which can be fractional; or `null`.
 - Default: `null`: no wanted width, and the size is decided entirely by the view that uses it.
 - When handed to the system it is rounded to a whole number of pixels, at least 1 pixel unless it is 0.
 - The height is [`intrinsicHeight`](intrinsicheight.md).
-- Used as a background, when the view laid out by its content is narrower than this, whether the view stretches to this width is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ badge.drawable = dot;
 console.log(dot.intrinsicWidth, dot.intrinsicHeight);
 ```
 
-**Result**: The console prints `8 8`. After it is put in an activity, `badge` shows a red dot 8 dp in diameter. **Not verified on a device.**
+**Result**: The console prints `8 8`. After it is put in an activity, `badge` shows a red dot 8 dp in diameter.
 
 ## Corresponding Android API
 

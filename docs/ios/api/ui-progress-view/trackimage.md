@@ -16,7 +16,6 @@ native: UIProgressView.trackImage
 - 读回来是写进去的同一个对象。
 - 写 `null` 去掉图片。
 - 和 [`trackTintColor`](tracktintcolor.md) 二选一：写入一张图片时，`trackTintColor` 变成 `null`；之后再写颜色，图片变成 `null`。见[颜色和图片二选一](../ui-progress-view.md#颜色和图片二选一)。
-- 图片怎么拉伸和裁剪**未在模拟器验证**。
 - 没有变化事件。只有 App 自己的代码会改它。
 
 ### 写错时

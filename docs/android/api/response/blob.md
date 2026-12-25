@@ -59,7 +59,7 @@ async function main() {
 main();
 ```
 
-**结果**：输出图片的字节数和它的宽、高（px）。内容不是图片时，`decodeBitmap()` 返回的 `Promise` 以一个 `name` 是 `'DecodeException'` 的 `Error` 被拒绝。这个例子**未在真机验证**。
+**结果**：输出图片的字节数和它的宽、高（px）。内容不是图片时，`decodeBitmap()` 返回的 `Promise` 以一个 `name` 是 `'DecodeException'` 的 `Error` 被拒绝。
 
 ## 和 Web 的差别
 

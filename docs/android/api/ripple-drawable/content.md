@@ -15,7 +15,6 @@ native: "android.graphics.drawable.RippleDrawable#RippleDrawable(ColorStateList,
 - 可写：是。随时能写，包括 `RippleDrawable` 已经用在视图上的时候；换了之后用着它的每个视图都跟着变。
 - 默认值：`null`：没有底，平时是透明的。
 - 改 `content` 自己的属性（比如它的颜色），水波下面的底也跟着变。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ ripple.content = base;
 console.log(ripple.content === base);
 ```
 
-**结果**：控制台输出 `true`。用作背景时，平时是浅紫色的圆角底，按下时水波限在圆角里。**未在真机验证。**
+**结果**：控制台输出 `true`。用作背景时，平时是浅紫色的圆角底，按下时水波限在圆角里。
 
 ```js
 const ripple2 = new RippleDrawable('#000000');

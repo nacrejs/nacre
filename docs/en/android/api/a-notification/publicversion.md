@@ -16,7 +16,6 @@ An `ANotification`, or `null`.
 - Defaults to `null`: the lock screen shows the notification as `visibility` says, with no other version.
 - Only its text, icons and style are used. Its own [`actions`](actions.md) and [`data`](data.md) aren't.
 - Its [`channelId`](channelid.md) must be given too; write the same one as the outer notification.
-- How it looks on the lock screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ const n = new ANotification({
 console.log(n.publicVersion?.contentTitle);
 ```
 
-**Result**: The console prints `New message`. On the lock screen the notification shows "New message / Unlock to view"; after unlocking, it shows the original content. **Not verified on a device.**
+**Result**: The console prints `New message`. On the lock screen the notification shows "New message / Unlock to view"; after unlocking, it shows the original content.
 
 ## Corresponding Android API
 

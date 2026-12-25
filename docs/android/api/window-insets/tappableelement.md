@@ -16,7 +16,7 @@ native: "android.view.WindowInsets#getInsets"
 - 四条边都是不小于 0 的数。
 - `WindowInsets` 是快照，这个值拿到之后不会变。边衬变了时页面派发 [`windowinsetschange`](../activity/windowinsetschange-event.md)。
 
-要放在屏幕边上、让用户点的按钮，摆在这个区域以内。三键导航、手势导航下它各是多少**未在真机验证**。
+要放在屏幕边上、让用户点的按钮，摆在这个区域以内。
 
 ## 示例
 

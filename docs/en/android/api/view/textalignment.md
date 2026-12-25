@@ -27,7 +27,6 @@ One of the following strings:
 - The default isn't `'inherit'`, so writing `textAlignment` on a container doesn't affect child views that haven't written it. To make a child view follow its container, write `'inherit'` on the child.
 - The vertical position is still decided by `gravity`.
 - The app doesn't need any other setting. When the system language is one written right to left, such as Arabic or Hebrew, the "start side" is the right side.
-- The effect of each value on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -47,7 +46,7 @@ title.textAlignment = 'center';
 console.log(title.textAlignment);
 ```
 
-**Result**: The console prints `center`. After being put in an activity, `title` fills the width of its parent view and the text is centered horizontally within it. **Not verified on a device.**
+**Result**: The console prints `center`. After being put in an activity, `title` fills the width of its parent view and the text is centered horizontally within it.
 
 ```js
 const form = new LinearLayout();
@@ -61,7 +60,7 @@ form.addView(amount);
 console.log(amount.textAlignment);
 ```
 
-**Result**: The console prints `inherit`. After being put in an activity, `amount` follows `form` and aligns toward the end side of the view: on the right on a system whose language is written left to right. **Not verified on a device.**
+**Result**: The console prints `inherit`. After being put in an activity, `amount` follows `form` and aligns toward the end side of the view: on the right on a system whose language is written left to right.
 
 ## Corresponding Android API
 

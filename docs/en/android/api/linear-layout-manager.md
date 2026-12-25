@@ -90,8 +90,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**: Below the status bar is a row of tags 48 dp tall, each tag as wide as its text. Swiping left and right with a finger scrolls the row horizontally.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance tests.
-
 ### Reading which items are visible
 
 ```js

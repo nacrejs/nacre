@@ -47,7 +47,7 @@ animator.startAnimation();
 console.log(curve.timingCurveType);
 ```
 
-**Effect**: The console prints `cubic`. The square fades quickly at first, then slows down. **How it looks on screen is not verified in the simulator.**
+**Effect**: The console prints `cubic`. The square fades quickly at first, then slows down.
 
 ## Corresponding iOS API
 

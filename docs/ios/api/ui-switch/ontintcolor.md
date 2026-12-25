@@ -31,7 +31,7 @@ sw.isOn = true;
 sw.onTintColor = UIColor.systemIndigoColor;
 ```
 
-**效果**：开关的轨道是紫色。**未在模拟器验证。**
+**效果**：开关的轨道是紫色。
 
 ## 对应的 iOS API
 

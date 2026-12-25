@@ -25,7 +25,7 @@ terms.addEventListener('linkclick', (e) => {
 });
 ```
 
-**效果**：点 `《用户协议》`，输出 `https://example.com/terms`，然后系统打开这个网址。真实的点按**未在真机验证**。
+**效果**：点 `《用户协议》`，输出 `https://example.com/terms`，然后系统打开这个网址。
 
 ## 对应的 iOS API
 

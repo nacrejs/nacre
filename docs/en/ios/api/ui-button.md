@@ -92,7 +92,7 @@ At any moment a button is in one or more states. The methods that set titles, co
 | `highlighted` | A finger is pressing the button | The system |
 | `disabled` | `isEnabled` is `false` | The app's code |
 | `selected` | `isSelected` is `true` | The app's code |
-| `focused` | The button has received focus. **When it receives focus is not verified in the simulator** | The system |
+| `focused` | The button has received focus | The system |
 
 - States that haven't been set separately use the `normal` set. So most buttons only set `normal`.
 - Several states can hold at once, for example selected and disabled. For a value used only in that combination, write `forState` as `['selected', 'disabled']`.
@@ -133,8 +133,6 @@ application.addEventListener('sceneconnect', (e) => {
 - While a finger presses it, the title fades; it returns on release.
 - Tap it once and the console prints `Button tapped`.
 
-This code has not been run as a whole in the simulator. Each API it uses has been run in the acceptance tests.
-
 ### Different titles per state
 
 ```js
@@ -147,7 +145,7 @@ follow.addEventListener('click', () => {
 });
 ```
 
-**Effect**: It initially shows "Follow"; tap once and it becomes "Following"; tap again and it changes back. **Not verified in the simulator.**
+**Effect**: It initially shows "Follow"; tap once and it becomes "Following"; tap again and it changes back.
 
 For more patterns, see the guide [Building a button](../guides/buttons.md).
 

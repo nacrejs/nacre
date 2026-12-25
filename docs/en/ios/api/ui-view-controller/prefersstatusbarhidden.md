@@ -16,7 +16,7 @@ A boolean, converted with `Boolean()`.
 - `false`: shown.
 - After a write, the runtime immediately tells the system to ask again; you do not need to call [`setNeedsStatusBarAppearanceUpdate()`](setneedsstatusbarappearanceupdate.md) yourself.
 - The system asks the topmost full-screen view controller: the window's root view controller, or a view controller it presented full screen.
-- When the view controller is inside a navigation controller, a value set on the navigation controller itself takes precedence; if it is not set, the view controller the navigation controller is currently showing decides (both cases tested). So each view controller can set its own value, and the status bar follows as you push and go back. The tab bar controller case is **not verified in the simulator**.
+- When the view controller is inside a navigation controller, a value set on the navigation controller itself takes precedence; if it is not set, the view controller the navigation controller is currently showing decides (both cases tested). So each view controller can set its own value, and the status bar follows as you push and go back.
 
 Only view controllers created with `new UIViewController()`, `new UINavigationController()`, or `new UITabBarController()` can be written. System view controllers (alerts, the share sheet, the photo picker, the camera) cannot; writing it on them throws `TypeError`: in native development this setting cannot be changed on them either.
 

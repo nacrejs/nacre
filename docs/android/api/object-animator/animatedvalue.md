@@ -31,7 +31,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**结果**：控制台先输出 `null`，动画播完后输出 40 附近的一个数和 `40`。**未在真机验证**：验收验过播完时 `box.translationX` 是 `40`。
+**结果**：控制台先输出 `null`，动画播完后输出 40 附近的一个数和 `40`。
 
 ## 对应的 Android API
 

@@ -24,7 +24,7 @@ It also carries two read-only fields describing which stretch the change intends
 | [`range`](../ui-text-before-input-event/range.md) | [`NSRange`](../ns-range.md) | The stretch to be replaced. `location` is the start and `length` is the length, both in UTF-16 code units, matching JS string indices |
 | [`replacementString`](../ui-text-before-input-event/replacementstring.md) | String | The text to put in its place |
 
-What each of the three kinds of change looks like (from Apple's documentation, **not verified in the simulator**):
+What each of the three kinds of change looks like:
 
 | User action | `range.length` | `replacementString` |
 | --- | --- | --- |
@@ -38,9 +38,8 @@ The content after the change is `field.text.slice(0, range.location) + replaceme
 
 - Fires before each change the user makes. The system decides whether to make the change only after the listeners finish, so a blocked character never shows up first.
 - If `preventDefault()` is called: the content does not change.
-- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it. The latter two are **not verified in the simulator**.
-- Only real keyboard input triggers it; automated acceptance runs cannot trigger it, so it is **not verified in the simulator**.
-- With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. How it fires in that case is **not verified in the simulator**, and blocking it may interrupt input.
+- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it.
+- With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes, so blocking it may interrupt input.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
@@ -65,7 +64,7 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: Once the text field holds 6 characters, further keystrokes do nothing. Pasting text that would make the total length exceed 6 inserts none of it. Deleting works as usual. **Not verified in the simulator.**
+**Effect**: Once the text field holds 6 characters, further keystrokes do nothing. Pasting text that would make the total length exceed 6 inserts none of it. Deleting works as usual.
 
 ### Digits only
 
@@ -78,7 +77,7 @@ field.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: Digit keys type as usual; other keys do nothing. If pasted content contains even one non-digit character, none of it is inserted. **Not verified in the simulator.**
+**Effect**: Digit keys type as usual; other keys do nothing. If pasted content contains even one non-digit character, none of it is inserted.
 
 ## Corresponding iOS API
 

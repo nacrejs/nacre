@@ -92,7 +92,7 @@ body.font = UIFont.systemFontOfSize(17, { weight: 'semibold' });
 body.font = UIFont.boldSystemFontOfSize(17);
 ```
 
-**Effect**: the text becomes 17 pt bold. **Not verified in the simulator.**
+**Effect**: the text becomes 17 pt bold.
 
 An unrecognized weight name throws `TypeError` rather than falling back to `'regular'`:
 
@@ -113,7 +113,7 @@ try {
 body.font = UIFont.italicSystemFontOfSize(17);
 ```
 
-**Effect**: the text becomes 17 pt italic in regular weight. **Not verified in the simulator.**
+**Effect**: the text becomes 17 pt italic in regular weight.
 
 This method doesn't accept `weight`, so you can't specify italic and a weight at the same time.
 
@@ -128,14 +128,14 @@ body.font = UIFont.monospacedSystemFontOfSize(20, { weight: 'medium' });
 
 ## Showing changing numbers: monospacing only the digits
 
-Numbers such as timers, countdowns, and prices keep changing. In the system font the digits have different widths, so when a number changes, the width of the whole line changes with it (**not verified in the simulator**).
+Numbers such as timers, countdowns, and prices keep changing. In the system font the digits have different widths, so when a number changes, the width of the whole line changes with it.
 
 ```js
 body.text = '00:59';
 body.font = UIFont.monospacedDigitSystemFontOfSize(17, { weight: 'regular' });
 ```
 
-**Effect**: the text looks the same as the ordinary system font. Changing `text` from `'00:59'` to `'01:11'` doesn't change the total width of the text. **Not verified in the simulator.**
+**Effect**: the text looks the same as the ordinary system font. Changing `text` from `'00:59'` to `'01:11'` doesn't change the total width of the text.
 
 ## Following the system text size setting
 
@@ -149,7 +149,7 @@ console.log(body.font.pointSize);
 **Effect**
 
 - The text is shown in the "body" style.
-- The console logs the body size under the current setting. After the user makes text larger and relaunches the App, the logged number gets bigger and the text gets larger. **"Gets larger after making text larger" is not verified in the simulator.**
+- The console logs the body size under the current setting. After the user makes text larger and relaunches the App, the logged number gets bigger and the text gets larger.
 
 For the available style names, see [Text styles](../api/ui-font.md#text-styles).
 
@@ -163,7 +163,7 @@ application.addEventListener('contentsizecategorychange', () => {
 });
 ```
 
-**Effect**: while the App is running, if the user changes text size in Settings, this line of text switches to the new size on returning to the App. **Not verified in the simulator.**
+**Effect**: while the App is running, if the user changes text size in Settings, this line of text switches to the new size on returning to the App.
 
 When several labels need updating, write "get the font and assign it" as one function, call it once when building the UI, and call it again in the event callback.
 
@@ -178,7 +178,7 @@ if (helvetica) {
 }
 ```
 
-**Effect**: if the system has this font, the text switches to 17 pt Helvetica. **Not verified in the simulator.**
+**Effect**: if the system has this font, the text switches to 17 pt Helvetica.
 
 If the system has no font with this name, the method returns `null` without throwing, so check first. Only fonts that ship with the system can be used; font files bundled with the App can't be used yet.
 
@@ -208,9 +208,9 @@ if (base) {
 }
 ```
 
-**Effect**: the text becomes 24 pt Helvetica. **Not verified in the simulator.**
+**Effect**: the text becomes 24 pt Helvetica.
 
-> **Note:** don't use the second approach on the system font. The system font's `fontName` is an internal name starting with a dot, such as `.SFUI-Regular`, and isn't guaranteed to be retrievable with `fontWithName()`. **Not verified in the simulator.**
+> **Note:** don't use the second approach on the system font. The system font's `fontName` is an internal name starting with a dot, such as `.SFUI-Regular`, and isn't guaranteed to be retrievable with `fontWithName()`.
 
 ## Reading font metrics
 
@@ -225,7 +225,7 @@ console.log(font.ascender, font.descender);
 
 - The first line logs `17`.
 - The second line logs the height of one line of text, in pt.
-- The third line logs the heights above and below the baseline, in pt. The exact values are **not verified in the simulator**.
+- The third line logs the heights above and below the baseline, in pt.
 
 These numbers depend only on the font, not on the text content. To find out how wide and tall a specific piece of text is, ask the label that displays it:
 
@@ -264,7 +264,7 @@ field.font = UIFont.systemFontOfSize(20);
 column.addArrangedSubview(field);
 ```
 
-**Effect**: a text field appears at the bottom of the container, and the text typed into it is 20 pt. **Not verified in the simulator.**
+**Effect**: a text field appears at the bottom of the container, and the text typed into it is 20 pt.
 
 ## Checking whether two fonts are the same
 

@@ -12,8 +12,7 @@ The **`locations`** property is the positions sent this time: an array of [`ALoc
 A frozen array of [`ALocation`](../a-location.md).
 
 - Read-only. Assigning to it throws `TypeError`; the array can't be changed, and adding to it throws `TypeError`.
-- Usually one item. When [`requestLocationUpdates()`](../location-manager/requestlocationupdates.md)'s `maxUpdateDelay` is larger than `interval`, the system may collect several positions and send them together, and then it has several items. **Not verified on a device.**
-- Verified on a Pixel 6 (Android 17): while receiving `'gps'`, it is a frozen array holding the positions sent by the test location provider.
+- Usually one item. When [`requestLocationUpdates()`](../location-manager/requestlocationupdates.md)'s `maxUpdateDelay` is larger than `interval`, the system may collect several positions and send them together, and then it has several items.
 - Empty when not given on creation with [`new`](constructor.md).
 
 ## Examples

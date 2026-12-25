@@ -26,7 +26,7 @@ An array of item indexes, optional, such as `[0, 2]`. Indexes start at 0 and are
 
 ### Return value
 
-An array with one value for each item that has this type; for how values correspond, see [How values map](../ui-pasteboard.md#how-values-map). What it returns when no item has this type is decided by the system; **not verified in the simulator**.
+An array with one value for each item that has this type; for how values correspond, see [How values map](../ui-pasteboard.md#how-values-map). What it returns when no item has this type is decided by the system.
 
 ### Exceptions
 

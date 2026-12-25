@@ -25,7 +25,7 @@ quote.typeface = Typeface.SERIF;
 console.log(quote.typeface === Typeface.SERIF);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, the text is shown in a serif typeface. How it looks on the screen is **not verified on a device**.
+**Result**: The console prints `true`. After being put in an activity, the text is shown in a serif typeface.
 
 ```js
 const serifItalic = Typeface.create(Typeface.SERIF, { italic: true });

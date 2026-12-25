@@ -54,8 +54,8 @@ native: "android.widget.TextView#setInputType"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`'text'`。
-- 键盘按这个种类显示按键。各个种类的键盘长什么样、密码是不是显示成圆点，**未在真机验证**，也由用户装的输入法决定。
-- 数字类只收数字：`inputType` 是 `'number'` 时，用户打 `a1b2`，进入输入框的只有 `12`。在验收里用模拟的按键验过；别的数字类收哪些字符**未在真机验证**。
+- 键盘按这个种类显示按键。各个种类的键盘长什么样、密码是不是显示成圆点，由用户装的输入法决定。
+- 数字类只收数字：`inputType` 是 `'number'` 时，用户打 `a1b2`，进入输入框的只有 `12`。
 - 只管用户的输入。用代码写的 [`text`](text.md) 原样写进去：`'number'` 时写 `'a1b2'`，内容就是 `'a1b2'`。
 - [`isMultiline`](ismultiline.md)、[`autoCapitalize`](autocapitalize.md)、[`isAutoCorrectEnabled`](isautocorrectenabled.md)、[`isSuggestionsEnabled`](issuggestionsenabled.md) 只对文字类起作用。三种密码（`'password'`、`'visiblePassword'`、`'webPassword'`）不管 `isMultiline` 是什么都是单行。数字类和其他的种类都是单行。
 
@@ -87,7 +87,7 @@ password.hint = '密码';
 password.inputType = 'password';
 ```
 
-**效果**：放进页面后，打的每个字显示成圆点，输入框只有一行。`password.text` 读到的是真实的内容。显示成圆点**未在真机验证**。
+**效果**：放进页面后，打的每个字显示成圆点，输入框只有一行。`password.text` 读到的是真实的内容。
 
 ## 对应的 Android API
 

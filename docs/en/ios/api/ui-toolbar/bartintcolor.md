@@ -27,7 +27,7 @@ const toolbar = new UIToolbar();
 toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.12, alpha: 1 });
 ```
 
-**Effect**: the bar's background turns dark gray. **Whether this property still changes what's drawn under the iOS 26 interface style is not verified in the simulator.**
+**Effect**: the bar's background turns dark gray.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,7 @@ native: "android.hardware.biometrics.BiometricPrompt#getSubtitle"
 - 可读：是。读到的是创建时给的 `subtitle` 照 `String()` 转出来的字符串：给 `5` 读到 `'5'`。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认值：`null`。创建时没给，或者给了 `null`、`undefined`，是 `null`。
-- 是 `null` 时对话框上没有这一行；是字符串时，它显示在标题下面。**未在真机验证。**
+- 是 `null` 时对话框上没有这一行；是字符串时，它显示在标题下面。
 
 ## 示例
 

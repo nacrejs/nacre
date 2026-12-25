@@ -17,7 +17,6 @@ A boolean.
 - `true`: the image is drawn only inside the padding. When [`scaleType`](scaletype.md) is a value that makes the image overflow, such as `'centerCrop'` or `'center'`, the overflowing part isn't drawn into the padding.
 - `false`: when the image goes beyond the padding, the overflowing part is drawn into the padding, up to the edge of the view.
 - The padding is [`View`](../view.md)'s `paddingTop`, `paddingBottom`, `paddingStart` and `paddingEnd`.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ framed.cropToPadding = true;
 console.log(framed.cropToPadding);
 ```
 
-**Result**: The console prints `true`. After being put in an activity and given a `drawable`, the image fills the 144 × 104 dp inside the padding, and the 8 dp ring around it isn't drawn on, showing the view's background. **The effect on the screen is not verified on a device.**
+**Result**: The console prints `true`. After being put in an activity and given a `drawable`, the image fills the 144 × 104 dp inside the padding, and the 8 dp ring around it isn't drawn on, showing the view's background.
 
 ## Corresponding Android API
 

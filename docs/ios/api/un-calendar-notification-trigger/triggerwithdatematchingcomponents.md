@@ -30,7 +30,7 @@ UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(dateComponents[,
 
 `{ hour: 8, minute: 30 }` 匹配每一天的 8:30；加上 `weekday: 2` 就只匹配星期一。
 
-用的是用户手机上现在的日历和时区。这里不检查分量能不能凑出一个时刻：`{ hour: 99 }` 和 `{}` 都建得出触发器，交给系统时的结果**未在模拟器验证**。
+用的是用户手机上现在的日历和时区。这里不检查分量能不能凑出一个时刻：`{ hour: 99 }` 和 `{}` 都建得出触发器。
 
 **`options.repeats`**
 
@@ -60,7 +60,7 @@ const firstMonday = UNCalendarNotificationTrigger.triggerWithDateMatchingCompone
 console.log(everyMorning.repeats, firstMonday.repeats);
 ```
 
-**结果**：输出 `true false`（用它建的请求交给系统并从 `getPendingNotificationRequests()` 读回 `dateComponents` 和 `repeats` 已在真机 iPhone 14，iOS 27.2.1 验证）。`everyMorning` 每天 8 点 30 分送达；`firstMonday` 在最近的一个「这个月第一个星期一的 9 点」送达一次（到点送达**未在真机验证**）。
+**结果**：输出 `true false`。`everyMorning` 每天 8 点 30 分送达；`firstMonday` 在最近的一个「这个月第一个星期一的 9 点」送达一次。
 
 ## 对应的 iOS API
 

@@ -43,7 +43,7 @@ application.notificationManager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**Effect**: The user turns off the `orders` channel in the system settings, and the console prints `true orders true`. **Not verified on a device.**
+**Effect**: The user turns off the `orders` channel in the system settings, and the console prints `true orders true`.
 
 ## Corresponding Android API
 

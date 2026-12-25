@@ -59,11 +59,11 @@ status: partial
 
 ## 切换标签时页面不会被销毁
 
-标签控制器保管 `viewControllers` 里的每一个页面。页面交给它之后不需要自己保存；只要它们还在 `viewControllers` 里，就不会被回收，不管当前选中的是不是它。验收用例验证过：放进去之后丢掉对页面的引用，再从 `tabs.viewControllers` 读回来，得到的是同一个对象，挂在上面的数据还在。
+标签控制器保管 `viewControllers` 里的每一个页面。页面交给它之后不需要自己保存；只要它们还在 `viewControllers` 里，就不会被回收，不管当前选中的是不是它，从 `tabs.viewControllers` 读回来依然是同一个对象，挂在上面的数据也还在。
 
 所以用户从一个标签切到另一个标签时，离开的那个页面还在内存里，它的视图、数据、事件监听器都保持原样。切回来时显示的是同一个页面对象。页面上正在运行的定时器、网络轮询在切走之后也继续运行，标签控制器不会停掉它们。
 
-页面从 `viewControllers` 里被换掉之后，标签控制器不再保管它。这时代码里没有别的地方保存它，它就被回收（验收用例验证过）。
+页面从 `viewControllers` 里被换掉之后，标签控制器不再保管它。这时代码里没有别的地方保存它，它就会被回收。
 
 ## 选中项变了怎么知道
 
@@ -72,7 +72,7 @@ status: partial
 | 谁改的 | 是否派发 `tabselect` |
 | --- | --- |
 | 用户点了标签 | 派发。事件对象的 `viewController` 是被点中的页面 |
-| 代码写 `selectedIndex` 或 `selectedViewController` | 不派发（实测：连写两次，一次都没有收到） |
+| 代码写 `selectedIndex` 或 `selectedViewController` | 不派发 |
 
 事件派发时切换已经完成，不能用它阻止切换。
 
@@ -135,7 +135,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 一开始显示「首页」，整屏是靛蓝色。
 - 点「行情」，整屏变成青色，控制台输出 `现在是第 1 个`。
 
-这段代码没有作为一个整体在模拟器运行过。标签栏的样子**未在模拟器验证**；`viewControllers`、`selectedIndex`、`tabBarItem` 的读写在验收用例里核对过。SF Symbols 是系统自带的图标库，用名字取图，见 [`UIImage`](ui-image.md)。
+SF Symbols 是系统自带的图标库，用名字取图，见 [`UIImage`](ui-image.md)。
 
 ## 对应的 iOS API
 

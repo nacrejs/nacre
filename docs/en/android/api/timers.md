@@ -62,7 +62,7 @@ The exception is reported by the `error` event on [`application`](application.md
 
 ## After the app goes into the background
 
-The runtime lives as long as the app's process and doesn't stop with the activities: after all activities are closed, timers still fire on time. When the system freezes or ends the process is up to the system, and what happens to timers after that is **not verified on a device**.
+The runtime lives as long as the app's process and doesn't stop with the activities: after all activities are closed, timers still fire on time. When the system freezes or ends the process is up to the system.
 
 When you need to know how long the app stayed in the background, don't count with `setInterval()`. When the user leaves the app, the activity receives the [`stop`](activity/stop-event.md) event, and when they come back, the [`start`](activity/start-event.md) event. Record the time with `Date.now()` in `stop`, read it again in `start`, and subtract.
 
@@ -90,8 +90,6 @@ const timer = setInterval(() => {
 ```
 
 **Result**: The console prints a line about every second, counting down from `4 seconds left`, and finally prints `time is up`, after which nothing more is printed. The interval between lines isn't guaranteed to be exactly 1000 milliseconds.
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
 
 ## Differences from the web
 

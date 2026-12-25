@@ -28,7 +28,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 console.log(tabs.tabBar.tintColor === UIColor.systemPinkColor);
 ```
 
-**Result**: The console prints `true`. The selected tab turns pink; **how the color actually looks is not verified in the simulator**.
+**Result**: The console prints `true`. The selected tab turns pink.
 
 ## Corresponding iOS API
 

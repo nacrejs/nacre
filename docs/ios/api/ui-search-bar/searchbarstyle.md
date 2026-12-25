@@ -19,7 +19,6 @@ native: UISearchBar.searchBarStyle
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- `'minimal'`（无外层背景）与 `'prominent'`（带外层背景）在画面上的差别已在模拟器验证；`'default'` 与前两者的细节差异**未在模拟器单独验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时

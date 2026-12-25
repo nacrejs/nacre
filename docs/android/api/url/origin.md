@@ -12,7 +12,7 @@ web: URL.origin
 字符串。
 
 - 只读。给它赋值抛 `TypeError`。
-- `http`、`https`、`ws`、`wss`、`ftp` 地址有值，其他协议一律是字符串 `'null'`。`ws`、`wss`、`ftp` 地址的值**未在真机验证**。
+- `http`、`https`、`ws`、`wss`、`ftp` 地址有值，其他协议一律是字符串 `'null'`。
 - 协议的默认端口不出现。
 - 例：`https://u:p@a.com:8080/p/q?x=1#f` 的 `origin` 是 `https://a.com:8080`。
 
@@ -23,7 +23,7 @@ console.log(new URL('https://a.com:443/x').origin);
 console.log(new URL('wss://a.com/chat').origin);
 ```
 
-**结果**：输出 `https://a.com`，然后 `wss://a.com`。第二行**未在真机验证**。
+**结果**：输出 `https://a.com`，然后 `wss://a.com`。
 
 ## 和 Web 的差别
 

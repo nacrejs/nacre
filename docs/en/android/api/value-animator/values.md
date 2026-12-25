@@ -16,8 +16,8 @@ An array of numbers, or an array of [color](../colors.md) strings, with at least
 - Default: none; it must be given when constructing.
 - All numbers: a number animation, and [`animatedValue`](animatedvalue.md) reads as a number.
 - All color strings: a color animation, which fades through the color components, and `animatedValue` reads as a string in the form `'#rrggbb'` or `'#rrggbbaa'`. For how to write colors, see [Colors](../colors.md).
-- With two or more values, the duration of one pass is divided equally among the segments between adjacent values. **Not verified on a device.**
-- Which value it starts from when there is only one value is **not verified on a device**. For [`ObjectAnimator`](../object-animator/values.md) with only one value, it starts from the property's current value.
+- With two or more values, the duration of one pass is divided equally among the segments between adjacent values.
+- For [`ObjectAnimator`](../object-animator/values.md) with only one value, it starts from the property's current value.
 - A new value written during playback takes effect on the next play.
 
 ### Invalid values

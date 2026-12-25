@@ -98,8 +98,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 三个色块高 44 pt（60 减上下两个 8）。
 - 控制台输出两行数字，就是上面这些值。
 
-这个例子和验收用例相同，上面的尺寸都在模拟器里断言过。
-
 这个例子里有约束的几个要点：
 
 - 约束从**锚点**上创建：`card.leadingAnchor.constraintEqualToAnchor(…)`。
@@ -109,7 +107,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 ## 视图不显示或位置不对
 
-约束写错时**系统不输出任何信息**（实测：标准输出、标准错误、系统日志都没有内容），App 也不会崩溃。视图只是不出现，或者出现在意外的位置。最常见的原因有三个：
+约束写错时**系统不输出任何信息**（标准输出、标准错误、系统日志都没有内容），App 也不会崩溃。视图只是不出现，或者出现在意外的位置。最常见的原因有三个：
 
 | 原因 | 表现 | 怎么确认 |
 | --- | --- | --- |
@@ -154,7 +152,7 @@ function addBox(color) {
 }
 ```
 
-**效果**：`addBox()` 调用一次，页面的根视图多一个子视图。它还没有约束，所以没有位置和大小，屏幕上看不到（**未在模拟器验证**）。
+**效果**：`addBox()` 调用一次，页面的根视图多一个子视图。它还没有约束，所以没有位置和大小，屏幕上看不到。
 
 ## 固定宽高
 
@@ -182,7 +180,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：一个 120 × 80 pt 的绿色矩形，在页面正中。**未在模拟器验证。**
+**效果**：一个 120 × 80 pt 的绿色矩形，在页面正中。
 
 ```
 ┌─────────────────────┐
@@ -208,7 +206,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`topBar` 在安全区顶部，离顶边 12 pt，左右各离安全区 16 pt，高 44 pt。宽度由左右两条约束算出，屏幕变宽时它跟着变宽。左右边距和固定高度的写法在验收用例里断言过，对齐顶边的那一条**未在模拟器验证**。
+**效果**：`topBar` 在安全区顶部，离顶边 12 pt，左右各离安全区 16 pt，高 44 pt。宽度由左右两条约束算出，屏幕变宽时它跟着变宽。
 
 `constant` 的正负按坐标方向定：向右、向下是正。`topBar` 的右边在安全区右边的左侧，所以是负数。
 
@@ -226,7 +224,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`overlay` 和页面的根视图一样大，包括刘海和底部横条所在的区域。**未在模拟器验证。**
+**效果**：`overlay` 和页面的根视图一样大，包括刘海和底部横条所在的区域。
 
 不需要再写宽高。左右两条边确定了 x 和宽度，上下两条边确定了 y 和高度。
 
@@ -244,7 +242,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`content` 正好占满安全区。它的上边在状态栏和刘海下方，下边在底部横条上方。**未在模拟器验证。**
+**效果**：`content` 正好占满安全区。它的上边在状态栏和刘海下方，下边在底部横条上方。
 
 通常的做法是：底色铺满整个页面，文字和按钮放在安全区内。
 
@@ -269,7 +267,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：红色块在上，蓝色块在它下方 8 pt 处，两块左右对齐、一样宽。**未在模拟器验证。**
+**效果**：红色块在上，蓝色块在它下方 8 pt 处，两块左右对齐、一样宽。
 
 ```
 ┌──────────────────┐
@@ -304,7 +302,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：两个色块并排，中间隔 8 pt，平分剩下的宽度。**未在模拟器验证。**
+**效果**：两个色块并排，中间隔 8 pt，平分剩下的宽度。
 
 没有人写过具体的宽度。系统从「两块等宽」「左右边距 16」「间隔 8」这几条关系里算出来。
 
@@ -323,7 +321,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`half` 的宽度始终是页面宽度的一半。**未在模拟器验证。**
+**效果**：`half` 的宽度始终是页面宽度的一半。
 
 `multiplier` 和 `constant` 可以同时用：`{ multiplier: 0.5, constant: -8 }` 表示「一半再减 8 pt」。
 
@@ -344,7 +342,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`cover` 的宽度跟着屏幕变，高度始终是宽度的 9/16。**未在模拟器验证。**
+**效果**：`cover` 的宽度跟着屏幕变，高度始终是宽度的 9/16。
 
 ## 限制最小和最大尺寸
 
@@ -366,7 +364,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`bubble` 的宽度是页面宽度的一半，但不小于 100 pt，不大于 300 pt。**未在模拟器验证。**
+**效果**：`bubble` 的宽度是页面宽度的一半，但不小于 100 pt，不大于 300 pt。
 
 「一半」那一条的优先级调低了。页面宽度的一半超过 300 时，它和「最宽 300」矛盾，系统保留优先级高的那条。优先级的规则见 [`priority`](../api/auto-layout/priority.md)。
 
@@ -406,11 +404,11 @@ NSLayoutConstraint.activateConstraints([tall]);
 page.view.layoutIfNeeded();
 ```
 
-**效果**：卡片的高度变成页面高度的四分之一。`cardHeight.isActive` 变成 `false`。停用后 `isActive` 变成 `false` 在验收用例里断言过，换上倍数约束之后的高度**未在模拟器验证**。
+**效果**：卡片的高度变成页面高度的四分之一。`cardHeight.isActive` 变成 `false`。
 
 停用的约束对象还在，之后可以再激活：`cardHeight.isActive = true`。
 
-> **注意**：只停用、不补上新约束，这个量就没有约束确定了。实测：只停用 `cardHeight` 之后，卡片的高度变成 16 pt（上下两个 8 pt 的边距），三个色块的高度变成 0。系统不报错。
+> **注意**：只停用、不补上新约束，这个量就没有约束确定了。只停用 `cardHeight` 之后，卡片的高度变成 16 pt（上下两个 8 pt 的边距），三个色块的高度变成 0。系统不报错。
 
 ## 一个视图按内容大小，另一个占满剩余空间
 
@@ -446,7 +444,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：「1,024.00」靠右，宽度正好是文字的宽度。「余额」的标签从左边一直延伸到数值左侧 8 pt 处。标题文字很长时，被截断的是标题，数值完整显示。**未在模拟器验证。**
+**效果**：「1,024.00」靠右，宽度正好是文字的宽度。「余额」的标签从左边一直延伸到数值左侧 8 pt 处。标题文字很长时，被截断的是标题，数值完整显示。
 
 两个标签都没有写宽度约束。它们的宽度来自文字本身，见[固有尺寸](../api/auto-layout.md#固有尺寸)。两个优先级的含义见[内容抱紧和抗压缩](../api/auto-layout.md#内容抱紧和抗压缩)。
 
@@ -490,9 +488,9 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：没有键盘时，`bar` 在安全区底边上方 16 pt。页面上的输入框获得焦点、键盘弹出时，`bar` 跟着键盘一起上移，停在键盘上方 16 pt。键盘收起时它回到原位。键盘弹出时的位置**未在模拟器验证**。
+**效果**：没有键盘时，`bar` 在安全区底边上方 16 pt。页面上的输入框获得焦点、键盘弹出时，`bar` 跟着键盘一起上移，停在键盘上方 16 pt。键盘收起时它回到原位。
 
-不需要监听键盘事件，也不需要计算键盘的高度。键盘收起时这条约束的结果在验收用例里断言过：`bar` 的底边在安全区底边上方 16 pt。输入框的用法见[输入框和键盘](../api/ui-text-field.md)。
+不需要监听键盘事件，也不需要计算键盘的高度。键盘收起时，`bar` 的底边在安全区底边上方 16 pt。输入框的用法见[输入框和键盘](../api/ui-text-field.md)。
 
 ## 读出约束算出来的位置
 
@@ -522,7 +520,7 @@ for (const c of card.constraintsAffectingLayoutForAxis('vertical')) {
 **效果**
 
 - 第一行输出 `false`，表示卡片的位置和大小都被约束唯一确定了。
-- 之后每行输出一条在垂直方向上影响卡片的约束。其中一行以 `card-height height equal 60 1000` 开头的就是高度约束。循环输出的具体内容**未在模拟器验证**。
+- 之后每行输出一条在垂直方向上影响卡片的约束。其中一行以 `card-height height equal 60 1000` 开头的就是高度约束。
 
 `hasAmbiguousLayout` 为 `true` 时，这个视图的约束不够。给约束起 `identifier`，输出时就能认出哪条是哪条。三个检查手段见 [`hasAmbiguousLayout`](../api/ui-view/hasambiguouslayout.md)、[`exerciseAmbiguityInLayout()`](../api/ui-view/exerciseambiguityinlayout.md)、[`constraintsAffectingLayoutForAxis()`](../api/ui-view/constraintsaffectinglayoutforaxis.md)。
 

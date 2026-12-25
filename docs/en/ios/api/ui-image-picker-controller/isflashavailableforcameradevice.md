@@ -23,7 +23,7 @@ The camera, `'rear'` (on the back) or `'front'` (on the screen side).
 
 A boolean. `true`: this camera has a flash. `false`: it does not.
 
-In the simulator, both are `false`. The results on a device with cameras are **not verified**.
+In the simulator, both are `false`.
 
 ### Exceptions
 

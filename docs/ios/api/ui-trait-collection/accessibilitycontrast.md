@@ -17,7 +17,6 @@ native: UITraitCollection.accessibilityContrast
 | `'high'` | 打开了「增强对比度」 |
 | `'unspecified'` | 没有指定 |
 
-- 只读到过默认值 `'normal'`，别的取值**未在模拟器验证**。变化时是否派发 `traitchange`，**未在模拟器验证**。
 - 语义色和 `asset()` 颜色在「增强对比度」下自动换值，颜色不需要读它，见 [`UIColor`](../ui-color.md)。
 
 - 只读。给它赋值抛 `TypeError`。

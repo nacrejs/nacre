@@ -14,7 +14,6 @@ native: UIView.largeContentTitle
 - 可读，可写。
 - 默认值是 `null`。
 - 写入 `null` 或 `undefined` 得到 `null`，其他值转成字符串。
-- 读出来的类型、写回原值读到的不变，在验收用例里核对过。长按放大弹窗的效果**未在模拟器验证**。
 
 ## 示例
 

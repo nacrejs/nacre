@@ -32,10 +32,10 @@ None (`undefined`).
 
 ## Description
 
-- The buttons appear on the alert in the order they were added; the system positions the cancel-style button. In an alert box, two buttons are laid out side by side and three or more are stacked vertically, **not verified in the simulator**.
+- The buttons appear on the alert in the order they were added; the system positions the cancel-style button. In an alert box, two buttons are laid out side by side and three or more are stacked vertically.
 - Added buttons are retained by the alert. Even if JS no longer keeps a reference to a button, the button and its listeners are not lost.
 - Adding the same button twice isn't rejected by the system, and it appears twice in [`actions`](actions.md). Don't do this.
-- What happens when a button is added after the alert is already on screen is **not verified in the simulator**. Add all buttons before presenting.
+- Add all buttons before presenting.
 
 ## Examples
 

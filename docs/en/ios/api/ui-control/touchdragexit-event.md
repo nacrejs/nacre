@@ -26,19 +26,19 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- Fires once each time the boundary is crossed (measured).
+- Fires once each time the boundary is crossed.
 - Fired by all controls.
 - Afterward, moving the finger outside the control fires [`touchdragoutside`](touchdragoutside-event.md), and moving back inside fires [`touchdragenter`](touchdragenter-event.md).
 
 ### Event sequence of a touch
 
-A plain tap (press, no movement, release), measured on a `UIControl` created directly:
+A plain tap (press, no movement, release):
 
 ```
 touchdown → touchupinside
 ```
 
-Pressing, sliding out, then releasing: the first four steps are measured; the last step, `touchupoutside`, is **not verified in the simulator**:
+Pressing, sliding out, then releasing:
 
 ```
 touchdown
@@ -48,7 +48,7 @@ touchdown
 → touchupoutside
 ```
 
-Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`. **Not verified in the simulator.**
+Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`.
 
 ## Examples
 
@@ -65,7 +65,7 @@ card.addEventListener('touchdragenter', () => {
 });
 ```
 
-**Effect**: `card` fades while held down. When the finger slides out of `card`, it returns to fully opaque; when the finger slides back in without lifting, it fades again. **`touchdragenter` and the opacity changes are not verified in the simulator.**
+**Effect**: `card` fades while held down. When the finger slides out of `card`, it returns to fully opaque; when the finger slides back in without lifting, it fades again.
 
 ## Corresponding iOS API
 

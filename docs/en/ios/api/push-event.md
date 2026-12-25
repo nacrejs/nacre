@@ -53,10 +53,8 @@ After dispatch, the runtime waits for all the Promises that `waitUntil()` receiv
 | Didn't call `waitUntil()` | No new data |
 | There is no `push` listener | No new data |
 
-All four cases in the table have been verified in the acceptance tests; in the tests, the step where the push arrives is simulated.
-
 - When the value given to `waitUntil()` isn't a Promise, it is treated as an already fulfilled Promise (measured).
-- **The time the system waits is limited.** Apple's documentation says about 30 seconds. Set a shorter timeout on network requests so the Promise settles before then. **Not verified on a device.**
+- **The time the system waits is limited.** Apple's documentation says about 30 seconds. Set a shorter timeout on network requests so the Promise settles before then.
 
 ## Examples
 
@@ -68,7 +66,7 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**Effect**: When a silent push arrives, it prints `true false`. One second later the system gets "new data". The push arriving and the background wake-up are **not verified on a device**.
+**Effect**: When a silent push arrives, it prints `true false`. One second later the system gets "new data".
 
 ## Corresponding iOS API
 

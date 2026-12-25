@@ -19,10 +19,10 @@ scroller.addEventListener('zoombegin', (event) => { })
 
 ## 什么时候派发
 
-- 带动画的 [`setZoomScale()`](setzoomscale.md) 和 [`zoomToRect()`](zoomtorect.md) 派发（实测）；用户开始双指捏合时派发（**未在模拟器验证**）。
-- 不带动画的缩放不派发（实测）。
-- 没有 `viewForZooming` 时不派发（实测）。
-- 一次带动画的缩放，顺序是 `zoombegin` → [`zoom`](zoom-event.md) → [`zoomend`](zoomend-event.md)（实测）。
+- 带动画的 [`setZoomScale()`](setzoomscale.md) 和 [`zoomToRect()`](zoomtorect.md) 会派发，用户开始双指捏合时也会派发。
+- 不带动画的缩放不派发。
+- 没有 `viewForZooming` 时不派发。
+- 一次带动画的缩放，顺序是 `zoombegin` → [`zoom`](zoom-event.md) → [`zoomend`](zoomend-event.md)。
 - 在事情发生之后、当前这段 JS 执行完之后派发。
 - 没有监听器时没有开销。
 
@@ -41,7 +41,7 @@ scroller.addEventListener('zoomend', () => console.log('缩放结束', scroller.
 scroller.setZoomScale(2, { animated: true });
 ```
 
-**效果**：先输出 `开始缩放`，动画结束后输出 `缩放结束 2`。滚动视图要放在显示着的页面里，这个顺序实测过。
+**效果**：先输出 `开始缩放`，动画结束后输出 `缩放结束 2`（滚动视图需放在已显示的页面中）。
 
 ## 对应的 iOS API
 

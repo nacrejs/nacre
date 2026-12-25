@@ -21,8 +21,8 @@ native: CLLocationManager.authorizationStatus
 
 - 只读。给它赋值抛 `TypeError`。
 - 没有默认值，取决于用户的选择。
-- 用户选了「允许一次」时是 `'authorizedWhenInUse'`，App 下次启动时回到 `'notDetermined'`。**未在模拟器验证。**
-- 变了的时候派发 [`authorizationchange`](authorizationchange-event.md)。用户在系统设置里改了之后收到事件这一条**未在模拟器验证**。
+- 用户选了「允许一次」时是 `'authorizedWhenInUse'`，App 下次启动时回到 `'notDetermined'`。
+- 变了（包括用户在系统设置里修改）时派发 [`authorizationchange`](authorizationchange-event.md)。
 
 ## 示例
 

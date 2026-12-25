@@ -35,7 +35,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: the content area is as large as `column` and as wide as the visible area, so it scrolls only up and down. These five constraints have been run in the acceptance tests.
+**Effect**: the content area is as large as `column` and as wide as the visible area, so it scrolls only up and down.
 
 ## Corresponding iOS API
 

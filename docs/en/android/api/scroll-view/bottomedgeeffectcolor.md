@@ -17,7 +17,6 @@ A [color](../colors.md) string.
 - Writable: yes. It can be written while the view is free.
 - Default: `'#f5f5f533'`.
 - It changes only the bottom edge and leaves [the other edge](topedgeeffectcolor.md) alone.
-- How it looks on Android 11 is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ scroller.bottomEdgeEffectColor = '#3366cc80';
 console.log(scroller.bottomEdgeEffectColor);
 ```
 
-**Result**: The console prints `#3366cc80`. On Android 11, when you pull after scrolling to the bottom, a translucent blue lights up at the bottom edge. **Not verified on a device.**
+**Result**: The console prints `#3366cc80`. On Android 11, when you pull after scrolling to the bottom, a translucent blue lights up at the bottom edge.
 
 ## Corresponding Android API
 

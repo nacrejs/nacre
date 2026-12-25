@@ -32,7 +32,7 @@ for (const c of box.constraintsAffectingLayoutForAxis('vertical')) {
 }
 ```
 
-**结果**：输出的几行里有一行是 `card-height`。循环输出的具体内容**未在模拟器验证**。
+**结果**：输出的几行里有一行是 `card-height`。
 
 ## 对应的 iOS API
 

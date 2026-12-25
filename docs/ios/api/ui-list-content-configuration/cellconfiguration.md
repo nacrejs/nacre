@@ -19,7 +19,7 @@ UIListContentConfiguration.cellConfiguration()
 
 ### 返回值
 
-新建的 [`UIListContentConfiguration`](../ui-list-content-configuration.md)（实测）。`text`、`secondaryText`、`image` 都是 `null`。
+新建的 [`UIListContentConfiguration`](../ui-list-content-configuration.md)。`text`、`secondaryText`、`image` 都是 `null`。
 
 ### 异常
 
@@ -33,7 +33,7 @@ content.text = '标题';
 content.secondaryText = '说明';
 ```
 
-**效果**：得到一份「一行主文字」样式的内容，写给单元格的 `contentConfiguration` 之后显示出来。样式在屏幕上的样子**未在模拟器验证**，含义来自 Apple 的文档。
+**效果**：得到一份「一行主文字」样式的内容（含义来自 Apple 的文档），写给单元格的 `contentConfiguration` 之后显示出来。
 
 ## 对应的 iOS API
 

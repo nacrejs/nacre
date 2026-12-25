@@ -16,7 +16,7 @@ native: WebContentsWillNavigateEvent.navigationType
 - `'formSubmitted'`：提交了表单。
 - `'backForward'`：网页的脚本后退或前进。
 - `'reload'`：网页的脚本刷新。
-- `'formResubmitted'`：重新提交表单（**未在模拟器验证**）。
+- `'formResubmitted'`：重新提交表单。
 - `'other'`：其余的，最常见的是脚本改 `location`。
 - 用 [`new`](constructor.md) 创建时没给，是 `'other'`。
 

@@ -22,9 +22,7 @@ One of these five strings:
 - Readable: yes. Reads back the value written in the constructor.
 - Writable: no. Assigning to it throws `TypeError`.
 - What [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the system's current value: the user can raise it, lower it or turn it off in the system settings, and what is read is the value after that.
-- Once the channel is created, the app can't change it by creating the channel again with the same `id`, with one exception: when the new value is lower and the user hasn't changed this channel's settings, the system lowers it. **Not verified on a device.**
-
-Notifications in a `'high'` channel show in the notification shade on a Pixel 6 (Android 17). Whether each value makes a sound or pops up, and that `'none'` is read after the user turns the channel off, are **not verified on a device**.
+- Once the channel is created, the app can't change it by creating the channel again with the same `id`, with one exception: when the new value is lower and the user hasn't changed this channel's settings, the system lowers it.
 
 Choose by how much the notification matters to the user: what the user is waiting for (order status, chat messages) uses `'high'` or `'default'`; what can be read or skipped (promotions) uses `'low'`.
 

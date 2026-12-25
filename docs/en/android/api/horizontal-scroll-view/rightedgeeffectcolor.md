@@ -17,7 +17,6 @@ A [color](../colors.md) string.
 - Writable: yes. It can be written while the view is free.
 - Default: `'#f5f5f533'`.
 - It changes only the right edge and leaves [the other side](leftedgeeffectcolor.md) alone.
-- How it looks on Android 11 is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ scroller.rightEdgeEffectColor = '#3366cc80';
 console.log(scroller.rightEdgeEffectColor);
 ```
 
-**Result**: The console prints `#3366cc80`. On Android 11, pulling after scrolling to the far right lights up a translucent blue glow. **Not verified on a device.**
+**Result**: The console prints `#3366cc80`. On Android 11, pulling after scrolling to the far right lights up a translucent blue glow.
 
 ## Corresponding Android API
 

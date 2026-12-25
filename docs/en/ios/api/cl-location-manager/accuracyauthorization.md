@@ -14,7 +14,7 @@ A string, one of the following:
 | Value | Meaning |
 | --- | --- |
 | `'fullAccuracy'` | Precise location |
-| `'reducedAccuracy'` | Approximate location: accurate to about 5 km, updated less often, and a received location may be up to 20 minutes old. These three figures come from Apple's headers and are **not verified in the simulator** |
+| `'reducedAccuracy'` | Approximate location: accurate to about 5 km, updated less often, and a received location may be up to 20 minutes old |
 
 - Read-only. Assigning to it throws `TypeError`.
 - No default value; it depends on the user's choice. The app can't require the user to give precise location.

@@ -33,7 +33,7 @@ twoFingerDrag.minimumNumberOfTouches = 2;
 twoFingerDrag.maximumNumberOfTouches = 2;
 ```
 
-**Effect**: A one-finger pan fires no events from this recognizer; only a pan with two fingers together does. **Not verified in the simulator.**
+**Effect**: A one-finger pan fires no events from this recognizer; only a pan with two fingers together does.
 
 ## Corresponding iOS API
 

@@ -112,7 +112,7 @@ console.log(locale.languageCode, locale.regionCode, locale.currencyCode);
 console.log(locale.decimalSeparator, locale.usesMetricSystem);
 ```
 
-**结果**：在 iPhone Air 模拟器（iOS 27.2，系统语言简体中文、地区中国）上运行验收 App（它只支持英文），输出三行：
+**结果**：当系统语言是简体中文、地区是中国，而 App 只支持英文时，输出三行：
 
 ```
 ["zh-Hans-CN"]
@@ -142,7 +142,7 @@ function pickLanguage() {
 console.log(pickLanguage());
 ```
 
-**结果**：首选语言是 `zh-Hans-CN` 时，`new NSLocale('zh-Hans-CN')` 的 `scriptCode` 实测为 `'Hans'`；上面整段函数未在模拟器整体运行，按该值推算输出 `zh-Hans`。
+**结果**：首选语言是 `zh-Hans-CN` 时，`new NSLocale('zh-Hans-CN').scriptCode` 为 `'Hans'`，函数输出 `zh-Hans`。
 
 ## 对应的 iOS API
 

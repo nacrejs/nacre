@@ -31,7 +31,7 @@ list.addItemDecoration(decor);
 list.removeItemDecoration(decor);
 ```
 
-**效果**：装饰从 `list.itemDecorations` 中移除。屏幕上的效果**未在真机验证**。
+**效果**：装饰从 `list.itemDecorations` 中移除。
 
 ## 对应的 Android API
 

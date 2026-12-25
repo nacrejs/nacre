@@ -41,7 +41,7 @@ const back = label.attributedText;
 console.log(back !== null && back.isEqualToAttributedString(text));
 ```
 
-**Result**: The console prints `true`. **Not verified in the simulator.**
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

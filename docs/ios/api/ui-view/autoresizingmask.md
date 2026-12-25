@@ -24,7 +24,6 @@ native: UIView.autoresizingMask
 - 默认值是空数组 `[]`。
 - 只对 [`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) 是 `true`（按 `frame` 定位）的视图起作用，并且父视图的 [`autoresizesSubviews`](autoresizessubviews.md) 要是 `true`。
 - 每次读得到一个新数组。
-- 读出来的类型、写回原值读到的不变，以及随父视图尺寸联动变化的结果都在验收用例里核对过。
 
 ### 写错时
 

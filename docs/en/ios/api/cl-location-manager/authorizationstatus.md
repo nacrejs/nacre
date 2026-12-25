@@ -21,8 +21,8 @@ A string, one of the following five:
 
 - Read-only. Assigning to it throws `TypeError`.
 - No default value; it depends on the user's choice.
-- When the user chooses "Allow Once" it's `'authorizedWhenInUse'`, and it reverts to `'notDetermined'` the next time the app launches. **Not verified in the simulator.**
-- Fires [`authorizationchange`](authorizationchange-event.md) when it changes. Receiving the event after the user changes it in Settings is **not verified in the simulator**.
+- When the user chooses "Allow Once" it's `'authorizedWhenInUse'`, and it reverts to `'notDetermined'` the next time the app launches.
+- Fires [`authorizationchange`](authorizationchange-event.md) when it changes (including when changed in Settings).
 
 ## Examples
 

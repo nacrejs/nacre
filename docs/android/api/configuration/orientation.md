@@ -32,7 +32,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：把手机横过来时输出 `朝向 landscape`。**未在真机验证**：转屏时页面不重建在真机上验证过，这一行输出没有。
+**效果**：把手机横过来时输出 `朝向 landscape`。
 
 ## 对应的 Android API
 

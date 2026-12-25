@@ -15,7 +15,7 @@ A number, 0 or greater, in milliseconds.
 - Writable: yes. It can be written at any time, and what you read back is the value you wrote. It can be fractional, and is rounded to a whole millisecond when handed to the system.
 - Default: `120`.
 - When the list using it is in an activity, a change takes effect immediately, and the next change plays with the new duration. When several lists use the same `DefaultItemAnimator`, they all take effect together.
-- 0 means no transition, going straight to the final look. **Not verified on a device.**
+- 0 means no transition, going straight to the final look.
 - On a Pixel 6 (Android 17), with all four durations slowed to 5 times the default, a newly added item faded in slowly over about a second.
 
 ### Invalid values

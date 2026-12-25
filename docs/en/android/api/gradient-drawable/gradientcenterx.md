@@ -15,7 +15,6 @@ A number, a fraction, which can be fractional and can also be outside 0 to 1 (th
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `0.5`.
 - The y coordinate is [`gradientCenterY`](gradientcentery.md).
-- Whether it has any effect on a linear gradient, and how each value looks on the screen, are **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ spot.gradientCenterY = 0.25;
 console.log(spot.gradientCenterX, spot.gradientCenterY);
 ```
 
-**Result**: The console prints `0.25 0.25`. The center of the radial gradient is at the top-left quarter. **Not verified on a device.**
+**Result**: The console prints `0.25 0.25`. The center of the radial gradient is at the top-left quarter.
 
 ## Corresponding Android API
 

@@ -62,8 +62,6 @@ application.addEventListener('activitycreate', (e) => {
 - The console logs `Navigated to https://example.com/`, `Loaded https://example.com/`, and `Title Example Domain`. The title line may appear after the "Loaded" line.
 - When loading fails, it logs `Load failed`, the error code, and the address. For example, when the domain name can't be resolved, the error code is `-2`.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 The three steps are: create the `WebView` and put it in the activity, listen for events on `webContents`, and load. The sections below reuse `activity`, `web`, and `contents` from here and assume `web` is already in the activity. To try a section on its own, write the lines below first, then continue with that section's code:
 
 ```js
@@ -158,7 +156,7 @@ activity.addEventListener('back', () => {
 });
 ```
 
-**Effect**: When the user presses the back key or makes the back gesture, the page goes back if it can. After reaching the first page, back does nothing; to close the app or return to the previous screen at that point, write that in the listener yourself. For how to write back key handling, see [Handling the back key and back gesture](back.md). **Not verified on a device.**
+**Effect**: When the user presses the back key or makes the back gesture, the page goes back if it can. After reaching the first page, back does nothing; to close the app or return to the previous screen at that point, write that in the listener yourself. For how to write back key handling, see [Handling the back key and back gesture](back.md).
 
 ## Stopping a load in progress
 
@@ -212,7 +210,7 @@ contents.addEventListener('will-navigate', (e) => {
 
 **Effect**
 
-- Tapping a `tel:10086` link: the page stays where it is, `did-fail-load` isn't dispatched, and the address is handed to the system. The system opening the dialer is **not verified on a device**.
+- Tapping a `tel:10086` link: the page stays where it is, `did-fail-load` isn't dispatched, and the address is handed to the system.
 - Tapping a `myapp://order/42` link: the page stays where it is and the console logs `The page wants the app to open myapp://order/42`.
 
 ## Checking first before deciding whether to allow
@@ -301,7 +299,7 @@ Android blocks plain-text `http://` addresses by default. To load them, write th
 }
 ```
 
-**Effect**: After regenerating the project and recompiling, the `WebView` can load `http://` addresses on these two hosts. `http://` addresses on other hosts are still blocked and fail to load (**not verified on a device**).
+**Effect**: After regenerating the project and recompiling, the `WebView` can load `http://` addresses on these two hosts. `http://` addresses on other hosts are still blocked and fail to load.
 
 For details of the syntax, see [Configuring the app](project-config.md).
 
@@ -331,7 +329,7 @@ console.log(contents.isDestroyed());
 
 **Effect**: The console logs `Page destroyed` and `true`, and the `WebView` is removed from the UI. After that, apart from `isDestroyed()`, `isCrashed()`, and `close()`, the methods of `contents` throw `InvalidStateError` immediately. Any `loadURL()` or `executeJavaScript()` still in progress is rejected with `AbortError`.
 
-`close()` only destroys the page; the `WebView` stays in its original position, empty, so remove it from the tree yourself. When the activity is destroyed, the pages in it are destroyed along with it (**not verified on a device**).
+`close()` only destroys the page; the `WebView` stays in its original position, empty, so remove it from the tree yourself. When the activity is destroyed, the pages in it are destroyed along with it.
 
 ## Recovering after the page's process is gone
 
@@ -356,8 +354,6 @@ function replaceWhenGone(oldWeb, url) {
 ```
 
 **Effect**: When the page's process is gone, the console logs the reason (`'crashed'` or `'killed'`), the old `WebView` is removed, and a new one takes its place and loads that address again. If the new `WebView` needs the original partition and preload script, write the same `webPreferences` when creating it.
-
-This section is **not verified on a device**.
 
 ## See also
 

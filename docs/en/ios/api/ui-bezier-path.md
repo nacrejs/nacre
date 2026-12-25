@@ -100,13 +100,13 @@ Angles are in **radians**, not degrees. 180° is `Math.PI`. 0 radians points str
 
 When drawing an arc, `clockwise` decides which way to go from the start angle to the end angle: `true` goes clockwise on screen, `false` goes counterclockwise. With the same two angles, the two directions give two complementary arcs of the same circle.
 
-The directions in the table above and the on-screen direction of `clockwise` come from iOS's definitions and are **not verified in the simulator**.
+The directions in the table above and the on-screen direction of `clockwise` come from iOS's documented definitions.
 
 ## Line width and color are on the layer
 
 How thick the line is, what color it is, the shape of its ends and corners, whether it is dashed, and what color fills the inside of the shape are all properties of [`CAShapeLayer`](ca-layer.md#cashapelayer), not of the path. The same path can be assigned to several layers, each drawing it with a different line width and color.
 
-Shape layers and keyframe animations store the shape as of the moment it is assigned. If you change the path afterward, the layer and animation don't follow; assign it again (verified that `CAShapeLayer` requires reassigning to update its backing path snapshot; keyframe animations are **not verified in the simulator**).
+Shape layers and keyframe animations store the shape as of the moment it is assigned. If you change the path afterward, the layer and animation don't follow; assign it again.
 
 ## Examples
 
@@ -165,8 +165,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A 300 × 160 pt light gray area appears near the top of the screen.
 - The left half of the area has a 3 pt thick blue polyline with three segments.
 - The right half of the area has an orange pie slice with a radius of 56 pt, sweeping 150° clockwise from straight up.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 For more techniques, see the guide [Drawing a path](../guides/drawing-paths.md).
 

@@ -32,7 +32,6 @@ native: "android.widget.TextView#setGravity"
 - 只写了一个方向时，另一个方向是系统的默认：水平靠起始的一边，竖直靠上。
 - `[]` 表示两个方向都用系统的默认。
 - 多行文字在行内怎么对齐，还受 [`textAlignment`](../view/textalignment.md) 影响。它是默认的 `'gravity'` 时，跟着这里的水平方向。
-- 各名字在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

@@ -24,14 +24,14 @@ new AVCaptureVideoPreviewLayer(session)
 新建的 `AVCaptureVideoPreviewLayer`。它是一个 [`CALayer`](../ca-layer.md)，刚建好时大小是 0 × 0 pt：
 
 - 设好 `frame`，放进一个视图的图层里（`view.layer.addSublayer(preview)`），才看得见。
-- [`videoGravity`](videogravity.md) 默认 `'resizeAspect'`（实测）。
-- 会话开始取景（[`startRunning()`](../av-capture-session/startrunning.md)）之后，图层里才有画面。画面在图层里的样子**未在真机验证**。
+- [`videoGravity`](videogravity.md) 默认 `'resizeAspect'`。
+- 会话开始取景（[`startRunning()`](../av-capture-session/startrunning.md)）之后，图层里才有画面。
 
 ### 异常
 
 **`TypeError`**
 
-- `session` 不是 `AVCaptureSession`（不传、传字符串）：`AVCaptureVideoPreviewLayer needs an AVCaptureSession, got …`（实测）。
+- `session` 不是 `AVCaptureSession`（不传、传字符串）：`AVCaptureVideoPreviewLayer needs an AVCaptureSession, got …`。
 - 继承它：`class Mine extends AVCaptureVideoPreviewLayer {}` 在 `new Mine()` 时抛，信息以 `Illegal constructor` 开头。
 
 ## 示例
@@ -46,7 +46,7 @@ preview.frame = view.bounds;
 view.layer.addSublayer(preview);
 ```
 
-**效果**：图层铺满 300 × 400 pt 的视图。会话接上摄像头、开始取景之后，视图里显示摄像头的画面，按比例铺满，多出来的裁掉（**未在真机验证**）。
+**效果**：图层铺满 300 × 400 pt 的视图。会话接上摄像头、开始取景之后，视图里显示摄像头的画面，按比例铺满，多出来的裁掉。
 
 ## 对应的 iOS API
 

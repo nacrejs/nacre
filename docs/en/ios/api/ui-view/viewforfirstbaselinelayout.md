@@ -13,7 +13,6 @@ A [`UIView`](../ui-view.md), or `null`.
 
 - Read-only; assigning to it throws `TypeError`.
 - A plain view returns itself.
-- The type that reads back is checked in the acceptance tests.
 - In ObjC, subclasses override it to choose which subview's baseline to use. Here it can only be read, not set.
 
 ## Examples

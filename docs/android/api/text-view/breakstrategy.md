@@ -22,7 +22,6 @@ native: "android.widget.TextView#setBreakStrategy"
 - 默认值：`'simple'`，`TextView` 和 [`EditText`](../edit-text.md) 都是。
 - 自动断字（一个词拆在两行，前一行末尾加连字符）还要写 [`hyphenationFrequency`](hyphenationfrequency.md)。`'highQuality'` 和 `'balanced'` 照它断字；`'simple'` 只在一个词一整行都放不下时才断。
 - 它管的是在哪些可以换行的地方里挑哪几处。哪些地方可以换行，由 [`lineBreakStyle`](linebreakstyle.md) 和 [`lineBreakWordStyle`](linebreakwordstyle.md) 决定。
-- 除了 `'simple'`、`'balanced'`，各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

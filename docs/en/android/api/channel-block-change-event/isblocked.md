@@ -14,7 +14,6 @@ A boolean.
 - Read-only. Assigning to it throws `TypeError`.
 - `true`: the user turned this channel off, and its notifications are no longer shown.
 - `false`: the user turned this channel on.
-- The value dispatched by the runtime is **not verified on a device**.
 - For one you created with [`new ChannelBlockChangeEvent()`](constructor.md), it is the value given to the constructor; `false` if omitted.
 
 ## Examples
@@ -25,7 +24,7 @@ application.notificationManager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**Effect**: The user turns off the `orders` channel in the system settings, and the console prints `The user no longer wants notifications from "orders"`. **Not verified on a device.**
+**Effect**: The user turns off the `orders` channel in the system settings, and the console prints `The user no longer wants notifications from "orders"`.
 
 ## Corresponding Android API
 

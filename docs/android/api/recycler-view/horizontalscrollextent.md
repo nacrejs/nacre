@@ -17,7 +17,6 @@ native: "androidx.recyclerview.widget.RecyclerView#computeHorizontalScrollExtent
 - 内容比列表宽时，它比 [`horizontalScrollRange`](horizontalscrollrange.md) 小，两者的比就是滚动条的滑块占整条的比例。
 - 格子宽窄不一时，它是按排出来的那几格估的。
 - 没有变化的事件。列表的大小变了时派发 [`layoutchange`](../view/layoutchange-event.md)，在它的监听器里重新读。
-- 具体的数**未在真机验证**。
 
 ## 示例
 

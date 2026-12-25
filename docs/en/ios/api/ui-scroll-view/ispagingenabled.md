@@ -29,7 +29,7 @@ const scroller = new UIScrollView();
 scroller.isPagingEnabled = true;
 ```
 
-**Effect**: after each swipe and release, it stops where one page exactly fills the visible area. **Not verified in the simulator.**
+**Effect**: after each swipe and release, it stops where one page exactly fills the visible area.
 
 ## Corresponding iOS API
 

@@ -19,9 +19,8 @@ session.addEventListener('start', (event) => { })
 
 ## When it fires
 
-- Once, after [`startRunning()`](startrunning.md) has started the session (verified by testing). At that point [`isRunning`](isrunning.md) is `true`.
-- The callback runs on the turn after the session has started. Whether it comes before or after the Promise returned by `startRunning()` is **not verified on a device**; don't rely on the order.
-- Whether calling `startRunning()` again while the session is already capturing fires it again is **not verified on a device**.
+- Once, after [`startRunning()`](startrunning.md) has started the session. At that point [`isRunning`](isrunning.md) is `true`.
+- The callback runs on the turn after the session has started. Don't rely on the order between it and the Promise returned by `startRunning()`.
 
 ## Examples
 

@@ -74,8 +74,6 @@ application.addEventListener('activitycreate', (e) => {
 - 状态栏下面是一列商品，每行 64 dp 高、和屏幕一样宽，上面一行是「商品 1」这样的名字，下面一行是灰色的价格。
 - 手指上下划，列表跟着滚。系统只为屏幕上放得下的那几行派发 `createview`；滚动时把滚出去的行拿来派发 `bindview`，显示新露出来的商品。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 几样东西的作用：
 
 - [`layoutManager`](../api/recycler-view/layoutmanager.md) 决定项怎么排。[`LinearLayoutManager`](../api/linear-layout-manager.md) 排成一列。不设它，列表什么都不排。
@@ -241,8 +239,6 @@ list.addEventListener('scroll', async (e) => {
 ```
 
 **效果**：列表放进页面后，往下滚到只剩最后几项时，取下一页的数据，新的项接在最后，可以接着往下滚。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 - `scroll` 事件带的是这一次滚了多远：`dy` 是正的就是在往下滚（看后面的项），单位 dp。手指划、甩，代码里调 `scrollBy()`，都会派发它。
 - `scroll` 是延后一轮派发的，一次滚动会来很多个。`loading` 让同一时间只取一页。

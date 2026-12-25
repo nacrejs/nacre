@@ -7,7 +7,7 @@ native: "-[NSLayoutYAxisAnchor constraintGreaterThanOrEqualToSystemSpacingBelowA
 
 **`constraintGreaterThanOrEqualToSystemSpacingBelowAnchor()`** 方法创建一条约束：这个锚点在 `other` 下方，两者的距离大于或等于系统标准间距乘以 `multiplier`。
 
-标准间距是系统规定的间距，不写具体的数。它的数值由系统决定，和两端是什么有关。具体数值**未在模拟器验证**。
+标准间距是系统规定的间距，不写具体的数。它的数值由系统决定，和两端是什么有关。
 
 ## 语法
 
@@ -51,7 +51,7 @@ const next = b.topAnchor.constraintGreaterThanOrEqualToSystemSpacingBelowAnchor(
 next.isActive = true;
 ```
 
-**效果**：`b` 排在 `a` 下方，中间的距离至少是一段系统标准间距。**未在模拟器验证。**
+**效果**：`b` 排在 `a` 下方，中间的距离至少是一段系统标准间距。
 
 ## 对应的 iOS API
 

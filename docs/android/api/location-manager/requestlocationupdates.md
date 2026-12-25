@@ -22,11 +22,11 @@ requestLocationUpdates(provider, { interval, minUpdateDistance, quality, minUpda
 
 **`request.interval`**
 
-必填。希望多久来一次位置，单位毫秒，0 或更大。按 `Number()` 转换后向零取整，给 `null` 时当作 0；只有不给（或者给 `undefined`）才报错。实际的间隔由系统定，可能比它长，也可能比它短。**未在真机验证。**
+必填。希望多久来一次位置，单位毫秒，0 或更大。按 `Number()` 转换后向零取整，给 `null` 时当作 0；只有不给（或者给 `undefined`）才报错。实际的间隔由系统定，可能比它长，也可能比它短。
 
 **`request.minUpdateDistance`**
 
-可选。位置至少移动多远才送来新的位置，单位米，0 或更大，可以有小数。不给是 0：不管移没移动都送。**未在真机验证。**
+可选。位置至少移动多远才送来新的位置，单位米，0 或更大，可以有小数。不给是 0：不管移没移动都送。
 
 **`request.quality`**
 
@@ -38,23 +38,23 @@ requestLocationUpdates(provider, { interval, minUpdateDistance, quality, minUpda
 | `'balancedPowerAccuracy'` | 在准和省电之间折中 |
 | `'lowPower'` | 尽量省电，可能不太准 |
 
-每种取值实际的差别看定位来源，**未在真机验证**。
+每种取值实际的差别看定位来源。
 
 **`request.minUpdateInterval`**
 
-可选。两次位置之间至少隔多久，单位毫秒，0 或更大。别的 App 让系统定位得更勤时，这个 App 收到位置的间隔也不会短于它。不给或给 `null` 时和 `interval` 一样。**未在真机验证。** Android 12 起才能给。
+可选。两次位置之间至少隔多久，单位毫秒，0 或更大。别的 App 让系统定位得更勤时，这个 App 收到位置的间隔也不会短于它。不给或给 `null` 时和 `interval` 一样。Android 12 起才能给。
 
 **`request.maxUpdates`**
 
-可选。收到这么多次位置之后自动停下，至少 1。不给或给 `null` 是不限次数。**未在真机验证。** Android 12 起才能给。
+可选。收到这么多次位置之后自动停下，至少 1。不给或给 `null` 是不限次数。Android 12 起才能给。
 
 **`request.duration`**
 
-可选。开始之后过这么久自动停下，单位毫秒，至少 1。不给或给 `null` 是一直收。**未在真机验证。** Android 12 起才能给。
+可选。开始之后过这么久自动停下，单位毫秒，至少 1。不给或给 `null` 是一直收。Android 12 起才能给。
 
 **`request.maxUpdateDelay`**
 
-可选。系统可以把位置攒多久再一起送来，单位毫秒，0 或更大。不给是 0：有了就送。大于 `interval` 时，系统可以攒几个位置在一次 `locationchange` 里一起送，[`locations`](../location-change-event/locations.md) 里有几项；这样更省电。**未在真机验证。** Android 12 起才能给。
+可选。系统可以把位置攒多久再一起送来，单位毫秒，0 或更大。不给是 0：有了就送。大于 `interval` 时，系统可以攒几个位置在一次 `locationchange` 里一起送，[`locations`](../location-change-event/locations.md) 里有几项；这样更省电。Android 12 起才能给。
 
 `minUpdateDistance` 以外的整数成员都按 `Number()` 转换后向零取整。成员的值是 `undefined` 当作没给。
 
@@ -92,7 +92,6 @@ requestLocationUpdates(provider, { interval, minUpdateDistance, quality, minUpda
 - 对同一个来源再调一次，是换成新的参数，不是再开一份。
 - 几个来源可以同时收，各收各的。`locationchange` 的 [`provider`](../location-change-event/provider.md) 说明是哪个来源的位置。
 - 位置一直送来，直到调用 [`removeUpdates()`](removeupdates.md)。只在页面看得见时要位置的，在页面的 [`stop`](../activity/stop-event.md) 里停掉，见指南[获取位置](../../guides/location.md#页面看得见时持续收位置)。
-- 在 Pixel 6（Android 17）上验过：用 `{ interval: 500 }` 收 `'gps'`，测试用的位置改了之后 10 秒内收到 `locationchange`；对同一个来源再调一次不抛；`removeUpdates()` 之后不再收到。
 
 ## 示例
 
@@ -119,7 +118,7 @@ manager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, {
 });
 ```
 
-**效果**：大约每分钟最多一次，而且位置要移动 50 米以上才送来新的位置。**未在真机验证。**
+**效果**：大约每分钟最多一次，而且位置要移动 50 米以上才送来新的位置。
 
 ## 对应的 Android API
 

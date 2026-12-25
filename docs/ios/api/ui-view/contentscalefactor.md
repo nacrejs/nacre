@@ -14,7 +14,7 @@ native: UIView.contentScaleFactor
 - 可读，可写。
 - 新建的普通 `UIView` 默认是 `1`；`UILabel` 等文本/系统控件会按屏幕倍数设好（如 iPhone 上是 `3`）。
 - 写入时按 `Number()` 转换，转不出有限的数时抛 `TypeError: contentScaleFactor must be a finite number, got …`。
-- 读出来的类型、写入其他值（如 `2`）再读回相等已在验收用例里核对过；普通视图不重写 `draw(_:)` 时视觉无变化。
+- 普通视图不重写 `draw(_:)` 时，改写它没有可见的效果。
 
 ## 示例
 

@@ -14,7 +14,7 @@ A number (a count).
 - Readable and writable.
 - Defaults to `1`: tapping one item completes the selection.
 - `0` means no limit.
-- When it's greater than 1, the remaining items can't be tapped once the limit is reached (**not verified in the simulator**).
+- When it's greater than 1, the remaining items can't be tapped once the limit is reached.
 - Only the app can change it; there's no change notification.
 
 ### Invalid values
@@ -31,7 +31,7 @@ config.selectionLimit = 9;
 config.selection = 'ordered';
 ```
 
-**Effect**: a photo picker created with this configuration allows up to 9 images and shows on each one the order in which it was selected. The on-screen effect is **not verified in the simulator**.
+**Effect**: a photo picker created with this configuration allows up to 9 images and shows on each one the order in which it was selected.
 
 ## Corresponding iOS API
 

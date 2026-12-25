@@ -20,7 +20,6 @@ application.addEventListener('protecteddataunavailable', (event) => { })
 ## When it fires
 
 - When the device is about to lock.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('protecteddataunavailable', () => {
 });
 ```
 
-**Effect**: prints one line before the device locks. **Not verified in the simulator.**
+**Effect**: prints one line before the device locks.
 
 ## Corresponding iOS API
 

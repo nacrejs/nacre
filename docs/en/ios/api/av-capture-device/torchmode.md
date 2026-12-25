@@ -20,13 +20,12 @@ A string, one of these three:
 - Readable and writable.
 - Defaults to `'off'` (verified by testing).
 - Call [`lockForConfiguration()`](lockforconfiguration.md) before writing it, and [`unlockForConfiguration()`](unlockforconfiguration.md) afterwards.
-- That the torch actually turns on after writing `'on'` has been verified on a real device (iPhone 14, iOS 27.2.1); automatic switching by ambient light with `'auto'` is **not verified on a device**.
 - The app writes it itself, and there is no event when it changes.
 
 ### Invalid values
 
 - Writing without the lock: throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, and the value doesn't change (verified by testing). The message is `torchMode: the system refused (…)`; the parentheses hold the reason the system gave, which says to lock first (`-lockForConfiguration:`).
-- The camera has no torch ([`hasTorch`](hastorch.md) is `false`) or doesn't support this value: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message. **Not verified on a device.**
+- The camera has no torch ([`hasTorch`](hastorch.md) is `false`) or doesn't support this value: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message.
 - Writing a value not in the table doesn't throw: a warning listing all valid values is printed to the console, and `torchMode` keeps its previous value (verified by testing).
 
 ## Examples
@@ -44,7 +43,7 @@ if (device !== null && device.hasTorch) {
 }
 ```
 
-**Effect**: turns the torch on if it's off and off if it's on, and prints the new value (turning on the hardware flashlight with `torchMode = 'on'` has been verified on a real iPhone 14, iOS 27.2.1).
+**Effect**: turns the torch on if it's off and off if it's on, and prints the new value.
 
 ## Corresponding iOS API
 

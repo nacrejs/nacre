@@ -30,8 +30,6 @@ picker.addEventListener('contactpropertyselect', (event) => { })
 - 同时监听了 [`contactsselect`](contactsselect-event.md) 时选择器是多选的，这个事件不会来。
 - 一个选择器弹出一次，最多派发一次。
 
-这些行为**未在模拟器验证**。
-
 ## 示例
 
 ```js

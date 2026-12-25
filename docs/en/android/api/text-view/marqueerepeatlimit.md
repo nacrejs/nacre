@@ -17,7 +17,6 @@ An integer (0 or greater), or `Infinity`.
 - `Infinity`: scrolls forever.
 - A fraction is truncated toward zero: writing `'2.7'` reads back `2`. A number in a string is converted as usual, and `'Infinity'` gives `Infinity`.
 - It has an effect only when `ellipsize` is `'marquee'`.
-- When the marquee starts scrolling, where it stops, and the effect of `0` are **not verified on a device**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ ticker.marqueeRepeatLimit = Infinity;
 console.log(ticker.marqueeRepeatLimit);
 ```
 
-**Result**: The console prints `Infinity`. Once the marquee starts, it keeps scrolling and never stops. **Not verified on a device.**
+**Result**: The console prints `Infinity`. Once the marquee starts, it keeps scrolling and never stops.
 
 ## Corresponding Android API
 

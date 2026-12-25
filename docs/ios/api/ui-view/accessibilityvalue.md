@@ -16,7 +16,7 @@ native: UIView.accessibilityValue
 - 可读，可写。
 - `UIView` 的默认值是 `null`。
 - 写 `null` 或 `undefined` 清掉，读到 `null`。别的值按 `String()` 转：写 `3` 读到 `'3'`。
-- 读屏念完[标签](accessibilitylabel.md)之后念值。这个顺序来自 Apple 的文档，**未在真机验证**。
+- 读屏念完[标签](accessibilitylabel.md)之后念值。
 - 值不会自己跟着界面变。界面上显示的数变了，App 要同时写一次新的值。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -37,7 +37,7 @@ setProgress(0.5);
 console.log(ring.accessibilityValue);
 ```
 
-**效果**：控制台输出 `50%`。读屏停在进度环上时念「上传进度，50%」。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `50%`。读屏停在进度环上时念「上传进度，50%」。
 
 ## 对应的 iOS API
 

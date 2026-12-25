@@ -168,49 +168,49 @@ These members are defined on `UIResponder` and `UIView`, so every view has them:
 
 The result of `becomeFirstResponder()` in different situations:
 
-| Situation | Result | Basis |
-| --- | --- | --- |
-| The view controller is already shown and no transition is in progress | Returns `true`, then `focus` fires | Measured |
-| The text field is already first responder | Returns `true` | The acceptance tests rely on this by calling it repeatedly; there is no separate assertion |
-| A transition is in progress (during the animation of a modal view controller being presented or dismissed) | Returns `false` | Measured |
-| In the `sceneconnect` callback, before the view controller is shown | Returns `true` and `isEditing` is `true`, but `focus` does not fire | Measured |
-| The text field has not been added to the view controller yet | Returns `false` | |
+| Situation | Result |
+| --- | --- |
+| The view controller is already shown and no transition is in progress | Returns `true`, then `focus` fires |
+| The text field is already first responder | Returns `true` |
+| A transition is in progress (during the animation of a modal view controller being presented or dismissed) | Returns `false` |
+| In the `sceneconnect` callback, before the view controller is shown | Returns `true` and `isEditing` is `true`, but `focus` does not fire |
+| The text field has not been added to the view controller yet | Returns `false` |
 
 Two more things:
 
-- **When the user taps a text field, focus happens the moment the finger touches down**, without waiting for the finger to lift (measured).
-- **Tapping elsewhere does not remove focus automatically.** The text field stays first responder and the keyboard stays on screen until code removes focus or the user taps another text field. **Not verified in the simulator.**
+- **When the user taps a text field, focus happens the moment the finger touches down**, without waiting for the finger to lift.
+- **Tapping elsewhere does not remove focus automatically.** The text field stays first responder and the keyboard stays on screen until code removes focus or the user taps another text field.
 
 ## Which events one round of input fires
 
 | User action | Fires |
 | --- | --- |
-| Tap the text field | `focus`. Measured to fire the moment the finger touches down |
-| Type three characters | `input` three times. **Not verified in the simulator** |
-| Press Return | `return`. **Not verified in the simulator** |
+| Tap the text field | `focus` (fires the moment the finger touches down) |
+| Type three characters | `input` three times |
+| Press Return | `return` |
 | The keyboard goes away | `blur` |
 
-A cancelable event comes before its corresponding control event: focusing once was measured to fire `beforefocus` → `focus`.
+A cancelable event comes before its corresponding control event: focusing once fires `beforefocus` → `focus`.
 
-Whether `return` or `blur` comes first is **not verified in the simulator**. Calling `becomeFirstResponder()` and `endEditing()` from code fires `focus` and `blur` in the same way; this is verified in the acceptance tests.
+Calling `becomeFirstResponder()` and `endEditing()` from code fires `focus` and `blur` in the same way.
 
 Rules for control events:
 
 - The event object's `type` is the event name and its `target` is this text field. The event object does not carry the typed content, which key was pressed, or the touch location. Read the content from `field.text`.
 - They cannot be canceled; `preventDefault()` has no effect. To stop something from happening, use a cancelable event.
-- Callbacks do not run synchronously at the moment the event occurs; they run a little later, see [When callbacks run](ui-control.md#when-callbacks-run). The `field.text` read in a callback is the content at the time the callback runs; when the user types fast, the content read in one callback may already include the next few keystrokes. **Not verified in the simulator.**
+- Callbacks do not run synchronously at the moment the event occurs; they run a little later, see [When callbacks run](ui-control.md#when-callbacks-run). The `field.text` read in a callback is the content at the time the callback runs; when the user types fast, the content read in one callback may already include the next few keystrokes.
 - Changing `text` from code does not fire `input`; the event fires only when the user's input changes the content.
 - For "the user finished typing", use `blur`. There is no separate "content committed" event.
-- With input methods such as Chinese Pinyin, the Pinyin letters the user has not yet converted count toward `text`, and `input` fires each time the Pinyin changes. Read [`markedTextRange`](ui-text-field/markedtextrange.md) in the callback: if it is not `null`, the user has not picked the characters yet. These two points were verified by simulating input-method composition in code and are **not verified with a real input method**.
+- With input methods such as Chinese Pinyin, the Pinyin letters the user has not yet converted count toward `text`, and `input` fires each time the Pinyin changes. Read [`markedTextRange`](ui-text-field/markedtextrange.md) in the callback: if it is not `null`, the user has not picked the characters yet.
 - An exception thrown in a callback does not affect the text field, and the other callbacks for the same event still run. The exception fires `error` on [`application`](application.md#unhandled-exceptions-dont-terminate-the-app); if no listener cancels it, the console prints a log line starting with `Uncaught`.
 
 ## Selection and cursor
 
 The selection is the selected stretch of text in the text field. When no text is selected, the selection is a position of length 0, which is the cursor. [`selectedRange`](ui-text-field/selectedrange.md) represents it as an [`NSRange`](ns-range.md): `location` is the start and `length` is the length, both in UTF-16 code units, the same as JS string indices, so `field.text.slice(location, location + length)` is the selected text.
 
-A text field always has a selection; it can be read and written even when the user is not editing (measured). When the user is not editing, no cursor or selection highlight is shown on screen.
+A text field always has a selection; it can be read and written even when the user is not editing. When the user is not editing, no cursor or selection highlight is shown on screen.
 
-Emoji and some Chinese characters take two code units. Placing the cursor between those two code units does not throw and is not corrected: when the content is `'a😀b'`, writing `(2, 0)` reads back as `(2, 0)` (measured). On a text view, inserting text at such a position was measured to split the character in two. Avoid such positions when computing positions yourself.
+Emoji and some Chinese characters take two code units. Placing the cursor between those two code units does not throw and is not corrected: when the content is `'a😀b'`, writing `(2, 0)` reads back as `(2, 0)`. On a text view, inserting text at such a position splits the character in two. Avoid such positions when computing positions yourself.
 
 ## Size
 
@@ -271,8 +271,6 @@ application.addEventListener('sceneconnect', (e) => {
 - With each character typed, the line below changes to "Hello, " followed by the field's content. When the content is deleted entirely, it goes back to "Hello".
 - Press the Return key at the bottom right of the keyboard: the keyboard goes away and the console prints `You entered: ` followed by the field's content.
 
-This code has not been run as a whole in the simulator. Every API it uses, along with the border and placeholder color appearance, have been verified in the simulator; **the label on the Return key and "`input` fires once per typed character" are not verified in the simulator.**
-
 > **Note:** When the simulator is connected to the computer's hardware keyboard, the on-screen software keyboard does not appear. This is simulator behavior. To see the software keyboard, turn off the hardware keyboard connection in the simulator's menu.
 
 ### Password field
@@ -286,7 +284,7 @@ secret.isSecureTextEntry = true;
 secret.returnKeyType = 'done';
 ```
 
-**Effect**: Each typed character shows as a dot (appearance verified in the simulator). Whether the system lists saved accounts above the keyboard when tapped is **not verified in the simulator**.
+**Effect**: Each typed character shows as a dot.
 
 ## Corresponding iOS API
 

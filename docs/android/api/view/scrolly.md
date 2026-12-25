@@ -23,7 +23,6 @@ native: "android.view.View#setScrollY"
 - 用户在系统设置里改了显示大小时，滚动位置按 dp 保留，前后差不到 1 dp。
 - 变了时派发 [`scroll`](scroll-event.md) 事件。写成和现在一样的值不派发。
 - 在 `ScrollView` 上写它，会取消自由时用 [`scrollToDescendant()`](../scroll-view/scrolltodescendant.md) 记下、还没执行的滚动。
-- 不是 `ScrollView`、`HorizontalScrollView` 的视图写它之后，屏幕上的样子**未在真机验证**。
 
 ### 写错时
 

@@ -16,7 +16,6 @@ native: UIProgressView.trackTintColor
 - 写入时只接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象或 `null`。
 - 写 `null` 恢复系统默认的颜色。
 - 和 [`trackImage`](trackimage.md) 二选一：写入一个颜色时，`trackImage` 变成 `null`。把颜色写成 `null` 不影响图片，见[颜色和图片二选一](../ui-progress-view.md#颜色和图片二选一)。
-- 颜色在屏幕上的样子**未在模拟器验证**。
 - 没有变化事件。只有 App 自己的代码会改它。
 
 ### 写错时

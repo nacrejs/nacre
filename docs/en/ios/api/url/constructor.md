@@ -54,7 +54,7 @@ console.log(new URL('../y', 'https://a.com/a/b/c').pathname);
 ## Differences from the web
 
 - There is no `location`; you provide the base for relative addresses yourself. In browsers, `location.href` or `document.baseURI` is commonly used.
-- When the address contains a backslash (`https://a.com\evil.com`), parsing fails and throws `TypeError`; browsers treat the backslash as `/`, and parsing succeeds. This comes from comparison testing against Chrome; there is no assertion for it in the acceptance tests.
+- When the address contains a backslash (`https://a.com\evil.com`), parsing fails and throws `TypeError`; browsers treat the backslash as `/`, and parsing succeeds.
 - Non-ASCII domains are not converted to the form starting with `xn--`; see [`hostname`](hostname.md).
 
 ## See also

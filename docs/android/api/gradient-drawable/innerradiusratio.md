@@ -14,7 +14,6 @@ native: "android.graphics.drawable.GradientDrawable#setInnerRadiusRatio"
 - 可读：是。
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`3`：内圈的半径是宽度的三分之一。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -33,7 +32,7 @@ ring.color = '#34c759';
 console.log(ring.innerRadius, ring.innerRadiusRatio);
 ```
 
-**结果**：控制台输出 `null 4`。用作一个 96 dp 宽的视图的背景时，内圈半径是 24 dp，圆环粗 8 dp。**未在真机验证。**
+**结果**：控制台输出 `null 4`。用作一个 96 dp 宽的视图的背景时，内圈半径是 24 dp，圆环粗 8 dp。
 
 ## 对应的 Android API
 

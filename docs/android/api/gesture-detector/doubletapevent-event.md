@@ -27,7 +27,6 @@ detector.addEventListener('doubletapevent', (event) => { })
 
 - 认出 [`doubletap`](doubletap-event.md) 之后，第二下按下派发一次，第二下按着移动时每次移动派发一次，第二下抬起派发一次。
 - 在 Pixel 6（Android 17）上点两下，依次是 `down`、`singletapup`、`doubletap`、`doubletapevent`、`down`、`doubletapevent`：第二下的按下和抬起各一次。
-- 第二下按着移动时的派发**未在真机验证**。
 - 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 ## 示例
@@ -54,7 +53,7 @@ detector.addEventListener('doubletapevent', (e) => {
 detector.view = map;
 ```
 
-**效果**：`map` 放进页面后，点一下，第二下按住往下拖，控制台输出往下拖了多少 dp。**未在真机验证。**
+**效果**：`map` 放进页面后，点一下，第二下按住往下拖，控制台输出往下拖了多少 dp。
 
 这种一根手指的缩放，[`ScaleGestureDetector`](../scale-gesture-detector.md) 已经认得出来（快速缩放），直接用它更简单。
 

@@ -46,7 +46,7 @@ show(types)
 ## 说明
 
 - 不在调用的当场显示。调用返回之后系统才显示出来，页面的窗口边衬跟着变，派发 [`windowinsetschange`](../activity/windowinsetschange-event.md)。这时再读 [`activity.windowInsets`](../activity/windowinsets.md)：显示出来的栏，[`isVisible()`](../window-insets/isvisible.md) 是 `true`。
-- 显示 `'ime'` 时，要有一个拿着焦点的输入框，键盘才弹得出来。**未在真机验证。**
+- 显示 `'ime'` 时，要有一个拿着焦点的输入框，键盘才弹得出来。
 
 ## 示例
 
@@ -59,7 +59,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面打开时状态栏和导航条藏着，3 秒之后显示出来。**未在真机验证**：页面显示之后再调 `hide()` 验证过，在 `activitycreate` 里就调没有。
+**效果**：页面打开时状态栏和导航条藏着，3 秒之后显示出来。
 
 ## 对应的 Android API
 

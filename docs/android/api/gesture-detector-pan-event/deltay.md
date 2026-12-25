@@ -18,8 +18,6 @@ native: "android.view.GestureDetector.OnGestureListener#onScroll"
 - 相对识别器所在的视图量。识别器挂在一个会跟着移动的视图上时，量出来的不是手指在屏幕上走的距离：把识别器挂在不动的父视图上。
 - 用 [`new GestureDetectorPanEvent()`](constructor.md) 创建时没给，是 `0`。
 
-验收用例里的拖动是水平的，`deltaY` 在竖直拖动时的数值**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -34,7 +32,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = sheetArea;
 ```
 
-**效果**：`sheetArea` 放进页面后，往下拖，`sheet` 跟着往下移；往上拖回到原来的位置为止，不会再往上。屏幕上的样子**未在真机验证**。
+**效果**：`sheetArea` 放进页面后，往下拖，`sheet` 跟着往下移；往上拖回到原来的位置为止，不会再往上。
 
 ## 对应的 Android API
 

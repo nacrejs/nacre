@@ -114,7 +114,7 @@ async function saveImage() {
 saveImage();
 ```
 
-**Effect**: The console prints `Saved` and the new image's address. An orange 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of shared storage. How it looks in the photo picker and in a gallery app is **not verified on a device**.
+**Effect**: The console prints `Saved` and the new image's address. An orange 64 × 64 pixel square is saved to the `Pictures/MyApp` directory of shared storage.
 
 ## Corresponding Android API
 

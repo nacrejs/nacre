@@ -32,7 +32,7 @@ The row. It starts as `null`, and the listener writes the view it created. Writa
 - It is dispatched when the list is in an activity and needs to show an item but has no idle row of the same kind. It is dispatched as many times as there are items on the first screen; after that, scrolling mostly reuses existing rows and only occasionally needs a new one.
 - It is dispatched immediately: the system pauses layout and waits for the listener to finish before continuing. For each row created, the system then dispatches a [`bindview`](bindview-event.md) for it right away, so the order is create one, fill one, create one, fill one.
 - The view the listener writes becomes a row of the list: its [`parent`](../view/parent.md) is the list, and it goes into and out of the activity along with the list. The list holds on to it until the system no longer uses it (see [`RecyclerView`](../recycler-view.md#rows-create-bind-reuse)).
-- The row's width, height, and margins are written on its own [`layout`](../view/layout.md), either in the listener or afterward. In `layout`, only `width`, `height`, and `margin` have an effect on a row. In a vertical `LinearLayoutManager`, when no width and height are written, the row's width and height both follow its content. **Not verified on a device.**
+- The row's width, height, and margins are written on its own [`layout`](../view/layout.md), either in the listener or afterward. In `layout`, only `width`, `height`, and `margin` have an effect on a row. In a vertical `LinearLayoutManager`, when no width and height are written, the row's width and height both follow its content.
 - If the listener doesn't write `view`, or writes it and then puts that view somewhere else: the console prints a warning, the item is empty, `bindview` isn't dispatched, and `viewAt()` reads `null`. For example:
 
   ```
@@ -41,7 +41,7 @@ The row. It starts as `null`, and the listener writes the view it created. Writa
 
 - If `view` is written with something that isn't a view, it throws `TypeError`: `Failed to set the 'view' property on 'RecyclerViewCreateEvent': the value is not of type 'View'.`
 - If `view` is written with a view that already has a parent (including a row the list already has), it throws a `DOMException` named `HierarchyRequestError`: `Failed to set the 'view' property on 'RecyclerViewCreateEvent': the view already has a parent`.
-- When the list moves to a different activity, the rows that were already created are used first, and the event is dispatched only when they aren't enough. **Not verified on a device.**
+- When the list moves to a different activity, the rows that were already created are used first, and the event is dispatched only when they aren't enough.
 
 ## Examples
 

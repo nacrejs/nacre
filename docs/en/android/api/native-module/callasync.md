@@ -50,7 +50,7 @@ An argument contains a value that can't be passed: it **throws immediately** ins
 
 ## Description
 
-For large binary data (several hundred KB or more), have the native side return it directly as an async method's return value: in that case it isn't encoded. In every other case (binary data in arguments, sync method return values, event data, binary data nested in arrays and objects), each chunk is encoded once and decoded once, which gets slower as the data grows. The actual timing is **not measured**.
+For large binary data (several hundred KB or more), have the native side return it directly as an async method's return value: in that case it isn't encoded. In every other case (binary data in arguments, sync method return values, event data, binary data nested in arrays and objects), each chunk is encoded once and decoded once, which gets slower as the data grows.
 
 ## Examples
 

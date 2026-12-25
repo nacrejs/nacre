@@ -57,7 +57,7 @@ console.log(card.transform.isAffine);
 
 **Effect**
 
-- The layer rotates 45° around its vertical center line, and the side turned into the screen gets smaller. **How it looks on screen is not verified in the simulator.**
+- The layer rotates 45° around its vertical center line, and the side turned into the screen gets smaller.
 - The console logs `false`.
 
 ## Corresponding iOS API

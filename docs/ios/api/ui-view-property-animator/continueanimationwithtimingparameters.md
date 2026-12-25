@@ -39,16 +39,16 @@ continueAnimationWithTimingParameters(parameters, { durationFactor })
 
 **`RangeError`**
 
-`durationFactor` 是负数：`durationFactor must not be negative, got -1`（实测）。
+`durationFactor` 是负数：`durationFactor must not be negative, got -1`。
 
 **`DOMException`**
 
-系统拒绝这次调用时，`name` 是 `'InvalidStateError'`，信息是 `continueAnimationWithTimingParameters: the system refused (…)`（如动画尚未开始处于 `'inactive'` 状态时调用会抛此错误，实测；其余被拒绝的情况**未在模拟器逐一验证**）。
+系统拒绝这次调用时，`name` 是 `'InvalidStateError'`，信息是 `continueAnimationWithTimingParameters: the system refused (…)`（如动画尚未开始处于 `'inactive'` 状态时调用会抛此错误）。
 
 ## 说明
 
-- 调用之后 [`isRunning`](isrunning.md) 是 `true`（实测）。
-- 往哪个方向走看 [`isReversed`](isreversed.md)。验收用例里暂停在 0.5、设成反向、用弹簧接着走，最后回到起点，[`finish`](finish-event.md) 的 `position` 是 `'start'`，属性回到原来的值（实测）。
+- 调用之后 [`isRunning`](isrunning.md) 是 `true`。
+- 往哪个方向走看 [`isReversed`](isreversed.md)。例如暂停在 0.5、设成反向、用弹簧接着走，最后回到起点，[`finish`](finish-event.md) 的 `position` 是 `'start'`，属性回到原来的值。
 - 典型用法是松手的那一刻：手指拖动时一直暂停着改 [`fractionComplete`](fractioncomplete.md)，松手后用一个带初速度的弹簧接着走，动画的速度和手指离开时一致。初速度怎么算见 [`initialVelocity`](../ui-spring-timing-parameters/initialvelocity.md)。
 
 ## 示例

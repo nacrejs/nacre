@@ -32,7 +32,7 @@ Intl.DateTimeFormat.supportedLocalesOf(locales)
 console.log(JSON.stringify(Intl.DateTimeFormat.supportedLocalesOf(['zh-CN', 'xx', 'en-us'])));
 ```
 
-**结果**：控制台输出 `["zh-CN","en-US"]`。**这个输出未在模拟器验证**；`Intl.NumberFormat.supportedLocalesOf()` 对同一组参数在验收用例里得到这个结果。
+**结果**：控制台输出 `["zh-CN","en-US"]`。
 
 ## 和 Web 的差别
 

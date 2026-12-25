@@ -27,7 +27,7 @@ ws.addEventListener('message', (event) => { })
 ## 什么时候派发
 
 - 连接打开期间，每收到一条消息派发一次，持续派发，直到连接结束。
-- 单条消息长度超过 [`maximumMessageSize`](maximummessagesize.md) 时接收失败。**这时派发什么未在模拟器验证。**
+- 单条消息长度超过 [`maximumMessageSize`](maximummessagesize.md) 时接收失败。
 - 派发时还没有加监听器的消息就丢失了，不会补发。
 
 ## 示例

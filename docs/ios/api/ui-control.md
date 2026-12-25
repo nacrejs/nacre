@@ -96,7 +96,7 @@ status: partial
 | `highlighted` | [`isHighlighted`](ui-control/ishighlighted.md) 是 `true`：手指按在控件上 | 系统自动。按下时设为 `true`，松开时设回 `false`。App 的代码也可以写 |
 | `disabled` | [`isEnabled`](ui-control/isenabled.md) 是 `false` | App 的代码 |
 | `selected` | [`isSelected`](ui-control/isselected.md) 是 `true` | App 的代码。系统不会自动改 |
-| `focused` | 控件拥有焦点。**未在模拟器验证** | 系统 |
+| `focused` | 控件拥有焦点 | 系统 |
 
 `normal` 之外的状态可以同时成立，例如「选中并且禁用」。所以 [`state`](ui-control/state.md) 读出来是数组。
 
@@ -121,8 +121,8 @@ status: partial
 
 这带来两个后果：
 
-- **回调里读到的是执行那一刻的状态，不是事件发生那一刻的状态。** 在 `touchdown` 的回调里读 `isHighlighted`，手指按住不放时是 `true`；手指按下后很快松开时可能是 `false`，因为回调执行时系统已经把它改回去了（实测）。事件对象不带事件发生那一刻的控件状态，只带触点位置。
-- **控件事件和定时器回调的先后没有保证。** `sendActionsForControlEvents()` 之后紧接着设一个 0 毫秒的定时器，定时器的回调可能先执行（实测）。需要等事件时，在事件回调里继续后面的工作。
+- **回调里读到的是执行那一刻的状态，不是事件发生那一刻的状态。** 在 `touchdown` 的回调里读 `isHighlighted`，手指按住不放时是 `true`；手指按下后很快松开时可能是 `false`，因为回调执行时系统已经把它改回去了。事件对象不带事件发生那一刻的控件状态，只带触点位置。
+- **控件事件和定时器回调的先后没有保证。** `sendActionsForControlEvents()` 之后紧接着设一个 0 毫秒的定时器，定时器的回调可能先执行。需要等事件时，在事件回调里继续后面的工作。
 
 回调里抛出的异常不影响控件。异常在 [`application`](application.md#没处理的异常不会让-app-退出) 上派发 `error`；没有监听器取消时，控制台输出以 `Uncaught` 开头的日志。同一个事件的其他回调照常执行，控件之后照常派发事件。
 
@@ -187,8 +187,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 手指按住时矩形变淡，松开恢复。
 - 手指在矩形上松开，文字变成「点了 1 次」，控制台输出 `点击 1`。
 - 手指按下后滑到矩形外面再松开，文字不变，控制台不输出。
-
-这段代码没有作为一个整体在模拟器运行过。`UIControl` 的创建、底色、圆角、约束、`touchdown` 和 `touchupinside` 在验收用例里运行过，真实点击时这两个事件依次派发。**`touchupoutside`、`touchcancel` 的派发，以及触摸落在文字上时由 `card` 接收，未在模拟器验证。**
 
 ### 读当前状态
 

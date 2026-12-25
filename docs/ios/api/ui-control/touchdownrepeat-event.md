@@ -26,9 +26,9 @@ addEventListener('touchdownrepeat', (event) => { })
 
 ## 什么时候派发
 
-- 第二次及以后的每次按下派发一次，同时也派发 [`touchdown`](touchdown-event.md)。**未在模拟器验证。**
+- 第二次及以后的每次按下派发一次，同时也派发 [`touchdown`](touchdown-event.md)。
 - 多短的间隔算「连续」由系统决定。
-- 第几次点击从事件对象的 `tapCount` 读。**未在模拟器验证。**
+- 第几次点击从事件对象的 `tapCount` 读。
 
 ## 示例
 
@@ -40,7 +40,7 @@ card.addEventListener('touchdownrepeat', (e) => {
 });
 ```
 
-**效果**：快速点两下 `card`，第二次按下时输出 `连击 2`。**未在模拟器验证。**
+**效果**：快速点两下 `card`，第二次按下时输出 `连击 2`。
 
 ## 对应的 iOS API
 

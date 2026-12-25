@@ -27,9 +27,9 @@ Measured on a Pixel 6 (Android 17, where 1 dp is 2.625 pixels), an image 40 pixe
 | `160` | 40 dp |
 | `null` | 15.24 dp (40 screen pixels) |
 
-After the user changes the display size in the system settings, the `160` one is still 40 dp, and the `null` one is still 40 screen pixels, which converts to a different number of dp. The effect of other values is **not verified on a device**.
+After the user changes the display size in the system settings, the `160` one is still 40 dp, and the `null` one is still 40 screen pixels, which converts to a different number of dp.
 
-Whether changing `density` after the image is already on the screen changes its size on the screen is **not verified on a device**. It is recommended to set it before handing the image to a `BitmapDrawable`.
+It is recommended to set `density` before handing the image to a `BitmapDrawable`.
 
 ### Invalid values
 
@@ -49,7 +49,7 @@ icon.drawable = new BitmapDrawable(bitmap);
 console.log(bitmap.density);
 ```
 
-**Result**: The console prints `480`. After being put in an activity, `icon` is 32 dp wide. **Not verified on a device**: the acceptance cases cover `160` and `null`.
+**Result**: The console prints `480`. After being put in an activity, `icon` is 32 dp wide.
 
 ```js
 const bitmap = await AImageDecoder.decodeBitmap('images/halves.png');

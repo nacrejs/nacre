@@ -28,7 +28,6 @@ A string, one of these 12. The label on the key follows the system language; the
 
 - Readable and writable.
 - The default is `'default'`.
-- The label each value shows is **not verified in the simulator**.
 - It only changes the label on the key, not its behavior. Whatever the label, pressing it fires `return`. Pressing Return in a single-line text field does not insert a line break.
 - There is no change event: only the app's own code changes it.
 
@@ -47,7 +46,7 @@ const field = new UITextField();
 field.returnKeyType = 'search';
 ```
 
-**Effect**: The Return key at the bottom right of the keyboard reads "Search". **Not verified in the simulator.**
+**Effect**: The Return key at the bottom right of the keyboard reads "Search".
 
 ## Corresponding iOS API
 

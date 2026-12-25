@@ -22,7 +22,7 @@ scaler.addEventListener('scaleend', (event) => { })
 ## 什么时候派发
 
 - 快速缩放：第二下抬起时派发。在 Pixel 6（Android 17）上实测，它是这次缩放的最后一个事件。
-- 两根手指缩放：抬起一根手指、只剩一根时派发。**未在真机验证。**
+- 两根手指缩放：抬起一根手指、只剩一根时派发。
 - 每次 [`scalebegin`](scalebegin-event.md) 之后有一个 `scaleend`。
 - 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
@@ -41,7 +41,7 @@ scaler.addEventListener('scaleend', () => {
 scaler.view = area;
 ```
 
-**效果**：`area` 放进页面后，把 `photo` 缩到比原来小再松手，它用 0.2 秒弹回原来的大小。屏幕上的样子**未在真机验证**。
+**效果**：`area` 放进页面后，把 `photo` 缩到比原来小再松手，它用 0.2 秒弹回原来的大小。
 
 ## 对应的 Android API
 

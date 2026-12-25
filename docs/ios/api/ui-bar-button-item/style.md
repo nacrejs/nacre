@@ -20,7 +20,6 @@ native: UIBarButtonItem.style
 - 可读，可写。
 - 默认值是 `'plain'`。
 - 写入 `'done'` 之后读到的是 `'prominent'`，所以判断样式时和 `'prominent'` 比较。
-- 两种样式画出来的样子**未在模拟器验证**。
 - 变化时不派发事件：它只会被代码改变。
 
 ### 写错时

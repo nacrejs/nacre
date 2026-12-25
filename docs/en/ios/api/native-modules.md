@@ -67,8 +67,6 @@ example.call('emit', 'tick', { n: 1 });
 - The console prints, in order, the registered module names (including `example`), the example module's synchronous method names, `3`, and `got tick, data is {"n":1}`.
 - About half a second later it prints `after 500 ms: hello`.
 
-This code has not been run as a whole in the simulator. Every member it uses has been run in the acceptance tests.
-
 ## Corresponding iOS API
 
 The native side registers modules with the runtime's public header `NacreModule.h`; there is no corresponding system API. For how to write the native side, see [Writing your own native module](../guides/native-modules.md).

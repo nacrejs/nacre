@@ -36,7 +36,7 @@ status: partial
 | [`toValue`](ca-basic-animation/tovalue.md) | 终点值 |
 | [`byValue`](ca-basic-animation/byvalue.md) | 变化量 |
 
-三个值可以只给一部分。没给的那一端用属性的值：只给 `toValue` 或 `byValue` 可以正常运行（只给 `fromValue` 的情况**未在模拟器验证**）；例子里都把两端写全。
+三个值可以只给一部分。没给的那一端用属性的值；例子里都把两端写全。
 
 ## 事件
 

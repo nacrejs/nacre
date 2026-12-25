@@ -22,7 +22,6 @@ A string, one of these names:
 | `'acquiredVendor'` | A hint defined by the phone's maker; see [`helpString`](helpstring.md). Hints from an Android newer than this runtime are this too |
 
 - Read-only. Assigning to it throws `TypeError`.
-- When the system gives which hint on a real phone is **not verified on a device.**
 - It must be given when creating one with [`new`](constructor.md); there is no default.
 
 ## Examples
@@ -39,7 +38,7 @@ watchSensor(prompt);
 prompt.dispatchEvent(new BiometricHelpEvent('authenticationhelp', { helpCode: 'acquiredImagerDirty' }));
 ```
 
-**Result**: The console prints `Wipe the fingerprint sensor first`. The last line dispatches the event yourself; once the dialog is really shown, the same line is printed when the system reports a dirty sensor, **not verified on a device**.
+**Result**: The console prints `Wipe the fingerprint sensor first`. The last line dispatches the event yourself; once the dialog is really shown, the same line is printed when the system reports a dirty sensor.
 
 ## Corresponding Android API
 

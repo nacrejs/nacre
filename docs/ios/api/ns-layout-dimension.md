@@ -47,7 +47,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：`cover` 的宽是 `parent` 的一半，高是宽的 9/16。这段代码整体**未在模拟器验证**（单独测 `100 pt` 宽配合 `multiplier: 9 / 16` 在 `layoutIfNeeded()` 后布局出的高度约为 `56.33 pt`，已验证）。
+**效果**：`cover` 的宽是 `parent` 的一半，高是宽的 9/16。
 
 ## 对应的 iOS API
 

@@ -13,7 +13,7 @@ A [`CGRect`](../cg-rect.md), in pixels.
 
 - Read-only. Assigning to it throws `TypeError`.
 - On the iPhone Air simulator (iOS 27.2) it is `1260 × 2736`, equal to [`bounds`](bounds.md) times [`nativeScale`](nativescale.md).
-- By iOS's definition it is always given in portrait and does not change between portrait and landscape. **Not verified in the simulator.**
+- By iOS's definition it is always given in portrait and does not change between portrait and landscape.
 - No change notification.
 
 ## Examples

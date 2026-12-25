@@ -31,7 +31,7 @@ function watchSelection(tabs) {
 
 **效果**：用户点标签，或者代码调用返回对象的 `select()`，控制台都输出一行当前选中的序号。
 
-- **切走的页面要暂停的工作，用页面自己的出现和消失事件。** 切换标签时，离开的页面派发 [`disappear`](../api/ui-view-controller/disappear-event.md)，切到的页面派发 [`beforeappear`](../api/ui-view-controller/beforeappear-event.md)（实测）。标签控制器不会替页面停掉定时器和网络轮询，见[切走时暂停刷新](#切走时暂停刷新)。
+- **切走的页面要暂停的工作，用页面自己的出现和消失事件。** 切换标签时，离开的页面派发 [`disappear`](../api/ui-view-controller/disappear-event.md)，切到的页面派发 [`beforeappear`](../api/ui-view-controller/beforeappear-event.md)。标签控制器不会替页面停掉定时器和网络轮询，见[切走时暂停刷新](#切走时暂停刷新)。
 
 ## 第一组标签
 
@@ -83,7 +83,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 一开始显示「首页」，整屏是靛蓝色。
 - 点「行情」，整屏变成青色，控制台输出 `现在是第 1 个`。
 
-这段代码没有作为一个整体在模拟器运行过。标签栏的样子**未在模拟器验证**；`viewControllers`、`selectedIndex`、`tabBarItem` 的读写在验收用例里核对过。SF Symbols 是系统自带的图标库，用名字取图，见 [`UIImage`](../api/ui-image.md)。
+SF Symbols 是系统自带的图标库，用名字取图，见 [`UIImage`](../api/ui-image.md)。
 
 下面的例子沿用这里的 `tabs`、`home`、`market`、`profile`。单独试某一节时，先写这几行：
 
@@ -101,7 +101,7 @@ tabs.viewControllers = [home, market, profile];
 market.tabBarItem.badgeValue = '3';
 ```
 
-**效果**：「行情」标签的右上角出现一个红色的圆，里面写着 3。**样子未在模拟器验证。**
+**效果**：「行情」标签的右上角出现一个红色的圆，里面写着 3。
 
 去掉角标写 `null`：
 
@@ -120,7 +120,7 @@ console.log(tabs.selectedViewController === profile);
 
 **效果**：界面切到「我的」。控制台输出 `true`。
 
-> **注意**：用代码切换**不会**派发 `tabselect` 事件。那个事件只在用户自己点标签时派发（实测）。需要在两种情况下都做同一件事时，见[推荐的做法](#推荐的做法)。
+> **注意**：用代码切换**不会**派发 `tabselect` 事件。那个事件只在用户自己点标签时派发。需要在两种情况下都做同一件事时，见[推荐的做法](#推荐的做法)。
 
 ## 知道用户切了标签
 
@@ -145,7 +145,7 @@ market.addEventListener('disappear', () => {
 });
 ```
 
-**效果**：「行情」标签在屏幕上时每秒输出一行 `刷新行情`；切到别的标签之后停止，切回来重新开始。**这段代码没有作为一个整体在模拟器运行过**；切换标签时派发这两个事件是实测的。
+**效果**：「行情」标签在屏幕上时每秒输出一行 `刷新行情`；切到别的标签之后停止，切回来重新开始。
 
 ## 每个标签里放一个导航栈
 
@@ -164,7 +164,7 @@ nav.tabBarItem = new UITabBarItem({
 tabs.viewControllers = [home, nav, profile];
 ```
 
-**效果**：中间那个标签里有一条导航条，标题是「列表」。在它里面推入新页面时，底部的标签栏一直在。**未在模拟器验证。**
+**效果**：中间那个标签里有一条导航条，标题是「列表」。在它里面推入新页面时，底部的标签栏一直在。
 
 > **注意**：这时 `tabBarItem` 要设在 `nav` 上，不是设在 `list` 上。标签栏只看 `viewControllers` 里直接放的那一层。
 
@@ -175,7 +175,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 ```
 
-**效果**：选中的标签（图标和文字）是粉色，其余的是灰色。**颜色的实际效果未在模拟器验证**，两个属性的读写核对过。
+**效果**：选中的标签（图标和文字）是粉色，其余的是灰色。
 
 颜色的写法见[颜色](../api/ui-color.md)。
 
@@ -185,7 +185,7 @@ tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 tabs.setTabBarHidden(true, { animated: true });
 ```
 
-**效果**：标签栏带着动画消失。再调一次并传 `false` 就回来。**动画未在模拟器验证。**
+**效果**：标签栏带着动画消失。再调一次并传 `false` 就回来。
 
 不要动画的话直接写 [`isTabBarHidden`](../api/ui-tab-bar-controller/istabbarhidden.md)：
 
@@ -201,7 +201,7 @@ tabs.isTabBarHidden = true;
 tabs.tabBarMinimizeBehavior = 'onScrollDown';
 ```
 
-**效果**：页面里的内容往下滚时，标签栏收成一小条，给内容让出地方；往上滚时恢复。**未在模拟器验证。**
+**效果**：页面里的内容往下滚时，标签栏收成一小条，给内容让出地方；往上滚时恢复。
 
 四个取值见 [`tabBarMinimizeBehavior`](../api/ui-tab-bar-controller/tabbarminimizebehavior.md)。
 

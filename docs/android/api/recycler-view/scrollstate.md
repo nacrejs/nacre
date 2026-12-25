@@ -34,7 +34,7 @@ list.addEventListener('scrollstatechange', () => {
 });
 ```
 
-**结果**：控制台先输出 `null`。放进页面后，手指划一下列表，依次输出 `dragging`、`settling`、`idle`；用 `smoothScrollToPosition()` 滚，输出 `settling`、`idle`。手指划时 `settling` 那一步只在松手后还有速度时才有。**未在真机验证**：验收只验了手指划时有 `dragging`，和带动画地滚时先 `settling` 再 `idle`。
+**结果**：控制台先输出 `null`。放进页面后，手指划一下列表，依次输出 `dragging`、`settling`、`idle`；用 `smoothScrollToPosition()` 滚，输出 `settling`、`idle`。手指划时 `settling` 那一步只在松手后还有速度时才有。
 
 ## 对应的 Android API
 

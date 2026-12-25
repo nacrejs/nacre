@@ -29,7 +29,7 @@ const list = new UICollectionView(
 list.allowsSelection = false;
 ```
 
-**效果**：点一行没有反应。**未在模拟器验证。**
+**效果**：点一行没有反应。
 
 ## 对应的 iOS API
 

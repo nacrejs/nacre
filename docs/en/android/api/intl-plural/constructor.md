@@ -58,7 +58,7 @@ const pr = new Intl.PluralRules('en-US', {
 console.log(pr.select(1), pr.select(2));
 ```
 
-**Result**: the console outputs `other other` (because formatting `1` with at least 1 fraction digit produces `1.0`, which selects `'other'` in English cardinal rules). **Not verified on a physical device.**
+**Result**: the console outputs `other other` (because formatting `1` with at least 1 fraction digit produces `1.0`, which selects `'other'` in English cardinal rules).
 
 ## See also
 

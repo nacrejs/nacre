@@ -12,9 +12,9 @@ native: UITextView.attributedText
 [`NSAttributedString`](../ns-attributed-string.md)，或者 `null`。
 
 - 可读，可写。
-- 空的多行输入读出来是 `null` 或长度为 0 的富文本，验收用例两种都接受。
+- 空的多行输入读出来可能是 `null` 或长度为 0 的富文本。
 - 读出来的是一份快照，不能改（不是 `NSMutableAttributedString`）。
-- 写了它，[`text`](text.md) 读出来是其中的纯文字。之后再写 `text`，文字跟着变，原来的样式被去掉（实测）。
+- 写了它，[`text`](text.md) 读出来是其中的纯文字。之后再写 `text`，文字跟着变，原来的样式被去掉。
 - 写 `null` 是清空，`text` 变成 `''`。
 - 代码写它不派发 `input`。
 

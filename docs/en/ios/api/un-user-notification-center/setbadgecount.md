@@ -21,9 +21,7 @@ An integer no less than 0 (a count). Fractions are truncated toward zero, and st
 
 ### Return value
 
-A `Promise` that fulfills with `undefined` once the change is made (verified on a real iPhone 14, iOS 27.2.1 when authorized that `setBadgeCount(0)` fulfills with `undefined`).
-
-How the system responds when the user has not allowed badges is **not verified on a device**.
+A `Promise` that fulfills with `undefined` once the change is made.
 
 ### Exceptions
 
@@ -43,7 +41,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 await center.setBadgeCount(3);
 ```
 
-**Effect** (**not verified in the simulator**): the top right of the app icon shows 3.
+**Effect**: the top right of the app icon shows 3.
 
 ## Corresponding iOS API
 

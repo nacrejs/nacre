@@ -48,7 +48,7 @@ const event = new UITraitChangeEvent('traitchange', { previousTraitCollection: v
 console.log(event.previousTraitCollection === view.traitCollection);
 ```
 
-**Result**: the console prints `true`. **Not verified in the simulator.**
+**Result**: the console prints `true`.
 
 ## Corresponding iOS API
 

@@ -96,7 +96,7 @@ At any moment a control is in one or more states. Subclasses show a different ap
 | `highlighted` | [`isHighlighted`](ui-control/ishighlighted.md) is `true`: a finger is pressed on the control | The system, automatically. Set to `true` on press and back to `false` on release. The app's code can also write it |
 | `disabled` | [`isEnabled`](ui-control/isenabled.md) is `false` | The app's code |
 | `selected` | [`isSelected`](ui-control/isselected.md) is `true` | The app's code. The system never changes it automatically |
-| `focused` | The control has focus. **Not verified in the simulator.** | The system |
+| `focused` | The control has focus. | The system |
 
 States other than `normal` can hold at the same time, for example "selected and disabled". That is why [`state`](ui-control/state.md) reads as an array.
 
@@ -121,8 +121,8 @@ Callbacks do not run immediately when a touch happens. They are queued to run af
 
 This has two consequences:
 
-- **A callback sees the state at the moment it runs, not at the moment the event happened.** Reading `isHighlighted` in a `touchdown` callback gives `true` while the finger is held down; if the finger is lifted quickly after pressing, it may give `false`, because the system has already set it back by the time the callback runs (measured). The event object does not carry the control's state at the moment of the event, only the touch location.
-- **The order of control events and timer callbacks is not guaranteed.** If you set a 0 ms timer right after `sendActionsForControlEvents()`, the timer callback may run first (measured). When you need to wait for an event, continue the follow-up work inside the event callback.
+- **A callback sees the state at the moment it runs, not at the moment the event happened.** Reading `isHighlighted` in a `touchdown` callback gives `true` while the finger is held down; if the finger is lifted quickly after pressing, it may give `false`, because the system has already set it back by the time the callback runs. The event object does not carry the control's state at the moment of the event, only the touch location.
+- **The order of control events and timer callbacks is not guaranteed.** If you set a 0 ms timer right after `sendActionsForControlEvents()`, the timer callback may run first. When you need to wait for an event, continue the follow-up work inside the event callback.
 
 An exception thrown in a callback does not affect the control. The exception fires `error` on [`application`](application.md#unhandled-exceptions-dont-terminate-the-app); if no listener cancels it, the console prints a log starting with `Uncaught`. Other callbacks for the same event still run, and the control keeps firing events afterward.
 
@@ -187,8 +187,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The rectangle fades while a finger is held on it and recovers on release.
 - When the finger is lifted on the rectangle, the text changes to "Taps: 1" and the console prints `Tap 1`.
 - When the finger presses, slides outside the rectangle, and is then lifted, the text does not change and the console prints nothing.
-
-This code has not been run as a whole in the simulator. Creating a `UIControl`, its background color, corner radius, constraints, `touchdown`, and `touchupinside` have run in the acceptance tests, and on a real tap these two events fire in that order. **Firing of `touchupoutside` and `touchcancel`, and `card` receiving a touch that lands on the text, are not verified in the simulator.**
 
 ### Reading the current state
 

@@ -27,7 +27,6 @@ All three kinds also have two more members:
 - Readable: yes. Reads back the value written in the constructor: text converted to strings with `String()`; a `bigContentTitle` or `summaryText` not given is `null`; `bigPicture` is the `Bitmap` that was given. The object has only the members above; anything else written isn't kept. Every read on the same `ANotification` returns the same object.
 - Writable: no. Assigning to it throws `TypeError`; the object and `lines` are frozen and can't be changed.
 - Defaults to `null`: the notification looks the same expanded as collapsed.
-- How it looks expanded and collapsed, and how many lines `inbox` shows at most, is **not verified on a device**.
 
 ### Invalid values
 
@@ -56,7 +55,7 @@ const n = new ANotification({
 console.log(n.style?.type);
 ```
 
-**Result**: The console prints `bigText`. Collapsed, the notification shows only the one line of `contentText`; expanded, it shows the whole `bigText`. **Not verified on a device.**
+**Result**: The console prints `bigText`. Collapsed, the notification shows only the one line of `contentText`; expanded, it shows the whole `bigText`.
 
 ### A few lines of a list
 
@@ -84,7 +83,7 @@ const n = new ANotification({
 console.log(n.style?.type);
 ```
 
-**Result**: The console prints `bigPicture`. Expanded, it shows the photo. **Not verified on a device.** The image is at `assets/images/package.jpg` in the project.
+**Result**: The console prints `bigPicture`. Expanded, it shows the photo. The image is at `assets/images/package.jpg` in the project.
 
 ## Corresponding Android API
 

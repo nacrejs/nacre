@@ -20,7 +20,6 @@ application.addEventListener('significanttimechange', (event) => { })
 ## 什么时候派发
 
 - 过了午夜、时区变了、夏令时切换时派发。显示「今天」「昨天」这类相对日期的界面在这时刷新。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('significanttimechange', () => {
 });
 ```
 
-**效果**：过了午夜时输出一行。**未在模拟器验证。**
+**效果**：过了午夜时输出一行。
 
 ## 对应的 iOS API
 

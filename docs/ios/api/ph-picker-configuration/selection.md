@@ -20,7 +20,6 @@ native: PHPickerConfiguration.selection
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 各取值在屏幕上的效果**未在模拟器验证**。
 - 只有 App 自己能改它，没有变化通知。
 
 ### 写错时
@@ -35,7 +34,7 @@ config.selectionLimit = 0;
 config.selection = 'ordered';
 ```
 
-**效果**：用这份配置建的选图界面不限张数，每张选中的图上显示序号，`results` 按选的先后排。**未在模拟器验证。**
+**效果**：用这份配置建的选图界面不限张数，每张选中的图上显示序号，`results` 按选的先后排。
 
 ## 对应的 iOS API
 

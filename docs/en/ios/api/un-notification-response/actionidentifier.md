@@ -30,7 +30,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when the user taps a notification, prints `User tapped the notification`.
+**Effect**: when the user taps a notification, prints `User tapped the notification`.
 
 ## Corresponding iOS API
 

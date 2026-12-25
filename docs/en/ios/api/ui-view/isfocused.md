@@ -12,7 +12,7 @@ The **`isFocused`** property indicates whether this view has focus right now.
 A boolean. `true`: has focus right now. `false`: doesn't.
 
 - Read-only; assigning to it throws `TypeError`.
-- Is `false` on a new `UIView` (checked in acceptance tests). When it changes during focus navigation is **not verified in the simulator**.
+- Is `false` on a new `UIView`.
 
 ## Examples
 

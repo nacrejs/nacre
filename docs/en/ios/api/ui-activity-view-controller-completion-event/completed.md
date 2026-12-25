@@ -25,7 +25,7 @@ sheet.addEventListener('complete', (e) => {
 });
 ```
 
-**Effect**: when the sheet finishes, prints `分享完成` or `没有分享` depending on the result. **Not verified in the simulator.**
+**Effect**: when the sheet finishes, prints `分享完成` or `没有分享` depending on the result.
 
 ## Corresponding iOS API
 

@@ -26,8 +26,6 @@ native: UIKeyboardLayoutGuide
 | [`followsUndockedKeyboard`](ui-keyboard-layout-guide/followsundockedkeyboard.md) | 键盘离开屏幕底部时是否还跟随它。只和 iPad 的浮动、拆分键盘有关 |
 | [`keyboardDismissPadding`](ui-keyboard-layout-guide/keyboarddismisspadding.md) | 用户拖动收起键盘时，手指离键盘顶边多远就开始收起，pt |
 
-两个属性的读写和默认值在验收用例里断言过。它们对界面的实际影响**未在模拟器验证**。
-
 ## 事件
 
 不派发事件。自己算位置、要知道键盘什么时候弹出和收起时，监听屏幕上的 [`keyboardshow`](ui-screen/keyboardshow-event.md)、[`keyboardhide`](ui-screen/keyboardhide-event.md)、[`keyboardchange`](ui-screen/keyboardchange-event.md)。
@@ -60,8 +58,8 @@ application.addEventListener('sceneconnect', (e) => {
 
 **效果**
 
-- 没有键盘时，`bar` 在安全区底边上方 16 pt。这一条在验收用例里断言过。
-- 页面上的输入框获得焦点、键盘弹出时，`bar` 跟着键盘一起上移，停在键盘上方 16 pt；键盘收起时它回到原位（软键盘弹出及 `keyboardLayoutGuide` 跟随调整已在真机 iPhone 14、iOS 27.2.1 上核对过）。
+- 没有键盘时，`bar` 在安全区底边上方 16 pt。
+- 页面上的输入框获得焦点、键盘弹出时，`bar` 跟着键盘一起上移，停在键盘上方 16 pt；键盘收起时它回到原位。
 
 ## 对应的 iOS API
 

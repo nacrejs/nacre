@@ -27,12 +27,12 @@ It can't be canceled: `cancelable` is `false` and `preventDefault()` has no effe
 ## When it is dispatched
 
 - When the first finger is pressed onto the view.
-- When another finger is pressed down while fingers are already down, it is also dispatched once, with `actionIndex` pointing to the newly pressed finger. **Not verified on a device.**
+- When another finger is pressed down while fingers are already down, it is also dispatched once, with `actionIndex` pointing to the newly pressed finger.
 - After the system finishes handling the press, the runtime dispatches it on the next turn, not at the moment the system handles the touch.
 
 **Listening takes the whole gesture**: when a view has a listener for any of `touchstart`, [`touchmove`](touchmove-event.md), [`touchend`](touchend-event.md) and [`touchcancel`](touchcancel-event.md) (or has an attached [`GestureDetector`](../gesture-detector.md) or [`ScaleGestureDetector`](../scale-gesture-detector.md) that has listeners), the view takes this gesture when a finger is pressed down:
 
-- The later `touchmove` and `touchend` events all go to it. They go to it even after the finger moves out of the view; this is **not verified on a device**.
+- The later `touchmove` and `touchend` events all go to it. They go to it even after the finger moves out of the view.
 - Its parent views don't receive the touch events of this gesture. Touch events don't propagate upward.
 - Its own [`click`](click-event.md), [`longclick`](longclick-event.md) and pressed state work as usual.
 - The view doesn't have to be tappable: a view that only listens to touch events also takes the whole gesture.

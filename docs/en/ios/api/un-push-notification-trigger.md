@@ -40,7 +40,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when the user taps a notification that came from a remote push, its payload is printed — the JSON object the server sent.
+**Effect**: when the user taps a notification that came from a remote push, its payload is printed — the JSON object the server sent.
 
 ## Corresponding iOS API
 

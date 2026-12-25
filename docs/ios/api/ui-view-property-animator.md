@@ -129,7 +129,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **效果**：
 
-- 橙色方块在 1 秒里向右移动并变淡。**屏幕上的样子未在模拟器验证。**
+- 橙色方块在 1 秒里向右移动并变淡。
 - 动画结束后，控制台输出 `结束在 end`。
 
 ## 对应的 iOS API

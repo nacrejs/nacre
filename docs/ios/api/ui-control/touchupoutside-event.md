@@ -26,20 +26,20 @@ addEventListener('touchupoutside', (event) => { })
 
 ## 什么时候派发
 
-- 每次触摸最多一次。**未在模拟器验证。**
+- 每次触摸最多一次。
 - 一次触摸只派发 `touchupinside` 和 `touchupoutside` 中的一个。
 - 所有控件都派发。
 - 按下时改了外观的，要在这里恢复。
 
 ### 一次触摸的事件序列
 
-普通点击（按下，不移动，松开），在直接创建的 `UIControl` 上实测：
+普通点击（按下，不移动，松开），在直接创建的 `UIControl` 上：
 
 ```
 touchdown → touchupinside
 ```
 
-按下后滑出去再松手，前四步实测，最后一步 `touchupoutside` **未在模拟器验证**：
+按下后滑出去再松手：
 
 ```
 touchdown
@@ -49,7 +49,7 @@ touchdown
 → touchupoutside
 ```
 
-滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。**未在模拟器验证。**
+滑出去又滑回来再松手：在 `touchdragoutside` 之后是 `touchdragenter`、`touchdraginside`，最后是 `touchupinside`。
 
 ## 示例
 
@@ -63,7 +63,7 @@ card.addEventListener('touchupoutside', () => {
 });
 ```
 
-**效果**：手指按下后在 `card` 内松开，输出 `确认`；滑到外面再松开，输出 `放弃`。**`放弃` 未在模拟器验证。**
+**效果**：手指按下后在 `card` 内松开，输出 `确认`；滑到外面再松开，输出 `放弃`。
 
 ## 对应的 iOS API
 

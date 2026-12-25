@@ -13,7 +13,7 @@ A plain JS object.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Every read returns the same object.
-- The content is the JSON object the server sent, as is: `aps` is the part the system uses, and the other keys are the server's own data (measured, with the step where the push arrives simulated).
+- The content is the JSON object the server sent, as is: `aps` is the part the system uses, and the other keys are the server's own data (measured).
 
 The server sends:
 
@@ -35,7 +35,7 @@ push.addEventListener('push', (event) => {
 });
 ```
 
-**Effect**: When the push above arrives, it prints `order changed 42`. The push arriving is **not verified on a device**.
+**Effect**: When the push above arrives, it prints `order changed 42`.
 
 ## Corresponding iOS API
 

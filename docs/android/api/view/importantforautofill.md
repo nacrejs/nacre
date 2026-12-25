@@ -25,7 +25,6 @@ native: "android.view.View#setImportantForAutofill"
 - 可写：是。视图自由时也能写，放进页面时交给系统。
 - 默认值：`'auto'`。
 - 不该被填、也不该被记下来的输入框写 `'no'`：搜索框、验证码、聊天的输入框。一整块和表单无关的内容写在它的容器上：`'noExcludeDescendants'`。
-- 写了之后服务实际给不给候选、记不记内容，**未在真机验证。**
 
 ### 写错时
 
@@ -44,7 +43,7 @@ search.importantForAutofill = 'no';
 console.log(search.importantForAutofill, new LinearLayout().importantForAutofill);
 ```
 
-**结果**：控制台输出 `no auto`。放进页面后，服务不在搜索框上给出候选，**未在真机验证**。
+**结果**：控制台输出 `no auto`。放进页面后，服务不在搜索框上给出候选。
 
 ```js
 const chat = new LinearLayout();
@@ -54,7 +53,7 @@ const message = new EditText();
 chat.addView(message);
 ```
 
-**效果**：放进页面后，服务不看 `chat`，也不看它里面的 `message`。**未在真机验证。**
+**效果**：放进页面后，服务不看 `chat`，也不看它里面的 `message`。
 
 ## 对应的 Android API
 

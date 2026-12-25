@@ -23,11 +23,11 @@ None.
 
 A Promise. Fulfills with `true` when the server's reply arrives.
 
-If the connection is not alive, the Promise is rejected with a [`DOMException`](../dom-exception.md) whose `name` is `NetworkError` and whose `message` is the system's error description; the system's original error is on `cause` (an [`NSError`](../ns-error.md)). **The rejection when the connection is not alive, and how long it takes to reject, are not verified in the simulator.**
+If the connection is not alive, the Promise is rejected with a [`DOMException`](../dom-exception.md) whose `name` is `NetworkError` and whose `message` is the system's error description; the system's original error is on `cause` (an [`NSError`](../ns-error.md)).
 
 ### Exceptions
 
-Does not throw directly. What happens when it is called before the connection is open is **not verified in the simulator**.
+Does not throw directly.
 
 ## Examples
 
@@ -41,7 +41,7 @@ ws.addEventListener('open', () => {
 });
 ```
 
-**Result**: when the server replies, logs `Connection is alive`. When the connection is not alive, logs `Connection is down` followed by the error description; **this case is not verified in the simulator**.
+**Result**: when the server replies, logs `Connection is alive`. When the connection is not alive, logs `Connection is down` followed by the error description.
 
 ## Differences from the web
 

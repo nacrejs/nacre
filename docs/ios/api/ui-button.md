@@ -92,7 +92,7 @@ status: partial
 | `highlighted` | 手指按在按钮上 | 系统 |
 | `disabled` | `isEnabled` 是 `false` | App 的代码 |
 | `selected` | `isSelected` 是 `true` | App 的代码 |
-| `focused` | 按钮得到了焦点。**什么时候会得到焦点未在模拟器验证** | 系统 |
+| `focused` | 按钮得到了焦点 | 系统 |
 
 - 没有单独设过的状态，使用 `normal` 的那一套。所以多数按钮只设 `normal`。
 - 几个状态可以同时成立，比如选中并且禁用。只在这种组合下用的值，`forState` 写成 `['selected', 'disabled']`。
@@ -133,8 +133,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 手指按住时文字变淡，松开恢复。
 - 点一下，控制台输出 `按钮被点了`。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ### 按状态设不同的文字
 
 ```js
@@ -147,7 +145,7 @@ follow.addEventListener('click', () => {
 });
 ```
 
-**效果**：初始显示「关注」，点一下变成「已关注」，再点一下变回来。**未在模拟器验证。**
+**效果**：初始显示「关注」，点一下变成「已关注」，再点一下变回来。
 
 更多写法见指南[做一个按钮](../guides/buttons.md)。
 

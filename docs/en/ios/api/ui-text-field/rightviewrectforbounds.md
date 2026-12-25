@@ -27,11 +27,11 @@ A [`CGRect`](../structs.md), in pt, in the text field's own coordinate system.
 
 **`TypeError`**
 
-`bounds` is not a rectangle. **Not verified in the simulator.**
+`bounds` is not a rectangle.
 
 ## Description
 
-This method was added from the iOS headers and **has not been called in the simulator**. For usage, follow Apple's documentation.
+Usage follows Apple's documentation.
 
 ## Examples
 

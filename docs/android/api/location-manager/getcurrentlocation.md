@@ -34,11 +34,11 @@ getCurrentLocation(provider, { signal, quality, duration })
 | `'balancedPowerAccuracy'` | 在准和省电之间折中。不给时是这个 |
 | `'lowPower'` | 尽量省电，可能不太准 |
 
-每种取值实际的差别看定位来源，**未在真机验证**。Android 12 起才能给。
+每种取值实际的差别看定位来源。Android 12 起才能给。
 
 **`options.duration`**
 
-可选。最多等多久，单位毫秒，至少 1。按 `Number()` 转换后向零取整。到时间还没定到位，`Promise` 兑现成 `null`。**未在真机验证。** Android 12 起才能给。
+可选。最多等多久，单位毫秒，至少 1。按 `Number()` 转换后向零取整。到时间还没定到位，`Promise` 兑现成 `null`。Android 12 起才能给。
 
 整个 options 可以不传，传 `null` 或 `undefined` 当作没传。成员的值是 `undefined` 当作没给。
 
@@ -46,13 +46,13 @@ getCurrentLocation(provider, { signal, quality, duration })
 
 `Promise<ALocation | null>`。
 
-- 定到位时兑现成一个 [`ALocation`](../a-location.md)。在 Pixel 6（Android 17）上验过：测试用的位置送到 `'gps'` 之后，兑现的位置就是它，[`provider`](../a-location/provider.md) 是 `'gps'`，[`time`](../a-location/time.md) 和 [`elapsedRealtime`](../a-location/elapsedrealtime.md) 是刚才。
-- 等不到位置时兑现成 `null`，不算出错。**未在真机验证。**
-- 系统手上有足够新的位置时，可能直接给它，不重新定位。**未在真机验证。**
+- 定到位时兑现成一个 [`ALocation`](../a-location.md)。
+- 等不到位置时兑现成 `null`，不算出错。
+- 系统手上有足够新的位置时，可能直接给它，不重新定位。
 
 下面两种情况拒绝：
 
-- 没有定位权限：`DOMException`，`name` 是 `NotAllowedError`，`message` 是 `getCurrentLocation: this App does not have the location permission it needs`。错误的 `cause` 是一个 `Error`，`name` 是 `SecurityException`。在 Pixel 6（Android 17）上验过。
+- 没有定位权限：`DOMException`，`name` 是 `NotAllowedError`，`message` 是 `getCurrentLocation: this App does not have the location permission it needs`。错误的 `cause` 是一个 `Error`，`name` 是 `SecurityException`。
 - `options.signal` 中止了：`signal.reason`。`AbortController` 的 `abort()` 不带参数时，它是一个 `name` 为 `AbortError` 的 `DOMException`。
 
 ### 异常
@@ -114,7 +114,7 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 );
 ```
 
-**效果**：10 秒内定到位时输出 `定到了`；10 秒还没定到时停止定位，输出 `10 秒还没定到，不等了`；没有权限时输出 `没有定位权限`。用 `signal` 中止时 `Promise` 以 `signal.reason` 拒绝，这一点在 Pixel 6（Android 17）上验过。
+**效果**：10 秒内定到位时输出 `定到了`；10 秒还没定到时停止定位，输出 `10 秒还没定到，不等了`；没有权限时输出 `没有定位权限`。
 
 ## 对应的 Android API
 

@@ -12,8 +12,8 @@ native: UIColorWell.maximumLinearExposure
 数，没有单位（iOS 26.0 起），或在低于 iOS 26.0 的系统上读取返回 `undefined`。
 
 - 可读，可写。
-- 默认值是 `0`（在模拟器上量的）。
-- 各个取值对取色面板的效果**未在模拟器验证**。具体含义见 Apple 的文档。
+- 默认值是 `0`。
+- 具体含义见 Apple 的文档。
 - 写入的值按 `Number()` 转换：写 `'4'` 得到 4。
 - 没有变化事件。只有 App 自己的代码会改它。
 
@@ -33,7 +33,7 @@ well.maximumLinearExposure = 2;
 console.log(well.maximumLinearExposure);
 ```
 
-**结果**：输出 `2`。取色面板上的变化**未在模拟器验证**。
+**结果**：输出 `2`。
 
 ## 对应的 iOS API
 

@@ -7,7 +7,7 @@ native: NSDirectionalEdgeInsets
 
 **`NSDirectionalEdgeInsets`** represents how far each of the four edges is inset, with left and right distinguished by text direction: `top`, `leading`, `bottom`, `trailing`, in [pt](units.md).
 
-`leading` is the side where text starts, and `trailing` is the side where text ends. In left-to-right languages `leading` is left and `trailing` is right; in right-to-left languages the two are swapped. The swapped effect is **not verified in the simulator**.
+`leading` is the side where text starts, and `trailing` is the side where text ends. In left-to-right languages `leading` is left and `trailing` is right; in right-to-left languages the two are swapped.
 
 Fields are read-only; to change one, replace the whole struct with a new one. Where a struct is accepted on write, a plain object with all fields also works. Each property read gives a new object. These rules hold for all structs; see [Structs](structs.md).
 

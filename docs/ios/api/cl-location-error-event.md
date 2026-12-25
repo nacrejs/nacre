@@ -47,7 +47,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：定位出错时，输出 `true` 和错误的分类。**未在模拟器验证。**
+**效果**：定位出错时，输出 `true` 和错误的分类。
 
 ## 对应的 iOS API
 

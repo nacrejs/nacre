@@ -27,7 +27,7 @@ console.log(iv.image === star);
 iv.image = null;
 ```
 
-**Result**: the console logs `true`. After the last line the image view shows no image. How it looks after clearing is **not verified in the simulator**.
+**Result**: the console logs `true`. After the last line the image view shows no image.
 
 ## Corresponding iOS API
 

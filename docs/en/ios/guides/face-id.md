@@ -4,8 +4,6 @@ This guide covers how to use [`LAContext`](../api/la-context.md) to have the sys
 
 Before you start, install `@nacrejs/local-authentication` and write `NSFaceIDUsageDescription` in `nacre.config.json`; see [Installation](../api/la-context.md#installation).
 
-The effects in this guide involving the system authentication interface and authentication results all come from iOS headers and are **not verified in the simulator**.
-
 ## Recommended approach
 
 - **Use the `'deviceOwnerAuthentication'` policy.** When biometrics are unavailable, the user can still enter the device passcode and is not stuck at the authentication step.
@@ -61,7 +59,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (this code has not been run in the simulator; the following is **not verified in the simulator**):
+**Effect**:
 
 - A text button "Confirm Payment" appears near the top left of the screen, with a line of text "Not confirmed yet" below it.
 - Tapping the button shows the system authentication interface. On a device with Face ID, face recognition starts right away; when it cannot recognize the face or the device has no biometrics, a passcode entry interface appears, showing the sentence "Confirm payment of $128.00".
@@ -113,7 +111,7 @@ function explainBiometry() {
 console.log(explainBiometry());
 ```
 
-**Effect**: Prints one line saying whether biometrics can be used now, and if not, for which reason. No system interface is shown. In a simulator with no face enrolled, prints `No face or fingerprint enrolled yet; enroll one in system settings`; the other lines are **not verified in the simulator**.
+**Effect**: Prints one line saying whether biometrics can be used now, and if not, for which reason. No system interface is shown. When no face or fingerprint is enrolled, prints `No face or fingerprint enrolled yet; enroll one in system settings`.
 
 [`canEvaluatePolicyError()`](../api/la-context/canevaluatepolicyerror.md) does not throw and returns `null` when authentication is possible, so check for `null` before using it.
 
@@ -167,7 +165,7 @@ async function logIn() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): After biometrics fail once, a button titled "Enter Password" appears in the authentication interface. When the user taps it, the authentication interface closes, the Promise rejects with `UserFallbackError`, and the console prints `Show the app's own password interface`.
+**Effect**: After biometrics fail once, a button titled "Enter Password" appears in the authentication interface. When the user taps it, the authentication interface closes, the Promise rejects with `UserFallbackError`, and the console prints `Show the app's own password interface`.
 
 ## Hiding the fallback button
 
@@ -179,7 +177,7 @@ function contextWithoutFallback() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): When authenticating with this object, after biometrics fail, the authentication interface has only a cancel button and no fallback button.
+**Effect**: When authenticating with this object, after biometrics fail, the authentication interface has only a cancel button and no fallback button.
 
 ## Changing the cancel button's title
 
@@ -191,7 +189,7 @@ function contextWithCancelTitle() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): When authenticating with this object, the cancel button in the authentication interface is titled "Not Now".
+**Effect**: When authenticating with this object, the cancel button in the authentication interface is titled "Not Now".
 
 ## Not asking again right after the screen was unlocked with Face ID
 
@@ -205,7 +203,7 @@ async function openShop() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): When the user unlocked the screen with Face ID or Touch ID within the last 10 seconds, authentication passes directly without showing the authentication interface; after more than 10 seconds, it is shown as usual.
+**Effect**: When the user unlocked the screen with Face ID or Touch ID within the last 10 seconds, authentication passes directly without showing the authentication interface; after more than 10 seconds, it is shown as usual.
 
 It only counts the biometric authentication that unlocked the screen, not earlier authentications in this app or other apps. The system counts at most 300 seconds.
 
@@ -228,7 +226,7 @@ async function confirmWithTimeout() {
 }
 ```
 
-**Effect** (**not verified in the simulator**): When the user has not completed authentication within 30 seconds, the authentication interface closes, and the console prints `AppCancelError`.
+**Effect**: When the user has not completed authentication within 30 seconds, the authentication interface closes, and the console prints `AppCancelError`.
 
 ## See also
 

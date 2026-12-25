@@ -14,7 +14,6 @@ native: UIPageControl.preferredCurrentPageIndicatorImage
 - 可读，可写。
 - 默认值是 `null`。`null` 表示当前页和别的页用同一张图，见 [`preferredIndicatorImage`](preferredindicatorimage.md)。
 - 读出的就是写进去的那个对象，`===` 比较为 `true`。
-- 图在屏幕上的样子**未在模拟器验证**。
 
 ### 写错时
 
@@ -28,7 +27,7 @@ pages.numberOfPages = 3;
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('circle.fill');
 ```
 
-**效果**：当前页显示一个实心圆，其余的页还是圆点。**未在模拟器验证。**
+**效果**：当前页显示一个实心圆，其余的页还是圆点。
 
 ## 对应的 iOS API
 

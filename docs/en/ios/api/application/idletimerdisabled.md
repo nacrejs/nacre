@@ -13,7 +13,7 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | The device doesn't lock automatically while the app is in the foreground. **Not verified in the simulator** |
+| `true` | The device doesn't lock automatically while the app is in the foreground |
 | `false` | The device locks automatically according to the system settings |
 
 - Readable and writable.

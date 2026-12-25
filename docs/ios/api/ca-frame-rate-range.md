@@ -32,7 +32,7 @@ const range = new CAFrameRateRange(30, 60, 30);
 console.log(String(range));
 ```
 
-**结果**：输出 `CAFrameRateRange(30, 60, 30)`。把它赋给 `CADisplayLink` 的 `preferredFrameRateRange` 之后实际每秒回调多少次，**未在模拟器验证**。
+**结果**：输出 `CAFrameRateRange(30, 60, 30)`。
 
 ## 对应的 iOS API
 

@@ -29,7 +29,7 @@ list.addEventListener('bindview', (e) => {
 });
 ```
 
-**效果**：`createview` 里建的格子是 `TextView`、列表放进页面后，`a`、`c` 是白底，`b` 是浅灰底。之后删掉或插入项时，已经在屏幕上的格子不重新填，底色会错开；要保持隔行变色，增删之后对后面的项调 [`rebindItems()`](../recycler-view/rebinditems.md)。屏幕上的颜色**未在真机验证**。
+**效果**：`createview` 里建的格子是 `TextView`、列表放进页面后，`a`、`c` 是白底，`b` 是浅灰底。之后删掉或插入项时，已经在屏幕上的格子不重新填，底色会错开；要保持隔行变色，增删之后对后面的项调 [`rebindItems()`](../recycler-view/rebinditems.md)。
 
 ## 对应的 Android API
 

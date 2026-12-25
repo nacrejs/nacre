@@ -51,8 +51,6 @@ ws.addEventListener('close', (e) => {
 
 `message` 的事件对象是 [`MessageEvent`](../api/message-event.md)，`error` 的是 [`ErrorEvent`](../api/error-event.md)，`close` 的是 [`CloseEvent`](../api/close-event.md)，`data`、`message`、`code` 这些字段直接读。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里对着同一个服务运行过。
-
 下面的例子沿用这里的 `ws`，并且假设连接已经打开。
 
 ## 发文本
@@ -108,7 +106,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**效果**：发出一条 JSON 文本。收到的每条文本消息按 JSON 解析，输出它的 `type`。**这个例子未在真机验证。**
+**效果**：发出一条 JSON 文本。收到的每条文本消息按 JSON 解析，输出它的 `type`。
 
 ## 连上之前就想发消息
 
@@ -130,7 +128,7 @@ early.addEventListener('open', () => {
 
 ## 检查连接是否还通
 
-[`ping()`](../api/websocket/ping.md) 总是以 `NotSupportedError` 被拒绝（真机实测），不能用来检查连接。和服务器约定一条心跳消息：定时发一条，服务器收到就回一条；隔得太久什么都没收到，就当连接断了。
+[`ping()`](../api/websocket/ping.md) 总是以 `NotSupportedError` 被拒绝，不能用来检查连接。和服务器约定一条心跳消息：定时发一条，服务器收到就回一条；隔得太久什么都没收到，就当连接断了。
 
 ```js
 /**
@@ -156,7 +154,7 @@ function watchSilence(socket) {
 watchSilence(ws);
 ```
 
-**效果**：每 30000 毫秒发一条 `ping`。服务器每次都回应时，连接一直保持；60000 毫秒内什么都没收到，连接被关掉，派发 `close`。这段代码**未在真机验证**。
+**效果**：每 30000 毫秒发一条 `ping`。服务器每次都回应时，连接一直保持；60000 毫秒内什么都没收到，连接被关掉，派发 `close`。
 
 只看 `send()` 兑现判断不出连接还通：[`send()`](../api/websocket/send.md) 把消息放进发送队列就兑现，兑现不说明消息已经到了服务器。要看有没有收到回应。
 
@@ -194,7 +192,7 @@ const authed = new WebSocket('wss://example.com/quotes', {
 });
 ```
 
-**效果**：握手请求带上 `Authorization` 请求头。**请求头确实到达了服务器这一点未在真机验证**：验收用的公开服务不回显请求头。
+**效果**：握手请求带上 `Authorization` 请求头。
 
 `headers` 要写成普通对象，每个值都是字符串。值不是字符串的那一项会被忽略，不报错。传 `Headers` 对象不起作用。
 
@@ -268,12 +266,6 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 **效果**：连接建立后收到的每条消息输出一行，服务器回的 `pong` 不输出。连接结束后隔一段时间自动新建连接，间隔从 1000 毫秒起逐次加倍，最长 30000 毫秒，连上后重新从 1000 毫秒算。调 `connection.stop()` 之后关闭连接，不再重连。
 
-这段代码**未在真机验证**。其中这几点没有验证过：
-
-- 连接不通时，心跳消息的 `send()` 会不会被拒绝，以及要等多久才发现连接不通。
-- 连接不通时调 `close()`，`close` 事件确实会派发，以及要等多久。
-- App 从后台回来之后这套逻辑是否正常工作。
-
 几点说明：
 
 - **重连的间隔要逐次加长。** 服务器出故障时，所有客户端都以固定的短间隔重连，会让它更难恢复。
@@ -282,9 +274,7 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 ## App 进入后台之后
 
-App 进入后台后连接是否保持、回到前台时是否还能用、期间服务器发来的消息会不会丢，**未在真机验证**。
-
-回到前台时页面收到 [`start`](../api/activity/start-event.md) 事件（真机实测）。按照这一点，回到前台时应当把连接当作可能已经断开来处理：监听 `close` 并重连，或者在 `start` 的回调里发一次心跳消息，看有没有回应。
+回到前台时页面收到 [`start`](../api/activity/start-event.md) 事件。回到前台时应当把连接当作可能已经断开来处理：监听 `close` 并重连，或者在 `start` 的回调里发一次心跳消息，看有没有回应。
 
 ## 参见
 

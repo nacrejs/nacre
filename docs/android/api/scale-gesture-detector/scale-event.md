@@ -33,7 +33,6 @@ scaler.addEventListener('scale', (event) => { })
 
 - 在 [`scalebegin`](scalebegin-event.md) 之后、[`scaleend`](scaleend-event.md) 之前，手指每移动一次派发一次。
 - 快速缩放时往下拖是放大、往上拖是缩小。在 Pixel 6（Android 17）上，点一下、第二下按住往下拖 300 像素，收到 33 个 `scale`，`scaleFactor` 都大于 1，手势中心在按下的位置。
-- 两根手指的缩放**未在真机验证**。
 - 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 ## 示例
@@ -52,7 +51,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**效果**：`area` 放进页面后，缩放时 `photo` 跟着放大缩小，最小是原来的大小，最大 4 倍。屏幕上的样子**未在真机验证**。
+**效果**：`area` 放进页面后，缩放时 `photo` 跟着放大缩小，最小是原来的大小，最大 4 倍。
 
 ## 对应的 Android API
 

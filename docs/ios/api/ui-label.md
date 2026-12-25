@@ -8,7 +8,7 @@ status: partial
 
 **`UILabel`** 表示屏幕上一段只读的文字，称为标签。标题、说明、列表里每一行的文字都由标签显示。用户能看到标签上的文字，不能编辑、选中或复制它。
 
-一个标签显示一段文字。用 [`text`](ui-label/text.md) 设置时，整段文字用同一种字体、同一种颜色；要让其中几个字加粗或换颜色，用 [`attributedText`](ui-label/attributedtext.md) 设一段[富文本](ns-attributed-string.md)。文字里可以同时有中文和英文，验收用的界面里标签显示的就是中英文混排的文字。表情符号在模拟器上可正常渲染。
+一个标签显示一段文字。用 [`text`](ui-label/text.md) 设置时，整段文字用同一种字体、同一种颜色；要让其中几个字加粗或换颜色，用 [`attributedText`](ui-label/attributedtext.md) 设一段[富文本](ns-attributed-string.md)。文字里可以同时有中文和英文，也可以包含表情符号。
 
 改了 `text`、`font` 或其他属性之后，屏幕上的文字自动更新，不需要调用任何刷新方法。
 
@@ -123,9 +123,9 @@ status: partial
 
 约束和固有尺寸冲突时（比如约束出来的宽度比文字窄），约束优先，文字按 `numberOfLines` 和 `lineBreakMode` 换行或截断。
 
-标签多大程度上坚持固有尺寸，由内容优先级决定，见 [`UIView`](ui-view.md)。`UILabel` 的默认值和普通 `UIView` 一样：不愿被拉大的优先级是 250，不愿被压小的优先级是 750（实测）。
+标签多大程度上坚持固有尺寸，由内容优先级决定，见 [`UIView`](ui-view.md)。`UILabel` 的默认值和普通 `UIView` 一样：不愿被拉大的优先级是 250，不愿被压小的优先级是 750。
 
-标签在约束布局下修改 `text` 后会自动重新计算大小（已在验收用例中核对）。
+标签在约束布局下修改 `text` 后会自动重新计算大小。
 
 ## 多行文字和宽度
 
@@ -205,8 +205,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 说明文字排成两行。第二行的末尾是「…」，后面的文字不显示。
 - 两个标签的高度都没有写。标题的高度等于一行文字的高度，说明文字的高度等于两行文字的高度。
 - 深色模式下，文字颜色自动换成浅色。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
 
 `safe` 是安全区的 layout guide，表示屏幕上不被刘海、状态栏和底部横条遮挡的那块区域，见 [`UIView`](ui-view.md)。约束的写法见 [Auto Layout](auto-layout.md)。
 

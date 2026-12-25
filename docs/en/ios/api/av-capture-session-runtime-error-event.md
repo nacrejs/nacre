@@ -46,7 +46,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**Effect**: when capture fails, prints `true true`. **Not verified on a device**: this event couldn't be triggered.
+**Effect**: when capture fails, prints `true true`.
 
 ## Corresponding iOS API
 

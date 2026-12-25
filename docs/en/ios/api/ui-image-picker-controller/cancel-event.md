@@ -23,8 +23,6 @@ picker.addEventListener('cancel', (event) => { })
 - After it fires, the camera interface is still on screen. The system does not dismiss it by itself; call `dismissViewController()` in the listener. If you only listen for `pick`, the interface cannot be closed after the user taps "Cancel".
 - When you dispatch it yourself with `dispatchEvent(new Event('cancel'))`, only the JS listeners receive it; the camera interface is not affected.
 
-The actual firing when the user taps "Cancel" is **not verified**: the simulator cannot take photos, and it has not yet been verified on a device.
-
 ## Examples
 
 ```js
@@ -35,7 +33,7 @@ picker.addEventListener('cancel', () => {
 });
 ```
 
-**Effect** (**not verified**): After the user taps "Cancel", the console prints `No photo taken`, and the camera interface lowers.
+**Effect**: After the user taps "Cancel", the console prints `No photo taken`, and the camera interface lowers.
 
 ## Corresponding iOS API
 

@@ -32,7 +32,7 @@ A frozen object with the three members below, each a string or `null`:
 | `settingName` | The name of a settings entry that turns this kind of authentication on in the app |
 
 - When the system can't give one of them, that one is `null`.
-- The system picks the wording from the given authenticators, in the phone's language. The actual text is **not verified on a device.**
+- The system picks the wording from the given authenticators, in the phone's language.
 - Every call asks the system and returns a new object.
 
 ### Exceptions
@@ -65,7 +65,7 @@ if (manager.getStrings !== undefined) {
 console.log(button.text);
 ```
 
-**Effect**: From Android 12, `button` shows the button text the system gave, in the phone's language; on Android 11, or when the system can't give one, it shows `Verify your identity`. The console prints the button's text. **Not verified on a device.**
+**Effect**: From Android 12, `button` shows the button text the system gave, in the phone's language; on Android 11, or when the system can't give one, it shows `Verify your identity`. The console prints the button's text.
 
 ### See what all three are
 

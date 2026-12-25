@@ -64,8 +64,6 @@ Read them from properties of a view:
 | [`view.keyboardLayoutGuide`](ui-view/keyboardlayoutguide.md) | The area the keyboard occupies. See [`UIKeyboardLayoutGuide`](ui-keyboard-layout-guide.md) |
 | `scrollView.contentLayoutGuide`, `frameLayoutGuide` | The content area and visible area of a scroll view. See [`UIScrollView`](ui-scroll-view.md) |
 
-The exact extents of `layoutMarginsGuide` and `readableContentGuide` are **not verified in the simulator**.
-
 ### Layout guides you create
 
 Create one with `new UILayoutGuide()`, then add it to a view with `view.addLayoutGuide()`. Only after it is added can constraints be created with it. For an example, see [Using an invisible rectangle as a placeholder](../guides/auto-layout.md#using-an-invisible-rectangle-as-a-placeholder). Common uses:
@@ -110,7 +108,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: an 80 × 80 pt orange square, centered in the top half of the safe area. The layout guide itself is invisible. **This code is not verified in the simulator.**
+**Effect**: an 80 × 80 pt orange square, centered in the top half of the safe area. The layout guide itself is invisible.
 
 ## Corresponding iOS API
 

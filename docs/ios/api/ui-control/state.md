@@ -17,7 +17,7 @@ native: UIControl.state
 | `'highlighted'` | `isHighlighted` 是 `true` |
 | `'disabled'` | `isEnabled` 是 `false` |
 | `'selected'` | `isSelected` 是 `true` |
-| `'focused'` | 控件拥有焦点。**什么时候会得到焦点未在模拟器验证** |
+| `'focused'` | 控件拥有焦点 |
 
 - 只读。给它赋值抛 `TypeError`。
 - 默认值是 `['normal']`。

@@ -14,8 +14,8 @@ native: "android.location.LocationManager#GPS_PROVIDER"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 不会变，没有变化通知。
-- 要用户给了 `android.permission.ACCESS_FINE_LOCATION`。只有 `ACCESS_COARSE_LOCATION` 时，从这个来源取位置得到 `NotAllowedError`。**未在真机验证。**
-- 在室外准，在室内可能定不到。**未在真机验证。**
+- 要用户给了 `android.permission.ACCESS_FINE_LOCATION`。只有 `ACCESS_COARSE_LOCATION` 时，从这个来源取位置得到 `NotAllowedError`。
+- 在室外准，在室内可能定不到。
 
 ## 示例
 

@@ -33,7 +33,7 @@ title.typeface = bold;
 console.log(title.typeface === bold);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, the title is shown in the bold of the system's default font family. How it looks on the screen is **not verified on a device**.
+**Result**: The console prints `true`. After being put in an activity, the title is shown in the bold of the system's default font family.
 
 ```js
 const code = new TextView();

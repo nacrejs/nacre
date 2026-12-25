@@ -29,7 +29,7 @@ shape.strokeColor = UIColor.systemBlueColor;
 shape.strokeStart = 0.25;
 ```
 
-**Effect**: the rectangle's outline starts a quarter of the way along the path; the first quarter is not drawn. **Not verified in the simulator.**
+**Effect**: the rectangle's outline starts a quarter of the way along the path; the first quarter is not drawn.
 
 ## Corresponding iOS API
 

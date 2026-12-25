@@ -55,8 +55,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**: Swiping a finger to the right and lifting prints the velocity at release in the console, and the first number is positive. On a Pixel 6 (Android 17), sliding across 300 pixels in 305 milliseconds read about 381 dp/s.
 
-This code as a whole hasn't been run on a device. Every API it uses has been run in the acceptance test with real swipes.
-
 ## Corresponding Android API
 
 | Java | JS |

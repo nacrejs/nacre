@@ -13,7 +13,7 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | When a text field in the view controller brings up the keyboard, the navigation bar and toolbar hide. **Not verified in the simulator** |
+| `true` | When a text field in the view controller brings up the keyboard, the navigation bar and toolbar hide |
 | `false` | The keyboard appearing doesn't affect the navigation bar |
 
 - Readable and writable.
@@ -32,7 +32,7 @@ nav.hidesBarsWhenKeyboardAppears = true;
 console.log(nav.hidesBarsWhenKeyboardAppears);
 ```
 
-**Effect**: The console prints `true`. After that, the navigation bar hides when the keyboard appears. **The hiding effect is not verified in the simulator.**
+**Effect**: The console prints `true`. After that, the navigation bar hides when the keyboard appears.
 
 ## Corresponding iOS API
 

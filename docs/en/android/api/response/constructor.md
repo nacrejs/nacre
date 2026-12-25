@@ -66,7 +66,7 @@ main();
 
 ## Differences from the web
 
-- `init.status` isn't range-checked. The web throws `RangeError` when the status isn't between 200 and 599. **Taken from the code; not verified on a device.**
+- `init.status` isn't range-checked. The web throws `RangeError` when the status isn't between 200 and 599.
 - Otherwise the same as on the web.
 
 ## See also

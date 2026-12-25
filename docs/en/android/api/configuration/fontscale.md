@@ -13,7 +13,7 @@ A positive number. `1` is the default font size, and a number greater than 1 mea
 
 - Read-only. Assigning to it throws `TypeError`.
 - With the default settings on a Pixel 6 (Android 17) it is `1`.
-- It changes when the user changes the font size in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity. **Not verified on a device.**
+- It changes when the user changes the font size in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity.
 
 For whether a text's size changes with it, see [`fontScaling`](../text-view/fontscaling.md) of [`TextView`](../text-view.md).
 

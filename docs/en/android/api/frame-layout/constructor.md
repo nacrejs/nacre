@@ -44,7 +44,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: `content` fills the activity, and `fab` is a blue square of 56 × 56 dp, stacked on top of it and 16 dp from the bottom-right corner. A child added later covers one added earlier. How it looks on the screen is **not verified on a device**; the square's distance from the bottom edge of the screen also has to account for the system navigation bar; see [Avoiding the system bars and the cutout](../../guides/window-insets.md).
+**Effect**: `content` fills the activity, and `fab` is a blue square of 56 × 56 dp, stacked on top of it and 16 dp from the bottom-right corner. A child added later covers one added earlier. The square's distance from the bottom edge of the screen also has to account for the system navigation bar; see [Avoiding the system bars and the cutout](../../guides/window-insets.md).
 
 ## Corresponding Android API
 

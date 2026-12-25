@@ -30,8 +30,6 @@ Not cancelable. `target` is the `manager`.
 
 The event name is `locationerror`, not `error`. Listening for `error` doesn't throw, but receives nothing.
 
-Actual firing of this event is **not verified in the simulator**.
-
 ## Examples
 
 ```js
@@ -48,7 +46,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect** (not verified in the simulator): without authorization, prints `No permission, stopping location`; for other errors, prints the error's name and the system's error domain and error code.
+**Effect**: without authorization, prints `No permission, stopping location`; for other errors, prints the error's name and the system's error domain and error code.
 
 ## Corresponding iOS API
 

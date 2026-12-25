@@ -41,7 +41,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, scaling on `area` enlarges and reduces `picture`. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, scaling on `area` enlarges and reduces `picture`.
 
 ## Corresponding Android API
 

@@ -25,7 +25,6 @@ native: "android.graphics.drawable.BitmapDrawable#setTileModeX"
 - 只管横向。纵向看 [`tileModeY`](tilemodey.md)。
 - 图按本来的大小平铺：本来的大小由 [`Bitmap`](../bitmap.md) 的 [`density`](../bitmap/density.md) 决定。
 - 用在视图的 [`background`](../view/background.md) 上时，画的区域是整个视图。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -47,7 +46,7 @@ pattern.tileModeY = 'repeat';
 console.log(pattern.tileModeX);
 ```
 
-**结果**：控制台输出 `repeat`。`pattern` 写进视图的 `background` 后，图在两个方向上重复铺满整个视图。**屏幕上的效果未在真机验证。**
+**结果**：控制台输出 `repeat`。`pattern` 写进视图的 `background` 后，图在两个方向上重复铺满整个视图。
 
 ## 对应的 Android API
 

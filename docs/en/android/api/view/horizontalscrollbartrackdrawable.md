@@ -16,7 +16,7 @@ A `Drawable`, or `null` (none).
 - Readable: yes. What you read back is the same object you wrote.
 - Writable: yes. It can be written while the view is free.
 - Default: `null`.
-- When it is `null` there is no track, and only the thumb is drawn. How it looks on screen is **not verified on a device**.
+- When it is `null` there is no track, and only the thumb is drawn.
 - To make it visible, also set [`isHorizontalScrollBarEnabled`](ishorizontalscrollbarenabled.md) to `true`.
 
 ### Invalid values
@@ -32,7 +32,7 @@ strip.horizontalScrollbarThumbDrawable = new ColorDrawable('#cc3366');
 strip.horizontalScrollbarTrackDrawable = new ColorDrawable('#00000010');
 ```
 
-**Effect**: After `strip` is in an activity, there is a very light gray track along the bottom edge, and the red thumb moves on it. **Not verified on a device.**
+**Effect**: After `strip` is in an activity, there is a very light gray track along the bottom edge, and the red thumb moves on it.
 
 ## Corresponding Android API
 

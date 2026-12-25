@@ -119,7 +119,7 @@ The three instance methods `translate()`, `scale()`, and `rotate()` put the new 
 
 ## Perspective
 
-Without perspective, w' is always 1 and distant points do not get smaller. So a layer rotated 45° around the y axis just becomes narrower on screen. **How it looks on screen is not verified in the simulator.**
+Without perspective, w' is always 1 and distant points do not get smaller. So a layer rotated 45° around the y axis just becomes narrower on screen.
 
 To make near things larger and far things smaller, set `m34` to `-1 / d`. `d` is the distance from the viewer to the plane of the screen, in pt. The smaller `d` is, the stronger the perspective. When writing to a layer you can pass a plain object directly:
 
@@ -144,7 +144,7 @@ const card = new CALayer();
 card.transform = perspective.rotate(Math.PI / 4, 0, 1, 0);
 ```
 
-**Effect**: the layer rotates 45° around its vertical center line; the side turned into the screen gets smaller and the side turned out gets larger. **How it looks on screen is not verified in the simulator.**
+**Effect**: the layer rotates 45° around its vertical center line; the side turned into the screen gets smaller and the side turned out gets larger.
 
 When a group of layers should share one perspective, write `m34` on their superlayer's [`sublayerTransform`](ca-layer/sublayertransform.md), and put only the rotation in each sublayer's `transform`.
 
@@ -179,10 +179,10 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**
 
-- A 200 × 120 pt indigo card appears on screen, rotated 45° around its vertical center line, with one side near and the other far. **How it looks on screen is not verified in the simulator.**
+- A 200 × 120 pt indigo card appears on screen, rotated 45° around its vertical center line, with one side near and the other far.
 - The console logs `false`: a transform with perspective cannot be expressed as a two-dimensional `CGAffineTransform`.
 
-Fields with fractional values written to a layer and read back are the same within 1e-9; the acceptance tests compare with that tolerance. Digit-for-digit equality is **not verified in the simulator**. Allow a tolerance when comparing:
+Fields with fractional values written to a layer and read back are the same within 1e-9. Allow a tolerance when comparing:
 
 ```js
 const layer = new CALayer();

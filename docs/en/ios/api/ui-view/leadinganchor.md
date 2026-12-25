@@ -15,7 +15,7 @@ The **`leadingAnchor`** property is the view's leading edge, used to build const
 - Reading it repeatedly on the same view returns the same object: `view.leadingAnchor === view.leadingAnchor` is `true`.
 - Anchors can't be constructed directly. An anchor keeps working even if your code holds only the anchor and not the view.
 - An anchor can only build constraints with anchors of the same type. See [`NSLayoutAnchor`](../ns-layout-anchor.md).
-- It is the left edge in left-to-right languages and the right edge in right-to-left languages. Use it and `trailingAnchor` by default, and the interface mirrors automatically in right-to-left languages (swapping to the right edge with `semanticContentAttribute = 'forceRightToLeft'` is verified in the simulator; switching the system language to an RTL locale is **not verified in the simulator**).
+- It is the left edge in left-to-right languages and the right edge in right-to-left languages. Use it and `trailingAnchor` by default, and the interface mirrors automatically in right-to-left languages.
 
 ## Examples
 

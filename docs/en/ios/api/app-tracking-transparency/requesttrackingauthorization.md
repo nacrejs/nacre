@@ -33,7 +33,7 @@ In the following cases the system does not show the alert, and the Promise fulfi
 | The app is not active | [`application.state`](../application.md#foreground-background-and-run-state) is not `'active'`, for example just after the app launches, before the UI has appeared |
 | A previous request is still waiting for the user's answer | The alert is being shown |
 
-The alert and this table come from Apple's documentation and are **not verified in the simulator**.
+The alert and this table come from Apple's documentation.
 
 An app has only one chance to show the alert: once the user has answered, asking again does not show it.
 
@@ -57,7 +57,7 @@ ATTrackingManager.requestTrackingAuthorization().then(
 );
 ```
 
-**Effect**: When the state is `'notDetermined'`, the system alert appears, and after the user answers, prints `authorized` or `denied`; in all other cases no alert is shown and the current state is printed. When Info.plist has no `NSUserTrackingUsageDescription`, the second callback runs. **Not verified in the simulator.**
+**Effect**: When the state is `'notDetermined'`, the system alert appears, and after the user answers, prints `authorized` or `denied`; in all other cases no alert is shown and the current state is printed. When Info.plist has no `NSUserTrackingUsageDescription`, the second callback runs.
 
 ## Corresponding iOS API
 

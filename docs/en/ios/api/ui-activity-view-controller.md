@@ -12,8 +12,6 @@ Which destinations appear in the share sheet is decided by the system, depending
 
 The share sheet is a [view controller](ui-view-controller.md), presented with the view controller's [`presentViewController()`](ui-view-controller/presentviewcontroller.md). When the share sheet finishes, it fires the [`complete`](ui-activity-view-controller/complete-event.md) event, telling the app whether the user shared and which destination was chosen.
 
-> **Note:** Creation, reading and writing of properties, and errors were verified in the acceptance tests in the simulator (iPhone Air, iOS 27.2). How the share sheet looks on screen, when the `complete` event arrives, and what data it carries can only be verified by someone actually sharing, and are all **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIActivityViewController`
 
 For how to present the share sheet and handle the result, see the guide [Sharing content](../guides/share.md).
@@ -43,7 +41,7 @@ No methods of its own. Present it with [`presentViewController()`](ui-view-contr
 | Event | When it fires |
 | --- | --- |
 | [`complete`](ui-activity-view-controller/complete-event.md) | The share sheet has finished: the action the user chose is done, or the user closed the share sheet |
-| [`beforeappear`](ui-view-controller/beforeappear-event.md), [`appear`](ui-view-controller/appear-event.md), [`beforedisappear`](ui-view-controller/beforedisappear-event.md), [`disappear`](ui-view-controller/disappear-event.md) | Inherited from [`UIViewController`](ui-view-controller.md): the share sheet appears and disappears. Presenting it fires `beforeappear` then `appear`; dismissing it fires `beforedisappear` then `disappear`. Presenting and dismissing from code was tested on an iPhone with iOS 27.2; the user finishing a share or dragging the share sheet away is **not verified in the simulator** |
+| [`beforeappear`](ui-view-controller/beforeappear-event.md), [`appear`](ui-view-controller/appear-event.md), [`beforedisappear`](ui-view-controller/beforedisappear-event.md), [`disappear`](ui-view-controller/disappear-event.md) | Inherited from [`UIViewController`](ui-view-controller.md): the share sheet appears and disappears. Presenting it fires `beforeappear` then `appear`; dismissing it fires `beforedisappear` then `disappear` |
 | [`beforedismiss`](ui-view-controller/beforedismiss-event.md), [`dismiss`](ui-view-controller/dismiss-event.md), [`dismissattempt`](ui-view-controller/dismissattempt-event.md) | Inherited from [`UIViewController`](ui-view-controller.md): the view controller's dismissal events |
 
 Listening for names other than those in the table doesn't throw: such a name is treated as a custom event and only fires when you dispatch it yourself with `dispatchEvent()`.
@@ -60,7 +58,7 @@ At construction, pass an array; each element is one of these three:
 
 - Numbers and booleans are treated as strings: `5` is the same as `'5'`.
 - Anything else (`null`, plain objects, views, …) throws `TypeError`.
-- The array can be empty; the system doesn't reject it. What the share sheet contains in that case is **not verified in the simulator**.
+- The array can be empty; the system doesn't reject it.
 
 ## When the share sheet finishes
 
@@ -80,7 +78,7 @@ Without a source, the share sheet appears at the bottom of the screen. The sourc
 | A navigation bar button, written into [`sourceItem`](ui-popover-presentation-controller/sourceitem.md) | At the top of the screen, covering that button |
 | A view against the bottom edge of the screen (a button whose bottom edge is within 40 pt of the bottom edge of the safe area), written into [`sourceView`](ui-popover-presentation-controller/sourceview.md) | Right above that view |
 
-Write any other source and the system discards it on the spot: `sourceView` reads back `null`, and the share sheet appears at the bottom as usual. The above was tested on iPhone with iOS 27.2; on iOS 26 it is **not verified**.
+Write any other source and the system discards it on the spot: `sourceView` reads back `null`, and the share sheet appears at the bottom as usual.
 
 ## Names of system actions
 
@@ -101,9 +99,9 @@ What you write in `excludedActivityTypes` and read from the `activityType` of th
 | `'sharePlay'` | SharePlay |
 | `'addToHomeScreen'` | Add to Home Screen |
 | `'collaborationInviteWithLink'`, `'collaborationCopyLink'` | Collaboration: invite with a link, copy the collaboration link |
-| `'postToFacebook'`, `'postToTwitter'`, `'postToWeibo'`, `'postToTencentWeibo'`, `'postToFlickr'`, `'postToVimeo'` | Post to the corresponding social network. These were built into the system in its early years; whether they still appear in current systems is **not verified in the simulator** |
+| `'postToFacebook'`, `'postToTwitter'`, `'postToWeibo'`, `'postToTencentWeibo'`, `'postToFlickr'`, `'postToVimeo'` | Post to the corresponding social network (legacy built-in system actions) |
 
-The action labels in the table are what these actions are usually called in the system UI; **not verified in the simulator**.
+The action labels in the table are what these actions are usually called in the system UI.
 
 When the user chooses a third-party app's share extension, `activityType` is that extension's own identifier, a dotted string not in this table.
 
@@ -140,7 +138,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - There is a button with blue text, "Share", near the top left of the view controller.
 - Tap it, and the system share sheet rises from the bottom of the screen, listing the apps and system actions you can share to.

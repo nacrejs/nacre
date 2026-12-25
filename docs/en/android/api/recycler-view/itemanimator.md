@@ -14,9 +14,9 @@ A [`DefaultItemAnimator`](../default-item-animator.md), a [`RecyclerViewItemAnim
 - Readable: yes.
 - Writable: yes. It can be written while the view is free. `undefined` is the same as `null`.
 - Default: a `DefaultItemAnimator` of this list's own, with all the durations at their defaults. It is created on the first read, and every later read returns the same one.
-- Writing `null`: there is no animation when items are added, removed, or moved, and the items appear directly at their new positions. The effect on screen is **not verified on a device**.
+- Writing `null`: there is no animation when items are added, removed, or moved, and the items appear directly at their new positions.
 - One `DefaultItemAnimator` can be used by several lists at once. When you change its durations, every list that uses it follows the new durations.
-- What the animation looks like: an added item fades in, and the other items move to their new positions. This was seen on a Pixel 6 (Android 17) with the durations set to 5 times. How a removed item looks on screen is **not verified on a device**.
+- What the animation looks like: an added item fades in, and the other items move to their new positions. This was seen on a Pixel 6 (Android 17) with the durations set to 5 times.
 
 ### Invalid values
 

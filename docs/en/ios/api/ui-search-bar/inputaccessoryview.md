@@ -35,7 +35,7 @@ bar.sizeToFit();
 search.inputAccessoryView = bar;
 ```
 
-**Effect**: When the keyboard appears, a toolbar sits above it with Done at the right end. Tapping it hides the keyboard. **Not verified in the simulator.**
+**Effect**: When the keyboard appears, a toolbar sits above it with Done at the right end. Tapping it hides the keyboard.
 
 ## Corresponding iOS API
 

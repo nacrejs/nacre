@@ -33,7 +33,7 @@ title.typeface = bold;
 console.log(title.typeface === bold);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，标题用系统默认字体族的粗体显示。屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `true`。放进页面后，标题用系统默认字体族的粗体显示。
 
 ```js
 const code = new TextView();

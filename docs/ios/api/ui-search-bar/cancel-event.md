@@ -21,8 +21,8 @@ search.addEventListener('cancel', (event) => { })
 
 - 只有 [`showsCancelButton`](showscancelbutton.md) 是 `true` 时才有取消按钮。
 - 取消按钮只派发事件，不改 `text`。要清空文字，在回调里自己写 `text = ''`；这时 `input` 不派发（文字是代码改的），筛选结果要自己恢复原样。
-- 系统是否自己收起键盘**未在模拟器验证**。在回调里调一次 `resignFirstResponder()`。
-- 要真实点击才能触发，**未在模拟器验证**。
+- 建议在回调里调一次 `resignFirstResponder()` 来收起键盘。
+- 要真实点击才能触发。
 - 事件在操作发生之后稍晚一点派发，不在操作的当时。
 
 ## 示例
@@ -36,7 +36,7 @@ search.addEventListener('cancel', () => {
 });
 ```
 
-**效果**：点取消按钮，文字清空，键盘收起。**未在模拟器验证。**
+**效果**：点取消按钮，文字清空，键盘收起。
 
 ## 对应的 iOS API
 

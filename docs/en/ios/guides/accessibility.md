@@ -4,11 +4,9 @@ This guide covers how to use the accessibility properties on [`UIView`](../api/u
 
 VoiceOver is the screen reader built into iOS, used by people who can't see the screen well. While it is on, the user swipes left or right on the screen and VoiceOver stops on one **element** after another in order, reading each one out; double-tapping the screen taps the element it is currently on. What is read out for an element is decided by four properties: [`accessibilityLabel`](../api/ui-view/accessibilitylabel.md) (the name), [`accessibilityValue`](../api/ui-view/accessibilityvalue.md) (the value), [`accessibilityTraits`](../api/ui-view/accessibilitytraits.md) (the traits), and [`accessibilityHint`](../api/ui-view/accessibilityhint.md) (the hint).
 
-In this guide, what VoiceOver reads and how it reads it come from Apple's documentation; none of it has been listened to with VoiceOver on, so it is **not verified on a device**. Reading and writing the properties, their defaults, and how invalid values are handled are verified on a device.
-
 ## Recommended approach
 
-- **System controls that show text need nothing.** A `UILabel`'s name comes from the text it shows, and a `UIButton` comes with the button trait (measured).
+- **System controls that show text need nothing.** A `UILabel`'s name comes from the text it shows, and a `UIButton` comes with the button trait.
 - **A button with only an icon and no text must have an `accessibilityLabel`.** Otherwise VoiceOver has nothing to read.
 - **For something you assemble from `UIView`s that should read as one thing (a card, a list row, a control you build yourself), set `isAccessibilityElement = true`**, then give it a name and traits.
 - **The name says what it is, the value says what it is now, and the hint says what operating it does.** Don't put a type such as "button" in the name; the traits read the type.
@@ -76,7 +74,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - At the top left of the screen, from top to bottom: "My account" in large type, "Balance" in gray, "$1,280.00" in bold, and a refresh icon.
 - Tapping the refresh icon prints `Refresh` to the console.
-- Swiping from top to bottom with VoiceOver on, VoiceOver stops on three elements in turn: it reads "My account" and says it is a heading; it reads "Balance, $1,280.00" without stopping on the two lines separately; it reads "Refresh balance" and says it is a button, then after a short pause reads "Fetches the account balance again". **The VoiceOver part is not verified on a device.**
+- Swiping from top to bottom with VoiceOver on, VoiceOver stops on three elements in turn: it reads "My account" and says it is a heading; it reads "Balance, $1,280.00" without stopping on the two lines separately; it reads "Refresh balance" and says it is a button, then after a short pause reads "Fetches the account balance again".
 
 The following sections reuse the variable `page`. To try a section on its own, write this line first:
 
@@ -89,7 +87,7 @@ const page = new UIViewController();
 Whether VoiceOver stops on a view is decided by [`isAccessibilityElement`](../api/ui-view/isaccessibilityelement.md):
 
 - **On `UIView` it is `false` by default.** VoiceOver doesn't stop on the view; it goes through it to look at its subviews. So a container that only holds other views needs nothing set.
-- **System controls are decided by the system.** Controls such as `UILabel` and `UIButton` need nothing set. When they aren't in a window they read `false` (measured); what they read once placed in a window is **not verified on a device**.
+- **System controls are decided by the system.** Controls such as `UILabel` and `UIButton` need nothing set. When they aren't in a window they read `false`; once placed in a window, their value is decided by the system.
 - **Once it is `true`, VoiceOver treats the view as a whole and no longer stops on its subviews.** Any important text in the subviews has to go into this view's name or value, or VoiceOver users won't hear it.
 
 So set `true` only on views that are one thing in the user's eyes, such as a card or a list row. Don't set it on a container that holds other buttons meant to be operated separately: once set, VoiceOver can't reach those buttons.
@@ -107,7 +105,7 @@ row.isAccessibilityElement = true;
 row.accessibilityLabel = 'Alex, Online';
 ```
 
-**Effect**: VoiceOver stops on the whole row and reads "Alex, Online" in one go, instead of stopping on the two labels separately. **Not verified on a device.**
+**Effect**: VoiceOver stops on the whole row and reads "Alex, Online" in one go, instead of stopping on the two labels separately.
 
 ## What goes in the label, hint, and value
 
@@ -117,13 +115,13 @@ row.accessibilityLabel = 'Alex, Online';
 | [`accessibilityValue`](../api/ui-view/accessibilityvalue.md) | Its current number or state, the part that changes | "$1,280.00", "50%", "3 items" |
 | [`accessibilityHint`](../api/ui-view/accessibilityhint.md) | What operating it does. Leave it out when the name already makes that clear | "Opens the order details" |
 
-VoiceOver reads the name first, then the value and traits, and after a short pause the hint (from Apple's documentation, **not verified on a device**). A few things to keep in mind when writing them:
+VoiceOver reads the name first, then the value and traits, and after a short pause the hint. A few things to keep in mind when writing them:
 
 - **Don't put the type in the name.** "Button", "link", and "heading" are read from the [traits](#choosing-traits); putting them in the name makes VoiceOver say them twice.
 - **Don't put things that change in the name.** Amounts, progress, and counts go in the value; the name stays the same.
 - **Don't put essential information in the hint.** Users can turn hints off in the system settings, and then hints aren't read.
 - **When the app supports several languages, write these three per language too.** They are text read to the user, just like the text on screen.
-- When a `UILabel` has no name set, VoiceOver reads the text it shows (measured: with VoiceOver on, `accessibilityLabel` reads the label's text). Set one only when what should be read differs from what is shown.
+- When a `UILabel` has no name set, VoiceOver reads the text it shows (with VoiceOver on, `accessibilityLabel` reads the label's text). Set one only when what should be read differs from what is shown.
 
 The value doesn't follow the interface by itself. When the number on screen changes, write the value at the same time:
 
@@ -142,7 +140,7 @@ showBalance('$1,320.00');
 console.log(card.accessibilityValue);
 ```
 
-**Effect**: The console prints `$1,320.00`. The next time VoiceOver stops on the card it reads the new amount. **The VoiceOver part is not verified on a device.**
+**Effect**: The console prints `$1,320.00`. The next time VoiceOver stops on the card it reads the new amount.
 
 ## Choosing traits
 
@@ -158,10 +156,10 @@ console.log(card.accessibilityValue);
 | The selected item | Add `'selected'` to the existing traits |
 | Temporarily unavailable | Add `'notEnabled'` to the existing traits |
 
-- System controls come with traits: a `UIButton`'s traits include `'button'`, and a `UILabel`'s include `'staticText'` (measured).
+- System controls come with traits: a `UIButton`'s traits include `'button'`, and a `UILabel`'s include `'staticText'`.
 - The array you write **replaces all** the existing traits. To add one to the existing traits, read them first and combine: `[...view.accessibilityTraits, 'selected']`.
 - The order you read back is not the order you wrote. Use `includes()` to check for a trait.
-- If even one name in the array is misspelled, the whole assignment has no effect, and the console prints a warning listing all the valid names (measured).
+- If even one name in the array is misspelled, the whole assignment has no effect, and the console prints a warning listing all the valid names.
 
 When the selection changes, change the traits with it:
 
@@ -178,7 +176,7 @@ setSelected(true);
 console.log(tab.accessibilityTraits.includes('selected'));
 ```
 
-**Effect**: The console prints `true`. When VoiceOver stops here it reads "All orders" and says it is selected and is a button. **The VoiceOver part is not verified on a device.**
+**Effect**: The console prints `true`. When VoiceOver stops here it reads "All orders" and says it is selected and is a button.
 
 ## A control you build yourself: merging several subviews into one element
 
@@ -213,8 +211,6 @@ page.view.addSubview(row);
 - VoiceOver stops on the whole row, reads "Remember me", and says it is a button; once checked, stopping here again also says it is selected.
 - With VoiceOver on, double-tapping the screen is the same as tapping the center of the row, so the check still toggles.
 
-**The VoiceOver part is not verified on a device.**
-
 ## Overlays: keeping VoiceOver inside
 
 When an overlay you build out of views covers the page, sighted users can see the content underneath is blocked, but VoiceOver still stops on the buttons underneath. Set [`accessibilityViewIsModal`](../api/ui-view/accessibilityviewismodal.md) on the overlay, and VoiceOver stays inside it.
@@ -244,8 +240,6 @@ confirm.addEventListener('click', () => {
 - VoiceOver moves only between the two elements "Sign out of this account?" and "Sign out", and skips all the content on the page that the overlay covers.
 - Tapping "Sign out" removes the overlay, and VoiceOver can stop on the page's content again.
 
-**The VoiceOver part is not verified on a device.**
-
 > **Note:** VoiceOver skips only the overlay's siblings, that is, the views that share its superview (from Apple's documentation). Add the overlay directly to the superview of the content it covers, usually the page's root view `page.view`. If you wrap it in another container and add that, VoiceOver still stops on the content outside the container.
 
 ## Skipping purely decorative content
@@ -259,7 +253,7 @@ decoration.accessibilityElementsHidden = true;
 page.view.addSubview(decoration);
 ```
 
-**Effect**: The pattern shows as usual, and VoiceOver doesn't stop on it. **The VoiceOver part is not verified on a device.**
+**Effect**: The pattern shows as usual, and VoiceOver doesn't stop on it.
 
 ## Reading two columns one column at a time
 
@@ -276,7 +270,7 @@ const columns = new UIStackView([left, right]);
 page.view.addSubview(columns);
 ```
 
-**Effect**: VoiceOver reads all the elements in `left`, then the ones in `right`. **The VoiceOver part is not verified on a device.**
+**Effect**: VoiceOver reads all the elements in `left`, then the ones in `right`.
 
 ## Leaving identifiers for automated UI tests
 

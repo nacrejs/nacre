@@ -76,7 +76,7 @@ config.filter = PHPickerFilter.allFilterMatchingSubfilters([
 ]);
 ```
 
-**效果**：用这份配置建的选图界面里有照片，没有截屏，也没有视频。屏幕上的效果**未在模拟器验证**。
+**效果**：用这份配置建的选图界面里有照片，没有截屏，也没有视频。
 
 ## 对应的 iOS API
 

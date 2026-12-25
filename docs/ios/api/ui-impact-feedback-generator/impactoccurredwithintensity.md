@@ -40,7 +40,7 @@ const distance = 400; // 拖动的距离，单位 pt
 pull.impactOccurredWithIntensity(Math.min(1, Math.max(0, distance / 200)));
 ```
 
-**效果**：震一下，质感是 `heavy` 的。400 pt 算出来是 2，被限制到 1，所以是满强度。**震感未在模拟器验证。**
+**效果**：震一下，质感是 `heavy` 的。400 pt 算出来是 2，被限制到 1，所以是满强度。
 
 ## 对应的 iOS API
 

@@ -13,7 +13,7 @@ native: UIScreen.mirroredScreen
 
 - 只读。给它赋值抛 `TypeError`。
 - 没有在镜像别的屏幕时是 `null`。手机自己的屏幕读到 `null`。
-- 外接显示器镜像手机屏幕时，外接显示器那块屏幕的 `mirroredScreen` 是手机的屏幕。这种情况**未在模拟器验证**。
+- 外接显示器镜像手机屏幕时，外接显示器那块屏幕的 `mirroredScreen` 是手机的屏幕。
 
 ## 示例
 

@@ -33,8 +33,6 @@ clearStorageData([options])
 | `'filesystem'` | 网页用文件系统接口存的文件 |
 | `'shadercache'` | 什么都不清。iOS 上没有对应的东西，认这个名字是为了从 Electron 搬过来的代码不报错 |
 
-验证过的只有 `'cookies'` 和 `'localstorage'`，其余几类**未在模拟器验证**。
-
 **`options.origin`** <small>可选</small>
 
 字符串，只清这个站点的，写成 `'https://shop.my.app'`。不给就是整个分区。

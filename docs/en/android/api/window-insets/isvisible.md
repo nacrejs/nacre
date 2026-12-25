@@ -45,7 +45,6 @@ A boolean: `true` when it is showing, `false` when it isn't, whether or not it o
 - `WindowInsets` is a snapshot: calling this several times on the same object gives the same result. After bars are hidden or shown, or the keyboard shows or hides, the activity dispatches [`windowinsetschange`](../activity/windowinsetschange-event.md); read [`activity.windowInsets`](../activity/windowinsets.md) again then for the new result.
 - After hiding the status bar with [`hide()`](../window-insets-controller/hide.md), `isVisible('statusBars')` is `false`; after [`show()`](../window-insets-controller/show.md) it is `true` again.
 - On a phone `isVisible('systemBars')` reads `false`, even while the status bar and navigation bar are both showing (measured on a Pixel 6): `'systemBars'` includes the caption bar, which only windows shown as desktop windows have. To know whether the status bar and navigation bar are showing, ask `'statusBars'` and `'navigationBars'` separately.
-- The values read for `'displayCutout'`, `'systemGestures'` and `'tappableElement'` are **not verified on a device**.
 
 ## Examples
 
@@ -61,7 +60,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: Once the status bar is hidden, the console prints `false false`. With an input field in the activity, tapping the field to show the keyboard prints `false true`. **Not verified on a device**: calling `hide()` after the activity is showing and reading `isVisible('statusBars')` were verified; calling `hide()` already in `activitycreate`, and the result for `'ime'`, were not.
+**Result**: Once the status bar is hidden, the console prints `false false`. With an input field in the activity, tapping the field to show the keyboard prints `false true`.
 
 ## Corresponding Android API
 

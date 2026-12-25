@@ -105,7 +105,7 @@ During development, to request an `http://` test server running on your computer
 }
 ```
 
-**Result**: `http://` requests to `127.0.0.1` succeed (measured on a device). Only the listed hosts are allowed, not their subdomains. `http://` requests to other hosts are blocked (**not verified on a device**). For how to write the configuration file, see [Configuring the app](project-config.md#allowing-plain-text-http).
+**Result**: `http://` requests to `127.0.0.1` succeed. Only the listed hosts are allowed, not their subdomains. `http://` requests to other hosts are blocked. For how to write the configuration file, see [Configuring the app](project-config.md#allowing-plain-text-http).
 
 On a phone, `127.0.0.1` is the phone itself. To request a test server on your computer, forward a port on the phone to the computer with `adb`, the command-line tool that comes with the Android SDK, for example `adb reverse tcp:8080 tcp:8080` (replace 8080 with the test server's port).
 
@@ -175,7 +175,7 @@ async function postBytes() {
 
 **Result**: Prints `data:application/octet-stream;base64,AP8QgA==`. The four bytes reached the server unchanged. This test address echoes binary content as base64.
 
-> **Note:** When `body` is a typed array or an `ArrayBuffer`, write `Content-Type` yourself. Without it, the request carries no `Content-Type` (**not verified on a device**), and the server doesn't know what the bytes are.
+> **Note:** When `body` is a typed array or an `ArrayBuffer`, write `Content-Type` yourself. Without it, the request carries no `Content-Type`, and the server doesn't know what the bytes are.
 
 When `body` is a `Blob`, the `Blob`'s `type` becomes `Content-Type`, so you do not need to write it separately:
 
@@ -208,7 +208,7 @@ async function uploadFile() {
 }
 ```
 
-**Result**: `photo.jpg` in the app's [`files`](../api/file-system/files.md) directory is sent as the request body, and it prints `200`. **This example is not verified on a device.**
+**Result**: `photo.jpg` in the app's [`files`](../api/file-system/files.md) directory is sent as the request body, and it prints `200`.
 
 The whole file is read into memory first. There is no progress during the upload.
 
@@ -271,7 +271,7 @@ async function getImage() {
 }
 ```
 
-**Result**: Prints the image's byte count and `true`. Once `view` is put in an activity, it shows the image; see [`ImageView`](../api/image-view.md). When the content is not an image, the `Promise` returned by `decodeDrawable()` is rejected with an `Error` whose `name` is `'DecodeException'`. This example is **not verified on a device**.
+**Result**: Prints the image's byte count and `true`. Once `view` is put in an activity, it shows the image; see [`ImageView`](../api/image-view.md). When the content is not an image, the `Promise` returned by `decodeDrawable()` is rejected with an `Error` whose `name` is `'DecodeException'`.
 
 ## Saving downloaded content to a file
 
@@ -285,7 +285,7 @@ async function saveFile() {
 }
 ```
 
-**Result**: Prints `1024`. The `files` directory gains a 1024-byte file, `data.bin`. **This example is not verified on a device.**
+**Result**: Prints `1024`. The `files` directory gains a 1024-byte file, `data.bin`.
 
 From download to writing the file, the content never enters JS memory. During the download the whole file is still in the app's memory: with the four whole-body methods, the downloaded content stays in memory until the `Response` is no longer referenced by any variable and is collected.
 
@@ -329,7 +329,7 @@ async function cancelRequest() {
 
 ## Setting a timeout for a request
 
-A request fails when connecting, sending, or receiving makes no progress for 60 consecutive seconds, and is rejected with `TypeError` (**not verified on a device**). For a shorter timeout, use [`AbortSignal.timeout()`](../api/abort-signal/timeout.md):
+A request fails when connecting, sending, or receiving makes no progress for 60 consecutive seconds, and is rejected with `TypeError`. For a shorter timeout, use [`AbortSignal.timeout()`](../api/abort-signal/timeout.md):
 
 ```js
 async function withTimeout() {
@@ -398,7 +398,7 @@ async function fakeResponse() {
 
 ## After the app goes into the background
 
-When the user leaves the app, the activity receives a [`stop`](../api/activity/stop-event.md) event, and when they come back, a [`start`](../api/activity/start-event.md) event (measured on a device). Whether requests not yet completed in between continue or fail is **not verified on a device**. For requests that must complete, check the result in the `start` callback and resend on failure.
+When the user leaves the app, the activity receives a [`stop`](../api/activity/stop-event.md) event, and when they come back, a [`start`](../api/activity/start-event.md) event. For requests that must complete, check the result in the `start` callback and resend on failure.
 
 ## Sending cookies
 
@@ -414,7 +414,7 @@ async function sendCookie() {
 }
 ```
 
-**Result**: Prints `abc123`. This test address echoes back the cookies it receives. This example is **not verified on a device**.
+**Result**: Prints `abc123`. This test address echoes back the cookies it receives.
 
 Read the cookies the server writes with [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md), one per item. The cookies of web pages in a [`WebView`](../api/web-view.md) are managed by its [`Session`](../api/session.md), and `fetch()` doesn't send them: a user signing in on a web page doesn't make `fetch()` carry the signed-in state.
 

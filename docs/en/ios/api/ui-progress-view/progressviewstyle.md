@@ -19,7 +19,6 @@ A string, one of the following:
 - Readable and writable.
 - Defaults to `'default'`.
 - When the style changes, the height of `frame` immediately becomes the new style's height. Switching from `'bar'` back to `'default'` returns the height to 4 pt.
-- The color difference between the two styles on screen is **not verified in the simulator**.
 - There is no change event. Only the app's own code changes it.
 
 ### Invalid values

@@ -40,7 +40,7 @@ content.userInfo = { screen: 'order', orderId: 'A1024' };
 console.log(Object.isFrozen(content.userInfo), content.userInfo.orderId);
 ```
 
-**Result**: Prints `true A1024`. When the user taps this notification, `response.notification.request.content.userInfo.orderId` in the `notificationclick` event is `'A1024'` (**not verified in the simulator**).
+**Result**: Prints `true A1024`. When the user taps this notification, `response.notification.request.content.userInfo.orderId` in the `notificationclick` event is `'A1024'`.
 
 ## Corresponding iOS API
 

@@ -17,7 +17,7 @@ view.addEventListener('touchmove', (event) => { })
 
 一个 [`MotionEvent`](../motion-event.md)：
 
-- [`pointers`](../motion-event/pointers.md)：每根手指现在的位置，相对这个视图，单位 [dp](../units.md)。手指移出视图后照样相对这个视图，可能是负数或大于视图的宽高，这一点**未在真机验证**。
+- [`pointers`](../motion-event/pointers.md)：每根手指现在的位置，相对这个视图，单位 [dp](../units.md)。手指移出视图后照样相对这个视图，可能是负数或大于视图的宽高。
 - [`actionIndex`](../motion-event/actionindex.md)：`null`。
 - [`history`](../motion-event/history.md)：上一个事件之后、这个事件之前的采样，从早到晚。手指移动时系统把几个采样攒成一个事件，要画出平滑的轨迹就把它们也用上。
 - [`downTime`](../motion-event/downtime.md)、[`eventTime`](../motion-event/eventtime.md)：毫秒，和 `performance.now()` 是同一个钟。

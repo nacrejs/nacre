@@ -99,7 +99,7 @@ main.js(17,41): error TS2820: Type '"centerVerticall"' is not assignable to type
 
 ## 用 Android Studio
 
-也可以用 Android Studio 打开 `android/` 目录，在顶上选连着的手机，点运行。Android Studio 编的是同一个 Gradle 工程。改了 JS 之后，先跑 `npx nacre generate` 把新的 JS 拷进 `android/`，再在 Android Studio 里运行。**未在真机验证。**
+也可以用 Android Studio 打开 `android/` 目录，在顶上选连着的手机，点运行。Android Studio 编的是同一个 Gradle 工程。改了 JS 之后，先跑 `npx nacre generate` 把新的 JS 拷进 `android/`，再在 Android Studio 里运行。
 
 ## 项目里每样东西是什么
 
@@ -187,8 +187,6 @@ nacre.signing.keyPassword=密钥的密码
 ```
 nacre: release signing needs all of nacre.signing.storeFile, nacre.signing.storePassword, nacre.signing.keyAlias, nacre.signing.keyPassword; missing nacre.signing.keyPassword
 ```
-
-上架 Google Play 用的 AAB 包（`./gradlew bundleRelease`）**未验证**。
 
 **带上第三方声明。** 运行时里编进了第三方的库，它依赖的库也打进你的 App，你的 App 就也在分发这些代码。它们的许可要求分发时附上声明，全文在 `node_modules/@nacrejs/android/THIRD-PARTY-NOTICES.md`。通常的做法是在 App 里放一个「开源许可」页，把它显示出来。
 

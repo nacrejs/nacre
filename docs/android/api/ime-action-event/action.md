@@ -13,7 +13,7 @@ native: "android.widget.TextView.OnEditorActionListener#onEditorAction"
 
 - 只读。给它赋值抛 `TypeError`。
 - 按屏幕键盘上的动作键时，是这个键的动作，也就是输入框的 `imeAction`。输入框有焦点时改了 `imeAction`，按下去报的是新的值。
-- 按硬件键盘的回车键时：多行的输入框上是 `'unspecified'`；单行的输入框上是输入框的 `imeAction`，**未在真机验证**。
+- 按硬件键盘的回车键时：多行的输入框上是 `'unspecified'`；单行的输入框上是输入框的 `imeAction`。
 - 用 [`new`](constructor.md) 创建时没给，是 `'unspecified'`。
 
 ## 示例

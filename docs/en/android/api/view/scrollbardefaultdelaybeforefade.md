@@ -32,7 +32,7 @@ scroller.isScrollbarFadingEnabled = true;
 scroller.scrollBarDefaultDelayBeforeFade = 1500;
 ```
 
-**Effect**: After `scroller` is in an activity, the scroll bar starts to fade only 1.5 seconds after scrolling stops. **Not verified on a device.**
+**Effect**: After `scroller` is in an activity, the scroll bar starts to fade only 1.5 seconds after scrolling stops.
 
 ## Corresponding Android API
 

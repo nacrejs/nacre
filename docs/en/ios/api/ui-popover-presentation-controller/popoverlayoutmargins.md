@@ -14,7 +14,6 @@ A [`UIEdgeInsets`](../ui-edge-insets.md); all four fields are in [pt](../units.m
 - Readable and writable. On write it also accepts a plain object with the four fields `top`, `left`, `bottom`, and `right`; it always reads back as a `UIEdgeInsets`.
 - The default is given by the system.
 - The system always keeps clear of the status bar, so you don't need to account for it.
-- The effect on screen after writing it is **not verified**.
 - No event fires when it changes: only the App itself can change it.
 
 ### Invalid values

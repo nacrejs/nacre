@@ -19,7 +19,6 @@ A string, one of the following:
 
 - Readable and writable.
 - The default is `'default'`.
-- The effect of each value is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ const field = new UITextField();
 field.spellCheckingType = 'no';
 ```
 
-**Effect**: Misspelled words are not underlined in red. **Not verified in the simulator.**
+**Effect**: Misspelled words are not underlined in red.
 
 ## Corresponding iOS API
 

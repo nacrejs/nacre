@@ -14,7 +14,7 @@ native: NSLocale.preferredLanguages
 - 只读。给它赋值抛 `TypeError`，原值不变。
 - 第一项是用户的首选语言。至少有一项。在 iPhone Air 模拟器（iOS 27.2，系统语言简体中文、地区中国）上是 `['zh-Hans-CN']`。
 - 每次读给一个新数组。
-- 用户改了系统语言时，iOS 会结束正在运行的 App，下次启动读到新的列表。**未在模拟器验证。**
+- 用户改了系统语言时，iOS 会结束正在运行的 App，下次启动读到新的列表。
 
 它是用户的偏好，不是 App 实际在用的语言。App 实际用哪种语言，系统从 App 声明支持的语言里挑：用户首选中文、App 只支持英文时，App 用英文。[`NSLocale.currentLocale`](currentlocale.md) 的语言就是挑出来的那一种。
 

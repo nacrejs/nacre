@@ -17,7 +17,6 @@ native: "android.widget.TextView#setPaintFlags"
 - `true`：每一行文字的中间横穿一条线。
 - `false`：没有删除线。
 - 可以和 [`isUnderlineText`](isunderlinetext.md) 同时是 `true`。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -33,7 +32,7 @@ oldPrice.isStrikeThruText = true;
 console.log(oldPrice.isStrikeThruText);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，灰色的原价中间有一条删除线。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，灰色的原价中间有一条删除线。
 
 ## 对应的 Android API
 

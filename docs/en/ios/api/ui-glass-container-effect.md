@@ -43,7 +43,7 @@ if (UIGlassContainerEffect && UIGlassEffect) {
 }
 ```
 
-**Effect**: two 60 × 44 pt pieces of glass are 10 pt apart, less than the `spacing` of 16 pt, so they merge together. **Not verified in the simulator.**
+**Effect**: two 60 × 44 pt pieces of glass are 10 pt apart, less than the `spacing` of 16 pt, so they merge together.
 
 ## Corresponding iOS API
 

@@ -36,8 +36,6 @@ In this case `name` is one of the following:
 | `'PasscodeNotSetError'` | The device has no passcode set |
 | `'InvalidContextError'` | `invalidate()` has been called on this object |
 
-`BiometryNotEnrolledError` and `InvalidContextError` are verified in the simulator. The other three are listed from the system headers and are **not verified in the simulator**.
-
 ### Exceptions
 
 **`TypeError`**

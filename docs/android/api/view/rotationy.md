@@ -17,7 +17,6 @@ native: "android.view.View#setRotationY"
 - 透视的强弱由 [`cameraDistance`](cameradistance.md) 决定：距离越小，近大远小越明显。
 - 只改视图画出来的样子，不改排版。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 转的方向和屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ card.addEventListener('click', async () => {
 });
 ```
 
-**效果**：点一下 `card`，它左右翻过去，翻到侧面时换成另一面的文字，再翻回正对屏幕。**未在真机验证。**
+**效果**：点一下 `card`，它左右翻过去，翻到侧面时换成另一面的文字，再翻回正对屏幕。
 
 ## 对应的 Android API
 

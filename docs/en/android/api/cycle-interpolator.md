@@ -43,7 +43,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, "Wrong password" shakes left and right 3 times, each time 12 dp away from its position, and finally returns to its position. **Not verified on a device.**
+**Effect**: After the activity appears, "Wrong password" shakes left and right 3 times, each time 12 dp away from its position, and finally returns to its position.
 
 ## Corresponding Android API
 

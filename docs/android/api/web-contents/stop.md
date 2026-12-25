@@ -21,7 +21,7 @@ stop()
 
 无（`undefined`）。
 
-还没完成的 [`loadURL()`](loadurl.md) 或 [`loadFile()`](loadfile.md)，`Promise` 以 `DOMException` 拒绝，`name` 是 `'AbortError'`。被停掉的这一次加载不派发 [`did-finish-load`](did-finish-load-event.md)，派发 [`did-stop-loading`](did-stop-loading-event.md)（**未在真机验证**）。没有正在进行的加载时什么都不做。
+还没完成的 [`loadURL()`](loadurl.md) 或 [`loadFile()`](loadfile.md)，`Promise` 以 `DOMException` 拒绝，`name` 是 `'AbortError'`。被停掉的这一次加载不派发 [`did-finish-load`](did-finish-load-event.md)，派发 [`did-stop-loading`](did-stop-loading-event.md)。没有正在进行的加载时什么都不做。
 
 ### 异常
 

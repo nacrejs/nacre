@@ -33,8 +33,6 @@ An array of strings; clears only these kinds. Omitted means everything, caches i
 | `'filesystem'` | Files the page stored with the file system APIs |
 | `'shadercache'` | Nothing. iOS has no equivalent; the name is accepted so code ported from Electron doesn't throw |
 
-Only `'cookies'` and `'localstorage'` have been verified; the other kinds are **not verified in the simulator**.
-
 **`options.origin`** <small>optional</small>
 
 A string; clears only this site's data, written as `'https://shop.my.app'`. Omitted means the whole partition.

@@ -42,7 +42,7 @@ divider.background = new ColorDrawable('#dddddd');
 console.log(divider.activity, divider instanceof EventTarget);
 ```
 
-**结果**：控制台输出 `null true`。放进竖排的 `LinearLayout` 之后，`divider` 是一条横跨父视图、1 dp 高的浅灰线。屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `null true`。放进竖排的 `LinearLayout` 之后，`divider` 是一条横跨父视图、1 dp 高的浅灰线。
 
 ## 对应的 Android API
 

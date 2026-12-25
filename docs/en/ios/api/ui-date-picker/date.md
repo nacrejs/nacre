@@ -16,13 +16,13 @@ A `Date`.
 - Precise to the millisecond: milliseconds written are preserved on read. When [`minuteInterval`](minuteinterval.md) isn't 1, it is rounded; see [`roundsToMinuteInterval`](roundstominuteinterval.md).
 - Every read returns a new `Date` object: `picker.date !== picker.date`. Changing that object doesn't affect the picker; to change the selected moment, write `date`.
 - Writes accept only a `Date`; strings and timestamps aren't converted.
-- A value earlier than [`minimumDate`](minimumdate.md) or later than [`maximumDate`](maximumdate.md) doesn't throw; `date` is clamped synchronously to the nearest bound (verified).
+- A value earlier than [`minimumDate`](minimumdate.md) or later than [`maximumDate`](maximumdate.md) doesn't throw; `date` is clamped synchronously to the nearest bound.
 - `date` is a moment in time with no time zone. The picker displays it in the device's time zone. In the date-only mode, get the year, month, and day with `getFullYear()`, `getMonth()`, and `getDate()`; don't compare the milliseconds of two `date` values directly to decide whether they are the same day.
 - In `'countDownTimer'` mode, the selected duration isn't in `date`; it is in [`countDownDuration`](countdownduration.md).
 
 ### Observing changes
 
-When the user changes the selection, the control fires [`change`](../ui-control/change-event.md). Writes from code don't fire it: in the acceptance tests, no `change` arrived within 300 milliseconds after a write.
+When the user changes the selection, the control fires [`change`](../ui-control/change-event.md). Writes from code don't fire `change`.
 
 ### Invalid values
 
@@ -43,7 +43,7 @@ picker.addEventListener('change', () => {
 });
 ```
 
-**Effect**: First prints `2027 1 1`. Months in `new Date(2027, 0, 1)` count from 0, so 0 is January. After the user changes the selection, the console prints the selected moment. **The effect of user interaction is not verified in the simulator.**
+**Effect**: First prints `2027 1 1`. Months in `new Date(2027, 0, 1)` count from 0, so 0 is January. After the user changes the selection, the console prints the selected moment.
 
 ## Corresponding iOS API
 

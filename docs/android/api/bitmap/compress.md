@@ -67,7 +67,7 @@ Android 编码失败：`compress: the bitmap could not be encoded`，没有上�
 ## 说明
 
 - 编码在后台进行，等待时界面照常响应。大图要编一会儿：在 Pixel 6（Android 17）上，4000 × 3000 的照片编成 JPEG 要 260–290 毫秒，编成 PNG 要 2.4 秒左右。存照片推荐用 `'jpeg'`。
-- 带透明度的图要保留透明度，用 `'png'`、`'webpLossy'` 或 `'webpLossless'`。存成 `'jpeg'` 之后原来透明的地方是什么颜色，**未在真机验证**。
+- 带透明度的图要保留透明度，用 `'png'`、`'webpLossy'` 或 `'webpLossless'`。
 - 显存里的图（[`config`](config.md) 是 `'hardware'`）也能编码。
 - 返回的 `Promise` 落定之前，这张图的 [`recycle()`](recycle.md) 抛 `InvalidStateError`。
 - 得到的 `Blob` 可以直接交给 [`application.fileSystem.writeBytes()`](../file-system/writebytes.md) 存成文件，也可以当 [`fetch()`](../fetch.md) 的 `body` 上传，还可以交给 [`AImageDecoder.decodeBitmap()`](../a-image-decoder/decodebitmap.md) 解回来。

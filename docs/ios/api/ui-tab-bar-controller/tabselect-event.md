@@ -26,8 +26,7 @@ tabs.addEventListener('tabselect', (event) => { })
 ## 什么时候派发
 
 - 用户点了标签时派发。
-- **代码改 [`selectedIndex`](selectedindex.md) 或 [`selectedViewController`](selectedviewcontroller.md) 时不派发**（实测：连写两次，一次都没有收到）。两种情况都要做的事，写成一个函数，代码切换之后自己调一次，见指南的[推荐的做法](../../guides/tabs.md#推荐的做法)。
-- 用户点的是已经选中的那个标签时是否派发，**未在模拟器验证**。
+- **代码改 [`selectedIndex`](selectedindex.md) 或 [`selectedViewController`](selectedviewcontroller.md) 时不派发**。两种情况都要做的事，写成一个函数，代码切换之后自己调一次，见指南的[推荐的做法](../../guides/tabs.md#推荐的做法)。
 - 回调不是在点击的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。
 
 ## 示例

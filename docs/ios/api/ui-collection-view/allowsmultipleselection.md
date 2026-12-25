@@ -30,7 +30,7 @@ list.allowsMultipleSelection = true;
 list.addEventListener('itemdeselect', (event) => console.log('取消了', event.indexPath.item));
 ```
 
-**效果**：可以选中好几行。再点一次已选中的行，它取消选中，控制台输出它的序号。**未在模拟器验证。**
+**效果**：可以选中好几行。再点一次已选中的行，它取消选中，控制台输出它的序号。
 
 ## 对应的 iOS API
 

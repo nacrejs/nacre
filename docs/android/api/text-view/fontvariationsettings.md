@@ -44,7 +44,7 @@ heading.fontVariationSettings = "'wght' 900";
 console.log(heading.fontVariationSettings);
 ```
 
-**结果**：控制台输出 `'wght' 900`。放进页面后，在 Pixel 6（Android 17）上系统默认的字体变粗，整行文字比没写时宽。笔画粗细在屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `'wght' 900`。放进页面后，在 Pixel 6（Android 17）上系统默认的字体变粗，整行文字比没写时宽。
 
 ```js
 const label = new TextView();

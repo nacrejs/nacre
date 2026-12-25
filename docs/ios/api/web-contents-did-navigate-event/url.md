@@ -9,7 +9,7 @@ native: WebContentsDidNavigateEvent.url
 
 ## 值
 
-字符串。服务器重定向过的，是重定向之后的地址。**未在模拟器验证。**
+字符串。服务器重定向过的，是重定向之后的地址。
 
 - 只读。给它赋值抛 `TypeError`。
 - 用 [`new`](constructor.md) 创建时没给，是 空串。
@@ -24,7 +24,7 @@ contents.addEventListener('did-navigate', (e) => {
 contents.loadURL('https://example.com');
 ```
 
-**效果**：网页加载出来后，输出 `现在在 https://example.com/`。**未在模拟器验证。**
+**效果**：网页加载出来后，输出 `现在在 https://example.com/`。
 
 ## 对应的 iOS API
 

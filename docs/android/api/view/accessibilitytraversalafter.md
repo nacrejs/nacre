@@ -17,7 +17,6 @@ native: "android.view.View#setAccessibilityTraversalAfter"
 - 可写：是。视图自由时也能写，被指向的视图也可以是自由的。
 - 默认值：`null`，按默认顺序。
 - 两个视图在同一个页面里才生效。被指向的视图不在这个页面上时不报错，也不起作用。
-- 读屏实际的顺序**未在真机验证**。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ answer.accessibilityTraversalAfter = question;
 console.log(answer.accessibilityTraversalAfter === question);
 ```
 
-**结果**：控制台输出 `true`。两个视图放进同一个页面后，读屏先念「是否开启通知？」，再念「已开启」。念的顺序**未在真机验证**。
+**结果**：控制台输出 `true`。两个视图放进同一个页面后，读屏先念「是否开启通知？」，再念「已开启」。
 
 ## 对应的 Android API
 

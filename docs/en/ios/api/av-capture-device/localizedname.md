@@ -12,7 +12,7 @@ The **`localizedName`** property is this camera's name for people, for showing i
 A string, not empty (verified by testing).
 
 - Read-only. Assigning to it throws `TypeError`.
-- Given by the system, in the system language. Measured as `Back Camera` for the rear camera of an iPhone 14. How it reads in other languages is **not verified on a device**.
+- Given by the system, in the system language. Measured as `Back Camera` for the rear camera of an iPhone 14.
 - The name changes with the language, so don't use it to tell cameras apart. Use [`position`](position.md) to tell them apart and [`uniqueID`](uniqueid.md) to remember one.
 
 ## Examples

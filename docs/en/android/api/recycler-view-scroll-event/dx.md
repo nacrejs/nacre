@@ -13,7 +13,7 @@ A number, which can be fractional or negative.
 
 - Read-only. Assigning to it throws `TypeError`.
 - It is the distance this time, not where the list ended up. To know how far it has scrolled in total, read the list's [`horizontalScrollOffset`](../recycler-view/horizontalscrolloffset.md), or add up each `dx` yourself.
-- The sign is in the same direction as the `dx` of [`scrollBy()`](../recycler-view/scrollby.md). **Not verified on a device.**
+- The sign is in the same direction as the `dx` of [`scrollBy()`](../recycler-view/scrollby.md).
 - It is 0 on a vertical list: on a Pixel 6 (Android 17), the `dx` received after `scrollBy(0, 320)` on a vertical list was `0`.
 - When the system has finished a layout pass and the visible range changed, the list also dispatches a `scroll`, and then `dx` and `dy` are both 0.
 - When created with [`new`](constructor.md) without giving it, it is `0`.

@@ -19,7 +19,6 @@ A string, one of the following:
 
 - Readable and writable.
 - The default is `'default'`.
-- The effect of each value is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ const field = new UITextField();
 field.autocorrectionType = 'no';
 ```
 
-**Effect**: What the user types stays as typed; misspelled words are not replaced. **Not verified in the simulator.**
+**Effect**: What the user types stays as typed; misspelled words are not replaced.
 
 ## Corresponding iOS API
 

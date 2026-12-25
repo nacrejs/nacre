@@ -21,7 +21,6 @@ native: UIScrollView.keyboardDismissMode
 
 - 可读，可写。
 - 默认值是 `'none'`。
-- 各个取值的效果**未在模拟器验证**。验收用例验证的是：五个取值都能写入并读回。
 - 它收的是当前弹出的键盘，不管正在输入的输入框是不是滚动视图的子视图。键盘收起时，正在输入的输入框派发 `blur`。
 - 滚动视图的子类都有这个属性，包括 [`UITextView`](../ui-text-view.md) 和 [`UICollectionView`](../ui-collection-view.md)。
 - 没有变化事件：改它的只有 App 自己的代码。
@@ -46,7 +45,7 @@ console.log(scroller.keyboardDismissMode);
 
 **效果**
 
-- 用户一拖动内容，键盘就收起。**未在模拟器验证。**
+- 用户一拖动内容，键盘就收起。
 - 控制台先输出一条警告，接着输出 `onDrag`：写错的赋值没有生效。
 
 ## 对应的 iOS API

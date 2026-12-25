@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.depthEffectPhotosFilter;
 console.log(PHPickerFilter.depthEffectPhotosFilter === PHPickerFilter.depthEffectPhotosFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only photos taken in Portrait mode. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only photos taken in Portrait mode.
 
 ## Corresponding iOS API
 

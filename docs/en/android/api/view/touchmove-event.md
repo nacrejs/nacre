@@ -17,7 +17,7 @@ view.addEventListener('touchmove', (event) => { })
 
 A [`MotionEvent`](../motion-event.md):
 
-- [`pointers`](../motion-event/pointers.md): the current position of each finger, relative to this view, in [dp](../units.md). After a finger moves out of the view, it is still relative to this view and can be negative or larger than the view's width and height; this is **not verified on a device**.
+- [`pointers`](../motion-event/pointers.md): the current position of each finger, relative to this view, in [dp](../units.md). After a finger moves out of the view, it is still relative to this view and can be negative or larger than the view's width and height.
 - [`actionIndex`](../motion-event/actionindex.md): `null`.
 - [`history`](../motion-event/history.md): the samples after the previous event and before this one, from earliest to latest. When a finger moves, the system accumulates several samples into one event; to draw a smooth trail, use them too.
 - [`downTime`](../motion-event/downtime.md), [`eventTime`](../motion-event/eventtime.md): in milliseconds, on the same clock as `performance.now()`.

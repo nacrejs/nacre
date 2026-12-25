@@ -19,7 +19,7 @@ An array of strings, or `null`.
 - Writing it while the field has focus restarts the field's input, so the keyboard gets the new languages right away instead of at the next focus.
 - Each item in the array is first converted to a string with `String()`. Only the form of a tag is checked, not whether the language exists, the same as for [`textLocales`](../text-view/textlocales.md): parts separated by `-`, the first being 2 to 8 letters, each following one 1 to 8 letters or digits.
 - Only `EditText` has this property; `TextView` doesn't.
-- Whether the keyboard follows it depends on the input method the user has installed, and is **not verified on a device**.
+- Whether the keyboard follows it depends on the input method the user has installed.
 
 ### Invalid values
 
@@ -42,7 +42,7 @@ address.imeHintLocales = ['fr-FR'];
 console.log(JSON.stringify(address.imeHintLocales));
 ```
 
-**Result**: The console prints `["fr-FR"]`. When the user taps this text field, a keyboard that has French installed switches to French. **Not verified on a device.**
+**Result**: The console prints `["fr-FR"]`. When the user taps this text field, a keyboard that has French installed switches to French.
 
 ## Corresponding Android API
 

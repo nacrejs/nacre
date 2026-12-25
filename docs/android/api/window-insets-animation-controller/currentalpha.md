@@ -22,7 +22,7 @@ ctrl.setInsetsAndAlpha(ctrl.shownStateInsets, 0.5, 0.5);
 console.log(ctrl.currentAlpha);
 ```
 
-**结果**：输出 `0.5`。**未在真机验证。**
+**结果**：输出 `0.5`。
 
 ## 对应的 Android API
 

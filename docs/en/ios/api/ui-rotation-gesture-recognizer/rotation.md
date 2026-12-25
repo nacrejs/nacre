@@ -15,7 +15,6 @@ A number, in **radians**.
 - The default is `0`. Each gesture starts from 0.
 - It can be negative, and does not wrap around past a full turn: writing `-7` reads back `-7`.
 - If written during a gesture, calculation continues from the written value.
-- Whether a positive value means clockwise or counterclockwise is **not verified in the simulator**.
 - A callback reads the value as of the moment the callback runs. The angle at the moment the event occurred is in the event object's `rotation`.
 
 ### Observing changes

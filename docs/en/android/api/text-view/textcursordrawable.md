@@ -16,7 +16,7 @@ A `Drawable`, or `null` (the cursor that comes with the system theme).
 - Default: `null`, the cursor that comes with the system theme. Writing `null` back restores the system theme's cursor.
 - The cursor appears only in an [`EditText`](../edit-text.md), where text can be entered. Whether it is shown is decided by [`isCursorVisible`](../edit-text/iscursorvisible.md).
 - The cursor's width is the width this `Drawable` wants for itself, such as the [`intrinsicWidth`](../gradient-drawable/intrinsicwidth.md) of a `GradientDrawable`; its height follows the line.
-- If you change this `Drawable`'s properties after writing it, the change is visible only after the cursor disappears and is drawn again. **Not verified on a device.**
+- If you change this `Drawable`'s properties after writing it, the change is visible only after the cursor disappears and is drawn again.
 
 ### Invalid values
 

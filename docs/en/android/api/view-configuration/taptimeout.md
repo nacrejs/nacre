@@ -15,7 +15,7 @@ A positive integer, in milliseconds.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't need an activity and can be read at any time.
 - The [`showpress`](../gesture-detector/showpress-event.md) event of the [`GestureDetector`](../gesture-detector.md) is dispatched after a finger has been held still for longer than this.
-- On a Pixel 6 (Android 17) it is `100`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is `100`.
 
 ## Examples
 

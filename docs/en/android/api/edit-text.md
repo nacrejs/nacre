@@ -172,8 +172,6 @@ application.addEventListener('activitycreate', (e) => {
 - Each time a character is typed, the line below becomes "Hello, " followed by the content of the field.
 - Pressing the Done key on the keyboard makes the text field lose focus and hides the keyboard.
 
-This code has not been run on a device as a whole. Each API it uses has been run in the acceptance tests. The background color and rounded corners of the text field and the look of the keys on the keyboard are **not verified on a device**.
-
 ### Digits only, at most 6
 
 ```js

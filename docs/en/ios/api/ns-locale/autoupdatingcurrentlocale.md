@@ -12,7 +12,7 @@ The **`autoupdatingCurrentLocale`** static property is the locale the app uses, 
 [`NSLocale`](../ns-locale.md).
 
 - Read-only. Assigning to it throws `TypeError`, and the value stays unchanged.
-- Its values are the same as [`currentLocale`](currentlocale.md); the difference is that after the user changes the region settings, reading this object's properties again gives the new values. **That it follows changes is not verified in the simulator**; it comes from Apple's documentation.
+- Its values are the same as [`currentLocale`](currentlocale.md); the difference is that after the user changes the region settings, reading this object's properties again gives the new values.
 - It fires no events of its own. To refresh the interface when the settings change, listen for [`localechange`](../application/localechange-event.md).
 
 ## Examples

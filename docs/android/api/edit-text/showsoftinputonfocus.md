@@ -16,7 +16,6 @@ native: "android.widget.TextView#setShowSoftInputOnFocus"
 - 默认值：`true`。
 - `true`：拿到焦点时弹出键盘。用户点输入框、代码调 [`focus()`](../view/focus.md) 都算。
 - `false`：拿到焦点，但不弹出键盘。`focus()` 照样返回 `true`。用自己做的数字面板、表情面板代替系统键盘时用它。
-- 键盘已经弹着时改它会怎样，**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：用户点输入框，它拿到焦点，控制台输出一行，屏幕底部没有键盘弹出来。要输入的内容由 App 自己的按键写进 `amount.text`。用 `focus()` 拿焦点时不弹键盘在验收里验过；用手指点时**未在真机验证**。
+**效果**：用户点输入框，它拿到焦点，控制台输出一行，屏幕底部没有键盘弹出来。要输入的内容由 App 自己的按键写进 `amount.text`。
 
 ## 对应的 Android API
 

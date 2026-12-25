@@ -28,8 +28,6 @@ CNContactFormatter.stringFromContact(contact, { style })
 | `'fullName'` | 姓名。名是 Alex、姓是 Chen 的联系人得到 `Alex Chen`；名是「小明」、姓是「陈」的联系人得到 `陈小明`。只填了公司的联系人得到公司名 |
 | `'phoneticFullName'` | 姓名的注音（通讯录里给姓和名填的拼音或读音）。没填注音时是 `null` |
 
-`fullName` 的三个结果是在 macOS 上用同一个系统框架量的，iOS 上**未验证**。
-
 ### 返回值
 
 字符串，或者 `null`。这个联系人没有可拼的内容时是 `null`：比如姓名和公司都没填的联系人，`fullName` 给的是 `null`。
@@ -54,7 +52,7 @@ picker.addEventListener('contactselect', (event) => {
 });
 ```
 
-**效果**：选中「陈小明」、注音填了 Chen Xiaoming 的联系人时，输出 `陈小明 Chen Xiaoming`。只填了公司的联系人，第一项是公司名。**注音那一项未在模拟器验证。**
+**效果**：选中「陈小明」、注音填了 Chen Xiaoming 的联系人时，输出 `陈小明 Chen Xiaoming`。只填了公司的联系人，第一项是公司名。
 
 ## 对应的 iOS API
 

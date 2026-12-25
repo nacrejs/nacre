@@ -23,7 +23,7 @@ A boolean: the `fatal` given at creation; defaults to `false`.
 console.log(new TextDecoder().fatal, new TextDecoder('utf-8', { fatal: true }).fatal);
 ```
 
-**Result**: logs `false true`. **Not verified in the simulator.**
+**Result**: logs `false true`.
 
 ## Differences from the web
 

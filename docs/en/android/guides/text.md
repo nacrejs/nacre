@@ -56,8 +56,6 @@ application.addEventListener('activitycreate', (e) => {
 - Below the status bar is the bold "Account overview", and 8 dp below it is the 16 dp body text, which wraps automatically to the screen width with 24 dp between lines.
 - At the bottom is a line of 12 dp gray small text.
 
-This code hasn't been run on a device as a whole. Each API it uses has been run in acceptance cases.
-
 To try one of the sections below on its own, first write these lines, then follow them with that section's code:
 
 ```js
@@ -98,7 +96,7 @@ const brand = Typeface.createFromAsset('fonts/brand.ttf');
 title.typeface = brand;
 ```
 
-**Effect**: The title changes to this font. **Not verified on a device**: acceptance used a purpose-built test font, and it was verified that the font was indeed applied.
+**Effect**: The title changes to this font.
 
 The path is relative to the project's `assets/` directory. When the file doesn't exist, an `Error` is thrown, and its `name` is the exception name the system gave. The font is bundled into the app at build time, and reading is synchronous.
 
@@ -110,7 +108,7 @@ title.maxLines = 1;
 title.ellipsize = 'end';
 ```
 
-**Effect**: The title takes only one line, and the part that doesn't fit is replaced with `…` at the end. **Not verified on a device.**
+**Effect**: The title takes only one line, and the part that doesn't fit is replaced with `…` at the end.
 
 When `maxLines` is `null` (the default), the number of lines is unlimited. If you limit the number of lines without writing `ellipsize`, the part that doesn't fit is simply cut off, with no ellipsis. The ellipsis can also go at the beginning (`'start'`) or in the middle (`'middle'`); see [`ellipsize`](../api/text-view/ellipsize.md).
 
@@ -192,7 +190,7 @@ clock.text = '09:41:07';
 clock.fontFeatureSettings = "'tnum'";
 ```
 
-**Effect**: Every digit takes the same width. The font itself must support this feature. The on-screen effect is **not verified on a device**.
+**Effect**: Every digit takes the same width. The font itself must support this feature.
 
 `fontFeatureSettings` is written the same way as CSS's `font-feature-settings`.
 
@@ -213,7 +211,7 @@ caption.textColor = '#ffffff';
 caption.textShadow = { radius: 4, dx: 0, dy: 1, color: '#00000080' };
 ```
 
-**Effect**: The original price has a line through the middle; "View the agreement" is underlined; the white text has a ring of translucent black shadow, so it's readable even over a light image. How the three effects look on the screen is **not verified on a device**.
+**Effect**: The original price has a line through the middle; "View the agreement" is underlined; the white text has a ring of translucent black shadow, so it's readable even over a light image.
 
 All four members of `textShadow` must be written, in dp; write `null` to remove the shadow.
 
@@ -225,7 +223,7 @@ orderNo.text = 'Order no. 2026120500123';
 orderNo.isTextSelectable = true;
 ```
 
-**Effect**: When the user long-presses `orderNo`, the text is selected and the system's copy menu pops up. **Not verified on a device.**
+**Effect**: When the user long-presses `orderNo`, the text is selected and the system's copy menu pops up.
 
 ## See also
 

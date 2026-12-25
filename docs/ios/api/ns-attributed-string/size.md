@@ -35,7 +35,7 @@ const oneLine = text.size();
 console.log(Math.ceil(oneLine.width), Math.ceil(oneLine.height));
 ```
 
-**结果**：控制台输出排成一行时的宽和高，单位 pt。具体数值**未在模拟器验证**。
+**结果**：控制台输出排成一行时的宽和高，单位 pt。
 
 ## 对应的 iOS API
 

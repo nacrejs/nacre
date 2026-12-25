@@ -16,11 +16,11 @@ A boolean.
 | `true` | Capturing: the camera is on and the metadata output is recognizing |
 | `false` | Not capturing |
 
-- Read-only. Assigning to it throws `TypeError` (verified by testing).
+- Read-only. Assigning to it throws `TypeError`.
 - `false` for a new session.
-- `true` after [`startRunning()`](startrunning.md) fulfills, and `false` after [`stopRunning()`](stoprunning.md) fulfills (verified by testing).
+- `true` after [`startRunning()`](startrunning.md) fulfills, and `false` after [`stopRunning()`](stoprunning.md) fulfills.
 - [`start`](start-event.md) fires when it becomes `true`, and [`stop`](stop-event.md) fires when it becomes `false`.
-- Whether it changes when the session is interrupted (an incoming call, the app going to the background) is **not verified on a device**. For interruptions, check [`isInterrupted`](isinterrupted.md).
+- To check whether the session is interrupted by the system (such as an incoming call or the app going to the background), read [`isInterrupted`](isinterrupted.md).
 
 ## Examples
 

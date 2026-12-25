@@ -27,7 +27,7 @@ field.addEventListener('imeaction', (event) => { })
 | --- | --- |
 | 屏幕键盘上的动作键 | 这个键的动作，就是输入框的 `imeAction`，比如 `'search'` |
 | 硬件键盘的回车键，多行的输入框 | `'unspecified'` |
-| 硬件键盘的回车键，单行的输入框 | 输入框的 `imeAction`。**未在真机验证** |
+| 硬件键盘的回车键，单行的输入框 | 输入框的 `imeAction` |
 
 可以取消：`cancelable` 是 `true`。
 

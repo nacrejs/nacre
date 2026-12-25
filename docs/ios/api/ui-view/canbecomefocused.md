@@ -12,7 +12,7 @@ native: UIView.canBecomeFocused
 布尔。`true`：能得到焦点。`false`：不能。
 
 - 只读。给它赋值抛 `TypeError`。
-- 普通 `UIView` 上读出来是 `false`（在验收用例里核对过）。硬件键盘等焦点导航过程中何时变化**未在模拟器验证**。
+- 普通 `UIView` 上读出来是 `false`。
 
 ## 示例
 

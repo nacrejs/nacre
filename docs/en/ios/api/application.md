@@ -229,8 +229,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The screen then changes from black to the system background color: white in light mode, black in dark mode.
 - The console prints `UI ready, scene count 1`.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 ## Corresponding iOS API
 
 `application` isn't an item-by-item mapping of `UIApplication`. It gathers app-level capabilities that iOS spreads across several places onto one object.

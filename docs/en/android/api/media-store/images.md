@@ -19,7 +19,7 @@ A frozen object with one member, `Media`. `MediaStore.Images.Media` is also a fr
 - Readable: yes. Each read returns the same object.
 - Writable: no. Assigning to `MediaStore.Images` throws `TypeError`; the objects are frozen, and assigning to their members also throws `TypeError`.
 - It doesn't change while the App runs, and there is no change notification.
-- This collection holds image files. When saving an image, write a directory starting with `'Pictures/'` in [`RELATIVE_PATH`](mediacolumns.md), such as `'Pictures/MyApp'`. Whether other directories work, and which directory is used when none is written, are **not verified on a device**.
+- This collection holds image files. When saving an image, write a directory starting with `'Pictures/'` in [`RELATIVE_PATH`](mediacolumns.md), such as `'Pictures/MyApp'`.
 
 ### `getContentUri()`
 

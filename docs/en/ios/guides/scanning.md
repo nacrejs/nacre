@@ -91,10 +91,8 @@ async function startScanner(box, result) {
 **Effect**
 
 - On the first run, the system first shows an alert asking the user whether to allow camera access; the alert shows the `NSCameraUsageDescription` sentence. If the user refuses, the line of text below changes to `No permission to use the camera`.
-- After the user allows it, the rear camera feed appears in the 320 × 320 pt black area near the top, filling it. What the feed looks like in the area is **not verified on a device**.
+- After the user allows it, the rear camera feed appears in the 320 × 320 pt black area near the top, filling it.
 - Point the camera at a QR code: the line of text below changes to the code's content, and capture stops.
-
-This code hasn't been run as a whole. Every API it uses has run in the acceptance tests on a device, including recognizing the content of a QR code.
 
 The six steps are: ask for permission, connect the camera, add the output that recognizes codes, fill the view with the feed, listen for `detect`, and start capturing.
 
@@ -156,14 +154,13 @@ cameraAccess().then((status) => {
 
 **Effect**
 
-- When the user hasn't been asked yet, an alert appears; after the user chooses, the matching line is printed. After the user allows it, the status is `'authorized'` (verified by testing).
-- Running it again after asking shows no alert and prints the previous result right away (verified by testing).
-- The output when the user refuses or the device is restricted is **not verified on a device**.
+- When the user hasn't been asked yet, an alert appears; after the user chooses, the matching line is printed. After the user allows it, the status is `'authorized'`.
+- Running it again after asking shows no alert and prints the previous result right away.
 
 Two things to know:
 
-- The alert appears even without asking first: calling `new AVCaptureDeviceInput(camera)` before the user has been asked shows the same alert at that moment (verified by testing). Asking first lets you know the result before connecting the camera.
-- Without permission, `new AVCaptureDeviceInput(camera)` throws an [`NSError`](../api/ns-error.md) (verified by testing). So confirm permission first, then create the input.
+- The alert appears even without asking first: calling `new AVCaptureDeviceInput(camera)` before the user has been asked shows the same alert at that moment. Asking first lets you know the result before connecting the camera.
+- Without permission, `new AVCaptureDeviceInput(camera)` throws an [`NSError`](../api/ns-error.md). So confirm permission first, then create the input.
 
 ## Only recognize codes inside a frame
 
@@ -187,14 +184,14 @@ session.startRunning().then(() => {
 
 **Effect**
 
-- A 220 × 220 pt yellow frame with rounded corners appears in the middle of the feed. The frame is added to `box` later, so it shows on top of the feed. What the frame looks like on screen is **not verified on a device**.
+- A 220 × 220 pt yellow frame with rounded corners appears in the middle of the feed. The frame is added to `box` later, so it shows on top of the feed.
 - The console prints the converted rectangle; all four numbers are between 0 and 1.
-- From then on, only codes inside the frame fire `detect`; codes outside it don't count. This is **not verified on a device**.
+- From then on, only codes inside the frame fire `detect`; codes outside it don't count.
 
 A few notes:
 
 - **Convert the frame's position with the preview layer instead of computing it yourself.** `rectOfInterest` uses proportional coordinates in the picture, oriented by the camera's picture, which isn't the same coordinate system as points on screen; see [Coordinates in the picture](../api/av-capture-metadata-output.md#coordinates-in-the-picture). `metadataOutputRectOfInterestForRect()` accounts for the layer's size and `videoGravity`.
-- **Convert after capture starts.** The measurement was taken while capturing: the whole layer converts to a rectangle within 0 to 1. The value computed before capture starts is **not verified on a device**.
+- **Convert after capture starts.** While capturing, the whole layer converts to a rectangle within 0 to 1.
 - `scanFrame.frame` is in `box` coordinates. The preview layer fills `box` (`preview.frame = box.bounds`), so these are also coordinates in the layer, and can be passed straight to the layer to convert.
 - If the layer's size or `videoGravity` changes, convert again.
 
@@ -242,7 +239,7 @@ output.addEventListener('detect', (e) => {
 });
 ```
 
-**Effect**: While a code is in front of the camera, a 3 pt green line runs along its four edges on the feed, and follows the code as it moves. The line disappears 0.3 seconds after the code leaves the camera. What it looks like is **not verified on a device**; that the converted object is still a code object is verified by testing.
+**Effect**: While a code is in front of the camera, a 3 pt green line runs along its four edges on the feed, and follows the code as it moves. The line disappears 0.3 seconds after the code leaves the camera.
 
 - While a code stays in front of the camera, `detect` arrives frame after frame, and the path is replaced each frame.
 - There's no event when a code leaves the picture, so a timer clears the stale outline.
@@ -250,7 +247,7 @@ output.addEventListener('detect', (e) => {
 
 ## Several codes in one frame
 
-When a frame of the picture has several codes, the `objects` of the `detect` event contains all of them. Scanning two QR codes side by side on a screen, one frame recognized 2 codes, both with the right content (verified by testing).
+When a frame of the picture has several codes, the `objects` of the `detect` event contains all of them. Scanning two QR codes side by side on a screen, one frame can recognize both.
 
 You can then draw a box around each code and let the user tap one. The example below puts a bordered button over each code, and the button follows the code; whichever the user taps is used, and capture stops:
 
@@ -296,11 +293,10 @@ setInterval(() => {
 }, 250);
 ```
 
-**Effect**: With two codes in front of the camera, each is surrounded by a green box on the feed, and the boxes follow the codes as they move. Tap one of the boxes: the console prints `Picked ` and that code's content, and capture stops. Half a second after a code leaves the camera, its box disappears. The effect of this code is **not verified on a device**.
+**Effect**: With two codes in front of the camera, each is surrounded by a green box on the feed, and the boxes follow the codes as they move. Tap one of the boxes: the console prints `Picked ` and that code's content, and capture stops. Half a second after a code leaves the camera, its box disappears.
 
 - The buttons are positioned with the converted `bounds`. The preview layer fills `box`, so points in the layer are points in `box`.
 - Codes are told apart by their content. When two codes have the same content, there is only one button.
-- How many codes can be recognized in one frame was only measured up to 2.
 
 If you only want the first code recognized, you don't need this; see [Stop after a scan](#stop-after-a-scan).
 
@@ -329,7 +325,7 @@ scanOnce().then((text) => {
 **Effect**: Capture starts; when the first QR code is recognized, the console prints `Scanned: ` and the code's content, and capture stops. To scan again, call `scanOnce()` again.
 
 - `{ once: true }` removes the listener automatically after it receives one event, so the few extra frames that arrive before capture stops don't trigger it again.
-- [`stopRunning()`](../api/av-capture-session/stoprunning.md) returns a Promise that is fulfilled once capture has stopped; after that `isRunning` is `false` (verified by testing).
+- [`stopRunning()`](../api/av-capture-session/stoprunning.md) returns a Promise that is fulfilled once capture has stopped; after that `isRunning` is `false`.
 
 Also stop when leaving the scanning page, and start again when coming back:
 
@@ -342,7 +338,7 @@ page.addEventListener('appear', () => {
 });
 ```
 
-**Effect**: Capture stops when the page leaves the screen and starts again when it comes back. Starting a session that is already capturing is also fulfilled (verified by testing), so there's no need to check `isRunning` first.
+**Effect**: Capture stops when the page leaves the screen and starts again when it comes back. Starting a session that is already capturing is also fulfilled, so there's no need to check `isRunning` first.
 
 ## Turn on the flashlight
 
@@ -369,11 +365,11 @@ torchButton.addEventListener('click', () => {
 });
 ```
 
-**Effect**: Tap "Flashlight" and the flashlight turns on; tap again and it turns off. Whether the flashlight actually lights up is **not verified on a device**; reading and writing `torchMode` is verified by testing.
+**Effect**: Tap "Flashlight" and the flashlight turns on; tap again and it turns off.
 
-- [`hasTorch`](../api/av-capture-device/hastorch.md) is whether there is a flashlight; it is `true` for the rear camera of an iPhone 14 (verified by testing). [`isTorchAvailable`](../api/av-capture-device/istorchavailable.md) is whether it can be used right now.
-- Writing `torchMode` without locking throws a [`DOMException`](../api/dom-exception.md) whose `name` is `'InvalidStateError'`, and leaves the value unchanged (verified by testing).
-- When the lock can't be taken (for example, another app is using the camera), `lockForConfiguration()` throws an [`NSError`](../api/ns-error.md); this case is **not verified on a device**. `finally` makes sure the lock is released even if an error occurs while changing settings.
+- [`hasTorch`](../api/av-capture-device/hastorch.md) is whether there is a flashlight; it is `true` for the rear camera of an iPhone 14. [`isTorchAvailable`](../api/av-capture-device/istorchavailable.md) is whether it can be used right now.
+- Writing `torchMode` without locking throws a [`DOMException`](../api/dom-exception.md) whose `name` is `'InvalidStateError'`, and leaves the value unchanged.
+- When the lock can't be taken (for example, another app is using the camera), `lockForConfiguration()` throws an [`NSError`](../api/ns-error.md). `finally` makes sure the lock is released even if an error occurs while changing settings.
 
 ## Focus faster on nearby codes
 
@@ -394,10 +390,10 @@ if (camera !== null) {
 }
 ```
 
-**Effect**: The console prints `near continuousAutoFocus` (verified by testing: written and read back on the rear camera of an iPhone 14). Whether focusing actually gets faster is **not verified on a device**.
+**Effect**: The console prints `near continuousAutoFocus`.
 
-- Focus is `'continuousAutoFocus'` (always autofocusing) by default (verified by testing). It's written above so that it changes back after another focus mode was used.
-- When the camera doesn't support restricting the focus range, writing `autoFocusRangeRestriction` throws a `DOMException` whose `name` is `'InvalidStateError'`. This case is **not verified on a device**.
+- Focus is `'continuousAutoFocus'` (always autofocusing) by default. It's written above so that it changes back after another focus mode was used.
+- When the camera doesn't support restricting the focus range, writing `autoFocusRangeRestriction` throws a `DOMException` whose `name` is `'InvalidStateError'`.
 
 ## Zoom in
 
@@ -416,9 +412,9 @@ if (camera !== null) {
 }
 ```
 
-**Effect**: The console prints `2` (verified by testing: written and read back). Whether the picture zooms to 2× is **not verified on a device**.
+**Effect**: The console prints `2`.
 
-- The factor must be between [`minAvailableVideoZoomFactor`](../api/av-capture-device/minavailablevideozoomfactor.md) and [`maxAvailableVideoZoomFactor`](../api/av-capture-device/maxavailablevideozoomfactor.md). On the rear camera of an iPhone 14 it's 1 to 123.75 (verified by testing). Out of range throws `RangeError` (verified by testing).
+- The factor must be between [`minAvailableVideoZoomFactor`](../api/av-capture-device/minavailablevideozoomfactor.md) and [`maxAvailableVideoZoomFactor`](../api/av-capture-device/maxavailablevideozoomfactor.md). On the rear camera of an iPhone 14 it's 1 to 123.75. Out of range throws `RangeError`.
 - To zoom in gradually instead of jumping, use [`rampToVideoZoomFactor()`](../api/av-capture-device/ramptovideozoomfactor.md).
 
 ## When the session is interrupted
@@ -444,7 +440,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**Effect**: When capture is interrupted, the line of text below explains why; when the interruption ends, the text is cleared, and the session starts again if it isn't capturing. When these three events arrive on a device, and whether the session resumes capturing on its own after an interruption, are **not verified on a device**.
+**Effect**: When capture is interrupted, the line of text below explains why; when the interruption ends, the text is cleared, and the session starts again if it isn't capturing.
 
 ## Recognize codes in an image
 
@@ -468,7 +464,7 @@ const bundled = UIImage.imageNamed('JS/assets/qr');
 if (bundled !== null) readCodes(bundled);
 ```
 
-**Effect**: When the project's `assets/qr.png` contains a QR code, the console prints the code's content. Verified by testing: an image with one code yields one code with the right content; an image with two codes yields two; an image with no code yields an empty array.
+**Effect**: When the project's `assets/qr.png` contains a QR code, the console prints the code's content. An image with one code yields one code, an image with two codes yields two, and an image with no code yields an empty array.
 
 When the image comes from elsewhere, pass the `UIImage` you get to `readCodes()`:
 

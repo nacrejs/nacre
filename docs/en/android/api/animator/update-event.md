@@ -41,7 +41,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, the number rises from 0 to 500 at a constant speed over 1.5 seconds. **Not verified on a device.**
+**Effect**: After the activity appears, the number rises from 0 to 500 at a constant speed over 1.5 seconds.
 
 ## Corresponding Android API
 

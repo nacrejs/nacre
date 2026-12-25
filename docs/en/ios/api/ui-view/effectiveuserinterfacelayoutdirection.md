@@ -17,7 +17,6 @@ A string:
 | `'rightToLeft'` | Right to left |
 
 - Read-only; assigning to it throws `TypeError`.
-- The type it reads back as is checked in the acceptance tests.
 - No change notification.
 
 ## Examples

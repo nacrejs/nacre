@@ -15,7 +15,6 @@ A [color](../colors.md) string.
 - Writable: yes. It can be written while the view is free.
 - Default: `'#000000'`, black.
 - When the view has no height (`elevation` and `translationZ` are both 0) there is no shadow, and this color has no effect.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ button.outlineSpotShadowColor = '#3366cc';
 console.log(button.outlineSpotShadowColor);
 ```
 
-**Result**: The console prints `#3366cc`. After it is put in an activity, the shadow under the blue button has a blue tint. **Not verified on a device.**
+**Result**: The console prints `#3366cc`. After it is put in an activity, the shadow under the blue button has a blue tint.
 
 ## Corresponding Android API
 

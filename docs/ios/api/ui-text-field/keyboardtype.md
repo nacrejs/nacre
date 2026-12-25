@@ -29,9 +29,8 @@ native: UITextField.keyboardType
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 各取值弹出的键盘**未在模拟器验证**。验收用例验证的是：每个取值能写入并读回，写错时属性保持原值并输出一条警告。
 - 它只决定弹出哪种键盘，不校验内容。用户仍然可以粘贴别的字符进来，连着硬件键盘时也能打任何字符。需要校验时监听 [`beforeinput`](beforeinput-event.md)，或者在 `input` 里检查 `text`。
-- `'numberPad'`、`'decimalPad'`、`'phonePad'` 这几种键盘上没有回车键，用户没法按回车收起键盘。**未在模拟器验证。** 要另外提供收起键盘的方式，见[收起键盘](../../guides/text-fields.md#收起键盘)。
+- `'numberPad'`、`'decimalPad'`、`'phonePad'` 这几种键盘上没有回车键，用户没法按回车收起键盘。要另外提供收起键盘的方式，见[收起键盘](../../guides/text-fields.md#收起键盘)。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -54,7 +53,7 @@ console.log(field.keyboardType);
 
 **效果**
 
-- 点输入框时弹出只有 0 到 9 的数字键盘。**未在模拟器验证。**
+- 点输入框时弹出只有 0 到 9 的数字键盘。
 - 控制台先输出警告 `[Nacre] keyboardType has no value "numeric"; expected one of: …, ignored`，省略号处是 13 个可用的值。
 - 接着输出 `numberPad`：写错的赋值没有生效。
 

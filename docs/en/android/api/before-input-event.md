@@ -36,7 +36,7 @@ These properties are on the prototype, not on the event object itself: `Object.k
 | --- | --- |
 | [`EditText`](edit-text.md) | [`beforeinput`](edit-text/beforeinput-event.md) |
 
-A `beforeinput` fired by the runtime is cancelable: `cancelable` is `true`, and if a listener calls `preventDefault()`, the content does not change. While the input method is composing text, `cancelable` is `false`, which is **not verified on a device**. Listeners run on the spot, and the system decides whether to make the change only after all listeners have run.
+A `beforeinput` fired by the runtime is cancelable: `cancelable` is `true`, and if a listener calls `preventDefault()`, the content does not change. While the input method is composing text, `cancelable` is `false`. Listeners run on the spot, and the system decides whether to make the change only after all listeners have run.
 
 ## Examples
 

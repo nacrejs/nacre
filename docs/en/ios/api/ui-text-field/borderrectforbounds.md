@@ -29,10 +29,6 @@ A [`CGRect`](../structs.md), in pt, in the text field's own coordinate system.
 
 `bounds` is not a rectangle (non-object, missing fields, or non-finite numbers).
 
-## Description
-
-This method was added from the iOS headers and **has not been called in the simulator**. For usage, follow Apple's documentation.
-
 ## Examples
 
 ```js

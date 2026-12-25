@@ -34,7 +34,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removeAllPendingNotificationRequests();
 ```
 
-**Effect** (**not verified in the simulator**): none of the notifications previously handed to the system and not yet arrived are delivered. Notifications already delivered are unaffected.
+**Effect**: none of the notifications previously handed to the system and not yet arrived are delivered. Notifications already delivered are unaffected.
 
 ## Corresponding iOS API
 

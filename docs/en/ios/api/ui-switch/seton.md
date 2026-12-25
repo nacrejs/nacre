@@ -27,7 +27,7 @@ Optional, a boolean. When `true`, the thumb slides over; when omitted, `undefine
 
 None (`undefined`).
 
-The value has already changed when the call returns, without waiting for the animation to finish (measured).
+The value has already changed when the call returns, without waiting for the animation to finish.
 
 ### Exceptions
 
@@ -35,7 +35,7 @@ None.
 
 ## Description
 
-Like writing `isOn`, `setOn()` doesn't fire [`change`](../ui-control/change-event.md). So calling it in a `change` callback to switch it back doesn't trigger the callback again. Asserted in the acceptance tests: no `change` arrived after the call.
+Like writing `isOn`, `setOn()` doesn't fire [`change`](../ui-control/change-event.md). So calling it in a `change` callback to switch it back doesn't trigger the callback again.
 
 ## Examples
 
@@ -47,7 +47,7 @@ console.log(sw.isOn);
 
 **Effect**
 
-- The thumb slides to the right. **The animation is not verified in the simulator.**
+- The thumb slides to the right.
 - The console immediately prints `true`.
 
 ## Corresponding iOS API

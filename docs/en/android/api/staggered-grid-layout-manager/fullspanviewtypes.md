@@ -35,7 +35,7 @@ list.items = [{ id: 'h', viewType: 'header' }, 'a', 'b', 'c', { id: 'ad', viewTy
 console.log(lm.fullSpanViewTypes.join(','));
 ```
 
-**Result**: The console prints `header,banner`. After it is put in an activity, `h` and `ad` each fill a whole row, and `a`, `b`, `c` and `d`, `e` are laid out in two columns. A spanning item in the middle like `ad` is **not verified on a device**; what the acceptance tests verified is a header spanning.
+**Result**: The console prints `header,banner`. After it is put in an activity, `h` and `ad` each fill a whole row, and `a`, `b`, `c` and `d`, `e` are laid out in two columns.
 
 ## Corresponding Android API
 

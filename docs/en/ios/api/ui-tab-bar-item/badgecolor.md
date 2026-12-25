@@ -27,7 +27,7 @@ item.badgeColor = UIColor.systemIndigoColor;
 console.log(item.badgeColor === UIColor.systemIndigoColor);
 ```
 
-**Result**: The console prints `true`. The badge's background becomes indigo; **how it looks is not verified in the simulator**.
+**Result**: The console prints `true`. The badge's background becomes indigo.
 
 ## Corresponding iOS API
 

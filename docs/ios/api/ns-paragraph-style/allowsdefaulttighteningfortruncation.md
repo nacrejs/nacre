@@ -14,7 +14,7 @@ native: NSParagraphStyle.allowsDefaultTighteningForTruncation
 `true`：先收紧字距，收紧后放得下就不截断。`false`：不收紧，直接截断。
 
 - 只读。给它赋值抛 `TypeError`。要设值，用 [`NSMutableParagraphStyle`](../ns-mutable-paragraph-style.md) 的同名属性。
-- 默认值是 `false`（**未在模拟器验证**）。
+- 默认值是 `false`。
 - 段落样式放进富文本时放的是一份副本，所以这个值不会在富文本里变。
 
 ## 示例

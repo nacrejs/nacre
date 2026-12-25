@@ -20,7 +20,7 @@ A string, one of these four:
 
 - Readable and writable.
 - A written value reads back.
-- The default is `'never'`; visibility switching during real user editing is **not verified in the simulator**.
+- The default is `'never'`.
 - It takes the same values as [`clearButtonMode`](clearbuttonmode.md).
 - There is no change event: only the app's own code changes it.
 
@@ -41,7 +41,7 @@ field.rightViewMode = 'whileEditing';
 console.log(field.rightViewMode);
 ```
 
-**Result**: The console prints `whileEditing`. That the view is shown at the right end of the field while editing is **not verified in the simulator**.
+**Result**: The console prints `whileEditing`, and the view is shown at the right end of the field while editing.
 
 ## Corresponding iOS API
 

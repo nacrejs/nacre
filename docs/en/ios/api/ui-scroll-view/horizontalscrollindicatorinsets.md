@@ -31,7 +31,7 @@ const scroller = new UIScrollView();
 scroller.horizontalScrollIndicatorInsets = new UIEdgeInsets(0, 0, 80, 0);
 ```
 
-**Effect**: the horizontal indicator stays out of the bottom 80 pt. **Not verified in the simulator.**
+**Effect**: the horizontal indicator stays out of the bottom 80 pt.
 
 ## Corresponding iOS API
 

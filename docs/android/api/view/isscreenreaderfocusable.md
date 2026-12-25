@@ -15,7 +15,6 @@ native: "android.view.View#setScreenReaderFocusable"
 - 可写：是。视图自由时也能写，放进页面时交给系统。
 - 默认值：`false`。
 - `true`：读屏停在这个视图上，一起念里面的内容。`false`：由系统决定。
-- 读屏实际停在哪、念什么，**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ row.isScreenReaderFocusable = true;
 console.log(row.isScreenReaderFocusable);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，读屏在这一行停一次，念「工资卡，¥ 3,200.00」。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，读屏在这一行停一次，念「工资卡，¥ 3,200.00」。
 
 ## 对应的 Android API
 

@@ -17,7 +17,6 @@ native: "android.graphics.drawable.GradientDrawable#setStroke"
 - 交给系统时按四舍五入换成整数像素，不是 0 的至少 1 像素。写 `0.5` 在 Pixel 6（1 dp 是 2.625 像素）上是 1 像素。
 - 边框的颜色是 [`strokeColor`](strokecolor.md)，画成虚线用 [`strokeDashWidth`](strokedashwidth.md) 和 [`strokeDashGap`](strokedashgap.md)。
 - [`shape`](shape.md) 是 `'line'` 时，那条线就是用边框画的。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ input.strokeColor = '#cccccc';
 console.log(input.strokeWidth, input.strokeColor);
 ```
 
-**结果**：控制台输出 `1 #cccccc`。白底、6 dp 圆角、一圈 1 dp 的浅灰色边框，适合做输入框的背景。**未在真机验证。**
+**结果**：控制台输出 `1 #cccccc`。白底、6 dp 圆角、一圈 1 dp 的浅灰色边框，适合做输入框的背景。
 
 ## 对应的 Android API
 

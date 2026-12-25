@@ -40,7 +40,7 @@ const parts = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 
 console.log(parts.map((part) => part.type + '=' + part.value).join(' | '));
 ```
 
-**Result**: the console prints `month=Jan | literal=  | day=5 | literal=,  | year=2026`. **Not verified on a device.**
+**Result**: the console prints `month=Jan | literal=  | day=5 | literal=,  | year=2026`.
 
 Use it when the month and the day should be shown at different font sizes, rather than slicing the result of `format()` yourself: the order of the fields differs between locales.
 

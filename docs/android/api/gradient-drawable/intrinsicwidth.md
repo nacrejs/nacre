@@ -16,7 +16,6 @@ native: "android.graphics.drawable.GradientDrawable#setSize"
 - 默认值：`null`：没有想要的宽度，大小完全由用它的视图决定。
 - 交给系统时按四舍五入换成整数像素，不是 0 的至少 1 像素。
 - 高度是 [`intrinsicHeight`](intrinsicheight.md)。
-- 用作背景时，视图按内容排出来比它窄，视图会不会撑到这个宽度，**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ badge.drawable = dot;
 console.log(dot.intrinsicWidth, dot.intrinsicHeight);
 ```
 
-**结果**：控制台输出 `8 8`。放进页面后，`badge` 显示一个直径 8 dp 的红点。**未在真机验证。**
+**结果**：控制台输出 `8 8`。放进页面后，`badge` 显示一个直径 8 dp 的红点。
 
 ## 对应的 Android API
 

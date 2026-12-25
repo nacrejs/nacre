@@ -30,7 +30,7 @@ finishAndRemoveTask()
 ## 说明
 
 - 不当场关。调用返回之后，系统销毁页面，[`application`](../application.md) 上派发 [`activitydestroy`](../application/activitydestroy-event.md)。
-- 「最近使用的应用」里不再有这个 App 的卡片。**未在真机验证。**
+- 「最近使用的应用」里不再有这个 App 的卡片。
 - 和 [`finish()`](finish.md) 一样，运行时照常运行；用户再打开 App 时派发一次新的 [`activitycreate`](../application/activitycreate-event.md)，`main.js` 不再执行。
 
 ## 示例
@@ -46,7 +46,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：用户点「退出」，页面关掉，屏幕回到桌面。「最近使用的应用」里没有这个 App，**未在真机验证**。
+**效果**：用户点「退出」，页面关掉，屏幕回到桌面，「最近使用的应用」里也没有这个 App。
 
 ## 对应的 Android API
 

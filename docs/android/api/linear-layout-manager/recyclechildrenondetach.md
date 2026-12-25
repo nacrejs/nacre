@@ -16,7 +16,6 @@ native: "androidx.recyclerview.widget.LinearLayoutManager#setRecycleChildrenOnDe
 - 默认值：`false`。
 - `false`：列表拿下来时格子保持原样。
 - `true`：列表拿下来时系统把格子收回复用池。复用池放不下的格子被丢掉，变回自由的视图。
-- 效果**未在真机验证**。
 
 ### 写错时
 

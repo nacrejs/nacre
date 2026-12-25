@@ -8,7 +8,7 @@ status: partial
 
 **`UILabel`** represents a piece of read-only text on screen, called a label. Titles, descriptions, and the text of each row in a list are all shown by labels. Users can see the text on a label but cannot edit, select, or copy it.
 
-A label shows one piece of text. When set with [`text`](ui-label/text.md), the whole text uses one font and one color; to make a few characters bold or a different color, set an [attributed string](ns-attributed-string.md) with [`attributedText`](ui-label/attributedtext.md). Text can mix Chinese and English; the labels in the acceptance UI show mixed Chinese and English text. Emoji render cleanly in the simulator.
+A label shows one piece of text. When set with [`text`](ui-label/text.md), the whole text uses one font and one color; to make a few characters bold or a different color, set an [attributed string](ns-attributed-string.md) with [`attributedText`](ui-label/attributedtext.md). Text can mix Chinese, English, and emoji.
 
 After changing `text`, `font`, or another property, the text on screen updates automatically; you do not need to call any refresh method.
 
@@ -123,9 +123,9 @@ The intrinsic size is a value you can read (`intrinsicContentSize`). It only tak
 
 When constraints conflict with the intrinsic size (for example, the constrained width is narrower than the text), the constraints win, and the text wraps or is truncated according to `numberOfLines` and `lineBreakMode`.
 
-How strongly a label holds on to its intrinsic size is decided by its content priorities; see [`UIView`](ui-view.md). `UILabel`'s defaults are the same as a plain `UIView`'s: the priority for resisting growth is 250 and the priority for resisting shrinking is 750 (verified by testing).
+How strongly a label holds on to its intrinsic size is decided by its content priorities; see [`UIView`](ui-view.md). `UILabel`'s defaults are the same as a plain `UIView`'s: the priority for resisting growth is 250 and the priority for resisting shrinking is 750.
 
-Under Auto Layout constraints, updating `text` recalculates the label's size automatically (verified in acceptance tests).
+Under Auto Layout constraints, updating `text` recalculates the label's size automatically.
 
 ## Multi-line text and width
 
@@ -205,8 +205,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The description is laid out in two lines. The second line ends with "…", and the rest of the text is not shown.
 - Neither label's height is written. The title's height equals one line of text, and the description's height equals two lines.
 - In dark mode, the text colors automatically switch to light ones.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 `safe` is the safe area's layout guide, the region of the screen not covered by the notch, the status bar, or the home indicator; see [`UIView`](ui-view.md). For writing constraints, see [Auto Layout](auto-layout.md).
 

@@ -22,7 +22,6 @@ native: "android.view.View#setOverScrollMode"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`'ifContentScrolls'`。
-- 设成 `'never'` 之后屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -39,7 +38,7 @@ const scroller = new ScrollView();
 scroller.overScrollMode = 'never';
 ```
 
-**效果**：`scroller` 放进页面后，滚到顶或底再继续拉，内容不被拉长。**未在真机验证。**
+**效果**：`scroller` 放进页面后，滚到顶或底再继续拉，内容不被拉长。
 
 ## 对应的 Android API
 

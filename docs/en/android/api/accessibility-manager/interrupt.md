@@ -28,7 +28,7 @@ None.
 ## Description
 
 - It does nothing when no accessibility service is on.
-- Calling it with TalkBack on doesn't throw; this was verified on a Pixel 6 (Android 17). Whether the screen reader actually stops is **not verified on a device**.
+- Calling it with TalkBack on doesn't throw.
 - It is not a view method; it can be called at any time.
 
 ## Examples
@@ -40,7 +40,7 @@ if (manager.isTouchExplorationEnabled) {
 }
 ```
 
-**Effect**: With the screen reader on, the screen reader stops what it is reading. **Not verified on a device.**
+**Effect**: With the screen reader on, the screen reader stops what it is reading.
 
 ## Corresponding Android API
 

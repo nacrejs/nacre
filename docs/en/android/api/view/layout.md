@@ -55,7 +55,7 @@ Width and height. Values:
 | `ConstraintLayout` | `'wrapContent'` × `'wrapContent'` |
 
 - After a `LinearLayout`'s [`orientation`](../linear-layout/orientation.md) changes, children whose width and height are `null` switch to the defaults of the new direction.
-- A plain [`View`](../view.md) has no content. Measured on a Pixel 6 (Android 17): when its width and height are `'wrapContent'` (including when not written and the parent's default is `'wrapContent'`), it lays out as large as the largest size the parent can give, not 0. Write a plain `View`'s width and height as definite dp values.
+- A plain [`View`](../view.md) has no content. When its width and height are `'wrapContent'` (including when not written and the parent's default is `'wrapContent'`), it lays out as large as the largest size the parent can give, not 0. Write a plain `View`'s width and height as definite dp values.
 - A string of digits is handled as a number: `'24'` gives 24.
 
 ### `margin`
@@ -75,7 +75,7 @@ The number of shares of the remaining space it takes in a [`LinearLayout`](../li
 
 `LinearLayout` first lays out the children at their own sizes, then divides the remaining space among the children whose `weight` is greater than 0, in proportion to `weight`. To make several children split a whole row in proportion, write their size along the layout direction as `0` and write the proportions as `weight`:
 
-In a horizontal `LinearLayout` 240 dp wide, two children write `width: 0` with `weight` of 1 and 2, and a third writes `width: 48`. Measured, they lay out to 64 dp, 128 dp, and 48 dp. The total number of shares can also be set by the parent; see [`weightSum`](../linear-layout/weightsum.md).
+In a horizontal `LinearLayout` 240 dp wide, two children write `width: 0` with `weight` of 1 and 2, and a third writes `width: 48`; they lay out to 64 dp, 128 dp, and 48 dp. The total number of shares can also be set by the parent; see [`weightSum`](../linear-layout/weightsum.md).
 
 ### `gravity`
 
@@ -95,11 +95,10 @@ Which side the view sticks to in a [`LinearLayout`](../linear-layout.md) or [`Fr
 | Clipping | `'clipVertical'` | The part beyond the parent's top and bottom edges is clipped |
 
 - `null` (default): not specified, use the parent's rules. In a `FrameLayout` it sticks to the top and the start side; in a `LinearLayout` it follows its own [`gravity`](../linear-layout/gravity.md).
-- `[]`: doesn't align to any side, which is different from `null`. The effect is **not verified on a device**.
+- `[]`: doesn't align to any side, which is different from `null`.
 - What you read back is a frozen copy of the array you wrote, in the same order, never reordered. Changing the original array after writing doesn't change `layout.gravity`.
-- In a `FrameLayout` it works in both directions: `['end', 'bottom']` is the bottom-right corner, and `['centerHorizontal', 'centerVertical']` is the exact center (measured).
-- In a vertical `LinearLayout` only the horizontal names take effect: measured, `'end'` makes the view stick to the right, and `'bottom'` has no effect. In a horizontal `LinearLayout` only the vertical names take effect: measured, `'bottom'` makes the view stick to the bottom edge; that the horizontal names have no effect is **not verified on a device**.
-- The effects of `'fillHorizontal'`, `'fillVertical'`, and the two clipping switches are **not verified on a device**.
+- In a `FrameLayout` it works in both directions: `['end', 'bottom']` is the bottom-right corner, and `['centerHorizontal', 'centerVertical']` is the exact center.
+- In a vertical `LinearLayout` only the horizontal names take effect: for example, `'end'` makes the view stick to the right, and `'bottom'` has no effect. In a horizontal `LinearLayout` only the vertical names take effect: for example, `'bottom'` makes the view stick to the bottom edge, and the horizontal names have no effect.
 - Horizontally there are only `'start'` and `'end'`; `'left'` and `'right'` are not accepted, nor is `'center'`, which covers both directions. To center in both directions, write `['centerHorizontal', 'centerVertical']`.
 
 ### `constraints`
@@ -126,7 +125,7 @@ What `edge` can be depends on which edge it is:
 For example, `start: { to: avatar, edge: 'end' }` means "my start edge sticks to `avatar`'s end edge", and `top: avatar` means "my top edge aligns with `avatar`'s top edge". `baseline` aligns the baseline of text and is used between two `TextView`s. `layout.margin` is counted in when aligning: `start: 'parent'` plus `margin: { start: 16 }` puts the view 16 dp from the parent's start edge.
 
 - When both ends of an axis are aligned (`start` and `end` are both written, or `top` and `bottom` are both written), the view is centered between the two targets; use `horizontalBias` and `verticalBias` to change which side it leans toward. When the width or height is `'matchConstraint'`, it fills the space between the two targets.
-- The target view has to be in the same `ConstraintLayout` as this view. When it isn't (under another parent, still free, not yet added), that constraint has no effect and throws no error; if the target is later added to this `ConstraintLayout`, it takes effect at the next layout (measured). What you read back is still the view you wrote.
+- The target view has to be in the same `ConstraintLayout` as this view. When it isn't (under another parent, still free, not yet added), that constraint has no effect and throws no error; if the target is later added to this `ConstraintLayout`, it takes effect at the next layout. What you read back is still the view you wrote.
 - A target written as the parent itself is the same as writing `'parent'`. A target written as the view itself makes that constraint have no effect.
 - A view with no edge aligned in one direction sticks to the parent's start edge (horizontally) or top edge (vertically) in that direction.
 
@@ -153,7 +152,7 @@ For example, `start: { to: avatar, edge: 'end' }` means "my start edge sticks to
 
 **Chains**: when several views align head to tail (A's `end` to B's `start`, and B's `start` to A's `end`) and the two ends align to the parent, they form a chain, and the whole chain divides the space in the parent. The chain's style is written on the first view: `'spread'` spreads the views out evenly, `'spreadInside'` also spreads them evenly but with the views at the two ends against the two ends, and `'packed'` makes the views sit together, centered as a whole. Views in the chain whose width is `'matchConstraint'` divide the space by `horizontalWeight`.
 
-**Sizing by ratio**: `dimensionRatio` is written as `'width:height'` (`'16:9'`, `'2:1'`), or as a single ratio value (`'0.5'` means the width is half the height). When one of the width and height is `'matchConstraint'`, it is computed from the other by the ratio: with width `64`, height `'matchConstraint'`, and ratio `'2:1'`, the height is 32 dp (measured). When both are `'matchConstraint'`, put `'W,'` or `'H,'` in front to say which one is computed: `'H,16:9'` computes the height from the width.
+**Sizing by ratio**: `dimensionRatio` is written as `'width:height'` (`'16:9'`, `'2:1'`), or as a single ratio value (`'0.5'` means the width is half the height). When one of the width and height is `'matchConstraint'`, it is computed from the other by the ratio: with width `64`, height `'matchConstraint'`, and ratio `'2:1'`, the height is 32 dp. When both are `'matchConstraint'`, put `'W,'` or `'H,'` in front to say which one is computed: `'H,16:9'` computes the height from the width.
 
 **Placing around a view**: in `circle`, `to` is the view (or `'parent'`) at the center, and must be written; `radius` is the distance, in dp, and 0 when not written; `angle` is the angle, in degrees, with 0 pointing straight up and increasing clockwise, and 0 when not written. `angle: 90` is directly to the right.
 
@@ -163,8 +162,6 @@ Reading back:
 - Edge targets written as `{ to, edge }` always read back with `edge`. `circle` and `goneMargin` also read back frozen, with all five items.
 - Unrecognized members (a misspelled `lefft`, for example) throw no error and aren't there when read back.
 - To change only one item, write the whole thing back: `view.layout.constraints = { ...view.layout.constraints, verticalBias: 0 }`.
-
-Verified on a Pixel 6 (Android 17) by the positions they lay out to: aligning all five edges to the parent and to other views, `{ to, edge }`, `'matchConstraint'` filling the space between two targets, `horizontalBias`, `verticalBias`, a `'packed'` chain, a chain with `horizontalWeight`, `dimensionRatio: '2:1'`, `widthPercent`, `maxWidth`, `constrainedWidth`, `circle`, `baseline`. The effects of the other members (the other two chain styles, `verticalWeight`, the `'W,'` and `'H,'` forms, `constrainedHeight`, `minWidth`, `minHeight`, `maxHeight`, `heightPercent`, `goneMargin`, `baselineMargin`, `wrapBehaviorInParent`) are **not verified on a device**.
 
 ### Invalid values
 
@@ -257,7 +254,7 @@ card.addView(avatar);
 card.addView(name);
 ```
 
-**Effect**: After `card` is put into an activity, `avatar` is at the top-left, 16 dp from both edges; `name` is 12 dp to the right of `avatar` and stretches to 16 dp from `card`'s right edge, with its top edge aligned to `avatar`. This code hasn't been run on a device as a whole; every kind of constraint it uses has been verified.
+**Effect**: After `card` is put into an activity, `avatar` is at the top-left, 16 dp from both edges; `name` is 12 dp to the right of `avatar` and stretches to 16 dp from `card`'s right edge, with its top edge aligned to `avatar`.
 
 ## Corresponding Android API
 

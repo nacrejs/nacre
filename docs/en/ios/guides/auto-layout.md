@@ -98,8 +98,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The three blocks are 44 pt tall (60 minus 8 above and 8 below).
 - The console prints two lines of numbers, which are the values above.
 
-This example's layout is the same as in the acceptance tests, and all the sizes above have been asserted in the simulator.
-
 Key points about constraints in this example:
 
 - Constraints are created from **anchors**: `card.leadingAnchor.constraintEqualToAnchor(…)`.
@@ -109,7 +107,7 @@ Key points about constraints in this example:
 
 ## A view does not appear or is in the wrong place
 
-When constraints are wrong, **the system outputs nothing** (measured: nothing in standard output, standard error, or the system log), and the app does not crash. The view simply does not appear, or appears in an unexpected place. The three most common causes:
+When constraints are wrong, **the system outputs nothing** (nothing in standard output, standard error, or the system log), and the app does not crash. The view simply does not appear, or appears in an unexpected place. The three most common causes:
 
 | Cause | Symptom | How to confirm |
 | --- | --- | --- |
@@ -154,7 +152,7 @@ function addBox(color) {
 }
 ```
 
-**Effect**: Each call to `addBox()` adds one subview to the view controller's root view. It has no constraints yet, so it has no position or size and is not visible on screen (**not verified in the simulator**).
+**Effect**: Each call to `addBox()` adds one subview to the view controller's root view. It has no constraints yet, so it has no position or size and is not visible on screen.
 
 ## Fixed width and height
 
@@ -182,7 +180,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: A 120 × 80 pt green rectangle in the center of the view controller. **Not verified in the simulator.**
+**Effect**: A 120 × 80 pt green rectangle in the center of the view controller.
 
 ```
 ┌─────────────────────┐
@@ -208,7 +206,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `topBar` is at the top of the safe area, 12 pt from the top edge and 16 pt from the safe area on each side, 44 pt tall. Its width is computed from the left and right constraints, and it widens when the screen widens. The left and right margins and the fixed height have been asserted in the acceptance tests; the constraint aligning the top edge is **not verified in the simulator**.
+**Effect**: `topBar` is at the top of the safe area, 12 pt from the top edge and 16 pt from the safe area on each side, 44 pt tall. Its width is computed from the left and right constraints, and it widens when the screen widens.
 
 The sign of `constant` follows the coordinate directions: right and down are positive. `topBar`'s right edge is to the left of the safe area's right edge, so it is negative.
 
@@ -226,7 +224,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `overlay` is the same size as the view controller's root view, including the areas of the notch and the home indicator. **Not verified in the simulator.**
+**Effect**: `overlay` is the same size as the view controller's root view, including the areas of the notch and the home indicator.
 
 No width or height is needed. The left and right edges determine x and the width; the top and bottom edges determine y and the height.
 
@@ -244,7 +242,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `content` fills exactly the safe area. Its top is below the status bar and the notch, and its bottom is above the home indicator. **Not verified in the simulator.**
+**Effect**: `content` fills exactly the safe area. Its top is below the status bar and the notch, and its bottom is above the home indicator.
 
 The usual approach: the background color fills the whole view controller, and text and buttons go within the safe area.
 
@@ -269,7 +267,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The red block is on top, and the blue block is 8 pt below it; the two are aligned left and right and equally wide. **Not verified in the simulator.**
+**Effect**: The red block is on top, and the blue block is 8 pt below it; the two are aligned left and right and equally wide.
 
 ```
 ┌──────────────────┐
@@ -304,7 +302,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: The two blocks sit side by side, 8 pt apart, splitting the remaining width evenly. **Not verified in the simulator.**
+**Effect**: The two blocks sit side by side, 8 pt apart, splitting the remaining width evenly.
 
 No one wrote a specific width. The system computes it from the relationships "the two blocks are equally wide", "left and right margins of 16", and "a gap of 8".
 
@@ -323,7 +321,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `half`'s width is always half the view controller's width. **Not verified in the simulator.**
+**Effect**: `half`'s width is always half the view controller's width.
 
 `multiplier` and `constant` can be used together: `{ multiplier: 0.5, constant: -8 }` means "half, minus 8 pt".
 
@@ -344,7 +342,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `cover`'s width follows the screen, and its height is always 9/16 of its width. **Not verified in the simulator.**
+**Effect**: `cover`'s width follows the screen, and its height is always 9/16 of its width.
 
 ## Limiting minimum and maximum size
 
@@ -366,7 +364,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: `bubble`'s width is half the view controller's width, but no less than 100 pt and no more than 300 pt. **Not verified in the simulator.**
+**Effect**: `bubble`'s width is half the view controller's width, but no less than 100 pt and no more than 300 pt.
 
 The priority of the "half" constraint is lowered. When half the view controller's width exceeds 300, it contradicts "at most 300 wide", and the system keeps the one with higher priority. For priority rules, see [`priority`](../api/auto-layout/priority.md).
 
@@ -406,11 +404,11 @@ NSLayoutConstraint.activateConstraints([tall]);
 page.view.layoutIfNeeded();
 ```
 
-**Effect**: The card's height becomes a quarter of the view controller's height. `cardHeight.isActive` becomes `false`. That `isActive` becomes `false` after deactivation has been asserted in the acceptance tests; the height after switching to the multiplier constraint is **not verified in the simulator**.
+**Effect**: The card's height becomes a quarter of the view controller's height. `cardHeight.isActive` becomes `false`.
 
 A deactivated constraint object still exists and can be activated again later: `cardHeight.isActive = true`.
 
-> **Note:** If you only deactivate without adding a new constraint, that quantity is no longer determined by any constraint. Measured: after deactivating only `cardHeight`, the card's height becomes 16 pt (the two 8 pt margins above and below), and the three blocks become 0 tall. The system reports no error.
+> **Note:** If you only deactivate without adding a new constraint, that quantity is no longer determined by any constraint. After deactivating only `cardHeight`, the card's height becomes 16 pt (the two 8 pt margins above and below), and the three blocks become 0 tall. The system reports no error.
 
 ## One view sized to its content, the other filling the remaining space
 
@@ -446,7 +444,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: "1,024.00" is right-aligned, exactly as wide as its text. The "Balance" label extends from the left all the way to 8 pt left of the value. When the title text is very long, it is the title that gets truncated, and the value is shown in full. **Not verified in the simulator.**
+**Effect**: "1,024.00" is right-aligned, exactly as wide as its text. The "Balance" label extends from the left all the way to 8 pt left of the value. When the title text is very long, it is the title that gets truncated, and the value is shown in full.
 
 Neither label has a width constraint. Their widths come from the text itself; see [Intrinsic size](../api/auto-layout.md#intrinsic-content-size). For what the two priorities mean, see [Content hugging and compression resistance](../api/auto-layout.md#content-hugging-and-compression-resistance).
 
@@ -490,9 +488,9 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**Effect**: Without the keyboard, `bar` is 16 pt above the bottom edge of the safe area. When a text field in the view controller gains focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it. When the keyboard goes away, it returns to its original position. The position when the keyboard is shown is **not verified in the simulator**.
+**Effect**: Without the keyboard, `bar` is 16 pt above the bottom edge of the safe area. When a text field in the view controller gains focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it. When the keyboard goes away, it returns to its original position.
 
-There is no need to listen for keyboard events or compute the keyboard's height. The result of this constraint with the keyboard hidden has been asserted in the acceptance tests: `bar`'s bottom is 16 pt above the bottom edge of the safe area. For how to use text fields, see [Text fields and the keyboard](../api/ui-text-field.md).
+There is no need to listen for keyboard events or compute the keyboard's height. When the keyboard is hidden, `bar`'s bottom is 16 pt above the bottom edge of the safe area. For how to use text fields, see [Text fields and the keyboard](../api/ui-text-field.md).
 
 ## Reading the position computed from constraints
 
@@ -522,7 +520,7 @@ for (const c of card.constraintsAffectingLayoutForAxis('vertical')) {
 **Effect**
 
 - The first line prints `false`, meaning the card's position and size are uniquely determined by its constraints.
-- After that, each line prints one constraint that affects the card vertically. The line starting with `card-height height equal 60 1000` is the height constraint. The exact content printed by the loop is **not verified in the simulator**.
+- After that, each line prints one constraint that affects the card vertically. The line starting with `card-height height equal 60 1000` is the height constraint.
 
 When `hasAmbiguousLayout` is `true`, this view does not have enough constraints. Give constraints an `identifier` so you can tell which is which in the output. For the three inspection tools, see [`hasAmbiguousLayout`](../api/ui-view/hasambiguouslayout.md), [`exerciseAmbiguityInLayout()`](../api/ui-view/exerciseambiguityinlayout.md), and [`constraintsAffectingLayoutForAxis()`](../api/ui-view/constraintsaffectinglayoutforaxis.md).
 

@@ -43,8 +43,6 @@ pathForResource(name[, { ofType, inDirectory, forLocalization }])
 
 项目的 `assets/` 在包里是 `JS/assets`。读那里的文件，直接用 [`application.fileSystem.assets`](../filesystem/assets.md) 拼路径更简单；`pathForResource()` 适合不知道文件在哪个目录、或者要按语言找的时候。
 
-`forLocalization` 找到的是哪个文件**未在模拟器验证**：验收 App 的包里没有按语言放的资源。
-
 ## 示例
 
 ```js

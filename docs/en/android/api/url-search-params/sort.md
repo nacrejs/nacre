@@ -33,7 +33,7 @@ q.sort();
 console.log(q.toString());
 ```
 
-**Result**: logs `a=2&a=1&b=1&b=0`. Names are compared by UTF-16 code units; parameters with the same name keep their original order. **Not verified on a device.**
+**Result**: logs `a=2&a=1&b=1&b=0`. Names are compared by UTF-16 code units; parameters with the same name keep their original order.
 
 ## Differences from the web
 

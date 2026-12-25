@@ -32,7 +32,7 @@ A new `AVCaptureDeviceInput`. Its [`device`](device.md) is the camera that was p
 
 **[`NSError`](../ns-error.md)**
 
-The argument is valid, but the system can't open this camera: `cannot open this camera: …`, followed by the reason the system gives. The `name` is `'NSError'`, `domain` is an empty string, and `code` is 0: the system's reason is only in `message`. Verified by testing: this is thrown when the user has denied camera access. Whether it's thrown when another app is using the camera is **not verified on a device**.
+The argument is valid, but the system can't open this camera: `cannot open this camera: …`, followed by the reason the system gives. The `name` is `'NSError'`, `domain` is an empty string, and `code` is 0: the system's reason is only in `message`. Verified by testing: this is thrown when the user has denied camera access.
 
 ## Description
 

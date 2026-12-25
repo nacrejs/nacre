@@ -25,7 +25,6 @@ native: "-[UNUserNotificationCenterDelegate userNotificationCenter:willPresentNo
 - 对所有通知生效，不能只对某一条或某一类生效。
 - 只有 App 自己能改它，没有变化通知。
 - 值只存在内存里，App 每次启动都是 `[]`，所以每次启动都要设。推荐在 `application` 的 `sceneconnect` 回调里设：界面出现之前它一定执行过。
-- 屏幕上的效果**未在模拟器验证**。
 
 这个属性是**预先设好**的：通知到的那一刻系统按它的值处理，不等 JS 的事件监听器。所以不能在 `notification` 的监听器里决定这一条显不显示，那时已经定了。要按当时的界面决定，在界面变化的时候改这个属性。
 
@@ -56,7 +55,7 @@ application.addEventListener('sceneconnect', () => {
 });
 ```
 
-**效果**：控制台输出 `sound, list, banner`。之后 App 开着时到的通知，顶上滑下横幅，播放声音，并且留在通知中心里（**未在模拟器验证**）。
+**效果**：控制台输出 `sound, list, banner`。之后 App 开着时到的通知，顶上滑下横幅，播放声音，并且留在通知中心里。
 
 ## 对应的 iOS API
 

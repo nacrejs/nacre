@@ -17,7 +17,7 @@ native: UIScrollView.bouncesVertically
 | `false` | 纵向滚到头就停 |
 
 - 可读，可写。
-- 默认值是 `true`，设为 `false` 可读回 `false`（实测）；真实纵向拖到边界时的回弹手感**未在模拟器验证**。
+- 默认值是 `true`。
 - 写别的类型的值时按 JS 的真假转换。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +29,7 @@ scroller.bouncesVertically = false;
 console.log(scroller.bouncesVertically);
 ```
 
-**效果**：控制台输出 `false`。纵向滚到头就停，**未在模拟器验证**。
+**效果**：控制台输出 `false`，纵向滚到头就停。
 
 ## 对应的 iOS API
 

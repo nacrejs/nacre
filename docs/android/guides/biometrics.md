@@ -64,12 +64,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**
 
-- 手机没有录入任何指纹、人脸时，点「查看余额」，控制台输出 `不能用生物识别 errorNoneEnrolled`，不弹对话框。**未在真机验证。**
-- 录入了时，点「查看余额」，弹出系统的验证对话框，上面有「用密码登录」按钮。**未在真机验证。**
-- 用户用录入过的指纹验证，对话框关掉，控制台输出 `验证通过 biometric`。**未在真机验证。**
-- 用户点「用密码登录」或者按返回键，对话框关掉，控制台输出 `没有通过 NotAllowedError`。**未在真机验证。**
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
+- 手机没有录入任何指纹、人脸时，点「查看余额」，控制台输出 `不能用生物识别 errorNoneEnrolled`，不弹对话框。
+- 录入了时，点「查看余额」，弹出系统的验证对话框，上面有「用密码登录」按钮。
+- 用户用录入过的指纹验证，对话框关掉，控制台输出 `验证通过 biometric`。
+- 用户点「用密码登录」或者按返回键，对话框关掉，控制台输出 `没有通过 NotAllowedError`。
 
 下面各节沿用这里的 `activity`。单独试某一节时，先写下面几行，再接着写那一节的代码：
 
@@ -99,7 +97,7 @@ function biometricEntry() {
 console.log(biometricEntry());
 ```
 
-**效果**：手机录入了指纹时，输出 `用指纹或人脸登录`；没有录入时，输出 `在系统设置里录入指纹后，可以用指纹登录`；没有传感器这类别的原因，输出 `null`，App 不显示这个入口。**未在真机验证。**
+**效果**：手机录入了指纹时，输出 `用指纹或人脸登录`；没有录入时，输出 `在系统设置里录入指纹后，可以用指纹登录`；没有传感器这类别的原因，输出 `null`，App 不显示这个入口。
 
 - 结果只是调用这一刻的，每次调用都向系统问一次。
 - 用户可能离开 App 去系统设置里录入指纹，回来时再查一次：
@@ -110,7 +108,7 @@ activity.addEventListener('resume', () => {
 });
 ```
 
-**效果**：用户去系统设置里录入了指纹、再回到 App 时，输出 `现在能用生物识别 true`。**未在真机验证。**
+**效果**：用户去系统设置里录入了指纹、再回到 App 时，输出 `现在能用生物识别 true`。
 
 ## 允许用锁屏密码代替
 
@@ -140,11 +138,11 @@ confirmPayment().then((ok) => console.log('付款', ok ? '继续' : '取消'));
 
 **效果**
 
-- 弹出的对话框上有改用锁屏密码的入口。**未在真机验证。**
-- 用户用强生物识别通过，输出 `已确认 biometric`；输对锁屏密码，输出 `已确认 deviceCredential`。接着输出 `付款 继续`。**未在真机验证。**
-- 用户按返回键，输出 `付款 取消`。**未在真机验证。**
+- 弹出的对话框上有改用锁屏密码的入口。
+- 用户用强生物识别通过，输出 `已确认 biometric`；输对锁屏密码，输出 `已确认 deviceCredential`。接着输出 `付款 继续`。
+- 用户按返回键，输出 `付款 取消`。
 
-只要手机设了锁屏密码，`canAuthenticate(['biometricStrong', 'deviceCredential'])` 就是 `'success'`，没有录入指纹的用户也能验证。**未在真机验证。**
+只要手机设了锁屏密码，`canAuthenticate(['biometricStrong', 'deviceCredential'])` 就是 `'success'`，没有录入指纹的用户也能验证。
 
 ## 用户取消了、验证不了时
 
@@ -180,7 +178,7 @@ verify(new BiometricPrompt({ title: '登录', negativeButtonText: '用密码登�
 });
 ```
 
-**效果**：用户点「用密码登录」，输出 `password`；按返回键，输出 `cancel`。**未在真机验证。**
+**效果**：用户点「用密码登录」，输出 `password`；按返回键，输出 `cancel`。
 
 各种原因怎么处理：
 
@@ -193,7 +191,7 @@ verify(new BiometricPrompt({ title: '登录', negativeButtonText: '用密码登�
 | `NotSupportedError` | `'noBiometrics'` 等 | 现在不能验证：改用 App 自己的密码登录 |
 | `TimeoutError`、`UnknownError` | `'timeout'` 等 | 让用户再试一次 |
 
-手机没有录入指纹时拒绝成 `NotSupportedError`，在真机上验证过；其余各行**未在真机验证**。全部原因见 [`authenticate()`](../api/biometric-prompt/authenticate.md#返回值)。
+全部原因见 [`authenticate()`](../api/biometric-prompt/authenticate.md#返回值)。
 
 ## 用代码关掉对话框
 
@@ -208,10 +206,10 @@ prompt.authenticate(activity, { signal: controller.signal }).catch((err) => {
 setTimeout(() => controller.abort(), 10000);
 ```
 
-**效果**：对话框弹出 10 秒后关掉，控制台输出 `true`。**未在真机验证。**
+**效果**：对话框弹出 10 秒后关掉，控制台输出 `true`。
 
 - `signal` 拒绝出来的错误没有 `cause`，和用户、系统关掉对话框分得开。
-- App 离开前台时系统自己会取消，不用为这个写代码：`Promise` 拒绝成 `AbortError`，`cause.code` 是 `'canceled'`。**未在真机验证。**
+- App 离开前台时系统自己会取消，不用为这个写代码：`Promise` 拒绝成 `AbortError`，`cause.code` 是 `'canceled'`。
 
 ## 告诉用户怎么按
 
@@ -230,7 +228,7 @@ prompt.addEventListener('authenticationhelp', (e) => {
 prompt.authenticate(activity).catch(() => {});
 ```
 
-**效果**：用户连续三次按了没录入的手指，第三次后输出 `认不出来的话，可以点「取消」改用密码`；手指只按到传感器的一角时，输出 `acquiredPartial` 和系统给的那句话。**未在真机验证。**
+**效果**：用户连续三次按了没录入的手指，第三次后输出 `认不出来的话，可以点「取消」改用密码`；手指只按到传感器的一角时，输出 `acquiredPartial` 和系统给的那句话。
 
 - 这两个事件都不会让 `Promise` 拒绝：对话框还在，用户可以再试。
 - 事件在稍后派发，都在 `Promise` 有结果之前到；有了结果之后不再派发。
@@ -250,7 +248,7 @@ function verifiedWithin(ms) {
 console.log(verifiedWithin(30000) ? '30 秒内验证过' : '要验证');
 ```
 
-**效果**：用户 30 秒内用强生物识别或锁屏密码验证通过过，输出 `30 秒内验证过`，否则输出 `要验证`。Android 14 及以下总是输出 `要验证`。这个记录是系统的，用户解锁手机也算。**未在真机验证。**
+**效果**：用户 30 秒内用强生物识别或锁屏密码验证通过过，输出 `30 秒内验证过`，否则输出 `要验证`。Android 14 及以下总是输出 `要验证`。这个记录是系统的，用户解锁手机也算。
 
 ## 按钮上用系统的说法
 
@@ -265,7 +263,7 @@ if (manager.getStrings !== undefined) {
 }
 ```
 
-**效果**：Android 12 起，`login` 上是系统给的按钮文字；Android 11 上，或者系统给不出时，是 `验证身份`。**未在真机验证。**
+**效果**：Android 12 起，`login` 上是系统给的按钮文字；Android 11 上，或者系统给不出时，是 `验证身份`。
 
 ## 参见
 

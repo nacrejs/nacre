@@ -33,7 +33,7 @@ twoFingerDrag.minimumNumberOfTouches = 2;
 twoFingerDrag.maximumNumberOfTouches = 2;
 ```
 
-**效果**：一根手指拖动时这个识别器不派发事件，两根手指一起拖动时才派发。**未在模拟器验证。**
+**效果**：一根手指拖动时这个识别器不派发事件，两根手指一起拖动时才派发。
 
 ## 对应的 iOS API
 

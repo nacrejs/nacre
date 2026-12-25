@@ -23,7 +23,6 @@ The **`accessibilityChecked`** property tells the screen reader (TalkBack) wheth
 - Default: `null`.
 - It only changes the state the screen reader says, not how the view looks: what the checkbox looks like is drawn by the app itself. After the user taps, the app changes this property at the same time as it changes the look.
 - It is usually used together with [`accessibilityRole`](accessibilityrole.md): with the type `'checkbox'`, the screen reader says "checked", "not checked" or "partially checked"; with the type `'switch'`, it says "on" or "off".
-- The values written were verified in the screen reader's structure on a Pixel 6 (Android 17): `true` is checkable and checked, `false` is checkable and not checked, and `null` is not checkable. For `'checkbox'` and `'switch'`, what the screen reader says, and that after the user taps it says the new state, were checked by listening with TalkBack on the same phone; what it says for the other types is **not verified on a device**.
 
 ### Invalid values
 

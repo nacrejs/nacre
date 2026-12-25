@@ -18,7 +18,6 @@ native: UISearchBar.barStyle
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- `'black'` 配合 `isTranslucent = false` 呈深色实心背景已验证；`'default'` 与 `'black'` 在半透明状态下的细节差异**未在模拟器单独验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时

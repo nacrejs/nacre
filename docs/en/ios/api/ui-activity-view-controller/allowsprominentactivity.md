@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - The default is `true`.
-- The on-screen effect of the two values is **not verified in the simulator**.
 - No event fires when it changes: only the app itself can change it.
 
 ## Examples

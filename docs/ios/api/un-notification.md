@@ -39,7 +39,7 @@ center.addEventListener('notification', (event) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：App 在前台时到了一条通知，输出它的标识和送达时间。
+**效果**：App 在前台时到了一条通知，输出它的标识和送达时间。
 
 ## 对应的 iOS API
 

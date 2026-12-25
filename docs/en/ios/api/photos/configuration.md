@@ -14,7 +14,6 @@ The **`configuration`** property is the copy of the configuration made when the 
 - Read-only. Assigning to it throws `TypeError`.
 - It isn't the object passed to the constructor but a copy of it. Reading it twice gives the same object.
 - Changing the original configuration object after construction doesn't change this value.
-- Whether changing properties of this copy affects an already created picker is **not verified in the simulator**.
 
 ## Examples
 

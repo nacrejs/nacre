@@ -29,7 +29,7 @@ const sw = new UISwitch();
 sw.thumbTintColor = UIColor.systemYellowColor;
 ```
 
-**效果**：圆钮是黄色。**未在模拟器验证。**
+**效果**：圆钮是黄色。
 
 ## 对应的 iOS API
 

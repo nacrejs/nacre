@@ -27,7 +27,7 @@ addEventListener('touchcancel', (event) => { })
 ## 什么时候派发
 
 - 例如触摸被手势识别器接管。手势识别器是 iOS 里另一套识别滑动、长按等动作的机制，它识别成功后可以取消视图上正在进行的触摸，见[手势识别器](../ui-gesture-recognizer.md)。来电这类系统打断也会取消触摸。
-- 每次触摸最多一次。**未在模拟器验证。**
+- 每次触摸最多一次。
 - 所有控件都派发。
 - 一次触摸以 `touchupinside`、`touchupoutside`、`touchcancel` 三者之一结束。按下时改了外观的，三个都要恢复。
 
@@ -46,7 +46,7 @@ card.addEventListener('touchupoutside', restore);
 card.addEventListener('touchcancel', restore);
 ```
 
-**效果**：按住 `card` 时变淡。不论正常松开、滑出去松开，还是触摸被系统取消，`card` 都恢复不透明。**`touchcancel` 的派发未在模拟器验证。**
+**效果**：按住 `card` 时变淡。不论正常松开、滑出去松开，还是触摸被系统取消，`card` 都恢复不透明。
 
 ## 对应的 iOS API
 

@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getCurrentSpanY"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 两根手指缩放时，是它们纵坐标之差的大小。**未在真机验证。**
+- 两根手指缩放时，是它们纵坐标之差的大小。
 - 只想按竖直方向缩放时，用 `currentSpanY / previousSpanY` 当这一步的倍数。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。
 
@@ -32,7 +32,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**效果**：`area` 放进页面后，两根手指上下张开，`chart` 只在竖直方向拉高。**未在真机验证。**
+**效果**：`area` 放进页面后，两根手指上下张开，`chart` 只在竖直方向拉高。
 
 ## 对应的 Android API
 

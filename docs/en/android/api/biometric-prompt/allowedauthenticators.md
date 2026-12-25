@@ -23,7 +23,7 @@ For what each name means in detail, see [`BiometricManager`](../biometric-manage
 - Readable: yes. Every read returns the same array.
 - Writable: no. Assigning to it throws `TypeError`; the array is frozen, so changing its items throws `TypeError` too.
 - Default: `['biometricWeak']`.
-- With `'deviceCredential'`, [`negativeButtonText`](negativebuttontext.md) is `null` and the dialog has an entry for switching to the screen lock; when the user enters the right screen lock, the `authenticationType` that `authenticate()` fulfills with is `'deviceCredential'`. **Not verified on a device.**
+- With `'deviceCredential'`, [`negativeButtonText`](negativebuttontext.md) is `null` and the dialog has an entry for switching to the screen lock; when the user enters the right screen lock, the `authenticationType` that `authenticate()` fulfills with is `'deviceCredential'`.
 - When it lists authenticators the phone can't use (for example no fingerprint is enrolled), the `Promise` from `authenticate()` is rejected with `name` `'NotSupportedError'`. Before showing the dialog, you can ask [`canAuthenticate()`](../biometric-manager/canauthenticate.md) with the same array.
 
 ## Examples

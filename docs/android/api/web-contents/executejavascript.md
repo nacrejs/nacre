@@ -41,7 +41,7 @@ executeJavaScript(code)
 | 多条语句的结果是 `Promise` | 以 `TypeError` 拒绝：`executeJavaScript: the result of multiple statements is a Promise and is not awaited; write a single expression to wait for it` |
 | 结果出来之前网页换成了别的文档（跳转、加载了别的地址） | 以 `DOMException` 拒绝，`name` 是 `'AbortError'`：`executeJavaScript: the page navigated before the script finished` |
 | 结果出来之前调了 [`close()`](close.md) | 以 `DOMException` 拒绝，`name` 是 `'AbortError'` |
-| 结果出来之前网页的进程没了 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'`。**未在真机验证** |
+| 结果出来之前网页的进程没了 | 以 `DOMException` 拒绝，`name` 是 `'AbortError'` |
 
 ### 异常
 
@@ -56,7 +56,7 @@ executeJavaScript(code)
 ## 说明
 
 - **多条语句里声明的函数和 `var` 变量进了网页的全局。** 执行 `'function f() { return 9; }'` 之后，再执行 `'f()'` 得到 `9`。
-- **网页的内容安全策略不挡它。** 网页用 `script-src 'none'` 禁止了一切脚本时，表达式照常执行，`Promise` 照常等。网页的策略不允许 `eval` 时，多条语句也能执行，但网页里抛的异常这边接不到；这一点**未在真机验证**。
+- **网页的内容安全策略不挡它。** 网页用 `script-src 'none'` 禁止了一切脚本时，表达式照常执行，`Promise` 照常等。网页的策略不允许 `eval` 时，多条语句也能执行，但网页里抛的异常这边接不到。
 - **要在多条语句里等 `Promise`，包成一个立即执行的异步函数**：`'(async () => { const r = await fetch("/api"); return r.status; })()'` 是一个表达式，会等。
 - 结果来自网页，属于不可信的输入，用之前检查类型和取值范围。
 

@@ -37,7 +37,7 @@ option.background = selected;
 console.log(selected.strokeColor);
 ```
 
-**Result**: The console prints `#3366cc`. After it is put in an activity, `option` has a 2 dp blue border with rounded corners all around, and is transparent in the middle. **Not verified on a device.**
+**Result**: The console prints `#3366cc`. After it is put in an activity, `option` has a 2 dp blue border with rounded corners all around, and is transparent in the middle.
 
 ## Corresponding Android API
 

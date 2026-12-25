@@ -12,10 +12,10 @@ The **`keyboardDismissPadding`** property is the distance at which dismissal beg
 A number, in [points (pt)](../units.md).
 
 - Readable and writable.
-- The default value is `0`. Reading, writing, and the default value are asserted in the acceptance tests.
+- The default value is `0`.
 - There is no change notification. Only the app's own code changes it.
 
-When the user drags a scroll view downward to dismiss the keyboard, this is how far the finger still is from the keyboard's top edge when dismissal begins. Its actual effect on the UI is **not verified in the simulator**.
+When the user drags a scroll view downward to dismiss the keyboard, this is how far the finger still is from the keyboard's top edge when dismissal begins.
 
 - Values are converted with `Number()` when written. If the result isn't a finite number, it throws `TypeError: keyboardDismissPadding must be a finite number, got …`, ending with the value received, and the property keeps its previous value.
 

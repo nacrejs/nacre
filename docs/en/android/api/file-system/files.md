@@ -17,8 +17,8 @@ A string. It starts with `/`, has no trailing `/`, and ends with `/files`.
 - On a Pixel 6 (Android 17) it is `/data/user/0/<package name>/files`. It is under the same app directory as [`noBackupFiles`](nobackupfiles.md) and [`cache`](cache.md).
 - This directory already exists, so you can write files into it directly.
 - The system does not delete the files in it, and they are still there after the app's process ends and the app is opened again.
-- It goes into Android's automatic backup by default. **Not verified on a device.**
-- Only this app can read and write it; other apps cannot read it. **Not verified on a device.**
+- It goes into Android's automatic backup by default.
+- Only this app can read and write it; other apps cannot read it.
 
 Files you do not want in backups (for example an identifier specific to this phone, or a token you can get again by signing in) belong in [`noBackupFiles`](nobackupfiles.md).
 

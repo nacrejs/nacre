@@ -19,10 +19,10 @@ prompt.addEventListener('authenticationfailed', (event) => { })
 
 ## When it is dispatched
 
-- After `authenticate()` is called and while the dialog is showing, when one try of the user isn't recognized. **Not verified on a device.**
+- After `authenticate()` is called and while the dialog is showing, when one try of the user isn't recognized.
 - Only before the `Promise` returned by `authenticate()` fulfills or rejects; once there is a result, it is no longer dispatched.
 - It is dispatched a little later, not at the moment the system reports it: the synchronous code that is running finishes first, then the event arrives.
-- After too many failures, the system locks biometrics for a while: the dialog closes and the `Promise` is rejected with `name` `'NotAllowedError'` and `cause.code` `'lockout'`. **Not verified on a device.**
+- After too many failures, the system locks biometrics for a while: the dialog closes and the `Promise` is rejected with `name` `'NotAllowedError'` and `cause.code` `'lockout'`.
 - Listeners can be added before or after calling `authenticate()`; after `removeEventListener` they no longer receive it.
 
 ## Examples
@@ -47,7 +47,7 @@ async function unlock(activity) {
 }
 ```
 
-**Effect**: Calling `unlock(activity)` shows the dialog. When the user first presses a finger that isn't enrolled, the console prints `Not recognized, try 1`; with an enrolled finger next, it prints `Verified after 1 failures`. **Not verified on a device.**
+**Effect**: Calling `unlock(activity)` shows the dialog. When the user first presses a finger that isn't enrolled, the console prints `Not recognized, try 1`; with an enrolled finger next, it prints `Verified after 1 failures`.
 
 ## Corresponding Android API
 

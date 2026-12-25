@@ -17,7 +17,6 @@ native: "android.widget.TextView#setTextIsSelectable"
 - `true`：用户长按文字时选中一段，可以拖动两端调整范围，系统弹出带「复制」的菜单。选中的文字背后涂上 [`highlightColor`](highlightcolor.md)。
 - `false`：文字不能选中。
 - 是 `true` 时，视图响应点按和长按，[`isClickable`](../view/isclickable.md)、[`isLongClickable`](../view/islongclickable.md) 写成 `false` 也挡不住，和先写哪个无关。这两项读回的还是写进去的值，`isTextSelectable` 不改它们。
-- 选中和复制的过程**未在真机验证**。
 
 ### 写错时
 
@@ -32,7 +31,7 @@ orderNo.isTextSelectable = true;
 console.log(orderNo.isTextSelectable);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，用户长按 `orderNo` 时选中文字，弹出系统的复制菜单。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，用户长按 `orderNo` 时选中文字，弹出系统的复制菜单。
 
 ```js
 const code = new TextView();
@@ -43,7 +42,7 @@ code.isLongClickable = false;
 console.log(code.isClickable, code.isLongClickable);
 ```
 
-**结果**：控制台输出 `false false`。放进页面后，手指按住 `code` 时它照样进入按下状态（[`isPressed`](../view/ispressed.md) 变成 `true`），长按选中文字不受这两个 `false` 影响。选中的过程**未在真机验证**。
+**结果**：控制台输出 `false false`。放进页面后，手指按住 `code` 时它照样进入按下状态（[`isPressed`](../view/ispressed.md) 变成 `true`），长按选中文字不受这两个 `false` 影响。
 
 ## 对应的 Android API
 

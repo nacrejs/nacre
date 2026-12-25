@@ -29,7 +29,7 @@ anchorWithOffsetToAnchor(other)
 
 **`TypeError`**
 
-`other` 是另一种类型的锚点（跨轴调用已实测抛错），或者不是锚点。报错信息和 [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md) 相同（完整报错文本与传非锚点的情况**未在模拟器验证**）。
+`other` 是另一种类型的锚点（跨轴调用已实测抛错），或者不是锚点。报错信息和 [`constraintEqualToAnchor()`](../ns-layout-anchor/constraintequaltoanchor.md) 相同。
 
 ## 示例
 
@@ -48,7 +48,7 @@ const gapB = middle.bottomAnchor.anchorWithOffsetToAnchor(right.topAnchor);
 gapA.constraintEqualToAnchor(gapB).isActive = true;
 ```
 
-**效果**：`left` 到 `middle` 的间隔等于 `middle` 到 `right` 的间隔。**未在模拟器验证。**
+**效果**：`left` 到 `middle` 的间隔等于 `middle` 到 `right` 的间隔。
 
 ## 对应的 iOS API
 

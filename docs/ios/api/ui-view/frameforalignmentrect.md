@@ -29,10 +29,6 @@ frameForAlignmentRect(alignmentRect)
 
 参数不是对象或缺字段，规则和[结构体](../structs.md#写入时可以给普通对象)相同，报错以 `frameForAlignmentRect` 开头。
 
-## 说明
-
-在模拟器验收中已核对普通视图的返回结果；含非零 `alignmentRectInsets` 控件的偏移未单独测。
-
 ## 示例
 
 ```js

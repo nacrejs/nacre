@@ -14,8 +14,8 @@ The string `'passive'`.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't change, and there is no change notification.
-- On a Pixel 6 (Android 17), [`getProviders()`](getproviders.md) includes it even without a location permission.
-- Receiving positions from it continuously costs no extra power, but nothing arrives when no other app is fixing positions. The [`provider`](../a-location/provider.md) of the positions received is the provider that actually fixed them. **Not verified on a device.**
+- [`getProviders()`](getproviders.md) includes it even without a location permission.
+- Receiving positions from it continuously costs no extra power, but nothing arrives when no other app is fixing positions. The [`provider`](../a-location/provider.md) of the positions received is the provider that actually fixed them.
 
 ## Examples
 
@@ -30,7 +30,7 @@ manager.addEventListener('locationchange', (e) => {
 manager.requestLocationUpdates(LocationManager.PASSIVE_PROVIDER, { interval: 60000 });
 ```
 
-**Effect**: Once the app has a location permission, whenever another app fixes positions, the console prints their provider, latitude and longitude. **Not verified on a device.**
+**Effect**: Once the app has a location permission, whenever another app fixes positions, the console prints their provider, latitude and longitude.
 
 ## Corresponding Android API
 

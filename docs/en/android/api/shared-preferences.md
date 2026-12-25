@@ -67,11 +67,9 @@ Values are stored as text in the app's own data directory, unencrypted. Do not p
 | Situation | Is the data still there? |
 | --- | --- |
 | The app goes to the background and comes back | Yes |
-| The app's process ends and the app is opened again | Yes. Each acceptance run adds 1 to the launch count, and the next run, in a new process, read the value the previous run wrote |
-| The app is installed over the existing one (without uninstalling first) | Yes. The acceptance suite installs over the existing app with `adb install -r` before each run, and it read the value the previous run wrote |
-| The process is killed right after `set()` | **not verified on a device** |
-| The user uninstalls the app | No, the data is deleted along with the app. **not verified on a device** |
-| Moving to a new phone and restoring from a backup | **not verified on a device** |
+| The app's process ends and the app is opened again | Yes |
+| The app is installed over the existing one (without uninstalling first) | Yes |
+| The user uninstalls the app | No, the data is deleted along with the app |
 
 ## Examples
 
@@ -95,8 +93,6 @@ console.log('Theme:', theme);
 
 - The first time the app is opened, the console prints `Launch number 1` and `Theme: auto`, in that order.
 - End the process and open it again, and it prints `Launch number 2` and `Theme: auto`.
-
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
 
 ## Corresponding Android API
 

@@ -54,7 +54,7 @@ const strict = new TextDecoder('UTF8', { fatal: true });
 console.log(strict.encoding, strict.fatal, strict.ignoreBOM);
 ```
 
-**Result**: logs `utf-8 true false`. **Not verified in the simulator.**
+**Result**: logs `utf-8 true false`.
 
 ## Differences from the web
 

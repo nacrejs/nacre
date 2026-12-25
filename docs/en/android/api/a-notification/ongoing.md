@@ -14,7 +14,7 @@ A boolean.
 - Readable: yes. Reads back the value written in the constructor, converted with `Boolean()`.
 - Writable: no. Assigning to it throws `TypeError`.
 - `false` (default): the user can swipe it away.
-- `true`: the user can't swipe it away, and "Clear all" in the notification shade doesn't clear it either; the app has to [`cancel()`](../notification-manager/cancel.md) it. Since Android 14, the user can still swipe it away in most cases. Both of these are **not verified on a device**.
+- `true`: the user can't swipe it away, and "Clear all" in the notification shade doesn't clear it either; the app has to [`cancel()`](../notification-manager/cancel.md) it. Since Android 14, the user can still swipe it away in most cases.
 
 When the thing is done (the download finished), `cancel()` the notification, or replace it by posting one with the same `id` whose `ongoing` is `false`.
 

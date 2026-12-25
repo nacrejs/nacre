@@ -21,7 +21,6 @@ native: "android.graphics.drawable.GradientDrawable#setShape"
 - 可读：是。
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`'rectangle'`。
-- 各形状在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -45,7 +44,7 @@ avatar.background = circle;
 console.log(circle.shape);
 ```
 
-**结果**：控制台输出 `oval`。放进页面后，`avatar` 是一个直径 40 dp 的灰色圆。**未在真机验证。**
+**结果**：控制台输出 `oval`。放进页面后，`avatar` 是一个直径 40 dp 的灰色圆。
 
 ```js
 const divider = new View();
@@ -59,7 +58,7 @@ line.strokeDashGap = 4;
 divider.background = line;
 ```
 
-**效果**：放进页面后，`divider` 正中是一条 1 dp 的浅灰色虚线。**未在真机验证。**
+**效果**：放进页面后，`divider` 正中是一条 1 dp 的浅灰色虚线。
 
 ## 对应的 Android API
 

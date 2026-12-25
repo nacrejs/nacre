@@ -26,7 +26,7 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**Effect**: When the speed was measured, prints the speed and its error (in meters per second). **Not verified in the simulator.**
+**Effect**: When the speed was measured, prints the speed and its error (in meters per second).
 
 ## Corresponding iOS API
 

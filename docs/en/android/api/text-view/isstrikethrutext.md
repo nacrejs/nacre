@@ -17,7 +17,6 @@ A boolean.
 - `true`: a line runs through the middle of every line of text.
 - `false`: no strikethrough.
 - It can be `true` at the same time as [`isUnderlineText`](isunderlinetext.md).
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ oldPrice.isStrikeThruText = true;
 console.log(oldPrice.isStrikeThruText);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, the gray original price has a line through it. **Not verified on a device.**
+**Result**: The console prints `true`. After being put in an activity, the gray original price has a line through it.
 
 ## Corresponding Android API
 

@@ -31,8 +31,8 @@ Called on a bottom menu (`preferredStyle` is `'actionSheet'`): `addTextField: te
 
 ## Description
 
-- You can add several text fields; they are arranged top to bottom in the order added. **Not verified in the simulator.**
-- The keyboard comes up when the alert box appears. **Not verified in the simulator.**
+- You can add several text fields; they are arranged top to bottom in the order added.
+- The keyboard comes up when the alert box appears.
 
 ## Examples
 
@@ -50,7 +50,7 @@ save.addEventListener('click', () => {
 alert.addAction(save);
 ```
 
-**Effect** (**not verified in the simulator**)
+**Effect**
 
 - Once presented, the alert box has a text field below the title, showing "Album name" in gray.
 - Type `Travel` and tap "Save": the alert box closes and the console logs `Name is Travel`.

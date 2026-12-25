@@ -30,7 +30,6 @@ None. Calling it when the animated image isn't playing or hasn't been written to
 - Right after the call, [`isRunning`](isrunning.md) is `false`.
 - Stopping while it is playing dispatches [`animationend`](animationend-event.md). An animated image whose `repeatCount` is `'infinite'` can only be stopped this way.
 - When the same animated image is used on several views, all the views stop together.
-- Which frame is shown on the screen after it stops, and which frame playing begins from on the next `start()`, are **not verified on a device**.
 
 ## Examples
 

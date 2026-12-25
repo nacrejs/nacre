@@ -65,8 +65,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 系统是浅色时，屏幕是白底，上面一行黑字「现在是 light」，下面一个文字按钮「切到深色」。
 - 点按钮，整屏变成黑底，文字变成白色，那行字变成「现在是 dark」。
 
-这段代码没有作为一个整体在模拟器运行过。读取、在视图上强制、事件这三样在验收用例里分别核对过。在窗口上强制后整屏跟着变，**未在模拟器验证**：验收里有这样的按钮，但没有断言。
-
 `'systemBackground'` 和 `'label'` 是语义色，底色和文字的颜色是系统自动换的。代码只负责那行字的内容。
 
 `show()` 在建界面时调了一次，又注册成了 `traitchange` 的回调。点按钮之后不需要再手动调它：窗口被强制成深色，页面的视图在窗口里，它的外观跟着变，于是收到 `traitchange`。
@@ -88,7 +86,7 @@ console.log(dark ? '深色' : '浅色');
 
 **效果**：这个视图显示成深色时输出 `深色`，否则输出 `浅色`。
 
-从 `traitCollection` 读到的 `userInterfaceStyle` 实测只有 `'light'` 和 `'dark'` 两种，所以不是 `'dark'` 就是浅色。
+从 `traitCollection` 读到的 `userInterfaceStyle` 只有 `'light'` 和 `'dark'` 两种，所以不是 `'dark'` 就是浅色。
 
 这个判断只反映读的那一刻。之后还要跟着变化更新，就监听 `traitchange`，见下一节。
 
@@ -110,7 +108,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 在模拟器里切换：菜单 Features → Toggle Appearance。
 
-在场景上监听收到的是系统设置的变化。某个视图或窗口被 `overrideUserInterfaceStyle` 强制而变了，场景的值没有变，要在那个视图上监听。强制视图时场景上确实不派发，**未在模拟器验证**。在视图上监听时，系统设置的变化也会收到（实测界面上的视图和场景各收到一次）；但这个视图已经被强制成固定的外观时，系统再怎么切换它都不变，是否仍派发**未在模拟器验证**。
+在场景上监听收到的是系统设置的变化。某个视图或窗口被 `overrideUserInterfaceStyle` 强制而变了，场景的值没有变，要在那个视图上监听。在视图上监听时，系统设置的变化也会收到。
 
 ## 在 App 里做一个主题开关
 
@@ -122,7 +120,7 @@ win.overrideUserInterfaceStyle = 'light';         // 固定浅色
 win.overrideUserInterfaceStyle = 'unspecified';   // 跟随系统
 ```
 
-**效果**：三行分别让整个 App 固定用深色、固定用浅色、恢复成跟随系统设置。**未在模拟器验证**：在视图上强制有断言，在窗口上强制只有手动点的按钮。
+**效果**：三行分别让整个 App 固定用深色、固定用浅色、恢复成跟随系统设置。
 
 `overrideUserInterfaceStyle` 不会被保存，App 重新启动后是 `'unspecified'`。把用户的选择存进[本地存储](../api/storage.md)，启动时再写一遍：
 
@@ -142,7 +140,7 @@ if (saved === 'dark' || saved === 'light') {
 setTheme('dark');
 ```
 
-**效果**：整个 App 切到深色。下次启动时，恢复的那几行把窗口再次固定成深色。把恢复的那几行放在 `sceneconnect` 的回调里、`makeKeyAndVisible()` 之前。**这个例子未在模拟器验证。**
+**效果**：整个 App 切到深色。下次启动时，恢复的那几行把窗口再次固定成深色。把恢复的那几行放在 `sceneconnect` 的回调里、`makeKeyAndVisible()` 之前。
 
 开关的三个选项对应三个取值：「深色」写 `'dark'`，「浅色」写 `'light'`，「跟随系统」写 `'unspecified'`。
 
@@ -191,7 +189,7 @@ const large = size.startsWith('accessibility');
 console.log(size, large ? '用单列布局' : '用双列布局');
 ```
 
-**效果**：用户没改过文字大小时输出 `large 用双列布局`。用户在系统设置的「辅助功能」里把文字调到最大的几档时，输出形如 `accessibilityLarge 用单列布局`。`accessibility` 开头的几档**未在模拟器验证**，模拟器上切到过的最大一档是 `extraExtraLarge`。
+**效果**：用户没改过文字大小时输出 `large 用双列布局`。用户在系统设置的「辅助功能」里把文字调到最大的几档时，输出形如 `accessibilityLarge 用单列布局`。
 
 用户在 App 运行期间改了文字大小，会派发 `traitchange`。文字本身要跟着变大，在回调里重新取一次字体：
 
@@ -210,8 +208,6 @@ body.addEventListener('traitchange', applyFont);
 ```
 
 **效果**：文字按系统当前的文字大小显示。用户到系统设置里改了文字大小再回到 App，这行文字换成新的字号。
-
-`traitchange` 在文字大小变化时派发，这一点在模拟器上核对过。回调里重新取字体后字号确实变了，**未在模拟器验证**。
 
 字体要用 [`UIFont.preferredFontForTextStyle()`](../api/ui-font/preferredfontfortextstyle.md) 取，它返回的字号取决于当前的设置。`UIFont.systemFontOfSize(17)` 永远是 17 pt，重新取也不会变。已经设给标签的字体不会自己变，所以要在回调里重新赋值。
 

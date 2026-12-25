@@ -19,7 +19,7 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type it reads back as, writing back the original value reads back unchanged, and keeping subview `frame` fixed when the superview resizes are verified in the acceptance tests.
+- When set to `false`, subview `frame` stays fixed when the superview resizes.
 
 ## Examples
 

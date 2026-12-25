@@ -19,7 +19,7 @@ native: "android.text.InputFilter.LengthFilter"
 - 用代码写的 [`text`](text.md) 不受限制，不会被截短。把 `maxLength` 改得比现有内容短，现有内容也不变。
 - `0`：用户一个字也打不进去。
 - [`beforeinput`](beforeinput-event.md) 在截之前派发：事件的 `data` 是用户要输入的全部文字，监听器没取消时，再按 `maxLength` 截。
-- 输入法正在组字时（比如拼音还没选字）不截，确定之后再截。**未在真机验证**：在 Pixel 6 上，Gboard 打拼音和英文时都不在输入框里组字。
+- 输入法正在组字时（比如拼音还没选字）不截，确定之后再截。
 
 ### 写错时
 

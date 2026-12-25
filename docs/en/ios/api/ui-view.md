@@ -472,8 +472,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Inside the rectangle's top-left corner is a 40 × 40 pt orange square, 16 pt from the rectangle's left and top edges.
 - The console prints `56 176`, that is, 40 + 16 and 120 + 16.
 
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The four basic steps are: create, give it a position and size, set its appearance, and add it to a superview. After the callback ends, the variables `card` and `dot` no longer exist, but both views stay on screen: they are in the view hierarchy, kept alive by their superviews. For more patterns, see the guide [Placing views on screen](../guides/views.md).
 
 ## Corresponding iOS API

@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `false`, the content is drawn as usual, including the part beyond the outline.
 - `true`: the part beyond the outline isn't drawn. When the outline is `'none'`, nothing is clipped.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ card.addView(cover);
 console.log(card.clipToOutline);
 ```
 
-**Result**: The console prints `true`. After it is put in an activity, the image of `cover` is also clipped to the rounded corners at the card's four corners. **Not verified on a device.**
+**Result**: The console prints `true`. After it is put in an activity, the image of `cover` is also clipped to the rounded corners at the card's four corners.
 
 ## Corresponding Android API
 

@@ -33,7 +33,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = row;
 ```
 
-**效果**：`row` 放进页面后，按住不动再开始拖，识别器不会先认成长按，拖动时照常派发 `pan`。**未在真机验证。**
+**效果**：`row` 放进页面后，按住不动再开始拖，识别器不会先认成长按，拖动时照常派发 `pan`。
 
 ## 对应的 Android API
 

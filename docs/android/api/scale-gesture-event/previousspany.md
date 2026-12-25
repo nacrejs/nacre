@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getPreviousSpanY"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 是上一个缩放事件时的 [`currentSpanY`](currentspany.md)。**未在真机验证。**
+- 是上一个缩放事件时的 [`currentSpanY`](currentspany.md)。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。
 
 ## 示例

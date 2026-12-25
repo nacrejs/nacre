@@ -24,8 +24,6 @@ send(data)
 | 字符串 | 文本消息 |
 | [`Blob`](../blob.md)、`ArrayBuffer`、类型数组（比如 `Uint8Array`） | 二进制消息 |
 
-单条消息能发多大，**未在真机验证**。
-
 ### 返回值
 
 Promise。消息放进发送队列时兑现为 `true`。它不等消息从网络发出，也不等服务器确认：兑现不表示服务器已经收到。
@@ -35,8 +33,8 @@ Promise 被拒绝时，拒绝的原因是下面几种之一：
 | 拒绝的原因 | `message` | 什么时候 |
 | --- | --- | --- |
 | [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'` | `send: the socket is not open` | 连接没有打开：还在连接、正在关闭或已经结束 |
-| `TypeError` | `send: expects a string or a Blob` | `data` 不是上表里的类型。**未在真机验证** |
-| [`DOMException`](../dom-exception.md)，`name` 是 `'NetworkError'` | `send: the socket is closing or its send queue is full` | 消息放不进发送队列：连接正在关闭，或者发送队列已满。没有 `cause`。**未在真机验证** |
+| `TypeError` | `send: expects a string or a Blob` | `data` 不是上表里的类型 |
+| [`DOMException`](../dom-exception.md)，`name` 是 `'NetworkError'` | `send: the socket is closing or its send queue is full` | 消息放不进发送队列：连接正在关闭，或者发送队列已满。没有 `cause` |
 
 ### 异常
 

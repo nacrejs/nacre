@@ -32,7 +32,7 @@ application.addEventListener('openurl', (event) => { })
 | --- | --- |
 | 有页面 | 链接交给已经在的页面，不新建页面。App 在前台时，页面上依次派发 `pause`、`resume`，`openurl` 在两者之间 |
 | 进程在，一个页面都没有 | 系统新建一个页面：先派发 [`activitycreate`](activitycreate-event.md)，接着是 `openurl`，再是新页面的 `start`、`resume` |
-| 进程不在 | 系统先启动进程、执行 `main.js`，再像上一行那样新建页面、派发 `openurl`。**未在真机验证** |
+| 进程不在 | 系统先启动进程、执行 `main.js`，再像上一行那样新建页面、派发 `openurl` |
 
 前两行在 Pixel 6（Android 17）上验证过。
 
@@ -40,7 +40,7 @@ application.addEventListener('openurl', (event) => { })
 - 回调在事情发生之后稍晚一点执行，`activitycreate` 的回调里注册的监听器也收得到新页面带来的链接。
 - **链接到达时 `application` 上没有监听器，这条链接就丢了**，事件不会补发。所以监听器在 `main.js` 顶层，或者最晚在 `activitycreate` 的回调里注册。
 - 用户从桌面回到 App、没有带链接时，不派发。
-- 系统把页面重建出来时（比如进程被结束之后从最近任务回来），页面带着的还是最初那条链接，不算这一次被打开，不派发。**未在真机验证。**
+- 系统把页面重建出来时（比如进程被结束之后从最近任务回来），页面带着的还是最初那条链接，不算这一次被打开，不派发。
 - 从 Android 17 起，App 在前台时被更新，系统用最初打开它的那条链接把页面重新拉起来，这一次不派发。在 Pixel 6（Android 17）上用 adb 重装验证过。
 - 在页面上监听 `openurl` 不报错，但它是一个自定义事件，永远不会派发。只在 `application` 上监听。
 
@@ -55,7 +55,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `被打开 myapp: orders /42 mail`。**未在真机验证**：事件到达、`e.url` 原样是那条地址在验收里验证过，用 `URL` 拆开的结果没有。
+**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `被打开 myapp: orders /42 mail`。
 
 不需要另一个 App 也能试。包名是 `com.example.shop` 的 App，在电脑上执行：
 

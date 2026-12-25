@@ -25,7 +25,7 @@ native: "android.content.ComponentCallbacks2#onTrimMemory"
 - 名字是 Java 常量去掉 `TRIM_MEMORY_` 前缀、改成小驼峰。
 - 系统以后新加的级别，按它落在哪两个常量之间，报成较低的那一个。
 - 在 Pixel 6（Android 17）上量到的：App 打开浏览器、自己的界面全看不见时是 `'uiHidden'`；按返回关掉最后一个页面后是 `'background'`。
-- 从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'`，别的级别要在电脑上用 `adb shell am send-trim-memory` 才发得出来。**未在真机验证。**
+- 从 Android 14 起，系统一般只发 `'uiHidden'` 和 `'background'`，别的级别要在电脑上用 `adb shell am send-trim-memory` 才发得出来。
 
 ## 示例
 

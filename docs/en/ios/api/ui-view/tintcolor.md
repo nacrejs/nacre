@@ -14,7 +14,7 @@ A [`UIColor`](../ui-color.md) object.
 - Readable and writable.
 - Accepts a `UIColor` object or `null` on write; reads back a `UIColor` object.
 - Writing `null` clears the view's own tint color so it uses the superview's. A newly created view reads back a non-null system default `UIColor`.
-- Works the same on subclasses ([`UIButton`](../ui-button.md), [`UITextField`](../ui-text-field.md), and so on) (verified by testing).
+- Works the same on subclasses ([`UIButton`](../ui-button.md), [`UITextField`](../ui-text-field.md), and so on).
 - When a subview doesn't set its own `tintColor`, reading `child.tintColor` inherits the superview's tint color.
 
 ### Invalid values

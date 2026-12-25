@@ -26,20 +26,20 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- At most once per touch. **Not verified in the simulator.**
+- At most once per touch.
 - A touch fires only one of `touchupinside` and `touchupoutside`.
 - Fired by all controls.
 - If you changed the appearance on press, restore it here.
 
 ### Event sequence of a touch
 
-A plain tap (press, no movement, release), measured on a `UIControl` created directly:
+A plain tap (press, no movement, release) on a `UIControl` created directly:
 
 ```
 touchdown → touchupinside
 ```
 
-Pressing, sliding out, then releasing: the first four steps are measured; the last step, `touchupoutside`, is **not verified in the simulator**:
+Pressing, sliding out, then releasing:
 
 ```
 touchdown
@@ -49,7 +49,7 @@ touchdown
 → touchupoutside
 ```
 
-Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`. **Not verified in the simulator.**
+Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`.
 
 ## Examples
 
@@ -63,7 +63,7 @@ card.addEventListener('touchupoutside', () => {
 });
 ```
 
-**Effect**: When the finger presses and is lifted inside `card`, it prints `Confirmed`; when it slides outside and is lifted, it prints `Abandoned`. **`Abandoned` is not verified in the simulator.**
+**Effect**: When the finger presses and is lifted inside `card`, it prints `Confirmed`; when it slides outside and is lifted, it prints `Abandoned`.
 
 ## Corresponding iOS API
 

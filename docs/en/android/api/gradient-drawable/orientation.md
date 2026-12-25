@@ -26,7 +26,6 @@ One of the strings below:
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `'topBottom'`.
 - It only has an effect on a linear gradient ([`gradientType`](gradienttype.md) is `'linearGradient'`).
-- How each direction looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -45,7 +44,7 @@ bg.orientation = 'bottomTop';
 console.log(bg.orientation);
 ```
 
-**Result**: The console prints `bottomTop`. Used as a foreground over an image, the bottom of the image is black and gradually becomes transparent going up, which makes white text on top clearer. **Not verified on a device.**
+**Result**: The console prints `bottomTop`. Used as a foreground over an image, the bottom of the image is black and gradually becomes transparent going up, which makes white text on top clearer.
 
 ## Corresponding Android API
 

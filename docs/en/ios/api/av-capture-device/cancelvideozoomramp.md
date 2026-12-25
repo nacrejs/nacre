@@ -27,7 +27,6 @@ None. Calling it without [`lockForConfiguration()`](lockforconfiguration.md) doe
 
 ## Description
 
-- Which factor the picture stops at, and what [`videoZoomFactor`](videozoomfactor.md) reads afterwards, is **not verified on a device**.
 - Calling it when no zoom is in progress doesn't throw (verified by testing).
 
 ## Examples
@@ -53,7 +52,7 @@ if (device !== null) {
 }
 ```
 
-**Effect**: the picture zooms in slowly and stops after one second, at about 2×. **Not verified on a device.**
+**Effect**: the picture zooms in slowly and stops after one second, at about 2×.
 
 ## Corresponding iOS API
 

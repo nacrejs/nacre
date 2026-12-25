@@ -25,8 +25,6 @@ native: "android.view.ViewGroup#setClipChildren"
 
 只管画，不管点：画在容器外面的部分点不到。
 
-以上效果**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -40,7 +38,7 @@ card.clipChildren = false;
 console.log(card.clipChildren);
 ```
 
-**效果**：控制台输出 `false`。`card` 放进页面后，红色的角标一半露在卡片右上角外面；`card` 的父视图也要写 `clipChildren = false`，露出去的部分才看得见。**未在真机验证。**
+**效果**：控制台输出 `false`。`card` 放进页面后，红色的角标一半露在卡片右上角外面；`card` 的父视图也要写 `clipChildren = false`，露出去的部分才看得见。
 
 ## 对应的 Android API
 

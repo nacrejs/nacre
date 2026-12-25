@@ -16,7 +16,6 @@ native: "androidx.recyclerview.widget.StaggeredGridLayoutManager#findFirstComple
 - 它是页面值：这个瀑布流没被列表用着，或者用着它的列表不在页面上时，是 `null`。
 - 列表在页面上时是一个数组，每一列一个元素，第 0 个是第一列。某一列没有这样的项时，那个元素是 `null`。
 - 每次读都问系统当前的值，得到一个新的数组。列表滚了、排版变了，再读就是新的。
-- 读到的值**未在真机验证**，验收只验了 `firstVisibleItemPositions` 和 `lastVisibleItemPositions`。
 
 它变了没有单独的事件。列表滚动、或者排版之后看得见的范围变了时，列表派发 [`scroll`](../recycler-view/scroll-event.md)，在那里读它。要整个列表里最小或最大的那个下标，自己在数组里取。
 

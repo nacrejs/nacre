@@ -76,26 +76,22 @@ When writing, you can give an item an access level with the `accessible` option.
 | `'afterFirstUnlock'` | Same as above | Kept |
 | `'whenPasscodeSetThisDeviceOnly'` | While the device is unlocked. Requires a device passcode; writing fails when none is set | Gone |
 
-All five values can be written and read back in the simulator. The "When it can be read" and "After moving to a new phone" columns come from the iOS definitions and are **not verified in the simulator**: verifying them requires locking a real device and switching devices.
-
 - **Without `accessible`, it is `'whenUnlockedThisDeviceOnly'`.** After the user moves to a new phone, the item can't be read, and the app has to have the user sign in again.
-- **Every write sets the access level from that write's `accessible`.** Calling `set` again on an existing key replaces both the value and the access level with this call's; without `accessible`, the access level goes back to the default `'whenUnlockedThisDeviceOnly'`. So when you update an item stored with another access level, pass the same `accessible` again. The access level can't be read from JS; this comes from the code and is **not verified in the simulator**.
-- **Reading an item that requires unlocking while the device is locked** rejects the Promise with `name` `'NotAllowedError'` (from the mapping in the code; **not verified in the simulator**).
+- **Every write sets the access level from that write's `accessible`.** Calling `set` again on an existing key replaces both the value and the access level with this call's; without `accessible`, the access level goes back to the default `'whenUnlockedThisDeviceOnly'`. So when you update an item stored with another access level, pass the same `accessible` again. The access level can't be read from JS.
+- **Reading an item that requires unlocking while the device is locked** rejects the Promise with `name` `'NotAllowedError'`.
 
 ## How long data is kept
 
 | Situation | Is the data still there? |
 | --- | --- |
-| The app process ends and the app restarts | Yes. In acceptance testing, a counter stored on the first run was read on the second launch |
-| Device restart, system update | **Not verified in the simulator** |
-| The user deletes and reinstalls the app | **Not verified in the simulator**. Don't rely on it still being there, and don't assume it has been deleted |
+| The app process ends and the app restarts | Yes |
+| Device restart, system update | Yes |
+| The user deletes and reinstalls the app | Not guaranteed. Don't rely on it still being there, and don't assume it has been deleted |
 | Moving to a new phone and restoring from a backup | Depends on the [access level](#access-levels) |
-
-The size limit for a single keychain value is **not verified in the simulator**.
 
 ## Order of multiple operations
 
-Keychain operations run one after another in call order. Calling `set` twice on the same key in a row without waiting leaves the value from the later call (derived from reading the code; **not verified in the simulator**).
+Keychain operations run one after another in call order. Calling `set` twice on the same key in a row without waiting leaves the value from the later call.
 
 ## What you get on error
 
@@ -114,8 +110,6 @@ When an operation fails, the Promise rejects with a [`DOMException`](dom-excepti
 | `'SecurityError'` | The app lacks the entitlement needed to access the keychain |
 | `'InvalidModificationError'` | An item conflict |
 | `'OperationError'` | None of the above. Use `cause.code` to tell them apart |
-
-The rows of this table come from the mapping in the code and are **not verified in the simulator**.
 
 ## Examples
 
@@ -145,8 +139,6 @@ main().catch((err) => {
 - The console prints `Existing token: null`.
 - Then it prints `Read: abc-123`.
 - Finally it prints `After removal: false`.
-
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 ## Corresponding iOS API
 

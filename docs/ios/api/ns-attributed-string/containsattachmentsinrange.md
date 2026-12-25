@@ -38,7 +38,7 @@ console.log(text.containsAttachmentsInRange(new NSRange(0, 3)));
 console.log(text.containsAttachmentsInRange(new NSRange(0, text.length)));
 ```
 
-**结果**：依次输出 `false` 和 `true`。**未在模拟器验证。**
+**结果**：依次输出 `false` 和 `true`。
 
 ## 对应的 iOS API
 

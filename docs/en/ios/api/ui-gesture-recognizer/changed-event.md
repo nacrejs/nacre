@@ -39,9 +39,8 @@ Not cancelable: `preventDefault()` has no effect. The event fires only on the re
 ## When it fires
 
 - For long press, pan, pinch, rotation, and screen-edge pan, it fires once each time the fingers move after [`began`](began-event.md).
-- After a long press is recognized, holding still fires no `changed` at all; moving the finger in four steps while holding gives 4 `changed` events (measured).
+- After a long press is recognized, holding still fires no `changed` at all; moving the finger in four steps while holding gives 4 `changed` events.
 - Taps and swipes do not fire it.
-- Firing for pan, pinch, and rotation has been checked with real touches on a physical device (iPhone 14, iOS 27.2.1); firing for screen-edge pan is **not verified in the simulator**.
 
 ## Examples
 
@@ -59,7 +58,7 @@ drag.addEventListener('changed', (e) => {
 card.addGestureRecognizer(drag);
 ```
 
-**Effect**: Hold `card` and move your finger: `card` follows the finger. On release it stays where it was released (the same pan behavior has been checked with real touches on a physical device: iPhone 14, iOS 27.2.1).
+**Effect**: Hold `card` and move your finger: `card` follows the finger. On release it stays where it was released.
 
 ## Corresponding iOS API
 

@@ -23,7 +23,6 @@ A string, one of the following:
 
 - Read-only. Assigning to it throws `TypeError`, and the value is unchanged.
 - It doesn't change while the app is running, so there is no change notification.
-- Values other than `'phone'` are **not verified in the simulator**.
 
 ## Examples
 

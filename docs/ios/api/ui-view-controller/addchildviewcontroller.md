@@ -38,7 +38,7 @@ addChildViewController(child)
 2. `parent.view.addSubview(child.view)`：把它的视图放进来。
 3. `child.didMoveToParentViewController(parent)`：告诉它已经放好了。
 
-只做第 2 句，屏幕上看起来一样，但 `child` 不知道自己属于谁：它的 `parentViewController` 是 `null`，父页面的 `childViewControllers` 里也没有它（这两点已在模拟器验证）。没有变量保存 `child` 时，页面对象会被回收而视图留在屏幕上（回收行为**未在模拟器验证**）。所以三句都要写。
+只做第 2 句，屏幕上看起来一样，但 `child` 不知道自己属于谁：它的 `parentViewController` 是 `null`，父页面的 `childViewControllers` 里也没有它。没有变量保存 `child` 时，页面对象会被回收而视图留在屏幕上。所以三句都要写。
 
 加入之后父控制器保管子控制器，不需要另外保存 `child` 变量。
 

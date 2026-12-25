@@ -13,7 +13,6 @@ A [`UIEdgeInsets`](../ui-edge-insets.md), in [pt](../units.md).
 
 - Read-only; assigning to it throws `TypeError`.
 - For a plain `UIView` it is `(0, 0, 0, 0)`, so the alignment rectangle is the `frame`.
-- The type it reads back as is checked in the acceptance tests.
 - In ObjC, subclasses override it to change the alignment rectangle; here it can only be read, not changed.
 
 ## Examples

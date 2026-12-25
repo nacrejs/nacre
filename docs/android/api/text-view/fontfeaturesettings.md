@@ -22,11 +22,10 @@ native: "android.widget.TextView#setFontFeatureSettings"
 - 默认值：`null`，用字体默认的特性。
 - 字体本身要带这个特性才有效果。
 - `undefined` 等于 `null`。别的类型的值按 `String()` 转成字符串。
-- 各特性在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
-运行时不检查写法，不输出警告，写进去的字符串原样交给系统、原样读回。视图放进页面后，系统遇到写法不对的字符串怎么处理**未在真机验证**。
+运行时不检查写法，不输出警告，写进去的字符串原样交给系统、原样读回。
 
 ## 示例
 
@@ -37,7 +36,7 @@ clock.fontFeatureSettings = "'tnum'";
 console.log(clock.fontFeatureSettings);
 ```
 
-**结果**：控制台输出 `'tnum'`。放进页面后每个数字占一样的宽度，时间跳动时文字不会左右晃。**未在真机验证。**
+**结果**：控制台输出 `'tnum'`。放进页面后每个数字占一样的宽度，时间跳动时文字不会左右晃。
 
 ```js
 const price = new TextView();

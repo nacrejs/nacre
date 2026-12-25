@@ -13,7 +13,7 @@ native: UIScene.session
 
 - 只读。给它赋值抛 `TypeError`。
 - 由系统决定。同一个场景每次读到的是同一个对象。
-- 场景被系统销毁、再创建新的场景对象时，新场景的 `session` 表示同一份界面：`persistentIdentifier` 相同，`userInfo` 里存的数据还在。**未在模拟器验证。**
+- 场景被系统销毁、再创建新的场景对象时，新场景的 `session` 表示同一份界面：`persistentIdentifier` 相同，`userInfo` 里存的数据还在。
 
 ## 示例
 

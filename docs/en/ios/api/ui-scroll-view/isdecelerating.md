@@ -29,7 +29,7 @@ scroller.addEventListener('dragend', () => {
 });
 ```
 
-**Effect**: when the finger lifts with no velocity and the content stops sliding, the console logs `Already stopped at release`. **Not verified in the simulator.**
+**Effect**: when the finger lifts with no velocity and the content stops sliding, the console logs `Already stopped at release`.
 
 ## Corresponding iOS API
 

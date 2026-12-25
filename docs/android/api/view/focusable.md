@@ -22,7 +22,6 @@ native: "android.view.View#setFocusable"
 - 可写：是。视图自由时也能写。
 - 默认值：`'auto'`。`EditText` 是 `'focusableInTouchMode'`，所以用户点输入框就能拿到焦点。
 - 用户用手指操作屏幕时，窗口处在触屏模式。这时只有 `'focusableInTouchMode'` 的视图能拿到焦点：用户点它，或者代码调 [`focus()`](focus.md)。别的三个值上 `focus()` 返回 `false`。
-- 用户接了硬件键盘、按方向键时，窗口离开触屏模式。这时 `'auto'` 和 `'focusable'` 的效果**未在真机验证**。
 - 继承自 `TextView` 的 [`isTextSelectable`](../text-view/istextselectable.md) 设成 `true` 时，系统也会改视图能不能拿焦点。写过 `focusable` 的，以 `focusable` 为准。
 - 只有 JS 改它，没有变化事件。
 
@@ -55,7 +54,7 @@ field.focusable = 'notFocusable';
 console.log(field.focusable);
 ```
 
-**结果**：控制台先输出 `focusableInTouchMode`，再输出 `notFocusable`。放进页面后，`field.focus()` 返回 `false`，键盘不会为它弹出来。用户点它拿不拿得到焦点**未在真机验证**。
+**结果**：控制台先输出 `focusableInTouchMode`，再输出 `notFocusable`。放进页面后，`field.focus()` 返回 `false`，键盘不会为它弹出来。
 
 ## 对应的 Android API
 

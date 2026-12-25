@@ -12,7 +12,7 @@ native: "android.app.NotificationManager#EXTRA_NOTIFICATION_CHANNEL_ID"
 字符串。
 
 - 只读。给它赋值抛 `TypeError`。
-- 运行时派发的：本 App 的一个渠道的 `id`。**未在真机验证。**
+- 运行时派发的：本 App 的一个渠道的 `id`。
 - 自己用 [`new ChannelBlockChangeEvent()`](constructor.md) 建的，是构造时给的值。
 
 ## 示例
@@ -25,7 +25,7 @@ manager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**效果**：用户在系统设置里关掉「订单」渠道，控制台输出 `订单 关掉了`。**未在真机验证。**
+**效果**：用户在系统设置里关掉「订单」渠道，控制台输出 `订单 关掉了`。
 
 ## 对应的 Android API
 

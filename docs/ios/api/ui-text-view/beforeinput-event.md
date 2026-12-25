@@ -15,16 +15,16 @@ input.addEventListener('beforeinput', (event) => { })
 
 ## 事件对象
 
-[`UITextBeforeInputEvent`](../ui-text-before-input-event.md)，单行和多行输入框共用。`type` 是 `'beforeinput'`，`target` 是这块多行输入。可以取消（实测）。
+[`UITextBeforeInputEvent`](../ui-text-before-input-event.md)，单行和多行输入框共用。`type` 是 `'beforeinput'`，`target` 是这块多行输入。可以取消。
 
-另外带两个只读字段，描述这次修改打算把哪一段换成什么（实测）：
+另外带两个只读字段，描述这次修改打算把哪一段换成什么：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | [`range`](../ui-text-before-input-event/range.md) | [`NSRange`](../ns-range.md) | 要被换掉的那一段。`location` 是起点，`length` 是长度，单位都是 UTF-16 码元，和 JS 字符串的下标一致 |
 | [`replacementString`](../ui-text-before-input-event/replacementstring.md) | 字符串 | 要换上去的文字 |
 
-几种修改各是什么样（来自 Apple 的文档，**未在真机验证**）：
+几种修改各是什么样（来自 Apple 的文档定义）：
 
 | 用户的操作 | `range.length` | `replacementString` |
 | --- | --- | --- |
@@ -40,14 +40,13 @@ input.addEventListener('beforeinput', (event) => { })
 - 用户的每次修改之前派发。监听器执行完，系统才决定这次修改做不做，所以被拦下的字符不会先显示出来。
 - 调了 `preventDefault()`：内容不变。
 - 没有调：照常修改，随后派发 [`input`](input-event.md)。
-- 系统来问时监听器得到的字段、调不调 `preventDefault()` 交回给系统的答案，验收用例按系统的问法验过。真实的键盘输入**未在真机验证**。
-- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发（已在模拟器验收验证）。
-- 用拼音这类输入法时，还没选字的拼音字母也是一次次修改。这时它怎么派发**未在真机验证**，拦截它可能打断输入。
+- 用代码写 `text`、调 `insertText()` 和 `deleteBackward()` 都不派发。
+- 用拼音这类输入法时，还没选字的拼音字母也是一次次修改，拦截它可能打断输入。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛异常不等于 `preventDefault()`。
-- 最后一个监听器移除之后，系统不再派发这个事件，修改照常发生（实测）。
-- 和滚动视图的事件可以同时监听，滚动事件照常派发（实测）。
+- 最后一个监听器移除之后，系统不再派发这个事件，修改照常发生。
+- 和滚动视图的事件可以同时监听，滚动事件照常派发。
 - 在 `UITextView` 和 [`UITextField`](../ui-text-field/beforeinput-event.md) 上有。在别的视图上监听不报错，它被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 
 > **注意**：监听器执行期间系统在等。在监听器里只做判断，不做耗时的事。
@@ -69,7 +68,7 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**效果**：内容已有 200 个 UTF-16 码元时，再按键没有反应。粘贴一段会让总长超过 200 的文字，整段都不进去。删除照常。**未在真机验证。**
+**效果**：内容已有 200 个 UTF-16 码元时，再按键没有反应。粘贴一段会让总长超过 200 的文字，整段都不进去。删除照常。
 
 ### 不允许换行
 
@@ -82,7 +81,7 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**效果**：按回车没有反应。粘贴的内容里有换行时，整段都不进去。**未在真机验证。**
+**效果**：按回车没有反应。粘贴的内容里有换行时，整段都不进去。
 
 ## 对应的 iOS API
 

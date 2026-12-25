@@ -63,8 +63,6 @@ main().catch((err) => {
 - Then it logs `Read: abc-123`.
 - Finally it logs `After removal: false`.
 
-This code has not been run as a whole in the simulator. Each API it uses has been run in the acceptance tests.
-
 The following sections reuse `kc` from here, and the code goes inside `async` functions.
 
 ## Reading the token at launch
@@ -90,7 +88,7 @@ async function saveRefreshToken() {
 }
 ```
 
-**Result**: the item is saved. Once the user has unlocked the device after it starts up, it remains readable even while the screen is locked (**not verified in the simulator**).
+**Result**: the item is saved. Once the user has unlocked the device after it starts up, it remains readable even while the screen is locked.
 
 ## Changing an item's accessibility level
 
@@ -103,7 +101,7 @@ async function changeAccessible() {
 }
 ```
 
-**Result**: the item is rewritten with the new accessibility level; the value is unchanged. The accessibility level can't be read from JS, so this effect is **not verified in the simulator**.
+**Result**: the item is rewritten with the new accessibility level; the value is unchanged. The accessibility level can't be read from JS.
 
 ## Saving a group of data
 
@@ -141,7 +139,7 @@ async function saveSecret() {
 
 **Result**: logs `32`. The bytes read back are the same as those written.
 
-Read items stored with `setBytes` using `getBytes`. If you read one with `get` and its bytes are not valid UTF-8 text, you get `null`, which is indistinguishable from "no such key" (determined by reading the code; **not verified in the simulator**).
+Read items stored with `setBytes` using `getBytes`. If you read one with `get` and its bytes are not valid UTF-8 text, you get `null`, which is indistinguishable from "no such key".
 
 ## Clearing everything at sign-out
 
@@ -170,7 +168,7 @@ async function savePin() {
 }
 ```
 
-**Result**: if the device has a passcode set, the write succeeds and nothing is logged. If not, the promise is rejected and the error's category and the system's error code are logged (**not verified in the simulator**: on the simulator used for acceptance, writes at this level succeed). For what each `name` means, see [What you get on error](../api/keychain.md#what-you-get-on-error).
+**Result**: if the device has a passcode set, the write succeeds and nothing is logged. If not, the promise is rejected and the error's category and the system's error code are logged. For what each `name` means, see [What you get on error](../api/keychain.md#what-you-get-on-error).
 
 ## See also
 

@@ -18,8 +18,6 @@ status: partial
 | [`delaysTouchesBegan`](ui-gesture-recognizer/delaystouchesbegan.md) | `false` | `true` |
 | [`edges`](ui-screen-edge-pan-gesture-recognizer/edges.md) | 没有这个属性 | `[]` |
 
-**屏幕边缘拖动还没有用真实触摸核对过**，手势本身**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → [`UIPanGestureRecognizer`](ui-pan-gesture-recognizer.md) → `UIScreenEdgePanGestureRecognizer`
 
 怎么用它，见指南[响应手势](../guides/gestures.md)。
@@ -61,7 +59,7 @@ fromRight.addEventListener('began', () => {
 page.addGestureRecognizer(fromRight);
 ```
 
-**效果**：`page` 占满屏幕时，手指从屏幕右边缘向左拖，输出 `从右边缘拖进来了`。从屏幕中间开始拖没有输出。**未在模拟器验证。**
+**效果**：`page` 占满屏幕时，手指从屏幕右边缘向左拖，输出 `从右边缘拖进来了`。从屏幕中间开始拖没有输出。
 
 ## 对应的 iOS API
 

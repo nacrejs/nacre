@@ -19,14 +19,13 @@ delete(uri)
 
 要删的记录的地址，字符串，通常是 [`insert()`](insert.md) 兑现的那个。先按字符串转换（`String()`）。
 
-这里没有筛选条件：给一条记录的地址，删的就是这一条。给整个集合的地址时，删掉哪些记录由保管内容的 App 决定，**未在真机验证**；只给一条记录的地址。
+这里没有筛选条件：给一条记录的地址，删的就是这一条。给整个集合的地址时，删掉哪些记录由保管内容的 App 决定；只给一条记录的地址。
 
 ### 返回值
 
 `Promise<number>`，兑现成删了几条记录。
 
 - 删了一条记录：`1`。删掉之后再 [`read()`](read.md) 这个地址，`Promise` 以 `NotFoundError` 被拒绝；再 [`update()`](update.md)，以 `NotAllowedError` 被拒绝。
-- 同一个地址删第二次会怎样，**未在真机验证**。
 
 和 `insert()`、`update()`、`write()` 一起，在后台按调用的先后一个接一个执行，期间界面照常响应。
 
@@ -34,7 +33,7 @@ delete(uri)
 
 | `name` | 什么时候 | `message` |
 | --- | --- | --- |
-| `'NotAllowedError'` | 保管内容的 App 不让这个 App 删，比如删别的 App 存进媒体库的文件。**未在真机验证** | `delete: this App may not do this: <地址>` |
+| `'NotAllowedError'` | 保管内容的 App 不让这个 App 删，比如删别的 App 存进媒体库的文件 | `delete: this App may not do this: <地址>` |
 | `'NotFoundError'` | 保管内容的 App 说这个地址上什么都没有 | `delete: there is nothing at this address: <地址>` |
 | `'OperationError'` | 别的原因，比如没有这个地址指的 App | `delete: the provider refused: <地址>` |
 

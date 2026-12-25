@@ -35,7 +35,7 @@ activity.addEventListener('backstart', (event) => { })
 | 按返回键 | `swipeEdge` 是 `'none'`，`progress` 是 `0`，`touchX`、`touchY` 是 `null`。紧接着是 `back`，没有 `backprogress` |
 | 从左边缘往里滑 | `swipeEdge` 是 `'left'`，`progress` 在 0 到 1 之间，`touchX`、`touchY` 是手指的位置 |
 
-以上在 Pixel 6（Android 17）上验证过。从 Android 14 起才有这个事件，Android 13 及以前只派发 `back`。**未在真机验证。**
+从 Android 14 起才有这个事件，Android 13 及以前只派发 `back`。
 
 ## 示例
 

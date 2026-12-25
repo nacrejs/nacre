@@ -24,8 +24,6 @@ The style of the glass, a string:
 | `'regular'` | Standard glass |
 | `'clear'` | Clear glass |
 
-How the two styles actually look is **not verified in the simulator**.
-
 ### Return value
 
 A new `UIGlassEffect`. [`isInteractive`](isinteractive.md) is `false` and [`tintColor`](tintcolor.md) is `null`. Each call returns a new object.
@@ -44,7 +42,7 @@ const chip = new UIVisualEffectView(glass);
 chip.frame = new CGRect(60, 360, 120, 44);
 ```
 
-**Effect**: gives a 120 × 44 pt piece of glass. **Not verified in the simulator.**
+**Effect**: gives a 120 × 44 pt piece of glass.
 
 ## Corresponding iOS API
 

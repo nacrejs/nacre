@@ -17,7 +17,6 @@ A number, in seconds.
 - The default is `0`, meaning no reuse: every authentication shows the UI.
 - The system honors at most 300 seconds. Writing a larger value does not throw and has the same effect as 300.
 - Only the app itself can change it, so there is no change notification.
-- The reuse behavior is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ await context.evaluatePolicy('deviceOwnerAuthenticationWithBiometrics', {
 });
 ```
 
-**Effect**: If the user unlocked the screen with Face ID or Touch ID within the last 10 seconds, authentication succeeds right away without showing the UI; after more than 10 seconds, the UI is shown as usual. **Not verified in the simulator.**
+**Effect**: If the user unlocked the screen with Face ID or Touch ID within the last 10 seconds, authentication succeeds right away without showing the UI; after more than 10 seconds, the UI is shown as usual.
 
 ## Corresponding iOS API
 

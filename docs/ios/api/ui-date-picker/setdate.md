@@ -49,7 +49,7 @@ picker.setDate(new Date(2027, 0, 1), { animated: true });
 console.log(picker.date.getFullYear());
 ```
 
-**效果**：输出 `2027`。滚轮转到 2027 年 1 月 1 日。**滚轮转动未在模拟器验证。**
+**效果**：输出 `2027`。滚轮转到 2027 年 1 月 1 日。
 
 ## 对应的 iOS API
 

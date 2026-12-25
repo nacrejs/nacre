@@ -13,7 +13,6 @@ A string, one of the three states (see [Three states](../un-notification-setting
 
 - Read-only. Assigning to it throws `TypeError`: `lockScreenSetting is read-only`.
 - This is a snapshot from the moment the settings were fetched. If the user later changes it in the system Settings app, this value doesn't change; there is no event when settings change either. Call `getNotificationSettings()` again when the user returns to the app (the `active` event on `application`).
-- Verified to return `'enabled'` after authorization on a real device (iPhone 14, iOS 27.2.1); values before authorization or after toggling in system Settings remain **not verified on a device**.
 
 ## Examples
 
@@ -23,7 +22,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.lockScreenSetting === 'enabled' ? 'On' : 'Off');
 ```
 
-**Effect**: It prints `On` when this setting is on, otherwise `Off` (verified to return `'enabled'` and print `On` after authorization on a real iPhone 14, iOS 27.2.1; other states and system Settings toggle effects remain **not verified on a device**).
+**Effect**: It prints `On` when this setting is on, otherwise `Off`.
 
 ## Corresponding iOS API
 

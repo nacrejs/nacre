@@ -131,8 +131,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**：状态栏下面是一张白色的卡片，四个角是 8 dp 的圆角，边上一圈 1 dp 的浅灰色细线。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过；屏幕上的样子**未在真机验证**。
-
 ### 从左到右的渐变
 
 ```js
@@ -144,7 +142,7 @@ gradient.orientation = 'leftRight';
 banner.background = gradient;
 ```
 
-**效果**：放进页面后，`banner` 是一条 120 dp 高的横幅，颜色从左边的蓝色渐变到右边的青色。**未在真机验证。**
+**效果**：放进页面后，`banner` 是一条 120 dp 高的横幅，颜色从左边的蓝色渐变到右边的青色。
 
 ### 圆形
 
@@ -157,7 +155,7 @@ circle.color = '#ff3b30';
 dot.background = circle;
 ```
 
-**效果**：放进页面后，`dot` 是一个直径 12 dp 的红色圆点。**未在真机验证。**
+**效果**：放进页面后，`dot` 是一个直径 12 dp 的红色圆点。
 
 ## 对应的 Android API
 

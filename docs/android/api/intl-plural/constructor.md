@@ -58,7 +58,7 @@ const pr = new Intl.PluralRules('en-US', {
 console.log(pr.select(1), pr.select(2));
 ```
 
-**结果**：控制台输出 `other other`（因为保留了至少一位小数 `1.0` 在英语基数下属于 `other`）。**未在真机验证。**
+**结果**：控制台输出 `other other`（因为保留了至少一位小数 `1.0` 在英语基数下属于 `other`）。
 
 ## 参见
 

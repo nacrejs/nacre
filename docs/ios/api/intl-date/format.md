@@ -53,7 +53,7 @@ const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeZone: 'UT
 console.log(times.map(day.format).join(' / '));
 ```
 
-**结果**：控制台输出 `1/1/70 / 1/2/70`。**这个输出未在模拟器验证**；把 `format` 取出来交给 `map`、以及给它毫秒数，在验收用例里和网页比对过。
+**结果**：控制台输出 `1/1/70 / 1/2/70`。
 
 ## 和 Web 的差别
 

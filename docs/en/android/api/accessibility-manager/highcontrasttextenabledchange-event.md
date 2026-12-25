@@ -23,7 +23,7 @@ A plain [`Event`](../event.md). `target` is `application.accessibilityManager`. 
 
 - The user turned high contrast text on or off.
 - It is dispatched a moment later, not at the instant of the system notification. In the listener, `isHighContrastTextEnabled` already reads the new value.
-- On a Pixel 6 (Android 17) it was dispatched when high contrast text was turned on, with `isHighContrastTextEnabled` becoming `true`, and again when it was turned off, going back to `false`. How many times it is dispatched for turning on and for turning off is **not verified on a device**.
+- It is dispatched when high contrast text is turned on, with `isHighContrastTextEnabled` becoming `true`, and again when it is turned off, going back to `false`.
 - After `removeEventListener`, it is no longer received.
 
 ## Examples

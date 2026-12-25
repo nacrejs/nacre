@@ -15,7 +15,6 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - The default is `null`: the system default color.
 - Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - Writing `null` returns to the system default color.
-- How the color looks on screen is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -30,7 +29,7 @@ seg.selectedSegmentTintColor = UIColor.systemBlueColor;
 console.log(seg.selectedSegmentTintColor === UIColor.systemBlueColor);
 ```
 
-**Result**: logs `true`. The highlight behind the selected segment is blue. **How the color looks is not verified in the simulator.**
+**Result**: logs `true`. The highlight behind the selected segment is blue.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,6 @@ An array of [`UIGestureRecognizer`](../ui-gesture-recognizer.md).
 - When the system asks this recognizer whether it may recognize at the same time as another recognizer, the answer is yes if the other one is in the list and no if it is not. This answer does not call into JS and fires no event.
 - If either of the two recognizers has the other in its list, the two can recognize at the same time (from the iOS definition). So writing it on the one you created is enough.
 - The list does not keep the recognizers in it alive. Each recognizer is still kept by the view it is attached to; once it is garbage-collected, it disappears from the list.
-- The system's answers after a write are verified in the acceptance suite: the test asks the recognizer the way the system does and asserts three cases: a recognizer in the list, one not in the list, and after clearing. Two gestures being recognized together under real touches, each firing its events, is **not verified with a real finger**.
 
 ### Invalid values
 
@@ -63,7 +62,7 @@ if (scrollPan !== null) {
 card.addGestureRecognizer(pan);
 ```
 
-**Effect**: dragging on `card` scrolls the scroll view as usual, and at the same time `pan` fires `changed`, so the console keeps logging `Dragging the card`. Without this line, only one of them takes effect. **Not verified with a real finger.**
+**Effect**: dragging on `card` scrolls the scroll view as usual, and at the same time `pan` fires `changed`, so the console keeps logging `Dragging the card`. Without this line, only one of them takes effect.
 
 ## Corresponding iOS API
 

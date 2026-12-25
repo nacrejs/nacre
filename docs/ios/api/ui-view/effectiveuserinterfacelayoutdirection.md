@@ -17,7 +17,6 @@ native: UIView.effectiveUserInterfaceLayoutDirection
 | `'rightToLeft'` | 从右往左 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 读出来的类型在验收用例里核对过。
 - 没有变化通知。
 
 ## 示例

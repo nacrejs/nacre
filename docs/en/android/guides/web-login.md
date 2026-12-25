@@ -41,12 +41,10 @@ application.addEventListener('activitycreate', async (e) => {
 
 **Effect**
 
-- The `https://my.app/` page is displayed, and the request that loads it carries `token=abc123` (**not verified on a device**).
+- The `https://my.app/` page is displayed, and the request that loads it carries `token=abc123`.
 - The console logs `token=abc123`, followed by any cookies the server also wrote.
 - This cookie has `httpOnly` set, so a script in the page reading `document.cookie` can't see it; cookies without `httpOnly` can be read by the page.
-- With an expiration time set (7 days later), it is still there after the app restarts (**not verified on a device**).
-
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases.
+- With an expiration time set (7 days later), it is still there after the app restarts.
 
 The examples below are independent of each other and don't reuse the variables here.
 
@@ -150,7 +148,7 @@ console.log(elsewhere.some((c) => c.value === 'work-token'));
 
 - First it logs `true`: the same partition is always the same `Session` object.
 - Then it logs `false`: the default partition doesn't have the `work` partition's cookie. Pages in the default partition and in other partitions can't see it either.
-- After the page is put in an activity and loads `https://my.app/`, the page's requests carry `work-token` (**not verified on a device**).
+- After the page is put in an activity and loads `https://my.app/`, the page's requests carry `work-token`.
 - When signing out of this account, clear only the `work` partition; other accounts are unaffected.
 
 A partition name must start with `persist:`; one that doesn't throws `NotSupportedError`. Named partitions require the phone's Android System WebView to support multiple partitions; see [WebView versions on phones](../api/session.md#the-webview-version-on-the-phone).

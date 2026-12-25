@@ -30,7 +30,7 @@ The new image's height, an integer greater than 0, in pixels. Required.
 
 **`options.filter`** <small>Optional</small>
 
-A boolean, whether to interpolate between adjacent pixels when scaling. If omitted it is `true`: the enlarged or shrunk image is smoother. When `false`, each new pixel takes the nearest original pixel, and enlarged you can see individual blocks. What the interpolation looks like on the screen is **not verified on a device**.
+A boolean, whether to interpolate between adjacent pixels when scaling. If omitted it is `true`: the enlarged or shrunk image is smoother. When `false`, each new pixel takes the nearest original pixel, and enlarged you can see individual blocks.
 
 ### Return value
 

@@ -17,8 +17,6 @@ native: "android.location.LocationManager#isLocationEnabled"
 - `false`：位置信息关着。
 - 不要权限，没有定位权限时也能读。
 - 用户打开或关掉它时派发 [`locationenabledchange`](locationenabledchange-event.md)。
-- 在 Pixel 6（Android 17）上验过：关掉位置信息之后读到 `false`，再打开之后读到 `true`。
-- 关着的时候取位置会怎样，**未在真机验证**。
 
 ## 示例
 

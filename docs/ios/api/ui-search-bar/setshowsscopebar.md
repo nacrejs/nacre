@@ -22,7 +22,7 @@ setShowsScopeBar(showsScopeBar, { animated })
 
 **`options.animated`**
 
-布尔，可以不传。不传或 `false` 时立刻变，等同于直接写 [`showsScopeBar`](showsscopebar.md)。动画的样子**未在模拟器验证**。
+布尔，可以不传。不传或 `false` 时立刻变，等同于直接写 [`showsScopeBar`](showsscopebar.md)。
 
 ### 返回值
 

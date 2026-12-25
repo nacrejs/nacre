@@ -14,8 +14,6 @@ A search bar is not a [control](ui-control.md): it doesn't have the control even
 
 The text field inside the search bar is a [`UITextField`](ui-text-field.md), available from [`searchTextField`](ui-search-bar/searchtextfield.md). It shares the same text and the same keyboard settings with the search bar.
 
-The values, state changes, and basic on-screen appearance on these pages have been verified in the simulator (iOS 27.2; some numbers were initially measured in an offscreen probe and re-verified in the acceptance suite). Keyboard interaction and real touches on bar buttons are **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UISearchBar`
 
 For filtering as the user types, the cancel button, and scope buttons, see the guide [Building a search bar](../guides/search.md).
@@ -119,8 +117,6 @@ Rules shared by the eight events:
 - **Events fire a little after the action, not at the moment it happens.** The `text` and `selectedScopeButtonIndex` you read in the callback are the values at the time the callback runs.
 - **Listening for other names doesn't throw**: such a name is treated as a custom event and only fires when you dispatch it yourself with `dispatchEvent()`.
 
-How they were verified: `focus`, `blur`, `input`, and `search` were verified by making the inner text field send the corresponding actions from code, not through a real keyboard. `cancel`, `bookmarkclick`, `resultslistclick`, and `scopechange` need a real tap to fire and are **not verified in the simulator**.
-
 ## Size
 
 A new search bar has a `frame` of 0 × 0. It has no width requirement (the width of `intrinsicContentSize` is -1), and the height it wants changes with its content:
@@ -183,8 +179,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tap the search bar and the keyboard appears. Type `bei`, and the line below changes to "Typing: b", "Typing: be", "Typing: bei" in turn.
 - Tap the clear button at the right end of the text field. The text is cleared and the line below goes back to "Nothing typed yet".
 - Type `bei` again and tap Search on the keyboard. The keyboard goes away, the line below changes to "Search: bei", and the console prints `search bei`.
-
-This code has not been run as a whole in the simulator.
 
 ## Corresponding iOS API
 

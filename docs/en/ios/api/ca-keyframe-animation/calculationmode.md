@@ -21,7 +21,7 @@ A string, one of these five:
 
 - Readable and writable.
 - The default is `'linear'`.
-- The effects of `'cubic'` and `'cubicPaced'` are **not verified in the simulator**. Their curve shape can be adjusted with [`tensionValues`](tensionvalues.md), [`continuityValues`](continuityvalues.md), and [`biasValues`](biasvalues.md).
+- The curve shape of `'cubic'` and `'cubicPaced'` can be adjusted with [`tensionValues`](tensionvalues.md), [`continuityValues`](continuityvalues.md), and [`biasValues`](biasvalues.md).
 
 ### Invalid values
 

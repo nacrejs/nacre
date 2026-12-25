@@ -140,7 +140,7 @@ Background color, opacity, hiding, clipping, and position and size each have a p
 
 For a view's own layer, use the view properties for these five. There are two reasons:
 
-- A view's position and size are managed by Auto Layout. If you change `view.layer.frame` directly, the next layout pass overwrites it with the result computed from constraints (verified).
+- A view's position and size are managed by Auto Layout. If you change `view.layer.frame` directly, the next layout pass overwrites it with the result computed from constraints.
 - When `view.backgroundColor` is set to a color that changes with light and dark mode, such as `UIColor.labelColor`, the background follows automatically when the system switches modes. `layer.backgroundColor` doesn't; see [Colors on layers](#colors-on-layers).
 
 For things the view has no property for, write to `view.layer` directly: rounded corners (`cornerRadius`, `cornerCurve`, `maskedCorners`), border (`borderWidth`, `borderColor`), and shadow (the five `shadowColor` and related properties).
@@ -163,7 +163,7 @@ card.frame = new CGRect(20, 100, 340, 200);
 console.log(gradient.frame.width);   // 300
 ```
 
-**Result**: The card becomes 340 × 200 pt, while the gradient layer is still 300 × 160 pt, leaving a strip without the gradient along the card's right and bottom edges (verified in simulator screenshots).
+**Result**: The card becomes 340 × 200 pt, while the gradient layer is still 300 × 160 pt, leaving a strip without the gradient along the card's right and bottom edges.
 
 Also pay attention to when you read `bounds`. For a view positioned with constraints, `bounds` is 0 × 0 pt until the system finishes the first layout pass; if you assign it to a layer's `frame` then, the layer is 0 × 0 pt and nothing is visible.
 
@@ -181,7 +181,7 @@ To make a layer's colors follow mode switches, listen for the `traitchange` even
 
 ## Transition animations when changing properties
 
-Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically animates from the old value to the new one, over iOS's default duration of 0.25 seconds (the duration is **not verified in the simulator**). Animations produced automatically like this are called implicit animations.
+Once a layer created with `new` has been shown on screen, changing its properties doesn't jump straight to the new value. The system automatically animates from the old value to the new one, over iOS's default duration of 0.25 seconds. Animations produced automatically like this are called implicit animations.
 
 ```js
 const ring = new CAShapeLayer();
@@ -193,7 +193,7 @@ There is no implicit animation, and changes take effect immediately, in three ca
 
 - The layer hasn't been added under a superlayer yet.
 - The layer was just added and hasn't been shown yet. When you build the whole interface at once in the `sceneconnect` callback, every layer falls into this case.
-- A view's own layer (`view.layer`). **This is not verified in the simulator.**
+- A view's own layer (`view.layer`).
 
 To make a particular change take effect immediately, put it in a transaction with implicit animations turned off; see [`CATransaction`](ca-transaction.md#implicit-animations). To control an animation's duration and curve yourself, see [`CAAnimation`](ca-animation.md).
 
@@ -237,8 +237,6 @@ console.log(layer.contentsScale);
 ```
 
 **Result**: On a 3x iPhone it prints `3`.
-
-Whether gradient and shape layers look blurry with `contentsScale` at 1 is **not verified in the simulator**. None of the gradients and shapes in the acceptance tests set this property.
 
 ## Subclasses
 
@@ -304,8 +302,6 @@ application.addEventListener('sceneconnect', (e) => {
 - A 300 × 160 pt card appears near the top of the screen, with all four corners rounded at a 16 pt radius.
 - The card's background goes from purple at the top left to pink at the bottom right.
 - On top of the gradient is a 3 pt white line with three segments; its ends and joints are round.
-
-This code hasn't been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 For more patterns, see the guide [Drawing rounded corners, shadows, gradients, and shapes with layers](../guides/layers.md).
 

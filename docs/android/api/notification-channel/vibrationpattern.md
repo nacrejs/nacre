@@ -16,8 +16,7 @@ native: "android.app.NotificationChannel#getVibrationPattern"
 - 默认 `null`：不振动。
 - `[]`：振动，用系统默认的振动方式。
 - 不空的数组：第一个数是振动前先停多久，第二个是振多久，第三个是再停多久，依次轮流。`[0, 100, 50, 100]` 是马上振 100 毫秒，停 50 毫秒，再振 100 毫秒。
-- [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统里现在的设置：用户关掉了这个渠道的振动时读到 `null`。**未在真机验证。**
-- 手机实际怎么振**未在真机验证**。
+- [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统里现在的设置：用户关掉了这个渠道的振动时读到 `null`。
 
 ### 写错时
 

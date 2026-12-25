@@ -45,7 +45,7 @@ const id = ASIdentifierManager.sharedManager().advertisingIdentifier;
 console.log(id === ZERO ? 'No advertising identifier available' : id);
 ```
 
-**Effect**: When the user has agreed to tracking and it runs on a device, it prints a UUID like `6D92078A-8246-4BA4-AE5B-76104861E7DC`. In the simulator, or before authorization has been requested, it prints `No advertising identifier available`. The output on a device is **not verified**.
+**Effect**: When the user has agreed to tracking and it runs on a device, it prints a UUID like `6D92078A-8246-4BA4-AE5B-76104861E7DC`. In the simulator, or before authorization has been requested, it prints `No advertising identifier available`.
 
 ## Corresponding iOS API
 

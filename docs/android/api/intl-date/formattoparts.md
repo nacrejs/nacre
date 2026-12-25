@@ -40,7 +40,7 @@ const parts = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 
 console.log(parts.map((part) => part.type + '=' + part.value).join(' | '));
 ```
 
-**结果**：控制台输出 `month=Jan | literal=  | day=5 | literal=,  | year=2026`。**未在真机验证。**
+**结果**：控制台输出 `month=Jan | literal=  | day=5 | literal=,  | year=2026`。
 
 要把月份和日期用不同的字号显示时用它，不要自己去切 `format()` 的结果：不同地区字段的顺序不一样。
 

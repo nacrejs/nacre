@@ -15,8 +15,7 @@ native: "androidx.recyclerview.widget.RecyclerView.ItemAnimator#setRemoveDuratio
 - 可写：是。随时能写，读回的是写进去的值。可以是小数，交给系统时四舍五入到整毫秒。
 - 默认值：`120`。
 - 用着它的列表在页面上时，改了马上生效，下一次变化就按新的时长播放。几个列表用着同一个 `DefaultItemAnimator` 时，一起生效。
-- 0 是没有过渡，直接到最后的样子。**未在真机验证。**
-- 删掉的项淡出的样子**未在真机验证**。
+- 0 是没有过渡，直接到最后的样子。
 - 拖动删除时，划走被取消、格子弹回原位的动画也用这个时长。见[拖动排序和滑动删除](../../guides/list-drag-and-swipe.md)。
 
 ### 写错时

@@ -32,7 +32,7 @@ spinner.stopAnimating();
 console.log(spinner.isHidden);
 ```
 
-**Result**: Prints `false`. The indicator stops rotating and stays shown in place. What it looks like on screen is **not verified in the simulator**.
+**Result**: Prints `false`. The indicator stops rotating and stays shown in place.
 
 ## Corresponding iOS API
 

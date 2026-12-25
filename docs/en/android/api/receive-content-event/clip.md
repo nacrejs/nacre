@@ -14,7 +14,7 @@ A `ClipData`: a description ([`description`](../clip-data/description.md)) plus 
 - Read-only. Assigning to it throws `TypeError`.
 - Every read on the same event object returns the same `ClipData`. [`remaining`](remaining.md) also starts as this object.
 - When the user pastes text, it is the content on the clipboard: when `pasted` is pasted, `clip.items[0].text` is `'pasted'`.
-- When the keyboard sends an image or the user drags a file in, the `uri` of an item is a `content://` address, and the content has to be read with [`application.contentResolver`](../application/contentresolver.md); `description.mimeTypes` is the type of the content, such as `['image/gif']`. **Not verified on a device.**
+- When the keyboard sends an image or the user drags a file in, the `uri` of an item is a `content://` address, and the content has to be read with [`application.contentResolver`](../application/contentresolver.md); `description.mimeTypes` is the type of the content, such as `['image/gif']`.
 - Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the content is the same as what was passed in, but it isn't the same object.
 - Created with [`new`](constructor.md): the `ClipData` that was given.
 

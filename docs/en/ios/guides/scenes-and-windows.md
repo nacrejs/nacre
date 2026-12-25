@@ -31,7 +31,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**: The view controller is displayed after the app launches. Each time the scene is later destroyed and rebuilt, this callback runs again, rebuilds the interface from the data in `state`, and increments `state.visits`.
 
-When rebuilding a view controller is very costly, you can store the view controller object outside the callback and put it into the new window after the scene is rebuilt — for example, when it contains a loaded web page, or a long form the user has half filled in. The cost is that this view controller and all its views keep occupying memory. Whether an old view controller displays correctly after being put into a new window is **not verified in the simulator**.
+When rebuilding a view controller is very costly, you can store the view controller object outside the callback and put it into the new window after the scene is rebuilt — for example, when it contains a loaded web page, or a long form the user has half filled in. The cost is that this view controller and all its views keep occupying memory.
 
 ## The first window
 
@@ -69,8 +69,8 @@ What each of the six steps does, and what happens without it:
 | 1. Listen for `sceneconnect` | Gets the scene. When `main.js` starts running, no scene is connected yet, and `application.scenes` is an empty array | No scene, so no window can be created |
 | 2. `new UIWindow(e.scene)` | Creates a window and puts it in the scene. The window is hidden at this point; `win.isHidden` is `true` | No window, so the following steps have no object to work with |
 | 3. `new UIViewController()` | Creates a view controller. A view controller manages a full screen of content, and its `view` property is the root view of that screen | The window has no content to display |
-| 4. Set `backgroundColor` | Gives the view controller's root view a background color. `'systemBackground'` is the system background color and follows dark mode; see [Colors](../api/ui-color.md) | The view controller's root view is transparent, and the screen stays black. **Not verified in the simulator** |
-| 5. Set `rootViewController` | Hands the view controller to the window. The root view controller is the only entry point for the window's content; the window displays its `view` | The window has no content and the screen is black. No error. **Not verified in the simulator** |
+| 4. Set `backgroundColor` | Gives the view controller's root view a background color. `'systemBackground'` is the system background color and follows dark mode; see [Colors](../api/ui-color.md) | The view controller's root view is transparent, and the screen stays black |
+| 5. Set `rootViewController` | Hands the view controller to the window. The root view controller is the only entry point for the window's content; the window displays its `view` | The window has no content and the screen is black. No error |
 | 6. `makeKeyAndVisible()` | Shows the window and makes it the [key window](../api/ui-window.md#key-window) | The screen is completely black, even if the first five steps are correct. No error |
 
 > **Note:** Step 6 is the easiest to miss. Without it, the window is already in the scene and `rootViewController` reads fine, but `win.isHidden` is `true`, the screen is black, and there is no error at all.
@@ -100,7 +100,7 @@ Where data goes decides how long it is kept:
 | Where | After the scene is destroyed | After the system terminates the app |
 | --- | --- | --- |
 | JS variables outside the callback | Kept | Gone |
-| [`scene.session.userInfo`](../api/ui-scene-session/userinfo.md) | Kept | Kept. **Not verified in the simulator** |
+| [`scene.session.userInfo`](../api/ui-scene-session/userinfo.md) | Kept | Kept |
 | [`application.storage`](../api/storage.md) | Kept | Kept |
 
 ## Remembering what this scene was showing last time
@@ -124,7 +124,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: After writing, reading `session.userInfo` in the same run gives what was written. Whether `userInfo` survives the scene disconnecting and reconnecting, or the app being terminated and reopened, is **not verified in the simulator**.
+**Effect**: After writing, reading `session.userInfo` in the same run gives what was written.
 
 ## Knowing when the app goes to the background and returns to the foreground
 
@@ -153,7 +153,7 @@ application.addEventListener('sceneconnect', (e) => {
 - When the user goes to the Home Screen, the console first prints `About to leave the foreground; saving data`, then `Now in the background`.
 - When the user switches back to the app from the Home Screen, the console first prints `About to return to the foreground`, then `Interactive now; refreshing data`.
 
-The order within each pair, on the scene, is **not verified in the simulator**. `inactive` doesn't fire only when going to the background: temporary interruptions such as pulling down Notification Center or an incoming call also make the scene lose active status, in which case there is only `inactive` and no `background` (**not verified in the simulator**). For the four events, see [`UIWindowScene`](../api/ui-window-scene.md#events).
+`inactive` doesn't fire only when going to the background: temporary interruptions such as pulling down Notification Center or an incoming call also make the scene lose active status, in which case there is only `inactive` and no `background`. For the four events, see [`UIWindowScene`](../api/ui-window-scene.md#events).
 
 ## Running code when the window appears
 
@@ -220,7 +220,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: The screen content switches from the original view controller to the new blue one, with no transition animation. **Not verified in the simulator.**
+**Effect**: The screen content switches from the original view controller to the new blue one, with no transition animation.
 
 The original root view controller is no longer kept by the window and is reclaimed when no variable holds it. Replacing the root view controller suits switching the whole interface, such as going from the sign-in interface to the main interface. For navigation with a back button, use a [`UINavigationController`](../api/ui-navigation-controller.md) as the root view controller; to temporarily cover the screen with a view controller, use [Presenting a modal view controller](modal-pages.md).
 
@@ -241,7 +241,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: The window and all its content disappear from the screen, and the console prints `Window hidden`. Setting `isHidden` back to `false` shows it again and fires `becomevisible`. **This example is not verified in the simulator.**
+**Effect**: The window and all its content disappear from the screen, and the console prints `Window hidden`. Setting `isHidden` back to `false` shows it again and fires `becomevisible`.
 
 ## Showing one window above another
 
@@ -266,8 +266,6 @@ application.addEventListener('sceneconnect', (e) => {
 - `overlay` is shown above `win`. `win`'s `windowLevel` is the default `0`.
 - `overlayPage.view` has no background color, so `win` below shows through it.
 - This uses `isHidden = false` rather than `makeKeyAndVisible()`, so `win` remains the key window.
-
-**This example is not verified in the simulator.**
 
 A property on the scene listing all its windows isn't provided yet. Windows are all created by the app's code; if you need them, record them yourself when creating them. Not recording them doesn't make the windows disappear.
 

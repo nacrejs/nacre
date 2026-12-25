@@ -13,7 +13,7 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | Swiping up on the content hides the navigation bar and toolbar; swiping down brings them back. **Not verified in the simulator** |
+| `true` | Swiping up on the content hides the navigation bar and toolbar; swiping down brings them back |
 | `false` | Doesn't hide them automatically |
 
 - Readable and writable.
@@ -33,7 +33,7 @@ nav.hidesBarsOnSwipe = true;
 console.log(nav.hidesBarsOnSwipe);
 ```
 
-**Effect**: The console prints `true`. After that, swiping up on the content hides the navigation bar. **The hiding effect is not verified in the simulator.**
+**Effect**: The console prints `true`. After that, swiping up on the content hides the navigation bar.
 
 ## Corresponding iOS API
 

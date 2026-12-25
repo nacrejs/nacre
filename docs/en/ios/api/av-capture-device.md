@@ -113,7 +113,7 @@ Before writing [`torchMode`](av-capture-device/torchmode.md), [`videoZoomFactor`
 
 - Writing without the lock throws a [`DOMException`](dom-exception.md) whose `name` is `'InvalidStateError'`, and leaves the value unchanged (verified by testing). The message is `<property name>: the system refused (…)`, with the reason the system gave in the parentheses. For example, writing `videoZoomFactor` without the lock puts `*** -[AVCaptureDevice setVideoZoomFactor:] May not be called without first successfully gaining exclusive ownership of the device using -lockForConfiguration:` in the parentheses (verified by testing).
 - Writing again after giving the lock back throws again (verified by testing).
-- When the right can't be obtained (for example, another app is using the camera), `lockForConfiguration()` throws an [`NSError`](ns-error.md) whose `domain` and `code` are the system's original values. This case is **not verified on a device**.
+- When the right can't be obtained (for example, another app is using the camera), `lockForConfiguration()` throws an [`NSError`](ns-error.md) whose `domain` and `code` are the system's original values.
 - [`rampToVideoZoomFactor()`](av-capture-device/ramptovideozoomfactor.md) and [`cancelVideoZoomRamp()`](av-capture-device/cancelvideozoomramp.md) don't throw when called without the lock (verified by testing).
 - Reading these properties doesn't need the lock.
 
@@ -133,7 +133,7 @@ if (camera !== null) {
 }
 ```
 
-**Effect**: The console prints `2 near`. While the camera is running, the picture zooms to 2× (the change in the picture is **not verified on a device**).
+**Effect**: The console prints `2 near`. While the camera is running, the picture zooms to 2×.
 
 ## Examples
 

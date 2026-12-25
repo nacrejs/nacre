@@ -29,10 +29,6 @@ The converted `frame`, a `CGRect`.
 
 The argument isn't an object or is missing fields. The rules are the same as for [structs](../structs.md#plain-objects-can-be-given-when-writing), and the message starts with `frameForAlignmentRect`.
 
-## Description
-
-Verified on plain views in simulator acceptance; controls with non-zero `alignmentRectInsets` were not tested separately.
-
 ## Examples
 
 ```js

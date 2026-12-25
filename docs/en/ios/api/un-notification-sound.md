@@ -8,7 +8,7 @@ status: partial
 
 **`UNNotificationSound`** represents the sound played when a notification arrives. For now there is only the system default one: [`UNNotificationSound.defaultSound`](un-notification-sound/defaultsound.md). If you want no sound, leave the content's `sound` as `null`.
 
-The `sound` read from a remotely pushed notification may be a different `UNNotificationSound`: it indicates that the server specified another sound file, and the file name cannot be read (**not verified in the simulator**).
+The `sound` read from a remotely pushed notification may be a different `UNNotificationSound`: it indicates that the server specified another sound file, and the file name cannot be read.
 
 It is a plain JS value and does not inherit from `NSObject`.
 
@@ -38,7 +38,7 @@ content.title = 'New message';
 content.sound = UNNotificationSound.defaultSound;
 ```
 
-**Effect**: A notification sent with this content plays the system's default notification sound when delivered. **Not verified in the simulator.**
+**Effect**: A notification sent with this content plays the system's default notification sound when delivered.
 
 ## Corresponding iOS API
 

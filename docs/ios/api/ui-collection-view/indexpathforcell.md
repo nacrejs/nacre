@@ -27,7 +27,7 @@ indexPathForCell(cell)
 
 **`TypeError`**
 
-`cell` 不是单元格（实测）。
+`cell` 不是单元格。
 
 ## 示例
 
@@ -51,7 +51,7 @@ list.addEventListener('beforedisplay', (event) => {
 });
 ```
 
-**效果**：一项即将出现时，输出它的位置，比如 `NSIndexPath(0, 0)`。**未在模拟器验证。**
+**效果**：一项即将出现时，输出它的位置，比如 `NSIndexPath(0, 0)`。
 
 ## 对应的 iOS API
 

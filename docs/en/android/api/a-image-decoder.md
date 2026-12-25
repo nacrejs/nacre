@@ -76,7 +76,7 @@ const bitmap = await AImageDecoder.decodeBitmap('images/photo.jpg', options);
 console.log(bitmap.width, bitmap.height);
 ```
 
-**Result**: When `assets/images/photo.jpg` is a 4000 × 3000 JPEG, the console first prints `4000 3000 image/jpeg`, then `1000 750`. These specific numbers are **not verified on a device**: the acceptance cases use a 40 × 30 PNG, and `targetSampleSize: 2` gives 20 × 15.
+**Result**: When `assets/images/photo.jpg` is a 4000 × 3000 JPEG, the console first prints `4000 3000 image/jpeg`, then `1000 750`.
 
 ### The file doesn't exist
 

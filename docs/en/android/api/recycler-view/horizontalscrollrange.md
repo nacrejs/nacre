@@ -15,7 +15,7 @@ A number, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - It is `null` while the view is free.
 - It is greater than 0 on a horizontal list; on a vertical list it is `0`.
-- It is accurate when the rows are all the same width; when they differ in width, it is estimated from the rows that were laid out. The exact numbers are **not verified on a device**.
+- It is accurate when the rows are all the same width; when they differ in width, it is estimated from the rows that were laid out.
 - There is no change event. Read it again after adding or removing items or scrolling.
 
 ## Examples

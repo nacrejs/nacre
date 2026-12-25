@@ -12,7 +12,7 @@ native: UIScreen.wantsSoftwareDimming
 布尔值。
 
 - 可读，可写。默认 `false`。
-- `true`：[`brightness`](brightness.md) 设得比硬件的最低亮度还低时，系统把画面再调暗一些。按 iOS 的说明，这会多耗一点性能。**未在模拟器验证。**
+- `true`：[`brightness`](brightness.md) 设得比硬件的最低亮度还低时，系统把画面再调暗一些。按 iOS 的说明，这会多耗一点性能。
 - `false`：亮度最低到硬件的最低值为止。
 - 没有变化通知：只有 App 自己会改它。
 

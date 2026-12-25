@@ -12,7 +12,7 @@ The **`attributedText`** property is the styled content of the field: text in wh
 An [`NSAttributedString`](../ns-attributed-string.md), or `null`.
 
 - Readable and writable.
-- An empty text field reads as either `null` or an attributed string of length 0; the acceptance tests accept both.
+- An empty text field reads as either `null` or an attributed string of length 0.
 - Reading it returns a snapshot; compare content with `isEqualToAttributedString()`.
 - After writing it, [`text`](text.md) reads as its plain text. If `text` is written afterward, the text of `attributedText` changes to match and previous rich-text attributes are cleared.
 - Writing it from code does not fire `input`.

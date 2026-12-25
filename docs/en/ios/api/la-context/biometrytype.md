@@ -20,7 +20,7 @@ A string, one of these four:
 
 - Read-only; assigning to it throws `TypeError`.
 - There is no default value; it depends on the device.
-- **It can be read only after calling [`canEvaluatePolicy()`](canevaluatepolicy.md) once.** Reading it before that gives `'none'`. After one call, whether that call returned `true` or `false`, it reads as the kind the device supports. **Not verified in the simulator.**
+- **It can be read only after calling [`canEvaluatePolicy()`](canevaluatepolicy.md) once.** Reading it before that gives `'none'`. After one call, whether that call returned `true` or `false`, it reads as the kind the device supports.
 - It does not change while the app is running, so there is no change notification.
 - It can still be read on an object that has had [`invalidate()`](invalidate.md) called.
 
@@ -35,7 +35,7 @@ const name = context.biometryType === 'faceID' ? 'Face ID'
 console.log('Confirm with ' + name);
 ```
 
-**Effect**: Calls `canEvaluatePolicy()` first, then reads `biometryType`. A device with Face ID prints `Confirm with Face ID`, a device with Touch ID prints `Confirm with Touch ID`, and a device with neither prints `Confirm with passcode`. The value on each device is **not verified in the simulator**.
+**Effect**: Calls `canEvaluatePolicy()` first, then reads `biometryType`. A device with Face ID prints `Confirm with Face ID`, a device with Touch ID prints `Confirm with Touch ID`, and a device with neither prints `Confirm with passcode`.
 
 ## Corresponding iOS API
 

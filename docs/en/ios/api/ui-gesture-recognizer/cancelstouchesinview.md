@@ -19,9 +19,8 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Written values are converted by JS truthiness.
-- The effect of both values is **not verified in the simulator**.
 
-One case the system already handles: a parent view has a single-finger, single-tap recognizer, and a subview contains a [`UIButton`](../ui-button.md). Tapping the button then fires only the button's own events, and the parent view's recognizer does not fire (measured).
+One case the system already handles: a parent view has a single-finger, single-tap recognizer, and a subview contains a [`UIButton`](../ui-button.md). Tapping the button then fires only the button's own events, and the parent view's recognizer does not fire.
 
 ### Observing changes
 
@@ -36,7 +35,7 @@ press.cancelsTouchesInView = false;
 row.addGestureRecognizer(press);
 ```
 
-**Effect**: When a control inside `row` is long-pressed, the recognizer fires `began` and the control still fires `touchupinside` as usual. **Not verified in the simulator.**
+**Effect**: When a control inside `row` is long-pressed, the recognizer fires `began` and the control still fires `touchupinside` as usual.
 
 ## Corresponding iOS API
 

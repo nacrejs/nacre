@@ -25,7 +25,6 @@ AVCaptureDevice.requestAccessForMediaType(mediaType)
 
 - 还没问过用户时，系统弹出提示框，提示框里显示 `nacre.config.json` 里写的 `NSCameraUsageDescription`。用户选完之后兑现。申请之后 [`authorizationStatusForMediaType('video')`](authorizationstatusformediatype.md) 读到 `'authorized'`（实测）。
 - 已经问过时，不弹提示框，当场兑现成上次的结果（实测）。用户拒绝过的，兑现成 `false`；想改，只能由用户去系统设置里改。
-- 用户拒绝、设备有限制时兑现成 `false` 的这两种情况**未在真机验证**。
 
 ### 异常
 

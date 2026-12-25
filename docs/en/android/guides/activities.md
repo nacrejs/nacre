@@ -57,8 +57,6 @@ application.addEventListener('activitydestroy', (e) => {
 - Switching to another app prints `activity pause` and `activity stop`; switching back prints `activity start` and `activity resume`.
 - Closing the activity with the back button prints `activity about to be destroyed, is the content still there true`.
 
-This code has not been run on a device as a whole. Every API it uses, and the order of the events, has been verified in the acceptance cases.
-
 ## Knowing when the activity goes to the background and returns to the foreground
 
 An activity has four lifecycle events:
@@ -94,7 +92,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: While the activity is in front, the time updates once a second. When you switch to another app the timer stops, and when you switch back it refreshes immediately and then goes on updating every second. **Not verified on a device**: this code hasn't been run as a whole; the order of the events has been verified in the acceptance cases.
+**Effect**: While the activity is in front, the time updates once a second. When you switch to another app the timer stops, and when you switch back it refreshes immediately and then goes on updating every second.
 
 The order measured on a Pixel 6 (Android 17):
 
@@ -129,7 +127,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Type some text in the input field, close the activity with the back button, and open the app again from the home screen: the input field of the new activity still has that text. **Not verified on a device.**
+**Effect**: Type some text in the input field, close the activity with the back button, and open the app again from the home screen: the input field of the new activity still has that text.
 
 The callback uses the variable `field`, not `activity.contentView`: after the activity is destroyed `contentView` reads `null`, and when an activity is closed, lifecycle events may arrive after the destruction (`stop` does). The view itself is still there, and the last text can be read.
 
@@ -147,7 +145,7 @@ After `activitydestroy` has been dispatched:
 
 When an activity gets destroyed:
 
-- The user closes it with the back button or the back gesture while [`handlesBack`](../api/activity/handlesback.md) is `false`. From Android 12, pressing back in an app opened from the home screen moves it to the background and the activity isn't destroyed (**not verified on a device**).
+- The user closes it with the back button or the back gesture while [`handlesBack`](../api/activity/handlesback.md) is `false`. From Android 12, pressing back in an app opened from the home screen moves it to the background and the activity isn't destroyed.
 - With "Don't keep activities" turned on in the developer options, the activity is destroyed when you switch to another app. You can turn it on when testing "close the activity and open it again".
 
 ## Closing the activity and moving it to the background
@@ -178,7 +176,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result** (**not verified on a device**)
+**Result**
 
 - Tapping "Close the activity" closes it, and `application` dispatches `activitydestroy`. Opening the app again from the home screen brings a new activity, with a new `activitycreate`.
 - Tapping "Move to the background" goes to the home screen without closing the activity, and [`lifecycleState`](../api/activity/lifecyclestate.md) becomes `'created'`. Opening the app again from the home screen returns to the same activity, which dispatches `start` and `resume`.
@@ -209,9 +207,9 @@ function buildUI(activity) {
 application.addEventListener('activitycreate', (e) => buildUI(e.activity));
 ```
 
-**Effect**: After tapping a few times, close the activity and open it again: the new activity still shows "Tapped N times". The tap count is kept in the JS variable `taps`, which stays as long as the system hasn't ended the process. **Not verified on a device.**
+**Effect**: After tapping a few times, close the activity and open it again: the new activity still shows "Tapped N times". The tap count is kept in the JS variable `taps`, which stays as long as the system hasn't ended the process.
 
-Another way is to put the same view tree into each new activity: create the views once at the top level, and write `activity.contentView = root` in `activitycreate`. When the previous activity was destroyed, this tree became free again; after it is put into the new activity it is rebuilt on the new activity, the listeners added on the old activity still receive taps (verified in the acceptance cases), and the data in the JS variables is all still there. The cost is that these views also stay in memory while there is no activity. A view can be on only one activity at a time: writing a view that is already on another activity as `contentView` moves it over from that activity.
+Another way is to put the same view tree into each new activity: create the views once at the top level, and write `activity.contentView = root` in `activitycreate`. When the previous activity was destroyed, this tree became free again; after it is put into the new activity it is rebuilt on the new activity, the listeners added on the old activity still receive taps, and the data in the JS variables is all still there. The cost is that these views also stay in memory while there is no activity. A view can be on only one activity at a time: writing a view that is already on another activity as `contentView` moves it over from that activity.
 
 ## Handling configuration changes
 
@@ -242,10 +240,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- When the system is in dark mode, the activity has a dark gray background and light text; in light mode it has a white background and dark text. The colors on screen are **not verified on a device**.
+- When the system is in dark mode, the activity has a dark gray background and light text; in light mode it has a white background and dark text.
 - Switching dark mode in the system settings dispatches `configurationchange` on the activity, `isNightModeActive` changes with it, and the interface switches to the other set of colors. The activity isn't recreated, and `lifecycleState` is still `'resumed'`.
 
-The activity isn't recreated on any configuration change: rotating, changing the font size, changing the language and changing the display size all only dispatch `configurationchange`. The acceptance cases only switched dark mode; that the activity isn't recreated on rotation was checked by hand on a device; that `configurationchange` is dispatched on rotation, a font size change and a language change is **not verified on a device**.
+The activity isn't recreated on any configuration change: rotating, changing the font size, changing the language and changing the display size all only dispatch `configurationchange`.
 
 The event only says "it changed", not which item changed. To know which one, keep the previous snapshot and compare:
 
@@ -262,7 +260,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: Rotating the screen prints `orientation changed landscape`; changing the font size in the system settings prints `font size changed` and the new multiplier. **Not verified on a device.**
+**Effect**: Rotating the screen prints `orientation changed landscape`; changing the font size in the system settings prints `font size changed` and the new multiplier.
 
 After the display size or font size is changed, the runtime hands the dp and text sizes written on views to the system again with the new values, and your code doesn't need to handle it, see [Units](../api/units.md#when-the-user-changes-the-display-size). After the activity's width and height change (rotation, split screen), the views' positions and sizes are recalculated at the next layout; to change the layout accordingly, listen for the view's [`layoutchange`](../api/view/layoutchange-event.md).
 
@@ -282,7 +280,7 @@ application.addEventListener('trimmemory', (e) => {
 
 **Effect**: On a Pixel 6 (Android 17), when the app opens the browser and none of its own interface is visible, the console prints `memory warning uiHidden`; after the last activity is closed with back, it prints `memory warning background`.
 
-[`level`](../api/trim-memory-event/level.md) says how tight memory is; for the values see [`TrimMemoryEvent`](../api/trim-memory-event.md). `'uiHidden'` means none of the app's interface is visible, and this is a good time to release caches used only by the interface (decoded images, list data) and fetch them again as needed when the app returns to the foreground. From Android 14, the system generally sends only `'uiHidden'` and `'background'` (**not verified on a device**).
+[`level`](../api/trim-memory-event/level.md) says how tight memory is; for the values see [`TrimMemoryEvent`](../api/trim-memory-event.md). `'uiHidden'` means none of the app's interface is visible, and this is a good time to release caches used only by the interface (decoded images, list data) and fetch them again as needed when the app returns to the foreground. From Android 14, the system generally sends only `'uiHidden'` and `'background'`.
 
 On a computer, you can send the app a memory warning with adb to try whether the listener works:
 

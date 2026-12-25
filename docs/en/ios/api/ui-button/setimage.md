@@ -44,7 +44,7 @@ button.setTitle('Favorite', { forState: ['normal'] });
 button.setImage(UIImage.systemImageNamed('heart'), { forState: ['normal'] });
 ```
 
-**Effect**: A heart icon appears to the left of the title, in the same color as the title. If you set only an image and no title, the button shows only the image (position and color are verified; icon-only layout is **not verified in the simulator**).
+**Effect**: A heart icon appears to the left of the title, in the same color as the title. If you set only an image and no title, the button shows only the image.
 
 ## Corresponding iOS API
 

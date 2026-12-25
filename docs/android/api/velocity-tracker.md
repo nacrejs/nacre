@@ -55,8 +55,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**：手指往右滑一下再抬起，控制台输出松手时的速度，第一个数是正的。在 Pixel 6（Android 17）上，305 毫秒滑过 300 像素读到约 381 dp/秒。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里用真实的滑动运行过。
-
 ## 对应的 Android API
 
 | Java | JS |

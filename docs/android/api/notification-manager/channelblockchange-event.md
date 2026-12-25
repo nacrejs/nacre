@@ -26,13 +26,13 @@ application.notificationManager.addEventListener('channelblockchange', (event) =
 
 ## 什么时候派发
 
-- 用户在系统设置里，把本 App 的某一个渠道关掉或者打开。**未在真机验证。**
+- 用户在系统设置里，把本 App 的某一个渠道关掉或者打开。
 - 在稍后派发，不在用户改的那一刻。
 - 只在 App 的进程开着、有这个事件的监听器时派发。进程不在时用户改了，事后不补发。
 - 用户关掉的是本 App 的整个通知时，派发的是 [`notificationsenabledchange`](notificationsenabledchange-event.md)。
 - `removeEventListener` 之后不再收到。
 
-要在 App 回到前台时知道渠道现在的状态，在页面的 `resume` 里读 [`getNotificationChannel()`](getnotificationchannel.md)：关掉的渠道 [`importance`](../notification-channel/importance.md) 是 `'none'`（**未在真机验证**）。
+要在 App 回到前台时知道渠道现在的状态，在页面的 `resume` 里读 [`getNotificationChannel()`](getnotificationchannel.md)：关掉的渠道 [`importance`](../notification-channel/importance.md) 是 `'none'`。
 
 ## 示例
 
@@ -43,7 +43,7 @@ manager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**效果**：用户在系统设置里关掉了 `orders` 渠道，控制台输出 `orders 被关掉了`。**未在真机验证。**
+**效果**：用户在系统设置里关掉了 `orders` 渠道，控制台输出 `orders 被关掉了`。
 
 ## 对应的 Android API
 

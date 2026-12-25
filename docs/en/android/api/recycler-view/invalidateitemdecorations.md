@@ -25,7 +25,7 @@ invalidateItemDecorations()
 list.invalidateItemDecorations();
 ```
 
-**Effect**: The attached list refreshes its decorations on the next layout and draw pass. Visual output on screen is **not verified on a device**.
+**Effect**: The attached list refreshes its decorations on the next layout and draw pass.
 
 ## Corresponding Android API
 

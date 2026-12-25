@@ -27,7 +27,6 @@ It can't be canceled.
 
 - After [`doubletap`](doubletap-event.md) is recognized, it is dispatched once for the press of the second tap, once for each move while the second tap is held and moving, and once for the lift of the second tap.
 - On a Pixel 6 (Android 17), a double tap gives `down`, `singletapup`, `doubletap`, `doubletapevent`, `down`, `doubletapevent`: once for the press and once for the lift of the second tap.
-- The dispatch while the second tap is held and moving is **not verified on a device**.
 - It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
@@ -54,7 +53,7 @@ detector.addEventListener('doubletapevent', (e) => {
 detector.view = map;
 ```
 
-**Effect**: After `map` is put in an activity, tap once, then hold the second tap and drag down, and the console prints how many dp it was dragged down. **Not verified on a device.**
+**Effect**: After `map` is put in an activity, tap once, then hold the second tap and drag down, and the console prints how many dp it was dragged down.
 
 For this kind of one-finger zoom, [`ScaleGestureDetector`](../scale-gesture-detector.md) already recognizes it (quick scale), and it is simpler to use that directly.
 

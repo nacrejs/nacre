@@ -32,10 +32,8 @@ native: "android.widget.LinearLayout#setGravity"
 和子视图自己的 [`layout.gravity`](../view/layout.md#gravity) 的分工：
 
 - 排列方向上（横排的水平方向、竖排的竖直方向），子视图挨着排，只能整体挪，由这个 `gravity` 定。实测：240 dp 宽的横排里只有一个 48 dp 宽的子视图，写 `['end']`，子视图排到最右边。
-- 另一个方向上，子视图写了 `layout.gravity` 的听它自己的，没写的跟着这个 `gravity`。**未在真机验证。**
+- 另一个方向上，子视图写了 `layout.gravity` 的听它自己的，没写的跟着这个 `gravity`。
 - 排列方向上分剩余空间用 `weight` 时，没有剩余空间，这个方向的 `gravity` 看不出效果。
-
-`'fillHorizontal'`、`'fillVertical'`、两个裁切开关和居中的效果**未在真机验证**。
 
 写错时（这一次赋值整个不生效，值不变）：
 
@@ -58,7 +56,7 @@ actions.addView(ok);
 console.log(actions.gravity.join(','));
 ```
 
-**效果**：控制台输出 `end,centerVertical`。`actions` 放进页面后，「取消」「确定」两个字挨着排在右边，在 56 dp 高的一行里竖直居中。竖直居中**未在真机验证**。
+**效果**：控制台输出 `end,centerVertical`。`actions` 放进页面后，「取消」「确定」两个字挨着排在右边，在 56 dp 高的一行里竖直居中。
 
 ```js
 const bar = new LinearLayout();

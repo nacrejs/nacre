@@ -21,8 +21,7 @@ A string, one of these five:
 
 - Readable and writable.
 - Defaults to `'natural'`.
-- When laid out vertically, the size given by [`sizeForNumberOfPages()`](sizefornumberofpages.md) also becomes narrow and tall; use it to set `frame` again (measured).
-- `'natural'` (horizontal) and `'topToBottom'` (vertical) rendering are verified in the simulator; `'leftToRight'`, `'rightToLeft'`, and `'bottomToTop'` are **not separately verified in the simulator**.
+- When laid out vertically, the size given by [`sizeForNumberOfPages()`](sizefornumberofpages.md) also becomes narrow and tall; use it to set `frame` again.
 
 ### Invalid values
 

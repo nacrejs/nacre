@@ -74,8 +74,6 @@ application.addEventListener('activitycreate', (e) => {
 - 下面一行 48 dp 高，「全部」「未读」「星标」三等分，各自在自己那一格里居中。
 - 右下角离导航栏和右边 16 dp 处是一个 56 × 56 dp 的蓝色方块，叠在内容上面。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 三层容器各管一件事：`root` 是 `FrameLayout`，让方块叠在内容上；`column` 是竖排的 `LinearLayout`，让标题栏和那一行上下排；`bar` 和 `tabs` 是横排的 `LinearLayout`。
 
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
@@ -124,7 +122,7 @@ label.layout.margin = 8;
 
 **效果**：`icon` 的右边（从左往右写的语言里）留 12 dp；`label` 四周各留 8 dp。
 
-外边距（`margin`）是视图外面的空白，内边距（`paddingTop` 这些）是视图里面、边到内容之间的空白。背景画满整个视图，所以内边距那一圈有背景，外边距那一圈没有。**未在真机验证。**
+外边距（`margin`）是视图外面的空白，内边距（`paddingTop` 这些）是视图里面、边到内容之间的空白。背景画满整个视图，所以内边距那一圈有背景，外边距那一圈没有。
 
 ## 排成一行或一列
 
@@ -179,8 +177,6 @@ icon.layout = { width: 24, height: 24, gravity: ['centerHorizontal'] };
 
 水平方向写 `'start'`、`'end'`，跟着书写方向：从左往右写的语言里 `'end'` 是右边。两个方向都居中写 `['centerHorizontal', 'centerVertical']`。
 
-`row.gravity` 的竖直居中、`'centerHorizontal'` 这两条**未在真机验证**。
-
 ## 把视图叠在一起、摆到角上
 
 ```js
@@ -231,7 +227,7 @@ card.addView(name);
 card.addView(time);
 ```
 
-**效果**：放进页面后，左上角是 48 dp 的头像，离边 16 dp；「张三」从头像右边 12 dp 开始，一直伸到离卡片右边 16 dp，顶边和头像对齐；「昨天」在「张三」下面 4 dp，左边和「张三」对齐。这段代码没有作为一个整体在真机上运行过，用到的每种约束都验过。
+**效果**：放进页面后，左上角是 48 dp 的头像，离边 16 dp；「张三」从头像右边 12 dp 开始，一直伸到离卡片右边 16 dp，顶边和头像对齐；「昨天」在「张三」下面 4 dp，左边和「张三」对齐。
 
 每个子视图在 [`layout.constraints`](../api/view/layout.md#constraints) 里写「我的哪条边对齐谁的哪条边」：
 

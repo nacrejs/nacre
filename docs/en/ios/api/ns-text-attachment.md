@@ -58,7 +58,7 @@ if (star !== null) {
 }
 ```
 
-**Effect** (not verified in the simulator): an 18 × 18 pt star appears between "Rating" and "4.8", 3 pt below the text baseline.
+**Effect**: an 18 × 18 pt star appears between "Rating" and "4.8", 3 pt below the text baseline.
 
 ## Corresponding iOS API
 

@@ -14,7 +14,7 @@ A string or `null`.
 - Readable: yes. It reads the `subtitle` given at creation, converted with `String()`: giving `5` reads `'5'`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Default: `null`. It is `null` when not given at creation, or when given `null` or `undefined`.
-- When it is `null` the dialog has no such line; when it is a string, it appears below the title. **Not verified on a device.**
+- When it is `null` the dialog has no such line; when it is a string, it appears below the title.
 
 ## Examples
 

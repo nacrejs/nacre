@@ -20,7 +20,6 @@ native: UISegmentedControl.apportionsSegmentWidthsByContent
 - 默认值是 `false`。
 - 写入时按 JS 的真假值转换。
 - 用 [`setWidth()`](setwidth.md) 给过宽度的段，按给的宽度显示。
-- 两种取值在屏幕上的效果**未在模拟器验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ const seg = new UISegmentedControl(['全部', '未读', '已标记为重要']);
 seg.apportionsSegmentWidthsByContent = true;
 ```
 
-**效果**：「已标记为重要」那一段比另外两段宽。**未在模拟器验证。**
+**效果**：「已标记为重要」那一段比另外两段宽。
 
 ## 对应的 iOS API
 

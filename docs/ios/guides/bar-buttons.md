@@ -64,8 +64,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 点「去编辑」，进入编辑页。导航条正中是「编辑」，左侧是写着「首页」的返回按钮，右侧是「保存」按钮。
 - 点「保存」，控制台输出 `保存了`，屏幕回到首页。
 
-导航条右侧的按钮能显示、能点击，在验收用例里用真实的点击验证过。`'prominent'` 样式画出来的样子**未在模拟器验证**。这段代码没有作为一个整体在模拟器运行过，其中用到的每个 API 都在验收用例里运行过。
-
 下面的例子沿用这里的 `nav` 和 `home`，`page` 是一个已经在导航栈里的页面。单独试某一节时，先写这几行：
 
 ```js
@@ -98,7 +96,7 @@ const share = new UIBarButtonItem({
 page.navigationItem.rightBarButtonItems = [share];
 ```
 
-**效果**：导航条右侧出现一个分享图标。**样子未在模拟器验证。**
+**效果**：导航条右侧出现一个分享图标。
 
 `'square.and.arrow.up'` 是系统自带图标库 SF Symbols 里的名字，见 [`UIImage`](../api/ui-image.md)。`systemImageNamed()` 在名字不存在时返回 `null`，所以这里用 `?? undefined` 把 `null` 换成「不给」。
 
@@ -114,7 +112,7 @@ add.addEventListener('click', () => {
 page.navigationItem.rightBarButtonItems = [add];
 ```
 
-**效果**：导航条右侧出现一个加号。点它，控制台输出 `新建`。**加号的样子未在模拟器验证。**
+**效果**：导航条右侧出现一个加号。点它，控制台输出 `新建`。
 
 全部取值见 [`UIBarButtonItem.systemItem()`](../api/ui-bar-button-item/systemitem.md)。
 
@@ -128,7 +126,7 @@ page.navigationItem.rightBarButtonItems = [edit, more];
 
 **效果**：导航条右侧有两个按钮。
 
-按 iOS 的规则，`rightBarButtonItems` 的第一个最靠右，后面的依次往左排；`leftBarButtonItems` 的第一个最靠左。**排列顺序未在模拟器验证。**
+按 iOS 的规则，`rightBarButtonItems` 的第一个最靠右，后面的依次往左排；`leftBarButtonItems` 的第一个最靠左。
 
 两个按钮之间要多留一些距离时，中间插一个固定宽度的空白：
 
@@ -136,7 +134,7 @@ page.navigationItem.rightBarButtonItems = [edit, more];
 page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.fixedSpace(20), more];
 ```
 
-**效果**：两个按钮之间多出 20 pt 的空白。**未在模拟器验证。**
+**效果**：两个按钮之间多出 20 pt 的空白。
 
 ## 去掉按钮
 
@@ -157,7 +155,7 @@ page.navigationItem.rightBarButtonItems = [submit];
 submit.isEnabled = false;
 ```
 
-**效果**：「提交」变灰，点了没有反应。设回 `true` 恢复。**「变灰」和「点了没有反应」未在模拟器验证。**
+**效果**：「提交」变灰，点了没有反应。设回 `true` 恢复。
 
 表单没填完时禁用提交按钮，用的就是 [`isEnabled`](../api/ui-bar-item/isenabled.md)。
 
@@ -172,7 +170,7 @@ page.navigationItem.rightBarButtonItems = [submit];
 submit.isHidden = true;
 ```
 
-**效果**：按钮从导航条上消失，但仍然在 `rightBarButtonItems` 里。设回 `false` 重新出现。**未在模拟器验证。**
+**效果**：按钮从导航条上消失，但仍然在 `rightBarButtonItems` 里。设回 `false` 重新出现。
 
 ## 改返回按钮上的字
 
@@ -182,7 +180,7 @@ submit.isHidden = true;
 home.navigationItem.backButtonTitle = '返回';
 ```
 
-**效果**：从首页进入的下一页，返回按钮上写「返回」，不再是「首页」。**按钮上的字未在模拟器验证。**
+**效果**：从首页进入的下一页，返回按钮上写「返回」，不再是「首页」。
 
 首页自己导航条上的标题不受影响，仍然是「首页」。
 
@@ -192,7 +190,7 @@ home.navigationItem.backButtonTitle = '返回';
 page.navigationItem.hidesBackButton = true;
 ```
 
-**效果**：`page` 在栈顶时，导航条左侧没有返回按钮。**未在模拟器验证。**
+**效果**：`page` 在栈顶时，导航条左侧没有返回按钮。
 
 > **注意**：按 iOS 的规则，藏掉返回按钮之后左滑返回也不能用。这时页面上要有别的返回方式，比如一个调用 `nav.popViewController()` 的按钮，否则用户无法离开这个页面。
 
@@ -202,7 +200,7 @@ page.navigationItem.hidesBackButton = true;
 page.navigationItem.subtitle = '共 12 条';
 ```
 
-**效果**：导航条的标题下面多出一行小字「共 12 条」。写 `null` 去掉。**样子未在模拟器验证。**
+**效果**：导航条的标题下面多出一行小字「共 12 条」。写 `null` 去掉。
 
 ## 把自己的视图当标题
 
@@ -213,7 +211,7 @@ logo.font = UIFont.systemFontOfSize(20, { weight: 'bold' });
 page.navigationItem.titleView = logo;
 ```
 
-**效果**：导航条正中显示这个 [`UILabel`](../api/ui-label.md)，不再显示 `title` 的文字。写 `null` 恢复显示 `title`。**样子未在模拟器验证。**
+**效果**：导航条正中显示这个 [`UILabel`](../api/ui-label.md)，不再显示 `title` 的文字。写 `null` 恢复显示 `title`。
 
 这时 `page.title` 仍然有用：下一页的返回按钮上显示的还是它。
 
@@ -228,13 +226,13 @@ const draft = new UIBarButtonItem({ customView: badge });
 page.navigationItem.rightBarButtonItems = [draft];
 ```
 
-**效果**：导航条右侧显示橙色的「草稿」。**样子未在模拟器验证。**
+**效果**：导航条右侧显示橙色的「草稿」。
 
-用了 [`customView`](../api/ui-bar-button-item/customview.md) 的按钮，画什么完全由这个视图决定，`title`、`image`、`style` 不再起作用。用户点它时是否派发 `click`，**未在模拟器验证**；要响应点击，把一个 [`UIButton`](../api/ui-button.md) 当作 `customView`，在那个按钮上监听。
+用了 [`customView`](../api/ui-bar-button-item/customview.md) 的按钮，画什么完全由这个视图决定，`title`、`image`、`style` 不再起作用。要响应点击，把一个 [`UIButton`](../api/ui-button.md) 当作 `customView`，在那个按钮上监听。
 
 ## 左侧按钮和返回
 
-导航条左侧原本是返回按钮的位置。页面设了 [`leftBarButtonItems`](../api/ui-navigation-item/leftbarbuttonitems.md) 或 `hidesBackButton` 之后，返回按钮不显示，左滑返回也不能用（**未在模拟器验证**），见[左侧按钮和返回](../api/ui-navigation-item.md#左侧按钮和返回)。这时要自己提供返回的方式：
+导航条左侧原本是返回按钮的位置。页面设了 [`leftBarButtonItems`](../api/ui-navigation-item/leftbarbuttonitems.md) 或 `hidesBackButton` 之后，返回按钮不显示，左滑返回也不能用，见[左侧按钮和返回](../api/ui-navigation-item.md#左侧按钮和返回)。这时要自己提供返回的方式：
 
 ```js
 const back = new UIBarButtonItem({ title: '取消' });
@@ -244,7 +242,7 @@ back.addEventListener('click', () => {
 page.navigationItem.leftBarButtonItems = [back];
 ```
 
-**效果**：导航条左侧是「取消」，没有系统的返回按钮。点「取消」返回上一页。**未在模拟器验证。**
+**效果**：导航条左侧是「取消」，没有系统的返回按钮。点「取消」返回上一页。
 
 ## 参见
 

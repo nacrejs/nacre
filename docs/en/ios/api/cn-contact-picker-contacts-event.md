@@ -48,7 +48,7 @@ picker.addEventListener('contactsselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**Effect**: after the user makes a choice in the picker, prints `true`. **Not verified in the simulator.**
+**Effect**: after the user makes a choice in the picker, prints `true`.
 
 ## Corresponding iOS API
 

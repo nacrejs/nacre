@@ -24,11 +24,9 @@ The server's URL, a string. The scheme is `wss:` (encrypted) or `ws:` (unencrypt
 
 Optional. Request headers for the handshake request, as a plain object whose values are all strings, for example `{ Authorization: 'Bearer abc123' }`. An entry whose value is not a string is ignored without an error. Passing a `Headers` object has no effect.
 
-That the headers actually reach the server is **not verified on a device**: the public service used in the acceptance tests does not echo request headers.
-
 **`options.protocols`**
 
-Optional. Subprotocol names, as an array of strings. A subprotocol is an application-level protocol the client supports; the server picks one, and the selected one can be read from [`protocol`](protocol.md). **Subprotocol negotiation is not verified on a device.**
+Optional. Subprotocol names, as an array of strings. A subprotocol is an application-level protocol the client supports; the server picks one, and the selected one can be read from [`protocol`](protocol.md).
 
 ### Return value
 

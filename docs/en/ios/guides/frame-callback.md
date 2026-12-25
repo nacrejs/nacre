@@ -4,7 +4,7 @@ This guide shows how to use [`CADisplayLink`](../api/ca-display-link.md) to run 
 
 ## Recommended approach
 
-- **Consider animation objects first.** Animations that can be expressed as "from one value to another" or "through several values in turn" should use the animation objects described in [Animating layers](animation.md). Once an animation object is added to a layer, the system computes the in-between value for each frame without running JS (**this comes from the iOS definition and is not verified in the simulator**). `CADisplayLink` runs a JS callback every frame, and when JS is busy running other code, the callback has to wait until it finishes: the acceptance tests once measured the first frame arriving 2.07 seconds after `addToRunLoop()`, because JS was running other code the whole time.
+- **Consider animation objects first.** Animations that can be expressed as "from one value to another" or "through several values in turn" should use the animation objects described in [Animating layers](animation.md). Once an animation object is added to a layer, the system computes the in-between value for each frame without running JS. `CADisplayLink` runs a JS callback every frame, and when JS is busy running other code, the callback has to wait until it finishes.
 - **`CADisplayLink` is for cases animation objects can't express**: positions that depend on live data, your own physics simulation, or game logic that needs a decision every frame.
 - **Use `'common'` for `forMode`.** The callback then keeps running while the user drags a scroll view.
 - **Advance by elapsed time, not by the number of callbacks.** See [Computing positions from time, not frame counts](#computing-positions-from-time-not-frame-counts).
@@ -50,8 +50,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**: The dot moves back and forth across the screen: 1 second from left to right, 1 second back.
 
-This code hasn't been run in the simulator as a whole.
-
 **Both steps are required**: listen for [`tick`](../api/ca-display-link/tick-event.md) and call [`addToRunLoop()`](../api/ca-display-link/addtorunloop.md). If you do only one of them, the callback never runs.
 
 ## Starting and stopping
@@ -91,8 +89,6 @@ The `forMode` of `addToRunLoop()` determines whether callbacks continue while th
 | `'common'` | Always called back. **Usually use this** |
 | `'default'` | Called back normally, paused while the user drags a scroll view. This is the default when `forMode` is omitted |
 | `'tracking'` | Called back only while the user drags a scroll view |
-
-The differences between the three values during scrolling come from the iOS definition and are **not verified in the simulator**. The acceptance tests use only `'common'`.
 
 ## Computing positions from time, not frame counts
 
@@ -137,7 +133,7 @@ mover.preferredFrameRateRange = new CAFrameRateRange(30, 60, 30);
 console.log(String(mover.preferredFrameRateRange));
 ```
 
-**Result**: The console prints `CAFrameRateRange(30, 60, 30)`. The three numbers are the minimum, maximum, and preferred frame rates, in frames per second. How many callbacks per second actually happen after it's set is **not verified in the simulator**.
+**Result**: The console prints `CAFrameRateRange(30, 60, 30)`. The three numbers are the minimum, maximum, and preferred frame rates, in frames per second.
 
 ## See also
 

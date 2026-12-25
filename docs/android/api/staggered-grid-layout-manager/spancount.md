@@ -15,7 +15,7 @@ native: "androidx.recyclerview.widget.StaggeredGridLayoutManager#setSpanCount"
 - 可写：是。随时能写，读回的是取整之后的值。值按 `Number()` 转换，小数向零取整。
 - 默认值：没有。构造时必须给。
 - 每一项放进当时最短的那一列。列表没有左右内边距、格子的宽写成 `'matchParent'` 时，每列是列表宽度除以 `spanCount`。在 Pixel 6（Android 17）上，`spanCount` 是 2 时每列是列表宽度的一半，第 0、1 项各在一列的最上面。
-- 用着它的列表在页面上时，改了马上重新排。**未在真机验证。**
+- 用着它的列表在页面上时，改了马上重新排。
 
 ### 写错时
 

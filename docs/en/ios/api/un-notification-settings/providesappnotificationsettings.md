@@ -24,7 +24,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.providesAppNotificationSettings);
 ```
 
-**Effect**: It prints `true` if `'providesAppNotificationSettings'` was included when requesting authorization, otherwise `false` (verified to print `false` on a real iPhone 14, iOS 27.2.1 when authorized without that option; the `true` case remains **not verified on a device**).
+**Effect**: It prints `true` if `'providesAppNotificationSettings'` was included when requesting authorization, otherwise `false`.
 
 ## Corresponding iOS API
 

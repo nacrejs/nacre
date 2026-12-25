@@ -19,7 +19,7 @@ native: UIPageControl.backgroundStyle
 
 - 可读，可写。
 - 默认值是 `'automatic'`。
-- `'prominent'` 在圆点背后始终渲染圆角胶囊底（已在模拟器截图验证）；`'automatic'` 与 `'minimal'` 按住时的交互差异**未在模拟器验证**。
+- `'prominent'` 在圆点背后始终渲染圆角胶囊底。
 
 ### 写错时
 

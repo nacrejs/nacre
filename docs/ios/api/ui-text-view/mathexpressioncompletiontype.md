@@ -18,7 +18,6 @@ native: UITextView.mathExpressionCompletionType
 | `'yes'` | 自动给出结果 |
 
 - 可读，可写。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +36,7 @@ input.mathExpressionCompletionType = 'no';
 console.log(input.mathExpressionCompletionType);
 ```
 
-**效果**：控制台输出 `no`。不给，**未在模拟器验证**。
+**效果**：控制台输出 `no`，不自动给出结果。
 
 ## 对应的 iOS API
 

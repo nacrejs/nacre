@@ -16,7 +16,6 @@ native: "android.view.View#setAlpha"
 - 默认值：`1`。
 - 写 0 只是看不见，视图在布局里照样占着位置。要连位置一起去掉，用 [`visibility`](visibility.md)。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 

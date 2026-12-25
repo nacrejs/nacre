@@ -25,7 +25,6 @@ One of the strings below:
 - It needs [`breakStrategy`](breakstrategy.md) to be `'highQuality'` or `'balanced'`. When `breakStrategy` is `'simple'` (the default), a word is hyphenated only when it doesn't fit on a whole line.
 - Words are hyphenated by the rules of the text's language ([`textLocales`](textlocales.md)).
 - `'normalFast'` and `'fullFast'` don't exist on Android 11 and 12; writing them there is a misspelled name.
-- Apart from `'none'` and `'full'`, the on-screen effect of each value is **not verified on a device**.
 
 ### Invalid values
 

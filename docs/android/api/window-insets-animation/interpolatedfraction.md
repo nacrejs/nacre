@@ -15,7 +15,7 @@ native: "android.view.WindowInsetsAnimation#getInterpolatedFraction"
 - 可写：否。给它赋值抛 `TypeError`。
 - 每个事件派发之前更新成那一刻的值。拿着动画对象在别处读，读到的是最近一次事件时的值。
 - 在 Pixel 6（Android 17，Gboard）上，键盘弹出时 `prepare`、`start` 时是 0，之后每一帧不减。
-- 键盘弹出时，每一帧的 `ime.bottom` 等于 `lowerBound.bottom + (upperBound.bottom − lowerBound.bottom) × interpolatedFraction`，差不到 1 dp：系统按整像素取整。收起时它和 `ime.bottom` 怎么对应**未在真机验证**；要这一帧的边衬，直接读事件的 `windowInsets`。
+- 键盘弹出时，每一帧的 `ime.bottom` 等于 `lowerBound.bottom + (upperBound.bottom − lowerBound.bottom) × interpolatedFraction`，差不到 1 dp：系统按整像素取整。要这一帧的边衬，直接读事件的 `windowInsets`。
 
 ## 示例
 

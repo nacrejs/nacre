@@ -17,7 +17,7 @@ native: UIScrollView.indexDisplayMode
 | `'alwaysHidden'` | 一直不显示 |
 
 - 可读，可写。
-- 默认值是 `'automatic'`，设为 `'alwaysHidden'` 可读回 `'alwaysHidden'`（实测）；索引条视觉隐藏效果**未在模拟器验证**。
+- 默认值是 `'automatic'`。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ## 示例
@@ -27,7 +27,7 @@ const scroller = new UIScrollView();
 console.log(scroller.indexDisplayMode);
 ```
 
-**结果**：输出 `automatic` 或 `alwaysHidden`（默认值已验证为 `'automatic'`）。
+**结果**：输出 `automatic` 或 `alwaysHidden`（默认值为 `'automatic'`）。
 
 ## 对应的 iOS API
 

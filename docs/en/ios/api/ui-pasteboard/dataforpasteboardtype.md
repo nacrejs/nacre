@@ -31,7 +31,7 @@ An array of item indexes, or `null`, optional.
 ### Return value
 
 - Without `inItemSet`: a [`Blob`](../blob.md) whose `type` is the empty string. When the first item does not have this type, it is `null`.
-- With `inItemSet`: an array of `Blob`, one for each item that has this type. What it returns when no item has this type is decided by the system; **not verified in the simulator**.
+- With `inItemSet`: an array of `Blob`, one for each item that has this type. What it returns when no item has this type is decided by the system.
 
 ### Exceptions
 

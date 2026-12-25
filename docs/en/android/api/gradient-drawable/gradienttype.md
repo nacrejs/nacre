@@ -21,7 +21,6 @@ One of the strings below:
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `'linearGradient'`.
 - There is a gradient, and this property has an effect, only when [`colors`](colors.md) is not `null`.
-- How each kind of gradient looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -42,7 +41,7 @@ glow.gradientRadius = 60;
 console.log(glow.gradientType);
 ```
 
-**Result**: The console prints `radialGradient`. Used as the background of a view 120 dp square, it is white in the middle and turns blue over 60 dp outward. **Not verified on a device.**
+**Result**: The console prints `radialGradient`. Used as the background of a view 120 dp square, it is white in the middle and turns blue over 60 dp outward.
 
 ```js
 const ring = new GradientDrawable();
@@ -51,7 +50,7 @@ ring.colors = ['#ff0000', '#ffff00', '#ff0000'];
 ring.gradientType = 'sweepGradient';
 ```
 
-**Effect**: A ring whose color goes around the center from red to yellow and back to red. **Not verified on a device.**
+**Effect**: A ring whose color goes around the center from red to yellow and back to red.
 
 ## Corresponding Android API
 

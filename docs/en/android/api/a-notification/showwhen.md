@@ -15,7 +15,6 @@ A boolean.
 - Writable: no. Assigning to it throws `TypeError`.
 - `false` (default): the notification shows no time.
 - `true`: the notification shows the moment in `when`; when `when` is `null`, it shows the moment it was posted.
-- How it looks is **not verified on a device**.
 
 Set it to `true` for notifications where the time something happened matters (chat messages, missed calls).
 
@@ -33,7 +32,7 @@ const n = new ANotification({
 console.log(n.showWhen, n.when === sentAt);
 ```
 
-**Result**: The console prints `true true`. Once it is posted with [`notify()`](../notification-manager/notify.md), the notification shows when the message was sent. **Not verified on a device.**
+**Result**: The console prints `true true`. Once it is posted with [`notify()`](../notification-manager/notify.md), the notification shows when the message was sent.
 
 ## Corresponding Android API
 

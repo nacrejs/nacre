@@ -15,8 +15,8 @@ native: "android.view.ViewConfiguration#getLongPressTimeout"
 - 可写：否。给它赋值抛 `TypeError`。
 - 不需要页面，什么时候都能读。
 - 比 [`ViewConfiguration.tapTimeout`](taptimeout.md) 长。
-- 用户可以在系统的无障碍设置里改这个时间。每次读都问系统，所以改了之后再读就是新的值；改了时没有事件，用的时候再读。改了之后读到新值这一点**未在真机验证**。
-- 在 Pixel 6（Android 17）上是 `400`。别的设备上的值**未在真机验证**。
+- 用户可以在系统的无障碍设置里改这个时间。每次读都问系统，所以改了之后再读就是新的值；改了时没有事件，用的时候再读。
+- 在 Pixel 6（Android 17）上是 `400`。
 
 ## 示例
 

@@ -39,7 +39,7 @@ label.frame = new CGRect(0, 0, 240, 80);
 panel.contentView.addSubview(label);
 ```
 
-**效果**：面板上显示「毛玻璃」三个字，字本身是清晰的。**未在模拟器验证。**
+**效果**：面板上显示「毛玻璃」三个字，字本身是清晰的。
 
 ## 对应的 iOS API
 

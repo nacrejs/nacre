@@ -15,8 +15,7 @@ A number, 0 or greater, in milliseconds.
 - Writable: yes. It can be written at any time, and what you read back is the value you wrote. It can be fractional, and is rounded to a whole millisecond when handed to the system.
 - Default: `120`.
 - When the list using it is in an activity, a change takes effect immediately, and the next change plays with the new duration. When several lists use the same `DefaultItemAnimator`, they all take effect together.
-- 0 means no transition, going straight to the final look. **Not verified on a device.**
-- How a removed item fading out looks is **not verified on a device**.
+- 0 means no transition, going straight to the final look.
 - With swipe to dismiss, the animation of the row springing back to its original position when the swipe is canceled also uses this duration. See [Drag to reorder and swipe to dismiss](../../guides/list-drag-and-swipe.md).
 
 ### Invalid values

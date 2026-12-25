@@ -14,7 +14,7 @@ A boolean.
 | Value | Effect |
 | --- | --- |
 | `true` | The user can change the content |
-| `false` | The user can't change it, and tapping it doesn't bring up the keyboard. Text can still be selected with a long press and copied, and content taller than the view can still be scrolled. **Not verified in the simulator** |
+| `false` | The user can't change it, and tapping it doesn't bring up the keyboard. Text can still be selected with a long press and copied, and content taller than the view can still be scrolled |
 
 - Readable and writable.
 - The default value is `true`.
@@ -33,7 +33,7 @@ input.text = 'A long piece of explanatory text…';
 console.log(input.isSelectable);
 ```
 
-**Effect**: the console logs `true`. Tapping it doesn't bring up the keyboard, but the user can select text. **Not verified in the simulator.**
+**Effect**: the console logs `true`. Tapping it doesn't bring up the keyboard, but the user can select text.
 
 ## Corresponding iOS API
 

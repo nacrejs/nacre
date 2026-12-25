@@ -99,7 +99,7 @@ const prompt = new BiometricPrompt({
 console.log(prompt.negativeButtonText);
 ```
 
-**结果**：控制台输出 `null`。弹出来的对话框上没有关掉按钮，有改用锁屏密码的入口，**未在真机验证**。
+**结果**：控制台输出 `null`。弹出来的对话框上没有关掉按钮，有改用锁屏密码的入口。
 
 ### 写错时
 

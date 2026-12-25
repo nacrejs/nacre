@@ -21,7 +21,7 @@ sheet.addEventListener('detentchange', (event) => { })
 
 ## 什么时候派发
 
-- 用户手动把卡片拖到另一个档位后派发（用真实手指拖动切换档位**未在模拟器验证**）。
+- 用户手动把卡片拖到另一个档位后派发。
 - 通过代码直接改 [`selectedDetentIdentifier`](selecteddetentidentifier.md) 不会触发这个事件（来自 iOS 的定义）。
 - 监听器仍然保持页面的模态关闭事件（[`beforedismiss`](../ui-view-controller/beforedismiss-event.md)、[`dismiss`](../ui-view-controller/dismiss-event.md)、[`dismissattempt`](../ui-view-controller/dismissattempt-event.md)）正常派发，互不覆盖。
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md)。

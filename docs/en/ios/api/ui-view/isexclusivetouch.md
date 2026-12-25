@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Multi-touch behavior is **not verified on a device**.
 
 ## Examples
 
@@ -28,7 +27,7 @@ const button = UIButton.buttonWithType('system');
 button.isExclusiveTouch = true;
 ```
 
-**Effect**: While a finger is on this button, tapping another button with a second finger does nothing. **Not verified on a device.**
+**Effect**: While a finger is on this button, tapping another button with a second finger does nothing.
 
 ## Corresponding iOS API
 

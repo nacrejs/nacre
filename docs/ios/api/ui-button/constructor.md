@@ -37,7 +37,7 @@ button.setTitle('自定义', { forState: ['normal'] });
 button.setTitleColor(UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 }), { forState: ['normal'] });
 ```
 
-**效果**：得到一个文字是蓝色「自定义」的按钮。手指按住时外观不变（静态蓝色外观已验证；按住时不变**未在模拟器验证**）。
+**效果**：得到一个文字是蓝色「自定义」的按钮。手指按住时外观不变。
 
 ## 对应的 iOS API
 

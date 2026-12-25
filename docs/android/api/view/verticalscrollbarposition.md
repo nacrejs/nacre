@@ -20,7 +20,6 @@ native: "android.view.View#setVerticalScrollbarPosition"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`'default'`。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ const scroller = new ScrollView();
 scroller.verticalScrollbarPosition = 'left';
 ```
 
-**效果**：`scroller` 放进页面、打开滚动条后，纵向滚动条在左边。**未在真机验证。**
+**效果**：`scroller` 放进页面、打开滚动条后，纵向滚动条在左边。
 
 ## 对应的 Android API
 

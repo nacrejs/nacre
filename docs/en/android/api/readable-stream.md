@@ -63,7 +63,7 @@ async function main() {
 main();
 ```
 
-**Result**: this test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are logged over those 3 seconds; the total on the last one is `30`, followed by `Done`. **Not verified on a device.**
+**Result**: this test URL sends 30 bytes gradually over 3 seconds. Several "Received …" lines are logged over those 3 seconds; the total on the last one is `30`, followed by `Done`.
 
 ## Differences from the web
 

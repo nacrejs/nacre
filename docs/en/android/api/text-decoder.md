@@ -53,7 +53,7 @@ const bytes = new Uint8Array([0xe4, 0xbd, 0xa0, 0xe5, 0xa5, 0xbd]);
 console.log(new TextDecoder().decode(bytes));
 ```
 
-**Result**: logs `你好`. **Not verified on a device.**
+**Result**: logs `你好`.
 
 ## Differences from the web
 

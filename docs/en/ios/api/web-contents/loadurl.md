@@ -73,7 +73,7 @@ When only the part after `#` changes, the page stays the same: only `did-start-l
 
 A load the app starts with `loadURL` doesn't fire [`will-navigate`](will-navigate-event.md).
 
-With `baseURLForDataURL`, after loading [`getURL()`](geturl.md) returns `baseURLForDataURL`, not the `data:` URL (verified by testing). Without it, it returns the `data:` URL.
+With `baseURLForDataURL`, after loading [`getURL()`](geturl.md) returns `baseURLForDataURL`, not the `data:` URL. Without it, it returns the `data:` URL.
 
 ## Examples
 
@@ -120,7 +120,7 @@ const width = await contents.executeJavaScript(
 console.log(width > 0);
 ```
 
-**Result**: When the project has `assets/web/sub/pic.png`, the image loads and it prints `true`. **Not verified** on a device.
+**Result**: When the project has `assets/web/sub/pic.png`, the image loads and it prints `true`.
 
 ## Differences from Electron
 

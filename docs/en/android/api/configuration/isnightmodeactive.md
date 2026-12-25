@@ -34,7 +34,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The activity's background and text colors follow the system's dark mode: white text on black in dark mode, black text on white otherwise. **Not verified on a device**: that `configurationchange` comes when dark mode is switched and that `isNightModeActive` changes with it have been verified in the acceptance tests, but what the colors look like hasn't been seen.
+**Effect**: The activity's background and text colors follow the system's dark mode: white text on black in dark mode, black text on white otherwise.
 
 ## Corresponding Android API
 

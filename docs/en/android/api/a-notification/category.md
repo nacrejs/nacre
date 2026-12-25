@@ -34,7 +34,6 @@ A string, or `null`.
 | `'err'` | An error | `CATEGORY_ERROR` |
 
 - Writing another string doesn't throw; it reads back as written.
-- How the category affects sorting and Do Not Disturb is **not verified on a device**.
 
 ## Examples
 

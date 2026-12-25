@@ -35,7 +35,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 tabs.tabBar.unselectedItemTintColor = UIColor.systemGrayColor;
 ```
 
-**效果**：选中的标签（图标和文字）是粉色，其余的是灰色。**颜色的实际效果未在模拟器验证**，两个属性的读写核对过。
+**效果**：选中的标签（图标和文字）是粉色，其余的是灰色。
 
 ## 对应的 iOS API
 

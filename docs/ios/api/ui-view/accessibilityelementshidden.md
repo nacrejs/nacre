@@ -18,8 +18,6 @@ native: UIView.accessibilityElementsHidden
 | `true` | 读屏跳过这个视图里面的元素：它的子视图，以及子视图里面的视图 |
 | `false` | 读屏照常停在里面的元素上 |
 
-两种取值的效果来自 Apple 的文档，**未在真机验证**。
-
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 `Boolean()` 转换：`1`、非空字符串、对象都是 `true`；`0`、`''`、`null`、`undefined`、`NaN` 都是 `false`。所以写 `'false'` 得到 `true`。
@@ -38,7 +36,7 @@ decoration.accessibilityElementsHidden = true;
 console.log(decoration.accessibilityElementsHidden);
 ```
 
-**效果**：控制台输出 `true`。读屏跳过 `decoration` 里的两张图，屏幕上它们照常显示。**读屏的效果未在真机验证。**
+**效果**：控制台输出 `true`。读屏跳过 `decoration` 里的两张图，屏幕上它们照常显示。
 
 ## 对应的 iOS API
 

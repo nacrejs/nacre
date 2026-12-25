@@ -18,13 +18,12 @@ A string, one of these two:
 
 - Readable and writable.
 - The default is `'none'`.
-- What the header looks like is **not verified in the simulator**.
 - The configuration is copied into the layout the moment it is handed to `layoutWithListConfiguration()`. Changing it afterward does not change lists already created.
 
 ### Invalid values
 
-- Writing `'supplementary'` (the header is a separate view): not supported yet; throws `TypeError` (measured).
-- Writing any other unrecognized value: does not throw; the console prints a warning and the value is unchanged (measured).
+- Writing `'supplementary'` (the header is a separate view): not supported yet; throws `TypeError`.
+- Writing any other unrecognized value: does not throw; the console prints a warning and the value is unchanged.
 
 ## Examples
 

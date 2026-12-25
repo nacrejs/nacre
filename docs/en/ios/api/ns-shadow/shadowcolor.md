@@ -12,7 +12,7 @@ The **`shadowColor`** property is the shadow's color.
 [`UIColor`](../ui-color.md) | `null`.
 
 - Readable and writable.
-- The default is black at one-third opacity (verified in the acceptance tests to read back as a `UIColor` instance).
+- The default is black at one-third opacity and reads back as a `UIColor` instance.
 - After writing `null`, no shadow is drawn.
 
 ### Invalid values

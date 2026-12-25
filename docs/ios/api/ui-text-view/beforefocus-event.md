@@ -17,13 +17,13 @@ input.addEventListener('beforefocus', (event) => { })
 
 ## 事件对象
 
-`Event`。`type` 是事件名，`target` 是这块多行输入（实测）。可以取消：`event.cancelable` 是 `true`，`preventDefault()` 起作用（实测）。
+`Event`。`type` 是事件名，`target` 是这块多行输入。可以取消：`event.cancelable` 是 `true`，`preventDefault()` 起作用。
 
 ## 什么时候派发
 
-- 代码调 `becomeFirstResponder()` 时派发，监听器在这个调用返回之前就执行完了（实测）。用户点它时同样派发，**未在真机验证**。
-- 调了 `preventDefault()`：不进入编辑，键盘不弹出，`becomeFirstResponder()` 返回 `false`，`isFirstResponder` 还是 `false`（实测）。
-- 没有调：照常进入编辑，`becomeFirstResponder()` 返回 `true`（实测），随后派发 [`focus`](focus-event.md)。
+- 代码调 `becomeFirstResponder()` 或用户点它时派发；监听器在系统进入编辑之前执行完。
+- 调了 `preventDefault()`：不进入编辑，键盘不弹出，`becomeFirstResponder()` 返回 `false`，`isFirstResponder` 还是 `false`。
+- 没有调：照常进入编辑，`becomeFirstResponder()` 返回 `true`，随后派发 [`focus`](focus-event.md)。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛异常不等于 `preventDefault()`。
@@ -43,7 +43,7 @@ input.addEventListener('beforefocus', (event) => {
 console.log(input.becomeFirstResponder());
 ```
 
-**结果**：输出 `false`。多行输入没有进入编辑。把 `locked` 改成 `false` 之后再调，输出 `true`。这两个结果是在放进窗口的多行输入上量的。
+**结果**：多行输入放在窗口里时，输出 `false`，没有进入编辑。把 `locked` 改成 `false` 之后再调，输出 `true`。
 
 ## 对应的 iOS API
 

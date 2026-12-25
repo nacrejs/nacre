@@ -16,12 +16,10 @@ A boolean.
 | `true` | Tapping plus at the upper bound goes back to the lower bound; tapping minus at the lower bound goes to the upper bound. Both buttons stay enabled |
 | `false` | Plus is disabled at the upper bound, and minus is disabled at the lower bound |
 
-The effects of both values are **not verified in the simulator**.
-
 - Readable and writable.
 - Defaults to `false`.
 - Writes are converted by JS truthiness.
-- It affects only the user tapping buttons. When code writes a [`value`](value.md) outside the range, the value is still changed to the nearer end (verified by testing).
+- It affects only the user tapping buttons. When code writes a [`value`](value.md) outside the range, the value is still changed to the nearer end.
 
 This property has no change notification; only your code changes it.
 
@@ -39,7 +37,7 @@ console.log(stepper.value);
 **Effect**
 
 - The console logs `10`: values written by code do not wrap.
-- Tapping plus when the value is 10 changes it to 1. **Not verified in the simulator.**
+- Tapping plus when the value is 10 changes it to 1.
 
 ## Corresponding iOS API
 

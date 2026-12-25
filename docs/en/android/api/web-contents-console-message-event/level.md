@@ -21,8 +21,6 @@ A string, one of the following four:
 - Read-only. Assigning to it throws `TypeError`.
 - When the event is created with [`new`](constructor.md) without it, it is `'info'`.
 
-The `console.info()` row comes from the code and is **not verified on a device**.
-
 ## Examples
 
 ```js

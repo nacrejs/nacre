@@ -23,7 +23,6 @@ native: "android.widget.TextView#setEllipsize"
 - 可写：是。视图自由时也能写。
 - 默认值：`null`。
 - 文字只有在行数受限时才会放不下：配合 [`maxLines`](maxlines.md) 用。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -38,7 +37,7 @@ name.maxLines = 1;
 name.ellipsize = 'end';
 ```
 
-**效果**：放进页面后只显示一行，末尾是 `…`。**未在真机验证。**
+**效果**：放进页面后只显示一行，末尾是 `…`。
 
 ```js
 const path = new TextView();
@@ -47,7 +46,7 @@ path.maxLines = 1;
 path.ellipsize = 'middle';
 ```
 
-**效果**：只显示一行，中间的部分换成 `…`，开头的目录和末尾的文件名都看得到。**未在真机验证。**
+**效果**：只显示一行，中间的部分换成 `…`，开头的目录和末尾的文件名都看得到。
 
 ## 对应的 Android API
 

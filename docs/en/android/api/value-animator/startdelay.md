@@ -17,7 +17,6 @@ A number, 0 or greater.
 - During the wait, [`isStarted`](isstarted.md) is `true` and [`isRunning`](isrunning.md) is `false`.
 - [`currentPlayTime`](currentplaytime.md) doesn't count this wait.
 - It is rounded to whole milliseconds when handed to the system, and you still read back the number you wrote.
-- Whether the delay is applied again before each repeat is **not verified on a device**.
 
 ### Invalid values
 

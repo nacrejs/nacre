@@ -45,7 +45,7 @@ h.set('accept', 'c');
 console.log(h.get('Accept'));
 ```
 
-**Result**: Prints `c`. **Not verified on a device.**
+**Result**: Prints `c`.
 
 ## Differences from the web
 

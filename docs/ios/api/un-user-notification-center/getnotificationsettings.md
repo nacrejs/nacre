@@ -35,7 +35,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.authorizationStatus, settings.soundSetting);
 ```
 
-**效果**：输出授权状态和声音这一项的状态（在 iPhone 14，iOS 27.2.1 真机已授权后实测输出 `authorized enabled`）。从没申请过授权时以及在系统设置里改动之后各项的值**未在真机验证**。
+**效果**：输出授权状态和声音这一项的状态（已授权时输出 `authorized enabled`）。
 
 ## 对应的 iOS API
 

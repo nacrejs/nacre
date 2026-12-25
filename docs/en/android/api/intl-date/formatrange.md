@@ -49,7 +49,7 @@ console.log(range.formatRange(from, to));
 console.log(range.formatRange(from, from));
 ```
 
-**Result**: the console prints `Nov 15 – 18, 2026` and `Nov 15, 2026`. The second is **not verified on a device**.
+**Result**: the console prints `Nov 15 – 18, 2026` and `Nov 15, 2026`.
 
 ## Differences from the web
 

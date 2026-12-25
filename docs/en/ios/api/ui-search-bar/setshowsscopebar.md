@@ -22,7 +22,7 @@ A boolean. `true` shows it, `false` hides it.
 
 **`options.animated`**
 
-A boolean, optional. When omitted or `false`, the change is immediate, the same as writing [`showsScopeBar`](showsscopebar.md) directly. The look of the animation is **not verified in the simulator**.
+A boolean, optional. When omitted or `false`, the change is immediate, the same as writing [`showsScopeBar`](showsscopebar.md) directly.
 
 ### Return value
 

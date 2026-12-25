@@ -16,8 +16,6 @@ A boolean.
 | `true` | Holding a button keeps adding or subtracting |
 | `false` | Each press changes the value once; holding the button still changes it only once |
 
-The effects of both values are **not verified in the simulator**.
-
 - Readable and writable.
 - Defaults to `true`.
 - Writes are converted by JS truthiness.
@@ -31,7 +29,7 @@ const stepper = new UIStepper();
 stepper.autorepeat = false;
 ```
 
-**Effect**: holding plus down adds to the value only once. **Not verified in the simulator.**
+**Effect**: holding plus down adds to the value only once.
 
 ## Corresponding iOS API
 

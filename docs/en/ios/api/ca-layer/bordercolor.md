@@ -29,7 +29,7 @@ view.layer.borderColor = UIColor.labelColor;
 console.log(view.layer.borderColor instanceof UIColor);
 ```
 
-**Result**: The console prints `true` (verified in the acceptance tests).
+**Result**: The console prints `true`.
 
 ## Corresponding iOS API
 

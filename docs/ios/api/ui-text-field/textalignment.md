@@ -21,7 +21,6 @@ native: UITextField.textAlignment
 
 - 可读，可写。
 - 默认值是 `'natural'`。
-- 各取值的效果**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时

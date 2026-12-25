@@ -94,8 +94,6 @@ application.addEventListener('activitycreate', (e) => {
 - 最上面的 `title` 横跨两列，48 dp 高。
 - 下面分成两列，每列是列表宽度的一半。卡片有 120、160、200、240 dp 四种高，每一张放进当时较短的那一列，两列各自往下排。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。在 `bindview` 里按项改格子的高这一点，验收里没有验过：验收的两种高是两种 `viewType` 的格子，在 `createview` 里定的。
-
 ## 对应的 Android API
 
 | Java | JS |

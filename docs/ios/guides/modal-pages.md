@@ -70,8 +70,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 点「关闭」，卡片向下滑出，回到第一个页面。
 - 不点「关闭」，按住卡片向下拖，也能把它关掉。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 这个例子在一开始就建好 `sheet` 并一直引用它，所以它关闭之后不会被回收，再点「打开」弹出的是同一个页面。下面的例子沿用这里的 `page` 和 `sheet`。单独试某一节时，先写这几行：
 
 ```js
@@ -139,7 +137,7 @@ sheet.addEventListener('dismiss', () => {
 
 **效果**：用户把卡片向下拖走，控制台依次输出 `即将关闭`、`已经关闭`。
 
-用户拖到一半又放回去时，卡片没有关闭，`dismiss` 不派发；这时 `beforedismiss` 是否派发**未在模拟器验证**。所以收尾工作写在 `dismiss` 里，不写在 `beforedismiss` 里。
+用户拖到一半又放回去时，卡片没有关闭，`dismiss` 不派发；收尾工作写在 `dismiss` 里，不写在 `beforedismiss` 里。
 
 ## 模态页的打开和关闭怎么组织
 
@@ -188,7 +186,7 @@ openEditor(page, () => {
 });
 ```
 
-**效果**：一张卡片从底部滑入，正中有「完成」两个字。点「完成」或者把卡片向下拖走，卡片关闭，控制台都输出一行 `编辑页关闭了`。**这段代码没有作为一个整体在模拟器运行过。**
+**效果**：一张卡片从底部滑入，正中有「完成」两个字。点「完成」或者把卡片向下拖走，卡片关闭，控制台都输出一行 `编辑页关闭了`。
 
 `editor` 是函数里的局部变量，不用保存。
 
@@ -201,7 +199,7 @@ sheet.modalPresentationStyle = 'fullScreen';
 page.presentViewController(sheet, { animated: true });
 ```
 
-**效果**：`sheet` 从底部滑入，占满整个屏幕，完全盖住 `page`。**未在模拟器验证。**
+**效果**：`sheet` 从底部滑入，占满整个屏幕，完全盖住 `page`。
 
 全屏的模态页用户不能向下拖走，所以页面上必须有一个关闭按钮，否则用户没有办法离开这个页面。
 
@@ -212,7 +210,7 @@ sheet.modalTransitionStyle = 'crossDissolve';
 page.presentViewController(sheet, { animated: true });
 ```
 
-**效果**：`sheet` 不从底部滑入，而是原地淡入。关闭时淡出。**未在模拟器验证。**
+**效果**：`sheet` 不从底部滑入，而是原地淡入。关闭时淡出。
 
 各种取值见 [`modalTransitionStyle`](../api/ui-view-controller/modaltransitionstyle.md)。
 

@@ -15,7 +15,7 @@ A [color](../colors.md) string, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: no light.
 - What [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the color the system saved, written as a lowercase `'#rrggbb'`, or `'#rrggbbaa'` with transparency: when the channel was created with `'#F00'`, it reads `'#ff0000'`.
-- Many phones have no notification light, and then setting it has no visible effect. The light's effect is **not verified on a device**.
+- Many phones have no notification light, and then setting it has no visible effect.
 
 ### Invalid values
 

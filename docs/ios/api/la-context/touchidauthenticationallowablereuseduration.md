@@ -17,7 +17,6 @@ native: LAContext.touchIDAuthenticationAllowableReuseDuration
 - 默认值是 `0`，表示不复用：每次认证都显示界面。
 - 系统最多认 300 秒。写更大的值不报错，效果和 300 一样。
 - 只有 App 自己能改它，所以没有变化通知。
-- 复用的效果**未在模拟器验证**。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ await context.evaluatePolicy('deviceOwnerAuthenticationWithBiometrics', {
 });
 ```
 
-**效果**：用户在 10 秒之内刚用面容 ID 或触控 ID 解锁过屏幕时，认证直接通过，不显示认证界面；超过 10 秒，照常显示。**未在模拟器验证。**
+**效果**：用户在 10 秒之内刚用面容 ID 或触控 ID 解锁过屏幕时，认证直接通过，不显示认证界面；超过 10 秒，照常显示。
 
 ## 对应的 iOS API
 

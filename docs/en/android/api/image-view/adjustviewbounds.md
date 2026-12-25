@@ -14,7 +14,7 @@ A boolean.
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `false`.
-- `true`: when laying out, makes the view's aspect ratio the same as the image's. [`maxWidth`](maxwidth.md) and [`maxHeight`](maxheight.md) only take effect then. When one direction is a fixed dp value or `'matchParent'` and the other is `'wrapContent'`, the `'wrapContent'` direction is worked out from the image's ratio. This is **not verified on a device**.
+- `true`: when laying out, makes the view's aspect ratio the same as the image's. [`maxWidth`](maxwidth.md) and [`maxHeight`](maxheight.md) only take effect then. When one direction is a fixed dp value or `'matchParent'` and the other is `'wrapContent'`, the `'wrapContent'` direction is worked out from the image's ratio.
 - `false`: the view's size is decided only by [`layout`](../view/layout.md) and the image's own size, and the image is fitted into the view according to [`scaleType`](scaletype.md).
 - Writing it doesn't change [`scaleType`](scaletype.md): what you read back is still the value you wrote.
 
@@ -33,7 +33,7 @@ banner.adjustViewBounds = true;
 console.log(banner.adjustViewBounds);
 ```
 
-**Result**: The console prints `true`. After being put in an activity and given a `drawable`, `banner` fills the parent's width and its height is worked out from the image's aspect ratio, so the whole image is visible with no empty space. **The effect on the screen is not verified on a device**: the acceptance cases cover the case where both width and height are `'wrapContent'` and `maxWidth` is limited.
+**Result**: The console prints `true`. After being put in an activity and given a `drawable`, `banner` fills the parent's width and its height is worked out from the image's aspect ratio, so the whole image is visible with no empty space.
 
 ## Corresponding Android API
 

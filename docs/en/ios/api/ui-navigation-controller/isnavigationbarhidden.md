@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Writing it isn't animated; the navigation bar disappears or appears immediately. For an animation, use [`setNavigationBarHidden()`](setnavigationbarhidden.md).
-- Whether swipe back still works after the navigation bar is hidden is **not verified in the simulator**.
 - No event fires when it changes: it only changes through code.
 
 ## Examples

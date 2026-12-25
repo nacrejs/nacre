@@ -19,7 +19,6 @@ native: "android.widget.TextView#setShiftDrawingOffsetForStartOverhang"
 - `false`：文字从内容区的开头画起，第一个字伸出去的笔画可能被截掉。几个上下排着的 `TextView`，文字的开头对得齐。
 - `true`：文字往里挪，伸出去的笔画也画得出来。这时这段文字的开头比别的 `TextView` 靠里一点。
 - 只在 [`useBoundsForWidth`](useboundsforwidth.md) 是 `true`（默认）时起作用。
-- 两种取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -38,7 +37,7 @@ if ('shiftDrawingOffsetForStartOverhang' in heading) {
 }
 ```
 
-**结果**：Android 15 起控制台输出 `true`，更老的系统上什么都不输出。放进页面后，开头斜体的 `f` 往左伸出去的笔画完整地画出来。**未在真机验证。**
+**结果**：Android 15 起控制台输出 `true`，更老的系统上什么都不输出。放进页面后，开头斜体的 `f` 往左伸出去的笔画完整地画出来。
 
 ## 对应的 Android API
 

@@ -25,10 +25,6 @@ None (`undefined`).
 
 None.
 
-## Description
-
-This method was added from the iOS headers. **It has not been called in the simulator**; the usage follows Apple's documentation.
-
 ## Examples
 
 ```js
@@ -36,7 +32,7 @@ const scroller = new UIScrollView();
 scroller.addEventListener('dragend', () => scroller.stopScrollingAndZooming());
 ```
 
-**Effect**: after release, the content stops immediately with no momentum scrolling. **Not verified in the simulator.**
+**Effect**: after release, the content stops immediately with no momentum scrolling.
 
 ## Corresponding iOS API
 

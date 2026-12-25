@@ -33,7 +33,7 @@ center.removeAllDeliveredNotifications();
 await center.setBadgeCount(0);
 ```
 
-**效果**（**未在模拟器验证**）：通知中心里这个 App 的通知全部消失，图标右上角的数字去掉。常见的做法是在用户看过消息之后做这两件事。
+**效果**：通知中心里这个 App 的通知全部消失，图标右上角的数字去掉。常见的做法是在用户看过消息之后做这两件事。
 
 ## 对应的 iOS API
 

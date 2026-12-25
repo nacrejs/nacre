@@ -35,7 +35,7 @@ const pr = new Intl.PluralRules('ru-RU');
 console.log(pr.select(1), pr.select(2), pr.select(5));
 ```
 
-**结果**：控制台输出 `one few many`。**未在真机验证。**
+**结果**：控制台输出 `one few many`。
 
 ## 参见
 

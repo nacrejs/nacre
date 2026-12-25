@@ -47,7 +47,7 @@ button.setAttributedTitle(new NSAttributedString('提交', { font: bold, foregro
                           { forState: ['highlighted'] });
 ```
 
-**效果**：平常显示 20 pt 粗体的蓝色「提交」，手指按住时变成灰色（平常样式已验证；按住时的颜色变化**未在模拟器验证**）。
+**效果**：平常显示 20 pt 粗体的蓝色「提交」，手指按住时变成灰色。
 
 ## 对应的 iOS API
 

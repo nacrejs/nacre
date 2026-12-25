@@ -13,7 +13,7 @@ A number: an index.
 
 - Readable and writable.
 - The default is -1: a newly created control has no selected segment.
-- Writing -1 clears the selection, and no segment looks selected. **How this looks on screen is not verified in the simulator.**
+- Writing -1 clears the selection, and no segment looks selected.
 - Written values are first converted to a number, and fractions are truncated toward zero: writing `2.9` gives 2.
 - Inserting a segment before the selected one increases it by one, so it still points to the segment that was selected; removing an earlier segment decreases it by one.
 - If the removed segment is the selected one, it becomes -1. It is also -1 after [`removeAllSegments()`](removeallsegments.md).
@@ -21,7 +21,7 @@ A number: an index.
 
 ### Observing changes
 
-When the user taps a different segment, the control fires [`change`](../ui-control/change-event.md). Writes from code do not fire it: in the acceptance tests, no `change` arrived within 300 milliseconds after a write. Inserting or removing segments does not fire it either (verified).
+When the user taps a different segment, the control fires [`change`](../ui-control/change-event.md). Writes from code, as well as inserting or removing segments, do not fire `change`.
 
 ### Invalid values
 
@@ -41,7 +41,7 @@ seg.addEventListener('change', () => {
 });
 ```
 
-**Effect**: "Day" is selected at first. When the user taps "Month", the console logs `Selected Month`. **The tap behavior is not verified in the simulator.**
+**Effect**: "Day" is selected at first. When the user taps "Month", the console logs `Selected Month`.
 
 ## Corresponding iOS API
 

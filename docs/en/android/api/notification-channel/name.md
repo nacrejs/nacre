@@ -13,8 +13,8 @@ A string, not empty.
 
 - Readable: yes. Reads back the value written in the constructor.
 - Writable: no. Assigning to it throws `TypeError`.
-- In the system settings, the channels are listed by this name under the app's notification settings, and the user finds the kind to turn off by it. **What the settings screen looks like is not verified on a device.**
-- It can be changed after the channel is created: call [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) again with the same `id` and a new `name`. Verified on a Pixel 6 (Android 17). When the user changes the phone's language, use this to switch to the name in that language.
+- In the system settings, the channels are listed by this name under the app's notification settings, and the user finds the kind to turn off by it.
+- It can be changed after the channel is created: call [`createNotificationChannel()`](../notification-manager/createnotificationchannel.md) again with the same `id` and a new `name`. When the user changes the phone's language, use this to switch to the name in that language.
 
 Give a name that says what this kind of notification is, so the user knows what they will stop receiving when they turn it off.
 

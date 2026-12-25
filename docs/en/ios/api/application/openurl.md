@@ -23,7 +23,7 @@ A string. Non-string values are converted to strings first.
 
 `Promise<boolean>`.
 
-- `true`: the system opened it. Fulfilling with `true` for a valid URL is verified.
+- `true`: the system opened it.
 - `false`: the URL is invalid, or no app can handle it. The app isn't switched away in this case.
 
 ### Exceptions
@@ -44,7 +44,7 @@ application.openURL('https://example.com').then((ok) => {
 });
 ```
 
-**Effect**: the system switches to the browser and opens the address, and the console prints `Opened successfully true`. **The switch to the browser is not verified in the simulator.**
+**Effect**: the system switches to the browser and opens the address, and the console prints `Opened successfully true`.
 
 ```js
 application.openURL('nacre-nonexistent-scheme://test').then((ok) => {

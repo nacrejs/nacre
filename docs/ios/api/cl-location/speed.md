@@ -28,7 +28,7 @@ manager.addEventListener('locationupdate', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**效果**：每次有新位置、并且量出了速度时，输出换算成千米每小时的速度。**未在模拟器验证。**
+**效果**：每次有新位置、并且量出了速度时，输出换算成千米每小时的速度。
 
 ## 对应的 iOS API
 

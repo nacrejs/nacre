@@ -14,7 +14,6 @@ A string, or `null`.
 - Readable and writable.
 - The default is `null`; the next view controller's back button uses this view controller's title.
 - Values that are not strings are converted with `String()`; writing `null` or `undefined` gives `null`.
-- Reading and writing were checked in the acceptance tests; how the text on the button looks on screen is **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 To change the text on the button that "goes back from the detail view controller", change the list view controller's `backButtonTitle`.

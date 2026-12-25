@@ -19,8 +19,7 @@ A string, from smallest to largest:
 | `'accessibilityMedium'`, `'accessibilityLarge'`, `'accessibilityExtraLarge'`, `'accessibilityExtraExtraLarge'`, `'accessibilityExtraExtraExtraLarge'` | Five even larger levels available only under Accessibility |
 | `'unspecified'` | Not specified |
 
-- When the user changes the text size while the app is running, views, view controllers, and scenes fire `traitchange`; this has been checked in the simulator.
-- The largest level switched to in the simulator was `extraExtraLarge`. The levels starting with `accessibility` are **not verified in the simulator**.
+- When the user changes the text size while the app is running, views, view controllers, and scenes fire `traitchange`.
 - To change the text size in the simulator, run `xcrun simctl ui booted content_size extra-extra-large` in Terminal.
 
 - Read-only. Assigning to it throws `TypeError`.

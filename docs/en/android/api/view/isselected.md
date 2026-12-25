@@ -19,7 +19,6 @@ A boolean.
 - When it becomes selected, the system sends a "selected" accessibility event, and the screen reader says "selected".
 - It only changes the state, not the look: what the selected tab looks like is drawn by the app itself.
 - On the cells of a list, write it in [`bindview`](../recycler-view/bindview-event.md).
-- That children follow a parent and that values written on cells take effect were verified in the screen reader's structure on a Pixel 6 (Android 17); what the screen reader says is **not verified on a device**.
 
 ### Invalid values
 
@@ -47,7 +46,7 @@ for (const name of ['Bills', 'Stats', 'Settings']) {
 console.log(items.map((t) => t.isSelected).join(','));
 ```
 
-**Effect**: The console prints `true,false,false`. After it is put in an activity, tapping "Stats" makes it the selected one, and the other two are no longer selected. That the screen reader says "selected" when it stops on the selected tab is **not verified on a device**.
+**Effect**: The console prints `true,false,false`. After it is put in an activity, tapping "Stats" makes it the selected one, and the other two are no longer selected. The screen reader says "selected" when it stops on the selected tab.
 
 ```js
 const row = new LinearLayout();

@@ -21,7 +21,6 @@ native: "android.view.View#setVisibility"
 - 可写：是。视图自由时也能写。
 - 默认值：`'visible'`。
 - 隐藏的视图还在树上，`parent`、`children` 不变，监听器也还在。改回 `'visible'` 就又显示出来。
-- 各取值在屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -42,14 +41,14 @@ banner.visibility = 'gone';
 console.log(banner.visibility);
 ```
 
-**结果**：控制台输出 `gone`。放进页面后 `banner` 不显示，下面的视图往上补上它的位置。**未在真机验证。**
+**结果**：控制台输出 `gone`。放进页面后 `banner` 不显示，下面的视图往上补上它的位置。
 
 ```js
 const spinner = new View();
 spinner.visibility = 'invisible';
 ```
 
-**效果**：`spinner` 不显示，但它的位置空着，别的视图不会挪过来。**未在真机验证。**
+**效果**：`spinner` 不显示，但它的位置空着，别的视图不会挪过来。
 
 ## 对应的 Android API
 

@@ -31,7 +31,7 @@ dataForPasteboardType(type, { inItemSet })
 ### 返回值
 
 - 不传 `inItemSet`：[`Blob`](../blob.md)，它的 `type` 是空字符串。第一条里没有这种类型时是 `null`。
-- 传了 `inItemSet`：`Blob` 的数组，每条带着这种类型的条目给一个。没有一条带着这种类型时，返回什么由系统决定，**未在模拟器验证**。
+- 传了 `inItemSet`：`Blob` 的数组，每条带着这种类型的条目给一个。没有一条带着这种类型时，返回什么由系统决定。
 
 ### 异常
 

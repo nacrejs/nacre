@@ -17,7 +17,7 @@ A positive number, or `null` (the system doesn't give one).
 - Multiplied by 160, it is the screen's dots per inch (dpi), an integer.
 - It is the number the runtime uses to convert a view's dp to pixels.
 - On a Pixel 6 (Android 17) it is 2.625 (420 dpi).
-- It changes when the user changes "Display size" in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity. **Not verified on a device.**
+- It changes when the user changes "Display size" in the system settings, and [`configurationchange`](../activity/configurationchange-event.md) is dispatched on the activity.
 
 ## Examples
 

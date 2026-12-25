@@ -11,7 +11,7 @@ The **`duration`** property is how long one loop of an animated image takes.
 
 A number, in seconds. 0 for a static image.
 
-It equals the sum of all the durations in [`frameDurations`](framedurations.md). **"Equals the sum" is not verified in the simulator.**
+It equals the sum of all the durations in [`frameDurations`](framedurations.md).
 
 - Read-only; assigning to it throws `TypeError`.
 - Images are immutable and this value never changes, so there are no change notifications.

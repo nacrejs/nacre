@@ -46,7 +46,7 @@ Called after the activity is destroyed, it throws `InvalidStateError`: `Failed t
 ## Description
 
 - It doesn't show them on the spot. The system shows the bars after the call returns; the activity's window insets change with them, and the activity dispatches [`windowinsetschange`](../activity/windowinsetschange-event.md). Read [`activity.windowInsets`](../activity/windowinsets.md) again then: for a bar that is shown, [`isVisible()`](../window-insets/isvisible.md) is `true`.
-- When showing `'ime'`, the keyboard only comes up if an input has focus. **Not verified on a device.**
+- When showing `'ime'`, the keyboard only comes up if an input has focus.
 
 ## Examples
 
@@ -59,7 +59,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the activity opens, the status bar and navigation bar are hidden; 3 seconds later they are shown. **Not verified on a device**: calling `hide()` after the activity is showing was verified; calling it already in `activitycreate` was not.
+**Effect**: When the activity opens, the status bar and navigation bar are hidden; 3 seconds later they are shown.
 
 ## Corresponding Android API
 

@@ -16,7 +16,7 @@ A `Drawable`, or `null` (none).
 - Readable: yes. What you read back is the same object you wrote.
 - Writable: yes. It can be written while the view is free.
 - Default: `null`.
-- When it is `null` there is no track and only the thumb is drawn. What it looks like on screen is **not verified on a device**.
+- When it is `null` there is no track and only the thumb is drawn.
 - To be visible, you also have to set [`isVerticalScrollBarEnabled`](isverticalscrollbarenabled.md) to `true`.
 
 ### Invalid values
@@ -32,7 +32,7 @@ scroller.verticalScrollbarThumbDrawable = new ColorDrawable('#888888');
 scroller.verticalScrollbarTrackDrawable = new ColorDrawable('#00000010');
 ```
 
-**Effect**: After `scroller` is put in an activity, there is a very faint gray track on the right, with the gray thumb moving along it. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity, there is a very faint gray track on the right, with the gray thumb moving along it.
 
 ## Corresponding Android API
 

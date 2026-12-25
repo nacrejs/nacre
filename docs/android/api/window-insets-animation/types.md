@@ -28,7 +28,7 @@ native: "android.view.WindowInsetsAnimation#getTypeMask"
 | `'displayCutout'` | 摄像头开孔 |
 | `'systemOverlays'` | 系统盖在 App 上面显示的东西。从 Android 14 起才有 |
 
-在 Pixel 6（Android 17，Gboard）上，键盘弹出、收起、转屏时的动画，`types` 都是 `['ime']`。别的几类边衬的动画**未在真机验证**。
+在 Pixel 6（Android 17，Gboard）上，键盘弹出、收起、转屏时的动画，`types` 都是 `['ime']`。
 
 ## 示例
 

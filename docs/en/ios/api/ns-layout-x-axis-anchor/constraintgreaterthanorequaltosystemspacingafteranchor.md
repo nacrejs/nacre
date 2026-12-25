@@ -7,7 +7,7 @@ native: "-[NSLayoutXAxisAnchor constraintGreaterThanOrEqualToSystemSpacingAfterA
 
 The **`constraintGreaterThanOrEqualToSystemSpacingAfterAnchor()`** method creates a constraint: this anchor is after `other` (to the right, in left-to-right languages), and the distance between them is greater than or equal to the system's standard spacing times `multiplier`.
 
-Standard spacing is spacing defined by the system, without a specific number written out. Its value is decided by the system and depends on what is at the two ends. The actual value is **not verified in the simulator**.
+Standard spacing is spacing defined by the system, without a specific number written out. Its value is decided by the system and depends on what is at the two ends.
 
 ## Syntax
 
@@ -51,7 +51,7 @@ const next = b.leadingAnchor.constraintGreaterThanOrEqualToSystemSpacingAfterAnc
 next.isActive = true;
 ```
 
-**Effect**: `b` comes after `a` (to the right, in left-to-right languages), with at least the system's standard spacing between them. **Not verified in the simulator.**
+**Effect**: `b` comes after `a` (to the right, in left-to-right languages), with at least the system's standard spacing between them.
 
 ## Corresponding iOS API
 

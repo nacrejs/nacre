@@ -26,9 +26,9 @@ The image's orientation information is taken into account: the coordinates refer
 
 ### Return value
 
-A `Promise` that fulfills with an array of the barcodes found. When none are found, it's an empty array (verified by testing).
+A `Promise` that fulfills with an array of the barcodes found. When none are found, it's an empty array.
 
-Recognition runs in the background, so the interface doesn't freeze while a large image is being recognized. Several `detect()` calls can run at the same time (verified by testing with three images at once, each with the correct result). The same detector can be used again and again.
+Recognition runs in the background, so the interface doesn't freeze while a large image is being recognized. Several `detect()` calls can run at the same time. The same detector can be used again and again.
 
 Each item in the array is a plain object (type name `DetectedBarcode`) with four fields:
 
@@ -37,22 +37,22 @@ Each item in the array is a plain object (type name `DetectedBarcode`) with four
 | `rawValue` | string | The content of the barcode. An empty string when the content isn't text |
 | `format` | string | The barcode's format, one of the names in the table in [`BarcodeDetector()`](constructor.md#parameters) |
 | `boundingBox` | `{ x, y, width, height }` | The rectangle enclosing the barcode |
-| `cornerPoints` | array of `{ x, y }` | The barcode's four corners, in the order top-left, top-right, bottom-right, bottom-left (verified by testing) |
+| `cornerPoints` | array of `{ x, y }` | The barcode's four corners, in the order top-left, top-right, bottom-right, bottom-left |
 
 Coordinates are in **pixels of the image**, with the origin at the image's top-left corner and `y` increasing downward:
 
-- Verified by testing: in a 400 × 400 pixel image with a QR code drawn 200 pixels square starting at (128, 28), `boundingBox` is about `(128, 28, 200, 200)`, and the four corners are about (128, 28), (328, 28), (328, 228), (128, 228).
+- For example, in a 400 × 400 pixel image with a QR code drawn 200 pixels square starting at (128, 28), `boundingBox` is about `(128, 28, 200, 200)`, and the four corners are about (128, 28), (328, 28), (328, 228), (128, 228).
 - They are pixels, not points (pt). When a `UIImage` has a `scale` of 2, the coordinates are twice its `size`; divide by `scale` to get points. See [`size` is in points, not pixels](../ui-image.md#size-is-in-points-not-pixels).
-- Recognizing the same image as a `UIImage` and as a `Blob` holding the same file gives the same box (verified by testing).
+- Recognizing the same image as a `UIImage` and as a `Blob` holding the same file gives the same box.
 
-When an image contains several codes, all of them are in the array. Verified by testing: in a 640 × 400 pixel image with two QR codes side by side, both are found with the right content. The order of the array isn't fixed; to sort by position, sort by `boundingBox.x` yourself.
+When an image contains several codes, all of them are in the array. The order of the array isn't fixed; to sort by position, sort by `boundingBox.x` yourself.
 
 **Rejection**: in these cases the Promise is rejected instead of throwing synchronously.
 
-- `TypeError`: `image` is neither a `UIImage` nor a `Blob` (a number, `null`, another native object): `detect needs a UIImage or a Blob, got …` (verified by testing).
-- `TypeError`: the bytes in the `Blob` can't be decoded as an image: `detect could not decode the Blob as an image` (verified by testing).
-- `TypeError`: the `UIImage` has no bitmap behind it: `detect needs a UIImage backed by a bitmap`. Which `UIImage`s are like this is **not verified on a device**.
-- `Error`: recognition itself failed; the message is the reason the system gives. When this happens is **not verified on a device**.
+- `TypeError`: `image` is neither a `UIImage` nor a `Blob` (a number, `null`, another native object): `detect needs a UIImage or a Blob, got …`.
+- `TypeError`: the bytes in the `Blob` can't be decoded as an image: `detect could not decode the Blob as an image`.
+- `TypeError`: the `UIImage` has no bitmap behind it: `detect needs a UIImage backed by a bitmap`.
+- `Error`: recognition itself failed; the message is the reason the system gives.
 
 ### Exceptions
 

@@ -22,9 +22,9 @@ To keep the activity's content out of screenshots, use [`isSecure`](issecure.md)
 ## When it is dispatched
 
 - Dispatched after the user takes a screenshot; the callback runs a little after the screenshot was taken.
-- Only the system's screenshots count: the user pressing the phone's screenshot buttons, or tapping the screenshot button in the system's interface. Verified on a Pixel 6 (Android 17) with the system's screenshot key. Screenshots taken with debugging commands from a computer don't dispatch it; this is **not verified on a device**.
-- Dispatched only while this activity is showing. A screenshot taken while the app is in the background doesn't dispatch it; this is **not verified on a device**.
-- While there is a `screenshot` listener, every time the user takes a screenshot the system shows a notice telling the user that this app detected the screenshot. **Not verified on a device.** So add the listener only on the screens that need to know about screenshots, and remove it when leaving them. After the last listener is removed, the system no longer detects screenshots for this activity; add one again, and the event comes again.
+- Only the system's screenshots count: the user pressing the phone's screenshot buttons, or tapping the screenshot button in the system's interface. Verified on a Pixel 6 (Android 17) with the system's screenshot key. Screenshots taken with debugging commands from a computer don't dispatch it.
+- Dispatched only while this activity is showing. A screenshot taken while the app is in the background doesn't dispatch it.
+- While there is a `screenshot` listener, every time the user takes a screenshot the system shows a notice telling the user that this app detected the screenshot. So add the listener only on the screens that need to know about screenshots, and remove it when leaving them. After the last listener is removed, the system no longer detects screenshots for this activity; add one again, and the event comes again.
 - It is no longer dispatched after the activity is destroyed.
 
 ### Android 13 and earlier

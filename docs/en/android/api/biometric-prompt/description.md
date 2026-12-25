@@ -14,7 +14,7 @@ A string or `null`.
 - Readable: yes. It reads the `description` given at creation, converted with `String()`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Default: `null`. It is `null` when not given at creation, or when given `null` or `undefined`.
-- When it is `null` the dialog has no explanation; when it is a string, it appears below the title and subtitle. **Not verified on a device.**
+- When it is `null` the dialog has no explanation; when it is a string, it appears below the title and subtitle.
 
 ## Examples
 

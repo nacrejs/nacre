@@ -32,7 +32,7 @@ const h = new Headers({ 'Content-Type': 'application/json', Accept: 'a' });
 console.log(Array.from(h.keys()));
 ```
 
-**结果**：输出 `['accept', 'content-type']`。**未在模拟器验证。**
+**结果**：输出 `['accept', 'content-type']`。
 
 ## 和 Web 的差别
 

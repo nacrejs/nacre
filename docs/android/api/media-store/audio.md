@@ -19,7 +19,7 @@ native: android.provider.MediaStore.Audio.Media
 - 可读：是。每次读到同一个对象。
 - 可写：否。给 `MediaStore.Audio` 赋值抛 `TypeError`；对象是冻结的，给它的成员赋值也抛 `TypeError`。
 - App 运行期间不变，没有变化通知。
-- 这个集合里是音频文件：音乐、录音、铃声这些。往里存音频**未在真机验证**。
+- 这个集合里是音频文件：音乐、录音、铃声这些。
 
 ### `getContentUri()`
 

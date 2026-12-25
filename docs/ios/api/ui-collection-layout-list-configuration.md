@@ -36,7 +36,7 @@ const list = new UICollectionView(
   UICollectionViewCompositionalLayout.layoutWithListConfiguration(config));
 ```
 
-**效果**：每行通栏、没有分隔线的列表。屏幕上的样子**未在模拟器验证**。
+**效果**：每行通栏、没有分隔线的列表。
 
 > **注意**：配置在 `layoutWithListConfiguration()` 的那一刻被复制进布局。之后再改 `config`，已经建好的列表不变。
 

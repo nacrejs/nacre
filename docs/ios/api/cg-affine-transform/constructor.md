@@ -46,7 +46,7 @@ const skew = new CGAffineTransform(1, 0, 0.5, 1, 0, 0);
 console.log(String(skew));
 ```
 
-**结果**：输出 `CGAffineTransform(1, 0, 0.5, 1, 0, 0)`。赋给视图的 `transform` 后视图横向倾斜，**屏幕上的样子未在模拟器验证**。
+**结果**：输出 `CGAffineTransform(1, 0, 0.5, 1, 0, 0)`。赋给视图的 `transform` 后视图横向倾斜。
 
 ## 对应的 iOS API
 

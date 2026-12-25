@@ -11,7 +11,7 @@ The **`fontName`** property is the specific font name. System fonts have names s
 
 A string, determined by the font.
 
-A system font's `fontName` is not guaranteed to retrieve it again through [`fontWithName()`](fontwithname.md) (**not verified in the simulator**). For a named font, you can use its `fontName` to get the same font at a different size.
+A system font's `fontName` is not guaranteed to retrieve it again through [`fontWithName()`](fontwithname.md). For a named font, you can use its `fontName` to get the same font at a different size.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Font objects are immutable, so this value never changes for the object's lifetime, and there is no change notification.

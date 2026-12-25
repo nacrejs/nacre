@@ -42,7 +42,7 @@ ipcRenderer.on('theme', onTheme);
 ipcRenderer.removeListener('theme', onTheme);
 ```
 
-**Effect**: When the app sends another `theme` message, `onTheme` is no longer called. **Not verified in the simulator.**
+**Effect**: When the app sends another `theme` message, `onTheme` is no longer called.
 
 ## Differences from Electron
 

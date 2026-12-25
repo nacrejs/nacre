@@ -14,7 +14,6 @@ A [`UIColor`](../ui-color.md) object, or `null`.
 - Readable and writable. Accepts only a `UIColor` object or `null` on write; reads back a `UIColor` object or `null`.
 - The default value is `UIColor.labelColor`.
 - After writing `null`, it reads as `null`.
-- How values look on screen is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values

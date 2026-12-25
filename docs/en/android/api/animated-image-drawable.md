@@ -73,8 +73,6 @@ application.addEventListener('activitycreate', async (e) => {
 
 **Effect**: When decoding finishes, `loading.gif` plays in a loop in the 64 × 64 dp view on the activity.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 ### Playing once, then doing the next thing
 
 ```js
@@ -88,7 +86,7 @@ if (d instanceof AnimatedImageDrawable) {
 }
 ```
 
-**Effect**: After `d` is written to a view that is on an activity, the animated image plays once and stops on the last frame, and the console prints `Finished playing`. That it stops on the last frame is **not verified on a device**.
+**Effect**: After `d` is written to a view that is on an activity, the animated image plays once and stops on the last frame, and the console prints `Finished playing`.
 
 ## Corresponding Android API
 

@@ -14,7 +14,6 @@ A `Drawable`, or `null`.
 - Readable: yes. What you read back is the object you wrote.
 - Writable: yes. It can be written at any time, including while the `RippleDrawable` is already used on a view.
 - Default: `null`: the ripple is limited to the area of [`content`](content.md); when there is no `content` either, it is limited to the area of the view.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ ripple.mask = shape;
 console.log(ripple.mask === shape, ripple.content);
 ```
 
-**Result**: The console prints `true null`. Used as a background, it is transparent normally, and when pressed the blue ripple is limited to within a rectangle with 8 dp rounded corners. **Not verified on a device.**
+**Result**: The console prints `true null`. Used as a background, it is transparent normally, and when pressed the blue ripple is limited to within a rectangle with 8 dp rounded corners.
 
 ## Corresponding Android API
 

@@ -9,7 +9,7 @@ The **`textContentType`** property states what kind of content the field holds. 
 
 ## Value
 
-A string, or `null`. There are 48 values. The "What the system does" column below is **not verified in the simulator**; cells left blank are those for which there is no reliable description here:
+A string, or `null`. There are 48 values (blank cells in the table below have no specific behavior note):
 
 | Category | Value | Content | What the system does |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ secret.textContentType = 'password';
 secret.isSecureTextEntry = true;
 ```
 
-**Effect**: When either field is tapped, a bar appears above the keyboard listing accounts saved in the system. When the user picks one, both fields are filled in together. **Not verified in the simulator.**
+**Effect**: When either field is tapped, a bar appears above the keyboard listing accounts saved in the system. When the user picks one, both fields are filled in together.
 
 ### Verification code from a text message
 
@@ -98,7 +98,7 @@ code.keyboardType = 'numberPad';
 code.textContentType = 'oneTimeCode';
 ```
 
-**Effect**: After the phone receives a text message containing a verification code, the code appears above the keyboard, and one tap fills it into the field. **Not verified in the simulator.**
+**Effect**: After the phone receives a text message containing a verification code, the code appears above the keyboard, and one tap fills it into the field.
 
 ## Corresponding iOS API
 

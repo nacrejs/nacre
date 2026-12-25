@@ -23,7 +23,7 @@ application.accessibilityManager.addEventListener('highcontrasttextenabledchange
 
 - 用户打开或关掉高对比度文字。
 - 在稍后派发，不在系统通知的那一刻。监听器里读 `isHighContrastTextEnabled` 已经是新的值。
-- 在 Pixel 6（Android 17）上打开高对比度文字时派发，`isHighContrastTextEnabled` 变成 `true`；关掉时又派发，变回 `false`。打开和关掉各派发几次**未在真机验证**。
+- 打开高对比度文字时派发，`isHighContrastTextEnabled` 变成 `true`；关掉时又派发，变回 `false`。
 - `removeEventListener` 之后不再收到。
 
 ## 示例

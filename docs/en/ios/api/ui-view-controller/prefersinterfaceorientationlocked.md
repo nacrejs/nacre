@@ -12,7 +12,7 @@ The **`prefersInterfaceOrientationLocked`** property indicates that this view co
 A boolean.
 
 - Readable and writable. The default is `false`.
-- `true`: asks for the lock. The system locks only when the scene is centered, the same size as the screen, and not covered by another scene; read [`effectiveGeometry.isInterfaceOrientationLocked`](../ui-window-scene-geometry/isinterfaceorientationlocked.md) to see whether it is locked right now. The effect once locked is **not verified in the simulator**.
+- `true`: asks for the lock. The system locks only when the scene is centered, the same size as the screen, and not covered by another scene; read [`effectiveGeometry.isInterfaceOrientationLocked`](../ui-window-scene-geometry/isinterfaceorientationlocked.md) to see whether it is locked right now.
 - `false`: does not lock.
 - After a write, the runtime immediately tells the system to ask again.
 

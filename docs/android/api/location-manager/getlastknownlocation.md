@@ -24,8 +24,6 @@ getLastKnownLocation(provider)
 一个 [`ALocation`](../a-location.md)，或者 `null`：这个来源还没有定到过位置。
 
 - 位置可能是别的 App 让系统定的，也可能是在这个 App 启动之前定的。用 [`elapsedRealtime`](../a-location/elapsedrealtime.md) 算它有多旧：`performance.now() - location.elapsedRealtime` 是过去的毫秒数。
-- 在 Pixel 6（Android 17）上验过：测试用的位置送到 `'gps'` 之后，`getLastKnownLocation('gps')` 读到的就是那个位置。
-- 来源关着时返回什么，**未在真机验证**。
 
 ### 异常
 

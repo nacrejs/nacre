@@ -32,7 +32,7 @@ scroller.isScrollbarFadingEnabled = true;
 scroller.scrollBarFadeDuration = 500;
 ```
 
-**效果**：`scroller` 放进页面后，滚动条用 500 毫秒淡出。**未在真机验证。**
+**效果**：`scroller` 放进页面后，滚动条用 500 毫秒淡出。
 
 ## 对应的 Android API
 

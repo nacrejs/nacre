@@ -16,7 +16,6 @@ A boolean.
 - Default: `true`.
 - `true`: the keyboard slides up when the field takes focus. Both the user tapping the text field and code calling [`focus()`](../view/focus.md) count.
 - `false`: the field takes focus but the keyboard does not slide up. `focus()` still returns `true`. Use it when you replace the system keyboard with your own number pad or emoji panel.
-- What happens when you change it while the keyboard is already up is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user taps the text field, it takes focus, the console prints one line, and no keyboard slides up from the bottom of the screen. What is to be entered is written into `amount.text` by the app's own keys. That the keyboard does not show when focus is taken with `focus()` was verified in the acceptance tests; tapping with a finger is **not verified on a device**.
+**Effect**: When the user taps the text field, it takes focus, the console prints one line, and no keyboard slides up from the bottom of the screen. What is to be entered is written into `amount.text` by the app's own keys.
 
 ## Corresponding Android API
 

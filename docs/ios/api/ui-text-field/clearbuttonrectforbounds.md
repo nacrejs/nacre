@@ -29,10 +29,6 @@ clearButtonRectForBounds(bounds)
 
 `bounds` 不是矩形（非对象、缺字段或非有限数）。
 
-## 说明
-
-这个方法是按 iOS 的头文件补上的，**没有在模拟器上调过**，用法照 Apple 的文档。
-
 ## 示例
 
 ```js

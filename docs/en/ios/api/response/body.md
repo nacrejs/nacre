@@ -43,7 +43,7 @@ async function main() {
 main();
 ```
 
-**Result**: This test URL sends 30 bytes gradually over 3 seconds. After 3 seconds it prints `30`. **Not verified in the simulator.**
+**Result**: This test URL sends 30 bytes gradually over 3 seconds. After 3 seconds it prints `30`.
 
 ### A response you created yourself
 

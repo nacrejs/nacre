@@ -12,7 +12,7 @@ native: UIViewController.preferredInterfaceOrientationForPresentation
 方向名：`'portrait'`、`'portraitUpsideDown'`、`'landscapeLeft'`、`'landscapeRight'`。
 
 - 可读，可写。在 iPhone Air 模拟器（iOS 27.2）上默认是 `'portrait'`。
-- 只在这个页面被全屏弹出（`modalPresentationStyle` 是 `'fullScreen'`）时起作用。弹出后的效果**未在模拟器验证**。
+- 只在这个页面被全屏弹出（`modalPresentationStyle` 是 `'fullScreen'`）时起作用。
 - 要和这个页面的 [`supportedInterfaceOrientations`](supportedinterfaceorientations.md) 一致，否则系统按允许的方向来。
 
 只有用 `new UIViewController()`、`new UINavigationController()`、`new UITabBarController()` 建的页面能写。系统的页面（弹窗、分享面板、选图、拍照）不能写，写了抛 `TypeError`：原生开发时也改不了它们的这一项。

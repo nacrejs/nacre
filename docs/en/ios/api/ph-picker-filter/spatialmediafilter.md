@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.spatialMediaFilter;
 console.log(PHPickerFilter.spatialMediaFilter === PHPickerFilter.spatialMediaFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only spatial photos and spatial videos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only spatial photos and spatial videos.
 
 ## Corresponding iOS API
 

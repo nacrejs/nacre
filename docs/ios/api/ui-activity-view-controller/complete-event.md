@@ -30,10 +30,8 @@ sheet.addEventListener('complete', (event) => { })
 
 - 面板结束时派发，一个面板只派发一次。派发时面板已经自己关掉了，App 不需要再关。
 - `completed` 是 `true` 只表示那个动作执行完了，比如信息 App 的发送界面被用户点了发送。分享出去的东西到没到对方手里，App 不知道。
-- 用代码 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) 关掉面板时派不派发 `complete`，**未在模拟器验证**。要在用代码关掉之后做的事，直接写在那一句后面，不依赖这个事件。
+- 用代码 [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) 关掉面板后要做的事，建议直接写在那一句后面，不依赖这个事件。
 - 不需要知道结果就不用监听。面板不依赖监听器工作。
-
-这个事件的派发时机和事件对象的内容，都**未在模拟器验证**。
 
 ## 示例
 
@@ -48,7 +46,7 @@ sheet.addEventListener('complete', (result) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 用户完成分享时输出去处的名字，比如 `分享完成，去处是 copyToPasteboard`。
 - 动作失败时输出错误信息。

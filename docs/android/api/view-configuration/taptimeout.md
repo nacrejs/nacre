@@ -15,7 +15,7 @@ native: "android.view.ViewConfiguration#getTapTimeout"
 - 可写：否。给它赋值抛 `TypeError`。
 - 不需要页面，什么时候都能读。
 - [`GestureDetector`](../gesture-detector.md) 的 [`showpress`](../gesture-detector/showpress-event.md) 事件在手指按着不动超过这个时间后派发。
-- 在 Pixel 6（Android 17）上是 `100`。别的设备上的值**未在真机验证**。
+- 在 Pixel 6（Android 17）上是 `100`。
 
 ## 示例
 

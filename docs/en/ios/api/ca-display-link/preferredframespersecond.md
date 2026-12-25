@@ -14,7 +14,6 @@ An integer, in frames per second.
 - Readable and writable.
 - Defaults to `0`, meaning the system uses the display's maximum refresh rate.
 - Writes truncate toward zero to an integer (for example, `30.9` becomes `30`); values that cannot convert to a finite number throw `TypeError`.
-- Defaulting to `0` and writing/reading back `30` are verified; how many callbacks per second actually occur after setting it is **not verified in the simulator**.
 
 ## Examples
 

@@ -27,17 +27,15 @@ The appearance, a string; required:
 | `'sidebar'` | Sidebar style |
 | `'sidebarPlain'` | Sidebar style, with no section background |
 
-All five appearances can be created (measured); how they look on screen is **not verified in the simulator**.
-
 ### Return value
 
-A new configuration. [`showsSeparators`](showsseparators.md) is `true`, [`backgroundColor`](backgroundcolor.md) is `null`, and [`headerMode`](headermode.md) is `'none'` (measured).
+A new configuration. [`showsSeparators`](showsseparators.md) is `true`, [`backgroundColor`](backgroundcolor.md) is `null`, and [`headerMode`](headermode.md) is `'none'`.
 
 ### Exceptions
 
 **`TypeError`**
 
-`appearance` is missing, or is not a value in the table above (measured). The error message lists all available values.
+`appearance` is missing, or is not a value in the table above. The error message lists all available values.
 
 ## Examples
 

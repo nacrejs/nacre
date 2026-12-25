@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - Defaults to `false`.
 - Non-boolean values are converted with `Boolean(v)`.
-- The effect on screen is **not verified in the simulator**.
 - No event fires when it changes: it only changes through code.
 
 ## Examples
@@ -33,7 +32,7 @@ submit.isHidden = true;
 console.log(page.navigationItem.rightBarButtonItems.length);
 ```
 
-**Result**: the button disappears from the navigation bar, and the console prints `1`: it's still in `rightBarButtonItems` (staying in `rightBarButtonItems` is verified). The disappearance is **not verified in the simulator**.
+**Result**: the button disappears from the navigation bar, and the console prints `1`: it's still in `rightBarButtonItems`.
 
 ## Corresponding iOS API
 

@@ -21,7 +21,7 @@ An array of item indexes, such as `[0, 2]`; or `null`, meaning all items. Indexe
 
 ### Return value
 
-An array of arrays: in ascending index order, one array of type identifiers per item. With `null`, there is one for every item. What it returns when the clipboard is empty is decided by the system; **not verified in the simulator**.
+An array of arrays: in ascending index order, one array of type identifiers per item. With `null`, there is one for every item. What it returns when the clipboard is empty is decided by the system.
 
 ### Exceptions
 

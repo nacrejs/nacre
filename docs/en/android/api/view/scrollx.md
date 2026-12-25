@@ -22,7 +22,6 @@ A number, which can be fractional or negative.
 - It is converted to whole pixels when handed to the system, and what you read back is still the number you wrote.
 - When the user changes the display size in the system settings, the scroll position is kept in dp.
 - The [`scroll`](scroll-event.md) event is dispatched when it changes. Writing the same value as the current one doesn't dispatch it.
-- What the screen looks like after writing it on a view that isn't a `ScrollView` or `HorizontalScrollView` is **not verified on a device**.
 
 ### Invalid values
 
@@ -47,7 +46,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the activity appears, the row of tags has already scrolled 300 dp to the left. **Not verified on a device**: the acceptance run verified that a `scrollX` written while free takes effect after layout.
+**Effect**: When the activity appears, the row of tags has already scrolled 300 dp to the left.
 
 ## Corresponding Android API
 

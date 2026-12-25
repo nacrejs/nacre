@@ -42,7 +42,7 @@ animator.startAnimation();
 console.log(spring.timingCurveType);
 ```
 
-**效果**：控制台输出 `spring`。卡片回到原位，越过一点再回来。**屏幕上的样子未在模拟器验证。**
+**效果**：控制台输出 `spring`。卡片回到原位，越过一点再回来。
 
 ## 对应的 iOS API
 

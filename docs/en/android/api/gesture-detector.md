@@ -95,8 +95,6 @@ application.addEventListener('activitycreate', (e) => {
 - Tapping once prints `Tapped once` in the console after about 300 milliseconds.
 - Tapping twice quickly prints only `Tapped twice`.
 
-This code as a whole hasn't been run on a device. Every API it uses has been run in the acceptance test with real taps.
-
 ## Corresponding Android API
 
 | Java | JS |

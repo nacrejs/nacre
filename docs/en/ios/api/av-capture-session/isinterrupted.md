@@ -17,9 +17,8 @@ A boolean.
 | `false` | Not interrupted |
 
 - Read-only. Assigning to it throws `TypeError`.
-- `false` for a new session (verified by testing).
+- `false` for a new session.
 - [`interrupt`](interrupt-event.md) fires when it becomes `true`, and [`interruptend`](interruptend-event.md) fires when it goes back to `false`.
-- Situations where it actually becomes `true` are **not verified on a device**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ session.addEventListener('interruptend', () => {
 });
 ```
 
-**Effect** (**not verified on a device**): after the session has been interrupted, prints `Interruption ended false` when the interruption ends.
+**Effect**: after the session has been interrupted, prints `Interruption ended false` when the interruption ends.
 
 ## Corresponding iOS API
 

@@ -12,8 +12,6 @@ status: done
 
 转圈是[视图](ui-view.md)：位置、大小、隐藏、透明度来自 `UIView`。它不是控件：用户点它没有反应，它也不派发事件。它在转的时候不挡住界面，页面上的按钮照常能点。
 
-本页和成员页里的数值和状态变化（大小、默认值、什么时候隐藏）是在模拟器（iPhone Air，iOS 27.2）上量的。画面上的样子（转圈的形状、颜色、是否在转）**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIActivityIndicatorView`
 
 怎么在等待时显示转圈，见指南[显示加载和进度](../guides/loading-and-progress.md)。
@@ -116,8 +114,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 屏幕正中出现一个 37 × 37 pt 的灰色转圈，不停旋转。
 - 三秒后转圈消失，控制台输出 `停了，isHidden = true`。
 
-这段代码没有作为一个整体在模拟器运行过。
-
 ### 等一个请求时转圈
 
 ```js
@@ -135,7 +131,7 @@ async function load() {
 load();
 ```
 
-**效果**：请求发出时转圈出现，请求结束时转圈消失，成功和失败都会消失。**未在模拟器验证。**
+**效果**：请求发出时转圈出现，请求结束时转圈消失，成功和失败都会消失。
 
 更多写法见指南[显示加载和进度](../guides/loading-and-progress.md)。
 

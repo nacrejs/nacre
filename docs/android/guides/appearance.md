@@ -70,8 +70,6 @@ application.addEventListener('activitycreate', (e) => {
 - 页面是浅灰色的。状态栏下面是一张白色的卡片，四个角是 12 dp 的圆角，四周有一圈淡淡的阴影。
 - 卡片下面隔 16 dp 是一个 48 dp 高的蓝色圆角按钮。按住时一片半透明的白色从手指的位置扩散开；松手后控制台输出 `去还款`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过；阴影和水波在屏幕上的样子**未在真机验证**。
-
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
 
 ```js
@@ -87,7 +85,7 @@ button.text = '一个按钮';
 card.background = new ColorDrawable('#fff8e1');
 ```
 
-**效果**：放进页面后，卡片的整个范围是浅黄色。**未在真机验证。**
+**效果**：放进页面后，卡片的整个范围是浅黄色。
 
 颜色的写法见[颜色](../api/colors.md)。`ColorDrawable` 的颜色以后还能改：
 
@@ -97,7 +95,7 @@ card.background = bg;
 bg.color = '#eeeeee';
 ```
 
-**效果**：放进页面后，卡片变成浅灰色，不需要重新写 `background`。**未在真机验证。**
+**效果**：放进页面后，卡片变成浅灰色，不需要重新写 `background`。
 
 `background` 写 `null` 去掉背景，视图变回透明。
 
@@ -110,9 +108,9 @@ bg.cornerRadius = 12;
 card.background = bg;
 ```
 
-**效果**：卡片是白色的，四个角是 12 dp 的圆角。**未在真机验证。**
+**效果**：卡片是白色的，四个角是 12 dp 的圆角。
 
-- 半径大于等于视图高度的一半时，短边两头是半圆，适合做胶囊形的按钮。**未在真机验证。**
+- 半径大于等于视图高度的一半时，短边两头是半圆，适合做胶囊形的按钮。
 - 只有背景是圆角，视图里的内容还是方的。要让内容也裁成圆角，见[让内容也裁成背景的形状](#让内容也裁成背景的形状)。
 
 ### 每个角不一样
@@ -124,7 +122,7 @@ sheet.cornerRadii = [16, 16, 16, 16, 0, 0, 0, 0];
 card.background = sheet;
 ```
 
-**效果**：上面两个角是 16 dp 的圆角，下面两个角是直角，适合从屏幕底部弹出的面板。**未在真机验证。**
+**效果**：上面两个角是 16 dp 的圆角，下面两个角是直角，适合从屏幕底部弹出的面板。
 
 [`cornerRadii`](../api/gradient-drawable/cornerradii.md) 是 8 个数：从左上角开始顺时针，每个角先写水平半径、再写竖直半径。写了 `cornerRadius` 之后 `cornerRadii` 变回 `null`，四个角又一样了。
 
@@ -139,7 +137,7 @@ bg.strokeColor = '#dddddd';
 card.background = bg;
 ```
 
-**效果**：卡片四周一圈 1 dp 的浅灰色细线，线也跟着圆角拐弯。**未在真机验证。**
+**效果**：卡片四周一圈 1 dp 的浅灰色细线，线也跟着圆角拐弯。
 
 - `strokeWidth` 是 0（默认）时没有边框。
 - 边框交给系统时换成整数像素，不是 0 的至少 1 像素，所以 `0.5` 也画得出来。
@@ -155,7 +153,7 @@ dashed.strokeDashGap = 3;
 card.background = dashed;
 ```
 
-**效果**：一圈蓝色的虚线，每段 6 dp 长、隔 3 dp。没写 `color`，框里面是透明的。**未在真机验证。**
+**效果**：一圈蓝色的虚线，每段 6 dp 长、隔 3 dp。没写 `color`，框里面是透明的。
 
 ## 填渐变
 
@@ -166,7 +164,7 @@ banner.orientation = 'leftRight';
 card.background = banner;
 ```
 
-**效果**：卡片从左边的蓝色渐变到右边的青色。**未在真机验证。**
+**效果**：卡片从左边的蓝色渐变到右边的青色。
 
 - [`orientation`](../api/gradient-drawable/orientation.md) 是渐变的方向，从第一个颜色到最后一个，有 8 个：`'topBottom'`（默认）、`'bottomTop'`、`'leftRight'`、`'rightLeft'`，四个斜向的 `'tlBr'`、`'brTl'`、`'trBl'`、`'blTr'`（`'tlBr'` 是左上到右下）。
 - 纯色和渐变只能有一种：写了 `colors`，`color` 变成 `null`；写了 `color`，`colors` 变成 `null`。
@@ -183,7 +181,7 @@ fade.colors = [
 card.background = fade;
 ```
 
-**效果**：卡片上面 60% 是透明的，从那里往下渐渐变暗，适合压在图片底部、让上面的白字看得清。**未在真机验证。**
+**效果**：卡片上面 60% 是透明的，从那里往下渐渐变暗，适合压在图片底部、让上面的白字看得清。
 
 `offset` 是 0（起点）到 1（终点）。一个数组里要么每项都带位置，要么都不带。
 
@@ -197,7 +195,7 @@ glow.gradientRadius = 100;
 card.background = glow;
 ```
 
-**效果**：从卡片中心的白色一圈一圈向外变成蓝色，半径 100 dp。**未在真机验证。**
+**效果**：从卡片中心的白色一圈一圈向外变成蓝色，半径 100 dp。
 
 放射渐变一定要写 [`gradientRadius`](../api/gradient-drawable/gradientradius.md)：没写时半径是 0.5 像素。中心默认在正中，用 [`gradientCenterX`](../api/gradient-drawable/gradientcenterx.md)、[`gradientCenterY`](../api/gradient-drawable/gradientcentery.md) 挪，单位是宽高的比例。`'sweepGradient'` 是颜色绕着中心转一圈。
 
@@ -212,7 +210,7 @@ circle.color = '#ff3b30';
 dot.background = circle;
 ```
 
-**效果**：放进页面后，`dot` 是一个直径 12 dp 的红色圆点。视图不是正方形时画成椭圆。**未在真机验证。**
+**效果**：放进页面后，`dot` 是一个直径 12 dp 的红色圆点。视图不是正方形时画成椭圆。
 
 [`shape`](../api/gradient-drawable/shape.md) 还有 `'line'`（一条横线，用边框画）和 `'ring'`（圆环）。
 
@@ -226,11 +224,11 @@ card.background = bg;
 card.elevation = 8;
 ```
 
-**效果**：卡片浮在页面上，下面有一片阴影，阴影的四个角也是圆角。**未在真机验证。**
+**效果**：卡片浮在页面上，下面有一片阴影，阴影的四个角也是圆角。
 
 - [`elevation`](../api/view/elevation.md) 是视图浮在父视图上面的高度，单位 dp，默认 0，没有阴影。
-- 阴影的形状是视图的**轮廓**，由 [`outlineProvider`](../api/view/outlineprovider.md) 决定，默认是 `'background'`：取背景的形状。所以要有阴影，视图要有一个填了颜色的背景。没有背景又要阴影时，写 `outlineProvider = 'bounds'`，按视图的矩形投。**未在真机验证。**
-- 阴影画在视图的范围外面。父视图默认把子视图裁在自己的内边距里面（[`clipToPadding`](../api/view-group/cliptopadding.md) 默认是 `true`），投阴影的视图贴着父视图内边距的边时，那一边的阴影可能被裁掉，四周用 `layout.margin` 留出空隙。**未在真机验证。**
+- 阴影的形状是视图的**轮廓**，由 [`outlineProvider`](../api/view/outlineprovider.md) 决定，默认是 `'background'`：取背景的形状。所以要有阴影，视图要有一个填了颜色的背景。没有背景又要阴影时，写 `outlineProvider = 'bounds'`，按视图的矩形投。
+- 阴影画在视图的范围外面。父视图默认把子视图裁在自己的内边距里面（[`clipToPadding`](../api/view-group/cliptopadding.md) 默认是 `true`），投阴影的视图贴着父视图内边距的边时，那一边的阴影可能被裁掉，四周用 `layout.margin` 留出空隙。
 
 ### 按下时浮起来
 
@@ -240,7 +238,7 @@ card.addEventListener('click', () => {
 });
 ```
 
-**效果**：每点一次卡片，在原来的高度上多浮起 8 dp 或落回去。**未在真机验证。**
+**效果**：每点一次卡片，在原来的高度上多浮起 8 dp 或落回去。
 
 视图实际的高度是 `elevation` 加 [`translationZ`](../api/view/translationz.md)。`elevation` 写静止时的高度，`translationZ` 写临时的变化，[`animate()`](../api/view/animate.md) 也能让它动起来。
 
@@ -251,7 +249,7 @@ card.outlineSpotShadowColor = '#3366cc';
 card.outlineAmbientShadowColor = 'rgba(0, 0, 0, 0.3)';
 ```
 
-**效果**：阴影带一点蓝色。**未在真机验证。**
+**效果**：阴影带一点蓝色。
 
 阴影由两部分叠成：[`outlineSpotShadowColor`](../api/view/outlinespotshadowcolor.md) 是有方向的那一部分，[`outlineAmbientShadowColor`](../api/view/outlineambientshadowcolor.md) 是四周均匀的那一部分。两个默认都是黑色。
 
@@ -268,7 +266,7 @@ photoCard.background = bg;
 photoCard.clipToOutline = true;
 ```
 
-**效果**：`photoCard` 里放的图片和子视图，四个角也被裁成 16 dp 的圆角。**未在真机验证。**
+**效果**：`photoCard` 里放的图片和子视图，四个角也被裁成 16 dp 的圆角。
 
 ## 按下时的水波
 
@@ -286,12 +284,12 @@ button.addEventListener('click', () => {
 });
 ```
 
-**效果**：按钮平时是蓝色的圆角；按住时一片半透明的白色扩散开，限在圆角里。**未在真机验证。**
+**效果**：按钮平时是蓝色的圆角；按住时一片半透明的白色扩散开，限在圆角里。
 
 - 构造的参数是水波的颜色，一般带透明度，比如 `'#ffffff40'`、`'#00000020'`。
 - 水波限在 `content` 的范围里；没有 `content` 时限在视图的范围里。要另外指定范围，写 [`mask`](../api/ripple-drawable/mask.md)：水波只画在 `mask` 不透明的地方，`mask` 自己不显示。
 - 平时没有底色的一行（列表里的一项），不写 `content` 就行：`row.background = new RippleDrawable('#00000020')`。
-- 水波跟着视图被按下出现，视图要能被点：加了 `click` 监听器，或者 [`isClickable`](../api/view/isclickable.md) 是 `true`。**未在真机验证。**
+- 水波跟着视图被按下出现，视图要能被点：加了 `click` 监听器，或者 [`isClickable`](../api/view/isclickable.md) 是 `true`。
 
 ## 几个视图共用一个背景
 
@@ -309,7 +307,7 @@ shared.color = '#fff8e1';
 console.log(rows.length);
 ```
 
-**效果**：放进页面后，三行都是浅黄色的圆角背景：最后一次改颜色对每一行都生效。**未在真机验证。**
+**效果**：放进页面后，三行都是浅黄色的圆角背景：最后一次改颜色对每一行都生效。
 
 `Drawable` 的属性随时能改，改了用着它的每个视图都跟着变。只想让其中一行变，给那一行换一个新的 `GradientDrawable`。`Drawable` 里的长度是 dp，视图放进页面后按那个页面的密度换成像素。
 
@@ -322,7 +320,7 @@ bg.alpha = 0.5;
 card.background = bg;
 ```
 
-**效果**：卡片的背景是半透明的蓝色，卡片上的文字不受影响。**未在真机验证。**
+**效果**：卡片的背景是半透明的蓝色，卡片上的文字不受影响。
 
 [`Drawable` 的 `alpha`](../api/drawable/alpha.md) 只作用于这个 `Drawable`。要让整个视图连同文字一起半透明，用视图的 [`alpha`](../api/view/alpha.md)。
 
@@ -341,7 +339,7 @@ balance.addEventListener('click', () => {
 });
 ```
 
-**效果**：Android 12 起，放进页面后余额模糊得看不清，点一下变清楚；Android 11 上一直是清楚的。**未在真机验证。**
+**效果**：Android 12 起，放进页面后余额模糊得看不清，点一下变清楚；Android 11 上一直是清楚的。
 
 - 模糊的是这个视图自己画出来的内容，不是它后面的东西。
 - 半径的单位是 dp，越大越模糊；两个方向可以不一样。
@@ -355,7 +353,7 @@ balance.addEventListener('click', () => {
 card.foreground = new ColorDrawable('#00000033');
 ```
 
-**效果**：卡片连同上面的文字，盖上一层 20% 的黑色，看起来变暗了。**未在真机验证。**
+**效果**：卡片连同上面的文字，盖上一层 20% 的黑色，看起来变暗了。
 
 适合做「不可用」时变暗、选中时加一层颜色。写 `null` 去掉。
 

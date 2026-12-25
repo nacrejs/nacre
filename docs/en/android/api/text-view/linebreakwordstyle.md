@@ -24,7 +24,6 @@ One of the strings below:
 - Default: `'none'`.
 - Whether breaking by phrase is supported depends on the text's language: the language written in [`textLocales`](textlocales.md), or the system's language when it isn't written.
 - `'auto'` doesn't exist on Android 13 and 14; writing it there is a misspelled name.
-- Apart from `'none'` and `'phrase'`, the on-screen effect of each value is **not verified on a device**.
 
 ### Invalid values
 

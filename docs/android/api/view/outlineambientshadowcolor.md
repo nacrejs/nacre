@@ -15,7 +15,6 @@ native: "android.view.View#setOutlineAmbientShadowColor"
 - 可写：是。视图自由时也能写。
 - 默认值：`'#000000'`，黑色。
 - 视图没有高度（`elevation` 和 `translationZ` 都是 0）时没有阴影，这个颜色不起作用。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -30,7 +29,7 @@ card.outlineAmbientShadowColor = 'rgba(0, 0, 0, 0.3)';
 console.log(card.outlineAmbientShadowColor);
 ```
 
-**结果**：控制台输出 `rgba(0, 0, 0, 0.3)`。放进页面后，`card` 四周的阴影变淡。**未在真机验证。**
+**结果**：控制台输出 `rgba(0, 0, 0, 0.3)`。放进页面后，`card` 四周的阴影变淡。
 
 ## 对应的 Android API
 

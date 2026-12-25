@@ -129,7 +129,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**:
 
-- Over 1 second, the orange square moves to the right and fades. **How it looks on screen is not verified in the simulator.**
+- Over 1 second, the orange square moves to the right and fades.
 - After the animation ends, the console prints `Ended at end`.
 
 ## Corresponding iOS API

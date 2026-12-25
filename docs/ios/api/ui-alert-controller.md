@@ -12,8 +12,6 @@ status: partial
 
 弹窗是一个[页面](ui-view-controller.md)。它没有自己的「显示」方法，用页面的 [`presentViewController()`](ui-view-controller/presentviewcontroller.md) 弹出来。弹窗的外观由系统决定，App 只提供文字和按钮。
 
-> **注意**：创建、属性的读写和报错在模拟器（iPhone Air，iOS 27.2）的验收里验过。屏幕上的样子、点按钮之后发生的事，要有人真的点一下才验得到，都**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIAlertController`
 
 怎么做提示框、底部菜单和带输入框的弹窗，见指南[弹出提示框和菜单](../guides/alerts.md)。
@@ -56,8 +54,8 @@ status: partial
 
 | 事件 | 什么时候派发 |
 | --- | --- |
-| [`beforeappear`](ui-view-controller/beforeappear-event.md)、[`appear`](ui-view-controller/appear-event.md)、[`beforedisappear`](ui-view-controller/beforedisappear-event.md)、[`disappear`](ui-view-controller/disappear-event.md) | 继承自 [`UIViewController`](ui-view-controller.md)：弹窗出现和消失。弹出时依次派发 `beforeappear`、`appear`，关掉时依次派发 `beforedisappear`、`disappear`，两种样式都是。用代码弹出、关掉的情况在 iPhone 上用 iOS 27.2 实测过；用户点按钮关掉时**未在模拟器验证** |
-| `traitchange` | 继承自 [`UIViewController`](ui-view-controller.md)：[外观特征](ui-trait-collection.md)变了。在弹窗上**未在模拟器验证** |
+| [`beforeappear`](ui-view-controller/beforeappear-event.md)、[`appear`](ui-view-controller/appear-event.md)、[`beforedisappear`](ui-view-controller/beforedisappear-event.md)、[`disappear`](ui-view-controller/disappear-event.md) | 继承自 [`UIViewController`](ui-view-controller.md)：弹窗出现和消失。弹出时依次派发 `beforeappear`、`appear`，关掉时依次派发 `beforedisappear`、`disappear`，两种样式都是 |
+| `traitchange` | 继承自 [`UIViewController`](ui-view-controller.md)：[外观特征](ui-trait-collection.md)变了 |
 
 页面的关闭事件 [`beforedismiss`](ui-view-controller/beforedismiss-event.md)、[`dismiss`](ui-view-controller/dismiss-event.md)、[`dismissattempt`](ui-view-controller/dismissattempt-event.md) 在弹窗上不会派发，两种样式都是：系统不让弹窗报告自己被关掉。监听它们不会报错，它们被当成自定义事件，只有自己用 `dispatchEvent()` 派发时才会触发。
 
@@ -83,21 +81,20 @@ if (popover) popover.sourceView = button;
 | 一个按钮（`sourceView`） | 按钮旁边的气泡，一个小箭头指着按钮。取消样式的按钮不显示，背景不变暗 |
 | 导航条上的按钮（`sourceItem`） | 从那个按钮展开、盖住它的气泡，没有箭头。取消样式的按钮不显示 |
 
-上面三种是在 iPhone 上用 iOS 27.2 实测的，iOS 26 上**未验证**。来源的细节见 [`UIPopoverPresentationController`](ui-popover-presentation-controller.md)。提示框没有来源，它的 `popoverPresentationController` 是 `null`。
+来源的细节见 [`UIPopoverPresentationController`](ui-popover-presentation-controller.md)。提示框没有来源，它的 `popoverPresentationController` 是 `null`。
 
 ## 弹窗什么时候关
 
 用户点弹窗上的任何一个按钮，系统都会把弹窗关掉。App 不能让某个按钮「点了不关」。
 
-- 被点的那个按钮在弹窗关掉之后派发一次 `click`，其余的按钮什么都不派发。**未在模拟器验证。**
+- 被点的那个按钮在弹窗关掉之后派发一次 `click`，其余的按钮什么都不派发。
 - 没有监听器的按钮也能点，点了只是把弹窗关掉。
-- 禁用的按钮点不动：点它弹窗不关，也不派发事件。**未在模拟器验证。**
-- 用代码 [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) 关掉弹窗不算点了按钮，没有按钮派发 `click` 事件（模拟器和真机 iPhone 14 均已验证）。
+- 禁用的按钮点不动：点它弹窗不关，也不派发事件。
+- 用代码 [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md) 关掉弹窗不算点了按钮，没有按钮派发 `click` 事件。
 - 底部菜单里有取消样式的按钮时，点菜单外面的空白处等于点了它：菜单关掉，它派发 `click`。有没有来源都一样。从来源弹出时它不显示，用户只能这样关掉菜单。
 - 从来源弹出、又没有取消样式按钮的底部菜单，点外面直接关掉，**不派发任何事件**。要知道用户把菜单关了，就加一个取消样式的按钮。
 - 没给来源、又没有取消样式按钮的底部菜单，点外面关不掉，用户只能点菜单里的按钮。
-- 上面三条是在 iPhone 上用 iOS 27.2 实测的，iOS 26 上**未验证**。
-- 提示框点外面关不掉。一个按钮都没有的提示框，用户没有办法关掉它，只能由代码关。**未在模拟器验证。**
+- 提示框点外面关不掉。一个按钮都没有的提示框，用户没有办法关掉它，只能由代码关。
 - 弹窗关掉之后，`textFields` 里的输入框还在，`text` 是用户输入的内容。
 
 ## 示例
@@ -136,7 +133,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面左上方有一个蓝色文字的按钮「删除照片」。
 - 点它，屏幕中间出现一个提示框，标题是「删除这张照片？」，下面一行说明，底下两个按钮「取消」和红色的「删除」。

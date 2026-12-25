@@ -47,7 +47,7 @@ manager.addEventListener('locationerror', (e) => {
 manager.startUpdatingLocation();
 ```
 
-**Effect**: when a location error occurs, prints `true` and the error category. **Not verified in the simulator.**
+**Effect**: when a location error occurs, prints `true` and the error category.
 
 ## Corresponding iOS API
 

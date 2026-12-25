@@ -18,7 +18,6 @@ native: UIApplication.protectedDataAvailable
 
 - 只读。给它赋值抛 `TypeError`。
 - 变化时派发 [`protecteddataavailable`](protecteddataavailable-event.md)、[`protecteddataunavailable`](protecteddataunavailable-event.md)。
-- 读到的具体值**未在模拟器验证**。
 
 ## 示例
 

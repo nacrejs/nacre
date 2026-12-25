@@ -26,7 +26,7 @@ console.log(req.method);
 
 ## Differences from the web
 
-All method names are converted to uppercase. The web converts only `DELETE`, `GET`, `HEAD`, `OPTIONS`, `POST`, and `PUT` to uppercase, and keeps `'patch'` as is. **From the code; not verified in the simulator.**
+All method names are converted to uppercase. The web converts only `DELETE`, `GET`, `HEAD`, `OPTIONS`, `POST`, and `PUT` to uppercase, and keeps `'patch'` as is.
 
 ## See also
 

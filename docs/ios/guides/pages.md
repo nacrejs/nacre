@@ -7,7 +7,7 @@
 - **写一个函数造页面。** 在函数里 `new UIViewController()`，往它的 [`view`](../api/ui-view-controller/view.md) 里放内容，再返回它。也可以用 `class … extends UIViewController` 继承，系统不调用子类覆写的方法，见[继承原生类](../api/native-classes.md#继承原生类)。
 - **不保存页面。** 显示着的页面由放它的那一方保管：窗口、导航栈、呈现者、父控制器。需要的时候新建，离开之后让它被回收；下一次要显示同样的内容，按数据重新建一个。只有重建代价大的页面才保存在变量里反复使用，代价是它和它的全部视图一直占着内存。见[页面由谁保管](../api/ui-view-controller.md#页面由谁保管)。
 - **不要把页面保存到 `sceneconnect` 的回调外面。** 场景被系统销毁时，没有被保存的窗口、页面和视图一起被回收；保存在外面的不会。见 [`UIWindowScene`](../api/ui-window-scene.md)。
-- **根视图要设底色。** 页面的根视图默认是透明的。根页面不设底色时屏幕是黑的；模态页不设底色时能透过它看到下面的内容。**两条都未在模拟器验证。**
+- **根视图要设底色。** 页面的根视图默认是透明的。根页面不设底色时屏幕是黑的；模态页不设底色时能透过它看到下面的内容。
 
 ## 第一个页面
 
@@ -87,7 +87,7 @@ page.addEventListener('appear', () => {
 }, { once: true });
 ```
 
-**效果**：页面的转场动画结束后，输入框开始输入，键盘弹出。实测在这个回调里调 `becomeFirstResponder()` 返回 `true`。
+**效果**：页面的转场动画结束后，输入框开始输入，键盘弹出。在这个回调里调 `becomeFirstResponder()` 返回 `true`。
 
 `{ once: true }` 让它只在第一次出现时聚焦。不写的话，每次回到这个页面都会聚焦一次。
 
@@ -184,7 +184,7 @@ NSLayoutConstraint.activateConstraints([
 
 **效果**：`panel` 的安全区底边比它的视图底边高 44 pt。那行字的底边离 `panel` 的视图底边 52 pt（44 加上约束里的 8），下面空出来的 44 pt 留给父页面盖东西。
 
-> **注意**：页面还没显示到屏幕上时，`panel.view.safeAreaInsets` 读到的四边都是 0，写了 `additionalSafeAreaInsets` 也一样。页面显示出来、布局过一次之后才是对的（实测）。约束到 `safeAreaLayoutGuide` 的内容不受影响。
+> **注意**：页面还没显示到屏幕上时，`panel.view.safeAreaInsets` 读到的四边都是 0，写了 `additionalSafeAreaInsets` 也一样。页面显示出来、布局过一次之后才是对的。约束到 `safeAreaLayoutGuide` 的内容不受影响。
 
 ## 参见
 

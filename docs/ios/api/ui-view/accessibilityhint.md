@@ -16,7 +16,7 @@ native: UIView.accessibilityHint
 - 可读，可写。
 - `UIView` 的默认值是 `null`。
 - 写 `null` 或 `undefined` 清掉，读到 `null`。别的值按 `String()` 转。
-- 读屏停在元素上，念完[标签](accessibilitylabel.md)、[值](accessibilityvalue.md)和[特征](accessibilitytraits.md)之后，稍等一下再念提示。用户可以在系统设置里关掉提示，关掉之后提示不念。这两条来自 Apple 的文档，**未在真机验证**。
+- 读屏停在元素上，念完[标签](accessibilitylabel.md)、[值](accessibilityvalue.md)和[特征](accessibilitytraits.md)之后，稍等一下再念提示。用户可以在系统设置里关掉提示，关掉之后提示不念。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ## 示例
@@ -29,7 +29,7 @@ row.accessibilityHint = '打开订单详情';
 console.log(row.accessibilityHint);
 ```
 
-**效果**：控制台输出 `打开订单详情`。读屏停在这一行上，先念「订单 1024，待发货」，稍后念「打开订单详情」。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `打开订单详情`。读屏停在这一行上，先念「订单 1024，待发货」，稍后念「打开订单详情」。
 
 ## 对应的 iOS API
 

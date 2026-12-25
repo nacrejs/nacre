@@ -16,7 +16,6 @@ native: "android.widget.HorizontalScrollView#setFillViewport"
 - 默认值：`false`：内容多宽就多宽，比 `HorizontalScrollView` 窄时右边空着。
 - 写入时按 `Boolean()` 转换。
 - 是 `true` 时，内容比 `HorizontalScrollView` 宽的时候不受影响，照常滚动。
-- 设成 `true` 之后屏幕上的样子**未在真机验证**。
 
 ## 示例
 
@@ -28,7 +27,7 @@ strip.contentView = row;
 strip.isFillViewport = true;
 ```
 
-**效果**：`strip` 放进页面后，即使 `row` 里只有两三个标签，它的背景色也铺到 `strip` 的右边。**未在真机验证。**
+**效果**：`strip` 放进页面后，即使 `row` 里只有两三个标签，它的背景色也铺到 `strip` 的右边。
 
 ## 对应的 Android API
 

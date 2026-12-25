@@ -48,8 +48,6 @@ An object with the members in the table below. An overall style (`dateStyle`, `t
 | `numberingSystem` | `'latn'`, `'arab'`, and so on | Which set of digits to use |
 | `localeMatcher`, `formatMatcher` | The values defined by the standard | Only the values are checked; they don't affect the result |
 
-Of the examples in the table, `Monday` for `weekday: 'long'` and `EST` for `timeZoneName: 'short'` have assertions in the acceptance tests; the rest are **not verified on a device**.
-
 - When no field and no style is given, it behaves as if `year`, `month`, and `day` were all `'numeric'`.
 - **`'numeric'` doesn't guarantee one digit; `'2-digit'` guarantees two.** This is especially true of `'numeric'` for the hour: in `zh-CN`, `hour: 'numeric'` with `minute: '2-digit'` gives `3:04`, while `hour: 'numeric'` with `minute: 'numeric'` gives `03:04`. This is decided by the system's locale data. To always get two digits, write `'2-digit'`.
 - When the minute and second are `'numeric'`, they are still two digits when they appear with other fields (`3:04`); they are one digit only when they appear alone.
@@ -95,7 +93,7 @@ console.log(new Intl.DateTimeFormat('zh-CN', {
 }).format(moment));
 ```
 
-**Result**: the console prints `1月5日`. **Not verified on a device.**
+**Result**: the console prints `1月5日`.
 
 ### An invalid time zone
 

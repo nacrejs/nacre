@@ -17,7 +17,7 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`: the content is drawn only inside the padding, and the part that scrolls into the padding can't be seen.
 - Writes are converted with `Boolean()`.
-- When it is `false`, the content is drawn even when it scrolls into the padding. A common use is a `ScrollView` that fills the screen and uses padding to stay clear of the status bar: the content starts below the status bar, and when scrolling up it slides under the status bar. How it looks on screen is **not verified on a device**.
+- When it is `false`, the content is drawn even when it scrolls into the padding. A common use is a `ScrollView` that fills the screen and uses padding to stay clear of the status bar: the content starts below the status bar, and when scrolling up it slides under the status bar.
 
 ## Examples
 
@@ -46,7 +46,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: At first row 1 is below the status bar and isn't covered; when scrolling up, the content slides under the status bar and isn't cut off at the status bar's lower edge. **Not verified on a device.**
+**Effect**: At first row 1 is below the status bar and isn't covered; when scrolling up, the content slides under the status bar and isn't cut off at the status bar's lower edge.
 
 ## Corresponding Android API
 

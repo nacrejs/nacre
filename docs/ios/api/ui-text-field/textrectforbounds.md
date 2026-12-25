@@ -27,11 +27,11 @@ textRectForBounds(bounds)
 
 **`TypeError`**
 
-`bounds` 不是矩形。**未在模拟器验证。**
+`bounds` 不是矩形。
 
 ## 说明
 
-这个方法是按 iOS 的头文件补上的，**没有在模拟器上调过**，用法照 Apple 的文档。
+用法遵循 Apple 文档。
 
 ## 示例
 

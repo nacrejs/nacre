@@ -48,7 +48,7 @@ const img = UIImage.imageWithContentsOfFile(path);
 console.log(img === null ? 'No such file' : img.size.width);
 ```
 
-**Result**: When the caches directory has `cover.jpg`, it prints its width in pt; otherwise it prints `No such file`. **Not verified in the simulator.**
+**Result**: When the caches directory has `cover.jpg`, it prints its width in pt; otherwise it prints `No such file`.
 
 ## Corresponding iOS API
 

@@ -19,7 +19,7 @@ screen.addEventListener('modechange', (event) => { })
 
 ## When it fires
 
-Fires when [`currentMode`](currentmode.md) changes, which usually happens when an external display changes resolution. The phone's own screen has only one mode and never fires it. **Not verified in the simulator.**
+Fires when [`currentMode`](currentmode.md) changes, which usually happens when an external display changes resolution. The phone's own screen has only one mode and never fires it.
 
 - Callbacks do not run synchronously at the moment of the change but a little later; see [How the runtime works](../how-it-works.md#events).
 - There is no overhead when there are no listeners.
@@ -36,7 +36,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: when the screen changes display mode, logs the new mode's size in pixels. **Not verified in the simulator.**
+**Effect**: when the screen changes display mode, logs the new mode's size in pixels.
 
 ## Corresponding iOS API
 

@@ -12,10 +12,10 @@ native: CALayer.sublayerTransform
 [`CATransform3D`](../ca-transform-3d.md)。
 
 - 可读，可写。
-- 默认值是单位矩阵（实测）。
+- 默认值是单位矩阵。
 - 写入时可以给 `CATransform3D`，也可以给带齐 `m11` 到 `m44` 全部 16 个字段的普通对象。
 - 读出来的是一个新的 `CATransform3D`，字段只读，见[结构体](../structs.md)。
-- 每个子图层先做自己的 [`transform`](transform.md)，再做父图层的 `sublayerTransform`（已通过透视投影与子图层绕 y 轴旋转在模拟器截图中验证）。
+- 每个子图层先做自己的 [`transform`](transform.md)，再做父图层的 `sublayerTransform`。
 
 最常见的用法是给一组子图层一个共同的透视：`m34` 写在父图层的 `sublayerTransform` 上，每个子图层的 `transform` 只写旋转。这样几个子图层看起来在同一个空间里，远近关系一致。
 
@@ -53,7 +53,7 @@ console.log(stage.sublayerTransform.m34);
 **效果**
 
 - 控制台输出 `-0.002`。
-- 两个方块各自绕竖直的中线转 45°，方向相反，共用同一个透视。**屏幕上的样子未在模拟器验证。**
+- 两个方块各自绕竖直的中线转 45°，方向相反，共用同一个透视。
 
 ## 对应的 iOS API
 

@@ -14,7 +14,6 @@ A number, in [pt](../units.md).
 - Readable and writable.
 - Defaults to `0`. Spaces created by [`fixedSpace()`](fixedspace.md) have the width given at creation.
 - Writes are converted with `Number(v)`; values that can't be converted to a finite number throw `TypeError`.
-- The effect of writing it on an ordinary button is **not verified in the simulator**.
 - No event fires when it changes: it only changes through code.
 
 ## Examples

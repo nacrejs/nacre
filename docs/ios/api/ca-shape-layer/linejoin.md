@@ -19,7 +19,6 @@ native: CAShapeLayer.lineJoin
 
 - 可读，可写。
 - 默认值是 `'miter'`。尖角太长时改用 `'bevel'` 的画法，上限由 [`miterLimit`](miterlimit.md) 决定。
-- 画出来的样子**未在模拟器验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ shape.lineWidth = 8;
 shape.lineJoin = 'round';
 ```
 
-**效果**：折线的拐角是圆的。**未在模拟器验证。**
+**效果**：折线的拐角是圆的。
 
 ## 对应的 iOS API
 

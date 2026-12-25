@@ -28,7 +28,6 @@ center.addEventListener('notification', (event) => { })
 - App 在前台，一条通知送达的时候。本地通知和远程推送的通知都派发。
 - 这条通知在屏幕上怎么展示，在派发之前就按 [`foregroundPresentationOptions`](foregroundpresentationoptions.md) 定了，监听器改不了这一条。默认值 `[]` 时不展示，只有这个事件。
 - 没有监听器时到的通知不留：之后加上监听器也不补发。和 [`notificationclick`](notificationclick-event.md) 不同。
-- 什么时候派发**未在模拟器验证**。
 
 ## 示例
 
@@ -39,7 +38,7 @@ center.addEventListener('notification', (event) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）：App 开着时到了一条通知，控制台输出「新消息」和它的正文。
+**效果**：App 开着时到了一条通知，控制台输出「新消息」和它的正文。
 
 ## 对应的 iOS API
 

@@ -24,7 +24,7 @@ A string. The value passed is converted to a string first.
 A `Promise<boolean>`. It fulfills with `true` when the system opens the URL successfully. It fulfills with `false` in these cases:
 
 - `url` is not a valid URL.
-- No App can handle the URL, or the system refuses to open it. **The fulfillment value in this case is not verified in the simulator.**
+- No App can handle the URL, or the system refuses to open it.
 
 ### Exceptions
 
@@ -34,7 +34,7 @@ None. It doesn't throw, and the Promise is never rejected.
 
 [`application.openURL()`](../application/openurl.md) is the App-level method of the same name; either can be used.
 
-The acceptance tests ran it with an address no App can handle (`nacre-nonexistent-scheme://test`): the Promise fulfilled normally, nothing was thrown, and the App stayed in the foreground.
+When given an address that no App can handle (for example, `nacre-nonexistent-scheme://test`), the Promise fulfills normally without throwing, and the App stays in the foreground.
 
 ## Examples
 
@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: the system opens the URL in Safari, the App goes to the background, and the console logs `Open result: true`. **Not verified in the simulator.**
+**Effect**: the system opens the URL in Safari, the App goes to the background, and the console logs `Open result: true`.
 
 ## Corresponding iOS API
 

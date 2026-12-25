@@ -15,8 +15,8 @@ native: "android.content.ClipboardManager#getPrimaryClip"
 - 可写：是。写一个 `ClipData`，它就成了剪贴板上的内容，原来的内容被换掉；写 `null` 或 `undefined` 清空剪贴板。
 - 读到的 `ClipData` 的 [`description.timestamp`](../clip-description/timestamp.md) 是它被放上剪贴板的时刻。
 - 剪贴板上的内容可能是别的 App 放的，也可能被别的 App 换掉；变了时派发 [`primaryclipchange`](primaryclipchange-event.md)。
-- 从 Android 12 起，读到的内容是别的 App 放上去的时，系统在屏幕底部提示用户这个 App 读了剪贴板。**未在真机验证。**
-- App 不在前台、没有焦点时读到 `null`。**未在真机验证。**
+- 从 Android 12 起，读到的内容是别的 App 放上去的时，系统在屏幕底部提示用户这个 App 读了剪贴板。
+- App 不在前台、没有焦点时读到 `null`。
 - 不是视图的属性，任何时候都能读写，不用等页面。
 
 只想知道剪贴板上有没有内容、是什么类型的时，读 [`primaryClipDescription`](primaryclipdescription.md)：它不取内容，用户看不到提示。
@@ -41,7 +41,7 @@ cm.primaryClip = new ClipData({ label: '邀请码', items: [{ text: 'NACRE-2026'
 console.log(cm.primaryClip?.items[0].text);
 ```
 
-**结果**：控制台输出 `NACRE-2026`。在别的 App 里粘贴，得到 `NACRE-2026`，**未在真机验证**。
+**结果**：控制台输出 `NACRE-2026`。在别的 App 里粘贴，得到 `NACRE-2026`。
 
 ### 清空剪贴板
 

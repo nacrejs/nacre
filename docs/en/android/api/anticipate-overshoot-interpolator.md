@@ -30,7 +30,7 @@ console.log(both.getInterpolation(0), both.getInterpolation(1));
 console.log(both.getInterpolation(0.1) < 0, both.getInterpolation(0.9) > 1);
 ```
 
-**Result**: The console prints `0 1`, then `true true`. The second line is **not verified on a device**.
+**Result**: The console prints `0 1`, then `true true`.
 
 ## Corresponding Android API
 

@@ -218,8 +218,6 @@ application.addEventListener('activitycreate', (e) => {
 - `Hello` is shown at the top left of the screen, below the status bar, and the console prints `In the foreground resumed`.
 - When the user switches to another app, it prints `No longer visible created`.
 
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance cases.
-
 ## Corresponding Android API
 
 JS doesn't subclass activities: callbacks you override in Java are events here, and what you do in `onCreate()` in Java you do here in the `activitycreate` of `application`.

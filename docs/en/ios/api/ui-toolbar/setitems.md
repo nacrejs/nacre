@@ -22,7 +22,7 @@ An array of `UIBarButtonItem`, from left to right. `null` is the same as an empt
 
 **`options.animated`**
 
-A boolean, optional. When `true`, newly added items fade in, removed items fade out, and remaining items move to their new positions. When omitted or `false`, the items are replaced immediately, the same as writing [`items`](items.md) directly. How the animation looks is **not verified in the simulator**.
+A boolean, optional. When `true`, newly added items fade in, removed items fade out, and remaining items move to their new positions. When omitted or `false`, the items are replaced immediately, the same as writing [`items`](items.md) directly.
 
 ### Return value
 

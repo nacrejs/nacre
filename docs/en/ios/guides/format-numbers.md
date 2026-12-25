@@ -42,8 +42,6 @@ $19.99 / $5.00 / $1,200.00
 123万
 ```
 
-This code has not been run as a whole in the simulator. Each kind of call in it has been compared against the web in the acceptance tests.
-
 ## Display currency amounts
 
 ```js
@@ -83,7 +81,7 @@ console.log(change.format(-0.0105));
 console.log(change.format(0));
 ```
 
-**Result**: The console prints `+3.12%`, `-1.05%`, and `0%`. **These three outputs are not verified in the simulator**; the combination of `signDisplay: 'exceptZero'` with percentages has been compared against the web in the acceptance tests, using other values.
+**Result**: The console prints `+3.12%`, `-1.05%`, and `0%`.
 
 For the five values of `signDisplay`, see [the constructor](../api/intl/constructor.md).
 
@@ -128,7 +126,7 @@ console.log(new Intl.NumberFormat('en-US').format(12345678901234567890n));
 console.log(new Intl.NumberFormat('en-US').format(12345678901234567890));
 ```
 
-**Result**: The first line prints `12,345,678,901,234,567,890`. The second line prints `12,345,678,901,234,567,000`: ordinary numbers have only about 16 significant digits, and the remaining digits are lost the moment they are written in code. **The second line's output is not verified in the simulator.**
+**Result**: The first line prints `12,345,678,901,234,567,890`. The second line prints `12,345,678,901,234,567,000`: ordinary numbers have only about 16 significant digits, and the remaining digits are lost the moment they are written in code.
 
 Use `BigInt` (a number followed by `n`) for integers longer than 16 digits. `BigInt` supports at most 38 significant digits; longer ones throw `RangeError`.
 

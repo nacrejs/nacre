@@ -77,8 +77,6 @@ status: partial
 
 同一时刻，一个场景里最多有一个窗口是 key window：键盘输入等不带位置的输入事件交给它。触摸事件有位置，交给手指所在的窗口，和 key window 无关。
 
-以上是 iOS 的规则。验收用例只有一个窗口，多个窗口之间的输入分配**未在模拟器验证**。
-
 - 只有一个窗口的 App，调一次 `makeKeyAndVisible()` 就够了，之后不用再管。
 - 有多个窗口时，用 `makeKeyWindow()` 指定哪一个是 key window。
 - 读 `isKeyWindow` 知道某个窗口当前是不是。它变化时派发 `becomekey` 或 `resignkey`。

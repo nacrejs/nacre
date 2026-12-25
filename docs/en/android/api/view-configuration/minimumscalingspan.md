@@ -15,7 +15,7 @@ A number, in [dp](../units.md).
 - Writable: no. Assigning to it throws `TypeError`.
 - It is a value in a snapshot read from [`activity.viewConfiguration`](../activity/viewconfiguration.md) and doesn't change once read. Reading `activity.viewConfiguration` after the activity is destroyed gives the values as they were when it was destroyed.
 - The system stores it in whole pixels, so after conversion to dp it can have a fractional part.
-- On a Pixel 6 (Android 17) it is about `165.7`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is about `165.7`.
 
 ## Examples
 

@@ -20,7 +20,6 @@ application.addEventListener('contentsizecategorychange', (event) => { })
 ## When it fires
 
 - When the user changes the text size in Settings.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('contentsizecategorychange', () => {
 });
 ```
 
-**Effect**: prints the new level after the user changes the system text size. **Not verified in the simulator.**
+**Effect**: prints the new level after the user changes the system text size.
 
 ## Corresponding iOS API
 

@@ -27,12 +27,12 @@ view.addEventListener('touchstart', (event) => { })
 ## 什么时候派发
 
 - 第一根手指按到视图上时。
-- 已经有手指按着、又有一根手指按下时，也派发一次，`actionIndex` 指向新按下的那根。**未在真机验证。**
+- 已经有手指按着、又有一根手指按下时，也派发一次，`actionIndex` 指向新按下的那根。
 - 系统处理完这次按下之后，运行时在下一轮派发，不在系统处理触摸的那一刻派发。
 
 **听着就拿下整段手势**：视图上有 `touchstart`、[`touchmove`](touchmove-event.md)、[`touchend`](touchend-event.md)、[`touchcancel`](touchcancel-event.md) 任何一种监听器（或者挂着有监听器的 [`GestureDetector`](../gesture-detector.md)、[`ScaleGestureDetector`](../scale-gesture-detector.md)），手指按下时这个视图就拿下这一次手势：
 
-- 之后的 `touchmove`、`touchend` 都给它。手指移出视图之后也给它，这一点**未在真机验证**。
+- 之后的 `touchmove`、`touchend` 都给它。手指移出视图之后也给它。
 - 它的父视图收不到这一次手势的触摸事件。触摸事件不往上传。
 - 它自己的 [`click`](click-event.md)、[`longclick`](longclick-event.md) 和按下态照常。
 - 视图不必能点：只听触摸事件的视图也拿下整段手势。

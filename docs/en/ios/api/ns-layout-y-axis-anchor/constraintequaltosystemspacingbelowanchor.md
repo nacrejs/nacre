@@ -7,7 +7,7 @@ native: "-[NSLayoutYAxisAnchor constraintEqualToSystemSpacingBelowAnchor:multipl
 
 The **`constraintEqualToSystemSpacingBelowAnchor()`** method creates a constraint: this anchor is below `other`, and the distance between them is equal to the system standard spacing multiplied by `multiplier`.
 
-The standard spacing is a spacing defined by the system, not a specific number. The system decides its value, depending on what is at each end; between two views, it measured `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1 (values between other kinds of ends are **not verified in the simulator**).
+The standard spacing is a spacing defined by the system, not a specific number. The system decides its value, depending on what is at each end; between two views, it measured `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1.
 
 ## Syntax
 

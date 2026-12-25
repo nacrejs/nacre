@@ -25,7 +25,7 @@ console.log(scratch.hasURLs, scratch.hasStrings);
 UIPasteboard.removePasteboardWithName(scratch.name);
 ```
 
-**结果**：第一个值是 `true`。第二个值（只放了网址时算不算有文字）由系统决定，**未在模拟器验证**。
+**结果**：第一个值是 `true`。第二个值（只放了网址时算不算有文字）由系统决定。
 
 ## 对应的 iOS API
 

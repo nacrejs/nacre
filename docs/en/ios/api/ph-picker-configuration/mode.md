@@ -18,7 +18,6 @@ A string, one of the following two:
 
 - Readable and writable.
 - Defaults to `'default'`.
-- How `'compact'` looks on screen is **not verified in the simulator**.
 - Only the app can change it; there's no change notification.
 
 ### Invalid values

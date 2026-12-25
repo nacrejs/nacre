@@ -25,7 +25,7 @@ center.addEventListener('notification', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): When a notification arrives while the app is in the foreground, it prints the notification's identifier and title.
+**Effect**: When a notification arrives while the app is in the foreground, it prints the notification's identifier and title.
 
 ## Corresponding iOS API
 

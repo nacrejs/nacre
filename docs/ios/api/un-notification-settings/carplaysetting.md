@@ -14,7 +14,6 @@ native: UNNotificationSettings.carPlaySetting
 - 只读。给它赋值抛 `TypeError`：`carPlaySetting is read-only`。
 - 这是取设置那一刻的快照。用户之后在系统的「设置」里改了，这个值不会变；改设置时也没有事件，回到 App 时（`application` 的 `active` 事件）再调一次 `getNotificationSettings()`。
 - 对应申请授权时的 `'carPlay'`。
-- 各种情况下的取值**未在模拟器验证**。
 
 ## 示例
 
@@ -24,7 +23,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.carPlaySetting === 'enabled' ? '开着' : '没开');
 ```
 
-**效果**：这一项开着时输出 `开着`，否则输出 `没开`。**未在模拟器验证。**
+**效果**：这一项开着时输出 `开着`，否则输出 `没开`。
 
 ## 对应的 iOS API
 

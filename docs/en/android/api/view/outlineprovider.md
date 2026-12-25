@@ -21,8 +21,7 @@ One of the strings below:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `'background'`. For all views.
-- With `'background'`, a view with no background can't cast a shadow; when you don't want to add a background but want a shadow, use `'bounds'`. This is **not verified on a device**.
-- The effect of each value on the screen is **not verified on a device**.
+- With `'background'`, a view with no background can't cast a shadow; when you don't want to add a background but want a shadow, use `'bounds'`.
 
 ### Invalid values
 
@@ -46,7 +45,7 @@ avatar.clipToOutline = true;
 console.log(avatar.outlineProvider);
 ```
 
-**Result**: The console prints `background`. After it is put in an activity, the image of `avatar` is clipped to a circle. **Not verified on a device.**
+**Result**: The console prints `background`. After it is put in an activity, the image of `avatar` is clipped to a circle.
 
 ```js
 const panel = new LinearLayout();
@@ -54,7 +53,7 @@ panel.elevation = 6;
 panel.outlineProvider = 'bounds';
 ```
 
-**Effect**: `panel` has no background, and still casts a shadow from its own rectangular area. **Not verified on a device.**
+**Effect**: `panel` has no background, and still casts a shadow from its own rectangular area.
 
 ## Corresponding Android API
 

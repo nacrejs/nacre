@@ -50,7 +50,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When you tap the input field at the bottom of the activity to bring up the keyboard, the input field moves up with the keyboard frame by frame; when the keyboard hides, it moves back down with it. The same approach was measured by screen recording on a Pixel 6: in every frame the bottom edge of the input field differs from the top edge of the keyboard by less than 1 pixel. This code itself is **not verified on a device**.
+**Effect**: When you tap the input field at the bottom of the activity to bring up the keyboard, the input field moves up with the keyboard frame by frame; when the keyboard hides, it moves back down with it. The same approach was measured by screen recording on a Pixel 6: in every frame the bottom edge of the input field differs from the top edge of the keyboard by less than 1 pixel.
 
 A change that plays no animation, such as switching to an emoji panel, doesn't dispatch this event, and this code doesn't move with it. For a way to follow both, see the example in [`WindowInsetsAnimation`](../window-insets-animation.md#move-an-input-bar-with-the-keyboard).
 

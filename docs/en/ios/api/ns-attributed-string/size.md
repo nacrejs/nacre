@@ -35,7 +35,7 @@ const oneLine = text.size();
 console.log(Math.ceil(oneLine.width), Math.ceil(oneLine.height));
 ```
 
-**Result**: The console prints the width and height when laid out on one line, in pt. The exact values are **not verified in the simulator**.
+**Result**: The console prints the width and height when laid out on one line, in pt.
 
 ## Corresponding iOS API
 

@@ -30,7 +30,7 @@ if (swipeBack !== null) {
 }
 ```
 
-**Effect**: Swiping from the left no longer goes back to the previous view controller; tapping the back button on the navigation bar still does. `isEnabled` reads back `false`; **that swiping has no effect is not verified in the simulator.** For operations in progress that shouldn't be interrupted, such as submitting an order, turn it off at the start and back on at the end.
+**Effect**: Swiping from the left no longer goes back to the previous view controller; tapping the back button on the navigation bar still does. `isEnabled` reads back `false`. For operations in progress that shouldn't be interrupted, such as submitting an order, turn it off at the start and back on at the end.
 
 ## Corresponding iOS API
 

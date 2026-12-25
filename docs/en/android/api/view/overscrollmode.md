@@ -22,7 +22,6 @@ One of the following strings:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `'ifContentScrolls'`.
-- How it looks on screen after setting it to `'never'` is **not verified on a device**.
 
 ### Invalid values
 
@@ -39,7 +38,7 @@ const scroller = new ScrollView();
 scroller.overScrollMode = 'never';
 ```
 
-**Effect**: After `scroller` is in an activity, pulling further after scrolling to the top or bottom doesn't stretch the content. **Not verified on a device.**
+**Effect**: After `scroller` is in an activity, pulling further after scrolling to the top or bottom doesn't stretch the content.
 
 ## Corresponding Android API
 

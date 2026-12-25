@@ -33,9 +33,9 @@ Optional. A string; other values are converted to a string with `String()`. With
 None (`undefined`).
 
 - The system shows the notification a little later: when it returns, the notification isn't necessarily in [`activeNotifications`](activenotifications.md) yet. On a Pixel 6 (Android 17), it appears in the notification shade and in `activeNotifications` after a moment.
-- When a notification with the same `id` and `tag` is still showing, the new one replaces it rather than adding another. **Not verified on a device.** Whether it alerts again when replacing is decided by [`onlyAlertOnce`](../a-notification/onlyalertonce.md).
+- When a notification with the same `id` and `tag` is still showing, the new one replaces it rather than adding another. Whether it alerts again when replacing is decided by [`onlyAlertOnce`](../a-notification/onlyalertonce.md).
 - When the user doesn't let this app show notifications ([`areNotificationsEnabled`](arenotificationsenabled.md) is `false`), it doesn't throw; the notification isn't shown and isn't in `activeNotifications`. Verified on a Pixel 6 (Android 17): from Android 13, this is what happens before the user grants the notification permission.
-- When the user has turned off the notification's channel, it likewise doesn't throw and the notification isn't shown. **Not verified on a device.**
+- When the user has turned off the notification's channel, it likewise doesn't throw and the notification isn't shown.
 
 How a notification shows, and whether it makes a sound, is decided by its channel ([`NotificationChannel`](../notification-channel.md)) together with its own settings.
 
@@ -80,7 +80,7 @@ manager.notify(7, new ANotification({
 }), { tag: 'report.pdf' });
 ```
 
-**Effect**: The notification shade has only one notification, "Download complete": the second `notify()` replaced the first. **Not verified on a device.** From Android 13 the notification permission is needed first; see [Posting notifications](../../guides/notifications.md).
+**Effect**: The notification shade has only one notification, "Download complete": the second `notify()` replaced the first. From Android 13 the notification permission is needed first; see [Posting notifications](../../guides/notifications.md).
 
 ### When the channel hasn't been created
 

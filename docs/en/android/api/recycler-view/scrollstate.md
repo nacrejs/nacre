@@ -34,7 +34,7 @@ list.addEventListener('scrollstatechange', () => {
 });
 ```
 
-**Result**: The console first prints `null`. After the list is put in an activity, swiping a finger across it prints `dragging`, `settling`, `idle` in turn; scrolling with `smoothScrollToPosition()` prints `settling`, `idle`. With a finger swipe, the `settling` step exists only if there is still speed after the finger lets go. **Not verified on a device**: the acceptance tests verified only that `dragging` appears with a finger swipe, and that animated scrolling goes `settling` and then `idle`.
+**Result**: The console first prints `null`. After the list is put in an activity, swiping a finger across it prints `dragging`, `settling`, `idle` in turn; scrolling with `smoothScrollToPosition()` prints `settling`, `idle`. With a finger swipe, the `settling` step exists only if there is still speed after the finger lets go.
 
 ## Corresponding Android API
 

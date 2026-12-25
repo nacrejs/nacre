@@ -32,7 +32,6 @@ move(from, to)
 - 移好之后 `from` 不在了，内容在 `to`。
 - **不覆盖**：`to` 上已经有东西时被拒绝，`name` 是 `'InvalidModificationError'`，两边都不变。要替换，先 [`remove()`](remove.md) 掉 `to`。
 - `from` 或 `to` 在 [`assets`](assets.md) 里时被拒绝，`name` 是 `'NoModificationAllowedError'`，`assets` 里的文件还在。要把 `assets` 里的东西拿出来，用 [`copy()`](copy.md)。
-- 移动一个目录**未在真机验证**。
 - 其他失败的情况见[出错时得到什么](../file-system.md#出错时得到什么)。
 
 ### 异常

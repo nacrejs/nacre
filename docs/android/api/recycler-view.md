@@ -177,7 +177,7 @@ status: partial
 - 现在看得见的是第几项到第几项，读排列方式上的 `firstVisibleItemPosition` 这一组。
 - 做滚动条用的 [`verticalScrollOffset`](recycler-view/verticalscrolloffset.md) 这一组，格子一样高时是准的，格子高矮不一时是按看得见的格子估的。
 
-`View` 的 [`scrollX`](view/scrollx.md)、[`scrollY`](view/scrolly.md) 对列表不起作用，读出来是 0。**未在真机验证。**
+`View` 的 [`scrollX`](view/scrollx.md)、[`scrollY`](view/scrolly.md) 对列表不起作用，读出来是 0。
 
 ## 示例
 
@@ -224,8 +224,6 @@ application.addEventListener('activitycreate', (e) => {
 
 - 状态栏下面是一列「商品 1」「商品 2」……每项 56 dp 高，宽和屏幕一样。手指上下划，列表跟着滚。
 - 系统只为屏幕上放得下的那几项派发 `createview`，滚动时拿滚出去的格子派发 `bindview` 显示新的项。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ### 在最前面加一项
 

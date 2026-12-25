@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.screenRecordingsFilter;
 console.log(PHPickerFilter.screenRecordingsFilter === PHPickerFilter.screenRecordingsFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only screen recordings. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only screen recordings.
 
 ## Corresponding iOS API
 

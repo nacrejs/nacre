@@ -44,7 +44,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：`content` 铺满页面，`fab` 是一个 56 × 56 dp 的蓝色方块，叠在它上面、离右下角 16 dp。后加的盖在先加的上面。屏幕上的样子**未在真机验证**；方块离屏幕底边的距离还要算上系统导航栏，见[避开系统栏和刘海](../../guides/window-insets.md)。
+**效果**：`content` 铺满页面，`fab` 是一个 56 × 56 dp 的蓝色方块，叠在它上面、离右下角 16 dp。后加的盖在先加的上面。方块离屏幕底边的距离还要算上系统导航栏，见[避开系统栏和刘海](../../guides/window-insets.md)。
 
 ## 对应的 Android API
 

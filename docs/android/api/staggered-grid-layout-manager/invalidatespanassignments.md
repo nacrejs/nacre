@@ -35,8 +35,6 @@ Failed to execute 'invalidateSpanAssignments' on 'StaggeredGridLayoutManager': i
 
 瀑布流记着每一项上次分到了哪一列，滚走再滚回来时还放回原来那一列。项的大小变了之后，调它让瀑布流按新的大小重新分。
 
-重新分配之后屏幕上的效果**未在真机验证**，验收只验了用着它的列表在页面上时调用不抛。
-
 ## 示例
 
 ```js
@@ -67,7 +65,7 @@ function sizesChanged(ids) {
 sizesChanged(['b']);
 ```
 
-**效果**：`b` 在原来的格子上重新派发 `bindview`；`list` 在页面上时，下次排版按新的大小重新分配每一项在哪一列。**未在真机验证。**
+**效果**：`b` 在原来的格子上重新派发 `bindview`；`list` 在页面上时，下次排版按新的大小重新分配每一项在哪一列。
 
 ## 对应的 Android API
 

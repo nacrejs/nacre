@@ -20,11 +20,11 @@ A boolean.
 - Defaults to `false` (measured).
 - Converted with `Boolean()` on write.
 - No event fires when it changes: only code changes it.
-- The acceptance tests change it while paused, then call [`startAnimation()`](startanimation.md) or [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md). The effect of changing it while the animation is moving is **not verified in the simulator**.
+- You can change it while paused, then call [`startAnimation()`](startanimation.md) or [`continueAnimationWithTimingParameters()`](continueanimationwithtimingparameters.md).
 
 ### Invalid values
 
-When the system refuses the write, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` (for example, writing it on a running animator with `isInterruptible = false` throws this error, measured; other refused states are **not individually verified in the simulator**).
+When the system refuses the write, it throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'` (for example, writing it on a running animator with `isInterruptible = false` throws this error, measured).
 
 ## Examples
 

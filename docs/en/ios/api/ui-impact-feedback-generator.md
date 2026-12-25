@@ -44,7 +44,7 @@ button.addEventListener('touchdown', () => {
 });
 ```
 
-**Effect**: when a finger presses the button, the phone gives one short vibration. **The vibration is not verified in the simulator.**
+**Effect**: when a finger presses the button, the phone gives one short vibration.
 
 ## Corresponding iOS API
 

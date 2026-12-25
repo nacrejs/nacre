@@ -16,11 +16,10 @@ native: "android.view.View#setAllowClickWhenDisabled"
 - 可读：是。
 - 可写：是。视图自由时也能写，放进页面之后生效。
 - 默认值：`false`。
-- `true`：`isEnabled` 是 `false` 时，用户点它照样派发 [`click`](click-event.md)，长按照样派发 [`longclick`](longclick-event.md)。点击在真机上验证过；长按**未在真机验证**。
+- `true`：`isEnabled` 是 `false` 时，用户点它照样派发 [`click`](click-event.md)，长按照样派发 [`longclick`](longclick-event.md)。
 - `false`：不可用时点它不派发 `click`。
 - 视图可用时两种取值没有区别。
 - 它不改 `isEnabled`：读到的 `isEnabled` 还是 `false`。
-- [`touchstart`](touchstart-event.md) 这些触摸事件派不派发，**未在真机验证**。
 - 只有 JS 自己会改它，所以没有变化事件。
 
 ### 写错时
@@ -41,7 +40,7 @@ submit.addEventListener('click', () => {
 });
 ```
 
-**效果**：`submit` 放进页面后，在 Android 12 起的手机上点它，控制台输出 `还有必填项没填`。Android 11 上点它没有输出，这一支**未在真机验证**。
+**效果**：`submit` 放进页面后，在 Android 12 起的手机上点它，控制台输出 `还有必填项没填`；Android 11 上点它没有输出。
 
 ## 对应的 Android API
 

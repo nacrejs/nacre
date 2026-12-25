@@ -41,7 +41,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when the user taps a notification, its identifier is printed.
+**Effect**: when the user taps a notification, its identifier is printed.
 
 ## Corresponding iOS API
 

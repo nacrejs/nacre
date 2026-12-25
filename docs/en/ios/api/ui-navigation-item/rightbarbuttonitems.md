@@ -14,7 +14,7 @@ An array of [`UIBarButtonItem`](../ui-bar-button-item.md).
 - Readable and writable.
 - The default is an empty array. Writing an empty array removes all buttons.
 - What you read is a snapshot at that moment. `push`ing into the array does not change the navigation bar; assign the whole array. Each element read is the same object that was put in.
-- The first item is rightmost, and the rest are arranged to the left in order. **The order is not verified in the simulator.**
+- The first item is rightmost, and the rest are arranged to the left in order.
 - No event fires when it changes: only code changes it.
 
 ### Invalid values

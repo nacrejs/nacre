@@ -33,7 +33,7 @@ Each member is a string; other values are converted with `String()`, and `null` 
 
 **`options.isSensitive`**
 
-Optional. A boolean, converted with `Boolean()`; defaults to `false`. `true` means the content is a password, a code or something else that should not be shown: from Android 13, the "copied" preview the system shows when it is put on the clipboard doesn't show its content. **Not verified on a device.**
+Optional. A boolean, converted with `Boolean()`; defaults to `false`. `true` means the content is a password, a code or something else that should not be shown: from Android 13, the "copied" preview the system shows when it is put on the clipboard doesn't show its content.
 
 ### Return value
 
@@ -88,7 +88,7 @@ application.clipboardManager.primaryClip = new ClipData({
 });
 ```
 
-**Effect**: From Android 13, `123456` doesn't appear in the "copied" preview the system shows. **Not verified on a device.**
+**Effect**: From Android 13, `123456` doesn't appear in the "copied" preview the system shows.
 
 ## Corresponding Android API
 

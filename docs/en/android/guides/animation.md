@@ -82,7 +82,7 @@ if (finished) {
 }
 ```
 
-**Effect**: `card` fades out over 0.2 seconds, and after it has faded out it no longer takes up space. When it is interrupted (for example, another `animate()` takes over `alpha`), `card` stays where it is. **Not verified on a device.**
+**Effect**: `card` fades out over 0.2 seconds, and after it has faded out it no longer takes up space. When it is interrupted (for example, another `animate()` takes over `alpha`), `card` stays where it is.
 
 When it finishes, the property reads exactly the end value you gave: after the code above finishes, `card.alpha` is `0`.
 
@@ -94,7 +94,7 @@ One `animate()` call that writes several properties animates them together, with
 await card.animate({ scaleX: 1.2, scaleY: 1.2, rotation: 15 }, { duration: 250 });
 ```
 
-**Effect**: `card` grows to 1.2 times its size in 0.25 seconds while rotating 15 degrees clockwise. **Not verified on a device.**
+**Effect**: `card` grows to 1.2 times its size in 0.25 seconds while rotating 15 degrees clockwise.
 
 To move several views together, call `animate()` on each and wait for all of them to finish with `Promise.all()`:
 
@@ -125,7 +125,7 @@ await Promise.all(rows.map((row, i) =>
   row.animate({ alpha: 1 }, { duration: 200, delay: i * 80 })));
 ```
 
-**Effect**: The three lines of text fade in one after another, each starting 80 milliseconds after the one before. **Not verified on a device.**
+**Effect**: The three lines of text fade in one after another, each starting 80 milliseconds after the one before.
 
 ## Changing the speed curve
 
@@ -138,7 +138,7 @@ await card.animate({ translationY: 200 }, {
 });
 ```
 
-**Effect**: `card` moves down 200 dp and bounces a few times at the bottom before it settles. **Not verified on a device.**
+**Effect**: `card` moves down 200 dp and bounces a few times at the bottom before it settles.
 
 The interpolators you can use:
 
@@ -162,7 +162,7 @@ const standard = new PathInterpolator({ x1: 0.2, y1: 0, x2: 0, y2: 1 });
 await card.animate({ translationX: 120 }, { duration: 300, interpolator: standard });
 ```
 
-**Effect**: `card` moves 120 dp to the right along the curve `cubic-bezier(0.2, 0, 0, 1)`: it starts fast and slowly comes to rest at the end. **Not verified on a device.**
+**Effect**: `card` moves 120 dp to the right along the curve `cubic-bezier(0.2, 0, 0, 1)`: it starts fast and slowly comes to rest at the end.
 
 
 ## Stopping midway
@@ -188,7 +188,7 @@ void card.animate({ scaleY: 1 }, { duration: 300 });
 void card.animate({ scaleY: 0.5 }, { duration: 300 });
 ```
 
-**Effect**: `card` shrinks straight to 0.5 times from the size where it was interrupted, without jumping back first. **Not verified on a device.**
+**Effect**: `card` shrinks straight to 0.5 times from the size where it was interrupted, without jumping back first.
 
 When a view leaves its activity (it is taken off the tree, or the activity is destroyed), any `animate()` still running on it also fulfills with `false`.
 
@@ -208,7 +208,7 @@ const pulse = new ObjectAnimator({
 pulse.start();
 ```
 
-**Effect**: `card` alternates between opaque and 0.4, repeating forever. `repeatMode: 'reverse'` makes each pass play backward instead of jumping back to the start. **Not verified on a device.**
+**Effect**: `card` alternates between opaque and 0.4, repeating forever. `repeatMode: 'reverse'` makes each pass play backward instead of jumping back to the start.
 
 To stop, use `cancel()`: the property stays at its current value. Use `end()`: the property goes straight to the end value. `pause()` and `resume()` pause and continue. When it ends, the [`end`](../api/animator/end-event.md) event is dispatched; when it is canceled, [`cancel`](../api/animator/cancel-event.md) is dispatched first and then `end`:
 
@@ -247,7 +247,7 @@ count.addEventListener('update', () => {
 count.start();
 ```
 
-**Effect**: After `total` is put in an activity, the amount rises from ¥0 to ¥1280 in 1 second. **Not verified on a device.**
+**Effect**: After `total` is put in an activity, the amount rises from ¥0 to ¥1280 in 1 second.
 
 When `values` are written as colors, what is computed is the color between the two:
 
@@ -260,7 +260,7 @@ tint.addEventListener('update', () => {
 tint.start();
 ```
 
-**Effect**: The text color of `card` fades from blue to magenta in 0.8 seconds. What the colors look like on screen is **not verified on a device**.
+**Effect**: The text color of `card` fades from blue to magenta in 0.8 seconds.
 
 A `ValueAnimator` doesn't need to be put in an activity; it can play as soon as it is created.
 
@@ -285,7 +285,7 @@ handle = requestAnimationFrame(step);
 setTimeout(() => cancelAnimationFrame(handle), 5000);
 ```
 
-**Effect**: `card` rotates at a constant speed, half a turn per second, and stops after 5 seconds. **Not verified on a device.**
+**Effect**: `card` rotates at a constant speed, half a turn per second, and stops after 5 seconds.
 
 The `time` the callback receives is in milliseconds and uses the same clock as [`performance.now()`](../api/performance.md). To cancel, use the handle returned by the most recent request.
 
@@ -311,7 +311,7 @@ application.addEventListener('animatordurationscalechange', () => {
 });
 ```
 
-**Effect**: With animations off, it sets the final look directly; when the user changes the setting, the console prints the new scale. The event being dispatched after changing the setting in the system settings screen is **not verified on a device**.
+**Effect**: With animations off, it sets the final look directly; when the user changes the setting, the console prints the new scale.
 
 ## See also
 

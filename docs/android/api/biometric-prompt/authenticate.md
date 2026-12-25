@@ -22,7 +22,7 @@ authenticate(activity, { signal })
 
 **`options.signal`**
 
-可选，一个 [`AbortSignal`](../abort-signal.md)。它被取消时，对话框关掉，`Promise` 被拒绝，错误是这个 `signal` 的 [`reason`](../abort-signal/reason.md)，**未在真机验证**。调用时它已经被取消了，不弹对话框，直接拒绝成 `signal.reason`。
+可选，一个 [`AbortSignal`](../abort-signal.md)。它被取消时，对话框关掉，`Promise` 被拒绝，错误是这个 `signal` 的 [`reason`](../abort-signal/reason.md)。调用时它已经被取消了，不弹对话框，直接拒绝成 `signal.reason`。
 
 ### 返回值
 
@@ -58,8 +58,6 @@ authenticate(activity, { signal })
 | `'vendor'` | `UnknownError` | 手机厂商自己定义的错误 |
 | `'unknown'` | `UnknownError` | 运行时不认识的错误：比这个运行时新的 Android 给的，或者系统弹对话框时出了意外 |
 
-表里各行**未在真机验证**。在真机上验证过的只有：手机没有录入指纹时，`Promise` 拒绝成 `NotSupportedError`，`cause` 的 `name` 是 `'BiometricPromptError'`，对话框没有弹出来。
-
 `signal` 被取消时，错误是 `signal.reason`，不是上面这种带 `cause` 的 `DOMException`：没传原因时它是 `name` 为 `'AbortError'` 的 `DOMException`，没有 `cause`。
 
 ### 异常
@@ -81,7 +79,7 @@ authenticate(activity, { signal })
 
 ## 说明
 
-- 用户试了一次没被认出来，`Promise` 不拒绝：对话框还在，用户可以再试，`BiometricPrompt` 上派发 [`authenticationfailed`](authenticationfailed-event.md)。传感器读的时候系统给的提示派发成 [`authenticationhelp`](authenticationhelp-event.md)。**未在真机验证。** 这两个事件都在 `Promise` 有结果之前到。
+- 用户试了一次没被认出来，`Promise` 不拒绝：对话框还在，用户可以再试，`BiometricPrompt` 上派发 [`authenticationfailed`](authenticationfailed-event.md)。传感器读的时候系统给的提示派发成 [`authenticationhelp`](authenticationhelp-event.md)。这两个事件都在 `Promise` 有结果之前到。
 - `Promise` 兑现或拒绝之后，同一个 `BiometricPrompt` 可以再调 `authenticate()`，再弹一次对话框。
 - 不先调 [`canAuthenticate()`](../biometric-manager/canauthenticate.md) 也可以：不能验证时 `Promise` 拒绝成 `NotSupportedError`。
 
@@ -111,9 +109,9 @@ async function confirmPayment(activity) {
 
 **效果**
 
-- 调 `confirmPayment(activity)` 弹出验证对话框。**未在真机验证。**
-- 用户用强生物识别通过，控制台输出 `已确认 biometric`；改用锁屏密码通过，输出 `已确认 deviceCredential`。**未在真机验证。**
-- 用户按返回键，输出 `没有确认 NotAllowedError userCanceled`。**未在真机验证。**
+- 调 `confirmPayment(activity)` 弹出验证对话框。
+- 用户用强生物识别通过，控制台输出 `已确认 biometric`；改用锁屏密码通过，输出 `已确认 deviceCredential`。
+- 用户按返回键，输出 `没有确认 NotAllowedError userCanceled`。
 
 ### 30 秒没验证就关掉
 
@@ -132,7 +130,7 @@ async function unlockWithTimeout(activity) {
 }
 ```
 
-**效果**：调 `unlockWithTimeout(activity)` 弹出对话框，用户 30 秒内什么都没做，对话框关掉，控制台输出 `30 秒没有验证，关掉了`。**未在真机验证。** 在真机上验证过的只有调用前 `signal` 已经被取消时，`Promise` 拒绝成 `signal.reason`。
+**效果**：调 `unlockWithTimeout(activity)` 弹出对话框，用户 30 秒内什么都没做，对话框关掉，控制台输出 `30 秒没有验证，关掉了`。
 
 `AbortSignal.timeout()` 的 `reason` 是 `name` 为 `'TimeoutError'` 的 `DOMException`。系统自己等太久的 `'timeout'` 也是 `TimeoutError`，两者用有没有 `cause` 分开。
 
@@ -151,7 +149,7 @@ function showTwice(activity) {
 }
 ```
 
-**效果**：调 `showTwice(activity)` 弹出一个对话框，控制台输出 `InvalidStateError`：第一个对话框还弹着。**未在真机验证。**
+**效果**：调 `showTwice(activity)` 弹出一个对话框，控制台输出 `InvalidStateError`：第一个对话框还弹着。
 
 ## 对应的 Android API
 

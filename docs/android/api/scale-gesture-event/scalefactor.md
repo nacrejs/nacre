@@ -14,7 +14,7 @@ native: "android.view.ScaleGestureDetector#getScaleFactor"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 每一步都相对上一步。把从 `scalebegin` 起每一步的 `scaleFactor` 乘起来，是从开始缩放到现在的总倍数。
-- 两根手指缩放时，大约是 `currentSpan / previousSpan`。**未在真机验证。**
+- 两根手指缩放时，大约是 `currentSpan / previousSpan`。
 - 快速缩放时往下拖大于 1，往上拖小于 1。它不是两次距离之比，`currentSpan`、`previousSpan` 推不出它。在 Pixel 6（Android 17）上，点一下、第二下按住往下拖 300 像素，最后一个 `scale` 的 `scaleFactor` 是 1.0145。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `1`。
 

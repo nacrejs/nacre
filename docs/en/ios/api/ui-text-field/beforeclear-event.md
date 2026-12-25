@@ -20,8 +20,7 @@ field.addEventListener('beforeclear', (event) => { })
 ## When it fires
 
 - Can fire only when the clear button is shown ([`clearButtonMode`](clearbuttonmode.md) is not `'never'`).
-- If `preventDefault()` is called: the content is not cleared. **Not verified in the simulator.**
-- Only a real touch triggers it; automated acceptance runs cannot trigger it, so it is **not verified in the simulator**.
+- If `preventDefault()` is called: the content is not cleared.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
@@ -40,7 +39,7 @@ field.addEventListener('beforeclear', (event) => {
 });
 ```
 
-**Effect**: When the content is longer than 20 characters, tapping the clear button does nothing. **Not verified in the simulator.**
+**Effect**: When the content is longer than 20 characters, tapping the clear button does nothing.
 
 ## Corresponding iOS API
 

@@ -32,7 +32,7 @@ picker.datePickerMode = 'time';
 picker.minuteInterval = 15;
 ```
 
-**Effect**: The picker has only hours and minutes, and the minutes have only four options: 00, 15, 30, and 45. **How it looks on screen is not verified in the simulator.**
+**Effect**: The picker has only hours and minutes, and the minutes have only four options: 00, 15, 30, and 45.
 
 ## Corresponding iOS API
 

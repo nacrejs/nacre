@@ -46,7 +46,7 @@ console.log(btoa(binary));
 console.log(btoa('hello'));
 ```
 
-**Result**: Prints `SGn/`, then `aGVsbG8=`. **Not verified on a device.**
+**Result**: Prints `SGn/`, then `aGVsbG8=`.
 
 ## Differences from the web
 

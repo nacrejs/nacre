@@ -19,7 +19,7 @@ native: "android.widget.TextView#setImeHintLocales"
 - 输入框有焦点时写它，输入框重新开始一次输入，键盘马上拿到新的语言，不用等下次拿到焦点。
 - 数组里的每一项先用 `String()` 转成字符串。只查标签的写法，不查这种语言存不存在，写法和 [`textLocales`](../text-view/textlocales.md) 一样：用 `-` 隔开的几段，第一段是 2 到 8 个字母，后面每段是 1 到 8 个字母或数字。
 - 只有 `EditText` 有这个属性，`TextView` 上没有。
-- 键盘照不照做，由用户装的输入法决定，**未在真机验证**。
+- 键盘照不照做，由用户装的输入法决定。
 
 ### 写错时
 
@@ -42,7 +42,7 @@ address.imeHintLocales = ['fr-FR'];
 console.log(JSON.stringify(address.imeHintLocales));
 ```
 
-**结果**：控制台输出 `["fr-FR"]`。用户点这个输入框时，装了法语的键盘切到法语。**未在真机验证。**
+**结果**：控制台输出 `["fr-FR"]`。用户点这个输入框时，装了法语的键盘切到法语。
 
 ## 对应的 Android API
 

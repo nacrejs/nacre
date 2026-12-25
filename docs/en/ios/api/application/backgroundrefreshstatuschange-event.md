@@ -20,7 +20,6 @@ application.addEventListener('backgroundrefreshstatuschange', (event) => { })
 ## When it fires
 
 - When the user changes this app's background refresh setting in Settings.
-- Firing of this event is **not verified in the simulator**.
 
 ## Examples
 
@@ -30,7 +29,7 @@ application.addEventListener('backgroundrefreshstatuschange', () => {
 });
 ```
 
-**Effect**: prints the new status after the user changes the setting. **Not verified in the simulator.**
+**Effect**: prints the new status after the user changes the setting.
 
 ## Corresponding iOS API
 

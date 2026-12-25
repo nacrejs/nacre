@@ -22,8 +22,7 @@ application.locationManager.addEventListener('providerschange', (event) => { })
 - 有定位来源打开或关掉。用户关掉系统的「位置信息」开关时也派发。
 - 在稍后派发，不在系统通知的那一刻。
 - 不要权限。
-- 在 Pixel 6（Android 17）上验过：关掉位置信息时派发。
-- 别的情况下什么时候派发、一次变化派发几次，**未在真机验证**。监听器里重新读来源的状态，不要按收到的次数。
+- 监听器里重新读来源的状态，不要按收到的次数。
 - `removeEventListener` 之后不再收到。
 
 ## 示例

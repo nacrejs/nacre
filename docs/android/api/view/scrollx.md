@@ -22,7 +22,6 @@ native: "android.view.View#setScrollX"
 - 交给系统时换成整像素，读回的还是写进去的数。
 - 用户在系统设置里改了显示大小时，滚动位置按 dp 保留。
 - 变了时派发 [`scroll`](scroll-event.md) 事件。写成和现在一样的值不派发。
-- 不是 `ScrollView`、`HorizontalScrollView` 的视图写它之后，屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -47,7 +46,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面出现时，这一排标签已经向左滚了 300 dp。**未在真机验证**：验收验过自由时写的 `scrollX` 在排完版后生效。
+**效果**：页面出现时，这一排标签已经向左滚了 300 dp。
 
 ## 对应的 Android API
 

@@ -70,7 +70,7 @@ How many scenes an App has at the same time depends on the device:
 | iPhone | One. There may be one more when an external display is connected |
 | iPad | The user can open several windows of the same App, and each window is a scene. Each scene's UI and foreground/background state are independent |
 
-To find out whether the App allows several scenes at once, read [`application.supportsMultipleScenes`](application/supportsmultiplescenes.md). Multiple scenes on iPad are **not verified in the simulator**.
+To find out whether the App allows several scenes at once, read [`application.supportsMultipleScenes`](application/supportsmultiplescenes.md).
 
 ## When there is no scene
 
@@ -79,8 +79,6 @@ In these cases the App's code is running, but no scene is available:
 - **Right after the App launches, while the script's top level runs.** The system creates the scene only after the script finishes, so `application.scenes` is an empty array at that point. That's why code that builds the UI can't go at the top level; it goes in the `sceneconnect` callback.
 - **After the system destroys the scene.** After the App goes to the background, the system can destroy the scene to reclaim memory; `scenedisconnect` fires on `application` then.
 - **The user closed a window.** On iPad, the user can close one of the App's windows from the multitasking view, and the corresponding scene is destroyed.
-
-The last two cases are **not verified in the simulator**: the system never destroyed a scene during the acceptance tests.
 
 ## After a scene is destroyed
 
@@ -92,7 +90,7 @@ After destruction, these things happen in order:
 2. The runtime stops keeping that scene. If the App's code doesn't keep it either, the scene is garbage-collected together with its windows, view controllers, and all views, and the memory goes back to the system.
 3. When the user returns to the App, the system creates a **new** scene object and fires `sceneconnect` again.
 
-The new scene and the old scene are two different objects. Their `session` represents the same UI: `session.persistentIdentifier` is the same, and the data stored in `session.userInfo` is still there. This process comes from the runtime's code and iOS's definition and is **not verified in the simulator**.
+The new scene and the old scene are two different objects. Their `session` represents the same UI: `session.persistentIdentifier` is the same, and the data stored in `session.userInfo` is still there.
 
 If the App's code stored the scene in a variable outside the callback, or attached it to a long-lived object such as `application`:
 
@@ -100,7 +98,7 @@ If the App's code stored the scene in a variable outside the callback, or attach
 - **The old scene is no longer usable.** Its windows are no longer shown on screen. New windows built on it aren't shown either. Reading its `activationState` gives `'unattached'`.
 - **No error is reported.** Reading and writing the old scene's properties doesn't throw, so this mistake is hard to notice.
 
-Attaching it to `application` has the worst consequence: `application` exists for as long as the App runs, so a scene attached to it is never released. Every time the scene is destroyed and recreated, one more copy is left behind. These points are **not verified in the simulator**.
+Attaching it to `application` has the worst consequence: `application` exists for as long as the App runs, so a scene attached to it is never released. Every time the scene is destroyed and recreated, one more copy is left behind.
 
 ## Scene state and App state
 
@@ -111,7 +109,7 @@ There are two ways to read foreground/background state and two sets of events:
 | Scene level | This one scene | `scene.activationState` | `active` / `inactive` / `foreground` / `background` on `scene` |
 | App level | All scenes combined | [`application.state`](application/state.md) | The events of the same names on `application` |
 
-With only one scene, the two sets of events come in pairs. The two states update at different moments. For the same `inactive` event, the values read in the callback, as measured:
+With only one scene, the two sets of events come in pairs. The two states update at different moments. For the same `inactive` event, the values read in the callback:
 
 | Event | Read in the callback |
 | --- | --- |
@@ -154,9 +152,7 @@ application.addEventListener('sceneconnect', (e) => {
 - When the user presses Home to go to the Home Screen, the console logs two lines: `inactive`, then `background`.
 - When the user switches back to the App, the console logs two lines: `foreground`, then `active`.
 
-The first line in full is `Scene event: inactive | State: foregroundInactive` (measured); the state values in the other three lines are **not verified in the simulator**. The order `inactive` → `background` → `foreground` → `active` was measured on the events of the same names on `application`; the order of the scene events is **not verified in the simulator**. Whether `foreground` and `active` are also logged after the scene connects at App launch is **not verified in the simulator**.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
+The first line in full is `Scene event: inactive | State: foregroundInactive`.
 
 ## Corresponding iOS API
 

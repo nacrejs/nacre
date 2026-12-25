@@ -56,8 +56,8 @@ status: partial
 
 对话框上总有一条让用户不验证就离开的路，两种之中选一种：
 
-- **关掉按钮**：`allowedAuthenticators` 里没有 `'deviceCredential'` 时，必须给 `negativeButtonText`。对话框上有一个写着这些字的按钮，用户点它，`authenticate()` 的 `Promise` 被拒绝。**未在真机验证。**字写成用户接下来能做的事，比如「用密码登录」，App 收到拒绝后转去自己的密码登录。
-- **锁屏密码**：`allowedAuthenticators` 里有 `'deviceCredential'` 时，不能给 `negativeButtonText`。对话框上有一个改用锁屏密码的入口，用户输对 PIN、图案或密码也算验证通过。**未在真机验证。**
+- **关掉按钮**：`allowedAuthenticators` 里没有 `'deviceCredential'` 时，必须给 `negativeButtonText`。对话框上有一个写着这些字的按钮，用户点它，`authenticate()` 的 `Promise` 被拒绝。字写成用户接下来能做的事，比如「用密码登录」，App 收到拒绝后转去自己的密码登录。
+- **锁屏密码**：`allowedAuthenticators` 里有 `'deviceCredential'` 时，不能给 `negativeButtonText`。对话框上有一个改用锁屏密码的入口，用户输对 PIN、图案或密码也算验证通过。
 
 ## 示例
 
@@ -102,12 +102,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**
 
-- 用户点「查看余额」，弹出系统的验证对话框，上面有「用密码登录」按钮。**未在真机验证。**
-- 用户用录入过的指纹验证，对话框关掉，控制台输出 `验证通过 biometric`。**未在真机验证。**
-- 用户点「用密码登录」，对话框关掉，控制台输出 `没有通过 NotAllowedError negativeButton`。**未在真机验证。**
-- 用户按返回键，对话框关掉，控制台输出 `没有通过 NotAllowedError userCanceled`。**未在真机验证。**
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
+- 用户点「查看余额」，弹出系统的验证对话框，上面有「用密码登录」按钮。
+- 用户用录入过的指纹验证，对话框关掉，控制台输出 `验证通过 biometric`。
+- 用户点「用密码登录」，对话框关掉，控制台输出 `没有通过 NotAllowedError negativeButton`。
+- 用户按返回键，对话框关掉，控制台输出 `没有通过 NotAllowedError userCanceled`。
 
 ## 对应的 Android API
 

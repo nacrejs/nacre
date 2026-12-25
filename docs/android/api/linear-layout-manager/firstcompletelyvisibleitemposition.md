@@ -17,7 +17,7 @@ native: "androidx.recyclerview.widget.LinearLayoutManager#findFirstCompletelyVis
 - 列表在页面上、但一项都没有排出来（比如 `items` 是空的）时，是 `null`。
 - 每次读都问系统当前的值。列表滚了、排版变了，再读就是新的。
 - 只露出一部分的项不算。和 [`firstVisibleItemPosition`](firstvisibleitemposition.md) 的差别在被列表的边切掉一部分的那一项。
-- 横着排时，第一项指最靠起始一边的那一项。**未在真机验证。**
+- 横着排时，第一项指最靠起始一边的那一项。
 - 列表刚放进页面、在最上面时是 `0`。`scrollToPosition(10)` 让第 10 项停在开头之后，它是 `10`。
 
 它变了没有单独的事件。列表滚动、或者排版之后看得见的范围变了时，列表派发 [`scroll`](../recycler-view/scroll-event.md)，在那里读它。

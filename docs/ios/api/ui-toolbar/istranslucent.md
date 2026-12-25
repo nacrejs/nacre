@@ -18,7 +18,6 @@ native: UIToolbar.translucent
 
 - 可读，可写。
 - 默认值是 `true`。
-- 两个取值在画面上的差别**未在模拟器验证**。
 - 写别的类型的值时按真假转成布尔：`0` 是 `false`，`'false'` 是 `true`。
 - 没有变化事件：改它的只有 App 自己的代码。
 

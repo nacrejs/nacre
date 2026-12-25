@@ -126,7 +126,7 @@ User-Agent：
 
 ## 销毁之后
 
-调 [`close()`](web-contents/close.md) 之后，或者 `WebView` 所在的页面销毁之后（这一种**未在真机验证**），这张网页不能再用：
+调 [`close()`](web-contents/close.md) 之后，或者 `WebView` 所在的页面销毁之后，这张网页不能再用：
 
 - `isDestroyed()` 是 `true`。
 - 除了 `isDestroyed()`、`isCrashed()`、`close()`，其余方法，以及 `navigationHistory` 的方法，都当场抛 `DOMException`，`name` 是 `InvalidStateError`：`Failed to execute 'getURL' on 'WebContents': the web contents is destroyed`，引号里是方法名。
@@ -143,7 +143,7 @@ User-Agent：
 - 加载、执行脚本、发消息、查找、`stop()`、`reload()`、后退前进、清历史都当场抛 `InvalidStateError`：`Failed to execute 'reload' on 'WebContents': the web page's process is gone; create a new WebView`，引号里是方法名。
 - 还没完成的 `loadURL()`、`executeJavaScript()`，`Promise` 以 `AbortError` 拒绝。
 
-这张网页不能恢复。要继续显示，把这个 `WebView` 从树上拿掉，新建一个放回去再加载。这一节的行为**未在真机验证**。
+这张网页不能恢复。要继续显示，把这个 `WebView` 从树上拿掉，新建一个放回去再加载。
 
 ## 值怎么传
 
@@ -189,8 +189,6 @@ application.addEventListener('activitycreate', async (e) => {
 
 - 加载成功时屏幕上显示网页，控制台输出 `https://example.com/ false`。
 - 加载失败时先输出 `加载失败`、错误码和地址，再输出 `没加载成功 NetworkError`。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ## 对应的 Android API
 

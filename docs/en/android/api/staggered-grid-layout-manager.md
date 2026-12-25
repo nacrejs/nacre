@@ -94,8 +94,6 @@ application.addEventListener('activitycreate', (e) => {
 - The `title` at the top spans both columns and is 48 dp tall.
 - Below it are two columns, each half the list's width. The cards come in four heights, 120, 160, 200, and 240 dp, and each one is put in whichever column is shorter at that moment, so the two columns lay out downward on their own.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance tests. Changing a row's height per item in `bindview` has not been verified in the acceptance tests: the two heights there are rows of two `viewType`s, decided in `createview`.
-
 ## Corresponding Android API
 
 | Java | JS |

@@ -25,7 +25,7 @@ strip.isHorizontalScrollBarEnabled = true;
 strip.horizontalScrollbarThumbDrawable = new ColorDrawable('#cc3366');
 ```
 
-**Effect**: After `strip` is in an activity, a red thumb appears along the bottom edge when it scrolls horizontally. **Not verified on a device.**
+**Effect**: After `strip` is in an activity, a red thumb appears along the bottom edge when it scrolls horizontally.
 
 ## Corresponding Android API
 

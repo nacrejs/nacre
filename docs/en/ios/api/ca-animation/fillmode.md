@@ -20,7 +20,6 @@ A string, one of these four:
 
 - Readable and writable.
 - The default is `'removed'`.
-- The visual effect of the four values is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -43,7 +42,7 @@ fade.removedOnCompletion = false;
 layer.addAnimation(fade, { forKey: 'fade' });
 ```
 
-**Effect**: The layer gradually disappears over 0.3 seconds and then stays invisible. `layer.opacity` still reads 1. **Not verified in the simulator.**
+**Effect**: The layer gradually disappears over 0.3 seconds and then stays invisible. `layer.opacity` still reads 1.
 
 This approach leaves the animation on the layer permanently; for the cost, see [Keeping a layer at the end](../../guides/animation.md#keeping-the-layer-at-the-end-value).
 

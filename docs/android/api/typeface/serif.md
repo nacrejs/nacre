@@ -25,7 +25,7 @@ quote.typeface = Typeface.SERIF;
 console.log(quote.typeface === Typeface.SERIF);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，文字用衬线字体显示。屏幕上的样子**未在真机验证**。
+**结果**：控制台输出 `true`。放进页面后，文字用衬线字体显示。
 
 ```js
 const serifItalic = Typeface.create(Typeface.SERIF, { italic: true });

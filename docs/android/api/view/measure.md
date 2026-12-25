@@ -56,8 +56,8 @@ measure({ width, maxWidth, height, maxHeight })
 
 - 普通的 `View` 没有内容。不限时量出来是它的最小尺寸（[`minimumWidth`](minimumwidth.md)、[`minimumHeight`](minimumheight.md)），给了上限时量出来就是上限。
 - 给了 `width` / `height` 时量出来就是这么大，最小尺寸也不起作用。
-- [`TextView`](../text-view.md) 按文字量：给 `maxWidth` 时文字在这个宽度里折行，量出来的高是折行之后的高。**未在真机验证。**
-- 容器按它的子视图量，子视图的 [`layout`](layout.md) 照常起作用。**未在真机验证。**
+- [`TextView`](../text-view.md) 按文字量：给 `maxWidth` 时文字在这个宽度里折行，量出来的高是折行之后的高。
+- 容器按它的子视图量，子视图的 [`layout`](layout.md) 照常起作用。
 
 `measure()` 只是问一次，不改排版：视图排好的 [`frame`](frame.md) 不变，下一次排版还是按它的 `layout` 来。
 

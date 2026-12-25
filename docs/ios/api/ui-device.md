@@ -60,8 +60,6 @@ iPhone
 phone
 ```
 
-验收用例是在 `sceneconnect` 的回调里读这些属性的。写在脚本顶层读**未在模拟器验证**。
-
 ## 对应的 iOS API
 
 | ObjC | JS |

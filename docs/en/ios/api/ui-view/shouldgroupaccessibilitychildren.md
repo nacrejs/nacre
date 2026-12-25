@@ -18,8 +18,6 @@ A boolean.
 | `true` | VoiceOver reads all the elements inside this view in a row, then moves on to the elements outside it |
 | `false` | The elements inside this view are ordered together with the elements outside it by screen position |
 
-The effects of both values come from Apple's documentation and are **not verified on a device**.
-
 - Readable and writable.
 - The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true` (measured).
@@ -38,7 +36,7 @@ right.shouldGroupAccessibilityChildren = true;
 console.log(left.shouldGroupAccessibilityChildren);
 ```
 
-**Effect**: The console prints `true`. VoiceOver reads all the text in `left`, then the text in `right`. **The VoiceOver effect is not verified on a device.**
+**Effect**: The console prints `true`. VoiceOver reads all the text in `left`, then the text in `right`.
 
 ## Corresponding iOS API
 

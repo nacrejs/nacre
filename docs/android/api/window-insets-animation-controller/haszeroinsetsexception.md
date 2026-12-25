@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log(ctrl.hasZeroInsetsException);
 ```
 
-**结果**：输出布尔值。**未在真机验证。**
+**结果**：输出布尔值。
 
 ## 对应的 Android API
 

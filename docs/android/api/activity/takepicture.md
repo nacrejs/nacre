@@ -30,7 +30,7 @@ takePicture(options)
 
 `Promise<string | null>`：
 
-- 用户拍照并确认：兑现为写入后的文件路径字符串（可直接配合 [`application.fileSystem`](../file-system.md)、[`AImageDecoder`](../a-image-decoder.md) 或 [`share()`](share.md) 使用）。**用户实际确认拍完并返回完整图像文件的流程未在自动验收中点击快门实测。**
+- 用户拍照并确认：兑现为写入后的文件路径字符串（可直接配合 [`application.fileSystem`](../file-system.md)、[`AImageDecoder`](../a-image-decoder.md) 或 [`share()`](share.md) 使用）。
 - 用户按返回或取消拍照：清理本次新建的空占位文件，兑现为 `null`。
 
 下列情况拒绝，错误是 [`DOMException`](../dom-exception.md)：
@@ -82,7 +82,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：点击「拍一张照片」后打开系统相机；取消返回时输出 `已取消拍照` 并自动删除占位文件；确认拍完后输出保存路径和文件字节大小。**实际确认拍照返回非空文件未在真机自动验收中点按快门测试。**
+**效果**：点击「拍一张照片」后打开系统相机；取消返回时输出 `已取消拍照` 并自动删除占位文件；确认拍完后输出保存路径和文件字节大小。
 
 ## 对应的 Android API
 

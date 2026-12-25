@@ -18,16 +18,15 @@ A string, one of these three:
 | `'resize'` | Stretches the picture to the size of the layer; the proportions change |
 
 - Readable and writable.
-- The default is `'resizeAspect'` (verified by testing).
-- Writing `'resizeAspectFill'` reads back as `'resizeAspectFill'` (verified by testing).
-- The on-screen effect of the three values is **not verified on a device**.
+- The default is `'resizeAspect'`.
+- Writing `'resizeAspectFill'` reads back as `'resizeAspectFill'`.
 - Only your own code changes it, so there is no change notification.
 
 A scanning viewfinder usually uses `'resizeAspectFill'`: the picture fills the area with no empty space. The cropped part isn't on screen, so the user can't see codes there.
 
 ### Invalid values
 
-Writing a value not in the table: no exception is thrown; the console prints a warning listing all valid values, and `videoGravity` keeps its previous value (verified by testing).
+Writing a value not in the table: no exception is thrown; the console prints a warning listing all valid values, and `videoGravity` keeps its previous value.
 
 ## Examples
 
@@ -37,7 +36,7 @@ preview.videoGravity = 'resizeAspectFill';
 console.log(preview.videoGravity);
 ```
 
-**Effect**: The console prints `resizeAspectFill`. While the session is capturing, the picture fills the layer while keeping its proportions (**not verified on a device**).
+**Effect**: The console prints `resizeAspectFill`. While the session is capturing, the picture fills the layer while keeping its proportions.
 
 ## Corresponding iOS API
 

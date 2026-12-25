@@ -11,8 +11,6 @@ The **`alignmentRectInsets`** property is the width subtracted from each of the 
 
 A [`UIEdgeInsets`](../structs.md), with all four values in [pt](../units.md).
 
-The values are **not verified in the simulator**.
-
 - Read-only; assigning to it throws `TypeError`.
 - Images are immutable and this value never changes, so there are no change notifications.
 
@@ -26,7 +24,7 @@ if (dot) {
 }
 ```
 
-**Result**: The console prints four numbers, in pt. **Not verified in the simulator.**
+**Result**: The console prints four numbers, in pt.
 
 ## Corresponding iOS API
 

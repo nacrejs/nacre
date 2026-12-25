@@ -35,7 +35,7 @@ native: "android.app.Activity#setRequestedOrientation"
 - 默认值：`'unspecified'`。
 - 只有 JS 自己会改它，所以没有变化事件。屏幕真的转过去之后，页面派发 [`configurationchange`](configurationchange-event.md)，[`configuration`](configuration.md) 的 [`orientation`](../configuration/orientation.md) 变成新的朝向。
 - 写 `'landscape'` 之后屏幕转成横屏，写回 `'unspecified'` 之后转回竖屏。
-- 从 Android 16 起，在大屏（最短边 600 dp 及以上）上系统不理它。**未在真机验证。**
+- 从 Android 16 起，在大屏（最短边 600 dp 及以上）上系统不理它。
 - 页面销毁之后照样能读能写，读回最后写进去的值，但不再起作用。
 
 ### 写错时
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 
 - 控制台先输出 `landscape`。
 - 手机竖着拿时，屏幕转成横屏。
-- 转过去之后，控制台输出 `现在是 landscape`。**未在真机验证。**
+- 转过去之后，控制台输出 `现在是 landscape`。
 
 ## 对应的 Android API
 

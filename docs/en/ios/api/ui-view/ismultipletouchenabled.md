@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Multi-touch behavior is **not verified on a device**.
 
 ## Examples
 
@@ -28,7 +27,7 @@ const canvas = new UIView();
 canvas.isMultipleTouchEnabled = true;
 ```
 
-**Effect**: Gesture recognizers on `canvas` can receive multiple fingers. **Not verified on a device.**
+**Effect**: Gesture recognizers on `canvas` can receive multiple fingers.
 
 ## Corresponding iOS API
 

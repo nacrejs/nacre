@@ -38,7 +38,7 @@ Adding a child fully takes three lines, in a fixed order:
 2. `parent.view.addSubview(child.view)`: puts its view in place.
 3. `child.didMoveToParentViewController(parent)`: tells it that it is in place.
 
-If you only do line 2, the screen looks the same, but `child` does not know whom it belongs to: its `parentViewController` is `null`, and the parent's `childViewControllers` stays empty (both verified in the simulator). When no variable holds `child`, the view controller object is collected while its view stays on screen (collection itself is **not verified in the simulator**). So write all three lines.
+If you only do line 2, the screen looks the same, but `child` does not know whom it belongs to: its `parentViewController` is `null`, and the parent's `childViewControllers` stays empty. When no variable holds `child`, the view controller object is collected while its view stays on screen. So write all three lines.
 
 After adding, the parent keeps the child; you do not need to store the `child` variable separately.
 

@@ -22,7 +22,6 @@ native: "android.hardware.biometrics.BiometricPrompt.AuthenticationCallback#onAu
 | `'acquiredVendor'` | 手机厂商自己定义的提示，看 [`helpString`](helpstring.md)；比这个运行时新的 Android 给的提示也是它 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 系统给的提示在真机上什么时候出现、出现哪一个，**未在真机验证。**
 - 用 [`new`](constructor.md) 创建时必须给，没有默认值。
 
 ## 示例
@@ -39,7 +38,7 @@ watchSensor(prompt);
 prompt.dispatchEvent(new BiometricHelpEvent('authenticationhelp', { helpCode: 'acquiredImagerDirty' }));
 ```
 
-**结果**：控制台输出 `请先擦一擦指纹传感器`。最后一行是自己派发的事件；真的弹出对话框后，系统报告传感器脏了时也输出这句话，**未在真机验证**。
+**结果**：控制台输出 `请先擦一擦指纹传感器`。最后一行是自己派发的事件；真的弹出对话框后，系统报告传感器脏了时也会输出这句话。
 
 ## 对应的 Android API
 

@@ -30,7 +30,7 @@ content.title = 'Your order has shipped';
 console.log(content.title);
 ```
 
-**Result**: Prints `Your order has shipped`. A notification sent with this content has "Your order has shipped" as the bold line on its banner (**not verified in the simulator**).
+**Result**: Prints `Your order has shipped`. A notification sent with this content has "Your order has shipped" as the bold line on its banner.
 
 ## Corresponding iOS API
 

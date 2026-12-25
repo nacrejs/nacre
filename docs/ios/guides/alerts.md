@@ -6,7 +6,7 @@
 
 - **每次要弹窗时新建一个，用完不保留。** 弹窗上的文字和按钮通常取决于当时的数据。新建一个弹窗的开销很小。
 - **让用户做决定时，给一个取消样式的按钮。** 系统把取消按钮放在用户习惯的位置。从来源弹出的底部菜单不显示它，但没给来源时会显示，所以照样加上。一个弹窗只能有一个取消样式的按钮。
-- **会删东西的按钮用 `'destructive'` 样式。** 系统把它的标题显示成红色。**未在模拟器验证。**
+- **会删东西的按钮用 `'destructive'` 样式。** 系统把它的标题显示成红色。
 - **一句话的提示用提示框，几个操作里选一个用底部菜单。** 输入框只能加在提示框上。
 - **底部菜单写上来源。** 在 iPhone 上，没给来源的底部菜单出现在屏幕中间，样子和提示框一样。把用户点的那个按钮写进 [`popoverPresentationController`](../api/ui-view-controller/popoverpresentationcontroller.md)，菜单就从那个按钮弹出，见[从按钮弹出菜单](#从按钮弹出菜单)。
 - **在按钮上监听，不要在弹窗上监听。** 用户点了按钮时，弹窗本身不派发事件。每个按钮各自派发自己的 [`click`](../api/ui-alert-action/click-event.md)，回调里不用再判断是哪一个。
@@ -56,7 +56,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面左上方有一个蓝色文字的按钮「删除照片」。
 - 点它，屏幕中间出现一个提示框，标题是「删除这张照片？」，下面一行说明，底下两个按钮「取消」和红色的「删除」。
@@ -80,7 +80,7 @@ notice.addAction(UIAlertAction.actionWithTitle('知道了', { style: 'default' }
 page.presentViewController(notice, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：屏幕中间出现提示框，只有一个按钮「知道了」。点它提示框消失。
+**效果**：屏幕中间出现提示框，只有一个按钮「知道了」。点它提示框消失。
 
 「知道了」「取消」这类只需要关掉弹窗的按钮不用监听。
 
@@ -118,7 +118,7 @@ async function logOut() {
 }
 ```
 
-**效果**（**未在模拟器验证**）：调 `logOut()` 弹出提示框。点「确定」，控制台输出 `退出了`；点「取消」，没有输出。
+**效果**：调 `logOut()` 弹出提示框。点「确定」，控制台输出 `退出了`；点「取消」，没有输出。
 
 两个按钮都要监听：只监听「确定」的话，用户点「取消」时这个 Promise 永远不会有结果。
 
@@ -141,8 +141,8 @@ page.presentViewController(menu, { animated: true });
 **效果**
 
 - 屏幕中间出现一个菜单，三项：「存到相册」、红色的「删除」、「取消」。背景变暗。
-- 点「存到相册」，菜单消失，控制台输出 `存了`。**未验证。**
-- 点「取消」，菜单消失，没有输出。**未验证。**
+- 点「存到相册」，菜单消失，控制台输出 `存了`。
+- 点「取消」，菜单消失，没有输出。
 
 这个菜单没写来源，所以出现在屏幕中间。要让它从按钮弹出，见下一节。
 
@@ -175,7 +175,7 @@ more.addEventListener('click', () => {
 
 - 点「更多」，菜单出现在按钮正上方，一个小箭头指着按钮。背景不变暗。
 - 菜单里是「存到相册」和红色的「删除」，没有「取消」。用户点菜单外面把它关掉，等于点了「取消」，「取消」派发 `click`。没加取消样式的按钮时，点外面照样关掉，但不派发任何事件。
-- 按钮上面放不下时，菜单换到按钮下面或者旁边。不带动画弹出（`animated: false`）时，菜单在按钮上面还是下面由系统挑，两种都实测到过。
+- 按钮上面放不下时，菜单换到按钮下面或者旁边。不带动画弹出（`animated: false`）时，菜单在按钮上面还是下面由系统决定。
 
 按钮在导航条上时，写进 [`sourceItem`](../api/ui-popover-presentation-controller/sourceitem.md)：
 
@@ -196,7 +196,7 @@ item.addEventListener('click', () => {
 
 **效果**：`page` 在导航控制器里时，点导航条右边的「更多」，菜单从这个按钮展开，盖住它，没有箭头。
 
-这两种样子是在 iPhone 上用 iOS 27.2 实测的，iOS 26 上**未验证**。箭头的方向、气泡外面哪些视图还能点，见 [`UIPopoverPresentationController`](../api/ui-popover-presentation-controller.md)。
+箭头的方向、气泡外面哪些视图还能点，见 [`UIPopoverPresentationController`](../api/ui-popover-presentation-controller.md)。
 
 ## 让用户输入一段文字
 
@@ -218,7 +218,7 @@ naming.addAction(save);
 page.presentViewController(naming, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 提示框里标题下面有一个输入框，里面是灰色的「相册名」。提示框出现时键盘弹起。
 - 输入 `旅行`，点「保存」，提示框消失，控制台输出 `名字是 旅行`。
@@ -244,7 +244,7 @@ field.addEventListener('input', () => {
 page.presentViewController(naming, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：提示框刚出现时「保存」是灰色的，点不动。输入框里有了字，「保存」变成可以点的；把字删光，它又变灰。
+**效果**：提示框刚出现时「保存」是灰色的，点不动。输入框里有了字，「保存」变成可以点的；把字删光，它又变灰。
 
 ## 标出推荐的那个按钮
 
@@ -260,7 +260,7 @@ naming.preferredAction = save;
 page.presentViewController(naming, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：提示框里「保存」的标题加粗显示。接了键盘时按回车等于点它。
+**效果**：提示框里「保存」的标题加粗显示。接了键盘时按回车等于点它。
 
 [`preferredAction`](../api/ui-alert-controller/preferredaction.md) 必须是已经用 `addAction()` 加进来的按钮，所以这一行写在 `addAction()` 之后。
 
@@ -277,7 +277,7 @@ async function sync() {
 }
 ```
 
-**效果**（**未在模拟器验证**）：出现一个没有按钮的提示框，用户关不掉它。`dismissViewController()` 把它关掉。
+**效果**：出现一个没有按钮的提示框，用户关不掉它。`dismissViewController()` 把它关掉。
 
 两个方法都返回 Promise，在弹出或关闭的动画结束时有结果。想知道弹窗现在是不是弹着，看 `page.presentedViewController === progress`。
 

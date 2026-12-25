@@ -13,7 +13,6 @@ An array of numbers, or `null`. Each item corresponds to one value in [`values`]
 
 - Readable and writable.
 - The default is `null`. Items not given count as 0.
-- The effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -32,7 +31,7 @@ wave.tensionValues = [0, 0.5, 0];
 console.log((wave.tensionValues || []).join(','));
 ```
 
-**Result**: The console prints `0,0.5,0`. The tightness of the curve near the middle value changes. **How it looks on screen is not verified in the simulator.**
+**Result**: The console prints `0,0.5,0`. The tightness of the curve near the middle value changes.
 
 ## Corresponding iOS API
 

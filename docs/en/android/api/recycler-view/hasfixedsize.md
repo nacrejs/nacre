@@ -16,7 +16,7 @@ A boolean.
 - Default: `false`.
 - `true`: when the content changes, only the items inside the list are laid out again, and the list itself isn't measured again. You can write `true` when the list's width and height are fixed dp values, or fill the parent view (`'matchParent'`).
 - `false`: when the content changes, the list itself is also measured once more.
-- The two values can't be told apart on screen; the difference is only in how much work the system does when the content changes. **Not verified on a device.**
+- The two values can't be told apart on screen; the difference is only in how much work the system does when the content changes.
 
 ### Invalid values
 

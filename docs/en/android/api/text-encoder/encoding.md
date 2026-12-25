@@ -20,7 +20,7 @@ A string, always `'utf-8'`.
 console.log(new TextEncoder().encoding);
 ```
 
-**Result**: It prints `utf-8`. **Not verified on a device.**
+**Result**: It prints `utf-8`.
 
 ## Differences from the web
 

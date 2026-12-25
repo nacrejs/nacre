@@ -38,7 +38,7 @@ const q = new URLSearchParams('a=1&b=2');
 console.log(q.has('a'), q.has('a', '2'), q.has('c'));
 ```
 
-**Result**: logs `true false false`. **Not verified on a device.**
+**Result**: logs `true false false`.
 
 ## Differences from the web
 

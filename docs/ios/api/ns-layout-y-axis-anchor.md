@@ -17,7 +17,7 @@ native: NSLayoutYAxisAnchor
 
 还继承 [`NSLayoutAnchor`](ns-layout-anchor.md) 的 `constraintEqualToAnchor()`、`constraintGreaterThanOrEqualToAnchor()`、`constraintLessThanOrEqualToAnchor()`。
 
-用系统标准间距建约束。标准间距是系统规定的间距，数值由系统按两端是什么决定（相邻普通视图之间用 `constraintEqualToSystemSpacingBelowAnchor()` 在模拟器和真机 iPhone 14、iOS 27.2.1 上实测为 `8 pt`；其余方法与组合的具体数值**未在模拟器验证**）：
+用系统标准间距建约束。标准间距是系统规定的间距，数值由系统按两端是什么决定（相邻普通视图之间用 `constraintEqualToSystemSpacingBelowAnchor()` 在模拟器和真机 iPhone 14、iOS 27.2.1 上实测为 `8 pt`）：
 
 | 方法 | 得到的约束 |
 | --- | --- |

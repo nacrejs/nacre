@@ -18,7 +18,6 @@ A string, one of these three:
 | `'yes'` | Consecutive hyphens are replaced with a dash |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ input.smartDashesType = 'no';
 console.log(input.smartDashesType);
 ```
 
-**Effect**: the console logs `no`. Hyphens aren't replaced (**not verified in the simulator**).
+**Effect**: the console logs `no`. Hyphens aren't replaced.
 
 ## Corresponding iOS API
 

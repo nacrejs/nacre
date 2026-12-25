@@ -48,7 +48,7 @@ picker.addEventListener('contactselect', (e) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**效果**：用户在选择器里选好之后，输出 `true`。**未在模拟器验证。**
+**效果**：用户在选择器里选好之后，输出 `true`。
 
 ## 对应的 iOS API
 

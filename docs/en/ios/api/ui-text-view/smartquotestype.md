@@ -18,7 +18,6 @@ A string, one of these three:
 | `'yes'` | Straight quotes are replaced with curly quotes |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ input.smartQuotesType = 'no';
 console.log(input.smartQuotesType);
 ```
 
-**Effect**: the console logs `no`. Quotes aren't replaced (**not verified in the simulator**).
+**Effect**: the console logs `no`. Quotes aren't replaced.
 
 ## Corresponding iOS API
 

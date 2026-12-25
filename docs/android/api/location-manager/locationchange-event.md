@@ -26,8 +26,6 @@ application.locationManager.addEventListener('locationchange', (event) => { })
 - 多久派发一次，看 `requestLocationUpdates()` 的 `interval`、`minUpdateDistance` 这些参数，由系统定。
 - 在稍后派发，不在系统送来位置的那一刻。
 - 同时收几个来源时，每个来源的位置分开派发，用 `provider` 区分。
-- 在 Pixel 6（Android 17）上验过：用 `{ interval: 500 }` 收 `'gps'`，测试用的位置改了之后 10 秒内派发，`provider` 是 `'gps'`，`locations` 是冻结的数组，事件不能取消；`removeUpdates()` 之后不再派发。
-- 一次派发里有几项位置（`maxUpdateDelay`），**未在真机验证**。
 
 ## 示例
 

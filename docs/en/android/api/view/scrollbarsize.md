@@ -32,7 +32,7 @@ scroller.verticalScrollbarThumbDrawable = new ColorDrawable('#888888');
 scroller.scrollBarSize = 6;
 ```
 
-**Effect**: After `scroller` is put in an activity, the vertical scroll bar is 6 dp wide. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity, the vertical scroll bar is 6 dp wide.
 
 ## Corresponding Android API
 

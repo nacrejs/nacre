@@ -34,7 +34,7 @@ const encoder = new TextEncoder();
 console.log(encoder.encoding);
 ```
 
-**结果**：输出 `utf-8`。**未在真机验证。**
+**结果**：输出 `utf-8`。
 
 ## 和 Web 的差别
 

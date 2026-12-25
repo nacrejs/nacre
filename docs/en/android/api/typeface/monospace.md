@@ -25,7 +25,7 @@ code.typeface = Typeface.MONOSPACE;
 console.log(code.typeface === Typeface.MONOSPACE);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, every character takes the same width. How it looks on the screen is **not verified on a device**.
+**Result**: The console prints `true`. After being put in an activity, every character takes the same width.
 
 To make only the digits the same width and leave the other characters as usual, don't change the typeface; write `"'tnum'"` in [`fontFeatureSettings`](../text-view/fontfeaturesettings.md).
 

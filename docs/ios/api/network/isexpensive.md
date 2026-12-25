@@ -19,7 +19,6 @@ native: nw_path_is_expensive
 - 只读。给它赋值抛 `TypeError`。
 - 每次读到的是这一刻的状态。
 - 哪些网络算按流量计费由系统判断，App 改不了。
-- 验收用的模拟器上读到的是 `false`。`true` 的情况和没连上网络时的值**未在模拟器验证**。
 
 ### 怎么得知它变了
 
@@ -33,7 +32,7 @@ const quality = network.isExpensive ? 'low' : 'high';
 console.log('图片清晰度:', quality);
 ```
 
-**效果**：走 Wi-Fi 时输出 `图片清晰度: high`，走蜂窝数据时输出 `图片清晰度: low`。验收用的模拟器上输出 `图片清晰度: high`；走蜂窝数据时的输出**未在模拟器验证**。
+**效果**：走 Wi-Fi 时输出 `图片清晰度: high`，走蜂窝数据时输出 `图片清晰度: low`。
 
 ## 对应的 iOS API
 

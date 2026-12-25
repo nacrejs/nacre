@@ -18,7 +18,6 @@ native: "android.widget.TextView#setLineHeight"
 - 跟着 [`fontScaling`](fontscaling.md)：它是 `true`（默认）时，行高和字号一起跟着系统的字体大小放大；是 `false` 时行高是固定的 dp。
 - 读回的是写进去的数，不随系统的字体大小变化。
 - 写回 `null`，回到字体自己的行高。
-- Android 14 以前的系统上的效果**未在真机验证**。
 
 ### 写错时
 

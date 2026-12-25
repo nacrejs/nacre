@@ -55,7 +55,7 @@ ratio.isActive = true;
 console.log(ratio.multiplier);
 ```
 
-**Effect**: `cover`'s height is less than or equal to 9/16 of its width. The console prints `0.5625`. The on-screen effect of `multiplier` is **not verified in the simulator**.
+**Effect**: `cover`'s height is less than or equal to 9/16 of its width. The console prints `0.5625`.
 
 ## Corresponding iOS API
 

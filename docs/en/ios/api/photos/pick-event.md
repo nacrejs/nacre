@@ -31,9 +31,9 @@ The photo picker can finish in three ways:
 | --- | --- |
 | Finished picking and tapped "Add" at the top right. When only one item may be picked, tapping that item counts as finishing | `pick`, with `results` holding the picked items |
 | Tapped "Cancel" at the top left | `pick`, with `results` an empty array |
-| Dragged the picker down | The view controller's [`dismiss`](../ui-view-controller/dismiss-event.md) event. Whether a `pick` with empty `results` also fires is **not verified in the simulator** |
+| Dragged the picker down | The view controller's [`dismiss`](../ui-view-controller/dismiss-event.md) event |
 
-- **The photo picker doesn't close itself.** After `pick` fires it is still on screen; call [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) in the listener. What happens if you call `dismissViewController()` again on a picker that has already been dragged away is **not verified in the simulator**.
+- **The photo picker doesn't close itself.** After `pick` fires it is still on screen; call [`dismissViewController()`](../ui-view-controller/dismissviewcontroller.md) in the listener.
 - **When [`selection`](../ph-picker-configuration/selection.md) is `'continuous'` or `'continuousAndOrdered'`, it fires each time an item is selected or deselected**, with `results` holding everything selected at that moment. In these modes, don't close the picker in the listener.
 - To fire `pick` yourself to try a listener, build the event with [`new PHPickerViewControllerFinishEvent()`](../ph-picker-view-controller-finish-event/constructor.md); without `results`, it is an empty array. When you fire a plain `Event`, the listener reads `undefined` for `results`.
 
@@ -50,7 +50,7 @@ picker.addEventListener('pick', (event) => {
 page.presentViewController(picker, { animated: true });
 ```
 
-**Effect** (**not verified in the simulator**): When the user picks one item, the photo picker disappears and the console prints `Picked 1 item(s)`. When the user taps "Cancel", it prints `Canceled`.
+**Effect**: When the user picks one item, the photo picker disappears and the console prints `Picked 1 item(s)`. When the user taps "Cancel", it prints `Canceled`.
 
 ## Corresponding iOS API
 

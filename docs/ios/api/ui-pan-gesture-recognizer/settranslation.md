@@ -53,7 +53,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：每次移动后把位移清零，下一次读到的是这一小段的位移，`card` 跟着手指移动。**未在模拟器验证。**
+**效果**：每次移动后把位移清零，下一次读到的是这一小段的位移，`card` 跟着手指移动。
 
 ## 对应的 iOS API
 

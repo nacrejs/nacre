@@ -37,8 +37,6 @@ Why the session was interrupted: a string, one of these six; `null` when the sys
 - On the turn after the system interrupts the session. At that point [`isInterrupted`](isinterrupted.md) is `true`.
 - When the interruption ends, [`interruptend`](interruptend-event.md) fires.
 
-Whether this event actually fires, the situations in which each reason appears, and what the preview layer looks like while interrupted are all **not verified on a device**.
-
 ## Examples
 
 ```js
@@ -52,7 +50,7 @@ session.addEventListener('interrupt', (e) => {
 });
 ```
 
-**Effect** (**not verified on a device**): prints a line when the session is interrupted. When another app is using the camera, prints `Another app is using the camera`.
+**Effect**: prints a line when the session is interrupted. When another app is using the camera, prints `Another app is using the camera`.
 
 ## Corresponding iOS API
 

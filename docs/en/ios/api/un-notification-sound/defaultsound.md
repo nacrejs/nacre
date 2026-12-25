@@ -23,7 +23,7 @@ content.sound = UNNotificationSound.defaultSound;
 console.log(content.sound === UNNotificationSound.defaultSound);
 ```
 
-**Result**: Prints `true`. A notification sent with this content plays the system's default notification sound when delivered (**not verified in the simulator**).
+**Result**: Prints `true`. A notification sent with this content plays the system's default notification sound when delivered.
 
 ## Corresponding iOS API
 

@@ -18,7 +18,7 @@ native: UISearchBar.searchTextField
 - 它的 `clearButtonMode` 默认是 `'always'`（有内容时右端一直有清空按钮），新建的 `UITextField` 是 `'never'`。
 - 搜索框拿到焦点时，它的 `isFirstResponder` 也是 `true`。
 
-> **注意**：监听文字变化用搜索框的 [`input`](input-event.md)。`searchTextField` 是控件，在它上面监听 `input` 也能收到用户的输入，但用户点清空按钮时它是否派发**未在模拟器验证**。
+> **注意**：监听文字变化用搜索框的 [`input`](input-event.md)。`searchTextField` 是控件，在它上面监听 `input` 也能收到用户的输入。
 
 ## 示例
 

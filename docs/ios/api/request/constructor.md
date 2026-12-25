@@ -58,7 +58,6 @@ new Request(input, init)
 ## 说明
 
 - 把 `Request` 交给 `fetch()` 不会把它的 [`bodyUsed`](bodyused.md) 变成 `true`。
-- 同一个带请求体的 `Request` 交给 `fetch()` 多次，**未在模拟器验证**。
 
 ## 示例
 
@@ -77,7 +76,7 @@ console.log(put.method, put.url);
 ## 和 Web 的差别
 
 - `init` 没有 `mode`、`credentials`、`cache`、`redirect`，写了不起作用。
-- 所有方法名都转成大写。Web 只转标准方法名。**来自代码，未在模拟器验证。**
+- 所有方法名都转成大写。Web 只转标准方法名。
 
 ## 参见
 

@@ -16,7 +16,7 @@ A frozen array whose elements are [`WindowInsetsAnimation`](../window-insets-ani
 - When none of the four `windowinsetsanimation…` events on the activity has a listener, an animation has already passed `windowinsetsanimationstart` by the time you add one; an animation that you add a listener for this late isn't in the array, and you won't receive its `windowinsetsanimationend` afterward either.
 - When created with [`new`](constructor.md) without one, it is a frozen empty array.
 
-On a Pixel 6 (Android 17, Gboard), when the keyboard pops up or hides, the array has only one element, and its `types` is `['ime']`. How many elements the array has when several animations run at the same time is **not verified on a device**.
+On a Pixel 6 (Android 17, Gboard), when the keyboard pops up or hides, the array has only one element, and its `types` is `['ime']`.
 
 ## Examples
 

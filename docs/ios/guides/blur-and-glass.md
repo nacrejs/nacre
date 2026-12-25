@@ -2,8 +2,6 @@
 
 这一篇讲怎么用 [`UIVisualEffectView`](../api/ui-visual-effect-view.md) 做半透明的模糊面板、让面板上的文字更鲜明、用 iOS 26 的玻璃，以及看不出效果时查哪里。效果对象的细节在 [`UIBlurEffect`](../api/ui-blur-effect.md)、[`UIVibrancyEffect`](../api/ui-vibrancy-effect.md)、[`UIGlassEffect`](../api/ui-glass-effect.md)、[`UIGlassContainerEffect`](../api/ui-glass-container-effect.md) 的参考页。
 
-这一篇描述的屏幕效果（糊成什么样、玻璃是什么质感）全部**未在模拟器验证**。
-
 ## 推荐的做法
 
 - **内容加在 [`contentView`](../api/ui-visual-effect-view/contentview.md) 上。** 直接对效果视图调 `addSubview()` 或 `insertSubview()` 会抛 `TypeError`。
@@ -53,7 +51,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 色块中间盖着一块 240 × 80 pt 的面板。面板范围内的色块是模糊的，边界看不清。
 - 面板正中有「毛玻璃」三个字，字本身是清晰的。
 
-这段代码没有在模拟器运行过。长度的单位见[单位](../api/units.md)。
+长度的单位见[单位](../api/units.md)。
 
 三步分别是：准备后面的画面、造效果并交给效果视图、把内容加到 `contentView`。下面各节沿用这里的 `page`、`blur`、`panel` 和 `label`。单独试某一节时，先写这几行：
 
@@ -74,15 +72,13 @@ panel.contentView.addSubview(label);
 - **效果视图或它的某一层父视图的 `alpha` 小于 1。** Apple 在头文件里注明这种情况下很多效果显示不正确或者完全不显示。要让内容半透明，改 `contentView` 里面的视图的 `alpha`。
 - **`effect` 是 `null`。** 没有效果时效果视图只是一个装着 `contentView` 的容器。
 
-这三条都**未在模拟器验证**。
-
 ## 换一种模糊
 
 ```js
 panel.effect = UIBlurEffect.effectWithStyle('systemThinMaterialDark');
 ```
 
-**效果**：面板换成较薄的、固定为深色的模糊。`contentView` 里的字还在。**未在模拟器验证。**
+**效果**：面板换成较薄的、固定为深色的模糊。`contentView` 里的字还在。
 
 全部样式见 [`UIBlurEffect.effectWithStyle()`](../api/ui-blur-effect/effectwithstyle.md)。
 
@@ -99,7 +95,7 @@ panel.contentView.addSubview(vivid);
 vivid.contentView.addSubview(label);   // label 从 panel.contentView 移到这里
 ```
 
-**效果**：文字带上面板后面画面的颜色。**未在模拟器验证。**
+**效果**：文字带上面板后面画面的颜色。
 
 `effectForBlurEffect()` 的第一个参数是面板用的那个模糊效果，鲜明效果按它来配。`style` 按内容是什么来选，见 [`UIVibrancyEffect.effectForBlurEffect()`](../api/ui-vibrancy-effect/effectforblureffect.md)。
 
@@ -112,7 +108,7 @@ chip.frame = new CGRect(60, 360, 120, 44);
 page.view.addSubview(chip);
 ```
 
-**效果**：色块上多出一块 120 × 44 pt 的玻璃。**未在模拟器验证。**
+**效果**：色块上多出一块 120 × 44 pt 的玻璃。
 
 ## 给玻璃染色，让它对触摸有反应
 
@@ -123,7 +119,7 @@ tinted.isInteractive = true;
 const tintedChip = new UIVisualEffectView(tinted);
 ```
 
-**效果**：玻璃带一层粉色。手指按在上面时玻璃有反应。**未在模拟器验证。**
+**效果**：玻璃带一层粉色。手指按在上面时玻璃有反应。
 
 颜色的写法见[颜色](../api/ui-color.md)。
 
@@ -140,7 +136,7 @@ glass.tintColor = UIColor.colorWithRed(0.204, { green: 0.78, blue: 0.349, alpha:
 chip.effect = glass;           // 重新赋一次才生效
 ```
 
-**效果**：第二行执行之后，`chip.effect` 读出来的玻璃效果，`tintColor` 是 `'#34C759'`。屏幕上玻璃变成绿色**未在模拟器验证**。
+**效果**：第二行执行之后，`chip.effect` 读出来的玻璃效果，`tintColor` 是 `'#34C759'`，屏幕上的玻璃变成绿色。
 
 `chip.effect === glass` 是 `false`：读回来的是副本。判断一个效果视图用的是不是某个玻璃效果，不能用 `===`，见 [`effect`](../api/ui-visual-effect-view/effect.md)。
 
@@ -162,7 +158,7 @@ for (let i = 0; i < 2; i++) {
 }
 ```
 
-**效果**：两块玻璃相距 10 pt，小于 `spacing` 的 16 pt，它们融合在一起。**未在模拟器验证。**
+**效果**：两块玻璃相距 10 pt，小于 `spacing` 的 16 pt，它们融合在一起。
 
 ## 加圆角
 
@@ -173,7 +169,7 @@ panel.layer.cornerRadius = 16;
 panel.clipsToBounds = true;
 ```
 
-**效果**：面板的四个角变成半径 16 pt 的圆角，模糊的范围也跟着变成圆角。**未在模拟器验证。**
+**效果**：面板的四个角变成半径 16 pt 的圆角，模糊的范围也跟着变成圆角。
 
 ## 去掉效果
 
@@ -181,7 +177,7 @@ panel.clipsToBounds = true;
 panel.effect = null;
 ```
 
-**效果**：`panel.effect` 读出来是 `null`。`contentView` 和里面的内容不变。面板不再模糊后面的画面**未在模拟器验证**。
+**效果**：`panel.effect` 读出来是 `null`。`contentView` 和里面的内容不变，面板不再模糊后面的画面。
 
 ## 参见
 

@@ -31,7 +31,7 @@ content.body = 'Expected to arrive tomorrow';
 console.log(content.body);
 ```
 
-**Result**: Prints `Expected to arrive tomorrow`. The notification shows this body text below the title (**not verified in the simulator**).
+**Result**: Prints `Expected to arrive tomorrow`. The notification shows this body text below the title.
 
 ## Corresponding iOS API
 

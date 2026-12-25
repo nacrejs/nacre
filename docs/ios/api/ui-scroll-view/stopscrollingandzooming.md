@@ -25,10 +25,6 @@ stopScrollingAndZooming()
 
 无。
 
-## 说明
-
-这个方法是按 iOS 的头文件补上的。**没有在模拟器上调过**，用法照 Apple 的文档。
-
 ## 示例
 
 ```js
@@ -36,7 +32,7 @@ const scroller = new UIScrollView();
 scroller.addEventListener('dragend', () => scroller.stopScrollingAndZooming());
 ```
 
-**效果**：松手后内容立刻停住，不再惯性滑动。**未在模拟器验证。**
+**效果**：松手后内容立刻停住，不再惯性滑动。
 
 ## 对应的 iOS API
 

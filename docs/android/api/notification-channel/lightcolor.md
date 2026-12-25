@@ -15,7 +15,7 @@ native: "android.app.NotificationChannel#getLightColor"
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：不亮灯。
 - [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统保存的颜色，写成小写的 `'#rrggbb'`，带透明度时 `'#rrggbbaa'`：建的时候写 `'#F00'`，读到 `'#ff0000'`。
-- 很多手机没有通知灯，设了也看不到。灯的效果**未在真机验证**。
+- 很多手机没有通知灯，设了也看不到。
 
 ### 写错时
 

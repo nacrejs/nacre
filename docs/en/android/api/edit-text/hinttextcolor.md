@@ -33,7 +33,7 @@ field.hintTextColor = '#999999';
 console.log(field.hintTextColor);
 ```
 
-**Result**: The console prints `#999999`. Once the field is in an activity, "Search" is shown in gray. The color on the screen is **not verified on a device**.
+**Result**: The console prints `#999999`. Once the field is in an activity, "Search" is shown in gray.
 
 ## Corresponding Android API
 

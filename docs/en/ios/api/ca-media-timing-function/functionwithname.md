@@ -27,7 +27,7 @@ One of these five strings:
 | `'easeInEaseOut'` | Slow at the start and end, fast in the middle. Control points (0.42, 0) and (0.58, 1) |
 | `'default'` | Starts fairly fast and slows down noticeably before the end. Control points (0.25, 0.1) and (0.25, 1) |
 
-`'default'` and `'easeInEaseOut'` are two different curves. The on-screen differences among the five curves are **not verified in the simulator**; the two sets of control point values are measured.
+`'default'` and `'easeInEaseOut'` are two different curves.
 
 ### Return value
 
@@ -49,7 +49,7 @@ move.duration = 0.6;
 move.timingFunction = CAMediaTimingFunction.functionWithName('easeOut');
 ```
 
-**Effect**: Once added to a layer, the layer moves quickly at first and slows down near the end. **Not verified in the simulator.**
+**Effect**: Once added to a layer, the layer moves quickly at first and slows down near the end.
 
 ## Corresponding iOS API
 

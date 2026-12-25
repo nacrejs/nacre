@@ -12,7 +12,7 @@ native: "android.hardware.biometrics.BiometricPrompt.AuthenticationCallback#onAu
 字符串。
 
 - 只读。给它赋值抛 `TypeError`。
-- 运行时派发的事件里，是系统给的原话；系统没给时是 `''`。具体是什么字，**未在真机验证。**
+- 运行时派发的事件里，是系统给的原话；系统没给时是 `''`。
 - 用 [`new`](constructor.md) 创建时没给，是 `''`；给了 `null`，也是 `''`。
 - 要按情况做不同的事时，看 [`helpCode`](helpcode.md)，不要比较这句话：它跟着手机的语言变。
 

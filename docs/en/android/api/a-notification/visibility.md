@@ -21,7 +21,6 @@ One of `'public'`, `'private'` or `'secret'`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `'private'`.
 - When the user has set how much of the channel shows on the lock screen in the system settings (the channel's [`lockscreenVisibility`](../notification-channel/lockscreenvisibility.md) isn't `null`), the channel's value is used. How much finally shows on the lock screen also depends on the user's lock screen notification settings.
-- How each value looks on the lock screen is **not verified on a device**.
 
 Use `'public'` for content that doesn't matter if others see it ("A package arrived"). For private content (chat messages, verification codes), use the default `'private'` and give a `publicVersion` without the private parts.
 

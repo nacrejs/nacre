@@ -13,7 +13,6 @@ A string, one of the three states (see [Three states](../un-notification-setting
 
 - Read-only. Assigning to it throws `TypeError`: `timeSensitiveSetting is read-only`.
 - This is a snapshot from the moment the settings were fetched. If the user later changes it in the system Settings app, this value doesn't change; there is no event when settings change either. Call `getNotificationSettings()` again when the user returns to the app (the `active` event on `application`).
-- The values in each situation are **not verified in the simulator**.
 
 ## Examples
 
@@ -23,7 +22,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.timeSensitiveSetting === 'enabled' ? 'On' : 'Off');
 ```
 
-**Effect**: It prints `On` when this setting is on, otherwise `Off`. **Not verified in the simulator.**
+**Effect**: It prints `On` when this setting is on, otherwise `Off`.
 
 ## Corresponding iOS API
 

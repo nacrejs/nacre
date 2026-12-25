@@ -58,7 +58,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**Result**: Moves the soft keyboard halfway with 0.5 alpha, then finishes in the shown state and logs `Animation finished`. **Not verified on a device.**
+**Result**: Moves the soft keyboard halfway with 0.5 alpha, then finishes in the shown state and logs `Animation finished`.
 
 ## Corresponding Android API
 

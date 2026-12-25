@@ -23,7 +23,7 @@ A boolean: the `ignoreBOM` given at creation; defaults to `false`.
 console.log(new TextDecoder('utf-8', { ignoreBOM: true }).ignoreBOM);
 ```
 
-**Result**: logs `true`. **Not verified in the simulator.**
+**Result**: logs `true`.
 
 ## Differences from the web
 

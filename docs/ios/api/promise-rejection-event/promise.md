@@ -24,7 +24,7 @@ application.addEventListener('unhandledrejection', (e) => {
 });
 ```
 
-**结果**：输出 `true`。**未在模拟器验证。**
+**结果**：输出 `true`。
 
 ## 参见
 

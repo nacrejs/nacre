@@ -29,8 +29,6 @@ A string that determines whether callbacks continue while the user drags a scrol
 | `'default'` | Calls back normally, pauses while the user drags a scroll view |
 | `'tracking'` | Calls back only while the user drags a scroll view |
 
-The differences among the three values during scrolling come from iOS's definition and are **not verified in the simulator**. The acceptance tests only use `'common'`.
-
 ### Return value
 
 None (`undefined`).

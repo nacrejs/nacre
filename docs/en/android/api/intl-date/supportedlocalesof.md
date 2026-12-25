@@ -32,7 +32,7 @@ The same as the items about `locales` in the [constructor](constructor.md#except
 console.log(JSON.stringify(Intl.DateTimeFormat.supportedLocalesOf(['zh-CN', 'xx', 'en-us'])));
 ```
 
-**Result**: the console prints `["zh-CN","en-US"]`. **This output is not verified on a device.**
+**Result**: the console prints `["zh-CN","en-US"]`.
 
 ## Differences from the web
 

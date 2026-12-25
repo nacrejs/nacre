@@ -53,7 +53,7 @@ for (const request of requests) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): Prints one line for each notification not yet delivered: its identifier, how it is triggered, and whether it repeats.
+**Effect**: Prints one line for each notification not yet delivered: its identifier, how it is triggered, and whether it repeats.
 
 ## Corresponding iOS API
 

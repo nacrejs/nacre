@@ -14,7 +14,7 @@ A 32-bit integer: -2147483648 to 2147483647.
 - Readable: yes. Reads back the value written in the constructor, after converting it with `Number()` and truncating it toward zero.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `0`.
-- Where and how it shows depends on the launcher. **Not verified on a device.**
+- Where and how it shows depends on the launcher.
 
 ### Invalid values
 

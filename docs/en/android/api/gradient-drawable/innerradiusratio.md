@@ -14,7 +14,6 @@ A number, greater than 0, which can be fractional.
 - Readable: yes.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `3`: the radius of the inner circle is a third of the width.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ ring.color = '#34c759';
 console.log(ring.innerRadius, ring.innerRadiusRatio);
 ```
 
-**Result**: The console prints `null 4`. Used as the background of a view 96 dp wide, the inner radius is 24 dp and the ring is 8 dp thick. **Not verified on a device.**
+**Result**: The console prints `null 4`. Used as the background of a view 96 dp wide, the inner radius is 24 dp and the ring is 8 dp thick.
 
 ## Corresponding Android API
 

@@ -22,7 +22,7 @@ field.addEventListener('beforeblur', (event) => { })
 - Fires when code calls `resignFirstResponder()`; the listeners have finished running before that call returns.
 - If `preventDefault()` is called: focus stays on the text field, the keyboard is not dismissed, and `resignFirstResponder()` returns `false`.
 - If it is not called: focus is removed as usual, then `blur` fires.
-- Calling `view.endEditing(true)` still dispatches `beforeblur`; if a listener calls `preventDefault()`, `endEditing(true)` returns `true` while the text field's `isFirstResponder` remains `true` (verified in simulator).
+- Calling `view.endEditing(true)` still dispatches `beforeblur`; if a listener calls `preventDefault()`, `endEditing(true)` returns `true` while the text field's `isFirstResponder` remains `true`.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.

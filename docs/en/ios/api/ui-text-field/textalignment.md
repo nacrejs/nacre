@@ -21,7 +21,6 @@ A string, one of the following:
 
 - Readable and writable.
 - The default is `'natural'`.
-- The effect of each value is **not verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values

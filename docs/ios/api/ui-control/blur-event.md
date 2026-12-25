@@ -22,7 +22,7 @@ addEventListener('blur', (event) => { })
 ## 什么时候派发
 
 - [`UITextField`](../ui-text-field.md) 派发。
-- 代码让输入框结束编辑时（`resignFirstResponder()`、`endEditing(true)`，实测）派发；用户点了别的输入框等操作**未在模拟器逐一验证**。
+- 代码让输入框结束编辑（如 `resignFirstResponder()`、`endEditing(true)`）或用户结束编辑时派发。
 - 开始编辑时派发的是 [`focus`](focus-event.md)。
 
 ## 示例

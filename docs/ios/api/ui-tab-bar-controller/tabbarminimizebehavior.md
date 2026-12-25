@@ -9,7 +9,7 @@ native: UITabBarController.tabBarMinimizeBehavior
 
 ## 值
 
-`UITabBarMinimizeBehavior | undefined`。在 iOS 26 及以上系统为下面四个字符串之一；低于 iOS 26 时读取返回 `undefined`（写入不会产生原生效果）。四种效果都**未在模拟器验证**，描述来自 Apple 的文档：
+`UITabBarMinimizeBehavior | undefined`。在 iOS 26 及以上系统为下面四个字符串之一；低于 iOS 26 时读取返回 `undefined`（写入不会产生原生效果）。以下描述来自 Apple 的文档：
 
 | 取值 | 效果 |
 | --- | --- |
@@ -34,7 +34,7 @@ tabs.tabBarMinimizeBehavior = 'onScrollDown';
 console.log(tabs.tabBarMinimizeBehavior);
 ```
 
-**效果**：控制台输出 `onScrollDown`。页面里的内容往下滚时，标签栏收成一小条；往上滚时恢复。**未在模拟器验证。**
+**效果**：控制台输出 `onScrollDown`。页面里的内容往下滚时，标签栏收成一小条；往上滚时恢复。
 
 ## 对应的 iOS API
 

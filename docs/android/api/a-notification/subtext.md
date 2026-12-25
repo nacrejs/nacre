@@ -14,7 +14,6 @@ native: "android.app.Notification.Builder#setSubText"
 - 可读：是。读回构造时写的值，别的值照 `String()` 转成了字符串。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：不显示。
-- 显示的位置和样子**未在真机验证**。
 
 ## 示例
 

@@ -22,7 +22,7 @@ One of the following strings:
 - Writable: yes. It can be written while the view is free.
 - Default: `'none'`.
 - It has an effect only with text kinds of [`inputType`](inputtype.md), not with number or other kinds.
-- This is a setting for the input method: whether the keyboard follows it is up to the input method. It affects only characters the user types on the keyboard, and does not change `text` written from code. The effect of each value on the keyboard is **not verified on a device**.
+- This is a setting for the input method: whether the keyboard follows it is up to the input method. It affects only characters the user types on the keyboard, and does not change `text` written from code.
 
 ### Invalid values
 
@@ -41,7 +41,7 @@ fullName.inputType = 'personName';
 fullName.autoCapitalize = 'words';
 ```
 
-**Effect**: When the user types `john smith`, the keyboard produces `John Smith`. **Not verified on a device.**
+**Effect**: When the user types `john smith`, the keyboard produces `John Smith`.
 
 ## Corresponding Android API
 

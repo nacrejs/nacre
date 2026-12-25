@@ -21,7 +21,6 @@ application.accessibilityManager.addEventListener('enabledchange', (event) => { 
 
 - 无障碍服务从一个都没开变成开着，或者反过来。
 - 在稍后派发，不在系统通知的那一刻。
-- 在 Pixel 6（Android 17）上打开、关掉 TalkBack 的过程里至少派发了一次。打开和关掉各派发几次**未在真机验证**。
 - `removeEventListener` 之后不再收到。
 
 ## 示例

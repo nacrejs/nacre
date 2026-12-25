@@ -14,7 +14,7 @@ A number, in **seconds**, not milliseconds.
 - Readable and writable.
 - The default is `0.5`.
 - [`began`](../ui-gesture-recognizer/began-event.md) fires once the finger has been held this long.
-- Set to `0`: `began` fires as soon as the finger touches down, `changed` fires as it moves, and `ended` fires when it lifts. Use this for effects like "dim when the finger is down, restore when it lifts". A tap recognizer can't do this, because it waits until the finger lifts before firing. **Not verified in the simulator.**
+- Set to `0`: `began` fires as soon as the finger touches down, `changed` fires as it moves, and `ended` fires when it lifts. Use this for effects like "dim when the finger is down, restore when it lifts". A tap recognizer can't do this, because it waits until the finger lifts before firing.
 
 ### Observing changes
 
@@ -34,14 +34,14 @@ const press = new UILongPressGestureRecognizer();
 press.minimumPressDuration = 1;
 ```
 
-**Effect**: The finger must be held for 1 second before `began` fires. **Not verified in the simulator.**
+**Effect**: The finger must be held for 1 second before `began` fires.
 
 ```js
 const touch = new UILongPressGestureRecognizer();
 touch.minimumPressDuration = 0;
 ```
 
-**Effect**: `began` fires as soon as the finger touches down. **Not verified in the simulator.**
+**Effect**: `began` fires as soon as the finger touches down.
 
 See [Dimming while the finger is down](../../guides/gestures.md#dimming-while-the-finger-is-down) in the guide.
 

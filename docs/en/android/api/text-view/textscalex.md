@@ -17,7 +17,7 @@ A number, a multiplier without a unit.
 - `2` makes every character twice as wide. When the view takes its width from its content, the view becomes twice as wide too: on a Pixel 6 (Android 17), with the same `'MMMMMMMM'`, the view with `2` lays out at about twice the width of the view with `1`.
 - It changes the width of the characters themselves. [`letterSpacing`](letterspacing.md) adds distance between characters and leaves the characters unchanged.
 - A number in a string is converted as usual: `'1.5'` gives 1.5.
-- `0` and negative numbers don't throw; what they draw is **not verified on a device**.
+- `0` and negative numbers don't throw.
 
 ### Invalid values
 
@@ -45,7 +45,7 @@ compact.text = '2026-12-07 15:30:00';
 compact.textScaleX = 0.8;
 ```
 
-**Effect**: After being put in an activity, the characters are narrower than by default, and the line takes about 80% of its original width. **Not verified on a device.**
+**Effect**: After being put in an activity, the characters are narrower than by default, and the line takes about 80% of its original width.
 
 ## Corresponding Android API
 

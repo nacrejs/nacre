@@ -91,7 +91,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 A transform does not change the view's `bounds` or `center`. When the transform is not the identity, `frame` reads as the bounding rectangle after the transform; see [`UIView.transform`](ui-view/transform.md).
 
-Fields with fractional values may differ in the last few digits when read back after the system's calculation. The acceptance tests compare round-tripped transform matrices only to 4 decimal places; digit-for-digit equality is **not verified in the simulator**. Allow a tolerance when comparing:
+Fields with fractional values may differ in the last few digits when read back after the system's calculation. Allow a tolerance when comparing:
 
 ```js
 const box = new UIView();

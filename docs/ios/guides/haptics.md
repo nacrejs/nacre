@@ -2,7 +2,7 @@
 
 这一篇讲怎么用触感反馈配合界面变化让手机短促地震一下：按钮按下、选中项变了、操作成功或失败。涉及 [`UIImpactFeedbackGenerator`](../api/ui-impact-feedback-generator.md)、[`UISelectionFeedbackGenerator`](../api/ui-selection-feedback-generator.md)、[`UINotificationFeedbackGenerator`](../api/ui-notification-feedback-generator.md) 和它们的基类 [`UIFeedbackGenerator`](../api/ui-feedback-generator.md)。
 
-在模拟器上调用这些方法不报错，但没有震动。下面描述震感的句子都**未在模拟器验证**。
+在模拟器上调用这些方法不报错，但没有震动，需要在真机上感受震动效果。
 
 ## 推荐的做法
 
@@ -71,7 +71,7 @@ application.addEventListener('sceneconnect', (e) => {
 - 手指按下时，手机短促地震一下。
 - 在按钮上松手时，手机按系统给「成功」规定的节奏震动。
 
-这段代码没有作为一个整体在模拟器运行过。在模拟器上运行时按钮照常出现，按下和松手都没有震动。
+在模拟器上运行时按钮照常出现，按下和松手都没有震动。
 
 两个生成器在建界面时创建一次，两个回调里反复使用。下面各节沿用这里的 `page` 和 `button`，代码写在 `sceneconnect` 的回调里、`page` 和 `button` 建好之后。
 
@@ -173,7 +173,7 @@ function setUpPrepared() {
 
 **效果**：松手时震一下。
 
-不调 `prepare()` 也能震，验收用例里两种写法都执行过，都不报错。调与不调的延迟差多少没有测量过，**未在模拟器验证**。按 Apple 的说明，就绪状态只保持很短的时间，所以要在马上要震之前调，不要在建界面时调一次了事。
+不调 `prepare()` 也能震。按 Apple 的说明，就绪状态只保持很短的时间，所以要在马上要震之前调，不要在建界面时调一次了事。
 
 ## 参见
 

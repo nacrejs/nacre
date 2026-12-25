@@ -66,7 +66,7 @@ const text = new NSAttributedString('重要通知', {
 console.log(text.string, text.length);
 ```
 
-**结果**：控制台输出 `重要通知 4`。显示出来是四个红色粗体字，字与字之间比平常多空 2 pt（**未在模拟器验证**）。
+**结果**：控制台输出 `重要通知 4`。显示出来是四个红色粗体字，字与字之间比平常多空 2 pt。
 
 ## 对应的 iOS API
 

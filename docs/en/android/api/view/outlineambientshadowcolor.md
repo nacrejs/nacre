@@ -15,7 +15,6 @@ A [color](../colors.md) string.
 - Writable: yes. It can be written while the view is free.
 - Default: `'#000000'`, black.
 - When the view has no height (`elevation` and `translationZ` are both 0) there is no shadow, and this color has no effect.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -30,7 +29,7 @@ card.outlineAmbientShadowColor = 'rgba(0, 0, 0, 0.3)';
 console.log(card.outlineAmbientShadowColor);
 ```
 
-**Result**: The console prints `rgba(0, 0, 0, 0.3)`. After it is put in an activity, the shadow around `card` becomes lighter. **Not verified on a device.**
+**Result**: The console prints `rgba(0, 0, 0, 0.3)`. After it is put in an activity, the shadow around `card` becomes lighter.
 
 ## Corresponding Android API
 

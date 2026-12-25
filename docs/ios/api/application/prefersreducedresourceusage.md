@@ -19,7 +19,6 @@ native: UIApplication.prefersReducedResourceUsage
 - 只读。给它赋值抛 `TypeError`。
 - iOS 27 以下的系统上总是 `false`。
 - 变化时派发 [`reducedresourceusagechange`](reducedresourceusagechange-event.md)。
-- 读到 `true` 的情况**未在模拟器验证**。
 
 ## 示例
 

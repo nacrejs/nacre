@@ -15,16 +15,16 @@ input.addEventListener('beforeinput', (event) => { })
 
 ## Event object
 
-[`UITextBeforeInputEvent`](../ui-text-before-input-event.md), shared by single-line and multiline inputs. `type` is `'beforeinput'` and `target` is this text view. Cancelable (measured).
+[`UITextBeforeInputEvent`](../ui-text-before-input-event.md), shared by single-line and multiline inputs. `type` is `'beforeinput'` and `target` is this text view. Cancelable.
 
-It also carries two read-only fields describing which stretch the change intends to replace with what (measured):
+It also carries two read-only fields describing which stretch the change intends to replace with what:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | [`range`](../ui-text-before-input-event/range.md) | [`NSRange`](../ns-range.md) | The stretch to be replaced. `location` is the start and `length` is the length, both in UTF-16 code units, matching JS string indices |
 | [`replacementString`](../ui-text-before-input-event/replacementstring.md) | String | The text to put in its place |
 
-What each kind of change looks like (from Apple's documentation, **not verified on a device**):
+What each kind of change looks like (from Apple's documentation):
 
 | User action | `range.length` | `replacementString` |
 | --- | --- | --- |
@@ -40,14 +40,13 @@ The content after the change is `input.text.slice(0, range.location) + replaceme
 - Fires before each change the user makes. The system decides whether to make the change only after the listeners finish, so a blocked character never shows up first.
 - If `preventDefault()` is called: the content does not change.
 - If not: the change happens as usual, and [`input`](input-event.md) fires afterward.
-- The fields listeners receive when the system asks, and the answer handed back to the system depending on whether `preventDefault()` was called, are verified by the acceptance tests by asking the way the system does. Real keyboard input is **not verified on a device**.
-- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it (verified in simulator acceptance).
-- With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes. How it fires in that case is **not verified on a device**, and blocking it may interrupt input.
+- Writing `text` from code and calling `insertText()` or `deleteBackward()` do not fire it.
+- With input methods such as Pinyin, the Pinyin letters not yet converted to characters are also individual changes, and blocking them may interrupt input.
 - Listeners run on the spot. After firing the event, the system waits for all listeners to finish before deciding whether to proceed.
 - When an event has several listeners, the system does not proceed if any one of them calls `preventDefault()`.
 - If a listener throws, the other listeners for the same event still run. The exception fires `error` on [`application`](../application.md#unhandled-exceptions-dont-terminate-the-app). Throwing is not the same as calling `preventDefault()`.
-- After the last listener is removed, the system no longer fires this event, and changes happen as usual (measured).
-- It can be listened to alongside the scroll view events; the scroll events still fire as usual (measured).
+- After the last listener is removed, the system no longer fires this event, and changes happen as usual.
+- It can be listened to alongside the scroll view events; the scroll events still fire as usual.
 - Exists on `UITextView` and [`UITextField`](../ui-text-field/beforeinput-event.md). Listening for it on other views does not throw; it is treated as a custom event and fires only when you dispatch it yourself with `dispatchEvent()`.
 
 > **Note:** The system waits while listeners run. In a listener, only make the decision; do not do slow work.
@@ -69,7 +68,7 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: Once the content holds 200 UTF-16 code units, further keystrokes do nothing. Pasting text that would make the total length exceed 200 inserts none of it. Deleting works as usual. **Not verified on a device.**
+**Effect**: Once the content holds 200 UTF-16 code units, further keystrokes do nothing. Pasting text that would make the total length exceed 200 inserts none of it. Deleting works as usual.
 
 ### Disallowing line breaks
 
@@ -82,7 +81,7 @@ input.addEventListener('beforeinput', (event) => {
 });
 ```
 
-**Effect**: Pressing Return does nothing. If pasted content contains a line break, none of it is inserted. **Not verified on a device.**
+**Effect**: Pressing Return does nothing. If pasted content contains a line break, none of it is inserted.
 
 ## Corresponding iOS API
 

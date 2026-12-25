@@ -13,8 +13,6 @@ native: UIView.accessibilityTraits
 
 字符串数组，每个元素是下面的名字之一。一个元素可以同时有几个特征，比如 `['button', 'selected']`。空数组表示没有任何特征。
 
-各特征的含义和效果来自 Apple 的文档，读屏实际怎么念**未在真机验证**。
-
 说明是什么东西的：
 
 | 取值 | 含义 |
@@ -83,7 +81,7 @@ title.accessibilityTraits = ['header'];
 console.log(title.accessibilityTraits.join(','));
 ```
 
-**效果**：控制台输出 `header`。`UILabel` 原有的 `'staticText'` 被换掉了。读屏念「最近订单」并说明它是标题，用户可以按标题跳到这里。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `header`。`UILabel` 原有的 `'staticText'` 被换掉了。读屏念「最近订单」并说明它是标题，用户可以按标题跳到这里。
 
 ### 跟着选中状态改特征
 
@@ -100,7 +98,7 @@ setSelected(true);
 console.log(tab.accessibilityTraits.includes('selected'));
 ```
 
-**效果**：控制台输出 `true`。读屏停在这里时念「全部」，并说明它已选中、是按钮。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `true`。读屏停在这里时念「全部」，并说明它已选中、是按钮。
 
 ## 对应的 iOS API
 

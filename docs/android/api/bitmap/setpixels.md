@@ -62,7 +62,7 @@ setPixels(data, rect)
 - 像素在后台写，等待时界面照常响应。
 - 返回的 `Promise` 落定之前，这张图的 [`recycle()`](recycle.md) 抛 `InvalidStateError`。
 - 颜色按不乘透明度的值写进去：写进半透明的蓝 `0, 0, 255, 128`，`getPixel()` 读回 `'#0000ff80'`。
-- 图存不下的信息写进去之后会丢掉：`config` 是 `'rgb565'` 的图没有透明度；[`isPremultiplied`](ispremultiplied.md) 是 `true` 的图里，透明度是 0 的像素不留颜色，读回来是 `0, 0, 0, 0`。这两种情况**未在真机验证**。
+- 图存不下的信息写进去之后会丢掉：`config` 是 `'rgb565'` 的图没有透明度；[`isPremultiplied`](ispremultiplied.md) 是 `true` 的图里，透明度是 0 的像素不留颜色，读回来是 `0, 0, 0, 0`。
 - 要改一张不能改的图（比如解码出来的），先用 [`copy()`](copy.md) 复制一张能改的：`copy({ isMutable: true })`。
 - 图正在页面上的视图里显示时（`ImageView` 的图、视图的背景或前景，包括套在别的 Drawable 里的），写完之后显示它的视图自己会重画：`Promise` 兑现之后的下一帧，屏幕上就是新的像素，不用另外通知视图。
 

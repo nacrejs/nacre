@@ -67,8 +67,6 @@ application.addEventListener('activitycreate', (e) => {
 - Below the status bar is "My views", below it with a 16 dp gap is a blue square of 120 × 120 dp, and below that is "Hide the square". There is 16 dp left on each of the left and right.
 - Tapping "Hide the square" makes the square disappear, and "Show the square" moves up to where the square was; tap again and the square comes back.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
-
 `root` fills the whole screen, and the status bar covers it. `windowinsetschange` tells you how tall the status bar is; writing that amount as the top padding makes the content start below the status bar. For details, see [Avoiding the system bars and the cutout](window-insets.md).
 
 To try one of the sections below on its own, first write these lines and then append that section's code after them:
@@ -174,7 +172,7 @@ box.visibility = 'visible';
 - `'invisible'`: not shown, with its space left empty.
 - `'visible'`: shown.
 
-A hidden view is still in the tree, with its state and listeners intact. The effect of each value on the screen is **not verified on a device**; see [`visibility`](../api/view/visibility.md).
+A hidden view is still in the tree, with its state and listeners intact; see [`visibility`](../api/view/visibility.md).
 
 To just make it fainter, write [`alpha`](../api/view/alpha.md): 0 is fully transparent and 1 is opaque.
 

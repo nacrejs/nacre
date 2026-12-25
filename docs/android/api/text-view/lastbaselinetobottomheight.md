@@ -20,7 +20,7 @@ native: "android.widget.TextView#setLastBaselineToBottomHeight"
 - 改了 [`textSize`](textsize.md) 或 [`typeface`](typeface.md)，距离还是写进去的数，不需要重写。
 - 跟着 [`fontScaling`](fontscaling.md)：它是 `true`（默认）时，距离和字号一起跟着系统的字体大小放大；是 `false` 时是固定的 dp。
 - 读回的是写进去的数。换成屏幕像素时取整，排出来的距离和写的数可能差不到 1 像素。
-- 写的距离比字体在基线以下本来就要占的高度还小时，底部的内边距是 0，基线落在字体本身决定的位置，离底边比写的数远。**未在真机验证。**
+- 写的距离比字体在基线以下本来就要占的高度还小时，底部的内边距是 0，基线落在字体本身决定的位置，离底边比写的数远。
 
 ### 写错时
 

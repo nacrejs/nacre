@@ -14,7 +14,6 @@ A [`Bitmap`](../bitmap.md), or `null`.
 - Readable: yes. Reads back the `Bitmap` given in the constructor, the same object.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: no large picture.
-- Where it shows and how big it is is **not verified on a device**.
 
 ### Invalid values
 

@@ -22,7 +22,7 @@ An array of `UIViewController`, in the left-to-right order of the tabs.
 
 **`options.animated`**
 
-A boolean. Optional; defaults to `false`. How the animation looks is **not verified in the simulator**.
+A boolean. Optional; defaults to `false`.
 
 ### Return value
 
@@ -32,7 +32,7 @@ None (`undefined`).
 
 **`TypeError`**
 
-The array contains a native object that is not a view controller: throws `TypeError`, and the existing `viewControllers` stay unchanged (verified).
+The array contains a native object that is not a view controller: throws `TypeError`, and the existing `viewControllers` stay unchanged.
 
 ## Description
 

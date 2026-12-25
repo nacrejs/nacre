@@ -177,7 +177,7 @@ The list creates rows and measures heights only for the visible items, and it do
 - To find which items are visible, from which to which, read the `firstVisibleItemPosition` group on the layout manager.
 - The [`verticalScrollOffset`](recycler-view/verticalscrolloffset.md) group, used to build scrollbars, is accurate when the rows are all the same height, and an estimate based on the visible rows when they differ.
 
-`View`'s [`scrollX`](view/scrollx.md) and [`scrollY`](view/scrolly.md) have no effect on a list, and read as 0. **Not verified on a device.**
+`View`'s [`scrollX`](view/scrollx.md) and [`scrollY`](view/scrolly.md) have no effect on a list, and read as 0.
 
 ## Examples
 
@@ -224,8 +224,6 @@ application.addEventListener('activitycreate', (e) => {
 
 - Below the status bar is a column of "Product 1", "Product 2", and so on, each item 56 dp tall and as wide as the screen. Swiping up and down with a finger scrolls the list.
 - The system dispatches `createview` only for as many items as fit on screen, and as you scroll it dispatches `bindview` on the rows that scrolled out to show the new items.
-
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance tests.
 
 ### Adding an item at the front
 

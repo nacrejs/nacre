@@ -14,7 +14,7 @@ A boolean.
 | Value | Effect |
 | --- | --- |
 | `true` | Can be tapped |
-| `false` | The button is gray and can't be tapped. Tapping it doesn't close the alert and doesn't fire `click`. **Not verified in the simulator** |
+| `false` | The button is gray and can't be tapped. Tapping it doesn't close the alert and doesn't fire `click`. |
 
 - Readable and writable.
 - The default is `true`.
@@ -38,7 +38,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): Once presented, "Save" is gray and can't be tapped. When there is text in the text field, "Save" becomes tappable; delete all the text and it turns gray again.
+**Effect**: Once presented, "Save" is gray and can't be tapped. When there is text in the text field, "Save" becomes tappable; delete all the text and it turns gray again.
 
 ## Corresponding iOS API
 

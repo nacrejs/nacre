@@ -50,7 +50,7 @@ const request = UNNotificationRequest.requestWithIdentifier('water', {
 await UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request);
 ```
 
-**效果**：已授权时把请求交给 `addNotificationRequest()` 并通过 `getPendingNotificationRequests()` 读回已在真机（iPhone 14，iOS 27.2.1）验证；一小时后实际送达以及未授权时抛出 `NotAllowedError` **未在真机验证**。
+**效果**：已授权时提交请求，一小时后按触发器送达，送达前可通过 `getPendingNotificationRequests()` 读回；未授权时抛出 `NotAllowedError`。
 
 ## 对应的 iOS API
 

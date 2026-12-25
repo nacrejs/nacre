@@ -79,7 +79,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**结果**：输出 `3 4 true`。拷贝里的数组是另一个数组，`Date` 还是 `Date`。**未在真机验证。**
+**结果**：输出 `3 4 true`。拷贝里的数组是另一个数组，`Date` 还是 `Date`。
 
 ## 和 Web 的差别
 

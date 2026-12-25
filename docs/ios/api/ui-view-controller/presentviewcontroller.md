@@ -36,7 +36,7 @@ presentViewController(viewController, { animated })
 
 `viewController` 不是 `UIViewController`，比如 `null`、`undefined`、数字、视图、窗口：`presentViewController: viewController must be a UIViewController; got UIView`。`got` 后面是收到的值：`null`、`undefined`；别的原始值写它的类型，比如 `number`；对象写它的类名，比如 `UIView`、`UIWindow`、`Object`。这时什么都不弹出，这个页面的 [`presentedViewController`](presentedviewcontroller.md) 不变。
 
-下面几种情况的结果**未在模拟器验证**，不要依赖它：
+不要依赖下面几种情况的行为：
 
 - 被弹出的页面已经显示在别处，比如它是窗口的根页面，或者已经被弹出。
 - 这个页面已经弹出了一个模态页，还没关闭就再弹一个。

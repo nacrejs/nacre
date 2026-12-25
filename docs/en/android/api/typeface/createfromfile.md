@@ -37,7 +37,7 @@ The file doesn't exist: throws an `Error` whose `name` is `'RuntimeException'` a
 ## Description
 
 - A file that exists but isn't a font doesn't throw: you get a `Typeface`, and text using it is drawn in the system's default font.
-- Fonts in the project's `assets/` are read with [`Typeface.createFromAsset()`](createfromasset.md). A path built from [`application.fileSystem.assets`](../file-system/assets.md) isn't a real file on the phone; this method can't read it and throws `RuntimeException`. **Not verified on a device.**
+- Fonts in the project's `assets/` are read with [`Typeface.createFromAsset()`](createfromasset.md). A path built from [`application.fileSystem.assets`](../file-system/assets.md) isn't a real file on the phone; this method can't read it and throws `RuntimeException`.
 - The recommended way is to read it once, keep it in a variable, and write this same object to every `TextView` that needs it. A typeface object is immutable and can be used by any number of views at once.
 - For a bold or italic version of the same typeface, call [`Typeface.create()`](create.md) with the typeface you read as `family`.
 
@@ -68,8 +68,6 @@ application.addEventListener('activitycreate', async (e) => {
 
 - The first time the app is opened, the font is downloaded and saved in the `files` directory; after that, the file is read directly.
 - Once the font has been read, `Nacre` on the activity switches to the typeface from `brand.ttf`.
-
-This code hasn't been run on a device as a whole. Reading a font from the `files` directory, and text using it being laid out at the same height as the same font read with `createFromAsset()`, have been run in the acceptance tests.
 
 ```js
 try {

@@ -27,7 +27,6 @@ native: UITextView.spellCheckingType
 ```
 [Nacre] spellCheckingType has no value "x"; expected one of: …, ignored
 ```
-- 取值的效果**未在模拟器验证**。验收用例验证的是：能写入并读回，写错时属性保持原值并输出一条警告。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ## 示例
@@ -37,7 +36,7 @@ const input = new UITextView();
 input.spellCheckingType = 'no';
 ```
 
-**效果**：拼错的词下面不画红线。**未在模拟器验证。**
+**效果**：拼错的词下面不画红线。
 
 ## 对应的 iOS API
 

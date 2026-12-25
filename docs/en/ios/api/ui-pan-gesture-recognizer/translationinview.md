@@ -49,7 +49,7 @@ drag.addEventListener('changed', () => {
 card.addGestureRecognizer(drag);
 ```
 
-**Effect**: While you drag `card`, the console prints the accumulated translation in `page`'s coordinate system. **Not verified in the simulator.**
+**Effect**: While you drag `card`, the console prints the accumulated translation in `page`'s coordinate system.
 
 ## Corresponding iOS API
 

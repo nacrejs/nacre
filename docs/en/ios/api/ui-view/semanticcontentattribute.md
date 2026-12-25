@@ -22,7 +22,7 @@ A string, one of the following:
 - Readable and writable.
 - The default is `'unspecified'`.
 - Read the actual result after setting it from [`effectiveUserInterfaceLayoutDirection`](effectiveuserinterfacelayoutdirection.md).
-- The type that reads back and round-tripping the original value are checked in the acceptance tests; `'forceRightToLeft'` switches `effectiveUserInterfaceLayoutDirection` to `'rightToLeft'` and flips `leadingAnchor` / `trailingAnchor`. Automatic behavior for system RTL locales is **not verified in the simulator**; the meanings come from Apple's documentation.
+- `'forceRightToLeft'` switches `effectiveUserInterfaceLayoutDirection` to `'rightToLeft'` and flips `leadingAnchor` / `trailingAnchor`.
 
 ### Invalid values
 
@@ -35,7 +35,7 @@ const controls = new UIStackView();
 controls.semanticContentAttribute = 'playback';
 ```
 
-**Effect**: In right-to-left languages, this row of playback buttons isn't flipped. **Behavior in a system RTL locale is not verified in the simulator.**
+**Effect**: In right-to-left languages, this row of playback buttons isn't flipped.
 
 ## Corresponding iOS API
 

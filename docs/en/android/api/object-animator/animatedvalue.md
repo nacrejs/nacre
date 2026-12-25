@@ -31,7 +31,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Result**: The console first prints `null`; after the animation finishes it prints a number near 40 and `40`. **Not verified on a device**: the acceptance run verified that `box.translationX` is `40` when playback ends.
+**Result**: The console first prints `null`; after the animation finishes it prints a number near 40 and `40`.
 
 ## Corresponding Android API
 

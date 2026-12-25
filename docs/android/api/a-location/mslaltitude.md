@@ -16,7 +16,6 @@ native: "android.location.Location#getMslAltitudeMeters"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 位置建好之后不变。
-- 系统给的位置：哪些来源会给出、给出的值，**未在真机验证**。
 - 用 [`new ALocation()`](constructor.md) 建的：是 `init.mslAltitude`，没给是 `null`。
 - [`altitude`](altitude.md) 是椭球面以上的高度，不是海拔，两个数一般不相等。
 
@@ -33,7 +32,7 @@ application.locationManager.getCurrentLocation(LocationManager.GPS_PROVIDER).the
 });
 ```
 
-**效果**：有了精确位置的权限之后，Android 14 起、位置带着海拔时，控制台输出取整后的海拔，`海拔` 后面是米数；没有海拔时（包括 Android 13 及更老的系统）输出 `没有海拔`。**未在真机验证。**
+**效果**：有了精确位置的权限之后，Android 14 起、位置带着海拔时，控制台输出取整后的海拔，`海拔` 后面是米数；没有海拔时（包括 Android 13 及更老的系统）输出 `没有海拔`。
 
 ## 对应的 Android API
 

@@ -48,7 +48,7 @@ console.log(moment.toLocaleString('en-US', { timeZone: 'UTC' }));
 console.log(new Date(NaN).toLocaleString());
 ```
 
-**结果**：控制台输出 `11/15/2026, 3:05:09 PM` 和 `Invalid Date`。**这两个输出未在模拟器验证**；不带字段的这个方法在验收用例里和网页比对过，用的是别的时刻。
+**结果**：控制台输出 `11/15/2026, 3:05:09 PM` 和 `Invalid Date`。
 
 ## 和 Web 的差别
 

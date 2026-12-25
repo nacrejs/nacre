@@ -34,7 +34,7 @@ name.maxLines = 1;
 name.ellipsize = 'end';
 ```
 
-**Effect**: After being put in an activity, only one line is shown, and the part that doesn't fit is replaced with `…` at the end. **Not verified on a device.**
+**Effect**: After being put in an activity, only one line is shown, and the part that doesn't fit is replaced with `…` at the end.
 
 ```js
 application.addEventListener('activitycreate', (e) => {

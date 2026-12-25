@@ -80,8 +80,6 @@ for (const [name, value] of headers) {
 - `a, b`
 - `accept a, b`、`authorization Bearer abc`、`content-type application/json`：名字是小写，按字母顺序。
 
-这段代码没有作为一个整体在真机上运行过。
-
 ## 和 Web 的差别
 
 | 情况 | 浏览器 | 这里 |

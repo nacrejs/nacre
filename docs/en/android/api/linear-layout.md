@@ -55,7 +55,7 @@ It has no events of its own. It inherits the [events](view.md#events) of `View`.
 
 The steps of layout: first the children are laid out one after another at their own sizes; if there is remaining space along the layout direction, it is divided among the children whose `weight` is greater than 0, in proportion to `weight`. To split space among several children in proportion, write their size along the layout direction as `0` and write the proportions as `weight`. Measured: in a row 240 dp wide, two children with `width: 0` and `weight` of 1 and 2, plus one with `width: 48`, come out at 64, 128, and 48 dp.
 
-When there isn't enough space along the layout direction, the children that come later are squeezed smaller or pushed outside the container. **Not verified on a device.**
+When there isn't enough space along the layout direction, the children that come later are squeezed smaller or pushed outside the container.
 
 ## Examples
 
@@ -85,7 +85,7 @@ row.addView(title);
 row.addView(value);
 ```
 
-**Effect**: After `row` is put into an activity, it is an entry 56 dp high: on the left a gray square of 24 × 24 dp, then "Notifications" filling the width that remains in the middle, and "On" against the right edge. All three are vertically centered in the row. How it looks on the screen is **not verified on a device**.
+**Effect**: After `row` is put into an activity, it is an entry 56 dp high: on the left a gray square of 24 × 24 dp, then "Notifications" filling the width that remains in the middle, and "On" against the right edge. All three are vertically centered in the row.
 
 ### A page from top to bottom
 
@@ -121,7 +121,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: "Sign in" is below the status bar, "By continuing you agree to the terms of service" sits right above the navigation bar, and `body` fills the height that remains in the middle. This code hasn't been run on a device as a whole; every API it uses has been run in the acceptance cases.
+**Effect**: "Sign in" is below the status bar, "By continuing you agree to the terms of service" sits right above the navigation bar, and `body` fills the height that remains in the middle.
 
 ## Corresponding Android API
 

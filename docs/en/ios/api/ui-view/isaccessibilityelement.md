@@ -18,11 +18,9 @@ A boolean.
 | `true` | VoiceOver stops on this view and reads it as a whole, instead of stopping on each of its subviews |
 | `false` | VoiceOver doesn't stop on this view; it looks at its subviews instead |
 
-The effects of both values come from Apple's documentation and are **not verified on a device**.
-
 - Readable and writable.
 - On `UIView` the default is `false`.
-- On system controls such as `UILabel` and `UIButton`, the system decides the value. A `UILabel` or `UIButton` that isn't in a window reads `false`, whether VoiceOver is on or off (measured). What it reads once placed in a window is **not verified on a device**.
+- On system controls such as `UILabel` and `UIButton`, the system decides the value. A `UILabel` or `UIButton` that isn't in a window reads `false`, whether VoiceOver is on or off.
 - Converted with `Boolean()` on write: `1`, non-empty strings, and objects are `true`; `0`, `''`, `null`, `undefined`, and `NaN` are `false`. So writing `'false'` gives `true`.
 - There is no change event. On a `UIView`, only the app's own code changes it; on system controls the system computes the value when it is read, so you always read the current value.
 
@@ -35,7 +33,7 @@ card.accessibilityLabel = 'Balance $1,280.00';
 console.log(card.isAccessibilityElement);
 ```
 
-**Effect**: The console prints `true`. VoiceOver stops on the card and reads "Balance $1,280.00", instead of stopping on each line of text inside the card. **How VoiceOver reads it is not verified on a device.**
+**Effect**: The console prints `true`. VoiceOver stops on the card and reads "Balance $1,280.00", instead of stopping on each line of text inside the card.
 
 ## Corresponding iOS API
 

@@ -43,7 +43,7 @@ application.clipboardManager.primaryClip = clip;
 **Effect**
 
 - The console prints `text/html`.
-- Pasting in another app gives `Maintenance tomorrow`: bold in text fields that support rich text, plain text elsewhere. **Not verified on a device.**
+- Pasting in another app gives `Maintenance tomorrow`: bold in text fields that support rich text, plain text elsewhere.
 
 ## Corresponding Android API
 

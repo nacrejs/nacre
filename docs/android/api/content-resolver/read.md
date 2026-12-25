@@ -33,7 +33,7 @@ read(uri)
 | `name` | 什么时候 | `message` |
 | --- | --- | --- |
 | `'NotFoundError'` | 地址上什么都没有：没有这个地址指的 App，那个 App 不给这个地址的内容，文件不存在 | `read: there is nothing at this address: <地址>` |
-| `'NotAllowedError'` | 保管内容的 App 不让这个 App 读。**未在真机验证** | `read: this App may not read it: <地址>` |
+| `'NotAllowedError'` | 保管内容的 App 不让这个 App 读 | `read: this App may not read it: <地址>` |
 | `'NotReadableError'` | 别的原因读不出来 | `read: it could not be read: <地址>` |
 
 `cause` 是一个 `Error`：`cause.name` 是 Java 抛的异常的类名，`NotFoundError` 时是 `'FileNotFoundException'`，`NotAllowedError` 时是 `'SecurityException'`；`cause.message` 是 Java 给的说明。

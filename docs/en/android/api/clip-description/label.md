@@ -15,7 +15,7 @@ A string, or `null`.
 - Writable: no. Assigning to it throws `TypeError`.
 - It is `null` when there is no label.
 - For one created with [`new ClipData()`](../clip-data/constructor.md): it is the `label` given to the constructor, converted with `String()`; `null` if not given.
-- For one read from the clipboard: it is the label the app that put it there gave. For content this app put there, it reads back the label given to the constructor; for content another app put there, this is **not verified on a device**.
+- For one read from the clipboard: it is the label the app that put it there gave.
 
 ## Examples
 

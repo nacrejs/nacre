@@ -13,7 +13,7 @@ A number with no unit: physical pixels per pt.
 
 - Read-only. Assigning to it throws `TypeError`.
 - On the iPhone Air simulator (iOS 27.2) it is `3`, the same as [`scale`](scale.md).
-- When the user turns on Display Zoom in system settings, it differs from `scale`. This case is **not verified in the simulator**.
+- When the user turns on Display Zoom in system settings, it differs from `scale`.
 - No change notification.
 
 ## Examples

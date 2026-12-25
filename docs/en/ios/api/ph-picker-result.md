@@ -42,7 +42,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**Effect**: After the user finishes picking, one line with the width and height (in [points](units.md)) is printed for each picked image. **Not verified in the simulator.**
+**Effect**: After the user finishes picking, one line with the width and height (in [points](units.md)) is printed for each picked image.
 
 ## Corresponding iOS API
 

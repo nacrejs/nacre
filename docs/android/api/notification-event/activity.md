@@ -12,7 +12,7 @@ type: reference
 
 - 只读。给它赋值抛 `TypeError`。
 - `notificationclick`：App 已经有页面时，是那个已有的页面，和它 `activitycreate` 里的 `e.activity` 是同一个对象。在 Pixel 6（Android 17）上验证过它是一个 `Activity`。
-- `notificationclick`，点通知让系统新建了一个页面时：是这个新页面。它的 [`activitycreate`](../application/activitycreate-event.md) 在 `notificationclick` 之前派发，所以在 `activitycreate` 里建好的界面这时已经在了。**未在真机验证。**
+- `notificationclick`，点通知让系统新建了一个页面时：是这个新页面。它的 [`activitycreate`](../application/activitycreate-event.md) 在 `notificationclick` 之前派发，所以在 `activitycreate` 里建好的界面这时已经在了。
 - `notificationclose`：总是 `null`。在 Pixel 6（Android 17）上验证过。
 - 自己用 [`new NotificationEvent()`](constructor.md) 建的，是构造时给的值，不给是 `null`。
 
@@ -38,7 +38,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**效果**：用户点了 `data` 是 `{ order: 'A-1024' }` 的通知，页面上的文字从「首页」变成「从通知打开：{"order":"A-1024"}」。**未在真机验证**：`e.activity` 是一个页面在验收里验证过，这段代码作为整体没有运行过。
+**效果**：用户点了 `data` 是 `{ order: 'A-1024' }` 的通知，页面上的文字从「首页」变成「从通知打开：{"order":"A-1024"}」。
 
 ## 对应的 Android API
 

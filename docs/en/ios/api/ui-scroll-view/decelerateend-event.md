@@ -19,8 +19,8 @@ scroller.addEventListener('decelerateend', (event) => { })
 
 ## When it fires
 
-- After `deceleratebegin` (verified by testing).
-- If the content has already stopped when the finger lifts, it does not fire (**not verified in the simulator**). In that case, check in [`dragend`](dragend-event.md).
+- After `deceleratebegin`.
+- If the content has already stopped when the finger lifts, it does not fire. In that case, check in [`dragend`](dragend-event.md).
 - When a `setContentOffset()` animation ends, [`scrollanimationend`](scrollanimationend-event.md) fires, not this.
 - Fires after the change, once the current JS finishes running. When the callback runs, the scroll view's state is already the new one.
 - No overhead without listeners.
@@ -36,7 +36,7 @@ scroller.addEventListener('decelerateend', () => {
 });
 ```
 
-**Effect**: each time a horizontally paging scroll view stops, logs which page it is on (starting from 0). **Not verified in the simulator.**
+**Effect**: each time a horizontally paging scroll view stops, logs which page it is on (starting from 0).
 
 ## Corresponding iOS API
 

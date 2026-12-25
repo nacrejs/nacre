@@ -22,9 +22,6 @@ picker.addEventListener('cancel', (event) => { })
 - The user tapped "Cancel". The system then dismisses the picker.
 - Independent of the selection mode: it fires in all three modes.
 - Once it fires, none of the three "picked" events will fire.
-- Whether it fires when the picker is dismissed from code with `dismissViewController()` is not verified.
-
-These behaviors are **not verified in the simulator**.
 
 ## Examples
 

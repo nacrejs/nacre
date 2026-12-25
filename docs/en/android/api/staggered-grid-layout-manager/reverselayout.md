@@ -17,7 +17,6 @@ A boolean.
 - `false`: when laid out vertically, from top to bottom.
 - `true`: when laid out vertically, from bottom to top.
 - When the list using it is in an activity, a change immediately lays it out again.
-- The effect on screen is **not verified on a device**.
 
 ### Invalid values
 

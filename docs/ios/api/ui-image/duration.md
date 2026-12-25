@@ -11,7 +11,7 @@ native: UIImage.duration
 
 数，单位是秒。静态图是 0。
 
-等于 [`frameDurations`](framedurations.md) 里所有时长的和。**「等于和」未在模拟器验证。**
+等于 [`frameDurations`](framedurations.md) 里所有时长的和。
 
 - 只读。给它赋值抛 `TypeError`。
 - 图片不可变，这个值不会变，所以没有变化通知。

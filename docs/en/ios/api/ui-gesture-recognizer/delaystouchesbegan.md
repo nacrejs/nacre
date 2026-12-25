@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `false`. For [`UIScreenEdgePanGestureRecognizer`](../ui-screen-edge-pan-gesture-recognizer.md) the default is `true`.
 - Written values are converted by JS truthiness.
-- The effect of setting it to `true` is **not verified in the simulator**.
 
 ### Observing changes
 

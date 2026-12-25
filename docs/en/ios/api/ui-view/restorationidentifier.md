@@ -14,8 +14,7 @@ A string, or `null`.
 - Readable and writable.
 - The default is `null`.
 - Writing `null` or `undefined` gives `null`; other values are converted to strings.
-- The type that reads back, and that writing back the original value leaves it unchanged, are checked in the acceptance tests.
-- Nacre doesn't hook into the system's state restoration. Whether setting this has any effect is **not verified in the simulator**.
+- Nacre doesn't hook into the system's state restoration.
 
 ## Examples
 

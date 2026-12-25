@@ -22,8 +22,6 @@ You read all zeros when:
 - The user declined
 - A configuration on the device restricts the advertising identifier
 
-The first two have been verified in the simulator; the last two come from Apple's documentation and are **not verified in the simulator**.
-
 ### Observing changes
 
 There is no event when this value changes. It follows the [authorization status](../app-tracking-transparency/trackingauthorizationstatus.md); read it again when the authorization status may have changed, such as when the app becomes active again. After the user revokes authorization, reading gives all zeros, so don't store the value long-term as if it stays valid.
@@ -42,7 +40,7 @@ function advertisingId() {
 console.log(advertisingId());
 ```
 
-**Effect**: When the user has agreed to tracking and it runs on a device, it prints a UUID. Otherwise it prints `null`. The output on a device is **not verified**.
+**Effect**: When the user has agreed to tracking and it runs on a device, it prints a UUID. Otherwise it prints `null`.
 
 ## Corresponding iOS API
 

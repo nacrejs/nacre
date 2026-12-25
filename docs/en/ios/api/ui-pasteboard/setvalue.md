@@ -43,7 +43,7 @@ On an invalid write, the clipboard does not change.
 ## Description
 
 - Afterward the clipboard holds only one item, and that item has only this one representation. To put several representations in one item, use [`items`](items.md).
-- The type and the value must match: the system does not check whether what is under `'public.utf8-plain-text'` is text. When a number is put there, what [`string`](string.md) reads is decided by the system; **not verified in the simulator**.
+- The type and the value must match: the system does not check whether what is under `'public.utf8-plain-text'` is text. When a number is put there, what [`string`](string.md) reads is decided by the system.
 
 ## Examples
 

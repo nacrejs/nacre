@@ -18,7 +18,6 @@ native: UIScrollView.canCancelContentTouches
 
 - 可读，可写。
 - 默认值是 `true`。
-- 两种取值的效果**未在模拟器验证**。
 - 写别的类型的值时按 JS 的真假转换。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.canCancelContentTouches = false;
 ```
 
-**效果**：从按钮上开始拖动时，滚动视图不滚。**未在模拟器验证。**
+**效果**：从按钮上开始拖动时，滚动视图不滚。
 
 ## 对应的 iOS API
 

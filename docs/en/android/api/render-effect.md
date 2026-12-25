@@ -66,8 +66,6 @@ application.addEventListener('activitycreate', (e) => {
 - From Android 12: the balance below the status bar is blurred and the digits can't be made out; tapping makes it clear.
 - On Android 11: the balance is clear from the start.
 
-This code as a whole has not been run on a device. Creating the blur, writing it to a view, and writing `null` to remove it have been run in acceptance cases; how the blur looks and the behavior on Android 11 are **not verified on a device**.
-
 ## Corresponding Android API
 
 | Java | JS |

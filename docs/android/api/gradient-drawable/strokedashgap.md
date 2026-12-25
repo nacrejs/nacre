@@ -15,7 +15,6 @@ native: "android.graphics.drawable.GradientDrawable#setStroke"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`0`。
 - `strokeDashWidth` 是 0 时边框是实线，这个值不起作用。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -34,7 +33,7 @@ dotted.strokeDashGap = 3;
 console.log(dotted.strokeDashGap);
 ```
 
-**结果**：控制台输出 `3`。边框是一个个 2 dp 的橙色短段，隔 3 dp 一个，看起来像点线。**未在真机验证。**
+**结果**：控制台输出 `3`。边框是一个个 2 dp 的橙色短段，隔 3 dp 一个，看起来像点线。
 
 ## 对应的 Android API
 

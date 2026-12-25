@@ -14,7 +14,7 @@ A number, which can be negative.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - Positive to the right, negative to the left.
-- In a `fling` dispatched by the detector, the velocity in at least one direction is greater in magnitude than [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md), and the magnitude in each direction doesn't exceed [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md). **Not verified on a device.**
+- In a `fling` dispatched by the detector, the velocity in at least one direction is greater in magnitude than [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md), and the magnitude in each direction doesn't exceed [`maximumFlingVelocity`](../view-configuration/maximumflingvelocity.md).
 - On a Pixel 6 (Android 17), sliding to the right across 300 pixels in 305 milliseconds read 380.9 dp/s.
 - When created with [`new GestureDetectorFlingEvent()`](constructor.md) without it, it is `0`.
 

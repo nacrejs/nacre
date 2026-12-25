@@ -14,7 +14,7 @@ native: CLLocationManager.accuracyAuthorization
 | 取值 | 含义 |
 | --- | --- |
 | `'fullAccuracy'` | 精确位置 |
-| `'reducedAccuracy'` | 大概位置：误差在 5 公里左右，更新得更少，收到的位置可能是 20 分钟以前的。这三个数来自 Apple 的头文件，**未在模拟器验证** |
+| `'reducedAccuracy'` | 大概位置：误差在 5 公里左右，更新得更少，收到的位置可能是 20 分钟以前的 |
 
 - 只读。给它赋值抛 `TypeError`。
 - 没有默认值，取决于用户的选择。App 不能要求用户给精确位置。

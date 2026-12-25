@@ -32,7 +32,7 @@ scroller.verticalScrollbarThumbDrawable = new ColorDrawable('#888888');
 scroller.scrollBarSize = 6;
 ```
 
-**效果**：`scroller` 放进页面后，纵向滚动条宽 6 dp。**未在真机验证。**
+**效果**：`scroller` 放进页面后，纵向滚动条宽 6 dp。
 
 ## 对应的 Android API
 

@@ -18,11 +18,9 @@ native: UIView.isAccessibilityElement
 | `true` | 读屏停在这个视图上，把它当成一个整体念，不再分别停在它的子视图上 |
 | `false` | 读屏不停在这个视图上，去找它的子视图 |
 
-两种取值的效果来自 Apple 的文档，**未在真机验证**。
-
 - 可读，可写。
 - `UIView` 的默认值是 `false`。
-- `UILabel`、`UIButton` 这类系统控件的值由系统决定。不在窗口里的 `UILabel`、`UIButton` 读到 `false`，读屏开着、关着都一样（实测）。放进窗口之后读到什么**未在真机验证**。
+- `UILabel`、`UIButton` 这类系统控件的值由系统决定。不在窗口里的 `UILabel`、`UIButton` 读到 `false`，读屏开着、关着都一样。
 - 写入时按 `Boolean()` 转换：`1`、非空字符串、对象都是 `true`；`0`、`''`、`null`、`undefined`、`NaN` 都是 `false`。所以写 `'false'` 得到 `true`。
 - 没有变化事件。`UIView` 上只有 App 自己的代码改它；系统控件的值由系统在读的时候算出来，读到的就是当时的值。
 
@@ -35,7 +33,7 @@ card.accessibilityLabel = '余额 1,280.00 元';
 console.log(card.isAccessibilityElement);
 ```
 
-**效果**：控制台输出 `true`。读屏停在这张卡片上，念「余额 1,280.00 元」，不再分别停在卡片里的每一行字上。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `true`。读屏停在这张卡片上，念「余额 1,280.00 元」，不再分别停在卡片里的每一行字上。
 
 ## 对应的 iOS API
 

@@ -41,7 +41,7 @@ spinner.startAnimating();
 console.log(spinner.isAnimating, spinner.isHidden);
 ```
 
-**结果**：先输出 `true`，开始之后输出 `true false`。转圈在屏幕上旋转的样子**未在模拟器验证**。
+**结果**：先输出 `true`，开始之后输出 `true false`。
 
 ## 对应的 iOS API
 

@@ -19,9 +19,9 @@ session.addEventListener('stop', (event) => { })
 
 ## 什么时候派发
 
-- `stopRunning()` 停好会话之后，派发一次（实测）。这时 [`isRunning`](isrunning.md) 是 `false`。
-- 系统自己停下会话时，比如取景中出了错（先派发 [`runtimeerror`](runtimeerror-event.md)）。这一条**未在真机验证**。
-- 回调在会话停下之后的下一轮执行。它和 `stopRunning()` 返回的 Promise 谁先谁后，**未在真机验证**，不要依赖这个顺序。
+- `stopRunning()` 停好会话之后，派发一次。这时 [`isRunning`](isrunning.md) 是 `false`。
+- 系统自己停下会话时，比如取景中出了错（先派发 [`runtimeerror`](runtimeerror-event.md)）。
+- 回调在会话停下之后的下一轮执行。不要依赖它和 `stopRunning()` 返回的 Promise 之间的先后顺序。
 
 ## 示例
 

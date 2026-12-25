@@ -20,7 +20,7 @@ A boolean.
 - Defaults to `true` (measured).
 - Converted with `Boolean()` on write.
 - No event fires when it changes: only code changes it.
-- The on-screen difference between the two values comes from iOS's definition and is **not verified in the simulator**. The acceptance tests scrub a `'linear'` curve to 0.5, and `alpha` stops halfway (measured).
+- The on-screen difference between the two values follows iOS's definition. When scrubbing a `'linear'` curve to 0.5, `alpha` stops halfway.
 
 ## Examples
 

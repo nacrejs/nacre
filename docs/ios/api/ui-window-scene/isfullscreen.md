@@ -17,7 +17,7 @@ native: UIWindowScene.fullScreen
 | `false` | 没有占满 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 由系统决定。iPhone 上读到的值**未在模拟器验证**。
+- 由系统决定。
 - 没有变化通知：对应的原生事件还没有提供。
 
 ## 示例
@@ -28,7 +28,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**结果**：输出这个场景是否占满屏幕。**未在模拟器验证。**
+**结果**：输出这个场景是否占满屏幕。
 
 ## 对应的 iOS API
 

@@ -16,8 +16,6 @@ A boolean.
 | `true` | While held, `change` fires on every change |
 | `false` | While held, the value still changes but nothing fires; `change` fires once after release |
 
-The effects of both values are **not verified in the simulator**.
-
 - Readable and writable.
 - Defaults to `true`.
 - Writes are converted by JS truthiness.
@@ -35,7 +33,7 @@ stepper.addEventListener('change', () => {
 });
 ```
 
-**Effect**: while plus is held, the value keeps increasing but nothing is logged. One line is logged after release. **Not verified in the simulator.**
+**Effect**: while plus is held, the value keeps increasing but nothing is logged. One line is logged after release.
 
 ## Corresponding iOS API
 

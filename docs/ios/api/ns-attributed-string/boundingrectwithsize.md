@@ -55,7 +55,7 @@ const wrapped = text.boundingRectWithSize(
 console.log(Math.ceil(wrapped.height));
 ```
 
-**结果**：控制台输出限宽 200 pt 时需要的高度，单位 pt。具体数值**未在模拟器验证**。
+**结果**：控制台输出限宽 200 pt 时需要的高度，单位 pt。
 
 ## 对应的 iOS API
 

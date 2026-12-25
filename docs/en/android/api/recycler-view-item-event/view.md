@@ -32,7 +32,7 @@ list.addEventListener('itemswipeend', (e) => {
 });
 ```
 
-**Effect**: After the rows are created in `createview` and the list is put in an activity, when an item is swiped to the left, the row gets fainter as it is swiped, down to 30% opaque at the faintest; after the swipe finishes the row's opacity is restored to 1, so it isn't still faint when reused. How it looks on screen is **not verified on a device**.
+**Effect**: After the rows are created in `createview` and the list is put in an activity, when an item is swiped to the left, the row gets fainter as it is swiped, down to 30% opaque at the faintest; after the swipe finishes the row's opacity is restored to 1, so it isn't still faint when reused.
 
 ## Corresponding Android API
 

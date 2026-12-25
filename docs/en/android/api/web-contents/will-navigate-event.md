@@ -44,8 +44,6 @@ It is dispatched only for navigation of **the main document that the web page it
 | Navigation inside an `<iframe>` | No |
 | A server redirect (301, 302) | No. It is dispatched once, for the address before the redirect |
 
-The server redirect row comes from the code and is **not verified on a device**.
-
 `url` comes from the web page and is untrusted input; check it before acting on it.
 
 ## Examples
@@ -83,7 +81,7 @@ function handleTel(contents) {
 }
 ```
 
-**Effect**: When a `tel:10086` link is tapped, `e.url` is `tel:10086`, the web page stays where it is, and `did-fail-load` isn't dispatched. That the address is handed to the system and the system opens the dialer is **not verified on a device**.
+**Effect**: When a `tel:10086` link is tapped, `e.url` is `tel:10086`, the web page stays where it is, and `did-fail-load` isn't dispatched. The address is handed to the system, and the system opens the dialer.
 
 ## Corresponding Android API
 

@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`.
 - A written value is converted with `Boolean()`.
 - The length of the fade is [`fadingEdgeLength`](fadingedgelength.md).
-- How it looks on screen is **not verified on a device**.
 
 ## Examples
 
@@ -25,7 +24,7 @@ const strip = new HorizontalScrollView();
 strip.isHorizontalFadingEdgeEnabled = true;
 ```
 
-**Effect**: After `strip` is in an activity, while it can still scroll right, the content gradually fades within 12 dp of the right edge. **Not verified on a device.**
+**Effect**: After `strip` is in an activity, while it can still scroll right, the content gradually fades within 12 dp of the right edge.
 
 ## Corresponding Android API
 

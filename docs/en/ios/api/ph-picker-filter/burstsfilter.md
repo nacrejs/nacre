@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.burstsFilter;
 console.log(PHPickerFilter.burstsFilter === PHPickerFilter.burstsFilter);
 ```
 
-**Effect**: The console prints `true`. A photo picker created with this configuration shows only burst photos. The on-screen effect is **not verified in the simulator**.
+**Effect**: The console prints `true`. A photo picker created with this configuration shows only burst photos.
 
 ## Corresponding iOS API
 

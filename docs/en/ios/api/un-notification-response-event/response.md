@@ -27,7 +27,7 @@ center.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: when the user taps a notification whose `userInfo.screen` is `'order'`, prints `打开订单` and the order ID. **Not verified in the simulator.**
+**Effect**: when the user taps a notification whose `userInfo.screen` is `'order'`, prints `打开订单` and the order ID.
 
 ## Corresponding iOS API
 

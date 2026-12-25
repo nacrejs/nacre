@@ -13,7 +13,7 @@ A number, in [pt](../units.md).
 
 - Readable and writable.
 - Defaults to `0`.
-- Two pieces of glass start merging when they are closer than this value. How the merge looks is **not verified in the simulator**.
+- Two pieces of glass start merging when they are closer than this value.
 - Changing it doesn't affect views already using this effect. The effect view stores a copy taken at the moment of assignment; after the change, assign it to [`effect`](../ui-visual-effect-view/effect.md) again.
 
 ### Observing changes

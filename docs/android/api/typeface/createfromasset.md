@@ -58,8 +58,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**：页面上的 `Nacre` 用 `brand.ttf` 里的字体显示。
 
-这段代码没有作为一个整体在真机上运行过。读 `assets/` 里的字体、写进 `TextView` 之后文字换成这个字体，都在验收用例里运行过。
-
 ```js
 try {
   Typeface.createFromAsset('fonts/missing.ttf');

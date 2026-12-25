@@ -28,7 +28,7 @@ A frozen array of strings.
 | `'displayCutout'` | The camera cutout |
 | `'systemOverlays'` | What the system shows over the app. Available from Android 14 |
 
-On a Pixel 6 (Android 17, Gboard), the animations for the keyboard popping up, hiding and the screen rotating all have `types` of `['ime']`. Animations of the other kinds of insets are **not verified on a device**.
+On a Pixel 6 (Android 17, Gboard), the animations for the keyboard popping up, hiding and the screen rotating all have `types` of `['ime']`.
 
 ## Examples
 

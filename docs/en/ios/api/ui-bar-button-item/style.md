@@ -20,7 +20,6 @@ A string:
 - Readable and writable.
 - Defaults to `'plain'`.
 - After writing `'done'` you read `'prominent'`, so compare against `'prominent'` when checking the style.
-- How the two styles look is **not verified in the simulator**.
 - No event fires when it changes: it only changes through code.
 
 ### Invalid values

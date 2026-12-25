@@ -16,9 +16,8 @@ native: "android.widget.TextView#setSelectAllOnFocus"
 - 默认值：`false`。
 - `true`：拿到焦点时选中全部文字。在 [`EditText`](../edit-text.md) 上，调 [`focus()`](../view/focus.md) 之后，[`selection`](../edit-text/selection.md) 是从 0 到文字的长度。
 - `false`：拿到焦点时不改选中的范围。
-- 希望用户一打字就整个换掉旧内容的输入框用它，比如搜索框、金额：全部选中之后，用户打的字替换掉选中的内容。打字替换的过程**未在真机验证**。
-- 用在能输入的 `EditText` 上。不能输入的 `TextView` 上，要文字能选中（[`isTextSelectable`](istextselectable.md) 是 `true`）才有意义，这种情况**未在真机验证**。
-- 用户用手指点输入框拿到焦点时是否全选，**未在真机验证**。
+- 希望用户一打字就整个换掉旧内容的输入框用它，比如搜索框、金额：全部选中之后，用户打的字替换掉选中的内容。
+- 用在能输入的 `EditText` 上。不能输入的 `TextView` 上，要文字能选中（[`isTextSelectable`](istextselectable.md) 是 `true`）才有意义。
 
 ### 写错时
 

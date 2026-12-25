@@ -14,7 +14,7 @@ native: "android.hardware.biometrics.BiometricPrompt#getTitle"
 - 可读：是。读到的是创建时给的 `title` 照 `String()` 转出来的字符串：给 `5` 读到 `'5'`。
 - 可写：否。给它赋值抛 `TypeError`。建好之后不能改，要换标题就新建一个 `BiometricPrompt`。
 - 没有默认值：创建时必须给，见[构造函数](constructor.md)。
-- 弹出对话框时，它显示在对话框的最上面。**未在真机验证。**
+- 弹出对话框时，它显示在对话框的最上面。
 
 ## 示例
 

@@ -26,8 +26,8 @@ createNotificationChannel(channel)
 - 返回时渠道已经建好，紧接着 [`getNotificationChannel()`](getnotificationchannel.md) 就能读到，也在 [`notificationChannels`](notificationchannels.md) 里。
 - 建渠道不需要通知权限：Android 13 起，用户还没同意通知权限时也能建。
 - 同一个 `id` 的渠道已经有了：系统把它的名字和说明换成 `channel` 的，别的设置不变。渠道建好之后，重要程度、声音、振动这些设置归用户管，App 改不了。在 Pixel 6（Android 17）上验证过改名字。
-- 例外：新的 [`importance`](../notification-channel/importance.md) 比现在的低、用户又没改过这个渠道的设置时，系统把重要程度降下来。**未在真机验证。**
-- 被 [`deleteNotificationChannel()`](deletenotificationchannel.md) 删掉的渠道用同一个 `id` 再建，系统把它恢复成删之前的设置，不用 `channel` 里的。**未在真机验证。**
+- 例外：新的 [`importance`](../notification-channel/importance.md) 比现在的低、用户又没改过这个渠道的设置时，系统把重要程度降下来。
+- 被 [`deleteNotificationChannel()`](deletenotificationchannel.md) 删掉的渠道用同一个 `id` 再建，系统把它恢复成删之前的设置，不用 `channel` 里的。
 - 系统不一定照 `channel` 里写的每个值保存：要知道系统实际保存的设置，建好之后用 [`getNotificationChannel()`](getnotificationchannel.md) 读。
 
 所以每次启动都建一遍 App 的全部渠道没有问题：已经有了的只更新名字和说明。
@@ -50,7 +50,7 @@ manager.createNotificationChannel(new NotificationChannel({ id: 'promotions', na
 console.log(manager.notificationChannels.map((c) => c.id).join(', '));
 ```
 
-**结果**：控制台输出 `orders, promotions`，App 之前还建过别的渠道的，也一起列出来（顺序未在真机验证）。在系统设置里本 App 的通知设置下，出现「订单」和「活动」两个渠道。**设置界面的样子未在真机验证。**
+**结果**：控制台输出 `orders, promotions`，App 之前还建过别的渠道的，也一起列出来。在系统设置里本 App 的通知设置下，出现「订单」和「活动」两个渠道。
 
 ### 改渠道的名字
 

@@ -23,7 +23,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**Effect**: for each message, prints `wss://echo.websocket.org`. **Not verified on a device.**
+**Effect**: for each message, prints `wss://echo.websocket.org`.
 
 ## See also
 

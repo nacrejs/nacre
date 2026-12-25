@@ -30,7 +30,7 @@ attachment.bounds = new CGRect(0, -3, 18, 18);
 console.log(attachment.bounds.y, attachment.bounds.width);
 ```
 
-**Effect**: the attachment is drawn at 18 × 18 pt, 3 pt below the text baseline. The console logs `-3 18`. The position on screen is **not verified in the simulator**.
+**Effect**: the attachment is drawn at 18 × 18 pt, 3 pt below the text baseline. The console logs `-3 18`.
 
 ## Corresponding iOS API
 

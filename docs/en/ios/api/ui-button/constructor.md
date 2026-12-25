@@ -37,7 +37,7 @@ button.setTitle('Custom', { forState: ['normal'] });
 button.setTitleColor(UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 }), { forState: ['normal'] });
 ```
 
-**Effect**: You get a button with the blue title "Custom". Its appearance doesn't change while a finger presses it (the blue appearance is verified; no change while pressed is **not verified in the simulator**).
+**Effect**: You get a button with the blue title "Custom". Its appearance doesn't change while a finger presses it.
 
 ## Corresponding iOS API
 

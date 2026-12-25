@@ -32,7 +32,7 @@ const u = new URL('https://a.com/x');
 console.log(JSON.stringify({ link: u }));
 ```
 
-**结果**：输出 `{"link":"https://a.com/x"}`。地址作为带引号的字符串写进 JSON。**未在真机验证。**
+**结果**：输出 `{"link":"https://a.com/x"}`。地址作为带引号的字符串写进 JSON。
 
 ## 和 Web 的差别
 

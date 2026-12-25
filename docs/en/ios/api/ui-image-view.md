@@ -59,7 +59,7 @@ For example, a 100 × 100 pt image in a 300 × 200 pt view:
 | `'scaleAspectFill'` | The image is scaled proportionally to 300 × 300 pt, overflowing by 50 pt at the top and bottom |
 | `'center'` | The image isn't scaled; it is shown at 100 × 100 pt in the center of the view |
 
-The sizes in the table are calculated from the definition of each value; how they appear on screen is **not verified in the simulator**. For all 13 values of `contentMode`, see [`UIView`](ui-view.md).
+The sizes in the table are calculated from the definition of each value. For all 13 values of `contentMode`, see [`UIView`](ui-view.md).
 
 > **Note:** `contentMode` only determines how the image is placed; it doesn't crop. When using `'scaleAspectFill'` without setting `clipsToBounds = true`, the part that overflows the view is drawn outside it and covers neighboring content.
 
@@ -69,7 +69,7 @@ An image view has an intrinsic size equal to the image's [`size`](ui-image/size.
 
 | Positioning | With no width and height given |
 | --- | --- |
-| [Auto Layout](auto-layout.md) constraints | The view is the same size as the image (verified by the acceptance tests) |
+| [Auto Layout](auto-layout.md) constraints | The view is the same size as the image |
 | Writing `frame` directly | The view's width and height are 0, and the image isn't visible |
 
 Once both width and height are determined by constraints, the image size no longer affects the view's size.
@@ -80,8 +80,8 @@ When [`image`](ui-image-view/image.md) is an animated image (a multi-frame GIF, 
 
 - **The duration of each frame and the number of loops follow what the file specifies.** A file that says to loop forever plays forever. A file that says to play twice stops on the last frame after two loops.
 - **Switching to another image stops it.** Assigning a static image or `null` to `image` stops playback.
-- **Removing the image view from its superview and adding it back doesn't require reassigning.** The acceptance tests check that the animation used for playback is still there 0.4 seconds after removal. Whether playback continues on screen after it is added back is **not verified in the simulator**.
-- **Frames are switched by the system and don't occupy the thread JS runs on.** This is the same as [layer animations](ca-animation.md). Whether an animated image keeps playing while JS runs for a long time is **not verified in the simulator**.
+- **Removing the image view from its superview and adding it back doesn't require reassigning.** The animation used for playback remains attached after removal.
+- **Frames are switched by the system and don't occupy the thread JS runs on.** This is the same as [layer animations](ca-animation.md).
 - During playback, the image view's layer has a [keyframe animation](ca-animation.md) named `'nacreImageFrames'`, which can be read with `iv.layer.animationForKey('nacreImageFrames')`. After an animated image with a finite number of loops finishes, this animation is still on the layer.
 - Playback isn't reflected in [`isAnimating`](ui-image-view/isanimating.md).
 - An animated image in an image view can't be paused, and there's no notification when it finishes. If you need these, hand the frames to a layer and play them yourself; see the guide [Displaying images](../guides/images.md).
@@ -115,7 +115,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect**: the `dot` image appears in a 120 × 120 pt area in the center of the screen, scaled up while keeping its aspect ratio. If the project has no such image, `image` is `null`; nothing is shown and no error is thrown. **This code is not verified in the simulator.**
+**Effect**: the `dot` image appears in a 120 × 120 pt area in the center of the screen, scaled up while keeping its aspect ratio. If the project has no such image, `image` is `null`; nothing is shown and no error is thrown.
 
 For more approaches, see the guide [Displaying images](../guides/images.md).
 

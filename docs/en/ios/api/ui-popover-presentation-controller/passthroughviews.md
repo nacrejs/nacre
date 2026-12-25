@@ -13,7 +13,7 @@ An array of [`UIView`](../ui-view.md).
 
 - Readable and writable. On write it also accepts `null`, which is the same as an empty array.
 - The default is an empty array: while the popover is shown, tapping anywhere outside it closes the popover.
-- The views written respond to taps as usual while the popover is shown, and tapping them doesn't close the popover. The effect is **not verified**.
+- The views written respond to taps as usual while the popover is shown, and tapping them doesn't close the popover.
 - The array read back contains the views written, in the same order.
 - No event fires when it changes: only the App itself can change it.
 

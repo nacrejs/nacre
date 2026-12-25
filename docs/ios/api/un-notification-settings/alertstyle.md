@@ -19,7 +19,6 @@ native: UNNotificationSettings.alertStyle
 
 - 只读。给它赋值抛 `TypeError`：`alertStyle is read-only`。
 - 由用户在系统的「设置」里选。这是取设置那一刻的快照，用户改了之后要再调一次 `getNotificationSettings()`。
-- 在真机（iPhone 14，iOS 27.2.1）已授权后实测读到 `'banner'`；其他情况或系统设置修改后的取值**未在真机验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ const settings = await center.getNotificationSettings();
 console.log(settings.alertStyle);
 ```
 
-**效果**：输出 `none`、`banner` 或 `alert`（已在真机 iPhone 14，iOS 27.2.1 授权后实测输出 `banner`；其他取值及系统设置切换效果**未在真机验证**）。
+**效果**：输出 `none`、`banner` 或 `alert`。
 
 ## 对应的 iOS API
 

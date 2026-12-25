@@ -14,7 +14,7 @@ A number (meters), or `null`.
 - Read-only; assigning to it throws `TypeError`.
 - Positive above sea level and negative below.
 - `null` when the system cannot measure altitude. In that case [`ellipsoidalAltitude`](ellipsoidalaltitude.md) and [`verticalAccuracy`](verticalaccuracy.md) are also `null`: these three are always `null` together or have values together.
-- A location set by command in the simulator has no altitude and reads `null`. The case where altitude has a value is **not verified in the simulator**.
+- A location set by command in the simulator has no altitude and reads `null`.
 
 ## Examples
 

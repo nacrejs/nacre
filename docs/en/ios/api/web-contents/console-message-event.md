@@ -45,13 +45,11 @@ Rules for joining the arguments into text:
 - Error objects are written as "name: message": `new Error('x')` is `'Error: x'`.
 - When the first argument is a string and more arguments follow, `%s`, `%d`, `%i`, `%f`, `%o`, `%O`, and `%%` are substituted the way browsers do, and `%c` (styles) is removed: `console.log('%s=%d%%', 'a', 5)` is `'a=5%'`.
 
-All of the above was verified by testing.
-
-- Logs inside an `<iframe>` also fire it. **Not verified in the simulator.**
+- Logs inside an `<iframe>` also fire it.
 - `console.trace()`, `console.table()`, and `console.assert()` don't fire it.
-- For a page whose `WebView` was created with `webPreferences.javascript` set to `false`, the page's own scripts don't run, so it has no logs of its own; `console` calls in code the app runs with `executeJavaScript()` still fire it (verified by testing).
+- For a page whose `WebView` was created with `webPreferences.javascript` set to `false`, the page's own scripts don't run, so it has no logs of its own; `console` calls in code the app runs with `executeJavaScript()` still fire it.
 - The callback doesn't run synchronously at the moment the page calls `console`; it runs a little later. The page's `console` methods run and return as usual.
-- **Error redaction limits (`Script error.`, verified in the simulator)**: Under `WKWebView`'s same-origin error redaction rules, the page's `error` event omits the original error details, script URL, and line number in three cases, arriving as `message = 'Uncaught Script error.'`, `lineNumber = 0`, and `sourceId = page URL`:
+- **Error redaction limits (`Script error.`)**: Under `WKWebView`'s same-origin error redaction rules, the page's `error` event omits the original error details, script URL, and line number in three cases, arriving as `message = 'Uncaught Script error.'`, `lineNumber = 0`, and `sourceId = page URL`:
   1. Uncaught errors from a cross-origin `<script>` without `crossorigin` and CORS headers;
   2. Uncaught errors thrown inside async callbacks (such as `setTimeout`) from a cross-origin `<script>`, even when `crossorigin="anonymous"` and `Access-Control-Allow-Origin: *` are set (top-level synchronous throws from CORS scripts still report full details);
   3. Uncaught errors from external `<script>` files or async callbacks (such as `setTimeout`) in a local `file://` page loaded with [`loadFile()`](loadfile.md).

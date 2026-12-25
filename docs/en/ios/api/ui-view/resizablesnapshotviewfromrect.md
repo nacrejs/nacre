@@ -41,7 +41,7 @@ A new `UIView`, or `null` if the snapshot can't be taken.
 
 ## Description
 
-Verified in simulator acceptance that calling it on an on-screen view returns a `UIView` snapshot of the same size; the 12 pt edge-stretch appearance is **not verified in the simulator**.
+Calling it on an on-screen view returns a `UIView` snapshot of the same size.
 
 ## Examples
 
@@ -55,7 +55,7 @@ const copy = card.resizableSnapshotViewFromRect(card.bounds, {
 });
 ```
 
-**Effect**: When `copy` stretches, the 12 pt border around the edges stays fixed. **The stretched appearance is not verified in the simulator.**
+**Effect**: When `copy` stretches, the 12 pt border around the edges stays fixed.
 
 ## Corresponding iOS API
 

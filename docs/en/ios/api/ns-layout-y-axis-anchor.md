@@ -17,7 +17,7 @@ Can't be created with `new`. Read it from an anchor property on a view or a [`UI
 
 Also inherits `constraintEqualToAnchor()`, `constraintGreaterThanOrEqualToAnchor()`, and `constraintLessThanOrEqualToAnchor()` from [`NSLayoutAnchor`](ns-layout-anchor.md).
 
-Creating constraints with the system standard spacing. The standard spacing is a spacing defined by the system; the system decides its value based on what is at each end (`constraintEqualToSystemSpacingBelowAnchor()` between adjacent plain views measured `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1; values for other methods and pairs are **not verified in the simulator**):
+Creating constraints with the system standard spacing. The standard spacing is a spacing defined by the system; the system decides its value based on what is at each end (`constraintEqualToSystemSpacingBelowAnchor()` between adjacent plain views measured `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1):
 
 | Method | Resulting constraint |
 | --- | --- |

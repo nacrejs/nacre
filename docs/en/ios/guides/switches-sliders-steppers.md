@@ -4,7 +4,7 @@ This guide shows how to let the user choose a value with three value controls: [
 
 ## Recommended approach
 
-- **Use [`change`](../api/ui-control/change-event.md) to find out the value changed.** All three controls fire `change` after the user changes the value, and the callback reads the changed value. Writing the value from code does not fire `change`, so restoring saved settings by writing directly doesn't trigger your own listeners. "Writing from code doesn't fire" is asserted in the acceptance tests.
+- **Use [`change`](../api/ui-control/change-event.md) to find out the value changed.** All three controls fire `change` after the user changes the value, and the callback reads the changed value. Writing the value from code does not fire `change`, so restoring saved settings by writing directly doesn't trigger your own listeners.
 - **Set the range first, then the value.** When a value written to a slider or stepper is out of range, there is no error; it is changed to the nearest end. If you write the value before changing the range, the value may already have been changed.
 - **For actions that save or send a request, handle each drag only once.** By default, sliders and steppers fire `change` continuously while dragging or holding. Set `isContinuous` to `false` to fire only once on release.
 - **The system determines the size of switches and steppers**; give them only position constraints. Give sliders a width.
@@ -62,7 +62,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - At the top of the view controller, from top to bottom: a switch that is off, a slider spanning the width, and a stepper.
 - Tapping the switch prints `Switch true` to the console.
@@ -90,7 +90,7 @@ sw.setOn(false, { animated: true });
 console.log(sw.isOn);
 ```
 
-**Effect**: The knob slides to the left (not verified in the simulator). The console prints `false`: the value has already changed when the call returns; there is no need to wait for the animation to end.
+**Effect**: The knob slides to the left. The console prints `false`: the value has already changed when the call returns; there is no need to wait for the animation to end.
 
 Like writing `isOn`, `setOn()` does not fire `change`.
 
@@ -101,7 +101,7 @@ sw.onTintColor = UIColor.systemIndigoColor;
 sw.thumbTintColor = UIColor.whiteColor;
 ```
 
-**Effect** (not verified in the simulator): When on, the track is indigo and the knob is white.
+**Effect**: When on, the track is indigo and the knob is white.
 
 Writing `null` to either property returns it to the system default color. For `UIColor` objects and usage, see [`UIColor`](../api/ui-color.md).
 
@@ -111,7 +111,7 @@ Writing `null` to either property returns it to the system default color. For `U
 sw.isEnabled = false;
 ```
 
-**Effect** (not verified in the simulator): The switch fades, tapping it does nothing, and it fires no events.
+**Effect**: The switch fades, tapping it does nothing, and it fires no events.
 
 `isEnabled` is inherited from [`UIControl`](../api/ui-control.md). Code can still write `isOn` after it is disabled.
 
@@ -133,7 +133,7 @@ sw.addEventListener('change', async () => {
 });
 ```
 
-**Effect** (not verified in the simulator): The switch flips as soon as the user toggles it; if saving fails, it slides back to where it was.
+**Effect**: The switch flips as soon as the user toggles it; if saving fails, it slides back to where it was.
 
 Reverting uses `setOn()`, which does not fire `change`, so it doesn't trigger another save.
 
@@ -148,7 +148,7 @@ slider.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): Nothing is printed while dragging. One line is printed on release, for example `Selected 72`.
+**Effect**: Nothing is printed while dragging. One line is printed on release, for example `Selected 72`.
 
 ### Make the slider snap to fixed steps
 
@@ -162,7 +162,7 @@ slider.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): While dragging, the knob jumps in steps of 10, and the console shows only numbers like 0, 10, 20.
+**Effect**: While dragging, the knob jumps in steps of 10, and the console shows only numbers like 0, 10, 20.
 
 Writing `value` in the callback doesn't fire `change` again, so there is no loop.
 
@@ -188,7 +188,7 @@ slider.setValue(80, { animated: true });
 console.log(slider.value);
 ```
 
-**Effect**: The knob slides to the 80 position (not verified in the simulator). The console prints `80`: the value has already changed when the call returns.
+**Effect**: The knob slides to the 80 position. The console prints `80`: the value has already changed when the call returns.
 
 ### Change the slider's colors
 
@@ -198,7 +198,7 @@ slider.maximumTrackTintColor = UIColor.systemGrayColor;
 slider.thumbTintColor = UIColor.whiteColor;
 ```
 
-**Effect** (not verified in the simulator): The track to the left of the knob is orange, the track to the right is gray, and the knob is white.
+**Effect**: The track to the left of the knob is orange, the track to the right is gray, and the knob is white.
 
 Writing `null` to any of the three properties returns it to the system default color.
 
@@ -209,7 +209,7 @@ slider.minimumValueImage = UIImage.systemImageNamed('speaker.fill');
 slider.maximumValueImage = UIImage.systemImageNamed('speaker.wave.3.fill');
 ```
 
-**Effect** (not verified in the simulator): Outside the left end of the track is a small speaker, and outside the right end is a speaker with sound waves. The track gets correspondingly shorter.
+**Effect**: Outside the left end of the track is a small speaker, and outside the right end is a speaker with sound waves. The track gets correspondingly shorter.
 
 `systemImageNamed()` gets an icon from SF Symbols, the system's built-in icon set; see [`UIImage`](../api/ui-image.md).
 
@@ -230,9 +230,9 @@ slider.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): While dragging, a number moves along directly above the knob.
+**Effect**: While dragging, a number moves along directly above the knob.
 
-Measured on a 300 × 34 pt slider without end icons: the track is `(0, 14, 300, 6)`; at the minimum value the knob is `(0, 5, 37, 24)`, and at the maximum value it is `(263, 5, 37, 24)`.
+For example, on a 300 × 34 pt slider without end icons: the track is `(0, 14, 300, 6)`; at the minimum value the knob is `(0, 5, 37, 24)`, and at the maximum value it is `(263, 5, 37, 24)`.
 
 ### No knob
 
@@ -240,7 +240,7 @@ Measured on a 300 × 34 pt slider without end icons: the track is `(0, 14, 300, 
 slider.sliderStyle = 'thumbless';
 ```
 
-**Effect** (not verified in the simulator): The slider has no knob, only a partially filled track. Typically used to show playback progress.
+**Effect**: The slider has no knob, only a partially filled track. Typically used to show playback progress.
 
 ## Steppers
 
@@ -250,9 +250,9 @@ slider.sliderStyle = 'thumbless';
 stepper.stepValue = 0.5;
 ```
 
-**Effect** (not verified in the simulator): Tapping plus once changes the value from 1 to 1.5.
+**Effect**: Tapping plus once changes the value from 1 to 1.5.
 
-The stepper does not align the value to multiples of `stepValue`: if code writes `stepper.value = 1.3`, tapping plus then gives 1.8 (not verified in the simulator).
+The stepper does not align the value to multiples of `stepValue`: if code writes `stepper.value = 1.3`, tapping plus then gives 1.8.
 
 ### Wrap back to the minimum after the maximum
 
@@ -260,9 +260,9 @@ The stepper does not align the value to multiples of `stepValue`: if code writes
 stepper.wraps = true;
 ```
 
-**Effect** (not verified in the simulator): Tapping plus at 10 gives 1; tapping minus at 1 gives 10. Both buttons stay tappable.
+**Effect**: Tapping plus at 10 gives 1; tapping minus at 1 gives 10. Both buttons stay tappable.
 
-`wraps` affects only the user tapping the buttons. When code writes an out-of-range value, it is still changed to the nearest end: measured with `wraps` on, writing 500 reads back the maximum.
+`wraps` affects only the user tapping the buttons. When code writes an out-of-range value, it is still changed to the nearest end; for example, with `wraps` on, writing 500 reads back the maximum.
 
 ### Don't change continuously while held
 
@@ -270,7 +270,7 @@ stepper.wraps = true;
 stepper.autorepeat = false;
 ```
 
-**Effect** (not verified in the simulator): Holding plus increments the value only once.
+**Effect**: Holding plus increments the value only once.
 
 ### When holding to keep incrementing, handle only once after release
 
@@ -281,7 +281,7 @@ stepper.addEventListener('change', () => {
 });
 ```
 
-**Effect** (not verified in the simulator): While plus is held, the value keeps increasing but nothing is printed. One line is printed after release.
+**Effect**: While plus is held, the value keeps increasing but nothing is printed. One line is printed after release.
 
 ### Display the stepper's value
 

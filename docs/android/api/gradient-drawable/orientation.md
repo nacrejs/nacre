@@ -26,7 +26,6 @@ native: "android.graphics.drawable.GradientDrawable#setOrientation"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`'topBottom'`。
 - 只对线性渐变（[`gradientType`](gradienttype.md) 是 `'linearGradient'`）起作用。
-- 各方向在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -45,7 +44,7 @@ bg.orientation = 'bottomTop';
 console.log(bg.orientation);
 ```
 
-**结果**：控制台输出 `bottomTop`。放在图片上做前景时，图片底部是黑色，往上渐渐变透明，压在上面的白字更清楚。**未在真机验证。**
+**结果**：控制台输出 `bottomTop`。放在图片上做前景时，图片底部是黑色，往上渐渐变透明，压在上面的白字更清楚。
 
 ## 对应的 Android API
 

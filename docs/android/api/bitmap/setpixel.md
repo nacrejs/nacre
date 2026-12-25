@@ -57,7 +57,7 @@ setPixel(x, y, color)
 ## 说明
 
 - 要改一整块像素，用 [`setPixels()`](setpixels.md) 一次写进去；整张图改成一个颜色，用 [`eraseColor()`](erasecolor.md)。
-- 图存不下的信息写进去之后会丢掉：`config` 是 `'rgb565'` 的图没有透明度；[`isPremultiplied`](ispremultiplied.md) 是 `true` 的图里，透明度是 0 的像素不留颜色，读回来是 `'#00000000'`。这两种情况**未在真机验证**。
+- 图存不下的信息写进去之后会丢掉：`config` 是 `'rgb565'` 的图没有透明度；[`isPremultiplied`](ispremultiplied.md) 是 `true` 的图里，透明度是 0 的像素不留颜色，读回来是 `'#00000000'`。
 - 要改一张不能改的图（比如解码出来的），先用 [`copy()`](copy.md) 复制一张能改的：`copy({ isMutable: true })`。
 - 图正在页面上的视图里显示时（`ImageView` 的图、视图的背景或前景，包括套在别的 Drawable 里的），改完之后显示它的视图自己会重画，下一帧屏幕上就是新的像素，不用另外通知视图。
 

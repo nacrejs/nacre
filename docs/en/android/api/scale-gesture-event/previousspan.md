@@ -13,7 +13,7 @@ A number, 0 or greater.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- It is the [`currentSpan`](currentspan.md) at the previous scale event. **Not verified on a device.**
+- It is the [`currentSpan`](currentspan.md) at the previous scale event.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.
 
 ## Examples
@@ -28,7 +28,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, when two fingers scale, each step prints how many dp the fingers spread or pinched. **Not verified on a device.**
+**Effect**: After `area` is put in an activity, when two fingers scale, each step prints how many dp the fingers spread or pinched.
 
 ## Corresponding Android API
 

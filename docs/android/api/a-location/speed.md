@@ -14,7 +14,7 @@ native: "android.location.Location#getSpeed"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 位置建好之后不变。
-- 系统给的位置：0 或更大。取值范围和哪些来源、什么情况下会给出，**未在真机验证**。
+- 系统给的位置：0 或更大。
 - 用 [`new ALocation()`](constructor.md) 建的：是 `init.speed`，没给是 `null`。构造时不检查范围。
 
 ## 示例

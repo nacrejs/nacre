@@ -25,8 +25,8 @@ Not cancelable; `preventDefault()` has no effect.
 
 ## When it fires
 
-- When caused by the user's action. **Not verified in the simulator**: only a real touch can trigger it.
-- Calling [`deselectItemAtIndexPath()`](deselectitematindexpath.md) from code doesn't fire it (verified by testing).
+- When caused by the user's action.
+- Calling [`deselectItemAtIndexPath()`](deselectitematindexpath.md) from code doesn't fire it.
 - The callback runs after the current round of code. If the data changes before the callback runs, the position `indexPath` may now hold a different item or no item. First convert it to an identifier with [`itemIdentifierForIndexPath()`](../ui-collection-view-diffable-data-source/itemidentifierforindexpath.md); a result of `null` means the position no longer has an item.
 
 ## Examples
@@ -41,7 +41,7 @@ list.addEventListener('itemdeselect', (event) => {
 });
 ```
 
-**Effect**: in a multiple-selection list, tapping a selected row again prints its index to the console. **Not verified in the simulator.**
+**Effect**: in a multiple-selection list, tapping a selected row again prints its index to the console.
 
 ## Corresponding iOS API
 

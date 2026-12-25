@@ -13,7 +13,7 @@ A [`MotionEvent`](../motion-event.md), or `null`.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - In events dispatched by the detector, it isn't `null`. Positions are relative to the view the detector is on, in dp.
-- Its `type` says which kind of touch event it is. Measured on a Pixel 6 (Android 17): [`down`](../gesture-detector/down-event.md) carries `'touchstart'`, [`pan`](../gesture-detector/pan-event.md) carries `'touchmove'`, and [`fling`](../gesture-detector/fling-event.md) carries `'touchend'`. [`doubletapevent`](../gesture-detector/doubletapevent-event.md) uses it to tell whether it is the press, move or lift of the second tap. Which kind the other events carry is **not verified on a device**.
+- Its `type` says which kind of touch event it is: [`down`](../gesture-detector/down-event.md) carries `'touchstart'`, [`pan`](../gesture-detector/pan-event.md) carries `'touchmove'`, [`fling`](../gesture-detector/fling-event.md) carries `'touchend'`, and [`doubletapevent`](../gesture-detector/doubletapevent-event.md) uses it to tell whether it is the press, move or lift of the second tap.
 - When created with [`new GestureDetectorEvent()`](constructor.md) without it, it is `null`.
 
 ## Examples

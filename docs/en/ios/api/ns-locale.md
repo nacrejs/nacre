@@ -112,7 +112,7 @@ console.log(locale.languageCode, locale.regionCode, locale.currencyCode);
 console.log(locale.decimalSeparator, locale.usesMetricSystem);
 ```
 
-**Result**: running the acceptance app (which supports English only) on the iPhone Air simulator (iOS 27.2, system language Simplified Chinese, region China) prints three lines:
+**Result**: when the system language is Simplified Chinese, the region is China, and the app supports English only, it prints three lines:
 
 ```
 ["zh-Hans-CN"]
@@ -142,7 +142,7 @@ function pickLanguage() {
 console.log(pickLanguage());
 ```
 
-**Result**: when the preferred language is `zh-Hans-CN`, `new NSLocale('zh-Hans-CN').scriptCode` is `'Hans'` (verified); this function snippet has not been run as a whole in the simulator, and based on that value it prints `zh-Hans`.
+**Result**: when the preferred language is `zh-Hans-CN`, `new NSLocale('zh-Hans-CN').scriptCode` is `'Hans'`, so the function prints `zh-Hans`.
 
 ## Corresponding iOS API
 

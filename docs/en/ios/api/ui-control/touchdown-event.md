@@ -28,19 +28,19 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 - Fires the moment the finger touches the control, before release. Once per touch.
 - Fired by all controls.
-- Two taps by the user are two touches, each firing it once (measured: two taps in a row received `touchdown` twice).
+- Two taps by the user are two touches, each firing it once.
 - Callbacks run after the touch, so [`isHighlighted`](ishighlighted.md) read in the callback may already be `false`; see [When callbacks run](../ui-control.md#when-callbacks-run). To change the appearance on press, change it directly in the callback, and restore it in [`touchupinside`](touchupinside-event.md), [`touchupoutside`](touchupoutside-event.md), and [`touchcancel`](touchcancel-event.md).
-- A disabled control does not fire it. **Not verified in the simulator.**
+- A disabled control does not fire it.
 
 ### Event sequence of a touch
 
-A plain tap (press, no movement, release), measured on a `UIControl` created directly:
+A plain tap (press, no movement, release):
 
 ```
 touchdown → touchupinside
 ```
 
-Pressing, sliding out, then releasing: the first four steps are measured; the last step, `touchupoutside`, is **not verified in the simulator**:
+Pressing, sliding out, then releasing:
 
 ```
 touchdown
@@ -50,7 +50,7 @@ touchdown
 → touchupoutside
 ```
 
-Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`. **Not verified in the simulator.**
+Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`.
 
 ## Examples
 
@@ -69,7 +69,7 @@ card.addEventListener('touchupinside', () => {
 });
 ```
 
-**Effect**: When a finger presses down, `card` fades and the console prints the finger's coordinates within `card`. When the finger is lifted inside `card`, it returns to fully opaque. **The opacity change is not verified in the simulator.**
+**Effect**: When a finger presses down, `card` fades and the console prints the finger's coordinates within `card`. When the finger is lifted inside `card`, it returns to fully opaque.
 
 ## Corresponding iOS API
 

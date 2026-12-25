@@ -16,7 +16,7 @@ native: "androidx.recyclerview.widget.RecyclerView#setHasFixedSize"
 - 默认值：`false`。
 - `true`：内容变了只重新排列表里面的项，不重新量列表自己。列表的宽高是固定的 dp，或者撑满父视图（`'matchParent'`）时，可以写 `true`。
 - `false`：内容变了时，列表自己也重新量一次。
-- 两种取值在屏幕上看不出区别，差别只在内容变化时系统做的工作多少。**未在真机验证。**
+- 两种取值在屏幕上看不出区别，差别只在内容变化时系统做的工作多少。
 
 ### 写错时
 

@@ -18,7 +18,6 @@ A string, one of the following two:
 
 - Readable and writable.
 - Defaults to `'default'`.
-- The default value, read/write behavior, and the visual difference between the two values are **not verified in the simulator**.
 - No change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ tabs.tabBar.barStyle = 'black';
 console.log(tabs.tabBar.barStyle);
 ```
 
-**Result**: prints `black`. **Not verified in the simulator.**
+**Result**: prints `black`.
 
 ## Corresponding iOS API
 

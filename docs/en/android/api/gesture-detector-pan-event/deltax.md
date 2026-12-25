@@ -33,7 +33,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = track;
 ```
 
-**Effect**: After `track` is put in an activity, dragging left and right moves `thumb` sideways with the finger, limited to between 0 and 280 dp. How it looks on screen is **not verified on a device**.
+**Effect**: After `track` is put in an activity, dragging left and right moves `thumb` sideways with the finger, limited to between 0 and 280 dp.
 
 ## Corresponding Android API
 

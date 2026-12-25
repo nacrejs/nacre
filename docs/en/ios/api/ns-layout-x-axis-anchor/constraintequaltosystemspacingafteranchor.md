@@ -7,7 +7,7 @@ native: "-[NSLayoutXAxisAnchor constraintEqualToSystemSpacingAfterAnchor:multipl
 
 The **`constraintEqualToSystemSpacingAfterAnchor()`** method creates a constraint: this anchor is after `other` (to the right, in left-to-right languages), and the distance between them is equal to the system's standard spacing times `multiplier`.
 
-Standard spacing is spacing defined by the system, without a specific number written out. Its value is decided by the system and depends on what is at the two ends; between two views, it measured `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1 (values between other kinds of ends are **not verified in the simulator**).
+Standard spacing is spacing defined by the system, without a specific number written out. Its value is decided by the system and depends on what is at the two ends (between two plain views, it is `8 pt`).
 
 ## Syntax
 
@@ -51,7 +51,7 @@ const next = b.leadingAnchor.constraintEqualToSystemSpacingAfterAnchor(a.trailin
 next.isActive = true;
 ```
 
-**Effect**: `b` comes after `a` (to the right, in left-to-right languages), separated by the system's standard spacing (measured as `8 pt` on both the simulator and a physical iPhone 14 on iOS 27.2.1).
+**Effect**: `b` comes after `a` (to the right, in left-to-right languages), separated by the system's standard spacing (`8 pt` between two plain views).
 
 ## Corresponding iOS API
 

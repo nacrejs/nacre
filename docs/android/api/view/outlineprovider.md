@@ -21,8 +21,7 @@ native: "android.view.View#setOutlineProvider"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`'background'`。所有视图都是。
-- 用 `'background'` 时，没有背景的视图投不出阴影；不想加背景又要阴影时用 `'bounds'`。这一条**未在真机验证**。
-- 各取值在屏幕上的效果**未在真机验证**。
+- 用 `'background'` 时，没有背景的视图投不出阴影；不想加背景又要阴影时用 `'bounds'`。
 
 ### 写错时
 
@@ -46,7 +45,7 @@ avatar.clipToOutline = true;
 console.log(avatar.outlineProvider);
 ```
 
-**结果**：控制台输出 `background`。放进页面后，`avatar` 的图片被裁成圆形。**未在真机验证。**
+**结果**：控制台输出 `background`。放进页面后，`avatar` 的图片被裁成圆形。
 
 ```js
 const panel = new LinearLayout();
@@ -54,7 +53,7 @@ panel.elevation = 6;
 panel.outlineProvider = 'bounds';
 ```
 
-**效果**：`panel` 没有背景，也按自己的矩形范围投阴影。**未在真机验证。**
+**效果**：`panel` 没有背景，也按自己的矩形范围投阴影。
 
 ## 对应的 Android API
 

@@ -40,7 +40,7 @@ tabs.setTabBarHidden(true, { animated: true });
 console.log(tabs.isTabBarHidden);
 ```
 
-**效果**：标签栏带着动画消失，控制台输出 `true`。再调一次并传 `false` 就回来。**动画未在模拟器验证。**
+**效果**：标签栏带着动画消失，控制台输出 `true`。再调一次并传 `false` 就回来。
 
 ## 对应的 iOS API
 

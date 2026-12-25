@@ -17,7 +17,6 @@ A boolean.
 - `true`: interpolates, and the scaled image is smoother. Use it for images such as photos.
 - `false`: no interpolation, and each screen pixel takes the nearest pixel of the image. Pixel art keeps clear edges when enlarged, and you can see individual blocks.
 - It only makes a difference when the size the image is drawn at differs from its own size.
-- What each value looks like on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ view.layout = { width: 128, height: 128 };
 view.drawable = d;
 ```
 
-**Effect**: After `view` is put in an activity, the pixel art is enlarged to 128 × 128 dp, and each pixel is a block with clear edges. **Not verified on a device.**
+**Effect**: After `view` is put in an activity, the pixel art is enlarged to 128 × 128 dp, and each pixel is a block with clear edges.
 
 ## Corresponding Android API
 

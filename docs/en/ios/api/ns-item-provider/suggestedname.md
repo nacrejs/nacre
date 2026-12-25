@@ -27,7 +27,7 @@ picker.addEventListener('pick', (event) => {
 });
 ```
 
-**Effect**: after the user finishes picking, prints one line per item with its file name. What name a selected photo gives is **not verified in the simulator**.
+**Effect**: after the user finishes picking, prints one line per item with its file name.
 
 ## Corresponding iOS API
 

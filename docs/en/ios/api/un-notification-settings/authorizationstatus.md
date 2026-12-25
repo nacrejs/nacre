@@ -32,7 +32,7 @@ if (settings.authorizationStatus === 'notDetermined') {
 }
 ```
 
-**Effect**: When the user hasn't been asked yet, it shows the prompt to request authorization; when the user has already agreed or declined, it does nothing and shows no prompt. Showing the prompt and reading `'authorized'` after granting permission have been verified on a real device (iPhone 14, iOS 27.2.1); the denied state or changes made in system Settings remain **not verified on a device**.
+**Effect**: When the user hasn't been asked yet, it shows the prompt to request authorization; when the user has already agreed or declined, it does nothing and shows no prompt.
 
 ## Corresponding iOS API
 

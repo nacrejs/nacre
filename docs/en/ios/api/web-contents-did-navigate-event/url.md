@@ -9,7 +9,7 @@ The **`url`** property is the new URL.
 
 ## Value
 
-A string. After a server redirect, it is the URL after the redirect. **Not verified in the simulator.**
+A string. After a server redirect, it is the URL after the redirect.
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the event is created with [`new`](constructor.md) without it, it is an empty string.
@@ -24,7 +24,7 @@ contents.addEventListener('did-navigate', (e) => {
 contents.loadURL('https://example.com');
 ```
 
-**Effect**: once the page loads, prints `现在在 https://example.com/`. **Not verified in the simulator.**
+**Effect**: once the page loads, prints `现在在 https://example.com/`.
 
 ## Corresponding iOS API
 

@@ -40,7 +40,7 @@ for (let i = 0; i < 3; i++) {
 }
 ```
 
-**Effect**: three very light vibrations in a row. **The vibration is not verified in the simulator.**
+**Effect**: three very light vibrations in a row.
 
 ## Corresponding iOS API
 

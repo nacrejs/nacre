@@ -16,7 +16,6 @@ A number from 0 to 1, which can be fractional. 0 is fully transparent and 1 is f
 - Default: `1`.
 - The view's [`alpha`](../view/alpha.md) makes the whole view (background and image) transparent together; `imageAlpha` makes only the image transparent, and the background doesn't change.
 - When one animated image is used in several `ImageView`s, each `ImageView`'s `imageAlpha` is independent.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 

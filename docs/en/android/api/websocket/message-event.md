@@ -27,7 +27,7 @@ The received content:
 ## When it fires
 
 - While the connection is open, it fires once for each message received, continuing until the connection ends.
-- When a single message is larger than [`maximumMessageSize`](maximummessagesize.md), it isn't dispatched, the connection drops, and [`error`](error-event.md) and [`close`](close-event.md) fire. **Not verified on a device.**
+- When a single message is larger than [`maximumMessageSize`](maximummessagesize.md), it isn't dispatched, the connection drops, and [`error`](error-event.md) and [`close`](close-event.md) fire.
 - A message that arrives before a listener is added is lost; it is not delivered again.
 
 ## Examples

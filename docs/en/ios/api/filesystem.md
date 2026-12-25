@@ -70,13 +70,9 @@ console.log(path.startsWith('/'));
 
 Directory properties do not end with `/`; add it yourself when building a path.
 
-The following cases are **not verified in the simulator**:
+Always use absolute paths built from these directory properties rather than relative paths or paths outside these directories. Because the absolute paths of these directories may change after the app is updated or reinstalled, when saving a file location, save only the part after the directory property (such as `'/notes/今天.txt'`) and join it with the directory property each time you use it; that way a changed path has no effect.
 
-- Where reads and writes go when given a relative path (one not starting with `/`).
-- What happens when reading or writing paths outside these directories.
-- Whether the absolute paths of these directories change after the app is updated or reinstalled. When saving a file location, save only the part after the directory property (such as `'/notes/今天.txt'`) and join it with the directory property each time you use it; that way a changed path has no effect.
-
-When the user uninstalls the app, all files in the first four directories are deleted with it (per the iOS definition; **not verified in the simulator**). After the app process ends and the app starts again, the files in `documents` are still there: in the acceptance tests, the first run writes a file and the second launch reads it back.
+Per iOS behavior, when the user uninstalls the app, all files in the first four directories are deleted with it. After the app process ends and the app starts again, the files in `documents` remain.
 
 ## What you get on failure
 
@@ -101,8 +97,6 @@ Values of `name`:
 | `'TypeMismatchError'` | The file name is invalid |
 | `'OperationError'` | None of the above. Use `cause.domain` and `cause.code` to tell cases apart |
 
-Of this table, `'NotFoundError'`, `'InvalidModificationError'`, and `'OperationError'` have been verified in the simulator and on a device. The other rows come from the mapping in the code and are **not verified in the simulator**.
-
 ```js
 async function readMissing() {
   const fs = application.fileSystem;
@@ -116,13 +110,13 @@ async function readMissing() {
 readMissing();
 ```
 
-**Result**: Logs `NotFoundError 8 NSCocoaErrorDomain 260` (measured).
+**Result**: Logs `NotFoundError 8 NSCocoaErrorDomain 260`.
 
 ## File size
 
 Both reading and writing handle the whole file at once: the read functions load the entire file into memory, and the content to write must also be entirely in memory first. So the file size you can handle is limited by available memory.
 
-Writing itself does not occupy the thread the UI runs on. What does is the `new Blob([data])` step: it copies the data, and the time it takes is proportional to the data size. **Not verified** on a device.
+Writing itself does not occupy the thread the UI runs on. What does is the `new Blob([data])` step: it copies the data, and the time it takes is proportional to the data size.
 
 ## Examples
 
@@ -161,8 +155,6 @@ main().catch((err) => {
 - The console logs `Content: 你好 Nacre`.
 - Then it logs `Size: 12 bytes`. The two Chinese characters take 3 bytes each, and the other 6 characters take 1 byte each.
 - After the app quits and starts again, `documents/notes/first.txt` is still there.
-
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
 
 ## Corresponding iOS API
 

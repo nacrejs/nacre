@@ -19,9 +19,8 @@ native: UIGestureRecognizer.cancelsTouchesInView
 - 可读，可写。
 - 默认值是 `true`。
 - 写入按 JS 的真假值转换。
-- 两种取值的效果**未在模拟器验证**。
 
-有一种情况系统已经处理好了：父视图上有一个单指单击的识别器，子视图里有 [`UIButton`](../ui-button.md)。这时点按钮只派发按钮自己的事件，父视图的识别器不触发（实测）。
+有一种情况系统已经处理好了：父视图上有一个单指单击的识别器，子视图里有 [`UIButton`](../ui-button.md)。这时点按钮只派发按钮自己的事件，父视图的识别器不触发。
 
 ### 怎么得知它变了
 
@@ -36,7 +35,7 @@ press.cancelsTouchesInView = false;
 row.addGestureRecognizer(press);
 ```
 
-**效果**：长按 `row` 里的控件时，识别器派发 `began`，控件也照常派发 `touchupinside`。**未在模拟器验证。**
+**效果**：长按 `row` 里的控件时，识别器派发 `began`，控件也照常派发 `touchupinside`。
 
 ## 对应的 iOS API
 

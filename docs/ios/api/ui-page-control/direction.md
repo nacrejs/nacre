@@ -21,8 +21,7 @@ native: UIPageControl.direction
 
 - 可读，可写。
 - 默认值是 `'natural'`。
-- 竖着排时，[`sizeForNumberOfPages()`](sizefornumberofpages.md) 给出的大小也跟着变成窄而高的，要重新用它设一次 `frame`（实测）。
-- `'natural'`（水平）与 `'topToBottom'`（竖直）在屏幕上的排列效果已验证；`'leftToRight'` / `'rightToLeft'` / `'bottomToTop'` **未在模拟器单独验证**。
+- 竖着排时，[`sizeForNumberOfPages()`](sizefornumberofpages.md) 给出的大小也跟着变成窄而高的，要重新用它设一次 `frame`。
 
 ### 写错时
 

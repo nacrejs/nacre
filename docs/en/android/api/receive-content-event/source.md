@@ -22,7 +22,6 @@ One of the strings below:
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the user pastes, it is `'clipboard'`.
-- `'inputMethod'`, `'dragAndDrop'`, `'autofill'` and `'processText'` as given by the system are **not verified on a device**.
 - Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the `source` that was passed in, or `'app'` when none was passed.
 - Created with [`new`](constructor.md): the value that was given.
 

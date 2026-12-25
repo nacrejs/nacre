@@ -19,7 +19,6 @@ A boolean.
 - `false`: the text is drawn from the start of the content area, and the stroke of the first character that reaches out may be cut off. Several `TextView`s stacked vertically have the starts of their text aligned.
 - `true`: the text is moved inward, so the stroke that reaches out is drawn too. The start of this text then sits slightly further in than in other `TextView`s.
 - It has an effect only when [`useBoundsForWidth`](useboundsforwidth.md) is `true` (the default).
-- The on-screen effect of both values is **not verified on a device**.
 
 ### Invalid values
 
@@ -38,7 +37,7 @@ if ('shiftDrawingOffsetForStartOverhang' in heading) {
 }
 ```
 
-**Result**: From Android 15 the console prints `true`; on older systems it prints nothing. After being put in an activity, the stroke of the italic `f` at the start that reaches out to the left is drawn in full. **Not verified on a device.**
+**Result**: From Android 15 the console prints `true`; on older systems it prints nothing. After being put in an activity, the stroke of the italic `f` at the start that reaches out to the left is drawn in full.
 
 ## Corresponding Android API
 

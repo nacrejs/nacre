@@ -26,9 +26,9 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- Fires once for the second and each later press, and [`touchdown`](touchdown-event.md) fires as well. **Not verified in the simulator.**
+- Fires once for the second and each later press, and [`touchdown`](touchdown-event.md) fires as well.
 - The system decides how short an interval counts as "in succession".
-- Read which tap it is from the event object's `tapCount`. **Not verified in the simulator.**
+- Read which tap it is from the event object's `tapCount`.
 
 ## Examples
 
@@ -40,7 +40,7 @@ card.addEventListener('touchdownrepeat', (e) => {
 });
 ```
 
-**Effect**: Tapping `card` twice quickly prints `Repeat tap 2` on the second press. **Not verified in the simulator.**
+**Effect**: Tapping `card` twice quickly prints `Repeat tap 2` on the second press.
 
 ## Corresponding iOS API
 

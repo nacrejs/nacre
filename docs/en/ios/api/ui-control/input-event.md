@@ -21,7 +21,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- Fired by [`UITextField`](../ui-text-field.md). It fires once for each character the user types or deletes. **Not verified in the simulator.**
+- Fired by [`UITextField`](../ui-text-field.md). It fires once for each character the user types or deletes.
 - Reading `text` in the callback gives the text after the change.
 - To intercept a change before the text changes, use the text field's cancelable [`beforeinput`](../ui-text-field/beforeinput-event.md).
 
@@ -34,7 +34,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect**: Each time the user types or deletes a character, the console prints the current text once. **Not verified in the simulator.**
+**Effect**: Each time the user types or deletes a character, the console prints the current text once.
 
 ## Corresponding iOS API
 

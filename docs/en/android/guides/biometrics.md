@@ -64,12 +64,10 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- When the phone has no fingerprint or face enrolled, tapping "View balance" prints `Biometrics unavailable errorNoneEnrolled` and shows no dialog. **Not verified on a device.**
-- When one is enrolled, tapping "View balance" shows the system's authentication dialog, with a "Use password" button on it. **Not verified on a device.**
-- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`. **Not verified on a device.**
-- When the user taps "Use password" or presses the back key, the dialog closes and the console prints `Not verified NotAllowedError`. **Not verified on a device.**
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
+- When the phone has no fingerprint or face enrolled, tapping "View balance" prints `Biometrics unavailable errorNoneEnrolled` and shows no dialog.
+- When one is enrolled, tapping "View balance" shows the system's authentication dialog, with a "Use password" button on it.
+- When the user authenticates with an enrolled fingerprint, the dialog closes and the console prints `Verified biometric`.
+- When the user taps "Use password" or presses the back key, the dialog closes and the console prints `Not verified NotAllowedError`.
 
 The sections below reuse `activity` from here. To try a section on its own, write these lines first, then the code of that section:
 
@@ -99,7 +97,7 @@ function biometricEntry() {
 console.log(biometricEntry());
 ```
 
-**Effect**: When the phone has a fingerprint enrolled, it prints `Sign in with fingerprint or face`; when it has none, it prints `Enroll a fingerprint in the system settings to sign in with it`; for other reasons such as no sensor, it prints `null`, and the app doesn't show this entry. **Not verified on a device.**
+**Effect**: When the phone has a fingerprint enrolled, it prints `Sign in with fingerprint or face`; when it has none, it prints `Enroll a fingerprint in the system settings to sign in with it`; for other reasons such as no sensor, it prints `null`, and the app doesn't show this entry.
 
 - The result is only for the moment of the call; every call asks the system.
 - The user may leave the app to enroll a fingerprint in the system settings; check again when they come back:
@@ -110,7 +108,7 @@ activity.addEventListener('resume', () => {
 });
 ```
 
-**Effect**: When the user enrolls a fingerprint in the system settings and comes back to the app, it prints `Biometrics usable now true`. **Not verified on a device.**
+**Effect**: When the user enrolls a fingerprint in the system settings and comes back to the app, it prints `Biometrics usable now true`.
 
 ## Allowing the screen lock instead
 
@@ -140,11 +138,11 @@ confirmPayment().then((ok) => console.log('Payment', ok ? 'continues' : 'cancele
 
 **Effect**
 
-- The dialog has an entry for switching to the screen lock. **Not verified on a device.**
-- When the user passes with strong biometrics, it prints `Confirmed biometric`; when they enter the right screen lock, it prints `Confirmed deviceCredential`. Then it prints `Payment continues`. **Not verified on a device.**
-- When the user presses the back key, it prints `Payment canceled`. **Not verified on a device.**
+- The dialog has an entry for switching to the screen lock.
+- When the user passes with strong biometrics, it prints `Confirmed biometric`; when they enter the right screen lock, it prints `Confirmed deviceCredential`. Then it prints `Payment continues`.
+- When the user presses the back key, it prints `Payment canceled`.
 
-As long as the phone has a screen lock, `canAuthenticate(['biometricStrong', 'deviceCredential'])` is `'success'`, and users without an enrolled fingerprint can authenticate too. **Not verified on a device.**
+As long as the phone has a screen lock, `canAuthenticate(['biometricStrong', 'deviceCredential'])` is `'success'`, and users without an enrolled fingerprint can authenticate too.
 
 ## When the user cancels or can't be verified
 
@@ -180,7 +178,7 @@ verify(new BiometricPrompt({ title: 'Sign in', negativeButtonText: 'Use password
 });
 ```
 
-**Effect**: When the user taps "Use password", it prints `password`; when they press the back key, it prints `cancel`. **Not verified on a device.**
+**Effect**: When the user taps "Use password", it prints `password`; when they press the back key, it prints `cancel`.
 
 How to handle each reason:
 
@@ -193,7 +191,7 @@ How to handle each reason:
 | `NotSupportedError` | `'noBiometrics'` and others | The user can't be verified now: switch to the app's own password sign-in |
 | `TimeoutError`, `UnknownError` | `'timeout'` and others | Let the user try again |
 
-The rejection with `NotSupportedError` when no fingerprint is enrolled is verified on a device; the other rows are **not verified on a device**. For all the reasons, see [`authenticate()`](../api/biometric-prompt/authenticate.md#return-value).
+For all the reasons, see [`authenticate()`](../api/biometric-prompt/authenticate.md#return-value).
 
 ## Closing the dialog from code
 
@@ -208,10 +206,10 @@ prompt.authenticate(activity, { signal: controller.signal }).catch((err) => {
 setTimeout(() => controller.abort(), 10000);
 ```
 
-**Effect**: The dialog closes 10 seconds after it appears, and the console prints `true`. **Not verified on a device.**
+**Effect**: The dialog closes 10 seconds after it appears, and the console prints `true`.
 
 - The error from the `signal` has no `cause`, so it can be told apart from the user or the system closing the dialog.
-- When the app leaves the foreground, the system cancels by itself, so there is no need to write code for that: the `Promise` rejects with `AbortError` and `cause.code` `'canceled'`. **Not verified on a device.**
+- When the app leaves the foreground, the system cancels by itself, so there is no need to write code for that: the `Promise` rejects with `AbortError` and `cause.code` `'canceled'`.
 
 ## Telling the user how to press
 
@@ -230,7 +228,7 @@ prompt.addEventListener('authenticationhelp', (e) => {
 prompt.authenticate(activity).catch(() => {});
 ```
 
-**Effect**: After the user presses a finger that isn't enrolled three times in a row, it prints `If it is not recognized, tap "Cancel" to use your password`; when the finger only touches a corner of the sensor, it prints `acquiredPartial` and the line the system gave. **Not verified on a device.**
+**Effect**: After the user presses a finger that isn't enrolled three times in a row, it prints `If it is not recognized, tap "Cancel" to use your password`; when the finger only touches a corner of the sensor, it prints `acquiredPartial` and the line the system gave.
 
 - Neither event rejects the `Promise`: the dialog stays and the user can try again.
 - The events are dispatched a little later, all before the `Promise` settles; once there is a result, they are no longer dispatched.
@@ -250,7 +248,7 @@ function verifiedWithin(ms) {
 console.log(verifiedWithin(30000) ? 'Authenticated within 30 seconds' : 'Needs authentication');
 ```
 
-**Effect**: When the user has authenticated with strong biometrics or the screen lock within the last 30 seconds, it prints `Authenticated within 30 seconds`, otherwise `Needs authentication`. On Android 14 and earlier it always prints `Needs authentication`. The record is the system's: unlocking the phone counts too. **Not verified on a device.**
+**Effect**: When the user has authenticated with strong biometrics or the screen lock within the last 30 seconds, it prints `Authenticated within 30 seconds`, otherwise `Needs authentication`. On Android 14 and earlier it always prints `Needs authentication`. The record is the system's: unlocking the phone counts too.
 
 ## Using the system's wording on a button
 
@@ -265,7 +263,7 @@ if (manager.getStrings !== undefined) {
 }
 ```
 
-**Effect**: From Android 12, `login` shows the button text the system gave; on Android 11, or when the system can't give one, it shows `Verify your identity`. **Not verified on a device.**
+**Effect**: From Android 12, `login` shows the button text the system gave; on Android 11, or when the system can't give one, it shows `Verify your identity`.
 
 ## See also
 

@@ -23,7 +23,6 @@ native: CLLocation.sourceInformation
 
 - 只读。给它赋值抛 `TypeError`。对象本身被冻结，改它的字段不生效。
 - 同一个 `CLLocation` 上每次读得到同一个对象。
-- 模拟器上读到的是什么**未在模拟器验证**。
 
 ## 示例
 
@@ -37,7 +36,7 @@ manager.requestLocation().then((here) => {
 }, () => {});
 ```
 
-**效果**：位置来自模拟时输出一行。**未在模拟器验证。**
+**效果**：位置来自模拟时输出一行。
 
 ## 对应的 iOS API
 

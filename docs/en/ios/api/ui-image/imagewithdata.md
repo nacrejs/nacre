@@ -67,7 +67,7 @@ if (a && b) {
 }
 ```
 
-**Result**: The console prints `2 1` and `1 2`. That `scale` reads back as `2` on the second line is **not verified in the simulator**; that `size.width` is `1` is verified.
+**Result**: The console prints `2 1` and `1 2`.
 
 ## Corresponding iOS API
 

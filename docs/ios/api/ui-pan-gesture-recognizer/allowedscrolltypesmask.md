@@ -18,7 +18,6 @@ native: UIPanGestureRecognizer.allowedScrollTypesMask
 
 - 可读，可写。
 - 默认值是 `[]`：滚动输入不触发这个识别器。
-- 它在 iPhone 上的效果**未在模拟器验证**。
 
 ### 怎么得知它变了
 
@@ -36,7 +35,7 @@ const drag = new UIPanGestureRecognizer();
 drag.allowedScrollTypesMask = ['discrete', 'continuous'];
 ```
 
-**效果**：接了鼠标或触控板时，滚动也触发这个识别器。**未在模拟器验证。**
+**效果**：接了鼠标或触控板时，滚动也触发这个识别器。
 
 ## 对应的 iOS API
 

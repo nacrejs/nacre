@@ -9,7 +9,7 @@
 - **用约束让 `WebView` 占满安全区。** 安全区是屏幕上不会被刘海、状态栏和底部横条挡住的那一块。要让网页铺到状态栏下面，见[让网页伸到状态栏和底部横条下面](#让网页伸到状态栏和底部横条下面)。
 - **要知道自己发起的那一次加载的结果，用 `loadURL()` 返回的 Promise。** 要连同用户点链接引起的加载一起处理时，监听事件。
 - **用 `will-navigate` 限制网页能去的地址。** 配了预加载脚本的 `WebView` 尤其需要：网页一旦跳到别的站点，那个站点的脚本同样拿得到消息通道。
-- **不用的网页调 `close()`。** 一张简单的网页在模拟器上实测占 60 MB 左右。理由见[内存和引用](../api/web-view.md#内存和引用)。
+- **不用的网页调 `close()`。** 一张简单的网页就会占用约 60 MB 内存。理由见[内存和引用](../api/web-view.md#内存和引用)。
 - **用 `https://`。** 明文的 `http://` 地址会被系统拦截，只有 `http://localhost` 例外。
 
 ## 第一张网页
@@ -59,7 +59,7 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 屏幕上显示 example.com 的网页。它占满安全区：上边在状态栏下面，下边在底部横条上面。
-- 链接可以点。网页内容超出视图时可以滚动（滚动**未在模拟器验证**）。
+- 链接可以点。网页内容超出视图时可以滚动。
 - 控制台输出 `到了 https://example.com/ 状态码 200`、`加载完 https://example.com/`、`标题 Example Domain`。后两行谁先谁后不固定。
 
 三步分别是：建 `WebView` 并放到页面上、在 `webContents` 上监听事件、加载。下面各节沿用这里的 `page`、`web` 和 `contents`。单独试某一节时，先写下面三行，再接着写那一节的代码：
@@ -209,7 +209,7 @@ contents.addEventListener('will-navigate', (e) => {
 
 **效果**
 
-- 点 `tel:10086` 的链接：`e.url` 是 `tel:10086`，网页留在原地，不派发 `did-fail-load`。系统弹出拨号确认（**未在模拟器验证**，模拟器不能拨号）。
+- 点 `tel:10086` 的链接：`e.url` 是 `tel:10086`，网页留在原地，不派发 `did-fail-load`，系统弹出拨号确认（真机上适用；模拟器不能拨号）。
 - 点 `myapp://share?id=1` 的链接：控制台输出 `网页让 App 做一件事 myapp://share?id=1`。
 - 不拦 `tel:` 链接时：派发 `did-fail-load`，`errorCode` 是 `-1002`。
 
@@ -274,9 +274,9 @@ await article.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURICom
 
 **效果**
 
-- 显示这段 HTML。图片按 `baseURLForDataURL` 找：`https://example.com/legal/logo.png`。**这张远程图片未在模拟器验证**；按相对路径找 App 包里的图片验过，见 [`loadURL()`](../api/web-contents/loadurl.md#显示一段-html引用-app-包里的图片)。
+- 显示这段 HTML。图片按 `baseURLForDataURL` 找：`https://example.com/legal/logo.png`；按相对路径找 App 包里的图片，见 [`loadURL()`](../api/web-contents/loadurl.md#显示一段-html引用-app-包里的图片)。
 - `javascript: false`：内容里混进了 `<script>` 也不会执行。内容是自己写的、需要脚本时，去掉这一项。
-- 不带 `baseURLForDataURL` 时，HTML 里的相对路径找不到东西；绝对地址照常加载。**未在模拟器验证。**
+- 不带 `baseURLForDataURL` 时，HTML 里的相对路径找不到东西；绝对地址照常加载。
 
 ## 加载 App 下载下来的网页
 

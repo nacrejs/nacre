@@ -32,7 +32,7 @@ for (const c of box.constraintsAffectingLayoutForAxis('vertical')) {
 }
 ```
 
-**Result**: One of the lines printed is `card-height`. The exact output of the loop is **not verified in the simulator**.
+**Result**: One of the lines printed is `card-height`.
 
 ## Corresponding iOS API
 

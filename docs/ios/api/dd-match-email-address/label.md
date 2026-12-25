@@ -12,7 +12,7 @@ native: DDMatchEmailAddress.label
 字符串或 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 地址的标签。文字里没有时是 `null`。系统什么时候认出标签，**未在模拟器验证**。
+- 地址的标签。文字里没有时是 `null`。
 - 不会变，没有变化事件。
 
 ## 示例

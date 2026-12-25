@@ -28,7 +28,7 @@ card.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: When a screen reader user chooses "Do not show again" on the card, the card disappears. How it looks in the screen reader is **not verified on a device**.
+**Effect**: When a screen reader user chooses "Do not show again" on the card, the card disappears.
 
 ## Corresponding Android API
 

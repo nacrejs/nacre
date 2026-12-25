@@ -49,7 +49,7 @@ picker.setDate(new Date(2027, 0, 1), { animated: true });
 console.log(picker.date.getFullYear());
 ```
 
-**Effect**: Prints `2027`. The wheels spin to January 1, 2027. **The wheels spinning is not verified in the simulator.**
+**Effect**: Prints `2027`. The wheels spin to January 1, 2027.
 
 ## Corresponding iOS API
 

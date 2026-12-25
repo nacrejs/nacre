@@ -36,8 +36,6 @@ canEvaluatePolicyError(policy)
 | `'PasscodeNotSetError'` | 设备没有设锁屏密码 |
 | `'InvalidContextError'` | 这个对象调过 `invalidate()` |
 
-`BiometryNotEnrolledError` 和 `InvalidContextError` 在模拟器上验证过。其余三种是按系统头文件的说明列的，**未在模拟器验证**。
-
 ### 异常
 
 **`TypeError`**

@@ -19,7 +19,6 @@ A string, one of these four:
 | `'limited'` | Only limited Writing Tools is offered, and results are shown in a separate panel |
 
 - Readable and writable.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -37,7 +36,7 @@ const input = new UITextView();
 input.writingToolsBehavior = 'none';
 ```
 
-**Effect**: after text is selected, the edit menu has no Writing Tools. **Not verified in the simulator.**
+**Effect**: after text is selected, the edit menu has no Writing Tools.
 
 ## Corresponding iOS API
 

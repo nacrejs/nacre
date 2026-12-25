@@ -20,7 +20,7 @@ application.clipboardManager.addEventListener('primaryclipchange', (event) => { 
 ## 什么时候派发
 
 - 这个 App 写了 [`primaryClip`](primaryclip.md)：写一个 `ClipData`，或者写 `null` 清空。
-- 别的 App 往剪贴板上放了内容。**未在真机验证。**
+- 别的 App 往剪贴板上放了内容。
 - 在稍后派发，不在剪贴板变的那一刻：写完 `primaryClip` 的那一行之后，同步的代码先跑完，事件才来。
 - 写 `primaryClip` 时抛了 `TypeError` 的，剪贴板没变，不派发。
 - `removeEventListener` 之后不再收到。

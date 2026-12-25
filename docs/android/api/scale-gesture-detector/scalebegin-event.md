@@ -28,7 +28,7 @@ scaler.addEventListener('scalebegin', (event) => { })
 
 ## 什么时候派发
 
-- 两根手指按在视图上、开始张开或捏拢时派发。**未在真机验证。**
+- 两根手指按在视图上、开始张开或捏拢时派发。
 - 快速缩放（[`isQuickScaleEnabled`](isquickscaleenabled.md) 是 `true`）：点一下，第二下按住开始拖动时派发。在 Pixel 6（Android 17）上实测，它是这次缩放的第一个事件。
 - 之后是若干个 [`scale`](scale-event.md)，最后是一个 [`scaleend`](scaleend-event.md)。
 - 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。

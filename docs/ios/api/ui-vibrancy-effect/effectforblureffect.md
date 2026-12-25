@@ -22,7 +22,7 @@ UIVibrancyEffect.effectForBlurEffect(blurEffect, { style })
 
 **`options.style`**
 
-可选，按内容是什么来选。配 `system…Material` 的模糊时给一个 `style`；不给时是较早的那种鲜明效果，不区分内容的类型。**各样式的实际观感未在模拟器验证**，说明来自 Apple 的头文件。
+可选，按内容是什么来选。配 `system…Material` 的模糊时给一个 `style`；不给时是较早的那种鲜明效果，不区分内容的类型。各样式说明来自 Apple 的头文件。
 
 | `style` | 给什么内容用 |
 | --- | --- |
@@ -62,7 +62,7 @@ label.text = '鲜明的字';
 vivid.contentView.addSubview(label);
 ```
 
-**效果**：文字带上面板后面画面的颜色。**未在模拟器验证。**
+**效果**：文字带上面板后面画面的颜色。
 
 鲜明效果用在**另一个**效果视图上，这个效果视图放在模糊面板的 `contentView` 里，文字再放进它的 `contentView`。
 

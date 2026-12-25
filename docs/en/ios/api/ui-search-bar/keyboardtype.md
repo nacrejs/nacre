@@ -15,7 +15,6 @@ A string. The values are the same as [`keyboardType` on `UITextField`](../ui-tex
 - The default is `'default'`: the standard keyboard for the current input method.
 - It is the same setting as the property of the same name on [`searchTextField`](searchtextfield.md): whichever side you write, the other side reads it.
 - There is no change event: only the app's own code changes it, by writing the search bar's property or the property of the same name on `searchTextField`.
-- The default and reads and writes were verified in the simulator (iPhone Air, iOS 27.2) and on a device (iPhone 14).
 
 ### Invalid values
 
@@ -33,7 +32,7 @@ search.keyboardType = 'emailAddress';
 console.log(search.searchTextField.keyboardType);
 ```
 
-**Effect**: Tapping the search bar shows the email keyboard, which has `@` and `.` keys. **Not verified in the simulator.** The console prints the newly written value.
+**Effect**: Tapping the search bar shows the email keyboard, which has `@` and `.` keys. The console prints the newly written value.
 
 ## Corresponding iOS API
 

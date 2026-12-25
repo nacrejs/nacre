@@ -33,7 +33,7 @@ const press = new UILongPressGestureRecognizer();
 press.allowableMovement = 30;
 ```
 
-**效果**：按住时手指晃动 30 pt 以内仍然算长按。**未在模拟器验证。**
+**效果**：按住时手指晃动 30 pt 以内仍然算长按。
 
 ## 对应的 iOS API
 

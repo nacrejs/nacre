@@ -35,10 +35,6 @@ pathsForResourcesOfType(ext[, { inDirectory, forLocalization }])
 
 无。
 
-## 说明
-
-「不往子目录里找」来自 Apple 的说明，**未在模拟器验证**。
-
 ## 示例
 
 ```js

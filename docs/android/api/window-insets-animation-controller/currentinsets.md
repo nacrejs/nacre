@@ -22,7 +22,7 @@ ctrl.setInsetsAndAlpha({ bottom: 100 }, 0.5, 0.5);
 console.log(ctrl.currentInsets.bottom);
 ```
 
-**结果**：输出接近 `100` 的数值（按像素取整后换算回 dp）。**未在真机验证。**
+**结果**：输出接近 `100` 的数值（按像素取整后换算回 dp）。
 
 ## 对应的 Android API
 

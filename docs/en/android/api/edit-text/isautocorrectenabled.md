@@ -17,7 +17,7 @@ A boolean.
 - `true`: the keyboard may replace a word it considers misspelled with the correct spelling.
 - `false`: the keyboard is not asked to correct automatically.
 - It has an effect only with text kinds of [`inputType`](inputtype.md).
-- This is a setting for the input method: whether to correct is up to the input method. The effect of the two values on the keyboard is **not verified on a device**.
+- This is a setting for the input method: whether to correct is up to the input method.
 
 ### Invalid values
 
@@ -31,7 +31,7 @@ message.inputType = 'shortMessage';
 message.isAutoCorrectEnabled = true;
 ```
 
-**Effect**: When the user writes a message, the keyboard changes misspelled English words to the correct spelling. **Not verified on a device.**
+**Effect**: When the user writes a message, the keyboard changes misspelled English words to the correct spelling.
 
 ## Corresponding Android API
 

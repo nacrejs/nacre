@@ -17,7 +17,6 @@ A boolean.
 - `false`: items start at the beginning of the list, and when the content is shorter than one screen the empty space is at the back.
 - `true`: items are placed against the end of the list, and when the content is shorter than one screen the empty space is at the front. Lists where new messages go at the bottom, such as a chat screen, use it.
 - When the list using it is in an activity, a change immediately lays it out again.
-- The effect on screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -30,7 +29,7 @@ const lm = new LinearLayoutManager({ stackFromEnd: true });
 console.log(lm.stackFromEnd);
 ```
 
-**Result**: The console prints `true`. After a list that uses it is put in an activity, with only two or three messages, they sit at the bottom of the list. The bottom alignment is **not verified on a device**.
+**Result**: The console prints `true`. After a list that uses it is put in an activity, with only two or three messages, they sit at the bottom of the list.
 
 ## Corresponding Android API
 

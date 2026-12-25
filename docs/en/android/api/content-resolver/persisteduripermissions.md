@@ -48,7 +48,7 @@ async function readAvatar() {
 readAvatar().then((blob) => console.log(blob === null ? 'No avatar' : blob.size));
 ```
 
-**Effect**: when an avatar address was saved and its read grant is kept, it prints the avatar's size in bytes; otherwise it prints `No avatar`. **Not verified on a device.**
+**Effect**: when an avatar address was saved and its read grant is kept, it prints the avatar's size in bytes; otherwise it prints `No avatar`.
 
 ## Corresponding Android API
 

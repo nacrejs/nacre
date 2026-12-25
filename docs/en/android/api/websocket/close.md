@@ -37,7 +37,7 @@ None (`undefined`).
 
 **An `Error` whose `name` is `'IllegalArgumentException'`**
 
-In these cases the connection isn't closed and [`readyState`](readystate.md) doesn't change (**not verified on a device**):
+In these cases the connection isn't closed and [`readyState`](readystate.md) doesn't change:
 
 - `code` is less than `1000` or not less than `5000`: `message` starts with `Code must be in range [1000,5000):`.
 - `code` is reserved by the protocol and can't be sent by the app, such as `1005` or `1006`: `message` has the form `Code 1005 is reserved and may not be used.`

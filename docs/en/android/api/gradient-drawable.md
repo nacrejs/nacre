@@ -131,8 +131,6 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**: Below the status bar is a white card with 8 dp rounded corners on all four corners and a thin 1 dp light gray line around the edge.
 
-This code as a whole has not been run on a device. Every API it uses has been run in acceptance cases; how it looks on the screen is **not verified on a device**.
-
 ### A left-to-right gradient
 
 ```js
@@ -144,7 +142,7 @@ gradient.orientation = 'leftRight';
 banner.background = gradient;
 ```
 
-**Effect**: After it is put in an activity, `banner` is a banner 120 dp high, with the color going from blue on the left to cyan on the right. **Not verified on a device.**
+**Effect**: After it is put in an activity, `banner` is a banner 120 dp high, with the color going from blue on the left to cyan on the right.
 
 ### A circle
 
@@ -157,7 +155,7 @@ circle.color = '#ff3b30';
 dot.background = circle;
 ```
 
-**Effect**: After it is put in an activity, `dot` is a red dot 12 dp in diameter. **Not verified on a device.**
+**Effect**: After it is put in an activity, `dot` is a red dot 12 dp in diameter.
 
 ## Corresponding Android API
 

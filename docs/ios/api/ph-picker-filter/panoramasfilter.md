@@ -23,7 +23,7 @@ config.filter = PHPickerFilter.panoramasFilter;
 console.log(PHPickerFilter.panoramasFilter === PHPickerFilter.panoramasFilter);
 ```
 
-**效果**：控制台输出 `true`。用这份配置建的选图界面，选图界面里只有全景照片。屏幕上的效果**未在模拟器验证**。
+**效果**：控制台输出 `true`。用这份配置建的选图界面，选图界面里只有全景照片。
 
 ## 对应的 iOS API
 

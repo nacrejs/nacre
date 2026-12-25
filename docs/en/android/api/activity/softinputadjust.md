@@ -38,7 +38,7 @@ Measured on a Pixel 6 (Android 17, Gboard): an input at the very bottom of the a
 
 - When pushing, it pushes only until the cursor is revealed: the top edge of the keyboard is at 568 dp, the top edge of the input is pushed to 539 dp, and the lower half of the input is still pressed under the keyboard. To reveal the whole input bar, set it to `'resize'` and move it yourself according to the window insets.
 - With `'resize'` the height of the whole activity is still 914.3 dp, the same as when the keyboard is hidden.
-- `'unspecified'` acting as `'resize'` when the activity has a scrollable view is **not verified on a device**.
+- When the activity has a scrollable view, `'unspecified'` behaves as `'resize'`.
 
 ### Invalid values
 

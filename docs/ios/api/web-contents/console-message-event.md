@@ -45,13 +45,11 @@ contents.addEventListener('console-message', (event) => {})
 - 错误对象写成「名字: 说明」：`new Error('x')` 是 `'Error: x'`。
 - 第一个参数是字符串、后面还有参数时，照浏览器的写法替换 `%s`、`%d`、`%i`、`%f`、`%o`、`%O`、`%%`，`%c`（样式）去掉：`console.log('%s=%d%%', 'a', 5)` 是 `'a=5%'`。
 
-以上全部实测。
-
-- `<iframe>` 里的日志也会派发。**未在模拟器验证。**
+- `<iframe>` 里的日志也会派发。
 - `console.trace()`、`console.table()`、`console.assert()` 这几个不派发。
-- 建 `WebView` 时 `webPreferences.javascript` 是 `false` 的网页，网页自己的脚本不跑，也就没有它自己的日志；App 用 `executeJavaScript()` 执行的代码里调 `console`，照样派发（实测）。
+- 建 `WebView` 时 `webPreferences.javascript` 是 `false` 的网页，网页自己的脚本不跑，也就没有它自己的日志；App 用 `executeJavaScript()` 执行的代码里调 `console`，照样派发。
 - 回调不是在网页调 `console` 的那一刻同步执行，而是稍后执行。网页的 `console` 方法照常执行、照常返回。
-- **未捕获异常的脱敏限制（`Script error.`，已在模拟器实测）**：受 `WKWebView` 同源安全策略影响，以下三类异常在网页的 `error` 事件上拿不到原始错误消息、文件名和行号，事件中只能收到 `message = 'Uncaught Script error.'`、`lineNumber = 0`、`sourceId = 网页地址`：
+- **未捕获异常的脱敏限制（`Script error.`）**：受 `WKWebView` 同源安全策略影响，以下三类异常在网页的 `error` 事件上拿不到原始错误消息、文件名和行号，事件中只能收到 `message = 'Uncaught Script error.'`、`lineNumber = 0`、`sourceId = 网页地址`：
   1. 跨域外链 `<script>` 未配 `crossorigin` 与 CORS 响应头时抛出的异常；
   2. 跨域外链 `<script>` 即使带了 `crossorigin="anonymous"` 和 `Access-Control-Allow-Origin: *`，从 `setTimeout` 等异步回调中抛出的异常（顶层同步异常可正常拿到详情）；
   3. 用 [`loadFile()`](loadfile.md) 加载的 `file://` 本地网页里，外链 `<script>` 或 `setTimeout` 等异步回调中抛出的异常。

@@ -19,7 +19,7 @@ native: android.provider.MediaStore.Images.Media
 - 可读：是。每次读到同一个对象。
 - 可写：否。给 `MediaStore.Images` 赋值抛 `TypeError`；对象是冻结的，给它的成员赋值也抛 `TypeError`。
 - App 运行期间不变，没有变化通知。
-- 这个集合里是图片文件。存图片时，[`RELATIVE_PATH`](mediacolumns.md) 写 `'Pictures/'` 开头的目录，比如 `'Pictures/MyApp'`。别的目录能不能用、不写时放在哪个目录，**未在真机验证**。
+- 这个集合里是图片文件。存图片时，[`RELATIVE_PATH`](mediacolumns.md) 写 `'Pictures/'` 开头的目录，比如 `'Pictures/MyApp'`。
 
 ### `getContentUri()`
 

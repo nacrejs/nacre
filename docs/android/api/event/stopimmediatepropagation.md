@@ -38,7 +38,7 @@ application.addEventListener('ping', () => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**结果**：只输出 `第一个`。**未在真机验证。**
+**结果**：只输出 `第一个`。
 
 ## 参见
 

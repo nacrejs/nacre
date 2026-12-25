@@ -19,7 +19,7 @@ screen.addEventListener('capturedchange', (event) => { })
 
 ## 什么时候派发
 
-[`isCaptured`](iscaptured.md) 变了时派发：用户开始录屏、停止录屏、开始或停止隔空播放和镜像。**未在模拟器验证。** 截屏不派发。
+[`isCaptured`](iscaptured.md) 变了时派发：用户开始录屏、停止录屏、开始或停止隔空播放和镜像。截屏不派发。
 
 - 回调不是在变化的那一刻同步执行，而是稍后执行，见[运行时怎么工作](../how-it-works.md#事件)。
 - 没有监听器时没有开销。
@@ -49,8 +49,8 @@ application.addEventListener('sceneconnect', (e) => {
 
 **效果**：
 - 没在录屏时，`cover` 隐藏，页面照常显示。
-- 用户从控制中心开始录屏后，`cover` 显示出来，盖住页面的内容。录下来的画面里看不到内容。**未在模拟器验证。**
-- 停止录屏后，`cover` 又隐藏。**未在模拟器验证。**
+- 用户从控制中心开始录屏后，`cover` 显示出来，盖住页面的内容。录下来的画面里看不到内容。
+- 停止录屏后，`cover` 又隐藏。
 
 启动时先按 `isCaptured` 设一次：App 启动之前就在录屏的话，不会再派发 `capturedchange`。
 

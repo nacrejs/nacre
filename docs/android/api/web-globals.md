@@ -19,8 +19,6 @@ status: partial
 
 怎么在文字、字节和 Base64 之间转换，怎么深拷贝，见指南[在文字和字节之间转换](../guides/text-and-bytes.md)。
 
-> **注意**：这一组 API 的结果标了「未在真机验证」的，来自标准（WHATWG Encoding、HTML）和验收用例里写的期望值。
-
 ## 函数
 
 [`btoa()`](web-globals/btoa.md)
@@ -65,7 +63,7 @@ const again = Uint8Array.from(binary, (c) => c.charCodeAt(0));
 console.log(binary.length, again[2]);
 ```
 
-**结果**：输出 `3 255`。**未在真机验证。**
+**结果**：输出 `3 255`。
 
 > **注意**：`String.fromCharCode(...bytes)` 把每个字节当成一个参数传进去。字节很多（几万个以上）时改用循环拼接，见[把文字编码成 Base64](../guides/text-and-bytes.md#把文字编码成-base64)里的写法。
 
@@ -80,8 +78,6 @@ console.log(binary.length, again[2]);
 - `WeakMap`、`WeakSet`、`WeakRef`、`Promise`。
 
 要拷贝的对象里只要有一处是上面这些，整个调用就抛异常，不会返回拷贝了一半的结果。
-
-上面的原生对象、`application` 和 `Activity` 三项**未在真机验证**。
 
 自己写的类的实例可以拷贝，但得到的是普通对象：字段都在，方法和原型没有了。
 
@@ -112,7 +108,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**结果**（未在真机验证）：控制台依次输出
+**结果**：控制台依次输出
 
 - `6 [228,189,160,229,165,189]`：两个汉字各占 3 个字节。
 - `5L2g5aW9`

@@ -21,7 +21,7 @@ isCrashed()
 
 布尔值。派发过 [`render-process-gone`](render-process-gone-event.md) 之后是 `true`，之后一直是 `true`。其余时候是 `false`，视图自由时也是 `false`。
 
-是 `true` 时这张网页不能再用，加载这类动作当场抛 `InvalidStateError`，见[网页的进程没了](../web-contents.md#网页的进程没了)。是 `true` 的情况**未在真机验证**。
+是 `true` 时这张网页不能再用，加载这类动作当场抛 `InvalidStateError`，见[网页的进程没了](../web-contents.md#网页的进程没了)。
 
 ### 异常
 

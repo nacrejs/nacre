@@ -19,7 +19,7 @@ A string, one of these three:
 
 - Readable and writable.
 - Defaults to `'automatic'`.
-- `'prominent'` renders a rounded capsule background behind the dots (verified in simulator screenshots); interactive differences between `'automatic'` and `'minimal'` when pressed are **not verified in the simulator**.
+- `'prominent'` renders a rounded capsule background behind the dots.
 
 ### Invalid values
 

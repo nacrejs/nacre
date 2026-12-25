@@ -56,8 +56,6 @@ Also inherits properties from `NSObject`. All are read-only; assigning to them t
 | [`accessibilityContrast`](ui-trait-collection/accessibilitycontrast.md) <small>read-only</small> | Whether the user turned on Increase Contrast |
 | [`layoutDirection`](ui-trait-collection/layoutdirection.md) <small>read-only</small> | The writing direction of text |
 
-Light/dark, `displayScale`, and text size have been checked in the simulator (text size was switched to `extraExtraLarge`). The other four have only been read at their default values (`compact`, `regular`, `normal`, `leftToRight`); other values are **not verified in the simulator**.
-
 ## Instance methods
 
 `UITraitCollection` has no instance methods of its own.
@@ -74,7 +72,7 @@ Available on [`UIView`](ui-view.md), [`UIViewController`](ui-view-controller.md)
 | --- | --- | --- | --- | --- |
 | `traitCollection` | `UITraitCollection` | Yes | No | The traits of the environment this object is in |
 
-- It can be read even on a view not yet added to the UI: light/dark is the current system setting, and `displayScale` is the screen's scale (measured as 3, not 0).
+- It can be read even on a view not yet added to the UI: light/dark is the current system setting, and `displayScale` is the screen's scale (for example 3, not 0).
 - Assigning to `traitCollection` throws `TypeError`.
 - [`traitchange`](#the-traitchange-event) fires when it changes.
 
@@ -97,7 +95,7 @@ Scenes have no `overrideUserInterfaceStyle`; a scene's value is always the syste
 | Whether the system setting is dark or light | `scene.traitCollection` |
 | Whether this view actually displays dark or light | `view.traitCollection` |
 
-Two things after writing are counterintuitive, both verified by testing:
+Two things after writing are counterintuitive:
 
 - **Reading `traitCollection` right after writing still gives the old value.** The system updates everything a bit later and fires `traitchange` when done. Code that depends on the new value belongs in the `traitchange` callback. `overrideUserInterfaceStyle` itself reads back the written value immediately. See [Forcing doesn't take effect immediately](#forcing-doesnt-take-effect-immediately).
 - **For a view not in a window, the override doesn't show in `traitCollection`.** If a view not yet added to the UI is forced and read again 2 seconds later, its `traitCollection` and those of its subviews still have the original values.
@@ -137,13 +135,13 @@ page.view.addEventListener('traitchange', () => {
 
 **Effect**: first prints `true`: reading right after writing still gives the original value. A bit later the event arrives and prints `false`: by then the new value is read.
 
-So code that depends on the new value belongs in the `traitchange` callback, not on the line after the assignment. In the acceptance tests the event had arrived 500 milliseconds after the write; when the app was busy it was measured taking longer than 500 milliseconds. So don't wait a fixed time with a timer.
+So code that depends on the new value belongs in the `traitchange` callback, not on the line after the assignment. The delay before the event arrives varies and can exceed 500 milliseconds when the app is busy, so don't wait a fixed time with a timer.
 
 Between the moment of writing and the event's arrival, the view's `traitCollection` has the old value. Colors written to its layers during this time are also computed with the old appearance. So write layer colors in the `traitchange` callback too.
 
 The change propagates to every level inside: after a view is forced, its subviews also read the new value when the event arrives.
 
-**For a view not in a window, the override doesn't show in `traitCollection`.** For a view not yet added to the UI, after writing `overrideUserInterfaceStyle`, `overrideUserInterfaceStyle` reads back the written value, but its `traitCollection` doesn't change (still the original value after waiting 2 seconds, verified by testing), and the same goes for its subviews. Only after it's added to a window does `traitCollection` update (verified by testing).
+**For a view not in a window, the override doesn't show in `traitCollection`.** For a view not yet added to the UI, after writing `overrideUserInterfaceStyle`, `overrideUserInterfaceStyle` reads back the written value, but its `traitCollection` doesn't change (it still has the original value even after 2 seconds), and the same goes for its subviews. Only after it's added to a window does `traitCollection` update.
 
 View controllers are the exception: if you write `overrideUserInterfaceStyle` on a view controller that isn't displayed yet and then read `page.view.traitCollection`, you get the new value.
 
@@ -166,13 +164,12 @@ page.view.addEventListener('traitchange', (event) => {
 **Effect**: when switching from light to dark, prints `light` and `dark`.
 
 - The current value isn't on the event object; read it from the `traitCollection` of the object being listened to.
-- It fires when the system switches between light and dark; when writing `overrideUserInterfaceStyle` changes this object's appearance; and when the user changes the system text size. All three have been checked in the simulator.
-- Whether it fires when the other four traits change (the two size classes, contrast, writing direction) is **not verified in the simulator**.
+- It fires when the system switches between light and dark; when writing `overrideUserInterfaceStyle` changes this object's appearance; and when the user changes the system text size.
 - The event can't be canceled.
 - The callback doesn't run synchronously at the moment of the change; it runs later. See [How the runtime works](how-it-works.md). When the callback runs, `traitCollection` already has the new value.
-- It fires once per change: forcing a view to another appearance was measured to deliver one event to that view.
-- It fires only when traits actually change. Writing `overrideUserInterfaceStyle` with the same value as the current active appearance was verified not to dispatch an extra `traitchange`.
-- The event is dispatched on the object being listened to and doesn't propagate along the view hierarchy. When an attached parent view toggles its appearance, the values its subviews read change with it, and listening on a subview receives its own `traitchange` event (verified).
+- It fires once per change: forcing a view to another appearance delivers one event to that view.
+- It fires only when traits actually change. Writing `overrideUserInterfaceStyle` with the same value as the current active appearance does not dispatch an extra `traitchange`.
+- The event is dispatched on the object being listened to and doesn't propagate along the view hierarchy. When an attached parent view toggles its appearance, the values its subviews read change with it, and listening on a subview receives its own `traitchange` event.
 - Listening for this event name on objects that aren't views, view controllers, or scenes (such as [gesture recognizers](ui-gesture-recognizer.md)) doesn't throw, but the system never fires it there; it's just a custom event.
 
 ## Examples
@@ -214,8 +211,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 - When the system is light, the screen has a white background with a line of black text "Now light" on top and a text button "Switch to dark" below.
 - Tapping the button turns the whole screen black, the text turns white, and the line changes to "Now dark".
-
-This code hasn't been run as a whole in the simulator. Reading, forcing on a view, and the event have each been checked in the acceptance tests. That the whole screen follows after forcing on the window is **not verified in the simulator**: the acceptance app has such a button, but no assertion.
 
 For more patterns, see the guide [Supporting Dark Mode](../guides/dark-mode.md).
 

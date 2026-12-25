@@ -13,7 +13,7 @@ The type depends on [`keyPath`](../ca-property-animation/keypath.md); see [Anima
 
 - Readable and writable.
 - Defaults to `null`.
-- When it is not given, the animation starts from the property's value. **Not verified in the simulator.**
+- When it is not given, the animation starts from the property's value.
 - Values read back: numbers are numbers; `CGPoint`, `CGSize`, `CGRect`, and `CATransform3D` are the corresponding structs; colors are [`UIColor`](../ui-color.md) instances; paths and images are objects.
 - Colors only accept `UIColor` instances (strings are no longer parsed). A dynamic color written here is stored as a `CGColor` snapshot at assignment time and reads back as a fixed `UIColor` wrapped from that `CGColor`, by the same rules as [Colors on layers](../ca-layer.md#colors-on-layers).
 - Numeric `keyPath`s convert with `Number()`, throwing `TypeError` on non-finite values.

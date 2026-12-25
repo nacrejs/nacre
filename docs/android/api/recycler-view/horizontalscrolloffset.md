@@ -18,7 +18,6 @@ native: "androidx.recyclerview.widget.RecyclerView#computeHorizontalScrollOffset
 - 格子一样宽时是准的；宽窄不一时是按排出来的那几格估的。
 - 竖着的列表读 [`verticalScrollOffset`](verticalscrolloffset.md)。
 - 没有变化的事件。滚动时派发 [`scroll`](scroll-event.md)，在它的监听器里重新读。
-- 各个取值**未在真机验证**：验收只验了横着的列表上 `horizontalScrollRange` 大于 0。
 
 ## 示例
 
@@ -34,7 +33,7 @@ strip.addEventListener('scroll', () => {
 });
 ```
 
-**效果**：列表放进页面后，横着滚时控制台输出滚到了百分之几，滚到头是 `100%`。**未在真机验证。**
+**效果**：列表放进页面后，横着滚时控制台输出滚到了百分之几，滚到头是 `100%`。
 
 ## 对应的 Android API
 

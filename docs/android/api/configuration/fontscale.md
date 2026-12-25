@@ -13,7 +13,7 @@ native: "android.content.res.Configuration#fontScale"
 
 - 只读。给它赋值抛 `TypeError`。
 - 在 Pixel 6（Android 17）默认设置下是 `1`。
-- 用户在系统设置里改字号时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。**未在真机验证。**
+- 用户在系统设置里改字号时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。
 
 文字的字号跟不跟着它变，见 [`TextView`](../text-view.md) 的 [`fontScaling`](../text-view/fontscaling.md)。
 

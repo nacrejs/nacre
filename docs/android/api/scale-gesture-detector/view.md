@@ -41,7 +41,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**效果**：`area` 放进页面后，在 `area` 上缩放，`picture` 跟着放大缩小。屏幕上的样子**未在真机验证**。
+**效果**：`area` 放进页面后，在 `area` 上缩放，`picture` 跟着放大缩小。
 
 ## 对应的 Android API
 

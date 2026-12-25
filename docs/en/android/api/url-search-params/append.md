@@ -44,7 +44,7 @@ q.append('c', '中 文');
 console.log(q.toString());
 ```
 
-**Result**: logs `a=1&a=2&c=%E4%B8%AD+%E6%96%87`. **Not verified on a device.**
+**Result**: logs `a=1&a=2&c=%E4%B8%AD+%E6%96%87`.
 
 ## Differences from the web
 

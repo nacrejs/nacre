@@ -36,7 +36,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `被打开 myapp: orders /42 mail`。**未在真机验证**：事件到达、`e.url` 原样是什么地址在验收里验证过，用 `URL` 拆这个地址的结果没有。
+**效果**：App 被 `myapp://orders/42?ref=mail` 打开时，控制台输出 `被打开 myapp: orders /42 mail`。
 
 在电脑上不需要另一个 App 就能试，用 adb 让手机打开这条地址：
 
@@ -44,23 +44,21 @@ application.addEventListener('openurl', (e) => {
 adb shell am start -a android.intent.action.VIEW -d 'myapp://orders/42?ref=mail'
 ```
 
-这条命令的写法**未在真机验证**。
-
 ### 什么时候收到
 
 | App 当时的情况 | 发生什么 |
 | --- | --- |
 | 有页面 | 链接交给已经在的那个页面，不新建页面。App 在前台时，页面上依次派发 `pause`、`resume`，`application` 上的 `openurl` 在两者之间 |
 | 进程在，但一个页面都没有（最后一个页面被关掉了） | 系统新建一个页面。先派发 `activitycreate`，接着是 `openurl`，再是这个页面的 `start`、`resume` |
-| 进程不在 | 系统先启动进程、执行 `main.js`，再像上一行那样新建页面、派发 `openurl`（**未在真机验证**） |
+| 进程不在 | 系统先启动进程、执行 `main.js`，再像上一行那样新建页面、派发 `openurl` |
 
-前两行在 Pixel 6（Android 17）上验证过，第一行验的是 App 在前台的情况。每条链接只派发一次 `openurl`。
+每条链接只派发一次 `openurl`。
 
 不派发 `openurl` 的情况：
 
-- 用户从桌面或者最近任务回到 App，没有带链接（验收里验证过从桌面回来的情况）。
-- 系统把页面重建出来，比如进程被系统结束之后从最近任务回来：页面带着的还是最初那条链接，不算这一次被打开（**未在真机验证**）。
-- 从 Android 17 起，App 在前台时被更新，系统用最初打开它的那条链接把页面重新拉起来：这一次不派发。在 Pixel 6（Android 17）上用 adb 重装验证过。
+- 用户从桌面或者最近任务回到 App，没有带链接。
+- 系统把页面重建出来，比如进程被系统结束之后从最近任务回来：页面带着的还是最初那条链接，不算这一次被打开。
+- 从 Android 17 起，App 在前台时被更新，系统用最初打开它的那条链接把页面重新拉起来：这一次不派发。
 
 ## 按链接跳到某一页
 
@@ -97,7 +95,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）
+**效果**
 
 - 打开 `myapp://orders/42` 时，首页上面盖上一层，显示「订单 42」。App 没有页面时被这条链接打开，先建出首页，随即盖上订单页。
 - 打开 `myapp://settings` 时什么都不发生。

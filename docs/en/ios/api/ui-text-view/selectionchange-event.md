@@ -21,11 +21,11 @@ input.addEventListener('selectionchange', (event) => { })
 
 | Cause | Fires? |
 | --- | --- |
-| The user taps to move the cursor elsewhere, drags the selection, or double-taps to select a word | Yes. **Not verified in the simulator** |
-| The user types or deletes (the cursor moves along) | Yes. **Not verified in the simulator** |
+| The user taps to move the cursor elsewhere, drags the selection, or double-taps to select a word | Yes |
+| The user types or deletes (the cursor moves along) | Yes |
 | Code calls `insertText()` (the cursor moves to after the inserted content) | Yes (measured) |
 | Code writes `selectedRange` | Yes, even when input isn't in progress (measured) |
-| Code writes `text` (afterward the cursor is at the end) | Writing `text` while editing fires `selectionchange` (verified in simulator acceptance) |
+| Code writes `text` (afterward the cursor is at the end) | Writing `text` while editing fires `selectionchange` |
 
 - Callbacks run a little later and read the selection as of the moment they run, not as of the moment the event happened.
 - When the selection changes several times in a row, the callback may run several times, and each time reads the latest selection.

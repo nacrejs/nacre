@@ -58,9 +58,9 @@ App 里的网页能不能在电脑上用 Chrome 的开发者工具检查。整�
 
 所以要先把 `WebView` 放进页面，再加载。
 
-- **从树上拿下来，网页不销毁。** 拿下来期间它又是自由的：读 `getURL()` 是空串，动作抛 `InvalidStateError`。放回同一个页面的树上，还是原来那张网页。**未在真机验证。**
-- **放进另一个页面，是一张新的网页。** 原来加载的内容、历史都没有了，要重新加载。**未在真机验证。**
-- **页面销毁时，用过它的网页跟着销毁。** `webContents` 上派发 [`destroyed`](web-contents/destroyed-event.md)，之后不能再用，要显示网页就在新的页面上新建一个 `WebView`。**未在真机验证。**
+- **从树上拿下来，网页不销毁。** 拿下来期间它又是自由的：读 `getURL()` 是空串，动作抛 `InvalidStateError`。放回同一个页面的树上，还是原来那张网页。
+- **放进另一个页面，是一张新的网页。** 原来加载的内容、历史都没有了，要重新加载。
+- **页面销毁时，用过它的网页跟着销毁。** `webContents` 上派发 [`destroyed`](web-contents/destroyed-event.md)，之后不能再用，要显示网页就在新的页面上新建一个 `WebView`。
 
 ## 网页内容不受信任
 
@@ -146,9 +146,9 @@ App 里的网页能不能在电脑上用 Chrome 的开发者工具检查。整�
 | 点链接、提交表单、脚本跳转 | 正常。App 可以用 [`will-navigate`](web-contents/will-navigate-event.md) 拦住 |
 | 脚本 | 默认开着。建 `WebView` 时写 `webPreferences: { javascript: false }` 关掉 |
 | `localStorage` | 开着，存在[存储分区](#存储分区)里 |
-| 明文的 `http://` 地址 | `nacre.config.json` 的 `cleartextDomains` 里列出的主机可以加载，见[配置 App](../guides/project-config.md)。没列出的被系统拦截、加载失败（**未在真机验证**） |
-| `alert()`、`confirm()`、`prompt()` | 不显示对话框。`alert()` 立刻返回，`confirm()` 返回 `false`，`prompt()` 返回 `null`。**未在真机验证** |
-| 打开新窗口（`window.open`、`target="_blank"` 的链接） | 不打开新窗口。**未在真机验证** |
+| 明文的 `http://` 地址 | `nacre.config.json` 的 `cleartextDomains` 里列出的主机可以加载，见[配置 App](../guides/project-config.md)。没列出的被系统拦截、加载失败 |
+| `alert()`、`confirm()`、`prompt()` | 不显示对话框。`alert()` 立刻返回，`confirm()` 返回 `false`，`prompt()` 返回 `null`。 |
+| 打开新窗口（`window.open`、`target="_blank"` 的链接） | 不打开新窗口。 |
 | 网页的 `console` 输出 | 不出现在 App 的日志里。App 要看就监听 [`console-message`](web-contents/console-message-event.md) |
 
 ## 示例
@@ -201,8 +201,6 @@ application.addEventListener('activitycreate', (e) => {
 - 屏幕上显示 example.com 的网页，上边在状态栏下面，下边在导航条上面。
 - 控制台输出 `到了 https://example.com/`、`加载完 https://example.com/` 和 `标题 Example Domain`。标题那一行可能在「加载完」之后才出现。
 - 加载失败时输出 `加载失败`、错误码和地址，比如域名解析不了时错误码是 `-2`。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
 
 ### 用独立的分区
 

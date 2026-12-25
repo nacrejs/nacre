@@ -17,7 +17,6 @@ A number, or `null`.
 - When the content is wider than the list, it is smaller than [`horizontalScrollRange`](horizontalscrollrange.md), and the ratio of the two is the proportion of the whole scrollbar that the thumb takes up.
 - When the rows differ in width, it is estimated from the rows that were laid out.
 - There is no change event. When the list's size changes, [`layoutchange`](../view/layoutchange-event.md) is dispatched; read it again in its listener.
-- The exact numbers are **not verified on a device**.
 
 ## Examples
 

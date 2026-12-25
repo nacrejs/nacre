@@ -43,8 +43,6 @@ None.
 
 The project's `assets/` is at `JS/assets` in the bundle. To read files there, building the path from [`application.fileSystem.assets`](../filesystem/assets.md) is simpler; `pathForResource()` suits cases where you do not know which directory a file is in, or need to look by language.
 
-Which file `forLocalization` finds is **not verified in the simulator**: the acceptance app's bundle has no per-language resources.
-
 ## Examples
 
 ```js

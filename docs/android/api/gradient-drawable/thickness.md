@@ -15,7 +15,6 @@ native: "android.graphics.drawable.GradientDrawable#setThickness"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`null`：粗细按 [`thicknessRatio`](thicknessratio.md) 算，是 `Drawable` 宽度的几分之一。
 - 交给系统时按四舍五入换成整数像素，不是 0 的至少 1 像素。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ ring.gradientType = 'sweepGradient';
 console.log(ring.thickness);
 ```
 
-**结果**：控制台输出 `6`。一个 6 dp 粗的圆环，颜色绕着中心从红色转到橙色。**未在真机验证。**
+**结果**：控制台输出 `6`。一个 6 dp 粗的圆环，颜色绕着中心从红色转到橙色。
 
 ## 对应的 Android API
 

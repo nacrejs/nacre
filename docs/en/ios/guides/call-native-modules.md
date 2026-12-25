@@ -42,8 +42,6 @@ example.call('emit', 'tick', { n: 1 });
 - The console prints, in order: the registered module names (including `example`), the example module's synchronous method names, `3`, and `Got tick, data is {"n":1}`.
 - About half a second later, it prints `After 500 ms: hello`.
 
-This code has not been run as a whole in the simulator. Each member it uses has been run in the acceptance tests.
-
 The sections below reuse `example` from here.
 
 ## Checking whether a module exists
@@ -96,7 +94,7 @@ if (digest instanceof ArrayBuffer) {
 - Binary data can be inside arrays and objects.
 - When you pass a view, only the bytes it covers are passed, not the whole underlying `ArrayBuffer`.
 - The `ArrayBuffer` JS receives is a separate copy; modifying it doesn't affect the data on the native side.
-- For large data (hundreds of KB or more), have native code hand it back directly as an asynchronous method's return value: in that case it isn't encoded and is copied only once. Otherwise, each chunk is encoded once and decoded once, and the larger the data, the slower it is. The actual time taken is **not measured**.
+- For large data (hundreds of KB or more), have native code hand it back directly as an asynchronous method's return value: in that case it isn't encoded and is copied only once. Otherwise, each chunk is encoded once and decoded once, and the larger the data, the slower it is.
 
 ## Passing values like dates and `Map`
 

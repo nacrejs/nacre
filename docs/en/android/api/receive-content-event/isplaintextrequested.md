@@ -12,7 +12,7 @@ The read-only **`isPlainTextRequested`** property says whether the user asked to
 A boolean.
 
 - Read-only. Assigning to it throws `TypeError`.
-- `true`: the user picked an action such as "Paste as plain text" in the menu after selecting text. The content left in [`remaining`](remaining.md) for a text field is inserted by the text field as plain text. **Not verified on a device.**
+- `true`: the user picked an action such as "Paste as plain text" in the menu after selecting text. The content left in [`remaining`](remaining.md) for a text field is inserted by the text field as plain text.
 - `false`: an ordinary paste, and content from other sources.
 - Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the `isPlainTextRequested` that was passed in, or `false` when none was passed.
 - Created with [`new`](constructor.md) without giving it: `false`.
@@ -29,7 +29,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**Effect**: After the text field is put in an activity, when the user pastes into it the ordinary way, the console prints `clipboard false`. **Not verified on a device.**
+**Effect**: After the text field is put in an activity, when the user pastes into it the ordinary way, the console prints `clipboard false`.
 
 ## Corresponding Android API
 

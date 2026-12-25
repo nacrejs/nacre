@@ -66,7 +66,7 @@ const card = new CALayer();
 card.transform = CATransform3D.rotation(Math.PI / 4, 0, 1, 0);
 ```
 
-**效果**：图层绕竖直的中线转 45°。没有透视，所以屏幕上只是横向变窄；要有近大远小，见[透视](../ca-transform-3d.md#透视)。**屏幕上的样子未在模拟器验证。**
+**效果**：图层绕竖直的中线转 45°。没有透视，所以屏幕上只是横向变窄；要有近大远小，见[透视](../ca-transform-3d.md#透视)。
 
 ## 对应的 iOS API
 

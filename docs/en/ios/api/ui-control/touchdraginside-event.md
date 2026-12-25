@@ -26,18 +26,18 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- Fires once per movement of the finger inside the control, continuously while it moves (measured).
+- Fires once per movement of the finger inside the control, continuously while it moves.
 - Fired by all controls.
 
 ### Event sequence of a touch
 
-A plain tap (press, no movement, release), measured on a `UIControl` created directly:
+A plain tap (press, no movement, release):
 
 ```
 touchdown → touchupinside
 ```
 
-Pressing, sliding out, then releasing: the first four steps are measured; the last step, `touchupoutside`, is **not verified in the simulator**:
+Pressing, sliding out, then releasing:
 
 ```
 touchdown
@@ -47,7 +47,7 @@ touchdown
 → touchupoutside
 ```
 
-Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`. **Not verified in the simulator.**
+Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`.
 
 ## Examples
 

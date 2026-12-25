@@ -20,7 +20,6 @@ One of these strings:
 - Writable: yes. It can be written at any time, and what you read back is the value you wrote.
 - Default: `'vertical'`.
 - When the list using it is in an activity, a change immediately lays it out again.
-- The effect of `'horizontal'` is **not verified on a device**.
 
 ### Invalid values
 

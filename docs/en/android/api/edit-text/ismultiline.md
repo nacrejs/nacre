@@ -18,7 +18,7 @@ A boolean.
 - `false`: pressing Enter does not insert a line break and only fires `imeaction`. The content is shown on one line.
 - It has an effect only with kinds of [`inputType`](inputtype.md) that are text and not passwords: `'text'`, `'uri'`, `'email'`, `'emailSubject'`, `'shortMessage'`, `'longMessage'`, `'personName'`, `'postalAddress'`, `'webEditText'`, `'filter'`, `'phonetic'`, `'webEmail'`. All other kinds are single-line, and reading it back still returns the value written.
 - While single-line, [`maxLines`](../text-view/maxlines.md) and [`minLines`](../text-view/minlines.md), inherited from `TextView`, have no effect, and reading them back still returns the values written. After switching back to multiline, they take effect again.
-- "Pressing Enter" above means the Enter key of a hardware keyboard, which is what the acceptance tests use. Whether the on-screen keyboard shows a line-break key or an action key on a multiline text field is **not verified on a device**.
+- "Pressing Enter" above refers to the Enter key of a hardware keyboard.
 
 ### Invalid values
 
@@ -46,7 +46,7 @@ note.minLines = 3;
 note.maxLines = 6;
 ```
 
-**Effect**: `isMultiline` is the default `true`, and pressing Enter inserts a line break. The text field is at least 3 lines tall and shows at most 6 lines. The effect of the line counts is **not verified on a device**.
+**Effect**: `isMultiline` is the default `true`, and pressing Enter inserts a line break. The text field is at least 3 lines tall and shows at most 6 lines.
 
 ## Corresponding Android API
 

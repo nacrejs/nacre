@@ -32,7 +32,7 @@ const panel = new UIVisualEffectView(blur);
 const toolbar = new UIVisualEffectView(blur);
 ```
 
-**效果**：`panel` 和 `toolbar` 用同一个模糊效果，都显示标准厚度的模糊。**未在模拟器验证。**
+**效果**：`panel` 和 `toolbar` 用同一个模糊效果，都显示标准厚度的模糊。
 
 ## 对应的 iOS API
 

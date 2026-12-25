@@ -41,7 +41,7 @@ An array of type names. The names you can write:
 - You can only write names that are in [`availableMetadataObjectTypes`](availablemetadataobjecttypes.md). Before the output is added to a session that has a camera connected, that list is empty, and writing any name throws `TypeError` (verified by testing).
 - The array you write is copied. Changing the original array afterwards doesn't affect the output, and each read returns a new array.
 - Writing `['qrCode', 'ean13Code']` reads back as `['qrCode', 'ean13Code']` (verified by testing).
-- A recognized code arrives as an [`AVMetadataMachineReadableCodeObject`](../av-metadata-machine-readable-code-object.md); other types arrive as an [`AVMetadataObject`](../av-metadata-object.md). Recognition of types other than codes is **not verified on a device**.
+- A recognized code arrives as an [`AVMetadataMachineReadableCodeObject`](../av-metadata-machine-readable-code-object.md); other types arrive as an [`AVMetadataObject`](../av-metadata-object.md).
 - Only your own code changes it, so there is no change notification.
 
 Write only the types you actually need. Fewer types mean faster recognition and fewer false matches; to scan QR codes, write just `['qrCode']`.

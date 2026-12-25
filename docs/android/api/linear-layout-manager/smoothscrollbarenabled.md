@@ -16,7 +16,7 @@ native: "androidx.recyclerview.widget.LinearLayoutManager#setSmoothScrollbarEnab
 - 默认值：`true`。
 - 它影响列表的 [`verticalScrollOffset`](../recycler-view/verticalscrolloffset.md)、[`verticalScrollRange`](../recycler-view/verticalscrollrange.md)、[`verticalScrollExtent`](../recycler-view/verticalscrollextent.md) 和横着的那三个。
 - `true`：按排出来的那几格的大小估算。格子一样高时三个量是准的：在 Pixel 6（Android 17）上，100 个 64 dp 高的格子，`verticalScrollRange` 正好是 6400 dp。格子高矮不一时是估的。
-- `false`：按「露出来的是第几项、一共几项」算，不看格子的大小。**未在真机验证。**
+- `false`：按「露出来的是第几项、一共几项」算，不看格子的大小。
 - 用着它的列表在页面上时，改了马上生效。
 
 ### 写错时

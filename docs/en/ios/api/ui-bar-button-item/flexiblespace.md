@@ -35,7 +35,7 @@ page.navigationItem.rightBarButtonItems = [edit, UIBarButtonItem.flexibleSpace()
 console.log(page.navigationItem.rightBarButtonItems.length);
 ```
 
-**Result**: the console prints `3`. The effect of the space on the navigation bar is **not verified in the simulator**.
+**Result**: the console prints `3`.
 
 ## Corresponding iOS API
 

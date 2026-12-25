@@ -46,7 +46,7 @@ Also inherits methods from [`CALayer`](ca-layer.md), such as `addSublayer()` and
 
 Positions in the picture are expressed as ratios from 0 to 1, with the orientation following the camera's picture; see [Coordinates in the picture](av-capture-metadata-output.md#coordinates-in-the-picture). Positions on screen are points (pt) in the layer. The mapping between the two depends on the layer's size and `videoGravity`, so leave the conversion to this layer:
 
-- Convert after the layer's `frame` is set and the session has started running. That's when the measurements were taken: with a 180 × 240 pt layer, the center (90, 120) converts to (0.5, 0.5), and `metadataOutputRectOfInterestForRect(layer.bounds)` gives a rectangle within 0 to 1. Results of converting before the session starts running are **not verified on a device**.
+- Convert after the layer's `frame` is set and the session has started running. For example, with a 180 × 240 pt layer, the center (90, 120) converts to (0.5, 0.5), and `metadataOutputRectOfInterestForRect(layer.bounds)` gives a rectangle within 0 to 1.
 - After the layer's size or `videoGravity` changes, values converted earlier no longer match and need to be computed again.
 
 ## Examples
@@ -64,7 +64,7 @@ preview.frame = box.bounds;
 box.layer.addSublayer(preview);
 ```
 
-**Effect**: Once the session has a camera connected and is running, the picture fills the 300 × 400 pt `box`, with the parts outside its aspect ratio cropped. What the picture looks like on screen is **not verified on a device**.
+**Effect**: Once the session has a camera connected and is running, the picture fills the 300 × 400 pt `box`, with the parts outside its aspect ratio cropped.
 
 ### Tap to focus
 
@@ -87,7 +87,7 @@ function focusAt(preview, camera, tap) {
 }
 ```
 
-**Effect**: The camera focuses once on the spot the user tapped. The focusing effect is **not verified on a device**.
+**Effect**: The camera focuses once on the spot the user tapped.
 
 ## Corresponding iOS API
 

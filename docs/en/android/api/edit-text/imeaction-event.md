@@ -27,7 +27,7 @@ What `action` is:
 | --- | --- |
 | The action key on the on-screen keyboard | The action of that key, which is the `imeAction` of the text field, such as `'search'` |
 | The Enter key of a hardware keyboard, multiline text field | `'unspecified'` |
-| The Enter key of a hardware keyboard, single-line text field | The `imeAction` of the text field. **Not verified on a device** |
+| The Enter key of a hardware keyboard, single-line text field | The `imeAction` of the text field |
 
 It is cancelable: `cancelable` is `true`.
 

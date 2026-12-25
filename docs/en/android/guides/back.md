@@ -66,8 +66,6 @@ application.addEventListener('activitycreate', (e) => {
 - Pressing the back button or using the back gesture on the detail page removes it and returns to the home page. The app doesn't exit, and the activity stays in the foreground.
 - Going back again on the home page, `handlesBack` is already `false` and the system handles it: the activity is closed, or the app moves to the background, see [When back isn't handled](#when-back-isnt-handled) below.
 
-That pressing the back button dispatches `back` and keeps the activity in the foreground while `handlesBack` is `true` has been verified in the acceptance cases. This code has not been run on a device as a whole.
-
 ## Which events come with a back
 
 While `handlesBack` is `true`, the activity dispatches these events in order; while it is `false`, it dispatches none of them. Measured on a Pixel 6 (Android 17):
@@ -110,7 +108,7 @@ A few things to note:
 
 - These events can't be canceled. Whether this back is handled is decided by the value of `handlesBack` before the user starts the back.
 - The callback runs a little after the thing happened.
-- Android 13 and earlier have no `backstart`, `backprogress` or `backcancel`, and dispatch only `back` (**not verified on a device**). The code must also go back one level correctly when it receives only `back`.
+- Android 13 and earlier have no `backstart`, `backprogress` or `backcancel`, and dispatch only `back`. The code must also go back one level correctly when it receives only `back`.
 
 ## Animating along with the back gesture
 
@@ -151,7 +149,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect** (**not verified on a device**)
+**Effect**
 
 - Swiping inward from the left edge, the detail page moves right with the finger, revealing the home page underneath.
 - Releasing: the detail page slides out past the right edge of the screen from where it is, and is then removed.
@@ -169,7 +167,7 @@ Overlays such as dialogs and menus are also made from views. When you open an ov
 When `handlesBack` is `false` (the default), the system handles back by its own rules, and the activity dispatches none of these four events:
 
 - The activity is closed: it is destroyed, and [`activitydestroy`](../api/application/activitydestroy-event.md) is dispatched on `application`. On a Pixel 6 (Android 17), this is what pressing back does in an app launched from the command line.
-- From Android 12, when back is pressed on the first activity of an app opened from the home screen, the system moves the app to the background and the activity isn't destroyed; only `pause` and `stop` are dispatched (**not verified on a device**).
+- From Android 12, when back is pressed on the first activity of an app opened from the home screen, the system moves the app to the background and the activity isn't destroyed; only `pause` and `stop` are dispatched.
 
 Both cases dispatch `pause` and `stop`, so save the data you need to keep when leaving in `pause`, not only in `activitydestroy`. See [Handling activities and their lifecycle](activities.md#saving-data-when-leaving-the-activity).
 

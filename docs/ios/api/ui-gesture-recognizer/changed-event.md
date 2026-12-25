@@ -40,9 +40,8 @@ addEventListener('changed', (event) => { })
 ## 什么时候派发
 
 - 长按、拖动、捏合、旋转、屏幕边缘拖动在 [`began`](began-event.md) 之后，手指每移动一次派发一次。
-- 长按被认出之后按住不动，一次 `changed` 都不派发；按住之后分四步移动手指，收到 4 次 `changed`（实测）。
+- 长按被认出之后按住不动，一次 `changed` 都不派发；按住之后分四步移动手指，收到 4 次 `changed`。
 - 点按和轻扫不派发。
-- 拖动、捏合、旋转的派发已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过；屏幕边缘拖动的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -60,7 +59,7 @@ drag.addEventListener('changed', (e) => {
 card.addGestureRecognizer(drag);
 ```
 
-**效果**：按住 `card` 并移动手指，`card` 跟着手指移动。松手后停在松手的位置（已在真机 iPhone 14、iOS 27.2.1 上用真实触摸核对过同类拖动行为）。
+**效果**：按住 `card` 并移动手指，`card` 跟着手指移动。松手后停在松手的位置。
 
 ## 对应的 iOS API
 

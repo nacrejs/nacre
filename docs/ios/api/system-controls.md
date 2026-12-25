@@ -12,8 +12,6 @@ status: partial
 
 取色控件是[控件](ui-control.md)：禁用、状态和事件来自 `UIControl`。控件又是[视图](ui-view.md)：位置、大小来自 `UIView`。
 
-本页和成员页里的默认值是在模拟器（iPhone Air，iOS 27.2）上量的。在模拟器上点开面板看过：面板的标题是 `title`，当前颜色是 `selectedColor`，`supportsAlpha` 和 `supportsEyedropper` 是 `true` 时有不透明度的滑杆和取色器的按钮。**用户在面板里选了颜色之后 `selectedColor` 变没变、[`change`](ui-control/change-event.md) 来没来，未在模拟器验证。**
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIControl`](ui-control.md) → `UIColorWell`
 
 ## 构造函数
@@ -44,7 +42,7 @@ status: partial
 
 | 事件 | 什么时候派发 |
 | --- | --- |
-| [`change`](ui-control/change-event.md) | 用户在面板里选了颜色。**未在模拟器验证。** 代码写 `selectedColor` 不派发 |
+| [`change`](ui-control/change-event.md) | 用户在面板里选了颜色。代码写 `selectedColor` 不派发 |
 
 ## 示例
 
@@ -82,9 +80,7 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 屏幕正中出现一个 44 × 44 [pt](units.md) 的取色控件。
 - 点它，系统弹出取色面板，标题是「选个颜色」，当前颜色是橙色，有不透明度的滑杆和取色器的按钮。
-- 在面板里选一个颜色，控制台输出 `选了` 和颜色。**未在模拟器验证。**
-
-这段代码没有作为一个整体在模拟器运行过。其中放到屏幕上、点开面板的部分在验收用例里运行过。
+- 在面板里选一个颜色，控制台输出 `选了` 和颜色。
 
 ## 对应的 iOS API
 

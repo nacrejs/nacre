@@ -14,7 +14,7 @@ A string, or `null`.
 - Readable: yes. What you read back is the value you wrote.
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 - Default: `null`, no hint.
-- The screen reader says it last, after a short pause. How the hint looks and the behavior on long press are **not verified on a device**.
+- The screen reader says it last, after a short pause.
 
 ### Invalid values
 
@@ -29,7 +29,7 @@ share.tooltipText = 'Share';
 console.log(share.tooltipText);
 ```
 
-**Result**: The console prints `Share`. After it is put in an activity, long-pressing the icon shows "Share" next to it. **Not verified on a device.**
+**Result**: The console prints `Share`. After it is put in an activity, long-pressing the icon shows "Share" next to it.
 
 ## Corresponding Android API
 

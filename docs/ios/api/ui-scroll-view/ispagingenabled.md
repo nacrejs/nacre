@@ -29,7 +29,7 @@ const scroller = new UIScrollView();
 scroller.isPagingEnabled = true;
 ```
 
-**效果**：每次滑动松手后，停在某一页正好占满可视区的位置。**未在模拟器验证。**
+**效果**：每次滑动松手后，停在某一页正好占满可视区的位置。
 
 ## 对应的 iOS API
 

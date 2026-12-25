@@ -17,7 +17,6 @@ native: "android.animation.ValueAnimator#setStartDelay"
 - 等待的期间 [`isStarted`](isstarted.md) 是 `true`，[`isRunning`](isrunning.md) 是 `false`。
 - [`currentPlayTime`](currentplaytime.md) 不算这段等待。
 - 交给系统时四舍五入到整毫秒，读回的还是写进去的数。
-- 重复的每一遍之前要不要再等**未在真机验证**。
 
 ### 写错时
 

@@ -12,7 +12,7 @@ native: "android.view.ContentInfo#getLinkUri"
 字符串或者 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 有附带的地址时是这个地址，一般是 `https://…`。键盘发来的内容带不带、带什么地址，由键盘决定。**未在真机验证。**
+- 有附带的地址时是这个地址，一般是 `https://…`。键盘发来的内容带不带、带什么地址，由键盘决定。
 - 没有附带地址时是 `null`。
 - 内容本身不在这个地址上：要读内容，读 [`clip`](clip.md) 里项的 `uri`。`linkUri` 只用来显示或者记下出处。
 - [`performReceiveContent()`](../view/performreceivecontent.md) 派发的：是传进去的 `linkUri`，没传是 `null`。
@@ -30,7 +30,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**效果**：放进页面后，键盘发来一张附带网页地址的 GIF，控制台输出 `出处：` 加上这个地址。**未在真机验证。**
+**效果**：放进页面后，键盘发来一张附带网页地址的 GIF，控制台输出 `出处：` 加上这个地址。
 
 ## 对应的 Android API
 

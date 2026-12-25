@@ -13,7 +13,7 @@ A number, unitless.
 
 - Readable and writable.
 - Defaults to `100`.
-- Must be greater than 0. The behavior with 0 or a negative value is **not verified in the simulator**.
+- Must be greater than 0.
 - Changing it changes [`settlingDuration`](settlingduration.md), [`perceptualDuration`](perceptualduration.md), and [`bounce`](bounce.md) accordingly.
 
 ### Invalid values

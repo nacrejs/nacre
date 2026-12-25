@@ -23,7 +23,6 @@ The **`accessibilityExpanded`** property tells the screen reader (TalkBack) whet
 - Default: `null`.
 - **Before Android 16 there is no such property**: `'accessibilityExpanded' in view` is `false`, reading it gives `undefined`, and writing it has no effect. Code that depends on the version checks for the property first.
 - It only changes the state the screen reader says, not how the view looks, and it adds no action: the screen reader's "expand" and "collapse" actions go in [`accessibilityActions`](accessibilityactions.md) (`'expand'`, `'collapse'`), and you expand and collapse it yourself in [`accessibilityaction`](accessibilityaction-event.md).
-- Handing the value to the system was verified on a Pixel 6 (Android 17) to raise no error; what the screen reader says is **not verified on a device**.
 
 ### Invalid values
 
@@ -56,7 +55,7 @@ faq.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: When the screen reader stops on this block it says "collapsed"; after the user chooses "expand", the explanation appears, the screen reader says "expanded", and the actions menu offers "collapse" instead. On systems before Android 16, only the expanded state isn't said. What the screen reader says is **not verified on a device**.
+**Effect**: When the screen reader stops on this block it says "collapsed"; after the user chooses "expand", the explanation appears, the screen reader says "expanded", and the actions menu offers "collapse" instead. On systems before Android 16, only the expanded state isn't said.
 
 ## Corresponding Android API
 

@@ -18,7 +18,7 @@ native: "android.widget.TextView#setInputType"
 - `false`：按回车不换行，只派发 `imeaction`。内容只显示一行。
 - 只对文字类、又不是密码的 [`inputType`](inputtype.md) 起作用：`'text'`、`'uri'`、`'email'`、`'emailSubject'`、`'shortMessage'`、`'longMessage'`、`'personName'`、`'postalAddress'`、`'webEditText'`、`'filter'`、`'phonetic'`、`'webEmail'`。别的种类都是单行，这时读回的还是写进去的值。
 - 单行时，继承自 `TextView` 的 [`maxLines`](../text-view/maxlines.md)、[`minLines`](../text-view/minlines.md) 不起作用，读回的还是写进去的值。换回多行后，它们重新生效。
-- 上面说的「按回车」，验收里用的是硬件键盘的回车键。屏幕键盘在多行的输入框上显示换行键还是动作键，**未在真机验证**。
+- 上面说的「按回车」指硬件键盘的回车键。
 
 ### 写错时
 
@@ -46,7 +46,7 @@ note.minLines = 3;
 note.maxLines = 6;
 ```
 
-**效果**：`isMultiline` 是默认的 `true`，按回车换行。输入框至少有 3 行高，最多显示 6 行。行数的效果**未在真机验证**。
+**效果**：`isMultiline` 是默认的 `true`，按回车换行。输入框至少有 3 行高，最多显示 6 行。
 
 ## 对应的 Android API
 

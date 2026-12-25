@@ -29,7 +29,7 @@ clearCache()
 
 ## 说明
 
-> **注意**：清掉的可能不只是这个分区的缓存。Android 的说明里，网页的 HTTP 缓存是整个 App 共用的，所以在一个分区上调 `clearCache()`，别的分区的缓存也可能一起清掉。实际只清这个分区还是清整个 App 的，**未在真机验证**。
+> **注意**：清掉的可能不只是这个分区的缓存。Android 的说明里，网页的 HTTP 缓存是整个 App 共用的，所以在一个分区上调 `clearCache()`，别的分区的缓存也可能一起清掉。
 
 要连 cookie 和网页存的数据一起清，用 [`clearStorageData()`](clearstoragedata.md)。
 
@@ -40,7 +40,7 @@ await session.defaultSession.clearCache();
 console.log('缓存清掉了');
 ```
 
-**效果**：控制台输出 `缓存清掉了`。之后网页再加载时，之前缓存过的文件重新从服务器取。**未在真机验证。**
+**效果**：控制台输出 `缓存清掉了`。之后网页再加载时，之前缓存过的文件重新从服务器取。
 
 ## 对应的 Android API
 

@@ -75,7 +75,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**Result**: Updates the soft keyboard insets and alpha interactively, then finishes in the shown state. **Not verified on a device.**
+**Result**: Updates the soft keyboard insets and alpha interactively, then finishes in the shown state.
 
 ## Corresponding Android API
 

@@ -14,8 +14,8 @@ native: UIView.tintColor
 - 可读，可写。
 - 写入时接受 `UIColor` 对象或 `null`；读出来是 `UIColor` 对象。
 - 写 `null` 表示不自己设，用父视图的。新建视图读出来是系统默认的非空 `UIColor` 对象。
-- 子类（[`UIButton`](../ui-button.md)、[`UITextField`](../ui-text-field.md) 等）上一样能用（实测）。
-- 子视图未单独设置时，读 `child.tintColor` 会直接继承父视图的强调色。
+- 子类（[`UIButton`](../ui-button.md)、[`UITextField`](../ui-text-field.md) 等）上一样能用。
+- 子视图没有单独设置时，读 `child.tintColor` 会直接继承父视图的强调色。
 
 ### 写错时
 

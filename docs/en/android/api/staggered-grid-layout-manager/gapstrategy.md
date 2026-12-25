@@ -20,7 +20,6 @@ One of these strings:
 - Writable: yes. It can be written at any time, and what you read back is the value you wrote.
 - Default: `'moveItemsBetweenSpans'`.
 - When the list using it is in an activity, a change takes effect immediately.
-- The effect of the two values on screen is **not verified on a device**.
 
 ### Invalid values
 

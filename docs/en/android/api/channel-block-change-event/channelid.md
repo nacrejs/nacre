@@ -12,7 +12,7 @@ The **`channelId`** read-only property is the `id` of the notification channel t
 A string.
 
 - Read-only. Assigning to it throws `TypeError`.
-- Dispatched by the runtime: the `id` of one of this app's channels. **Not verified on a device.**
+- Dispatched by the runtime: the `id` of one of this app's channels.
 - For one you created with [`new ChannelBlockChangeEvent()`](constructor.md), it is the value given to the constructor.
 
 ## Examples
@@ -25,7 +25,7 @@ manager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**Effect**: The user turns off the "Orders" channel in the system settings, and the console prints `Orders turned off`. **Not verified on a device.**
+**Effect**: The user turns off the "Orders" channel in the system settings, and the console prints `Orders turned off`.
 
 ## Corresponding Android API
 

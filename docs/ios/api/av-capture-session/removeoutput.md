@@ -17,11 +17,11 @@ removeOutput(output)
 
 **`output`**
 
-一个 [`AVCaptureOutput`](../av-capture-output.md)，通常是之前用 [`addOutput()`](addoutput.md) 加进去的那个。传一个不在这个会话里的输出会怎样，**未在真机验证**。
+一个 [`AVCaptureOutput`](../av-capture-output.md)，通常是之前用 [`addOutput()`](addoutput.md) 加进去的那个。
 
 ### 返回值
 
-无（`undefined`）。去掉之后 [`outputs`](outputs.md) 里不再有它（实测）。
+无（`undefined`）。去掉之后 [`outputs`](outputs.md) 里不再有它。
 
 ### 异常
 

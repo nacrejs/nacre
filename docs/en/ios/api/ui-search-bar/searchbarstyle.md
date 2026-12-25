@@ -19,7 +19,6 @@ A string, one of:
 
 - Readable and writable.
 - The default is `'default'`.
-- The on-screen difference between `'minimal'` (no outer background) and `'prominent'` (with an outer bar background) is verified in the simulator; `'default'` details are **not separately verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values

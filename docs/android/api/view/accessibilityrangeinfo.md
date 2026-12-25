@@ -33,8 +33,8 @@ native: "android.view.accessibility.AccessibilityNodeInfo#setRangeInfo"
 - 可写：是。视图自由时也能写，放进页面时交给系统。写进去的是一份副本：之后改原来的对象不影响它。
 - 默认值：`null`。
 - 写一次换掉整个对象：只改 `current` 也要把 `type`、`min`、`max` 一起写上。
-- 在页面上时改了，马上告诉读屏；再等 200 毫秒派发一次「选中」的无障碍事件，和系统的进度条一样，读屏靠它念出新的值。连着改好几次只派发一次。读屏念出新值的样子**未在真机验证**。
-- 只改读屏念的值，不改视图的样子，也不让视图会被拖动：滑块怎么画、手指拖动时怎么改值，还是 App 自己做。读屏的用户调值时，视图上派发 [`accessibilityaction`](accessibilityaction-event.md)：上下滑是 `'scrollForward'` / `'scrollBackward'`，直接给一个值是 `'setProgress'`；监听器改这个属性，再调 `preventDefault()`。哪种滑法派发哪个操作**未在真机验证**。
+- 在页面上时改了，马上告诉读屏；再等 200 毫秒派发一次「选中」的无障碍事件，和系统的进度条一样，读屏靠它念出新的值。连着改好几次只派发一次。
+- 只改读屏念的值，不改视图的样子，也不让视图会被拖动：滑块怎么画、手指拖动时怎么改值，还是 App 自己做。读屏的用户调值时，视图上派发 [`accessibilityaction`](accessibilityaction-event.md)：上下滑是 `'scrollForward'` / `'scrollBackward'`，直接给一个值是 `'setProgress'`；监听器改这个属性，再调 `preventDefault()`。
 - 一般和 [`accessibilityRole`](accessibilityrole.md) 的 `'slider'`、`'progressbar'` 一起用。
 
 ### 写错时
@@ -82,7 +82,7 @@ volume.addEventListener('accessibilityaction', (e) => {
 console.log(JSON.stringify(volume.accessibilityRangeInfo));
 ```
 
-**效果**：控制台输出 `{"type":"int","min":0,"max":15,"current":6}`。放进页面后，读屏停在这个视图上时念「音量」「滑块」和现在的值；用户上下滑一次，值加一或者减一。读屏里的样子**未在真机验证**。
+**效果**：控制台输出 `{"type":"int","min":0,"max":15,"current":6}`。放进页面后，读屏停在这个视图上时念「音量」「滑块」和现在的值；用户上下滑一次，值加一或者减一。
 
 ## 对应的 Android API
 

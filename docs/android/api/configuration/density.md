@@ -17,7 +17,7 @@ dp 是 Android 上与像素密度无关的长度单位，运行时里屏幕上�
 - 乘以 160 是屏幕每英寸的点数（dpi），是整数。
 - 运行时把视图的 dp 换成像素用的就是这个数。
 - 在 Pixel 6（Android 17）上是 2.625（420 dpi）。
-- 用户在系统设置里改「显示大小」时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。**未在真机验证。**
+- 用户在系统设置里改「显示大小」时它会变，页面上派发 [`configurationchange`](../activity/configurationchange-event.md)。
 
 ## 示例
 

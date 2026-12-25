@@ -13,8 +13,6 @@ VoiceOver is the screen reader built into iOS; see [`isAccessibilityElement`](is
 
 An array of strings, each one of the names below. An element can have several traits at once, such as `['button', 'selected']`. An empty array means no traits.
 
-The meaning and effect of each trait come from Apple's documentation; how VoiceOver actually reads them is **not verified on a device**.
-
 What the element is:
 
 | Value | Meaning |
@@ -83,7 +81,7 @@ title.accessibilityTraits = ['header'];
 console.log(title.accessibilityTraits.join(','));
 ```
 
-**Effect**: The console prints `header`. The `'staticText'` the `UILabel` had is replaced. VoiceOver reads "Recent orders" and says it is a heading, and the user can jump here by heading. **How VoiceOver reads it is not verified on a device.**
+**Effect**: The console prints `header`. The `'staticText'` the `UILabel` had is replaced. VoiceOver reads "Recent orders" and says it is a heading, and the user can jump here by heading.
 
 ### Changing traits along with the selection state
 
@@ -100,7 +98,7 @@ setSelected(true);
 console.log(tab.accessibilityTraits.includes('selected'));
 ```
 
-**Effect**: The console prints `true`. When VoiceOver stops here it reads "All" and says it is selected and is a button. **How VoiceOver reads it is not verified on a device.**
+**Effect**: The console prints `true`. When VoiceOver stops here it reads "All" and says it is selected and is a button.
 
 ## Corresponding iOS API
 

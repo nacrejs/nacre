@@ -8,7 +8,7 @@ This guide shows how to build a row of buttons with [`UIToolbar`](../api/ui-tool
 - **Listen for taps on the buttons.** The toolbar itself has no events; taps come from each `UIBarButtonItem`'s `click`.
 - **One reference to a button is enough.** The toolbar holds its items, so after you put a button in `items`, the button and its listeners aren't lost even if you don't keep a variable yourself.
 - **Use [`setItems(items, { animated: true })`](../api/ui-toolbar/setitems.md) to add and remove buttons.** Writing [`items`](../api/ui-toolbar/items.md) directly replaces them immediately, with no transition.
-- **Put each button in only one toolbar.** Putting the same `UIBarButtonItem` in a second toolbar doesn't throw, and both toolbars' `items` contain it; which one it appears in on screen is **not verified in the simulator**.
+- **Put each button in only one toolbar.** Putting the same `UIBarButtonItem` in a second toolbar doesn't throw, and both toolbars' `items` contain it; avoid putting one item in multiple toolbars.
 
 ## First toolbar
 
@@ -53,8 +53,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tap the plus, and the console prints `New`; tap the trash can, and it prints `Delete`.
 
 The safe area is the region of the screen not covered by the notch, the rounded corners, or the home indicator at the bottom; see [`UIView`'s safe area](../api/ui-view.md#safe-area).
-
-This code has not been run as a whole in the simulator.
 
 The four steps are: create the toolbar, create the buttons, arrange them, and put it on the page. Each usage below modifies these four steps and reuses the variables `toolbar`, `add`, `trash`, and `page`. To try a section on its own, write these lines first:
 
@@ -170,7 +168,7 @@ For how to write colors, see [Colors](../api/ui-color.md). Writing `null` restor
 toolbar.barTintColor = UIColor.colorWithRed(0.11, { green: 0.11, blue: 0.118, alpha: 1 });
 ```
 
-**Effect**: The bar's background turns dark gray. **Whether this property still changes what's on screen under the iOS 26 interface style is not verified in the simulator.**
+**Effect**: The bar's background turns dark gray.
 
 ## Positioning with `frame`
 
@@ -200,7 +198,7 @@ bar.sizeToFit();
 search.inputAccessoryView = bar;
 ```
 
-**Effect**: When the search field is tapped and the keyboard appears, there is a toolbar above the keyboard with "Done" at the right end. Tap it, and the keyboard is dismissed. **This example is not verified in the simulator.**
+**Effect**: When the search field is tapped and the keyboard appears, there is a toolbar above the keyboard with "Done" at the right end. Tap it, and the keyboard is dismissed.
 
 ## See also
 

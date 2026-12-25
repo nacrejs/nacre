@@ -16,7 +16,6 @@ native: "android.view.View#setTranslationY"
 - 默认值：`0`。
 - 只改视图画在哪里，不改排版：父视图和别的子视图的位置不受影响。
 - 动画也会改它：[`animate()`](animate.md) 和 [`ObjectAnimator`](../object-animator.md)。视图在页面上时读到的是系统现在的值，动画跑到一半读到的是中间值；视图拿下来时，那一刻的值留在 JS 里。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -31,7 +30,7 @@ badge.translationY = -40;
 console.log(badge.translationY);
 ```
 
-**结果**：控制台输出 `-40`。放进页面后，`badge` 画在比排版位置高 40 dp 的地方。**未在真机验证。**
+**结果**：控制台输出 `-40`。放进页面后，`badge` 画在比排版位置高 40 dp 的地方。
 
 ## 对应的 Android API
 

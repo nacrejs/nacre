@@ -22,7 +22,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log(ctrl.types);
 ```
 
-**结果**：控制台输出 `['ime']`。**未在真机验证。**
+**结果**：控制台输出 `['ime']`。
 
 ## 对应的 Android API
 

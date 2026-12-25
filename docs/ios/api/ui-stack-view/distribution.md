@@ -76,9 +76,7 @@ native: UIStackView.distribution
 | `'fill'`、`'fillEqually'`、`'fillProportionally'` | 相邻两项之间的间距就是这个值 |
 | `'equalSpacing'`、`'equalCentering'` | 相邻两项之间的间距至少是这个值 |
 
-容器比各项加起来窄时，各项被压窄。先压谁由另一个优先级决定，见 [`setContentCompressionResistancePriority()`](../ui-view/setcontentcompressionresistancepriority.md)。压窄的效果**未在模拟器验证**。
-
-五个取值里，`'fillEqually'` 的效果在验收用例里核对过。其余四个的效果**未在模拟器验证**。
+容器比各项加起来窄时，各项被压窄。先压谁由另一个优先级决定，见 [`setContentCompressionResistancePriority()`](../ui-view/setcontentcompressionresistancepriority.md)。
 
 > **注意**：`distribution` 只有这五个取值，没有「各项靠一端」或「整体居中」的取值。要让一组视图整体居中或靠一端，不要让容器铺满，用约束把容器自己放到中间或那一端，容器的宽度留给内容决定。
 

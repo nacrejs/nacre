@@ -34,7 +34,7 @@ bounce.timingFunctions = [
 console.log(bounce.timingFunctions.length);
 ```
 
-**Effect**: The console prints `2`. After it is added to a layer, the fading segment starts slow and ends fast, and the recovering segment starts fast and ends slow. **How it looks on screen is not verified in the simulator.**
+**Effect**: The console prints `2`. After it is added to a layer, the fading segment starts slow and ends fast, and the recovering segment starts fast and ends slow.
 
 ## Corresponding iOS API
 

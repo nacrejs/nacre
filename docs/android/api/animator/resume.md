@@ -29,8 +29,7 @@ resume()
 
 - 调完之后 [`isPaused`](../value-animator/ispaused.md) 马上是 `false`。
 - 派发 [`resume`](resume-event.md)，在稍后派发。
-- 接着播的是剩下的那一段，不从头开始。剩下的时长**未在真机验证**。
-- 没暂停时调 `resume()` 的效果**未在真机验证**。
+- 接着播的是剩下的那一段，不从头开始。
 
 ## 示例
 

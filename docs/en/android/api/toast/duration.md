@@ -23,7 +23,7 @@ The time from the [`show`](show-event.md) event to the [`close`](close-event.md)
 - Default: `'short'`.
 - It is handed to the system when [`show()`](show.md) is called. Changing it while the toast is showing doesn't change the one showing; the next `show()` uses the new duration.
 - The time counts from when the toast appears, not including the time it waits in the queue.
-- With an accessibility service such as a screen reader turned on, the system may show the toast longer, following the user's settings. **Not verified on a device.**
+- With an accessibility service such as a screen reader turned on, the system may show the toast longer, following the user's settings.
 
 ### Invalid values
 

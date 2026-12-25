@@ -17,7 +17,6 @@ A boolean.
 - `true`: when the user long-presses the text, a piece of it is selected, the two ends can be dragged to adjust the range, and the system shows a menu with "Copy". The selected text gets [`highlightColor`](highlightcolor.md) painted behind it.
 - `false`: the text can't be selected.
 - When it is `true`, the view responds to presses and long presses, and writing `false` to [`isClickable`](../view/isclickable.md) or [`isLongClickable`](../view/islongclickable.md) can't stop that, whichever is written first. These two still read back the values you wrote, and `isTextSelectable` doesn't change them.
-- The selecting and copying process is **not verified on a device**.
 
 ### Invalid values
 
@@ -32,7 +31,7 @@ orderNo.isTextSelectable = true;
 console.log(orderNo.isTextSelectable);
 ```
 
-**Result**: The console prints `true`. After being put in an activity, when the user long-presses `orderNo` the text is selected and the system's copy menu appears. **Not verified on a device.**
+**Result**: The console prints `true`. After being put in an activity, when the user long-presses `orderNo` the text is selected and the system's copy menu appears.
 
 ```js
 const code = new TextView();
@@ -43,7 +42,7 @@ code.isLongClickable = false;
 console.log(code.isClickable, code.isLongClickable);
 ```
 
-**Result**: The console prints `false false`. After being put in an activity, when a finger presses and holds `code` it still enters the pressed state ([`isPressed`](../view/ispressed.md) becomes `true`), and selecting text with a long press isn't affected by those two `false` values. The selecting process is **not verified on a device**.
+**Result**: The console prints `false false`. After being put in an activity, when a finger presses and holds `code` it still enters the pressed state ([`isPressed`](../view/ispressed.md) becomes `true`), and selecting text with a long press isn't affected by those two `false` values.
 
 ## Corresponding Android API
 

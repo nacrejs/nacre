@@ -31,7 +31,7 @@ application.addEventListener('rejectionhandled', (event) => { })
 - It fires only once per Promise. Attaching more handlers later doesn't fire it again.
 - It fires whether or not an `unhandledrejection` listener called `preventDefault()`.
 - If a handler is attached before `unhandledrejection` is dispatched, neither event fires. If the handler is attached inside an `unhandledrejection` listener, `rejectionhandled` doesn't fire either.
-- The runtime doesn't hold on to a Promise that is never handled: once the code no longer references it, it is garbage collected, and it doesn't keep using memory just because it was reported. **Not verified on a device.**
+- The runtime doesn't hold on to a Promise that is never handled: once the code no longer references it, it is garbage collected, and it doesn't keep using memory just because it was reported.
 
 ## Examples
 

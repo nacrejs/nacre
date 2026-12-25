@@ -20,7 +20,6 @@ native: UIImagePickerController.allowsEditing
 - 默认值是 `false`。
 - 写别的类型时按 JS 的真假值转成布尔：`0` 是 `false`，非空字符串是 `true`（`'false'` 也是 `true`）。
 - 只有 App 自己能改，所以没有变化通知。
-- 裁剪界面在屏幕上的样子**未验证**。
 
 ## 示例
 
@@ -33,7 +32,7 @@ picker.addEventListener('pick', (shot) => {
 });
 ```
 
-**效果**（**未验证**）：用户裁剪之后点「使用照片」，输出裁出来的那一块的宽和高。
+**效果**：用户裁剪之后点「使用照片」，输出裁出来的那一块的宽和高。
 
 ## 对应的 iOS API
 

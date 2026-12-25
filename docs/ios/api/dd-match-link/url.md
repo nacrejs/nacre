@@ -12,7 +12,7 @@ native: DDMatchLink.URL
 字符串。
 
 - 只读。给它赋值抛 `TypeError`。
-- 链接的完整网址，比如 `'https://example.com/x'`。文字里没写协议的（`example.com`），系统补上的是什么协议，**未在模拟器验证**。
+- 链接的完整网址，比如 `'https://example.com/x'`。
 - 不会变，没有变化事件。
 
 ## 示例

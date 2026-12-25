@@ -20,7 +20,7 @@ native: "android.os.Build#getFingerprintedPartitions"
 - 可读：是。每次读到同一个数组。
 - 可写：否。给它赋值抛 `TypeError`；数组和每一项都是冻结的。
 - 它属于手机上装的这一版系统，App 运行期间不变，没有变化通知。
-- 里面有 `system` 分区。**未在真机验证。**
+- 里面有 `system` 分区。
 
 ## 示例
 

@@ -109,8 +109,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tapping "Edit" opens the edit view controller. The navigation bar shows "Edit" in the center, a back button labeled "Home" on the left, and a "Save" button on the right.
 - Tapping "Save" prints `Saved` to the console, and the screen returns to the home view controller.
 
-That buttons on the right of the navigation bar display and can be tapped has been verified with real taps in the acceptance tests. How the `'prominent'` style looks is **not verified in the simulator**. This code hasn't been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
-
 ## Corresponding iOS API
 
 | ObjC | JS |

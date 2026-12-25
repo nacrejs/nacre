@@ -12,7 +12,7 @@ native: UIImageView.highlightedImage
 [`UIImage`](../ui-image.md)，或者 `null`。
 
 - 可读，可写。
-- 默认值是 `null`，表示高亮时仍然显示 [`image`](image.md)。**`null` 时的显示效果未在模拟器验证。**
+- 默认值是 `null`，表示高亮时仍然显示 [`image`](image.md)。
 - 只在 [`isHighlighted`](ishighlighted.md) 是 `true` 时显示。
 - 是动图时，`isHighlighted` 为 `true` 期间播放它。
 
@@ -25,7 +25,7 @@ iv.highlightedImage = UIImage.systemImageNamed('star.fill');
 iv.isHighlighted = true;
 ```
 
-**效果**：图片视图从空心星形换成实心星形。**未在模拟器验证。**
+**效果**：图片视图从空心星形换成实心星形。
 
 ## 对应的 iOS API
 

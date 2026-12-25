@@ -17,7 +17,6 @@ native: "android.view.ScaleGestureDetector#setStylusScaleEnabled"
 - `true`：按住手写笔的按钮拖动，派发缩放的事件。
 - `false`：不认手写笔的缩放。
 - 写进去的值按真假转换：`''` 得到 `false`。
-- 两种取值的效果**未在真机验证**：验收用的手机没有手写笔。
 
 ## 示例
 

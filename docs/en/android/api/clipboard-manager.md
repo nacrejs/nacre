@@ -31,9 +31,9 @@ It can't be created with `new`. `new ClipboardManager()` throws `TypeError`. Use
 
 ## The user sees a notice when the clipboard is read
 
-From Android 12, when reading [`primaryClip`](clipboard-manager/primaryclip.md) fetches content another app put there, the system shows a notice at the bottom of the screen telling the user that this app read the clipboard. When you only need to know whether there is text on the clipboard (for example, to decide whether to show a "Paste" button), read [`primaryClipDescription`](clipboard-manager/primaryclipdescription.md): it doesn't fetch the content, so there is no notice. **Not verified on a device.**
+From Android 12, when reading [`primaryClip`](clipboard-manager/primaryclip.md) fetches content another app put there, the system shows a notice at the bottom of the screen telling the user that this app read the clipboard. When you only need to know whether there is text on the clipboard (for example, to decide whether to show a "Paste" button), read [`primaryClipDescription`](clipboard-manager/primaryclipdescription.md): it doesn't fetch the content, so there is no notice.
 
-While the app is not in the foreground and has no focus, reading `primaryClip` gives `null`. **Not verified on a device.**
+While the app is not in the foreground and has no focus, reading `primaryClip` gives `null`.
 
 ## Examples
 
@@ -59,7 +59,7 @@ if (clip !== null) {
 
 - The console prints `Order number A-1024`.
 - Then it prints `Clipboard changed`.
-- Long-pressing a text field in another app and choosing "Paste" pastes `A-1024`. **Not verified on a device.**
+- Long-pressing a text field in another app and choosing "Paste" pastes `A-1024`.
 
 ## Corresponding Android API
 

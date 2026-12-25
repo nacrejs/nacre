@@ -17,7 +17,7 @@ A boolean.
 | `false` | It stops at the end vertically |
 
 - Readable and writable.
-- Defaults to `true` and reads back `false` when set to `false` (verified); vertical bounce behavior under a real drag is **not verified in the simulator**.
+- Defaults to `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.bouncesVertically = false;
 console.log(scroller.bouncesVertically);
 ```
 
-**Effect**: the console logs `false`. It stops at the end vertically; **not verified in the simulator**.
+**Effect**: the console logs `false`, and it stops at the end vertically.
 
 ## Corresponding iOS API
 

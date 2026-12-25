@@ -20,7 +20,6 @@ application.addEventListener('screenshot', (event) => { })
 ## 什么时候派发
 
 - 用户截屏之后派发。截屏已经完成，不能阻止。
-- 这个事件的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -30,7 +29,7 @@ application.addEventListener('screenshot', () => {
 });
 ```
 
-**效果**：用户截屏后输出一行。**未在模拟器验证。**
+**效果**：用户截屏后输出一行。
 
 ## 对应的 iOS API
 

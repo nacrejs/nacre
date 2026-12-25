@@ -13,7 +13,7 @@ native: CABasicAnimation.fromValue
 
 - 可读，可写。
 - 默认值是 `null`。
-- 不给时，起点用属性的值。**未在模拟器验证。**
+- 不给时，起点用属性的值。
 - 读出来的值：数是数；`CGPoint`、`CGSize`、`CGRect`、`CATransform3D` 是对应的结构体；颜色是 [`UIColor`](../ui-color.md)；路径和图片是对象。
 - 颜色只接受 `UIColor` 对象（不再解析颜色字符串）。写入的动态色在底层会存成当前时刻的 `CGColor`，读回来是从该 `CGColor` 包装的固定 `UIColor` 快照，规则和[图层上的颜色](../ca-layer.md#图层上的颜色)相同。
 - 数值类 `keyPath` 按 `Number()` 转换，转不成有限数时抛 `TypeError`。

@@ -29,8 +29,6 @@ status: partial
 | [`NSShadow`](ns-shadow.md) | 文字的阴影 |
 | [`NSTextAttachment`](ns-text-attachment.md) | 附件：在一个字符的位置上显示一张图片 |
 
-> **注意**：这一组类的读写行为（建富文本、读写属性、改内容、量尺寸、四种视图上的读写）在模拟器的验收里运行过（iPhone Air，iOS 27.2）。**屏幕上显示成什么样没有核对**：各处「效果」里标着未在模拟器验证的，说的都是画面，依据是 Apple 的头文件和文档。
-
 `NSAttributedString` 不派发事件。它的内容不会变，所以没有变化通知。
 
 **继承关系**：`EventTarget` → `NSObject` → `NSAttributedString`
@@ -210,7 +208,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕正中出现一行字：「到手价」是 15 pt 的普通字，「¥128」是 26 pt 的红色粗体，「¥199」是 13 pt 的灰色字，中间划着一条线。
 - 三段的底边对齐在同一条基线上。

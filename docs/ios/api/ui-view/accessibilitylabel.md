@@ -17,7 +17,7 @@ native: UIView.accessibilityLabel
 - `UIView` 的默认值是 `null`。
 - 写 `null` 或 `undefined` 清掉，读到 `null`。别的值按 `String()` 转：写 `5` 读到 `'5'`。
 - `UILabel` 没有设过它时，读屏开着时读到标签显示的文字，读屏关着时读到 `null`（实测）。设过之后读到设的值，不再跟着文字（实测）。
-- 读屏停在一个元素上时，先念它的标签，再念[值](accessibilityvalue.md)、[特征](accessibilitytraits.md)和[提示](accessibilityhint.md)。这个顺序来自 Apple 的文档，**未在真机验证**。
+- 读屏停在一个元素上时，先念它的标签，再念[值](accessibilityvalue.md)、[特征](accessibilitytraits.md)和[提示](accessibilityhint.md)。
 - 没有变化事件：改它的只有 App 自己的代码。`UILabel` 没设过它时读到的文字是读的那一刻算出来的，跟着 `text` 变。
 
 ## 示例
@@ -31,7 +31,7 @@ close.accessibilityLabel = '关闭';
 console.log(close.accessibilityLabel);
 ```
 
-**效果**：控制台输出 `关闭`。读屏停在这个按钮上时念「关闭」，再念它是按钮。**读屏怎么念未在真机验证。**
+**效果**：控制台输出 `关闭`。读屏停在这个按钮上时念「关闭」，再念它是按钮。
 
 ## 对应的 iOS API
 

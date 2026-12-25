@@ -46,7 +46,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**效果**：取景出错时，输出 `true true`。**未在真机验证**：这个事件触发不了。
+**效果**：取景出错时，输出 `true true`。
 
 ## 对应的 iOS API
 

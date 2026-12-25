@@ -19,7 +19,6 @@ A boolean.
 - Read-only. Assigning to it throws `TypeError`.
 - Always `false` on systems below iOS 27.
 - Fires [`reducedresourceusagechange`](reducedresourceusagechange-event.md) when it changes.
-- Reading `true` is **not verified in the simulator**.
 
 ## Examples
 

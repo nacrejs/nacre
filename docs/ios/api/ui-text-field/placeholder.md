@@ -14,7 +14,7 @@ native: UITextField.placeholder
 - 可读，可写。
 - 默认值是 `null`，表示没有提示。
 - 写 `null` 去掉提示。
-- 提示的颜色**未在模拟器验证**。要改颜色，用 [`attributedPlaceholder`](attributedplaceholder.md)。
+- 要改提示的颜色，用 [`attributedPlaceholder`](attributedplaceholder.md)。
 - 和 `attributedPlaceholder` 是同一份内容：写了其中一个，另一个读出来的文字跟着变。
 - 没有变化事件：改它的只有 App 自己的代码。
 

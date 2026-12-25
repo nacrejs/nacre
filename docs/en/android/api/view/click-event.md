@@ -28,9 +28,9 @@ To know the finger's position, listen for [`touchstart`](touchstart-event.md) an
 - A view whose [`isEnabled`](isenabled.md) is `false` doesn't dispatch.
 - When the view also has a [`longclick`](longclick-event.md) listener, if you let go after a long press has dispatched `longclick`, `click` isn't dispatched.
 - When code calls [`performClick()`](performclick.md), it is dispatched once, also on the next turn.
-- It is also dispatched when the view is activated with a keyboard or a screen reader. **Not verified on a device.**
+- It is also dispatched when the view is activated with a keyboard or a screen reader.
 - The view has to be in an activity to receive it. You can add the listener while the view is free, and it starts receiving once the view is put into an activity; if it is taken off and put back, the listener is still there.
-- The event is only dispatched to the view that was tapped, and isn't passed to the parent. When the tap lands on a child view that is listening for `click`, the parent doesn't receive that tap. **Not verified on a device.**
+- The event is only dispatched to the view that was tapped, and isn't passed to the parent. When the tap lands on a child view that is listening for `click`, the parent doesn't receive that tap.
 
 ## Examples
 
@@ -61,7 +61,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: At the top-left of the activity is a blue square of 120 × 120 dp, with its upper part under the status bar. Each tap switches the square between translucent and opaque. How it looks on the screen is **not verified on a device**.
+**Effect**: At the top-left of the activity is a blue square of 120 × 120 dp, with its upper part under the status bar. Each tap switches the square between translucent and opaque.
 
 ## Corresponding Android API
 

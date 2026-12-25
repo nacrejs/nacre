@@ -14,7 +14,7 @@ native: "android.view.ViewConfiguration#getScaledWindowTouchSlop"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 它是 [`activity.viewConfiguration`](../activity/viewconfiguration.md) 读出的一份快照里的值，读出来之后不变。页面销毁后再读 `activity.viewConfiguration`，得到的是销毁那一刻的值。
-- 在 Pixel 6（Android 17）上是 `16`。别的设备上的值**未在真机验证**。
+- 在 Pixel 6（Android 17）上是 `16`。
 
 ## 示例
 

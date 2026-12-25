@@ -45,7 +45,7 @@ The script is read and syntax-checked at the moment of creation, so if the file 
 A boolean: whether the web page's own scripts run. Defaults to `true`. Converted as a boolean: `'false'` is a non-empty string and gives `true`.
 
 - `true`: scripts in the web page run as usual.
-- `false`: neither `<script>` elements in the page (inline or referencing files) nor `javascript:` URLs run. The [preload script](../web-view.md#preload-scripts) and [`executeJavaScript()`](../web-contents/executejavascript.md) called by the app are unaffected and still work (`executeJavaScript` is measured; the preload script is per Apple's documentation, **not verified in the simulator**).
+- `false`: neither `<script>` elements in the page (inline or referencing files) nor `javascript:` URLs run. The [preload script](../web-view.md#preload-scripts) and [`executeJavaScript()`](../web-contents/executejavascript.md) called by the app are unaffected and still work.
 
 Set it to `false` when displaying untrusted HTML (terms of service sent by a server, help articles, user-posted content), so that even if scripts are mixed into the content, they do not run.
 

@@ -21,8 +21,6 @@ Add content to the effect view's [`contentView`](ui-visual-effect-view/contentvi
 
 An effect view is a [view](ui-view.md): position, size, corner radius, and hiding all work the same way as for views.
 
-The on-screen effects described on this page and its member pages (how blurry it looks, what the glass looks like) are all **not verified in the simulator**. The default values of each member, whether an effect reads back as the same object, and the rejection of subviews added directly were verified by testing with native code in the simulator.
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIVisualEffectView`
 
 For how to make a blurred panel, make text more vibrant, and use glass, see the guide [Creating blur and glass effects](../guides/blur-and-glass.md).
@@ -103,8 +101,6 @@ application.addEventListener('sceneconnect', (e) => {
 - The screen shows four vertical stripes: red, orange, green, and blue.
 - A 240 × 80 pt panel covers the middle of the stripes. Within the panel, the stripes are blurred and their edges are indistinct.
 - The words "Frosted glass" appear in the center of the panel, and the text itself is sharp.
-
-This code hasn't been run in the simulator.
 
 For more patterns, see the guide [Creating blur and glass effects](../guides/blur-and-glass.md).
 

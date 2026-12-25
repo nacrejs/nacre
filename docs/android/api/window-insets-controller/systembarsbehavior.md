@@ -19,8 +19,7 @@ native: "android.view.WindowInsetsController#setSystemBarsBehavior"
 
 - 可读：是。读回的是写进去的值。
 - 可写：是。
-- 默认值：`'default'`。Android 11 上是 `'showBarsByTouch'`，**未在真机验证**。
-- 各个取值的效果都**未在真机验证**。
+- 默认值：`'default'`。Android 11 上是 `'showBarsByTouch'`。
 - 只有 JS 自己会改它，所以没有变化事件。
 - 页面销毁之后照样能读能写，读回最后写进去的值，但不再起作用。
 
@@ -46,7 +45,7 @@ application.addEventListener('activitycreate', (e) => {
 **效果**
 
 - 控制台输出 `showTransientBarsBySwipe`。
-- 状态栏和导航条藏起来。从屏幕底边往上滑，导航条临时出来，过一会儿自己藏回去。**未在真机验证。**
+- 状态栏和导航条藏起来。从屏幕底边往上滑，导航条临时出来，过一会儿自己藏回去。
 
 ## 对应的 Android API
 

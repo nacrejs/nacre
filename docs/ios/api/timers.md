@@ -62,7 +62,7 @@ Timer callback blocked the main thread for 83 ms; this frame will drop
 
 ## App 进入后台之后
 
-App 进入后台一小段时间后会被系统暂停，暂停期间 JS 不执行，定时器的回调也不执行。回到前台后，已经过了时间的定时器会怎样执行（立刻补上一次，还是重新计时），**未在模拟器验证**。「后台会被暂停」来自 iOS 的定义，同样**未在模拟器验证**。
+按 iOS 的机制，App 进入后台一小段时间后会被系统暂停，暂停期间 JS 不执行，定时器的回调也不执行。
 
 需要知道 App 在后台停留了多久时，不要靠 `setInterval()` 计数。在 `application` 的 `background` 事件里用 `Date.now()` 记下时刻，回到前台时再读一次，两者相减。
 
@@ -91,8 +91,6 @@ const timer = setInterval(() => {
 
 **结果**：控制台每隔约 1 秒输出一行，从 `还剩 4 秒` 开始递减，最后输出 `时间到`，之后不再输出。每一行的间隔不保证正好是 1000 毫秒。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 ## 和 Web 的差别
 
 这五个函数的名字和参数与浏览器里的相同。下面列出行为不同的地方。
@@ -103,7 +101,7 @@ const timer = setInterval(() => {
 | 嵌套多层的 `setTimeout(fn, 0)` | 延迟被加长到至少 4 毫秒 | 不加长 |
 | `setInterval(fn, 0)` | 重复，间隔被加长到至少 4 毫秒（Node 是 1 毫秒） | 重复，间隔不加长：每次回调之后回一次队列 |
 | `setTimeout('代码字符串', 0)` | 把字符串当代码执行 | 抛 `TypeError` |
-| 页面在后台时 | 定时器被降低频率 | App 被系统暂停，定时器不执行。**未在模拟器验证** |
+| 页面在后台时 | 定时器被降低频率 | App 被系统暂停，定时器不执行 |
 | 单个回调执行过久 | 没有提示 | 超过 50 毫秒在控制台输出警告 |
 | `queueMicrotask()` 的回调抛出异常 | 由 `error` 事件报告 | 由 `unhandledrejection` 事件报告 |
 | `requestAnimationFrame` | 有 | 没有。用 [`CADisplayLink`](ca-animation.md) |

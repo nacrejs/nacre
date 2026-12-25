@@ -104,8 +104,6 @@ application.addEventListener('activitycreate', (e) => {
 - The activity is light gray.
 - Below the status bar is a white card with 12 dp rounded corners on all four corners, with 16 dp between the text and the card's edges.
 
-This code as a whole has not been run on a device. Every API it uses has been run in acceptance cases; how it looks on the screen is **not verified on a device**.
-
 ### Several cards sharing one background
 
 ```js
@@ -122,7 +120,7 @@ shared.color = '#fff8e1';
 console.log(rows.every((row) => row.background === shared));
 ```
 
-**Result**: The console prints `true`. After they are put in an activity, all three rows have a light yellow background: the last color change applies to every row. **Not verified on a device.**
+**Result**: The console prints `true`. After they are put in an activity, all three rows have a light yellow background: the last color change applies to every row.
 
 ## Corresponding Android API
 

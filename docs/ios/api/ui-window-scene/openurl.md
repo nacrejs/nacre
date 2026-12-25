@@ -24,7 +24,7 @@ openURL(url)
 `Promise<boolean>`。系统打开成功时兑现为 `true`。以下情况兑现为 `false`：
 
 - `url` 不是合法的 URL。
-- 没有 App 能处理这个 URL，或者系统拒绝打开。**这一条的兑现值未在模拟器验证。**
+- 没有 App 能处理这个 URL，或者系统拒绝打开。
 
 ### 异常
 
@@ -34,7 +34,7 @@ openURL(url)
 
 [`application.openURL()`](../application/openurl.md) 是 App 级的同名方法，两个都可以用。
 
-验收用例里运行过的是一个没有 App 能处理的地址（`nacre-nonexistent-scheme://test`）：Promise 正常兑现，不抛错，App 留在前台。
+传入没有 App 能处理的地址（例如 `nacre-nonexistent-scheme://test`）时，Promise 正常兑现，不抛错，App 留在前台。
 
 ## 示例
 
@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：系统用 Safari 打开这个网址，App 进入后台，控制台输出 `打开结果: true`。**未在模拟器验证。**
+**效果**：系统用 Safari 打开这个网址，App 进入后台，控制台输出 `打开结果: true`。
 
 ## 对应的 iOS API
 

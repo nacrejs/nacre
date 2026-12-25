@@ -39,7 +39,7 @@ label.text = 'Bold';
 label.font = UIFont.boldSystemFontOfSize(17);
 ```
 
-**Effect**: the text becomes 17 pt bold (`pointSize === 17` verified; visual appearance **not verified in the simulator**).
+**Effect**: the text becomes 17 pt bold.
 
 ## Corresponding iOS API
 

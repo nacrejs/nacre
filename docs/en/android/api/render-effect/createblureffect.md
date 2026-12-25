@@ -37,7 +37,7 @@ Optional. What the area outside the edge is treated as when the blur reaches the
 | `'mirror'` | Tile the whole picture, mirrored |
 | `'decal'` | Transparent: the edge is blurred and gradually becomes transparent |
 
-If omitted, it is `'clamp'`. How each value looks on the screen is **not verified on a device**.
+If omitted, it is `'clamp'`.
 
 ### Return value
 
@@ -76,7 +76,7 @@ if (typeof RenderEffect !== 'undefined') {
 }
 ```
 
-**Effect**: After it is put in an activity, `header` is blurred only horizontally, as if smeared sideways. **Not verified on a device.**
+**Effect**: After it is put in an activity, `header` is blurred only horizontally, as if smeared sideways.
 
 ## Corresponding Android API
 

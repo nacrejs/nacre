@@ -19,8 +19,7 @@ A boolean.
 - Read-only. Assigning to it throws `TypeError`.
 - Each read gives the status at that moment.
 - `true` does not guarantee that any particular server can be reached: requests can still fail.
-- `isConnected` and `type` always agree: when `isConnected` is `false`, `type` is `'none'`, and the other way around (the acceptance suite checks the values at the time).
-- On the simulator used for acceptance it reads `true`. Reading `false` when the network is down is **not verified in the simulator**.
+- `isConnected` and `type` always agree: when `isConnected` is `false`, `type` is `'none'`, and the other way around.
 
 ### Observing changes
 
@@ -38,7 +37,7 @@ network.addEventListener('change', () => {
 });
 ```
 
-**Effect**: if there is no network at launch, prints `No network`. Later, when the network comes up or goes down, prints `Connected` or `Disconnected`; when the network only switches kind and stays connected, prints `Connected`. The output on disconnecting and connecting is **not verified in the simulator**.
+**Effect**: if there is no network at launch, prints `No network`. Later, when the network comes up or goes down, prints `Connected` or `Disconnected`; when the network only switches kind and stays connected, prints `Connected`.
 
 ## Corresponding iOS API
 

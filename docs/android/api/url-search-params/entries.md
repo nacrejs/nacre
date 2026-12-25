@@ -27,7 +27,7 @@ entries()
 
 ## 说明
 
-`for...of` 直接遍历 `URLSearchParams` 等于遍历 `entries()`。列表在遍历期间被修改时，遍历的仍是开始时的那一份。**未在真机验证。**
+`for...of` 直接遍历 `URLSearchParams` 等于遍历 `entries()`。列表在遍历期间被修改时，遍历的仍是开始时的那一份。
 
 ## 示例
 
@@ -38,7 +38,7 @@ for (const [name, value] of q) {
 }
 ```
 
-**结果**：输出 `a 1` 和 `b 2`。**未在真机验证。**
+**结果**：输出 `a 1` 和 `b 2`。
 
 ## 和 Web 的差别
 

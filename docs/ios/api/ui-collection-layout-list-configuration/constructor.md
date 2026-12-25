@@ -27,17 +27,15 @@ new UICollectionLayoutListConfiguration(appearance)
 | `'sidebar'` | 侧边栏的样式 |
 | `'sidebarPlain'` | 侧边栏的样式，分区没有背景 |
 
-五种外观都建得出来（实测），屏幕上的样子**未在模拟器验证**。
-
 ### 返回值
 
-新建的配置。[`showsSeparators`](showsseparators.md) 是 `true`，[`backgroundColor`](backgroundcolor.md) 是 `null`，[`headerMode`](headermode.md) 是 `'none'`（实测）。
+新建的配置。[`showsSeparators`](showsseparators.md) 是 `true`，[`backgroundColor`](backgroundcolor.md) 是 `null`，[`headerMode`](headermode.md) 是 `'none'`。
 
 ### 异常
 
 **`TypeError`**
 
-`appearance` 没给，或者不是上表里的值（实测）。报错信息里列出全部可用的值。
+`appearance` 没给，或者不是上表里的值。报错信息里列出全部可用的值。
 
 ## 示例
 

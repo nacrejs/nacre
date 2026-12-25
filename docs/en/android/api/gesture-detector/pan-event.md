@@ -58,7 +58,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, dragging a finger on `area` moves `sticker` by the same distance as the finger. How it looks on screen is **not verified on a device**.
+**Effect**: After `area` is put in an activity, dragging a finger on `area` moves `sticker` by the same distance as the finger.
 
 `deltaX` and `deltaY` are measured relative to the view the detector is on. When the detector is on the view being moved, every time the view moves, the finger's position relative to it changes too, and the distance measured is wrong, so put it on a parent view that doesn't move.
 

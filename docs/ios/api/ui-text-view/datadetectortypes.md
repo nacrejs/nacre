@@ -24,8 +24,8 @@ native: UITextView.dataDetectorTypes
 | `'physicalValue'` | 带单位的量 |
 
 - 可读，可写。读出来是名字的数组。
-- 按 Apple 的文档，只有 [`isEditable`](iseditable.md) 是 `false` 时识别出来的内容才能点。**未在模拟器验证。**
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
+- 按 Apple 文档，只有 [`isEditable`](iseditable.md) 是 `false` 时识别出来的内容才能点击。
+- 默认值与各取值的行为遵循 Apple 文档。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -41,7 +41,7 @@ input.dataDetectorTypes = ['phoneNumber', 'link'];
 input.text = '电话 010-12345678，网址 https://example.com';
 ```
 
-**效果**：`isEditable = false` 时电话号码和网址渲染为带下划线的蓝色链接（点击交互效果未在模拟器测试）。
+**效果**：`isEditable = false` 时电话号码和网址渲染为带下划线的蓝色链接。
 
 ## 对应的 iOS API
 

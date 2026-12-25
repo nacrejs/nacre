@@ -59,7 +59,7 @@ Wherever `child` currently is, it is first taken out of there:
 - In another container: it is taken out of that container and moved here.
 - In this container: it is moved to the position `index` points to. Without `index`, it is moved to the end.
 - It is some activity's [`contentView`](../activity/contentview.md): that activity's content becomes empty (`contentView` reads `null`).
-- It is a scroll view's `contentView`: it is taken out of that scroll view. **Not verified on a device.**
+- It is a scroll view's `contentView`: it is taken out of that scroll view.
 
 After being added:
 

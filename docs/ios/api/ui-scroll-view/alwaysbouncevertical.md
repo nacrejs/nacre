@@ -28,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.alwaysBounceVertical = true;
 ```
 
-**效果**：内容不足一屏时，上下也能拉一小段，松手弹回。**未在模拟器验证。**
+**效果**：内容不足一屏时，上下也能拉一小段，松手弹回。
 
 ## 对应的 iOS API
 

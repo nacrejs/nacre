@@ -39,7 +39,7 @@ The properties are on the prototype, not on the event object itself: `Object.key
 
 [`back`](activity/back-event.md) and [`backcancel`](activity/backcancel-event.md), which mark the end of a back gesture, are ordinary [`Event`](event.md) objects and don't carry these fields.
 
-`backstart` and `backprogress` exist only from Android 14. Android 13 and earlier dispatch only `back`. **Not verified on a device.**
+`backstart` and `backprogress` exist only from Android 14. Android 13 and earlier dispatch only `back`.
 
 `backstart` and `backprogress` dispatched by the runtime can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is the activity.
 

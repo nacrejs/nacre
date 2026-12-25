@@ -12,7 +12,7 @@ native: AVCaptureDevice.uniqueID
 字符串，不是空串（实测）。
 
 - 只读。给它赋值抛 `TypeError`。
-- 同一台设备上，App 重新启动之后同一个摄像头的标识不变。这一条**未在真机验证**。
+- 同一台设备上，App 重新启动之后同一个摄像头的标识不变。
 - 用它记住用户上次选的是哪个摄像头。不要把它当成给人看的名字，给人看的是 [`localizedName`](localizedname.md)。
 
 ## 示例

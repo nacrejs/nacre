@@ -23,7 +23,6 @@ addEventListener('menuaction', (event) => { })
 
 - 没有控件会因为用户操作派发它。
 - 可以监听，不报错。用 `sendActionsForControlEvents(['menuaction'])` 能让它派发。
-- 派发的时机**未在模拟器验证**。
 
 ## 示例
 
@@ -35,7 +34,7 @@ card.addEventListener('menuaction', () => {
 card.sendActionsForControlEvents(['menuaction']);
 ```
 
-**效果**：控制台输出 `menuaction`。**未在模拟器验证。**
+**效果**：控制台输出 `menuaction`。
 
 ## 对应的 iOS API
 

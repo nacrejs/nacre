@@ -20,7 +20,7 @@ native: LAContext.biometryType
 
 - 只读。给它赋值抛 `TypeError`。
 - 没有默认值，取决于设备。
-- **先调一次 [`canEvaluatePolicy()`](canevaluatepolicy.md) 才读得到。** 调之前读，得到的是 `'none'`。调过一次之后，不管它返回 `true` 还是 `false`，读到的都是设备支持的那一种。**未在模拟器验证。**
+- **先调一次 [`canEvaluatePolicy()`](canevaluatepolicy.md) 才读得到。** 调之前读，得到的是 `'none'`。调过一次之后，不管它返回 `true` 还是 `false`，读到的都是设备支持的那一种。
 - App 运行期间不变，所以没有变化通知。
 - 调过 [`invalidate()`](invalidate.md) 的对象照样读得到。
 
@@ -35,7 +35,7 @@ const name = context.biometryType === 'faceID' ? '面容 ID'
 console.log('用' + name + '确认');
 ```
 
-**效果**：先调 `canEvaluatePolicy()`，再读 `biometryType`。有面容 ID 的设备输出 `用面容 ID确认`，有触控 ID 的设备输出 `用触控 ID确认`，都没有的输出 `用锁屏密码确认`。各设备上的取值**未在模拟器验证**。
+**效果**：先调 `canEvaluatePolicy()`，再读 `biometryType`。有面容 ID 的设备输出 `用面容 ID确认`，有触控 ID 的设备输出 `用触控 ID确认`，都没有的输出 `用锁屏密码确认`。
 
 ## 对应的 iOS API
 

@@ -26,8 +26,6 @@ A [`LocationChangeEvent`](../location-change-event.md). `target` is `application
 - How often it is dispatched follows `requestLocationUpdates()`'s parameters such as `interval` and `minUpdateDistance`, and is up to the system.
 - It is dispatched a moment later, not at the instant the system sends the position.
 - When several providers are received at the same time, each provider's positions are dispatched separately; tell them apart with `provider`.
-- Verified on a Pixel 6 (Android 17): receiving `'gps'` with `{ interval: 500 }`, it was dispatched within 10 seconds after the test position changed, `provider` was `'gps'`, `locations` was a frozen array, and the event couldn't be canceled; after `removeUpdates()` it was no longer dispatched.
-- How many positions one dispatch carries (`maxUpdateDelay`) is **not verified on a device**.
 
 ## Examples
 

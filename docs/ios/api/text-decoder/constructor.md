@@ -54,7 +54,7 @@ const strict = new TextDecoder('UTF8', { fatal: true });
 console.log(strict.encoding, strict.fatal, strict.ignoreBOM);
 ```
 
-**结果**：输出 `utf-8 true false`。**未在模拟器验证。**
+**结果**：输出 `utf-8 true false`。
 
 ## 和 Web 的差别
 

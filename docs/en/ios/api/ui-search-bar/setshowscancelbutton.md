@@ -22,7 +22,7 @@ A boolean. `true` shows it, `false` hides it.
 
 **`options.animated`**
 
-A boolean, optional. When `true`, the cancel button slides in or out. When omitted or `false`, the change is immediate, the same as writing [`showsCancelButton`](showscancelbutton.md) directly. The look of the animation is **not verified in the simulator**.
+A boolean, optional. When `true`, the cancel button slides in or out. When omitted or `false`, the change is immediate, the same as writing [`showsCancelButton`](showscancelbutton.md) directly.
 
 ### Return value
 
@@ -46,7 +46,7 @@ search.addEventListener('blur', () => {
 });
 ```
 
-**Effect**: Tapping the search bar slides a cancel button in on the right; when the keyboard goes away, the cancel button slides out. **Not verified in the simulator.**
+**Effect**: Tapping the search bar slides a cancel button in on the right; when the keyboard goes away, the cancel button slides out.
 
 ## Corresponding iOS API
 

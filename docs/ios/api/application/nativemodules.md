@@ -28,7 +28,7 @@ if (modules.has('example')) {
 }
 ```
 
-**结果**（**未在模拟器验证**）：装了 `@nacrejs/example-module` 的项目输出 `3`，没装的输出 `没有装示例模块`。
+**结果**：装了 `@nacrejs/example-module` 的项目输出 `3`，没装的输出 `没有装示例模块`。
 
 ## 对应的 iOS API
 

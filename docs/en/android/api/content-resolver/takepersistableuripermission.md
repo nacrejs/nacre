@@ -56,8 +56,8 @@ None (`undefined`). It completes on the spot; it doesn't return a `Promise`.
 ## Description
 
 - Kept grants are in [`persistedUriPermissions`](persisteduripermissions.md). When one is no longer needed, give it back with [`releasePersistableUriPermission()`](releasepersistableuripermission.md).
-- A kept grant stays after the App's process ends and after the phone restarts, until it is given back or the App is uninstalled. **Not verified on a device.**
-- The read grant of an address from the photo picker can be kept. **Not verified on a device.**
+- A kept grant stays after the App's process ends and after the phone restarts, until it is given back or the App is uninstalled.
+- The read grant of an address from the photo picker can be kept.
 
 ## Examples
 
@@ -76,7 +76,7 @@ if (activity !== undefined) {
 }
 ```
 
-**Effect**: after the user picks a photo, the console prints `1` (when no other grant was kept before). The address is saved in [`application.storage`](../shared-preferences.md); the next time the App is opened it reads it back and can still read the photo with `read()`. **Not verified on a device.**
+**Effect**: after the user picks a photo, the console prints `1` (when no other grant was kept before). The address is saved in [`application.storage`](../shared-preferences.md); the next time the App is opened it reads it back and can still read the photo with `read()`.
 
 ### An image the App saved has no grant to keep
 

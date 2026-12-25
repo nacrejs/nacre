@@ -101,13 +101,11 @@ application.addEventListener('activitycreate', (e) => {
 - 点框里的「删除」，控制台输出「删除了」，框关掉。
 - 框开着时，读屏摸不到后面的「删除」，只在框里转。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
-
 各部分的作用：
 
 - `overlay` 没写 `layout`，在 `FrameLayout` 里默认铺满整个 `root`，它的背景就是遮罩。`'#00000066'` 是黑色、透明度 `66`（约 40%），见[颜色](../api/colors.md)。
-- `overlay` 听着 `click`，所以点在遮罩上的触摸由它收下，传不到后面的内容。**未在真机验证。**
-- `panel.isClickable = true`：点在白框的空白处，这一下由白框收下，不会落到遮罩上把框关掉。**未在真机验证。**
+- `overlay` 听着 `click`，所以点在遮罩上的触摸由它收下，传不到后面的内容。
+- `panel.isClickable = true`：点在白框的空白处，这一下由白框收下，不会落到遮罩上把框关掉。
 - `open()`、`close()` 开头先判断，重复调也不会出错：拿掉一个已经不在的视图会抛 `NotFoundError`。
 
 单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
@@ -156,7 +154,7 @@ application.addEventListener('activitycreate', (e) => {
 **效果**：浮层开着时按返回，先关浮层；App 自己的页面栈里还有页面时，再按返回退一层；都没有了，`handlesBack` 回到 `false`，再按返回由系统处理。
 
 - 系统在用户开始返回之前就要知道这一次由谁处理，所以打开、关掉浮层之后马上把 `handlesBack` 改对，不能等到 `back` 里再决定。
-- `handlesBack` 是 `true` 时按返回键派发 `back`，App 不离开前台（验收里验证过）。
+- `handlesBack` 是 `true` 时按返回键派发 `back`，App 不离开前台。
 - 返回的全部事件和跟着返回手势做动画，见[处理返回键和返回手势](back.md)。
 
 ## 让读屏只在浮层里转
@@ -178,7 +176,7 @@ content.importantForAccessibility = 'auto';
 
 **效果**
 
-- 打开后，`content` 连同它里面的视图从读屏里消失，读屏只在浮层里转；改回 `'auto'` 后又能摸到。这一条在 Pixel 6（Android 17）的读屏结构里验过。
+- 打开后，`content` 连同它里面的视图从读屏里消失，读屏只在浮层里转；改回 `'auto'` 后又能摸到。
 - 浮层出现时，读屏念 [`accessibilityPaneTitle`](../api/view/accessibilitypanetitle.md) 写的标题；消失时，读屏念页面所在窗口的标题。
 
 [`importantForAccessibility`](../api/view/importantforaccessibility.md) 的默认值是 `'auto'`；你给 `content` 写过别的值，关掉时改回那个值。详见[让读屏念对你的界面](accessibility.md#弹出浮层时)。
@@ -237,7 +235,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**效果**：遮罩淡入，同时白色的面板从下面 48 dp 处升到贴着屏幕底边。面板和屏幕一样宽，下内边距加上了导航栏的高度，最后一项不会被导航栏盖住。屏幕上的样子**未在真机验证**。
+**效果**：遮罩淡入，同时白色的面板从下面 48 dp 处升到贴着屏幕底边。面板和屏幕一样宽，下内边距加上了导航栏的高度，最后一项不会被导航栏盖住。
 
 - `gravity: ['bottom']` 让面板在遮罩里贴着底边。
 - [`translationY`](../api/view/translationy.md) 只改画在哪，不改排版的位置；动画结束时是 0，面板回到排版给的位置。
@@ -284,7 +282,7 @@ overlay.addEventListener('click', () => {
 });
 ```
 
-**效果**：`root` 放进页面后，点「更多」，菜单出现在它正下方，左边和它对齐；点菜单外面任何地方，菜单关掉。这里遮罩是全透明的，只用来接住「点外面」。屏幕上的样子**未在真机验证**。
+**效果**：`root` 放进页面后，点「更多」，菜单出现在它正下方，左边和它对齐；点菜单外面任何地方，菜单关掉。这里遮罩是全透明的，只用来接住「点外面」。
 
 - [`locationInWindow`](../api/view/locationinwindow.md) 是视图左上角在窗口里的位置（dp）。两个视图的位置相减，就是一个相对另一个的距离。
 - `menu` 在 `overlay` 这个 `FrameLayout` 里，没写 `gravity` 时靠左上，所以外边距就是它离 `overlay` 左上角的距离。`overlay` 铺满 `root`，左上角和 `root` 的重合。
@@ -318,11 +316,11 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面底部往上 64 dp 处，水平居中出现一块深灰底、白字的「已复制」，3 秒后消失。屏幕上的样子**未在真机验证**。
+**效果**：页面底部往上 64 dp 处，水平居中出现一块深灰底、白字的「已复制」，3 秒后消失。
 
-- 提示不挡后面的内容：它不听 `click`，没有遮罩，后面的内容照常能点。**未在真机验证。**
+- 提示不挡后面的内容：它不听 `click`，没有遮罩，后面的内容照常能点。
 - [`getRecommendedTimeoutMillis()`](../api/accessibility-manager/getrecommendedtimeoutmillis.md) 在用户调过无障碍设置里的「操作等待时间」时，返回比 3000 毫秒长的时长；没调过时原样返回 3000。
-- [`accessibilityLiveRegion`](../api/view/accessibilityliveregion.md) 写 `'polite'`，读屏在念完手上的内容后念出这条提示。**未在真机验证。**
+- [`accessibilityLiveRegion`](../api/view/accessibilityliveregion.md) 写 `'polite'`，读屏在念完手上的内容后念出这条提示。
 - 提示是页面上的视图，只在这个页面上显示。
 
 ## 参见

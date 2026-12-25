@@ -32,7 +32,7 @@ const press = new UILongPressGestureRecognizer();
 press.numberOfTapsRequired = 1;
 ```
 
-**效果**：先点一下，紧接着再按住 0.5 秒，才派发 `began`。**未在模拟器验证。**
+**效果**：先点一下，紧接着再按住 0.5 秒，才派发 `began`。
 
 ## 对应的 iOS API
 

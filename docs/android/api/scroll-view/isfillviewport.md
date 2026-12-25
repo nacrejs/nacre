@@ -16,7 +16,6 @@ native: "android.widget.ScrollView#setFillViewport"
 - 默认值：`false`：内容多高就多高，比 `ScrollView` 矮时下面空着。
 - 写入时按 `Boolean()` 转换。
 - 是 `true` 时，内容比 `ScrollView` 高的时候不受影响，照常滚动。
-- 设成 `true` 之后屏幕上的样子**未在真机验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ scroller.contentView = screen;
 scroller.isFillViewport = true;
 ```
 
-**效果**：`scroller` 放进页面后，即使 `screen` 里只有几行字，它的背景色也铺到 `scroller` 的底边。**未在真机验证。**
+**效果**：`scroller` 放进页面后，即使 `screen` 里只有几行字，它的背景色也铺到 `scroller` 的底边。
 
 ## 对应的 Android API
 

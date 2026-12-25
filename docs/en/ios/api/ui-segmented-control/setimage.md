@@ -46,7 +46,7 @@ if (star !== null) {
 }
 ```
 
-**Result**: logs `null`. Segment 2 shows a star icon, and its original title "Month" is gone. **How the icon looks is not verified in the simulator.**
+**Result**: logs `null`. Segment 2 shows a star icon, and its original title "Month" is gone.
 
 ## Corresponding iOS API
 

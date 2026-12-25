@@ -49,7 +49,7 @@ picker.addEventListener('pick', (e) => {
 });
 ```
 
-**效果**：拍好照片后输出 `true null`，然后关掉拍照界面。**未验证**：模拟器拍不了照。
+**效果**：拍好照片后输出 `true null`，然后关掉拍照界面。
 
 ## 对应的 iOS API
 

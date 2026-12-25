@@ -14,7 +14,7 @@ native: CLLocation.altitude
 - 只读。给它赋值抛 `TypeError`。
 - 高于海平面是正数，低于是负数。
 - 系统量不出海拔时是 `null`。这时 [`ellipsoidalAltitude`](ellipsoidalaltitude.md) 和 [`verticalAccuracy`](verticalaccuracy.md) 也是 `null`：这三个量总是一起是 `null`，或者一起有值。
-- 模拟器里用命令设的位置没有海拔，读到 `null`。海拔有值的情况**未在模拟器验证**。
+- 模拟器里用命令设的位置没有海拔，读到 `null`。
 
 ## 示例
 

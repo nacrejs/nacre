@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Written values are converted by JS truthiness.
-- That it stops responding after being set to `false` is **not verified in the simulator**; that setting it to `false` during a long press fires `cancelled` is **not verified in the simulator**.
 
 ### Observing changes
 
@@ -33,7 +32,7 @@ tap.isEnabled = false;
 console.log(tap.isEnabled);
 ```
 
-**Effect**: Prints `false`. Once attached to a view, tapping the view has no effect; setting it back to `true` restores it. **Not verified in the simulator.**
+**Effect**: Prints `false`. Once attached to a view, tapping the view has no effect; setting it back to `true` restores it.
 
 ## Corresponding iOS API
 

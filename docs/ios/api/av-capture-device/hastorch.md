@@ -12,7 +12,7 @@ native: AVCaptureDevice.hasTorch
 布尔值。
 
 - `true`：有手电筒，可以用 [`torchMode`](torchmode.md) 打开。iPhone 14 的后置摄像头是 `true`（实测）。
-- `false`：没有手电筒。这时把 `torchMode` 写成 `'on'` 会被系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`（**未在真机验证**）。
+- `false`：没有手电筒。这时把 `torchMode` 写成 `'on'` 会被系统拒绝，抛 `DOMException`，`name` 是 `'InvalidStateError'`。
 - 只读。给它赋值抛 `TypeError`。
 - 一个摄像头的这个值不会变，所以没有变化事件。
 

@@ -20,7 +20,7 @@ if (sheet) {
 }
 ```
 
-**Effect**: keeps scrolling inside the sheet from automatically expanding the sheet at the top edge, requiring dragging the sheet grabber/header instead. **Gesture interaction is not verified in the simulator.**
+**Effect**: keeps scrolling inside the sheet from automatically expanding the sheet at the top edge, requiring dragging the sheet grabber/header instead.
 
 ## Corresponding iOS API
 

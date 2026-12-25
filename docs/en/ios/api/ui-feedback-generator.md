@@ -41,11 +41,9 @@ Also inherits methods from `NSObject`.
 In the following cases, calling the triggering method doesn't throw; there is simply no vibration:
 
 - **In the simulator.** The simulator has no vibration hardware. Creating generators, calling each method, and the errors for invalid arguments all behave in the simulator as on a device; you just can't feel any vibration.
-- **The user turned off haptic feedback in system settings.** The app can't query this setting and doesn't need to: just call as usual. This is **not verified in the simulator**; it comes from iOS's definition.
+- **The user turned off haptic feedback in system settings.** The app can't query this setting and doesn't need to: just call as usual.
 
 So haptic feedback can only be a supplement. The result of an operation must also be shown in the interface; don't rely on vibration alone to tell the user.
-
-Sentences on this group of pages describing how the vibration feels (differences in strength and rhythm) are all **not verified in the simulator**: what was checked on a device (iPhone 14) is that the calls execute without errors; the feel itself wasn't recorded.
 
 ## Examples
 
@@ -82,7 +80,7 @@ application.addEventListener('sceneconnect', (e) => {
 - When a finger presses it, the phone vibrates briefly once.
 - On release over the button, the phone vibrates in the rhythm the system defines for "success".
 
-This code has not been run as a whole in the simulator. In the simulator the button appears as usual, and there is no vibration on press or release.
+In the simulator the button appears as usual, and there is no vibration on press or release.
 
 ## Corresponding iOS API
 

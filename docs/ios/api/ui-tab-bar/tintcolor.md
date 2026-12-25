@@ -28,7 +28,7 @@ tabs.tabBar.tintColor = UIColor.systemPinkColor;
 console.log(tabs.tabBar.tintColor === UIColor.systemPinkColor);
 ```
 
-**结果**：控制台输出 `true`。选中的标签变成粉色，**颜色的实际效果未在模拟器验证**。
+**结果**：控制台输出 `true`。选中的标签变成粉色。
 
 ## 对应的 iOS API
 

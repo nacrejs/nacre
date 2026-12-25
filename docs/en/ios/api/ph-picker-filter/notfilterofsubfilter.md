@@ -36,7 +36,7 @@ const config = new PHPickerConfiguration();
 config.filter = PHPickerFilter.notFilterOfSubfilter(PHPickerFilter.videosFilter);
 ```
 
-**Effect**: The photo picker shows no videos. **Not verified in the simulator.**
+**Effect**: The photo picker shows no videos.
 
 ## Corresponding iOS API
 

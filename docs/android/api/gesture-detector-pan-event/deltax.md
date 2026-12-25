@@ -33,7 +33,7 @@ detector.addEventListener('pan', (e) => {
 detector.view = track;
 ```
 
-**效果**：`track` 放进页面后，左右拖动，`thumb` 跟着手指横着移动，限制在 0 到 280 dp 之间。屏幕上的样子**未在真机验证**。
+**效果**：`track` 放进页面后，左右拖动，`thumb` 跟着手指横着移动，限制在 0 到 280 dp 之间。
 
 ## 对应的 Android API
 

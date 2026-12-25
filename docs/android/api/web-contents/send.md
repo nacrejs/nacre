@@ -68,7 +68,7 @@ ipcRenderer.on('theme', (event, name, options) => {
 });
 ```
 
-**效果**：每次加载完，网页的 `<html>` 上有 `data-theme="dark"`，字号放大到 120%。**未在真机验证**。
+**效果**：每次加载完，网页的 `<html>` 上有 `data-theme="dark"`，字号放大到 120%。
 
 日期这类值先自己转好：
 

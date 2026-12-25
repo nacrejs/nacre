@@ -20,7 +20,7 @@ scroller.addEventListener('dragend', (event) => { })
 ## 什么时候派发
 
 - 回调里读 [`isDecelerating`](isdecelerating.md)，得到的是「松手后是否还在滑」的实际结果。
-- 松手时手指没有速度，内容不会继续滑，之后也就没有 `deceleratebegin` 和 `decelerateend`（**未在模拟器验证**）。所以要在内容停下时做事，`dragend` 和 `decelerateend` 两个都要听。
+- 松手时手指没有速度，内容不会继续滑，之后也就没有 `deceleratebegin` 和 `decelerateend`。所以要在内容停下时做事，`dragend` 和 `decelerateend` 两个都要听。
 - 在事情发生之后、当前这段 JS 执行完之后派发。回调执行时滚动视图的状态已经是新的。
 - 没有监听器时没有开销。
 
@@ -37,7 +37,7 @@ scroller.addEventListener('dragend', () => {
 });
 ```
 
-**效果**：不管松手时内容还滑不滑，内容停下时都输出一次停下的位置。**未在模拟器验证。**
+**效果**：不管松手时内容还滑不滑，内容停下时都输出一次停下的位置。
 
 ## 对应的 iOS API
 

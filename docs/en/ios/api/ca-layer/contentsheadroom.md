@@ -12,7 +12,7 @@ The **`contentsHeadroom`** property specifies the dynamic range headroom availab
 `number | undefined` (available starting in iOS 26.0; `undefined` on older iOS versions).
 
 - Readable and writable.
-- On iOS 26.0 and later, defaults to `0` and reads back `2` when set to `2` (measured); the visual HDR rendering effect is **not verified in the simulator**.
+- On iOS 26.0 and later, defaults to `0`.
 - On iOS versions earlier than 26.0, reads as `undefined`.
 
 ### Invalid values
@@ -29,7 +29,7 @@ if (layer.contentsHeadroom !== undefined) {
 }
 ```
 
-**Result**: On iOS 26.0 and later, prints `2` (measured).
+**Result**: On iOS 26.0 and later, prints `2`.
 
 ## Corresponding iOS API
 

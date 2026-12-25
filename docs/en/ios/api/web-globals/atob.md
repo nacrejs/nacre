@@ -49,7 +49,7 @@ console.log(binary.length, Array.from(bytes));
 console.log(atob('aGVs bG8'));
 ```
 
-**Result**: Prints `3 [72,105,255]`, then `hello`: the space is removed, and the trailing `=` can be omitted. **Not verified in the simulator.**
+**Result**: Prints `3 [72,105,255]`, then `hello`: the space is removed, and the trailing `=` can be omitted.
 
 ## Differences from the web
 

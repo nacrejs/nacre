@@ -29,8 +29,6 @@ UIAlertAction.actionWithTitle(title, { style })
 | `'cancel'` | 取消。位置由系统安排。一个弹窗最多一个 |
 | `'destructive'` | 标题是红色，表示这个操作会删东西或者不能撤销 |
 
-三种样式在屏幕上的样子**未在模拟器验证**。
-
 ### 返回值
 
 新建的 `UIAlertAction`。每次调用得到一个新的。[`isEnabled`](isenabled.md) 是 `true`。

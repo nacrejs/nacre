@@ -20,7 +20,6 @@ One of these strings:
 - Writable: yes. It can be written at any time; the animator doesn't need to be in an activity.
 - Default: `'restart'`.
 - It only has an effect when [`repeatCount`](repeatcount.md) is greater than 0.
-- What the two values look like when played is **not verified on a device**.
 
 ### Invalid values
 
@@ -40,7 +39,7 @@ breathe.repeatMode = 'reverse';
 console.log(breathe.repeatMode);
 ```
 
-**Result**: The console prints `reverse`. While playing, the value goes back and forth between 0.4 and 1; this is **not verified on a device**.
+**Result**: The console prints `reverse`. While playing, the value goes back and forth between 0.4 and 1.
 
 ## Corresponding Android API
 

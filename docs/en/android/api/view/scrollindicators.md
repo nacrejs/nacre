@@ -23,7 +23,6 @@ An array of strings, each one of these:
 - Readable: yes. The array you read is frozen and can't be modified; it reads back in the order you wrote it.
 - Writable: yes. It can be written while the view is free. To change it, write a new array.
 - Default: `[]`: no edge is drawn.
-- What it looks like on screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -43,7 +42,7 @@ scroller.scrollIndicators = ['top', 'bottom'];
 console.log(scroller.scrollIndicators.join(','));
 ```
 
-**Result**: The console prints `top,bottom`. After `scroller` is put in an activity, there is a thin line on the top edge when there is more content above, and one on the bottom edge when there is more content below. What it looks like on screen is **not verified on a device**.
+**Result**: The console prints `top,bottom`. After `scroller` is put in an activity, there is a thin line on the top edge when there is more content above, and one on the bottom edge when there is more content below.
 
 ## Corresponding Android API
 

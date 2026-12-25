@@ -23,7 +23,7 @@ loadObjectOfClass(aClass)
 
 `Promise`，兑现成取出来的 [`UIImage`](../ui-image.md)。
 
-- **可能要等。** 照片存在 iCloud 上、手机里只有缩略图时，系统先把原图下载下来。要等多久**未在模拟器验证**。
+- **可能要等。** 照片存在 iCloud 上、手机里只有缩略图时，系统先把原图下载下来。
 - **取出来的图没有解码。** 第一次显示时才解码，大图在这一刻会占用界面所在的线程。显示之前调一次 [`prepareForDisplay()`](../ui-image/preparefordisplay.md)。
 - 同一个提供者可以同时取两次，两次都兑现。
 
@@ -58,7 +58,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**效果**：选中一张图，图片解码好之后显示在 `imageView` 里，显示的那一刻界面不停顿。选中的是视频时输出 `取不出图片：NotSupportedError`。从真的选中项上取图**未在模拟器验证**。
+**效果**：选中一张图，图片解码好之后显示在 `imageView` 里，显示的那一刻界面不停顿。选中的是视频时输出 `取不出图片：NotSupportedError`。
 
 ## 对应的 iOS API
 

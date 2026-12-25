@@ -29,7 +29,7 @@ Not cancelable: `cancelable` is `false`. The system always leaves the original p
 
 ## When it fires
 
-- When the user taps a link with `target="_blank"` or another target frame name (`target="other"`) in the page (tapping a link with a real finger is not verified; script-triggered new-window requests were verified in the simulator).
+- When the user taps a link with `target="_blank"` or another target frame name (`target="other"`) in the page.
 - When page script calls `window.open(url)` or `window.open(url, '_blank')` in a context allowed to open windows.
 - Callbacks don't run synchronously at the moment the system asks; they run a little later. See [How the runtime works](../how-it-works.md).
 

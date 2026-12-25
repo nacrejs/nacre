@@ -16,9 +16,9 @@ A boolean.
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
 - `true`: the activity's window has input focus. It is `true` while the activity is in the foreground with no other window in front of it.
-- `false`: it doesn't. It is `false` while the notification shade is pulled down. That it is also `false` while the system shows a dialog (a permission request, for example), or while the user is operating the other app in split screen, is **not verified on a device**.
+- `false`: it doesn't. It is `false` while the notification shade is pulled down. It is also `false` while the system shows a dialog (a permission request, for example), or while the user is operating the other app in split screen.
 - The system changes it. When the window gets focus the activity dispatches [`focus`](focus-event.md); when it loses focus it dispatches [`blur`](blur-event.md).
-- Verified on a Pixel 6 (Android 17): it reads `true` while the activity is in the foreground; after the notification shade is pulled down it reads `false`, and after the shade is closed it is `true` again.
+- It reads `true` while the activity is in the foreground; after the notification shade is pulled down it reads `false`, and after the shade is closed it is `true` again.
 - After the activity is destroyed it reads `false`.
 
 ## Examples

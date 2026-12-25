@@ -27,7 +27,7 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 ## When it fires
 
 - For example, when a gesture recognizer takes over the touch. Gesture recognizers are a separate iOS mechanism for recognizing actions such as swipes and long presses; once one succeeds, it can cancel touches in progress on a view. See [Gesture recognizers](../ui-gesture-recognizer.md). System interruptions such as an incoming call also cancel touches.
-- At most once per touch. **Not verified in the simulator.**
+- At most once per touch.
 - Fired by all controls.
 - A touch ends with exactly one of `touchupinside`, `touchupoutside`, or `touchcancel`. If you changed the appearance on press, restore it in all three.
 
@@ -46,7 +46,7 @@ card.addEventListener('touchupoutside', restore);
 card.addEventListener('touchcancel', restore);
 ```
 
-**Effect**: `card` fades while held down. Whether the finger is lifted normally, lifted after sliding out, or the touch is canceled by the system, `card` returns to fully opaque. **Firing of `touchcancel` is not verified in the simulator.**
+**Effect**: `card` fades while held down. Whether the finger is lifted normally, lifted after sliding out, or the touch is canceled by the system, `card` returns to fully opaque.
 
 ## Corresponding iOS API
 

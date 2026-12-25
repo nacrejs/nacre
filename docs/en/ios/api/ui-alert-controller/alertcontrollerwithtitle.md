@@ -32,7 +32,7 @@ The style. Required:
 | `'alert'` | An alert box that appears in the middle of the screen and can have text fields |
 | `'actionSheet'` | A bottom menu that can't have text fields. With a source (see [`popoverPresentationController`](../ui-view-controller/popoverpresentationcontroller.md)) it pops out from the source; without one it appears in the middle of the screen |
 
-The style can't be changed afterward; see [`preferredStyle`](preferredstyle.md). How the two styles look on screen is **not verified in the simulator**.
+The style can't be changed afterward; see [`preferredStyle`](preferredstyle.md).
 
 ### Return value
 

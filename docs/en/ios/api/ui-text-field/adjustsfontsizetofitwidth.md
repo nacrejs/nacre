@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - The default is `false`.
-- The effect of both values is **not verified in the simulator**.
 - Values of other types are converted to a boolean by truthiness: `0` becomes `false` and `'false'` becomes `true`.
 - There is no change event: only the app's own code changes it.
 
@@ -30,7 +29,7 @@ field.adjustsFontSizeToFitWidth = true;
 field.minimumFontSize = 12;
 ```
 
-**Effect**: When the content does not fit, the font size gradually shrinks, down to 12 pt. **Not verified in the simulator.**
+**Effect**: When the content does not fit, the font size gradually shrinks, down to 12 pt.
 
 ## Corresponding iOS API
 

@@ -24,7 +24,6 @@ An array of strings, whose elements are the values below. An empty array means n
 - The default is an empty array `[]`.
 - Only takes effect on views whose [`translatesAutoresizingMaskIntoConstraints`](translatesautoresizingmaskintoconstraints.md) is `true` (positioned by `frame`), and the superview's [`autoresizesSubviews`](autoresizessubviews.md) must be `true`.
 - Each read returns a new array.
-- The type it reads back as, writing back the original value, and resizing along with the superview are verified in the acceptance tests.
 
 ### Invalid values
 

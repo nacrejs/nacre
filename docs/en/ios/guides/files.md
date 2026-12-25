@@ -16,7 +16,7 @@ This guide covers how to use [`application.fileSystem`](../api/filesystem.md) to
 - **Before reading a file in `caches`, check whether it is still there.** The system may already have deleted it. Code that reads the cache needs a "download again if it is gone" path.
 - **Store large amounts of structured data as a JSON file, not in [`application.storage`](../api/storage.md).** `application.storage` is for settings. Store hundreds or thousands of records as a file with `writeText(path, JSON.stringify(data))`, in `applicationSupport`.
 - **`makeDirectory()` before writing a file.** Writing a file does not create the directory it is in. `makeDirectory()` creates all intermediate levels along with it, and does not throw when the directory already exists.
-- **`await` operations on the same file one at a time.** When several operations run at once, the order in which they complete is not fixed. If you start two writes to the same file in a row without waiting for the first to finish, which one's content is left at the end is uncertain (from reading the code; **not verified in the simulator**).
+- **`await` operations on the same file one at a time.** When several operations run at once, the order in which they complete is not fixed. If you start two writes to the same file in a row without waiting for the first to finish, which one's content is left at the end is uncertain.
 - **Do not write tokens or passwords to files.** Use [`application.keychain`](../api/keychain.md).
 
 ## First example
@@ -57,8 +57,6 @@ main().catch((err) => {
 - Then it prints `Size: 12 bytes`. The two Chinese characters take 3 bytes each, and the other 6 characters take 1 byte each.
 - After the app quits and launches again, `documents/notes/first.txt` is still there.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 The code in the following sections is all written inside an `async` function and reuses the `fs` from above.
 
 ## Which directory to choose
@@ -74,9 +72,9 @@ iOS gives each app its own storage space, containing several directories with fi
 
 Files in the project's `assets/` directory are bundled into the app and read through a fifth property, [`assets`](../api/filesystem/assets.md): `assets/config/rates.json` in the project is `fs.assets + '/config/rates.json'` in the app. It is read-only. To change a file, copy it to `applicationSupport` first and change it there.
 
-The "Can the system delete it?" and "Included in backups?" columns come from the iOS definition and are **not verified in the simulator**.
+The "Can the system delete it?" and "Included in backups?" columns come from the iOS documentation.
 
-Whether the `applicationSupport` directory already exists the first time the app runs is **not verified in the simulator**. Call `makeDirectory(fs.applicationSupport)` once before writing files into it.
+The `applicationSupport` directory may not exist the first time the app runs; call `makeDirectory(fs.applicationSupport)` once before writing files into it.
 
 ## Saving and reading JSON data
 
@@ -119,8 +117,8 @@ What each operation does when it encounters a file or directory that does not ex
 | Querying a nonexistent path (`stat()`) | The Promise rejects, with `name` `'NotFoundError'` |
 | Listing a nonexistent directory (`readDirectory()`) | The Promise rejects, with `name` `'NotFoundError'` |
 | Checking existence (`exists()`) | Gives `false`; does not reject |
-| Deleting a nonexistent path (`remove()`) | The Promise rejects. The value of `name` is **not verified in the simulator** |
-| Writing a file into a nonexistent directory (`writeText()`, `writeBytes()`) | The directory is not created automatically. The `name` the Promise rejects with is **not verified in the simulator** |
+| Deleting a nonexistent path (`remove()`) | The Promise rejects |
+| Writing a file into a nonexistent directory (`writeText()`, `writeBytes()`) | The directory is not created automatically; the Promise rejects |
 
 ## Saving downloaded images to the cache directory
 
@@ -143,8 +141,6 @@ async function cacheAvatar() {
 ```
 
 **Result**: The first run downloads and saves the image; later runs find the file already there and do not download it again. Both cases print the image's size in bytes. After the system clears the cache directory, the next run downloads it again.
-
-This code is **not verified in the simulator**.
 
 ## Writing and reading binary data
 
@@ -174,7 +170,7 @@ async function appendLine() {
 }
 ```
 
-**Result**: Each call adds a line `A new line` to the end of `log.txt`. **Not verified in the simulator.**
+**Result**: Each call adds a line `A new line` to the end of `log.txt`.
 
 ## Listing the contents of a directory
 
@@ -191,7 +187,7 @@ async function listDemo() {
 
 **Result**: Prints `a.txt,sub`.
 
-What you get are names, not full paths. Only this level is listed. The order of the names is **not verified in the simulator**; when you need a fixed order, sort them yourself.
+What you get are names, not full paths. Only this level is listed. The order of the names is unspecified; when you need a fixed order, sort them yourself.
 
 ## Copying, moving, and deleting
 

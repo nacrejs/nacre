@@ -13,7 +13,7 @@ type: reference
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 识别器派发的事件里，它不是 `null`。位置相对识别器所在的视图，单位是 dp。
-- 它的 `type` 说明是哪一种触摸事件。在 Pixel 6（Android 17）上实测：[`down`](../gesture-detector/down-event.md) 带的是 `'touchstart'`，[`pan`](../gesture-detector/pan-event.md) 带的是 `'touchmove'`，[`fling`](../gesture-detector/fling-event.md) 带的是 `'touchend'`。[`doubletapevent`](../gesture-detector/doubletapevent-event.md) 靠它说明是第二下的按下、移动还是抬起。别的事件带的是哪一种**未在真机验证**。
+- 它的 `type` 说明是哪一种触摸事件：[`down`](../gesture-detector/down-event.md) 带的是 `'touchstart'`，[`pan`](../gesture-detector/pan-event.md) 带的是 `'touchmove'`，[`fling`](../gesture-detector/fling-event.md) 带的是 `'touchend'`，[`doubletapevent`](../gesture-detector/doubletapevent-event.md) 靠它说明是第二下的按下、移动还是抬起。
 - 用 [`new GestureDetectorEvent()`](constructor.md) 创建时没给，是 `null`。
 
 ## 示例

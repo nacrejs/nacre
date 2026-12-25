@@ -14,7 +14,7 @@ native: "android.hardware.biometrics.BiometricPrompt#getDescription"
 - 可读：是。读到的是创建时给的 `description` 照 `String()` 转出来的字符串。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认值：`null`。创建时没给，或者给了 `null`、`undefined`，是 `null`。
-- 是 `null` 时对话框上没有这段说明；是字符串时，它显示在标题和副标题下面。**未在真机验证。**
+- 是 `null` 时对话框上没有这段说明；是字符串时，它显示在标题和副标题下面。
 
 ## 示例
 

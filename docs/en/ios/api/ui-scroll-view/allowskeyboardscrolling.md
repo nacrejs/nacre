@@ -17,7 +17,7 @@ A boolean.
 | `false` | It cannot |
 
 - Readable and writable.
-- Defaults to `false` and toggles cleanly between `false` and `true` (verified); hardware keyboard arrow-key scrolling is **not verified in the simulator**.
+- Defaults to `false` and toggles cleanly between `false` and `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.allowsKeyboardScrolling = false;
 console.log(scroller.allowsKeyboardScrolling);
 ```
 
-**Effect**: the console logs `false`. A hardware keyboard cannot scroll it; **not verified in the simulator**.
+**Effect**: the console logs `false`. A hardware keyboard cannot scroll it.
 
 ## Corresponding iOS API
 

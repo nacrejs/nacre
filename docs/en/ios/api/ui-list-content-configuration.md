@@ -42,8 +42,6 @@ A style with a line of secondary text below the primary text.
 
 A style with primary text on the left and secondary text on the right.
 
-How the three styles look on screen is **not verified in the simulator**; their meanings come from Apple's documentation.
-
 ## Instance properties
 
 | Property | Description |

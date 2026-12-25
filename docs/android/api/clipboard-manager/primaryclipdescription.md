@@ -13,7 +13,7 @@ native: "android.content.ClipboardManager#getPrimaryClipDescription"
 
 - 可读：是。剪贴板是空的时读到 `null`。每次读都向系统问一次，得到一个新的 `ClipDescription`。
 - 可写：否。给它赋值抛 `TypeError`。
-- 它不取剪贴板上的内容，所以读它时用户看不到「这个 App 读了剪贴板」的提示。**未在真机验证。**
+- 它不取剪贴板上的内容，所以读它时用户看不到「这个 App 读了剪贴板」的提示。
 - 剪贴板上的内容变了时派发 [`primaryclipchange`](primaryclipchange-event.md)，再读一次得到新的说明。
 
 要判断显不显示「粘贴」按钮，读它就够了：不是 `null`、[`mimeTypes`](../clip-description/mimetypes.md) 里有 `'text/plain'` 或 `'text/html'` 时，剪贴板上有文字。
@@ -37,7 +37,7 @@ update();
 cm.addEventListener('primaryclipchange', update);
 ```
 
-**效果**：剪贴板上有文字时「粘贴」显示出来，剪贴板清空后它不占位置。**未在真机验证。**
+**效果**：剪贴板上有文字时「粘贴」显示出来，剪贴板清空后它不占位置。
 
 ## 对应的 Android API
 

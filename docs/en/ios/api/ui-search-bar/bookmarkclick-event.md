@@ -20,7 +20,7 @@ search.addEventListener('bookmarkclick', (event) => { })
 ## When it fires
 
 - The bookmark button exists only when [`showsBookmarkButton`](showsbookmarkbutton.md) is `true`.
-- It needs a real tap to fire and is **not verified in the simulator**.
+- It needs a real tap to fire.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples
@@ -31,7 +31,7 @@ search.showsBookmarkButton = true;
 search.addEventListener('bookmarkclick', () => console.log('open bookmarks'));
 ```
 
-**Effect**: Tapping the bookmark button prints `open bookmarks` to the console. **Not verified in the simulator.**
+**Effect**: Tapping the bookmark button prints `open bookmarks` to the console.
 
 ## Corresponding iOS API
 

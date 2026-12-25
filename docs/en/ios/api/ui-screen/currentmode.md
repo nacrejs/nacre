@@ -13,7 +13,7 @@ A [`UIScreenMode`](../ui-screen-mode.md) or `null`.
 
 - Readable and writable.
 - On the iPhone Air simulator (iOS 27.2) it reads a `UIScreenMode` whose [`size`](../ui-screen-mode/size.md) is the same as [`nativeBounds`](nativebounds.md).
-- Writing it changes the resolution of an external display, with the value chosen from [`availableModes`](availablemodes.md). The phone's own screen has only one mode, so there is nothing to switch to. The effect of writing is **not verified in the simulator**.
+- Writing it changes the resolution of an external display, with the value chosen from [`availableModes`](availablemodes.md). The phone's own screen has only one mode, so there is nothing to switch to.
 - The [`modechange`](modechange-event.md) event fires when it changes.
 
 ### Invalid values

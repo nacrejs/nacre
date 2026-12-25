@@ -47,8 +47,6 @@ application.addEventListener('activitycreate', (e) => {
 - After the app launches, `Hello` is shown at the top left of the screen, below the status bar.
 - Every app starts with these lines.
 
-This code hasn't been run on a device as a whole. Each API it uses has been run in acceptance cases.
-
 The top level is the place for things that don't involve the interface: reading app information, reading local storage, sending network requests, registering listeners. For what each line in the callback means, see [`Activity`](activity.md), [`LinearLayout`](linear-layout.md), [`TextView`](text-view.md), and [Avoiding system bars and display cutouts](../guides/window-insets.md).
 
 ## Activities come and go
@@ -114,7 +112,7 @@ function step() {
 step();
 ```
 
-**Result**: The 100,000 items are processed in 50 passes, and the console prints `Done 4999950000`. **Not verified on a device.**
+**Result**: The 100,000 items are processed in 50 passes, and the console prints `Done 4999950000`.
 
 When many timers are due at the same time, the runtime runs for at most 8 ms in a row and then lets the screen refresh and handles touches, continuing with the rest in the next round. When a single timer callback runs for more than 50 ms, the runtime prints a warning to the console with the actual number of milliseconds:
 

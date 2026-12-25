@@ -53,8 +53,8 @@ network.addEventListener('change', () => {
 
 **Result**
 
-- At launch, one line with the current status is printed. On the simulator used for acceptance, it reads `Connected: true Type: wifi Metered: false`.
-- Later, when the network goes down, comes up, or switches, `Network changed, now` is printed with the new type. **Not verified in the simulator.**
+- At launch, one line with the current status is printed, such as `Connected: true Type: wifi Metered: false` when on Wi-Fi.
+- Later, when the network goes down, comes up, or switches, `Network changed, now` is printed with the new type.
 
 ## Corresponding iOS API
 

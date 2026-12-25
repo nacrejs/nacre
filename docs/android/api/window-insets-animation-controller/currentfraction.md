@@ -22,7 +22,7 @@ ctrl.setInsetsAndAlpha(ctrl.shownStateInsets, 1, 0.25);
 console.log(ctrl.currentFraction);
 ```
 
-**结果**：输出 `0.25`。**未在真机验证。**
+**结果**：输出 `0.25`。
 
 ## 对应的 Android API
 

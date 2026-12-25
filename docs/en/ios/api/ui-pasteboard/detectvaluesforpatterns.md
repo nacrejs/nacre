@@ -56,7 +56,7 @@ Thrown on the calling line; they do not become a rejected Promise. The same as f
 
 - It fetches the content. When the content comes from another app, a system prompt appears, and the Promise does not fulfill until the user responds. See [The system prompt when reading](../ui-pasteboard.md#the-system-prompt-when-reading). To know only whether the text looks like something, use [`detectPatternsForPatterns()`](detectpatternsforpatterns.md).
 - Pattern detection is only supported on [`generalPasteboard`](generalpasteboard.md); calling it on a named pasteboard created by the app rejects with `NSError`.
-- What can be recognized is decided by the system and depends on the language and how the text is written. These were recognized in the acceptance tests: `https://example.com/x` as a link, `someone@example.com` as an email address, `$12.50` as 12.5 US dollars, `1 Infinite Loop, Cupertino, CA 95014` as an address, `July 4, 2027 at 3pm` as a date and time, and `42` as the number 42.
+- What can be recognized is decided by the system and depends on the language and how the text is written. For example, `https://example.com/x` is recognized as a link, `someone@example.com` as an email address, `$12.50` as 12.5 US dollars, `1 Infinite Loop, Cupertino, CA 95014` as an address, `July 4, 2027 at 3pm` as a date and time, and `42` as the number 42.
 
 ## Examples
 

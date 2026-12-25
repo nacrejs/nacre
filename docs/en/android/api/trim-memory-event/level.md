@@ -25,7 +25,7 @@ A string, one of these seven:
 - The name is the Java constant without the `TRIM_MEMORY_` prefix, in camel case.
 - For a level the system adds later, it is reported as the lower of the two constants it falls between.
 - Measured on a Pixel 6 (Android 17): when the app opens the browser and none of its own UI is visible, it is `'uiHidden'`; after back closes the last activity, it is `'background'`.
-- From Android 14, the system generally sends only `'uiHidden'` and `'background'`; the other levels can be sent only with `adb shell am send-trim-memory` on the computer. **Not verified on a device.**
+- From Android 14, the system generally sends only `'uiHidden'` and `'background'`; the other levels can be sent only with `adb shell am send-trim-memory` on the computer.
 
 ## Examples
 

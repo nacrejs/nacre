@@ -13,7 +13,7 @@ A [`ClipDescription`](../clip-description.md), or `null`.
 
 - Readable: yes. It reads `null` when the clipboard is empty. Every read asks the system and gives a new `ClipDescription`.
 - Writable: no. Assigning to it throws `TypeError`.
-- It doesn't fetch the content on the clipboard, so reading it doesn't show the user the notice that this app read the clipboard. **Not verified on a device.**
+- It doesn't fetch the content on the clipboard, so reading it doesn't show the user the notice that this app read the clipboard.
 - When the content on the clipboard changes, [`primaryclipchange`](primaryclipchange-event.md) is dispatched; read it again to get the new description.
 
 To decide whether to show a "Paste" button, reading it is enough: when it isn't `null` and [`mimeTypes`](../clip-description/mimetypes.md) contains `'text/plain'` or `'text/html'`, there is text on the clipboard.
@@ -37,7 +37,7 @@ update();
 cm.addEventListener('primaryclipchange', update);
 ```
 
-**Effect**: "Paste" is shown while the clipboard has text; after the clipboard is cleared it takes up no space. **Not verified on a device.**
+**Effect**: "Paste" is shown while the clipboard has text; after the clipboard is cleared it takes up no space.
 
 ## Corresponding Android API
 

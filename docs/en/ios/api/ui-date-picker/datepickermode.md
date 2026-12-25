@@ -22,7 +22,6 @@ A string, one of these five:
 - Readable and writable.
 - The default is `'dateAndTime'`.
 - Before switching to `'countDownTimer'` or `'yearAndMonth'`, [`preferredDatePickerStyle`](preferreddatepickerstyle.md) must be `'wheels'` or `'automatic'`. When it is `'automatic'`, the actual style automatically becomes `'wheels'`.
-- How each mode looks on screen is **not verified in the simulator**.
 
 ### Invalid values
 

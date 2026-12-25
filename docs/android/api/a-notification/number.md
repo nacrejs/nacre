@@ -14,7 +14,7 @@ native: "android.app.Notification.Builder#setNumber"
 - 可读：是。读回构造时写的值：照 `Number()` 转换、向零取整之后的。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `0`。
-- 显示在哪里、怎么显示，看桌面程序。**未在真机验证。**
+- 显示在哪里、怎么显示，看桌面程序。
 
 ### 写错时
 

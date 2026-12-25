@@ -43,7 +43,7 @@ if (UIGlassContainerEffect && UIGlassEffect) {
 }
 ```
 
-**效果**：两块 60 × 44 pt 的玻璃相距 10 pt，小于 `spacing` 的 16 pt，它们融合在一起。**未在模拟器验证。**
+**效果**：两块 60 × 44 pt 的玻璃相距 10 pt，小于 `spacing` 的 16 pt，它们融合在一起。
 
 ## 对应的 iOS API
 

@@ -58,7 +58,6 @@ A new `Request`.
 ## Description
 
 - Passing a `Request` to `fetch()` doesn't make its [`bodyUsed`](bodyused.md) `true`.
-- Passing the same `Request` with a body to `fetch()` more than once is **not verified on a device**.
 
 ## Examples
 
@@ -77,7 +76,7 @@ console.log(put.method, put.url);
 ## Differences from the web
 
 - `init` has no `mode`, `credentials`, `cache`, or `redirect`; writing them has no effect.
-- All method names are converted to uppercase. The web converts only standard method names. **From the code; not verified on a device.**
+- All method names are converted to uppercase. The web converts only standard method names.
 
 ## See also
 

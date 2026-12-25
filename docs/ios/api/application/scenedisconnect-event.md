@@ -28,7 +28,6 @@ application.addEventListener('scenedisconnect', (event) => { })
 - App 进入后台后，系统为了回收内存可以销毁场景；在 iPad 上，用户也可以从多任务界面关掉 App 的某个窗口。
 - 派发时这个场景已经从 [`application.scenes`](scenes.md) 里移除。
 - 销毁之后，没有被 App 保存的窗口、页面和视图一起被回收。用户回到 App 时，系统创建新的场景，再派发 [`sceneconnect`](sceneconnect-event.md)。
-- 这个事件的派发**未在模拟器验证**：验收过程中系统没有销毁过场景。
 
 ## 示例
 
@@ -49,7 +48,7 @@ application.addEventListener('scenedisconnect', (e) => {
 });
 ```
 
-**效果**：场景接入时把它的导航控制器记进表里，场景被销毁时删掉，表里不留下已经销毁的场景。**未在模拟器验证。**
+**效果**：场景接入时把它的导航控制器记进表里，场景被销毁时删掉，表里不留下已经销毁的场景。
 
 ## 对应的 iOS API
 

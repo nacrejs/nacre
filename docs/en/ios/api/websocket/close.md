@@ -58,7 +58,7 @@ ws.addEventListener('close', (e) => {
 
 ## Differences from the web
 
-Browsers restrict `code`: only `1000` or `3000` to `4999` are accepted; anything else throws `InvalidAccessError`. Here the range is not checked, and any integer is passed to the system to send. How the server handles a code outside that range is **not verified in the simulator**.
+Browsers restrict `code`: only `1000` or `3000` to `4999` are accepted; anything else throws `InvalidAccessError`. Here the range is not checked, and any integer is passed to the system to send; how the server handles a code outside that range is up to the server.
 
 ## See also
 

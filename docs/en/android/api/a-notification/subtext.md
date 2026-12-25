@@ -14,7 +14,6 @@ A string, or `null`.
 - Readable: yes. Reads back the value written in the constructor; other values were converted to strings with `String()`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: not shown.
-- Where it shows and how it looks is **not verified on a device**.
 
 ## Examples
 

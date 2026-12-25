@@ -42,7 +42,7 @@ placeholder.layout = { width: 80, height: 80 };
 placeholder.drawable = new ColorDrawable('#eeeeee');
 ```
 
-**效果**：放进页面后是一块 80 × 80 dp 的浅灰色，图片下载好之前可以先这样占位。**未在真机验证。**
+**效果**：放进页面后是一块 80 × 80 dp 的浅灰色，图片下载好之前可以先这样占位。
 
 ## 对应的 Android API
 

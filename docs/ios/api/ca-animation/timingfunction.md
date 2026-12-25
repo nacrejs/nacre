@@ -27,7 +27,7 @@ move.duration = 0.6;
 move.timingFunction = CAMediaTimingFunction.functionWithName('easeOut');
 ```
 
-**效果**：加到图层上之后，图层开始时移动得快，接近终点时慢下来。**未在模拟器验证。**
+**效果**：加到图层上之后，图层开始时移动得快，接近终点时慢下来。
 
 ## 对应的 iOS API
 

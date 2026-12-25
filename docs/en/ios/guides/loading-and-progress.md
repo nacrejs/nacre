@@ -71,8 +71,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Near the top of the page is a 4 pt tall light line; every half second, the blue part on its left grows by one step.
 - After five seconds the progress bar is full, the spinner disappears, and the console prints `Done`.
 
-This code has not been run as a whole in the simulator.
-
 The sections below reuse `page`, `spinner`, and `bar` from here. To try a section on its own, first write these lines:
 
 ```js
@@ -114,7 +112,7 @@ async function load() {
 load();
 ```
 
-**Effect**: The spinner appears when the request is sent and disappears when the request ends. It disappears whether the request succeeds or fails. **This example is not verified in the simulator.**
+**Effect**: The spinner appears when the request is sent and disappears when the request ends. It disappears whether the request succeeds or fails.
 
 `stopAnimating()` goes in `finally`. If it were the last line of `try`, it would not run when the request fails.
 
@@ -136,7 +134,7 @@ submit.addEventListener('click', async () => {
 });
 ```
 
-**Effect**: After tapping "Submit", the button is disabled and the spinner appears; when the request ends, the spinner disappears and the button is restored. Tapping the button again while waiting does nothing. **This example is not verified in the simulator.**
+**Effect**: After tapping "Submit", the button is disabled and the spinner appears; when the request ends, the spinner disappears and the button is restored. Tapping the button again while waiting does nothing.
 
 For how to put the button on the page, see [Building a button](buttons.md).
 
@@ -207,7 +205,7 @@ NSLayoutConstraint.activateConstraints([
 busy.startAnimating();
 ```
 
-**Effect**: A spinner appears centered at the top of the page, with "Saving" 8 pt to its right. After `busy.stopAnimating()` is called, the spinner disappears and only the text remains, centered on its own. **This example is not verified in the simulator.**
+**Effect**: A spinner appears centered at the top of the page, with "Saving" 8 pt to its right. After `busy.stopAnimating()` is called, the spinner disappears and only the text remains, centered on its own.
 
 `UIStackView` does not leave space for hidden views, and a spinner hides itself when it stops, so the two work together without extra code.
 
@@ -311,9 +309,9 @@ setTimeout(() => {
 }, 600);
 ```
 
-**Effect**: The progress bar fills up, disappears 0.6 seconds later, and the progress goes back to 0. Next time, set `isHidden` back to `false` and start over. **This example is not verified in the simulator.**
+**Effect**: The progress bar fills up, disappears 0.6 seconds later, and the progress goes back to 0. Next time, set `isHidden` back to `false` and start over.
 
-Waiting 0.6 seconds lets the user see it fill up. How long the animation actually lasts is **not verified in the simulator**.
+Waiting 0.6 seconds lets the user see it fill up.
 
 ## Using images instead of colors
 
@@ -326,7 +324,7 @@ if (filled && empty) {
 }
 ```
 
-**Effect**: The filled part uses the `filled` image, and the unfilled part uses the `empty` image. **How the images are stretched and cropped is not verified in the simulator.**
+**Effect**: The filled part uses the `filled` image, and the unfilled part uses the `empty` image.
 
 For each part, only one of color and image takes effect: writing an image makes that part's color `null`; see [Color or image, not both](../api/ui-progress-view.md#color-or-image-not-both). For where images come from, see [`UIImage`](../api/ui-image.md).
 

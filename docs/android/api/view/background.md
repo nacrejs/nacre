@@ -39,7 +39,7 @@ box.background = fill;
 console.log(box.background === fill);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，`box` 是一块 `#336699` 的蓝色。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，`box` 是一块 `#336699` 的蓝色。
 
 ```js
 const card = new GradientDrawable();
@@ -54,7 +54,7 @@ second.background = card;
 card.color = '#f5f5f5';
 ```
 
-**效果**：放进页面后，两段文字的背景都是 12 dp 圆角的浅灰色。最后一行改了 `card` 的颜色，两个视图都跟着变。**未在真机验证。**
+**效果**：放进页面后，两段文字的背景都是 12 dp 圆角的浅灰色。最后一行改了 `card` 的颜色，两个视图都跟着变。
 
 ## 对应的 Android API
 

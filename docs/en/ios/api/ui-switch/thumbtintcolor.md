@@ -29,7 +29,7 @@ const sw = new UISwitch();
 sw.thumbTintColor = UIColor.systemYellowColor;
 ```
 
-**Effect**: The thumb is yellow. **Not verified in the simulator.**
+**Effect**: The thumb is yellow.
 
 ## Corresponding iOS API
 

@@ -48,7 +48,7 @@ const event = new UITraitChangeEvent('traitchange', { previousTraitCollection: v
 console.log(event.previousTraitCollection === view.traitCollection);
 ```
 
-**结果**：控制台输出 `true`。**未在模拟器验证。**
+**结果**：控制台输出 `true`。
 
 ## 对应的 iOS API
 

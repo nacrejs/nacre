@@ -50,8 +50,6 @@ What the two points mean for each [`type`](ca-gradient-layer/type.md):
 | `'radial'` | Colors change outward from the center of a circle | Center of the circle | Determines the circle's size |
 | `'conic'` | Colors change in a full turn around the center | Center | Determines the starting angle |
 
-How `'radial'` and `'conic'` look when drawn is **not verified in the simulator**.
-
 ## Examples
 
 ### Gradient from top left to bottom right

@@ -79,7 +79,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**Result**: Prints `3 4 true`. The array in the copy is a different array, and the `Date` is still a `Date`. **Not verified on a device.**
+**Result**: Prints `3 4 true`. The array in the copy is a different array, and the `Date` is still a `Date`.
 
 ## Differences from the web
 

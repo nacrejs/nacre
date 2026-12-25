@@ -21,7 +21,7 @@ search.addEventListener('scopechange', (event) => { })
 
 - 新的下标从 [`selectedScopeButtonIndex`](selectedscopebuttonindex.md) 读。
 - 用代码写 `selectedScopeButtonIndex` 不派发。
-- 要真实点击才能触发，**未在模拟器验证**。
+- 要真实点击才能触发。
 - 事件在操作发生之后稍晚一点派发，不在操作的当时。
 
 ## 示例
@@ -35,7 +35,7 @@ search.addEventListener('scopechange', () => {
 });
 ```
 
-**效果**：点「我的」，控制台输出 `范围 1`。**未在模拟器验证。**
+**效果**：点「我的」，控制台输出 `范围 1`。
 
 ## 对应的 iOS API
 

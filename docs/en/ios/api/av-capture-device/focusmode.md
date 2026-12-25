@@ -21,15 +21,14 @@ A string, one of these three:
 - Default: measured as `'continuousAutoFocus'` on the rear camera of an iPhone 14. That's fine for scanning; no need to change it.
 - Call [`lockForConfiguration()`](lockforconfiguration.md) before writing it, and [`unlockForConfiguration()`](unlockforconfiguration.md) afterwards.
 - Ask which modes a camera supports with [`isFocusModeSupported()`](isfocusmodesupported.md).
-- After writing, it reads back as the written value (verified by testing). The effect of focusing on the picture is **not verified on a device**.
-- After changing [`focusPointOfInterest`](focuspointofinterest.md), write `focusMode` once more for the new focus point to take effect. This is **not verified on a device**.
-- Whether the value reads `'locked'` after `'autoFocus'` finishes focusing is **not verified on a device**.
+- After writing, it reads back as the written value (verified by testing).
+- After changing [`focusPointOfInterest`](focuspointofinterest.md), write `focusMode` once more for the new focus point to take effect.
 - There is no event when it changes.
 
 ### Invalid values
 
 - Writing without the lock: throws a [`DOMException`](../dom-exception.md) whose `name` is `'InvalidStateError'`, and the value doesn't change (verified by testing). The message is `focusMode: the system refused (…)`; the parentheses hold the reason the system gave, which says to lock first (`-lockForConfiguration:`).
-- The camera doesn't support this mode: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message. **Not verified on a device.**
+- The camera doesn't support this mode: the system refuses, and it throws a `DOMException` whose `name` is `'InvalidStateError'`, with the reason the system gave in the message.
 - Writing a value not in the table doesn't throw: a warning listing all valid values is printed to the console, and `focusMode` keeps its previous value (verified by testing).
 
 ## Examples

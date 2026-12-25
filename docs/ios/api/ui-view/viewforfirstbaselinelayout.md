@@ -13,7 +13,6 @@ native: UIView.viewForFirstBaselineLayout
 
 - 只读。给它赋值抛 `TypeError`。
 - 普通视图返回它自己。
-- 读出来的类型在验收用例里核对过。
 - ObjC 里子类覆写它来指定用哪个子视图的基线，这里只能读，不能指定。
 
 ## 示例

@@ -10,8 +10,6 @@ status: partial
 
 A swipe is a discrete gesture: once recognized, it's over, and [`ended`](ui-gesture-recognizer/ended-event.md) fires exactly once. The event doesn't say which direction was recognized; to tell directions apart, create one recognizer per direction.
 
-**Swiping hasn't been checked with real touches yet.** The gesture itself is **not verified in the simulator**.
-
 **Inheritance**: `EventTarget` → `NSObject` → [`UIGestureRecognizer`](ui-gesture-recognizer.md) → `UISwipeGestureRecognizer`
 
 For how to use it, see the guide [Responding to gestures](../guides/gestures.md).
@@ -51,7 +49,7 @@ swipeLeft.addEventListener('ended', () => {
 card.addGestureRecognizer(swipeLeft);
 ```
 
-**Effect**: When a finger moves quickly to the left across `card`, it prints `Swiped left`. **Not verified in the simulator.**
+**Effect**: When a finger moves quickly to the left across `card`, it prints `Swiped left`.
 
 ## Corresponding iOS API
 

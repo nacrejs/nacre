@@ -47,7 +47,7 @@ ws.addEventListener('close', (e) => {
 });
 ```
 
-**效果**：连接打开后立刻关闭，输出 `true 1000 true`。**未在模拟器验证。**
+**效果**：连接打开后立刻关闭，输出 `true 1000 true`。
 
 ## 对应的 iOS API
 

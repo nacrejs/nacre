@@ -48,8 +48,6 @@ new Intl.DateTimeFormat(locales, options)
 | `numberingSystem` | `'latn'`、`'arab'` 等 | 用哪一套数字 |
 | `localeMatcher`、`formatMatcher` | 标准规定的取值 | 只检查取值，不影响结果 |
 
-表里的例子中，`weekday: 'long'` 的 `Monday` 和 `timeZoneName: 'short'` 的 `EST` 在验收用例里有断言，其余**未在真机验证**。
-
 - 没有给任何字段、也没有给样式时，按 `year`、`month`、`day` 都是 `'numeric'` 处理。
 - **`'numeric'` 不保证是一位，`'2-digit'` 保证是两位。** 小时的 `'numeric'` 尤其如此：`zh-CN` 下「`hour: 'numeric'` 加 `minute: '2-digit'`」是 `3:04`，「`hour: 'numeric'` 加 `minute: 'numeric'`」是 `03:04`。这是系统的地区数据决定的。要固定两位，写 `'2-digit'`。
 - 分和秒写 `'numeric'` 时，和别的字段一起出现仍然是两位（`3:04`），单独出现才是一位。
@@ -95,7 +93,7 @@ console.log(new Intl.DateTimeFormat('zh-CN', {
 }).format(moment));
 ```
 
-**结果**：控制台输出 `1月5日`。**未在真机验证。**
+**结果**：控制台输出 `1月5日`。
 
 ### 不合法的时区
 

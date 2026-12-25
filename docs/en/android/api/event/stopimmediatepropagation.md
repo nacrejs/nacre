@@ -38,7 +38,7 @@ application.addEventListener('ping', () => {
 application.dispatchEvent(new Event('ping'));
 ```
 
-**Result**: Prints only `First`. **Not verified on a device.**
+**Result**: Prints only `First`.
 
 ## See also
 

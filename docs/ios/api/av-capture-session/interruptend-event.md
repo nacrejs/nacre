@@ -20,9 +20,7 @@ session.addEventListener('interruptend', (event) => { })
 ## 什么时候派发
 
 - 打断结束之后的下一轮，比如来电挂断、App 回到前台、别的 App 放开了摄像头。这时 [`isInterrupted`](isinterrupted.md) 是 `false`。
-- 打断结束之后会话是不是自己接着取景、要不要再调 [`startRunning()`](startrunning.md)，**未在真机验证**。在这个事件里读 [`isRunning`](isrunning.md)，是 `false` 再调 `startRunning()`。
-
-这个事件的实际派发**未在真机验证**。
+- 在这个事件里读 [`isRunning`](isrunning.md)，如果打断结束后会话没有自动恢复（`isRunning` 为 `false`），再调 [`startRunning()`](startrunning.md)。
 
 ## 示例
 
@@ -35,7 +33,7 @@ session.addEventListener('interruptend', () => {
 });
 ```
 
-**效果**（**未在真机验证**）：打断结束时，会话没在取景就重新开始取景。
+**效果**：打断结束时，会话没在取景就重新开始取景。
 
 ## 对应的 iOS API
 

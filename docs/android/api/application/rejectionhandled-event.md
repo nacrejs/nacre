@@ -31,7 +31,7 @@ application.addEventListener('rejectionhandled', (event) => { })
 - 一个 Promise 只派发一次。后来再挂更多处理函数，不再派发。
 - `unhandledrejection` 的监听器调没调 `preventDefault()`，都会派发。
 - 在派发 `unhandledrejection` 之前就挂上了处理函数的，两个事件都不派发。在 `unhandledrejection` 的监听器里挂处理函数的，也不派发 `rejectionhandled`。
-- 一直没有处理的 Promise，运行时不替它留着：不再被代码引用时会被回收，不会因为上报过而一直占着内存。**未在真机验证。**
+- 一直没有处理的 Promise，运行时不替它留着：不再被代码引用时会被回收，不会因为上报过而一直占着内存。
 
 ## 示例
 

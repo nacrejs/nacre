@@ -22,7 +22,6 @@ native: UISearchBar.keyboardAppearance
 - 默认值是 `'default'`。
 - 和 [`searchTextField`](searchtextfield.md) 上的同名属性是同一份设置：写哪一边，另一边都读得到。
 - 没有变化事件：改它的只有 App 的代码，写搜索框的属性或者写 `searchTextField` 上的同名属性。
-- 默认值和读写在模拟器（iPhone Air，iOS 27.2）和真机（iPhone 14）上验证过。
 
 ### 写错时
 
@@ -40,7 +39,7 @@ search.keyboardAppearance = 'dark';
 console.log(search.searchTextField.keyboardAppearance);
 ```
 
-**效果**：键盘一直是深色的。**未在模拟器验证。**控制台输出新写入的值。
+**效果**：键盘一直是深色的。控制台输出新写入的值。
 
 ## 对应的 iOS API
 

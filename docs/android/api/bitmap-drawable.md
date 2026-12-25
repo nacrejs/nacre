@@ -60,9 +60,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**效果**：解码完成后，页面上 96 × 96 dp 的视图里显示 `logo.png`，保持宽高比缩放到正好放进视图。缩放在屏幕上的样子**未在真机验证**。
-
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里运行过。
+**效果**：解码完成后，页面上 96 × 96 dp 的视图里显示 `logo.png`，保持宽高比缩放到正好放进视图。
 
 ### 平铺成背景
 
@@ -77,7 +75,7 @@ const panel = new LinearLayout();
 panel.background = pattern;
 ```
 
-**效果**：`panel` 放进页面后，`pattern.png` 按每个像素 1 dp 的大小铺满整个背景。**未在真机验证。**
+**效果**：`panel` 放进页面后，`pattern.png` 按每个像素 1 dp 的大小铺满整个背景。
 
 ## 对应的 Android API
 

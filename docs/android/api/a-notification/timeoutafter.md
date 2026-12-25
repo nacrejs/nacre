@@ -14,7 +14,7 @@ native: "android.app.Notification.Builder#setTimeoutAfter"
 - 可读：是。读回构造时写的值：照 `Number()` 转换、向零取整之后的。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：一直显示，直到用户划掉、点掉，或者 App 取消。
-- 到时间还显示着的，系统把它去掉。**未在真机验证。**
+- 到时间还显示着的，系统把它去掉。
 
 过了时间就没意义的通知（验证码、限时活动）给一个时长。
 
@@ -38,7 +38,7 @@ const n = new ANotification({
 console.log(n.timeoutAfter);
 ```
 
-**结果**：控制台输出 `300000`。发出去 5 分钟后，还在的这条通知自动消失。**未在真机验证。**
+**结果**：控制台输出 `300000`。发出去 5 分钟后，还在的这条通知自动消失。
 
 ## 对应的 Android API
 

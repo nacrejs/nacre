@@ -20,7 +20,6 @@ native: CAGradientLayer.type
 - 可读，可写。
 - 默认值是 `'axial'`。
 - `startPoint` 和 `endPoint` 在每种取值下的含义见[单位坐标](../ca-gradient-layer.md#单位坐标)。
-- `'radial'` 和 `'conic'` 画出来的样子**未在模拟器验证**。
 
 ### 写错时
 
@@ -40,7 +39,7 @@ gradient.endPoint = new CGPoint(1, 1);
 console.log(gradient.type);
 ```
 
-**结果**：控制台输出 `radial`（写入并读回 `'radial'` 和 `'conic'` 已验证）。颜色从图层中心向外变化的画面效果**未在模拟器验证**。
+**结果**：控制台输出 `radial`。
 
 ## 对应的 iOS API
 

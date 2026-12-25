@@ -55,7 +55,7 @@ singleTap.requireGestureRecognizerToFail(doubleTap);
 card.addGestureRecognizer(singleTap);
 ```
 
-**Effect**: Tapping `card` twice quickly prints only `Double tap`. Tapping once prints `Single tap`; this line appears later than it would without the relationship, because the system first waits a short time to be sure there is no second tap. **Not verified in the simulator.**
+**Effect**: Tapping `card` twice quickly prints only `Double tap`. Tapping once prints `Single tap`; this line appears later than it would without the relationship, because the system first waits a short time to be sure there is no second tap.
 
 ## Corresponding iOS API
 

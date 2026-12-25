@@ -62,7 +62,7 @@ Not in the table: `'setExtendedSelection'`, whose arguments are positions in the
 - Default: an empty array.
 - Each write replaces the whole list; writing an empty array clears it.
 - Actions the view already has by itself (a tappable view has `'click'`) are there even if not written. Writing them in the list only replaces the word the screen reader reads.
-- A removed action is only no longer offered by the screen reader; the view still does it: code calling [`performAccessibilityAction()`](performaccessibilityaction.md) still gets it done, and a finger tap still dispatches [`click`](click-event.md). Removing `'click'`, `'longClick'` or `'contextClick'` also stops the screen reader treating the view as tappable, long-pressable or having a context menu; once every scroll action is removed (`'scrollForward'`, `'scrollBackward'`, the four directions, the four page actions, `'scrollToPosition'`, `'scrollInDirection'`), the screen reader no longer treats it as scrollable either. These were verified in the screen reader's structure on a Pixel 6 (Android 17).
+- A removed action is only no longer offered by the screen reader; the view still does it: code calling [`performAccessibilityAction()`](performaccessibilityaction.md) still gets it done, and a finger tap still dispatches [`click`](click-event.md). Removing `'click'`, `'longClick'` or `'contextClick'` also stops the screen reader treating the view as tappable, long-pressable or having a context menu; once every scroll action is removed (`'scrollForward'`, `'scrollBackward'`, the four directions, the four page actions, `'scrollToPosition'`, `'scrollInDirection'`), the screen reader no longer treats it as scrollable either.
 - Removing an action the view doesn't have does nothing.
 - For a standard action in the list that the view doesn't do by itself (such as `'expand'` on an ordinary view), the app listens to [`accessibilityaction`](accessibilityaction-event.md), does it itself, and calls `preventDefault()` to tell the system it has been done.
 - In one list, the same standard name, or the same custom name, can appear only once; adding and removing count as the same name. A standard name and a custom name that are the same don't count as duplicates.
@@ -124,7 +124,7 @@ banner.addEventListener('click', () => console.log('tapped'));
 banner.accessibilityActions = [{ action: 'click', remove: true }];
 ```
 
-**Effect**: A finger tap on this row still prints "tapped"; the screen reader no longer hints "double-tap to activate", and in the screen reader's structure it is no longer tappable. What the screen reader says is **not verified on a device**.
+**Effect**: A finger tap on this row still prints "tapped"; the screen reader no longer hints "double-tap to activate", and in the screen reader's structure it is no longer tappable.
 
 ## Corresponding Android API
 

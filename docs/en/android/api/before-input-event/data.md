@@ -15,7 +15,7 @@ A string.
 - When one character is typed, it is that character.
 - For a deletion it is the empty string `''`.
 - When the input method puts several characters in at once, it is those characters. On a Pixel 6 (Android 17) typing pinyin with Gboard, after the user picks characters they are put into the text field all at once, and `data` is the characters picked.
-- For a paste it is the whole pasted content. **Not verified on a device.**
+- For a paste it is the whole pasted content.
 - When the text field has [`maxLength`](../edit-text/maxlength.md) set, `data` is the whole text before it is truncated.
 - When created with [`new`](constructor.md) and not given, it is the empty string.
 

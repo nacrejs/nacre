@@ -37,7 +37,7 @@ Same as the [constructor](constructor.md#exceptions) rules for `locales` and `lo
 console.log(JSON.stringify(Intl.PluralRules.supportedLocalesOf(['zh-CN', 'xx', 'en-us'])));
 ```
 
-**Result**: the console outputs `["zh-CN","en-US"]`. **Not verified on a physical device.**
+**Result**: the console outputs `["zh-CN","en-US"]`.
 
 ## See also
 

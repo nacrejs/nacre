@@ -14,7 +14,7 @@ native: "android.location.Location#getElapsedRealtimeUncertaintyNanos"
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
 - 位置建好之后不变。
-- 系统给的位置：由定位来源给出，置信度 68%，见[精度](../a-location.md#精度)。哪些来源会给出、给出的值多大，**未在真机验证**。
+- 系统给的位置：由定位来源给出，置信度 68%，见[精度](../a-location.md#精度)。
 - 用 [`new ALocation()`](constructor.md) 建的：是 `init.elapsedRealtimeUncertainty`，没给是 `null`。
 
 ## 示例

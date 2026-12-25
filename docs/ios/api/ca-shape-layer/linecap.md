@@ -19,7 +19,6 @@ native: CAShapeLayer.lineCap
 
 - 可读，可写。
 - 默认值是 `'butt'`。
-- 画出来的样子**未在模拟器验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ shape.lineWidth = 8;
 shape.lineCap = 'round';
 ```
 
-**效果**：线的两端是圆头。**未在模拟器验证。**
+**效果**：线的两端是圆头。
 
 ## 对应的 iOS API
 

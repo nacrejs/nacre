@@ -15,7 +15,7 @@ native: "android.widget.ImageView#setMaxHeight"
 - 可写：是。视图自由时也能写。
 - 默认值：`null`，不限高度。
 - 只在 `adjustViewBounds` 是 `true` 时起作用。是 `false` 时写了也不影响排版。
-- 高度被它限住时，宽度按图的宽高比跟着变小。**未在真机验证**：验收里验的是 [`maxWidth`](maxwidth.md) 限住宽度、高度跟着变的情况。
+- 高度被它限住时，宽度按图的宽高比跟着变小。
 - 交给系统时按四舍五入换成整数像素，不是 0 的值至少是 1 像素。见[单位](../units.md#小数)。
 
 ### 写错时

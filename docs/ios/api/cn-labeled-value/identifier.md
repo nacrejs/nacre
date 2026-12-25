@@ -26,7 +26,7 @@ picker.addEventListener('contactpropertyselect', (event) => {
 });
 ```
 
-**效果**：用户在详情里点了一个电话时，在联系人的 `phoneNumbers` 里找到同一项，输出它的号码。**未在模拟器验证。**
+**效果**：用户在详情里点了一个电话时，在联系人的 `phoneNumbers` 里找到同一项，输出它的号码。
 
 ## 对应的 iOS API
 

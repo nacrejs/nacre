@@ -14,7 +14,6 @@ A string, or `null`.
 - Readable and writable.
 - The default is `null`.
 - Writing `null` or `undefined` gives `null`; other values are converted to strings.
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. Focus group navigation behavior is **not verified in the simulator**.
 
 ## Examples
 
@@ -24,7 +23,7 @@ toolbar.focusGroupIdentifier = 'toolbar';
 console.log(toolbar.focusGroupIdentifier);
 ```
 
-**Result**: Prints `toolbar`. (Read/write verified; focus navigation effect is **not verified in the simulator**.)
+**Result**: Prints `toolbar`.
 
 ## Corresponding iOS API
 

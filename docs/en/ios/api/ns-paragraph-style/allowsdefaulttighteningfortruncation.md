@@ -14,7 +14,7 @@ A boolean.
 `true`: the letter spacing is tightened first, and if the text then fits, it is not truncated. `false`: the spacing is not tightened; the text is truncated directly.
 
 - Read-only; assigning to it throws `TypeError`. To set a value, use the property of the same name on [`NSMutableParagraphStyle`](../ns-mutable-paragraph-style.md).
-- The default is `false` (**not verified in the simulator**).
+- The default is `false`.
 - A paragraph style is copied when it is put into an attributed string, so this value never changes inside the attributed string.
 
 ## Examples

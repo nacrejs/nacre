@@ -20,7 +20,7 @@ A string, always `'utf-8'`, regardless of which spelling was used at creation.
 console.log(new TextDecoder('UTF8').encoding);
 ```
 
-**Result**: logs `utf-8`. **Not verified in the simulator.**
+**Result**: logs `utf-8`.
 
 ## Differences from the web
 

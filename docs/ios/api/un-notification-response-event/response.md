@@ -27,7 +27,7 @@ center.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**效果**：用户点了一条 `userInfo` 里 `screen` 是 `'order'` 的通知，输出 `打开订单` 和订单号。**未在模拟器验证。**
+**效果**：用户点了一条 `userInfo` 里 `screen` 是 `'order'` 的通知，输出 `打开订单` 和订单号。
 
 ## 对应的 iOS API
 

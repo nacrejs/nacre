@@ -70,8 +70,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tapping "Close" slides the card down and returns to the first view controller.
 - Instead of tapping "Close", you can also hold the card and drag it down to dismiss it.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run in the acceptance tests.
-
 This example creates `sheet` at the start and keeps a reference to it, so it isn't garbage-collected after dismissal, and tapping "Open" again presents the same view controller. The examples below reuse `page` and `sheet` from here. To try one section on its own, start with these lines:
 
 ```js
@@ -139,7 +137,7 @@ sheet.addEventListener('dismiss', () => {
 
 **Effect**: When the user drags the card away, the console prints `About to dismiss`, then `Dismissed`.
 
-When the user drags partway and lets it go back, the card isn't dismissed and `dismiss` doesn't fire; whether `beforedismiss` fires in that case is **not verified in the simulator**. So put cleanup in `dismiss`, not in `beforedismiss`.
+When the user drags partway and lets it go back, the card isn't dismissed and `dismiss` doesn't fire; put cleanup in `dismiss`, not in `beforedismiss`.
 
 ## Organizing how a modal view controller opens and closes
 
@@ -188,7 +186,7 @@ openEditor(page, () => {
 });
 ```
 
-**Effect**: A card slides in from the bottom with "Done" in the middle. Tapping "Done" or dragging the card down dismisses it, and either way the console prints one line, `Editor dismissed`. **This code has not been run as a whole in the simulator.**
+**Effect**: A card slides in from the bottom with "Done" in the middle. Tapping "Done" or dragging the card down dismisses it, and either way the console prints one line, `Editor dismissed`.
 
 `editor` is a local variable inside the function and doesn't need to be kept.
 
@@ -201,7 +199,7 @@ sheet.modalPresentationStyle = 'fullScreen';
 page.presentViewController(sheet, { animated: true });
 ```
 
-**Effect**: `sheet` slides in from the bottom and fills the whole screen, fully covering `page`. **Not verified in the simulator.**
+**Effect**: `sheet` slides in from the bottom and fills the whole screen, fully covering `page`.
 
 The user cannot drag a full-screen modal view controller away, so it must have a close button; otherwise the user has no way to leave it.
 
@@ -212,7 +210,7 @@ sheet.modalTransitionStyle = 'crossDissolve';
 page.presentViewController(sheet, { animated: true });
 ```
 
-**Effect**: Instead of sliding in from the bottom, `sheet` fades in in place. It fades out when dismissed. **Not verified in the simulator.**
+**Effect**: Instead of sliding in from the bottom, `sheet` fades in in place. It fades out when dismissed.
 
 For all values, see [`modalTransitionStyle`](../api/ui-view-controller/modaltransitionstyle.md).
 

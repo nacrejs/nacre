@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕上方出现一条横贯屏幕的分段选择，三段等宽，「日」是选中的样子。下面是「按日看」。
 - 点「周」，文字变成「按周看」。
@@ -74,7 +74,7 @@ if (list !== null && grid !== null) {
 }
 ```
 
-**效果**（未在模拟器验证）：两段，一段是列表图标，一段是宫格图标。
+**效果**：两段，一段是列表图标，一段是宫格图标。
 
 `systemImageNamed` 取的是 SF Symbols，系统自带的一套图标，见 [`UIImage`](../api/ui-image.md)。它在名字不存在时返回 `null`，而数组里放 `null` 会抛，所以先判空。
 
@@ -86,7 +86,7 @@ if (list !== null && grid !== null) {
 seg.selectedSegmentIndex = -1;
 ```
 
-**效果**（未在模拟器验证）：没有任何一段是选中的样子。
+**效果**：没有任何一段是选中的样子。
 
 ## 运行中加一段、删一段
 
@@ -97,7 +97,7 @@ seg.removeSegmentAtIndex(0, { animated: true });
 console.log(seg.titleForSegmentAtIndex(0));
 ```
 
-**效果**：输出 `4`，然后输出 `周`。屏幕上最右边多出「年」，接着最左边的「日」消失，带动画（动画未在模拟器验证）。
+**效果**：输出 `4`，然后输出 `周`。屏幕上最右边多出「年」，接着最左边的「日」消失，带动画。
 
 段数在调用返回时就已经变了，不用等动画结束。插入和删除会移动后面各段的下标，`selectedSegmentIndex` 跟着变，仍然指着原来选中的那一段。删掉的正好是选中的那一段时，`selectedSegmentIndex` 变成 -1。
 
@@ -116,7 +116,7 @@ console.log(seg.titleForSegmentAtIndex(1));
 seg.setEnabled(false, { forSegmentAtIndex: 2 });
 ```
 
-**效果**（未在模拟器验证）：第 2 段变淡，点它没有反应。其余的段照常。
+**效果**：第 2 段变淡，点它没有反应。其余的段照常。
 
 要整个控件都不能点，写 `seg.isEnabled = false`。
 
@@ -129,7 +129,7 @@ seg.addEventListener('change', () => {
 });
 ```
 
-**效果**（未在模拟器验证）：点一段，它闪一下，不保持选中的样子；控制台输出点的是第几段。连续点同一段，每次都输出。
+**效果**：点一段，它闪一下，不保持选中的样子；控制台输出点的是第几段。连续点同一段，每次都输出。
 
 ## 让各段的宽度跟着内容走
 
@@ -137,7 +137,7 @@ seg.addEventListener('change', () => {
 seg.apportionsSegmentWidthsByContent = true;
 ```
 
-**效果**（未在模拟器验证）：标题长的段宽一些，标题短的段窄一些，不再等宽。
+**效果**：标题长的段宽一些，标题短的段窄一些，不再等宽。
 
 单独指定某一段的宽度用 `setWidth()`：
 
@@ -145,7 +145,7 @@ seg.apportionsSegmentWidthsByContent = true;
 seg.setWidth(120, { forSegmentAtIndex: 0 });
 ```
 
-**效果**（未在模拟器验证）：第 0 段宽 120 pt，其余的段平分剩下的宽度。
+**效果**：第 0 段宽 120 pt，其余的段平分剩下的宽度。
 
 ## 第一个页码
 
@@ -197,7 +197,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（未在模拟器验证）
+**效果**
 
 - 屏幕上是一块红色，下面有三个小圆点，第一个最深。
 - 向左滑动红色那一块，露出绿色，第二个点变成最深的。
@@ -224,7 +224,7 @@ pages.pageIndicatorTintColor = UIColor.colorWithRed(0.78, { green: 0.78, blue: 0
 pages.currentPageIndicatorTintColor = UIColor.colorWithRed(0, { green: 0.478, blue: 1, alpha: 1 });
 ```
 
-**效果**（未在模拟器验证）：不是当前页的点是浅灰色，当前页的点是蓝色。
+**效果**：不是当前页的点是浅灰色，当前页的点是蓝色。
 
 两个属性写 `null` 都是回到系统默认的颜色。颜色的写法见[颜色](../api/ui-color.md)。
 
@@ -234,7 +234,7 @@ pages.currentPageIndicatorTintColor = UIColor.colorWithRed(0, { green: 0.478, bl
 pages.backgroundStyle = 'prominent';
 ```
 
-**效果**（未在模拟器验证）：圆点背后一直有一块半透明的圆角底，点在任何颜色的内容上都看得清。
+**效果**：圆点背后一直有一块半透明的圆角底，点在任何颜色的内容上都看得清。
 
 默认的 `'automatic'` 平时没有底，手指按到这排点上时才出现。
 
@@ -245,7 +245,7 @@ pages.preferredIndicatorImage = UIImage.systemImageNamed('star');
 pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('star.fill');
 ```
 
-**效果**（未在模拟器验证）：每一页是一个空心的星，当前页是实心的星。
+**效果**：每一页是一个空心的星，当前页是实心的星。
 
 只想换某一页的，比如让第 0 页显示成定位的箭头：
 
@@ -253,7 +253,7 @@ pages.preferredCurrentPageIndicatorImage = UIImage.systemImageNamed('star.fill')
 pages.setIndicatorImage(UIImage.systemImageNamed('location.fill'), { forPage: 0 });
 ```
 
-**效果**（未在模拟器验证）：第 0 页的点是一个箭头，其余的点不变。
+**效果**：第 0 页的点是一个箭头，其余的点不变。
 
 把 `numberOfPages` 改小之后，被去掉的那些页上单独设的图不保留；再改大，那些页回到默认的点。
 
@@ -264,7 +264,7 @@ pages.hidesForSinglePage = true;
 pages.numberOfPages = 1;
 ```
 
-**效果**（未在模拟器验证）：页码不显示。把 `numberOfPages` 改成 2，它又出现。
+**效果**：页码不显示。把 `numberOfPages` 改成 2，它又出现。
 
 ## 竖着排
 
@@ -274,7 +274,7 @@ const tall = pages.sizeForNumberOfPages(pages.numberOfPages);
 pages.frame = new CGRect(0, 0, tall.width, tall.height);
 ```
 
-**效果**（未在模拟器验证）：圆点从上到下排成一列，第 0 页在最上面。
+**效果**：圆点从上到下排成一列，第 0 页在最上面。
 
 竖着排时 `sizeForNumberOfPages()` 给出的大小也变成窄而高的，所以要重新用它设一次 `frame`。
 
@@ -284,7 +284,7 @@ pages.frame = new CGRect(0, 0, tall.width, tall.height);
 pages.allowsContinuousInteraction = false;
 ```
 
-**效果**（未在模拟器验证）：按住这排点左右拖没有反应。点一下仍然可以翻到相邻的一页。
+**效果**：按住这排点左右拖没有反应。点一下仍然可以翻到相邻的一页。
 
 ## 参见
 

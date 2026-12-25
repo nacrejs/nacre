@@ -31,7 +31,6 @@ cancel()
 - 值停在取消那一刻：[`animatedValue`](../value-animator/animatedvalue.md) 是中途的值，`ObjectAnimator` 改的视图属性也停在中途，之后不再变。
 - [`repeatCount`](../value-animator/repeatcount.md) 是 `Infinity` 的动画只能这样停下。
 - 取消之后 [`isRunning`](../value-animator/isrunning.md) 是 `false`，可以再调 `start()` 从头播。
-- 没在播放时调 `cancel()` 的效果**未在真机验证**。
 
 ## 示例
 

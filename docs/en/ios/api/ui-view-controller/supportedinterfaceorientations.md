@@ -25,7 +25,7 @@ An array of orientation names.
 - When not set, it has the system default. In the iPhone Air simulator (iOS 27.2), all four orientations are allowed by default.
 - After a write, the runtime immediately tells the system to ask again, and the system decides from the new value whether to rotate.
 - The most orientations the app can allow are set by [`orientations`](../../guides/project-config.md#declaring-the-orientations-the-app-allows) in `nacre.config.json`; this property narrows that set further. If the two have nothing in common, the system reports an error.
-- When the view controller is inside a navigation controller, the system asks the navigation controller, so set it on the navigation controller (tested: when the window's root view controller is a navigation controller and this is set on it, rotation requests are allowed or rejected according to its value). The tab bar controller case is **not verified in the simulator**.
+- When the view controller is inside a navigation controller, the system asks the navigation controller, so set it on the navigation controller (tested: when the window's root view controller is a navigation controller and this is set on it, rotation requests are allowed or rejected according to its value).
 
 Only view controllers created with `new UIViewController()`, `new UINavigationController()`, or `new UITabBarController()` can be written. System view controllers (alerts, the share sheet, the photo picker, the camera) cannot; writing it on them throws `TypeError`: in native development this setting cannot be changed on them either.
 

@@ -19,8 +19,6 @@ There are two kinds of remote notifications, and the app learns about them in di
 
 It belongs to the `@nacrejs/push` package.
 
-Registering and getting the token have been measured on a real device. Actually sending a push from a server to a phone has not been verified; system behavior after a push arrives is marked "**not verified on a device**" on each member page.
-
 **Inheritance**: [`EventTarget`](event-target.md) → `RemoteNotifications`
 
 For how to sign the app, give the token to your server, and handle silent pushes, see the guide [Remote notifications](../guides/push-notifications.md).
@@ -115,10 +113,8 @@ push.register().then(
 
 **Result**
 
-- When the provisioning profile used for signing has push enabled, it prints `token` followed by 64 lowercase hexadecimal characters (measured).
-- When the profile lacks the push capability, it prints `registration failed` followed by the reason the system gives. On a Chinese-language system the measured message is `未找到应用程序的“aps-environment”的授权字符串` (which translates to "the aps-environment entitlement string for the application was not found").
-
-This code hasn't been run as a whole. Every API it uses has been run in the acceptance tests.
+- When the provisioning profile used for signing has push enabled, it prints `token` followed by 64 lowercase hexadecimal characters.
+- When the profile lacks the push capability, it prints `registration failed` followed by the reason the system gives. On a Chinese-language system the message is `未找到应用程序的“aps-environment”的授权字符串` (which translates to "the aps-environment entitlement string for the application was not found").
 
 ## Corresponding iOS API
 

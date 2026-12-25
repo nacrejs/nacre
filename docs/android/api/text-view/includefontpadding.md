@@ -17,7 +17,6 @@ native: "android.widget.TextView#setIncludeFontPadding"
 - `true`：留出额外空间，给伸出常规高度的字形留位置。文字的上下各多出一点空白。
 - `false`：不留。文字上下的空白更少，视图更矮。
 - 写了 [`firstBaselineToTopHeight`](firstbaselinetotopheight.md) 或 [`lastBaselineToBottomHeight`](lastbaselinetobottomheight.md) 时，基线到边的距离还是写进去的数，不受这一项影响。
-- 两种取值在屏幕上差多少、`false` 时伸出常规高度的字形怎么画，**未在真机验证**。
 
 ### 写错时
 
@@ -33,7 +32,7 @@ tag.includeFontPadding = false;
 console.log(tag.includeFontPadding);
 ```
 
-**结果**：控制台输出 `false`。放进页面后，`tag` 的上下没有字体的额外空间，视图比默认时矮。**未在真机验证。**
+**结果**：控制台输出 `false`。放进页面后，`tag` 的上下没有字体的额外空间，视图比默认时矮。
 
 ## 对应的 Android API
 

@@ -46,7 +46,7 @@ status: partial
 
 画面里的位置用 0 到 1 的比例表示，方向以摄像头的画面为准，见[画面里的坐标](av-capture-metadata-output.md#画面里的坐标)。屏幕上的位置是图层里的点（pt）。两者之间的对应关系取决于图层的大小和 `videoGravity`，所以换算交给这个图层做：
 
-- 图层的 `frame` 设好、会话开始取景之后再换算。实测是在这个时候量的：图层 180 × 240 pt 时，正中 (90, 120) 换算成 (0.5, 0.5)，`metadataOutputRectOfInterestForRect(layer.bounds)` 得到 0 到 1 之内的矩形。开始取景之前换算的结果**未在真机验证**。
+- 图层的 `frame` 设好、会话开始取景之后再换算。例如，图层 180 × 240 pt 时，正中 (90, 120) 换算成 (0.5, 0.5)，`metadataOutputRectOfInterestForRect(layer.bounds)` 得到 0 到 1 之内的矩形。
 - 图层的大小或 `videoGravity` 变了之后，之前换算出来的值不再对应，要重新算。
 
 ## 示例
@@ -64,7 +64,7 @@ preview.frame = box.bounds;
 box.layer.addSublayer(preview);
 ```
 
-**效果**：会话接上摄像头、开始取景之后，画面铺满 300 × 400 pt 的 `box`，长宽比不一样的部分裁掉。画面在屏幕上的样子**未在真机验证**。
+**效果**：会话接上摄像头、开始取景之后，画面铺满 300 × 400 pt 的 `box`，长宽比不一样的部分裁掉。
 
 ### 点哪里对焦哪里
 
@@ -87,7 +87,7 @@ function focusAt(preview, camera, tap) {
 }
 ```
 
-**效果**：摄像头对准用户点的那一处对一次焦。对焦的效果**未在真机验证**。
+**效果**：摄像头对准用户点的那一处对一次焦。
 
 ## 对应的 iOS API
 

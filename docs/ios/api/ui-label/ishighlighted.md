@@ -13,7 +13,7 @@ native: UILabel.highlighted
 
 - 可读，可写。
 - 默认值是 `false`。
-- `true`：文字用 `highlightedTextColor` 显示。`highlightedTextColor` 是 `null` 时颜色不变（后者未单独截图）。
+- `true`：文字用 `highlightedTextColor` 显示。`highlightedTextColor` 是 `null` 时颜色不变。
 - `false`：文字用 [`textColor`](textcolor.md) 显示。
 - 系统不会自动修改它，只有 App 的代码会改，所以没有变化通知。
 

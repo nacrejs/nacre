@@ -42,7 +42,7 @@ divider.background = new ColorDrawable('#dddddd');
 console.log(divider.activity, divider instanceof EventTarget);
 ```
 
-**Result**: The console prints `null true`. After it is put into a vertical `LinearLayout`, `divider` is a light gray line 1 dp high spanning the parent. How it looks on the screen is **not verified on a device**.
+**Result**: The console prints `null true`. After it is put into a vertical `LinearLayout`, `divider` is a light gray line 1 dp high spanning the parent.
 
 ## Corresponding Android API
 

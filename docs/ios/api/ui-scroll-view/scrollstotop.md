@@ -29,7 +29,7 @@ const scroller = new UIScrollView();
 scroller.scrollsToTop = false;
 ```
 
-**效果**：点状态栏，这个滚动视图不滚。**未在模拟器验证。**
+**效果**：点状态栏，这个滚动视图不滚。
 
 ## 对应的 iOS API
 

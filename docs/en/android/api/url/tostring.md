@@ -32,7 +32,7 @@ const u = new URL('https://a.com/x?y=1');
 console.log(u.toString() === u.href, `${u}`);
 ```
 
-**Result**: Logs `true https://a.com/x?y=1`. **Not verified on a device.**
+**Result**: Logs `true https://a.com/x?y=1`.
 
 ## Differences from the web
 

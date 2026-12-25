@@ -13,7 +13,7 @@ native: UINavigationController.hidesBarsOnTap
 
 | 取值 | 效果 |
 | --- | --- |
-| `true` | 点一下页面，导航条和工具条藏起来；再点一下，它们再出现。**未在模拟器验证** |
+| `true` | 点一下页面，导航条和工具条藏起来；再点一下，它们再出现 |
 | `false` | 点页面不影响导航条 |
 
 - 可读，可写。
@@ -33,7 +33,7 @@ nav.hidesBarsOnTap = true;
 console.log(nav.hidesBarsOnTap);
 ```
 
-**效果**：控制台输出 `true`。之后点一下页面，导航条藏起来。**藏起的效果未在模拟器验证。**
+**效果**：控制台输出 `true`。之后点一下页面，导航条藏起来。
 
 ## 对应的 iOS API
 

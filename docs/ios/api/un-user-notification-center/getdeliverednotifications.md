@@ -19,7 +19,7 @@ getDeliveredNotifications()
 
 ### 返回值
 
-`Promise`，兑现成 [`UNNotification`](../un-notification.md) 的数组。用户划掉的、点过的不在里面（**未在模拟器验证**）。
+`Promise`，兑现成 [`UNNotification`](../un-notification.md) 的数组。用户划掉的、点过的不在里面。
 
 ### 异常
 
@@ -33,7 +33,7 @@ const delivered = await center.getDeliveredNotifications();
 console.log('通知中心里还有 ' + delivered.length + ' 条');
 ```
 
-**效果**（**未在模拟器验证**）：输出通知中心里这个 App 的通知条数。
+**效果**：输出通知中心里这个 App 的通知条数。
 
 ## 对应的 iOS API
 

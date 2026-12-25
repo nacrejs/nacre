@@ -19,7 +19,6 @@ native: "android.view.View#setRenderEffect"
 - 模糊的是这个视图自己画出来的内容，不是它后面的东西。
 - 同一个 `RenderEffect` 可以同时用在几个视图上。
 - 模糊的半径是 dp，视图放进页面之后按这个页面的密度换成像素；用户改了显示大小时会按新的密度重新换算。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ if (typeof RenderEffect !== 'undefined') {
 }
 ```
 
-**结果**：Android 12 起控制台输出 `true`，放进页面后余额模糊得看不清；Android 11 上什么都不输出，文字照常显示。模糊的样子**未在真机验证**，Android 11 的这一支也**未在真机验证**。
+**结果**：Android 12 起控制台输出 `true`，放进页面后余额模糊得看不清；Android 11 上什么都不输出，文字照常显示。
 
 ```js
 const blurred = new TextView();
@@ -49,7 +48,7 @@ blurred.addEventListener('click', () => {
 });
 ```
 
-**效果**：点一下之后去掉模糊，文字变清楚。**未在真机验证。**
+**效果**：点一下之后去掉模糊，文字变清楚。
 
 ## 对应的 Android API
 

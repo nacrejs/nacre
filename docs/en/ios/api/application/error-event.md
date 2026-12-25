@@ -28,8 +28,8 @@ application.addEventListener('error', (event) => { })
 
 ## When it fires
 
-- When an exception occurs at the top level of `main.js`, in a timer callback, or in an event listener callback (including the `sceneconnect` callback and button tap callbacks) and isn't caught by `try` / `catch`. The script top level is verified; timer callbacks are **not verified in the simulator**.
-- When an event listener throws, `error` fires before the next listener for the same event runs, and the remaining listeners run as usual (verified by testing).
+- When an exception occurs at the top level of `main.js`, in a timer callback, or in an event listener callback (including the `sceneconnect` callback and button tap callbacks) and isn't caught by `try` / `catch`.
+- When an event listener throws, `error` fires before the next listener for the same event runs, and the remaining listeners run as usual.
 - An exception thrown by an `error` listener itself doesn't fire `error` again; only the default log is printed to the console.
 - `Promise` rejections don't go here; they go to [`unhandledrejection`](unhandledrejection-event.md).
 - When no listener calls `preventDefault()`, the runtime prints a log starting with `Uncaught` at the `console.error` level. Calling it cancels only this log: the exception has already happened, and the interrupted code doesn't resume.

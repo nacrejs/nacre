@@ -23,7 +23,7 @@ A class itself, not a string. Currently it can only be `UIImage`.
 
 A `Promise` that fulfills with the retrieved [`UIImage`](../ui-image.md).
 
-- **It may take a while.** When the photo is stored in iCloud and only a thumbnail is on the phone, the system downloads the original first. How long it takes is **not verified in the simulator**.
+- **It may take a while.** When the photo is stored in iCloud and only a thumbnail is on the phone, the system downloads the original first.
 - **The retrieved image isn't decoded.** It's decoded only when first displayed, and a large image occupies the UI thread at that moment. Call [`prepareForDisplay()`](../ui-image/preparefordisplay.md) once before displaying it.
 - The same provider can be loaded twice at the same time; both fulfill.
 
@@ -58,7 +58,7 @@ picker.addEventListener('pick', async (event) => {
 });
 ```
 
-**Effect**: after an image is selected, it's shown in `imageView` once decoded, and the UI doesn't stall at the moment it appears. When the selected item is a video, prints `Could not get the image: NotSupportedError`. Retrieving an image from a real selected item is **not verified in the simulator**.
+**Effect**: after an image is selected, it's shown in `imageView` once decoded, and the UI doesn't stall at the moment it appears. When the selected item is a video, prints `Could not get the image: NotSupportedError`.
 
 ## Corresponding iOS API
 

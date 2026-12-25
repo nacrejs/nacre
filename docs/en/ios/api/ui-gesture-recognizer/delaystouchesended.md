@@ -19,7 +19,6 @@ A boolean.
 - Readable and writable.
 - The default is `true`.
 - Written values are converted by JS truthiness.
-- The effect of setting it to `false` is **not verified in the simulator**.
 
 ### Observing changes
 

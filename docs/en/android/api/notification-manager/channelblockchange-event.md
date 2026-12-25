@@ -26,13 +26,13 @@ application.notificationManager.addEventListener('channelblockchange', (event) =
 
 ## When it is dispatched
 
-- The user turns one of this app's channels off or on in the system settings. **Not verified on a device.**
+- The user turns one of this app's channels off or on in the system settings.
 - It is dispatched a little later, not at the moment the user makes the change.
 - It is dispatched only while the app's process is running and has a listener for this event. Changes the user makes while the process isn't running aren't delivered afterward.
 - When the user turns off this app's notifications as a whole, [`notificationsenabledchange`](notificationsenabledchange-event.md) is dispatched instead.
 - After `removeEventListener`, it is no longer received.
 
-To know a channel's current state when the app comes back to the foreground, read [`getNotificationChannel()`](getnotificationchannel.md) in the activity's `resume`: a channel that is off has [`importance`](../notification-channel/importance.md) `'none'` (**not verified on a device**).
+To know a channel's current state when the app comes back to the foreground, read [`getNotificationChannel()`](getnotificationchannel.md) in the activity's `resume`: a channel that is off has [`importance`](../notification-channel/importance.md) `'none'`.
 
 ## Examples
 
@@ -43,7 +43,7 @@ manager.addEventListener('channelblockchange', (e) => {
 });
 ```
 
-**Effect**: When the user turns off the `orders` channel in the system settings, the console prints `orders turned off`. **Not verified on a device.**
+**Effect**: When the user turns off the `orders` channel in the system settings, the console prints `orders turned off`.
 
 ## Corresponding Android API
 

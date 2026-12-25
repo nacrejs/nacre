@@ -26,9 +26,9 @@ Promise，兑现为：
 - 字符串：这个键的值。
 - `null`：没有这个键。「没有这个键」不算错误，Promise 不被拒绝。
 
-用 [`setBytes()`](setbytes.md) 存的条目要用 [`getBytes()`](getbytes.md) 读。用 `get` 读它时，字节不是合法的 UTF-8 文本就得到 `null`，和「没有这个键」分不开（读代码得出，**未在模拟器验证**）。
+用 [`setBytes()`](setbytes.md) 存的条目要用 [`getBytes()`](getbytes.md) 读。用 `get` 读它时，字节不是合法的 UTF-8 文本就得到 `null`，和「没有这个键」分不开。
 
-读取失败时 Promise 被拒绝，拒绝的值见[出错时得到什么](../keychain.md#出错时得到什么)。比如设备锁定时读一个要求解锁的条目，`name` 是 `'NotAllowedError'`（**未在模拟器验证**）。
+读取失败时 Promise 被拒绝，拒绝的值见[出错时得到什么](../keychain.md#出错时得到什么)。比如设备锁定时读一个要求解锁的条目，`name` 是 `'NotAllowedError'`。
 
 ### 异常
 

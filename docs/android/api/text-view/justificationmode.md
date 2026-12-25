@@ -45,7 +45,7 @@ console.log(notice.justificationMode);
 
 **结果**：Android 15 起控制台输出 `interCharacter`，更老的系统上输出 `interWord`。放进页面、排成多行后，Android 15 起除了最后一行，每行的两端都对齐。
 
-`'interWord'` 只拉开空格。中文的一行里没有空格时，Android 11 到 14 上这一行不会两端对齐。**未在真机验证。**
+`'interWord'` 只拉开空格。中文的一行里没有空格时，Android 11 到 14 上这一行不会两端对齐。
 
 ## 对应的 Android API
 

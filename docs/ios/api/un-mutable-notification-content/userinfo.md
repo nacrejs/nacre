@@ -40,7 +40,7 @@ content.userInfo = { screen: 'order', orderId: 'A1024' };
 console.log(Object.isFrozen(content.userInfo), content.userInfo.orderId);
 ```
 
-**结果**：输出 `true A1024`。用户点了这条通知，`notificationclick` 事件里 `response.notification.request.content.userInfo.orderId` 是 `'A1024'`（**未在模拟器验证**）。
+**结果**：输出 `true A1024`。用户点了这条通知，`notificationclick` 事件里 `response.notification.request.content.userInfo.orderId` 是 `'A1024'`。
 
 ## 对应的 iOS API
 

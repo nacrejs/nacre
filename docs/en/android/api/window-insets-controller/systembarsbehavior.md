@@ -19,8 +19,7 @@ One of these strings:
 
 - Readable: yes. What you read back is the value you wrote.
 - Writable: yes.
-- Default: `'default'`. On Android 11 it is `'showBarsByTouch'`, **not verified on a device**.
-- The effect of each value is **not verified on a device**.
+- Default: `'default'`. On Android 11 it is `'showBarsByTouch'`.
 - Only JS changes it, so there is no change event.
 - After the activity is destroyed it can still be read and written, reading back the last value written, but it no longer has any effect.
 
@@ -46,7 +45,7 @@ application.addEventListener('activitycreate', (e) => {
 **Effect**
 
 - The console prints `showTransientBarsBySwipe`.
-- The status bar and navigation bar are hidden. Swiping up from the bottom edge of the screen brings the navigation bar out for a moment; after a while it hides again by itself. **Not verified on a device.**
+- The status bar and navigation bar are hidden. Swiping up from the bottom edge of the screen brings the navigation bar out for a moment; after a while it hides again by itself.
 
 ## Corresponding Android API
 

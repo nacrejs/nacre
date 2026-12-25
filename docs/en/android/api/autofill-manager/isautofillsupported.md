@@ -17,7 +17,7 @@ A boolean.
 - `false`: not supported, for example on some low-end phones, or when the device's management policy forbids autofill. Then [`isEnabled`](isenabled.md) and [`hasEnabledAutofillServices`](hasenabledautofillservices.md) are also `false`, and [`commit()`](commit.md), [`cancel()`](cancel.md), and [`requestAutofill()`](requestautofill.md) do nothing.
 - There is no change event: Android doesn't announce that it changed. When the user comes back to the app the activity dispatches [`resume`](../activity/resume-event.md), so read it again there.
 - After the activity is destroyed it reads the value at the moment of destruction.
-- On a Pixel 6 (Android 17) it reads a boolean. The `false` case is **not verified on a device**.
+- On a Pixel 6 (Android 17) it reads a boolean.
 
 ## Examples
 

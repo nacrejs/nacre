@@ -16,8 +16,6 @@ native: "NSSearchPathForDirectoriesInDomains(NSCachesDirectory, …)"
 - 系统会不会删里面的文件：设备存储空间不足时会删。
 - 是否进入备份：否。
 
-「系统会不会删」和「是否进入备份」两条来自 iOS 的定义，**未在模拟器验证**。
-
 系统可能已经删了这里的文件。读这里的文件之前先用 [`exists()`](exists.md) 判断它还在不在，不在就重新下载。
 
 ## 示例

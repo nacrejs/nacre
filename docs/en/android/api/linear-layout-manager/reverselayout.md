@@ -15,7 +15,7 @@ A boolean.
 - Writable: yes. It can be written at any time, and what you read back is the value you wrote. The value is converted by truthiness when written, for example `1` gives `true`.
 - Default: `false`.
 - `false`: when laid out vertically, item 0 is at the top and the rest follow downward; when laid out horizontally, item 0 is on the start side.
-- `true`: when laid out vertically, item 0 is at the bottom and the rest follow upward. When laid out horizontally, item 0 is on the end side, which is **not verified on a device**.
+- `true`: when laid out vertically, item 0 is at the bottom and the rest follow upward. When laid out horizontally, item 0 is on the end side.
 - When the list using it is in an activity, a change immediately lays it out again.
 
 ### Invalid values

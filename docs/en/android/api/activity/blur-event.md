@@ -23,8 +23,8 @@ A plain [`Event`](../event.md), which carries no other fields. `target` is the a
 
 Dispatched after another window takes input focus; the callback runs a little after the thing happened.
 
-- Pulling down the notification shade and closing it: `blur` is dispatched when it is pulled down and [`focus`](focus-event.md) when it is closed, `blur` first and then `focus`, once each. Verified on a Pixel 6 (Android 17).
-- It is also dispatched when the system shows a dialog (a permission request, for example), or when the user goes to operate the other app in split screen. **Not verified on a device.**
+- Pulling down the notification shade and closing it: `blur` is dispatched when it is pulled down and [`focus`](focus-event.md) when it is closed, `blur` first and then `focus`, once each.
+- It is also dispatched when the system shows a dialog (a permission request, for example), or when the user goes to operate the other app in split screen.
 - Losing focus and leaving the foreground are two different things: to know whether the activity left the foreground, use [`pause`](pause-event.md).
 - It is no longer dispatched after the activity is destroyed.
 

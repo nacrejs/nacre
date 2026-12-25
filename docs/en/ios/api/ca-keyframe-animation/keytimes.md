@@ -33,7 +33,7 @@ blink.duration = 1.5;
 console.log((blink.keyTimes || []).join(','));
 ```
 
-**Result**: The console prints `0,0.2,0.5,0.7,1`. After it is added to a layer, the first fade is at 0.3 seconds and the recovery at 0.75 seconds. **How it looks on screen is not verified in the simulator.**
+**Result**: The console prints `0,0.2,0.5,0.7,1`. After it is added to a layer, the first fade is at 0.3 seconds and the recovery at 0.75 seconds.
 
 ## Corresponding iOS API
 

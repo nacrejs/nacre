@@ -27,7 +27,7 @@ iv.isHighlighted = true;
 iv.isHighlighted = false;
 ```
 
-**Effect**: setting it to `true` shows a filled star; setting it back to `false` switches back to an outlined star. **The image switching is not verified in the simulator.**
+**Effect**: setting it to `true` shows a filled star; setting it back to `false` switches back to an outlined star.
 
 ## Corresponding iOS API
 

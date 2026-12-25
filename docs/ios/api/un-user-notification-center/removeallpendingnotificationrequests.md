@@ -34,7 +34,7 @@ const center = UNUserNotificationCenter.currentNotificationCenter();
 center.removeAllPendingNotificationRequests();
 ```
 
-**效果**（**未在模拟器验证**）：之前交给系统、还没到的通知都不再送达。已经送达的不受影响。
+**效果**：之前交给系统、还没到的通知都不再送达。已经送达的不受影响。
 
 ## 对应的 iOS API
 

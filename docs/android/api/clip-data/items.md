@@ -20,7 +20,7 @@ native: "android.content.ClipData#getItemAt"
 - 可读：是。同一个 `ClipData` 每次读到同一个数组。
 - 可写：否。给它赋值抛 `TypeError`；数组和每一项都不能改，往数组里加东西抛 `TypeError`。
 - 用 [`new ClipData()`](constructor.md) 建的：是构造时给的那几项，没给的成员是 `null`。
-- 从 [`primaryClip`](../clipboard-manager/primaryclip.md) 读到的：是剪贴板上的那几项。别的 App 复制的内容，三个成员可能都是 `null`（比如它放的是别的类型的数据）。**未在真机验证。**
+- 从 [`primaryClip`](../clipboard-manager/primaryclip.md) 读到的：是剪贴板上的那几项。别的 App 复制的内容，三个成员可能都是 `null`（比如它放的是别的类型的数据）。
 
 ## 示例
 

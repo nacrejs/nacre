@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`.
 - When it is `false`, [`performHapticFeedback()`](performhapticfeedback.md) doesn't vibrate and returns `false`, unless the call carries `{ ignoreViewSetting: true }`.
-- That a long press no longer vibrates when it is `false` is **not verified on a device**.
 
 ### Invalid values
 

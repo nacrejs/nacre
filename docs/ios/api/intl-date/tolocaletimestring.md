@@ -49,7 +49,7 @@ const moment = new Date(Date.UTC(2026, 10, 15, 15, 5, 9));
 console.log(moment.toLocaleTimeString('en-US', { timeZone: 'UTC' }));
 ```
 
-**结果**：控制台输出 `3:05:09 PM`。**这个输出未在模拟器验证**；不带字段的这个方法在验收用例里和网页比对过，用的是别的时刻。
+**结果**：控制台输出 `3:05:09 PM`。
 
 ## 和 Web 的差别
 

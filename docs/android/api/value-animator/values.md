@@ -16,8 +16,8 @@ native: "android.animation.ValueAnimator#setValues"
 - 默认值：没有，构造时必须给。
 - 全部是数：数的动画，[`animatedValue`](animatedvalue.md) 读出数。
 - 全部是颜色字符串：颜色的动画，按颜色的各个分量渐变，`animatedValue` 读出 `'#rrggbb'` 或 `'#rrggbbaa'` 形式的字符串。颜色的写法见[颜色](../colors.md)。
-- 两个以上的值时，一遍的时长平均分给相邻两个值之间的每一段。**未在真机验证。**
-- 只有一个值时从哪个值开始**未在真机验证**。[`ObjectAnimator`](../object-animator/values.md) 只有一个值时从属性现在的值开始。
+- 两个以上的值时，一遍的时长平均分给相邻两个值之间的每一段。
+- [`ObjectAnimator`](../object-animator/values.md) 只有一个值时从属性现在的值开始。
 - 播放中写的新值在下一次播放时生效。
 
 ### 写错时

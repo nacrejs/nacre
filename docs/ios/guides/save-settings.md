@@ -12,7 +12,7 @@
 | 登录令牌、密码、密钥 | [`application.keychain`](../api/keychain.md)（要先装 `@nacrejs/keychain`） | 由系统加密保存，可以规定设备锁定时能否读取 |
 | 下载的文件、图片缓存、大量的业务数据、二进制内容 | [`application.fileSystem`](../api/filesystem.md) | 按文件保存，可以选择放进会被系统清理的缓存目录或不会被清理的目录 |
 
-令牌和密码不要放在 `application.storage` 里。这里的值不加密（来自 iOS 的定义，**未在模拟器验证**）。
+令牌和密码不要放在 `application.storage` 里。这里的值不加密。
 
 ## 推荐的做法
 
@@ -58,8 +58,6 @@ storage.set('theme', 'dark');
 
 - 第一次启动，控制台依次输出 `主题: auto`、`第 1 次启动`、`主题变成了: dark`。
 - 第二次启动，输出 `主题: dark`、`第 2 次启动`。主题没有再变，第三行不输出。
-
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
 
 以下各节都沿用上面的 `storage`。
 

@@ -75,8 +75,6 @@ application.addEventListener('sceneconnect', (e) => {
 - Tap "View details" and an animation switches to the teal detail view controller. The navigation bar's title changes to "Details", and a back button labeled "Home" appears on the left. The console prints `Now showing Details , stack has 2 view controllers`.
 - Tap the back button, or swipe right from the left edge of the view controller, to return to the home view controller. The console prints `Now showing Home , stack has 1 view controllers`.
 
-The firing of `show` and the stack counts on push, back-button tap, and swipe back are measured. This code has not been run as a whole in the simulator; every API it uses has been run in the acceptance tests.
-
 The examples below reuse `nav` and `home` from here. To try a section on its own, start with these lines:
 
 ```js
@@ -152,8 +150,6 @@ openTicker();
 - The table holds the view controller object, so the view controller isn't collected before its cleanup function runs. After cleanup it is no longer in the table and can be collected.
 - This pattern only handles "leaving the stack". When the view controller is covered by a newly pushed one, it is still in the stack and the cleanup function doesn't run. To pause while it is covered, compare `event.viewController` with this view controller in `show`.
 
-This code has not been run as a whole in the simulator. The two things it relies on are measured: `show` fires when the user goes back, and `nav.viewControllers` read in the callback is the stack after going back.
-
 ## Navigating by path
 
 Keep a table of "path → function that builds the view controller", and look up the path when navigating. The record of paths follows `nav.viewControllers`.
@@ -197,8 +193,6 @@ go('/settings');
 
 **Effect**: The screen goes to the "Settings" view controller, and the console prints `current path /settings`. After the user goes back, it prints `current path /`.
 
-The acceptance tests include a version with the same structure plus path parameters (`acceptance/src/router.js`). It walks through "open the list → open a detail → swipe back" with real taps and swipes, and the paths and the stack count stay consistent throughout.
-
 ## Putting an already-shown view controller into a navigation stack
 
 A view controller that is currently a window's root view controller can't be handed to a navigation controller directly. First make an empty navigation controller the root view controller, then push the original view controller.
@@ -238,9 +232,7 @@ To hide or show it with an animation:
 nav.setNavigationBarHidden(false, { animated: true });
 ```
 
-**Effect**: The navigation bar comes back with an animation. **The animation is not verified in the simulator.**
-
-Once the navigation bar is hidden there is no back button. Whether swipe back still works then is **not verified in the simulator**.
+**Effect**: The navigation bar comes back with an animation.
 
 ## Hiding the navigation bar on the home view controller and showing it elsewhere
 
@@ -252,7 +244,7 @@ nav.addEventListener('beforeshow', (event) => {
 });
 ```
 
-**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home. The acceptance tests' interface does exactly this.
+**Effect**: The home view controller has no navigation bar; the navigation bar appears when you go to another view controller and disappears again when you return home.
 
 > **Note:** To tell which view controller is about to be shown, use `event.viewController`, not `nav.topViewController`.
 

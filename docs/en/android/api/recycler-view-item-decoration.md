@@ -8,7 +8,7 @@ status: partial
 
 **`RecyclerViewItemDecoration`** provides item layout offsets (`offsets` / `offsetsByViewType`) and natively painted solid-color dividers (`divider`) for [`RecyclerView`](recycler-view.md). Add it to a list with [`addItemDecoration()`](recycler-view/additemdecoration.md), and the list applies all decorations in order during layout and drawing.
 
-It is a pure JS state object that can be created and modified while views are free, and shared across multiple lists. Updating its properties automatically invalidates and redraws every attached list using it. The visual result on screen is **not verified on a device**.
+It is a pure JS state object that can be created and modified while views are free, and shared across multiple lists. Updating its properties automatically invalidates and redraws every attached list using it.
 
 **Inheritance**: no parent class.
 
@@ -78,7 +78,7 @@ const decor = new RecyclerViewItemDecoration({
 list.addItemDecoration(decor);
 ```
 
-**Effect**: Rows get 16 dp left/right offsets, `header` items get extra vertical offsets, and a 1 dp gray divider is drawn between items. Visual output on screen is **not verified on a device**.
+**Effect**: Rows get 16 dp left/right offsets, `header` items get extra vertical offsets, and a 1 dp gray divider is drawn between items.
 
 ## Corresponding Android API
 

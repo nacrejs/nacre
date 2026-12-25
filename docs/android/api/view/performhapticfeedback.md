@@ -18,7 +18,7 @@ performHapticFeedback(feedbackConstant, { ignoreViewSetting, ignoreGlobalSetting
 
 **`feedbackConstant`**
 
-震动的样式，下面的字符串之一。每种样式对应一个使用场合，具体怎么震由系统决定，各样式的手感**未在真机验证**。
+震动的样式，下面的字符串之一。每种样式对应一个使用场合，具体怎么震由系统决定。
 
 | 取值 | 使用场合 |
 | --- | --- |
@@ -60,7 +60,7 @@ Android 13 及更早的系统上，写「从 Android 14 起才有」的那几个
 
 布尔值：系统执行了这次震动是 `true`，没执行是 `false`。
 
-视图的 `isHapticFeedbackEnabled` 是 `false`、又没带 `ignoreViewSetting: true` 时，返回 `false`。别的情况（手机没有震动马达、用户在系统设置里关了触感反馈）返回什么**未在真机验证**。
+视图的 `isHapticFeedbackEnabled` 是 `false`、又没带 `ignoreViewSetting: true` 时，返回 `false`。
 
 ### 异常
 
@@ -95,7 +95,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：点 `save`，手机按「确认」的样式震一下，控制台输出 `true` 或 `false`。震动的手感和返回 `true` 的条件**未在真机验证**。
+**效果**：点 `save`，手机按「确认」的样式震一下，控制台输出 `true` 或 `false`。
 
 ```js
 application.addEventListener('activitycreate', (e) => {

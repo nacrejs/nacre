@@ -14,7 +14,6 @@ A [`UIEdgeInsets`](../ui-edge-insets.md), in [pt](../units.md).
 - Readable and writable.
 - The default is `(0, 0, 0, 0)`.
 - On write you can pass a `UIEdgeInsets` or a plain object with all four fields present. The fields of the struct that reads back are read-only, and each read returns a new object. See [Structs](../structs.md).
-- The type it reads back as, and that writing back the original value reads back unchanged, are checked in the acceptance tests. The large content viewer popup on long press is **not verified in the simulator**.
 
 ### Invalid values
 

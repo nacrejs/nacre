@@ -16,7 +16,6 @@ A number, in dp, 0 or greater, which can be fractional; or `null`.
 - Default: `null`: no wanted height, and the size is decided entirely by the view that uses it.
 - When handed to the system it is rounded to a whole number of pixels, at least 1 pixel unless it is 0.
 - The width is [`intrinsicWidth`](intrinsicwidth.md).
-- Used as a background, when the view laid out by its content is shorter than this, whether the view stretches to this height is **not verified on a device**.
 
 ### Invalid values
 

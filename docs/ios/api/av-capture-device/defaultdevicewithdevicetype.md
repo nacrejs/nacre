@@ -44,7 +44,6 @@ AVCaptureDevice.defaultDeviceWithDeviceType(deviceType, { mediaType, position })
 
 - 写 `'builtInWideAngleCamera'` 和 `{ mediaType: 'video', position: 'front' }` 找到前置摄像头，它和 [`defaultDeviceWithMediaType('video')`](defaultdevicewithmediatype.md) 给的不是同一个（实测）。
 - 只写种类也找得到（实测）。
-- 各种机型上哪些种类找得到、哪些是 `null`，**未在真机验证**。
 
 ### 异常
 

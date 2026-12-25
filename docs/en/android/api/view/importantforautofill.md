@@ -25,7 +25,6 @@ One of the strings below:
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 - Default: `'auto'`.
 - Write `'no'` on text fields that should be neither filled nor remembered: a search field, a verification code, a chat input. For a whole block of content unrelated to the form, write `'noExcludeDescendants'` on its container.
-- Whether the service actually offers suggestions or remembers the content once it is written is **not verified on a device**.
 
 ### Invalid values
 
@@ -44,7 +43,7 @@ search.importantForAutofill = 'no';
 console.log(search.importantForAutofill, new LinearLayout().importantForAutofill);
 ```
 
-**Result**: The console prints `no auto`. Once put in an activity, the service offers no suggestions on the search field; this is **not verified on a device**.
+**Result**: The console prints `no auto`. Once put in an activity, the service offers no suggestions on the search field.
 
 ```js
 const chat = new LinearLayout();
@@ -54,7 +53,7 @@ const message = new EditText();
 chat.addView(message);
 ```
 
-**Effect**: Once put in an activity, the service looks neither at `chat` nor at the `message` inside it. **Not verified on a device.**
+**Effect**: Once put in an activity, the service looks neither at `chat` nor at the `message` inside it.
 
 ## Corresponding Android API
 

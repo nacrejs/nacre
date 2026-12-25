@@ -21,7 +21,7 @@ const ctrl = await activity.windowInsetsController.controlWindowInsetsAnimation(
 console.log('Shown keyboard height', ctrl.shownStateInsets.bottom);
 ```
 
-**Result**: Prints the bottom height (in dp) when the keyboard is fully shown. **Not verified on a device.**
+**Result**: Prints the bottom height (in dp) when the keyboard is fully shown.
 
 ## Corresponding Android API
 

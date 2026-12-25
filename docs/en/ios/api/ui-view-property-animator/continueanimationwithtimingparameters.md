@@ -39,16 +39,16 @@ None (`undefined`).
 
 **`RangeError`**
 
-`durationFactor` is negative: `durationFactor must not be negative, got -1` (measured).
+`durationFactor` is negative: `durationFactor must not be negative, got -1`.
 
 **`DOMException`**
 
-When the system refuses the call, `name` is `'InvalidStateError'`, and the message explains why (for example, calling it while `'inactive'` throws `InvalidStateError: UIViewPropertyAnimator.continueAnimationWithTimingParameters requires active state`, measured; other refused states are **not individually verified in the simulator**).
+When the system refuses the call, `name` is `'InvalidStateError'`, and the message explains why (for example, calling it while `'inactive'` throws `InvalidStateError: UIViewPropertyAnimator.continueAnimationWithTimingParameters requires active state`).
 
 ## Description
 
-- After the call, [`isRunning`](isrunning.md) is `true` (measured).
-- The direction depends on [`isReversed`](isreversed.md). In the acceptance tests, pausing at 0.5, setting it to reversed, and continuing with a spring ends back at the start: the `position` of [`finish`](finish-event.md) is `'start'`, and the properties return to their original values (measured).
+- After the call, [`isRunning`](isrunning.md) is `true`.
+- The direction depends on [`isReversed`](isreversed.md). For example, pausing at 0.5, setting it to reversed, and continuing with a spring ends back at the start: the `position` of [`finish`](finish-event.md) is `'start'`, and the properties return to their original values.
 - The typical use is at the moment of release: while the finger drags, keep the animation paused and change [`fractionComplete`](fractioncomplete.md); on release, continue with a spring that has an initial velocity, so the animation's speed matches the finger's when it lifted. For how to compute the initial velocity, see [`initialVelocity`](../ui-spring-timing-parameters/initialvelocity.md).
 
 ## Examples

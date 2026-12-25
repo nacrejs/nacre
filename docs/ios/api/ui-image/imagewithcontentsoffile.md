@@ -48,7 +48,7 @@ const img = UIImage.imageWithContentsOfFile(path);
 console.log(img === null ? '没有这个文件' : img.size.width);
 ```
 
-**结果**：缓存目录里有 `cover.jpg` 时输出它的宽度，单位 pt；没有时输出 `没有这个文件`。**未在模拟器验证。**
+**结果**：缓存目录里有 `cover.jpg` 时输出它的宽度，单位 pt；没有时输出 `没有这个文件`。
 
 ## 对应的 iOS API
 

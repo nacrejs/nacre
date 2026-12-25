@@ -18,7 +18,6 @@ native: "android.app.NotificationChannel#getSound"
 - 别的字符串：一个 `content://` 开头的声音地址。
 - 出不出声还要看 [`importance`](importance.md)：`'low'`、`'min'` 的渠道不出声。
 - 用户可以在系统设置里换掉这个渠道的提示音，[`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是换过之后的。
-- 实际放出来的声音**未在真机验证**。
 
 ### 写错时
 

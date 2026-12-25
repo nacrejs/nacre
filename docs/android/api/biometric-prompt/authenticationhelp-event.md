@@ -24,10 +24,10 @@ prompt.addEventListener('authenticationhelp', (event) => { })
 
 ## 什么时候派发
 
-- 调了 `authenticate()`、对话框弹着时，传感器读到的东西不够好，系统给出提示。**未在真机验证。**
+- 调了 `authenticate()`、对话框弹着时，传感器读到的东西不够好，系统给出提示。
 - 只在 `authenticate()` 返回的 `Promise` 兑现或拒绝之前派发；有了结果之后不再派发。
 - 在稍后派发，不在系统报告的那一刻：正在执行的同步代码先跑完，事件才来。
-- 系统的对话框自己也显示这句话，App 不用再显示一遍。**未在真机验证。**
+- 系统的对话框自己也显示这句话，App 不用再显示一遍。
 - 监听器在调 `authenticate()` 之前、之后加都可以，`removeEventListener` 之后不再收到。
 
 ## 示例
@@ -49,7 +49,7 @@ async function unlock(activity) {
 }
 ```
 
-**效果**：调 `unlock(activity)` 弹出对话框。用户手指只按到传感器的一角，控制台输出 `acquiredPartial` 和系统给的那句话。**未在真机验证。**
+**效果**：调 `unlock(activity)` 弹出对话框。用户手指只按到传感器的一角，控制台输出 `acquiredPartial` 和系统给的那句话。
 
 ## 对应的 Android API
 

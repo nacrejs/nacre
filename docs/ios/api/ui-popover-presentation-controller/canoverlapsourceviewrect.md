@@ -18,7 +18,6 @@ native: UIPopoverPresentationController.canOverlapSourceViewRect
 
 - 可读，可写。写入不是布尔的值时按真假值转换。
 - 底部菜单默认是 `false`，分享面板默认是 `true`。
-- 两种取值在屏幕上的差别**未验证**。
 - 变化时不派发事件：它只有 App 自己能改。
 
 ## 示例

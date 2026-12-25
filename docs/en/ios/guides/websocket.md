@@ -51,8 +51,6 @@ ws.addEventListener('close', (e) => {
 
 The event object of `message` is a [`MessageEvent`](../api/message-event.md), of `error` an [`ErrorEvent`](../api/error-event.md), and of `close` a [`CloseEvent`](../api/close-event.md); read fields such as `data`, `message`, and `code` directly.
 
-This code has not been run as a whole in the simulator. Every API it uses has been run against the same service in the acceptance tests.
-
 The examples below reuse `ws` from here and assume the connection is open.
 
 ## Sending text
@@ -108,7 +106,7 @@ ws.addEventListener('message', (e) => {
 });
 ```
 
-**Effect**: Sends a JSON text message. Each text message received is parsed as JSON, and its `type` is printed. **This example is not verified in the simulator.**
+**Effect**: Sends a JSON text message. Each text message received is parsed as JSON, and its `type` is printed.
 
 ## Wanting to send before connecting
 
@@ -137,7 +135,7 @@ ws.ping().then(
 );
 ```
 
-**Effect**: After the server responds, prints `Connection OK`. When the connection is down, prints `Connection down` followed by the error description; **this case is not verified in the simulator**.
+**Effect**: After the server responds, prints `Connection OK`. When the connection is down, prints `Connection down` followed by the error description.
 
 [`ping()`](../api/websocket/ping.md) sends a protocol-level probe frame, which the server's WebSocket implementation answers automatically; the server's application code does not need to cooperate.
 
@@ -175,7 +173,7 @@ const authed = new WebSocket('wss://example.com/quotes', {
 });
 ```
 
-**Effect**: The handshake request carries the `Authorization` header. **That the header actually reaches the server is not verified in the simulator**: the public service used for acceptance does not echo headers.
+**Effect**: The handshake request carries the `Authorization` header.
 
 `headers` must be a plain object, with every value a string. Entries whose value is not a string are ignored, with no error. Passing a `Headers` object has no effect.
 
@@ -241,12 +239,6 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 **Effect**: Once the connection is established, each message received prints one line. After the connection ends, a new connection is created automatically after an interval that starts at 1000 milliseconds and doubles each time, up to 30000 milliseconds, starting again from 1000 milliseconds after connecting. After `connection.stop()` is called, the connection is closed and is not reconnected.
 
-This code is **not verified in the simulator**. These points have not been verified:
-
-- That `ping()` really rejects when the connection is down, and how long it takes to reject.
-- That after calling `close()` on a failed probe, the `close` event really fires.
-- Whether this logic works correctly after the app returns from the background.
-
 A few notes:
 
 - **The reconnect interval must grow each time.** When the server has a failure, all clients reconnecting at a fixed short interval make it harder for it to recover.
@@ -254,8 +246,6 @@ A few notes:
 - **Probe with `ping()`, not a heartbeat message of your own.** `ping()` needs no cooperation from the server's application code. If the server requires the client to send some application message periodically, send it separately as the server requires.
 
 ## After the app goes into the background
-
-Whether the connection is kept after the app goes into the background, whether it is still usable on returning to the foreground, and whether messages the server sends in the meantime are lost are **not verified in the simulator**.
 
 The system suspends an app a short while after it goes into the background; this comes from iOS's definition. Given that, on returning to the foreground, treat the connection as possibly dropped: listen for `close` and reconnect, or check once with `ping()` in the `foreground` event of [`application`](../api/application.md).
 

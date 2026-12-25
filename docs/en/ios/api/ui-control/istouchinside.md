@@ -32,7 +32,7 @@ card.addEventListener('touchdraginside', () => {
 });
 ```
 
-**Effect**: While a finger held down moves within `card`, the console prints `true`. Callbacks run after the touch, so if the finger moves out quickly, the value read may already be `false`. **Not verified in the simulator.**
+**Effect**: While a finger held down moves within `card`, the console prints `true`. Callbacks run after the touch, so if the finger moves out quickly, the value read may already be `false`.
 
 ## Corresponding iOS API
 

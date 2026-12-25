@@ -12,8 +12,8 @@ The **`maximumLinearExposure`** property is the maximum linear exposure of color
 A number, unitless (starting in iOS 26.0), or `undefined` when read on older iOS versions.
 
 - Readable and writable.
-- Defaults to `0` (measured in the simulator).
-- The effect of each value on the color picker panel is **not verified in the simulator**. For the exact meaning, see Apple's documentation.
+- Defaults to `0`.
+- For the exact meaning of each value, see Apple's documentation.
 - Written values are converted with `Number()`: writing `'4'` gives 4.
 - No change event. Only the app's own code changes it.
 
@@ -33,7 +33,7 @@ well.maximumLinearExposure = 2;
 console.log(well.maximumLinearExposure);
 ```
 
-**Result**: prints `2`. The change on the color picker panel is **not verified in the simulator**.
+**Result**: prints `2`.
 
 ## Corresponding iOS API
 

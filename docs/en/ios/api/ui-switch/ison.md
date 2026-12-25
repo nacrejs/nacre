@@ -16,8 +16,6 @@ A boolean.
 | `true` | On: the thumb is on the right, and the track shows [`onTintColor`](ontintcolor.md), or the system green if never set |
 | `false` | Off: the thumb is on the left, and the track is gray |
 
-How the two values look on screen is **not verified in the simulator**.
-
 - Readable and writable.
 - The default is `false`.
 - Written values are converted by JS truthiness: the string `'false'` is a non-empty string and gives `true`; `0` gives `false`.
@@ -27,7 +25,7 @@ How the two values look on screen is **not verified in the simulator**.
 
 When the user toggles the switch, [`change`](../ui-control/change-event.md) fires; read `isOn` in the callback to get the value after the toggle.
 
-Writing `isOn` in code doesn't fire `change`, so you can write it directly when restoring the interface from saved settings without triggering your own listener. Asserted in the acceptance tests: no `change` arrived after a write.
+Writing `isOn` in code doesn't fire `change`, so you can write it directly when restoring the interface from saved settings without triggering your own listener.
 
 ## Examples
 

@@ -17,7 +17,6 @@ native: "android.widget.TextView#setMarqueeRepeatLimit"
 - `Infinity`：一直滚，不停。
 - 小数向零取整：写 `'2.7'` 读回 `2`。字符串里的数照常转换，`'Infinity'` 得到 `Infinity`。
 - 只在 `ellipsize` 是 `'marquee'` 时起作用。
-- 跑马灯什么时候开始滚、滚完停在哪、写 `0` 的效果，**未在真机验证**。
 
 ### 写错时
 
@@ -36,7 +35,7 @@ ticker.marqueeRepeatLimit = Infinity;
 console.log(ticker.marqueeRepeatLimit);
 ```
 
-**结果**：控制台输出 `Infinity`。跑马灯滚起来之后一直滚，不停。**未在真机验证。**
+**结果**：控制台输出 `Infinity`。跑马灯滚起来之后一直滚，不停。
 
 ## 对应的 Android API
 

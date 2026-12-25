@@ -17,7 +17,6 @@ native: "android.view.View#setFilterTouchesWhenObscured"
 - `true`：手指按下的位置上有别的看得见的窗口挡着这个视图时，这次触摸丢掉：不派发 [`touchstart`](touchstart-event.md) 这些触摸事件，也不派发 [`click`](click-event.md)。
 - `false`：不管有没有东西挡着，照常收到触摸。
 - 只有 JS 自己会改它，所以没有变化事件。
-- 被挡着时丢掉触摸这一点**未在真机验证**。
 
 ### 写错时
 
@@ -33,7 +32,7 @@ pay.addEventListener('click', () => console.log('付款'));
 console.log(pay.filterTouchesWhenObscured);
 ```
 
-**效果**：控制台输出 `true`。`pay` 放进页面后，平时点它输出 `付款`；别的 App 的浮窗盖在它上面时，点被盖住的地方不输出。被盖住时不输出这一点**未在真机验证**。
+**效果**：控制台输出 `true`。`pay` 放进页面后，平时点它输出 `付款`；别的 App 的浮窗盖在它上面时，点被盖住的地方不输出。
 
 ## 对应的 Android API
 

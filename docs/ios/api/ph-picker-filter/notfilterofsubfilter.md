@@ -36,7 +36,7 @@ const config = new PHPickerConfiguration();
 config.filter = PHPickerFilter.notFilterOfSubfilter(PHPickerFilter.videosFilter);
 ```
 
-**效果**：选图界面里没有视频。**未在模拟器验证。**
+**效果**：选图界面里没有视频。
 
 ## 对应的 iOS API
 

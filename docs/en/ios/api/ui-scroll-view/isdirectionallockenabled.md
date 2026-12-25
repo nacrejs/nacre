@@ -18,7 +18,6 @@ A boolean.
 
 - Readable and writable.
 - Defaults to `false`.
-- The effects of both values are **not verified in the simulator**.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +28,7 @@ const scroller = new UIScrollView();
 scroller.isDirectionalLockEnabled = true;
 ```
 
-**Effect**: if a drag starts horizontally, that drag scrolls only horizontally. **Not verified in the simulator.**
+**Effect**: if a drag starts horizontally, that drag scrolls only horizontally.
 
 ## Corresponding iOS API
 

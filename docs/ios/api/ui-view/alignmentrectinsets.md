@@ -13,7 +13,6 @@ native: UIView.alignmentRectInsets
 
 - 只读。给它赋值抛 `TypeError`。
 - 普通 `UIView` 是 `(0, 0, 0, 0)`，对齐矩形就是 `frame`。
-- 读出来的类型在验收用例里核对过。
 - ObjC 里子类覆写它来改变对齐矩形，这里只能读，不能改。
 
 ## 示例

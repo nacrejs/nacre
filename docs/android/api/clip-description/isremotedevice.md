@@ -13,7 +13,7 @@ native: "android.content.ClipDescription#EXTRA_IS_REMOTE_DEVICE"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- `true`：是从别的设备同步过来的。系统同步时在说明里标上它。**未在真机验证。**
+- `true`：是从别的设备同步过来的。系统同步时在说明里标上它。
 - `false`：不是。用 [`new ClipData()`](../clip-data/constructor.md) 建的总是 `false`；这个 App 自己放上剪贴板的，读回也是 `false`。
 
 ## 示例
@@ -25,7 +25,7 @@ if (d !== null && d.isRemoteDevice) {
 }
 ```
 
-**效果**：剪贴板上的内容是从别的设备同步过来的时，控制台输出 `这是在别的设备上复制的`。**未在真机验证。**
+**效果**：剪贴板上的内容是从别的设备同步过来的时，控制台输出 `这是在别的设备上复制的`。
 
 ## 对应的 Android API
 

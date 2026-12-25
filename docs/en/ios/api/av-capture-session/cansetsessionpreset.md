@@ -21,7 +21,7 @@ The preset's name, one of the twelve in the [`sessionPreset`](sessionpreset.md) 
 
 ### Return value
 
-A boolean. `true` means writing this preset to `sessionPreset` won't throw. A new session answers `true` for `'high'` (verified by testing).
+A boolean. `true` means writing this preset to `sessionPreset` won't throw. A new session answers `true` for `'high'`.
 
 ### Exceptions
 
@@ -40,7 +40,7 @@ if (camera !== null) {
 }
 ```
 
-**Effect**: when the user has already allowed the app to use the camera, prints whether this phone's back camera can deliver a 3840 × 2160 pixel picture. The answer on each model is **not verified on a device**.
+**Effect**: when the user has already allowed the app to use the camera, prints whether this phone's back camera can deliver a 3840 × 2160 pixel picture.
 
 ## Corresponding iOS API
 

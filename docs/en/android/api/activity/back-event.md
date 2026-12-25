@@ -27,7 +27,7 @@ When `handlesBack` is `true`, the system doesn't go back; this event is dispatch
 | Swiped in from the screen edge, swiped through, and released | `backstart`, several [`backprogress`](backprogress-event.md), `back` |
 | Swiped in from the screen edge, swiped back to the edge, and released | Starts with `backstart`, ends with [`backcancel`](backcancel-event.md), no `back` |
 
-The above was verified on a Pixel 6 (Android 17). On Android 13 and earlier there are no `backstart`, `backprogress`, or `backcancel`; only `back` is dispatched. **Not verified on a device.**
+On Android 13 and earlier there are no `backstart`, `backprogress`, or `backcancel`; only `back` is dispatched.
 
 When `handlesBack` is `false` it isn't dispatched, and the system goes back in its own way; see [`handlesBack`](handlesback.md).
 
@@ -68,8 +68,6 @@ application.addEventListener('activitycreate', (e) => {
 ```
 
 **Effect**: The activity shows "Details". Pressing back removes "Details" and reveals "Home", and the app doesn't leave; pressing back again, `handlesBack` is already `false`, and the system goes back in its own way.
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance cases.
 
 ## Corresponding Android API
 

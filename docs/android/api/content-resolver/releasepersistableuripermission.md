@@ -48,12 +48,12 @@ releasePersistableUriPermission(uri, options)
 
 **`DOMException`**
 
-- 这个地址上没有保留着的授权，`NotAllowedError`：`releasePersistableUriPermission: this App may not do this: <地址>`。`cause` 是一个 `Error`，`cause.name` 是 `'SecurityException'`。**未在真机验证。**
+- 这个地址上没有保留着的授权，`NotAllowedError`：`releasePersistableUriPermission: this App may not do this: <地址>`。`cause` 是一个 `Error`，`cause.name` 是 `'SecurityException'`。
 - 别的原因，`OperationError`：`releasePersistableUriPermission: the provider refused: <地址>`。
 
 ## 说明
 
-放掉授权之后，App 这一次进程里还能不能读这个地址，**未在真机验证**。用户换了头像这类情况，先放掉旧地址的授权，再保留新地址的。
+用户换了头像这类情况，先放掉旧地址的授权，再保留新地址的。
 
 ## 示例
 
@@ -67,7 +67,7 @@ for (const p of resolver.persistedUriPermissions) {
 console.log(resolver.persistedUriPermissions.length);
 ```
 
-**结果**：控制台输出 `0`。**未在真机验证。**
+**结果**：控制台输出 `0`。
 
 ## 对应的 Android API
 

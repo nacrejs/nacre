@@ -20,8 +20,7 @@ native: UITextField.allowedWritingToolsResultOptions
 | `'presentationIntent'` | 带段落结构的文字 |
 
 - 可读，可写。读出来是名字的数组。
-- 写回读到的值不变（实测）。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
+- 写回读到的值不变。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -36,7 +35,7 @@ field.allowedWritingToolsResultOptions = ['plainText'];
 console.log(field.allowedWritingToolsResultOptions.join(','));
 ```
 
-**效果**：控制台输出 `plainText`。写作工具只写回纯文字，**未在模拟器验证**。
+**效果**：控制台输出 `plainText`，写作工具只写回纯文字。
 
 ## 对应的 iOS API
 

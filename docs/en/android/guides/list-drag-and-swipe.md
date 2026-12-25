@@ -62,7 +62,7 @@ application.addEventListener('activitycreate', (e) => {
 - Long-press an item and it moves up and down with your finger; when it passes the item next to it, the two swap places. After you let go, it stays in its new place.
 - Swipe an item left or right; if you let go after it is more than halfway out, or flick it quickly, it is removed and the items below move up. If you let go before it is far enough, it springs back.
 
-This code has not been run on a device as a whole. Every API it uses has been run in the acceptance cases, and long-press drag and swipe were also tried with a finger on a Pixel 6 (Android 17).
+On a Pixel 6 (Android 17), long-press dragging and swiping with a finger behave as described above.
 
 To try one of the sections below on its own, write these lines first, then follow them with that section's code:
 

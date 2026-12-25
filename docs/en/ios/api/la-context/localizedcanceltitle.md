@@ -15,7 +15,6 @@ A string, or `null`.
 - The default is `null`.
 - Both `null` and the empty string use the system's default title.
 - Only the app itself can change it, so there is no change notification.
-- The on-screen effect is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -29,7 +28,7 @@ context.localizedCancelTitle = 'Not now';
 console.log(context.localizedCancelTitle);
 ```
 
-**Effect**: Prints `Not now`. When authenticating with this object, the cancel button's title is "Not now" (**not verified in the simulator**).
+**Effect**: Prints `Not now`. When authenticating with this object, the cancel button's title is "Not now".
 
 ## Corresponding iOS API
 

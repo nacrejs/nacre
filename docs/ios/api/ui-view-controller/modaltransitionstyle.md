@@ -14,9 +14,9 @@ native: UIViewController.modalTransitionStyle
 | 取值 | 效果 |
 | --- | --- |
 | `'coverVertical'` | 从屏幕底部向上滑入，关闭时向下滑出 |
-| `'crossDissolve'` | 原地淡入，关闭时淡出。**未在模拟器验证** |
-| `'flipHorizontal'` | 像翻牌一样水平翻转到新页面。**未在模拟器验证** |
-| `'partialCurl'` | 翻页的卷角效果。**未在模拟器验证** |
+| `'crossDissolve'` | 原地淡入，关闭时淡出 |
+| `'flipHorizontal'` | 像翻牌一样水平翻转到新页面 |
+| `'partialCurl'` | 翻页的卷角效果 |
 
 - 可读，可写。
 - 默认值是 `'coverVertical'`。
@@ -35,7 +35,7 @@ sheet.modalTransitionStyle = 'crossDissolve';
 page.presentViewController(sheet, { animated: true });
 ```
 
-**效果**：`sheet` 不从底部滑入，而是原地淡入。关闭时淡出。**未在模拟器验证。**
+**效果**：`sheet` 不从底部滑入，而是原地淡入。关闭时淡出。
 
 ## 对应的 iOS API
 

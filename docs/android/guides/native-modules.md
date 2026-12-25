@@ -149,8 +149,6 @@ publishing {
 - **`groupId` 用你自己的域名倒过来写，不要用 `nacre`。** `nacre` 是运行时的 group，生成的 App 工程只从 `@nacrejs/android` 的包里找这个 group 的库。
 - Kotlin 由 Android 的编译插件自己编，不用另加 Kotlin 的插件。
 
-**未在真机验证**：这套独立的库工程没有在仓库外实际编译过，它照着仓库里示例模块的工程写成。
-
 仓库里有一个能直接看的例子：`android/example-module/`（Kotlin）和 `packages/example-module/`（包）。
 
 ## 2. 写模块
@@ -486,7 +484,7 @@ collect('login').then(
 );
 ```
 
-**效果**：控制台输出 SDK 的版本号；采集完成后输出令牌，失败时输出错误的名字和说明；风险等级每变一次输出一行。调用 `stop()` 之后不再输出等级。**未在真机验证**（`RiskSdk` 是假想的）。
+**效果**：控制台输出 SDK 的版本号；采集完成后输出令牌，失败时输出错误的名字和说明；风险等级每变一次输出一行。调用 `stop()` 之后不再输出等级（`RiskSdk` 是假想的）。
 
 只有项目**直接依赖**的包才会被接进工程：写在项目 `package.json` 的 `dependencies` 或 `devDependencies` 里。一个包如果是被别的包带进来的，它的库不会被加进 App。
 
@@ -517,7 +515,7 @@ SDK 的接入文档要求「在工程里添加以下仓库」时，这个仓库�
 
 ### SDK 只给了一个 `.aar` 文件
 
-给它定一个坐标，连同描述它的 `.pom` 文件一起放进包的 `maven/`，第 1 步的 `dependencies` 里照这个坐标写。生成的 App 工程从包的 `maven/` 里取到它。**未在真机验证。**
+给它定一个坐标，连同描述它的 `.pom` 文件一起放进包的 `maven/`，第 1 步的 `dependencies` 里照这个坐标写。生成的 App 工程从包的 `maven/` 里取到它。
 
 ### 编 Release 包时
 

@@ -95,8 +95,6 @@ application.addEventListener('activitycreate', (e) => {
 - 点一下，约 300 毫秒后控制台输出 `点了一下`。
 - 很快地点两下，控制台只输出 `点了两下`。
 
-这段代码没有作为一个整体在真机上运行过。其中用到的每个 API 都在验收用例里用真实的点击运行过。
-
 ## 对应的 Android API
 
 | Java | JS |

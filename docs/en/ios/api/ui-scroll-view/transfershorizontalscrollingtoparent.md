@@ -17,7 +17,7 @@ A boolean.
 | `false` | Not handed over |
 
 - Readable and writable.
-- Defaults to `true` and reads back `false` when set to `false` (verified); handoff to a parent scroll view under real dragging is **not verified in the simulator**.
+- Defaults to `true`.
 - Values of other types are converted by JS truthiness.
 - No change event: only the app's own code changes it.
 
@@ -29,7 +29,7 @@ scroller.transfersHorizontalScrollingToParent = false;
 console.log(scroller.transfersHorizontalScrollingToParent);
 ```
 
-**Effect**: the console logs `false`. Dragging is not handed over; **not verified in the simulator**.
+**Effect**: the console logs `false`, and dragging is not handed over.
 
 ## Corresponding iOS API
 

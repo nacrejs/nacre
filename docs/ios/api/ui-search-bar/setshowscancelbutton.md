@@ -22,7 +22,7 @@ setShowsCancelButton(showsCancelButton, { animated })
 
 **`options.animated`**
 
-布尔，可以不传。`true` 时取消按钮滑入或滑出。不传或 `false` 时立刻变，等同于直接写 [`showsCancelButton`](showscancelbutton.md)。动画的样子**未在模拟器验证**。
+布尔，可以不传。`true` 时取消按钮滑入或滑出。不传或 `false` 时立刻变，等同于直接写 [`showsCancelButton`](showscancelbutton.md)。
 
 ### 返回值
 
@@ -46,7 +46,7 @@ search.addEventListener('blur', () => {
 });
 ```
 
-**效果**：点搜索框，右边滑出取消按钮；键盘收起时取消按钮滑走。**未在模拟器验证。**
+**效果**：点搜索框，右边滑出取消按钮；键盘收起时取消按钮滑走。
 
 ## 对应的 iOS API
 

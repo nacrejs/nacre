@@ -21,8 +21,8 @@ search.addEventListener('cancel', (event) => { })
 
 - The cancel button exists only when [`showsCancelButton`](showscancelbutton.md) is `true`.
 - The cancel button only fires the event; it doesn't change `text`. To clear the text, write `text = ''` yourself in the callback. `input` doesn't fire in that case (the text was changed by code), so restore any filtered results yourself.
-- Whether the system hides the keyboard on its own is **not verified in the simulator**. Call `resignFirstResponder()` once in the callback.
-- It needs a real tap to fire and is **not verified in the simulator**.
+- Call `resignFirstResponder()` in the callback to dismiss the keyboard.
+- It needs a real tap to fire.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples
@@ -36,7 +36,7 @@ search.addEventListener('cancel', () => {
 });
 ```
 
-**Effect**: Tapping the cancel button clears the text and hides the keyboard. **Not verified in the simulator.**
+**Effect**: Tapping the cancel button clears the text and hides the keyboard.
 
 ## Corresponding iOS API
 

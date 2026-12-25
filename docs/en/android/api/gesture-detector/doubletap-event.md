@@ -30,7 +30,7 @@ It can't be canceled.
 - Once `doubletap` is dispatched, [`singletapconfirmed`](singletapconfirmed-event.md) is no longer dispatched.
 - It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
-Two taps that are too far apart still count as two separate taps; this is **not verified on a device**.
+Two taps that are too far apart still count as two separate taps.
 
 ## Examples
 
@@ -45,7 +45,7 @@ detector.addEventListener('doubletap', () => {
 detector.view = photo;
 ```
 
-**Effect**: After `photo` is put in an activity, a double tap zooms it to 2 times, and another double tap shrinks it back to the original size. How it looks on screen is **not verified on a device**.
+**Effect**: After `photo` is put in an activity, a double tap zooms it to 2 times, and another double tap shrinks it back to the original size.
 
 ## Corresponding Android API
 

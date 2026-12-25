@@ -15,7 +15,6 @@ native: "android.graphics.drawable.GradientDrawable#setStroke"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`0`，实线。
 - 不是 0 时边框是虚线。[`strokeWidth`](strokewidth.md) 是 0 时没有边框，这个值不起作用。
-- 屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ dropZone.strokeDashGap = 4;
 console.log(dropZone.strokeDashWidth, dropZone.strokeDashGap);
 ```
 
-**结果**：控制台输出 `6 4`。边框是灰色虚线：6 dp 一段，隔 4 dp。**未在真机验证。**
+**结果**：控制台输出 `6 4`。边框是灰色虚线：6 dp 一段，隔 4 dp。
 
 ## 对应的 Android API
 

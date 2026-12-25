@@ -13,7 +13,7 @@ A number with no unit: `0` is darkest and `1` is brightest.
 
 - Readable and writable.
 - Reading gives the system's brightness at this moment. On the iPhone Air simulator (iOS 27.2) it reads `0.5`.
-- Writing changes the screen brightness of the whole device. According to the iOS documentation, brightness set by the app lasts until the device locks. How the screen looks after writing is **not verified in the simulator**.
+- Writing changes the screen brightness of the whole device. According to the iOS documentation, brightness set by the app lasts until the device locks.
 - When the user adjusts brightness in Control Center, the [`brightnesschange`](brightnesschange-event.md) event fires.
 
 View controllers for scan-to-pay or showing a QR code often set the brightness to `1` and write the original value back when leaving.

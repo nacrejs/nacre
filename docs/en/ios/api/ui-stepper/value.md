@@ -15,11 +15,11 @@ A number with no unit. It is a double-precision floating-point number: writing 0
 - Defaults to 0.
 - Writes are converted with `Number()`, so `'5'` gives 5.
 - A value outside [`minimumValue`](minimumvalue.md) to [`maximumValue`](maximumvalue.md) is changed to the nearer end: with a range of 0 to 100, writing 500 reads back 100. The same holds with [`wraps`](wraps.md) on; `wraps` affects only the user tapping buttons.
-- The stepper does not align the value to multiples of [`stepValue`](stepvalue.md): after writing 0.3, tapping plus gives 1.3 (when `stepValue` is 1). **The value after tapping plus is not verified in the simulator**; writing 0.3 and reading back 0.3 is verified by testing.
+- The stepper does not align the value to multiples of [`stepValue`](stepvalue.md): after writing 0.3, tapping plus gives 1.3 (when `stepValue` is 1).
 
 ### Observing changes
 
-[`change`](../ui-control/change-event.md) fires when the user taps plus or minus. Writing `value` in code does not fire it. The acceptance tests assert that no `change` arrives after a write.
+[`change`](../ui-control/change-event.md) fires when the user taps plus or minus. Writing `value` in code does not fire it.
 
 ### Invalid values
 

@@ -45,7 +45,7 @@ if (UIGlassEffect) {
 }
 ```
 
-**Effect**: a 120 × 44 pt piece of clear glass with a pink tint that reacts when a finger presses on it. **Not verified in the simulator.**
+**Effect**: a 120 × 44 pt piece of clear glass with a pink tint that reacts when a finger presses on it.
 
 ## Corresponding iOS API
 

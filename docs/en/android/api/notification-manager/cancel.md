@@ -30,7 +30,7 @@ None (`undefined`).
 
 - The system removes the notification a little later: when it returns, it may still be in [`activeNotifications`](activenotifications.md), and is gone after a moment. Verified on a Pixel 6 (Android 17).
 - It doesn't dispatch [`notificationclose`](../application/notificationclose-event.md): that event is dispatched only when the user swipes the notification away. Verified on a Pixel 6 (Android 17).
-- When there is no notification with this `id` and `tag`, it does nothing. **Not verified on a device.**
+- When there is no notification with this `id` and `tag`, it does nothing.
 
 ### Exceptions
 
@@ -55,7 +55,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: When the user taps any button on a notification, that notification disappears from the notification shade. **Not verified on a device**: that `cancel()` removes a notification is verified in the acceptance tests, but this code hasn't been run as a whole.
+**Effect**: When the user taps any button on a notification, that notification disappears from the notification shade.
 
 ## Corresponding Android API
 

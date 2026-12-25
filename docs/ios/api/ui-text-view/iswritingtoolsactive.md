@@ -17,7 +17,6 @@ native: UITextView.writingToolsActive
 | `false` | 没有在工作 |
 
 - 只读。给它赋值抛 `TypeError`。
-- 验收用例验证过它读得出来、是布尔。什么时候变成 `true` **未在模拟器验证**。
 - 没有变化事件。
 
 ## 示例

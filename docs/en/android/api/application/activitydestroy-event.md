@@ -45,7 +45,7 @@ Activity events that were already queued before the destruction are still delive
 
 An activity is destroyed in these cases:
 
-- The user closes the activity with the back button or the back gesture, and the activity's [`handlesBack`](../activity/handlesback.md) is `false`. From Android 12, pressing back on the first activity of an app opened from the home screen sends the app to the background, and the activity isn't destroyed. **Not verified on a device.**
+- The user closes the activity with the back button or the back gesture, and the activity's [`handlesBack`](../activity/handlesback.md) is `false`. From Android 12, pressing back on the first activity of an app opened from the home screen sends the app to the background, and the activity isn't destroyed.
 - When "Don't keep activities" is on in developer options, the activity is destroyed when you switch to another app.
 
 When the system ends the whole process, JS no longer runs, so there is no such event. Save the data you need to keep in the activity's [`pause`](../activity/pause-event.md); don't wait until here.

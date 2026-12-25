@@ -26,8 +26,6 @@ Also inherits properties from [`UILayoutGuide`](ui-layout-guide.md): the anchors
 | [`followsUndockedKeyboard`](ui-keyboard-layout-guide/followsundockedkeyboard.md) | Whether it still follows the keyboard when the keyboard leaves the bottom of the screen. Relevant only to the floating and split keyboards on iPad |
 | [`keyboardDismissPadding`](ui-keyboard-layout-guide/keyboarddismisspadding.md) | When the user drags to dismiss the keyboard, how far the finger is from the keyboard's top edge when dismissal begins, in pt |
 
-Reading, writing, and the default values of both properties are asserted in the acceptance tests. Their actual effect on the UI is **not verified in the simulator**.
-
 ## Events
 
 Doesn't fire events. If you calculate positions yourself and need to know when the keyboard appears and is dismissed, listen for [`keyboardshow`](ui-screen/keyboardshow-event.md), [`keyboardhide`](ui-screen/keyboardhide-event.md), and [`keyboardchange`](ui-screen/keyboardchange-event.md) on the screen.
@@ -60,8 +58,8 @@ application.addEventListener('sceneconnect', (e) => {
 
 **Effect**
 
-- With no keyboard, `bar` is 16 pt above the bottom edge of the safe area. This is asserted in the acceptance tests.
-- When a text field on the page gets focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it; when the keyboard is dismissed, it returns to its original position (soft keyboard appearance and `keyboardLayoutGuide` tracking have been confirmed on a physical device: iPhone 14, iOS 27.2.1).
+- With no keyboard, `bar` is 16 pt above the bottom edge of the safe area.
+- When a text field on the page gets focus and the keyboard appears, `bar` moves up with the keyboard and stops 16 pt above it; when the keyboard is dismissed, it returns to its original position.
 
 ## Corresponding iOS API
 

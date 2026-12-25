@@ -28,7 +28,7 @@ field.addEventListener('beforeinput', (e) => {
 });
 ```
 
-**Effect**: before each edit, prints what the content will be afterward. Only real keyboard input fires it; **not verified in the simulator**.
+**Effect**: before each edit, prints what the content will be afterward. Only real keyboard input fires it.
 
 ## Corresponding iOS API
 

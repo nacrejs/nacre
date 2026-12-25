@@ -18,7 +18,6 @@ A string, one of:
 
 - Readable and writable.
 - The default is `'default'`.
-- `'black'` with `isTranslucent = false` rendering a solid dark bar background is verified; subtle differences between `'default'` and `'black'` while translucent are **not separately verified in the simulator**.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values

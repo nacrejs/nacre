@@ -44,7 +44,7 @@ save.isEnabled = true;
 save.alpha = 1;
 ```
 
-**Effect**: After `save` is put in an activity, it is semi-transparent at first and tapping it prints nothing; after it is set back to `true` and made opaque again, tapping it prints `Saved`. How the semi-transparent look appears is **not verified on a device**.
+**Effect**: After `save` is put in an activity, it is semi-transparent at first and tapping it prints nothing; after it is set back to `true` and made opaque again, tapping it prints `Saved`.
 
 ## Corresponding Android API
 

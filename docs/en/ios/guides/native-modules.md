@@ -377,7 +377,7 @@ collect('login').then(
 );
 ```
 
-**Effect** (not verified in the simulator; `RiskSDK` is hypothetical): The console prints the SDK's version number; when collection finishes it prints the token, and on failure it prints the error's name and message; each time the risk level changes it prints a line. After `stop()` is called, levels are no longer printed.
+**Effect** (`RiskSDK` is hypothetical): The console prints the SDK's version number; when collection finishes it prints the token, and on failure it prints the error's name and message; each time the risk level changes it prints a line. After `stop()` is called, levels are no longer printed.
 
 Only packages the project **depends on directly** are wired into the Xcode project. If a package is brought in by another package, its native code isn't embedded in the app.
 

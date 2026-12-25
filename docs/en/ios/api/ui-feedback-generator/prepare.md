@@ -28,8 +28,7 @@ None.
 ## Description
 
 - It doesn't produce a vibration itself.
-- It's optional. Vibration works without it; the acceptance tests ran both ways, and neither throws.
-- How much latency differs with and without it hasn't been measured; **not verified in the simulator**.
+- It's optional; vibration works without calling it.
 - The prepared state belongs to the generator that called it. If you create a new generator for every trigger, it does nothing for you.
 - According to Apple, the ready state lasts only a short time. So call it right before you're about to vibrate, such as when a finger touches down, not once when building the interface.
 

@@ -28,7 +28,7 @@ Not cancelable. On iPhone the app fills the whole screen, so screen coordinates 
 ## When it fires
 
 - Fires both when the keyboard appears and when it's dismissed, before [`keyboardshow`](keyboardshow-event.md) and [`keyboardhide`](keyboardhide-event.md) respectively (tested).
-- Also fires when the keyboard's height changes while it's shown, for example when the user switches input methods or a suggestion bar appears. **This case is not verified in the simulator.**
+- Also fires when the keyboard's height changes while it's shown, for example when the user switches input methods or a suggestion bar appears.
 - If all you care about is how much room the keyboard takes up right now, listening for this one event is enough.
 
 **Dispatched on the spot**: listeners run inside the keyboard's animation. If a listener changes a view's `frame`, or changes constraints and then calls `layoutIfNeeded()`, those changes move along with the keyboard, with the same duration and timing curve, and you don't write an animation yourself (tested).

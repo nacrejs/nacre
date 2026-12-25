@@ -22,9 +22,8 @@ native: "android.view.View#setImportantForAccessibility"
 - 可写：是。视图自由时也能写，放进页面时交给系统。
 - 默认值：[`TextView`](../text-view.md)（连同它的子类 [`EditText`](../edit-text.md)）和 [`RecyclerView`](../recycler-view.md) 是 `'yes'`，别的视图是 `'auto'`。
 - 是 `'auto'` 时，[`contentDescription`](contentdescription.md)、[`stateDescription`](statedescription.md)、[`accessibilityPaneTitle`](accessibilitypanetitle.md) 有一样不是空串，这个视图就是停留点，哪怕它不能点、没有文字（比如一个图标）；三样都清空之后，又由系统按能不能点、有没有文字决定。读回的还是 `'auto'`。
-- 是 `'auto'` 时，写过 [`accessibilityRole`](accessibilityrole.md)、[`accessibilityChecked`](accessibilitychecked.md)、[`accessibilityActions`](accessibilityactions.md) 之一，或者加过 [`accessibilityaction`](accessibilityaction-event.md)、[`accessibilityfocus`](accessibilityfocus-event.md)、[`accessibilityblur`](accessibilityblur-event.md) 监听器的视图，也是停留点，之后一直是。只设了角色的空视图在 Pixel 6（Android 17）的读屏结构里验过。
+- 是 `'auto'` 时，写过 [`accessibilityRole`](accessibilityrole.md)、[`accessibilityChecked`](accessibilitychecked.md)、[`accessibilityActions`](accessibilityactions.md) 之一，或者加过 [`accessibilityaction`](accessibilityaction-event.md)、[`accessibilityfocus`](accessibilityfocus-event.md)、[`accessibilityblur`](accessibilityblur-event.md) 监听器的视图，也是停留点，之后一直是。
 - 浮层盖在页面上时，给浮层后面的内容写 `'noHideDescendants'`，读屏就只在浮层里转；浮层关掉后改回 `'auto'`。
-- `'noHideDescendants'` 和改回 `'auto'`、有名字的图标成为停留点、清掉名字后不再停，这几条在 Pixel 6（Android 17）的读屏结构里验过。`'yes'` 和 `'no'` 的效果、读屏实际念什么，**未在真机验证**。
 
 ### 写错时
 

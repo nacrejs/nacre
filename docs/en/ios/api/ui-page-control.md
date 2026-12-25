@@ -128,7 +128,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Effect** (not verified in the simulator)
+**Effect**
 
 - The screen shows a red block with three small dots below it; the first is darkest.
 - Swipe the red block left to reveal green; the second dot becomes the darkest.

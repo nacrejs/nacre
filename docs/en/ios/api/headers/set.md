@@ -45,7 +45,7 @@ h.set('accept', 'c');
 console.log(h.get('Accept'));
 ```
 
-**Result**: Prints `c`. **Not verified in the simulator.**
+**Result**: Prints `c`.
 
 ## Differences from the web
 

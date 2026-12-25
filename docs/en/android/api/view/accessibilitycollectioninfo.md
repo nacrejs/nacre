@@ -27,7 +27,6 @@ An object, or `null` (not a list or a table):
 - **Before Android 15** there is no `itemCount` or `importantForAccessibilityItemCount`: writing them is treated as unknown members, with no error and no checks, and they are not in the object read back.
 - A plain list has the number of items as `rowCount` and 1 as `columnCount`; a grid has its numbers of rows and columns.
 - [`RecyclerView`](../recycler-view.md) tells the screen reader its numbers of rows and columns from its layout manager by itself, so there is no need to write it; if you do, what you write wins.
-- Handing the value to the system was verified on a Pixel 6 (Android 17) to raise no error; what the screen reader says is **not verified on a device**.
 
 ### Invalid values
 
@@ -62,7 +61,7 @@ months.accessibilityCollectionInfo = { rowCount: 12, columnCount: 1 };
 console.log(JSON.stringify(months.accessibilityCollectionInfo));
 ```
 
-**Effect**: On Android 17, the console prints `{"rowCount":12,"columnCount":1,"isHierarchical":false,"selectionMode":"none","itemCount":null,"importantForAccessibilityItemCount":null}`. When the screen reader enters this block it says it is a list of 12 items, and on "February" it says it is item 2. What the screen reader says is **not verified on a device**.
+**Effect**: On Android 17, the console prints `{"rowCount":12,"columnCount":1,"isHierarchical":false,"selectionMode":"none","itemCount":null,"importantForAccessibilityItemCount":null}`. When the screen reader enters this block it says it is a list of 12 items, and on "February" it says it is item 2.
 
 ## Corresponding Android API
 

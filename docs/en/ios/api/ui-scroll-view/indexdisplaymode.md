@@ -17,7 +17,7 @@ A string, one of these two:
 | `'alwaysHidden'` | Never shown |
 
 - Readable and writable.
-- Defaults to `'automatic'` and reads back `'alwaysHidden'` when set (verified); index bar visual hiding is **not verified in the simulator**.
+- Defaults to `'automatic'`.
 - No change event: only the app's own code changes it.
 
 ## Examples
@@ -27,7 +27,7 @@ const scroller = new UIScrollView();
 console.log(scroller.indexDisplayMode);
 ```
 
-**Result**: logs `automatic` or `alwaysHidden` (default verified as `'automatic'`).
+**Result**: logs `automatic` or `alwaysHidden` (defaults to `'automatic'`).
 
 ## Corresponding iOS API
 

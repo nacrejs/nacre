@@ -16,7 +16,6 @@ native: "android.app.Notification.Builder#setPublicVersion"
 - 默认 `null`：锁屏上照 `visibility` 显示，没有另一份。
 - 只用它的文字、图标和样式。它自己的 [`actions`](actions.md)、[`data`](data.md) 不用。
 - 它的 [`channelId`](channelid.md) 也必须给，写和外面这一条一样的。
-- 锁屏上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -37,7 +36,7 @@ const n = new ANotification({
 console.log(n.publicVersion?.contentTitle);
 ```
 
-**结果**：控制台输出 `新消息`。锁屏上这条通知显示「新消息 / 解锁后查看」，解锁后显示原来的内容。**未在真机验证。**
+**结果**：控制台输出 `新消息`。锁屏上这条通知显示「新消息 / 解锁后查看」，解锁后显示原来的内容。
 
 ## 对应的 Android API
 

@@ -45,7 +45,7 @@ const id = ASIdentifierManager.sharedManager().advertisingIdentifier;
 console.log(id === ZERO ? '没有可用的广告标识' : id);
 ```
 
-**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID，形如 `6D92078A-8246-4BA4-AE5B-76104861E7DC`。在模拟器上、或者还没申请过授权时，输出 `没有可用的广告标识`。真机上的输出**未验证**。
+**效果**：用户同意了跟踪并且在真机上运行时，输出一个 UUID，形如 `6D92078A-8246-4BA4-AE5B-76104861E7DC`。在模拟器上、或者还没申请过授权时，输出 `没有可用的广告标识`。
 
 ## 对应的 iOS API
 

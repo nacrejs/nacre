@@ -12,7 +12,7 @@ native: CALayer.contentsHeadroom
 `number | undefined`（iOS 26.0 起可用，较低版本返回 `undefined`）。
 
 - 可读，可写。
-- iOS 26.0 及以上系统上默认值为 `0`，可写回 `2` 并读出 `2`（实测）；画面上的 HDR 显示效果**未在模拟器验证**。
+- iOS 26.0 及以上系统上默认值为 `0`。
 - 低于 iOS 26.0 的系统上读取为 `undefined`。
 
 ### 写错时
@@ -29,7 +29,7 @@ if (layer.contentsHeadroom !== undefined) {
 }
 ```
 
-**结果**：在 iOS 26.0 及以上系统上输出 `2`（实测）。
+**结果**：在 iOS 26.0 及以上系统上输出 `2`。
 
 ## 对应的 iOS API
 

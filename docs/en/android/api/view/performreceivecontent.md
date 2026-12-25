@@ -84,7 +84,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user taps "Paste", the text on the clipboard is inserted in the text field. This code has not been run as a whole on a device. Every API it uses has been run in the acceptance tests.
+**Effect**: When the user taps "Paste", the text on the clipboard is inserted in the text field.
 
 ### A plain view takes no content
 

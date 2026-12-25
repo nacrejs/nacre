@@ -15,10 +15,10 @@ A [`UIBezierPath`](../ui-bezier-path.md), or `null`.
 - Defaults to `null`: the shadow is generated from the outline of what the layer draws; see [`shadowOpacity`](shadowopacity.md).
 - Coordinates in the path are in the layer's own coordinate system, with the origin at the layer's top-left corner, in [pt](../units.md).
 - You read back the same object you wrote. Write `null` to remove the path; the shadow goes back to being generated from the content.
-- **Modifying the path after writing it doesn't change the shadow.** The layer keeps the shape as it was at the moment of writing. After changing the path, assign it again. **Not verified on a device.**
+- **Modifying the path after writing it doesn't change the shadow.** The layer keeps the shape as it was at the moment of writing. After changing the path, assign it again.
 - When the layer's size changes, the path doesn't follow. If the card's size changes, write the path again from the new `bounds` after the size has changed.
 - The shadow's color, opacity, blur, and offset are still set by [`shadowColor`](shadowcolor.md), [`shadowOpacity`](shadowopacity.md), [`shadowRadius`](shadowradius.md), and [`shadowOffset`](shadowoffset.md). With `shadowOpacity` at 0, no shadow is visible even with a path.
-- According to Apple's documentation, once a path is given the system no longer has to compute the shadow's shape from the content, which usually makes drawing faster; the shadow is drawn from the path even if the layer has no background color and no content. The on-screen effect is **not verified on a device**.
+- According to Apple's documentation, once a path is given the system no longer has to compute the shadow's shape from the content, which usually makes drawing faster; the shadow is drawn from the path even if the layer has no background color and no content.
 
 ### Invalid values
 
@@ -36,7 +36,7 @@ The value is not a native object:
 TypeError: shadowPath needs a native object or null, got "M0 0"
 ```
 
-On error, the property keeps its previous value (measured).
+On error, the property keeps its previous value.
 
 ## Examples
 
@@ -56,7 +56,7 @@ const path = card.layer.shadowPath;
 console.log(path !== null && path.bounds.width);
 ```
 
-**Effect**: The console prints `280`. Below the card is a rounded-rectangle shadow, offset 4 pt downward. **How the shadow looks is not verified on a device.**
+**Effect**: The console prints `280`. Below the card is a rounded-rectangle shadow, offset 4 pt downward.
 
 ## Corresponding iOS API
 

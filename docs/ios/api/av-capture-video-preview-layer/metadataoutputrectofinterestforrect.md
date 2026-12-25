@@ -23,9 +23,9 @@ metadataOutputRectOfInterestForRect(rect)
 
 一个 [`CGRect`](../cg-rect.md)，数值是 0 到 1 的比例，见[画面里的坐标](../av-capture-metadata-output.md#画面里的坐标)。直接写给 `rectOfInterest`。
 
-实测：会话在取景、画面铺满 180 × 240 pt 的图层时，传整个图层的 `bounds`，得到的矩形在 0 到 1 之内。
+例如，会话在取景、画面铺满 180 × 240 pt 的图层时，传整个图层的 `bounds`，得到的矩形在 0 到 1 之内。
 
-结果取决于会话现在的画面，所以**在会话开始取景之后再算**（[`startRunning()`](../av-capture-session/startrunning.md) 兑现之后）。开始取景之前算出来的值**未在真机验证**。图层的 `frame` 或 `videoGravity` 变了之后，要重新算一次。
+结果取决于会话现在的画面，所以**在会话开始取景之后再算**（[`startRunning()`](../av-capture-session/startrunning.md) 兑现之后）。图层的 `frame` 或 `videoGravity` 变了之后，要重新算一次。
 
 ### 异常
 
@@ -54,7 +54,7 @@ if (camera !== null && AVCaptureDevice.authorizationStatusForMediaType('video') 
 }
 ```
 
-**效果**：已经授权时，会话开始取景之后，控制台输出换算出来的矩形，四个数都在 0 到 1 之间。之后输出只认图层正中那块 200 × 200 pt 里的码（**未在真机验证**）。
+**效果**：已经授权时，会话开始取景之后，控制台输出换算出来的矩形，四个数都在 0 到 1 之间。之后输出只认图层正中那块 200 × 200 pt 里的码。
 
 ## 对应的 iOS API
 

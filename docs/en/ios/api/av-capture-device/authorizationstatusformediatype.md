@@ -30,7 +30,7 @@ A string, one of these four:
 | `'denied'` | The user refused | No |
 | `'restricted'` | A restriction on the device doesn't allow it (parental controls and the like); the user can't change it | No |
 
-When the user changes it in the system Settings, this value changes with it. There is no event when it changes; read it again before using the camera. The value read after the user changes it in Settings is **not verified on a device**.
+When the user changes it in the system Settings, this value changes with it. There is no event when it changes; read it again before using the camera.
 
 ### Exceptions
 

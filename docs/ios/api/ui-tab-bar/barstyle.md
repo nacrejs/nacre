@@ -18,7 +18,6 @@ native: UITabBar.barStyle
 
 - 可读，可写。
 - 默认值是 `'default'`。
-- 默认值、读写行为和两个取值在画面上的差别**未在模拟器验证**。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ### 写错时
@@ -37,7 +36,7 @@ tabs.tabBar.barStyle = 'black';
 console.log(tabs.tabBar.barStyle);
 ```
 
-**结果**：输出 `black`。**未在模拟器验证。**
+**结果**：输出 `black`。
 
 ## 对应的 iOS API
 

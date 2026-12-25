@@ -59,7 +59,7 @@ async function main() {
 main();
 ```
 
-**Result**: It prints the image's byte count and its width and height (px). When the content isn't an image, the `Promise` returned by `decodeBitmap()` rejects with an `Error` whose `name` is `'DecodeException'`. This example is **not verified on a device**.
+**Result**: It prints the image's byte count and its width and height (px). When the content isn't an image, the `Promise` returned by `decodeBitmap()` rejects with an `Error` whose `name` is `'DecodeException'`.
 
 ## Differences from the web
 

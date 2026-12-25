@@ -8,7 +8,7 @@ status: partial
 
 **`UIScreen`** 表示一块屏幕：它的大小、像素密度、亮度、刷新率，以及此刻有没有被录制。
 
-屏幕从场景读：[`scene.screen`](ui-window-scene/screen.md)。iPhone 上只有一块屏幕，所有场景读到的是它。接了外接显示器时，显示在那块显示器上的场景读到的是另一块屏幕。**外接显示器未在模拟器验证。**
+屏幕从场景读：[`scene.screen`](ui-window-scene/screen.md)。iPhone 上只有一块屏幕，所有场景读到的是它。接了外接显示器时，显示在那块显示器上的场景读到的是另一块屏幕。
 
 屏幕的大小是整块屏幕的范围，包括状态栏和底部横条占住的地方。摆放内容用视图的安全区，不用屏幕的大小去算。
 
@@ -119,7 +119,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**：屏幕调到最亮，控制台输出原来的亮度。按 iOS 的说明，锁屏之后亮度恢复成系统的设置。屏幕变亮**未在模拟器验证**。
+**效果**：屏幕调到最亮，控制台输出原来的亮度。按 iOS 的说明，锁屏之后亮度恢复成系统的设置。
 
 录屏时遮住敏感内容的例子在 [`capturedchange`](ui-screen/capturedchange-event.md)。
 

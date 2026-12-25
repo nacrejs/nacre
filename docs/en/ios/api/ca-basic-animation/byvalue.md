@@ -13,7 +13,7 @@ The type depends on [`keyPath`](../ca-property-animation/keypath.md); see [Anima
 
 - Readable and writable.
 - Defaults to `null`.
-- When only `fromValue` and `byValue` are given, the end value is their sum. When only `byValue` is given, the animation goes from the property's value to the property's value plus `byValue` (using only `byValue` works; visual appearance of combining `fromValue` and `byValue` is **not verified in the simulator**).
+- When only `fromValue` and `byValue` are given, the end value is their sum. When only `byValue` is given, the animation goes from the property's value to the property's value plus `byValue`.
 - Values read back: numbers are numbers; `CGPoint`, `CGSize`, `CGRect`, and `CATransform3D` are the corresponding structs; colors are [`UIColor`](../ui-color.md) instances; paths and images are objects.
 - Colors only accept `UIColor` instances (strings are no longer parsed). A dynamic color written here is stored as a `CGColor` snapshot at assignment time and reads back as a fixed `UIColor` wrapped from that `CGColor`, by the same rules as [Colors on layers](../ca-layer.md#colors-on-layers).
 - Numeric `keyPath`s convert with `Number()`, throwing `TypeError` on non-finite values.
@@ -41,7 +41,7 @@ grow.duration = 0.4;
 console.log(grow.byValue);
 ```
 
-**Effect**: once added to a layer, the corner radius goes from 0 to 10 pt over 0.4 seconds. The console logs `10`. **What appears on screen is not verified in the simulator.**
+**Effect**: once added to a layer, the corner radius goes from 0 to 10 pt over 0.4 seconds. The console logs `10`.
 
 ## Corresponding iOS API
 

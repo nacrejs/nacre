@@ -27,7 +27,6 @@ native: "android.widget.TextView#setMinimumFontMetrics"
 - 写了它（不是 `null`）时，每行在基线上面至少留 `ascent` 那么高，下面至少留 `descent` 那么深，不管这一行实际是什么字；`isLocalePreferredLineHeightForMinimumUsed` 不起作用。这一行的字比它高时，按字的算。
 - 字段里的数照常转换：`'4'` 得到 4。多余的字段被忽略，读回时没有。
 - 它是固定的 dp，不跟着系统的字体大小设置变。放进页面时按页面的密度换成像素，用户改了显示大小时运行时重新换算。
-- 写了之后每行在屏幕上有多高，**未在真机验证**。
 
 ### 写错时
 
@@ -48,7 +47,7 @@ if ('minimumFontMetrics' in cell) {
 }
 ```
 
-**结果**：Android 15 起控制台输出 `{"ascent":-12,"descent":4,"top":-14,"bottom":5,"leading":0}`，更老的系统上什么都不输出。放进页面后，这一行在基线上面至少留 12 dp，下面至少留 4 dp。**未在真机验证。**
+**结果**：Android 15 起控制台输出 `{"ascent":-12,"descent":4,"top":-14,"bottom":5,"leading":0}`，更老的系统上什么都不输出。放进页面后，这一行在基线上面至少留 12 dp，下面至少留 4 dp。
 
 ## 对应的 Android API
 

@@ -7,7 +7,7 @@ native: NSDirectionalEdgeInsets
 
 **`NSDirectionalEdgeInsets`** 表示四条边各自向内缩进多少，左右按文字方向区分：`top`、`leading`、`bottom`、`trailing`，单位 [pt](units.md)。
 
-`leading` 是文字开始的一侧，`trailing` 是文字结束的一侧。从左往右书写的语言里 `leading` 是左、`trailing` 是右；从右往左书写的语言里两者对调。对调的效果**未在模拟器验证**。
+`leading` 是文字开始的一侧，`trailing` 是文字结束的一侧。从左往右书写的语言里 `leading` 是左、`trailing` 是右；从右往左书写的语言里两者对调。
 
 字段只读，要改就整体换一个新的；写入接受结构体的地方时也可以给字段齐全的普通对象；每次读属性得到一个新对象。这几条对所有结构体都成立，见[结构体](structs.md)。
 

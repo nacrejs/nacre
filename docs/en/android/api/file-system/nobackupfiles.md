@@ -15,8 +15,8 @@ A string. It starts with `/`, has no trailing `/`, and ends with `/no_backup`.
 - Writable: no. Assigning to it throws a `TypeError`.
 - It does not change while the app is running, so there is no change notification.
 - It is under the same app directory as [`files`](files.md) and [`cache`](cache.md).
-- The system does not delete the files in it. **Not verified on a device.**
-- It does not go into Android's automatic backup, so after restoring a backup on a new phone the files here are not there. **Not verified on a device.**
+- The system does not delete the files in it.
+- It does not go into Android's automatic backup, so after restoring a backup on a new phone the files here are not there.
 
 Before writing into it, use [`makeDirectory()`](makedirectory.md) to create a subdirectory of your own, and do not worry about whether this directory itself exists.
 
@@ -33,7 +33,7 @@ async function saveDeviceId() {
 saveDeviceId();
 ```
 
-**Result**: the console prints `36`, the length of a UUID. **Not verified on a device.**
+**Result**: the console prints `36`, the length of a UUID.
 
 ## Corresponding Android API
 

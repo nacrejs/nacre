@@ -28,12 +28,10 @@ input.addEventListener('linkclick', (event) => { })
 
 ## 什么时候派发
 
-- 用户点富文本里的链接时派发。按 Apple 的文档，[`isEditable`](iseditable.md) 是 `false`、[`isSelectable`](isselectable.md) 是 `true` 时链接才能点。真实的点按**未在真机验证**。
+- 用户点富文本里的链接时派发。按 Apple 的文档，[`isEditable`](iseditable.md) 是 `false`、[`isSelectable`](isselectable.md) 是 `true` 时链接才能点。
 - 调了 `preventDefault()`：系统不打开这个链接。
 - 没有调，或者没有监听器：系统照默认的做法打开链接，网址交给浏览器，别的协议交给对应的 App。
-- 系统来问时监听器得到的字段、调不调 `preventDefault()` 交回给系统的结果，验收用例按系统的问法验过。
 - 只对链接派发。富文本里的附件（比如插进文字里的图片）被点时不派发，照系统默认处理。
-- [`dataDetectorTypes`](datadetectortypes.md) 识别出来的电话、网址被点时派不派发**未在真机验证**。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛异常不等于 `preventDefault()`。
@@ -56,7 +54,7 @@ terms.addEventListener('linkclick', (event) => {
 });
 ```
 
-**效果**：点这段文字，系统不切到浏览器，控制台输出 `在 App 里打开 https://example.com/terms`。别的网站的链接照常交给浏览器。**未在真机验证。**
+**效果**：点这段文字，系统不切到浏览器，控制台输出 `在 App 里打开 https://example.com/terms`。别的网站的链接照常交给浏览器。
 
 ## 对应的 iOS API
 

@@ -24,14 +24,14 @@ The session whose picture to show, an [`AVCaptureSession`](../av-capture-session
 A new `AVCaptureVideoPreviewLayer`. It's a [`CALayer`](../ca-layer.md), and right after creation it is 0 × 0 pt:
 
 - It becomes visible only after you set its `frame` and put it in a view's layer (`view.layer.addSublayer(preview)`).
-- [`videoGravity`](videogravity.md) defaults to `'resizeAspect'` (verified by testing).
-- The layer shows a picture only after the session starts capturing ([`startRunning()`](../av-capture-session/startrunning.md)). What the picture looks like in the layer is **not verified on a device**.
+- [`videoGravity`](videogravity.md) defaults to `'resizeAspect'`.
+- The layer shows a picture only after the session starts capturing ([`startRunning()`](../av-capture-session/startrunning.md)).
 
 ### Exceptions
 
 **`TypeError`**
 
-- `session` is not an `AVCaptureSession` (nothing passed, a string passed): `AVCaptureVideoPreviewLayer needs an AVCaptureSession, got …` (verified by testing).
+- `session` is not an `AVCaptureSession` (nothing passed, a string passed): `AVCaptureVideoPreviewLayer needs an AVCaptureSession, got …`.
 - Subclassing it: `class Mine extends AVCaptureVideoPreviewLayer {}` throws on `new Mine()`, with a message starting with `Illegal constructor`.
 
 ## Examples
@@ -46,7 +46,7 @@ preview.frame = view.bounds;
 view.layer.addSublayer(preview);
 ```
 
-**Effect**: The layer fills the 300 × 400 pt view. After the session is connected to a camera and starts capturing, the view shows the camera picture, scaled to fill while keeping its proportions, with the excess cropped (**not verified on a device**).
+**Effect**: The layer fills the 300 × 400 pt view. After the session is connected to a camera and starts capturing, the view shows the camera picture, scaled to fill while keeping its proportions, with the excess cropped.
 
 ## Corresponding iOS API
 

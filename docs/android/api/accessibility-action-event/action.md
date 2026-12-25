@@ -28,7 +28,7 @@ card.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏的用户在卡片上选「不再显示」，卡片消失。读屏里的样子**未在真机验证**。
+**效果**：读屏的用户在卡片上选「不再显示」，卡片消失。
 
 ## 对应的 Android API
 

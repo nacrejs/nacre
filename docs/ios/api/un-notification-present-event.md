@@ -46,7 +46,7 @@ center.addEventListener('notification', (e) => {
 });
 ```
 
-**效果**：App 在前台时到了一条通知，输出 `true` 和通知的标识。**未在模拟器验证。**
+**效果**：App 在前台时到了一条通知，输出 `true` 和通知的标识。
 
 ## 对应的 iOS API
 

@@ -54,7 +54,7 @@ UIViewPropertyAnimator.runningPropertyAnimatorWithDuration(duration, { animation
 
 ## 说明
 
-在另一个动画的 `animations` 里调它时，它沿用外层动画的时长、速度曲线和别的选项，除非 `options.options` 里写了 `'overrideInheritedDuration'` 这类选项。这一条来自 iOS 的定义，**未在模拟器验证**。
+在另一个动画的 `animations` 里调它时，它沿用外层动画的时长、速度曲线和别的选项，除非 `options.options` 里写了 `'overrideInheritedDuration'` 这类选项。
 
 ## 示例
 

@@ -47,7 +47,7 @@ const status = Build.getBackportedFixStatus?.(issueId) ?? 'unknown';
 console.log(status === 'fixed' || status === 'notApplicable' ? '不用绕开' : '要绕开这个问题');
 ```
 
-**结果**：系统里修好了这个问题、或者问题和这台手机无关时输出 `不用绕开`；没修、不知道、系统太老没有这个方法时输出 `要绕开这个问题`。**未在真机验证。**
+**结果**：系统里修好了这个问题、或者问题和这台手机无关时输出 `不用绕开`；没修、不知道、系统太老没有这个方法时输出 `要绕开这个问题`。
 
 ## 对应的 Android API
 

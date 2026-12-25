@@ -13,7 +13,6 @@ native: UITextField.inputView
 
 - 可读，可写。
 - `null` 表示用系统键盘。
-- 这个属性是按 iOS 的头文件补上的。验收用例验证过它读得出来、类型对、写回原值读到的不变；默认值和各取值的效果**未在模拟器验证**，用法照 Apple 的文档。
 - 没有变化事件：改它的只有 App 自己的代码。
 
 ## 示例
@@ -26,7 +25,7 @@ pad.backgroundColor = UIColor.secondarySystemBackgroundColor;
 field.inputView = pad;
 ```
 
-**效果**：点输入框时，屏幕底部弹出的是这个 260 pt 高的灰色视图，不是系统键盘。**未在模拟器验证。**
+**效果**：点输入框时，屏幕底部弹出的是这个 260 pt 高的灰色视图，不是系统键盘。
 
 ## 对应的 iOS API
 

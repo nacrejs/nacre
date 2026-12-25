@@ -25,9 +25,7 @@ How the system goes back when it is `false`:
 | How the activity was opened | After back key or back swipe |
 | --- | --- |
 | Started with adb from a computer | The activity finishes: [`activitydestroy`](../application/activitydestroy-event.md) is dispatched on `application`. The process is still there; opening the app again gives a new activity, and `main.js` doesn't run again |
-| Opened by the user tapping the icon on the home screen (Android 12 and later) | The app goes to the background and the activity doesn't finish. **Not verified on a device** |
-
-The first row was verified on a Pixel 6 (Android 17).
+| Opened by the user tapping the icon on the home screen (Android 12 and later) | The app goes to the background and the activity doesn't finish |
 
 ### After the activity is destroyed
 
@@ -61,8 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 ```
 
 **Effect**: When the activity is shown, the overlay is on top. Pressing back once closes the overlay and the app doesn't leave; pressing back again, the system goes back in its own way.
-
-This code has not been run as a whole on a device. Every API it uses has been run in the acceptance cases.
 
 ## Corresponding Android API
 

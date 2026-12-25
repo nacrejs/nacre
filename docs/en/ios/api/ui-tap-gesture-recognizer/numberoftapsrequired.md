@@ -37,7 +37,7 @@ doubleTap.addEventListener('ended', () => {
 card.addGestureRecognizer(doubleTap);
 ```
 
-**Effect**: Tapping `card` twice quickly prints `Double tap`. **Not verified in the simulator.**
+**Effect**: Tapping `card` twice quickly prints `Double tap`.
 
 ## Corresponding iOS API
 

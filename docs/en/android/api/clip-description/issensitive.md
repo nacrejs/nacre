@@ -13,7 +13,7 @@ A boolean.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- `true`: marked as sensitive. From Android 13, the "copied" preview the system shows when it is put on the clipboard doesn't show its content. **Not verified on a device.**
+- `true`: marked as sensitive. From Android 13, the "copied" preview the system shows when it is put on the clipboard doesn't show its content.
 - `false`: not marked. This is the default.
 - For one created with [`new ClipData()`](../clip-data/constructor.md): it is the `isSensitive` given to the constructor, converted with `Boolean()`; `false` if not given.
 - For one read from the clipboard: if this app marked it when putting it there, it reads back `true`.

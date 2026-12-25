@@ -21,7 +21,7 @@ isEnabledForSegmentAtIndex(index)
 
 ### 返回值
 
-布尔值。`true`：可以点。`false`：用 [`setEnabled()`](setenabled.md) 禁用过。默认每一段都是 `true`。它不反映整个控件的 [`isEnabled`](../ui-control/isenabled.md)：将整个控件设为 `isEnabled = false` 时，未单独禁用的段上 `isEnabledForSegmentAtIndex(0)` 仍返回 `true`（已验证）。
+布尔值。`true`：可以点。`false`：用 [`setEnabled()`](setenabled.md) 禁用过。默认每一段都是 `true`。它不反映整个控件的 [`isEnabled`](../ui-control/isenabled.md)：将整个控件设为 `isEnabled = false` 时，没有单独禁用的段上 `isEnabledForSegmentAtIndex(0)` 仍返回 `true`。
 
 ### 异常
 

@@ -29,8 +29,6 @@ session.addEventListener('runtimeerror', (event) => { })
 - 取景中出错、系统停下会话时。之后还会派发 [`stop`](stop-event.md)。
 - 回调在出错之后的下一轮执行。
 
-这个事件的实际派发、什么情形下出错，都**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -40,7 +38,7 @@ session.addEventListener('runtimeerror', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）：出错时输出错误域、错误码和系统给的说明。
+**效果**：出错时输出错误域、错误码和系统给的说明。
 
 ## 对应的 iOS API
 

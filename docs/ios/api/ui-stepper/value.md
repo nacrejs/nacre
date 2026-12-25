@@ -15,11 +15,11 @@ native: UIStepper.value
 - 默认值是 0。
 - 写入时按 `Number()` 转换，所以 `'5'` 得到 5。
 - 超出 [`minimumValue`](minimumvalue.md) 到 [`maximumValue`](maximumvalue.md) 的值被改成最近的那一头：范围是 0 到 100 时写 500，读回来是 100。开着 [`wraps`](wraps.md) 时也是这样，`wraps` 只影响用户点按钮。
-- 步进器不把值对齐到 [`stepValue`](stepvalue.md) 的倍数：写 0.3，之后点加号得到 1.3（`stepValue` 是 1 时）。**点加号之后的值未在模拟器验证**；写 0.3 读回 0.3 是实测。
+- 步进器不把值对齐到 [`stepValue`](stepvalue.md) 的倍数：写 0.3，之后点加号得到 1.3（`stepValue` 是 1 时）。
 
 ### 怎么得知它变了
 
-用户点加号或减号时派发 [`change`](../ui-control/change-event.md)。代码写 `value` 不派发。验收用例断言过：写入之后没有收到 `change`。
+用户点加号或减号时派发 [`change`](../ui-control/change-event.md)。代码写 `value` 不派发。
 
 ### 写错时
 

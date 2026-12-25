@@ -14,7 +14,7 @@ native: "android.graphics.drawable.RippleDrawable#setColor"
 - 可读：是。读回的是写进去的字符串，空格和大小写都不变。
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：构造时给的颜色。
-- 水波盖在 [`content`](content.md) 上面，用半透明的颜色，底还看得见。屏幕上的样子**未在真机验证**。
+- 水波盖在 [`content`](content.md) 上面，用半透明的颜色，底还看得见。
 
 ### 写错时
 

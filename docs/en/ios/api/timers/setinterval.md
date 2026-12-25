@@ -48,7 +48,7 @@ A number, this timer's ID: an increasing integer starting from 1. Pass it to [`c
 
 **An interval of 0**: Still repeats. When `delay` is 0, omitted, or a value treated as 0, after each run the callback goes back to the end of the queue and runs again after the events and interface refreshes ahead of it are handled. There is no minimum interval; it isn't lengthened to some fixed number of milliseconds.
 
-> **Note:** A `setInterval()` with an interval of 0 keeps the main thread running until it is canceled with `clearInterval()`; in the simulator it runs about 190,000 to 290,000 callbacks per second. It doesn't freeze the interface: the interface refreshes as usual, buttons can be tapped, and system light/dark switch events still arrive. These conclusions are **not verified on a device**. To run once per frame, use [`CADisplayLink`](../ca-animation.md); to wait for a condition, give a real interval; see [Waiting for a condition](../../guides/timers.md#waiting-for-a-condition).
+> **Note:** A `setInterval()` with an interval of 0 keeps the main thread running until it is canceled with `clearInterval()`; in the simulator it runs about 190,000 to 290,000 callbacks per second. It doesn't freeze the interface: the interface refreshes as usual, buttons can be tapped, and system light/dark switch events still arrive. To run once per frame, use [`CADisplayLink`](../ca-animation.md); to wait for a condition, give a real interval; see [Waiting for a condition](../../guides/timers.md#waiting-for-a-condition).
 
 ## Examples
 
@@ -68,7 +68,7 @@ const id = setInterval(() => {
 - `setInterval(fn, 0)`: browsers lengthen the interval to at least 4 milliseconds (1 millisecond in Node); here it isn't lengthened, and the callback goes back to the queue after each run.
 - The return value is a number, not Node's `Timeout` object.
 - When a single callback runs for more than 50 milliseconds, a warning is printed to the console here.
-- After the app goes to the background, the system suspends it and callbacks don't run. **Not verified in the simulator.**
+- After the app goes to the background, the system suspends it and callbacks don't run.
 
 ## See also
 

@@ -21,7 +21,7 @@ The segment index, starting at 0. Fractions are truncated toward zero. Must be l
 
 ### Return value
 
-A boolean. `true`: the segment can be tapped. `false`: it was disabled with [`setEnabled()`](setenabled.md). Every segment is `true` by default. It does not reflect the whole control's [`isEnabled`](../ui-control/isenabled.md): when the whole control is disabled (`isEnabled = false`), `isEnabledForSegmentAtIndex(0)` still returns `true` for a segment not individually disabled (verified).
+A boolean. `true`: the segment can be tapped. `false`: it was disabled with [`setEnabled()`](setenabled.md). Every segment is `true` by default. It does not reflect the whole control's [`isEnabled`](../ui-control/isenabled.md): when the whole control is disabled (`isEnabled = false`), `isEnabledForSegmentAtIndex(0)` still returns `true` for a segment not individually disabled.
 
 ### Exceptions
 

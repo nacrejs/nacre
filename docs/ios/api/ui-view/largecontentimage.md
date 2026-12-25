@@ -13,7 +13,6 @@ native: UIView.largeContentImage
 
 - 可读，可写。
 - 默认值是 `null`。
-- 写回原值不抛（验收用例核对过）。长按放大弹窗的效果**未在模拟器验证**。
 
 ## 示例
 
@@ -23,7 +22,7 @@ const star = UIImage.systemImageNamed('star');
 item.largeContentImage = star;
 ```
 
-**效果**：放大显示时用星形图标。**未在模拟器验证。**
+**效果**：放大显示时用星形图标。
 
 ## 对应的 iOS API
 

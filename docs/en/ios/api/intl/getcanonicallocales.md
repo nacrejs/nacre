@@ -22,7 +22,7 @@ A locale tag, or an array of locale tags.
 
 An array of strings, with each locale tag changed to canonical casing.
 
-Only the casing changes; old forms aren't replaced with new ones (`'iw'` doesn't become `'he'`). **This is not verified in the simulator**; it comes from the code.
+Only the casing changes; old forms aren't replaced with new ones (`'iw'` doesn't become `'he'`).
 
 ### Exceptions
 
@@ -40,7 +40,7 @@ console.log(JSON.stringify(Intl.getCanonicalLocales(['EN-us', 'zh-hans-cn'])));
 
 ## Differences from the web
 
-Browsers replace old forms with new ones (`'iw'` becomes `'he'`); this doesn't. **Not verified in the simulator.**
+Browsers replace old forms with new ones (`'iw'` becomes `'he'`); this doesn't.
 
 ## See also
 

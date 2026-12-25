@@ -54,7 +54,7 @@ console.log(new URL('../y', 'https://a.com/a/b/c').pathname);
 ## 和 Web 的差别
 
 - 没有 `location`，相对地址的起点要自己提供。浏览器里常用 `location.href` 或 `document.baseURI`。
-- 地址里有反斜杠（`https://a.com\evil.com`）时解析失败，抛 `TypeError`；浏览器把反斜杠当作 `/`，解析成功。这条来自和 Chrome 的对比测试，验收用例里没有断言。
+- 地址里有反斜杠（`https://a.com\evil.com`）时解析失败，抛 `TypeError`；浏览器把反斜杠当作 `/`，解析成功。
 - 非 ASCII 的域名不会转成 `xn--` 开头的形式，见 [`hostname`](hostname.md)。
 
 ## 参见

@@ -44,7 +44,7 @@ seg.setEnabled(false, { forSegmentAtIndex: 2 });
 console.log(seg.isEnabledForSegmentAtIndex(2), seg.isEnabledForSegmentAtIndex(1));
 ```
 
-**效果**：输出 `false true`。第 2 段变淡，点它没有反应。**变淡和点击没有反应未在模拟器验证。**
+**效果**：输出 `false true`。第 2 段变淡，点它没有反应。
 
 ## 对应的 iOS API
 

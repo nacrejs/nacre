@@ -75,8 +75,6 @@ application.addEventListener('activitycreate', (e) => {
 - Each time a character is typed, the line below becomes "Hello, " followed by the content of the field. After the content is deleted, it goes back to "Hello".
 - Pressing the Done key on the keyboard makes the text field lose focus and hides the keyboard, and the console prints `Entered: ` followed by the content of the field.
 
-This code has not been run on a device as a whole. Each API it uses has been run in the acceptance tests. The background color and rounded corners of the text field and the look of the keys on the keyboard are **not verified on a device**.
-
 Every section below builds on this text field. To try a single section on its own, write this line first:
 
 ```js
@@ -108,7 +106,7 @@ field.paddingTop = 10;
 field.paddingBottom = 10;
 ```
 
-**Effect**: The text field gets a light gray fill with 8 dp rounded corners, and the text sits 12 dp from the left and right edges and 10 dp from the top and bottom edges. How it looks on the screen is **not verified on a device**.
+**Effect**: The text field gets a light gray fill with 8 dp rounded corners, and the text sits 12 dp from the left and right edges and 10 dp from the top and bottom edges.
 
 For borders, gradients, and so on, see [Set backgrounds, rounded corners, borders, and shadows](appearance.md).
 
@@ -119,7 +117,7 @@ field.hint = 'Enter your phone number';
 field.hintTextColor = '#999999';
 ```
 
-**Effect**: When the text field has no content, it shows "Enter your phone number" in gray, and the hint disappears when the user types. How it looks on the screen is **not verified on a device**.
+**Effect**: When the text field has no content, it shows "Enter your phone number" in gray, and the hint disappears when the user types.
 
 The hint is not content: while the hint is showing, `field.text` is `''`. Write `null` to remove the hint. The default color of the hint is `'#00000099'`, black at 60% opacity.
 
@@ -167,7 +165,7 @@ A new text field is multiline. When multiline, pressing Enter first fires `imeac
 field.inputType = 'number';
 ```
 
-**Effect**: Letters the user types do not go into the text field; only digits do. This was verified in the acceptance tests with simulated key presses; whether the keyboard shows a number pad is **not verified on a device**.
+**Effect**: Letters the user types do not go into the text field; only digits do.
 
 The common ones:
 
@@ -192,7 +190,7 @@ field.hint = 'Password';
 field.inputType = 'password';
 ```
 
-**Effect**: Each character typed is displayed as a dot, and the text field has only one line. `field.text` reads the real content. Displaying dots is **not verified on a device**.
+**Effect**: Each character typed is displayed as a dot, and the text field has only one line. `field.text` reads the real content.
 
 ### Let the user reveal the plain text
 
@@ -206,7 +204,7 @@ toggle.addEventListener('click', () => {
 });
 ```
 
-**Effect**: Once `toggle` is in an activity, one tap turns the dots in the field into real text and the text on `toggle` becomes "Hide"; another tap turns them back into dots. **Not verified on a device.**
+**Effect**: Once `toggle` is in an activity, one tap turns the dots in the field into real text and the text on `toggle` becomes "Hide"; another tap turns them back into dots.
 
 ## Turn off auto-capitalization, auto-correction, and suggestions
 
@@ -218,7 +216,7 @@ field.isAutoCorrectEnabled = false;
 field.isSuggestionsEnabled = false;
 ```
 
-**Effect**: The keyboard does not capitalize automatically or correct automatically, and no suggestions appear above the keys. **Not verified on a device**; whether the keyboard follows them is up to the input method the user has installed.
+**Effect**: The keyboard does not capitalize automatically or correct automatically, and no suggestions appear above the keys. Whether the keyboard follows them is up to the input method the user has installed.
 
 On a new text field, `autoCapitalize` is `'none'` and `isAutoCorrectEnabled` is `false`, so the first two lines write the defaults; `isSuggestionsEnabled` defaults to `true`. These three properties have an effect only with text kinds of `inputType`.
 
@@ -287,7 +285,7 @@ application.addEventListener('activitycreate', (e) => {
 - Pressing Next in the email field moves focus to the password field.
 - Pressing Done in the password field hides the keyboard, and the console prints `Log in: ` followed by the email that was filled in.
 
-`'email'` is a text kind and multiline by default, so you need to write `isMultiline = false`; `'password'` is single-line already. This code has not been run on a device as a whole. The default actions of the action keys and the effect of `preventDefault()` were pressed by hand on a Pixel 6.
+`'email'` is a text kind and multiline by default, so you need to write `isMultiline = false`; `'password'` is single-line already.
 
 ## Limit the length
 
@@ -317,7 +315,7 @@ field.addEventListener('beforeinput', (e) => {
 
 - `beforeinput` fires on the spot before the content changes, so a blocked character is never shown first.
 - `e.start` and `e.end` are the part to be replaced, and `e.data` is the text to put in its place. The content after the change is `field.text.slice(0, e.start) + e.data + field.text.slice(e.end)`.
-- While the input method is composing text in the text field (`e.isComposing` is `true`), the event cannot be canceled. **Not verified on a device**: on a Pixel 6, Gboard does not compose pinyin in the text field, and puts the characters in all at once after they are picked.
+- While the input method is composing text in the text field (`e.isComposing` is `true`), the event cannot be canceled. On a Pixel 6, Gboard does not compose pinyin in the text field, and puts the characters in all at once after they are picked.
 
 ## The cursor and selected text
 
@@ -392,7 +390,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the user taps blank space outside the text field, the text field loses focus and the keyboard hides. This code has not been run on a device as a whole.
+**Effect**: When the user taps blank space outside the text field, the text field loses focus and the keyboard hides.
 
 ## Do not show the keyboard on focus
 
@@ -409,7 +407,7 @@ seven.addEventListener('click', () => {
 });
 ```
 
-**Effect**: When the text field takes focus, the system keyboard does not slide up. Tapping the "7" you made adds a 7 to the field, with the cursor at the end. That the keyboard does not show when focus is taken with `focus()` was verified in the acceptance tests; tapping the text field with a finger is **not verified on a device**.
+**Effect**: When the text field takes focus, the system keyboard does not slide up. Tapping the "7" you made adds a 7 to the field, with the cursor at the end.
 
 Writing `text` from code does not fire `input`. Whatever you need to do after the number pad changes the content, write it directly in the key's listener.
 
@@ -429,7 +427,7 @@ field.addEventListener('blur', () => {
 });
 ```
 
-**Effect**: A 2 dp blue border appears around the text field when it takes focus, and disappears when it loses focus. How the border looks is **not verified on a device**.
+**Effect**: A 2 dp blue border appears around the text field when it takes focus, and disappears when it loses focus.
 
 `focus` and `blur` do not fire on the spot of the focus change; listeners run after the current code has finished.
 

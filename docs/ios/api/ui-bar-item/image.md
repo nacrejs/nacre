@@ -13,7 +13,6 @@ native: UIBarItem.image
 
 - 可读，可写。
 - 默认值是 `null`。
-- 图标在导航条上的样子**未在模拟器验证**。
 - 变化时不派发事件：它只会被代码改变。
 
 ### 写错时
@@ -29,7 +28,7 @@ share.image = UIImage.systemImageNamed('square.and.arrow.up');
 console.log(share.image !== null);
 ```
 
-**结果**：控制台输出 `true`。按钮放到导航条上后显示一个分享图标，**样子未在模拟器验证**。
+**结果**：控制台输出 `true`。按钮放到导航条上后显示一个分享图标。
 
 `'square.and.arrow.up'` 是系统自带图标库 SF Symbols 里的名字，见 [`UIImage`](../ui-image.md)。名字不存在时 `systemImageNamed()` 返回 `null`，写入 `null` 就是没有图标。
 

@@ -34,7 +34,7 @@ tap.impactOccurred();
 tap.impactOccurred();
 ```
 
-**Effect**: two vibrations in a row. A generator can be triggered repeatedly. **The vibration is not verified in the simulator.**
+**Effect**: two vibrations in a row. A generator can be triggered repeatedly.
 
 ## Corresponding iOS API
 

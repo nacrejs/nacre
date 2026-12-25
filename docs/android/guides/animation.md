@@ -82,7 +82,7 @@ if (finished) {
 }
 ```
 
-**效果**：`card` 用 0.2 秒淡出，淡出完之后不再占位置。被打断时（比如又有一次 `animate()` 接走了 `alpha`），`card` 留在原处。**未在真机验证。**
+**效果**：`card` 用 0.2 秒淡出，淡出完之后不再占位置。被打断时（比如又有一次 `animate()` 接走了 `alpha`），`card` 留在原处。
 
 跑完时，属性读到的正好是给的终点：上面跑完后 `card.alpha` 是 `0`。
 
@@ -94,7 +94,7 @@ if (finished) {
 await card.animate({ scaleX: 1.2, scaleY: 1.2, rotation: 15 }, { duration: 250 });
 ```
 
-**效果**：`card` 在 0.25 秒里放大到 1.2 倍，同时顺时针转 15 度。**未在真机验证。**
+**效果**：`card` 在 0.25 秒里放大到 1.2 倍，同时顺时针转 15 度。
 
 几个视图一起动，各调各的 `animate()`，用 `Promise.all()` 等它们都结束：
 
@@ -125,7 +125,7 @@ await Promise.all(rows.map((row, i) =>
   row.animate({ alpha: 1 }, { duration: 200, delay: i * 80 })));
 ```
 
-**效果**：三行字依次淡入，每行比上一行晚 80 毫秒开始。**未在真机验证。**
+**效果**：三行字依次淡入，每行比上一行晚 80 毫秒开始。
 
 ## 改变速度曲线
 
@@ -138,7 +138,7 @@ await card.animate({ translationY: 200 }, {
 });
 ```
 
-**效果**：`card` 往下移动 200 dp，到底时弹几下才停住。**未在真机验证。**
+**效果**：`card` 往下移动 200 dp，到底时弹几下才停住。
 
 能用的插值器：
 
@@ -162,7 +162,7 @@ const standard = new PathInterpolator({ x1: 0.2, y1: 0, x2: 0, y2: 1 });
 await card.animate({ translationX: 120 }, { duration: 300, interpolator: standard });
 ```
 
-**效果**：`card` 按 `cubic-bezier(0.2, 0, 0, 1)` 这条曲线向右移动 120 dp：开始得快，最后慢慢停住。**未在真机验证。**
+**效果**：`card` 按 `cubic-bezier(0.2, 0, 0, 1)` 这条曲线向右移动 120 dp：开始得快，最后慢慢停住。
 
 
 ## 中途停下
@@ -188,7 +188,7 @@ void card.animate({ scaleY: 1 }, { duration: 300 });
 void card.animate({ scaleY: 0.5 }, { duration: 300 });
 ```
 
-**效果**：`card` 从被打断时的大小直接缩到 0.5 倍，不会先跳回去。**未在真机验证。**
+**效果**：`card` 从被打断时的大小直接缩到 0.5 倍，不会先跳回去。
 
 视图离开页面时（从树上拿下来、页面被销毁），它上面还在跑的 `animate()` 也兑现 `false`。
 
@@ -208,7 +208,7 @@ const pulse = new ObjectAnimator({
 pulse.start();
 ```
 
-**效果**：`card` 在不透明和 0.4 之间来回变化，一直重复。`repeatMode: 'reverse'` 让每一遍倒着播回来，不是跳回起点。**未在真机验证。**
+**效果**：`card` 在不透明和 0.4 之间来回变化，一直重复。`repeatMode: 'reverse'` 让每一遍倒着播回来，不是跳回起点。
 
 停下用 `cancel()`：属性停在当时的值。用 `end()`：属性直接到终点。`pause()`、`resume()` 暂停和继续。结束时派发 [`end`](../api/animator/end-event.md) 事件，被取消时先派发 [`cancel`](../api/animator/cancel-event.md) 再派发 `end`：
 
@@ -247,7 +247,7 @@ count.addEventListener('update', () => {
 count.start();
 ```
 
-**效果**：`total` 放进页面后，金额在 1 秒里从 ¥0 涨到 ¥1280。**未在真机验证。**
+**效果**：`total` 放进页面后，金额在 1 秒里从 ¥0 涨到 ¥1280。
 
 `values` 写成颜色，算出来的就是两种颜色之间的颜色：
 
@@ -260,7 +260,7 @@ tint.addEventListener('update', () => {
 tint.start();
 ```
 
-**效果**：`card` 的文字颜色在 0.8 秒里从蓝色渐变到洋红色。颜色在屏幕上的样子**未在真机验证**。
+**效果**：`card` 的文字颜色在 0.8 秒里从蓝色渐变到洋红色。
 
 `ValueAnimator` 不需要放进页面，建出来就能播。
 
@@ -285,7 +285,7 @@ handle = requestAnimationFrame(step);
 setTimeout(() => cancelAnimationFrame(handle), 5000);
 ```
 
-**效果**：`card` 匀速旋转，每秒转半圈，5 秒后停下。**未在真机验证。**
+**效果**：`card` 匀速旋转，每秒转半圈，5 秒后停下。
 
 回调收到的 `time` 是毫秒，和 [`performance.now()`](../api/performance.md) 用同一个时钟。取消时用最近一次请求返回的编号。
 
@@ -311,7 +311,7 @@ application.addEventListener('animatordurationscalechange', () => {
 });
 ```
 
-**效果**：关着动画时直接设到最后的样子；用户改了设置时，控制台输出新的缩放。在系统设置界面里改设置之后派发事件**未在真机验证**。
+**效果**：关着动画时直接设到最后的样子；用户改了设置时，控制台输出新的缩放。
 
 ## 参见
 

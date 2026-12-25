@@ -12,7 +12,7 @@ native: UIViewController.prefersInterfaceOrientationLocked
 布尔值。
 
 - 可读，可写。默认 `false`。
-- `true`：希望锁住。系统只在场景居中、和屏幕一样大、没被别的场景遮住时才锁，现在锁没锁读 [`effectiveGeometry.isInterfaceOrientationLocked`](../ui-window-scene-geometry/isinterfaceorientationlocked.md)。锁住之后的效果**未在模拟器验证**。
+- `true`：希望锁住。系统只在场景居中、和屏幕一样大、没被别的场景遮住时才锁，现在锁没锁读 [`effectiveGeometry.isInterfaceOrientationLocked`](../ui-window-scene-geometry/isinterfaceorientationlocked.md)。
 - `false`：不锁。
 - 写入后运行时马上通知系统重新来问。
 

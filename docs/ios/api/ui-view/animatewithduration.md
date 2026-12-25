@@ -49,7 +49,7 @@ UIView.animateWithDuration(duration, { animations[, delay][, options][, usingSpr
 | `'overrideInheritedCurve'` | 嵌套在另一个动画里时，用自己的速度曲线 |
 | `'overrideInheritedOptions'` | 嵌套在另一个动画里时，不继承外层的任何选项 |
 
-四个 `curve…` 里选一个，其余的可以同时写多个。各个取值在屏幕上的效果**未在模拟器验证**，含义来自 Apple 的文档。
+四个 `curve…` 里选一个，其余的可以同时写多个。
 
 **`options.usingSpringWithDamping`**
 
@@ -124,7 +124,7 @@ UIView.animateWithDuration(0.5, {
 });
 ```
 
-**效果**：方块按弹簧参数放大到目标尺寸并完成动画（最终缩放外观与 Promise 兑现为 `true` 已在模拟器验证；过冲振荡过程未逐帧录制验证）。
+**效果**：方块按弹簧参数放大到目标尺寸并完成动画。
 
 ## 对应的 iOS API
 

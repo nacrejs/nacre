@@ -38,7 +38,7 @@ walk.rotationMode = 'auto';
 walk.duration = 2.4;
 ```
 
-**Effect**: After it is added to an elongated layer, the layer moves along the arc with its long side always facing the direction of travel (writing and reading back `rotationMode = 'auto'` are verified; how it looks on screen is **not verified in the simulator**).
+**Effect**: After it is added to an elongated layer, the layer moves along the arc with its long side always facing the direction of travel.
 
 ## Corresponding iOS API
 

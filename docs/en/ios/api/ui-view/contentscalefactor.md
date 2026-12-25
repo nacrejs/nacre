@@ -14,7 +14,7 @@ A number, a ratio with no unit.
 - Readable and writable.
 - Defaults to `1` on a newly created plain `UIView`; text/system controls like `UILabel` default to the screen scale (for example `3` on iPhone).
 - Converted with `Number()` on write. If it doesn't convert to a finite number, throws `TypeError: contentScaleFactor must be a finite number, got …`.
-- The type it reads back as and reading back a written value (such as `2`) are verified in the acceptance tests; on plain views without custom `draw(_:)`, changing it has no visible effect.
+- On plain views without custom `draw(_:)`, changing it has no visible effect.
 
 ## Examples
 

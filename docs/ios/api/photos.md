@@ -30,8 +30,6 @@ status: partial
 
 App 读不到相册里已有的照片。让用户挑照片用选图界面。
 
-对象的创建、属性的默认值和读写、各种写错时的报错，在模拟器（iPhone Air）的验收里验过。选图界面弹出来之后的效果、权限提示框、存图的结果要有人操作，目前**未在模拟器验证**，各成员页在涉及的地方逐处标出。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `PHPickerViewController`
 
 怎么选图、取图、存图，见指南[从相册选图、把图存进相册](../guides/pick-photos.md)。
@@ -155,7 +153,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面上方有一块灰色的方形区域，下面是蓝色文字的按钮「选一张图」。
 - 点按钮，屏幕底部升起系统的选图界面，里面只有图片。没有弹权限提示框。

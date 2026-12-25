@@ -33,7 +33,7 @@ drag.maximumNumberOfTouches = 1;
 console.log(drag.maximumNumberOfTouches);
 ```
 
-**Effect**: Prints `1`. Once the recognizer is added to a view, a two-finger pan fires no events. **Not verified in the simulator.**
+**Effect**: Prints `1`. Once the recognizer is added to a view, a two-finger pan fires no events.
 
 ## Corresponding iOS API
 

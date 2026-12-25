@@ -11,8 +11,6 @@ native: UIImage.alignmentRectInsets
 
 [`UIEdgeInsets`](../structs.md)，四个值的单位都是 [pt](../units.md)。
 
-取值**未在模拟器验证**。
-
 - 只读。给它赋值抛 `TypeError`。
 - 图片不可变，这个值不会变，所以没有变化通知。
 
@@ -26,7 +24,7 @@ if (dot) {
 }
 ```
 
-**结果**：控制台输出四个数，单位 pt。**未在模拟器验证。**
+**结果**：控制台输出四个数，单位 pt。
 
 ## 对应的 iOS API
 

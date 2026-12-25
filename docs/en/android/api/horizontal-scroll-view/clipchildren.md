@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free.
 - Default: `true`: only the part inside the edges of the `HorizontalScrollView` is drawn.
 - A written value is converted with `Boolean()`.
-- How it looks on screen after setting it to `false` is **not verified on a device**.
 
 ## Examples
 

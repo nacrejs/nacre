@@ -22,7 +22,7 @@ ctrl.finish(true);
 console.log(ctrl.isFinished);
 ```
 
-**结果**：输出 `true`。**未在真机验证。**
+**结果**：输出 `true`。
 
 ## 对应的 Android API
 

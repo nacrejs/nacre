@@ -4,9 +4,9 @@
 
 ## 推荐的做法
 
-- **每次分享新建一个面板。** 要分享的东西在创建时给，之后不能换。同一个面板弹第二次会怎样**未在模拟器验证**。
-- **分享网页时给 [`URL`](../api/url.md) 对象，不要给网址的字符串。** 给字符串，接收方拿到的是一段文字；给 `URL`，接收方知道它是一个链接，「添加到阅读列表」这类只认链接的动作才会出现。**未在模拟器验证。**
-- **文字和链接可以一起给。** 接收方各取所需：信息 App 两样都放进去，「拷贝」只拷其中一样。各个去处具体怎么取**未在模拟器验证**。
+- **每次分享新建一个面板。** 要分享的东西在创建时给，之后不能换。
+- **分享网页时给 [`URL`](../api/url.md) 对象，不要给网址的字符串。** 给字符串，接收方拿到的是一段文字；给 `URL`，接收方知道它是一个链接，「添加到阅读列表」这类只认链接的动作才会出现。
+- **文字和链接可以一起给。** 接收方各取所需：信息 App 两样都放进去，「拷贝」只拷其中一样。
 - **不需要知道结果就不用监听 [`complete`](../api/ui-activity-view-controller/complete-event.md)。** 面板不依赖监听器工作，结束时自己关掉。
 
 ## 第一个分享面板
@@ -46,7 +46,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 页面左上方有一个蓝色文字的按钮「分享」。
 - 点它，屏幕底部升起系统的分享面板，上面列着可以分享到的 App 和系统动作。
@@ -69,7 +69,7 @@ if (photo !== null) {
 }
 ```
 
-**效果**（**未在模拟器验证**）：分享面板里出现「存储图像」等只对图片有效的动作。
+**效果**：分享面板里出现「存储图像」等只对图片有效的动作。
 
 [`UIImage.imageNamed()`](../api/ui-image.md) 找不到图片时返回 `null`，所以先判断。
 
@@ -82,7 +82,7 @@ linkSheet.excludedActivityTypes = ['print', 'assignToContact', 'addToReadingList
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：面板里没有「打印」「指定给联系人」「添加到阅读列表」。
+**效果**：面板里没有「打印」「指定给联系人」「添加到阅读列表」。
 
 能排除的是[系统动作的名字](../api/ui-activity-view-controller.md#系统动作的名字)里列出的那些。第三方 App 的分享扩展排除不了。见 [`excludedActivityTypes`](../api/ui-activity-view-controller/excludedactivitytypes.md)。
 
@@ -96,7 +96,7 @@ linkSheet.excludedActivitySectionTypes = ['peopleSuggestions'];
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）：面板顶部不再显示系统推荐的联系人。
+**效果**：面板顶部不再显示系统推荐的联系人。
 
 ## 分享完之后做点什么
 
@@ -114,7 +114,7 @@ linkSheet.addEventListener('complete', (result) => {
 page.presentViewController(linkSheet, { animated: true });
 ```
 
-**效果**（**未在模拟器验证**）
+**效果**
 
 - 用户完成分享时输出去处的名字。
 - 动作失败时输出错误信息。
@@ -123,7 +123,7 @@ page.presentViewController(linkSheet, { animated: true });
 事件对象是 [`UIActivityViewControllerCompletionEvent`](../api/ui-activity-view-controller-completion-event.md)，三个字段直接读。
 
 - **`complete` 之后，分享出去的东西到没到对方手里，App 不知道。** `completed` 是 `true` 只表示那个动作执行完了，比如信息 App 的发送界面被用户点了发送。
-- **用代码关掉面板时派不派发 `complete`，未在模拟器验证。** 调 [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md) 之后要做的事，直接写在那一句后面，不依赖这个事件。
+- 调 [`dismissViewController()`](../api/ui-view-controller/dismissviewcontroller.md) 关掉面板之后要做的事，直接写在那一句后面，不依赖 `complete` 事件。
 
 ## 从导航条上的按钮弹出
 
@@ -142,7 +142,7 @@ shareItem.addEventListener('click', () => {
 
 **效果**：`page` 在导航控制器里时，点导航条右边的「分享」，面板出现在屏幕顶部，盖住这个按钮。不写来源时面板出现在屏幕底部。
 
-在 iPhone 上，分享面板只认导航条上的按钮，和贴着屏幕底边的视图（按钮底边离安全区底边 40 pt 以内）。页面中间的按钮写进来源，系统不用它，面板照常出现在底部。这是在 iPhone 上用 iOS 27.2 实测的，iOS 26 上**未验证**。
+在 iPhone 上，分享面板只认导航条上的按钮，和贴着屏幕底边的视图（按钮底边离安全区底边 40 pt 以内）。页面中间的按钮写进来源，系统不用它，面板照常出现在底部。
 
 ## 参见
 

@@ -14,7 +14,7 @@ native: UNNotificationContent.sound
 - 只读。给它赋值抛 `TypeError`：`sound is read-only`。
 - 没有设过时是 `null`：不响。
 - 一般是 `UNNotificationSound.defaultSound` 或 `null`。
-- 从远程推送的通知里读出来的可能是一个不等于 `UNNotificationSound.defaultSound` 的 `UNNotificationSound`：它表示服务器指定了别的声音文件，读不出文件名。带着它的内容不能再用来建请求，`requestWithIdentifier()` 抛 `TypeError`（**未在模拟器验证**）。
+- 从远程推送的通知里读出来的可能是一个不等于 `UNNotificationSound.defaultSound` 的 `UNNotificationSound`：它表示服务器指定了别的声音文件，读不出文件名。带着它的内容不能再用来建请求，`requestWithIdentifier()` 抛 `TypeError`。
 - 内容是建请求那一刻的副本，之后不会变，没有变化通知。
 
 ## 示例

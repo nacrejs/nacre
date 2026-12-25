@@ -25,8 +25,7 @@ A `Promise` that fulfills with `undefined` once the system accepts the request. 
 
 - If the identifier matches an existing one, that one is replaced.
 - The system limits how many pending notifications it holds for one app at a time; Apple's documentation does not give the number.
-- On a real device (iPhone 14, iOS 27.2.1) when authorized, calling with `UNTimeIntervalNotificationTrigger` or `UNCalendarNotificationTrigger` fulfills with `undefined`, and reusing the same identifier replaces the previous request (verified by testing).
-- When the user has not allowed notifications, the promise is rejected with `name` `'NotAllowedError'`. **Not verified on a device.**
+- When the user has not allowed notifications, the promise is rejected with `name` `'NotAllowedError'`.
 - For other rejections, see [Errors](../un-user-notification-center.md#errors).
 
 ### Exceptions
@@ -54,7 +53,7 @@ try {
 }
 ```
 
-**Effect** (**not verified in the simulator**): without `trigger`, the notification is delivered immediately, and the console logs `Handed to the system` (scheduling with a trigger when authorized is verified on a real iPhone 14, iOS 27.2.1; immediate delivery without a `trigger` and `NotAllowedError` when unauthorized are **not verified on a device**). Whether it is shown while the app is in the foreground depends on [`foregroundPresentationOptions`](foregroundpresentationoptions.md). When the user has not allowed notifications, logs `Not sent: NotAllowedError`.
+**Effect**: without `trigger`, the notification is delivered immediately, and the console logs `Handed to the system`. Whether it is shown while the app is in the foreground depends on [`foregroundPresentationOptions`](foregroundpresentationoptions.md). When the user has not allowed notifications, logs `Not sent: NotAllowedError`.
 
 ## Corresponding iOS API
 

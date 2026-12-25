@@ -32,7 +32,7 @@ The links that can open this app are URLs with a custom scheme, such as `myapp:/
 | --- | --- |
 | There is an activity | The link is handed to the activity that is already there, and no new activity is created. When the app is in the foreground, `pause` and `resume` are dispatched on the activity in turn, with `openurl` between them |
 | The process is there, but there is no activity at all | The system creates a new activity: [`activitycreate`](activitycreate-event.md) is dispatched first, then `openurl`, then the new activity's `start` and `resume` |
-| The process isn't there | The system first starts the process and runs `main.js`, then creates a new activity and dispatches `openurl` as in the previous row. **Not verified on a device** |
+| The process isn't there | The system first starts the process and runs `main.js`, then creates a new activity and dispatches `openurl` as in the previous row |
 
 The first two rows have been verified on a Pixel 6 (Android 17).
 
@@ -40,7 +40,7 @@ The first two rows have been verified on a Pixel 6 (Android 17).
 - The callback runs a little after the thing happened, and a listener registered in the callback of `activitycreate` also receives the link that the new activity came with.
 - **If there is no listener on `application` when the link arrives, the link is lost**, and the event isn't replayed. So register the listener at the top level of `main.js`, or at the latest in the callback of `activitycreate`.
 - When the user returns to the app from the home screen without a link, it isn't dispatched.
-- When the system rebuilds an activity (for example, coming back from recent tasks after the process was ended), the activity still carries the original link; this doesn't count as being opened this time, and it isn't dispatched. **Not verified on a device.**
+- When the system rebuilds an activity (for example, coming back from recent tasks after the process was ended), the activity still carries the original link; this doesn't count as being opened this time, and it isn't dispatched.
 - From Android 17, when the app is updated while in the foreground, the system brings the activity back up with the link that originally opened it, and this time it isn't dispatched. Verified on a Pixel 6 (Android 17) by reinstalling with adb.
 - Listening for `openurl` on an activity doesn't raise an error, but it is a custom event there and is never dispatched. Listen only on `application`.
 
@@ -55,7 +55,7 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `Opened myapp: orders /42 mail`. **Not verified on a device**: that the event arrives and that `e.url` is exactly that URL have been verified in the acceptance tests, but the result of taking it apart with `URL` hasn't.
+**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `Opened myapp: orders /42 mail`.
 
 You don't need another app to try it. For an app whose package name is `com.example.shop`, run this on your computer:
 

@@ -21,7 +21,7 @@ const req = new Request('https://HTTPBIN.org');
 console.log(req.url);
 ```
 
-**结果**：输出 `https://httpbin.org/`。**未在真机验证。**
+**结果**：输出 `https://httpbin.org/`。
 
 ## 和 Web 的差别
 

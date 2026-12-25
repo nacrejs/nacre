@@ -26,7 +26,6 @@ isProviderEnabled(provider)
 - 每次调用都向系统问一次现在的状态。
 - 来源打开或关掉时派发 [`providerschange`](providerschange-event.md)。
 - 不要权限，没有定位权限时也能调。
-- 系统的「位置信息」开关关掉之后各个来源读到什么，**未在真机验证**。
 
 ### 异常
 

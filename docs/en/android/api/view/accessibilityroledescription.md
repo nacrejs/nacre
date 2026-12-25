@@ -15,7 +15,6 @@ A string or `null`.
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system. If it is changed while the view is in an activity, the screen reader is told right away.
 - Default: `null`: the screen reader uses the type's own word.
 - It only changes the word the screen reader says, not how the screen reader treats the view: a view written as "link" is still handled by the screen reader as the `accessibilityRole` type.
-- Handing the word to the system was verified on a Pixel 6 (Android 17) to raise no error; what the screen reader says is **not verified on a device**.
 
 ### Invalid values
 
@@ -35,7 +34,7 @@ tab.accessibilityRoleDescription = 'Tab';
 console.log(tab.accessibilityRoleDescription);
 ```
 
-**Effect**: The console prints `Tab`. After it is put in an activity, when the screen reader stops on this item it says "Bills, Tab", not "button". What the screen reader says is **not verified on a device**.
+**Effect**: The console prints `Tab`. After it is put in an activity, when the screen reader stops on this item it says "Bills, Tab", not "button".
 
 ## Corresponding Android API
 

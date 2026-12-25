@@ -22,8 +22,6 @@ status: partial
 
 > **注意**：通讯录选择器不在核心里，要先装 `@nacrejs/contacts` 这个包才有。没装的时候全局没有上面任何一个类，类型检查会报 `Cannot find name`。怎么装见下面「[先装上](#先装上)」。
 
-> **注意**：选择器的创建、属性的默认值和读写、各种写错时的报错，在模拟器（iPhone Air）的验收里验过。选择器弹出来之后的一切（屏幕上的样子、四个事件什么时候来、事件带的联系人）要有人操作，都**未在模拟器验证**，这一组页面里不再逐条标注。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `CNContactPickerViewController`
 
 怎么让用户选一个联系人、一个电话或几个人，见指南[让用户选联系人](../guides/pick-contact.md)。
@@ -70,7 +68,7 @@ npm install @nacrejs/contacts
 | 想做的事 | 写法 |
 | --- | --- |
 | 弹出来 | [`page.presentViewController(picker, { animated: true })`](ui-view-controller/presentviewcontroller.md) |
-| 用代码关掉 | [`picker.dismissViewController({ animated: true })`](ui-view-controller/dismissviewcontroller.md)。用代码关掉时派不派发 `cancel` 没有验证，关掉之后要做的事直接写在这一句后面 |
+| 用代码关掉 | [`picker.dismissViewController({ animated: true })`](ui-view-controller/dismissviewcontroller.md)。关掉之后要做的事直接写在这一句后面 |
 
 ## 事件
 
@@ -100,7 +98,7 @@ npm install @nacrejs/contacts
 
 - **三个事件只监听一个。** 同时监听 `contactsselect` 和另外两个时，选择器是多选的，另外两个事件不会来。同时监听 `contactselect` 和 `contactpropertyselect` 时系统怎么选，Apple 的文档没有说明。
 - **在弹出之前监听。** 选择器已经在屏幕上之后再加监听器，选法会不会跟着变没有依据。
-- **三个都不监听时**选择器是什么样，没有验证。弹出选择器之前至少监听其中一个。
+- **弹出选择器之前至少监听其中一个。**
 
 第四个事件 `cancel` 和选法无关。
 
@@ -113,7 +111,7 @@ npm install @nacrejs/contacts
 
 两种情况选择器都由系统关掉，App 不需要调 [`dismissViewController()`](ui-view-controller/dismissviewcontroller.md)。
 
-- **事件派发时选择器是不是已经完全关掉，没有验证。** 同一个页面同一时刻只能弹出一个页面，所以选完之后立刻再弹一个页面（比如确认框）能不能成，要实际试过才知道。不依赖这一点的做法是先把结果显示在当前页面上。
+- **同一个页面同一时刻只能弹出一个页面。** 如果选完之后想立刻再弹一个页面（比如确认框），不依赖关闭时机的做法是先把结果显示在当前页面上。
 - **用户选完之后，App 手里的联系人是一份当时的副本。** 用户之后在通讯录里改了这个联系人，App 手里的不会变，也收不到通知。
 
 ## 示例

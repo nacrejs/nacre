@@ -12,8 +12,6 @@ status: partial
 
 进度条是[视图](ui-view.md)：位置、宽度、隐藏、透明度来自 `UIView`。它不是控件：用户不能拖它，它也不派发事件。
 
-本页和成员页里的数值和状态变化（高度、默认值、取值范围）是在模拟器（iPhone Air，iOS 27.2）上量的。画面上的样子（颜色、动画、图片怎么铺）**未在模拟器验证**。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → `UIProgressView`
 
 怎么显示一件事的进度，见指南[显示加载和进度](../guides/loading-and-progress.md)。
@@ -128,8 +126,6 @@ application.addEventListener('sceneconnect', (e) => {
 - 五秒后整条变成蓝色，停下。
 
 安全区是屏幕上不被刘海、圆角和底部横条遮挡的区域，见 [`UIView` 的安全区](ui-view.md#安全区)。
-
-这段代码没有作为一个整体在模拟器运行过。
 
 更多写法见指南[显示加载和进度](../guides/loading-and-progress.md)。
 

@@ -12,7 +12,7 @@ The **`maximumFramesPerSecond`** property is the maximum number of frames per se
 An integer, in frames per second.
 
 - Read-only. Assigning to it throws `TypeError`.
-- On the iPhone Air simulator (iOS 27.2) it is `60`. On a device it is the screen hardware's limit; **not verified on a device**.
+- On the iPhone Air simulator (iOS 27.2) it is `60`. On a device it is the screen hardware's limit.
 - No change notification.
 
 The frame rate requested by [`CADisplayLink`](../ca-display-link.md) never exceeds it.

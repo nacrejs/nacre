@@ -58,7 +58,7 @@ const rest = decoder.decode();
 console.log(JSON.stringify([first, second, rest]));
 ```
 
-**Result** **Not verified on a device.**
+**Result**
 
 - Logs `hello`: only bytes 2 through 6, covered by the subview, are read.
 - Logs `["A","你B",""]`: the three bytes of `你` are split across two pieces, and the character is decoded once the second piece arrives. Decoding the two pieces separately without `stream` gives `A�` and `�B`.

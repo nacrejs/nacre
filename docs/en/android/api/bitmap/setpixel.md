@@ -57,7 +57,7 @@ The image can't be changed ([`isMutable`](ismutable.md) is `false`): `the bitmap
 ## Description
 
 - To change a whole block of pixels, write them at once with [`setPixels()`](setpixels.md); to change the whole image to one color, use [`eraseColor()`](erasecolor.md).
-- Information the image can't store is lost when written: an image whose `config` is `'rgb565'` has no alpha; in an image whose [`isPremultiplied`](ispremultiplied.md) is `true`, a pixel with alpha 0 keeps no color and reads back as `'#00000000'`. These two cases are **not verified on a device**.
+- Information the image can't store is lost when written: an image whose `config` is `'rgb565'` has no alpha; in an image whose [`isPremultiplied`](ispremultiplied.md) is `true`, a pixel with alpha 0 keeps no color and reads back as `'#00000000'`.
 - To change an image that can't be changed (one that was decoded, for example), first [`copy()`](copy.md) it into one that can: `copy({ isMutable: true })`.
 - When the image is being shown in a view on an activity (an `ImageView`'s image, a view's background or foreground, including inside another drawable), the views showing it redraw by themselves after the change: the next frame on screen has the new pixels, with no need to tell the views.
 

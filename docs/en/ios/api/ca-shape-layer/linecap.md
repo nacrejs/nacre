@@ -19,7 +19,6 @@ A string:
 
 - Readable and writable.
 - Defaults to `'butt'`.
-- How it looks when drawn is **not verified in the simulator**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ shape.lineWidth = 8;
 shape.lineCap = 'round';
 ```
 
-**Effect**: both ends of the line are rounded. **Not verified in the simulator.**
+**Effect**: both ends of the line are rounded.
 
 ## Corresponding iOS API
 

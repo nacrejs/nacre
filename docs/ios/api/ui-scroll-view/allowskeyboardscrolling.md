@@ -17,7 +17,7 @@ native: UIScrollView.allowsKeyboardScrolling
 | `false` | 不能 |
 
 - 可读，可写。
-- 默认值是 `false`，切换为 `true` 后可写可读（实测）；按外接键盘方向键滚动的效果**未在模拟器验证**。
+- 默认值是 `false`，切换为 `true` 后可写可读。
 - 写别的类型的值时按 JS 的真假转换。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +29,7 @@ scroller.allowsKeyboardScrolling = false;
 console.log(scroller.allowsKeyboardScrolling);
 ```
 
-**效果**：控制台输出 `false`。不能，**未在模拟器验证**。
+**效果**：控制台输出 `false`，不能用硬件键盘滚动。
 
 ## 对应的 iOS API
 

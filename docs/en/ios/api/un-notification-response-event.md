@@ -46,7 +46,7 @@ center.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**Effect**: when the user taps a notification, prints `true` and the action identifier. **Not verified in the simulator.**
+**Effect**: when the user taps a notification, prints `true` and the action identifier.
 
 ## Corresponding iOS API
 

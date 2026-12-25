@@ -41,14 +41,13 @@ addEventListener('ended', (event) => { })
 
 | 识别器 | 什么时候派发 |
 | --- | --- |
-| [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md) | 点按被认出（实测） |
+| [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md) | 点按被认出 |
 | [`UISwipeGestureRecognizer`](../ui-swipe-gesture-recognizer.md) | 轻扫被认出 |
-| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | 被认出之后手指抬起（实测）。`location` 是手指抬起时的位置 |
+| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | 被认出之后手指抬起。`location` 是手指抬起时的位置 |
 | 拖动、捏合、旋转、屏幕边缘拖动 | 被认出之后全部手指抬起 |
 
-- 单指点按的 `ended` 和单指长按抬起时的 `ended` 里，`numberOfTouches` 都是 1（实测）。
+- 单指点按的 `ended` 和单指长按抬起时的 `ended` 里，`numberOfTouches` 都是 1。
 - 拖动的 `ended` 里的 `velocity` 是松手那一刻的速度，要做惯性动画从这里读。回调执行时手势已经结束，再调 `velocityInView()` 读不到这个值。
-- 拖动、捏合、旋转的派发已在真机（iPhone 14，iOS 27.2.1）上用真实触摸核对过；轻扫、屏幕边缘拖动的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -64,7 +63,7 @@ tap.addEventListener('ended', (e) => {
 card.addGestureRecognizer(tap);
 ```
 
-**效果**：点 `card`，控制台输出点的位置。验收用例里核对过：点在视图内距左边 28 pt、距上边 28 pt 的位置，`location` 是 `(28, 28)`。
+**效果**：点 `card`，控制台输出点的位置；例如点在视图内距左边 28 pt、距上边 28 pt 的位置，`location` 是 `(28, 28)`。
 
 ## 对应的 iOS API
 

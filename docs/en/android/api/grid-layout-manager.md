@@ -97,8 +97,6 @@ application.addEventListener('activitycreate', (e) => {
 - Each group's header fills a whole row, 40 dp tall, with gray centered text.
 - Below the header, items are three to a row, each cell a third of the list's width and 96 dp tall. A group of 6 items makes two rows, and the next group's header starts at the beginning of a new row.
 
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance tests.
-
 ### Changing the cells per row while attached
 
 ```js

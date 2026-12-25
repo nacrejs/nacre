@@ -32,7 +32,7 @@ const press = new UILongPressGestureRecognizer();
 press.numberOfTapsRequired = 1;
 ```
 
-**Effect**: `began` fires only after one tap followed immediately by a 0.5-second press. **Not verified in the simulator.**
+**Effect**: `began` fires only after one tap followed immediately by a 0.5-second press.
 
 ## Corresponding iOS API
 

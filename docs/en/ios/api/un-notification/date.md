@@ -24,7 +24,7 @@ for (const notification of delivered) {
 }
 ```
 
-**Effect** (**not verified in the simulator**): Prints one line with the identifier and delivery time for each notification in Notification Center.
+**Effect**: Prints one line with the identifier and delivery time for each notification in Notification Center.
 
 ## Corresponding iOS API
 

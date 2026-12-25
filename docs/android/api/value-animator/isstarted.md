@@ -15,7 +15,6 @@ native: "android.animation.ValueAnimator#isStarted"
 - 可写：否。给它赋值抛 `TypeError`。
 - 调完 [`start()`](../animator/start.md) 马上是 `true`，不用等 `start` 事件。
 - 播完、被取消之后是 `false`。
-- 暂停时读到什么**未在真机验证**。
 
 ## 示例
 

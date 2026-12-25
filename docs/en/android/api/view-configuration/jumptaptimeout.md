@@ -14,7 +14,7 @@ A positive integer, in milliseconds.
 - Readable: yes. Each read asks the system.
 - Writable: no. Assigning to it throws `TypeError`.
 - It doesn't need an activity and can be read at any time.
-- On a Pixel 6 (Android 17) it is `500`. Values on other devices are **not verified on a device**.
+- On a Pixel 6 (Android 17) it is `500`.
 
 ## Examples
 

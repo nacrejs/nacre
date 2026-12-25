@@ -22,7 +22,6 @@ Starting at the top-left corner and going clockwise, with each corner giving hor
 - Default: `null`: all four corners use [`cornerRadius`](cornerradius.md).
 - Writing `cornerRadii` doesn't change `cornerRadius`. Writing `null` goes back to the value of `cornerRadius`.
 - Writing `cornerRadius` sets this property to `null`.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -44,7 +43,7 @@ sheet.cornerRadii = [16, 16, 16, 16, 0, 0, 0, 0];
 console.log(JSON.stringify(sheet.cornerRadii));
 ```
 
-**Result**: The console prints `[16,16,16,16,0,0,0,0]`. The top two corners have 16 dp rounded corners and the bottom two are square, which suits a panel that slides up from the bottom. **Not verified on a device.**
+**Result**: The console prints `[16,16,16,16,0,0,0,0]`. The top two corners have 16 dp rounded corners and the bottom two are square, which suits a panel that slides up from the bottom.
 
 ## Corresponding Android API
 

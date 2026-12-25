@@ -23,7 +23,6 @@ native: UIDevice.userInterfaceIdiom
 
 - 只读。给它赋值抛 `TypeError`，原值不变。
 - App 运行期间不变，所以没有变化通知。
-- `'phone'` 以外的取值**未在模拟器验证**。
 
 ## 示例
 

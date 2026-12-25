@@ -13,7 +13,7 @@ A number, 0 or greater.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- In a two-finger scale it is the magnitude of the difference of their y coordinates. **Not verified on a device.**
+- In a two-finger scale it is the magnitude of the difference of their y coordinates.
 - When you only want to scale in the vertical direction, use `currentSpanY / previousSpanY` as the factor of this step.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.
 
@@ -32,7 +32,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, spreading two fingers up and down makes `chart` taller in the vertical direction only. **Not verified on a device.**
+**Effect**: After `area` is put in an activity, spreading two fingers up and down makes `chart` taller in the vertical direction only.
 
 ## Corresponding Android API
 

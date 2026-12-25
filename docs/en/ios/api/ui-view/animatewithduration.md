@@ -49,7 +49,7 @@ The timing curve and other options, an array of strings. Optional; defaults to `
 | `'overrideInheritedCurve'` | When nested inside another animation, uses its own timing curve |
 | `'overrideInheritedOptions'` | When nested inside another animation, inherits none of the outer options |
 
-Pick one of the four `curve…` values; the others can be combined. How each value looks on screen is **not verified in the simulator**; the meanings come from Apple's documentation.
+Pick one of the four `curve…` values; the others can be combined.
 
 **`options.usingSpringWithDamping`**
 
@@ -124,7 +124,7 @@ UIView.animateWithDuration(0.5, {
 });
 ```
 
-**Effect**: The square scales to the target size with spring parameters and completes (the final scaled appearance and Promise resolving to `true` are verified in the simulator; frame-by-frame overshoot oscillation was not recorded).
+**Effect**: The square scales to the target size with spring parameters and completes.
 
 ## Corresponding iOS API
 

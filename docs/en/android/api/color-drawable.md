@@ -56,7 +56,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The whole activity is light gray. Below the status bar is `note`: it fills the width, with 16 dp around it and a white background. How it looks on the screen is **not verified on a device**.
+**Effect**: The whole activity is light gray. Below the status bar is `note`: it fills the width, with 16 dp around it and a white background.
 
 ### Change the color
 

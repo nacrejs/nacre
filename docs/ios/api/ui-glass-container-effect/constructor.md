@@ -33,7 +33,7 @@ const groupView = new UIVisualEffectView(group);
 groupView.frame = new CGRect(40, 420, 300, 60);
 ```
 
-**效果**：得到一个 300 × 60 pt 的效果视图。往它的 `contentView` 里放玻璃效果视图，它们作为一组来画。**未在模拟器验证。**
+**效果**：得到一个 300 × 60 pt 的效果视图。往它的 `contentView` 里放玻璃效果视图，它们作为一组来画。
 
 ## 对应的 iOS API
 

@@ -21,7 +21,7 @@ search.addEventListener('scopechange', (event) => { })
 
 - Read the new index from [`selectedScopeButtonIndex`](selectedscopebuttonindex.md).
 - Writing `selectedScopeButtonIndex` in code doesn't fire it.
-- It needs a real tap to fire and is **not verified in the simulator**.
+- It needs a real tap to fire.
 - The event fires a little after the action, not at the moment it happens.
 
 ## Examples
@@ -35,7 +35,7 @@ search.addEventListener('scopechange', () => {
 });
 ```
 
-**Effect**: Tapping "Mine" prints `scope 1` to the console. **Not verified in the simulator.**
+**Effect**: Tapping "Mine" prints `scope 1` to the console.
 
 ## Corresponding iOS API
 

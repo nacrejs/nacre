@@ -21,7 +21,7 @@ An array of strings. The values that can appear in it:
 - Readable and writable.
 - The default is `['right']`.
 - When read, the order is always `right`, `left`, `up`, `down`, regardless of the order written.
-- You can write an empty array; how the recognizer behaves with an empty array is **not verified in the simulator**.
+- You can write an empty array.
 - When several directions are written, they all fire the same [`ended`](../ui-gesture-recognizer/ended-event.md), and the event doesn't say which one was recognized. To tell directions apart, create one recognizer per direction.
 
 ### Observing changes

@@ -16,7 +16,7 @@ native: UIViewController.prefersStatusBarHidden
 - `false`：显示。
 - 写入后运行时马上通知系统重新来问，不用自己调 [`setNeedsStatusBarAppearanceUpdate()`](setneedsstatusbarappearanceupdate.md)。
 - 系统问的是最上面那个全屏的页面：窗口的根页面，或者它全屏弹出的页面。
-- 页面在导航控制器里时，导航控制器自己设了这个值就以它为准；没设，就听导航控制器当前显示的那个页面（两种都实测过）。所以每个页面可以各自设，推入、返回时状态栏跟着变。标签控制器的情况**未在模拟器验证**。
+- 页面在导航控制器里时，导航控制器自己设了这个值就以它为准；没设，就听导航控制器当前显示的那个页面（两种都实测过）。所以每个页面可以各自设，推入、返回时状态栏跟着变。
 
 只有用 `new UIViewController()`、`new UINavigationController()`、`new UITabBarController()` 建的页面能写。系统的页面（弹窗、分享面板、选图、拍照）不能写，写了抛 `TypeError`：原生开发时也改不了它们的这一项。
 

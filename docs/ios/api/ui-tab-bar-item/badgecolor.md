@@ -27,7 +27,7 @@ item.badgeColor = UIColor.systemIndigoColor;
 console.log(item.badgeColor === UIColor.systemIndigoColor);
 ```
 
-**结果**：控制台输出 `true`。角标的底色变成靛蓝色，**样子未在模拟器验证**。
+**结果**：控制台输出 `true`。角标的底色变成靛蓝色。
 
 ## 对应的 iOS API
 

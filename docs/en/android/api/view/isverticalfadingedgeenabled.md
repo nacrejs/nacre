@@ -16,7 +16,6 @@ A boolean.
 - Default: `false`.
 - A written value is converted with `Boolean()`.
 - The length of the fade is [`fadingEdgeLength`](fadingedgelength.md).
-- How it looks on screen is **not verified on a device**.
 
 ## Examples
 
@@ -26,7 +25,7 @@ scroller.isVerticalFadingEdgeEnabled = true;
 scroller.fadingEdgeLength = 32;
 ```
 
-**Effect**: After `scroller` is in an activity, while it can still scroll down, the content gradually fades within 32 dp of the bottom edge; once it has scrolled past the top, the top edge does the same. **Not verified on a device.**
+**Effect**: After `scroller` is in an activity, while it can still scroll down, the content gradually fades within 32 dp of the bottom edge; once it has scrolled past the top, the top edge does the same.
 
 ## Corresponding Android API
 

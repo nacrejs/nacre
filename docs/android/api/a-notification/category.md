@@ -34,7 +34,6 @@ native: "android.app.Notification.Builder#setCategory"
 | `'err'` | 出错 | `CATEGORY_ERROR` |
 
 - 写别的字符串不报错，原样读回。
-- 类别对排序和勿扰模式的影响**未在真机验证**。
 
 ## 示例
 

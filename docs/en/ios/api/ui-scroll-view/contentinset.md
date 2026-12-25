@@ -33,7 +33,7 @@ const scroller = new UIScrollView();
 scroller.contentInset = new UIEdgeInsets(20, 0, 80, 0);
 ```
 
-**Effect**: `adjustedContentInset` updates to 20 pt at the top and 80 pt at the bottom (measured in a full-screen modal); scrolling a row past a floating bottom button is **not separately verified in the simulator**.
+**Effect**: `adjustedContentInset` updates to 20 pt at the top and 80 pt at the bottom, leaving extra scrollable space at the top and bottom (for example, to keep content clear of a floating bottom button).
 
 ## Corresponding iOS API
 

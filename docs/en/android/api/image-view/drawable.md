@@ -42,7 +42,7 @@ placeholder.layout = { width: 80, height: 80 };
 placeholder.drawable = new ColorDrawable('#eeeeee');
 ```
 
-**Effect**: After being put in an activity it is a light gray block 80 × 80 dp; you can use this as a placeholder until an image has downloaded. **Not verified on a device.**
+**Effect**: After being put in an activity it is a light gray block 80 × 80 dp; you can use this as a placeholder until an image has downloaded.
 
 ## Corresponding Android API
 

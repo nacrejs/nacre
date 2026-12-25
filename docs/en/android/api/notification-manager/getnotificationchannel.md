@@ -51,7 +51,7 @@ if (channel === null) {
 }
 ```
 
-**Result**: When the `orders` channel has been created and the user hasn't touched it, it prints, for example, `"Orders" is on, importance high`. When the user has turned the channel off in the system settings, it prints `The user turned off "Orders"`. **That it reads `'none'` after being turned off is not verified on a device.**
+**Result**: When the `orders` channel has been created and the user hasn't touched it, it prints, for example, `"Orders" is on, importance high`. When the user has turned the channel off in the system settings, it prints `The user turned off "Orders"`.
 
 ## Corresponding Android API
 

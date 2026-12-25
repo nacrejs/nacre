@@ -42,7 +42,7 @@ animator.startAnimation();
 console.log(spring.timingCurveType);
 ```
 
-**Effect**: The console prints `spring`. The card returns to its original place, overshoots a little, and comes back. **How it looks on screen is not verified in the simulator.**
+**Effect**: The console prints `spring`. The card returns to its original place, overshoots a little, and comes back.
 
 ## Corresponding iOS API
 

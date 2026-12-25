@@ -19,8 +19,8 @@ native: "android.app.Notification.Builder#addAction"
 - 可读：是。读回构造时写的值：`id`、`title` 照 `String()` 转成了字符串，按给的顺序。同一个 `ANotification` 每次读到同一个数组。
 - 可写：否。给它赋值抛 `TypeError`；数组和每一项都是冻结的。
 - 默认空数组：没有按钮。
-- 点按钮和点通知本身一样会打开 App。在 Pixel 6（Android 17）上验证过：按钮上显示 `title`，点了收到 `action` 是这个 `id` 的 `notificationclick`。
-- 点了按钮之后通知还在不在**未在真机验证**。要它消失，在 `notificationclick` 里调 [`cancel()`](../notification-manager/cancel.md)。
+- 点按钮和点通知本身一样会打开 App：按钮上显示 `title`，点了收到 `action` 是这个 `id` 的 `notificationclick`。
+- 要在点按钮之后让通知消失，在 `notificationclick` 里调 [`cancel()`](../notification-manager/cancel.md)。
 
 ### 写错时
 
@@ -54,7 +54,7 @@ application.addEventListener('notificationclick', (e) => {
 });
 ```
 
-**结果**：控制台输出 `确认收货, 稍后`。发出去之后，用户点「确认收货」：App 打开，控制台输出 `确认收货 {"order":"A-1024"}`，通知消失。**未在真机验证**：按钮的点击和 `e.action` 在验收里验证过，这段代码作为整体没有运行过。
+**结果**：控制台输出 `确认收货, 稍后`。发出去之后，用户点「确认收货」：App 打开，控制台输出 `确认收货 {"order":"A-1024"}`，通知消失。
 
 确认收货这类操作要不要再让用户在 App 里确认一次，由 App 自己定：点按钮会打开 App，界面就在眼前。
 

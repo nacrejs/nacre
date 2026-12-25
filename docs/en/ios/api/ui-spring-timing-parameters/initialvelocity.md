@@ -9,7 +9,7 @@ The **`initialVelocity`** property is the spring's initial velocity: the speed t
 
 ## Value
 
-A [`CGVector`](../cg-vector.md). The unit is "multiples of the full distance per second": 1 means that at this speed, the full distance is covered in exactly 1 second. `dx` and `dy` are the initial velocities in the horizontal and vertical directions. How the two components apply to each property comes from iOS's definition and is **not verified in the simulator**.
+A [`CGVector`](../cg-vector.md). The unit is "multiples of the full distance per second": 1 means that at this speed, the full distance is covered in exactly 1 second. `dx` and `dy` are the initial velocities in the horizontal and vertical directions. How the two components apply to each property comes from iOS's documentation.
 
 - Read-only.
 - Defaults to (0, 0) (measured).

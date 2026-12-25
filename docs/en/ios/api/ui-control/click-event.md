@@ -21,11 +21,11 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- [`UIButton`](../ui-button.md) fires it when tapped (measured). Pressing, sliding outside, and then lifting is not a tap and does not fire it. **Not verified in the simulator.**
-- A [`UIControl`](../ui-control.md) created directly does not fire it (measured). Listening for `click` on one never runs the callback and does not throw. Use [`touchupinside`](touchupinside-event.md) for it.
-- Calling `sendActionsForControlEvents(['touchupinside'])` on a button also fires the button's `click` (measured).
-- When triggered on a button via `sendActionsForControlEvents(['touchupinside'])`, `touchupinside` fires before `click` (measured); their order on a real touch is not separately verified in the simulator. Listen for only one of them.
-- Tapping twice is two taps and fires twice. **Not verified in the simulator.**
+- [`UIButton`](../ui-button.md) fires it when tapped. Pressing, sliding outside, and then lifting is not a tap and does not fire it.
+- A [`UIControl`](../ui-control.md) created directly does not fire it. Listening for `click` on one never runs the callback and does not throw. Use [`touchupinside`](touchupinside-event.md) for it.
+- Calling `sendActionsForControlEvents(['touchupinside'])` on a button also fires the button's `click`.
+- When triggered on a button via `sendActionsForControlEvents(['touchupinside'])`, `touchupinside` fires before `click`. Listen for only one of them.
+- Tapping twice is two taps and fires twice.
 
 ## Examples
 

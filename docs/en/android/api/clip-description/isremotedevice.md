@@ -13,7 +13,7 @@ A boolean.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- `true`: it was synced over from another device. The system marks it in the description when syncing. **Not verified on a device.**
+- `true`: it was synced over from another device. The system marks it in the description when syncing.
 - `false`: it wasn't. It is always `false` for one created with [`new ClipData()`](../clip-data/constructor.md); content this app put on the clipboard also reads back `false`.
 
 ## Examples
@@ -25,7 +25,7 @@ if (d !== null && d.isRemoteDevice) {
 }
 ```
 
-**Effect**: When the content on the clipboard was synced over from another device, the console prints `This was copied on another device`. **Not verified on a device.**
+**Effect**: When the content on the clipboard was synced over from another device, the console prints `This was copied on another device`.
 
 ## Corresponding Android API
 

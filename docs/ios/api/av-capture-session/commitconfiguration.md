@@ -25,13 +25,13 @@ commitConfiguration()
 
 **`TypeError`**
 
-- 系统拒绝这组改动，而且系统给的原因不属于下面两种。什么样的改动会被拒绝、没调 `beginConfiguration()` 就调它会怎样，**未在真机验证**。
+- 系统拒绝这组改动，而且系统给的原因不属于下面两种。
 
 **`RangeError`、[`DOMException`](../dom-exception.md)**
 
-系统拒绝时，抛哪一种照系统的原因分：系统说超出范围的是 `RangeError`，说现在的状态做不了的是 `DOMException`，`name` 是 `'InvalidStateError'`，别的是 `TypeError`。信息是 `commitConfiguration: the system refused (…)`，括号里是系统给的原因。这一条来自代码，**未在真机验证**。
+系统拒绝时，抛哪一种照系统的原因分：系统说超出范围的是 `RangeError`，说现在的状态做不了的是 `DOMException`，`name` 是 `'InvalidStateError'`，别的是 `TypeError`。信息是 `commitConfiguration: the system refused (…)`，括号里是系统给的原因。
 
-先调 `beginConfiguration()`、再调 `commitConfiguration()` 不抛（实测）。
+先调 `beginConfiguration()`、再调 `commitConfiguration()` 不会抛异常。
 
 ## 示例
 

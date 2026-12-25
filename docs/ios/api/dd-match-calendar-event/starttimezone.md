@@ -12,7 +12,7 @@ native: DDMatchCalendarEvent.startTimeZone
 字符串或 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 开始时间所在的时区，是时区的标识，比如 `'America/Los_Angeles'`。文字里没写时区时是 `null`。系统什么时候给出时区，**未在模拟器验证**。
+- 开始时间所在的时区，是时区的标识，比如 `'America/Los_Angeles'`。文字里没写时区时是 `null`。
 - 不会变，没有变化事件。
 
 ## 示例

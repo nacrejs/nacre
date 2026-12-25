@@ -17,7 +17,7 @@ playSoundEffect(soundConstant)
 
 **`soundConstant`**
 
-播哪种声音，下面的字符串之一。每种声音对应一个使用场合，具体是什么声音由系统决定。`'click'`、`'navigationLeft'`、`'navigationRepeatUp'` 以外的声音**未在真机验证**。
+播哪种声音，下面的字符串之一。每种声音对应一个使用场合，具体是什么声音由系统决定。
 
 | 取值 | 使用场合 |
 | --- | --- |

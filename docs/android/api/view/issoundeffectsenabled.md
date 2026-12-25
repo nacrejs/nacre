@@ -14,7 +14,6 @@ native: "android.view.View#setSoundEffectsEnabled"
 - 可读：是。
 - 可写：是。视图自由时也能写。
 - 默认值：`true`。
-- 用户在系统设置里关了触摸提示音时响不响，**未在真机验证**。
 
 ### 写错时
 

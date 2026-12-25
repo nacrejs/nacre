@@ -56,7 +56,7 @@ detectValuesForPatterns(patterns, { inItemSet })
 
 - 它要取内容。内容来自别的 App 时会弹出系统提示，用户回应之前 Promise 不兑现。见[读取时的系统提示](../ui-pasteboard.md#读取时的系统提示)。只想知道像不像，用 [`detectPatternsForPatterns()`](detectpatternsforpatterns.md)。
 - 模式识别只支持 [`generalPasteboard`](generalpasteboard.md)；在 App 自己建的命名剪贴板上调用会拒绝成 `NSError`。
-- 认得出什么由系统决定，跟语言和写法有关。下面是验收里认出来的：`https://example.com/x` 是链接，`someone@example.com` 是邮箱，`$12.50` 是 12.5 美元，`1 Infinite Loop, Cupertino, CA 95014` 是地址，`July 4, 2027 at 3pm` 是日期和时间，`42` 是数 42。
+- 认得出什么由系统决定，跟语言和写法有关。例如：`https://example.com/x` 会被认成链接，`someone@example.com` 是邮箱，`$12.50` 是 12.5 美元，`1 Infinite Loop, Cupertino, CA 95014` 是地址，`July 4, 2027 at 3pm` 是日期和时间，`42` 是数 42。
 
 ## 示例
 

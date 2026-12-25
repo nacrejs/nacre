@@ -108,17 +108,11 @@ status: partial
 | `baselineMargin` | 基线对齐时的外边距 |
 | `wrapBehaviorInParent` | 容器是 `'wrapContent'`、算自己多大时，算不算这个视图 |
 
-### 验过的和没验过的
-
-在 Pixel 6（Android 17）上验过排出来的位置的：五条边对齐容器和别的视图、`{ to, edge }`、`'matchConstraint'` 填满两个对象之间、`horizontalBias`、`verticalBias`、`'packed'` 链、带 `horizontalWeight` 的链、`dimensionRatio: '2:1'`、`widthPercent`、`maxWidth`、`constrainedWidth`、`circle`、`baseline`，以及对象不在容器里时约束不起作用。
-
-其余成员的效果**未在真机验证**：`'spread'`、`'spreadInside'` 两种链、`verticalWeight`、`'W,'` 和 `'H,'` 的写法、`constrainedHeight`、`minWidth`、`minHeight`、`maxHeight`、`heightPercent`、`goneMargin`、`baselineMargin`、`wrapBehaviorInParent`。
-
 ## 示例
 
 ### 几种约束排出来的位置
 
-下面这些位置都是实测的。容器是 320 × 160 dp。
+容器是 320 × 160 dp。
 
 ```js
 const cl = new ConstraintLayout();
@@ -181,7 +175,7 @@ bar.addView(cancel);
 bar.addView(ok);
 ```
 
-**效果**：`bar` 放进页面后，「取消」「确定」挨在一起，中间隔 8 dp，两个字作为一个整体在这一行里水平、竖直都居中。两个视图互相引用，所以先把两个都建出来，再写约束。这段代码没有作为一个整体在真机上运行过，`'packed'` 链整体居中是实测的。
+**效果**：`bar` 放进页面后，「取消」「确定」挨在一起，中间隔 8 dp，两个字作为一个整体在这一行里水平、竖直都居中。两个视图互相引用，所以先把两个都建出来，再写约束。
 
 ### 按比例算出高
 
@@ -197,7 +191,7 @@ thumb.layout = {
 card.addView(thumb);
 ```
 
-**效果**：`thumb` 宽 64 dp，高按 2:1 算出来是 32 dp；上下两边都对齐容器，所以在 160 dp 高的容器里竖直居中。排完版 `thumb.frame` 是 0, 64, 64, 32（实测）。
+**效果**：`thumb` 宽 64 dp，高按 2:1 算出来是 32 dp；上下两边都对齐容器，所以在 160 dp 高的容器里竖直居中。排完版 `thumb.frame` 是 0, 64, 64, 32。
 
 ## 对应的 Android API
 

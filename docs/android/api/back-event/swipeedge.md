@@ -18,7 +18,6 @@ native: "androidx.activity.BackEventCompat#getSwipeEdge"
 | `'none'` | 没有边，按的是返回键 |
 
 - 只读。给它赋值抛 `TypeError`。
-- `'left'` 和 `'none'` 在 Pixel 6（Android 17）上验证过，`'right'` **未在真机验证**。
 
 ## 示例
 

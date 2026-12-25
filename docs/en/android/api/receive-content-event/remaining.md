@@ -23,7 +23,7 @@ What it is when all listeners have run decides what the view receives:
 | `null` | Nothing: the listeners handled all of the content |
 | Another `ClipData` | Only that one |
 
-- In its own handling, [`EditText`](../edit-text.md) inserts the text; a plain [`View`](../view.md) takes nothing. Content a text field can't insert (an image, for example) is dropped, **not verified on a device**.
+- In its own handling, [`EditText`](../edit-text.md) inserts the text; a plain [`View`](../view.md) takes nothing. Content a text field can't insert (an image, for example) is dropped.
 - The part the view doesn't take either is the return value of [`performReceiveContent()`](../view/performreceivecontent.md).
 - When several listeners all write it, the last one written is used. A listener that runs later reads the value an earlier listener wrote.
 - Writing it only matters while the listener is running. Writing it after the listener has returned (after an `await`, for example) has no effect: the view has already received the content. For content that has to be read in the background (an image), write `remaining` first, then start reading.
@@ -63,7 +63,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 }
 ```
 
-**Effect**: After the text field is put in an activity, when the user pastes `  A-1024  `, what is inserted in the text field is `A-1024`, with the leading and trailing spaces removed. **Not verified on a device.**
+**Effect**: After the text field is put in an activity, when the user pastes `  A-1024  `, what is inserted in the text field is `A-1024`, with the leading and trailing spaces removed.
 
 ## Corresponding Android API
 

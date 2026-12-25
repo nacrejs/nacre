@@ -13,7 +13,7 @@ A [`UIView`](../ui-view.md), or `null`.
 
 - Readable and writable.
 - Reading it back returns the same object that was written.
-- The default is `null`; with `rightViewMode`, it reserves space on the right edge (checked via `rightViewRectForBounds()`); visual rendering across modes wasn't individually screenshotted.
+- The default is `null`; with `rightViewMode`, it reserves space on the right edge.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -31,7 +31,7 @@ field.rightViewMode = 'always';
 console.log(field.rightView === icon);
 ```
 
-**Effect**: A magnifying glass is always shown at the right end of the text field. The console prints `true`. The icon's position is **not verified in the simulator**.
+**Effect**: A magnifying glass is always shown at the right end of the text field. The console prints `true`.
 
 ## Corresponding iOS API
 

@@ -34,7 +34,6 @@ An array of strings. Each direction takes at most one name, and you can add two 
 - Used as a view's [`background`](../view/background.md), the area is the whole view. Used as the `drawable` of an [`ImageView`](../image-view.md), the area is the image's own size unless [`scaleType`](../image-view/scaletype.md) is `'fitXY'`, and `gravity` has no visible effect.
 - When either [`tileModeX`](tilemodex.md) or [`tileModeY`](tilemodey.md) isn't `null` (tiling), `gravity` is ignored.
 - Only JS changes it, so there is no change event.
-- Apart from the default, the center (`'centerHorizontal'` with `'centerVertical'`) and the bottom right (`'right'` with `'bottom'`), the on-screen effect of each name is **not verified on a device**.
 
 ### Invalid values
 

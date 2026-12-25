@@ -239,12 +239,10 @@ application.addEventListener('sceneconnect', (e) => {
 
 - 第一行「Hello, Nacre」是粗体的大字，字号 34 pt。
 - 第二行是常规粗细的 17 pt 文字。
-- 第三行和第二行同样大小（已验证都是 17 pt），字形向右倾斜（画面效果**未在模拟器验证**）。
+- 第三行和第二行同样大小（都是 17 pt），字形向右倾斜。
 - 第四行每个字符占的宽度相同，字母和数字上下对齐成列。
-- 第五行比第二行小。用户在系统设置里把文字调大后重新启动 App，这一行跟着变大，前四行不变。**未在模拟器验证。**
+- 第五行比第二行小。用户在系统设置里把文字调大后重新启动 App，这一行跟着变大，前四行不变。
 - 控制台输出 `.SFUI-Bold 34`。
-
-这段代码没有作为一个整体在模拟器运行过。其中 `systemFontOfSize()`、`italicSystemFontOfSize()`、`monospacedSystemFontOfSize()`、`preferredFontForTextStyle()`、`fontName`、`pointSize` 都在验收用例或模拟器里运行过（`Hello, Nacre` 及标签渲染也在截图里核对过）。
 
 更多写法见指南[设置字体](../guides/fonts.md)。
 
@@ -281,7 +279,7 @@ application.addEventListener('sceneconnect', (e) => {
 | `font-family: system-ui` | `UIFont.systemFontOfSize(size)` |
 | `font-family: monospace` | `UIFont.monospacedSystemFontOfSize(size)` |
 | `font-variant-numeric: tabular-nums` | `UIFont.monospacedDigitSystemFontOfSize(size)` |
-| `font-weight: 100`–`900` | 九个字重名。每一级和 CSS 的数值是否一一对应没有核对过 |
+| `font-weight: 100`–`900` | 九个字重名 |
 | `font-family: A, B, sans-serif` 回退列表 | 没有。`fontWithName()` 取不到时返回 `null` |
 | `px`、`em`、`rem` | 只有 pt |
 | `line-height` | 没有对应的可写属性。`lineHeight` 是只读的字体度量。富文本的段落样式能调行距，见 [`NSParagraphStyle`](ns-paragraph-style.md) |

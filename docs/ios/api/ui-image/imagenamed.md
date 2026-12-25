@@ -31,14 +31,14 @@ UIImage.imageNamed(name)
 
 ## 说明
 
-查找规则（实测）：
+查找规则：
 
 - 不带扩展名时只找 `.png` 文件。取 GIF、WebP 动图时名字要带扩展名，比如 `'JS/assets/anim.gif'`。APNG 的扩展名是 `.png`，可以不写。
 - 不递归搜索子目录。图片在 `JS/assets/` 里，写 `'logo'` 找不到。
 - `@2x`、`@3x` 的文件在子目录里也会被自动选中。目录里有 `dot.png`、`dot@2x.png`、`dot@3x.png` 三个文件时，系统按屏幕选其中一个，名字里不写 `@2x`、`@3x`。
 - 给的是动图文件时，得到的是动图，见[动图](../ui-image.md#动图)。
 
-iOS 还有另一种存放图片的方式，叫 Asset Catalog。它是 Xcode 管理图片的资源库，编译后合并成一个 `Assets.car` 文件。`imageNamed()` 先查 Asset Catalog，再查 App 包里的文件。两边有同名图片时使用 Asset Catalog 里的（**未在模拟器验证**）。
+iOS 还有另一种存放图片的方式，叫 Asset Catalog。它是 Xcode 管理图片的资源库，编译后合并成一个 `Assets.car` 文件。`imageNamed()` 先查 Asset Catalog，再查 App 包里的文件。两边有同名图片时使用 Asset Catalog 里的。
 
 用命令行工具生成的工程目前没有往 Asset Catalog 里添加图片的途径：生成的 `ios/` 目录每次都会重建，里面的 Asset Catalog 只有 App 图标。所以图片作为普通文件放在 `assets/` 里。下面的对比适用于手工维护 Xcode 工程的 App：
 

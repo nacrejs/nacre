@@ -22,7 +22,7 @@ field.addEventListener('beforeblur', (event) => { })
 - 代码调 `resignFirstResponder()` 时派发，监听器在这个调用返回之前就执行完了。
 - 调了 `preventDefault()`：焦点留在输入框上，键盘不收起，`resignFirstResponder()` 返回 `false`。
 - 没有调：照常失焦，随后派发 `blur`。
-- 即使调 `view.endEditing(true)`，`beforeblur` 仍然会派发；如果监听里调了 `preventDefault()`，`endEditing(true)` 会返回 `true`，但输入框的 `isFirstResponder` 仍保持为 `true`（已在模拟器验证；交由用户点击空白处等手势未单独验证）。
+- 即使调 `view.endEditing(true)`，`beforeblur` 仍然会派发；如果监听里调了 `preventDefault()`，`endEditing(true)` 会返回 `true`，但输入框的 `isFirstResponder` 仍保持为 `true`。
 - 监听器是当场执行的。系统派发事件之后等监听器全部执行完，再决定做不做。
 - 同一个事件有多个监听器时，只要有一个调了 `preventDefault()`，系统就不做。
 - 监听器里抛出异常时，同一事件的其他监听器照常执行。异常在 [`application`](../application.md#没处理的异常不会让-app-退出) 上派发 `error`。抛异常不等于 `preventDefault()`。

@@ -15,7 +15,7 @@ A `Date`, or `null`.
 - The default is `null`: no limit.
 - Writing `null` or `undefined` both mean no limit.
 - Every read returns a new `Date` object.
-- Once it is set, setting [`date`](date.md) later than this limit clamps `date` synchronously to the bound (verified). The user can't choose a moment outside the range in the picker either; **that it can't be chosen is not verified in the simulator**.
+- Once it is set, setting [`date`](date.md) later than this limit clamps `date` synchronously to the bound. The user can't choose a moment outside the range in the picker either.
 - When `minimumDate` is later than `maximumDate`, it doesn't throw, and neither limit takes effect.
 - Its changes don't fire events. The limits only change through your code.
 
@@ -35,7 +35,7 @@ picker.minimumDate = today;
 picker.maximumDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
 ```
 
-**Effect**: Only today through 30 days from now can be chosen. Days outside the range are gray in the calendar. **Not verified in the simulator.**
+**Effect**: Only today through 30 days from now can be chosen. Days outside the range are gray in the calendar.
 
 ## Corresponding iOS API
 

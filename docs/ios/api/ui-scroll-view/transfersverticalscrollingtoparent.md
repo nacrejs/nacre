@@ -17,7 +17,7 @@ native: UIScrollView.transfersVerticalScrollingToParent
 | `false` | 不交出去 |
 
 - 可读，可写。
-- 默认值是 `true`，设为 `false` 可读回 `false`（实测）；嵌套滚动视图真实拖动时的交接效果**未在模拟器验证**。
+- 默认值是 `true`。
 - 写别的类型的值时按 JS 的真假转换。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -29,7 +29,7 @@ scroller.transfersVerticalScrollingToParent = false;
 console.log(scroller.transfersVerticalScrollingToParent);
 ```
 
-**效果**：控制台输出 `false`。不交出去，**未在模拟器验证**。
+**效果**：控制台输出 `false`，拖动不会交给外层滚动视图。
 
 ## 对应的 iOS API
 

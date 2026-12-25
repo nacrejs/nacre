@@ -21,7 +21,6 @@ native: "android.graphics.drawable.GradientDrawable#setGradientType"
 - 可写：是。随时能写；用着它的每个视图都跟着变。
 - 默认值：`'linearGradient'`。
 - 只有 [`colors`](colors.md) 不是 `null` 时才有渐变，这个属性才起作用。
-- 各种渐变在屏幕上的样子**未在真机验证**。
 
 ### 写错时
 
@@ -42,7 +41,7 @@ glow.gradientRadius = 60;
 console.log(glow.gradientType);
 ```
 
-**结果**：控制台输出 `radialGradient`。用作一个 120 dp 见方的视图的背景时，中间是白色，向外 60 dp 渐变成蓝色。**未在真机验证。**
+**结果**：控制台输出 `radialGradient`。用作一个 120 dp 见方的视图的背景时，中间是白色，向外 60 dp 渐变成蓝色。
 
 ```js
 const ring = new GradientDrawable();
@@ -51,7 +50,7 @@ ring.colors = ['#ff0000', '#ffff00', '#ff0000'];
 ring.gradientType = 'sweepGradient';
 ```
 
-**效果**：一个圆环，颜色绕着中心从红色转到黄色再转回红色。**未在真机验证。**
+**效果**：一个圆环，颜色绕着中心从红色转到黄色再转回红色。
 
 ## 对应的 Android API
 

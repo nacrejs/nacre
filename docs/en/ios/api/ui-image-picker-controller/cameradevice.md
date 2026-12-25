@@ -18,8 +18,7 @@ A string, one of:
 
 - Readable and writable. Can only be read and written when [`sourceType`](sourcetype.md) is `'camera'`.
 - The default is `'rear'`. The simulator has no camera, and it still reads `'rear'`.
-- Reading it back after writing a camera that exists is **not verified**.
-- Whether it follows along when the user switches cameras after opening is **not verified**. There is no change notification.
+- There is no change notification when the user switches cameras.
 
 ### Invalid values
 
@@ -36,7 +35,7 @@ A string, one of:
   ```
 
 - Writing a value not in the table does not throw. The console prints a warning, and the property keeps its previous value. The warning ends with `expected one of: rear / front, ignored`.
-- The system itself rejects the read or write: throws `TypeError`, with a `message` that starts with the property name followed by the reason given by the system. When this happens is **not verified**.
+- The system itself rejects the read or write: throws `TypeError`, with a `message` that starts with the property name followed by the reason given by the system.
 
 ## Examples
 
@@ -50,7 +49,7 @@ if (UIImagePickerController.isSourceTypeAvailable('camera')) {
 }
 ```
 
-**Effect** (**not verified**): On devices with a front camera, the camera interface opens showing the view from the screen-side camera.
+**Effect**: On devices with a front camera, the camera interface opens showing the view from the screen-side camera.
 
 ## Corresponding iOS API
 

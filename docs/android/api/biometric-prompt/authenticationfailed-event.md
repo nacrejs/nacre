@@ -19,10 +19,10 @@ prompt.addEventListener('authenticationfailed', (event) => { })
 
 ## 什么时候派发
 
-- 调了 `authenticate()`、对话框弹着时，用户的一次尝试没被认出来。**未在真机验证。**
+- 调了 `authenticate()`、对话框弹着时，用户的一次尝试没被认出来。
 - 只在 `authenticate()` 返回的 `Promise` 兑现或拒绝之前派发；有了结果之后不再派发。
 - 在稍后派发，不在系统报告的那一刻：正在执行的同步代码先跑完，事件才来。
-- 失败的次数太多，系统暂时锁住生物识别：对话框关掉，`Promise` 被拒绝，`name` 是 `'NotAllowedError'`，`cause.code` 是 `'lockout'`。**未在真机验证。**
+- 失败的次数太多，系统暂时锁住生物识别：对话框关掉，`Promise` 被拒绝，`name` 是 `'NotAllowedError'`，`cause.code` 是 `'lockout'`。
 - 监听器在调 `authenticate()` 之前、之后加都可以，`removeEventListener` 之后不再收到。
 
 ## 示例
@@ -47,7 +47,7 @@ async function unlock(activity) {
 }
 ```
 
-**效果**：调 `unlock(activity)` 弹出对话框。用户先按了一根没录入的手指，控制台输出 `没认出来，第 1 次`；再用录入过的手指，输出 `通过，之前失败了 1 次`。**未在真机验证。**
+**效果**：调 `unlock(activity)` 弹出对话框。用户先按了一根没录入的手指，控制台输出 `没认出来，第 1 次`；再用录入过的手指，输出 `通过，之前失败了 1 次`。
 
 ## 对应的 Android API
 

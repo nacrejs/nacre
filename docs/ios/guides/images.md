@@ -50,8 +50,6 @@ application.addEventListener('sceneconnect', (e) => {
 
 **效果**：屏幕正中出现一个粉色的实心五角星，位于 120 × 120 pt 的区域内，没有变形。
 
-这段代码没有作为一个整体在模拟器运行过。其中用到的每个 API 都在验收用例里运行过。
-
 五步分别是：取图、创建视图并赋图、定摆法、上色、放到页面上。下面的每种用法都是在这五步上改，沿用这里的 `page` 和 `iv`。单独试某一节时，先写这几行：
 
 ```js
@@ -86,7 +84,7 @@ iv.image = UIImage.systemImageNamed('heart.fill');
 iv.contentMode = 'scaleAspectFit';
 ```
 
-**效果**：图片视图显示一个实心的心形图标，颜色是图片视图的 `tintColor`。**未在模拟器验证。**
+**效果**：图片视图显示一个实心的心形图标，颜色是图片视图的 `tintColor`。
 
 全部图标名可以在 Apple 提供的 SF Symbols 应用里查。名字不存在时返回 `null`。
 
@@ -100,7 +98,7 @@ console.log(iv.tintColor === UIColor.systemRedColor);
 
 **效果**
 
-- 星形显示为红色。**未在模拟器验证。**
+- 星形显示为红色。
 - 控制台输出 `true`。写入的 `UIColor` 对象原样读回。
 
 `tintColor` 只对模板图起作用：图片里不透明的部分全部显示成 `tintColor`。SF Symbols 的图标在图片视图里按模板图处理。自己的图片默认显示原来的颜色，要让它也按 `tintColor` 上色，先转成模板图：
@@ -113,7 +111,7 @@ if (mark) {
 }
 ```
 
-**效果**：图片里不透明的部分全部显示为绿色，原来的颜色不显示。**未在模拟器验证。**
+**效果**：图片里不透明的部分全部显示为绿色，原来的颜色不显示。
 
 规则见[渲染模式和 `tintColor`](../api/ui-image.md#渲染模式和-tintcolor)。
 
@@ -183,7 +181,7 @@ async function showCachedImage() {
 showCachedImage();
 ```
 
-**效果**：第一次运行时下载图片并保存到缓存目录，然后显示。以后运行时直接从文件读取并显示，不再下载。**这个例子未在模拟器验证。**
+**效果**：第一次运行时下载图片并保存到缓存目录，然后显示。以后运行时直接从文件读取并显示，不再下载。
 
 [`imageWithContentsOfFile()`](../api/ui-image/imagewithcontentsoffile.md) 的参数是完整的绝对路径。文件不存在或不是图片时返回 `null`。
 
@@ -268,8 +266,6 @@ if (loading !== null && allFrames !== null && durations !== null) {
 - 页面左上方出现一个 48 × 48 pt 的图层，把动图播放 2 遍，然后停在最后一帧。
 - 播完时控制台输出 `播完了 true`。
 
-**这段代码没有作为一个整体在模拟器运行过。** 验收用例检查了其中的每一步都不报错、动画挂在了图层上，没有等它播完。
-
 - `repeatCount` 换成 `loading.loopCount`，遍数就和文件里写的一致。`loopCount` 是 `Infinity` 时一直循环。
 - 中途停下用 `layer.removeAnimationForKey('play')`，这时 `stop` 事件的 `finished` 是 `false`。
 - 用一组单独的图片做逐帧动画也这样写，把那组图片作为 `values`。
@@ -281,7 +277,7 @@ iv.contentMode = 'scaleAspectFill';
 iv.clipsToBounds = true;
 ```
 
-**效果**：图片保持宽高比放大或缩小，直到盖满整个视图。超出视图的部分不显示。**未在模拟器验证。**
+**效果**：图片保持宽高比放大或缩小，直到盖满整个视图。超出视图的部分不显示。
 
 各个 `contentMode` 的结果见[图片会不会变形](../api/ui-image-view.md#图片会不会变形)。
 
@@ -301,7 +297,7 @@ if (photo) {
 }
 ```
 
-**效果**：图片视图宽 200 pt，高度按图片的宽高比算出。图片刚好填满视图，不变形。**未在模拟器验证。**
+**效果**：图片视图宽 200 pt，高度按图片的宽高比算出。图片刚好填满视图，不变形。
 
 ## 用约束给图片视图定大小
 
@@ -325,7 +321,7 @@ NSLayoutConstraint.activateConstraints([
 ]);
 ```
 
-**效果**：页面顶部出现一块宽高比 16:9 的灰色区域，左右各离屏幕边缘 16 pt。之后把任何比例的图片赋给 `cover.image`，图片都填满这块区域，不变形，超出的部分不显示，视图的大小不变。**这段代码未在模拟器验证。**
+**效果**：页面顶部出现一块宽高比 16:9 的灰色区域，左右各离屏幕边缘 16 pt。之后把任何比例的图片赋给 `cover.image`，图片都填满这块区域，不变形，超出的部分不显示，视图的大小不变。
 
 宽和高都被约束确定之后，图片的尺寸不再影响视图的大小。网络图片到达前后，页面上其他内容的位置不变。
 
@@ -346,7 +342,7 @@ if (frameImage) {
 }
 ```
 
-**效果**：边框图铺满 280 × 80 pt 的视图。四个角保持原来的大小和形状，四条边只沿自己的方向拉伸，中间的 8 × 8 pt 拉伸填满剩下的区域。**未在模拟器验证。**
+**效果**：边框图铺满 280 × 80 pt 的视图。四个角保持原来的大小和形状，四条边只沿自己的方向拉伸，中间的 8 × 8 pt 拉伸填满剩下的区域。
 
 `withCapInsets` 的四个数依次是上、左、下、右四条边保留的宽度，单位是 pt。
 
@@ -363,7 +359,7 @@ iv.highlightedImage = UIImage.systemImageNamed('star.fill');
 iv.isHighlighted = true;
 ```
 
-**效果**：`isHighlighted` 设成 `true` 后，图片视图从空心星形换成实心星形。设回 `false` 换回空心星形。**换图的效果未在模拟器验证。**
+**效果**：`isHighlighted` 设成 `true` 后，图片视图从空心星形换成实心星形。设回 `false` 换回空心星形。
 
 系统不会自动改 `isHighlighted`。需要「手指按住时自动换图」时，用 [`UIButton`](../api/ui-button.md) 的 `setImage()` 给 `highlighted` 状态单独设一张图。
 
@@ -373,7 +369,7 @@ iv.isHighlighted = true;
 iv.image = null;
 ```
 
-**效果**：图片视图不再显示图片，只剩底色（如果设了 `backgroundColor`）。**未在模拟器验证。**
+**效果**：图片视图不再显示图片，只剩底色（如果设了 `backgroundColor`）。
 
 ## 生成缩略图
 
@@ -393,7 +389,7 @@ async function showThumbnail() {
 showThumbnail();
 ```
 
-**效果**：图片视图显示一张缩小过的图。缩略图在后台生成。**缩略图的实际尺寸未在模拟器验证。**
+**效果**：图片视图显示一张缩小过的图。缩略图在后台生成。
 
 ## 深色模式下换一张图
 

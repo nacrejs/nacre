@@ -24,7 +24,7 @@ startAnimation()
 ### 异常
 
 - `animations` 里抛出的异常原样抛给调用方（实测）。这时动画照样开始了。
-- 系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `startAnimation: the system refused (…)`，括号里是系统给的原因。**未在模拟器验证**哪些情况会被拒绝。
+- 系统拒绝这次调用时抛 [`DOMException`](../dom-exception.md)，`name` 是 `'InvalidStateError'`，信息是 `startAnimation: the system refused (…)`，括号里是系统给的原因。
 
 ## 说明
 

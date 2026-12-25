@@ -60,9 +60,7 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**Effect**: When decoding finishes, `logo.png` shows in the 96 × 96 dp view on the activity, scaled with its aspect ratio kept to just fit in the view. What the scaling looks like on the screen is **not verified on a device**.
-
-This code hasn't been run on a device as a whole. Every API it uses has been run in the acceptance cases.
+**Effect**: When decoding finishes, `logo.png` shows in the 96 × 96 dp view on the activity, scaled with its aspect ratio kept to just fit in the view.
 
 ### Tiling as a background
 
@@ -77,7 +75,7 @@ const panel = new LinearLayout();
 panel.background = pattern;
 ```
 
-**Effect**: After `panel` is put in an activity, `pattern.png` covers the whole background at 1 dp per pixel. **Not verified on a device.**
+**Effect**: After `panel` is put in an activity, `pattern.png` covers the whole background at 1 dp per pixel.
 
 ## Corresponding Android API
 

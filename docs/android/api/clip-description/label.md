@@ -15,7 +15,7 @@ native: "android.content.ClipDescription#getLabel"
 - 可写：否。给它赋值抛 `TypeError`。
 - 没有标签时是 `null`。
 - 用 [`new ClipData()`](../clip-data/constructor.md) 建的：是构造时给的 `label`，照 `String()` 转过；没给是 `null`。
-- 从剪贴板读到的：是放上剪贴板的那个 App 给的标签。这个 App 自己放上去的，读回构造时给的标签；别的 App 放上去的**未在真机验证**。
+- 从剪贴板读到的：是放上剪贴板的那个 App 给的标签。
 
 ## 示例
 

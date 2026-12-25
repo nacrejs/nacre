@@ -13,7 +13,6 @@ A [`UIImage`](../ui-image.md), or `null`.
 
 - Readable and writable.
 - The default is `null`.
-- How the icon looks on the navigation bar is **not verified in the simulator**.
 - No event fires when it changes: only code changes it.
 
 ### Invalid values
@@ -29,7 +28,7 @@ share.image = UIImage.systemImageNamed('square.and.arrow.up');
 console.log(share.image !== null);
 ```
 
-**Result**: The console prints `true`. Once the button is on the navigation bar, it shows a share icon; **how it looks is not verified in the simulator**.
+**Result**: The console prints `true`. Once the button is on the navigation bar, it shows a share icon.
 
 `'square.and.arrow.up'` is a name in SF Symbols, the system's built-in icon library; see [`UIImage`](../ui-image.md). When the name does not exist, `systemImageNamed()` returns `null`, and writing `null` means no icon.
 

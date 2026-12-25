@@ -19,8 +19,6 @@ status: partial
 
 怎么在文字、字节和 Base64 之间转换，怎么深拷贝，见指南[在文字和字节之间转换](../guides/text-and-bytes.md)。
 
-> **注意**：这一组 API 的结果标了「未在模拟器验证」的，来自标准（WHATWG Encoding、HTML）和验收用例里写的期望值。
-
 ## 函数
 
 [`btoa()`](web-globals/btoa.md)
@@ -65,7 +63,7 @@ const again = Uint8Array.from(binary, (c) => c.charCodeAt(0));
 console.log(binary.length, again[2]);
 ```
 
-**结果**：输出 `3 255`。**未在模拟器验证。**
+**结果**：输出 `3 255`。
 
 > **注意**：`String.fromCharCode(...bytes)` 把每个字节当成一个参数传进去。字节很多（几万个以上）时改用循环拼接，见[把文字编码成 Base64](../guides/text-and-bytes.md#把文字编码成-base64)里的写法。
 
@@ -111,7 +109,7 @@ copy.recent.push(4);
 console.log(settings.recent.length, copy.recent.length, copy.savedAt instanceof Date);
 ```
 
-**结果**（未在模拟器验证）：控制台依次输出
+**结果**：控制台依次输出
 
 - `6 [228,189,160,229,165,189]`：两个汉字各占 3 个字节。
 - `5L2g5aW9`

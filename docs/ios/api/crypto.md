@@ -35,7 +35,7 @@ status: partial
 `crypto` 的随机数来自 iOS 提供给密码学用途的随机源，可以用来生成密钥和登录令牌。
 
 - **不需要初始化，也没有种子。** 不能让它重现同一串随机数。
-- **系统的随机源失败时抛异常，不会改用别的来源。** 抛出的错误 `name` 是 `OperationError`，`message` 是 `the system random source failed`。所以拿到了结果，就一定是系统随机源给的。验收过程中没有出现过这个错误。
+- **系统的随机源失败时抛异常，不会改用别的来源。** 抛出的错误 `name` 是 `OperationError`，`message` 是 `the system random source failed`。所以拿到了结果，就一定是系统随机源给的。
 - **生成很快。** 填 32 个字节约 0.67 微秒（实测，1000 次的平均）。
 
 ## 出错时抛出什么

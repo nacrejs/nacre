@@ -21,7 +21,7 @@ The fraction complete, a number from 0 to 1. Converted with `Number()`. Below 0 
 
 **`options.animated`**
 
-A boolean, optional. When `true`, the filled portion slides to the new position; when omitted, `false`, or `undefined`, it jumps straight there. Passing `null` for the whole options is treated as not passing it. How the animation looks on screen and how long it lasts are **not verified in the simulator**.
+A boolean, optional. When `true`, the filled portion slides to the new position; when omitted, `false`, or `undefined`, it jumps straight there. Passing `null` for the whole options is treated as not passing it.
 
 ### Return value
 

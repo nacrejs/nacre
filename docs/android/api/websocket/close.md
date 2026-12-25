@@ -37,7 +37,7 @@ close(code, reason)
 
 **`Error`，`name` 是 `'IllegalArgumentException'`**
 
-这些情况下连接不关闭，[`readyState`](readystate.md) 不变（**未在真机验证**）：
+这些情况下连接不关闭，[`readyState`](readystate.md) 不变：
 
 - `code` 小于 `1000` 或者不小于 `5000`：`message` 以 `Code must be in range [1000,5000):` 开头。
 - `code` 是协议保留、不能由 App 发出的码，比如 `1005`、`1006`：`message` 是 `Code 1005 is reserved and may not be used.` 这种形式。

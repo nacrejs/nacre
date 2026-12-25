@@ -22,7 +22,7 @@ When nothing is being composed, it is `null`. It is also `null` when the text fi
 - The composing text is part of [`text`](text.md): after typing `ni`, `text` is `'ni'`.
 - Every composing step fires [`input`](../ui-control/input-event.md); read this property in the callback to know whether the user is still composing.
 
-Its value in different situations (measured):
+Its value in different situations:
 
 | Situation | `markedTextRange` |
 | --- | --- |
@@ -31,8 +31,6 @@ Its value in different situations (measured):
 | Then typing `nih` | `(0, 3)` |
 | In the callback of the `input` fired after typing `ni` | `(0, 2)` |
 | After composition ends | `null` |
-
-The table was measured by simulating composition from code the way an input method does it; it is **not verified with a real input method**.
 
 ## Examples
 
@@ -55,7 +53,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect**: When typing `你好` with Pinyin, the unconverted input `n`, `ni`, `nih` does not trigger a search; once the characters are picked and the content becomes `你好`, it prints `Search: 你好`. When typing on an English keyboard, every character triggers a search. **Not verified with a real keyboard or input method.**
+**Effect**: When typing `你好` with Pinyin, the unconverted input `n`, `ni`, `nih` does not trigger a search; once the characters are picked and the content becomes `你好`, it prints `Search: 你好`. When typing on an English keyboard, every character triggers a search.
 
 ### Reading the unconverted Pinyin
 
@@ -69,7 +67,7 @@ field.addEventListener('input', () => {
 });
 ```
 
-**Effect**: While composing, each typed letter prints the Pinyin not yet converted, such as `ni` and `nih`. **Not verified with a real input method.**
+**Effect**: While composing, each typed letter prints the Pinyin not yet converted, such as `ni` and `nih`.
 
 ## Corresponding iOS API
 

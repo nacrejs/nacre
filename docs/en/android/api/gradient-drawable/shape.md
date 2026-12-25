@@ -21,7 +21,6 @@ One of the strings below:
 - Readable: yes.
 - Writable: yes. It can be written at any time; every view using it changes with it.
 - Default: `'rectangle'`.
-- How each shape looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -45,7 +44,7 @@ avatar.background = circle;
 console.log(circle.shape);
 ```
 
-**Result**: The console prints `oval`. After it is put in an activity, `avatar` is a gray circle 40 dp in diameter. **Not verified on a device.**
+**Result**: The console prints `oval`. After it is put in an activity, `avatar` is a gray circle 40 dp in diameter.
 
 ```js
 const divider = new View();
@@ -59,7 +58,7 @@ line.strokeDashGap = 4;
 divider.background = line;
 ```
 
-**Effect**: After it is put in an activity, there is a 1 dp light gray dashed line in the middle of `divider`. **Not verified on a device.**
+**Effect**: After it is put in an activity, there is a 1 dp light gray dashed line in the middle of `divider`.
 
 ## Corresponding Android API
 

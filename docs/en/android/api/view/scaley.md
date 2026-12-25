@@ -17,7 +17,6 @@ A number, a factor, which can be fractional or negative.
 - Greater than 1 enlarges, between 0 and 1 shrinks, 0 shrinks the vertical direction to nothing, and a negative number flips and then scales: `-1` mirrors the vertical direction.
 - It changes only how the view is drawn, not the layout: the positions of the parent and other child views are not affected.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ icon.scaleY = -1;
 console.log(icon.scaleY);
 ```
 
-**Result**: The console prints `-1`. After it is put in an activity, `icon` is flipped upside down. **Not verified on a device.**
+**Result**: The console prints `-1`. After it is put in an activity, `icon` is flipped upside down.
 
 ## Corresponding Android API
 

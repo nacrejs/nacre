@@ -56,7 +56,7 @@ scaler.addEventListener('scale', (e) => {
 scaler.view = area;
 ```
 
-**Effect**: After `area` is put in an activity, each step of a scale prints the factor of that step and the position of the center of the gesture. Measured on a Pixel 6 (Android 17) with the one-finger quick scale (tap once, hold the second tap and drag down), the factors are all greater than 1 and the center is at the position of the press. Two-finger scaling is **not verified on a device**.
+**Effect**: After `area` is put in an activity, each step of a scale prints the factor of that step and the position of the center of the gesture. Measured on a Pixel 6 (Android 17) with the one-finger quick scale (tap once, hold the second tap and drag down), the factors are all greater than 1 and the center is at the position of the press.
 
 ## Corresponding Android API
 

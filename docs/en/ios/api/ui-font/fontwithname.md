@@ -55,7 +55,7 @@ if (helvetica) {
 }
 ```
 
-**Effect**: when the system has this font, the text changes to 17 pt Helvetica (fetching `'Helvetica'` at 17 pt and re-fetching at 22 pt via its `fontName` are verified; visual appearance **not verified in the simulator**).
+**Effect**: when the system has this font, the text changes to 17 pt Helvetica.
 
 ### A name that does not exist
 

@@ -13,7 +13,7 @@ A string.
 
 - Read-only. Assigning to it throws `TypeError`.
 - Before the connection is established, it is an empty string `''`.
-- After the connection is established, it is the one the server picked from `protocols`; if the server picked none, it is an empty string. **The value after connecting is not verified on a device.**
+- After the connection is established, it is the one the server picked from `protocols`; if the server picked none, it is an empty string.
 - It is settled when [`open`](open-event.md) fires and does not change afterward.
 
 ## Examples
@@ -25,7 +25,7 @@ ws.addEventListener('open', () => {
 });
 ```
 
-**Result**: once connected, logs the subprotocol the server selected, for example `chat.v2`. **Not verified on a device.**
+**Result**: once connected, logs the subprotocol the server selected, for example `chat.v2`.
 
 ## Differences from the web
 

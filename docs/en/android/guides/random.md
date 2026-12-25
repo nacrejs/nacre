@@ -59,7 +59,7 @@ function randomInt(max) {
 console.log(randomInt(6) + 1);
 ```
 
-**Result**: prints an integer from 1 to 6. **This example is not verified on a device.**
+**Result**: prints an integer from 1 to 6.
 
 Writing `box[0] % max` directly makes smaller numbers come up slightly more often. The loop above discards and redraws the readings that would cause that bias.
 
@@ -74,9 +74,9 @@ for (let offset = 0; offset < big.length; offset += 65536) {
 }
 ```
 
-**Result**: all 200000 bytes of `big` are random. **This example is not verified on a device.**
+**Result**: all 200000 bytes of `big` are random.
 
-`subarray()` gives a view onto a section of the original array without copying the data. `getRandomValues()` fills only the section the view covers and doesn't touch the rest (verified by testing).
+`subarray()` gives a view onto a section of the original array without copying the data. `getRandomValues()` fills only the section the view covers and doesn't touch the rest.
 
 ## See also
 

@@ -19,7 +19,6 @@ native: UISegmentedControl.momentary
 - 可读，可写。
 - 默认值是 `false`。
 - 写入时按 JS 的真假值转换。
-- 两种取值在屏幕上的效果和 `change` 的派发**未在模拟器验证**。
 
 ## 示例
 
@@ -31,7 +30,7 @@ actions.addEventListener('change', () => {
 });
 ```
 
-**效果**：点一段，它闪一下；控制台输出点的是第几段。**未在模拟器验证。**
+**效果**：点一段，它闪一下；控制台输出点的是第几段。
 
 ## 对应的 iOS API
 

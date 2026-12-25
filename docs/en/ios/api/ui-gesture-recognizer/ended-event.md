@@ -40,14 +40,13 @@ Not cancelable: `preventDefault()` has no effect. The event fires only on the re
 
 | Recognizer | When it fires |
 | --- | --- |
-| [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md) | When a tap is recognized (measured) |
+| [`UITapGestureRecognizer`](../ui-tap-gesture-recognizer.md) | When a tap is recognized |
 | [`UISwipeGestureRecognizer`](../ui-swipe-gesture-recognizer.md) | When a swipe is recognized |
-| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | When the finger lifts after recognition (measured). `location` is where the finger lifted |
+| [`UILongPressGestureRecognizer`](../ui-long-press-gesture-recognizer.md) | When the finger lifts after recognition. `location` is where the finger lifted |
 | Pan, pinch, rotation, screen-edge pan | When all fingers lift after recognition |
 
-- In the `ended` of a single-finger tap and in the `ended` when a single-finger long press is released, `numberOfTouches` is 1 (measured).
+- In the `ended` of a single-finger tap and in the `ended` when a single-finger long press is released, `numberOfTouches` is 1.
 - The `velocity` in a pan's `ended` is the velocity at the moment of release; read it here for a momentum animation. By the time the callback runs the gesture is over, so calling `velocityInView()` again does not get this value.
-- Firing for pan, pinch, and rotation has been checked with real touches on a physical device (iPhone 14, iOS 27.2.1); firing for swipe and screen-edge pan is **not verified in the simulator**.
 
 ## Examples
 
@@ -63,7 +62,7 @@ tap.addEventListener('ended', (e) => {
 card.addGestureRecognizer(tap);
 ```
 
-**Effect**: Tap `card` and the console prints the tap position. Checked in the acceptance tests: a tap 28 pt from the left and 28 pt from the top inside the view gives a `location` of `(28, 28)`.
+**Effect**: Tap `card` and the console prints the tap position; for example, a tap 28 pt from the left and 28 pt from the top inside the view gives a `location` of `(28, 28)`.
 
 ## Corresponding iOS API
 

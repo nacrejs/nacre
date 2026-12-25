@@ -20,7 +20,6 @@ One of these strings:
 - Readable: yes.
 - Writable: yes. It can be written while the view is free.
 - Default: `'default'`.
-- What it looks like on screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ const scroller = new ScrollView();
 scroller.verticalScrollbarPosition = 'left';
 ```
 
-**Effect**: After `scroller` is put in an activity and its scroll bar is turned on, the vertical scroll bar is on the left. **Not verified on a device.**
+**Effect**: After `scroller` is put in an activity and its scroll bar is turned on, the vertical scroll bar is on the left.
 
 ## Corresponding Android API
 

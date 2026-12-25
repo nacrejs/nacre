@@ -17,7 +17,7 @@ An array of state names. The state names are the following strings:
 | `'highlighted'` | `isHighlighted` is `true` |
 | `'disabled'` | `isEnabled` is `false` |
 | `'selected'` | `isSelected` is `true` |
-| `'focused'` | The control has focus. **When it gains focus is not verified in the simulator** |
+| `'focused'` | The control has focus |
 
 - Read-only; assigning to it throws `TypeError`.
 - Defaults to `['normal']`.

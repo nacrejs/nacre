@@ -15,7 +15,6 @@ A `Drawable`, or `null`.
 - Writable: yes. It can be written at any time, including while the `RippleDrawable` is already used on a view; after the change, every view using it changes with it.
 - Default: `null`: no base, transparent normally.
 - Changing a property of `content` itself (such as its color) changes the base under the ripple too.
-- How it looks on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ ripple.content = base;
 console.log(ripple.content === base);
 ```
 
-**Result**: The console prints `true`. Used as a background, it is a light purple rounded base normally, and when pressed the ripple is limited to within the rounded corners. **Not verified on a device.**
+**Result**: The console prints `true`. Used as a background, it is a light purple rounded base normally, and when pressed the ripple is limited to within the rounded corners.
 
 ```js
 const ripple2 = new RippleDrawable('#000000');

@@ -19,9 +19,9 @@ scroller.addEventListener('deceleratebegin', (event) => { })
 
 ## When it fires
 
-- After `dragend` (verified by testing).
+- After `dragend`.
 - When the callback runs, [`isDecelerating`](isdecelerating.md) is `true`.
-- If the content has already stopped when the finger lifts, it does not fire (**not verified in the simulator**).
+- If the content has already stopped when the finger lifts, it does not fire.
 - Fires after the change, once the current JS finishes running. When the callback runs, the scroll view's state is already the new one.
 - No overhead without listeners.
 

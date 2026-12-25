@@ -26,8 +26,8 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 
 ## When it fires
 
-- Fires when the finger is lifted within the control's bounds, at most once per touch (measured).
-- When the finger presses, slides outside the control, and is then lifted, [`touchupoutside`](touchupoutside-event.md) fires instead of this event. **Not verified in the simulator.**
+- Fires when the finger is lifted within the control's bounds, at most once per touch.
+- When the finger presses, slides outside the control, and is then lifted, [`touchupoutside`](touchupoutside-event.md) fires instead of this event.
 - Fired by all controls.
 
 ### Choosing between this and `click`
@@ -35,21 +35,21 @@ It cannot be canceled: `cancelable` is `false`, and `preventDefault()` has no ef
 | Control | Which event to use |
 | --- | --- |
 | [`UIButton`](../ui-button.md) | [`click`](click-event.md). It means "the user triggered this button", regardless of how |
-| A `UIControl` created directly | `touchupinside`. It does not fire `click` (measured) |
+| A `UIControl` created directly | `touchupinside`. It does not fire `click` |
 
-When triggered on a button via `sendActionsForControlEvents(['touchupinside'])`, both events fire with `touchupinside` before `click` (measured); the order on a real touch is not separately verified in the simulator. On a button, listen for only one of the two; listening for both runs your code twice for one tap. When you need the touch location on a button, listen for `touchupinside`; the `click` event object has no `location`.
+When triggered on a button via `sendActionsForControlEvents(['touchupinside'])`, both events fire with `touchupinside` before `click`. On a button, listen for only one of the two; listening for both runs your code twice for one tap. When you need the touch location on a button, listen for `touchupinside`; the `click` event object has no `location`.
 
-Calling `sendActionsForControlEvents(['touchupinside'])` on a button also fires the button's `click` (measured).
+Calling `sendActionsForControlEvents(['touchupinside'])` on a button also fires the button's `click`.
 
 ### Event sequence of a touch
 
-A plain tap (press, no movement, release), measured on a `UIControl` created directly:
+A plain tap (press, no movement, release) on a `UIControl` created directly:
 
 ```
 touchdown → touchupinside
 ```
 
-Pressing, sliding out, then releasing: the first four steps are measured; the last step, `touchupoutside`, is **not verified in the simulator**:
+Pressing, sliding out, then releasing:
 
 ```
 touchdown
@@ -59,7 +59,7 @@ touchdown
 → touchupoutside
 ```
 
-Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`. **Not verified in the simulator.**
+Sliding out, sliding back in, then releasing: after `touchdragoutside` come `touchdragenter` and `touchdraginside`, and finally `touchupinside`.
 
 ## Examples
 

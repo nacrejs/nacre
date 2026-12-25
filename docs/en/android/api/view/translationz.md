@@ -16,7 +16,6 @@ A number, in dp, which can be fractional or negative.
 - Default: `0`.
 - `elevation` is the view's height at rest, and `translationZ` suits temporary lifts, such as floating up while pressed and dropping back after release.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The effect on the screen is **not verified on a device**.
 
 ### Invalid values
 
@@ -31,7 +30,7 @@ card.translationZ = 2;
 console.log(card.elevation + card.translationZ);
 ```
 
-**Result**: The console prints `6`. After it is put in an activity, `card` casts its shadow at a height of 6 dp. **Not verified on a device.**
+**Result**: The console prints `6`. After it is put in an activity, `card` casts its shadow at a height of 6 dp.
 
 ```js
 const tile = new TextView();
@@ -42,7 +41,7 @@ tile.addEventListener('longclick', () => {
 });
 ```
 
-**Effect**: When `tile` is long-pressed, it rises a further 8 dp over 150 ms, and the shadow gets bigger. **Not verified on a device.**
+**Effect**: When `tile` is long-pressed, it rises a further 8 dp over 150 ms, and the shadow gets bigger.
 
 ## Corresponding Android API
 

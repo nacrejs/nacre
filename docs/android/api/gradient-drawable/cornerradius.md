@@ -16,8 +16,8 @@ native: "android.graphics.drawable.GradientDrawable#setCornerRadius"
 - 默认值：`0`，直角。
 - 写它时 [`cornerRadii`](cornerradii.md) 变成 `null`：四个角都用这个半径。
 - `cornerRadii` 不是 `null` 时用的是 `cornerRadii`，这个值不起作用但保留着；`cornerRadii` 改回 `null` 时又用它。
-- 半径大于等于视图高度的一半时，短边两头是半圆，适合做胶囊形的按钮。**未在真机验证。**
-- 只对矩形（[`shape`](shape.md) 是 `'rectangle'`）起作用。这一条和屏幕上的样子**未在真机验证**。
+- 半径大于等于视图高度的一半时，短边两头是半圆，适合做胶囊形的按钮。
+- 只对矩形（[`shape`](shape.md) 是 `'rectangle'`）起作用。
 - 只有背景是圆角，视图里的内容（图片、子视图）还是方的；要让内容也圆角，在视图上写 [`clipToOutline`](../view/cliptooutline.md)。
 
 ### 写错时
@@ -50,7 +50,7 @@ bg.cornerRadius = 20;
 pill.background = bg;
 ```
 
-**效果**：放进页面后是一个 40 dp 高、两头半圆的橙色按钮。**未在真机验证。**
+**效果**：放进页面后是一个 40 dp 高、两头半圆的橙色按钮。
 
 ## 对应的 Android API
 

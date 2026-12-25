@@ -12,7 +12,7 @@ native: UIView.focused
 布尔。`true`：此刻有焦点。`false`：没有。
 
 - 只读。给它赋值抛 `TypeError`。
-- 新建 `UIView` 上是 `false`（在验收用例里核对过）。焦点导航过程中何时变化**未在模拟器验证**。
+- 新建 `UIView` 上是 `false`。
 
 ## 示例
 

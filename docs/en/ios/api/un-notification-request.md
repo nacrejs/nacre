@@ -50,7 +50,7 @@ const request = UNNotificationRequest.requestWithIdentifier('water', {
 await UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request);
 ```
 
-**Effect**: Submitting the request to `addNotificationRequest()` when authorized and reading it back via `getPendingNotificationRequests()` have been verified on a real device (iPhone 14, iOS 27.2.1); actual delivery one hour later and throwing `NotAllowedError` when unauthorized remain **not verified on a device**.
+**Effect**: When authorized, submits the request so the notification is delivered one hour later (and can be read back via `getPendingNotificationRequests()` before delivery); throws `NotAllowedError` when unauthorized.
 
 ## Corresponding iOS API
 

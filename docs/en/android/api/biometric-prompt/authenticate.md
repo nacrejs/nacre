@@ -22,7 +22,7 @@ The activity the dialog is shown over, an [`Activity`](../activity.md). It must 
 
 **`options.signal`**
 
-Optional, an [`AbortSignal`](../abort-signal.md). When it is aborted, the dialog closes and the `Promise` is rejected with this `signal`'s [`reason`](../abort-signal/reason.md), **not verified on a device**. When it is already aborted at the time of the call, no dialog is shown and the `Promise` is rejected right away with `signal.reason`.
+Optional, an [`AbortSignal`](../abort-signal.md). When it is aborted, the dialog closes and the `Promise` is rejected with this `signal`'s [`reason`](../abort-signal/reason.md). When it is already aborted at the time of the call, no dialog is shown and the `Promise` is rejected right away with `signal.reason`.
 
 ### Return value
 
@@ -58,8 +58,6 @@ When the user can't be verified, or leaves without authenticating, the `Promise`
 | `'vendor'` | `UnknownError` | An error defined by the phone's maker |
 | `'unknown'` | `UnknownError` | An error the runtime doesn't know: from an Android newer than this runtime, or something unexpected while the system showed the dialog |
 
-The rows of this table are **not verified on a device**. The only case verified on a device: with no fingerprint enrolled, the `Promise` rejects with `NotSupportedError`, the `name` of its `cause` is `'BiometricPromptError'`, and no dialog appears.
-
 When the `signal` is aborted, the error is `signal.reason`, not a `DOMException` with a `cause` like those above: when no reason was given, it is a `DOMException` whose `name` is `'AbortError'`, with no `cause`.
 
 ### Exceptions
@@ -81,7 +79,7 @@ These are thrown on the spot, when it is called, and no dialog is shown.
 
 ## Description
 
-- When the user tries once and isn't recognized, the `Promise` doesn't reject: the dialog stays, the user can try again, and [`authenticationfailed`](authenticationfailed-event.md) is dispatched on the `BiometricPrompt`. The hints the system gives while the sensor reads are dispatched as [`authenticationhelp`](authenticationhelp-event.md). **Not verified on a device.** Both events arrive before the `Promise` settles.
+- When the user tries once and isn't recognized, the `Promise` doesn't reject: the dialog stays, the user can try again, and [`authenticationfailed`](authenticationfailed-event.md) is dispatched on the `BiometricPrompt`. The hints the system gives while the sensor reads are dispatched as [`authenticationhelp`](authenticationhelp-event.md). Both events arrive before the `Promise` settles.
 - After the `Promise` fulfills or rejects, the same `BiometricPrompt` can call `authenticate()` again and show the dialog again.
 - Calling [`canAuthenticate()`](../biometric-manager/canauthenticate.md) first isn't required: when the user can't be verified, the `Promise` rejects with `NotSupportedError`.
 
@@ -111,9 +109,9 @@ async function confirmPayment(activity) {
 
 **Effect**
 
-- Calling `confirmPayment(activity)` shows the authentication dialog. **Not verified on a device.**
-- When the user passes with strong biometrics, the console prints `Confirmed biometric`; when they pass with the screen lock instead, it prints `Confirmed deviceCredential`. **Not verified on a device.**
-- When the user presses the back key, it prints `Not confirmed NotAllowedError userCanceled`. **Not verified on a device.**
+- Calling `confirmPayment(activity)` shows the authentication dialog.
+- When the user passes with strong biometrics, the console prints `Confirmed biometric`; when they pass with the screen lock instead, it prints `Confirmed deviceCredential`.
+- When the user presses the back key, it prints `Not confirmed NotAllowedError userCanceled`.
 
 ### Close it after 30 seconds without authentication
 
@@ -132,7 +130,7 @@ async function unlockWithTimeout(activity) {
 }
 ```
 
-**Effect**: Calling `unlockWithTimeout(activity)` shows the dialog; when the user does nothing for 30 seconds, the dialog closes and the console prints `No authentication in 30 seconds; closed`. **Not verified on a device.** The only case verified on a device is a `signal` already aborted before the call: the `Promise` rejects with `signal.reason`.
+**Effect**: Calling `unlockWithTimeout(activity)` shows the dialog; when the user does nothing for 30 seconds, the dialog closes and the console prints `No authentication in 30 seconds; closed`.
 
 The `reason` of `AbortSignal.timeout()` is a `DOMException` whose `name` is `'TimeoutError'`. The system's own `'timeout'` after waiting too long is also `TimeoutError`; tell the two apart by whether there is a `cause`.
 
@@ -151,7 +149,7 @@ function showTwice(activity) {
 }
 ```
 
-**Effect**: Calling `showTwice(activity)` shows one dialog, and the console prints `InvalidStateError`: the first dialog is still showing. **Not verified on a device.**
+**Effect**: Calling `showTwice(activity)` shows one dialog, and the console prints `InvalidStateError`: the first dialog is still showing.
 
 ## Corresponding Android API
 

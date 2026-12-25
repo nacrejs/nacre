@@ -15,7 +15,7 @@ native: "android.text.InputFilter#filter"
 - 打一个字时，是打的那个字。
 - 删除时是空串 `''`。
 - 输入法一次放进几个字时，是这几个字。在 Pixel 6（Android 17）上用 Gboard 打拼音，选了字之后一次放进输入框，`data` 是选的那几个字。
-- 粘贴时是粘贴的全部内容。**未在真机验证。**
+- 粘贴时是粘贴的全部内容。
 - 输入框设了 [`maxLength`](../edit-text/maxlength.md) 时，`data` 是截短之前的全部文字。
 - 用 [`new`](constructor.md) 创建时没给，是空串。
 

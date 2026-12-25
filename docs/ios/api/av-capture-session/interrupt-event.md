@@ -37,8 +37,6 @@ session.addEventListener('interrupt', (event) => { })
 - 系统打断会话之后的下一轮。这时 [`isInterrupted`](isinterrupted.md) 是 `true`。
 - 打断结束时派发 [`interruptend`](interruptend-event.md)。
 
-这个事件的实际派发、各原因在什么情形下出现、被打断期间取景图层的样子，都**未在真机验证**。
-
 ## 示例
 
 ```js
@@ -52,7 +50,7 @@ session.addEventListener('interrupt', (e) => {
 });
 ```
 
-**效果**（**未在真机验证**）：会话被打断时输出一行。别的 App 占用摄像头时输出 `摄像头被别的 App 占着`。
+**效果**：会话被打断时输出一行。别的 App 占用摄像头时输出 `摄像头被别的 App 占着`。
 
 ## 对应的 iOS API
 

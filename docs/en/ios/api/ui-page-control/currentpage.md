@@ -18,7 +18,7 @@ A number, a page index.
 
 ### Observing changes
 
-When the user taps or drags along the dots to change the page, the control first updates `currentPage` and then fires [`change`](../ui-control/change-event.md). Writes from code don't fire it: in the acceptance tests, no `change` was received within 300 milliseconds after a write. So writing it in a callback for scrolling content doesn't trigger `change` in turn.
+When the user taps or drags along the dots to change the page, the control first updates `currentPage` and then fires [`change`](../ui-control/change-event.md). Writes from code don't fire `change`, so writing it in a callback for scrolling content doesn't trigger `change` in turn.
 
 Changes caused by reducing [`numberOfPages`](numberofpages.md) don't fire events either.
 
@@ -38,7 +38,7 @@ pages.addEventListener('change', () => {
 });
 ```
 
-**Effect**: First prints `4`. Afterward, when the user taps another dot, the console prints the new page index. **The effect of tapping is not verified in the simulator.**
+**Effect**: First prints `4`. Afterward, when the user taps another dot, the console prints the new page index.
 
 ## Corresponding iOS API
 

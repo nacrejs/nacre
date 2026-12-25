@@ -46,7 +46,7 @@ list.addEventListener('itemdragend', (e) => {
 });
 ```
 
-**Effect**: After the list is put in an activity, the item being dragged becomes a bit translucent, and returns to normal after letting go and settling. How it looks on screen is **not verified on a device**.
+**Effect**: After the list is put in an activity, the item being dragged becomes a bit translucent, and returns to normal after letting go and settling.
 
 ## Corresponding Android API
 

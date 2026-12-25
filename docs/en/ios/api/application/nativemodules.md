@@ -28,7 +28,7 @@ if (modules.has('example')) {
 }
 ```
 
-**Result** (**not verified in the simulator**): projects with `@nacrejs/example-module` installed print `3`; projects without it print `Example module not installed`.
+**Result**: projects with `@nacrejs/example-module` installed print `3`; projects without it print `Example module not installed`.
 
 ## Corresponding iOS API
 

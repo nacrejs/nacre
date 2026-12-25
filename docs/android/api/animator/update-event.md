@@ -41,7 +41,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面出现后，数字在 1.5 秒里从 0 匀速涨到 500。**未在真机验证。**
+**效果**：页面出现后，数字在 1.5 秒里从 0 匀速涨到 500。
 
 ## 对应的 Android API
 

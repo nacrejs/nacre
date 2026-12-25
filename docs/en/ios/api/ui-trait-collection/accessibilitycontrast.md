@@ -17,7 +17,6 @@ A string:
 | `'high'` | Increase Contrast is on |
 | `'unspecified'` | Not specified |
 
-- Only the default value `'normal'` has been read; other values are **not verified in the simulator**. Whether `traitchange` fires when it changes is **not verified in the simulator**.
 - Semantic colors and `asset()` colors switch values automatically under Increase Contrast, so colors don't need to read it. See [`UIColor`](../ui-color.md).
 
 - Read-only. Assigning to it throws `TypeError`.

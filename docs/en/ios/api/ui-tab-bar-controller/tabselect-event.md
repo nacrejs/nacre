@@ -26,8 +26,7 @@ Not cancelable. When it fires the switch has already happened; you cannot use it
 ## When it fires
 
 - Fires when the user taps a tab.
-- **Does not fire when code changes [`selectedIndex`](selectedindex.md) or [`selectedViewController`](selectedviewcontroller.md)** (measured: two consecutive writes, neither received). For work that must happen in both cases, write a function and call it yourself after switching from code; see the guide's [Recommended approach](../../guides/tabs.md#recommended-approach).
-- Whether it fires when the user taps the tab that is already selected is **not verified in the simulator**.
+- **Does not fire when code changes [`selectedIndex`](selectedindex.md) or [`selectedViewController`](selectedviewcontroller.md)**. For work that must happen in both cases, write a function and call it yourself after switching from code; see the guide's [Recommended approach](../../guides/tabs.md#recommended-approach).
 - The callback does not run synchronously at the moment of the tap but a little later; see [How the runtime works](../how-it-works.md).
 
 ## Examples

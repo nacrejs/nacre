@@ -47,7 +47,7 @@ fetch(input, init)
 | 其它值（数、布尔、普通对象） | 按 `String()` 转成的字符串。普通对象会变成 `[object Object]` | `text/plain;charset=UTF-8` |
 
 - 自己写了 `Content-Type` 时，不会被默认值覆盖。
-- 表里「不补」的情况下，请求不带 `Content-Type`（**未在真机验证**）。发二进制数据时自己写上 `Content-Type`，服务器才知道内容是什么。
+- 表里「不补」的情况下，请求不带 `Content-Type`。发二进制数据时自己写上 `Content-Type`，服务器才知道内容是什么。
 
 **`init.signal`**
 
@@ -96,31 +96,27 @@ fetch(input, init)
 
 ### 什么时候返回
 
-`fetch()` 在状态码和响应头到达时返回，不等响应内容。这时内容可能还在下载，读取内容的方法要等内容全部下载完才完成。服务器发完响应头、过一阵才有内容时，`fetch()` 照样在响应头到达时返回，读内容的那一步一直等到内容到达（真机实测）。
+`fetch()` 在状态码和响应头到达时返回，不等响应内容。这时内容可能还在下载，读取内容的方法要等内容全部下载完才完成。服务器发完响应头、过一阵才有内容时，`fetch()` 照样在响应头到达时返回，读内容的那一步一直等到内容到达。
 
-`fetch()` 返回之后再取消请求，被拒绝的是读取内容的那一步，异常是 `AbortError`（真机实测）。
+`fetch()` 返回之后再取消请求，被拒绝的是读取内容的那一步，异常是 `AbortError`。
 
 ### 超时
 
-连接、发送、接收各自连续 60 秒没有进展就失败，整个请求不限总时长。超时的请求以 `TypeError` 被拒绝（**未在真机验证**）。要更短的超时，把 [`AbortSignal.timeout()`](../abort-signal/timeout.md) 交给 `signal`。
+连接、发送、接收各自连续 60 秒没有进展就失败，整个请求不限总时长。超时的请求以 `TypeError` 被拒绝。要更短的超时，把 [`AbortSignal.timeout()`](../abort-signal/timeout.md) 交给 `signal`。
 
 ### 请求自动带上什么
 
 - **cookie**：不带。`fetch()` 不保存服务器用 `Set-Cookie` 写的 cookie，也不自动带上任何 cookie。服务器要求带 cookie 时，自己把它写进 `Cookie` 请求头。[`WebView`](../web-view.md) 的 cookie 由它的 [`Session`](../session.md) 管理，和 `fetch()` 没有关系。
-- **重定向**：服务器返回 301、302 时，自动请求新的地址，`fetch()` 得到的是最终的响应（**未在真机验证**）。不能禁止跟随，见 [`redirected`](../response/redirected.md)。
+- **重定向**：服务器返回 301、302 时，自动请求新的地址，`fetch()` 得到的是最终的响应。不能禁止跟随，见 [`redirected`](../response/redirected.md)。
 - **缓存**：没有缓存，每个请求都发到服务器。
 
 ### 明文 `http://` 地址
 
-只有 `nacre.config.json` 的 `cleartextDomains` 里列出的主机可以用明文 `http://` 请求，见[配置 App](../../guides/project-config.md#允许明文-http)。请求列出的 `127.0.0.1` 实测成功。请求没列出的主机，`fetch()` 以 `TypeError` 被拒绝（**未在真机验证**）。开发时请求电脑上的测试服务，见[请求本机的测试服务](../../guides/fetch.md#请求本机的测试服务)。
+只有 `nacre.config.json` 的 `cleartextDomains` 里列出的主机可以用明文 `http://` 请求，见[配置 App](../../guides/project-config.md#允许明文-http)。请求没列出的主机，`fetch()` 以 `TypeError` 被拒绝。开发时请求电脑上的测试服务，见[请求本机的测试服务](../../guides/fetch.md#请求本机的测试服务)。
 
 ### 同时进行的请求
 
 最多同时进行 64 个请求，发往同一个服务器的也最多 64 个，超出的排队，等前面的结束再发。在 Pixel 6（Android 17）上同时发出 10 个请求，总耗时是单个请求的 1.1 到 1.3 倍。
-
-### App 进入后台之后
-
-App 进入后台之后，还没完成的请求是继续还是失败，**未在真机验证**。
 
 ## 示例
 

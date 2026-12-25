@@ -28,7 +28,7 @@ It can't be canceled.
 
 ## When it is dispatched
 
-- It is dispatched when two fingers are on the view and begin to spread apart or pinch together. **Not verified on a device.**
+- It is dispatched when two fingers are on the view and begin to spread apart or pinch together.
 - Quick scale ([`isQuickScaleEnabled`](isquickscaleenabled.md) is `true`): it is dispatched when, after a tap, the second tap is held and begins to drag. Measured on a Pixel 6 (Android 17), it is the first event of this scale.
 - Several [`scale`](scale-event.md) events follow, and finally one [`scaleend`](scaleend-event.md).
 - It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.

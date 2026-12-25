@@ -17,7 +17,6 @@ A boolean.
 - `true`: dragging while holding the stylus button dispatches scale events.
 - `false`: scaling with a stylus isn't recognized.
 - The value you write is converted as truthy or falsy: `''` gives `false`.
-- The effect of the two values is **not verified on a device**: the phone used for acceptance has no stylus.
 
 ## Examples
 

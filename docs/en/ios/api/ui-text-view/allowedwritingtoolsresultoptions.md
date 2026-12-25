@@ -20,7 +20,7 @@ An array of strings, each one of the following:
 | `'presentationIntent'` | Text with paragraph structure |
 
 - Readable and writable. Reading returns an array of names.
-- This property was added from the iOS headers. The acceptance tests verify that it can be read, has the right type, and reads back unchanged after its original value is written back; the default value and the effect of each value are **not verified in the simulator**, and usage follows Apple's documentation.
+- The default value and the behavior of each option follow Apple's documentation.
 - There is no change event: only the app's own code changes it.
 
 ### Invalid values
@@ -35,7 +35,7 @@ input.allowedWritingToolsResultOptions = ['plainText', 'list'];
 console.log(input.allowedWritingToolsResultOptions.join(','));
 ```
 
-**Effect**: the console logs `plainText,list`. **Not verified in the simulator.**
+**Effect**: the console logs `plainText,list`.
 
 ## Corresponding iOS API
 

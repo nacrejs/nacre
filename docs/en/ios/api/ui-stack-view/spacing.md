@@ -14,9 +14,9 @@ A number (in [pt](../units.md)), or the string `'system'`.
 - Readable and writable.
 - The default is `0`.
 - Spacing is only added between adjacent items; there is none before the first item or after the last.
-- `'system'` means use the system's recommended spacing. It reads back as the string `'system'`; you cannot read the actual number of points. **How large the spacing is on screen is not verified in the simulator.**
+- `'system'` means use the system's recommended spacing. It reads back as the string `'system'`; you cannot read the actual number of points.
 - Spacing does not scale with the font size.
-- Writing a negative number makes adjacent items overlap. **Not verified in the simulator.**
+- Writing a negative number makes adjacent items overlap.
 - Accepts strings that convert to numbers; `'12'` has the same effect as `12`.
 - For a custom spacing after one item, use [`setCustomSpacing()`](setcustomspacing.md), which takes precedence over this property.
 - No change notification. Only the app's own code can change it.

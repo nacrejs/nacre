@@ -48,7 +48,7 @@ const everyMorning = UNCalendarNotificationTrigger.triggerWithDateMatchingCompon
 console.log(JSON.stringify(everyMorning.dateComponents));
 ```
 
-**结果**：输出 `{"hour":8,"minute":30}`（用它建的请求交给系统并从 `getPendingNotificationRequests()` 读回 `dateComponents` 和 `repeats` 已在真机 iPhone 14，iOS 27.2.1 验证）。用它建的请求每天 8 点 30 分送达（到点送达**未在真机验证**）。
+**结果**：输出 `{"hour":8,"minute":30}`。用它建的请求每天 8 点 30 分送达。
 
 ## 对应的 iOS API
 

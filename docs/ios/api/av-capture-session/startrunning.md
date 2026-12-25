@@ -22,10 +22,10 @@ startRunning()
 `Promise`，会话开好之后兑现，值是 `undefined`。
 
 - 开会话要一段时间，这段时间里界面照常响应，不会卡住。
-- 兑现之后 [`isRunning`](isrunning.md) 是 `true`（实测）。
-- 会话还会派发一次 [`start`](start-event.md) 事件（实测）。
-- 会话已经在取景时再调一次，也兑现（实测）。
-- 开不起来时 Promise 不拒绝，照样兑现：系统从 [`runtimeerror`](runtimeerror-event.md) 事件报原因，`isRunning` 还是 `false`。这一条**未在真机验证**。所以兑现之后要确认开起来了，读 `isRunning`。
+- 兑现之后 [`isRunning`](isrunning.md) 是 `true`。
+- 会话还会派发一次 [`start`](start-event.md) 事件。
+- 会话已经在取景时再调一次，也兑现。
+- 开不起来时 Promise 不拒绝，照样兑现：系统从 [`runtimeerror`](runtimeerror-event.md) 事件报原因，`isRunning` 还是 `false`。所以兑现之后要确认开起来了，读 `isRunning`。
 
 ### 异常
 

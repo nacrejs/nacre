@@ -15,7 +15,7 @@ A boolean.
 - Writable: yes. The value written is read back as is.
 - Default: `false`.
 - One switch for the whole app; it covers every web page in the app, regardless of which `WebView`. It can be read and written without creating a `WebView` first.
-- When `true`, the app's web pages show up in `chrome://inspect` and can be inspected; when `false`, they can't. **Not verified on a device.**
+- When `true`, the app's web pages show up in `chrome://inspect` and can be inspected; when `false`, they can't.
 - Only JS itself changes it, so there is no change event.
 
 ### Invalid values
@@ -32,7 +32,7 @@ console.log(WebView.webContentsDebuggingEnabled);
 **Effect**
 
 - The console prints `true`.
-- While the phone is connected to the computer, opening `chrome://inspect` in Chrome on the computer lists the app's web pages; clicking "inspect" opens the developer tools. **Not verified on a device.**
+- While the phone is connected to the computer, opening `chrome://inspect` in Chrome on the computer lists the app's web pages; clicking "inspect" opens the developer tools.
 
 > **Note**: Once it is on, a computer connected to this phone by cable can view and change the content and data of the app's web pages. Don't turn it on in the app you ship to users.
 

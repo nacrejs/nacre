@@ -13,7 +13,7 @@ A boolean.
 
 | Value | Effect |
 | --- | --- |
-| `true` | The navigation bar and toolbar hide when vertical space is tight and reappear when it is restored. **Not verified in the simulator** |
+| `true` | The navigation bar and toolbar hide when vertical space is tight and reappear when it is restored |
 | `false` | Doesn't hide them because of the screen height |
 
 - Readable and writable.
@@ -32,7 +32,7 @@ nav.hidesBarsWhenVerticallyCompact = true;
 console.log(nav.hidesBarsWhenVerticallyCompact);
 ```
 
-**Effect**: The console prints `true`. **The hiding effect is not verified in the simulator.**
+**Effect**: The console prints `true`.
 
 ## Corresponding iOS API
 

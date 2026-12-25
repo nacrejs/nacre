@@ -19,7 +19,7 @@ contents.addEventListener('destroyed', (event) => {})
 ## 什么时候派发
 
 - 调 [`close()`](close.md) 之后，在 `close()` 返回之后的下一轮派发一次。调 `close()` 的那一刻 `isDestroyed()` 已经是 `true`。
-- `WebView` 用过的那个页面销毁时，网页跟着销毁，也派发一次（**未在真机验证**）。
+- `WebView` 用过的那个页面销毁时，网页跟着销毁，也派发一次。
 
 每张网页最多派发一次。已经销毁时再调 `close()` 不再派发。
 

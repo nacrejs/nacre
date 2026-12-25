@@ -37,7 +37,7 @@ option.background = selected;
 console.log(selected.strokeColor);
 ```
 
-**结果**：控制台输出 `#3366cc`。放进页面后，`option` 四周有一圈 2 dp 的蓝色圆角边框，中间透明。**未在真机验证。**
+**结果**：控制台输出 `#3366cc`。放进页面后，`option` 四周有一圈 2 dp 的蓝色圆角边框，中间透明。
 
 ## 对应的 Android API
 

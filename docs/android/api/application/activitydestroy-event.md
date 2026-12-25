@@ -45,7 +45,7 @@ application.addEventListener('activitydestroy', (event) => { })
 
 页面在这些时候销毁：
 
-- 用户按返回键或者用返回手势关掉页面，而页面的 [`handlesBack`](../activity/handlesback.md) 是 `false`。从 Android 12 起，从桌面打开的 App 在第一个页面上按返回是退到后台，页面不销毁。**未在真机验证。**
+- 用户按返回键或者用返回手势关掉页面，而页面的 [`handlesBack`](../activity/handlesback.md) 是 `false`。从 Android 12 起，从桌面打开的 App 在第一个页面上按返回是退到后台，页面不销毁。
 - 开发者选项里开着「不保留活动」时，切到别的 App，页面就销毁。
 
 系统结束整个进程时 JS 不再运行，也就没有这个事件。要保存的数据在页面的 [`pause`](../activity/pause-event.md) 里存，不要等到这里。

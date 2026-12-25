@@ -13,7 +13,7 @@ A frozen array of strings.
 
 - Read-only; assigning to it throws `TypeError`. The array itself cannot be changed either.
 - Each element is a type identifier; see [Items and types](../ui-pasteboard.md#items-and-types).
-- When new content replaces old content, the old content's types are here. In which situations the system fills it is **not verified in the simulator**.
+- When new content replaces old content, the old content's types are here.
 - When created with [`new`](constructor.md) without it, it is an empty array.
 
 ## Examples

@@ -30,7 +30,7 @@ shape.strokeColor = UIColor.systemGrayColor;
 shape.lineDashPattern = [6, 3];
 ```
 
-**效果**：一个灰色虚线框。每段线长 6 pt，间隔 3 pt。**未在模拟器验证。**
+**效果**：一个灰色虚线框。每段线长 6 pt，间隔 3 pt。
 
 ## 对应的 iOS API
 

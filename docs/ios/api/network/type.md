@@ -23,7 +23,6 @@ native: nw_path_uses_interface_type
 - 每次读到的是这一刻的状态。
 - 网络同时用到几种时，按 `'wifi'`、`'cellular'`、`'wired'` 的顺序取第一个用到的。
 - `type` 是 `'none'` 和 `isConnected` 是 `false` 总是同时成立。
-- 验收用的模拟器上读到的是 `'wifi'`。`'cellular'`、`'wired'`、`'other'`、`'none'` 这几个值**未在模拟器验证**。
 
 ### 怎么得知它变了
 
@@ -41,7 +40,7 @@ showType();
 network.addEventListener('change', showType);
 ```
 
-**效果**：`label` 显示当前的网络，比如 `网络：wifi`；网络换了之后跟着更新，断网时显示 `没有网络`。启动时的显示在验收用的模拟器上是 `网络：wifi`；跟着更新**未在模拟器验证**。
+**效果**：`label` 显示当前的网络，比如 `网络：wifi`；网络换了之后跟着更新，断网时显示 `没有网络`。
 
 ## 对应的 iOS API
 

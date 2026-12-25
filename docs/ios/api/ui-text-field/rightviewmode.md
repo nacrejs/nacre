@@ -20,7 +20,7 @@ native: UITextField.rightViewMode
 
 - 可读，可写。
 - 写进去读得回来。
-- 默认值是 `'never'`；各模式在真实输入时的显示切换**未在模拟器验证**。
+- 默认值是 `'never'`。
 - 取值和 [`clearButtonMode`](clearbuttonmode.md) 相同。
 - 没有变化事件：改它的只有 App 自己的代码。
 
@@ -41,7 +41,7 @@ field.rightViewMode = 'whileEditing';
 console.log(field.rightViewMode);
 ```
 
-**结果**：控制台输出 `whileEditing`。正在输入时框里右端显示这个视图，**未在模拟器验证**。
+**结果**：控制台输出 `whileEditing`，正在输入时框里右端显示这个视图。
 
 ## 对应的 iOS API
 

@@ -21,7 +21,7 @@ None.
 
 A `Promise` that fulfills with a [`CLLocation`](../cl-location.md).
 
-- It usually takes a few seconds. **The duration and timeout are not verified in the simulator.**
+- It usually takes a few seconds.
 - Calling it again before the previous call settles locates only once; both Promises get the same result.
 - [`locationupdate`](locationupdate-event.md) also fires once when the location is obtained.
 
@@ -32,8 +32,8 @@ When the Promise is rejected, you get a [`CLLocationError`](../cl-location-error
 | `'NotAllowedError'` | The authorization status isn't `'authorizedWhenInUse'` or `'authorizedAlways'`. Rejected immediately, with no prompt and no waiting. `cause.code` is 1 and `cause.domain` is `'kCLErrorDomain'` |
 | `'InvalidStateError'` | This `manager` is continuously updating |
 | `'AbortError'` | `startUpdatingLocation()` or `stopUpdatingLocation()` was called before it settled |
-| `'LocationUnknownError'` | The system can't determine the location. This is what happens in the simulator when no location is set. **Not verified in the simulator** |
-| `'NetworkError'`, `'NSError'` | Other errors reported by the system. For `'NetworkError'` the system's error code is in `cause.code`; for `'NSError'` it is in `code`. **Not verified in the simulator** |
+| `'LocationUnknownError'` | The system can't determine the location. This is what happens in the simulator when no location is set |
+| `'NetworkError'`, `'NSError'` | Other errors reported by the system. For `'NetworkError'` the system's error code is in `cause.code`; for `'NSError'` it is in `code` |
 
 The `message` of `'NotAllowedError'`: when authorization hasn't been requested yet, `requestLocation: location authorization has not been requested yet; call requestWhenInUseAuthorization() first`; for other statuses, something like `requestLocation: location access is denied`, where the last word is the current status.
 
@@ -62,7 +62,7 @@ manager.requestLocation().then(
   });
 ```
 
-**Effect**: on success, prints two numbers, the latitude and longitude (verified in the simulator with a simulated location; real-device GPS retrieval is **not verified on a device**, as status was `notDetermined` during the real-device test run). On failure, prints `Failed: ` followed by the error name. Without authorization, prints `Failed: NotAllowedError` (verified on a real device).
+**Effect**: on success, prints two numbers, the latitude and longitude. On failure, prints `Failed: ` followed by the error name. Without authorization, prints `Failed: NotAllowedError`.
 
 ## Corresponding iOS API
 

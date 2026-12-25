@@ -29,7 +29,7 @@ message.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**效果**：读屏的用户在操作菜单里选「转发」，控制台输出 `选了 forward`。读屏里的样子**未在真机验证**。
+**效果**：读屏的用户在操作菜单里选「转发」，控制台输出 `选了 forward`。
 
 ## 对应的 Android API
 

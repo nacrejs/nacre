@@ -17,7 +17,6 @@ A boolean.
 - `true`: when the view's [`layoutDirection`](../view/layoutdirection.md) works out to right to left (it says `'rtl'`, or it follows a system language written right to left), it is drawn flipped left to right; left to right, it is drawn as is.
 - `false`: drawn as is, whatever the direction.
 - Only JS changes it, so there is no change event.
-- The flip on the screen is **not verified on a device**.
 
 ### Invalid values
 

@@ -18,7 +18,7 @@ A [`UITextField`](../ui-text-field.md).
 - Its `clearButtonMode` defaults to `'always'` (the clear button is always at the right end when there is content); a new `UITextField` defaults to `'never'`.
 - When the search bar has focus, its `isFirstResponder` is also `true`.
 
-> **Note:** To observe text changes, use the search bar's [`input`](input-event.md). `searchTextField` is a control, and listening for `input` on it also receives the user's typing, but whether it fires when the user taps the clear button is **not verified in the simulator**.
+> **Note:** To observe text changes, use the search bar's [`input`](input-event.md). `searchTextField` is a control, and listening for `input` on it also receives the user's typing.
 
 ## Examples
 

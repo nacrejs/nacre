@@ -21,7 +21,6 @@ A boolean.
 - `true`: measures the width and chooses line breaks from the area the glyphs draw in, leaving room for strokes that reach out. When the view takes its width from its content, the view's width is measured this way too.
 - `false`: adds up the widths the characters take up. Strokes that reach out may be cut off.
 - When it is `false`, [`shiftDrawingOffsetForStartOverhang`](shiftdrawingoffsetforstartoverhang.md) has no effect.
-- The on-screen effect of both values is **not verified on a device**.
 
 ### Invalid values
 
@@ -40,7 +39,7 @@ if ('useBoundsForWidth' in title) {
 }
 ```
 
-**Result**: From Android 15 the console prints `false`; on older systems it prints nothing. After being put in an activity, the view's width is the sum of the widths the characters take up, and the stroke of the italic `f` at the end that reaches out to the right may be cut off. **Not verified on a device.**
+**Result**: From Android 15 the console prints `false`; on older systems it prints nothing. After being put in an activity, the view's width is the sum of the widths the characters take up, and the stroke of the italic `f` at the end that reaches out to the right may be cut off.
 
 ## Corresponding Android API
 

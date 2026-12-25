@@ -25,7 +25,7 @@ native: "android.view.View#setClipBounds"
 - 写 `null` 去掉裁剪。`undefined` 等于 `null`。
 - 只有 JS 自己会改它，所以没有变化事件。
 - 实测：背景是一整块红色的视图，`clipBounds` 写成左半边之后，右半边不再画红色。
-- 只管画在哪：不改视图的大小和排版。被裁掉的地方点了照样收到触摸，这一点**未在真机验证**。
+- 只管画在哪：不改视图的大小和排版。被裁掉的地方点了照样收到触摸。
 - 矩形是写死的数，视图的大小变了它不跟着变。
 
 ### 写错时
@@ -57,7 +57,7 @@ bar.background = new ColorDrawable('#34c759');
 bar.clipBounds = { x: 0, y: 0, width: 300 * progress, height: 8 };
 ```
 
-**效果**：`bar` 放进页面后，绿色的进度条只露出左边的 90 dp。进度变了，按新的进度重写 `clipBounds`。**未在真机验证。**
+**效果**：`bar` 放进页面后，绿色的进度条只露出左边的 90 dp。进度变了，按新的进度重写 `clipBounds`。
 
 ## 对应的 Android API
 

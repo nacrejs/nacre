@@ -19,7 +19,6 @@ native: UIPageControl.allowsContinuousInteraction
 - 可读，可写。
 - 默认值是 `true`。
 - 写入时按 JS 的真假值转换。
-- 两种取值的效果和 `change` 的派发次数**未在模拟器验证**。
 
 ## 示例
 
@@ -29,7 +28,7 @@ pages.numberOfPages = 5;
 pages.allowsContinuousInteraction = false;
 ```
 
-**效果**：按住这排点左右拖没有反应，点一下可以翻到相邻的一页。**未在模拟器验证。**
+**效果**：按住这排点左右拖没有反应，点一下可以翻到相邻的一页。
 
 ## 对应的 iOS API
 

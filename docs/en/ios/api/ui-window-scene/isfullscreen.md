@@ -17,7 +17,7 @@ A boolean.
 | `false` | It doesn't |
 
 - Read-only. Assigning to it throws `TypeError`.
-- Determined by the system. The value read on iPhone is **not verified in the simulator**.
+- Determined by the system.
 - No change notification: the corresponding native event isn't provided yet.
 
 ## Examples
@@ -28,7 +28,7 @@ application.addEventListener('sceneconnect', (e) => {
 });
 ```
 
-**Result**: logs whether this scene fills the screen. **Not verified in the simulator.**
+**Result**: logs whether this scene fills the screen.
 
 ## Corresponding iOS API
 

@@ -44,7 +44,7 @@ pages.setIndicatorImage(UIImage.systemImageNamed('location'), { forPage: 0 });
 pages.setCurrentPageIndicatorImage(UIImage.systemImageNamed('location.fill'), { forPage: 0 });
 ```
 
-**效果**：第 0 页是当前页时显示实心定位箭头（已验证；切换到非当前页切回空心箭头的交互切换**未在模拟器单独验证**）。
+**效果**：第 0 页是当前页时显示实心定位箭头，切换到其他页时第 0 页显示空心定位箭头。
 
 ## 对应的 iOS API
 

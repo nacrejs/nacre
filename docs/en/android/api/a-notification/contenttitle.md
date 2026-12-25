@@ -14,7 +14,7 @@ A string, or `null`.
 - Readable: yes. Reads back the value written in the constructor; other values were converted to strings with `String()`.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: no title.
-- On a Pixel 6 (Android 17), the title shows on the notification in the notification shade. How it looks, such as its font and position, is **not verified on a device**.
+- On a Pixel 6 (Android 17), the title shows on the notification in the notification shade.
 - The title shown when expanded can be replaced with `bigContentTitle` in [`style`](style.md).
 
 ## Examples

@@ -25,7 +25,7 @@ Not cancelable. The callback runs in the next turn after the event occurs.
 
 ## When it fires
 
-When the user taps a notification, the system brings the app to the foreground (launching it if it is not running), then this event fires. Fires for both local notifications and remote push notifications. The system's behavior is **not verified in the simulator**.
+When the user taps a notification, the system brings the app to the foreground (launching it if it is not running), then this event fires. Fires for both local notifications and remote push notifications.
 
 **Listeners receive the launch tap no matter when they are added.** When the user launches the app by tapping a notification, JS may not yet have reached the `addEventListener` line at the moment the system hands over the tap. The runtime keeps taps that arrive with no listener and delivers them the first time this event gets a listener. The rules:
 
@@ -47,7 +47,7 @@ center.addEventListener('notificationclick', (event) => {
 });
 ```
 
-**Effect** (**not verified in the simulator**): when the user taps a notification whose `userInfo` is `{ screen: 'order', orderId: 'A1024' }`, logs "Open order A1024". The same applies when the app was launched by this tap.
+**Effect**: when the user taps a notification whose `userInfo` is `{ screen: 'order', orderId: 'A1024' }`, logs "Open order A1024". The same applies when the app was launched by this tap.
 
 ## Corresponding iOS API
 

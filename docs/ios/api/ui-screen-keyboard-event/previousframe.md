@@ -24,7 +24,7 @@ application.addEventListener('sceneconnect', (connect) => {
 });
 ```
 
-**效果**：键盘的大小变了时（比如换了输入法），输出变化前后的高度。**未在模拟器验证。**
+**效果**：键盘的大小变了时（比如换了输入法），输出变化前后的高度。
 
 ## 对应的 iOS API
 

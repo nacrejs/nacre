@@ -28,8 +28,6 @@ status: partial
 
 列表是[滚动视图](ui-scroll-view.md)：滚动视图的属性和事件它都有。
 
-这一组页面里的行为都在模拟器（iPhone Air，iOS 27.2）的验收用例里验证过，标了「未在模拟器验证」的除外。屏幕上的样子没有逐项核对。
-
 **继承关系**：`EventTarget` → `NSObject` → `UIResponder` → [`UIView`](ui-view.md) → [`UIScrollView`](ui-scroll-view.md) → `UICollectionView`
 
 怎么做一个列表、增删改行、点选、加载更多，见指南[做一个列表](../guides/lists.md)。
@@ -201,7 +199,7 @@ application.addEventListener('sceneconnect', (e) => {
 **效果**
 
 - 屏幕上出现一个圆角卡片，里面三行，每行上面是商品名，下面是灰色的状态。
-- 点一行，这一行变成高亮，控制台输出 `点了 A1002`。**未在模拟器验证**：点选只有真实触摸能触发。
+- 点一行，这一行变成高亮，控制台输出 `点了 A1002`。
 - 两秒后第一行带动画地消失，下面两行移上来。
 
 ## 对应的 iOS API

@@ -367,7 +367,7 @@ function backInPage(activity, contents) {
 }
 ```
 
-**Effect**: When the user presses the back key or makes the back gesture, the web page goes back if it can. For how to write the back key handling, see [Handling the back key and back gesture](../../guides/back.md). **Not verified on a device.**
+**Effect**: When the user presses the back key or makes the back gesture, the web page goes back if it can. For how to write the back key handling, see [Handling the back key and back gesture](../../guides/back.md).
 
 ### Listing every page in the history
 

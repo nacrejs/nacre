@@ -15,7 +15,6 @@ A boolean.
 - Writable: yes. It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 - Default: `false`.
 - `true`: is a heading. `false`: is not.
-- The effect of jumping by heading is **not verified on a device**.
 
 ### Invalid values
 

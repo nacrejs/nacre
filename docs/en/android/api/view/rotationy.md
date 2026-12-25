@@ -17,7 +17,6 @@ A number, in degrees, which can be fractional or negative.
 - The strength of the perspective is decided by [`cameraDistance`](cameradistance.md): the smaller the distance, the more obvious it is that near things are larger and far things smaller.
 - It changes only how the view is drawn, not the layout.
 - Animations also change it: [`animate()`](animate.md) and [`ObjectAnimator`](../object-animator.md). While the view is in an activity, what you read is the system's current value, and halfway through an animation you read an in-between value; when the view is taken out, the value at that moment stays in JS.
-- The direction of the turn and the effect on the screen are **not verified on a device**.
 
 ### Invalid values
 
@@ -37,7 +36,7 @@ card.addEventListener('click', async () => {
 });
 ```
 
-**Effect**: Tap `card` and it flips sideways, switches to the text of the other side when it is edge-on, then flips back to face the screen. **Not verified on a device.**
+**Effect**: Tap `card` and it flips sideways, switches to the text of the other side when it is edge-on, then flips back to face the screen.
 
 ## Corresponding Android API
 

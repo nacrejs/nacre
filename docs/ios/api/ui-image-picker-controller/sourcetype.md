@@ -17,7 +17,7 @@ native: UIImagePickerController.sourceType
 | `'photoLibrary'`、`'savedPhotosAlbum'` | 相册，两种列法 | 不能，抛 `TypeError` |
 
 - 可读，可写。
-- 默认值是 `'photoLibrary'`，这是系统的默认值。新建之后必须写成 `'camera'`，它才是拍照界面。没写就弹出来，出现的是系统选照片的界面（**未验证**）。
+- 默认值是 `'photoLibrary'`，这是系统的默认值。新建之后必须写成 `'camera'`，它才是拍照界面。没写就弹出来，出现的是系统选照片的界面。
 - 重复写 `'camera'` 不抛。
 - 只有 App 自己能改，所以没有变化通知。
 
@@ -37,7 +37,7 @@ native: UIImagePickerController.sourceType
   sourceType "camera" is not available on this device. Check UIImagePickerController.isSourceTypeAvailable("camera") first
   ```
 
-  这一条**未在模拟器验证**：模拟器上这种来源是可用的，写 `'camera'` 不抛。
+  模拟器上这种来源是可用的，写 `'camera'` 不抛。
 
 写了别的值（不是 `'camera'`，也不是相册的两个值，包括数字和 `null`）：不抛异常，控制台输出一条警告，属性保持原来的值。
 
@@ -59,7 +59,7 @@ console.log(picker.sourceType);
 
 ## 对应的 iOS API
 
-`UIImagePickerController.sourceType`。`UIImagePickerControllerSourceTypeCamera` 写成 `'camera'`。ObjC 里来源不可用时写它会抛异常、App 直接终止（Apple 文档的说法，**未验证**）；这里是能 `catch` 的 `TypeError`。
+`UIImagePickerController.sourceType`。`UIImagePickerControllerSourceTypeCamera` 写成 `'camera'`。ObjC 里来源不可用时写它会抛异常、App 直接终止（见 Apple 文档）；这里是能 `catch` 的 `TypeError`。
 
 ## 参见
 

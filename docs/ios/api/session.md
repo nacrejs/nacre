@@ -67,8 +67,8 @@ status: partial
 
 - `session.fromPartition('')` 和 `session.fromPartition('persist:')` 都是 `session.defaultSession`。
 - 「数据还在」的分区里，没有过期时间的 cookie 例外：它在 App 重启之后就没了，见[会话 cookie](cookie.md#会话-cookie-和有过期时间的)。
-- 分区的数据只属于这个 App。别的 App 和 Safari 读不到（来自 iOS 的定义，**未在模拟器验证**）。
-- App 启动后第一次读写某个分区要等 0.6 到 1 秒，之后每次不到 1 毫秒（实测）。这是异步的等待，期间界面照常响应。
+- 分区的数据只属于这个 App。别的 App 和 Safari 读不到（来自 iOS 的文档定义）。
+- App 启动后第一次读写某个分区要等 0.6 到 1 秒，之后每次不到 1 毫秒。这是异步的等待，期间界面照常响应。
 
 > **注意**：分区里的 cookie 只属于网页。[`fetch`](fetch.md) 有它自己的一份 cookie，两边不通：在这里写的 cookie，`fetch` 发请求时不会带上；在这里清数据，也清不到 `fetch` 的 cookie。
 

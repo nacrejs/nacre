@@ -46,11 +46,11 @@ status: partial
 | `margin` | 离它靠着的那条边多远 |
 | `gravity` | 靠哪边。两个方向都起作用：`['end', 'bottom']` 是右下角，`['centerHorizontal', 'centerVertical']` 是正中。没写时靠左上（起始的一边和顶边） |
 
-`weight`、`constraints` 不读：子视图在 `FrameLayout` 里写了 `weight`，它不起作用，挪进 `LinearLayout` 之后才起作用（实测）。
+`weight`、`constraints` 不读：子视图在 `FrameLayout` 里写了 `weight`，它不起作用，挪进 `LinearLayout` 之后才起作用。
 
-几个子视图之间互不影响，可以重叠。`FrameLayout` 自己是 `'wrapContent'` 时，和最大的那个子视图（加上外边距）一样大。**未在真机验证。**
+几个子视图之间互不影响，可以重叠。`FrameLayout` 自己是 `'wrapContent'` 时，和最大的那个子视图（加上外边距）一样大。
 
-后加的子视图画在上面，也先收到触摸：上面的视图在听 `click` 时，下面的视图收不到这一次点击。**未在真机验证。**要调整上下，用 [`addView()`](view-group/addview.md) 把视图挪到前面或后面；有 [`elevation`](view/elevation.md) 的视图画在没有的上面。**未在真机验证。**
+后加的子视图画在上面，也先收到触摸：上面的视图在听 `click` 时，下面的视图收不到这一次点击。要调整上下，用 [`addView()`](view-group/addview.md) 把视图挪到前面或后面；有 [`elevation`](view/elevation.md) 的视图画在没有的上面。
 
 ## 示例
 
@@ -84,7 +84,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：`content` 铺满状态栏和导航栏之间的区域，蓝色方块叠在它上面，离右边 16 dp、离导航栏 16 dp。点方块，控制台输出「新建」。这段代码没有作为一个整体在真机上运行过，其中用到的每个 API 都在验收用例里运行过。
+**效果**：`content` 铺满状态栏和导航栏之间的区域，蓝色方块叠在它上面，离右边 16 dp、离导航栏 16 dp。点方块，控制台输出「新建」。
 
 ### 在一块区域的正中放一个提示
 

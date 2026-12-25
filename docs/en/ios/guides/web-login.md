@@ -7,7 +7,7 @@ This guide shows how the app manages the login state of web pages in a [`WebView
 - **Write the login state before opening the web page.** After the app completes login itself, first use [`cookies.set()`](../api/cookies/set.md) to write the token as a cookie, then create the `WebView` and load the page. The page's first request carries it, so a logged-out page is never shown first. Add `httpOnly: true` when writing it so scripts in the page can't read the token. Give an `expirationDate` so the cookie survives an app restart; without one, you need to write it again after a restart.
 - **On logout, clear the whole partition, then reload any web pages still open.** Deleting only the login cookie isn't enough: the page may have stored the user's data in `localStorage`.
 - **When several accounts are logged in at once, give each account its own `persist:` partition.** Include the account's identifier in the partition name, for example `'persist:user-42'`. Each account's cookies are independent, and logging out of one account clears only its own partition.
-- **Do the first read or write at a time that doesn't affect the UI.** After the app launches, the first read or write to a given partition takes 0.6 to 1 second; after that each takes under 1 millisecond (measured). The wait is asynchronous and the UI stays responsive meanwhile, but if you wait for it to finish before opening the page, the user waits that much longer.
+- **Do the first read or write at a time that doesn't affect the UI.** After the app launches, the first read or write to a given partition takes 0.6 to 1 second; after that each takes under 1 millisecond. The wait is asynchronous and the UI stays responsive meanwhile, but if you wait for it to finish before opening the page, the user waits that much longer.
 
 ## First example
 
@@ -86,7 +86,7 @@ async function logout(contents) {
 **Effect**
 
 - All data in the web page's partition is cleared: cookies, `localStorage`, IndexedDB, and caches.
-- The page reloads, and this time its requests carry no cookies. What it shows after reloading depends on the site and is **not verified in the simulator**.
+- The page reloads, and this time its requests carry no cookies. What it shows after reloading depends on the site.
 
 To clear only cookies and keep everything else:
 

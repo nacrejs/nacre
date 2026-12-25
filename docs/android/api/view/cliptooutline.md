@@ -15,7 +15,6 @@ native: "android.view.View#setClipToOutline"
 - 可写：是。视图自由时也能写。
 - 默认值：`false`，内容照常画，超出轮廓的部分也画。
 - `true`：超出轮廓的部分不画。轮廓是 `'none'` 时不裁。
-- 屏幕上的效果**未在真机验证**。
 
 ### 写错时
 
@@ -35,7 +34,7 @@ card.addView(cover);
 console.log(card.clipToOutline);
 ```
 
-**结果**：控制台输出 `true`。放进页面后，`cover` 的图片在卡片的四个角也跟着圆角被裁掉。**未在真机验证。**
+**结果**：控制台输出 `true`。放进页面后，`cover` 的图片在卡片的四个角也跟着圆角被裁掉。
 
 ## 对应的 Android API
 

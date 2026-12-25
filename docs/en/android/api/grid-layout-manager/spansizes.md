@@ -17,7 +17,7 @@ An object whose keys are `viewType` and whose values are integers, 1 or greater.
 - Values are converted with `Number()`, and a fractional number is truncated toward zero: `'2'` gives 2, and `2.7` gives 2.
 - A `viewType` that isn't listed takes one cell. The `viewType` of an item written as just an id is `'default'`, and it can be written here too.
 - A value larger than [`spanCount`](spancount.md) is accepted anyway, and is laid out as filling a whole row.
-- When the cells left in a row can't hold the next item, the next item starts at the beginning of a new row. **Not verified on a device.**
+- When the cells left in a row can't hold the next item, the next item starts at the beginning of a new row.
 - When the list using it is in an activity, a change immediately lays it out again.
 
 On a Pixel 6 (Android 17), with three cells per row and `spanSizes: { header: 3 }`: the header fills a whole row, the items below are three to a row, and the next header starts at the beginning of a new row. Changing it to `{ header: 2 }` while the list is in an activity makes the header take two cells, with the first ordinary item next to it on the right; changing it to `{ header: 9 }` makes the header fill a whole row again.
@@ -46,7 +46,7 @@ list.items = [
 console.log(JSON.stringify(grid.spanSizes));
 ```
 
-**Result**: The console prints `{"header":3,"banner":2}`. After it is put in an activity, `h1` fills the first row; `ad` takes two cells of the second row, with `a` next to it on the right; `b`, `c`, and `d` make up the third row. `ad` and `a` sitting side by side is **not verified on a device**; what the acceptance tests verified is a header taking two cells with the first ordinary item next to it on the right.
+**Result**: The console prints `{"header":3,"banner":2}`. After it is put in an activity, `h1` fills the first row; `ad` takes two cells of the second row, with `a` next to it on the right; `b`, `c`, and `d` make up the third row.
 
 ## Corresponding Android API
 

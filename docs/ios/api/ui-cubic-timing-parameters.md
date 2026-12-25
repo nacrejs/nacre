@@ -47,7 +47,7 @@ animator.startAnimation();
 console.log(curve.timingCurveType);
 ```
 
-**效果**：控制台输出 `cubic`。方块一开始很快变淡，之后放慢。**屏幕上的样子未在模拟器验证。**
+**效果**：控制台输出 `cubic`。方块一开始很快变淡，之后放慢。
 
 ## 对应的 iOS API
 

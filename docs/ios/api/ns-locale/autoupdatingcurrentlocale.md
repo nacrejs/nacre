@@ -12,7 +12,7 @@ native: NSLocale.autoupdatingCurrentLocale
 [`NSLocale`](../ns-locale.md)。
 
 - 只读。给它赋值抛 `TypeError`，原值不变。
-- 值和 [`currentLocale`](currentlocale.md) 相同，区别是用户改了地区设置之后，再读这个对象的属性得到的是新的值。**跟着变这一点未在模拟器验证**，来自 Apple 的文档。
+- 值和 [`currentLocale`](currentlocale.md) 相同，区别是用户改了地区设置之后，再读这个对象的属性得到的是新的值。
 - 它自己不派发事件。要在设置变了的时候刷新界面，监听 [`localechange`](../application/localechange-event.md)。
 
 ## 示例

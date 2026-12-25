@@ -13,7 +13,7 @@ native: "android.view.ScaleGestureDetector#getFocusY"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 两根手指缩放时是两根手指的中点。**未在真机验证。**
+- 两根手指缩放时是两根手指的中点。
 - 快速缩放时是第二下按下的位置。
 - 从识别器所在视图的顶边量起，往下增大。
 - 用 [`new ScaleGestureEvent()`](constructor.md) 创建时没给，是 `0`。

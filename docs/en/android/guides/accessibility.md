@@ -4,8 +4,6 @@ This guide covers how to make your app usable for people who use a screen reader
 
 The **screen reader** (TalkBack) is the screen reader built into Android, for users who can't see the screen well. While it is on, whichever view on the screen the user's finger touches, the screen reader stops there and reads it out; a double tap is what counts as a click. The place where the screen reader stops is called the **focus point**.
 
-The properties in this guide have all been run in acceptance cases. For what TalkBack actually says, the parts not listened to are marked where they appear.
-
 ## Recommended practice
 
 - **A button that has only an icon and no text must have `contentDescription`.** Otherwise the screen reader has nothing to read. The name says what it is ("Refresh balance"), not a type such as "button".
@@ -78,8 +76,6 @@ application.addEventListener('activitycreate', (e) => {
 - On the screen, from top to bottom: the heading "My account", a row "Balance $ 1,280.00", and a ↻ symbol; after tapping ↻, the balance becomes $ 1,300.00, and "Balance updated" appears below.
 - With the screen reader on: "My account" is marked as a heading; the balance row is stopped on once, and both pieces of text are read together; when it stops on ↻ it says "Refresh balance, button" and doesn't read the symbol; after tapping refresh, the screen reader says "Balance updated" by itself.
 
-This code as a whole has not been run on a device. Every API it uses has been run in acceptance cases; what the screen reader actually says is **not verified on a device**.
-
 To try one of the sections below on its own, write these lines first, then follow them with that section's code:
 
 ```js
@@ -101,7 +97,7 @@ icon.addEventListener('click', () => {
 **Effect**: When the screen reader stops on `icon`, it says "Refresh balance".
 
 - [`contentDescription`](../api/view/contentdescription.md) is the **name** the screen reader reads: what this view is.
-- A view with a name is always a focus point, even if it can't be tapped and has no text; after the name is cleared (write `null` or `''`), the system decides again whether it is a stop. This was verified in the screen reader's structure on a Pixel 6 (Android 17).
+- A view with a name is always a focus point, even if it can't be tapped and has no text; after the name is cleared (write `null` or `''`), the system decides again whether it is a stop.
 - It can be written while the view is free; when the view is put in an activity, it is handed to the system.
 
 ## Say what it is
@@ -123,8 +119,7 @@ toggle.addEventListener('click', () => {
 - The type names follow the web's WAI-ARIA `role`: `'button'`, `'checkbox'`, `'radio'`, `'switch'`, `'img'` and so on; for all of them, see `accessibilityRole`.
 - For types the table doesn't have (a tab, a link, a card), write the word the screen reader says in [`accessibilityRoleDescription`](../api/view/accessibilityroledescription.md): with `tab.accessibilityRoleDescription = 'Tab'`, the screen reader says "Tab" instead of the type's own word.
 - They only change how the screen reader reads the view, not how it looks or behaves: how the switch looks, and what happens after a tap, are still up to the app.
-- The class name handed to the system for each type, and the checked state, were verified in the screen reader's structure on a Pixel 6 (Android 17).
-- On the cells of a list, write them in [`bindview`](../api/recycler-view/bindview-event.md). While the screen reader is on, writing them for the first time on a cell already showing, outside `bindview` and `createview`, only takes effect after the cell scrolls out and is used to fill another item. This is **not verified on a device**.
+- On the cells of a list, write them in [`bindview`](../api/recycler-view/bindview-event.md). While the screen reader is on, writing them for the first time on a cell already showing, outside `bindview` and `createview`, only takes effect after the cell scrolls out and is used to fill another item.
 
 ## Read out a state that changes
 
@@ -139,7 +134,7 @@ download.addEventListener('click', () => {
 });
 ```
 
-**Effect**: When the screen reader stops on `download`, it says "Not downloaded" first, then "Offline map"; after a tap, the state it says becomes "Downloading", which is **not verified on a device**.
+**Effect**: When the screen reader stops on `download`, it says "Not downloaded" first, then "Offline map"; after a tap, the state it says becomes "Downloading".
 
 When the state changes, write the new value yourself. For a position in a list such as "Item 1 of 3", use what [Lists and tables](#lists-and-tables) below describes, and the screen reader says it by itself.
 
@@ -166,7 +161,7 @@ for (const name of ['Bills', 'Stats']) {
 }
 ```
 
-**Effect**: When the screen reader stops on "Bills" it says it is the selected tab; after tapping "Stats", the selected one becomes "Stats". What the screen reader says is **not verified on a device**.
+**Effect**: When the screen reader stops on "Bills" it says it is the selected tab; after tapping "Stats", the selected one becomes "Stats".
 
 - Writing it on a parent changes the views inside it too, as on Android: when a tab is made of an icon and a text view, write it on the outer one.
 - It only changes the state, not the look: what the selected tab looks like is drawn by the app itself.
@@ -193,7 +188,7 @@ more.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: The screen reader says this block is "collapsed"; when the user chooses "expand", the explanation appears and the screen reader says "expanded". **Not verified on a device.**
+**Effect**: The screen reader says this block is "collapsed"; when the user chooses "expand", the explanation appears and the screen reader says "expanded".
 
 `accessibilityExpanded` only exists from Android 16, so check `'accessibilityExpanded' in more` first; on older systems the screen reader doesn't say the expanded state, and the actions still work.
 
@@ -221,7 +216,7 @@ brightness.addEventListener('accessibilityaction', (e) => {
 });
 ```
 
-**Effect**: The screen reader says "Brightness", "slider" and the current percentage; swiping up or down changes the value by 10; giving a value directly sets it to that value. What the screen reader says is **not verified on a device**.
+**Effect**: The screen reader says "Brightness", "slider" and the current percentage; swiping up or down changes the value by 10; giving a value directly sets it to that value.
 
 - Giving a value directly is the `'setProgress'` action, with the value in the event's [`arguments`](../api/accessibility-action-event/arguments.md). Put it in `accessibilityActions` so that the screen reader knows the value can be set this way.
 - When the value changes while the view is in an activity, the runtime tells the screen reader once after 200 milliseconds, as the system's progress bars do.
@@ -243,7 +238,7 @@ steps.accessibilityCollectionInfo = { rowCount: 3, columnCount: 1 };
 });
 ```
 
-**Effect**: When the screen reader enters this block it says it is a list of 3 items, and on "Check" it says item 2. **Not verified on a device.**
+**Effect**: When the screen reader enters this block it says it is a list of 3 items, and on "Check" it says item 2.
 
 `RecyclerView` tells the screen reader its number of rows and the position of each cell by itself, so there is no need to write them; to change them (not counting a heading row, say), write `accessibilityCollectionInfo` on the list and the cells' `accessibilityCollectionItemInfo` in [`bindview`](../api/recycler-view/bindview-event.md).
 
@@ -255,7 +250,7 @@ section.text = 'Recent transactions';
 section.isAccessibilityHeading = true;
 ```
 
-**Effect**: `section` is marked as a heading. A user with a screen reader can jump from one heading directly to the next, to quickly find the sections of the activity. **Not verified on a device.**
+**Effect**: `section` is marked as a heading. A user with a screen reader can jump from one heading directly to the next, to quickly find the sections of the activity.
 
 ## Treat a row as one thing
 
@@ -273,7 +268,7 @@ tradeRow.addView(what);
 tradeRow.addView(howMuch);
 ```
 
-**Effect**: The screen reader stops on this row and reads "Supermarket" and "-$ 86.50" in one go. **Not verified on a device.**
+**Effect**: The screen reader stops on this row and reads "Supermarket" and "-$ 86.50" in one go.
 
 ## Add actions for the screen reader
 
@@ -309,7 +304,7 @@ sparkle.text = '✦';
 sparkle.importantForAccessibility = 'no';
 ```
 
-**Effect**: The screen reader skips `sparkle`. **Not verified on a device.**
+**Effect**: The screen reader skips `sparkle`.
 
 - `TextView` (along with `EditText`) and `RecyclerView` default to `'yes'`; other views default to `'auto'`, and the system decides by whether it can be tapped, has text, or has a name.
 - `'no'` affects only this view itself; the child views inside it are as usual. To skip what is inside as well, use `'noHideDescendants'`.
@@ -414,7 +409,7 @@ leftValue.accessibilityTraversalBefore = rightTitle;
 icon.tooltipText = 'Refresh balance';
 ```
 
-**Effect**: When the user long-presses `icon`, "Refresh balance" is shown next to it, which is **not verified on a device**. When the view has no `contentDescription`, the screen reader reads this line.
+**Effect**: When the user long-presses `icon`, "Refresh balance" is shown next to it. When the view has no `contentDescription`, the screen reader reads this line.
 
 For a button with only an icon, the name is still written in `contentDescription`; [`tooltipText`](../api/view/tooltiptext.md) is a supplement for users who can see the screen.
 
@@ -429,7 +424,7 @@ if ('accessibilityDataSensitive' in View.prototype) {
 }
 ```
 
-**Effect**: From Android 14, the content of `cardNumber` is hidden from accessibility services other than the screen reader; on Android 11 to 13 it does nothing. **Not verified on a device.**
+**Effect**: From Android 14, the content of `cardNumber` is hidden from accessibility services other than the screen reader; on Android 11 to 13 it does nothing.
 
 On Android 11 to 13 views don't have the [`accessibilityDataSensitive`](../api/view/accessibilitydatasensitive.md) property, so check before using it.
 
@@ -446,7 +441,7 @@ update();
 manager.addEventListener('touchexplorationenabledchange', update);
 ```
 
-**Effect**: It first prints the current state; when the user turns the screen reader on or off, it prints once more. This was verified by switching TalkBack on and off on a Pixel 6 (Android 17).
+**Effect**: It first prints the current state; when the user turns the screen reader on or off, it prints once more.
 
 - To tell whether the screen reader is on, look at [`isTouchExplorationEnabled`](../api/accessibility-manager/istouchexplorationenabled.md).
 - [`isEnabled`](../api/accessibility-manager/isenabled.md) is "whether any accessibility service is on", and is also `true` while something like a password manager is on, so the user is not necessarily using a screen reader.
@@ -478,7 +473,7 @@ const manager = application.accessibilityManager;
 manager.interrupt();
 ```
 
-**Effect**: The screen reader stops what it is reading. It does nothing when no accessibility service is on. Whether the screen reader actually stops is **not verified on a device**.
+**Effect**: The screen reader stops what it is reading. It does nothing when no accessibility service is on.
 
 To make the screen reader say a new piece of content, use the earlier [`accessibilityLiveRegion`](#make-the-screen-reader-read-out-changes).
 

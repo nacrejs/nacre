@@ -56,8 +56,8 @@ takePersistableUriPermission(uri, options)
 ## 说明
 
 - 保留下来的授权在 [`persistedUriPermissions`](persisteduripermissions.md) 里。不再需要时用 [`releasePersistableUriPermission()`](releasepersistableuripermission.md) 放掉。
-- 保留下来的授权在 App 的进程结束、手机重启之后还在，到放掉或者卸载 App 为止。**未在真机验证。**
-- 照片选择器选回来的地址能保留读的授权。**未在真机验证。**
+- 保留下来的授权在 App 的进程结束、手机重启之后还在，到放掉或者卸载 App 为止。
+- 照片选择器选回来的地址能保留读的授权。
 
 ## 示例
 
@@ -76,7 +76,7 @@ if (activity !== undefined) {
 }
 ```
 
-**效果**：用户选了一张照片之后，控制台输出 `1`（之前没有保留过别的授权时）。地址存进 [`application.storage`](../shared-preferences.md)，App 下次打开时读出来，还能用 `read()` 读这张照片。**未在真机验证。**
+**效果**：用户选了一张照片之后，控制台输出 `1`（之前没有保留过别的授权时）。地址存进 [`application.storage`](../shared-preferences.md)，App 下次打开时读出来，还能用 `read()` 读这张照片。
 
 ### 自己存的图片没有授权可保留
 

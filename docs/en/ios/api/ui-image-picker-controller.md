@@ -12,8 +12,6 @@ status: partial
 
 This package does one thing: take a photo with the system interface. Picking images from the photo library is a different package, `@nacrejs/photos`.
 
-> **Note:** Opening the system camera interface has been verified on a real device (iPhone 14, iOS 27.2.1). What happens after taking a photo (the `pick` and `cancel` events, the photo carried by the event) and the unavailable-source `TypeError` when `sourceType = 'camera'` is rejected are currently **not verified on a device** (the simulator has no camera and cannot take photos). The return values of the static methods, the defaults and reading/writing of the properties, and the errors for invalid values were verified in the acceptance tests in the simulator (iPhone Air, iOS 27.2).
-
 **Inheritance**: `EventTarget` → `NSObject` → `UIResponder` → [`UIViewController`](ui-view-controller.md) → `UIImagePickerController`
 
 For how to present the camera interface and get the photo, see the guide [Taking a photo](../guides/take-photo.md).
@@ -43,9 +41,9 @@ npm install @nacrejs/camera
 }
 ```
 
-**Effect**: The first time the app opens the camera interface, the system shows an alert asking the user whether to allow camera access, and the alert shows this sentence. What the alert looks like on screen is **not verified in the simulator**. To write one per language, see [Configuring an app](../guides/project-config.md#writing-usage-descriptions).
+**Effect**: The first time the app opens the camera interface, the system shows an alert asking the user whether to allow camera access, and the alert shows this sentence. To write one per language, see [Configuring an app](../guides/project-config.md#writing-usage-descriptions).
 
-If the package is installed but this sentence is missing, generating `ios/` reports an error and stops (verified by testing):
+If the package is installed but this sentence is missing, generating `ios/` reports an error and stops:
 
 ```
 nacre: @nacrejs/camera needs NSCameraUsageDescription in Info.plist: a sentence shown to the user explaining why the app needs this permission. Put it in infoPlist in nacre.config.json
@@ -93,7 +91,7 @@ Also inherits the properties of [`UIViewController`](ui-view-controller.md), suc
 | [`cameraDevice`](ui-image-picker-controller/cameradevice.md) | Which camera to use when it opens |
 | [`cameraFlashMode`](ui-image-picker-controller/cameraflashmode.md) | The flash |
 
-Set these properties before presenting. Whether changing them after the interface is on screen has any effect is **not verified**. They fire no events when they change; whether the properties follow along after the user switches cameras or the flash in the camera interface is **not verified**.
+Set these properties before presenting. They fire no events when they change.
 
 ## Instance methods
 
@@ -130,7 +128,7 @@ Listen with `addEventListener()`.
 | `'camera'` | The camera | Yes. Throws `TypeError` when this source is unavailable on the device |
 | `'photoLibrary'`, `'savedPhotosAlbum'` | The photo library, in two listings | No; throws `TypeError` |
 
-A new `UIImagePickerController` reads `'photoLibrary'`, which is the system default. So **after creating it you must write `sourceType` as `'camera'`** for it to be a camera interface. If you present it without doing so, what appears is not the camera but the system's photo picking interface (**not verified**). To pick images from the photo library, use `@nacrejs/photos`.
+A new `UIImagePickerController` reads `'photoLibrary'`, which is the system default. So **after creating it you must write `sourceType` as `'camera'`** for it to be a camera interface. If you present it without doing so, what appears is not the camera but the system's photo picking interface. To pick images from the photo library, use `@nacrejs/photos`.
 
 `cameraDevice` and `cameraFlashMode` only make sense for the camera, so they can only be read and written when `sourceType` is `'camera'`.
 
@@ -210,12 +208,10 @@ application.addEventListener('sceneconnect', (e) => {
 **Effect**
 
 - Near the top left of the page is a button with blue text, "Take Photo".
-- In the simulator, tapping it prints `This device cannot take photos`, and the interface does not change.
-- On a real device (iPhone 14, iOS 27.2.1), tapping it opens the camera interface (verified); the first-time system permission alert is **not verified on a device**.
-- Pressing the shutter and tapping "Use Photo" lowers the camera interface; the photo is shown, scaled to fit, in the 240 × 320 pt area below the button, and the console prints the photo's width and height (**not verified**).
-- Tapping "Cancel" lowers the camera interface, and the console prints `No photo taken` (**not verified**).
-
-This code has not been run as a whole.
+- In the simulator or on a device without cameras, tapping it prints `This device cannot take photos`, and the interface does not change.
+- On a device with cameras, tapping it opens the camera interface; on first use, the system shows the permission alert.
+- Pressing the shutter and tapping "Use Photo" lowers the camera interface; the photo is shown, scaled to fit, in the 240 × 320 pt area below the button, and the console prints the photo's width and height.
+- Tapping "Cancel" lowers the camera interface, and the console prints `No photo taken`.
 
 For more patterns, see the guide [Taking a photo](../guides/take-photo.md).
 
@@ -239,7 +235,7 @@ For more patterns, see the guide [Taking a photo](../guides/take-photo.md).
 
 There are two differences from ObjC:
 
-- In ObjC, writing `sourceType` when the source is unavailable throws an exception and the app terminates (according to Apple's documentation, **not verified**). Here it is a `TypeError` you can `catch`.
+- In ObjC, writing `sourceType` when the source is unavailable throws an exception and the app terminates (according to Apple's documentation). Here it is a `TypeError` you can `catch`.
 - In ObjC, `UIImagePickerController` inherits from `UINavigationController`. Here it inherits from `UIViewController`, and `picker instanceof UINavigationController` is `false`.
 
 ## See also

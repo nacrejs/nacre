@@ -27,7 +27,7 @@ The received content:
 ## When it fires
 
 - While the connection is open, it fires once for each message received, continuing until the connection ends.
-- Receiving a message larger than [`maximumMessageSize`](maximummessagesize.md) fails. **What fires in that case is not verified in the simulator.**
+- Receiving a message larger than [`maximumMessageSize`](maximummessagesize.md) fails.
 - A message that arrives before a listener is added is lost; it is not delivered again.
 
 ## Examples

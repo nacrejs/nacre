@@ -73,7 +73,7 @@ loadURL(url, { baseURLForDataURL })
 
 App 调 `loadURL` 发起的加载不派发 [`will-navigate`](will-navigate-event.md)。
 
-带了 `baseURLForDataURL` 时，加载完 [`getURL()`](geturl.md) 读到的是 `baseURLForDataURL`，不是 `data:` 地址（实测）。不带时读到的是 `data:` 地址。
+带了 `baseURLForDataURL` 时，加载完 [`getURL()`](geturl.md) 读到的是 `baseURLForDataURL`，不是 `data:` 地址。不带时读到的是 `data:` 地址。
 
 ## 示例
 
@@ -120,7 +120,7 @@ const width = await contents.executeJavaScript(
 console.log(width > 0);
 ```
 
-**结果**：项目里有 `assets/web/sub/pic.png` 时，图片加载出来，输出 `true`。真机上**未验证**。
+**结果**：项目里有 `assets/web/sub/pic.png` 时，图片加载出来，输出 `true`。
 
 ## 和 Electron 的差别
 

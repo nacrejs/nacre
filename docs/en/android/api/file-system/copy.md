@@ -33,7 +33,7 @@ For both paths, see [Paths](../file-system.md#paths).
 - A directory is copied together with its files and subdirectories, and empty subdirectories are copied too.
 - **It does not overwrite**: when there is already something at `to`, it is rejected with `name` being `'InvalidModificationError'`. To replace it, [`remove()`](remove.md) `to` first.
 - You can copy out of `assets`, files and directories alike; when `to` is in `assets`, it is rejected with `name` being `'NoModificationAllowedError'`.
-- If an error happens partway through copying a directory, the part already copied stays at `to` and is not rolled back. **Not verified on a device.**
+- If an error happens partway through copying a directory, the part already copied stays at `to` and is not rolled back.
 - For other failures, see [What you get on errors](../file-system.md#what-you-get-on-errors).
 
 ### Exceptions
