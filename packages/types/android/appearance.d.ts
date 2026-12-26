@@ -67,6 +67,8 @@ type EdgeTreatment = 'clamp' | 'repeat' | 'mirror' | 'decal';
 declare abstract class Drawable extends EventTarget {
   /** Opacity, 0–1 (not Java's 0–255). Defaults to `1`. Outside 0–1 throws a `RangeError`. */
   alpha: number;
+  /** Level, an integer 0–10000 (used by shapes with `useLevel`). Defaults to `0`. Outside 0–10000 throws a `RangeError`. */
+  level: number;
 }
 
 /**
@@ -147,6 +149,8 @@ declare class GradientDrawable extends Drawable {
   thickness: number | null;
   /** A ring's thickness as the drawable's width divided by this. Greater than 0. Defaults to `9`. */
   thicknessRatio: number;
+  /** Whether drawing uses `level` (for example to draw a partial `'ring'` arc). Defaults to `false`. */
+  useLevel: boolean;
   /** The size the drawable asks for, in dp; `null` is none. Defaults to `null`. */
   intrinsicWidth: number | null;
   /** The size the drawable asks for, in dp; `null` is none. Defaults to `null`. */

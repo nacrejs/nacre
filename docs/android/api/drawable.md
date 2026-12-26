@@ -44,6 +44,7 @@ Illegal constructor: Drawable is abstract and cannot be constructed; use ColorDr
 | 属性 | 说明 |
 | --- | --- |
 | [`alpha`](drawable/alpha.md) | 整个 `Drawable` 的不透明度，0–1 |
+| [`level`](drawable/level.md) | 级别，0–10000 整数（配合 `useLevel` 按比例绘制） |
 | [`colorFilter`](drawable/colorfilter.md) | 用一种颜色给画出来的东西上色 |
 
 子类各自的属性见它们的类页。

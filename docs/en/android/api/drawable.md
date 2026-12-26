@@ -44,6 +44,7 @@ A JS class that extends `Drawable` directly also throws this error on `new`. Sub
 | Property | Description |
 | --- | --- |
 | [`alpha`](drawable/alpha.md) | The opacity of the whole `Drawable`, 0–1 |
+| [`level`](drawable/level.md) | Level, an integer 0–10000 (used with `useLevel` for proportional drawing) |
 | [`colorFilter`](drawable/colorfilter.md) | Tints what it draws with a color |
 
 For the properties of each subclass, see its class page.

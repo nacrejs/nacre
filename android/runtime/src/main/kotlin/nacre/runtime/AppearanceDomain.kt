@@ -190,6 +190,7 @@ internal class AppearanceDomain(host: DomainHost) : Domain(host) {
     private fun writeDrawable(d: Drawable, name: String, value: Any?): Boolean {
         when (name) {
             "alpha" -> d.alpha = int(value, name)
+            "level" -> d.level = int(value, name)
             else -> return false
         }
         return true
@@ -223,6 +224,7 @@ internal class AppearanceDomain(host: DomainHost) : Domain(host) {
             "innerRadiusRatio" -> d.innerRadiusRatio = float(value, name)
             "thickness" -> d.thickness = int(value, name)
             "thicknessRatio" -> d.thicknessRatio = float(value, name)
+            "useLevel" -> d.useLevel = bool(value, name)
             else -> return false
         }
         return true

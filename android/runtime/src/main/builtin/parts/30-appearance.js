@@ -49,6 +49,7 @@
     nearestNative,
     px,
     pxFloat,
+    toInteger,
     toText,
   } = ctx;
   // Defined in 10-view.js, attached to the global object
@@ -469,11 +470,25 @@
 
   // Opacity, 0–1 (Java uses 0–255). Set last: ColorDrawable overwrites it when its color is set,
   // see below
+  // Opacity, 0–1 (Java uses 0–255). Set last: ColorDrawable overwrites it when its color is set,
+  // see below
   defineModelState(Drawable, 'alpha', {
     order: 900,
     initial: 1,
     convert: (v, what) => unit(v, what),
     apply: (standIn, value) => nativeSet(standIn, 'alpha', Math.round(value * 255)),
+  });
+
+  function drawableLevel(v, what) {
+    const n = toInteger(v, what);
+    if (n < 0 || n > 10000) throw new RangeError(what + ': expected an integer between 0 and 10000, got ' + n);
+    return n;
+  }
+  defineModelState(Drawable, 'level', {
+    order: 905,
+    initial: 0,
+    convert: drawableLevel,
+    apply: (standIn, value) => nativeSet(standIn, 'level', value),
   });
 
   class ColorDrawable extends Drawable {
@@ -651,6 +666,12 @@
       apply: (standIn, value) => nativeSet(standIn, name, value),
     });
   }
+  defineModelState(GradientDrawable, 'useLevel', {
+    order: 144,
+    initial: false,
+    convert: (v) => Boolean(v),
+    apply: (standIn, value) => nativeSet(standIn, 'useLevel', value),
+  });
 
   // Intrinsic size, dp; null means none (Java's -1). Native sets both with one method
   const applySize = (standIn, value, page, d) => {

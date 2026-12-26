@@ -22,7 +22,7 @@ Creates a rectangle with no fill, no rounded corners and no border: nothing is v
 
 ## Instance properties
 
-It also inherits [`alpha`](drawable/alpha.md) from [`Drawable`](drawable.md).
+It also inherits [`alpha`](drawable/alpha.md) and [`level`](drawable/level.md) from [`Drawable`](drawable.md).
 
 Shape:
 
@@ -66,6 +66,7 @@ Ring (when `shape` is `'ring'`):
 | [`innerRadiusRatio`](gradient-drawable/innerradiusratio.md) | Use a fraction of the width as the radius of the inner circle |
 | [`thickness`](gradient-drawable/thickness.md) | The thickness of the ring, in dp |
 | [`thicknessRatio`](gradient-drawable/thicknessratio.md) | Use a fraction of the width as the thickness of the ring |
+| [`useLevel`](gradient-drawable/uselevel.md) | Whether drawing uses [`level`](drawable/level.md) |
 
 Size:
 

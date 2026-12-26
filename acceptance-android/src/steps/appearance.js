@@ -127,6 +127,20 @@ export async function stepAppearance(ctx) {
   assert('Drawable.alpha 写 255 抛 RangeError（不是 Java 的 0–255）', thrown(() => { swatch.alpha = 255; }), 'RangeError');
   assert('Drawable.alpha 写 -0.1 抛 RangeError', thrown(() => { swatch.alpha = -0.1; }), 'RangeError');
   assert('Drawable.alpha 写错之后不变', swatch.alpha, 0.25);
+  assert('Drawable.level 默认 0', /** @type {any} */ (swatch).level, 0);
+  /** @type {any} */ (swatch).level = 5000;
+  assert('Drawable.level 写 5000', /** @type {any} */ (swatch).level, 5000);
+  /** @type {any} */ (swatch).level = 2500.9;
+  assert('Drawable.level 小数取整数部分 2500', /** @type {any} */ (swatch).level, 2500);
+  bad = '1234';
+  /** @type {any} */ (swatch).level = bad;
+  assert("Drawable.level 写 '1234' 照 Web IDL 转成整数", /** @type {any} */ (swatch).level, 1234);
+  bad = 'x';
+  assert("Drawable.level 写 'x' 抛 TypeError", thrown(() => { /** @type {any} */ (swatch).level = bad; }), 'TypeError');
+  assert('Drawable.level 写 -1 抛 RangeError', thrown(() => { /** @type {any} */ (swatch).level = -1; }), 'RangeError');
+  assert('Drawable.level 写 10001 抛 RangeError', thrown(() => { /** @type {any} */ (swatch).level = 10001; }), 'RangeError');
+  assert('Drawable.level 写错之后不变', /** @type {any} */ (swatch).level, 1234);
+  /** @type {any} */ (swatch).level = 0;
   swatch.color = '#ff0000';
   assert('改了 alpha 之后 ColorDrawable.color 还是写进去的值（不乘透明度）', swatch.color, '#ff0000');
   swatch.alpha = 1;
@@ -330,9 +344,9 @@ export async function stepAppearance(ctx) {
     ['shape', 'rectangle'], ['color', null], ['colors', null], ['gradientType', 'linearGradient'],
     ['orientation', 'topBottom'], ['gradientCenterX', 0.5], ['gradientCenterY', 0.5], ['gradientRadius', null],
     ['cornerRadius', 0], ['cornerRadii', null], ['innerRadius', null], ['innerRadiusRatio', 3],
-    ['thickness', null], ['thicknessRatio', 9], ['intrinsicWidth', null],
+    ['thickness', null], ['thicknessRatio', 9], ['useLevel', false], ['intrinsicWidth', null],
     ['intrinsicHeight', null], ['strokeWidth', 0], ['strokeColor', '#000000'], ['strokeDashWidth', 0],
-    ['strokeDashGap', 0], ['alpha', 1],
+    ['strokeDashGap', 0], ['alpha', 1], ['level', 0],
   ];
   for (const [name, value] of gradientDefaults) {
     assert('GradientDrawable.' + name + ' 默认 ' + json(value), /** @type {any} */ (g)[name], value);
@@ -485,7 +499,10 @@ export async function stepAppearance(ctx) {
   g.thicknessRatio = 4;
   assert('thicknessRatio 写 4', g.thicknessRatio, 4);
   assert('thicknessRatio 写负数抛 RangeError', thrown(() => { g.thicknessRatio = -2; }), 'RangeError');
-  assert('GradientDrawable 没有 useLevel 了', 'useLevel' in g, false);
+  /** @type {any} */ (g).useLevel = true;
+  assert('GradientDrawable.useLevel 写 true 读回 true', /** @type {any} */ (g).useLevel, true);
+  /** @type {any} */ (g).useLevel = 0;
+  assert('GradientDrawable.useLevel 写 0 照 Web IDL 转成 false', /** @type {any} */ (g).useLevel, false);
 
   g.intrinsicWidth = 120;
   g.intrinsicHeight = 48.5;
@@ -672,6 +689,8 @@ export async function stepAppearance(ctx) {
   ring.gradientType = 'sweepGradient';
   ring.gradientCenterX = 0.4;
   ring.gradientCenterY = 0.6;
+  /** @type {any} */ (ring).useLevel = true;
+  /** @type {any} */ (ring).level = 5000;
   blurred.background = ring;
 
   // The same Drawable used on two views (one native object for each)
@@ -760,6 +779,9 @@ export async function stepAppearance(ctx) {
     buttonRipple.radius = null;
     buttonRipple.alpha = 0.95;
     swatch.color = '#00ff00';
+    /** @type {any} */ (ring).level = 7500;
+    /** @type {any} */ (ring).useLevel = false;
+    /** @type {any} */ (ring).useLevel = true;
   }), '');
 
   // Change the ripple's content and mask: the native ripple is rebuilt and put back on the view
