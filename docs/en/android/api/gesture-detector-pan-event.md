@@ -33,7 +33,7 @@ These properties are on the prototype, not on the event object itself: `Object.k
 | --- | --- |
 | [`GestureDetector`](gesture-detector.md) | [`pan`](gesture-detector/pan-event.md) |
 
-They can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## Examples
 

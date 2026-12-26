@@ -648,6 +648,13 @@ Java_nacre_runtime_NacreRuntime_nativeRunIdleTasks(JNIEnv*, jclass, jlong handle
   FromHandle(handle)->engine->RunIdleTasks(seconds);
 }
 
+extern "C" JNIEXPORT void JNICALL
+Java_nacre_runtime_NacreRuntime_nativeNotifyMemoryPressure(JNIEnv*, jclass, jlong handle) {
+  Runtime* runtime = FromHandle(handle);
+  runtime->engine->NotifyMemoryPressure();
+  AfterTask(runtime);
+}
+
 // A system callback came in; dispatch it to this object's JS wrapper. Most are called by Kotlin on
 // the next turn; activity configuration changes (density, system font size) are called
 // synchronously, because the runtime has to reset view lengths before the next layout

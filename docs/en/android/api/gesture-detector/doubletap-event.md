@@ -21,14 +21,14 @@ A [`GestureDetectorEvent`](../gesture-detector-event.md), which carries one fiel
 
 The touch event at that moment.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - It is dispatched once when, after the first tap lifts, the second tap is pressed within [`ViewConfiguration.doubleTapTimeout`](../view-configuration/doubletaptimeout.md) (300 milliseconds on a Pixel 6) and within [`doubleTapSlop`](../view-configuration/doubletapslop.md) (about 100 dp on a Pixel 6) of the first tap. It is dispatched when the second tap is pressed down, without waiting for the lift.
 - On a Pixel 6 (Android 17), a double tap gives `down`, `singletapup`, `doubletap`, `doubletapevent`, `down`, `doubletapevent`, in that order.
 - Once `doubletap` is dispatched, [`singletapconfirmed`](singletapconfirmed-event.md) is no longer dispatched.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 Two taps that are too far apart still count as two separate taps.
 

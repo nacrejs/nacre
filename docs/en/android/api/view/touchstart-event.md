@@ -22,13 +22,13 @@ A [`MotionEvent`](../motion-event.md):
 - [`downTime`](../motion-event/downtime.md), [`eventTime`](../motion-event/eventtime.md): the time the first finger was pressed down and the time of this event, in milliseconds, on the same clock as `performance.now()`. In the `touchstart` of the first finger the two are equal.
 - `target` is this view.
 
-It can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+Cancelable: `cancelable` is `true`, and calling `preventDefault()` suppresses the view's default touch handling (pressed state, `click`, `longclick`).
 
 ## When it is dispatched
 
 - When the first finger is pressed onto the view.
 - When another finger is pressed down while fingers are already down, it is also dispatched once, with `actionIndex` pointing to the newly pressed finger.
-- After the system finishes handling the press, the runtime dispatches it on the next turn, not at the moment the system handles the touch.
+- Dispatched synchronously when the system handles the press.
 
 **Listening takes the whole gesture**: when a view has a listener for any of `touchstart`, [`touchmove`](touchmove-event.md), [`touchend`](touchend-event.md) and [`touchcancel`](touchcancel-event.md) (or has an attached [`GestureDetector`](../gesture-detector.md) or [`ScaleGestureDetector`](../scale-gesture-detector.md) that has listeners), the view takes this gesture when a finger is pressed down:
 

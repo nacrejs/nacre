@@ -53,3 +53,4 @@
 /// <reference path="./android/keystore.d.ts" />
 /// <reference path="./android/drawing.d.ts" />
 /// <reference path="./android/spannable.d.ts" />
+/// <reference path="./android/connectivity.d.ts" />

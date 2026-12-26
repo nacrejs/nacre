@@ -26,6 +26,11 @@ interface ViewEventMap {
   'blur': Event;
 }
 
+interface Activity {
+  /** Currently focused JS view in this activity, or `null` if none or outside JS views. */
+  readonly currentFocus: View | null;
+}
+
 interface View {
   /**
    * Whether it can get focus. Defaults to `'auto'`; `EditText` defaults to
@@ -34,6 +39,10 @@ interface View {
   focusable: Focusable;
   /** Whether it has focus now. `null` while free. */
   readonly isFocused: boolean | null;
+  /**
+   * Currently focused JS view in this view's subtree, or `null` while free or if none.
+   */
+  findFocus(): View | null;
   /**
    * Takes focus; `true` if it got it. A text input whose `showSoftInputOnFocus` is `true` brings up
    * the keyboard. Throws an `InvalidStateError` `DOMException` while free.

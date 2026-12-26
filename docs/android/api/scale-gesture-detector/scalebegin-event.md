@@ -24,14 +24,14 @@ scaler.addEventListener('scalebegin', (event) => { })
 | [`scaleFactor`](../scale-gesture-event/scalefactor.md) | 和上一步比的倍数 |
 | [`eventTime`](../scale-gesture-event/eventtime.md) | 时刻，毫秒 |
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 两根手指按在视图上、开始张开或捏拢时派发。
 - 快速缩放（[`isQuickScaleEnabled`](isquickscaleenabled.md) 是 `true`）：点一下，第二下按住开始拖动时派发。在 Pixel 6（Android 17）上实测，它是这次缩放的第一个事件。
 - 之后是若干个 [`scale`](scale-event.md)，最后是一个 [`scaleend`](scaleend-event.md)。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 ## 示例
 
@@ -53,7 +53,7 @@ scaler.view = area;
 
 ## 对应的 Android API
 
-`ScaleGestureDetector.OnScaleGestureListener.onScaleBegin(detector)`。Java 返回 `false` 可以不开始这次缩放；这里在下一轮派发，不返回值，识别器总是开始。
+`ScaleGestureDetector.OnScaleGestureListener.onScaleBegin(detector)`。Java 返回 `false` 可以不开始这次缩放；这里当场派发，调用 `preventDefault()` 可取消宿主默认触摸处理。
 
 ## 参见
 

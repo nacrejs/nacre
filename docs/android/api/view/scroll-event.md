@@ -24,7 +24,7 @@ view.addEventListener('scroll', (event) => { })
 - 滚动位置变了，不管是谁改的：用户的手指、代码写 `scrollX` / `scrollY`、[`smoothScrollTo()`](../scroll-view/smoothscrollto.md)、[`fling()`](../scroll-view/fling.md)。
 - 带动画的滚动（`smoothScrollTo()`、`fling()`、手指甩出去之后）一路上派发很多次。
 - 写成和现在一样的位置，不派发。
-- 在稍后派发，不在写 `scrollY` 的那一行里当场派发。监听器里读到的是变了之后的位置。
+- 在滚动位置改变的当场同步派发（比如写 `scrollY` 时立即触发）。监听器里读到的是变了之后的位置。
 - 视图自由时就能加监听器，放进页面后开始收到。
 
 ## 示例

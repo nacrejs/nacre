@@ -22,7 +22,7 @@ status: partial
 
 ## 实例属性
 
-还继承 [`Drawable`](drawable.md) 的 [`alpha`](drawable/alpha.md)。
+还继承 [`Drawable`](drawable.md) 的 [`alpha`](drawable/alpha.md) 和 [`level`](drawable/level.md)。
 
 形状：
 
@@ -66,6 +66,7 @@ status: partial
 | [`innerRadiusRatio`](gradient-drawable/innerradiusratio.md) | 用宽度的几分之一做内圈的半径 |
 | [`thickness`](gradient-drawable/thickness.md) | 圆环的粗细，dp |
 | [`thicknessRatio`](gradient-drawable/thicknessratio.md) | 用宽度的几分之一做圆环的粗细 |
+| [`useLevel`](gradient-drawable/uselevel.md) | 是否按 [`level`](drawable/level.md) 比例绘制 |
 
 大小：
 

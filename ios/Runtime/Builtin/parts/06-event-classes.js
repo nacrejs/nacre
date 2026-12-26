@@ -62,24 +62,16 @@
   defineEventClass('CAAnimationEvent', Event, { finished: ['boolean', false] });
   defineEventClass('CADisplayLinkEvent', Event, { frame: ['any', null] });
 
-  // ---- Web pages (field names follow Electron) ----
-  defineEventClass('WebContentsWillNavigateEvent', Event, {
-    url: ['string', ''], isMainFrame: ['boolean', true], navigationType: ['string', 'other'],
-  });
-  defineEventClass('WebContentsNewWindowEvent', Event, {
-    url: ['string', ''], isMainFrame: ['boolean', true], navigationType: ['string', 'other'],
-  });
-  defineEventClass('WebContentsDidNavigateEvent', Event, {
-    url: ['string', ''], httpResponseCode: ['integer', -1],
-  });
-  defineEventClass('WebContentsDidFailLoadEvent', Event, {
-    errorCode: ['integer', 0], errorDescription: ['string', ''], validatedURL: ['string', ''],
+  // ---- WebKit ----
+  defineEventClass('WKScriptMessageEvent', Event, {
+    name: ['string', ''], body: ['any', null], webView: ['WKWebView?', null],
     isMainFrame: ['boolean', true],
   });
-  defineEventClass('WebContentsIpcMessageEvent', Event, { channel: ['string', ''], args: ['array', () => []] });
-  defineEventClass('WebContentsPreloadErrorEvent', Event, { preloadPath: ['string', ''], error: ['any', null] });
-  defineEventClass('WebContentsPageTitleUpdatedEvent', Event, { title: ['string', ''] });
-  defineEventClass('WebContentsConsoleMessageEvent', Event, {
-    level: ['string', 'info'], message: ['string', ''], lineNumber: ['integer', 0], sourceId: ['string', ''],
+  defineEventClass('WKNavigationActionEvent', Event, {
+    url: ['string', ''], isMainFrame: ['boolean', true], navigationType: ['string', 'other'],
+  });
+  defineEventClass('WKNavigationCommitEvent', Event, { statusCode: ['integer', -1] });
+  defineEventClass('WKNavigationFailEvent', Event, {
+    errorCode: ['integer', 0], errorDescription: ['string', ''], url: ['string', ''],
   });
 });

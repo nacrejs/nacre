@@ -20,29 +20,10 @@ type CAAnimationValueInput =
   | CGRectLike
   | CATransform3DLike;
 
-interface CAAnimationEventMap {
-  'start': Event;
-  'stop': CAAnimationEvent;
-}
-
-declare class CAAnimationEvent extends Event {
-  constructor(type: string, init?: EventInit & Partial<Pick<CAAnimationEvent, 'finished'>>);
-  readonly finished: boolean;
-}
-
 interface CADisplayLinkFrame {
   readonly timestamp: number;
   readonly duration: number;
   readonly targetTimestamp: number;
-}
-
-declare class CADisplayLinkEvent extends Event {
-  constructor(type: string, init?: EventInit & Partial<Pick<CADisplayLinkEvent, 'frame'>>);
-  readonly frame: CADisplayLinkFrame;
-}
-
-interface CADisplayLinkEventMap {
-  'tick': CADisplayLinkEvent;
 }
 
 type UIViewAnimationCurve = 'easeInOut' | 'easeIn' | 'easeOut' | 'linear';
@@ -56,16 +37,6 @@ interface UITimingCurveProvider {
   readonly springTimingParameters: UISpringTimingParameters | null;
 }
 
-declare class UIViewAnimatingEvent extends Event {
-  constructor(type: string, init: EventInit & { position: UIViewAnimatingPosition });
-  readonly position: UIViewAnimatingPosition;
-}
-
-interface UIViewPropertyAnimatorEventMap {
-  'finish': UIViewAnimatingEvent;
-  'runningchange': Event;
-}
-
 declare class CATransaction extends NSObject {
   private constructor();
   static begin(): void;
@@ -77,6 +48,30 @@ declare class CATransaction extends NSObject {
   static setAnimationDuration(value: number): void;
   static animationTimingFunction(): CAMediaTimingFunction | null;
   static setAnimationTimingFunction(value: CAMediaTimingFunction | null): void;
+}
+
+declare class CAAnimationEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<CAAnimationEvent, 'finished'>>);
+  readonly finished: boolean;
+}
+declare class CADisplayLinkEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<CADisplayLinkEvent, 'frame'>>);
+  readonly frame: CADisplayLinkFrame;
+}
+declare class UIViewAnimatingEvent extends Event {
+  constructor(type: string, init: EventInit & { position: UIViewAnimatingPosition });
+  readonly position: UIViewAnimatingPosition;
+}
+interface CAAnimationEventMap {
+  'start': Event;
+  'stop': CAAnimationEvent;
+}
+interface CADisplayLinkEventMap {
+  'tick': CADisplayLinkEvent;
+}
+interface UIViewPropertyAnimatorEventMap {
+  'finish': UIViewAnimatingEvent;
+  'runningchange': Event;
 }
 
 declare class CAMediaTimingFunction extends NSObject {

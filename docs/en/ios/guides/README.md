@@ -83,9 +83,9 @@ Each guide walks through one task step by step. For the details of a specific pr
 | [Reading a response as it downloads](streaming-response.md) | This guide covers how to use `body` on `Response` to read the content chunk by chunk before it has finished downloading: handling large files, showing download progress, and reading text the server keeps pushing. |
 | [Building and parsing URLs](urls.md) | This guide covers how to use `URL` to build and take apart URLs, `URLSearchParams` to change query parameters, and `Headers` to prepare request headers. |
 | [Sending and receiving messages with WebSocket](websocket.md) | This guide covers how to keep a long-lived connection to a server with `WebSocket`: connecting, sending and receiving text and binary data, sending and receiving JSON, closing, and automatically reconnecting after a disconnect and checking the connection periodically. |
-| [Displaying web pages](web-pages.md) | This guide covers using `WebView` to display web pages in your app: loading addresses and local files, handling load failures, going back and forward, restricting where a page can go, loading ahead of time, destroying a page, and recovering after a crash. |
-| [Messaging between a web page and the app](web-page-messaging.md) | This guide covers how a web page calls the app's features, how it asks the app for a result, and how the app notifies the web page. |
-| [Managing web page sign-in state](web-login.md) | This guide shows how the app manages the login state of web pages in a `WebView`: write login cookies before opening a page, read the cookies a page gets after it logs in itself, clear data on logout, and keep multiple accounts separate. |
+| [Displaying web pages](web-pages.md) | This guide covers using `WKWebView` to display web pages in your app: loading URLs and local HTML files, observing navigation events, going back and forward, blocking navigations, and evaluating JavaScript. |
+| [Messaging between a web page and the app](web-page-messaging.md) | This guide covers using `WKUserScript`, `WKUserContentController`, and `evaluateJavaScript()` for two-way communication between a web page and the app. |
+| [Managing web page sign-in state](web-login.md) | This guide shows how to manage `WKWebView` cookies and storage partitions with `WKWebsiteDataStore`, `WKHTTPCookieStore`, and `NSHTTPCookie`. |
 
 ## Data and utilities
 

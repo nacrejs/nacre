@@ -101,6 +101,7 @@ export async function stepInput(ctx) {
   assert('View 的 focusable 默认 auto', plainView.focusable, 'auto');
   assert('TextView 的 focusable 默认 auto', plainText.focusable, 'auto');
   assert('自由的 View：isFocused 是 null', plainView.isFocused, null);
+  assert('自由的 View：findFocus() 是 null', /** @type {any} */ (plainView).findFocus(), null);
   assert('自由的视图 focus() 抛 InvalidStateError', thrown(() => plainView.focus()), 'InvalidStateError');
   assert('自由的视图 blur() 抛 InvalidStateError', thrown(() => plainView.blur()), 'InvalidStateError');
 
@@ -292,6 +293,10 @@ export async function stepInput(ctx) {
   activity.contentView = screen;
   await sleep(400);
   assert('挂上之后 isFocused 是 false', field.isFocused, false);
+  assert('挂上之后还没聚焦时 activity.currentFocus 是 null', /** @type {any} */ (activity).currentFocus, null);
+  assert('挂上之后还没聚焦时 screen.findFocus() 是 null', /** @type {any} */ (screen).findFocus(), null);
+  assert('activity.currentFocus 只读，写抛 TypeError',
+         thrown(() => { /** @type {any} */ (activity).currentFocus = field; }), 'TypeError');
   assert('挂上之后 text 还是空串', field.text, '');
   assert('不能得焦点的 TextView：focus() 是 false', plainText.focus(), false);
   assert('不能得焦点的 TextView：isFocused 是 false', plainText.isFocused, false);
@@ -299,6 +304,10 @@ export async function stepInput(ctx) {
   // ---- focus(): takes focus, brings up the keyboard ----
   assert('focus() 是 true', field.focus(), true);
   assert('focus() 之后 isFocused 是 true', field.isFocused, true);
+  assert('focus() 之后 activity.currentFocus 是 field', /** @type {any} */ (activity).currentFocus === field, true);
+  assert('focus() 之后 screen.findFocus() 是 field', /** @type {any} */ (screen).findFocus() === field, true);
+  assert('focus() 之后 field.findFocus() 是 field', /** @type {any} */ (field).findFocus() === field, true);
+  assert('focus() 之后别的子树 plainText.findFocus() 是 null', /** @type {any} */ (plainText).findFocus(), null);
   assert('focus 事件来了', await waitFor(() => focusLog.includes('focus'), 2000), true);
   assert('键盘弹出来了（windowInsets.ime 的底边大于 0）', await waitFor(() => imeBottom(activity) > 0, 4000), true);
 
@@ -430,6 +439,8 @@ export async function stepInput(ctx) {
   focusLog.length = 0;
   field.blur();
   assert('blur() 之后 isFocused 是 false', field.isFocused, false);
+  assert('blur() 之后 activity.currentFocus 回到 null', /** @type {any} */ (activity).currentFocus, null);
+  assert('blur() 之后 screen.findFocus() 回到 null', /** @type {any} */ (screen).findFocus(), null);
   assert('blur 事件来了', await waitFor(() => focusLog.includes('blur'), 2000), true);
   assert('键盘收起来了（ime 的底边回到 0）', await waitFor(() => imeBottom(activity) === 0, 4000), true);
 
@@ -439,6 +450,8 @@ export async function stepInput(ctx) {
   request('tap 点这个输入框');
   assert('点一下输入框：来了 focus', await waitFor(() => focusLog.includes('focus'), 15000), true);
   assert('点一下输入框：isFocused 是 true', field.isFocused, true);
+  assert('点一下输入框：activity.currentFocus 是 field', /** @type {any} */ (activity).currentFocus === field, true);
+  assert('点一下输入框：screen.findFocus() 是 field', /** @type {any} */ (screen).findFocus() === field, true);
   field.blur();
   await waitFor(() => imeBottom(activity) === 0, 4000);
 
@@ -471,9 +484,15 @@ export async function stepInput(ctx) {
   assert('拿下来之后 text 是打的那几个字（读回 JS）', field.text, 'kept');
   assert('拿下来之后 selection 读回 JS', sel(field.selection), '4,4');
   assert('拿下来之后 isFocused 是 null', field.isFocused, null);
+  assert('拿下来之后 field.findFocus() 是 null', /** @type {any} */ (field).findFocus(), null);
   screen.addView(field, { index: 1 });
   await sleep(300);
   assert('放回去 text 还是 kept', field.text, 'kept');
+
+  if (ctx.destroyedActivity !== undefined) {
+    assert('已销毁的 activity.currentFocus 是 null',
+           /** @type {any} */ (ctx.destroyedActivity).currentFocus, null);
+  }
 
   activity.contentView = null;
   await sleep(200);

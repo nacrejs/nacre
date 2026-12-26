@@ -33,7 +33,7 @@ const OUT = path.join(REPO, 'ios', 'build', 'bindgen');
 // The lowest iOS version we support. Members marked in headers as available only on later versions
 // are left out of the draft
 const DEPLOYMENT_TARGET = '18.0';
-const FRAMEWORKS = ['Foundation', 'CoreGraphics', 'QuartzCore', 'UIKit',
+const FRAMEWORKS = ['Foundation', 'CoreGraphics', 'QuartzCore', 'UIKit', 'WebKit',
                     'LocalAuthentication', 'AppTrackingTransparency', 'AdSupport', 'Photos', 'PhotosUI',
                     'CoreLocation', 'Contacts', 'ContactsUI', 'UserNotifications'];
 
@@ -105,6 +105,7 @@ function loadApiBundle(primaryClass, includeOtherClasses = false) {
 
 function runNative(args) {
   const force = args.includes('--force');
+  const dtsOnly = args.includes('--dts-only');
   const flag = (prefix, fallback) => {
     const found = args.find((a) => a.startsWith(prefix));
     return found ? found.slice(prefix.length) : fallback;
@@ -117,7 +118,7 @@ function runNative(args) {
   const domain = positional[0];
   const classes = positional.length > 1 ? positional.slice(1) : (manifest && Array.isArray(manifest.classes) ? manifest.classes : []);
   if (!domain || classes.length === 0) {
-    console.error('usage: bindgen.mjs native <domain> <class...> [--target=18.0] [--sdk-max=26.6] [--include=file.json] [--force]');
+    console.error('usage: bindgen.mjs native <domain> <class...> [--target=18.0] [--sdk-max=26.6] [--include=file.json] [--dts-only] [--force]');
     process.exit(2);
   }
   const { api } = loadApiBundle(classes[0], true);
@@ -137,7 +138,7 @@ function runNative(args) {
     protectedCtor: [...new Set([...(baseOverrides.protectedCtor || []), ...(mo.protectedCtor || [])])],
     unconstructableHint: { ...(baseOverrides.unconstructableHint || {}), ...(mo.unconstructableHint || {}) },
   };
-  const isManifest = manifest && (manifest.include || manifest.extraDts || manifest.customCtor || manifest.preambleDts || manifest.classes || manifest.overrides);
+  const isManifest = manifest && (manifest.include || manifest.extraDts || manifest.customCtor || manifest.preambleDts || manifest.imports || manifest.classes || manifest.overrides || manifest.events || manifest.eventClasses);
   const include = isManifest ? (manifest.include || null) : manifest;
   const outDts = path.join(REPO, 'packages', 'types', 'ios', domain + '.d.ts');
   const hand = readHandwritten(handwrittenFiles().filter((f) => path.resolve(f) !== outDts));
@@ -154,13 +155,17 @@ function runNative(args) {
     extraDts: (isManifest && manifest.extraDts) || {},
     customCtor: (isManifest && manifest.customCtor) || {},
     preambleDts: (isManifest && manifest.preambleDts) || [],
+    imports: (isManifest && manifest.imports) || [],
+    events: (isManifest && manifest.events) || {},
+    eventClasses: (isManifest && manifest.eventClasses) || {},
   });
-  const existing = Object.keys(files).filter((relative) => fs.existsSync(path.join(REPO, relative)));
+  const targets = Object.entries(files).filter(([relative]) => !dtsOnly || relative.endsWith('.d.ts'));
+  const existing = targets.map(([relative]) => relative).filter((relative) => fs.existsSync(path.join(REPO, relative)));
   if (existing.length > 0 && !force) {
     console.error('These files already exist:\n  ' + existing.join('\n  ') + '\nPass --force to overwrite generated *Gen.mm / .d.ts files.');
     process.exit(1);
   }
-  for (const [relative, text] of Object.entries(files)) {
+  for (const [relative, text] of targets) {
     fs.mkdirSync(path.dirname(path.join(REPO, relative)), { recursive: true });
     fs.writeFileSync(path.join(REPO, relative), text);
     console.log('wrote  ' + relative);

@@ -2,20 +2,23 @@
 
 type UIScreenReferenceDisplayModeStatus = 'notSupported' | 'notEnabled' | 'limited' | 'enabled';
 
-type UIScreenEventType = 'brightnesschange' | 'modechange' | 'capturedchange' | 'referencedisplaymodestatuschange' | 'keyboardshow' | 'keyboardhide' | 'keyboardchange';
 declare class UIScreenKeyboardEvent extends Event {
   constructor(type: string, init?: EventInit & Partial<Pick<UIScreenKeyboardEvent, 'frame' | 'previousFrame' | 'duration'>>);
   readonly frame: CGRect;
   readonly previousFrame: CGRect;
   readonly duration: number;
 }
+type UIScreenEventType = 'brightnesschange' | 'modechange' | 'capturedchange' | 'referencedisplaymodestatuschange' | 'keyboardshow' | 'keyboardhide' | 'keyboardchange';
 interface UIScreenEventMap {
   'brightnesschange': Event;
   'modechange': Event;
   'capturedchange': Event;
   'referencedisplaymodestatuschange': Event;
+  /** Synchronous frame-level notification; not cancelable. */
   'keyboardshow': UIScreenKeyboardEvent;
+  /** Synchronous frame-level notification; not cancelable. */
   'keyboardhide': UIScreenKeyboardEvent;
+  /** Synchronous frame-level notification; not cancelable. */
   'keyboardchange': UIScreenKeyboardEvent;
 }
 

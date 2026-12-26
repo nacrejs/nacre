@@ -237,8 +237,8 @@ export function stepSubclass() {
          'this object is not connected to a scene yet');
 
   // ---- 10. Upper-layer classes and capability packages ----
-  class MyWebView extends WebView {}
-  assert('继承 WebView', attempt(() => new MyWebView().webContents instanceof WebContents), true);
+  class MyWKWebView extends WKWebView {}
+  assert('继承 WKWebView', attempt(() => new MyWKWebView().configuration instanceof WKWebViewConfiguration), true);
   class MyDetector extends BarcodeDetector {}
   assert('继承 BarcodeDetector', attempt(() => new MyDetector() instanceof BarcodeDetector), true);
   class MySession extends AVCaptureSession {}

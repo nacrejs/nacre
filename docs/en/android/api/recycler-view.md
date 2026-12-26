@@ -52,6 +52,7 @@ Drag to reorder and swipe to dismiss:
 | [`isItemViewSwipeEnabled`](recycler-view/isitemviewswipeenabled.md) | A horizontal swipe on an item starts a swipe |
 | [`swipeThreshold`](recycler-view/swipethreshold.md) | How far an item must be swiped to count as swiped away |
 | [`moveThreshold`](recycler-view/movethreshold.md) | How far an item must be dragged past its neighbor to swap places |
+| [`touchIntercept`](view-group/touchintercept.md) | Declarative rule to intercept touches from item cells |
 
 Scroll state and position (layout values):
 
@@ -146,6 +147,7 @@ Commonly used events inherited from [`View`](view.md):
 | Event | When it is dispatched |
 | --- | --- |
 | [`layoutchange`](view/layoutchange-event.md) | The list's own position or size changed |
+| [`touchintercept`](view-group/touchintercept-event.md) | Synchronously before touch reaches a cell; call `preventDefault()` to intercept |
 
 ## Snapshots and ids
 

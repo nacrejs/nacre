@@ -159,6 +159,10 @@ interface ApplicationEventMap {
   'openurl': OpenURLEvent;
   /** The system asks the app to give memory back. */
   'trimmemory': TrimMemoryEvent;
+  /** At least one activity came to the foreground (after none were visible). */
+  'foreground': Event;
+  /** Every activity left the foreground (ignoring configuration-change recreations). */
+  'background': Event;
   /** An uncaught exception. `preventDefault()` suppresses the default log. */
   'error': ErrorEvent;
   /** An unhandled Promise rejection. `preventDefault()` suppresses the default log. */
@@ -181,11 +185,18 @@ declare class Application extends EventTarget {
   /** `null` when the package has none. */
   readonly versionName: string | null;
   readonly versionCode: number;
+  /** Whether at least one app activity is currently in the foreground. Changes come with `foreground` and `background`. */
+  readonly isForeground: boolean;
   /**
    * Hands a URL to the system to open. Fulfills with `false` when no app can handle it; does not
    * reject for that. Works with no activity.
    */
   openURL(url: string): Promise<boolean>;
+  /**
+   * Opens the system's app details settings page for this app. Fulfills with `false` if it could
+   * not be opened. Works with no activity.
+   */
+  openSettings(): Promise<boolean>;
 
   addEventListener<K extends keyof ApplicationEventMap>(
     type: K,

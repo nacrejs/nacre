@@ -22,13 +22,13 @@ view.addEventListener('touchcancel', (event) => { })
 - [`downTime`](../motion-event/downtime.md)、[`eventTime`](../motion-event/eventtime.md)：毫秒，和 `performance.now()` 是同一个钟。
 - `target` 是这个视图。
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 没有效果。
+可以取消：`cancelable` 是 `true`。
 
 ## 什么时候派发
 
 - 手指按在 [`ScrollView`](../scroll-view.md) 里的视图上，往滚动的方向移动一段之后，`ScrollView` 拿走手势开始滚动，这个视图收到 `touchcancel`。
 - 视图的 [`disallowsParentIntercept`](disallowsparentintercept.md) 是 `true` 时，父视图不拿走手势，这个视图不收到 `touchcancel`，照常收到 `touchend`。
-- 运行时在下一轮派发，不在系统处理触摸的那一刻派发。
+- 在系统处理取消触摸时当场同步派发。
 
 收到 `touchcancel` 时，把这次手势做到一半的事撤回或者收尾：比如把跟着手指移动的视图放回原处。
 

@@ -372,6 +372,8 @@
         init[field] = payload;
       } else if (typeof payload === 'object' && Object.getPrototypeOf(payload) === Object.prototype) {
         init = { ...payload };
+      } else if (eventClass === 'CustomEvent') {
+        init.detail = payload;
       }
     }
     const convert = eventFieldConverters.get(eventClass);

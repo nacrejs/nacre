@@ -96,7 +96,7 @@ load().catch((err) => {
 - [`URL`](url.md) 和 [`Headers`](headers.md)：地址和请求头
 - [`UIImage`](ui-image.md)：把下载的 `Blob` 变成图片
 - [文件读写](filesystem.md)：把下载的 `Blob` 写进文件，读出文件用来上传
-- [`WebView`](web-view.md)：需要显示网页时用它。它的 cookie 和 `fetch()` 的不通
+- [`WKWebView`](wk-web-view.md)：需要显示网页时用它。它的 cookie 和 `fetch()` 的不通
 - [WebSocket](websocket.md)：需要服务器主动推送数据时用它
 - [定时器](timers.md)：`AbortSignal.timeout()` 之外的定时
 - [运行时怎么工作](how-it-works.md)：为什么请求不会卡住界面

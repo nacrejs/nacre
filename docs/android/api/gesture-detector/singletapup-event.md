@@ -21,14 +21,14 @@ detector.addEventListener('singletapup', (event) => { })
 
 当时的触摸事件。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 点一下，手指抬起时派发，紧跟在 [`down`](down-event.md) 后面。
 - 不等第二下：点两下时，第一下抬起就派发一次；第二下抬起不再派发。要等确定不是双击，用 [`singletapconfirmed`](singletapconfirmed-event.md)。
 - 手指移动超过 [`touchSlop`](../view-configuration/touchslop.md) 之后算拖动，抬起时不派发。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 在 Pixel 6（Android 17）上，点一下依次是 `down`、`singletapup`、`singletapconfirmed`；点两下是 `down`、`singletapup`、`doubletap`、`doubletapevent`、`down`、`doubletapevent`。
 

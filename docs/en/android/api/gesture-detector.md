@@ -29,7 +29,7 @@ Creates a detector that isn't attached to any view yet.
 
 ## Events
 
-All are dispatched on the next turn and can't be canceled.
+All are dispatched synchronously and are cancelable: calling `e.preventDefault()` cancels the host view's default pressed state and `click` for the ongoing gesture.
 
 | Event | Event object | When it is dispatched |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ application.addEventListener('activitycreate', (e) => {
 | `OnGestureListener.onDown` / `onShowPress` / `onSingleTapUp` / `onScroll` / `onFling` / `onLongPress` | `down` / `showpress` / `singletapup` / `pan` / `fling` / `longpress` events |
 | `OnDoubleTapListener.onSingleTapConfirmed` / `onDoubleTap` / `onDoubleTapEvent` | `singletapconfirmed` / `doubletap` / `doubletapevent` events |
 
-Java's callbacks must return whether they handled the event; here the events are dispatched on the next turn and return no value.
+Java's callbacks must return whether they handled the event; here the events are dispatched synchronously, and calling `preventDefault()` cancels the host view's default press and click.
 
 ## See also
 

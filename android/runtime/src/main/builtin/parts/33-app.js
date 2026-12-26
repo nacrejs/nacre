@@ -214,6 +214,9 @@
     packageName: { get() { return info().packageName; }, enumerable: true, configurable: true },
     versionName: { get() { return info().versionName; }, enumerable: true, configurable: true },
     versionCode: { get() { return info().versionCode; }, enumerable: true, configurable: true },
+    // Whether at least one app activity is currently in the foreground (excluding config change
+    // recreation). Changes come with 'foreground' and 'background'
+    isForeground: { get() { return nativeGet(this, 'isForeground'); }, enumerable: true, configurable: true },
   });
 
   // Hand a URL to the system to open (ACTION_VIEW). Resolves to true if opened; resolves to false
@@ -224,6 +227,11 @@
       throw new TypeError("Failed to execute 'openURL' on 'Application': 1 argument required, but only 0 present.");
     }
     return nativeCallAsync(this, 'openURL', [toText(url)]);
+  });
+
+  // Opens the system's app details settings page for this application. Resolves to true if opened
+  define(Application.prototype, 'openSettings', function openSettings() {
+    return nativeCallAsync(this, 'openSettings', []);
   });
 
   // openurl: while someone subscribes on application, every activity (existing and future)
@@ -244,7 +252,7 @@
 
   const baseAppSubscribe = Application.prototype[kSubscribe];
   Application.prototype[kSubscribe] = function (type, on) {
-    if (type === 'trimmemory') {
+    if (type === 'trimmemory' || type === 'foreground' || type === 'background') {
       subscribeNative(this, type, on);
     } else if (type === 'openurl') {
       watchingOpenURL = on;

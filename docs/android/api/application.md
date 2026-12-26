@@ -34,6 +34,7 @@ App 级的成员不经过页面：一个页面都没有时，读 App 的信息�
 | 属性 | 说明 |
 | --- | --- |
 | [`activities`](application/activities.md) <small>只读</small> | 现在有的页面 |
+| [`isForeground`](application/isforeground.md) <small>只读</small> | App 当前是否在前台 |
 
 App 的信息。这三个属性在 App 运行期间不变，所以没有变化事件：
 
@@ -62,6 +63,7 @@ App 的信息。这三个属性在 App 运行期间不变，所以没有变化�
 | [`biometricManager`](application/biometricmanager.md) <small>只读</small> | 生物识别：能不能用指纹、人脸、锁屏密码验证 |
 | [`locationManager`](application/locationmanager.md) <small>只读</small> | 定位 |
 | [`notificationManager`](application/notificationmanager.md) <small>只读</small> | 本地通知 |
+| [`connectivityManager`](application/connectivitymanager.md) <small>只读</small> | 网络连接状态与能力 |
 | [`nativeModules`](application/nativemodules.md) <small>只读</small> | App 自己的和第三方的原生模块 |
 
 ## 实例方法
@@ -71,6 +73,7 @@ App 的信息。这三个属性在 App 运行期间不变，所以没有变化�
 | 方法 | 说明 |
 | --- | --- |
 | [`openURL()`](application/openurl.md) | 把一个网址交给系统打开 |
+| [`openSettings()`](application/opensettings.md) | 打开系统的本应用详情设置页 |
 | [`checkSelfPermission()`](application/checkselfpermission.md) | App 现在有没有某个权限 |
 
 ## 事件
@@ -83,6 +86,8 @@ App 的信息。这三个属性在 App 运行期间不变，所以没有变化�
 | --- | --- |
 | [`activitycreate`](application/activitycreate-event.md) | 系统建好了一个页面，还没画第一帧。界面代码写在这里 |
 | [`activitydestroy`](application/activitydestroy-event.md) | 系统要销毁一个页面 |
+| [`foreground`](application/foreground-event.md) | App 从后台进入前台（首个页面可见） |
+| [`background`](application/background-event.md) | App 从前台退入后台（最后一个页面不可见，排除配置变更重建） |
 
 系统通知：
 

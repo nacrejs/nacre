@@ -58,6 +58,7 @@ Scrolling-related properties inherited from `View`:
 | [`scrollIndicators`](view/scrollindicators.md) | Which edges draw a scroll indicator line |
 | [`isHorizontalFadingEdgeEnabled`](view/ishorizontalfadingedgeenabled.md) | The content fades out at the left and right edges |
 | [`isNestedScrollingEnabled`](view/isnestedscrollingenabled.md) | Whether it takes part in nested scrolling |
+| [`touchIntercept`](view-group/touchintercept.md) | Declarative rule to intercept touches from the content view |
 
 ## Instance methods
 
@@ -78,6 +79,7 @@ Also inherits the methods of [`View`](view.md), such as [`canScroll()`](view/can
 | Event | When it is dispatched |
 | --- | --- |
 | [`scroll`](view/scroll-event.md) | The scroll position changed |
+| [`touchintercept`](view-group/touchintercept-event.md) | Synchronously before touch reaches the content; call `preventDefault()` to intercept |
 
 ## Examples
 

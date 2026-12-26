@@ -23,13 +23,13 @@ A [`MotionEvent`](../motion-event.md):
 - [`downTime`](../motion-event/downtime.md), [`eventTime`](../motion-event/eventtime.md): in milliseconds, on the same clock as `performance.now()`.
 - `target` is this view.
 
-It can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+Cancelable: `cancelable` is `true`, and calling `preventDefault()` cancels the view's pressed state and subsequent `click` for this gesture.
 
 ## When it is dispatched
 
 - It is dispatched when a finger moves after being pressed down and before lifting. On a Pixel 6 (Android 17), a 305-millisecond swipe received 27 `touchmove` events, each with `history`.
 - It is only given to the view that took the gesture: the finger was pressed down on it and it is listening to touch events. For the rules, see [`touchstart`](touchstart-event.md#when-it-is-dispatched).
-- The runtime dispatches it on the next turn, not at the moment the system handles the touch.
+- The runtime dispatches it synchronously when the system handles the move.
 
 The view has to be on an activity to receive it. You can add listeners while the view is free.
 

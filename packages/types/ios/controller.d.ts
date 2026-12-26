@@ -2,7 +2,9 @@
 
 interface UIViewControllerEventMap {
   'traitchange': UITraitChangeEvent;
+  /** Synchronous frame-level notification; not cancelable. */
   'beforelayout': Event;
+  /** Synchronous frame-level notification; not cancelable. */
   'layout': Event;
   'beforedismiss': Event;
   'dismiss': Event;

@@ -8,8 +8,8 @@ If you're new to Nacre, read [How the runtime works](how-it-works.md) and [`appl
 
 The APIs fall into two kinds:
 
-- **Defined by the runtime itself**: `application`, `console`, `fetch`, timers, local storage, `WebView`, and so on. Their names and usage are decided by Nacre.
-- **iOS native classes**: `UIView`, `UILabel`, `CALayer`, and so on, using their original iOS names directly; property and method names also correspond to Apple's documentation. The end of every class page and member page shows the corresponding ObjC code, so you can go from Apple's documentation to how to write it in JS.
+- **Defined by the runtime itself**: `application`, `console`, `fetch`, timers, local storage, and so on. Their names and usage are decided by Nacre.
+- **iOS native classes**: `UIView`, `UILabel`, `WKWebView`, `CALayer`, and so on, using their original iOS names directly; property and method names also correspond to Apple's documentation. The end of every class page and member page shows the corresponding ObjC code, so you can go from Apple's documentation to how to write it in JS.
 
 **Only what is listed under "Reference" below is available.** iOS classes not listed (such as `NSString` or `UITableView`) don't exist in JS; reading their names throws `ReferenceError`, and there is no general way to call them.
 
@@ -250,23 +250,18 @@ Grouped by purpose, in the same order as the sidebar on the left. Each class pag
 
 | Page | Description |
 | --- | --- |
-| [WebView](web-view.md) | **`WebView`** represents a view that displays a web page. |
-| [WebContents](web-contents.md) | **`WebContents`** represents the web page inside a `WebView`. |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | **`WebContentsWillNavigateEvent`** represents a navigation the web page started itself, before the navigation begins. |
-| [`WebContentsNewWindowEvent`](web-contents-new-window-event.md) | **`WebContentsNewWindowEvent`** represents a request by the web page to open a new window (such as `window.open()` or `target="_blank"`). |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | **`WebContentsDidNavigateEvent`** represents the web page moving to a new URL. |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | **`WebContentsDidFailLoadEvent`** represents a web page that failed to load. |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | **`WebContentsIpcMessageEvent`** represents a message the web page sent through the message channel. |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | **`WebContentsPreloadErrorEvent`** represents an exception thrown while the preload script was running. |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | **`WebContentsPageTitleUpdatedEvent`** represents a change of the web page's title. |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | **`WebContentsConsoleMessageEvent`** represents a log message the web page wrote to `console`. |
-| [NavigationHistory](navigation-history.md) | **`NavigationHistory`** represents a web page's back and forward navigation: whether it can go back or forward, and going back or forward one page. |
-| [WebContentsIPC](web-contents-ipc.md) | **`WebContentsIPC`** represents the app's end of a web page's request-response channel. |
-| [`ipcRenderer`](ipc-renderer.md) | **`ipcRenderer`** represents the web page's end of the message channel: the page uses it to send messages to the app, ask the app for results, and receive messages from the app. |
-| [`contextBridge`](context-bridge.md) | **`contextBridge`** is the entry point a preload script uses to put things on the web page: it attaches a set of methods written in the preload script to the page's `window`, so the page's scripts can call them. |
-| [Session](session.md) | **`Session`** represents a storage partition: cookies, `localStorage`, IndexedDB, caches, and other data left by web pages in a `WebView` are all stored in some partition. |
-| [Cookies](cookies.md) | **`Cookies`** represents all the cookies in one storage partition. |
-| [Cookie](cookie.md) | **`Cookie`** represents a record of a cookie at one moment. |
+| [`WKWebView`](wk-web-view.md) | **`WKWebView`** represents a native WebKit web view. |
+| [`WKWebViewConfiguration`](wk-web-view-configuration.md) | **`WKWebViewConfiguration`** holds configuration passed when creating a `WKWebView`. |
+| [`WKWebpagePreferences`](wk-webpage-preferences.md) | **`WKWebpagePreferences`** represents default content preferences such as allowing web content JavaScript. |
+| [`WKUserContentController`](wk-user-content-controller.md) | **`WKUserContentController`** manages user scripts and `window.webkit.messageHandlers` channels. |
+| [`WKUserScript`](wk-user-script.md) | **`WKUserScript`** represents a script automatically injected by WebKit when a page loads. |
+| [`WKWebsiteDataStore`](wk-website-data-store.md) | **`WKWebsiteDataStore`** represents a storage partition holding cookies, `localStorage`, caches, and site data. |
+| [`WKHTTPCookieStore`](wk-http-cookie-store.md) | **`WKHTTPCookieStore`** manages HTTP cookies inside a `WKWebsiteDataStore`. |
+| [`NSHTTPCookie`](ns-http-cookie.md) | **`NSHTTPCookie`** represents a native HTTP cookie. |
+| [`WKScriptMessageEvent`](wk-script-message-event.md) | **`WKScriptMessageEvent`** represents a message sent by a web page via `postMessage()`. |
+| [`WKNavigationActionEvent`](wk-navigation-action-event.md) | **`WKNavigationActionEvent`** represents a navigation policy request or a new-window request. |
+| [`WKNavigationCommitEvent`](wk-navigation-commit-event.md) | **`WKNavigationCommitEvent`** represents committed main-frame content and its HTTP status code. |
+| [`WKNavigationFailEvent`](wk-navigation-fail-event.md) | **`WKNavigationFailEvent`** represents a failed navigation load. |
 
 ### Runtime globals
 

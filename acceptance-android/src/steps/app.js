@@ -140,18 +140,29 @@ function recordOpenURL(e) {
   push('openurl', e, null);
 }
 
+/** @param {Event} e */
+function recordTrimMemory(e) {
+  console.log('  application 收到 trimmemory，level = ' + /** @type {any} */ (e).level +
+              '，此刻有 ' + application.activities.length + ' 个页面');
+  push('trimmemory', e, null);
+}
+
+/** @param {Event} e */
+function recordAppState(e) {
+  console.log('  application 收到 ' + e.type + '，isForeground = ' + /** @type {any} */ (application).isForeground);
+  push(e.type, e, null);
+}
+
 // Called in the listener of the first activitycreate: records the values read at this moment and
 // subscribes to every event of this group
 /** @param {Activity} activity */
 export function watchApp(activity) {
   watchActivity(activity);
   application.addEventListener('activitycreate', (e) => watchActivity(/** @type {ActivityEvent} */ (e).activity));
-  application.addEventListener('trimmemory', (e) => {
-    console.log('  application 收到 trimmemory，level = ' + /** @type {any} */ (e).level +
-                '，此刻有 ' + application.activities.length + ' 个页面');
-    push('trimmemory', e, null);
-  });
+  application.addEventListener('trimmemory', recordTrimMemory);
   application.addEventListener('openurl', recordOpenURL);
+  application.addEventListener('foreground', recordAppState);
+  application.addEventListener('background', recordAppState);
 }
 
 /** @param {import("../main.js").StepContext} ctx */
@@ -173,6 +184,14 @@ export async function stepApp(ctx) {
   assert('versionCode 写了抛 TypeError',
          thrown(() => { /** @type {any} */ (application).versionCode = 2; }), 'TypeError');
   assert('没有 canOpenURL（明确不做）', typeof (/** @type {any} */ (application).canOpenURL), 'undefined');
+  assert('有页面在前台时 application.isForeground 是 true', /** @type {any} */ (application).isForeground, true);
+  assert('isForeground 写了抛 TypeError',
+         thrown(() => { /** @type {any} */ (application).isForeground = false; }), 'TypeError');
+  const fgFirst = record.find((r) => r.type === 'foreground')?.event ?? null;
+  assert('首次有页面启动时来了 foreground', fgFirst !== null, true);
+  assert('foreground 是普通的 Event、不可取消、target 是 application',
+         fgFirst !== null && fgFirst.constructor === Event && !fgFirst.cancelable && fgFirst.target === application,
+         true);
 
   // ===== The activity lifecycle: each activity subscribes in activitycreate =====
   const first = created[0];
@@ -398,6 +417,7 @@ export async function stepApp(ctx) {
 
   // ===== Configuration change: switch to dark mode and back =====
   const nightBefore = config.isNightModeActive;
+  const fgCountBeforeNight = record.filter((r) => r.type === 'foreground' || r.type === 'background').length;
   pending = next('configurationchange', 10000);
   console.log('[acceptance] night ' + (nightBefore ? 'no' : 'yes'));
   e = await pending;
@@ -413,9 +433,53 @@ export async function stepApp(ctx) {
   assert('切回来又来了 configurationchange', e !== null, true);
   assert('isNightModeActive 回到原来的值', activity.configuration.isNightModeActive, nightBefore);
   assert('切深色模式没有重建页面，lifecycleState 还是 resumed', activity.lifecycleState, 'resumed');
+  assert('切深色模式不触发 foreground / background',
+         record.filter((r) => r.type === 'foreground' || r.type === 'background').length, fgCountBeforeNight);
 
   // ===== Memory warning =====
+  /**
+   * Create a TextView, attach it once so native creates a stand-in, then detach it.
+   * Returned inside a holder when `keep` is true so a listener can release it on trimmemory.
+   * @param {Activity} page
+   * @param {boolean} keep
+   */
+  function detachedViewProbe(page, keep) {
+    let collected = false;
+    const registry = new FinalizationRegistry(() => { collected = true; });
+    /** @type {TextView | null} */
+    let held = (() => {
+      const v = new TextView();
+      v.text = 'trimmemory-probe';
+      if (page.contentView instanceof ViewGroup) {
+        page.contentView.addView(v);
+        page.contentView.removeView(v);
+      } else {
+        const prev = page.contentView;
+        const box = new FrameLayout();
+        page.contentView = box;
+        box.addView(v);
+        box.removeView(v);
+        page.contentView = prev;
+      }
+      registry.register(v, 'probe');
+      return v;
+    })();
+    const ref = new WeakRef(held);
+    if (!keep) held = null;
+    return {
+      registry,
+      isCollected: () => collected,
+      deref: () => ref.deref(),
+      release: () => { held = null; },
+    };
+  }
+
+  const droppedInListener = detachedViewProbe(activity, true);
+  await sleep(50);
   pending = next('trimmemory', 10000);
+  application.addEventListener('trimmemory', () => {
+    droppedInListener.release();
+  }, { once: true });
   console.log('[acceptance] trim-memory RUNNING_LOW');
   e = await pending;
   assert('发 RUNNING_LOW，application 上来了 trimmemory', e !== null, true);
@@ -426,11 +490,27 @@ export async function stepApp(ctx) {
     assert('trimmemory 不可取消', t.cancelable, false);
     assert('trimmemory 的 target 是 application', t.target === application, true);
   }
+  await sleep(100);
+  assert('trimmemory 监听器里释放的离屏视图，随即被主动 GC 回收',
+         droppedInListener.isCollected() && droppedInListener.deref() === undefined, true);
+
+  // Even without any JS trimmemory listener, memory pressure still triggers V8 collection.
+  // Android rejects send-trim-memory at the same or lower level in the same process, so step up
+  // from RUNNING_LOW (10) to RUNNING_CRITICAL (15, still below UI_HIDDEN=20 and COMPLETE=80).
+  application.removeEventListener('trimmemory', recordTrimMemory);
+  const unsubscribedProbe = detachedViewProbe(activity, false);
+  await sleep(50);
+  console.log('[acceptance] trim-memory RUNNING_CRITICAL');
+  for (let i = 0; i < 50 && !unsubscribedProbe.isCollected(); i++) await sleep(200);
+  application.addEventListener('trimmemory', recordTrimMemory);
+  assert('未订阅 trimmemory 时发 RUNNING_CRITICAL，离屏视图照样被主动 GC 回收',
+         unsubscribedProbe.isCollected() && unsubscribedProbe.deref() === undefined, true);
 
   // ===== openURL opens a browser: leave the App, then return =====
   activity.handlesBack = false;
   index = record.length;
   const stopped = next('stop', 15000);
+  const bgEvent = next('background', 15000);
   const trimmed = next('trimmemory', 15000);
   const opened = await application.openURL('https://example.com');
   assert('openURL 打开网址兑现为 true', opened, true);
@@ -438,17 +518,36 @@ export async function stepApp(ctx) {
   assert('浏览器盖住 App，来了 stop', e !== null, true);
   assert('离开时依次来了 pause、stop', lifecycleSince(index, activity), 'pause,stop');
   assert('stop 之后 lifecycleState 是 created', activity.lifecycleState, 'created');
+  const bg = await bgEvent;
+  assert('App 退到后台，来了 background', bg !== null && bg.target === application && !bg.cancelable, true);
+  assert('退到后台后 isForeground 是 false', /** @type {any} */ (application).isForeground, false);
   e = await trimmed;
   assert('界面全看不见了，来了 trimmemory', e !== null, true);
   assert('这时的 level 是 uiHidden', /** @type {TrimMemoryEvent | null} */ (e)?.level, 'uiHidden');
   index = record.length;
   const resumed = next('resume', 15000);
+  const fgBack = next('foreground', 15000);
   console.log('[acceptance] relaunch');
   e = await resumed;
   assert('切回 App，来了 resume', e !== null, true);
   assert('切回时依次来了 start、resume', lifecycleSince(index, activity), 'start,resume');
   assert('切回之后 lifecycleState 是 resumed', activity.lifecycleState, 'resumed');
+  assert('切回前台，来了 foreground', (await fgBack) !== null, true);
+  assert('切回前台后 isForeground 恢复 true', /** @type {any} */ (application).isForeground, true);
   assert('切回来不带网址，不发 openurl', record.slice(index).some((r) => r.type === 'openurl'), false);
+
+  // ===== openSettings opens system app details settings page =====
+  index = record.length;
+  const settingsStop = next('stop', 15000);
+  const settingsBg = next('background', 15000);
+  const openedSettings = await /** @type {any} */ (application).openSettings();
+  assert('openSettings 打开应用设置页兑现为 true', openedSettings, true);
+  assert('打开设置页后收到 stop 和 background', (await settingsStop) !== null && (await settingsBg) !== null, true);
+  const backFromSettings = next('foreground', 15000);
+  const resumedFromSettings = next('resume', 15000);
+  console.log('[acceptance] relaunch');
+  assert('从设置页切回 App：收到 foreground 和 resume',
+         (await backFromSettings) !== null && (await resumedFromSettings) !== null, true);
 
   // ===== All activities closed: memory warnings still arrive, package info can still be read =====
   // Below we check that "an openurl subscribed only in the activitycreate listener is received", so
@@ -466,6 +565,7 @@ export async function stepApp(ctx) {
   const trimEntry = record.find((r) => r.event === e);
   assert('派发那一刻一个页面都没有', trimEntry?.pages, 0);
   assert('没有页面时 packageName 照样读得到', application.packageName, 'com.test.test');
+  assert('没有页面时 isForeground 是 false', /** @type {any} */ (application).isForeground, false);
   assert('没有页面时 openURL 不带参数照样抛 TypeError',
          thrown(() => /** @type {any} */ (application).openURL()), 'TypeError');
 

@@ -400,7 +400,7 @@ iOS 在 App 进入后台后很快会暂停它的运行，此时尚未完成的�
 
 ## 请求自动带上 cookie
 
-服务器用 `Set-Cookie` 写的 cookie 被系统保存下来，之后发往同一站点的请求自动带上。这份 cookie 和 [`WebView`](../api/web-view.md) 里网页的 cookie 是分开的两份：用户在网页里登录，不会让 `fetch()` 带上登录状态，反过来也一样。
+服务器用 `Set-Cookie` 写的 cookie 被系统保存下来，之后发往同一站点的请求自动带上。这份 cookie 和 [`WKWebView`](../api/wk-web-view.md) 里网页的 cookie 是分开的两份：用户在网页里登录，不会让 `fetch()` 带上登录状态，反过来也一样。
 
 ## 参见
 

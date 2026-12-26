@@ -95,8 +95,8 @@ internal class ScrollDomain(host: DomainHost) : Domain(host) {
         val context = objects.getOrNull(0) as? android.content.Context
             ?: throw NacreTypeError("new $className: argument 1 must be a Context")
         return when (className) {
-            "ScrollView" -> ScrollView(context, null, 0)
-            "HorizontalScrollView" -> HorizontalScrollView(context, null, 0)
+            "ScrollView" -> NacreScrollView(context)
+            "HorizontalScrollView" -> NacreHorizontalScrollView(context)
             // View is created by ViewDomain (listed before this in Domains.kt), so it never gets
             // here
             else -> throw NacreTypeError("Illegal constructor: $className cannot be constructed")
@@ -224,15 +224,13 @@ internal class ScrollDomain(host: DomainHost) : Domain(host) {
         return "null"
     }
 
-    // scroll: the OnScrollChangeListener is only installed when someone subscribes and removed when
-    // the last listener is removed. The new and old positions the callback carries are not passed
-    // on: read scrollX / scrollY for the position (same as the Web and iOS; the event carries no
-    // data)
+    // scroll: dispatched synchronously on the main thread when the scroll position changes so JS can
+    // stay in sync with the current frame (read scrollX / scrollY for the position)
     override fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         val view = target as? View ?: return false
         if (type != "scroll") return false
         if (on) {
-            view.setOnScrollChangeListener { v, _, _, _, _ -> host.emitter.plain(v, "scroll") }
+            view.setOnScrollChangeListener { v, _, _, _, _ -> host.emitter.plainNow(v, "scroll") }
         } else {
             view.setOnScrollChangeListener(null)
         }

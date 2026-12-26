@@ -91,11 +91,15 @@
     "  | number",
     "  | boolean",
     "  | readonly StorageValue[]",
-    "  | { readonly [key: string]: StorageValue };",
-    "interface NSUserDefaultsEventMap {",
-    "  'change': Event;",
-    "}"
+    "  | { readonly [key: string]: StorageValue };"
   ],
+  "events": {
+    "NSUserDefaults": {
+      "types": {
+        "change": { "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "NSRunLoop": [
       "static readonly mainRunLoop: NSRunLoop;"
@@ -116,6 +120,7 @@
       "notificationOccurred(type: UINotificationFeedbackType): void;"
     ],
     "NSUserDefaults": [
+      "static readonly standardUserDefaults: NSUserDefaults;",
       "get(key: string): StorageValue | null;",
       "set(key: string, value: StorageValue | null): void;",
       "remove(key: string): void;",
@@ -127,11 +132,7 @@
       "boolForKey(key: string): boolean;",
       "arrayForKey(key: string): readonly StorageValue[] | null;",
       "dictionaryForKey(key: string): { readonly [key: string]: StorageValue } | null;",
-      "stringArrayForKey(key: string): readonly string[] | null;",
-      "addEventListener<K extends keyof NSUserDefaultsEventMap>(type: K, callback: ((event: NSUserDefaultsEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof NSUserDefaultsEventMap>(type: K, callback: ((event: NSUserDefaultsEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "stringArrayForKey(key: string): readonly string[] | null;"
     ],
     "NSBundle": [
       "static readonly mainBundle: NSBundle;",

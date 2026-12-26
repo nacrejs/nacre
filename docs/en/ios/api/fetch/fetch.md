@@ -108,7 +108,7 @@ The runtime sets no separate timeout for requests and uses the system default (p
 
 ### What requests carry automatically
 
-- **Cookies**. `fetch()` cookies are managed by the system: cookies the server writes with `Set-Cookie` are saved, and later requests to the same site carry them automatically. These cookies and the cookies of web pages in a [`WebView`](../web-view.md) are two separate sets: a user signing in on a web page doesn't make `fetch()` carry the signed-in state, and vice versa.
+- **Cookies**. `fetch()` cookies are managed by the system: cookies the server writes with `Set-Cookie` are saved, and later requests to the same site carry them automatically. These cookies and the cookies of web pages in a [`WKWebView`](../wk-web-view.md) are two separate sets: a user signing in on a web page doesn't make `fetch()` carry the signed-in state, and vice versa.
 - **Redirects**. When the server returns 301 or 302, the system requests the new URL automatically, and `fetch()` gets the final response. Following can't be disabled; see [`redirected`](../response/redirected.md).
 - **Caching**. Caching follows the system's default rules and can't be controlled per request.
 

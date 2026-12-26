@@ -33,6 +33,7 @@ import android.view.ViewConfiguration
 import android.view.ViewGroup
 import org.json.JSONArray
 import org.json.JSONObject
+import java.lang.ref.WeakReference
 import java.util.WeakHashMap
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -112,16 +113,16 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? = when (className) {
         // Detectors are created by 35-touch.js when the view is attached; the object among the
         // arguments is the activity
-        "GestureDetector" -> {
-            val context = contextArg(objects, "new GestureDetector")
-            val listener = GestureListener(host.emitter, clock, context)
-            NacreGestureDetector(context, listener).also { listener.detector = it }
-        }
-        "ScaleGestureDetector" -> {
-            val context = contextArg(objects, "new ScaleGestureDetector")
-            val listener = ScaleListener(host.emitter, clock, context)
-            NacreScaleGestureDetector(context, listener).also { listener.detector = it }
-        }
+            "GestureDetector" -> {
+                val context = contextArg(objects, "new GestureDetector")
+                val listener = GestureListener(host.emitter, clock, context)
+                NacreGestureDetector(context, listener).also { listener.detector = it }
+            }
+            "ScaleGestureDetector" -> {
+                val context = contextArg(objects, "new ScaleGestureDetector")
+                val listener = ScaleListener(host.emitter, clock, context)
+                NacreScaleGestureDetector(context, listener).also { listener.detector = it }
+            }
         "VelocityTracker" -> NacreVelocityTracker()
         else -> null
     }
@@ -186,6 +187,10 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
             is View -> when (name) {
                 "performClick" -> return target.performClick().toString()
                 "performLongClick" -> return target.performLongClick().toString()
+                "requestDisallowInterceptTouchEvent" -> {
+                    target.parent?.requestDisallowInterceptTouchEvent(bool(args.getOrNull(0), name))
+                    return "null"
+                }
                 "performHapticFeedback" -> {
                     val constant = hapticConstants.forArgument("performHapticFeedback", args.getOrNull(0))
                     var flags = 0
@@ -287,6 +292,8 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         val types = HashSet<String>()
         var detectors: List<FedDetector> = emptyList()
         var disallowParent = false
+        private var suppressViewDefault = false
+        private var attachedView: WeakReference<View>? = null
 
         fun needed() = types.isNotEmpty() || detectors.isNotEmpty() || disallowParent
 
@@ -294,23 +301,52 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
         // has listeners
         fun claims() = types.isNotEmpty() || detectors.any { it.listening }
 
-        override fun onTouch(v: View, event: MotionEvent): Boolean {
-            // On touch down the parent has just cleared the previous request and has not yet
-            // decided whether to intercept: requesting now takes effect for this gesture
-            if (event.actionMasked == MotionEvent.ACTION_DOWN && disallowParent) {
-                v.parent?.requestDisallowInterceptTouchEvent(true)
+        fun cancelHostDefault(event: MotionEvent?) {
+            val v = attachedView?.get()
+            if (suppressViewDefault) return
+            suppressViewDefault = true
+            if (v != null && event != null && event.actionMasked != MotionEvent.ACTION_DOWN) {
+                val cancel = MotionEvent.obtain(event)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                try {
+                    v.onTouchEvent(cancel)
+                } finally {
+                    cancel.recycle()
+                }
             }
+        }
+
+        override fun onTouch(v: View, event: MotionEvent): Boolean {
+            if (attachedView?.get() !== v) attachedView = WeakReference(v)
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                suppressViewDefault = false
+                // On touch down the parent has just cleared the previous request and has not yet
+                // decided whether to intercept: requesting now takes effect for this gesture
+                if (disallowParent) v.parent?.requestDisallowInterceptTouchEvent(true)
+            }
+            var prevented = false
             val type = typeOf(event)
             if (type != null && type in types) {
-                host.emitter.json(v, type, motionJson(event, null, densityOf(v), clock), "MotionEvent")
+                if (host.emitter.jsonNow(v, type, motionJson(event, null, densityOf(v), clock),
+                                         "MotionEvent", true)) {
+                    prevented = true
+                }
             }
-            // The detectors could be replaced while feeding (JS does not run here, so they will not
-            // be); copy just in case
-            for (d in detectors.toList()) d.feed(event)
+            // The detectors could be replaced while feeding (copy just in case)
+            for (d in detectors.toList()) {
+                d.onPreventDefault = { ev -> cancelHostDefault(ev) }
+                if (d.feed(event)) prevented = true
+            }
             if (!claims()) return false
-            // After answering "handled" the system no longer calls onTouchEvent, so call it once
-            // ourselves: click, long press and pressed state work as usual
-            v.onTouchEvent(event)
+            if (prevented) cancelHostDefault(event)
+            if (!suppressViewDefault) {
+                // After answering "handled" the system no longer calls onTouchEvent, so call it once
+                // ourselves: click, long press and pressed state work as usual
+                v.onTouchEvent(event)
+            }
+            if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                suppressViewDefault = false
+            }
             return true
         }
     }
@@ -542,30 +578,33 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
     // ---- Detectors ----
 
-    // The interface a view uses to feed a detector: feed one event; whether anyone listens (the
-    // view only claims the whole gesture when someone listens)
+    // The interface a view uses to feed a detector: feed one event; returns whether any listener
+    // called preventDefault() synchronously
     interface FedDetector {
-        fun feed(event: MotionEvent)
+        fun feed(event: MotionEvent): Boolean
         val listening: Boolean
+        var onPreventDefault: ((MotionEvent?) -> Unit)?
     }
 
     private class NacreGestureDetector(context: Context, val listener: GestureListener) :
         GestureDetector(context, listener), FedDetector {
-        override fun feed(event: MotionEvent) { onTouchEvent(event) }
+        override var onPreventDefault: ((MotionEvent?) -> Unit)? = null
+        override fun feed(event: MotionEvent): Boolean = listener.feedStep(this, event) { onPreventDefault?.invoke(it) }
         override val listening: Boolean get() = listener.subscribed.isNotEmpty()
     }
 
     private class NacreScaleGestureDetector(context: Context, val listener: ScaleListener) :
         ScaleGestureDetector(context, listener), FedDetector {
-        override fun feed(event: MotionEvent) { onTouchEvent(event) }
+        override var onPreventDefault: ((MotionEvent?) -> Unit)? = null
+        override fun feed(event: MotionEvent): Boolean = listener.feedStep(this, event) { onPreventDefault?.invoke(it) }
         override val listening: Boolean get() = listener.subscribed.isNotEmpty()
     }
 
     // GestureDetector callbacks. The event needs a MotionEvent embedded in it, so the internal
-    // event @gesture is sent (a CustomEvent, whose detail holds the record and the public event
-    // class name), and JS builds the public event from it and dispatches it. Return value: whether
-    // JS listens to this event (only affects GestureDetector.onTouchEvent's return value, which is
-    // not used here)
+    // event @gesture is sent synchronously and cancelably (a CustomEvent, whose detail holds the
+    // record and the public event class name), and JS builds the public event from it and
+    // dispatches it. Return value: whether JS listens to this event (only affects
+    // GestureDetector.onTouchEvent's return value, which is not used here)
     private class GestureListener(
         private val emitter: NativeBridge.Emitter,
         private val clock: Clock,
@@ -574,13 +613,30 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
         lateinit var detector: NacreGestureDetector
         val subscribed = HashSet<String>()
+        private var inStep = false
+        private var preventedInStep = false
+        private var asyncPreventHandler: ((MotionEvent?) -> Unit)? = null
+
+        fun feedStep(gd: GestureDetector, event: MotionEvent, onPrevent: (MotionEvent?) -> Unit): Boolean {
+            asyncPreventHandler = onPrevent
+            inStep = true
+            preventedInStep = false
+            try {
+                gd.onTouchEvent(event)
+            } finally {
+                inStep = false
+            }
+            return preventedInStep
+        }
 
         private fun fire(type: String, eventClass: String, event: MotionEvent, extra: String = ""): Boolean {
             if (type !in subscribed) return false
             val density = densityOf(context)
             val detail = "{\"type\":\"$type\",\"eventClass\":\"$eventClass\"," +
                 "\"motionEvent\":${motionJson(event, typeOf(event), density, clock)}$extra}"
-            emitter.json(detector, "@gesture", "{\"detail\":$detail}", "CustomEvent")
+            if (emitter.jsonNow(detector, "@gesture", "{\"detail\":$detail}", "CustomEvent", true)) {
+                if (inStep) preventedInStep = true else asyncPreventHandler?.invoke(event)
+            }
             return true
         }
 
@@ -628,6 +684,21 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
 
         lateinit var detector: NacreScaleGestureDetector
         val subscribed = HashSet<String>()
+        private var currentEvent: MotionEvent? = null
+        private var preventedInStep = false
+        private var asyncPreventHandler: ((MotionEvent?) -> Unit)? = null
+
+        fun feedStep(sd: ScaleGestureDetector, event: MotionEvent, onPrevent: (MotionEvent?) -> Unit): Boolean {
+            asyncPreventHandler = onPrevent
+            currentEvent = event
+            preventedInStep = false
+            try {
+                sd.onTouchEvent(event)
+            } finally {
+                currentEvent = null
+            }
+            return preventedInStep
+        }
 
         private fun fire(type: String, d: ScaleGestureDetector) {
             if (type !in subscribed) return
@@ -644,7 +715,9 @@ internal class TouchDomain(host: DomainHost) : Domain(host) {
                 .put("previousSpanY", d.previousSpanY / density)
                 .put("timeDelta", d.timeDelta)
                 .put("eventTime", clock.perf(d.eventTime))
-            emitter.json(detector, type, json.toString(), "ScaleGestureEvent")
+            if (emitter.jsonNow(detector, type, json.toString(), "ScaleGestureEvent", true)) {
+                if (currentEvent != null) preventedInStep = true else asyncPreventHandler?.invoke(null)
+            }
         }
 
         override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {

@@ -83,9 +83,9 @@
 | [边下载边读响应](streaming-response.md) | 这一篇讲怎么用 `Response` 的 `body` 在内容还没下载完时一块一块地读：处理大文件、显示下载进度、读服务器持续推送的文本。 |
 | [拼接和解析网址](urls.md) | 这一篇讲怎么用 `URL` 拼出和拆开地址，用 `URLSearchParams` 改查询参数，用 `Headers` 准备请求头。 |
 | [用 WebSocket 收发消息](websocket.md) | 这一篇讲怎么用 `WebSocket` 和服务器保持一条长连接：连接、收发文本和二进制、收发 JSON、关闭，以及断开后自动重连、定时检查连接。 |
-| [显示网页](web-pages.md) | 这一篇讲怎么用 `WebView` 在 App 里显示网页：加载地址和本地文件、处理加载失败、后退前进、限制网页能去的地址、提前加载、销毁和崩溃之后恢复。 |
-| [让网页和 App 互发消息](web-page-messaging.md) | 这一篇讲网页怎么调用 App 的功能、怎么向 App 要一个结果，App 怎么通知网页。 |
-| [管理网页的登录状态](web-login.md) | 这一篇讲 App 怎么管 `WebView` 里网页的登录状态：在打开网页之前写好登录 cookie、读网页自己登录之后得到的 cookie、退出登录时清数据、多个账号分开存。 |
+| [显示网页](web-pages.md) | 这一篇讲怎么用 `WKWebView` 在 App 里显示网页：加载地址、本地 HTML 文件和 HTML 字符串、监听导航事件、后退前进、拦截导航和执行脚本。 |
+| [让网页和 App 互发消息](web-page-messaging.md) | 这一篇讲怎么用 `WKUserScript`、`WKUserContentController` 和 `evaluateJavaScript()` 在网页和 App 之间双向通信。 |
+| [管理网页的登录状态](web-login.md) | 这一篇讲怎么用 `WKWebsiteDataStore`、`WKHTTPCookieStore` 和 `NSHTTPCookie` 管理 `WKWebView` 里网页的登录状态和存储分区。 |
 
 ## 数据和工具
 

@@ -43,7 +43,7 @@ These properties are on the prototype, not on the event object itself: `Object.k
 | --- | --- |
 | [`ScaleGestureDetector`](scale-gesture-detector.md) | [`scalebegin`](scale-gesture-detector/scalebegin-event.md), [`scale`](scale-gesture-detector/scale-event.md), [`scaleend`](scale-gesture-detector/scaleend-event.md) |
 
-They can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+They can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## Examples
 

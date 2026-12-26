@@ -342,6 +342,8 @@ interface RecyclerViewEventMap extends ViewEventMap {
   'itemswipeend': RecyclerViewItemEvent;
   /** An item was swiped away. Cancelable. */
   'itemdismiss': RecyclerViewItemDismissEvent;
+  /** Synchronous touch interception query before delivering touches to cells. Cancelable. */
+  'touchintercept': TouchInterceptEvent;
 }
 
 /**

@@ -20,7 +20,7 @@ native: NSError.code
 | `domain` | `code` | 含义 |
 | --- | --- | --- |
 | `'NSCocoaErrorDomain'` | 260 | 要读的文件不存在（实测） |
-| `'NSURLErrorDomain'` | -999 | 加载被取消，比如调了 [`stop()`](../web-contents/stop.md)（实测） |
+| `'NSURLErrorDomain'` | -999 | 加载被取消，比如在 [`WKWebView`](../wk-web-view.md) 上调了 `stopLoading()`（实测） |
 | `'NSURLErrorDomain'` | -1100 | 要加载的本地文件不存在（实测） |
 | `'kCLErrorDomain'` | 1 | 没有定位的授权 |
 | `'com.apple.LocalAuthentication'` | -8 | 生物认证失败次数过多被锁定 |

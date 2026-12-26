@@ -150,8 +150,8 @@ export async function stepTouch(ctx) {
     'previousSpanX', 'previousSpanY', 'scaleFactor', 'timeDelta', 'eventTime']) {
     assert('ScaleGestureDetector 上没有 ' + name + ' 了（只看事件）', name in ScaleGestureDetector.prototype, false);
   }
-  assert('ViewGroup 上没有 requestDisallowInterceptTouchEvent 了（改成子视图上的 disallowsParentIntercept）',
-         'requestDisallowInterceptTouchEvent' in ViewGroup.prototype, false);
+  assert('View 上有 requestDisallowInterceptTouchEvent 方法',
+         typeof View.prototype.requestDisallowInterceptTouchEvent, 'function');
 
   // ===== MotionEvent: the event class =====
   console.log('  --- 触摸：MotionEvent ---');
@@ -339,17 +339,17 @@ export async function stepTouch(ctx) {
   console.log('  --- 触摸：ViewGroup 拦截（自由时） ---');
   assert('View 上没有 touchIntercept', 'touchIntercept' in new View(), false);
   assert('TextView 上没有 touchIntercept', 'touchIntercept' in v, false);
-  for (const Cls of [LinearLayout, FrameLayout, ConstraintLayout]) {
-    const group = new Cls();
+  for (const Cls of [LinearLayout, FrameLayout, ConstraintLayout, ScrollView, HorizontalScrollView, RecyclerView]) {
+    const group = /** @type {any} */ (new Cls());
     assert(Cls.name + '.touchIntercept 默认 none', group.touchIntercept, 'none');
     for (const mode of /** @type {const} */ (['always', 'vertical', 'horizontal', 'drag', 'none'])) {
       group.touchIntercept = mode;
       assert(Cls.name + '.touchIntercept 写 ' + mode + ' 读回 ' + mode, group.touchIntercept, mode);
     }
     group.touchIntercept = 'vertical';
-    group.touchIntercept = /** @type {any} */ ('diagonal');
+    group.touchIntercept = 'diagonal';
     assert(Cls.name + '.touchIntercept 写无效值忽略且保持 vertical', group.touchIntercept, 'vertical');
-    group.touchIntercept = /** @type {any} */ (Symbol('bad'));
+    group.touchIntercept = Symbol('bad');
     assert(Cls.name + '.touchIntercept 写 Symbol 转成字符串警告忽略且保持 vertical', group.touchIntercept, 'vertical');
     group.touchIntercept = 'none';
     group.addEventListener('touchintercept', noop);
@@ -358,6 +358,10 @@ export async function stepTouch(ctx) {
 
   // ===== Actions: throw InvalidStateError while free, arguments checked first =====
   console.log('  --- 触摸：动作 ---');
+  assert('自由时 requestDisallowInterceptTouchEvent(true) 抛 InvalidStateError',
+         thrown(() => /** @type {any} */ (v).requestDisallowInterceptTouchEvent(true)), 'InvalidStateError');
+  assert('requestDisallowInterceptTouchEvent 不给参数抛 TypeError',
+         thrown(() => /** @type {any} */ (v).requestDisallowInterceptTouchEvent()), 'TypeError');
   assert('自由时 performClick() 抛 InvalidStateError', thrown(() => v.performClick()), 'InvalidStateError');
   assert('自由时 performLongClick() 抛 InvalidStateError', thrown(() => v.performLongClick()), 'InvalidStateError');
   assert("自由时 performHapticFeedback('confirm') 抛 InvalidStateError",
@@ -510,7 +514,7 @@ export async function stepTouch(ctx) {
 
   /**
    * A line of text with room above and below, easy to tap
-   * @param {string} text @param {ViewGroup} [parent]
+   * @param {string} text @param {ViewGroup | null} [parent]
    */
   const row = (text, parent = screen) => {
     const t = new TextView();
@@ -518,7 +522,7 @@ export async function stepTouch(ctx) {
     t.paddingTop = 12;
     t.paddingBottom = 12;
     t.paddingStart = 16;
-    parent.addView(t);
+    if (parent !== null) parent.addView(t);
     return t;
   };
 
@@ -581,7 +585,7 @@ export async function stepTouch(ctx) {
       assert('手指带 ' + key, typeof (/** @type {any} */ (p))[key], 'number');
     }
     assert('orientation 是度，在 -180 到 180 之间', p.orientation >= -180 && p.orientation <= 180, true);
-    assert('触摸事件不可取消', down.cancelable, false);
+    assert('触摸事件同步派发且可取消', down.cancelable, true);
     assert('target 是视图', down.target === onlyTouch, true);
   }
   onlyTouchRec.stop();
@@ -844,13 +848,126 @@ export async function stepTouch(ctx) {
   assert('这一次没有 touchcancel（当次手势就赶上了）', keepRec.seen.some((e) => e.type === 'touchcancel'), false);
   assert('ScrollView 没滚', /** @type {any} */ (scroller).scrollY, 0);
   keepRec.stop();
+
+  // ---- Dynamic requestDisallowInterceptTouchEvent(disallow) on move: allow parent to take over
+  // when moving vertically ----
+  keep.disallowsParentIntercept = true;
+  /** @type {MotionEvent[]} */
+  const dynEvents = [];
+  let dynStartY = 0;
+  /** @param {MotionEvent} e */
+  const onDynTouch = (e) => {
+    dynEvents.push(e);
+    if (e.type === 'touchstart') {
+      dynStartY = e.pointers[0].y;
+    } else if (e.type === 'touchmove' && Math.abs(e.pointers[0].y - dynStartY) > 10) {
+      /** @type {any} */ (keep).requestDisallowInterceptTouchEvent(false);
+    }
+  };
+  keep.addEventListener('touchstart', onDynTouch);
+  keep.addEventListener('touchmove', onDynTouch);
+  keep.addEventListener('touchend', onDynTouch);
+  keep.addEventListener('touchcancel', onDynTouch);
+  await sleep(300);
+  request('swipe 0 -400 别抢我');
+  assert('动态调 requestDisallowInterceptTouchEvent(false) 放行：子视图收到 touchcancel',
+         await waitFor(() => dynEvents.some((e) => e.type === 'touchcancel'), 10000), true);
+  assert('ScrollView 成功接手并滚动', await waitFor(() => /** @type {any} */ (scroller).scrollY > 0, 2000), true);
+  keep.removeEventListener('touchstart', onDynTouch);
+  keep.removeEventListener('touchmove', onDynTouch);
+  keep.removeEventListener('touchend', onDynTouch);
+  keep.removeEventListener('touchcancel', onDynTouch);
+  keep.disallowsParentIntercept = false;
+  await sleep(2000);
+  /** @type {any} */ (scroller).scrollY = 0;
+
+  // ---- ScrollView supports touchIntercept ----
+  /** @type {any} */ (scroller).touchIntercept = 'always';
+  let blockedRowClicks = 0;
+  let scrollerTouchEnded = false;
+  const onBlockedClick = () => { blockedRowClicks++; };
+  const onScrollerEnd = () => { scrollerTouchEnded = true; };
+  keep.addEventListener('click', onBlockedClick);
+  scroller.addEventListener('touchend', onScrollerEnd);
+  await sleep(300);
+  request('tap 别抢我');
+  assert('ScrollView 开着 touchIntercept = always 时，容器收到 touchend',
+         await waitFor(() => scrollerTouchEnded, 10000), true);
+  await sleep(100);
+  assert('ScrollView 开着 touchIntercept = always 时，子视图收不到 click', blockedRowClicks, 0);
+  keep.removeEventListener('click', onBlockedClick);
+  scroller.removeEventListener('touchend', onScrollerEnd);
+  /** @type {any} */ (scroller).touchIntercept = 'none';
   screen.removeView(scroller);
+
+  // ---- Horizontal swipe with preventDefault() suppresses click and pressed state ----
+  const swipeRow = row('横滑不点', null);
+  swipeRow.paddingTop = 36;
+  swipeRow.paddingBottom = 36;
+  screen.addView(swipeRow, { index: 0 });
+  let swipeRowClicks = 0;
+  let swipeRowEnded = false;
+  swipeRow.addEventListener('click', () => { swipeRowClicks++; });
+  swipeRow.addEventListener('touchend', () => { swipeRowEnded = true; });
+  let sawSwipeCancelable = false;
+  let swipeDownX = 0;
+  /** @param {MotionEvent} e */
+  const onRowMove = (e) => {
+    if (e.type === 'touchstart') swipeDownX = e.pointers[0].x;
+    if (e.type === 'touchmove' && Math.abs(e.pointers[0].x - swipeDownX) > 4) {
+      sawSwipeCancelable = e.cancelable;
+      e.preventDefault();
+    }
+  };
+  swipeRow.addEventListener('touchstart', onRowMove);
+  swipeRow.addEventListener('touchmove', onRowMove);
+  await sleep(300);
+  request('swipe 120 0 横滑不点');
+  assert('touchmove 中调用 preventDefault()：touchmove 可取消',
+         await waitFor(() => sawSwipeCancelable && swipeRowEnded, 10000), true);
+  await sleep(200);
+  assert('touchmove 中调用 preventDefault() 后，抬手不触发 click', swipeRowClicks, 0);
+  assert('touchmove 中调用 preventDefault() 后，isPressed 取消为 false', swipeRow.isPressed, false);
+  swipeRow.removeEventListener('touchstart', onRowMove);
+  swipeRow.removeEventListener('touchmove', onRowMove);
+  screen.removeView(swipeRow);
+
+  // ---- GestureDetector pan preventDefault() also suppresses host click ----
+  const gestureHost = row('手势消点击', null);
+  gestureHost.paddingTop = 36;
+  gestureHost.paddingBottom = 36;
+  screen.addView(gestureHost, { index: 0 });
+  let hostClicks = 0;
+  let hostEnded = false;
+  gestureHost.addEventListener('click', () => { hostClicks++; });
+  gestureHost.addEventListener('touchend', () => { hostEnded = true; });
+  const hostGd = new GestureDetector();
+  hostGd.view = gestureHost;
+  let gdPanCancelable = false;
+  let gdSyncInsideTouch = false;
+  let inTouchDown = false;
+  gestureHost.addEventListener('touchstart', () => { inTouchDown = true; });
+  hostGd.addEventListener('down', () => { gdSyncInsideTouch = inTouchDown; });
+  hostGd.addEventListener('pan', (e) => {
+    gdPanCancelable = e.cancelable;
+    e.preventDefault();
+  });
+  await sleep(300);
+  request('swipe 120 0 手势消点击');
+  assert('GestureDetector 事件同步派发且可取消',
+         await waitFor(() => gdPanCancelable && gdSyncInsideTouch && hostEnded, 10000), true);
+  await sleep(200);
+  assert('pan 里调 preventDefault() 后，抬手不触发宿主 click', hostClicks, 0);
+  assert('pan 里调 preventDefault() 后，宿主 isPressed 为 false', gestureHost.isPressed, false);
+  hostGd.view = null;
+  screen.removeView(gestureHost);
 
   // ---- Selectable text: with isClickable and isLongClickable written as false, the native side is
   // still long-clickable (enters the pressed state while held) ----
   // Write isTextSelectable first and false afterwards: by Java's order, a false written later would
   // disable long-press text selection
-  const selectable = row('可选中的字');
+  const selectable = row('可选中的字', null);
+  screen.addView(selectable, { index: 0 });
   selectable.isTextSelectable = true;
   selectable.isClickable = false;
   selectable.isLongClickable = false;
@@ -1009,7 +1126,7 @@ export async function stepTouch(ctx) {
   parentRec.stop();
   screen.removeView(interceptBox);
 
-  // 5) FrameLayout and ConstraintLayout also support ViewGroup interception
+  // 5) FrameLayout, ConstraintLayout, HorizontalScrollView, and RecyclerView support interception
   for (const [label, Group] of /** @type {const} */ ([['框拦截', FrameLayout], ['约束拦截', ConstraintLayout]])) {
     const grp = new Group();
     grp.touchIntercept = 'always';
@@ -1030,6 +1147,45 @@ export async function stepTouch(ctx) {
     assert(Group.name + ' 子视图没有收到 click', innerClicks, 0);
     grpRec.stop();
     screen.removeView(grp);
+  }
+
+  for (const [label, Scroller] of /** @type {const} */ ([
+    ['横滑拦截', HorizontalScrollView],
+    ['列表拦截', RecyclerView],
+  ])) {
+    const container = /** @type {any} */ (new Scroller());
+    container.touchIntercept = 'always';
+    container.layout = { width: 'matchParent', height: 140 };
+    const containerRec = recordTouches(container);
+    let innerClicks = 0;
+    if (Scroller === HorizontalScrollView) {
+      const inner = row(label, null);
+      inner.paddingTop = 28;
+      inner.paddingBottom = 28;
+      inner.addEventListener('click', () => { innerClicks++; });
+      container.contentView = inner;
+    } else {
+      container.layoutManager = new LinearLayoutManager();
+      container.addEventListener('createview', (/** @type {any} */ e) => {
+        const cell = row(label, null);
+        cell.paddingTop = 28;
+        cell.paddingBottom = 28;
+        cell.addEventListener('click', () => { innerClicks++; });
+        e.view = cell;
+      });
+      container.addEventListener('bindview', (/** @type {any} */ e) => {
+        if (e.view) e.view.text = label;
+      });
+      container.items = ['row-0'];
+    }
+    screen.addView(container, { index: 0 });
+    await sleep(500);
+    request('tap ' + label);
+    assert(Scroller.name + ' touchIntercept=always 拦截：容器收到 touchend',
+           await waitFor(() => containerRec.seen.some((e) => e.type === 'touchend'), 10000), true);
+    assert(Scroller.name + ' 子视图没有收到 click', innerClicks, 0);
+    containerRec.stop();
+    screen.removeView(container);
   }
 
   // 6) ViewGroup dynamic [kSubscribe] forwarding to later View hooks (focus/blur from 38-input.js)

@@ -8,8 +8,8 @@
 
 API 分两类：
 
-- **运行时自己定义的**：`application`、`console`、`fetch`、定时器、本地存储、`WebView` 等。名字和写法由 Nacre 决定。
-- **iOS 的原生类**：`UIView`、`UILabel`、`CALayer` 等，直接用 iOS 里的原名，属性和方法的名字也和 Apple 的文档对应。每个类页和成员页末尾都写了对应的 ObjC 写法，照着 Apple 的文档就能查到 JS 怎么写。
+- **运行时自己定义的**：`application`、`console`、`fetch`、定时器、本地存储等。名字和写法由 Nacre 决定。
+- **iOS 的原生类**：`UIView`、`UILabel`、`WKWebView`、`CALayer` 等，直接用 iOS 里的原名，属性和方法的名字也和 Apple 的文档对应。每个类页和成员页末尾都写了对应的 ObjC 写法，照着 Apple 的文档就能查到 JS 怎么写。
 
 **能用的只有下面「参考」里列出的这些。** 没列出的 iOS 类（比如 `NSString`、`UITableView`）在 JS 里不存在，读它的名字会抛 `ReferenceError`，也没有通用的办法调用到它们。
 
@@ -250,23 +250,18 @@ API 分两类：
 
 | 页面 | 说明 |
 | --- | --- |
-| [`WebView`](web-view.md) | **`WebView`** 表示一个显示网页的视图。 |
-| [`WebContents`](web-contents.md) | **`WebContents`** 表示 `WebView` 里的那张网页。 |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | **`WebContentsWillNavigateEvent`** 表示网页自己发起了一次跳转，在跳转开始之前。 |
-| [`WebContentsNewWindowEvent`](web-contents-new-window-event.md) | **`WebContentsNewWindowEvent`** 表示网页请求打开一个新窗口（例如 `window.open()` 或 `target="_blank"`）。 |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | **`WebContentsDidNavigateEvent`** 表示网页换到了一个新的地址。 |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | **`WebContentsDidFailLoadEvent`** 表示网页加载失败了。 |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | **`WebContentsIpcMessageEvent`** 表示网页通过消息通道发来的一条消息。 |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | **`WebContentsPreloadErrorEvent`** 表示预加载脚本执行时抛了异常。 |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | **`WebContentsPageTitleUpdatedEvent`** 表示网页的标题变了。 |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | **`WebContentsConsoleMessageEvent`** 表示网页往 `console` 里写了一条日志。 |
-| [`NavigationHistory`](navigation-history.md) | **`NavigationHistory`** 表示一张网页的后退和前进：能不能后退、前进，以及后退、前进一页。 |
-| [`WebContentsIPC`](web-contents-ipc.md) | **`WebContentsIPC`** 表示一张网页的请求-应答通道在 App 这一头。 |
-| [`ipcRenderer`](ipc-renderer.md) | **`ipcRenderer`** 表示消息通道在网页那一头：网页给 App 发消息、向 App 要结果、收 App 发来的消息，都用它。 |
-| [`contextBridge`](context-bridge.md) | **`contextBridge`** 表示预加载脚本往网页上挂东西的入口：把预加载脚本写的一组方法挂到网页的 `window` 上，网页的脚本就能调用它们。 |
-| [`Session`](session.md) | **`Session`** 表示一个存储分区：`WebView` 里的网页留下的 cookie、`localStorage`、IndexedDB、缓存等数据都存在某一个分区里。 |
-| [`Cookies`](cookies.md) | **`Cookies`** 表示一个存储分区里的全部 cookie。 |
-| [`Cookie`](cookie.md) | **`Cookie`** 表示一条 cookie 在某一刻的记录。 |
+| [`WKWebView`](wk-web-view.md) | **`WKWebView`** 表示一个原生 WebKit 网页视图。 |
+| [`WKWebViewConfiguration`](wk-web-view-configuration.md) | **`WKWebViewConfiguration`** 表示创建 `WKWebView` 时传入的配置对象。 |
+| [`WKWebpagePreferences`](wk-webpage-preferences.md) | **`WKWebpagePreferences`** 表示网页加载时的默认内容偏好（如是否允许页面脚本）。 |
+| [`WKUserContentController`](wk-user-content-controller.md) | **`WKUserContentController`** 负责管理注入脚本和 `window.webkit.messageHandlers` 消息通道。 |
+| [`WKUserScript`](wk-user-script.md) | **`WKUserScript`** 表示在网页加载时自动注入的一段 JS 脚本。 |
+| [`WKWebsiteDataStore`](wk-website-data-store.md) | **`WKWebsiteDataStore`** 表示网页使用的存储分区（cookie、`localStorage`、缓存等）。 |
+| [`WKHTTPCookieStore`](wk-http-cookie-store.md) | **`WKHTTPCookieStore`** 管理一个 `WKWebsiteDataStore` 里的 HTTP cookie。 |
+| [`NSHTTPCookie`](ns-http-cookie.md) | **`NSHTTPCookie`** 表示一条原生 HTTP cookie。 |
+| [`WKScriptMessageEvent`](wk-script-message-event.md) | **`WKScriptMessageEvent`** 表示网页向消息通道调用 `postMessage()` 发来的一条消息。 |
+| [`WKNavigationActionEvent`](wk-navigation-action-event.md) | **`WKNavigationActionEvent`** 表示即将发起的导航策略事件或请求打开新窗口事件。 |
+| [`WKNavigationCommitEvent`](wk-navigation-commit-event.md) | **`WKNavigationCommitEvent`** 表示主文档提交内容并带回 HTTP 状态码。 |
+| [`WKNavigationFailEvent`](wk-navigation-fail-event.md) | **`WKNavigationFailEvent`** 表示网页导航加载失败。 |
 
 ### 运行时的全局
 

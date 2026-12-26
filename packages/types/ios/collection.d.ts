@@ -21,14 +21,11 @@ type UICollectionViewScrollPosition =
   | 'top' | 'centeredVertically' | 'bottom'
   | 'left' | 'centeredHorizontally' | 'right';
 
-type UICollectionViewEventType =
-  | 'itemselect' | 'itemdeselect' | 'beforedisplay' | 'displayend';
-
 declare class UICollectionViewItemEvent extends Event {
   constructor(type: string, init?: EventInit & Partial<Pick<UICollectionViewItemEvent, 'indexPath'>>);
   readonly indexPath: NSIndexPath;
 }
-
+type UICollectionViewEventType = 'itemselect' | 'itemdeselect' | 'beforedisplay' | 'displayend';
 interface UICollectionViewEventMap extends UIScrollViewEventMap {
   'itemselect': UICollectionViewItemEvent;
   'itemdeselect': UICollectionViewItemEvent;

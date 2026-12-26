@@ -21,13 +21,13 @@ detector.addEventListener('down', (event) => { })
 
 按下的那个触摸事件，`type` 是 `'touchstart'`，位置相对识别器所在的视图，单位是 dp。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 每次手指按下时派发，在同一段手势的其他事件之前。
 - 点两下时，第二下按下也派发一次，排在 [`doubletap`](doubletap-event.md) 和第一个 [`doubletapevent`](doubletapevent-event.md) 之后。
-- 在下一轮派发：回调执行时，手指可能已经动了或者抬起了。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 - 识别器的 [`view`](view.md) 放进页面之后才派发。识别器没挂上时就能加监听器。
 
 ## 示例
@@ -49,7 +49,7 @@ detector.view = card;
 
 ## 对应的 Android API
 
-`GestureDetector.OnGestureListener.onDown(MotionEvent)`。Java 的回调要返回布尔值；这里在下一轮派发，不返回值。
+`GestureDetector.OnGestureListener.onDown(MotionEvent)`。Java 的回调要返回布尔值；这里当场派发，调用 `preventDefault()` 可取消宿主默认触摸处理。
 
 ## 参见
 

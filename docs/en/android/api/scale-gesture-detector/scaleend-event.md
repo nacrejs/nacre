@@ -17,14 +17,14 @@ scaler.addEventListener('scaleend', (event) => { })
 
 A [`ScaleGestureEvent`](../scale-gesture-event.md), carrying the values at the moment it ended.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - Quick scale: it is dispatched when the second tap lifts. Measured on a Pixel 6 (Android 17), it is the last event of this scale.
 - Two-finger scale: it is dispatched when one finger lifts and only one is left.
 - Each [`scalebegin`](scalebegin-event.md) is followed by one `scaleend`.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
 

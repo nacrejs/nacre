@@ -34,6 +34,7 @@ Activities:
 | Property | Description |
 | --- | --- |
 | [`activities`](application/activities.md) <small>read-only</small> | The activities that exist now |
+| [`isForeground`](application/isforeground.md) <small>read-only</small> | Whether the app currently has a foreground activity |
 
 App information. These three properties don't change while the app runs, so there is no change event:
 
@@ -62,6 +63,7 @@ Entry points to capabilities. What you read is always the same object:
 | [`biometricManager`](application/biometricmanager.md) <small>read-only</small> | Biometrics: whether the fingerprint, the face or the screen lock can be used to authenticate |
 | [`locationManager`](application/locationmanager.md) <small>read-only</small> | Location |
 | [`notificationManager`](application/notificationmanager.md) <small>read-only</small> | Local notifications |
+| [`connectivityManager`](application/connectivitymanager.md) <small>read-only</small> | Network connectivity status and capabilities |
 | [`nativeModules`](application/nativemodules.md) <small>read-only</small> | The app's own native modules and third-party ones |
 
 ## Instance methods
@@ -71,6 +73,7 @@ It also inherits [`addEventListener()`](event-target/addeventlistener.md), [`rem
 | Method | Description |
 | --- | --- |
 | [`openURL()`](application/openurl.md) | Hands a URL to the system to open |
+| [`openSettings()`](application/opensettings.md) | Opens the system's app details settings page for this app |
 | [`checkSelfPermission()`](application/checkselfpermission.md) | Whether the App has a permission right now |
 
 ## Events
@@ -83,6 +86,8 @@ Activities:
 | --- | --- |
 | [`activitycreate`](application/activitycreate-event.md) | The system has created an activity and hasn't drawn the first frame yet. The interface code goes here |
 | [`activitydestroy`](application/activitydestroy-event.md) | The system is about to destroy an activity |
+| [`foreground`](application/foreground-event.md) | The app moved to the foreground (first visible activity) |
+| [`background`](application/background-event.md) | The app moved to the background (last activity stopped, excluding configuration-change recreation) |
 
 System notifications:
 

@@ -203,6 +203,8 @@ Autofill (how services such as password managers recognize a form):
 | [`animate()`](view/animate.md) | Animates several properties to new values; returns a `Promise` |
 | [`focus()`](view/focus.md) | Takes focus |
 | [`blur()`](view/blur.md) | Gives up focus |
+| [`findFocus()`](view/findfocus.md) | Finds the focused JS view in this view's subtree |
+| [`requestDisallowInterceptTouchEvent()`](view/requestdisallowintercepttouchevent.md) | Dynamically asks ancestors whether to stop intercepting the ongoing gesture |
 | [`canScroll()`](view/canscroll.md) | Whether it can still scroll in a direction |
 | [`performClick()`](view/performclick.md) | Taps it from code |
 | [`performLongClick()`](view/performlongclick.md) | Long-presses it from code |

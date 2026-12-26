@@ -30,6 +30,7 @@ type UITextContentType =
   | 'newPassword' | 'nickname' | 'oneTimeCode' | 'organizationName' | 'password'
   | 'postalCode' | 'shipmentTrackingNumber' | 'streetAddressLine1'
   | 'streetAddressLine2' | 'sublocality' | 'telephoneNumber' | 'url' | 'username';
+
 declare class UITextBeforeInputEvent extends Event {
   constructor(type: string, init?: EventInit & Partial<Pick<UITextBeforeInputEvent, 'range' | 'replacementString'>>);
   readonly range: NSRange;
@@ -43,6 +44,7 @@ declare class UITextViewLinkClickEvent extends Event {
 interface UIScrollViewEventMap extends UIViewEventMap {
   'scroll': Event;
   'dragbegin': Event;
+  /** Synchronous field answer (`targetContentOffset` on `UIScrollViewDelegate#scrollViewWillEndDragging:withVelocity:targetContentOffset:`). */
   'beforedragend': UIScrollViewDragEndEvent;
   'dragend': Event;
   'deceleratebegin': Event;
@@ -59,16 +61,25 @@ interface UITextViewEventMap extends UIScrollViewEventMap {
   'blur': Event;
   'input': Event;
   'selectionchange': Event;
+  /** Cancelable via `preventDefault()` (`UITextViewDelegate#textViewShouldBeginEditing:` -> `returnFalse`). */
   'beforefocus': Event;
+  /** Cancelable via `preventDefault()` (`UITextViewDelegate#textViewShouldEndEditing:` -> `returnFalse`). */
   'beforeblur': Event;
+  /** Cancelable via `preventDefault()` (`UITextViewDelegate#textView:shouldChangeTextInRange:replacementText:` -> `returnFalse`). */
   'beforeinput': UITextBeforeInputEvent;
+  /** Cancelable via `preventDefault()` (`UITextViewDelegate#textView:primaryActionForTextItem:defaultAction:` -> `returnNil`). */
   'linkclick': UITextViewLinkClickEvent;
 }
 interface UITextFieldEventMap extends UIControlEventMap {
+  /** Cancelable via `preventDefault()` (`UITextFieldDelegate#textFieldShouldBeginEditing:` -> `returnFalse`). */
   'beforefocus': Event;
+  /** Cancelable via `preventDefault()` (`UITextFieldDelegate#textFieldShouldEndEditing:` -> `returnFalse`). */
   'beforeblur': Event;
+  /** Cancelable via `preventDefault()` (`UITextFieldDelegate#textField:shouldChangeCharactersInRange:replacementString:` -> `returnFalse`). */
   'beforeinput': UITextBeforeInputEvent;
+  /** Cancelable via `preventDefault()` (`UITextFieldDelegate#textFieldShouldClear:` -> `returnFalse`). */
   'beforeclear': Event;
+  /** Cancelable via `preventDefault()` (`UITextFieldDelegate#textFieldShouldReturn:` -> `returnFalse`). */
   'beforereturn': Event;
   'selectionchange': Event;
 }

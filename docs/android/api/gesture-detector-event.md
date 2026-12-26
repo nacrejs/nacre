@@ -35,7 +35,7 @@ native: android.view.GestureDetector.OnGestureListener
 
 [`pan`](gesture-detector/pan-event.md) 是子类 `GestureDetectorPanEvent`，[`fling`](gesture-detector/fling-event.md) 是子类 `GestureDetectorFlingEvent`，它们也是 `GestureDetectorEvent` 的实例。
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 示例
 

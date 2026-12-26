@@ -106,52 +106,59 @@
       ]
     }
   },
-  "preambleDts": [
-    "type UIBarStyle = 'default' | 'black';",
-    "type UISearchBarStyle = 'default' | 'prominent' | 'minimal';",
-    "type UISearchBarEventType =",
-    "  | 'focus' | 'blur' | 'input' | 'search' | 'cancel'",
-    "  | 'bookmarkclick' | 'resultslistclick' | 'scopechange';",
-    "interface UISearchBarEventMap extends UIViewEventMap {",
-    "  'focus': Event;",
-    "  'blur': Event;",
-    "  'input': Event;",
-    "  'search': Event;",
-    "  'cancel': Event;",
-    "  'bookmarkclick': Event;",
-    "  'resultslistclick': Event;",
-    "  'scopechange': Event;",
-    "}",
-    "interface UIBarButtonItemEventMap {",
-    "  'click': Event;",
-    "}",
-    "declare class UINavigationControllerEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UINavigationControllerEvent, 'viewController'>>);",
-    "  readonly viewController: UIViewController | null;",
-    "}",
-    "interface UINavigationControllerEventMap extends UIViewControllerEventMap {",
-    "  'beforeshow': UINavigationControllerEvent;",
-    "  'show': UINavigationControllerEvent;",
-    "}",
-    "declare class UITabBarControllerEvent extends Event {",
-    "  constructor(type: string, init?: EventInit & Partial<Pick<UITabBarControllerEvent, 'viewController'>>);",
-    "  readonly viewController: UIViewController | null;",
-    "}",
-    "interface UITabBarControllerEventMap extends UIViewControllerEventMap {",
-    "  'tabselect': UITabBarControllerEvent;",
-    "}"
-  ],
+  "eventClasses": {
+    "UINavigationControllerEvent": {
+      "fields": {
+        "viewController": "UIViewController | null"
+      }
+    },
+    "UITabBarControllerEvent": {
+      "fields": {
+        "viewController": "UIViewController | null"
+      }
+    }
+  },
+  "events": {
+    "UISearchBar": {
+      "extends": "UIViewEventMap",
+      "typeAlias": "UISearchBarEventType",
+      "types": {
+        "focus": { "dispatch": "async" },
+        "blur": { "dispatch": "async" },
+        "input": { "dispatch": "async" },
+        "search": { "dispatch": "async" },
+        "cancel": { "dispatch": "async" },
+        "bookmarkclick": { "dispatch": "async" },
+        "resultslistclick": { "dispatch": "async" },
+        "scopechange": { "dispatch": "async" }
+      }
+    },
+    "UIBarButtonItem": {
+      "types": {
+        "click": { "dispatch": "async" }
+      }
+    },
+    "UINavigationController": {
+      "extends": "UIViewControllerEventMap",
+      "types": {
+        "beforeshow": { "event": "UINavigationControllerEvent", "dispatch": "async" },
+        "show": { "event": "UINavigationControllerEvent", "dispatch": "async" }
+      }
+    },
+    "UITabBarController": {
+      "extends": "UIViewControllerEventMap",
+      "types": {
+        "tabselect": { "event": "UITabBarControllerEvent", "dispatch": "async" }
+      }
+    }
+  },
   "extraDts": {
     "UIBarButtonItem": [
       "constructor(options?: { title?: string | null; image?: UIImage | null; style?: UIBarButtonItemStyle; isEnabled?: boolean; customView?: UIView | null });",
       "style: UIBarButtonItemStyle;",
       "static systemItem(item: UIBarButtonSystemItem): UIBarButtonItem;",
       "static flexibleSpace(): UIBarButtonItem;",
-      "static fixedSpace(width: number): UIBarButtonItem;",
-      "addEventListener<K extends keyof UIBarButtonItemEventMap>(type: K, callback: ((event: UIBarButtonItemEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UIBarButtonItemEventMap>(type: K, callback: ((event: UIBarButtonItemEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "static fixedSpace(width: number): UIBarButtonItem;"
     ],
     "UINavigationItem": [
       "get leftBarButtonItems(): readonly UIBarButtonItem[];",
@@ -173,11 +180,7 @@
       "setNavigationBarHidden(hidden: boolean, options?: { animated?: boolean }): void;",
       "setToolbarHidden(hidden: boolean, options?: { animated?: boolean }): void;",
       "showViewController(viewController: UIViewController, options?: { sender?: NSObject | null }): void;",
-      "keepsInteractivePopGestureWhenBarHidden: boolean;",
-      "addEventListener<K extends keyof UINavigationControllerEventMap>(type: K, callback: ((event: UINavigationControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UINavigationControllerEventMap>(type: K, callback: ((event: UINavigationControllerEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "keepsInteractivePopGestureWhenBarHidden: boolean;"
     ],
     "UITabBarItem": [
       "constructor(options?: { title?: string | null; image?: UIImage | null; selectedImage?: UIImage | null; tag?: number; badgeValue?: string | null; badgeColor?: UIColor | null });"
@@ -188,11 +191,7 @@
       "set viewControllers(value: readonly UIViewController[] | null);",
       "selectedViewController: UIViewController | null;",
       "selectedIndex: number;",
-      "setViewControllers(viewControllers: readonly UIViewController[] | null, options?: { animated?: boolean }): void;",
-      "addEventListener<K extends keyof UITabBarControllerEventMap>(type: K, callback: ((event: UITabBarControllerEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UITabBarControllerEventMap>(type: K, callback: ((event: UITabBarControllerEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "setViewControllers(viewControllers: readonly UIViewController[] | null, options?: { animated?: boolean }): void;"
     ],
     "UIToolbar": [
       "get items(): readonly UIBarButtonItem[];",
@@ -206,11 +205,7 @@
       "readonly searchTextField: UITextField;",
       "inputAccessoryView: UIView | null;",
       "keyboardAppearance: UIKeyboardAppearance;",
-      "textContentType: UITextContentType | null;",
-      "addEventListener<K extends keyof UISearchBarEventMap>(type: K, callback: ((event: UISearchBarEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;",
-      "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
-      "removeEventListener<K extends keyof UISearchBarEventMap>(type: K, callback: ((event: UISearchBarEventMap[K]) => void) | null): void;",
-      "removeEventListener(type: string, callback: EventListener | null): void;"
+      "textContentType: UITextContentType | null;"
     ]
   }
 }

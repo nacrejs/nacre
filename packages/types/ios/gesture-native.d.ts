@@ -7,6 +7,7 @@ type UIScrollTypeMask = 'discrete' | 'continuous';
 type UISwipeGestureRecognizerDirection = 'right' | 'left' | 'up' | 'down';
 
 type UIRectEdge = 'top' | 'left' | 'bottom' | 'right';
+
 declare class UIGestureRecognizerEvent extends Event {
   constructor(type: string, init?: EventInit & Partial<Pick<UIGestureRecognizerEvent, 'location' | 'numberOfTouches'>>);
   readonly location: CGPoint | null;
@@ -28,6 +29,7 @@ declare class UIRotationGestureRecognizerEvent extends UIGestureRecognizerEvent 
   readonly velocity: number;
 }
 interface UIGestureRecognizerEventMap {
+  /** Cancelable via `preventDefault()` (`UIGestureRecognizerDelegate#gestureRecognizerShouldBegin:` -> `returnFalse`). */
   'beforebegin': UIGestureRecognizerEvent;
   'began': UIGestureRecognizerEvent;
   'changed': UIGestureRecognizerEvent;

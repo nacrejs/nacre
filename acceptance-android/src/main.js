@@ -85,6 +85,7 @@ import { stepAccessibility, stepAccessibilityTalkBack } from './steps/accessibil
 import { stepWindow } from './steps/window.js';
 import { stepInsetsControl } from './steps/insets-control.js';
 import { stepBuild } from './steps/build.js';
+import { stepConnectivity } from './steps/connectivity.js';
 import { stepClipboard } from './steps/clipboard.js';
 import { stepTextLayout } from './steps/text-layout.js';
 import { stepViewExtras } from './steps/view-extras.js';
@@ -308,6 +309,8 @@ Promise.allSettled([sliceDone, networkDone]).then(async () => {
   await runAsync('stepAndroidPush', () => stepAndroidPush(ctx));
   // Device information: no UI; compares with the phone's system properties through the test server
   await runAsync('stepBuild', () => stepBuild(ctx));
+  // Network connectivity: ConnectivityManager + NetworkCapabilities
+  await runAsync('stepConnectivity', () => stepConnectivity(ctx));
   // The clipboard: reading it needs the App to have focus, so it runs while the activity is in the
   // foreground; puts back what was on the clipboard at the end
   await runAsync('stepClipboard', () => stepClipboard(ctx));

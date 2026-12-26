@@ -33,7 +33,7 @@ status: partial
 
 ## 事件
 
-事件对象都是 [`ScaleGestureEvent`](scale-gesture-event.md)。都在下一轮派发，不能取消。
+事件对象都是 [`ScaleGestureEvent`](scale-gesture-event.md)。都在识别缩放时同步派发且可以取消：调用 `e.preventDefault()` 会取消宿主视图这次手势的默认按压态与 `click`。
 
 | 事件 | 什么时候派发 |
 | --- | --- |
@@ -95,7 +95,7 @@ application.addEventListener('activitycreate', (e) => {
 | `setQuickScaleEnabled()` / `isQuickScaleEnabled()` | `isQuickScaleEnabled` |
 | `setStylusScaleEnabled()` / `isStylusScaleEnabled()` | `isStylusScaleEnabled` |
 
-Java 的 `onScaleBegin`、`onScale` 要返回布尔值；这里的事件在下一轮派发，不返回值，每一步的 `scaleFactor` 都相对上一步。
+Java 的 `onScaleBegin`、`onScale` 要返回布尔值；这里的事件同步派发，调用 `preventDefault()` 可取消宿主视图本次默认按压与点击，每一步的 `scaleFactor` 都相对上一步。
 
 ## 参见
 

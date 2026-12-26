@@ -763,6 +763,7 @@
     }
   }
   defineNativeClass('RecyclerView', RecyclerView);
+  ctx.enableTouchIntercept(RecyclerView);
 
   function positionArg(list, position, what) {
     const at = toInteger(position, what);

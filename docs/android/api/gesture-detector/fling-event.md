@@ -29,13 +29,13 @@ detector.addEventListener('fling', (event) => { })
 
 抬起时的速度，dp/秒，往右、往下是正。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 手指抬起时，速度超过 [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md)（Pixel 6 上约 50 dp/秒）才派发。慢慢拖完再抬起，不派发。
 - 一段手势最多派发一次，是这段手势里识别器的最后一个事件。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 在 Pixel 6（Android 17）上，305 毫秒往右滑过 300 像素，`velocityX` 是 380.9 dp/秒；同一段触摸交给 [`VelocityTracker`](../velocity-tracker.md) 算出 381.3 dp/秒。
 

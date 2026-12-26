@@ -33,7 +33,7 @@ Creates a detector that isn't attached to any view yet.
 
 ## Events
 
-The event objects are all [`ScaleGestureEvent`](scale-gesture-event.md). All are dispatched on the next turn and can't be canceled.
+The event objects are all [`ScaleGestureEvent`](scale-gesture-event.md). All are dispatched synchronously and are cancelable: calling `e.preventDefault()` cancels the host view's default pressed state and `click` for the ongoing gesture.
 
 | Event | When it is dispatched |
 | --- | --- |
@@ -95,7 +95,7 @@ application.addEventListener('activitycreate', (e) => {
 | `setQuickScaleEnabled()` / `isQuickScaleEnabled()` | `isQuickScaleEnabled` |
 | `setStylusScaleEnabled()` / `isStylusScaleEnabled()` | `isStylusScaleEnabled` |
 
-Java's `onScaleBegin` and `onScale` must return a boolean; here the events are dispatched on the next turn and return no value, and each step's `scaleFactor` is relative to the previous step.
+Java's `onScaleBegin` and `onScale` must return a boolean; here the events are dispatched synchronously, calling `preventDefault()` cancels the host view's default press and click, and each step's `scaleFactor` is relative to the previous step.
 
 ## See also
 

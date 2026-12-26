@@ -63,6 +63,7 @@ status: partial
 | [`screenBrightness`](activity/screenbrightness.md) | 页面在前台时的屏幕亮度，0–1；`null` 跟着系统 |
 | [`isInMultiWindowMode`](activity/isinmultiwindowmode.md) <small>只读</small> | 现在是不是在分屏（或别的多窗口模式）里 |
 | [`hasWindowFocus`](activity/haswindowfocus.md) <small>只读</small> | 窗口有没有输入焦点：拉下通知栏时是 `false` |
+| [`currentFocus`](activity/currentfocus.md) <small>只读</small> | 这个页面里当前拿到焦点的 JS 视图，没有时是 `null` |
 | [`volumeControlStream`](activity/volumecontrolstream.md) | 页面在前台时音量键调哪一种声音，默认 `null`（由系统决定） |
 | [`recentsScreenshotEnabled`](activity/recentsscreenshotenabled.md) | 「最近使用的应用」里显示不显示页面的截图，默认 `true`。Android 13 起才有 |
 | [`windowInsetsController`](activity/windowinsetscontroller.md) <small>只读</small> | 藏起、显示系统栏，设栏上图标的深浅，一个 [`WindowInsetsController`](window-insets-controller.md) |

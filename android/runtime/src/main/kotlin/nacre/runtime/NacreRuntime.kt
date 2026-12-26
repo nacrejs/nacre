@@ -73,7 +73,12 @@ class NacreRuntime private constructor(
             return nativeEmitObjectEventJsonNow(handle, bridge.intern(target), bridge.className(target), type,
                                                 json.toByteArray(Charsets.UTF_8), eventClass, cancelable)
         }
-    }, extensionFactories)
+    }, extensionFactories) {
+        onMain {
+            nativeNotifyMemoryPressure(handle)
+            bridge.sweep()
+        }
+    }
 
     // The engine's wakeups and posted tasks all go on this main-thread Handler, in the same queue
     // as other main-thread messages, so the order is deterministic (iOS uses the main queue, for
@@ -234,6 +239,7 @@ class NacreRuntime private constructor(
         @JvmStatic private external fun nativeFireDueTimers(handle: Long)
         @JvmStatic private external fun nativeRunTask(handle: Long, id: Long)
         @JvmStatic private external fun nativeRunIdleTasks(handle: Long, seconds: Double)
+        @JvmStatic private external fun nativeNotifyMemoryPressure(handle: Long)
         @JvmStatic private external fun nativeEmitObjectEvent(handle: Long, id: Long, className: String, type: String)
         @JvmStatic private external fun nativeEmitObjectEventJson(
             handle: Long, id: Long, className: String, type: String, json: ByteArray, eventClass: String)

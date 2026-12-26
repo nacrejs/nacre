@@ -33,6 +33,7 @@ internal class NativeBridge(
     // the spot)
     private val emitter: Emitter,
     extensionFactories: List<(DomainHost) -> Domain> = emptyList(),
+    private val onMemoryPressure: () -> Unit = {},
 ) {
     // Where events go out. Implemented in NacreRuntime: posted to the next turn on the main thread,
     // then handed to the engine
@@ -133,7 +134,7 @@ internal class NativeBridge(
     // ---- Domains ----
 
     private val domains: List<Domain> = run {
-        val domainHost = DomainHost(app, settle, emitter)
+        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure)
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
     }
 

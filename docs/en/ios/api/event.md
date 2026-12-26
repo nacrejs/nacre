@@ -95,13 +95,10 @@ The subclasses and the events that use them:
 | [`CAAnimationEvent`](ca-animation-event.md) | `stop` of `CAAnimation` |
 | [`CADisplayLinkEvent`](ca-display-link-event.md) | `tick` of `CADisplayLink` |
 | **Web pages** | |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | `will-navigate` |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | `did-navigate` |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | `did-fail-load` |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | `ipc-message` |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | `preload-error` |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | `page-title-updated` |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | `console-message` |
+| [`WKScriptMessageEvent`](wk-script-message-event.md) | `scriptmessage` of `WKUserContentController` |
+| [`WKNavigationActionEvent`](wk-navigation-action-event.md) | `beforenavigate` and `createwebview` of `WKWebView` |
+| [`WKNavigationCommitEvent`](wk-navigation-commit-event.md) | `commit` of `WKWebView` |
+| [`WKNavigationFailEvent`](wk-navigation-fail-event.md) | `fail` of `WKWebView` |
 | **Capability packages** | |
 | [`AVCaptureMetadataOutputDetectEvent`](av-capture-metadata-output-detect-event.md) | `detect` of `AVCaptureMetadataOutput` |
 | [`AVCaptureSessionInterruptEvent`](av-capture-session-interrupt-event.md) | `interrupt` of `AVCaptureSession` |

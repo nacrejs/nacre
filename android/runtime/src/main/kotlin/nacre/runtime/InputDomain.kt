@@ -11,6 +11,7 @@
 // 38-input.js, not API.
 package nacre.runtime
 
+import android.app.Activity
 import android.content.Context
 import android.text.InputType
 import android.view.KeyEvent
@@ -26,6 +27,7 @@ import java.util.WeakHashMap
 internal class InputDomain(host: DomainHost) : Domain(host) {
 
     override val classes: Map<Class<*>, String> = mapOf(
+        Activity::class.java to "Activity",
         View::class.java to "View",
         EditText::class.java to "EditText",
     )
@@ -244,6 +246,12 @@ internal class InputDomain(host: DomainHost) : Domain(host) {
             else -> return null
         }
         return "null"
+    }
+
+    override fun callObject(target: Any, name: String, args: List<*>, objects: List<Any?>): Any? = when {
+        target is Activity && name == "@currentFocus" -> target.currentFocus
+        target is View && name == "findFocus" -> target.findFocus()
+        else -> NOT_MINE
     }
 
     // ---- Events ----

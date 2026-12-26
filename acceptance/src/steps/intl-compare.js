@@ -53,7 +53,7 @@ export const comparisonsDone = () => queue;
  *        but assert it equals expected (the ones deliberately not supported)
  */
 export function compareWithWebPage({ assert, host, status, name, casesFn, classify, after }) {
-  const web = new WebView();
+  const web = new WKWebView();
   web.frame = new CGRect(0, 0, 4, 4);
   web.isHidden = true;
   host.addSubview(web);
@@ -70,7 +70,11 @@ export function compareWithWebPage({ assert, host, status, name, casesFn, classi
     await whenQuiet();
     // Web page side: the whole table runs at once in the web page (that's another process, so it
     // doesn't take our thread)
-    await web.webContents.loadURL('about:blank');
+    await new Promise((resolve) => {
+      const done = () => { web.removeEventListener('finish', done); resolve(undefined); };
+      web.addEventListener('finish', done);
+      web.loadRequest('about:blank');
+    });
     // We deliberately don't follow the web page on the default locale (see the note on loc() in the
     // case table): hand the default locale the runtime got over to the web page, and the cases that
     // depend on the default locale use it there instead
@@ -84,8 +88,7 @@ export function compareWithWebPage({ assert, host, status, name, casesFn, classi
       '  for (var i = 0; i < cases.length; i++) out.push(run(cases[i][1]));' +
       '  return out;' +
       '})()';
-    const theirs = /** @type {string[]} */ (await web.webContents.executeJavaScript(source));
-    web.webContents.close();
+    const theirs = /** @type {string[]} */ (await web.evaluateJavaScript(source));
     web.removeFromSuperview();
 
     // Runtime side: the same table, run in time slices

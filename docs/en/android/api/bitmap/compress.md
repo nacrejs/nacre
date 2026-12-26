@@ -29,9 +29,9 @@ The file format, required:
 
 **`options.quality`** <small>optional</small>
 
-A number from 0 to 1: how much detail a lossy format keeps. The larger it is, the closer to the original and the larger the file. Defaults to 0.92.
+An integer from 0 to 100 (decimal values are truncated toward zero): how much detail a lossy format keeps. The larger it is, the closer to the original and the larger the file. Defaults to `92`.
 
-It only affects `'jpeg'` and `'webpLossy'`. `'png'` and `'webpLossless'` ignore it: `'png'` gives the same file whatever is written, and `'webpLossless'` always encodes at the setting that gives the smallest file. When written, it must still be between 0 and 1, or the call is rejected just the same.
+It only affects `'jpeg'` and `'webpLossy'`. `'png'` and `'webpLossless'` ignore it: `'png'` gives the same file whatever is written, and `'webpLossless'` always encodes at the setting that gives the smallest file. When written, it must still be between 0 and 100, or the call is rejected just the same.
 
 ### Return value
 
@@ -53,7 +53,7 @@ Nothing is thrown on the spot. In the cases below the `Promise` is rejected, and
 
 **`RangeError`**
 
-- `quality` is not between 0 and 1: `quality: expected a number between 0 and 1, got 1.5`.
+- `quality` is not between 0 and 100: `quality: expected an integer between 0 and 100, got 101`.
 - There isn't enough memory: `message` starts with `out of memory`, without the first half above.
 
 **`DOMException` (`InvalidStateError`)**
@@ -87,7 +87,7 @@ console.log(back.width, back.height, back.getPixel(0, 0), back.getPixel(39, 0));
 ```js
 const canvas = Bitmap.createBitmap({ width: 64, height: 64 });
 canvas.eraseColor('#3366cc');
-const jpeg = await canvas.compress({ format: 'jpeg', quality: 0.8 });
+const jpeg = await canvas.compress({ format: 'jpeg', quality: 80 });
 const fs = application.fileSystem;
 await fs.writeBytes(fs.files + '/blue.jpg', jpeg);
 console.log(jpeg.type);
@@ -102,7 +102,7 @@ console.log(jpeg.type);
 - Java writes the file into an `OutputStream` the caller provides and returns whether it succeeded; here the `Promise` fulfills with a `Blob`, and is rejected with `EncodingError` on failure.
 - Java encodes synchronously on the calling thread; here it encodes in the background and returns a `Promise`.
 - `format` and `quality` are written as an options object, and `quality` can be left out.
-- Java's `quality` is an integer from 0 to 100; here it is a number from 0 to 1, multiplied by 100 and rounded before it is handed to Java. `'webpLossless'` always hands over 100.
+- Java's `quality` is an integer from 0 to 100; here it is also an integer from 0 to 100 (default `92`; decimal values are truncated toward zero). `'webpLossless'` always hands over 100.
 - `Bitmap.CompressFormat.JPEG` is written `'jpeg'`, `PNG` is `'png'`, `WEBP_LOSSY` is `'webpLossy'`, and `WEBP_LOSSLESS` is `'webpLossless'`.
 
 ## See also

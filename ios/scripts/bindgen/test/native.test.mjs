@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { before, test } from 'node:test';
 import { extract } from '../extract.mjs';
-import { generateNative } from '../native.mjs';
+import { generateNative, validateEventsSpec } from '../native.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(DIR, '..', '..', '..', '..');
@@ -183,4 +183,189 @@ test('generated .d.ts enforces undefined checking via tsc for members/classes ne
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('events and eventClasses generate Event subclasses, EventMap JSDoc, and listeners', () => {
+  const res = generateNative({
+    api,
+    domain: 'native-events',
+    classes: ['LegacyBox'],
+    hand: HAND,
+    deploymentTarget: '18.0',
+    sdkMaxVersion: '26.6',
+    include: { LegacyBox: ['isHidden'] },
+    eventClasses: {
+      LegacyBoxBaseEvent: {
+        fields: { detail: 'string' },
+      },
+      LegacyBoxBeforeInputEvent: {
+        extends: 'LegacyBoxBaseEvent',
+        fields: { range: 'NSRange' },
+      },
+      LegacyBoxRequiredEvent: {
+        requiredInit: true,
+        fields: { position: "'start' | 'end'" },
+      },
+    },
+    events: {
+      LegacyBox: {
+        typeAlias: 'LegacyBoxEventType',
+        typeAliasOmit: ['change'],
+        types: {
+          change: { dispatch: 'async' },
+          layout: { dispatch: 'sync-now' },
+          beforeinput: {
+            event: 'LegacyBoxBeforeInputEvent',
+            dispatch: 'sync-cancel',
+            delegate: 'LegacyBoxDelegate#boxShouldChange:',
+            onPrevent: 'returnFalse',
+          },
+          linkclick: {
+            event: 'LegacyBoxRequiredEvent',
+            dispatch: 'sync-cancel',
+            delegate: 'LegacyBoxDelegate#boxActionForLink:',
+            onPrevent: 'returnNil',
+          },
+          beforedragend: {
+            dispatch: 'sync-answer',
+            delegate: 'LegacyBoxDelegate#boxWillEndDragging:',
+            answerField: 'targetOffset',
+          },
+        },
+      },
+    },
+  });
+
+  const dts = res.files['packages/types/ios/native-events.d.ts'];
+  assert.match(dts, /declare class LegacyBoxBaseEvent extends Event \{\s*constructor\(type: string, init\?: EventInit & Partial<Pick<LegacyBoxBaseEvent, 'detail'>>\);\s*readonly detail: string;\s*\}/);
+  assert.match(dts, /declare class LegacyBoxBeforeInputEvent extends LegacyBoxBaseEvent \{\s*constructor\(type: string, init\?: EventInit & Partial<Pick<LegacyBoxBeforeInputEvent, 'detail' \| 'range'>>\);\s*readonly range: NSRange;\s*\}/);
+  assert.match(dts, /declare class LegacyBoxRequiredEvent extends Event \{\s*constructor\(type: string, init: EventInit & \{ position: 'start' \| 'end' \}\);\s*readonly position: 'start' \| 'end';\s*\}/);
+  assert.match(dts, /type LegacyBoxEventType = 'layout' \| 'beforeinput' \| 'linkclick' \| 'beforedragend';/);
+  assert.match(dts, /interface LegacyBoxEventMap \{/);
+  assert.match(dts, /Cancelable via `preventDefault\(\)` \(`LegacyBoxDelegate#boxShouldChange:` -> `returnFalse`\)/);
+  assert.match(dts, /'beforeinput': LegacyBoxBeforeInputEvent;/);
+  assert.match(dts, /Cancelable via `preventDefault\(\)` \(`LegacyBoxDelegate#boxActionForLink:` -> `returnNil`\)/);
+  assert.match(dts, /Synchronous field answer \(`targetOffset` on `LegacyBoxDelegate#boxWillEndDragging:`\)/);
+  assert.match(dts, /Synchronous frame-level notification; not cancelable\./);
+  assert.match(dts, /addEventListener<K extends keyof LegacyBoxEventMap>\(type: K, callback: \(\(event: LegacyBoxEventMap\[K\]\) => void\) \| null, options\?: AddEventListenerOptions\): void;/);
+  assert.match(dts, /addEventListener\(type: string, callback: EventListener \| null, options\?: AddEventListenerOptions\): void;/);
+  assert.match(dts, /removeEventListener<K extends keyof LegacyBoxEventMap>\(type: K, callback: \(\(event: LegacyBoxEventMap\[K\]\) => void\) \| null\): void;/);
+});
+
+test('events schema validates dispatch, onPrevent, answerField, and externalMap contracts', () => {
+  const baseArgs = {
+    api,
+    domain: 'native-events-check',
+    classes: ['LegacyBox'],
+    hand: HAND,
+    include: { LegacyBox: ['isHidden'] },
+  };
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      LegacyBox: {
+        types: { bad: { dispatch: 'unknown' } },
+      },
+    },
+  }), /dispatch/);
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      LegacyBox: {
+        types: {
+          beforebegin: { dispatch: 'sync-cancel', delegate: 'BoxDelegate#shouldBegin:' },
+        },
+      },
+    },
+  }), /onPrevent/);
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      LegacyBox: {
+        types: {
+          beforebegin: {
+            dispatch: 'sync-cancel',
+            delegate: 'BoxDelegate#shouldBegin:',
+            onPrevent: 'invalidPolicy',
+          },
+        },
+      },
+    },
+  }), /onPrevent/);
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      LegacyBox: {
+        types: {
+          beforedragend: {
+            dispatch: 'sync-answer',
+            delegate: 'BoxDelegate#willEndDragging:',
+          },
+        },
+      },
+    },
+  }), /answerField/);
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      UnknownClass: {
+        types: { click: { dispatch: 'async' } },
+      },
+    },
+  }), /UnknownClass/);
+  assert.throws(() => generateNative({
+    ...baseArgs,
+    events: {
+      LegacyBox: {
+        types: {
+          click: { dispatch: 'async', onPrevent: 'returnFalse' },
+        },
+      },
+    },
+  }), /onPrevent/);
+});
+
+test('all domain manifests pass events schema validation and support externalMap / untypedOverload', () => {
+  const res = generateNative({
+    api,
+    domain: 'native-events-ext',
+    classes: ['LegacyBox', 'UIColor'],
+    hand: HAND,
+    include: { LegacyBox: ['isHidden'], UIColor: ['redColor'] },
+    events: {
+      LegacyBox: { externalMap: true },
+      UIColor: {
+        untypedOverload: false,
+        types: { change: { dispatch: 'async' } },
+      },
+    },
+  });
+  const dts = res.files['packages/types/ios/native-events-ext.d.ts'];
+  assert.doesNotMatch(dts, /interface LegacyBoxEventMap/);
+  assert.match(dts, /addEventListener<K extends keyof LegacyBoxEventMap>/);
+  const colorBlock = dts.slice(dts.indexOf('declare class UIColor'));
+  assert.match(colorBlock, /addEventListener<K extends keyof UIColorEventMap>/);
+  assert.doesNotMatch(colorBlock, /addEventListener\(type: string, callback: EventListener/);
+
+  const domainsDir = path.join(DIR, '..', 'domains');
+  const domainFiles = fs.readdirSync(domainsDir).filter((f) => f.endsWith('.json')).sort();
+  assert.ok(domainFiles.length > 0);
+  let totalEvents = 0;
+  let syncCancelCount = 0;
+  for (const file of domainFiles) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(domainsDir, file), 'utf8'));
+    const validated = validateEventsSpec(
+      manifest.classes || [],
+      manifest.events || {},
+      manifest.eventClasses || {},
+    );
+    for (const evGroup of validated.events.values()) {
+      for (const ev of evGroup.types.values()) {
+        totalEvents++;
+        if (ev.dispatch === 'sync-cancel') syncCancelCount++;
+      }
+    }
+  }
+  assert.ok(totalEvents > 0);
+  assert.equal(syncCancelCount, 11);
 });
