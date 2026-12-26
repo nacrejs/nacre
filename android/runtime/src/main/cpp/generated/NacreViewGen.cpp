@@ -163,6 +163,30 @@ static void View_View_isClickable_Set(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_View_clipToOutline_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "clipToOutline");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getClipToOutline", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_clipToOutline_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "clipToOutline");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setClipToOutline", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_elevation_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "elevation");
   if (!self) return;
@@ -952,6 +976,7 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.properties.push_back({"alpha", View_View_alpha_Get, View_View_alpha_Set, nullptr});
   d.properties.push_back({"bottom", View_View_bottom_Get, View_View_bottom_Set, nullptr});
   d.properties.push_back({"isClickable", View_View_isClickable_Get, View_View_isClickable_Set, nullptr});
+  d.properties.push_back({"clipToOutline", View_View_clipToOutline_Get, View_View_clipToOutline_Set, nullptr});
   d.properties.push_back({"elevation", View_View_elevation_Get, View_View_elevation_Set, nullptr});
   d.properties.push_back({"isEnabled", View_View_isEnabled_Get, View_View_isEnabled_Set, nullptr});
   d.properties.push_back({"isFocusable", View_View_isFocusable_Get, nullptr, nullptr});

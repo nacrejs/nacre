@@ -25,6 +25,9 @@
 -keep class nacre.runtime.TouchInterceptable {
     <methods>;
 }
+-keep class nacre.runtime.DrawingHelper {
+    public static <methods>;
+}
 
 # The native methods: C++ exports them as Java_nacre_runtime_NacreRuntime_*, so the class name and
 # the method names must stay.

@@ -16,6 +16,7 @@
 
 #include "Engine.h"
 #include "NacreAndroidBinding.h"
+#include "NacreDrawingHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -921,6 +922,8 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   Runtime* runtime = FromHandle(handle);
   if (!runtime || !runtime->engine) return;
   RegisterViewGen(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterDrawingGen(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterDrawingHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

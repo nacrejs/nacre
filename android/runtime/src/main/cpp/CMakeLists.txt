@@ -26,7 +26,9 @@ set_target_properties(v8_monolith PROPERTIES IMPORTED_LOCATION "${V8_LIB}")
 
 add_library(nacre SHARED
   NacreJni.cpp
+  NacreDrawingHelpers.cpp
   generated/NacreViewGen.cpp
+  generated/NacreDrawingGen.cpp
   "${CORE_ENGINE}/Engine.cpp"
   "${CORE_ENGINE}/TextCodec.cpp"
   "${CORE_ENGINE}/WebGlobals.cpp"

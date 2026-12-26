@@ -144,6 +144,7 @@ function runNative(args) {
     ownership: (manifest && manifest.ownership) || {},
     overrides,
     extraDts: (manifest && manifest.extraDts) || {},
+    extraEnums: (manifest && manifest.extraEnums) || [],
     preambleDts: (manifest && manifest.preambleDts) || [],
     imports: (manifest && manifest.imports) || [],
     events: (manifest && manifest.events) || {},

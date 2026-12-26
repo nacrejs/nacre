@@ -37,7 +37,7 @@ export const SAME_SIMPLE_NAME = {
   GetCredentialRequest: null,
   InputMethod: null, // accessibilityservice / view.inputmethod
   Interpolator: null, // graphics / view.animation
-  Matrix: null, // graphics / opengl
+  Matrix: 'android.graphics', // graphics / opengl
   MediaController: null, // media.session / widget
   Message: null, // crypto.hpke / os
   NetworkEvent: null, // app.admin / media.metrics

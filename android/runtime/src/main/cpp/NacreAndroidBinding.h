@@ -17,3 +17,4 @@ jstring NacreToJString(JNIEnv* env, const std::u16string& text);
 std::u16string NacreFromCharSequence(JNIEnv* env, jobject cs);
 
 void RegisterViewGen(nacre::Engine* engine, int sdk_int);
+void RegisterDrawingGen(nacre::Engine* engine, int sdk_int);

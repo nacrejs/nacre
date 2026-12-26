@@ -29,6 +29,7 @@
       "isFocusable",
       "isFocused",
       "isHapticFeedbackEnabled",
+      "clipToOutline",
       "alpha",
       "elevation",
       "translationX",

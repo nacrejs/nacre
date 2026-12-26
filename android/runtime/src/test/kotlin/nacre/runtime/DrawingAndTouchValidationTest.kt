@@ -42,12 +42,26 @@ class DrawingAndTouchValidationTest {
     }
 
     @Test
+    fun normalizeBitmapQualityUsesAndroidZeroToHundredIntegers() {
+        assertEquals(92, normalizeBitmapQuality(null))
+        assertEquals(92, normalizeBitmapQuality(92.8))
+        assertEquals(0, normalizeBitmapQuality(0))
+        assertEquals(100, normalizeBitmapQuality(100))
+        assertThrows(NacreRangeError::class.java) { normalizeBitmapQuality(-1) }
+        assertThrows(NacreRangeError::class.java) { normalizeBitmapQuality(101) }
+        assertThrows(NacreTypeError::class.java) { normalizeBitmapQuality(Double.NaN) }
+        assertThrows(NacreTypeError::class.java) { normalizeBitmapQuality(Double.POSITIVE_INFINITY) }
+        assertThrows(NacreTypeError::class.java) { normalizeBitmapQuality("90") }
+    }
+
+    @Test
     fun touchInterceptHandlerInvokesDirectlyWithoutGlobalMap() {
         val holder = object : TouchInterceptable {
+            override var touchInterceptMode: TouchInterceptMode = TouchInterceptMode.NONE
             override var touchInterceptHandler: TouchInterceptHandler? = null
         }
         assertNull(holder.touchInterceptHandler)
-        holder.touchInterceptHandler = TouchInterceptHandler { _, _, superIntercept -> !superIntercept }
-        assertEquals(true, holder.touchInterceptHandler != null)
+        holder.touchInterceptHandler = TouchInterceptHandler { _, superIntercept, _ -> !superIntercept }
+        assertEquals(true, holder.touchInterceptHandler?.shouldIntercept(null, false, 0))
     }
 }

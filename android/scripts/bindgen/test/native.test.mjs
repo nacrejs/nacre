@@ -255,3 +255,68 @@ test('validateEventsSpec rejects missing onPrevent on sync-cancel and invalid di
     },
   }), /dispatch/);
 });
+
+test('non-void setters preserve JNI return descriptor and extraEnums emit union types', () => {
+  const miniApi = {
+    classes: [
+      {
+        name: 'android.fixture.LevelBox',
+        simpleName: 'LevelBox',
+        outer: null,
+        super: null,
+        interfaces: [],
+        kind: 'class',
+        abstract: false,
+        since: 1,
+        constructors: [],
+        fields: [],
+        methods: [
+          {
+            name: 'getLevel',
+            static: false,
+            deprecated: null,
+            since: 1,
+            params: [],
+            returns: { type: 'int' },
+          },
+          {
+            name: 'setLevel',
+            static: false,
+            deprecated: null,
+            since: 1,
+            params: [{ name: 'level', type: 'int' }],
+            returns: { type: 'boolean' },
+          },
+        ],
+      },
+      {
+        name: 'android.fixture.CompressFormat',
+        simpleName: 'CompressFormat',
+        outer: null,
+        super: 'java.lang.Enum',
+        interfaces: [],
+        kind: 'enum',
+        abstract: false,
+        since: 1,
+        enumConstants: ['JPEG', 'PNG'],
+        constructors: [],
+        fields: [],
+        methods: [],
+      },
+    ],
+  };
+  const out = generateNative({
+    api: miniApi,
+    domain: 'drawable-check',
+    classes: ['android.fixture.LevelBox'],
+    minSdk: 30,
+    include: { 'android.fixture.LevelBox': ['level'] },
+    ctor: { 'android.fixture.LevelBox': 'abstract' },
+    extraEnums: ['android.fixture.CompressFormat'],
+  });
+  const cpp = out.files['android/runtime/src/main/cpp/generated/NacreDrawableCheckGen.cpp'];
+  const dts = out.files['packages/types/android/drawable-check.d.ts'];
+  assert.match(cpp, /GetMethodID\(cls, "setLevel", "\(I\)Z"\)/);
+  assert.match(cpp, /CallBooleanMethod\(self, mid, arg0\)/);
+  assert.match(dts, /type CompressFormat = 'jpeg' \| 'png';/);
+});

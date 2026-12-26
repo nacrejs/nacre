@@ -22,6 +22,9 @@ import java.util.WeakHashMap
 // itself) JS gets an Error whose name is the exception's class name; see errorText
 internal class NacreTypeError(message: String) : RuntimeException(message)
 
+// Range errors (e.g. out-of-range numeric arguments): JS throws RangeError via errorText.
+internal class NacreRangeError(message: String) : RuntimeException(message)
+
 // The property write did not take effect, but it is not an error (an enum property got an unknown
 // value): JS does not throw, logs a warning, and the value stays the same. Only meaningful for
 // property writes; wrong method arguments throw NacreTypeError. For the wording see Enums.kt
@@ -484,6 +487,7 @@ internal class NativeBridge(
     fun errorText(error: Throwable): ByteArray {
         val text = when (error) {
             is NacreTypeError -> error.message ?: "TypeError"
+            is NacreRangeError -> "\u0001RangeError\u0001${error.message ?: "RangeError"}"
             // Java heap exhausted: RangeError, like other out-of-memory cases, without Java's class
             // name
             is OutOfMemoryError -> "\u0001RangeError\u0001${outOfMemoryText(error)}"

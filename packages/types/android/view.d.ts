@@ -52,6 +52,7 @@ declare class View extends EventTarget {
   alpha: number;
   bottom: number;
   isClickable: boolean;
+  clipToOutline: boolean;
   elevation: number;
   isEnabled: boolean;
   readonly isFocusable: boolean;

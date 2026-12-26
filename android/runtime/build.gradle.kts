@@ -118,7 +118,6 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).conf
     if (name.contains("UnitTest")) {
         exclude(
             "**/BiometricDomainTest.kt",
-            "**/DrawingAndTouchValidationTest.kt",
             "**/WebViewDomainTest.kt",
         )
     }

@@ -186,6 +186,7 @@ export function generateNative({
   ownership = {},
   overrides = {},
   extraDts = {},
+  extraEnums = [],
   preambleDts = [],
   imports = [],
   events = {},
@@ -228,6 +229,14 @@ export function generateNative({
     tables.push(entry);
     type._tableKey = key;
     return entry;
+  }
+
+  for (const enumFqn of extraEnums) {
+    const slotType = typeOf(api, { type: enumFqn });
+    if (slotType.kind !== 'javaEnum') {
+      throw new Error('extraEnums entry is not a Java enum: ' + enumFqn);
+    }
+    registerTable('', '', slotType);
   }
 
   function isTypeSupported(slotType) {
@@ -318,17 +327,20 @@ export function generateNative({
         ...effectiveProp,
         getterDesc: rawGetter ? jniMethodDescriptor(api, [], rawGetter.returns.type) : null,
         getterJavaReturn: rawGetter ? rawGetter.returns.type : null,
-        setterDesc: rawSetter ? jniMethodDescriptor(api, rawSetter.params.map((p) => p.type), 'void') : null,
+        setterDesc: rawSetter ? jniMethodDescriptor(api, rawSetter.params.map((p) => p.type), rawSetter.returns.type) : null,
         setterJavaParam: rawSetter ? rawSetter.params[0].type : null,
+        setterJavaReturn: rawSetter ? rawSetter.returns.type : 'void',
       });
     }
 
+    const propNames = new Set(unit.properties.map((p) => p.name));
     const handledMethods = new Set();
     for (const meth of m.methods) {
       const raw = cls.methods.find((x) => x.name === meth.name && x.static === meth.static && x.params.length === meth.params.length);
       if (!raw) continue;
       const sig = signatureKey(raw);
-      const wanted = !wantedNames || wantedNames.has(meth.name) || exactSignatures.has(sig);
+      const wanted = (!wantedNames || wantedNames.has(meth.name) || exactSignatures.has(sig)) &&
+        (!propNames.has(meth.name) || exactSignatures.has(sig));
       if (excluded.has(meth.name) || !wanted) continue;
       addResolvedMethod(unit, raw, meth, meth.since);
       handledMethods.add(sig);
@@ -668,7 +680,8 @@ function renderUnitCallbacks(api, Domain, u, tables, classNamesByFqn, reserved) 
       out.push('  ' + targetClsRef);
       out.push('  static jmethodID mid = env->GetMethodID(cls, "' + p.setter + '", "' + p.setterDesc + '");');
       out.push(...emitArgLines(0, p.name, p.type, p.setterJavaParam, true, tables, classNamesByFqn, reserved));
-      out.push('  env->CallVoidMethod(self, mid, arg0);');
+      const setterKind = jniCallKind(p.setterJavaReturn || 'void');
+      out.push('  env->Call' + setterKind + 'Method(self, mid, arg0);');
       out.push('  if (NacreCheckJavaException(env, call)) return;');
       if (p.type.kind === 'object') {
         out.push('  call.Own("' + p.name + '", call.Arg(0));');
