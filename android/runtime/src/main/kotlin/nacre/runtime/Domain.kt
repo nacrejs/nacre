@@ -12,17 +12,11 @@ import android.app.Application
 
 // What the runtime provides to domains
 internal class DomainHost(
-    // The App itself (the process-level context: assets, resources, contentResolver, package info).
-    // The runtime lives and dies with the App; activities come and go and there may be several at
-    // once: for activity-level things use the member's own object (target)
     val app: Application,
-    // Settling async calls (callable from any thread; the implementation moves it to the main
-    // thread)
     val settle: Settle,
-    // Where events go out (dispatched on the next turn)
     val emitter: NativeBridge.Emitter,
-    // Called after queuing any JS trimmemory event when the system signals memory pressure
     val onMemoryPressure: () -> Unit = {},
+    val appLifecycle: AppLifecycleService? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

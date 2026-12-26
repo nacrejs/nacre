@@ -28,6 +28,7 @@ import { extractAndroid } from './extract.mjs';
 import { readSurface } from './surface.mjs';
 import { report, reportMarkdown } from './report.mjs';
 import { scaffold } from './generate.mjs';
+import { generateNative } from './native.mjs';
 import { reservedNames } from '../java-names.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -41,8 +42,9 @@ const [command, ...rest] = process.argv.slice(2);
 if (command === 'extract') runExtract();
 else if (command === 'report') runReport();
 else if (command === 'scaffold') runScaffold(rest);
+else if (command === 'native') runNative(rest);
 else {
-  console.error('usage: bindgen.mjs extract | report | scaffold <domain> <class...> [--out <dir>] [--fresh]');
+  console.error('usage: bindgen.mjs extract | report | scaffold <domain> <class...> [--out <dir>] [--fresh] | native <domain> [class...] [--include=file.json] [--dts-only] [--force]');
   process.exit(2);
 }
 
@@ -97,6 +99,73 @@ function runReport() {
               (handwritten > 0 ? ` (${(t.matched / handwritten * 100).toFixed(1)}%)` : '') +
               `; ${t.missing} missing, ${t.todo} need review → android/build/bindgen/report.md`);
   if (r.unresolved.length > 0) console.log('not in android.jar (our own, or from AndroidX): ' + r.unresolved.join(', '));
+}
+
+function runNative(args) {
+  const force = args.includes('--force');
+  const dtsOnly = args.includes('--dts-only');
+  const flag = (prefix, fallback) => {
+    const found = args.find((a) => a.startsWith(prefix));
+    return found ? found.slice(prefix.length) : fallback;
+  };
+  const includePath = flag('--include=', null);
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const domain = positional[0];
+  const manifestFile = includePath
+    ? path.resolve(includePath)
+    : (domain ? path.join(REPO, 'android', 'scripts', 'bindgen', 'domains', domain + '.json') : null);
+  const manifest = manifestFile && fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : null;
+  const api = loadApi();
+  const resolveClass = (n) => {
+    if (n.includes('.')) return n;
+    const found = api.classes.filter((c) => c.simpleName === n && !c.outer);
+    if (found.length !== 1) {
+      console.error(`bindgen: ${n} ${found.length === 0 ? 'is not in android.jar' : 'is ambiguous: ' + found.map((c) => c.name).join(', ')}; write the full class name`);
+      process.exit(1);
+    }
+    return found[0].name;
+  };
+  const rawClasses = positional.length > 1 ? positional.slice(1) : (manifest && Array.isArray(manifest.classes) ? manifest.classes : []);
+  if (!domain || rawClasses.length === 0) {
+    console.error('usage: bindgen.mjs native <domain> [class...] [--include=file.json] [--dts-only] [--force]');
+    process.exit(2);
+  }
+  const classes = rawClasses.map(resolveClass);
+  const overrides = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'overrides.json'), 'utf8'));
+  const { files, report: genReport } = generateNative({
+    api,
+    domain,
+    classes,
+    minSdk: MIN_SDK,
+    include: manifest && manifest.include ? manifest.include : null,
+    ctor: (manifest && manifest.ctor) || {},
+    hostClass: (manifest && manifest.hostClass) || {},
+    constants: (manifest && manifest.constants) || {},
+    ownership: (manifest && manifest.ownership) || {},
+    overrides,
+    extraDts: (manifest && manifest.extraDts) || {},
+    preambleDts: (manifest && manifest.preambleDts) || [],
+    imports: (manifest && manifest.imports) || [],
+    events: (manifest && manifest.events) || {},
+    eventClasses: (manifest && manifest.eventClasses) || {},
+    knownTypes: new Set(manifest && Array.isArray(manifest.knownTypes) ? manifest.knownTypes : ['Activity']),
+    reserved: new Set(reservedNames(REPO).keys()),
+  });
+  const targets = Object.entries(files).filter(([relative]) => !dtsOnly || relative.endsWith('.d.ts'));
+  const existing = targets.map(([relative]) => relative).filter((relative) => fs.existsSync(path.join(REPO, relative)));
+  if (existing.length > 0 && !force) {
+    console.error('These files already exist:\n  ' + existing.join('\n  ') + '\nPass --force to overwrite generated *Gen.cpp / .d.ts files.');
+    process.exit(1);
+  }
+  for (const [relative, text] of targets) {
+    fs.mkdirSync(path.dirname(path.join(REPO, relative)), { recursive: true });
+    fs.writeFileSync(path.join(REPO, relative), text);
+    console.log('wrote  ' + relative);
+  }
+  for (const entry of genReport) {
+    console.log(`\n${entry.class}: ${entry.properties} properties, ${entry.methods} methods, ${entry.constants} constants`);
+    for (const s of entry.skipped) console.log(`  skipped: ${s.kind} ${s.name}: ${s.reason}`);
+  }
 }
 
 function runScaffold(args) {

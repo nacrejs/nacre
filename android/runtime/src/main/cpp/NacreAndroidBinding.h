@@ -1,0 +1,19 @@
+// Common C++ JNI helper ABI used by bindgen-generated *Gen.cpp files.
+#pragma once
+
+#include <jni.h>
+#include <string>
+
+#include "Engine.h"
+
+JNIEnv* NacreCurrentEnv();
+jclass NacreFindGlobalClass(JNIEnv* env, const char* internal_name);
+jobject NacreObject(JNIEnv* env, void* ptr);
+jobject NacreRequireSelf(nacre::NativeCall& call, const char* what);
+bool NacreCheckJavaException(JNIEnv* env, nacre::NativeCall& call);
+void* NacreIntern(JNIEnv* env, jobject local_obj);
+void* NacreInternOwned(JNIEnv* env, jobject local_obj, void* owner_ptr);
+jstring NacreToJString(JNIEnv* env, const std::u16string& text);
+std::u16string NacreFromCharSequence(JNIEnv* env, jobject cs);
+
+void RegisterViewGen(nacre::Engine* engine, int sdk_int);

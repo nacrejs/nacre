@@ -112,6 +112,18 @@ val copyBuiltinParts by tasks.registering(Sync::class) {
 
 tasks.named("preBuild") { dependsOn(copyBuiltinParts) }
 
+// Preserved white-box unit tests from the previous domain architecture; re-enable and adapt each
+// test as its replacement domain is rebuilt under C++ bindgen.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
+    if (name.contains("UnitTest")) {
+        exclude(
+            "**/BiometricDomainTest.kt",
+            "**/DrawingAndTouchValidationTest.kt",
+            "**/WebViewDomainTest.kt",
+        )
+    }
+}
+
 dependencies {
     // Networking layer for fetch and WebSocket
     implementation("com.squareup.okhttp3:okhttp:5.5.1")

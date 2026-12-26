@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "Engine.h"
+#include "NacreAndroidBinding.h"
 #include "UrlParts.h"
 
 namespace {
@@ -83,8 +84,15 @@ struct Runtime {
   jmethodID schedule_wakeup = nullptr;
   jmethodID post_task = nullptr;
   // NativeBridge methods
+  jmethodID intern = nullptr;
+  jmethodID intern_owned = nullptr;
+  jmethodID object_for = nullptr;
   jmethodID retain = nullptr;
   jmethodID release = nullptr;
+  jmethodID activity_lifecycle_state = nullptr;
+  jmethodID activity_handles_back = nullptr;
+  jmethodID set_activity_handles_back = nullptr;
+  jmethodID activity_configuration_json = nullptr;
   jmethodID class_name_of = nullptr;
   jmethodID construct = nullptr;
   jmethodID read_property = nullptr;
@@ -108,7 +116,11 @@ struct Runtime {
   // their turn comes they are fetched by number and run
   std::unordered_map<int64_t, std::function<void()>> tasks;
   int64_t next_task_id = 1;
+  std::unordered_map<jlong, jobject> global_refs;
 };
+
+Runtime* g_active_runtime = nullptr;
+std::unordered_map<std::string, jclass> g_class_cache;
 
 Runtime* FromHandle(jlong handle) { return reinterpret_cast<Runtime*>(handle); }
 
@@ -245,8 +257,18 @@ Java_nacre_runtime_NacreRuntime_nativeCreate(JNIEnv* env, jclass, jobject self, 
 
   runtime->bridge = env->NewGlobalRef(bridge);
   jclass bridge_class = env->GetObjectClass(bridge);
+  runtime->intern = env->GetMethodID(bridge_class, "intern", "(Ljava/lang/Object;)J");
+  runtime->intern_owned = env->GetMethodID(bridge_class, "internOwned", "(Ljava/lang/Object;J)J");
+  runtime->object_for = env->GetMethodID(bridge_class, "objectFor", "(J)Ljava/lang/Object;");
   runtime->retain = env->GetMethodID(bridge_class, "retain", "(J)V");
-  runtime->release = env->GetMethodID(bridge_class, "release", "(J)V");
+  runtime->release = env->GetMethodID(bridge_class, "release", "(J)Z");
+  runtime->activity_lifecycle_state =
+      env->GetMethodID(bridge_class, "activityLifecycleState", "(J)Ljava/lang/String;");
+  runtime->activity_handles_back = env->GetMethodID(bridge_class, "activityHandlesBack", "(J)Z");
+  runtime->set_activity_handles_back =
+      env->GetMethodID(bridge_class, "setActivityHandlesBack", "(JZ)V");
+  runtime->activity_configuration_json =
+      env->GetMethodID(bridge_class, "activityConfigurationJson", "(J)Ljava/lang/String;");
   runtime->class_name_of = env->GetMethodID(bridge_class, "classNameOf", "(J)Ljava/lang/String;");
   runtime->construct = env->GetMethodID(bridge_class, "construct", "(Ljava/lang/String;[B[J)J");
   runtime->read_property = env->GetMethodID(bridge_class, "readProperty", "(JLjava/lang/String;)[B");
@@ -318,8 +340,30 @@ Java_nacre_runtime_NacreRuntime_nativeCreate(JNIEnv* env, jclass, jobject self, 
   };
   host.release_native = [runtime](void* ptr) {
     JNIEnv* env = CurrentEnv();
-    env->CallVoidMethod(runtime->bridge, runtime->release, IdOf(ptr));
+    jlong id = IdOf(ptr);
+    jboolean dropped = env->CallBooleanMethod(runtime->bridge, runtime->release, id);
     ClearAfterCall(env, "release");
+    if (dropped == JNI_TRUE) {
+      auto it = runtime->global_refs.find(id);
+      if (it != runtime->global_refs.end()) {
+        env->DeleteGlobalRef(it->second);
+        runtime->global_refs.erase(it);
+      }
+    }
+  };
+  host.guard_native_call = [](const char*, void (*invoke)(void* ctx), void* ctx) -> std::string {
+    JNIEnv* env = CurrentEnv();
+    env->PushLocalFrame(32);
+    invoke(ctx);
+    std::string error;
+    if (g_active_runtime != nullptr) {
+      TakeError(env, g_active_runtime, &error);
+    } else if (env->ExceptionCheck()) {
+      env->ExceptionClear();
+      error = "native call failed";
+    }
+    env->PopLocalFrame(nullptr);
+    return error;
   };
   host.construct_native = [runtime](const std::string& class_name, const std::string& packed,
                                     const std::vector<void*>& args, std::string* error) {
@@ -595,8 +639,244 @@ Java_nacre_runtime_NacreRuntime_nativeCreate(JNIEnv* env, jclass, jobject self, 
     TakeError(env, runtime, nullptr);
   };
 
+  g_active_runtime = runtime;
   runtime->engine = std::make_unique<nacre::Engine>(std::move(host));
   return reinterpret_cast<jlong>(runtime);
+}
+
+JNIEnv* NacreCurrentEnv() { return CurrentEnv(); }
+
+jclass NacreFindGlobalClass(JNIEnv* env, const char* internal_name) {
+  auto it = g_class_cache.find(internal_name);
+  if (it != g_class_cache.end()) return it->second;
+  jclass local = env->FindClass(internal_name);
+  if (!local) return nullptr;
+  auto global = static_cast<jclass>(env->NewGlobalRef(local));
+  env->DeleteLocalRef(local);
+  g_class_cache.emplace(internal_name, global);
+  return global;
+}
+
+jobject NacreObject(JNIEnv* env, void* ptr) {
+  if (!ptr || !g_active_runtime) return nullptr;
+  jlong id = IdOf(ptr);
+  auto it = g_active_runtime->global_refs.find(id);
+  if (it != g_active_runtime->global_refs.end()) return it->second;
+  jobject local = env->CallObjectMethod(g_active_runtime->bridge, g_active_runtime->object_for, id);
+  if (env->ExceptionCheck()) {
+    env->ExceptionClear();
+    return nullptr;
+  }
+  if (!local) return nullptr;
+  jobject global = env->NewGlobalRef(local);
+  env->DeleteLocalRef(local);
+  g_active_runtime->global_refs.emplace(id, global);
+  return global;
+}
+
+jobject NacreRequireSelf(nacre::NativeCall& call, const char* what) {
+  void* raw = call.SelfPtr();
+  if (!raw) {
+    call.ThrowTypeError(call.IsInstance()
+                            ? std::string(what) + ": this object's activity has been destroyed"
+                            : std::string(what) + ": Illegal invocation");
+    return nullptr;
+  }
+  jobject obj = NacreObject(CurrentEnv(), raw);
+  if (!obj) {
+    call.ThrowTypeError(std::string(what) + ": this object's activity has been destroyed");
+    return nullptr;
+  }
+  return obj;
+}
+
+bool NacreCheckJavaException(JNIEnv* env, nacre::NativeCall& call) {
+  if (!env->ExceptionCheck()) return false;
+  std::string message;
+  if (g_active_runtime != nullptr) {
+    TakeError(env, g_active_runtime, &message);
+  } else {
+    env->ExceptionClear();
+    message = "native call failed";
+  }
+  if (!message.empty() && message[0] == nacre::kNamedErrorMarker) {
+    size_t second = message.find(nacre::kNamedErrorMarker, 1);
+    if (second != std::string::npos) {
+      call.ThrowError(message.substr(1, second - 1), message.substr(second + 1));
+      return true;
+    }
+  }
+  call.ThrowTypeError(message.empty() ? "native call failed" : message);
+  return true;
+}
+
+void* NacreIntern(JNIEnv* env, jobject local_obj) {
+  if (!local_obj || !g_active_runtime) return nullptr;
+  jlong id = env->CallLongMethod(g_active_runtime->bridge, g_active_runtime->intern, local_obj);
+  if (env->ExceptionCheck()) {
+    env->ExceptionClear();
+    return nullptr;
+  }
+  if (g_active_runtime->global_refs.find(id) == g_active_runtime->global_refs.end()) {
+    g_active_runtime->global_refs.emplace(id, env->NewGlobalRef(local_obj));
+  }
+  return PtrOf(id);
+}
+
+void* NacreInternOwned(JNIEnv* env, jobject local_obj, void* owner_ptr) {
+  if (!local_obj || !g_active_runtime) return nullptr;
+  jlong id = env->CallLongMethod(g_active_runtime->bridge, g_active_runtime->intern_owned,
+                                 local_obj, IdOf(owner_ptr));
+  if (env->ExceptionCheck()) {
+    env->ExceptionClear();
+    return nullptr;
+  }
+  if (g_active_runtime->global_refs.find(id) == g_active_runtime->global_refs.end()) {
+    g_active_runtime->global_refs.emplace(id, env->NewGlobalRef(local_obj));
+  }
+  return PtrOf(id);
+}
+
+jstring NacreToJString(JNIEnv* env, const std::u16string& text) {
+  return env->NewString(reinterpret_cast<const jchar*>(text.data()),
+                        static_cast<jsize>(text.size()));
+}
+
+std::u16string NacreFromCharSequence(JNIEnv* env, jobject cs) {
+  if (!cs) return {};
+  static jclass str_cls = NacreFindGlobalClass(env, "java/lang/String");
+  jstring s = nullptr;
+  if (env->IsInstanceOf(cs, str_cls)) {
+    s = static_cast<jstring>(cs);
+  } else {
+    static jclass cs_cls = NacreFindGlobalClass(env, "java/lang/CharSequence");
+    static jmethodID to_str = env->GetMethodID(cs_cls, "toString", "()Ljava/lang/String;");
+    s = static_cast<jstring>(env->CallObjectMethod(cs, to_str));
+  }
+  if (!s) return {};
+  jsize len = env->GetStringLength(s);
+  const jchar* chars = env->GetStringChars(s, nullptr);
+  std::u16string out(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
+  env->ReleaseStringChars(s, chars);
+  return out;
+}
+
+static void Activity_density_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "density");
+  if (!self) return;
+  JNIEnv* env = CurrentEnv();
+  static jclass act_cls = NacreFindGlobalClass(env, "android/app/Activity");
+  static jmethodID get_res = env->GetMethodID(act_cls, "getResources", "()Landroid/content/res/Resources;");
+  static jclass res_cls = NacreFindGlobalClass(env, "android/content/res/Resources");
+  static jmethodID get_dm = env->GetMethodID(res_cls, "getDisplayMetrics", "()Landroid/util/DisplayMetrics;");
+  static jclass dm_cls = NacreFindGlobalClass(env, "android/util/DisplayMetrics");
+  static jfieldID density_fid = env->GetFieldID(dm_cls, "density", "F");
+  jobject res = env->CallObjectMethod(self, get_res);
+  if (NacreCheckJavaException(env, call)) return;
+  jobject dm = env->CallObjectMethod(res, get_dm);
+  if (NacreCheckJavaException(env, call)) return;
+  jfloat density = env->GetFloatField(dm, density_fid);
+  call.ReturnNumber(static_cast<double>(density));
+}
+
+static void Activity_lifecycleState_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "lifecycleState");
+  if (!self || !g_active_runtime) return;
+  JNIEnv* env = CurrentEnv();
+  auto res = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->activity_lifecycle_state, IdOf(call.SelfPtr())));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnString(FromAsciiString(env, res));
+}
+
+static void Activity_handlesBack_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "handlesBack");
+  if (!self || !g_active_runtime) return;
+  JNIEnv* env = CurrentEnv();
+  jboolean res = env->CallBooleanMethod(g_active_runtime->bridge,
+                                        g_active_runtime->activity_handles_back, IdOf(call.SelfPtr()));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void Activity_handlesBack_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "handlesBack");
+  if (!self || !g_active_runtime) return;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  JNIEnv* env = CurrentEnv();
+  env->CallVoidMethod(g_active_runtime->bridge, g_active_runtime->set_activity_handles_back,
+                      IdOf(call.SelfPtr()), val ? JNI_TRUE : JNI_FALSE);
+  NacreCheckJavaException(env, call);
+}
+
+static void Activity_configuration_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "configuration");
+  if (!self || !g_active_runtime) return;
+  JNIEnv* env = CurrentEnv();
+  auto res = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->activity_configuration_json, IdOf(call.SelfPtr())));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnUtf16(NacreFromCharSequence(env, res));
+}
+
+static void Activity_configuration_Obj_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "configuration");
+  if (!self || !g_active_runtime) return;
+  JNIEnv* env = CurrentEnv();
+  auto res = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->activity_configuration_json, IdOf(call.SelfPtr())));
+  if (NacreCheckJavaException(env, call)) return;
+  std::u16string u16 = NacreFromCharSequence(env, res);
+  // Convert to UTF-8 JSON for ReturnJson
+  std::string utf8;
+  for (char16_t ch : u16) {
+    if (ch < 0x80) {
+      utf8.push_back(static_cast<char>(ch));
+    } else if (ch < 0x800) {
+      utf8.push_back(static_cast<char>(0xC0 | (ch >> 6)));
+      utf8.push_back(static_cast<char>(0x80 | (ch & 0x3F)));
+    } else {
+      utf8.push_back(static_cast<char>(0xE0 | (ch >> 12)));
+      utf8.push_back(static_cast<char>(0x80 | ((ch >> 6) & 0x3F)));
+      utf8.push_back(static_cast<char>(0x80 | (ch & 0x3F)));
+    }
+  }
+  call.ReturnJson(utf8);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong handle, jint sdk_int) {
+  Runtime* runtime = FromHandle(handle);
+  if (!runtime || !runtime->engine) return;
+  RegisterViewGen(runtime->engine.get(), static_cast<int>(sdk_int));
+  runtime->engine->ExtendClass(
+      "Activity",
+      {
+          {"density", Activity_density_Get, nullptr, nullptr},
+          {"lifecycleState", Activity_lifecycleState_Get, nullptr, nullptr},
+          {"handlesBack", Activity_handlesBack_Get, Activity_handlesBack_Set, nullptr},
+          {"configuration", Activity_configuration_Obj_Get, nullptr, nullptr},
+      },
+      {});
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_nacre_runtime_NacreRuntime_nativeForgetIds(JNIEnv* env, jclass, jlong handle,
+                                                jlongArray ids_arr) {
+  Runtime* runtime = FromHandle(handle);
+  if (!runtime || !ids_arr) return;
+  jsize count = env->GetArrayLength(ids_arr);
+  if (count <= 0) return;
+  std::vector<jlong> ids(static_cast<size_t>(count));
+  env->GetLongArrayRegion(ids_arr, 0, count, ids.data());
+  for (jlong id : ids) {
+    auto it = runtime->global_refs.find(id);
+    if (it != runtime->global_refs.end()) {
+      env->DeleteGlobalRef(it->second);
+      runtime->global_refs.erase(it);
+    }
+  }
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -781,6 +1061,11 @@ Java_nacre_runtime_NacreRuntime_nativeDestroy(JNIEnv* env, jclass, jlong handle)
   // still be there then
   runtime->engine.reset();
   runtime->tasks.clear();
+  for (auto& kv : runtime->global_refs) {
+    env->DeleteGlobalRef(kv.second);
+  }
+  runtime->global_refs.clear();
+  if (g_active_runtime == runtime) g_active_runtime = nullptr;
   env->DeleteGlobalRef(runtime->bridge);
   env->DeleteGlobalRef(runtime->self);
   delete runtime;

@@ -116,8 +116,17 @@ class NativeModule(val name: String) {
     // Event names JS listens to. Written on the main thread, read by emit on any thread
     internal val listened: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    internal interface Registry {
+        fun emit(module: NativeModule, type: String, detail: Any?)
+    }
+
+    internal interface Settlement {
+        fun resolve(value: Any?)
+        fun reject(error: Throwable)
+    }
+
     @Volatile
-    internal var registry: NativeModulesDomain? = null
+    internal var registry: Registry? = null
 
     init {
         require(name.isNotEmpty()) { "a native module needs a non-empty name" }
@@ -164,7 +173,7 @@ class NativeModule(val name: String) {
     fun emit(type: String, detail: Any? = null) {
         val owner = registry
         if (owner == null) {
-            nativeModuleWarning("native module \"$name\" emitted \"$type\" before it was registered; dropped")
+            android.util.Log.w("Nacre", "native module \"$name\" emitted \"$type\" before it was registered; dropped")
             return
         }
         owner.emit(this, type, detail)
@@ -178,7 +187,7 @@ class NativeModule(val name: String) {
  * If it is dropped without either being called, the Promise on the JS side is rejected after the
  * garbage collector finds it, so it never hangs forever; when that happens is up to the collector.
  */
-class NativeModulePromise internal constructor(internal val settlement: NativeModulesDomain.Settlement) {
+class NativeModulePromise internal constructor(internal val settlement: NativeModule.Settlement) {
     /** Resolves with a value (see the value table in NativeModule.kt). */
     @JvmOverloads
     fun resolve(value: Any? = null) = settlement.resolve(value)

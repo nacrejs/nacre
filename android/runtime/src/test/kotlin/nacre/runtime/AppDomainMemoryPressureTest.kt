@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.ComponentCallbacks
 import android.content.ComponentCallbacks2
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppDomainMemoryPressureTest {
@@ -43,19 +44,19 @@ class AppDomainMemoryPressureTest {
     @Test
     fun componentCallbacksStayRegisteredAndCloseIsIdempotent() {
         val app = FakeApplication()
-        val domain = AppDomain(DomainHost(app, NoopSettle(), RecordingEmitter(mutableListOf())))
+        val service = AppLifecycleService(app, NoopSettle(), RecordingEmitter(mutableListOf()))
 
         assertEquals(1, app.componentCallbacks.size)
 
         // Subscribing / unsubscribing trimmemory in JS must not register a duplicate callback
-        assertEquals(true, domain.subscribe(app, "trimmemory", true))
+        assertTrue(service.subscribeApp("trimmemory", true))
         assertEquals(1, app.componentCallbacks.size)
-        assertEquals(true, domain.subscribe(app, "trimmemory", false))
+        assertTrue(service.subscribeApp("trimmemory", false))
         assertEquals(1, app.componentCallbacks.size)
 
-        domain.close()
+        service.close()
         assertEquals(0, app.componentCallbacks.size)
-        domain.close()
+        service.close()
         assertEquals(0, app.componentCallbacks.size)
     }
 
@@ -64,9 +65,9 @@ class AppDomainMemoryPressureTest {
     fun memoryPressureFiresWithoutJsSubscriptionExceptUiHidden() {
         val app = FakeApplication()
         val log = mutableListOf<String>()
-        val domain = AppDomain(DomainHost(app, NoopSettle(), RecordingEmitter(log)) {
+        val service = AppLifecycleService(app, NoopSettle(), RecordingEmitter(log)) {
             log += "memoryPressure"
-        })
+        }
 
         val cb = app.componentCallbacks.single() as ComponentCallbacks2
 
@@ -93,7 +94,7 @@ class AppDomainMemoryPressureTest {
         cb.onLowMemory()
         assertEquals(listOf("memoryPressure"), log)
 
-        domain.close()
+        service.close()
         log.clear()
         cb.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
         cb.onLowMemory()
@@ -105,12 +106,12 @@ class AppDomainMemoryPressureTest {
     fun trimmemoryEventIsQueuedBeforeMemoryPressure() {
         val app = FakeApplication()
         val log = mutableListOf<String>()
-        val domain = AppDomain(DomainHost(app, NoopSettle(), RecordingEmitter(log)) {
+        val service = AppLifecycleService(app, NoopSettle(), RecordingEmitter(log)) {
             log += "memoryPressure"
-        })
+        }
 
         val cb = app.componentCallbacks.single() as ComponentCallbacks2
-        assertEquals(true, domain.subscribe(app, "trimmemory", true))
+        assertTrue(service.subscribeApp("trimmemory", true))
 
         cb.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW)
         assertEquals(listOf("emit:trimmemory:{\"level\":\"runningLow\"}", "memoryPressure"), log)
@@ -122,10 +123,10 @@ class AppDomainMemoryPressureTest {
 
         // Unsubscribing stops JS emission while keeping memoryPressure active
         log.clear()
-        assertEquals(true, domain.subscribe(app, "trimmemory", false))
+        assertTrue(service.subscribeApp("trimmemory", false))
         cb.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_COMPLETE)
         assertEquals(listOf("memoryPressure"), log)
 
-        domain.close()
+        service.close()
     }
 }

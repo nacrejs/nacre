@@ -34,6 +34,7 @@ internal class NativeBridge(
     private val emitter: Emitter,
     extensionFactories: List<(DomainHost) -> Domain> = emptyList(),
     private val onMemoryPressure: () -> Unit = {},
+    private val onIdsForgotten: (List<Long>) -> Unit = {},
 ) {
     // Where events go out. Implemented in NacreRuntime: posted to the next turn on the main thread,
     // then handed to the engine
@@ -88,21 +89,39 @@ internal class NativeBridge(
         return id
     }
 
+    fun internOwned(obj: Any, ownerId: Long): Long {
+        val id = intern(obj)
+        if (ownerId > 0L && objects.containsKey(ownerId)) {
+            ownerOf[id] = ownerId
+        }
+        return id
+    }
+
+    fun objectFor(id: Long): Any? = objects[id]
+
     fun retain(id: Long) {
         retains[id]?.let { retains[id] = it + 1 }
     }
 
-    fun release(id: Long) {
-        val count = retains[id] ?: return
-        if (count > 1) retains[id] = count - 1 else forget(id)
+    fun release(id: Long): Boolean {
+        val count = retains[id] ?: return false
+        return if (count > 1) {
+            retains[id] = count - 1
+            false
+        } else {
+            forget(id)
+            true
+        }
     }
 
     // Objects handed to the engine but not retained by it (building the wrapper failed) are cleared
     // when the main thread is idle. A normal handoff retains within the same JNI call, so by idle
     // time the count is long past 0
     fun sweep() {
-        val unclaimed = retains.filterValues { it == 0 }.keys
+        val unclaimed = retains.filterValues { it == 0 }.keys.toList()
+        if (unclaimed.isEmpty()) return
         for (id in unclaimed) forget(id)
+        onIdsForgotten(unclaimed)
     }
 
     private fun forget(id: Long) {
@@ -111,31 +130,52 @@ internal class NativeBridge(
         objects.remove(id)?.let { ids.remove(it) }
     }
 
-    // The activity was destroyed (activitydestroy has been dispatched, and events queued before
-    // destruction have all reached JS): let go of the activity itself and the objects it owns. JS
-    // wrappers that still exist read null afterwards, and writes and calls throw; the built-in
-    // script already dropped the stand-ins when it finished dispatching activitydestroy, and the
-    // activity's members are now supplied by JS (releaseActivity in 10-view.js)
     fun forgetActivity(activity: Activity) {
         gone.add(activity)
         val pageId = ids[activity] ?: return
-        val owned = ownerOf.filterValues { it == pageId }.keys
+        val owned = ownerOf.filterValues { it == pageId }.keys.toList()
+        val removed = ArrayList<Long>(owned.size + 1)
         for (id in owned) {
             objects[id]?.let(gone::add)
             forget(id)
+            removed.add(id)
         }
         forget(pageId)
+        removed.add(pageId)
+        onIdsForgotten(removed)
     }
 
     fun isGone(obj: Any): Boolean = obj in gone
 
     private fun obj(id: Long): Any? = objects[id]
 
-    // ---- Domains ----
+    // ---- Domains & system services ----
+
+    internal val appLifecycle = AppLifecycleService(app, settle, emitter, onMemoryPressure)
 
     private val domains: List<Domain> = run {
-        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure)
+        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure, appLifecycle)
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
+    }
+
+    fun activityLifecycleState(id: Long): String {
+        val act = obj(id) as? Activity ?: throw NacreTypeError("lifecycleState: target is not an Activity")
+        return appLifecycle.lifecycleState(act)
+    }
+
+    fun activityHandlesBack(id: Long): Boolean {
+        val act = obj(id) as? Activity ?: throw NacreTypeError("handlesBack: target is not an Activity")
+        return appLifecycle.handlesBack(act)
+    }
+
+    fun setActivityHandlesBack(id: Long, value: Boolean) {
+        val act = obj(id) as? Activity ?: throw NacreTypeError("handlesBack: target is not an Activity")
+        appLifecycle.setHandlesBack(act, value)
+    }
+
+    fun activityConfigurationJson(id: Long): String {
+        val act = obj(id) as? Activity ?: throw NacreTypeError("configuration: target is not an Activity")
+        return appLifecycle.configurationJson(act)
     }
 
     // "Java class -> JS class name" registered by all domains, sorted from deepest to shallowest in
@@ -294,11 +334,16 @@ internal class NativeBridge(
 
     // ---- Events ----
 
+    private val viewEvents = ViewEventBridge(emitter)
+
     // The listeners for an event type went from none to some or from some to none. If no domain
     // handles it, it is JS's own custom event and nothing is done
     fun setEventSubscription(id: Long, type: String, on: Boolean) {
         val target = obj(id) ?: return
         for (d in domainsFor(target)) if (d.subscribe(target, type, on)) return
+        if (target is Application && appLifecycle.subscribeApp(type, on)) return
+        if (target is Activity && appLifecycle.subscribeActivity(target, type, on)) return
+        viewEvents.subscribe(target, type, on)
     }
 
     // ---- Blob and fetch (the dedicated entry points of core/builtin/parts/23-fetch.js) ----
@@ -354,6 +399,7 @@ internal class NativeBridge(
                  callId: Int) = subtleCrypto.run(op, hash, iterations, length, inputs, callId)
 
     fun close() {
+        appLifecycle.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

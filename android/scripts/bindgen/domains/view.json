@@ -1,0 +1,95 @@
+{
+  "classes": [
+    "android.app.Activity",
+    "android.view.View",
+    "android.view.ViewGroup",
+    "android.widget.LinearLayout",
+    "android.widget.TextView"
+  ],
+  "ctor": {
+    "android.app.Activity": "nonConstructable",
+    "android.view.View": "context",
+    "android.view.ViewGroup": "abstract",
+    "android.widget.LinearLayout": "context",
+    "android.widget.TextView": "context"
+  },
+  "include": {
+    "android.app.Activity": [
+      "setContentView(android.view.View)"
+    ],
+    "android.view.View": [
+      "id",
+      "visibility",
+      "isEnabled",
+      "isClickable",
+      "isFocusable",
+      "isFocused",
+      "alpha",
+      "elevation",
+      "translationX",
+      "translationY",
+      "paddingLeft",
+      "paddingTop",
+      "paddingRight",
+      "paddingBottom",
+      "left",
+      "top",
+      "right",
+      "bottom",
+      "width",
+      "height",
+      "setPadding(int,int,int,int)",
+      "performClick()",
+      "requestFocus()",
+      "clearFocus()",
+      "findFocus()",
+      "invalidate()",
+      "requestLayout()",
+      "bringToFront()"
+    ],
+    "android.view.ViewGroup": [
+      "childCount",
+      "clipChildren",
+      "clipToPadding",
+      "addView(android.view.View)",
+      "addView(android.view.View,int)",
+      "removeView(android.view.View)",
+      "removeAllViews()",
+      "getChildAt(int)"
+    ],
+    "android.widget.LinearLayout": [
+      "orientation"
+    ],
+    "android.widget.TextView": [
+      "text",
+      "hint",
+      "maxLines",
+      "setTextColor(int)",
+      "setTextSize(int,float)"
+    ]
+  },
+  "events": {
+    "android.app.Activity": {
+      "types": {}
+    },
+    "android.view.View": {
+      "types": {
+        "click": { "dispatch": "async", "listener": "View.OnClickListener#onClick" },
+        "focus": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
+        "blur": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
+        "layout": { "dispatch": "sync-now", "listener": "View.OnLayoutChangeListener#onLayoutChange" }
+      }
+    }
+  },
+  "extraDts": {
+    "Activity": [
+      "readonly density: number;"
+    ]
+  },
+  "ownership": {
+    "android.app.Activity#setContentView": { "kind": "slot", "slot": "contentView", "arg": 0 },
+    "android.view.ViewGroup#addView": { "kind": "group", "group": "children", "op": "add", "arg": 0 },
+    "android.view.ViewGroup#removeView": { "kind": "group", "group": "children", "op": "remove", "arg": 0 },
+    "android.view.ViewGroup#removeAllViews": { "kind": "group", "group": "children", "op": "clear" }
+  }
+}
