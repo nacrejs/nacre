@@ -88,7 +88,7 @@ internal class ListDomain(host: DomainHost) : Domain(host) {
             ?: throw NacreTypeError("new $className: argument 1 must be a Context")
         if (className != "RecyclerView") throw NacreTypeError("Illegal constructor: $className cannot be constructed")
         // No themed default style: view defaults are Android's unthemed constants
-        val rv = RecyclerView(context, null, 0)
+        val rv = NacreRecyclerView(context)
         val adapter = ItemsAdapter(rv)
         rv.adapter = adapter
         rv.setRecycledViewPool(Pool(rv))

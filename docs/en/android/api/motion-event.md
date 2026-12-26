@@ -42,7 +42,7 @@ These properties are on the prototype, not on the event object itself: `Object.k
 | --- | --- |
 | [`View`](view.md) | [`touchstart`](view/touchstart-event.md), [`touchmove`](view/touchmove-event.md), [`touchend`](view/touchend-event.md), [`touchcancel`](view/touchcancel-event.md) |
 
-They can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. To keep a scrollable parent from taking the gesture away, use [`disallowsParentIntercept`](view/disallowsparentintercept.md).
+Cancelable: `cancelable` is `true`, and calling `preventDefault()` in a synchronous touch listener suppresses the view's own default touch handling (pressed state, `click`, `longclick`). To control parent interception dynamically, use [`requestDisallowInterceptTouchEvent()`](view/requestdisallowintercepttouchevent.md) or [`disallowsParentIntercept`](view/disallowsparentintercept.md).
 
 ## Examples
 

@@ -16,7 +16,7 @@ native: "android.view.ScaleGestureDetector#isInProgress"
 - [`view`](view.md) 是 `null`，或者视图不在页面上时，识别器没有在工作，是 `null`。
 - 视图在页面上、没有在缩放时是 `false`。
 - 正在缩放时是 `true`。
-- 事件在下一轮派发，`scale` 的回调执行时，缩放可能已经结束，这时读到 `false`。
+- 回调执行时事件是同步派发的：在 `scalebegin` 与 `scale` 中读到 `true`，在 `scaleend` 中读到 `false`。
 
 在 Pixel 6（Android 17）上实测：视图挂上时是 `false`，快速缩放结束之后是 `false`，视图拿下来是 `null`，放回去又是 `false`。
 

@@ -136,7 +136,7 @@ There are four touch events, and the event object of each is a [`MotionEvent`](.
 
 - [`pointers`](../api/motion-event/pointers.md) holds every finger on the screen: `x` and `y` are relative to this view, `screenX` and `screenY` are relative to the screen, and there are also pressure, contact area and so on.
 - [`downTime`](../api/motion-event/downtime.md) and [`eventTime`](../api/motion-event/eventtime.md) are the time of the press and the time of this event, in milliseconds, on the same clock as `performance.now()`, so they can be subtracted directly.
-- Touch events are dispatched on the next turn and can't be canceled.
+- Touch events are dispatched synchronously and can be canceled: calling `e.preventDefault()` cancels the host view's default pressed state, `click`, and `longclick` for this gesture.
 
 ### Which view the touch goes to
 
@@ -279,7 +279,7 @@ card.addEventListener('touchend', () => console.log('Released'));
 
 **Effect**: After `scroller` is put in an activity, pressing on `card` and dragging up keeps printing the finger's position, prints `Released` on release, and `scroller` doesn't scroll. On a Pixel 6 (Android 17), swiping up 400 pixels: without `disallowsParentIntercept` the `ScrollView` scrolled 521 pixels and `card` received `touchcancel`; with it, it didn't scroll and `card` received `touchend`.
 
-It takes effect at the moment a finger is pressed down, and changing it during a gesture takes effect from the next press. Write it only on views that really want to handle the drag themselves; otherwise the user can't scroll the list when pressing on this view.
+It takes effect at the moment a finger is pressed down, and changing it during a gesture takes effect from the next press. To decide dynamically during an ongoing gesture (for example, releasing the gesture back to an outer container when reaching an edge), call [`requestDisallowInterceptTouchEvent()`](../api/view/requestdisallowintercepttouchevent.md) inside `touchstart` or `touchmove`. Write it only on views that really want to handle the drag themselves; otherwise the user can't scroll the list when pressing on this view.
 
 ## Multiple fingers
 

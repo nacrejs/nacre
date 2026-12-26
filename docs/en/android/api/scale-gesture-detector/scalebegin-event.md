@@ -24,14 +24,14 @@ A [`ScaleGestureEvent`](../scale-gesture-event.md), carrying the values at the m
 | [`scaleFactor`](../scale-gesture-event/scalefactor.md) | The factor compared with the previous step |
 | [`eventTime`](../scale-gesture-event/eventtime.md) | The time, in milliseconds |
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - It is dispatched when two fingers are on the view and begin to spread apart or pinch together.
 - Quick scale ([`isQuickScaleEnabled`](isquickscaleenabled.md) is `true`): it is dispatched when, after a tap, the second tap is held and begins to drag. Measured on a Pixel 6 (Android 17), it is the first event of this scale.
 - Several [`scale`](scale-event.md) events follow, and finally one [`scaleend`](scaleend-event.md).
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
 
@@ -53,7 +53,7 @@ scaler.view = area;
 
 ## Corresponding Android API
 
-`ScaleGestureDetector.OnScaleGestureListener.onScaleBegin(detector)`. In Java, returning `false` can keep this scale from beginning; here the event is dispatched on the next turn and returns no value, and the detector always begins.
+`ScaleGestureDetector.OnScaleGestureListener.onScaleBegin(detector)`. In Java, returning `false` can keep this scale from beginning; here the event is dispatched synchronously and calling `preventDefault()` cancels the host view's default touch handling.
 
 ## See also
 

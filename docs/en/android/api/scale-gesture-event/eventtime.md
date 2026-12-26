@@ -13,7 +13,7 @@ A number.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- It is the time the finger was at this position on the screen, not the time the callback runs. Events are dispatched on the next turn, and when the callback runs, `performance.now()` is greater than it. Measured on a Pixel 6 (Android 17), it is after the acceptance script sent the touch request and before the callback ran.
+- It is the time the finger was at this position on the screen, not the time the callback runs; events are dispatched synchronously, so `performance.now()` when the callback runs is greater than or equal to it. Measured on a Pixel 6 (Android 17), it is after the acceptance script sent the touch request and before the callback ran.
 - It is on the same clock as `performance.now()` and the `eventTime` of [`MotionEvent`](../motion-event.md), so they can be subtracted directly.
 - When created with [`new ScaleGestureEvent()`](constructor.md) without it, it is `0`.
 

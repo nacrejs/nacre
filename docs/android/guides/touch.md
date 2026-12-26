@@ -136,7 +136,7 @@ card.addEventListener('touchstart', (e) => {
 
 - [`pointers`](../api/motion-event/pointers.md) 是屏幕上的每根手指：`x`、`y` 相对这个视图，`screenX`、`screenY` 相对屏幕，还有压力、接触面积这些。
 - [`downTime`](../api/motion-event/downtime.md)、[`eventTime`](../api/motion-event/eventtime.md) 是按下的时刻、这个事件的时刻，毫秒，和 `performance.now()` 是同一个钟，可以直接相减。
-- 触摸事件在下一轮派发，不能取消。
+- 触摸事件当场派发，可以取消：调用 `e.preventDefault()` 会取消宿主视图对这次手势的默认按压态与 `click`、`longclick`。
 
 ### 触摸交给哪个视图
 
@@ -279,7 +279,7 @@ card.addEventListener('touchend', () => console.log('松手'));
 
 **效果**：`scroller` 放进页面后，按在 `card` 上往上拖，一直输出手指的位置，松手输出 `松手`，`scroller` 不滚动。在 Pixel 6（Android 17）上，往上划 400 像素：没写 `disallowsParentIntercept` 时 `ScrollView` 滚了 521 像素、`card` 收到 `touchcancel`；写了之后没滚，`card` 收到 `touchend`。
 
-它在手指按下的那一刻起作用，手势进行中改它，从下一次按下开始生效。只在真的要自己处理拖动的视图上写，不然用户按在这个视图上就滚不动列表了。
+它在手指按下的那一刻起作用，手势进行中改它，从下一次按下开始生效。要在当前这一次手势进行中动态决定要不要放行（比如拖到边缘时再放给外层容器），在 `touchstart` / `touchmove` 里调用 [`requestDisallowInterceptTouchEvent()`](../api/view/requestdisallowintercepttouchevent.md)。只在真的要自己处理拖动的视图上用，不然用户按在这个视图上就滚不动列表了。
 
 ## 多根手指
 

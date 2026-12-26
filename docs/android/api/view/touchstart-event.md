@@ -22,13 +22,13 @@ view.addEventListener('touchstart', (event) => { })
 - [`downTime`](../motion-event/downtime.md)、[`eventTime`](../motion-event/eventtime.md)：第一根手指按下的时刻、这个事件的时刻，毫秒，和 `performance.now()` 是同一个钟。第一根手指的 `touchstart` 里两个相等。
 - `target` 是这个视图。
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 没有效果。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会抑制视图自身的默认触摸处理（不再进入按下态，也不会在抬手时触发 `click` 或 `longclick`）。
 
 ## 什么时候派发
 
 - 第一根手指按到视图上时。
 - 已经有手指按着、又有一根手指按下时，也派发一次，`actionIndex` 指向新按下的那根。
-- 系统处理完这次按下之后，运行时在下一轮派发，不在系统处理触摸的那一刻派发。
+- 在系统处理按下触摸时当场同步派发。
 
 **听着就拿下整段手势**：视图上有 `touchstart`、[`touchmove`](touchmove-event.md)、[`touchend`](touchend-event.md)、[`touchcancel`](touchcancel-event.md) 任何一种监听器（或者挂着有监听器的 [`GestureDetector`](../gesture-detector.md)、[`ScaleGestureDetector`](../scale-gesture-detector.md)），手指按下时这个视图就拿下这一次手势：
 

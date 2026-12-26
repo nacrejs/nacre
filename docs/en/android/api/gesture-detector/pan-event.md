@@ -29,13 +29,13 @@ The touch event at the moment the finger was pressed down.
 
 How far the finger has moved to the right and down from the previous `pan` to this one, in dp. The first `pan` is counted from the position of the press, so the `deltaX` of all the `pan` events added up is the horizontal distance the finger has traveled from the position of the press to the last `pan`.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - It starts being dispatched when, after the press, the finger moves more than `touchSlop` (8 dp on a Pixel 6), and after that once for each move received.
 - There is no dedicated event for the end of a pan: if the finger is moving fast enough when it lifts, [`fling`](fling-event.md) is dispatched; to do something on the lift, listen to the view's [`touchend`](../view/touchend-event.md) and [`touchcancel`](../view/touchcancel-event.md).
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 On a Pixel 6 (Android 17), sliding across 300 pixels in 305 milliseconds gives `down`, 26 `pan` events, and `fling`, in that order.
 

@@ -60,6 +60,7 @@ status: partial
 | [`scrollIndicators`](view/scrollindicators.md) | 哪几条边画滚动提示线 |
 | [`isVerticalFadingEdgeEnabled`](view/isverticalfadingedgeenabled.md) | 上下两边的内容渐隐 |
 | [`isNestedScrollingEnabled`](view/isnestedscrollingenabled.md) | 参不参与嵌套滚动 |
+| [`touchIntercept`](view-group/touchintercept.md) | 按条件自动从内容视图手里拦截触摸 |
 
 ## 实例方法
 
@@ -81,6 +82,7 @@ status: partial
 | 事件 | 什么时候派发 |
 | --- | --- |
 | [`scroll`](view/scroll-event.md) | 滚动位置变了 |
+| [`touchintercept`](view-group/touchintercept-event.md) | 触摸将要发给内容之前同步派发，调 `preventDefault()` 拦截 |
 
 ## 和内容里的触摸
 

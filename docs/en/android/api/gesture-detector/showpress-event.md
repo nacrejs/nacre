@@ -21,14 +21,14 @@ A [`GestureDetectorEvent`](../gesture-detector-event.md), which carries one fiel
 
 The touch event at that moment.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - It is dispatched once when a finger is pressed down, held still, and `ViewConfiguration.tapTimeout` (100 milliseconds on a Pixel 6) has passed.
 - A quick tap that lifts right away doesn't dispatch it: on a Pixel 6 (Android 17), a tap gives only `down`, `singletapup`, `singletapconfirmed`.
 - While holding still, `showpress` comes before [`longpress`](longpress-event.md). It is still dispatched when [`isLongpressEnabled`](islongpressenabled.md) is `false`.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously when the timeout fires. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 This event makes the pressed look appear after a short wait: in a scrollable list, if the finger is pressed and slides right away, the item doesn't flash its pressed look.
 

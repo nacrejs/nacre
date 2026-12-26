@@ -21,13 +21,13 @@ detector.addEventListener('doubletapevent', (event) => { })
 
 这一次的触摸事件。它的 `type` 说明是哪一种：`'touchstart'`、`'touchmove'` 或 `'touchend'`。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 认出 [`doubletap`](doubletap-event.md) 之后，第二下按下派发一次，第二下按着移动时每次移动派发一次，第二下抬起派发一次。
 - 在 Pixel 6（Android 17）上点两下，依次是 `down`、`singletapup`、`doubletap`、`doubletapevent`、`down`、`doubletapevent`：第二下的按下和抬起各一次。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 ## 示例
 

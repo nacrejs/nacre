@@ -23,13 +23,13 @@ view.addEventListener('touchmove', (event) => { })
 - [`downTime`](../motion-event/downtime.md)、[`eventTime`](../motion-event/eventtime.md)：毫秒，和 `performance.now()` 是同一个钟。
 - `target` 是这个视图。
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 没有效果。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消视图这次手势的默认按压与后续 `click`。
 
 ## 什么时候派发
 
 - 手指按下之后、抬起之前，手指移动时派发。在 Pixel 6（Android 17）上，305 毫秒的一次滑动收到 27 个 `touchmove`，每个都带 `history`。
 - 只给拿下了这次手势的视图：手指是在它上面按下的、它听着触摸事件。规则见 [`touchstart`](touchstart-event.md#什么时候派发)。
-- 运行时在下一轮派发，不在系统处理触摸的那一刻派发。
+- 在系统处理移动触摸时当场同步派发。
 
 视图要在页面上才收得到。视图自由时就能加监听器。
 

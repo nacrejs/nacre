@@ -42,7 +42,7 @@ status: partial
 | --- | --- |
 | [`View`](view.md) | [`touchstart`](view/touchstart-event.md)、[`touchmove`](view/touchmove-event.md)、[`touchend`](view/touchend-event.md)、[`touchcancel`](view/touchcancel-event.md) |
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。要让能滚动的父视图不把手势拿走，用 [`disallowsParentIntercept`](view/disallowsparentintercept.md)。
+可以取消：`cancelable` 是 `true`，在同步事件回调里调 `preventDefault()` 会抑制该视图自身的默认触摸处理（按下态、`click`、`longclick`）。要动态控制父视图是否拦截，用 [`requestDisallowInterceptTouchEvent()`](view/requestdisallowintercepttouchevent.md) 或 [`disallowsParentIntercept`](view/disallowsparentintercept.md)。
 
 ## 示例
 

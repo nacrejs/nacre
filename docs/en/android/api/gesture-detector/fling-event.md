@@ -29,13 +29,13 @@ The touch event at the moment the finger was pressed down.
 
 The velocity at the moment of lifting, in dp/s, positive to the right and downward.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - When the finger lifts, it is dispatched only if the velocity exceeds [`minimumFlingVelocity`](../view-configuration/minimumflingvelocity.md) (about 50 dp/s on a Pixel 6). If the finger drags slowly and then lifts, it isn't dispatched.
 - It is dispatched at most once per gesture, and it is the last event of the detector in that gesture.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 On a Pixel 6 (Android 17), sliding to the right across 300 pixels in 305 milliseconds gives a `velocityX` of 380.9 dp/s; handing the same touch to a [`VelocityTracker`](../velocity-tracker.md) computes 381.3 dp/s.
 

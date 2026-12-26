@@ -337,10 +337,12 @@
   class ScrollView extends View {}
   defineNativeClass('ScrollView', ScrollView);
   defineScroller(ScrollView, 'y', ['top', 'bottom']);
+  ctx.enableTouchIntercept(ScrollView);
 
   class HorizontalScrollView extends View {}
   defineNativeClass('HorizontalScrollView', HorizontalScrollView);
   defineScroller(HorizontalScrollView, 'x', ['left', 'right']);
+  ctx.enableTouchIntercept(HorizontalScrollView);
 
   // ---- scrollToDescendant (only ScrollView has it, in Java too) ----
   //

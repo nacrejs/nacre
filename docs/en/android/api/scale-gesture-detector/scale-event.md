@@ -27,13 +27,13 @@ The center of the gesture, relative to the view the detector is on, in dp.
 
 For the other fields see [`ScaleGestureEvent`](../scale-gesture-event.md).
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - Between [`scalebegin`](scalebegin-event.md) and [`scaleend`](scaleend-event.md), it is dispatched once for each move of the fingers.
 - In a quick scale, dragging down enlarges and dragging up reduces. On a Pixel 6 (Android 17), tapping once and dragging the second tap down 300 pixels received 33 `scale` events, all with a `scaleFactor` greater than 1, and the center of the gesture was at the position of the press.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
 

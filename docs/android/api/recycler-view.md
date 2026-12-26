@@ -52,6 +52,7 @@ status: partial
 | [`isItemViewSwipeEnabled`](recycler-view/isitemviewswipeenabled.md) | 手指在一项上横着划就开始划 |
 | [`swipeThreshold`](recycler-view/swipethreshold.md) | 划出去多少才算划走 |
 | [`moveThreshold`](recycler-view/movethreshold.md) | 拖过旁边那项多少才换位置 |
+| [`touchIntercept`](view-group/touchintercept.md) | 按条件自动从格子手里拦截触摸 |
 
 滚动的状态和位置（页面值）：
 
@@ -146,6 +147,7 @@ status: partial
 | 事件 | 什么时候派发 |
 | --- | --- |
 | [`layoutchange`](view/layoutchange-event.md) | 列表自己的位置或大小变了 |
+| [`touchintercept`](view-group/touchintercept-event.md) | 触摸将要发给格子之前同步派发，调 `preventDefault()` 拦截 |
 
 ## 快照和 id
 

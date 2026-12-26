@@ -13,7 +13,7 @@ A number.
 
 - Readable: yes.
 - Writable: no. Assigning to it throws `TypeError`.
-- It is the time the finger was at this position on the screen, not the time the callback runs. Events are dispatched on the next turn, and when the callback runs, `performance.now()` is greater than it.
+- It is the time the finger was at this position on the screen, not the time the callback runs; events are dispatched synchronously, so `performance.now()` when the callback runs is greater than or equal to it.
 - Within the same gesture, a later event's `eventTime` is never smaller than an earlier one's.
 - Each sample in [`history`](history.md) has its own `eventTime`, all earlier than that of this event.
 - It is accurate to the millisecond and may have a fractional part.

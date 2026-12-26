@@ -35,7 +35,7 @@ This property is on the prototype, not on the event object itself: `Object.keys(
 
 [`pan`](gesture-detector/pan-event.md) is the subclass `GestureDetectorPanEvent` and [`fling`](gesture-detector/fling-event.md) is the subclass `GestureDetectorFlingEvent`; they are also instances of `GestureDetectorEvent`.
 
-They can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+They can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## Examples
 

@@ -21,14 +21,14 @@ A [`GestureDetectorEvent`](../gesture-detector-event.md), which carries one fiel
 
 The touch event at that moment.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - After a tap, it is dispatched when the finger lifts, right after [`down`](down-event.md).
 - It doesn't wait for a second tap: in a double tap, it is dispatched once when the first tap lifts, and not again when the second tap lifts. To wait until it is confirmed not to be a double tap, use [`singletapconfirmed`](singletapconfirmed-event.md).
 - After the finger moves more than [`touchSlop`](../view-configuration/touchslop.md) it counts as a pan, and the lift doesn't dispatch it.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 On a Pixel 6 (Android 17), a tap gives `down`, `singletapup`, `singletapconfirmed` in that order; a double tap gives `down`, `singletapup`, `doubletap`, `doubletapevent`, `down`, `doubletapevent`.
 

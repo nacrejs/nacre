@@ -22,13 +22,13 @@ A [`MotionEvent`](../motion-event.md):
 - [`downTime`](../motion-event/downtime.md), [`eventTime`](../motion-event/eventtime.md): in milliseconds, on the same clock as `performance.now()`.
 - `target` is this view.
 
-It can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect.
+Cancelable: `cancelable` is `true`.
 
 ## When it is dispatched
 
 - After a finger is pressed on a view inside a [`ScrollView`](../scroll-view.md) and moves some distance in the scroll direction, the `ScrollView` takes the gesture away and starts scrolling, and this view receives `touchcancel`.
 - When the view's [`disallowsParentIntercept`](disallowsparentintercept.md) is `true`, the parent view doesn't take the gesture away, and this view doesn't receive `touchcancel` but receives `touchend` as usual.
-- The runtime dispatches it on the next turn, not at the moment the system handles the touch.
+- The runtime dispatches it synchronously when the system handles the cancel.
 
 When you receive `touchcancel`, undo or wrap up what this gesture left half done: for example put the view that was following the finger back where it was.
 

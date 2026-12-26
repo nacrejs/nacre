@@ -13,7 +13,7 @@ native: "android.view.MotionEvent#getEventTime"
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
-- 是手指这一刻在屏幕上的时刻，不是回调执行的时刻。事件在下一轮派发，回调执行时 `performance.now()` 比它大。
+- 是手指这一刻在屏幕上的时刻，不是回调执行的时刻；事件同步派发，回调执行时 `performance.now()` 略大于或等于它。
 - 同一段手势里，后来的事件的 `eventTime` 不会比前面的小。
 - [`history`](history.md) 里每个采样有自己的 `eventTime`，都比这次事件的早。
 - 精确到毫秒，可能带小数。

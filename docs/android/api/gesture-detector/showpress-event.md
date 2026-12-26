@@ -21,14 +21,14 @@ detector.addEventListener('showpress', (event) => { })
 
 当时的触摸事件。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 手指按下后按着不动，过了 `ViewConfiguration.tapTimeout`（Pixel 6 上是 100 毫秒）派发一次。
 - 很快地点一下就抬起，不派发：在 Pixel 6（Android 17）上点一下，只有 `down`、`singletapup`、`singletapconfirmed`。
 - 按住不动时，`showpress` 在 [`longpress`](longpress-event.md) 之前。[`isLongpressEnabled`](islongpressenabled.md) 是 `false` 时照样派发。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 到时当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 这个事件让按下的样子等一小会儿再出现：在能滚动的列表里，手指按下马上就滑，项不会闪一下按下的样子。
 

@@ -324,14 +324,9 @@
   plainState('isSoundEffectsEnabled', true, 820);
   // On touch down, declare to the parent (and further up) that this gesture must not be taken away
   plainState('disallowsParentIntercept', false, 830);
-  // On ViewGroup: declarative rule for stealing touches from descendants ('none' | 'always' |
-  // 'vertical' | 'horizontal' | 'drag')
-  defineViewState(ViewGroup, 'touchIntercept', {
-    order: 835,
-    initial: 'none',
-    convert: (v, what) => enumProperty('touchIntercept', v, what),
-    apply: (standIn, value) => nativeSet(standIn, 'touchIntercept', value),
-  });
+  // On ViewGroup (and scrolling containers added later via ctx.enableTouchIntercept): declarative
+  // rule for stealing touches from descendants ('none' | 'always' | 'vertical' | 'horizontal' |
+  // 'drag')
   // Pressed: the system also changes it (finger down, finger up); read native while attached, read
   // back into JS when detached
   defineViewState(View, 'isPressed', {
@@ -373,7 +368,7 @@
     else if (type === 'longclick') refreshClickable(this, 'isLongClickable', on);
   });
 
-  // Sync interception queries on ViewGroup: @touchintercept arrives from native jsonNow with the
+  // Sync interception queries on containers: @touchintercept arrives from native jsonNow with the
   // raw MotionEvent JSON in detail, wrapped here into a cancelable TouchInterceptEvent
   function relayTouchIntercept(e) {
     const ev = new TouchInterceptEvent('touchintercept', {
@@ -383,24 +378,43 @@
     dispatchEventOn(this, ev);
     if (ev.defaultPrevented) e.preventDefault();
   }
-  define(ViewGroup.prototype, kSubscribe, function (type, on) {
-    if (type === 'touchintercept') {
-      if (on) {
-        addEventListenerOn(this, '@touchintercept', relayTouchIntercept);
-        subscribeNative(this, type, true);
-      } else {
-        subscribeNative(this, type, false);
-        if (!native.hasEventListener(this, 'touchintercept')) {
-          removeEventListenerOn(this, '@touchintercept', relayTouchIntercept);
+  function enableTouchIntercept(Cls) {
+    defineViewState(Cls, 'touchIntercept', {
+      order: 835,
+      initial: 'none',
+      convert: (v, what) => enumProperty('touchIntercept', v, what),
+      apply: (standIn, value) => nativeSet(standIn, 'touchIntercept', value),
+    });
+    const prev = Object.prototype.hasOwnProperty.call(Cls.prototype, kSubscribe) ? Cls.prototype[kSubscribe] : null;
+    define(Cls.prototype, kSubscribe, function (type, on) {
+      if (type === 'touchintercept') {
+        if (on) {
+          addEventListenerOn(this, '@touchintercept', relayTouchIntercept);
+          subscribeNative(this, type, true);
+        } else {
+          subscribeNative(this, type, false);
+          if (!native.hasEventListener(this, 'touchintercept')) {
+            removeEventListenerOn(this, '@touchintercept', relayTouchIntercept);
+          }
         }
+      } else if (prev !== null) {
+        prev.call(this, type, on);
+      } else {
+        // Looked up at call time so hooks registered on View.prototype by later parts take effect
+        View.prototype[kSubscribe].call(this, type, on);
       }
-    } else {
-      // Looked up at call time so hooks registered on View.prototype by later parts take effect
-      View.prototype[kSubscribe].call(this, type, on);
-    }
-  });
+    });
+  }
+  enableTouchIntercept(ViewGroup);
 
   // ---- Actions on View: check arguments first, then whether it is attached ----
+
+  // Tell the parent (and ancestors) dynamically whether to stop intercepting this gesture
+  define(View.prototype, 'requestDisallowInterceptTouchEvent', function requestDisallowInterceptTouchEvent(disallow) {
+    requireArgs(arguments, 1, 'requestDisallowInterceptTouchEvent');
+    nativeCall(requireAttached(this, 'requestDisallowInterceptTouchEvent'),
+               'requestDisallowInterceptTouchEvent', [Boolean(disallow)]);
+  });
 
   // Acts as if it was tapped: true when there is a click listener (the click event arrives on the
   // next turn)
@@ -555,12 +569,14 @@
   function relayGesture(e) {
     const d = e.detail;
     const Cls = eventClasses.get(d.eventClass) || GestureDetectorEvent;
-    const init = { motionEvent: motionEventOf(d.motionEvent) };
+    const init = { cancelable: true, motionEvent: motionEventOf(d.motionEvent) };
     if (d.downEvent !== undefined) init.downEvent = motionEventOf(d.downEvent);
     for (const key of ['deltaX', 'deltaY', 'velocityX', 'velocityY']) {
       if (d[key] !== undefined) init[key] = d[key];
     }
-    dispatchEventOn(this, new Cls(d.type, init));
+    const ev = new Cls(d.type, init);
+    dispatchEventOn(this, ev);
+    if (ev.defaultPrevented) e.preventDefault();
   }
 
   class GestureDetector extends EventTarget {
@@ -705,5 +721,5 @@
   });
 
   define(globalThis, 'ViewConfiguration', ViewConfiguration);
-
+  Object.assign(ctx, { enableTouchIntercept });
 })

@@ -17,14 +17,14 @@ scaler.addEventListener('scaleend', (event) => { })
 
 [`ScaleGestureEvent`](../scale-gesture-event.md)，带着结束那一刻的数值。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 快速缩放：第二下抬起时派发。在 Pixel 6（Android 17）上实测，它是这次缩放的最后一个事件。
 - 两根手指缩放：抬起一根手指、只剩一根时派发。
 - 每次 [`scalebegin`](scalebegin-event.md) 之后有一个 `scaleend`。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 ## 示例
 

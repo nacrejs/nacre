@@ -21,14 +21,14 @@ detector.addEventListener('doubletap', (event) => { })
 
 当时的触摸事件。
 
-不能取消。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 什么时候派发
 
 - 第一下抬起之后，在 [`ViewConfiguration.doubleTapTimeout`](../view-configuration/doubletaptimeout.md)（Pixel 6 上是 300 毫秒）以内、离第一下 [`doubleTapSlop`](../view-configuration/doubletapslop.md)（Pixel 6 上约 100 dp）以内按下第二下，派发一次。第二下按下时就派发，不等抬起。
 - 在 Pixel 6（Android 17）上点两下，依次是 `down`、`singletapup`、`doubletap`、`doubletapevent`、`down`、`doubletapevent`。
 - 派发了 `doubletap`，就不再派发 [`singletapconfirmed`](singletapconfirmed-event.md)。
-- 在下一轮派发。识别器的 [`view`](view.md) 放进页面之后才派发。
+- 当场派发。识别器的 [`view`](view.md) 放进页面之后才派发。
 
 两下离得太远也算单独的两下。
 

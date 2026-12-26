@@ -23,14 +23,14 @@ view.addEventListener('touchend', (event) => { })
 - [`eventTime`](../motion-event/eventtime.md)：抬起的时刻，毫秒，和 `performance.now()` 是同一个钟。
 - `target` 是这个视图。
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 没有效果。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会阻止这次抬手触发 `click`。
 
 ## 什么时候派发
 
 - 手指抬起时，派发给拿下了这次手势的视图。手指在视图外抬起也派发。拿下手势的规则见 [`touchstart`](touchstart-event.md#什么时候派发)。
 - 有几根手指按着时，每抬起一根派发一次，`actionIndex` 指向抬起的那根。
 - 手势被能滚动的父视图中途拿走时，派发的是 [`touchcancel`](touchcancel-event.md)，之后没有 `touchend`。
-- 运行时在下一轮派发，不在系统处理触摸的那一刻派发。
+- 在系统处理抬起触摸时当场同步派发。
 
 一次手势以 `touchend` 或 `touchcancel` 结束，二者只有一个。
 

@@ -2,10 +2,11 @@
 // View (enabled, clickable, pressed, haptic feedback…) and the perform… actions; GestureDetector,
 // ScaleGestureDetector, VelocityTracker; an activity's gesture thresholds (ViewConfiguration).
 //
-// Touch events reach JS on the next turn, too late for JS to answer "handled", so the runtime
-// decides for it: a view that listens for a touch event, or has a recognizer with listeners
-// attached, takes the whole gesture on touch down. Android does not bubble touches: once a child
-// takes the gesture, its parent receives none.
+// Touch events and detector callbacks are dispatched synchronously and are cancelable: calling
+// `preventDefault()` suppresses the view's default touch handling (pressed state, `click`,
+// `longclick`). A view that listens for a touch event, or has a recognizer with listeners attached,
+// claims the gesture on touch down. Android does not bubble touches: once a child takes the
+// gesture, its parent receives none.
 //
 // Recognizers are not fed events by JS: write `detector.view`, and while that view is attached the
 // runtime feeds it the view's touches.
@@ -135,8 +136,10 @@ interface MotionEventInit extends EventInit {
 }
 
 /**
- * The event object of `touchstart`, `touchmove`, `touchend` and `touchcancel` on a view. Not
- * cancelable. JS can also create one to feed a `VelocityTracker`.
+ * The event object of `touchstart`, `touchmove`, `touchend` and `touchcancel` on a view.
+ * Dispatched synchronously and cancelable: calling `preventDefault()` suppresses the view's
+ * default touch handling (pressed state, `click`, `longclick`). JS can also create one to feed a
+ * `VelocityTracker`.
  *
  * ```js
  * view.addEventListener('touchmove', (e) => {
@@ -217,6 +220,11 @@ interface View {
    */
   disallowsParentIntercept: boolean;
   /**
+   * Dynamically asks ancestors whether to stop intercepting the ongoing gesture. Throws an
+   * `InvalidStateError` `DOMException` while free.
+   */
+  requestDisallowInterceptTouchEvent(disallow: boolean): void;
+  /**
    * Whether the view is in the pressed state. The system also changes it (finger down, finger up):
    * while attached it reads the system's value. Defaults to `false`.
    */
@@ -278,6 +286,51 @@ interface ViewGroup {
     callback: ((event: ViewGroupEventMap[K]) => void) | null,
   ): void;
   removeEventListener(type: string, callback: EventListener | null): void;
+}
+
+interface ScrollViewEventMap extends ViewEventMap {
+  /**
+   * Synchronous touch interception query before delivering touches to content. Call
+   * `preventDefault()` to intercept the gesture.
+   */
+  'touchintercept': TouchInterceptEvent;
+}
+
+interface ScrollView {
+  /** Declarative touch-interception rule for descendant gestures. Defaults to `'none'`. */
+  touchIntercept: TouchIntercept;
+  addEventListener<K extends keyof ScrollViewEventMap>(
+    type: K,
+    callback: ((event: ScrollViewEventMap[K]) => void) | null,
+    options?: AddEventListenerOptions,
+  ): void;
+  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
+  removeEventListener<K extends keyof ScrollViewEventMap>(
+    type: K,
+    callback: ((event: ScrollViewEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: EventListener | null): void;
+}
+
+interface HorizontalScrollView {
+  /** Declarative touch-interception rule for descendant gestures. Defaults to `'none'`. */
+  touchIntercept: TouchIntercept;
+  addEventListener<K extends keyof ScrollViewEventMap>(
+    type: K,
+    callback: ((event: ScrollViewEventMap[K]) => void) | null,
+    options?: AddEventListenerOptions,
+  ): void;
+  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
+  removeEventListener<K extends keyof ScrollViewEventMap>(
+    type: K,
+    callback: ((event: ScrollViewEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: EventListener | null): void;
+}
+
+interface RecyclerView {
+  /** Declarative touch-interception rule for descendant gestures. Defaults to `'none'`. */
+  touchIntercept: TouchIntercept;
 }
 
 // ---- GestureDetector ----

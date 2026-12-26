@@ -43,7 +43,7 @@ native: android.view.ScaleGestureDetector
 | --- | --- |
 | [`ScaleGestureDetector`](scale-gesture-detector.md) | [`scalebegin`](scale-gesture-detector/scalebegin-event.md)、[`scale`](scale-gesture-detector/scale-event.md)、[`scaleend`](scale-gesture-detector/scaleend-event.md) |
 
-不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。
+可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 会取消宿主视图这次手势的默认按压态与点击。
 
 ## 示例
 

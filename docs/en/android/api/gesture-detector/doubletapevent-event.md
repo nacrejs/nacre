@@ -21,13 +21,13 @@ A [`GestureDetectorEvent`](../gesture-detector-event.md), which carries one fiel
 
 The touch event of this occurrence. Its `type` says which kind it is: `'touchstart'`, `'touchmove'` or `'touchend'`.
 
-It can't be canceled.
+It can be canceled: `cancelable` is `true`, and calling `preventDefault()` cancels the host view's default pressed state and clicks for the ongoing gesture.
 
 ## When it is dispatched
 
 - After [`doubletap`](doubletap-event.md) is recognized, it is dispatched once for the press of the second tap, once for each move while the second tap is held and moving, and once for the lift of the second tap.
 - On a Pixel 6 (Android 17), a double tap gives `down`, `singletapup`, `doubletap`, `doubletapevent`, `down`, `doubletapevent`: once for the press and once for the lift of the second tap.
-- It is dispatched on the next turn. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
+- It is dispatched synchronously. It is only dispatched after the detector's [`view`](view.md) is put in an activity.
 
 ## Examples
 
