@@ -93,6 +93,10 @@ struct Runtime {
   jmethodID activity_handles_back = nullptr;
   jmethodID set_activity_handles_back = nullptr;
   jmethodID activity_configuration_json = nullptr;
+  jmethodID view_request_disallow_intercept = nullptr;
+  jmethodID view_touch_intercept = nullptr;
+  jmethodID set_view_touch_intercept = nullptr;
+  jmethodID view_perform_haptic_feedback = nullptr;
   jmethodID class_name_of = nullptr;
   jmethodID construct = nullptr;
   jmethodID read_property = nullptr;
@@ -269,6 +273,13 @@ Java_nacre_runtime_NacreRuntime_nativeCreate(JNIEnv* env, jclass, jobject self, 
       env->GetMethodID(bridge_class, "setActivityHandlesBack", "(JZ)V");
   runtime->activity_configuration_json =
       env->GetMethodID(bridge_class, "activityConfigurationJson", "(J)Ljava/lang/String;");
+  runtime->view_request_disallow_intercept =
+      env->GetMethodID(bridge_class, "viewRequestDisallowIntercept", "(JZ)V");
+  runtime->view_touch_intercept = env->GetMethodID(bridge_class, "viewTouchIntercept", "(J)Ljava/lang/String;");
+  runtime->set_view_touch_intercept =
+      env->GetMethodID(bridge_class, "setViewTouchIntercept", "(JLjava/lang/String;)Ljava/lang/String;");
+  runtime->view_perform_haptic_feedback =
+      env->GetMethodID(bridge_class, "viewPerformHapticFeedback", "(JLjava/lang/String;ZZ)Z");
   runtime->class_name_of = env->GetMethodID(bridge_class, "classNameOf", "(J)Ljava/lang/String;");
   runtime->construct = env->GetMethodID(bridge_class, "construct", "(Ljava/lang/String;[B[J)J");
   runtime->read_property = env->GetMethodID(bridge_class, "readProperty", "(JLjava/lang/String;)[B");
@@ -845,6 +856,66 @@ static void Activity_configuration_Obj_Get(nacre::NativeCall& call, void*) {
   call.ReturnJson(utf8);
 }
 
+static void View_requestDisallowInterceptTouchEvent(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "requestDisallowInterceptTouchEvent");
+  if (!self || !g_active_runtime) return;
+  bool disallow = false;
+  if (!call.AsBool(0, &disallow)) return;
+  JNIEnv* env = CurrentEnv();
+  env->CallVoidMethod(g_active_runtime->bridge, g_active_runtime->view_request_disallow_intercept,
+                      IdOf(call.SelfPtr()), disallow ? JNI_TRUE : JNI_FALSE);
+  NacreCheckJavaException(env, call);
+}
+
+static void View_performHapticFeedback(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "performHapticFeedback");
+  if (!self || !g_active_runtime) return;
+  std::string feedback;
+  if (!call.AsString(0, &feedback)) return;
+  bool ignore_view = false;
+  bool ignore_global = false;
+  if (call.ArgCount() >= 2 && !call.IsNullOrUndefined(1)) {
+    if (!call.IsObjectValue(call.Arg(1))) {
+      call.ThrowTypeError("performHapticFeedback: options must be an object");
+      return;
+    }
+    if (!call.ReadBoolField(call.Arg(1), "ignoreViewSetting", false, &ignore_view)) return;
+    if (!call.ReadBoolField(call.Arg(1), "ignoreGlobalSetting", false, &ignore_global)) return;
+  }
+  JNIEnv* env = CurrentEnv();
+  jstring jfeedback = NacreToJString(env, std::u16string(feedback.begin(), feedback.end()));
+  jboolean res = env->CallBooleanMethod(
+      g_active_runtime->bridge, g_active_runtime->view_perform_haptic_feedback,
+      IdOf(call.SelfPtr()), jfeedback, ignore_view ? JNI_TRUE : JNI_FALSE,
+      ignore_global ? JNI_TRUE : JNI_FALSE);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void ViewGroup_touchIntercept_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "touchIntercept");
+  if (!self || !g_active_runtime) return;
+  JNIEnv* env = CurrentEnv();
+  auto res = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->view_touch_intercept, IdOf(call.SelfPtr())));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnString(FromAsciiString(env, res));
+}
+
+static void ViewGroup_touchIntercept_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "touchIntercept");
+  if (!self || !g_active_runtime) return;
+  std::string mode;
+  if (!call.AsString(0, &mode)) return;
+  JNIEnv* env = CurrentEnv();
+  jstring jmode = env->NewStringUTF(mode.c_str());
+  auto warn = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->set_view_touch_intercept, IdOf(call.SelfPtr()), jmode));
+  if (NacreCheckJavaException(env, call)) return;
+  std::string msg = FromAsciiString(env, warn);
+  if (!msg.empty()) call.Warn(msg);
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong handle, jint sdk_int) {
   Runtime* runtime = FromHandle(handle);
@@ -857,6 +928,19 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
           {"lifecycleState", Activity_lifecycleState_Get, nullptr, nullptr},
           {"handlesBack", Activity_handlesBack_Get, Activity_handlesBack_Set, nullptr},
           {"configuration", Activity_configuration_Obj_Get, nullptr, nullptr},
+      },
+      {});
+  runtime->engine->ExtendClass(
+      "View",
+      {},
+      {
+          {"requestDisallowInterceptTouchEvent", View_requestDisallowInterceptTouchEvent, nullptr},
+          {"performHapticFeedback", View_performHapticFeedback, nullptr},
+      });
+  runtime->engine->ExtendClass(
+      "ViewGroup",
+      {
+          {"touchIntercept", ViewGroup_touchIntercept_Get, ViewGroup_touchIntercept_Set, nullptr},
       },
       {});
 }

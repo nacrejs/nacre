@@ -12,6 +12,20 @@
     public <methods>;
 }
 
+# Host View subclasses and TouchInterceptable helpers looked up by name and constructed via JNI
+# in *Gen.cpp. Kotlin never instantiates them directly, so R8 would otherwise optimize them away.
+-keep class nacre.runtime.Nacre* extends android.view.View {
+    <init>(android.content.Context);
+    <methods>;
+}
+-keep class * implements nacre.runtime.TouchInterceptable {
+    <init>(android.content.Context);
+    <methods>;
+}
+-keep class nacre.runtime.TouchInterceptable {
+    <methods>;
+}
+
 # The native methods: C++ exports them as Java_nacre_runtime_NacreRuntime_*, so the class name and
 # the method names must stay.
 -keepclasseswithmembernames,includedescriptorclasses class nacre.runtime.NacreRuntime {

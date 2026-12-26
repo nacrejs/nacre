@@ -9,6 +9,8 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.os.Build
+import android.view.HapticFeedbackConstants
 import android.view.View
 import org.json.JSONArray
 import org.json.JSONObject
@@ -177,6 +179,76 @@ internal class NativeBridge(
         val act = obj(id) as? Activity ?: throw NacreTypeError("configuration: target is not an Activity")
         return appLifecycle.configurationJson(act)
     }
+
+    fun viewRequestDisallowIntercept(id: Long, disallow: Boolean) {
+        val view = obj(id) as? View ?: throw NacreTypeError("requestDisallowInterceptTouchEvent: target is not a View")
+        view.parent?.requestDisallowInterceptTouchEvent(disallow)
+    }
+
+    fun viewTouchIntercept(id: Long): String {
+        val holder = obj(id) as? TouchInterceptable ?: return TouchInterceptMode.NONE.wireName
+        return holder.touchInterceptMode.wireName
+    }
+
+    fun setViewTouchIntercept(id: Long, mode: String): String {
+        val holder = obj(id) as? TouchInterceptable ?: throw NacreTypeError("touchIntercept: target does not support touchIntercept")
+        val parsed = TouchInterceptMode.fromName(mode)
+            ?: return "touchIntercept has no value \"$mode\"; expected one of: ${TouchInterceptMode.expected()}"
+        holder.touchInterceptMode = parsed
+        return ""
+    }
+
+    fun viewPerformHapticFeedback(
+        id: Long,
+        feedback: String,
+        ignoreViewSetting: Boolean,
+        ignoreGlobalSetting: Boolean,
+    ): Boolean {
+        val view = obj(id) as? View ?: throw NacreTypeError("performHapticFeedback: target is not a View")
+        val constant = hapticConstant(feedback)
+            ?: throw NacreTypeError("performHapticFeedback has no value \"$feedback\"; expected one of: ${hapticChoices()}")
+        var flags = 0
+        if (ignoreViewSetting) flags = flags or HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING
+        if (ignoreGlobalSetting) flags = flags or HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
+        return if (flags == 0) view.performHapticFeedback(constant) else view.performHapticFeedback(constant, flags)
+    }
+
+    private fun hapticEntries(): List<Pair<String, Int>> {
+        val entries = ArrayList<Pair<String, Int>>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            entries += "noHaptics" to HapticFeedbackConstants.NO_HAPTICS
+        }
+        entries += listOf(
+            "longPress" to HapticFeedbackConstants.LONG_PRESS,
+            "virtualKey" to HapticFeedbackConstants.VIRTUAL_KEY,
+            "keyboardTap" to HapticFeedbackConstants.KEYBOARD_TAP,
+            "keyboardPress" to HapticFeedbackConstants.KEYBOARD_PRESS,
+            "clockTick" to HapticFeedbackConstants.CLOCK_TICK,
+            "contextClick" to HapticFeedbackConstants.CONTEXT_CLICK,
+            "keyboardRelease" to HapticFeedbackConstants.KEYBOARD_RELEASE,
+            "virtualKeyRelease" to HapticFeedbackConstants.VIRTUAL_KEY_RELEASE,
+            "textHandleMove" to HapticFeedbackConstants.TEXT_HANDLE_MOVE,
+            "gestureStart" to HapticFeedbackConstants.GESTURE_START,
+            "gestureEnd" to HapticFeedbackConstants.GESTURE_END,
+            "confirm" to HapticFeedbackConstants.CONFIRM,
+            "reject" to HapticFeedbackConstants.REJECT,
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            entries += listOf(
+                "toggleOn" to HapticFeedbackConstants.TOGGLE_ON,
+                "toggleOff" to HapticFeedbackConstants.TOGGLE_OFF,
+                "gestureThresholdActivate" to HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE,
+                "gestureThresholdDeactivate" to HapticFeedbackConstants.GESTURE_THRESHOLD_DEACTIVATE,
+                "dragStart" to HapticFeedbackConstants.DRAG_START,
+                "segmentTick" to HapticFeedbackConstants.SEGMENT_TICK,
+                "segmentFrequentTick" to HapticFeedbackConstants.SEGMENT_FREQUENT_TICK,
+            )
+        }
+        return entries
+    }
+
+    private fun hapticConstant(name: String): Int? = hapticEntries().firstOrNull { it.first == name }?.second
+    private fun hapticChoices(): String = hapticEntries().joinToString(" / ") { it.first }
 
     // "Java class -> JS class name" registered by all domains, sorted from deepest to shallowest in
     // the inheritance hierarchy: an object uses the closest one

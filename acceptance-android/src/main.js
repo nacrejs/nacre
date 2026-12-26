@@ -27,6 +27,7 @@ import { stepRejectionHandled } from './steps/rejection-handled.js';
 import { stepBlobSlice } from './steps/blob-slice.js';
 import { stepApp } from './steps/app.js';
 import { stepView } from './steps/view.js';
+import { stepTouch } from './steps/touch.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -87,6 +88,7 @@ const coreAsyncDone = (async () => {
   if (activity) ctx.activity = activity;
   await runAsync('stepApp', () => stepApp(ctx));
   await runAsync('stepView', () => stepView(ctx));
+  await runAsync('stepTouch', () => stepTouch(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
   await runAsync('stepFetchStream', () => stepFetchStream(ctx));
   await runAsync('stepBlobSlice', () => stepBlobSlice(ctx));

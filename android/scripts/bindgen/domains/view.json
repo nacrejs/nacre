@@ -13,6 +13,9 @@
     "android.widget.LinearLayout": "context",
     "android.widget.TextView": "context"
   },
+  "hostClass": {
+    "android.widget.LinearLayout": "nacre/runtime/NacreLinearLayout"
+  },
   "include": {
     "android.app.Activity": [
       "setContentView(android.view.View)"
@@ -22,8 +25,10 @@
       "visibility",
       "isEnabled",
       "isClickable",
+      "isLongClickable",
       "isFocusable",
       "isFocused",
+      "isHapticFeedbackEnabled",
       "alpha",
       "elevation",
       "translationX",
@@ -38,8 +43,11 @@
       "bottom",
       "width",
       "height",
+      "hasOnClickListeners()",
+      "hasOnLongClickListeners()",
       "setPadding(int,int,int,int)",
       "performClick()",
+      "performLongClick()",
       "requestFocus()",
       "clearFocus()",
       "findFocus()",
@@ -75,9 +83,20 @@
     "android.view.View": {
       "types": {
         "click": { "dispatch": "async", "listener": "View.OnClickListener#onClick" },
+        "longclick": { "dispatch": "sync-cancel", "listener": "View.OnLongClickListener#onLongClick", "onPrevent": "returnTrue" },
+        "touchstart": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchmove": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchend": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchcancel": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
         "focus": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
         "blur": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
         "layout": { "dispatch": "sync-now", "listener": "View.OnLayoutChangeListener#onLayoutChange" }
+      }
+    },
+    "android.view.ViewGroup": {
+      "extends": "ViewEventMap",
+      "types": {
+        "touchintercept": { "event": "TouchInterceptEvent", "dispatch": "sync-cancel", "listener": "ViewGroup#onInterceptTouchEvent", "onPrevent": "returnTrue" }
       }
     }
   },

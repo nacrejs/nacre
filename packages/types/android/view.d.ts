@@ -9,10 +9,25 @@ interface ActivityEventMap {
 
 interface ViewEventMap {
   'click': Event;
+  /** Cancelable via `preventDefault()` (`View.OnLongClickListener#onLongClick` -> `returnTrue`). */
+  'longclick': Event;
+  /** Cancelable via `preventDefault()` (`View.OnTouchListener#onTouch` -> `returnTrue`). */
+  'touchstart': MotionEvent;
+  /** Cancelable via `preventDefault()` (`View.OnTouchListener#onTouch` -> `returnTrue`). */
+  'touchmove': MotionEvent;
+  /** Cancelable via `preventDefault()` (`View.OnTouchListener#onTouch` -> `returnTrue`). */
+  'touchend': MotionEvent;
+  /** Cancelable via `preventDefault()` (`View.OnTouchListener#onTouch` -> `returnTrue`). */
+  'touchcancel': MotionEvent;
   'focus': Event;
   'blur': Event;
   /** Synchronous frame-level notification; not cancelable. */
   'layout': Event;
+}
+
+interface ViewGroupEventMap extends ViewEventMap {
+  /** Cancelable via `preventDefault()` (`ViewGroup#onInterceptTouchEvent` -> `returnTrue`). */
+  'touchintercept': TouchInterceptEvent;
 }
 
 declare class Activity extends EventTarget {
@@ -41,9 +56,11 @@ declare class View extends EventTarget {
   isEnabled: boolean;
   readonly isFocusable: boolean;
   readonly isFocused: boolean;
+  isHapticFeedbackEnabled: boolean;
   readonly height: number;
   id: number;
   left: number;
+  isLongClickable: boolean;
   readonly paddingBottom: number;
   readonly paddingLeft: number;
   readonly paddingRight: number;
@@ -57,10 +74,13 @@ declare class View extends EventTarget {
   bringToFront(): void;
   clearFocus(): void;
   findFocus(): View;
+  hasOnClickListeners(): boolean;
+  hasOnLongClickListeners(): boolean;
   invalidate(): void;
   performClick(): boolean;
   requestLayout(): void;
   setPadding(left: number, top: number, right: number, bottom: number): void;
+  performLongClick(): boolean;
   requestFocus(): boolean;
   addEventListener<K extends keyof ViewEventMap>(
     type: K,
@@ -85,6 +105,17 @@ declare class ViewGroup extends View {
   addView(child: View): void;
   addView(child: View, index: number): void;
   removeView(view: View): void;
+  addEventListener<K extends keyof ViewGroupEventMap>(
+    type: K,
+    callback: ((event: ViewGroupEventMap[K]) => void) | null,
+    options?: { once?: boolean },
+  ): void;
+  addEventListener(type: string, callback: ((event: Event) => void) | null, options?: { once?: boolean }): void;
+  removeEventListener<K extends keyof ViewGroupEventMap>(
+    type: K,
+    callback: ((event: ViewGroupEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: ((event: Event) => void) | null): void;
 }
 
 declare class LinearLayout extends ViewGroup {

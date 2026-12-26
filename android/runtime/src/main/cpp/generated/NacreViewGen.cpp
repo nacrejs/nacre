@@ -233,6 +233,30 @@ static void View_View_isFocused_Get(nacre::NativeCall& call, void*) {
   call.ReturnBool(res == JNI_TRUE);
 }
 
+static void View_View_isHapticFeedbackEnabled_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isHapticFeedbackEnabled");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "isHapticFeedbackEnabled", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_isHapticFeedbackEnabled_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isHapticFeedbackEnabled");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setHapticFeedbackEnabled", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_height_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "height");
   if (!self) return;
@@ -288,6 +312,30 @@ static void View_View_left_Set(nacre::NativeCall& call, void*) {
   int64_t raw0 = 0;
   if (!call.AsInt64(0, "left", &raw0)) return;
   jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_isLongClickable_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isLongClickable");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "isLongClickable", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_isLongClickable_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isLongClickable");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setLongClickable", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
   env->CallVoidMethod(self, mid, arg0);
   if (NacreCheckJavaException(env, call)) return;
 }
@@ -504,6 +552,28 @@ static void View_View_findFocus(nacre::NativeCall& call, void*) {
   call.ReturnNative({NacreIntern(env, res), "View"});
 }
 
+static void View_View_hasOnClickListeners(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "hasOnClickListeners");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "hasOnClickListeners", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_hasOnLongClickListeners(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "hasOnLongClickListeners");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "hasOnLongClickListeners", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
 static void View_View_invalidate(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "invalidate");
   if (!self) return;
@@ -555,6 +625,17 @@ static void View_View_setPadding(nacre::NativeCall& call, void*) {
   jint arg3 = static_cast<jint>(raw3);
   env->CallVoidMethod(self, mid, arg0, arg1, arg2, arg3);
   if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_performLongClick(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "performLongClick");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "performLongClick", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
 }
 
 static void View_View_requestFocus(nacre::NativeCall& call, void*) {
@@ -697,7 +778,7 @@ static void View_ViewGroup_removeView(nacre::NativeCall& call, void*) {
 
 static void View_LinearLayout_Ctor(nacre::NativeCall& call, void*) {
   JNIEnv* env = NacreCurrentEnv();
-  static jclass cls = NacreFindGlobalClass(env, "android/widget/LinearLayout");
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NacreLinearLayout");
   void* act_ptr = nullptr;
   if (!call.AsNative(0, "Activity", false, "activity", &act_ptr)) return;
   static jmethodID mid = env->GetMethodID(cls, "<init>", "(Landroid/content/Context;)V");
@@ -875,9 +956,11 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.properties.push_back({"isEnabled", View_View_isEnabled_Get, View_View_isEnabled_Set, nullptr});
   d.properties.push_back({"isFocusable", View_View_isFocusable_Get, nullptr, nullptr});
   d.properties.push_back({"isFocused", View_View_isFocused_Get, nullptr, nullptr});
+  d.properties.push_back({"isHapticFeedbackEnabled", View_View_isHapticFeedbackEnabled_Get, View_View_isHapticFeedbackEnabled_Set, nullptr});
   d.properties.push_back({"height", View_View_height_Get, nullptr, nullptr});
   d.properties.push_back({"id", View_View_id_Get, View_View_id_Set, nullptr});
   d.properties.push_back({"left", View_View_left_Get, View_View_left_Set, nullptr});
+  d.properties.push_back({"isLongClickable", View_View_isLongClickable_Get, View_View_isLongClickable_Set, nullptr});
   d.properties.push_back({"paddingBottom", View_View_paddingBottom_Get, nullptr, nullptr});
   d.properties.push_back({"paddingLeft", View_View_paddingLeft_Get, nullptr, nullptr});
   d.properties.push_back({"paddingRight", View_View_paddingRight_Get, nullptr, nullptr});
@@ -891,10 +974,13 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.methods.push_back({"bringToFront", View_View_bringToFront, nullptr});
   d.methods.push_back({"clearFocus", View_View_clearFocus, nullptr});
   d.methods.push_back({"findFocus", View_View_findFocus, nullptr});
+  d.methods.push_back({"hasOnClickListeners", View_View_hasOnClickListeners, nullptr});
+  d.methods.push_back({"hasOnLongClickListeners", View_View_hasOnLongClickListeners, nullptr});
   d.methods.push_back({"invalidate", View_View_invalidate, nullptr});
   d.methods.push_back({"performClick", View_View_performClick, nullptr});
   d.methods.push_back({"requestLayout", View_View_requestLayout, nullptr});
   d.methods.push_back({"setPadding", View_View_setPadding, nullptr});
+  d.methods.push_back({"performLongClick", View_View_performLongClick, nullptr});
   d.methods.push_back({"requestFocus", View_View_requestFocus, nullptr});
   engine->RegisterClass(std::move(d));
   }

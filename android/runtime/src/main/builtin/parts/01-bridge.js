@@ -241,6 +241,12 @@
       try { origin = new ctx.URL(socket.url).origin; } catch (err) { origin = ''; }
       return { ...init, origin };
     }],
+    ['TouchInterceptEvent', (init) => {
+      if (init.motionEvent && !(init.motionEvent instanceof ctx.MotionEvent) && typeof init.motionEvent === 'object') {
+        return { ...init, motionEvent: new ctx.MotionEvent('touchintercept', init.motionEvent) };
+      }
+      return init;
+    }],
   ]);
 
   const alwaysEmitted = new Set(['WebSocket']);

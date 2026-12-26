@@ -75,6 +75,8 @@ test('view domain manifest generates valid C++ and strict TypeScript definitions
     'interface EventInit { cancelable?: boolean; }',
     'declare class Event { readonly type: string; constructor(type: string, init?: EventInit); preventDefault(): void; }',
     'declare class EventTarget { addEventListener(t: string, cb: ((e: Event) => void) | null, o?: { once?: boolean }): void; removeEventListener(t: string, cb: ((e: Event) => void) | null): void; }',
+    'declare class MotionEvent extends Event {}',
+    'declare class TouchInterceptEvent extends Event {}',
     dts,
   ].join('\n');
   const host = ts.createCompilerHost(opts);

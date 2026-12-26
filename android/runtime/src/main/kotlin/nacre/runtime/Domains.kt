@@ -15,6 +15,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         View::class.java to "View",
         ViewGroup::class.java to "ViewGroup",
         LinearLayout::class.java to "LinearLayout",
+        NacreLinearLayout::class.java to "LinearLayout",
         TextView::class.java to "TextView",
     )
 
