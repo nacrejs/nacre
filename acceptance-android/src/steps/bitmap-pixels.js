@@ -253,10 +253,10 @@ export async function stepBitmapPixels(ctx) {
   const back = await AImageDecoder.decodeBitmap(png, { allocator: 'software' });
   assert('png 解回来尺寸一样', back.width + '×' + back.height, '40×30');
   assert('png 无损：像素一样', back.getPixel(0, 0) + ' ' + back.getPixel(39, 0), '#ff0000 #0000ff');
-  const jpeg = await frozen.compress({ format: 'jpeg', quality: 0.9 });
+  const jpeg = await frozen.compress({ format: 'jpeg', quality: 90 });
   assert("'jpeg' 的 type 是 image/jpeg", jpeg.type, 'image/jpeg');
   assert('jpeg 解得出来', (await AImageDecoder.decodeHeader(jpeg)).mimeType, 'image/jpeg');
-  const webp = await frozen.compress({ format: 'webpLossy', quality: 0.8 });
+  const webp = await frozen.compress({ format: 'webpLossy', quality: 80 });
   assert("'webpLossy' 的 type 是 image/webp", webp.type, 'image/webp');
   assert('有损 webp 解得出来', (await AImageDecoder.decodeHeader(webp)).mimeType, 'image/webp');
   const lossless = await frozen.compress({ format: 'webpLossless' });
@@ -264,19 +264,21 @@ export async function stepBitmapPixels(ctx) {
   const losslessBack = await AImageDecoder.decodeBitmap(lossless, { allocator: 'software' });
   assert('无损 webp：像素一样', losslessBack.getPixel(0, 0) + ' ' + losslessBack.getPixel(39, 0), '#ff0000 #0000ff');
 
-  // Quality: on noise, so that the file size depends on it
+  // Quality: 0–100 integer (decimal truncated toward zero, defaults to 92)
   const noisy = Bitmap.createBitmap({ width: 64, height: 64 });
   const noise = new Uint8ClampedArray(64 * 64 * 4);
   crypto.getRandomValues(noise);
   for (let i = 3; i < noise.length; i += 4) noise[i] = 255;
   await noisy.setPixels(noise);
-  const low = await noisy.compress({ format: 'jpeg', quality: 0.1 });
-  const high = await noisy.compress({ format: 'jpeg', quality: 1 });
+  const low = await noisy.compress({ format: 'jpeg', quality: 10 });
+  const high = await noisy.compress({ format: 'jpeg', quality: 100 });
   assert('quality 低的文件小', low.size < high.size, true);
   const byDefault = await noisy.compress({ format: 'jpeg' });
-  const at92 = await noisy.compress({ format: 'jpeg', quality: 0.92 });
-  assert('不给 quality 就是 0.92', byDefault.size, at92.size);
-  const pngLow = await noisy.compress({ format: 'png', quality: 0.1 });
+  const at92 = await noisy.compress({ format: 'jpeg', quality: 92 });
+  assert('不给 quality 就是 92', byDefault.size, at92.size);
+  const at92Decimal = await noisy.compress({ format: 'jpeg', quality: 92.8 });
+  assert('quality 小数只取整数部分（92.8 → 92）', at92Decimal.size, at92.size);
+  const pngLow = await noisy.compress({ format: 'png', quality: 10 });
   const pngPlain = await noisy.compress({ format: 'png' });
   assert('无损的格式不管 quality', pngLow.size, pngPlain.size);
 
@@ -295,10 +297,10 @@ export async function stepBitmapPixels(ctx) {
   assert('没给 options 以 TypeError 被拒', await rejected(() => bad.compress()), 'TypeError');
   assert('没给 format 以 TypeError 被拒', await rejected(() => bad.compress({})), 'TypeError');
   assert("format 写成 'gif' 以 TypeError 被拒", await rejected(() => bad.compress({ format: 'gif' })), 'TypeError');
-  assert('quality 是 1.5 以 RangeError 被拒',
-         await rejected(() => frozen.compress({ format: 'jpeg', quality: 1.5 })), 'RangeError');
-  assert('quality 是 -0.1 以 RangeError 被拒',
-         await rejected(() => frozen.compress({ format: 'jpeg', quality: -0.1 })), 'RangeError');
+  assert('quality 是 101 以 RangeError 被拒',
+         await rejected(() => frozen.compress({ format: 'jpeg', quality: 101 })), 'RangeError');
+  assert('quality 是 -1 以 RangeError 被拒',
+         await rejected(() => frozen.compress({ format: 'jpeg', quality: -1 })), 'RangeError');
   bad = 'abc';
   assert("quality 是 'abc' 以 TypeError 被拒",
          await rejected(() => frozen.compress({ format: 'jpeg', quality: bad })), 'TypeError');

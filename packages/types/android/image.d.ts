@@ -241,8 +241,9 @@ declare class Bitmap {
   copy(options?: { config?: BitmapConfig; isMutable?: boolean } | null): Bitmap;
   /**
    * Encodes the pixels as they are at the call into an image file, on a background thread.
-   * `quality` is 0–1 and defaults to 0.92; the lossless formats ignore it. Resolves with a `Blob`
-   * whose `type` is `'image/jpeg'`, `'image/png'` or `'image/webp'`. Rejects with an
+   * `quality` is an integer 0–100 (decimal part truncated toward zero) and defaults to `92`; the
+   * lossless formats ignore it. Resolves with a `Blob` whose `type` is `'image/jpeg'`,
+   * `'image/png'` or `'image/webp'`. Rejects with `RangeError` outside 0–100, or an
    * `EncodingError` `DOMException` when Android cannot encode it.
    */
   compress(options: { format: BitmapCompressFormat; quality?: number }): Promise<Blob>;

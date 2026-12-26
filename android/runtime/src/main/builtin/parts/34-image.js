@@ -508,19 +508,25 @@
     }
 
     // Encodes the pixels at the call to a file in the background: a Blob whose type is the format's
-    // MIME type. quality is 0–1, default 0.92, and only matters for 'jpeg' and 'webpLossy'
+    // MIME type. quality is an integer 0–100 (decimal truncated toward zero), default 92, and only
+    // matters for 'jpeg' and 'webpLossy'
     compress(options) {
       const where = "Failed to execute 'compress' on 'Bitmap'";
       return promised(() => {
         requireArgs(arguments, 1, where);
         const o = dictionary(options, where);
         const format = enumArgument('bitmapCompressFormat', required(o, 'format', where), where + ': format');
-        const quality = o.quality === undefined ? 0.92 : unit(o.quality, where + ': quality');
+        let quality = 92;
+        if (o.quality !== undefined) {
+          quality = toInteger(o.quality, where + ': quality');
+          if (quality < 0 || quality > 100) {
+            throw new RangeError(where + ': quality: expected an integer between 0 and 100, got ' + quality);
+          }
+        }
         requireUsable(this, where);
-        // Java's quality is 0–100. For WEBP_LOSSLESS it is how hard to try (100: the smallest file);
-        // PNG ignores it
+        // For WEBP_LOSSLESS 100 is how hard to try (smallest file); PNG ignores it
         const lossy = format === 'jpeg' || format === 'webpLossy';
-        return track(this, nativeCallAsync(this, 'compress', [format, lossy ? Math.round(quality * 100) : 100]));
+        return track(this, nativeCallAsync(this, 'compress', [format, lossy ? quality : 100]));
       });
     }
 

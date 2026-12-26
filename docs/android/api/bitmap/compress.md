@@ -29,9 +29,9 @@ compress({ format, quality })
 
 **`options.quality`** <small>可选</small>
 
-0 到 1 之间的数：有损的格式保留多少细节。越大越接近原图，文件也越大。不写是 0.92。
+0 到 100 之间的整数（传入小数时向零取整）：有损的格式保留多少细节。越大越接近原图，文件也越大。不写是 `92`。
 
-只对 `'jpeg'` 和 `'webpLossy'` 起作用。`'png'` 和 `'webpLossless'` 不管它：`'png'` 怎么写得到的文件都一样，`'webpLossless'` 总是按文件最小的那一档编码。写了也要在 0 到 1 之间，否则一样被拒绝。
+只对 `'jpeg'` 和 `'webpLossy'` 起作用。`'png'` 和 `'webpLossless'` 不管它：`'png'` 怎么写得到的文件都一样，`'webpLossless'` 总是按文件最小的那一档编码。写了也要在 0 到 100 之间，否则一样被拒绝。
 
 ### 返回值
 
@@ -53,7 +53,7 @@ compress({ format, quality })
 
 **`RangeError`**
 
-- `quality` 不在 0 到 1 之间：`quality: expected a number between 0 and 1, got 1.5`。
+- `quality` 不在 0 到 100 之间：`quality: expected an integer between 0 and 100, got 101`。
 - 内存放不下：`message` 以 `out of memory` 开头，没有上面那个开头。
 
 **`DOMException`（`InvalidStateError`）**
@@ -87,7 +87,7 @@ console.log(back.width, back.height, back.getPixel(0, 0), back.getPixel(39, 0));
 ```js
 const canvas = Bitmap.createBitmap({ width: 64, height: 64 });
 canvas.eraseColor('#3366cc');
-const jpeg = await canvas.compress({ format: 'jpeg', quality: 0.8 });
+const jpeg = await canvas.compress({ format: 'jpeg', quality: 80 });
 const fs = application.fileSystem;
 await fs.writeBytes(fs.files + '/blue.jpg', jpeg);
 console.log(jpeg.type);
@@ -102,7 +102,7 @@ console.log(jpeg.type);
 - Java 把文件写进调用者给的 `OutputStream`，返回是否成功；这里兑现成一个 `Blob`，失败时以 `EncodingError` 拒绝。
 - Java 在调用的线程上同步编码，这里在后台编码，返回 `Promise`。
 - `format` 和 `quality` 写成 options 对象，`quality` 可以不写。
-- Java 的 `quality` 是 0–100 的整数；这里是 0–1 的数，乘以 100 四舍五入之后交给 Java。`'webpLossless'` 总是交 100。
+- Java 的 `quality` 是 0–100 的整数；这里也是 0–100 的整数（不写默认 92，传小数时只取整数部分）。`'webpLossless'` 总是交 100。
 - `Bitmap.CompressFormat.JPEG` 写成 `'jpeg'`，`PNG` 写成 `'png'`，`WEBP_LOSSY` 写成 `'webpLossy'`，`WEBP_LOSSLESS` 写成 `'webpLossless'`。
 
 ## 参见
