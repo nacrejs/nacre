@@ -391,7 +391,8 @@ export async function stepScroll(ctx) {
   sv.contentView = content;
   await sleep(300);
 
-  // The scroll event: carries no data, dispatched on the next turn; read the position from scrollY
+  // The scroll event: synchronous (plainNow), carries no data; read the position from scrollX /
+  // scrollY on the spot
   /** @type {Event[]} */
   const events = [];
   /** @type {number[]} */
@@ -399,9 +400,7 @@ export async function stepScroll(ctx) {
   const onScroll = (/** @type {Event} */ e) => { events.push(e); seenY.push(sv.scrollY); };
   sv.addEventListener('scroll', onScroll);
   sv.scrollY = 200;
-  assert('scroll 不在写 scrollY 时当场派发', events.length, 0);
-  await sleep(50);
-  assert('写 scrollY 之后收到一次 scroll', events.length, 1);
+  assert('scroll 在写 scrollY 时当场同步派发', events.length, 1);
   const first = events[0];
   assert('scroll 是普通的 Event', first !== undefined && first.constructor === Event, true);
   assert('scroll 的 type', first !== undefined ? first.type : '', 'scroll');
@@ -409,7 +408,6 @@ export async function stepScroll(ctx) {
   assert('scroll 不可取消', first !== undefined ? first.cancelable : true, false);
   assert('监听器里读到的 scrollY', seenY[0], 200);
   sv.scrollY = 200;
-  await sleep(50);
   assert('滚到同一个位置不发 scroll', events.length, 1);
 
   // smoothScrollTo: scrolls there with an animation, sending scroll along the way

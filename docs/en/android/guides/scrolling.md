@@ -83,7 +83,7 @@ scroller.addEventListener('scroll', () => {
 **Effect**: While the user swipes up and down, the console keeps printing the current scroll position.
 
 - It is dispatched no matter who changed the position: the user's finger, code writing `scrollY`, or a scroll with an animation. A scroll with an animation dispatches many times along the way.
-- It is dispatched a little later, not on the spot in the line that writes `scrollY`.
+- It is dispatched synchronously when the scroll position changes.
 - It isn't dispatched when the position hasn't changed.
 
 ## Knowing it reached the bottom

@@ -24,7 +24,7 @@ The `scroll` of the list [`RecyclerView`](../recycler-view.md) uses a different 
 - The scroll position changes, no matter who changed it: the user's finger, code writing `scrollX` / `scrollY`, [`smoothScrollTo()`](../scroll-view/smoothscrollto.md), [`fling()`](../scroll-view/fling.md).
 - An animated scroll (`smoothScrollTo()`, `fling()`, after a finger flick) dispatches it many times along the way.
 - Writing the same position as the current one doesn't dispatch it.
-- It is dispatched later, not on the line that writes `scrollY`. A listener reads the position after the change.
+- It is dispatched synchronously when the scroll position changes (for example immediately when writing `scrollY`). A listener reads the position after the change.
 - A listener can be added while the view is free, and it starts receiving events once the view is in an activity.
 
 ## Examples
