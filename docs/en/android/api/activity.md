@@ -63,6 +63,7 @@ Window:
 | [`screenBrightness`](activity/screenbrightness.md) | The screen brightness while the activity is in the foreground, 0–1; `null` follows the system |
 | [`isInMultiWindowMode`](activity/isinmultiwindowmode.md) <small>read-only</small> | Whether the activity is in split screen (or another multi-window mode) |
 | [`hasWindowFocus`](activity/haswindowfocus.md) <small>read-only</small> | Whether the window has input focus: `false` while the notification shade is pulled down |
+| [`currentFocus`](activity/currentfocus.md) <small>read-only</small> | Currently focused JS view in this activity, or `null` |
 | [`volumeControlStream`](activity/volumecontrolstream.md) | Which kind of sound the volume keys adjust while the activity is in the foreground; default `null` (the system decides) |
 | [`recentsScreenshotEnabled`](activity/recentsscreenshotenabled.md) | Whether the recent apps screen shows a screenshot of the activity; default `true`. Only from Android 13 |
 | [`windowInsetsController`](activity/windowinsetscontroller.md) <small>read-only</small> | Hides and shows the system bars and sets whether their icons are dark; a [`WindowInsetsController`](window-insets-controller.md) |

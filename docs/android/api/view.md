@@ -203,6 +203,7 @@ status: partial
 | [`animate()`](view/animate.md) | 把几个属性用动画改到新的值，返回 `Promise` |
 | [`focus()`](view/focus.md) | 拿到焦点 |
 | [`blur()`](view/blur.md) | 放掉焦点 |
+| [`findFocus()`](view/findfocus.md) | 查找自己及子树里当前拿到焦点的 JS 视图 |
 | [`canScroll()`](view/canscroll.md) | 还能不能往某个方向滚 |
 | [`performClick()`](view/performclick.md) | 用代码点一下 |
 | [`performLongClick()`](view/performlongclick.md) | 用代码长按一下 |

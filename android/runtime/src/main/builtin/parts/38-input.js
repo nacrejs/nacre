@@ -30,6 +30,7 @@
   'use strict';
 
   const {
+    Activity,
     Event,
     attachedNative,
     colorState,
@@ -39,9 +40,11 @@
     defineViewState,
     describeValue,
     enumProperty,
+    isDestroyed,
     kSubscribe,
     kView,
     nativeCall,
+    nativeCallObject,
     nativeGet,
     nativeSet,
     parseColor,
@@ -77,6 +80,27 @@
     },
     enumerable: false,
     configurable: true,
+  });
+
+  // Currently focused JS view in this activity (Activity.getCurrentFocus()); null if none or
+  // outside JS views
+  Object.defineProperty(Activity.prototype, 'currentFocus', {
+    get() {
+      if (isDestroyed(this)) return null;
+      const found = nativeCallObject(this, '@currentFocus', []);
+      return found !== null && found[kView] !== undefined ? found : null;
+    },
+    enumerable: false,
+    configurable: true,
+  });
+
+  // Currently focused JS view inside this view's subtree (View.findFocus()); null while free or if
+  // none
+  define(View.prototype, 'findFocus', function findFocus() {
+    const standIn = attachedNative(this);
+    if (standIn === null) return null;
+    const found = nativeCallObject(standIn, 'findFocus', []);
+    return found !== null && found[kView] !== undefined ? found : null;
   });
 
   // Take focus: true if it got it. When a text input gets focus (with showSoftInputOnFocus true),
