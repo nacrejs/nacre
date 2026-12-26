@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Networking is a core capability (fetch, WebSocket); merged into the app's manifest -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Reading network transport and capabilities (ConnectivityManager) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application>
         <!-- Dedicated FileProvider for activity.share(); merged into the app's manifest -->

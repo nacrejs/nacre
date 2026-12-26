@@ -63,6 +63,7 @@ App 的信息。这三个属性在 App 运行期间不变，所以没有变化�
 | [`biometricManager`](application/biometricmanager.md) <small>只读</small> | 生物识别：能不能用指纹、人脸、锁屏密码验证 |
 | [`locationManager`](application/locationmanager.md) <small>只读</small> | 定位 |
 | [`notificationManager`](application/notificationmanager.md) <small>只读</small> | 本地通知 |
+| [`connectivityManager`](application/connectivitymanager.md) <small>只读</small> | 网络连接状态与能力 |
 | [`nativeModules`](application/nativemodules.md) <small>只读</small> | App 自己的和第三方的原生模块 |
 
 ## 实例方法

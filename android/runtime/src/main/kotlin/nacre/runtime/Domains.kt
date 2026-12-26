@@ -46,4 +46,5 @@ internal fun registeredDomains(host: DomainHost): List<Domain> = listOf(
     KeyStoreDomain(host),
     DrawingDomain(host),
     SpannableDomain(host),
+    ConnectivityDomain(host),
 )

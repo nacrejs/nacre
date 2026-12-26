@@ -227,6 +227,11 @@ API 分两类：
 | [`ANotification`](a-notification.md) | 一条通知 |
 | [`NotificationEvent`](notification-event.md) | 点了、划掉了通知的事件对象 |
 | [`ChannelBlockChangeEvent`](channel-block-change-event.md) | 用户关了、开了一个通知渠道的事件对象 |
+| [`ConnectivityManager`](connectivity-manager.md) | 网络连接状态与默认网络回调：`application.connectivityManager` |
+| [`NetworkCapabilities`](network-capabilities.md) | 网络的传输方式、能力标志与带宽快照 |
+| [`NetworkCallbackEvent`](network-callback-event.md) | 默认网络可用、丢失的事件对象 |
+| [`NetworkCapabilitiesEvent`](network-capabilities-event.md) | 默认网络能力变化的事件对象 |
+| [`NetworkBlockedStatusEvent`](network-blocked-status-event.md) | 默认网络阻塞状态变化的事件对象 |
 | [`Toast`](toast.md) | 系统显示几秒就收起的一行文字提示 |
 
 ### 无障碍

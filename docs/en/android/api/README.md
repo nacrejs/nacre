@@ -227,6 +227,11 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`ANotification`](a-notification.md) | A notification |
 | [`NotificationEvent`](notification-event.md) | The event object for a notification tapped or swiped away |
 | [`ChannelBlockChangeEvent`](channel-block-change-event.md) | The event object for the user turning a notification channel off or on |
+| [`ConnectivityManager`](connectivity-manager.md) | Network connectivity status and default network callbacks: `application.connectivityManager` |
+| [`NetworkCapabilities`](network-capabilities.md) | Snapshot of a network's transports, capability flags, and bandwidth |
+| [`NetworkCallbackEvent`](network-callback-event.md) | The event object for a default network becoming available or lost |
+| [`NetworkCapabilitiesEvent`](network-capabilities-event.md) | The event object for default network capability changes |
+| [`NetworkBlockedStatusEvent`](network-blocked-status-event.md) | The event object for default network blocked-status changes |
 | [`Toast`](toast.md) | A line of text the system shows for a few seconds and then takes away |
 
 ### Accessibility

@@ -63,6 +63,7 @@ Entry points to capabilities. What you read is always the same object:
 | [`biometricManager`](application/biometricmanager.md) <small>read-only</small> | Biometrics: whether the fingerprint, the face or the screen lock can be used to authenticate |
 | [`locationManager`](application/locationmanager.md) <small>read-only</small> | Location |
 | [`notificationManager`](application/notificationmanager.md) <small>read-only</small> | Local notifications |
+| [`connectivityManager`](application/connectivitymanager.md) <small>read-only</small> | Network connectivity status and capabilities |
 | [`nativeModules`](application/nativemodules.md) <small>read-only</small> | The app's own native modules and third-party ones |
 
 ## Instance methods
