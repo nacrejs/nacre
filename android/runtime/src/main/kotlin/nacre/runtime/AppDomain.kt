@@ -26,6 +26,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.view.View
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
@@ -163,6 +164,13 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
     //   killed)
     // - the intent carries FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY (coming back from Recents)
     // - recreated after a system update (isRelaunchAfterUpdate)
+    private val startedActivities = LinkedHashSet<Activity>()
+    private var recreatingConfig = false
+    private var foregroundSubscribed = false
+    private var backgroundSubscribed = false
+
+    private fun isForegroundNow(): Boolean = startedActivities.isNotEmpty() || recreatingConfig
+
     private val activityCallbacks = object : Application.ActivityLifecycleCallbacks {
         override fun onActivityPostCreated(activity: Activity, savedInstanceState: Bundle?) {
             if (activity !is NacreActivity || savedInstanceState != null) return
@@ -173,15 +181,41 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
             emitOpenURL(activity, url)
         }
         override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-        override fun onActivityStarted(activity: Activity) {}
+        override fun onActivityStarted(activity: Activity) {
+            if (closed) return
+            val wasForeground = isForegroundNow()
+            startedActivities += activity
+            recreatingConfig = false
+            if (!wasForeground && foregroundSubscribed) host.emitter.plain(host.app, "foreground")
+        }
         override fun onActivityResumed(activity: Activity) {}
         override fun onActivityPaused(activity: Activity) {}
-        override fun onActivityStopped(activity: Activity) {}
+        override fun onActivityStopped(activity: Activity) {
+            if (closed) return
+            if (!startedActivities.remove(activity)) return
+            if (startedActivities.isEmpty()) {
+                if (activity.isChangingConfigurations) {
+                    recreatingConfig = true
+                } else {
+                    recreatingConfig = false
+                    if (backgroundSubscribed) host.emitter.plain(host.app, "background")
+                }
+            }
+        }
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
         // Activity destroyed: remove its state and detach its callbacks. Done at the end of the
         // queue: JS reads handlesBack once more after activitydestroy has been dispatched (kept in
         // JS, see 33-app.js), and the order of the callbacks is not guaranteed
         override fun onActivityDestroyed(activity: Activity) {
+            if (!closed && startedActivities.remove(activity) && startedActivities.isEmpty()) {
+                if (!activity.isChangingConfigurations) {
+                    recreatingConfig = false
+                    if (backgroundSubscribed) host.emitter.plain(host.app, "background")
+                }
+            } else if (!closed && recreatingConfig && startedActivities.isEmpty() && !activity.isChangingConfigurations) {
+                recreatingConfig = false
+                if (backgroundSubscribed) host.emitter.plain(host.app, "background")
+            }
             if (activity !is NacreActivity) return
             mainHandler.post { pages.remove(activity)?.close() }
         }
@@ -226,7 +260,11 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
             "handlesBack" -> pageOf(target).backCallback.isEnabled.toString()
             else -> null
         }
-        is Application -> if (name == "packageInfo") packageInfoJson() else null
+        is Application -> when (name) {
+            "packageInfo" -> packageInfoJson()
+            "isForeground" -> isForegroundNow().toString()
+            else -> null
+        }
         else -> null
     }
 
@@ -242,13 +280,24 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
         return true
     }
 
-    // openURL: opened with the App's context, not through an activity
+    internal var settingsIntentFactory: (String) -> Intent = { packageName ->
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    // openURL / openSettings: opened with the App's context, not through an activity
     override fun callAsync(target: Any, name: String, args: List<*>, objects: List<Any?>, callId: Int): Boolean {
-        if (target !is Application || name != "openURL") return false
-        val url = args.getOrNull(0) as? String ?: throw NacreTypeError("openURL: expected a string")
-        // The opened App goes into its own task instead of stacking on this App's activities
-        // (opening from the App's context also requires this flag)
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (target !is Application) return false
+        val intent = when (name) {
+            "openURL" -> {
+                val url = args.getOrNull(0) as? String ?: throw NacreTypeError("openURL: expected a string")
+                // The opened App goes into its own task instead of stacking on this App's
+                // activities (opening from the App's context also requires this flag)
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            "openSettings" -> settingsIntentFactory(target.packageName)
+            else -> return false
+        }
         val opened = try {
             target.startActivity(intent)
             true
@@ -263,9 +312,12 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
 
     override fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         if (target is Application) {
-            if (type != "trimmemory") return false
-            trimSubscribed = on
-            return true
+            return when (type) {
+                "trimmemory" -> { trimSubscribed = on; true }
+                "foreground" -> { foregroundSubscribed = on; true }
+                "background" -> { backgroundSubscribed = on; true }
+                else -> false
+            }
         }
         if (target !is Activity) return false
         val a = componentOf(target)
@@ -307,6 +359,10 @@ internal class AppDomain(host: DomainHost) : Domain(host) {
         host.app.unregisterActivityLifecycleCallbacks(activityCallbacks)
         host.app.unregisterComponentCallbacks(trimCallbacks)
         trimSubscribed = false
+        foregroundSubscribed = false
+        backgroundSubscribed = false
+        startedActivities.clear()
+        recreatingConfig = false
         for (page in pages.values) page.close()
         pages.clear()
     }

@@ -147,6 +147,12 @@ function recordTrimMemory(e) {
   push('trimmemory', e, null);
 }
 
+/** @param {Event} e */
+function recordAppState(e) {
+  console.log('  application 收到 ' + e.type + '，isForeground = ' + /** @type {any} */ (application).isForeground);
+  push(e.type, e, null);
+}
+
 // Called in the listener of the first activitycreate: records the values read at this moment and
 // subscribes to every event of this group
 /** @param {Activity} activity */
@@ -155,6 +161,8 @@ export function watchApp(activity) {
   application.addEventListener('activitycreate', (e) => watchActivity(/** @type {ActivityEvent} */ (e).activity));
   application.addEventListener('trimmemory', recordTrimMemory);
   application.addEventListener('openurl', recordOpenURL);
+  application.addEventListener('foreground', recordAppState);
+  application.addEventListener('background', recordAppState);
 }
 
 /** @param {import("../main.js").StepContext} ctx */
@@ -176,6 +184,14 @@ export async function stepApp(ctx) {
   assert('versionCode 写了抛 TypeError',
          thrown(() => { /** @type {any} */ (application).versionCode = 2; }), 'TypeError');
   assert('没有 canOpenURL（明确不做）', typeof (/** @type {any} */ (application).canOpenURL), 'undefined');
+  assert('有页面在前台时 application.isForeground 是 true', /** @type {any} */ (application).isForeground, true);
+  assert('isForeground 写了抛 TypeError',
+         thrown(() => { /** @type {any} */ (application).isForeground = false; }), 'TypeError');
+  const fgFirst = record.find((r) => r.type === 'foreground')?.event ?? null;
+  assert('首次有页面启动时来了 foreground', fgFirst !== null, true);
+  assert('foreground 是普通的 Event、不可取消、target 是 application',
+         fgFirst !== null && fgFirst.constructor === Event && !fgFirst.cancelable && fgFirst.target === application,
+         true);
 
   // ===== The activity lifecycle: each activity subscribes in activitycreate =====
   const first = created[0];
@@ -401,6 +417,7 @@ export async function stepApp(ctx) {
 
   // ===== Configuration change: switch to dark mode and back =====
   const nightBefore = config.isNightModeActive;
+  const fgCountBeforeNight = record.filter((r) => r.type === 'foreground' || r.type === 'background').length;
   pending = next('configurationchange', 10000);
   console.log('[acceptance] night ' + (nightBefore ? 'no' : 'yes'));
   e = await pending;
@@ -416,6 +433,8 @@ export async function stepApp(ctx) {
   assert('切回来又来了 configurationchange', e !== null, true);
   assert('isNightModeActive 回到原来的值', activity.configuration.isNightModeActive, nightBefore);
   assert('切深色模式没有重建页面，lifecycleState 还是 resumed', activity.lifecycleState, 'resumed');
+  assert('切深色模式不触发 foreground / background',
+         record.filter((r) => r.type === 'foreground' || r.type === 'background').length, fgCountBeforeNight);
 
   // ===== Memory warning =====
   /**
@@ -491,6 +510,7 @@ export async function stepApp(ctx) {
   activity.handlesBack = false;
   index = record.length;
   const stopped = next('stop', 15000);
+  const bgEvent = next('background', 15000);
   const trimmed = next('trimmemory', 15000);
   const opened = await application.openURL('https://example.com');
   assert('openURL 打开网址兑现为 true', opened, true);
@@ -498,17 +518,36 @@ export async function stepApp(ctx) {
   assert('浏览器盖住 App，来了 stop', e !== null, true);
   assert('离开时依次来了 pause、stop', lifecycleSince(index, activity), 'pause,stop');
   assert('stop 之后 lifecycleState 是 created', activity.lifecycleState, 'created');
+  const bg = await bgEvent;
+  assert('App 退到后台，来了 background', bg !== null && bg.target === application && !bg.cancelable, true);
+  assert('退到后台后 isForeground 是 false', /** @type {any} */ (application).isForeground, false);
   e = await trimmed;
   assert('界面全看不见了，来了 trimmemory', e !== null, true);
   assert('这时的 level 是 uiHidden', /** @type {TrimMemoryEvent | null} */ (e)?.level, 'uiHidden');
   index = record.length;
   const resumed = next('resume', 15000);
+  const fgBack = next('foreground', 15000);
   console.log('[acceptance] relaunch');
   e = await resumed;
   assert('切回 App，来了 resume', e !== null, true);
   assert('切回时依次来了 start、resume', lifecycleSince(index, activity), 'start,resume');
   assert('切回之后 lifecycleState 是 resumed', activity.lifecycleState, 'resumed');
+  assert('切回前台，来了 foreground', (await fgBack) !== null, true);
+  assert('切回前台后 isForeground 恢复 true', /** @type {any} */ (application).isForeground, true);
   assert('切回来不带网址，不发 openurl', record.slice(index).some((r) => r.type === 'openurl'), false);
+
+  // ===== openSettings opens system app details settings page =====
+  index = record.length;
+  const settingsStop = next('stop', 15000);
+  const settingsBg = next('background', 15000);
+  const openedSettings = await /** @type {any} */ (application).openSettings();
+  assert('openSettings 打开应用设置页兑现为 true', openedSettings, true);
+  assert('打开设置页后收到 stop 和 background', (await settingsStop) !== null && (await settingsBg) !== null, true);
+  const backFromSettings = next('foreground', 15000);
+  const resumedFromSettings = next('resume', 15000);
+  console.log('[acceptance] relaunch');
+  assert('从设置页切回 App：收到 foreground 和 resume',
+         (await backFromSettings) !== null && (await resumedFromSettings) !== null, true);
 
   // ===== All activities closed: memory warnings still arrive, package info can still be read =====
   // Below we check that "an openurl subscribed only in the activitycreate listener is received", so
@@ -526,6 +565,7 @@ export async function stepApp(ctx) {
   const trimEntry = record.find((r) => r.event === e);
   assert('派发那一刻一个页面都没有', trimEntry?.pages, 0);
   assert('没有页面时 packageName 照样读得到', application.packageName, 'com.test.test');
+  assert('没有页面时 isForeground 是 false', /** @type {any} */ (application).isForeground, false);
   assert('没有页面时 openURL 不带参数照样抛 TypeError',
          thrown(() => /** @type {any} */ (application).openURL()), 'TypeError');
 
