@@ -117,7 +117,6 @@ tasks.named("preBuild") { dependsOn(copyBuiltinParts) }
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
     if (name.contains("UnitTest")) {
         exclude(
-            "**/BiometricDomainTest.kt",
             "**/WebViewDomainTest.kt",
         )
     }

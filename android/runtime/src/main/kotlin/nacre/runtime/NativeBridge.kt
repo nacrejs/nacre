@@ -40,6 +40,7 @@ internal class NativeBridge(
     extensionFactories: List<(DomainHost) -> Domain> = emptyList(),
     private val onMemoryPressure: () -> Unit = {},
     private val onIdsForgotten: (List<Long>) -> Unit = {},
+    private val invokeCallback: (Int, String) -> Unit = { _, _ -> },
 ) {
     // Where events go out. Implemented in NacreRuntime: posted to the next turn on the main thread,
     // then handed to the engine
@@ -157,9 +158,29 @@ internal class NativeBridge(
     // ---- Domains & system services ----
 
     internal val appLifecycle = AppLifecycleService(app, settle, emitter, onMemoryPressure)
+    internal val biometricManager = NacreBiometricManager()
+    private val biometricService = AndroidBiometricService(app)
+    private val biometricCallbackSettle = object : Settle {
+        override fun json(callId: Int, json: String) = invokeCallback(callId, "[$json]")
+        override fun bytes(callId: Int, data: ByteArray) {}
+        override fun obj(callId: Int, value: Any) {}
+        override fun reject(callId: Int, name: String, message: String) {
+            val payload = JSONObject().put(
+                "@error",
+                JSONObject().put("name", name).put("code", "unknown").put("message", message),
+            ).toString()
+            invokeCallback(callId, "[$payload]")
+        }
+    }
+    internal val biometricCoordinator = BiometricCoordinator(
+        settle = biometricCallbackSettle,
+        emitter = emitter,
+        managerTarget = biometricManager,
+        serviceProvider = { biometricService },
+    )
 
     private val domains: List<Domain> = run {
-        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure, appLifecycle)
+        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure, appLifecycle, biometricManager)
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
     }
 
@@ -418,6 +439,10 @@ internal class NativeBridge(
         for (d in domainsFor(target)) if (d.subscribe(target, type, on)) return
         if (target is Application && appLifecycle.subscribeApp(type, on)) return
         if (target is Activity && appLifecycle.subscribeActivity(target, type, on)) return
+        if (target is NacreBiometricManager && type == "authhelp") {
+            biometricCoordinator.subscribedAuthHelp = on
+            return
+        }
         viewEvents.subscribe(target, type, on)
     }
 
@@ -467,6 +492,41 @@ internal class NativeBridge(
     fun fetchReadBody(requestId: Int, kind: String, callId: Int) = fetch.readBody(requestId, kind, callId)
     fun fetchCancel(requestId: Int) = fetch.cancel(requestId)
     fun fetchRelease(requestId: Int) = fetch.release(requestId)
+
+    fun biometricCall(name: String, argsJson: ByteArray): ByteArray {
+        val arr = JSONArray(String(argsJson, Charsets.UTF_8))
+        val args = List(arr.length()) { i ->
+            val v = arr.opt(i)
+            if (v === JSONObject.NULL) null else v
+        }
+        val res = biometricCoordinator.call(name, args)
+            ?: throw NacreTypeError("BiometricManager has no method $name")
+        return res.toByteArray(Charsets.UTF_8)
+    }
+
+    fun biometricStart(activityId: Long, optionsJson: ByteArray, callbackId: Int): Int {
+        val obj = JSONObject(String(optionsJson, Charsets.UTF_8))
+        val opts = HashMap<String, Any?>()
+        val keys = obj.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val v = obj.opt(k)
+            opts[k] = when {
+                v === JSONObject.NULL -> null
+                v is JSONArray -> List(v.length()) { idx -> v.opt(idx) }
+                else -> v
+            }
+        }
+        val hostActivity = if (activityId != 0L) {
+            obj(activityId) as? Activity
+                ?: throw NacreTypeError("authenticate: activity must be an Activity")
+        } else {
+            appLifecycle.foregroundActivity()
+        }
+        val token = biometricCoordinator.allocateToken()
+        biometricCoordinator.authenticateWithHost(hostActivity, opts, token, callbackId)
+        return token
+    }
 
     // crypto.subtle: one operation in the background, settled on the main thread
     private val subtleCrypto = SubtleCryptoOps(settle)

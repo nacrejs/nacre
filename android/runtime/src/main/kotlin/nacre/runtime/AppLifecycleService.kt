@@ -111,6 +111,8 @@ internal class AppLifecycleService(
     val isForeground: Boolean
         get() = startedActivities.isNotEmpty() || recreatingConfig
 
+    fun foregroundActivity(): Activity? = startedActivities.lastOrNull()
+
     private fun componentOf(target: Activity): ComponentActivity = target as? ComponentActivity
         ?: throw NacreTypeError("the activity must extend androidx.activity.ComponentActivity")
 

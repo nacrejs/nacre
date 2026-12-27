@@ -669,6 +669,14 @@ jclass NacreFindGlobalClass(JNIEnv* env, const char* internal_name) {
   return global;
 }
 
+jobject NacreBridge() { return g_active_runtime ? g_active_runtime->bridge : nullptr; }
+
+void NacreReleaseCallback(int callback_id) {
+  if (g_active_runtime && g_active_runtime->engine) {
+    g_active_runtime->engine->ReleaseCallback(callback_id);
+  }
+}
+
 jobject NacreObject(JNIEnv* env, void* ptr) {
   if (!ptr || !g_active_runtime) return nullptr;
   jlong id = IdOf(ptr);
@@ -924,6 +932,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterViewGen(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterDrawingGen(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterDrawingHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterBiometricHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {
@@ -1130,6 +1139,15 @@ Java_nacre_runtime_NacreRuntime_nativeSettleObject(JNIEnv* env, jclass, jlong ha
                                                    jlong id, jstring class_name) {
   Runtime* runtime = FromHandle(handle);
   runtime->engine->SettleObject(call_id, {PtrOf(id), FromAsciiString(env, class_name)});
+  AfterTask(runtime);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_nacre_runtime_NacreRuntime_nativeCallCallbackJson(JNIEnv* env, jclass, jlong handle,
+                                                       jint callback_id, jbyteArray args_json) {
+  Runtime* runtime = FromHandle(handle);
+  if (!runtime || !runtime->engine) return;
+  runtime->engine->CallCallbackJSON(callback_id, FromBytes(env, args_json));
   AfterTask(runtime);
 }
 

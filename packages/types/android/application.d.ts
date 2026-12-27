@@ -111,6 +111,7 @@ declare class Application extends EventTarget {
   readonly versionName: string | null;
   readonly versionCode: number;
   readonly isForeground: boolean;
+  readonly biometricManager: BiometricManager;
   openURL(url: string): Promise<boolean>;
   openSettings(): Promise<boolean>;
 

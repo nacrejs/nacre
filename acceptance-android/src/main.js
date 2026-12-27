@@ -29,6 +29,7 @@ import { stepApp } from './steps/app.js';
 import { stepView } from './steps/view.js';
 import { stepTouch } from './steps/touch.js';
 import { stepDrawing } from './steps/drawing.js';
+import { stepBiometric } from './steps/biometric.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -91,6 +92,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepView', () => stepView(ctx));
   await runAsync('stepTouch', () => stepTouch(ctx));
   await runAsync('stepDrawing', () => stepDrawing(ctx));
+  await runAsync('stepBiometric', () => stepBiometric(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
   await runAsync('stepFetchStream', () => stepFetchStream(ctx));
   await runAsync('stepBlobSlice', () => stepBlobSlice(ctx));

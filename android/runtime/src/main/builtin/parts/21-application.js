@@ -15,6 +15,7 @@
     kSubscribe,
     native,
     nativeCallAsync,
+    nativeCallObject,
     nativeGet,
     subscribeNative,
   } = ctx;
@@ -46,6 +47,7 @@
     get versionName() { return info().versionName; }
     get versionCode() { return info().versionCode; }
     get isForeground() { return nativeGet(this, 'isForeground'); }
+    get biometricManager() { return nativeCallObject(this, '@biometricManager', []); }
 
     openURL(url) {
       if (arguments.length < 1) {

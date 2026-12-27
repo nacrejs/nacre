@@ -17,6 +17,7 @@ internal class DomainHost(
     val emitter: NativeBridge.Emitter,
     val onMemoryPressure: () -> Unit = {},
     val appLifecycle: AppLifecycleService? = null,
+    val biometricManager: Any? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

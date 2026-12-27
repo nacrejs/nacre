@@ -17,10 +17,14 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         LinearLayout::class.java to "LinearLayout",
         NacreLinearLayout::class.java to "LinearLayout",
         TextView::class.java to "TextView",
+        NacreBiometricManager::class.java to "BiometricManager",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
         if (className == "Application") host.app else null
+
+    override fun callObject(target: Any, name: String, args: List<*>, objects: List<Any?>): Any? =
+        if (target is Application && name == "@biometricManager") host.biometricManager else NOT_MINE
 
     override fun read(target: Any, name: String): String? {
         if (target !is Application) return null

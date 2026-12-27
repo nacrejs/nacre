@@ -81,6 +81,10 @@ class NacreRuntime private constructor(
         }
     }, onIdsForgotten = { ids ->
         if (handle != 0L && ids.isNotEmpty()) nativeForgetIds(handle, ids.toLongArray())
+    }, invokeCallback = { callbackId, argsJson ->
+        onMain {
+            nativeCallCallbackJson(handle, callbackId, argsJson.toByteArray(Charsets.UTF_8))
+        }
     })
 
     // The engine's wakeups and posted tasks all go on this main-thread Handler, in the same queue
@@ -269,6 +273,7 @@ class NacreRuntime private constructor(
         @JvmStatic private external fun nativeSettleJson(handle: Long, callId: Int, json: ByteArray)
         @JvmStatic private external fun nativeSettleBytes(handle: Long, callId: Int, data: ByteArray)
         @JvmStatic private external fun nativeSettleObject(handle: Long, callId: Int, id: Long, className: String)
+        @JvmStatic private external fun nativeCallCallbackJson(handle: Long, callbackId: Int, argsJson: ByteArray)
         @JvmStatic private external fun nativeReject(handle: Long, callId: Int, name: String, message: ByteArray)
         @JvmStatic private external fun nativeDestroy(handle: Long)
         @JvmStatic private external fun nativeV8Version(): String
