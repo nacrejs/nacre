@@ -44,6 +44,7 @@ import { stepScreenshot } from './steps/screenshot.js';
 import { stepWindow } from './steps/window.js';
 import { stepAnimation } from './steps/animation.js';
 import { stepInsetsAnimation } from './steps/insets-animation.js';
+import { stepImage } from './steps/image.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -116,6 +117,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepToast', () => stepToast(ctx));
   await runAsync('stepAnimation', () => stepAnimation(ctx));
   await runAsync('stepInsetsAnimation', () => stepInsetsAnimation(ctx));
+  await runAsync('stepImage', () => stepImage(ctx));
   await runAsync('stepScreenshot', () => stepScreenshot(ctx));
   await runAsync('stepWindow', () => stepWindow(ctx));
   await runAsync('stepPermissions', () => stepPermissions(ctx));

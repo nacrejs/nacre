@@ -34,6 +34,7 @@ add_library(nacre SHARED
   NacreDeviceHelpers.cpp
   NacreWindowHelpers.cpp
   NacreAnimationHelpers.cpp
+  NacreImageHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp

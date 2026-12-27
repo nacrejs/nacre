@@ -14,6 +14,8 @@ import android.app.Activity
 import android.app.Application
 import android.content.ClipboardManager
 import android.content.SharedPreferences
+import android.graphics.Bitmap
+import android.graphics.drawable.AnimatedImageDrawable
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
@@ -200,6 +202,13 @@ internal class NativeBridge(
     private val frameCallbacks = FrameCallbackCoordinator.create { callbackId, nanos ->
         invokeCallback(callbackId, "[$nanos]")
     }
+    private val imageServices = ImageServices(
+        app = app,
+        settle = settle,
+        invokeCallback = { cbId, json -> invokeCallback(cbId, json) },
+        releaseCallback = releaseCallback,
+        bitmapLookup = { id -> obj(id) as? Bitmap },
+    )
 
     private val domainHost = DomainHost(
         app = app,
@@ -211,6 +220,7 @@ internal class NativeBridge(
         connectivityManager = connectivityBridge.managerTarget,
         storage = storageBridge,
         clipboard = clipboardBridge,
+        image = imageServices,
     )
     private val domains: List<Domain> =
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
@@ -811,12 +821,18 @@ internal class NativeBridge(
         insetsAnimRelay.setRelayCallback(act, callbackId)
     }
 
+    fun animatedSubscribe(id: Long, type: String, on: Boolean, callbackId: Int) {
+        val drawable = obj(id) as? AnimatedImageDrawable ?: return
+        imageServices.subscribeAnimated(drawable, type, on, callbackId)
+    }
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
         storageBridge.close()
         clipboardBridge.close()
         animatorBridge.close()
+        imageServices.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

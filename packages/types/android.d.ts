@@ -16,4 +16,5 @@
 /// <reference path="./android/window.d.ts" />
 /// <reference path="./android/animation.d.ts" />
 /// <reference path="./android/insets-animation.d.ts" />
+/// <reference path="./android/image.d.ts" />
 /// <reference path="./android/application.d.ts" />

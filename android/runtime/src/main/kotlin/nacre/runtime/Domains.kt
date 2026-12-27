@@ -19,7 +19,9 @@ import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.content.ClipboardManager
 import android.content.SharedPreferences
+import android.graphics.Bitmap
 import android.graphics.Insets
+import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
@@ -79,6 +81,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         StaggeredGridLayoutManager::class.java to "StaggeredGridLayoutManager",
         NacreRecyclerAdapter::class.java to "RecyclerAdapter",
         Drawable::class.java to "Drawable",
+        Bitmap::class.java to "Bitmap",
         ColorDrawable::class.java to "ColorDrawable",
         GradientDrawable::class.java to "GradientDrawable",
         BitmapDrawable::class.java to "BitmapDrawable",
@@ -107,6 +110,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         Animator::class.java to "Animator",
         ValueAnimator::class.java to "ValueAnimator",
         ObjectAnimator::class.java to "ObjectAnimator",
+        AnimatedImageDrawable::class.java to "AnimatedImageDrawable",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
@@ -144,6 +148,52 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
             return true
         }
         if (target !is Application) return false
+        when (name) {
+            "@decodeHeader" -> {
+                val img = host.image ?: return false
+                img.decodeHeader(args.getOrNull(0), objects.getOrNull(0) as? NacreBlob, callId)
+                return true
+            }
+            "@decodeBitmap" -> {
+                val img = host.image ?: return false
+                val optsJson = args.getOrNull(1) as? String ?: "{}"
+                img.decodeBitmap(args.getOrNull(0), objects.getOrNull(0) as? NacreBlob, optsJson, callId)
+                return true
+            }
+            "@decodeDrawable" -> {
+                val img = host.image ?: return false
+                val optsJson = args.getOrNull(1) as? String ?: "{}"
+                img.decodeDrawable(args.getOrNull(0), objects.getOrNull(0) as? NacreBlob, optsJson, callId)
+                return true
+            }
+            "@bitmapGetPixels" -> {
+                val img = host.image ?: return false
+                val bmpId = (args.getOrNull(0) as? Number)?.toLong() ?: 0L
+                val hasRect = args.getOrNull(1) as? Boolean == true
+                val rx = (args.getOrNull(2) as? Number)?.toInt() ?: 0
+                val ry = (args.getOrNull(3) as? Number)?.toInt() ?: 0
+                val rw = (args.getOrNull(4) as? Number)?.toInt() ?: 0
+                val rh = (args.getOrNull(5) as? Number)?.toInt() ?: 0
+                img.bitmapGetPixels(bmpId, hasRect, rx, ry, rw, rh, callId)
+                return true
+            }
+            "@bitmapSetPixels" -> {
+                val img = host.image ?: return false
+                val bmpId = (args.getOrNull(0) as? Number)?.toLong() ?: 0L
+                val blob = objects.getOrNull(1) as? NacreBlob
+                val hasRect = args.getOrNull(2) as? Boolean == true
+                val rx = (args.getOrNull(3) as? Number)?.toInt() ?: 0
+                val ry = (args.getOrNull(4) as? Number)?.toInt() ?: 0
+                val rw = (args.getOrNull(5) as? Number)?.toInt() ?: 0
+                val rh = (args.getOrNull(6) as? Number)?.toInt() ?: 0
+                if (blob == null) {
+                    host.settle.reject(callId, "TypeError", "setPixels: expected pixel data")
+                } else {
+                    img.bitmapSetPixels(bmpId, blob.data, hasRect, rx, ry, rw, rh, callId)
+                }
+                return true
+            }
+        }
         val lifecycle = host.appLifecycle ?: return false
         return when (name) {
             "openURL" -> {

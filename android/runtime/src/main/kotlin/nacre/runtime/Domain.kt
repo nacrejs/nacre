@@ -21,6 +21,7 @@ internal class DomainHost(
     val connectivityManager: Any? = null,
     val storage: StorageBridge? = null,
     val clipboard: ClipboardBridge? = null,
+    val image: ImageServices? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {
