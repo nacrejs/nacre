@@ -1,8 +1,22 @@
 // The registry: core Web domains + class name lookup during C++ bindgen migration.
 package nacre.runtime
 
+import android.animation.Animator
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
+import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.AnticipateInterpolator
+import android.view.animation.AnticipateOvershootInterpolator
+import android.view.animation.BaseInterpolator
+import android.view.animation.BounceInterpolator
+import android.view.animation.CycleInterpolator
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
+import android.view.animation.PathInterpolator
 import android.content.ClipboardManager
 import android.content.SharedPreferences
 import android.graphics.Insets
@@ -79,6 +93,20 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         SharedPreferences::class.java to "SharedPreferences",
         ClipboardManager::class.java to "ClipboardManager",
         Toast::class.java to "Toast",
+        BaseInterpolator::class.java to "BaseInterpolator",
+        LinearInterpolator::class.java to "LinearInterpolator",
+        AccelerateInterpolator::class.java to "AccelerateInterpolator",
+        DecelerateInterpolator::class.java to "DecelerateInterpolator",
+        AccelerateDecelerateInterpolator::class.java to "AccelerateDecelerateInterpolator",
+        AnticipateInterpolator::class.java to "AnticipateInterpolator",
+        OvershootInterpolator::class.java to "OvershootInterpolator",
+        AnticipateOvershootInterpolator::class.java to "AnticipateOvershootInterpolator",
+        BounceInterpolator::class.java to "BounceInterpolator",
+        CycleInterpolator::class.java to "CycleInterpolator",
+        PathInterpolator::class.java to "PathInterpolator",
+        Animator::class.java to "Animator",
+        ValueAnimator::class.java to "ValueAnimator",
+        ObjectAnimator::class.java to "ObjectAnimator",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =

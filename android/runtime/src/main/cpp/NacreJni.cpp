@@ -22,6 +22,7 @@
 #include "NacreListsLayoutHelpers.h"
 #include "NacreDeviceHelpers.h"
 #include "NacreWindowHelpers.h"
+#include "NacreAnimationHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -959,6 +960,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterListsLayoutHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterDeviceHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterWindowHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterAnimationHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

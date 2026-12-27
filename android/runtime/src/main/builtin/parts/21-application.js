@@ -26,7 +26,9 @@
   const kToken = Symbol('application');
   let activities = Object.freeze([]);
   let packageInfo = null;
-  const appNativeEvents = new Set(['foreground', 'background', 'trimmemory', 'openurl']);
+  const appNativeEvents = new Set([
+    'foreground', 'background', 'trimmemory', 'openurl', 'animatordurationscalechange',
+  ]);
 
   function info() {
     if (packageInfo === null) packageInfo = nativeGet(ctx.application, '@packageInfo');

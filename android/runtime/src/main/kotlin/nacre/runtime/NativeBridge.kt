@@ -7,6 +7,9 @@
 // fetch) are here; they are core conventions, not per class.
 package nacre.runtime
 
+import android.animation.ObjectAnimator
+import android.animation.TimeInterpolator
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
 import android.content.ClipboardManager
@@ -16,6 +19,7 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.WindowInsets
 import android.widget.Toast
 import org.json.JSONArray
 import org.json.JSONObject
@@ -189,6 +193,10 @@ internal class NativeBridge(
     private val storageBridge = StorageBridge(app, emitter)
     private val clipboardBridge = ClipboardBridge(app, emitter)
     private val windowCaptureBridge = WindowAndCaptureBridge(app, emitter)
+    private val animatorBridge = AnimatorBridge(app, emitter) { cbId, json ->
+        invokeCallback(cbId, json)
+    }
+    private val insetsAnimRelay = WindowInsetsAnimationRelay(invokeCallbackNow, releaseCallback)
     private val frameCallbacks = FrameCallbackCoordinator.create { callbackId, nanos ->
         invokeCallback(callbackId, "[$nanos]")
     }
@@ -461,6 +469,11 @@ internal class NativeBridge(
         val target = obj(id) ?: return
         for (d in domainsFor(target)) if (d.subscribe(target, type, on)) return
         if (target is Application && appLifecycle.subscribeApp(type, on)) return
+        if (target is Application && type == "animatordurationscalechange") {
+            animatorBridge.subscribeDurationScale(on)
+            return
+        }
+        if (target is ValueAnimator && animatorBridge.subscribeAnimator(target, type, on)) return
         if (target is Activity && appLifecycle.subscribeActivity(target, type, on)) return
         if (target is Activity && windowCaptureBridge.subscribe(target, type, on)) return
         if (target is NacreBiometricManager && type == "authhelp") {
@@ -726,11 +739,84 @@ internal class NativeBridge(
         windowCaptureBridge.setRecentsScreenshotEnabled(activity, enabled)
     }
 
+    fun createValueAnimator(): ValueAnimator =
+        animatorBridge.installAnimator(ValueAnimator())
+
+    fun createObjectAnimator(): ObjectAnimator =
+        animatorBridge.installAnimator(ObjectAnimator()) as ObjectAnimator
+
+    fun animatorSetFloatValues(animatorId: Long, values: FloatArray) {
+        val a = obj(animatorId) as? ValueAnimator ?: return
+        animatorBridge.setFloatValues(a, values)
+    }
+
+    fun animatorSetArgbValues(animatorId: Long, colors: IntArray) {
+        val a = obj(animatorId) as? ValueAnimator ?: return
+        animatorBridge.setArgbValues(a, colors)
+    }
+
+    fun animatorAnimatedValueJson(animatorId: Long): String {
+        val a = obj(animatorId) as? ValueAnimator ?: return "null"
+        return animatorBridge.animatedValueJson(a)
+    }
+
+    fun objectAnimatorConfigure(animatorId: Long, viewId: Long, prop: String, values: FloatArray) {
+        val oa = obj(animatorId) as? ObjectAnimator ?: return
+        val v = obj(viewId) as? View ?: throw NacreTypeError("ObjectAnimator: target must be a View")
+        animatorBridge.configureObjectAnimator(oa, v, prop, values)
+    }
+
+    fun objectAnimatorRelease(animatorId: Long) {
+        val oa = obj(animatorId) as? ObjectAnimator ?: return
+        animatorBridge.releaseObjectAnimator(oa)
+    }
+
+    fun animatorDurationScale(): Double =
+        animatorBridge.durationScale().toString().toDouble()
+
+    fun viewStartAnimation(
+        viewId: Long,
+        animId: Int,
+        props: Array<String>,
+        values: FloatArray,
+        duration: Long,
+        delay: Long,
+        interpId: Long,
+        callbackId: Int,
+    ) {
+        val v = obj(viewId) as? View ?: throw NacreTypeError("animate: invalid view")
+        val interp = if (interpId == 0L) null else obj(interpId) as? TimeInterpolator
+        animatorBridge.startViewAnimation(v, animId, props, values, duration, delay, interp, callbackId)
+    }
+
+    fun viewCancelAnimation(animId: Int) = animatorBridge.cancelViewAnimation(animId)
+
+    fun activitySoftInputAdjust(activityId: Long): String {
+        val act = obj(activityId) as? Activity ?: return "unspecified"
+        return insetsAnimRelay.softInputAdjust(act)
+    }
+
+    fun activitySetSoftInputAdjust(activityId: Long, name: String): String {
+        val act = obj(activityId) as? Activity ?: return ""
+        return insetsAnimRelay.setSoftInputAdjust(act, name)
+    }
+
+    fun activityConsumeProgressInsets(activityId: Long): WindowInsets? {
+        val act = obj(activityId) as? Activity ?: return null
+        return insetsAnimRelay.consumeProgressInsets(act)
+    }
+
+    fun activitySetInsetsAnimCallback(activityId: Long, callbackId: Int) {
+        val act = obj(activityId) as? Activity ?: return
+        insetsAnimRelay.setRelayCallback(act, callbackId)
+    }
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
         storageBridge.close()
         clipboardBridge.close()
+        animatorBridge.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()
