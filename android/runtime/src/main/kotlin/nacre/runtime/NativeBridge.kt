@@ -23,6 +23,10 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.WindowInsets
 import android.widget.Toast
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Collections
@@ -208,6 +212,11 @@ internal class NativeBridge(
         invokeCallback = { cbId, json -> invokeCallback(cbId, json) },
         releaseCallback = releaseCallback,
         bitmapLookup = { id -> obj(id) as? Bitmap },
+    )
+    private val listExtras = ListExtrasCoordinator(
+        intern = { intern(it) },
+        invokeCallbackNow = invokeCallbackNow,
+        releaseCallback = releaseCallback,
     )
 
     private val domainHost = DomainHost(
@@ -826,6 +835,125 @@ internal class NativeBridge(
         imageServices.subscribeAnimated(drawable, type, on, callbackId)
     }
 
+    fun listSetPendingSpanSize(size: Int) = listExtras.setPendingSpanSize(size)
+
+    fun listConsumeCallbackView(slot: Int): View? = listExtras.consumeCallbackView(slot)
+
+    fun listSetPendingOffsets(left: Int, top: Int, right: Int, bottom: Int) =
+        listExtras.setPendingOffsets(left, top, right, bottom)
+
+    fun listSetPendingMovementFlags(dragDirs: Int, swipeDirs: Int) =
+        listExtras.setPendingMovementFlags(dragDirs, swipeDirs)
+
+    fun listSetPendingMoveResult(moved: Boolean) =
+        listExtras.setPendingMoveResult(moved)
+
+    fun gridSetSpanSizeLookup(glmId: Long, cbId: Int) {
+        val glm = obj(glmId) as? GridLayoutManager
+            ?: throw NacreTypeError("setSpanSizeLookup: target is not a GridLayoutManager")
+        listExtras.setSpanSizeLookup(glm, cbId)
+    }
+
+    fun createItemDecoration(left: Int, top: Int, right: Int, bottom: Int, cbId: Int): NacreRecyclerItemDecoration =
+        listExtras.createItemDecoration(left, top, right, bottom, cbId)
+
+    fun itemDecorationSetOffsets(decoId: Long, left: Int, top: Int, right: Int, bottom: Int) {
+        val deco = obj(decoId) as? NacreRecyclerItemDecoration
+            ?: throw NacreTypeError("setOffsets: target is not a RecyclerItemDecoration")
+        deco.setStaticOffsets(left, top, right, bottom)
+    }
+
+    fun itemDecorationDispose(decoId: Long) {
+        val deco = obj(decoId) as? NacreRecyclerItemDecoration ?: return
+        deco.dispose()
+    }
+
+    fun createItemTouchHelper(
+        staticDragDirs: Int,
+        staticSwipeDirs: Int,
+        longPressDrag: Boolean,
+        itemViewSwipe: Boolean,
+        movementCbId: Int,
+        moveCbId: Int,
+        swipeCbId: Int,
+        selectedCbId: Int,
+        clearCbId: Int,
+    ): ItemTouchHelper = listExtras.createItemTouchHelper(
+        staticDragDirs = staticDragDirs,
+        staticSwipeDirs = staticSwipeDirs,
+        longPressDrag = longPressDrag,
+        itemViewSwipe = itemViewSwipe,
+        movementCbId = movementCbId,
+        moveCbId = moveCbId,
+        swipeCbId = swipeCbId,
+        selectedCbId = selectedCbId,
+        clearCbId = clearCbId,
+    )
+
+    fun itemTouchHelperAttach(helperId: Long, rvId: Long) {
+        val helper = obj(helperId) as? ItemTouchHelper
+            ?: throw NacreTypeError("attachToRecyclerView: invalid ItemTouchHelper")
+        val rv = if (rvId == 0L) null else obj(rvId) as? RecyclerView
+            ?: throw NacreTypeError("attachToRecyclerView: expected null or a RecyclerView")
+        listExtras.attachItemTouchHelper(helper, rv)
+    }
+
+    fun itemTouchHelperStart(helperId: Long, viewId: Long, drag: Boolean) {
+        val helper = obj(helperId) as? ItemTouchHelper
+            ?: throw NacreTypeError("ItemTouchHelper: invalid instance")
+        val view = obj(viewId) as? View
+            ?: throw NacreTypeError("ItemTouchHelper: expected a View")
+        listExtras.startDragOrSwipe(helper, view, drag)
+    }
+
+    fun itemTouchHelperDispose(helperId: Long) {
+        val helper = obj(helperId) as? ItemTouchHelper ?: return
+        listExtras.disposeItemTouchHelper(helper)
+    }
+
+    fun recyclerAddDecoration(rvId: Long, decoId: Long, index: Int) {
+        val rv = obj(rvId) as? RecyclerView
+            ?: throw NacreTypeError("addItemDecoration: target is not a RecyclerView")
+        val deco = obj(decoId) as? RecyclerView.ItemDecoration
+            ?: throw NacreTypeError("addItemDecoration: expected a RecyclerItemDecoration")
+        if (index != -1) {
+            ListExtrasBridge.validateDecorationIndex(index, rv.itemDecorationCount, allowEnd = true)
+            rv.addItemDecoration(deco, index)
+        } else {
+            rv.addItemDecoration(deco)
+        }
+    }
+
+    fun recyclerRemoveDecorationAt(rvId: Long, index: Int) {
+        val rv = obj(rvId) as? RecyclerView
+            ?: throw NacreTypeError("removeItemDecorationAt: target is not a RecyclerView")
+        ListExtrasBridge.validateDecorationIndex(index, rv.itemDecorationCount, allowEnd = false)
+        rv.removeItemDecorationAt(index)
+    }
+
+    fun recyclerGetDecorationAt(rvId: Long, index: Int): RecyclerView.ItemDecoration {
+        val rv = obj(rvId) as? RecyclerView
+            ?: throw NacreTypeError("getItemDecorationAt: target is not a RecyclerView")
+        ListExtrasBridge.validateDecorationIndex(index, rv.itemDecorationCount, allowEnd = false)
+        return rv.getItemDecorationAt(index)
+    }
+
+    fun recyclerFindViewByAdapterPosition(rvId: Long, position: Int): View? {
+        val rv = obj(rvId) as? RecyclerView ?: return null
+        return rv.findViewHolderForAdapterPosition(position)?.itemView
+    }
+
+    fun staggeredLayoutPositions(sglmId: Long, op: String): IntArray {
+        val sglm = obj(sglmId) as? StaggeredGridLayoutManager ?: return IntArray(0)
+        return when (op) {
+            "firstVisible" -> sglm.findFirstVisibleItemPositions(null)
+            "firstCompletelyVisible" -> sglm.findFirstCompletelyVisibleItemPositions(null)
+            "lastVisible" -> sglm.findLastVisibleItemPositions(null)
+            "lastCompletelyVisible" -> sglm.findLastCompletelyVisibleItemPositions(null)
+            else -> IntArray(0)
+        }
+    }
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -833,6 +961,7 @@ internal class NativeBridge(
         clipboardBridge.close()
         animatorBridge.close()
         imageServices.close()
+        listExtras.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

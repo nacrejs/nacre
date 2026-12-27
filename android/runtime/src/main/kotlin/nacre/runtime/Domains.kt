@@ -44,9 +44,15 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import org.json.JSONArray
+import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.SnapHelper
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 
 private class CoreSystemDomain(host: DomainHost) : Domain(host) {
@@ -79,7 +85,17 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         LinearLayoutManager::class.java to "LinearLayoutManager",
         GridLayoutManager::class.java to "GridLayoutManager",
         StaggeredGridLayoutManager::class.java to "StaggeredGridLayoutManager",
+        StaggeredGridLayoutManager.LayoutParams::class.java to "StaggeredGridLayoutManagerParams",
         NacreRecyclerAdapter::class.java to "RecyclerAdapter",
+        RecyclerView.ItemAnimator::class.java to "RecyclerItemAnimator",
+        DefaultItemAnimator::class.java to "DefaultItemAnimator",
+        SnapHelper::class.java to "SnapHelper",
+        LinearSnapHelper::class.java to "LinearSnapHelper",
+        PagerSnapHelper::class.java to "PagerSnapHelper",
+        RecyclerView.ItemDecoration::class.java to "RecyclerItemDecoration",
+        NacreRecyclerItemDecoration::class.java to "RecyclerItemDecoration",
+        DividerItemDecoration::class.java to "DividerItemDecoration",
+        ItemTouchHelper::class.java to "ItemTouchHelper",
         Drawable::class.java to "Drawable",
         Bitmap::class.java to "Bitmap",
         ColorDrawable::class.java to "ColorDrawable",

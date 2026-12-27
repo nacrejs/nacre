@@ -8,6 +8,7 @@
 /// <reference path="./android/drawing.d.ts" />
 /// <reference path="./android/widgets.d.ts" />
 /// <reference path="./android/lists.d.ts" />
+/// <reference path="./android/list-extras.d.ts" />
 /// <reference path="./android/biometric.d.ts" />
 /// <reference path="./android/system.d.ts" />
 /// <reference path="./android/device.d.ts" />

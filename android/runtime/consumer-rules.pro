@@ -49,6 +49,30 @@
 -keep class nacre.runtime.NacreRecyclerAdapter {
     <methods>;
 }
+-keep class androidx.recyclerview.widget.DefaultItemAnimator {
+    <init>();
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.LinearSnapHelper {
+    <init>();
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.PagerSnapHelper {
+    <init>();
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.SnapHelper {
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.DividerItemDecoration {
+    <init>(android.content.Context, int);
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.StaggeredGridLayoutManager$LayoutParams {
+    <init>(int, int);
+    <init>(android.view.ViewGroup$LayoutParams);
+    <methods>;
+}
 
 # The native methods: C++ exports them as Java_nacre_runtime_NacreRuntime_*, so the class name and
 # the method names must stay.
