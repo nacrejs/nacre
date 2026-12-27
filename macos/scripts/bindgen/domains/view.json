@@ -1,0 +1,57 @@
+{
+  "classes": ["NSView", "NSClipView"],
+  "include": {
+    "NSView": [
+      "frame",
+      "bounds",
+      "wantsLayer",
+      "layer",
+      "superview",
+      "window",
+      "isHidden",
+      "alphaValue",
+      "toolTip",
+      "isFlipped",
+      "translatesAutoresizingMaskIntoConstraints",
+      "autoresizingMask",
+      "fittingSize",
+      "intrinsicContentSize",
+      "needsLayout",
+      "needsDisplay",
+      "removeFromSuperview",
+      "layoutSubtreeIfNeeded",
+      "hitTest",
+      "leadingAnchor",
+      "trailingAnchor",
+      "leftAnchor",
+      "rightAnchor",
+      "topAnchor",
+      "bottomAnchor",
+      "widthAnchor",
+      "heightAnchor",
+      "centerXAnchor",
+      "centerYAnchor",
+      "firstBaselineAnchor",
+      "lastBaselineAnchor"
+    ],
+    "NSClipView": []
+  },
+  "customCtor": {
+    "NSView": "NacreView_Ctor"
+  },
+  "extraDts": {
+    "NSView": [
+      "constructor(frame?: CGRectLike);",
+      "readonly subviews: readonly NSView[];",
+      "readonly layoutGuides: readonly NSLayoutGuide[];",
+      "addSubview(view: NSView): void;",
+      "addSubview(view: NSView, options: { positioned: NSWindowOrderingMode; relativeTo: NSView | null }): void;",
+      "addLayoutGuide(guide: NSLayoutGuide): void;",
+      "removeLayoutGuide(guide: NSLayoutGuide): void;",
+      "convertPoint(point: CGPointLike, options: { toView: NSView | null }): CGPoint;",
+      "convertPoint(point: CGPointLike, options: { fromView: NSView | null }): CGPoint;",
+      "convertRect(rect: CGRectLike, options: { toView: NSView | null }): CGRect;",
+      "convertRect(rect: CGRectLike, options: { fromView: NSView | null }): CGRect;"
+    ]
+  }
+}

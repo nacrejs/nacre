@@ -1,0 +1,91 @@
+# Project of the Nacre macOS runtime (XcodeGen)
+#
+# Contains only the runtime itself; produces Nacre.framework for macOS.
+# Generate the project: xcodegen generate
+name: Nacre
+
+options:
+  bundleIdPrefix: nacre
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+targets:
+  Nacre:
+    type: framework
+    platform: macOS
+    sources:
+      - path: Runtime
+        excludes:
+          - "Builtin/**"
+          - "Nacre.h"
+          - "NacreRuntime.h"
+          - "NacreModule.h"
+          - "NacreExtension.h"
+        headerVisibility: project
+      - path: ../core/engine
+        excludes:
+          - "NativeObjectRef.h"
+          - "NativeBinding.h"
+        headerVisibility: project
+      - path: Runtime/Nacre.h
+        headerVisibility: public
+      - path: Runtime/NacreRuntime.h
+        headerVisibility: public
+      - path: Runtime/NacreModule.h
+        headerVisibility: public
+      - path: Runtime/NacreExtension.h
+        headerVisibility: private
+      - path: ../core/engine/NativeObjectRef.h
+        headerVisibility: private
+      - path: ../core/engine/NativeBinding.h
+        headerVisibility: private
+      - path: Runtime/Builtin
+        type: folder
+        buildPhase: resources
+      - path: ../core/builtin/parts
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - sdk: AppKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: CoreGraphics.framework
+      - sdk: Security.framework
+      - sdk: CryptoKit.framework
+      - sdk: Network.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nacre.runtime
+        DEFINES_MODULE: YES
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        NACRE_VERSION: "0.1.0-dev"
+        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", 'NACRE_VERSION=\"$(NACRE_VERSION)\"']
+        SWIFT_VERSION: "5.0"
+        SWIFT_INSTALL_OBJC_HEADER: NO
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        CLANG_CXX_LIBRARY: libc++
+        OTHER_CPLUSPLUSFLAGS: ["$(inherited)", "-fno-rtti"]
+        HEADER_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/Vendor/v8/include", "$(SRCROOT)/../core/engine"]
+        LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/Vendor/v8/lib/$(PLATFORM_NAME)"]
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-lc++"
+          - "-lz"
+          - "-lzip"
+          - "-lv8_libbase"
+          - "-lv8_libplatform"
+          - "-lv8_base_without_compiler"
+          - "-lv8_compiler"
+          - "-lv8_bigint"
+          - "-lv8_snapshot"
+          - "-lv8_third_party"
+          - "-lcppgc_base"
+          - "-ltorque_generated_initializers"
+          - "-ltorque_generated_definitions"
+          - "-lv8_heap_base"
+          - "-lcrdtp"
+          - "-lcrdtp_platform"
+          - "-linspector"
+          - "-linspector_string_conversions"

@@ -1,0 +1,57 @@
+{
+  "classes": ["NSWindow"],
+  "include": {
+    "NSWindow": [
+      "title",
+      "titleVisibility",
+      "titlebarAppearsTransparent",
+      "contentView",
+      "styleMask",
+      "frame",
+      "isVisible",
+      "isKeyWindow",
+      "isMainWindow",
+      "isMiniaturized",
+      "isZoomed",
+      "backingScaleFactor",
+      "backgroundColor",
+      "isOpaque",
+      "hasShadow",
+      "minSize",
+      "maxSize",
+      "close",
+      "center",
+      "layoutIfNeeded"
+    ]
+  },
+  "customCtor": {
+    "NSWindow": "NacreWindow_Ctor"
+  },
+  "events": {
+    "NSWindow": {
+      "typeAlias": "NSWindowEventType",
+      "types": {
+        "windowdidresize": { "dispatch": "async" },
+        "windowdidmove": { "dispatch": "async" },
+        "windowdidbecomekey": { "dispatch": "async" },
+        "windowdidresignkey": { "dispatch": "async" },
+        "windowwillclose": { "dispatch": "async" },
+        "windowshouldclose": { "dispatch": "sync-cancel", "delegate": "windowShouldClose:", "onPrevent": "returnFalse" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSWindow": [
+      "constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });",
+      "makeKeyAndOrderFront(sender: NSObject | null): void;",
+      "orderFront(sender: NSObject | null): void;",
+      "orderOut(sender: NSObject | null): void;",
+      "miniaturize(sender: NSObject | null): void;",
+      "deminiaturize(sender: NSObject | null): void;",
+      "zoom(sender: NSObject | null): void;",
+      "toggleFullScreen(sender: NSObject | null): void;",
+      "performClose(sender: NSObject | null): void;",
+      "setFrame(frameRect: CGRectLike, options: { display: boolean }): void;"
+    ]
+  }
+}

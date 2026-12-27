@@ -991,19 +991,28 @@ function androidSidebar(lang) {
   };
 }
 
-// The docs are three sites, built separately from this one config and deployed together:
+function macosSidebar(lang) {
+  const { api, guide, group, link } = helpers(lang, 'macos/');
+  return {
+    [`${link}guides/`]: [{ text: group('开始'), items: [guide('总览', '')] }],
+    [`${link}api/`]: [{ text: group('开始'), items: [api('总览', '')] }],
+  };
+}
+
+// Each site has its own base, source root, URL rewrites and sidebar:
 //
 //   home     docs/index.md, docs/en/index.md                 /nacre/          /nacre/zh/
 //   ios      docs/ios/…, docs/en/ios/…                       /nacre/ios/      /nacre/ios/zh/
 //   android  docs/android/…, docs/en/android/…               /nacre/android/  /nacre/android/zh/
+//   macos    docs/macos/…, docs/en/macos/…                   /nacre/macos/    /nacre/macos/zh/
 //
-// NACRE_SITE picks the site (docs/build.mjs builds all three). The two platforms have different
+// NACRE_SITE picks the site (docs/build.mjs builds all sites). The platforms have different
 // APIs, so each has its own navigation, sidebar and search, and a relative link never crosses
 // from one site to another (docs/check-links.sh checks this). Links between sites are absolute
 // URLs on ORIGIN; set NACRE_ORIGIN to preview the merged build locally.
 const SITE = process.env.NACRE_SITE ?? 'home';
-if (!['home', 'ios', 'android'].includes(SITE)) {
-  throw new Error(`NACRE_SITE must be home, ios or android, not ${SITE}`);
+if (!['home', 'ios', 'android', 'macos'].includes(SITE)) {
+  throw new Error(`NACRE_SITE must be home, ios, android or macos, not ${SITE}`);
 }
 const ORIGIN = process.env.NACRE_ORIGIN ?? 'https://nacrejs.github.io';
 const ROOT = '/nacre/';
@@ -1032,40 +1041,55 @@ const REWRITES = {
     'android/guides/README.md': 'zh/guides/index.md',
     'android/:rest*': 'zh/:rest*',
   },
+  macos: {
+    'en/macos/api/README.md': 'api/index.md',
+    'en/macos/guides/README.md': 'guides/index.md',
+    'en/macos/:rest*': ':rest*',
+    'macos/api/README.md': 'zh/api/index.md',
+    'macos/guides/README.md': 'zh/guides/index.md',
+    'macos/:rest*': 'zh/:rest*',
+  },
 };
 // Sources that belong to the other sites. docs/README.md is the in-repository docs index and isn't
 // published on any site
 const EXCLUDE = {
-  home: ['README.md', 'ios/**', 'android/**', 'en/ios/**', 'en/android/**'],
-  ios: ['README.md', 'index.md', 'en/index.md', 'android/**', 'en/android/**'],
-  android: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'en/ios/**'],
+  home: ['README.md', 'ios/**', 'android/**', 'macos/**', 'en/ios/**', 'en/android/**', 'en/macos/**'],
+  ios: ['README.md', 'index.md', 'en/index.md', 'android/**', 'macos/**', 'en/android/**', 'en/macos/**'],
+  android: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'macos/**', 'en/ios/**', 'en/macos/**'],
+  macos: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'android/**', 'en/ios/**', 'en/android/**'],
 };
 
-const SIDEBAR = { home: () => ({}), ios: iosSidebar, android: androidSidebar };
+const SIDEBAR = { home: () => ({}), ios: iosSidebar, android: androidSidebar, macos: macosSidebar };
 
 // The top bar. On a platform site: its guides and API, then a link to the other platform's site.
-// On the home page: the two platform sites. Links to another site carry target: '_self', so the
+// On the home page: the platform sites. Links to another site carry target: '_self', so the
 // browser loads that site instead of the current site's router looking for the page, and noIcon:
 // they are part of the same docs, not external links
 function nav(lang) {
   const zh = lang === 'zh';
   const p = zh ? '/zh/' : '/';
   const other = (site, text) => ({ text, link: siteUrl(site, lang), target: '_self', noIcon: true });
-  if (SITE === 'home') return [other('ios', 'iOS'), other('android', 'Android')];
+  if (SITE === 'home') return [other('ios', 'iOS'), other('android', 'Android'), other('macos', 'macOS')];
+  const others = [
+    SITE !== 'ios' ? other('ios', 'iOS') : null,
+    SITE !== 'android' ? other('android', 'Android') : null,
+    SITE !== 'macos' ? other('macos', 'macOS') : null,
+  ].filter(Boolean);
   return [
     { text: zh ? '指南' : 'Guides', link: `${p}guides/`, activeMatch: `^${p}guides/` },
     { text: 'API', link: `${p}api/`, activeMatch: `^${p}api/` },
-    SITE === 'ios' ? other('android', 'Android') : other('ios', 'iOS'),
+    ...others,
   ];
 }
 
-// The title in the top bar: "Nacre" on the home page, "Nacre iOS" / "Nacre Android" on a platform
+// The title in the top bar: "Nacre" on the home page, "Nacre iOS" / "Nacre Android" / "Nacre macOS" on a platform
 // site. The logo goes back to the home page
-const TITLE = { home: 'Nacre', ios: 'Nacre iOS', android: 'Nacre Android' };
+const TITLE = { home: 'Nacre', ios: 'Nacre iOS', android: 'Nacre Android', macos: 'Nacre macOS' };
 const DESCRIPTION = {
   home: { en: 'Write native apps in JavaScript', zh: '用 JavaScript 写原生 App' },
   ios: { en: 'Write native iOS apps in JavaScript', zh: '用 JavaScript 写原生 iOS App' },
   android: { en: 'Write native Android apps in JavaScript', zh: '用 JavaScript 写原生 Android App' },
+  macos: { en: 'Write native macOS apps in JavaScript', zh: '用 JavaScript 写原生 macOS App' },
 };
 
 export default defineConfig({

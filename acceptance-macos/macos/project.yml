@@ -1,0 +1,33 @@
+name: NacreAcceptance
+
+options:
+  bundleIdPrefix: nacre.acceptance
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+projectReferences:
+  NacreRuntime:
+    path: "../../macos/Nacre.xcodeproj"
+
+targets:
+  App:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: JS
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: NacreRuntime/Nacre
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nacre.acceptance.macos
+        PRODUCT_NAME: App
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/../Frameworks"]
+        SWIFT_VERSION: "5.0"

@@ -1,0 +1,35 @@
+# Nacre macOS Guides
+
+The Nacre macOS runtime initializes V8 inside the host app startup and exposes AppKit native classes for windows, views, Auto Layout, controls, and menus directly to JavaScript. See the [API reference](../api/README.md) for the list of exposed classes, members, and events.
+
+## Launch Lifecycle and Window Creation
+
+1. The Swift host binds `NSApplication.shared.delegate` and starts `NSApplication.shared.run()`.
+2. `applicationWillFinishLaunching(_:)` synchronously invokes `runtime.start(withScriptsDirectory:)` to boot V8 and run `main.js`.
+3. Register UI setup inside `application`'s `applicationdidfinishlaunching` listener, create an `NSWindow`, and present it with `makeKeyAndOrderFront(null)`:
+
+```js
+application.addEventListener('applicationdidfinishlaunching', () => {
+  const win = new NSWindow(
+    new CGRect(0, 0, 560, 360),
+    { styleMask: ['titled', 'closable', 'miniaturizable', 'resizable'], backing: 'buffered', defer: false }
+  );
+  win.title = 'Nacre macOS';
+  win.center();
+  win.makeKeyAndOrderFront(null);
+});
+```
+
+## Termination and Window Closing
+
+- `application.terminatesAfterLastWindowClosed` defaults to `false`; set it to `true` if closing the last window should terminate the app.
+- Calling `event.preventDefault()` inside `application`'s `applicationshouldterminate` or an `NSWindow`'s `windowshouldclose` listener synchronously cancels termination or closing.
+
+## Local Verification
+
+```bash
+cd acceptance-macos && npm run check
+bash macos/scripts/check-api.sh
+bash macos/scripts/run-app.sh
+bash macos/scripts/run-app.sh --release
+```

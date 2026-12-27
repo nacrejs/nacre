@@ -1,0 +1,22 @@
+{
+  "classes": ["NSEvent"],
+  "include": {
+    "NSEvent": [
+      "type",
+      "locationInWindow",
+      "modifierFlags",
+      "keyCode",
+      "characters",
+      "charactersIgnoringModifiers",
+      "buttonNumber",
+      "clickCount",
+      "scrollingDeltaX",
+      "scrollingDeltaY"
+    ]
+  },
+  "extraDts": {
+    "NSEvent": [
+      "static readonly modifierFlags: NSEventModifierFlags[];"
+    ]
+  }
+}

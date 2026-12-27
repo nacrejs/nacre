@@ -1,0 +1,6 @@
+dist/
+build/
+node_modules/
+macos/*.xcodeproj/
+macos/JS/
+.DS_Store

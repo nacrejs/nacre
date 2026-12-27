@@ -1,0 +1,44 @@
+{
+  "types": {},
+  "protocols": {},
+  "exclude": {
+    "NSView": [
+      "layout",
+      "updateConstraints",
+      "drawRect",
+      "viewWillDraw"
+    ]
+  },
+  "methods": {},
+  "classResolvers": {
+    "CALayer": "LayerClassName"
+  },
+  "backOwnSlots": {
+    "NSView": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    },
+    "NSLayoutGuide": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    }
+  },
+  "nonConstructable": [
+    "NSResponder",
+    "NSScreen",
+    "NSColor",
+    "NSFont",
+    "NSEvent",
+    "NSApplication",
+    "NSUserDefaults",
+    "NSLayoutConstraint",
+    "NSLayoutAnchor",
+    "NSLayoutXAxisAnchor",
+    "NSLayoutYAxisAnchor",
+    "NSLayoutDimension"
+  ]
+}

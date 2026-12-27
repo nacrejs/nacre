@@ -54,10 +54,11 @@ if _cap_part_files and not _cap_dts:
     # "none", the lookup has broken
     print('API three-way check: ios/Capabilities/ has capabilities, but no capability package types were found under packages/, check-api.sh needs updating')
     sys.exit(1)
-# Android's types (android.d.ts, android/) are another platform's and not read here
+# Android and macOS types are other platforms' and not read here
 dts = '\n'.join(open(f).read()
                 for f in sorted(glob.glob('packages/types/**/*.d.ts', recursive=True))
-                if not (f == 'packages/types/android.d.ts' or f.startswith('packages/types/android/'))
+                if not (f in ('packages/types/android.d.ts', 'packages/types/macos.d.ts')
+                        or f.startswith(('packages/types/android/', 'packages/types/macos/')))
                 ) + ('\n' + '\n'.join(open(f).read() for f in _cap_dts) if _cap_dts else '')
 
 problems = []

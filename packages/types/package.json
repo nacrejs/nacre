@@ -17,7 +17,9 @@
     "nacre.d.ts",
     "ios",
     "android.d.ts",
-    "android"
+    "android",
+    "macos.d.ts",
+    "macos"
   ],
   "publishConfig": {
     "access": "public",

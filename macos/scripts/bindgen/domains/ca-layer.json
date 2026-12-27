@@ -1,0 +1,20 @@
+{
+  "classes": ["CALayer"],
+  "include": {
+    "CALayer": [
+      "frame",
+      "bounds",
+      "position",
+      "zPosition",
+      "superlayer",
+      "opacity",
+      "isHidden",
+      "masksToBounds",
+      "contentsScale",
+      "backgroundColor",
+      "cornerRadius",
+      "borderWidth",
+      "borderColor"
+    ]
+  }
+}

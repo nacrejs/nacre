@@ -1,0 +1,23 @@
+{
+  "classes": ["NSColor"],
+  "include": {
+    "NSColor": [
+      "clearColor",
+      "blackColor",
+      "whiteColor",
+      "redColor",
+      "greenColor",
+      "blueColor",
+      "systemBlueColor",
+      "systemRedColor",
+      "systemGreenColor",
+      "systemGrayColor",
+      "windowBackgroundColor",
+      "labelColor",
+      "secondaryLabelColor",
+      "controlBackgroundColor",
+      "colorWithSRGBRed",
+      "colorWithRed"
+    ]
+  }
+}
