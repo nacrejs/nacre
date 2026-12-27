@@ -188,6 +188,7 @@ internal class NativeBridge(
     private val connectivityBridge = ConnectivityBridge.create(app, emitter)
     private val storageBridge = StorageBridge(app, emitter)
     private val clipboardBridge = ClipboardBridge(app, emitter)
+    private val windowCaptureBridge = WindowAndCaptureBridge(app, emitter)
     private val frameCallbacks = FrameCallbackCoordinator.create { callbackId, nanos ->
         invokeCallback(callbackId, "[$nanos]")
     }
@@ -461,6 +462,7 @@ internal class NativeBridge(
         for (d in domainsFor(target)) if (d.subscribe(target, type, on)) return
         if (target is Application && appLifecycle.subscribeApp(type, on)) return
         if (target is Activity && appLifecycle.subscribeActivity(target, type, on)) return
+        if (target is Activity && windowCaptureBridge.subscribe(target, type, on)) return
         if (target is NacreBiometricManager && type == "authhelp") {
             biometricCoordinator.subscribedAuthHelp = on
             return
@@ -670,6 +672,58 @@ internal class NativeBridge(
         val activity = obj(activityId) as? androidx.activity.ComponentActivity
             ?: throw NacreTypeError("requestPermissions: the activity has been destroyed")
         PermissionsCoordinator.requestPermissions(activity, names.toList(), callbackId, biometricCallbackSettle)
+    }
+
+    fun windowCanDetectScreenCapture(): Boolean = windowCaptureBridge.canDetectScreenCapture()
+
+    fun windowRequestedOrientation(activityId: Long): String {
+        val activity = obj(activityId) as? Activity ?: return "unspecified"
+        return windowCaptureBridge.requestedOrientation(activity)
+    }
+
+    fun windowSetRequestedOrientation(activityId: Long, name: String): String {
+        val activity = obj(activityId) as? Activity ?: return ""
+        return windowCaptureBridge.setRequestedOrientation(activity, name)
+    }
+
+    fun windowIsSecure(activityId: Long): Boolean {
+        val activity = obj(activityId) as? Activity ?: return false
+        return windowCaptureBridge.isSecure(activity)
+    }
+
+    fun windowSetSecure(activityId: Long, secure: Boolean) {
+        val activity = obj(activityId) as? Activity ?: return
+        windowCaptureBridge.setSecure(activity, secure)
+    }
+
+    fun windowScreenBrightness(activityId: Long): Double {
+        val activity = obj(activityId) as? Activity ?: return -1.0
+        return windowCaptureBridge.screenBrightness(activity)
+    }
+
+    fun windowSetScreenBrightness(activityId: Long, value: Double) {
+        val activity = obj(activityId) as? Activity ?: return
+        windowCaptureBridge.setScreenBrightness(activity, value)
+    }
+
+    fun windowVolumeControlStream(activityId: Long): String {
+        val activity = obj(activityId) as? Activity ?: return ""
+        return windowCaptureBridge.volumeControlStream(activity)
+    }
+
+    fun windowSetVolumeControlStream(activityId: Long, name: String?): String {
+        val activity = obj(activityId) as? Activity ?: return ""
+        return windowCaptureBridge.setVolumeControlStream(activity, name)
+    }
+
+    fun windowRecentsScreenshotEnabled(activityId: Long): Boolean {
+        val activity = obj(activityId) as? Activity ?: return true
+        return windowCaptureBridge.recentsScreenshotEnabled(activity)
+    }
+
+    fun windowSetRecentsScreenshotEnabled(activityId: Long, enabled: Boolean) {
+        val activity = obj(activityId) as? Activity ?: return
+        windowCaptureBridge.setRecentsScreenshotEnabled(activity, enabled)
     }
 
     fun close() {

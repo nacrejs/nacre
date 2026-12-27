@@ -481,4 +481,8 @@
       (err) => { done(); throw err; },
     );
   });
+
+  Object.assign(ctx, {
+    isActivityDestroyed: (act) => nativeIsActivityDestroyed.call(act),
+  });
 })

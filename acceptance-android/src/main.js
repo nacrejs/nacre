@@ -38,6 +38,10 @@ import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
 import { stepToast } from './steps/toast.js';
 import { stepPermissions } from './steps/permissions.js';
+import { stepFileSystem } from './steps/filesystem.js';
+import { stepKeyStore } from './steps/keystore.js';
+import { stepScreenshot } from './steps/screenshot.js';
+import { stepWindow } from './steps/window.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -108,7 +112,11 @@ const coreAsyncDone = (async () => {
   await runAsync('stepBuild', () => stepBuild(ctx));
   await runAsync('stepClipboard', () => stepClipboard(ctx));
   await runAsync('stepToast', () => stepToast(ctx));
+  await runAsync('stepScreenshot', () => stepScreenshot(ctx));
+  await runAsync('stepWindow', () => stepWindow(ctx));
   await runAsync('stepPermissions', () => stepPermissions(ctx));
+  await runAsync('stepFileSystem', () => stepFileSystem(ctx));
+  await runAsync('stepKeyStore', () => stepKeyStore(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
   await runAsync('stepFetchStream', () => stepFetchStream(ctx));
   await runAsync('stepBlobSlice', () => stepBlobSlice(ctx));

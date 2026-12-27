@@ -11,4 +11,7 @@
 /// <reference path="./android/biometric.d.ts" />
 /// <reference path="./android/system.d.ts" />
 /// <reference path="./android/device.d.ts" />
+/// <reference path="./android/filesystem.d.ts" />
+/// <reference path="./android/keystore.d.ts" />
+/// <reference path="./android/window.d.ts" />
 /// <reference path="./android/application.d.ts" />
