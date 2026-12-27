@@ -26,6 +26,7 @@
 #include "NacreImageHelpers.h"
 #include "NacreListExtrasHelpers.h"
 #include "NacreTextHelpers.h"
+#include "NacreContentShareHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -967,6 +968,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterImageHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterListExtrasHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterTextHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterContentShareHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

@@ -483,6 +483,8 @@
   });
 
   Object.assign(ctx, {
+    clipPayloadOf,
+    wrapClipData: (raw) => new ClipData(kClipToken, raw),
     isActivityDestroyed: (act) => nativeIsActivityDestroyed.call(act),
   });
 })

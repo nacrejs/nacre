@@ -8,6 +8,7 @@
 // "not mine" (null / false / NOT_MINE), and NativeBridge asks the next one.
 package nacre.runtime
 
+import android.app.Activity
 import android.app.Application
 
 // What the runtime provides to domains
@@ -22,6 +23,9 @@ internal class DomainHost(
     val storage: StorageBridge? = null,
     val clipboard: ClipboardBridge? = null,
     val image: ImageServices? = null,
+    val contentResolver: ContentResolverService? = null,
+    val share: ShareService? = null,
+    val lookupActivity: ((Long) -> Activity?)? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

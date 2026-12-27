@@ -58,6 +58,10 @@
 -keep class nacre.runtime.NacreItemTouchCallback {
     <methods>;
 }
+-keep class nacre.runtime.ShareFileProvider {
+    <init>();
+    <methods>;
+}
 -keep class androidx.recyclerview.widget.DefaultItemAnimator {
     <init>();
     <methods>;

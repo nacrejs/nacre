@@ -18,6 +18,7 @@ import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.content.ClipboardManager
+import android.content.ContentResolver
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Insets
@@ -121,6 +122,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         Choreographer::class.java to "Choreographer",
         SharedPreferences::class.java to "SharedPreferences",
         ClipboardManager::class.java to "ClipboardManager",
+        ContentResolver::class.java to "ContentResolver",
         Toast::class.java to "Toast",
         BaseInterpolator::class.java to "BaseInterpolator",
         LinearInterpolator::class.java to "LinearInterpolator",
@@ -158,6 +160,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         target is Application && name == "@connectivityManager" -> host.connectivityManager
         target is Application && name == "@storage" -> host.storage?.prefs
         target is Application && name == "@clipboardManager" -> host.clipboard?.manager
+        target is Application && name == "@contentResolver" -> host.app.contentResolver
         else -> NOT_MINE
     }
 
@@ -227,6 +230,28 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
                     host.settle.reject(callId, "TypeError", "setPixels: expected pixel data")
                 } else {
                     img.bitmapSetPixels(bmpId, blob.data, hasRect, rx, ry, rw, rh, callId)
+                }
+                return true
+            }
+            "@contentRead" -> {
+                val cr = host.contentResolver ?: return false
+                val uri = args.getOrNull(0) as? String
+                if (uri == null) {
+                    host.settle.reject(callId, "TypeError", "read: expected a string URI")
+                } else {
+                    cr.read(uri, callId)
+                }
+                return true
+            }
+            "@share" -> {
+                val sh = host.share ?: return false
+                val actId = (args.getOrNull(0) as? Number)?.toLong() ?: 0L
+                val optsJson = args.getOrNull(1) as? String ?: "{}"
+                val act = sh.let { host.lookupActivity?.invoke(actId) }
+                if (act == null) {
+                    host.settle.reject(callId, "InvalidStateError", "Failed to execute 'share' on 'Activity': the activity has been destroyed")
+                } else {
+                    sh.share(act, optsJson, callId)
                 }
                 return true
             }

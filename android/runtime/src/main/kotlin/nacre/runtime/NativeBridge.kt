@@ -223,6 +223,9 @@ internal class NativeBridge(
         releaseCallback = releaseCallback,
     )
     private val textSpannable = TextAndSpannableServices(app, emitter)
+    private val contentResolverService = ContentResolverService(app, settle)
+    private val receiveContentService = ReceiveContentService(invokeCallbackNow, releaseCallback)
+    private val shareService = ShareService(app, settle)
 
     private val domainHost = DomainHost(
         app = app,
@@ -235,6 +238,9 @@ internal class NativeBridge(
         storage = storageBridge,
         clipboard = clipboardBridge,
         image = imageServices,
+        contentResolver = contentResolverService,
+        share = shareService,
+        lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
@@ -1111,6 +1117,44 @@ internal class NativeBridge(
         return textSpannable.spannableGetSpanFlags(ssb, span)
     }
 
+    fun contentResolverGetType(uri: String): String? = contentResolverService.getType(uri)
+
+    fun viewReceiveContentMimeTypesJson(viewId: Long): String {
+        val v = obj(viewId) as? View ?: return "[]"
+        return receiveContentService.getMimeTypesJson(v)
+    }
+
+    fun viewSetReceiveContentMimeTypes(viewId: Long, types: Array<String>, cbId: Int): String {
+        val v = obj(viewId) as? View
+            ?: throw NacreTypeError("receiveContentMimeTypes: target is not a View")
+        return receiveContentService.setMimeTypes(v, types.toList(), cbId)
+    }
+
+    fun viewAnswerReceiveContent(viewId: Long, kind: String, clipJson: String?) {
+        val v = obj(viewId) as? View ?: return
+        receiveContentService.answerRemaining(v, kind, clipJson)
+    }
+
+    fun viewPerformReceiveContentJson(
+        viewId: Long,
+        clipJson: String,
+        sourceName: String,
+        isPlainText: Boolean,
+        linkUri: String?,
+    ): String {
+        val v = obj(viewId) as? View
+            ?: throw NacreTypeError("performReceiveContent: target is not a View")
+        return receiveContentService.perform(v, clipJson, sourceName, isPlainText, linkUri)
+    }
+
+    fun activityCanShare(actId: Long, optionsJson: String): Boolean {
+        val act = obj(actId) as? Activity ?: return false
+        return shareService.canShare(act, optionsJson)
+    }
+
+    fun activityInspectShareJson(optionsJson: String): String =
+        shareService.inspectJson(optionsJson)
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1119,6 +1163,9 @@ internal class NativeBridge(
         animatorBridge.close()
         imageServices.close()
         listExtras.close()
+        contentResolverService.close()
+        receiveContentService.close()
+        shareService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()
