@@ -49,6 +49,15 @@
 -keep class nacre.runtime.NacreRecyclerAdapter {
     <methods>;
 }
+-keep class nacre.runtime.NacreClickableSpan {
+    <methods>;
+}
+-keep class nacre.runtime.NacreRecyclerItemDecoration {
+    <methods>;
+}
+-keep class nacre.runtime.NacreItemTouchCallback {
+    <methods>;
+}
 -keep class androidx.recyclerview.widget.DefaultItemAnimator {
     <init>();
     <methods>;

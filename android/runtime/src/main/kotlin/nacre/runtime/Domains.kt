@@ -21,7 +21,17 @@ import android.content.ClipboardManager
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Insets
+import android.graphics.Typeface
 import android.graphics.drawable.AnimatedImageDrawable
+import android.text.SpannableStringBuilder
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.BackgroundColorSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StrikethroughSpan
+import android.text.style.StyleSpan
+import android.text.style.TypefaceSpan
+import android.text.style.UnderlineSpan
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
@@ -127,6 +137,17 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         ValueAnimator::class.java to "ValueAnimator",
         ObjectAnimator::class.java to "ObjectAnimator",
         AnimatedImageDrawable::class.java to "AnimatedImageDrawable",
+        Typeface::class.java to "Typeface",
+        SpannableStringBuilder::class.java to "SpannableStringBuilder",
+        ForegroundColorSpan::class.java to "ForegroundColorSpan",
+        BackgroundColorSpan::class.java to "BackgroundColorSpan",
+        AbsoluteSizeSpan::class.java to "AbsoluteSizeSpan",
+        RelativeSizeSpan::class.java to "RelativeSizeSpan",
+        StyleSpan::class.java to "StyleSpan",
+        UnderlineSpan::class.java to "UnderlineSpan",
+        StrikethroughSpan::class.java to "StrikethroughSpan",
+        TypefaceSpan::class.java to "TypefaceSpan",
+        NacreClickableSpan::class.java to "ClickableSpan",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =

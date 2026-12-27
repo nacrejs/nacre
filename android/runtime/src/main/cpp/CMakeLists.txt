@@ -36,6 +36,7 @@ add_library(nacre SHARED
   NacreAnimationHelpers.cpp
   NacreImageHelpers.cpp
   NacreListExtrasHelpers.cpp
+  NacreTextHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp

@@ -30,3 +30,4 @@ void RegisterWindowHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterAnimationHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterImageHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterListExtrasHelpers(nacre::Engine* engine, int sdk_int);
+void RegisterTextHelpers(nacre::Engine* engine, int sdk_int);

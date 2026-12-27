@@ -15,7 +15,11 @@ import android.app.Application
 import android.content.ClipboardManager
 import android.content.SharedPreferences
 import android.graphics.Bitmap
+import android.graphics.Typeface
 import android.graphics.drawable.AnimatedImageDrawable
+import android.text.SpannableStringBuilder
+import android.widget.EditText
+import android.widget.TextView
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
@@ -218,6 +222,7 @@ internal class NativeBridge(
         invokeCallbackNow = invokeCallbackNow,
         releaseCallback = releaseCallback,
     )
+    private val textSpannable = TextAndSpannableServices(app, emitter)
 
     private val domainHost = DomainHost(
         app = app,
@@ -952,6 +957,158 @@ internal class NativeBridge(
             "lastCompletelyVisible" -> sglm.findLastCompletelyVisibleItemPositions(null)
             else -> IntArray(0)
         }
+    }
+
+    fun typefaceCreate(
+        familyStr: String?,
+        familyId: Long,
+        weight: Int,
+        italic: Boolean,
+        hasWeight: Boolean,
+        hasItalic: Boolean,
+    ): Typeface {
+        val familyObj = if (familyId == 0L) null else obj(familyId) as? Typeface
+            ?: throw NacreTypeError("Typeface.create: family must be a Typeface, string, or null")
+        return textSpannable.createTypeface(familyStr, familyObj, weight, italic, hasWeight, hasItalic)
+    }
+
+    fun typefaceFromAsset(path: String): Typeface = textSpannable.typefaceFromAsset(path)
+
+    fun typefaceFromFile(path: String): Typeface = textSpannable.typefaceFromFile(path)
+
+    fun clickableSpanCreate(hasColor: Boolean, color: Int, isUnderlineText: Boolean): NacreClickableSpan =
+        textSpannable.createClickableSpan(if (hasColor) color else null, isUnderlineText)
+
+    fun viewGetTextAlignment(id: Long): String {
+        val v = obj(id) as? View ?: return "inherit"
+        return TextExtrasBridge.textAlignmentName(v.textAlignment)
+    }
+
+    fun viewSetTextAlignment(id: Long, name: String) {
+        val v = obj(id) as? View ?: throw NacreTypeError("textAlignment: target is not a View")
+        v.textAlignment = TextExtrasBridge.textAlignmentCode(name)
+    }
+
+    fun editTextReadMaxLength(id: Long): Int {
+        val et = obj(id) as? EditText ?: return -1
+        return textSpannable.readMaxLength(et)
+    }
+
+    fun editTextWriteMaxLength(id: Long, hasValue: Boolean, value: Int) {
+        val et = obj(id) as? EditText ?: throw NacreTypeError("maxLength: target is not an EditText")
+        textSpannable.writeMaxLength(et, if (hasValue) value else null)
+    }
+
+    fun textViewSetSpannableText(tvId: Long, ssbId: Long) {
+        val tv = obj(tvId) as? TextView ?: throw NacreTypeError("setSpannableText: target is not a TextView")
+        val ssb = obj(ssbId) as? SpannableStringBuilder
+            ?: throw NacreTypeError("setSpannableText: expected a SpannableStringBuilder")
+        textSpannable.setSpannableText(tv, ssb)
+    }
+
+    fun editTextGetSelectionJson(id: Long): String {
+        val et = obj(id) as? EditText ?: return """{"start":0,"end":0}"""
+        return textSpannable.getSelectionJson(et)
+    }
+
+    fun editTextSetSelection(id: Long, start: Int, end: Int) {
+        val et = obj(id) as? EditText ?: throw NacreTypeError("selection: target is not an EditText")
+        textSpannable.setSelection(et, start, end)
+    }
+
+    fun textViewGetTextLocalesJson(id: Long): String {
+        val tv = obj(id) as? TextView ?: return "null"
+        return textSpannable.getTextLocalesJson(tv)
+    }
+
+    fun textViewSetTextLocalesJson(id: Long, json: String) {
+        val tv = obj(id) as? TextView ?: throw NacreTypeError("textLocales: target is not a TextView")
+        textSpannable.setTextLocales(tv, json)
+    }
+
+    fun editTextGetImeHintLocalesJson(id: Long): String {
+        val et = obj(id) as? EditText ?: return "null"
+        return textSpannable.getImeHintLocalesJson(et)
+    }
+
+    fun editTextSetImeHintLocalesJson(id: Long, json: String) {
+        val et = obj(id) as? EditText ?: throw NacreTypeError("imeHintLocales: target is not an EditText")
+        textSpannable.setImeHintLocales(et, json)
+    }
+
+    fun textViewGetAutoSizeJson(id: Long): String {
+        val tv = obj(id) as? TextView ?: return "null"
+        return textSpannable.getAutoSize(tv)
+    }
+
+    fun textViewSetAutoSizeJson(id: Long, json: String) {
+        val tv = obj(id) as? TextView ?: throw NacreTypeError("autoSize: target is not a TextView")
+        textSpannable.setAutoSize(tv, json)
+    }
+
+    fun textViewSetLinkTextColor(id: Long, color: Int) {
+        val tv = obj(id) as? TextView ?: throw NacreTypeError("linkTextColor: target is not a TextView")
+        textSpannable.setLinkTextColor(tv, color)
+    }
+
+    fun textViewGetSelectAllOnFocus(id: Long): Boolean {
+        val tv = obj(id) as? TextView ?: return false
+        return textSpannable.getSelectAllOnFocus(tv)
+    }
+
+    fun textViewSetSelectAllOnFocus(id: Long, enabled: Boolean) {
+        val tv = obj(id) as? TextView ?: throw NacreTypeError("selectAllOnFocus: target is not a TextView")
+        textSpannable.setSelectAllOnFocus(tv, enabled)
+    }
+
+    fun textViewGetEnum(id: Long, prop: String): String {
+        val tv = obj(id) as? TextView ?: return "none"
+        return textSpannable.getTextViewEnum(tv, prop)
+    }
+
+    fun textViewSetEnum(id: Long, prop: String, name: String) {
+        val tv = obj(id) as? TextView ?: throw NacreTypeError("$prop: target is not a TextView")
+        textSpannable.setTextViewEnum(tv, prop, name)
+    }
+
+    fun spannableAppend(ssbId: Long, text: String, spanIds: LongArray, flagName: String) {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("append: target is not a SpannableStringBuilder")
+        val spans = Array(spanIds.size) { i ->
+            obj(spanIds[i]) ?: throw NacreTypeError("append: invalid TextSpan")
+        }
+        textSpannable.spannableAppend(ssb, text, spans, flagName)
+    }
+
+    fun spannableInsert(ssbId: Long, where: Int, text: String) {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("insert: target is not a SpannableStringBuilder")
+        textSpannable.spannableInsert(ssb, where, text)
+    }
+
+    fun spannableDelete(ssbId: Long, start: Int, end: Int) {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("delete: target is not a SpannableStringBuilder")
+        textSpannable.spannableDelete(ssb, start, end)
+    }
+
+    fun spannableReplace(ssbId: Long, start: Int, end: Int, text: String) {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("replace: target is not a SpannableStringBuilder")
+        textSpannable.spannableReplace(ssb, start, end, text)
+    }
+
+    fun spannableSetSpan(ssbId: Long, spanId: Long, start: Int, end: Int, flagName: String) {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("setSpan: target is not a SpannableStringBuilder")
+        val span = obj(spanId) ?: throw NacreTypeError("setSpan: invalid TextSpan")
+        textSpannable.spannableSetSpan(ssb, span, start, end, flagName)
+    }
+
+    fun spannableGetSpans(ssbId: Long, start: Int, end: Int): Array<Any> {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("getSpans: target is not a SpannableStringBuilder")
+        return textSpannable.spannableGetSpans(ssb, start, end)
+    }
+
+    fun spannableGetSpanFlags(ssbId: Long, spanId: Long): String? {
+        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("getSpanFlags: target is not a SpannableStringBuilder")
+        val span = obj(spanId) ?: throw NacreTypeError("getSpanFlags: invalid TextSpan")
+        return textSpannable.spannableGetSpanFlags(ssb, span)
     }
 
     fun close() {

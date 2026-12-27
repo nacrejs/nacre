@@ -34,6 +34,7 @@ import { stepWidgets } from './steps/widgets.js';
 import { stepSystem } from './steps/system.js';
 import { stepLists } from './steps/lists.js';
 import { stepListExtras } from './steps/list-extras.js';
+import { stepTextExtras } from './steps/text-extras.js';
 import { stepStorage } from './steps/storage.js';
 import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
@@ -113,6 +114,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepSystem', () => stepSystem(ctx));
   await runAsync('stepLists', () => stepLists(ctx));
   await runAsync('stepListExtras', () => stepListExtras(ctx));
+  await runAsync('stepTextExtras', () => stepTextExtras(ctx));
   await runAsync('stepStorage', () => stepStorage(ctx));
   await runAsync('stepBuild', () => stepBuild(ctx));
   await runAsync('stepClipboard', () => stepClipboard(ctx));
