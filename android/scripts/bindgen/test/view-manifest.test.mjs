@@ -30,6 +30,7 @@ test('view domain manifest generates valid C++ and strict TypeScript definitions
     ctor: manifest.ctor,
     ownership: manifest.ownership,
     events: manifest.events,
+    eventClasses: manifest.eventClasses,
     extraDts: manifest.extraDts,
     reserved: new Set(reservedNames(REPO).keys()),
   });

@@ -320,3 +320,49 @@ test('non-void setters preserve JNI return descriptor and extraEnums emit union 
   assert.match(cpp, /CallBooleanMethod\(self, mid, arg0\)/);
   assert.match(dts, /type CompressFormat = 'jpeg' \| 'png';/);
 });
+
+test('classNames overrides nested class simple names without collisions', () => {
+  const miniApi = {
+    classes: [
+      {
+        name: 'android.view.ViewGroup.LayoutParams',
+        simpleName: 'LayoutParams',
+        outer: 'android.view.ViewGroup',
+        super: null,
+        interfaces: [],
+        kind: 'class',
+        abstract: false,
+        since: 1,
+        constructors: [],
+        fields: [{ name: 'MATCH_PARENT', type: 'int', static: true, final: true, value: -1, deprecated: null, since: 1 }],
+        methods: [],
+      },
+      {
+        name: 'android.widget.LinearLayout.LayoutParams',
+        simpleName: 'LayoutParams',
+        outer: 'android.widget.LinearLayout',
+        super: 'android.view.ViewGroup.LayoutParams',
+        interfaces: [],
+        kind: 'class',
+        abstract: false,
+        since: 1,
+        constructors: [],
+        fields: [],
+        methods: [],
+      },
+    ],
+  };
+  const out = generateNative({
+    api: miniApi,
+    domain: 'lp-check',
+    classes: ['android.view.ViewGroup.LayoutParams', 'android.widget.LinearLayout.LayoutParams'],
+    classNames: {
+      'android.view.ViewGroup.LayoutParams': 'LayoutParams',
+      'android.widget.LinearLayout.LayoutParams': 'LinearLayoutParams',
+    },
+    constants: { 'android.view.ViewGroup.LayoutParams': ['MATCH_PARENT'] },
+  });
+  const dts = out.files['packages/types/android/lp-check.d.ts'];
+  assert.match(dts, /declare class LayoutParams \{\n/);
+  assert.match(dts, /declare class LinearLayoutParams extends LayoutParams \{/);
+});

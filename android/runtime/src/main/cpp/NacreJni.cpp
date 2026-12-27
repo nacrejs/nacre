@@ -17,6 +17,7 @@
 #include "Engine.h"
 #include "NacreAndroidBinding.h"
 #include "NacreDrawingHelpers.h"
+#include "NacreWidgetsHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -671,6 +672,20 @@ jclass NacreFindGlobalClass(JNIEnv* env, const char* internal_name) {
 
 jobject NacreBridge() { return g_active_runtime ? g_active_runtime->bridge : nullptr; }
 
+std::string NacreClassName(JNIEnv* env, void* ptr) {
+  if (!ptr || !g_active_runtime) return {};
+  auto name = static_cast<jstring>(env->CallObjectMethod(
+      g_active_runtime->bridge, g_active_runtime->class_name_of, IdOf(ptr)));
+  if (env->ExceptionCheck()) {
+    env->ExceptionClear();
+    return {};
+  }
+  if (!name) return {};
+  std::string out = FromAsciiString(env, name);
+  env->DeleteLocalRef(name);
+  return out;
+}
+
 void NacreReleaseCallback(int callback_id) {
   if (g_active_runtime && g_active_runtime->engine) {
     g_active_runtime->engine->ReleaseCallback(callback_id);
@@ -932,6 +947,8 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterViewGen(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterDrawingGen(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterDrawingHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterWidgetsGen(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterWidgetsHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterBiometricHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",

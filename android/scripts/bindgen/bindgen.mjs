@@ -151,6 +151,7 @@ function runNative(args) {
     eventClasses: (manifest && manifest.eventClasses) || {},
     knownTypes: new Set(manifest && Array.isArray(manifest.knownTypes) ? manifest.knownTypes : ['Activity']),
     reserved: new Set(reservedNames(REPO).keys()),
+    classNames: (manifest && manifest.classNames) || {},
   });
   const targets = Object.entries(files).filter(([relative]) => !dtsOnly || relative.endsWith('.d.ts'));
   const existing = targets.map(([relative]) => relative).filter((relative) => fs.existsSync(path.join(REPO, relative)));

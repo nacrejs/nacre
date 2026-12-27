@@ -1,0 +1,179 @@
+{
+  "imports": [
+    "NacreWidgetsHelpers.h"
+  ],
+  "knownTypes": [
+    "Activity",
+    "View",
+    "ViewGroup",
+    "LinearLayout",
+    "TextView",
+    "Bitmap",
+    "Drawable",
+    "ColorStateList"
+  ],
+  "classNames": {
+    "android.view.ViewGroup.LayoutParams": "LayoutParams",
+    "android.view.ViewGroup.MarginLayoutParams": "MarginLayoutParams",
+    "android.widget.LinearLayout.LayoutParams": "LinearLayoutParams",
+    "android.widget.FrameLayout.LayoutParams": "FrameLayoutParams"
+  },
+  "preambleDts": [
+    "interface Activity {",
+    "  hideSoftInput(view?: View | null): boolean;",
+    "  showSoftInput(view: View): boolean;",
+    "}",
+    "interface View {",
+    "  layoutParams: LayoutParams | null;",
+    "}",
+    "interface ViewGroup {",
+    "  addView(child: View, params: LayoutParams): void;",
+    "  addView(child: View, index: number, params: LayoutParams): void;",
+    "}"
+  ],
+  "classes": [
+    "android.view.Gravity",
+    "android.text.InputType",
+    "android.view.inputmethod.EditorInfo",
+    "android.view.ViewGroup.LayoutParams",
+    "android.view.ViewGroup.MarginLayoutParams",
+    "android.widget.LinearLayout.LayoutParams",
+    "android.widget.FrameLayout.LayoutParams",
+    "android.widget.FrameLayout",
+    "android.widget.ScrollView",
+    "android.widget.HorizontalScrollView",
+    "android.widget.ImageView",
+    "android.widget.EditText"
+  ],
+  "ctor": {
+    "android.view.Gravity": "nonConstructable",
+    "android.text.InputType": "nonConstructable",
+    "android.view.inputmethod.EditorInfo": "nonConstructable",
+    "android.view.ViewGroup.LayoutParams": "Widgets_LayoutParams_Ctor",
+    "android.view.ViewGroup.MarginLayoutParams": "Widgets_MarginLayoutParams_Ctor",
+    "android.widget.LinearLayout.LayoutParams": "Widgets_LinearLayoutParams_Ctor",
+    "android.widget.FrameLayout.LayoutParams": "Widgets_FrameLayoutParams_Ctor",
+    "android.widget.FrameLayout": "context",
+    "android.widget.ScrollView": "context",
+    "android.widget.HorizontalScrollView": "context",
+    "android.widget.ImageView": "context",
+    "android.widget.EditText": "context"
+  },
+  "hostClass": {
+    "android.widget.FrameLayout": "nacre/runtime/NacreFrameLayout",
+    "android.widget.ScrollView": "nacre/runtime/NacreScrollView",
+    "android.widget.HorizontalScrollView": "nacre/runtime/NacreHorizontalScrollView"
+  },
+  "constants": {
+    "android.view.Gravity": [
+      "TOP", "BOTTOM", "LEFT", "RIGHT",
+      "CENTER", "CENTER_HORIZONTAL", "CENTER_VERTICAL",
+      "START", "END", "FILL", "FILL_HORIZONTAL", "FILL_VERTICAL"
+    ],
+    "android.text.InputType": [
+      "TYPE_CLASS_TEXT", "TYPE_CLASS_NUMBER", "TYPE_CLASS_PHONE", "TYPE_CLASS_DATETIME",
+      "TYPE_TEXT_VARIATION_NORMAL", "TYPE_TEXT_VARIATION_PASSWORD",
+      "TYPE_TEXT_VARIATION_VISIBLE_PASSWORD", "TYPE_TEXT_VARIATION_EMAIL_ADDRESS",
+      "TYPE_TEXT_VARIATION_URI", "TYPE_TEXT_FLAG_MULTI_LINE", "TYPE_TEXT_FLAG_IME_MULTI_LINE",
+      "TYPE_TEXT_FLAG_CAP_WORDS", "TYPE_TEXT_FLAG_CAP_SENTENCES", "TYPE_TEXT_FLAG_CAP_CHARACTERS",
+      "TYPE_TEXT_FLAG_NO_SUGGESTIONS", "TYPE_NUMBER_VARIATION_NORMAL",
+      "TYPE_NUMBER_VARIATION_PASSWORD", "TYPE_NUMBER_FLAG_DECIMAL", "TYPE_NUMBER_FLAG_SIGNED"
+    ],
+    "android.view.inputmethod.EditorInfo": [
+      "IME_ACTION_UNSPECIFIED", "IME_ACTION_NONE", "IME_ACTION_GO",
+      "IME_ACTION_SEARCH", "IME_ACTION_SEND", "IME_ACTION_NEXT",
+      "IME_ACTION_DONE", "IME_ACTION_PREVIOUS"
+    ],
+    "android.view.ViewGroup.LayoutParams": [
+      "MATCH_PARENT", "WRAP_CONTENT"
+    ],
+    "android.widget.FrameLayout.LayoutParams": [
+      "UNSPECIFIED_GRAVITY"
+    ]
+  },
+  "include": {
+    "android.view.Gravity": [],
+    "android.text.InputType": [],
+    "android.view.inputmethod.EditorInfo": [],
+    "android.view.ViewGroup.LayoutParams": [],
+    "android.view.ViewGroup.MarginLayoutParams": [
+      "setMargins(int,int,int,int)"
+    ],
+    "android.widget.LinearLayout.LayoutParams": [],
+    "android.widget.FrameLayout.LayoutParams": [],
+    "android.widget.FrameLayout": [
+      "measureAllChildren"
+    ],
+    "android.widget.ScrollView": [
+      "isFillViewport",
+      "isSmoothScrollingEnabled",
+      "maxScrollAmount",
+      "smoothScrollTo(int,int)",
+      "smoothScrollBy(int,int)",
+      "fullScroll(int)",
+      "fling(int)"
+    ],
+    "android.widget.HorizontalScrollView": [
+      "isFillViewport",
+      "isSmoothScrollingEnabled",
+      "maxScrollAmount",
+      "smoothScrollTo(int,int)",
+      "smoothScrollBy(int,int)",
+      "fullScroll(int)",
+      "fling(int)"
+    ],
+    "android.widget.ImageView": [
+      "scaleType",
+      "adjustViewBounds",
+      "maxWidth",
+      "maxHeight",
+      "imageAlpha",
+      "imageTintList"
+    ],
+    "android.widget.EditText": [
+      "selectAll()",
+      "setSelection(int)",
+      "setSelection(int,int)"
+    ]
+  },
+  "events": {
+    "android.widget.FrameLayout": {
+      "extends": "ViewGroupEventMap",
+      "types": {}
+    }
+  },
+  "extraDts": {
+    "LayoutParams": [
+      "constructor(width: number, height: number);",
+      "constructor(source: LayoutParams);",
+      "width: number;",
+      "height: number;"
+    ],
+    "MarginLayoutParams": [
+      "constructor(width: number, height: number);",
+      "constructor(source: LayoutParams);",
+      "leftMargin: number;",
+      "topMargin: number;",
+      "rightMargin: number;",
+      "bottomMargin: number;"
+    ],
+    "LinearLayoutParams": [
+      "constructor(width: number, height: number);",
+      "constructor(width: number, height: number, weight: number);",
+      "constructor(source: LayoutParams);",
+      "weight: number;",
+      "gravity: number;"
+    ],
+    "FrameLayoutParams": [
+      "constructor(width: number, height: number);",
+      "constructor(width: number, height: number, gravity: number);",
+      "constructor(source: LayoutParams);",
+      "gravity: number;"
+    ],
+    "ImageView": [
+      "drawable: Drawable | null;",
+      "setImageBitmap(bitmap: Bitmap | null): void;",
+      "setImageDrawable(drawable: Drawable | null): void;"
+    ]
+  }
+}

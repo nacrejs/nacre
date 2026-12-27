@@ -56,5 +56,20 @@
     motionEvent: ['MotionEvent?', null],
   });
 
+  defineEventClass('ScrollEvent', Event, {
+    scrollX: ['number', 0],
+    scrollY: ['number', 0],
+    oldScrollX: ['number', 0],
+    oldScrollY: ['number', 0],
+  });
+
+  defineEventClass('InputEvent', Event, {
+    text: ['string', ''],
+  });
+
+  defineEventClass('EditorActionEvent', Event, {
+    action: ['string', 'unspecified'],
+  });
+
   ctx.MotionEvent = MotionEvent;
 })

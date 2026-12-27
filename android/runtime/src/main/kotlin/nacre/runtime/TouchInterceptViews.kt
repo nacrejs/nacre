@@ -4,7 +4,10 @@ package nacre.runtime
 import android.content.Context
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import kotlin.math.abs
 
 internal enum class TouchInterceptMode(val wireName: String) {
@@ -64,6 +67,60 @@ internal fun evaluateTouchIntercept(
 }
 
 internal class NacreLinearLayout(context: Context) : LinearLayout(context), TouchInterceptable {
+    override var touchInterceptMode: TouchInterceptMode = TouchInterceptMode.NONE
+    override var touchInterceptHandler: TouchInterceptHandler? = null
+
+    private var downX = 0f
+    private var downY = 0f
+    private val touchSlop by lazy { ViewConfiguration.get(context).scaledTouchSlop.toFloat() }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            downX = ev.x
+            downY = ev.y
+        }
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return evaluateTouchIntercept(this, superIntercept, downX, downY, ev.x, ev.y, touchSlop, ev)
+    }
+}
+
+internal class NacreFrameLayout(context: Context) : FrameLayout(context), TouchInterceptable {
+    override var touchInterceptMode: TouchInterceptMode = TouchInterceptMode.NONE
+    override var touchInterceptHandler: TouchInterceptHandler? = null
+
+    private var downX = 0f
+    private var downY = 0f
+    private val touchSlop by lazy { ViewConfiguration.get(context).scaledTouchSlop.toFloat() }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            downX = ev.x
+            downY = ev.y
+        }
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return evaluateTouchIntercept(this, superIntercept, downX, downY, ev.x, ev.y, touchSlop, ev)
+    }
+}
+
+internal class NacreScrollView(context: Context) : ScrollView(context), TouchInterceptable {
+    override var touchInterceptMode: TouchInterceptMode = TouchInterceptMode.NONE
+    override var touchInterceptHandler: TouchInterceptHandler? = null
+
+    private var downX = 0f
+    private var downY = 0f
+    private val touchSlop by lazy { ViewConfiguration.get(context).scaledTouchSlop.toFloat() }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            downX = ev.x
+            downY = ev.y
+        }
+        val superIntercept = super.onInterceptTouchEvent(ev)
+        return evaluateTouchIntercept(this, superIntercept, downX, downY, ev.x, ev.y, touchSlop, ev)
+    }
+}
+
+internal class NacreHorizontalScrollView(context: Context) : HorizontalScrollView(context), TouchInterceptable {
     override var touchInterceptMode: TouchInterceptMode = TouchInterceptMode.NONE
     override var touchInterceptHandler: TouchInterceptHandler? = null
 

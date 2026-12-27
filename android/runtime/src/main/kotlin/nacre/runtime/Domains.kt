@@ -3,9 +3,18 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 private class CoreSystemDomain(host: DomainHost) : Domain(host) {
@@ -16,7 +25,23 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         ViewGroup::class.java to "ViewGroup",
         LinearLayout::class.java to "LinearLayout",
         NacreLinearLayout::class.java to "LinearLayout",
+        FrameLayout::class.java to "FrameLayout",
+        NacreFrameLayout::class.java to "FrameLayout",
+        ScrollView::class.java to "ScrollView",
+        NacreScrollView::class.java to "ScrollView",
+        HorizontalScrollView::class.java to "HorizontalScrollView",
+        NacreHorizontalScrollView::class.java to "HorizontalScrollView",
         TextView::class.java to "TextView",
+        EditText::class.java to "EditText",
+        ImageView::class.java to "ImageView",
+        ViewGroup.LayoutParams::class.java to "LayoutParams",
+        ViewGroup.MarginLayoutParams::class.java to "MarginLayoutParams",
+        LinearLayout.LayoutParams::class.java to "LinearLayoutParams",
+        FrameLayout.LayoutParams::class.java to "FrameLayoutParams",
+        Drawable::class.java to "Drawable",
+        ColorDrawable::class.java to "ColorDrawable",
+        GradientDrawable::class.java to "GradientDrawable",
+        BitmapDrawable::class.java to "BitmapDrawable",
         NacreBiometricManager::class.java to "BiometricManager",
     )
 

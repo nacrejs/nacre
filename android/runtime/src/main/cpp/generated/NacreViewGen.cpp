@@ -64,6 +64,69 @@ static std::string View_LinearLayoutOrientation_Expected() {
   return "horizontal / vertical";
 }
 
+static jobject View_TextUtilsTruncateAt_ToJava(JNIEnv* env, const std::string& name) {
+  static jclass enum_cls = NacreFindGlobalClass(env, "android/text/TextUtils$TruncateAt");
+  if (name == "end") {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "END", "Landroid/text/TextUtils$TruncateAt;");
+    return env->GetStaticObjectField(enum_cls, fid);
+  }
+  if (name == "marquee") {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "MARQUEE", "Landroid/text/TextUtils$TruncateAt;");
+    return env->GetStaticObjectField(enum_cls, fid);
+  }
+  if (name == "middle") {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "MIDDLE", "Landroid/text/TextUtils$TruncateAt;");
+    return env->GetStaticObjectField(enum_cls, fid);
+  }
+  if (name == "start") {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "START", "Landroid/text/TextUtils$TruncateAt;");
+    return env->GetStaticObjectField(enum_cls, fid);
+  }
+  return nullptr;
+}
+
+static std::string View_TextUtilsTruncateAt_FromJava(JNIEnv* env, jobject val) {
+  if (!val) return "";
+  static jclass enum_cls = NacreFindGlobalClass(env, "android/text/TextUtils$TruncateAt");
+  {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "END", "Landroid/text/TextUtils$TruncateAt;");
+    jobject item = env->GetStaticObjectField(enum_cls, fid);
+    if (env->IsSameObject(val, item)) return "end";
+  }
+  {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "MARQUEE", "Landroid/text/TextUtils$TruncateAt;");
+    jobject item = env->GetStaticObjectField(enum_cls, fid);
+    if (env->IsSameObject(val, item)) return "marquee";
+  }
+  {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "MIDDLE", "Landroid/text/TextUtils$TruncateAt;");
+    jobject item = env->GetStaticObjectField(enum_cls, fid);
+    if (env->IsSameObject(val, item)) return "middle";
+  }
+  {
+    static jfieldID fid = env->GetStaticFieldID(enum_cls, "START", "Landroid/text/TextUtils$TruncateAt;");
+    jobject item = env->GetStaticObjectField(enum_cls, fid);
+    if (env->IsSameObject(val, item)) return "start";
+  }
+  return "";
+}
+
+static std::string View_TextUtilsTruncateAt_Expected() {
+  return "end / marquee / middle / start";
+}
+
+static void View_Activity_currentFocus_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "currentFocus");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/app/Activity");
+  static jmethodID mid = env->GetMethodID(cls, "getCurrentFocus", "()Landroid/view/View;");
+  jobject res = env->CallObjectMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  if (!res) { call.ReturnNull(); return; }
+  call.ReturnNative({NacreIntern(env, res), "View"});
+}
+
 static void View_Activity_setContentView(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "setContentView");
   if (!self) return;
@@ -246,6 +309,30 @@ static void View_View_isFocusable_Get(nacre::NativeCall& call, void*) {
   call.ReturnBool(res == JNI_TRUE);
 }
 
+static void View_View_isFocusableInTouchMode_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isFocusableInTouchMode");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "isFocusableInTouchMode", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_isFocusableInTouchMode_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isFocusableInTouchMode");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setFocusableInTouchMode", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_isFocused_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "isFocused");
   if (!self) return;
@@ -364,6 +451,76 @@ static void View_View_isLongClickable_Set(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_View_measuredHeight_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "measuredHeight");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getMeasuredHeight", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_measuredWidth_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "measuredWidth");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getMeasuredWidth", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_minimumHeight_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "minimumHeight");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getMinimumHeight", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_minimumHeight_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "minimumHeight");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setMinimumHeight", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "minimumHeight", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_minimumWidth_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "minimumWidth");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getMinimumWidth", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_minimumWidth_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "minimumWidth");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setMinimumWidth", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "minimumWidth", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_paddingBottom_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "paddingBottom");
   if (!self) return;
@@ -408,6 +565,78 @@ static void View_View_paddingTop_Get(nacre::NativeCall& call, void*) {
   call.ReturnInt(static_cast<int64_t>(res));
 }
 
+static void View_View_pivotX_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "pivotX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getPivotX", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_View_pivotX_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "pivotX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setPivotX", "(F)V");
+  double raw0 = 0;
+  if (!call.AsDouble(0, "pivotX", &raw0)) return;
+  jfloat arg0 = static_cast<jfloat>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_pivotY_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "pivotY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getPivotY", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_View_pivotY_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "pivotY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setPivotY", "(F)V");
+  double raw0 = 0;
+  if (!call.AsDouble(0, "pivotY", &raw0)) return;
+  jfloat arg0 = static_cast<jfloat>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_isPressed_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isPressed");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "isPressed", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_isPressed_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isPressed");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setPressed", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_right_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "right");
   if (!self) return;
@@ -428,6 +657,150 @@ static void View_View_right_Set(nacre::NativeCall& call, void*) {
   int64_t raw0 = 0;
   if (!call.AsInt64(0, "right", &raw0)) return;
   jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_rotation_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "rotation");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getRotation", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_View_rotation_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "rotation");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setRotation", "(F)V");
+  double raw0 = 0;
+  if (!call.AsDouble(0, "rotation", &raw0)) return;
+  jfloat arg0 = static_cast<jfloat>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_scaleX_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scaleX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getScaleX", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_View_scaleX_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scaleX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setScaleX", "(F)V");
+  double raw0 = 0;
+  if (!call.AsDouble(0, "scaleX", &raw0)) return;
+  jfloat arg0 = static_cast<jfloat>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_scaleY_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scaleY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getScaleY", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_View_scaleY_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scaleY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setScaleY", "(F)V");
+  double raw0 = 0;
+  if (!call.AsDouble(0, "scaleY", &raw0)) return;
+  jfloat arg0 = static_cast<jfloat>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_scrollX_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getScrollX", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_scrollX_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollX");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setScrollX", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "scrollX", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_scrollY_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getScrollY", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_View_scrollY_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollY");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setScrollY", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "scrollY", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_isSelected_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isSelected");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "isSelected", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_isSelected_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "isSelected");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setSelected", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
   env->CallVoidMethod(self, mid, arg0);
   if (NacreCheckJavaException(env, call)) return;
 }
@@ -629,6 +1002,38 @@ static void View_View_requestLayout(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_View_scrollBy(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollBy");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "scrollBy", "(II)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "x", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  int64_t raw1 = 0;
+  if (!call.AsInt64(1, "y", &raw1)) return;
+  jint arg1 = static_cast<jint>(raw1);
+  env->CallVoidMethod(self, mid, arg0, arg1);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_View_scrollTo(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "scrollTo");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "scrollTo", "(II)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "x", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  int64_t raw1 = 0;
+  if (!call.AsInt64(1, "y", &raw1)) return;
+  jint arg1 = static_cast<jint>(raw1);
+  env->CallVoidMethod(self, mid, arg0, arg1);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_setPadding(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "setPadding");
   if (!self) return;
@@ -660,6 +1065,19 @@ static void View_View_performLongClick(nacre::NativeCall& call, void*) {
   jboolean res = env->CallBooleanMethod(self, mid);
   if (NacreCheckJavaException(env, call)) return;
   call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_View_setFocusable(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setFocusable");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setFocusable", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
 }
 
 static void View_View_requestFocus(nacre::NativeCall& call, void*) {
@@ -851,6 +1269,85 @@ static void View_TextView_Ctor(nacre::NativeCall& call, void*) {
   call.BindSelf({NacreInternOwned(env, obj, act_ptr), "TextView"});
 }
 
+static void View_TextView_compoundDrawablePadding_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "compoundDrawablePadding");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getCompoundDrawablePadding", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_TextView_compoundDrawablePadding_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "compoundDrawablePadding");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setCompoundDrawablePadding", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "compoundDrawablePadding", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_ellipsize_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "ellipsize");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getEllipsize", "()Landroid/text/TextUtils$TruncateAt;");
+  jobject res = env->CallObjectMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  if (!res) { call.ReturnNull(); return; }
+  std::string name = View_TextUtilsTruncateAt_FromJava(env, res);
+  if (name.empty()) call.ReturnNull(); else call.ReturnString(name);
+}
+
+static void View_TextView_ellipsize_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "ellipsize");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setEllipsize", "(Landroid/text/TextUtils$TruncateAt;)V");
+  std::string raw0;
+  jobject arg0 = nullptr;
+  if (!call.AsString(0, &raw0)) return;
+  arg0 = View_TextUtilsTruncateAt_ToJava(env, raw0);
+  if (!arg0) {
+    call.Warn("ellipsize has no value \"" + raw0 + "\"; expected one of: " + View_TextUtilsTruncateAt_Expected());
+    return;
+  }
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_gravity_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "gravity");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getGravity", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_TextView_gravity_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "gravity");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setGravity", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "gravity", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_TextView_hint_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "hint");
   if (!self) return;
@@ -874,6 +1371,100 @@ static void View_TextView_hint_Set(nacre::NativeCall& call, void*) {
   jstring arg0 = NacreToJString(env, raw0);
   env->CallVoidMethod(self, mid, arg0);
   if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_imeOptions_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "imeOptions");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getImeOptions", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_TextView_imeOptions_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "imeOptions");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setImeOptions", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "imeOptions", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_includeFontPadding_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "includeFontPadding");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getIncludeFontPadding", "()Z");
+  jboolean res = env->CallBooleanMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_TextView_includeFontPadding_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "includeFontPadding");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setIncludeFontPadding", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_inputType_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "inputType");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getInputType", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_TextView_inputType_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "inputType");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setInputType", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "inputType", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_lineSpacingExtra_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "lineSpacingExtra");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getLineSpacingExtra", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
+}
+
+static void View_TextView_lineSpacingMultiplier_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "lineSpacingMultiplier");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getLineSpacingMultiplier", "()F");
+  double res = static_cast<double>(env->CallFloatMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(res);
 }
 
 static void View_TextView_maxLines_Get(nacre::NativeCall& call, void*) {
@@ -900,6 +1491,28 @@ static void View_TextView_maxLines_Set(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_TextView_selectionEnd_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "selectionEnd");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getSelectionEnd", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_TextView_selectionStart_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "selectionStart");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getSelectionStart", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
 static void View_TextView_text_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "text");
   if (!self) return;
@@ -921,6 +1534,58 @@ static void View_TextView_text_Set(nacre::NativeCall& call, void*) {
   std::u16string raw0;
   if (!call.AsUtf16(0, &raw0)) return;
   jstring arg0 = NacreToJString(env, raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_setLines(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setLines");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setLines", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "lines", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_setMinLines(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setMinLines");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setMinLines", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "minLines", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_setSingleLine(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setSingleLine");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setSingleLine", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
+static void View_TextView_setAllCaps(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setAllCaps");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "setAllCaps", "(Z)V");
+  bool raw0 = false;
+  if (!call.AsBool(0, &raw0)) return;
+  jboolean arg0 = raw0 ? JNI_TRUE : JNI_FALSE;
   env->CallVoidMethod(self, mid, arg0);
   if (NacreCheckJavaException(env, call)) return;
 }
@@ -964,6 +1629,7 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.super_name = "EventTarget";
   d.constructable = false;
   d.unconstructable_hint = "Illegal constructor: Activity cannot be constructed";
+  d.properties.push_back({"currentFocus", View_Activity_currentFocus_Get, nullptr, nullptr});
   d.methods.push_back({"setContentView", View_Activity_setContentView, nullptr});
   engine->RegisterClass(std::move(d));
   }
@@ -980,17 +1646,31 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.properties.push_back({"elevation", View_View_elevation_Get, View_View_elevation_Set, nullptr});
   d.properties.push_back({"isEnabled", View_View_isEnabled_Get, View_View_isEnabled_Set, nullptr});
   d.properties.push_back({"isFocusable", View_View_isFocusable_Get, nullptr, nullptr});
+  d.properties.push_back({"isFocusableInTouchMode", View_View_isFocusableInTouchMode_Get, View_View_isFocusableInTouchMode_Set, nullptr});
   d.properties.push_back({"isFocused", View_View_isFocused_Get, nullptr, nullptr});
   d.properties.push_back({"isHapticFeedbackEnabled", View_View_isHapticFeedbackEnabled_Get, View_View_isHapticFeedbackEnabled_Set, nullptr});
   d.properties.push_back({"height", View_View_height_Get, nullptr, nullptr});
   d.properties.push_back({"id", View_View_id_Get, View_View_id_Set, nullptr});
   d.properties.push_back({"left", View_View_left_Get, View_View_left_Set, nullptr});
   d.properties.push_back({"isLongClickable", View_View_isLongClickable_Get, View_View_isLongClickable_Set, nullptr});
+  d.properties.push_back({"measuredHeight", View_View_measuredHeight_Get, nullptr, nullptr});
+  d.properties.push_back({"measuredWidth", View_View_measuredWidth_Get, nullptr, nullptr});
+  d.properties.push_back({"minimumHeight", View_View_minimumHeight_Get, View_View_minimumHeight_Set, nullptr});
+  d.properties.push_back({"minimumWidth", View_View_minimumWidth_Get, View_View_minimumWidth_Set, nullptr});
   d.properties.push_back({"paddingBottom", View_View_paddingBottom_Get, nullptr, nullptr});
   d.properties.push_back({"paddingLeft", View_View_paddingLeft_Get, nullptr, nullptr});
   d.properties.push_back({"paddingRight", View_View_paddingRight_Get, nullptr, nullptr});
   d.properties.push_back({"paddingTop", View_View_paddingTop_Get, nullptr, nullptr});
+  d.properties.push_back({"pivotX", View_View_pivotX_Get, View_View_pivotX_Set, nullptr});
+  d.properties.push_back({"pivotY", View_View_pivotY_Get, View_View_pivotY_Set, nullptr});
+  d.properties.push_back({"isPressed", View_View_isPressed_Get, View_View_isPressed_Set, nullptr});
   d.properties.push_back({"right", View_View_right_Get, View_View_right_Set, nullptr});
+  d.properties.push_back({"rotation", View_View_rotation_Get, View_View_rotation_Set, nullptr});
+  d.properties.push_back({"scaleX", View_View_scaleX_Get, View_View_scaleX_Set, nullptr});
+  d.properties.push_back({"scaleY", View_View_scaleY_Get, View_View_scaleY_Set, nullptr});
+  d.properties.push_back({"scrollX", View_View_scrollX_Get, View_View_scrollX_Set, nullptr});
+  d.properties.push_back({"scrollY", View_View_scrollY_Get, View_View_scrollY_Set, nullptr});
+  d.properties.push_back({"isSelected", View_View_isSelected_Get, View_View_isSelected_Set, nullptr});
   d.properties.push_back({"top", View_View_top_Get, View_View_top_Set, nullptr});
   d.properties.push_back({"translationX", View_View_translationX_Get, View_View_translationX_Set, nullptr});
   d.properties.push_back({"translationY", View_View_translationY_Get, View_View_translationY_Set, nullptr});
@@ -1004,8 +1684,11 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.methods.push_back({"invalidate", View_View_invalidate, nullptr});
   d.methods.push_back({"performClick", View_View_performClick, nullptr});
   d.methods.push_back({"requestLayout", View_View_requestLayout, nullptr});
+  d.methods.push_back({"scrollBy", View_View_scrollBy, nullptr});
+  d.methods.push_back({"scrollTo", View_View_scrollTo, nullptr});
   d.methods.push_back({"setPadding", View_View_setPadding, nullptr});
   d.methods.push_back({"performLongClick", View_View_performLongClick, nullptr});
+  d.methods.push_back({"setFocusable", View_View_setFocusable, nullptr});
   d.methods.push_back({"requestFocus", View_View_requestFocus, nullptr});
   engine->RegisterClass(std::move(d));
   }
@@ -1039,9 +1722,23 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.super_name = "View";
   d.constructable = true;
   d.ctor = View_TextView_Ctor;
+  d.properties.push_back({"compoundDrawablePadding", View_TextView_compoundDrawablePadding_Get, View_TextView_compoundDrawablePadding_Set, nullptr});
+  d.properties.push_back({"ellipsize", View_TextView_ellipsize_Get, View_TextView_ellipsize_Set, nullptr});
+  d.properties.push_back({"gravity", View_TextView_gravity_Get, View_TextView_gravity_Set, nullptr});
   d.properties.push_back({"hint", View_TextView_hint_Get, View_TextView_hint_Set, nullptr});
+  d.properties.push_back({"imeOptions", View_TextView_imeOptions_Get, View_TextView_imeOptions_Set, nullptr});
+  d.properties.push_back({"includeFontPadding", View_TextView_includeFontPadding_Get, View_TextView_includeFontPadding_Set, nullptr});
+  d.properties.push_back({"inputType", View_TextView_inputType_Get, View_TextView_inputType_Set, nullptr});
+  d.properties.push_back({"lineSpacingExtra", View_TextView_lineSpacingExtra_Get, nullptr, nullptr});
+  d.properties.push_back({"lineSpacingMultiplier", View_TextView_lineSpacingMultiplier_Get, nullptr, nullptr});
   d.properties.push_back({"maxLines", View_TextView_maxLines_Get, View_TextView_maxLines_Set, nullptr});
+  d.properties.push_back({"selectionEnd", View_TextView_selectionEnd_Get, nullptr, nullptr});
+  d.properties.push_back({"selectionStart", View_TextView_selectionStart_Get, nullptr, nullptr});
   d.properties.push_back({"text", View_TextView_text_Get, View_TextView_text_Set, nullptr});
+  d.methods.push_back({"setLines", View_TextView_setLines, nullptr});
+  d.methods.push_back({"setMinLines", View_TextView_setMinLines, nullptr});
+  d.methods.push_back({"setSingleLine", View_TextView_setSingleLine, nullptr});
+  d.methods.push_back({"setAllCaps", View_TextView_setAllCaps, nullptr});
   d.methods.push_back({"setTextColor", View_TextView_setTextColor, nullptr});
   d.methods.push_back({"setTextSize", View_TextView_setTextSize, nullptr});
   engine->RegisterClass(std::move(d));

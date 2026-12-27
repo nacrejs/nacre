@@ -6,5 +6,6 @@
 /// <reference path="./android/view.d.ts" />
 /// <reference path="./android/touch.d.ts" />
 /// <reference path="./android/drawing.d.ts" />
+/// <reference path="./android/widgets.d.ts" />
 /// <reference path="./android/biometric.d.ts" />
 /// <reference path="./android/application.d.ts" />

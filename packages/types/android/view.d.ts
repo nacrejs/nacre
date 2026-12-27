@@ -3,6 +3,25 @@
 
 type ViewVisibility = 'visible' | 'invisible' | 'gone';
 type LinearLayoutOrientation = 'horizontal' | 'vertical';
+type TextUtilsTruncateAt = 'end' | 'marquee' | 'middle' | 'start';
+
+declare class ScrollEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<ScrollEvent, 'scrollX' | 'scrollY' | 'oldScrollX' | 'oldScrollY'>>);
+  readonly scrollX: number;
+  readonly scrollY: number;
+  readonly oldScrollX: number;
+  readonly oldScrollY: number;
+}
+
+declare class InputEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<InputEvent, 'text'>>);
+  readonly text: string;
+}
+
+declare class EditorActionEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<EditorActionEvent, 'action'>>);
+  readonly action: 'done' | 'go' | 'next' | 'none' | 'previous' | 'search' | 'send' | 'unspecified';
+}
 
 interface ActivityEventMap {
 }
@@ -23,6 +42,15 @@ interface ViewEventMap {
   'blur': Event;
   /** Synchronous frame-level notification; not cancelable. */
   'layout': Event;
+  /** Synchronous frame-level notification; not cancelable. */
+  'scroll': ScrollEvent;
+}
+
+interface TextViewEventMap extends ViewEventMap {
+  /** Synchronous frame-level notification; not cancelable. */
+  'input': InputEvent;
+  /** Cancelable via `preventDefault()` (`TextView.OnEditorActionListener#onEditorAction` -> `returnTrue`). */
+  'editoraction': EditorActionEvent;
 }
 
 interface ViewGroupEventMap extends ViewEventMap {
@@ -32,6 +60,7 @@ interface ViewGroupEventMap extends ViewEventMap {
 
 declare class Activity extends EventTarget {
   private constructor();
+  readonly currentFocus: View | null;
   setContentView(view: View): void;
   readonly density: number;
   addEventListener<K extends keyof ActivityEventMap>(
@@ -56,17 +85,31 @@ declare class View extends EventTarget {
   elevation: number;
   isEnabled: boolean;
   readonly isFocusable: boolean;
+  isFocusableInTouchMode: boolean;
   readonly isFocused: boolean;
   isHapticFeedbackEnabled: boolean;
   readonly height: number;
   id: number;
   left: number;
   isLongClickable: boolean;
+  readonly measuredHeight: number;
+  readonly measuredWidth: number;
+  minimumHeight: number;
+  minimumWidth: number;
   readonly paddingBottom: number;
   readonly paddingLeft: number;
   readonly paddingRight: number;
   readonly paddingTop: number;
+  pivotX: number;
+  pivotY: number;
+  isPressed: boolean;
   right: number;
+  rotation: number;
+  scaleX: number;
+  scaleY: number;
+  scrollX: number;
+  scrollY: number;
+  isSelected: boolean;
   top: number;
   translationX: number;
   translationY: number;
@@ -80,8 +123,11 @@ declare class View extends EventTarget {
   invalidate(): void;
   performClick(): boolean;
   requestLayout(): void;
+  scrollBy(x: number, y: number): void;
+  scrollTo(x: number, y: number): void;
   setPadding(left: number, top: number, right: number, bottom: number): void;
   performLongClick(): boolean;
+  setFocusable(focusable: boolean): void;
   requestFocus(): boolean;
   addEventListener<K extends keyof ViewEventMap>(
     type: K,
@@ -126,9 +172,34 @@ declare class LinearLayout extends ViewGroup {
 
 declare class TextView extends View {
   constructor(activity: Activity);
+  compoundDrawablePadding: number;
+  ellipsize: TextUtilsTruncateAt;
+  gravity: number;
   hint: string;
+  imeOptions: number;
+  includeFontPadding: boolean;
+  inputType: number;
+  readonly lineSpacingExtra: number;
+  readonly lineSpacingMultiplier: number;
   maxLines: number;
+  readonly selectionEnd: number;
+  readonly selectionStart: number;
   text: string;
+  setLines(lines: number): void;
+  setMinLines(minLines: number): void;
+  setSingleLine(singleLine: boolean): void;
+  setAllCaps(allCaps: boolean): void;
   setTextColor(color: number): void;
   setTextSize(unit: number, size: number): void;
+  addEventListener<K extends keyof TextViewEventMap>(
+    type: K,
+    callback: ((event: TextViewEventMap[K]) => void) | null,
+    options?: { once?: boolean },
+  ): void;
+  addEventListener(type: string, callback: ((event: Event) => void) | null, options?: { once?: boolean }): void;
+  removeEventListener<K extends keyof TextViewEventMap>(
+    type: K,
+    callback: ((event: TextViewEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: ((event: Event) => void) | null): void;
 }

@@ -10,6 +10,7 @@ JNIEnv* NacreCurrentEnv();
 jclass NacreFindGlobalClass(JNIEnv* env, const char* internal_name);
 jobject NacreBridge();
 jobject NacreObject(JNIEnv* env, void* ptr);
+std::string NacreClassName(JNIEnv* env, void* ptr);
 jobject NacreRequireSelf(nacre::NativeCall& call, const char* what);
 bool NacreCheckJavaException(JNIEnv* env, nacre::NativeCall& call);
 void* NacreIntern(JNIEnv* env, jobject local_obj);
@@ -20,4 +21,5 @@ std::u16string NacreFromCharSequence(JNIEnv* env, jobject cs);
 
 void RegisterViewGen(nacre::Engine* engine, int sdk_int);
 void RegisterDrawingGen(nacre::Engine* engine, int sdk_int);
+void RegisterWidgetsGen(nacre::Engine* engine, int sdk_int);
 void RegisterBiometricHelpers(nacre::Engine* engine, int sdk_int);

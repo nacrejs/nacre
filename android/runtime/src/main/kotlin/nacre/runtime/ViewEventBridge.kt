@@ -1,8 +1,12 @@
 // Lazy per-View native listener bridge for events exposed via C++ bindgen.
 package nacre.runtime
 
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.MotionEvent
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.widget.TextView
 import org.json.JSONObject
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
@@ -18,6 +22,9 @@ internal class ViewEventBridge(
         var hasFocusSlot = false
         var hasTouchSlot = false
         var hasIntercept = false
+        var hasScrollSlot = false
+        var hasEditorActionSlot = false
+        var textWatcher: TextWatcher? = null
         var layoutListener: View.OnLayoutChangeListener? = null
     }
 
@@ -27,6 +34,7 @@ internal class ViewEventBridge(
         if (target !is View) return false
         if (type !in SUPPORTED) return false
         if (type == "touchintercept" && target !is TouchInterceptable) return false
+        if (type in TEXT_VIEW_EVENTS && target !is TextView) return false
 
         val state = if (on) {
             states.getOrPut(target) { ViewState(target) }
@@ -48,6 +56,24 @@ internal class ViewEventBridge(
         val state = states[view] ?: return false
         if (type !in state.subscribed) return false
         return emitter.jsonNow(view, type, json, "MotionEvent", true)
+    }
+
+    fun dispatchScrollNow(view: View, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int): Boolean {
+        val state = states[view] ?: return false
+        if ("scroll" !in state.subscribed) return false
+        val payload = JSONObject()
+            .put("scrollX", scrollX)
+            .put("scrollY", scrollY)
+            .put("oldScrollX", oldScrollX)
+            .put("oldScrollY", oldScrollY)
+            .toString()
+        return emitter.jsonNow(view, "scroll", payload, "ScrollEvent", false)
+    }
+
+    fun dispatchEditorActionForTest(target: Any, subscribed: Boolean, actionId: Int): Boolean {
+        if (!subscribed) return false
+        val payload = JSONObject().put("action", editorActionName(actionId)).toString()
+        return emitter.jsonNow(target, "editoraction", payload, "EditorActionEvent", true)
     }
 
     private fun syncListeners(view: View, state: ViewState) {
@@ -136,13 +162,72 @@ internal class ViewEventBridge(
             view.removeOnLayoutChangeListener(state.layoutListener)
             state.layoutListener = null
         }
+
+        val wantScroll = "scroll" in state.subscribed
+        if (wantScroll && !state.hasScrollSlot) {
+            state.hasScrollSlot = true
+            view.setOnScrollChangeListener { _, scrollX, scrollY, oldScrollX, oldScrollY ->
+                val target = state.ref.get() ?: return@setOnScrollChangeListener
+                dispatchScrollNow(target, scrollX, scrollY, oldScrollX, oldScrollY)
+            }
+        } else if (!wantScroll && state.hasScrollSlot) {
+            state.hasScrollSlot = false
+            view.setOnScrollChangeListener(null)
+        }
+
+        if (view is TextView) {
+            val wantInput = "input" in state.subscribed
+            if (wantInput && state.textWatcher == null) {
+                val watcher = object : TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                    override fun afterTextChanged(s: Editable?) {
+                        val target = state.ref.get() ?: return
+                        if ("input" !in state.subscribed) return
+                        val json = JSONObject().put("text", s?.toString() ?: "").toString()
+                        emitter.jsonNow(target, "input", json, "InputEvent", false)
+                    }
+                }
+                state.textWatcher = watcher
+                view.addTextChangedListener(watcher)
+            } else if (!wantInput && state.textWatcher != null) {
+                view.removeTextChangedListener(state.textWatcher)
+                state.textWatcher = null
+            }
+
+            val wantEditorAction = "editoraction" in state.subscribed
+            if (wantEditorAction && !state.hasEditorActionSlot) {
+                state.hasEditorActionSlot = true
+                view.setOnEditorActionListener { _, actionId, _ ->
+                    val target = state.ref.get() ?: return@setOnEditorActionListener false
+                    if ("editoraction" !in state.subscribed) return@setOnEditorActionListener false
+                    val payload = JSONObject().put("action", editorActionName(actionId)).toString()
+                    emitter.jsonNow(target, "editoraction", payload, "EditorActionEvent", true)
+                }
+            } else if (!wantEditorAction && state.hasEditorActionSlot) {
+                state.hasEditorActionSlot = false
+                view.setOnEditorActionListener(null)
+            }
+        }
     }
 
     companion object {
         private val TOUCH_EVENTS = setOf("touchstart", "touchmove", "touchend", "touchcancel")
+        private val TEXT_VIEW_EVENTS = setOf("input", "editoraction")
         private val SUPPORTED = setOf(
-            "click", "longclick", "focus", "blur", "layout", "touchintercept",
-        ) + TOUCH_EVENTS
+            "click", "longclick", "focus", "blur", "layout", "scroll", "touchintercept",
+        ) + TOUCH_EVENTS + TEXT_VIEW_EVENTS
+
+        fun editorActionName(actionId: Int): String = when (actionId and EditorInfo.IME_MASK_ACTION) {
+            EditorInfo.IME_ACTION_DONE -> "done"
+            EditorInfo.IME_ACTION_GO -> "go"
+            EditorInfo.IME_ACTION_NEXT -> "next"
+            EditorInfo.IME_ACTION_NONE -> "none"
+            EditorInfo.IME_ACTION_PREVIOUS -> "previous"
+            EditorInfo.IME_ACTION_SEARCH -> "search"
+            EditorInfo.IME_ACTION_SEND -> "send"
+            else -> "unspecified"
+        }
 
         private fun touchEventName(actionMasked: Int): String? = when (actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> "touchstart"

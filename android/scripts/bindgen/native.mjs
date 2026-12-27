@@ -71,7 +71,7 @@ function signatureKey(m) {
   return m.name + '(' + m.params.map((p) => p.type).join(',') + ')';
 }
 
-export function validateEventsSpec(events = {}, eventClasses = {}, api = null, classes = [], reserved = new Set()) {
+export function validateEventsSpec(events = {}, eventClasses = {}, api = null, classes = [], reserved = new Set(), classNames = {}) {
   const normalizedEventClasses = new Map();
   for (const [name, raw] of Object.entries(eventClasses || {})) {
     const spec = raw || {};
@@ -91,7 +91,7 @@ export function validateEventsSpec(events = {}, eventClasses = {}, api = null, c
   for (const [clsKey, raw] of Object.entries(events || {})) {
     const spec = raw || {};
     const cls = api ? findClass(api, clsKey) : null;
-    const jsName = cls ? globalName(cls.name, { reserved }) : clsKey.includes('.') ? clsKey.slice(clsKey.lastIndexOf('.') + 1) : clsKey;
+    const jsName = classNames[clsKey] || (cls ? globalName(cls.name, { reserved }) : clsKey.includes('.') ? clsKey.slice(clsKey.lastIndexOf('.') + 1) : clsKey);
     const mapName = spec.mapName || jsName + 'EventMap';
     const types = new Map();
 
@@ -193,6 +193,7 @@ export function generateNative({
   eventClasses = {},
   knownTypes = new Set(),
   reserved = new Set(),
+  classNames = {},
 }) {
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(domainName || '')) {
     throw new Error('domain must be lowercase words joined by hyphens; got ' + JSON.stringify(domainName));
@@ -201,10 +202,10 @@ export function generateNative({
   const Domain = pascal(domainName);
   const classNamesByFqn = new Map();
   for (const fqn of classes) {
-    classNamesByFqn.set(fqn, globalName(fqn, { reserved }));
+    classNamesByFqn.set(fqn, classNames[fqn] || globalName(fqn, { reserved }));
   }
 
-  const parsedEvents = validateEventsSpec(events, eventClasses, api, classes, reserved);
+  const parsedEvents = validateEventsSpec(events, eventClasses, api, classes, reserved, classNames);
   const tables = [];
   const tableByKey = new Map();
 
@@ -1007,7 +1008,7 @@ function renderDts({
       lines.push('  constructor(activity: Activity);');
     } else if (u.ctorMode === 'default') {
       lines.push('  constructor();');
-    } else if (u.ctorMode === 'abstract' || units.some((other) => other.superJsName === u.jsName)) {
+    } else if (u.ctorMode === 'abstract' || (u.ctorMode === 'nonConstructable' && units.some((other) => other.superJsName === u.jsName))) {
       lines.push('  protected constructor();');
     } else if (u.ctorMode === 'nonConstructable') {
       lines.push('  private constructor();');
