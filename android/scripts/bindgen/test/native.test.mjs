@@ -366,3 +366,67 @@ test('classNames overrides nested class simple names without collisions', () => 
   assert.match(dts, /declare class LayoutParams \{\n/);
   assert.match(dts, /declare class LinearLayoutParams extends LayoutParams \{/);
 });
+
+test('empty IntDef falls back to integer and newer IntDef constants emit sdk_int guards', () => {
+  const miniApi = {
+    classes: [
+      {
+        name: 'android.fixture.NetCaps',
+        simpleName: 'NetCaps',
+        outer: null,
+        super: null,
+        interfaces: [],
+        kind: 'class',
+        abstract: false,
+        since: 21,
+        constructors: [],
+        fields: [
+          { name: 'CAP_OLD', type: 'int', static: true, final: true, value: 1, deprecated: null, since: 21 },
+          { name: 'CAP_NEW', type: 'int', static: true, final: true, value: 2, deprecated: null, since: 35 },
+        ],
+        methods: [
+          {
+            name: 'hasCap',
+            static: false,
+            deprecated: null,
+            since: 21,
+            params: [{
+              name: 'cap',
+              type: 'int',
+              intDef: {
+                values: ['android.fixture.NetCaps.CAP_OLD', 'android.fixture.NetCaps.CAP_NEW'],
+                flag: false,
+              },
+            }],
+            returns: { type: 'boolean' },
+          },
+          {
+            name: 'maskFn',
+            static: false,
+            deprecated: null,
+            since: 30,
+            params: [{
+              name: 'mask',
+              type: 'int',
+              intDef: { values: [], flag: true },
+            }],
+            returns: { type: 'void' },
+          },
+        ],
+      },
+    ],
+  };
+  const out = generateNative({
+    api: miniApi,
+    domain: 'net-check',
+    classes: ['android.fixture.NetCaps'],
+    minSdk: 30,
+    include: { 'android.fixture.NetCaps': ['hasCap', 'maskFn'] },
+  });
+  const cpp = out.files['android/runtime/src/main/cpp/generated/NacreNetCheckGen.cpp'];
+  const dts = out.files['packages/types/android/net-check.d.ts'];
+  assert.match(cpp, /if \(g_sdk_int >= 35\) list\.push_back\(\{"new"/);
+  assert.doesNotMatch(cpp, /if \(g_sdk_int >= 21\) list\.push_back\(\{"old"/);
+  assert.match(dts, /maskFn\(mask: number\): void;/);
+  compileDts(dts);
+});

@@ -89,7 +89,7 @@ export function typeOf(api, slot) {
   if (t === 'void') return { kind: 'void' };
   if (t === 'boolean') return { kind: 'boolean' };
   if (INTEGER.has(t)) {
-    if (slot.intDef) {
+    if (slot.intDef && Array.isArray(slot.intDef.values) && slot.intDef.values.length > 0) {
       const values = enumValueNames(slot.intDef.values);
       return { kind: slot.intDef.flag ? 'flags' : 'enum', values, constants: slot.intDef.values };
     }

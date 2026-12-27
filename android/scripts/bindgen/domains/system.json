@@ -1,0 +1,155 @@
+{
+  "imports": [
+    "NacreSystemHelpers.h"
+  ],
+  "knownTypes": [
+    "Activity",
+    "View",
+    "Rect"
+  ],
+  "classNames": {
+    "android.view.WindowInsets.Type": "WindowInsetsType"
+  },
+  "preambleDts": [
+    "interface Application {",
+    "  readonly connectivityManager: ConnectivityManager;",
+    "}",
+    "interface Activity {",
+    "  readonly windowInsetsController: WindowInsetsController | null;",
+    "}",
+    "interface ViewEventMap {",
+    "  'insetschange': WindowInsetsEvent;",
+    "}",
+    "interface View {",
+    "  readonly rootWindowInsets: WindowInsets | null;",
+    "  requestApplyInsets(): void;",
+    "}"
+  ],
+  "classes": [
+    "android.net.Network",
+    "android.net.NetworkCapabilities",
+    "android.net.ConnectivityManager",
+    "android.graphics.Insets",
+    "android.view.WindowInsets.Type",
+    "android.view.WindowInsets",
+    "android.view.WindowInsetsController",
+    "android.view.Choreographer"
+  ],
+  "ctor": {
+    "android.net.Network": "nonConstructable",
+    "android.net.NetworkCapabilities": "nonConstructable",
+    "android.net.ConnectivityManager": "nonConstructable",
+    "android.graphics.Insets": "nonConstructable",
+    "android.view.WindowInsets.Type": "nonConstructable",
+    "android.view.WindowInsets": "nonConstructable",
+    "android.view.WindowInsetsController": "nonConstructable",
+    "android.view.Choreographer": "nonConstructable"
+  },
+  "constants": {
+    "android.view.WindowInsetsController": [
+      "APPEARANCE_LIGHT_STATUS_BARS",
+      "APPEARANCE_LIGHT_NAVIGATION_BARS",
+      "APPEARANCE_TRANSPARENT_CAPTION_BAR_BACKGROUND",
+      "APPEARANCE_LIGHT_CAPTION_BARS",
+      "BEHAVIOR_DEFAULT",
+      "BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE"
+    ]
+  },
+  "include": {
+    "android.net.Network": [],
+    "android.net.NetworkCapabilities": [
+      "linkDownstreamBandwidthKbps",
+      "linkUpstreamBandwidthKbps",
+      "signalStrength",
+      "hasCapability(int)",
+      "hasTransport(int)"
+    ],
+    "android.net.ConnectivityManager": [],
+    "android.graphics.Insets": [
+      "of(int,int,int,int)",
+      "add(android.graphics.Insets,android.graphics.Insets)",
+      "subtract(android.graphics.Insets,android.graphics.Insets)",
+      "min(android.graphics.Insets,android.graphics.Insets)",
+      "max(android.graphics.Insets,android.graphics.Insets)"
+    ],
+    "android.view.WindowInsets.Type": [
+      "statusBars()",
+      "navigationBars()",
+      "ime()",
+      "systemBars()",
+      "displayCutout()",
+      "mandatorySystemGestures()",
+      "systemGestures()",
+      "captionBar()",
+      "tappableElement()",
+      "systemOverlays()"
+    ],
+    "android.view.WindowInsets": [
+      "isConsumed",
+      "isRound",
+      "hasInsets()",
+      "getInsets(int)",
+      "getInsetsIgnoringVisibility(int)",
+      "isVisible(int)"
+    ],
+    "android.view.WindowInsetsController": [
+      "systemBarsBehavior",
+      "systemBarsAppearance",
+      "show(int)",
+      "hide(int)",
+      "setSystemBarsAppearance(int,int)"
+    ],
+    "android.view.Choreographer": [
+      "getInstance()"
+    ]
+  },
+  "eventClasses": {
+    "WindowInsetsEvent": {
+      "fields": {
+        "insets": "WindowInsets"
+      }
+    },
+    "NetworkEvent": {
+      "fields": {
+        "network": "Network"
+      }
+    },
+    "NetworkCapabilitiesEvent": {
+      "fields": {
+        "capabilities": "NetworkCapabilities"
+      }
+    },
+    "NetworkBlockedEvent": {
+      "fields": {
+        "blocked": "boolean"
+      }
+    }
+  },
+  "events": {
+    "android.net.ConnectivityManager": {
+      "types": {
+        "available": { "event": "NetworkEvent", "dispatch": "async", "listener": "ConnectivityManager.NetworkCallback#onAvailable" },
+        "lost": { "event": "NetworkEvent", "dispatch": "async", "listener": "ConnectivityManager.NetworkCallback#onLost" },
+        "capabilitieschange": { "event": "NetworkCapabilitiesEvent", "dispatch": "async", "listener": "ConnectivityManager.NetworkCallback#onCapabilitiesChanged" },
+        "blockedstatuschange": { "event": "NetworkBlockedEvent", "dispatch": "async", "listener": "ConnectivityManager.NetworkCallback#onBlockedStatusChanged" }
+      }
+    }
+  },
+  "extraDts": {
+    "ConnectivityManager": [
+      "readonly activeNetwork: Network | null;",
+      "isActiveNetworkMetered(): boolean;",
+      "getNetworkCapabilities(network: Network | null): NetworkCapabilities | null;"
+    ],
+    "Insets": [
+      "readonly left: number;",
+      "readonly top: number;",
+      "readonly right: number;",
+      "readonly bottom: number;"
+    ],
+    "Choreographer": [
+      "postFrameCallback(callback: (frameTimeNanos: number) => void): number;",
+      "removeFrameCallback(token: number): void;"
+    ]
+  }
+}

@@ -417,7 +417,7 @@ export function generateNative({
   const dtsPath = 'packages/types/android/' + domainName + '.d.ts';
 
   const files = {
-    [cppPath]: renderCpp({ api, Domain, units, tables, imports, classNamesByFqn, reserved }),
+    [cppPath]: renderCpp({ api, Domain, minSdk, units, tables, imports, classNamesByFqn, reserved }),
     [dtsPath]: renderDts({
       domainName, units, tables, tableByKey, classNamesByFqn, knownTypes,
       parsedEvents, extraDts, preambleDts, reserved,
@@ -462,7 +462,7 @@ function groupMethodOverloads(list) {
   }));
 }
 
-function renderCpp({ api, Domain, units, tables, imports, classNamesByFqn, reserved }) {
+function renderCpp({ api, Domain, minSdk, units, tables, imports, classNamesByFqn, reserved }) {
   const lines = [
     '// ' + GEN_HEADER,
     '#include "NacreAndroidBinding.h"',
@@ -471,9 +471,11 @@ function renderCpp({ api, Domain, units, tables, imports, classNamesByFqn, reser
   lines.push('');
   lines.push('namespace nacre_android_gen {');
   lines.push('');
+  lines.push('static int g_sdk_int = ' + minSdk + ';');
+  lines.push('');
 
   for (const t of tables) {
-    lines.push(...renderEnumHelpers(api, t));
+    lines.push(...renderEnumHelpers(api, t, minSdk));
   }
 
   for (const u of units) {
@@ -484,6 +486,7 @@ function renderCpp({ api, Domain, units, tables, imports, classNamesByFqn, reser
   lines.push('');
   lines.push('void Register' + Domain + 'Gen(nacre::Engine* engine, int sdk_int) {');
   lines.push('  using namespace nacre_android_gen;');
+  lines.push('  g_sdk_int = sdk_int;');
   for (const u of units) {
     const indent = u.since ? '    ' : '  ';
     if (u.since) lines.push('  if (sdk_int >= ' + u.since + ') {');
@@ -536,7 +539,7 @@ function renderCpp({ api, Domain, units, tables, imports, classNamesByFqn, reser
   return lines.join('\n') + '\n';
 }
 
-function renderEnumHelpers(api, t) {
+function renderEnumHelpers(api, t, minSdk) {
   const names = t.type.values;
   const out = [];
   if (t.kind === 'javaEnum') {
@@ -575,7 +578,10 @@ function renderEnumHelpers(api, t) {
       const dot = fullConst.lastIndexOf('.');
       const ownerFqn = fullConst.slice(0, dot);
       const fieldName = fullConst.slice(dot + 1);
-      return { name, jniOwner: jniInternalName(api, ownerFqn), fieldName };
+      const ownerCls = findClass(api, ownerFqn);
+      const field = ownerCls ? ownerCls.fields.find((f) => f.name === fieldName) : null;
+      const since = field && field.since > minSdk ? field.since : 0;
+      return { name, jniOwner: jniInternalName(api, ownerFqn), fieldName, since };
     });
     const entryType = t.fnStem + '_Entry';
     out.push('struct ' + entryType + ' { const char* name; jint value; };');
@@ -590,7 +596,8 @@ function renderEnumHelpers(api, t) {
         cachedOwners.set(p.jniOwner, varName);
         out.push('    jclass ' + varName + ' = NacreFindGlobalClass(env, "' + p.jniOwner + '");');
       }
-      out.push('    list.push_back({"' + p.name + '", env->GetStaticIntField(' + varName + ', env->GetStaticFieldID(' + varName + ', "' + p.fieldName + '", "I"))});');
+      const guard = p.since ? 'if (g_sdk_int >= ' + p.since + ') ' : '';
+      out.push('    ' + guard + 'list.push_back({"' + p.name + '", env->GetStaticIntField(' + varName + ', env->GetStaticFieldID(' + varName + ', "' + p.fieldName + '", "I"))});');
     }
     out.push('    return list;');
     out.push('  }();');

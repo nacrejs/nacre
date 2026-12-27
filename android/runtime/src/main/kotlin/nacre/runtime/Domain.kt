@@ -18,6 +18,7 @@ internal class DomainHost(
     val onMemoryPressure: () -> Unit = {},
     val appLifecycle: AppLifecycleService? = null,
     val biometricManager: Any? = null,
+    val connectivityManager: Any? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

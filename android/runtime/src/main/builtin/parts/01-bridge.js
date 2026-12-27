@@ -233,6 +233,9 @@
   const payloadField = new Map([
     ['MessageEvent', 'data'],
     ['ErrorEvent', 'message'],
+    ['WindowInsetsEvent', 'insets'],
+    ['NetworkEvent', 'network'],
+    ['NetworkCapabilitiesEvent', 'capabilities'],
   ]);
 
   const eventFieldConverters = new Map([

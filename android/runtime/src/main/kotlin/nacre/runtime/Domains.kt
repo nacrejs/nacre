@@ -3,12 +3,18 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.graphics.Insets
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.view.Choreographer
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
@@ -43,13 +49,23 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         GradientDrawable::class.java to "GradientDrawable",
         BitmapDrawable::class.java to "BitmapDrawable",
         NacreBiometricManager::class.java to "BiometricManager",
+        NacreConnectivityManager::class.java to "ConnectivityManager",
+        Network::class.java to "Network",
+        NetworkCapabilities::class.java to "NetworkCapabilities",
+        Insets::class.java to "Insets",
+        WindowInsets::class.java to "WindowInsets",
+        WindowInsetsController::class.java to "WindowInsetsController",
+        Choreographer::class.java to "Choreographer",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
         if (className == "Application") host.app else null
 
-    override fun callObject(target: Any, name: String, args: List<*>, objects: List<Any?>): Any? =
-        if (target is Application && name == "@biometricManager") host.biometricManager else NOT_MINE
+    override fun callObject(target: Any, name: String, args: List<*>, objects: List<Any?>): Any? = when {
+        target is Application && name == "@biometricManager" -> host.biometricManager
+        target is Application && name == "@connectivityManager" -> host.connectivityManager
+        else -> NOT_MINE
+    }
 
     override fun read(target: Any, name: String): String? {
         if (target !is Application) return null

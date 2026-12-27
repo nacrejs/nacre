@@ -71,5 +71,21 @@
     action: ['string', 'unspecified'],
   });
 
+  defineEventClass('WindowInsetsEvent', Event, {
+    insets: ['any', null],
+  });
+
+  defineEventClass('NetworkEvent', Event, {
+    network: ['any', null],
+  });
+
+  defineEventClass('NetworkCapabilitiesEvent', Event, {
+    capabilities: ['any', null],
+  });
+
+  defineEventClass('NetworkBlockedEvent', Event, {
+    blocked: ['boolean', false],
+  });
+
   ctx.MotionEvent = MotionEvent;
 })

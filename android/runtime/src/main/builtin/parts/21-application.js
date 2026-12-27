@@ -48,6 +48,7 @@
     get versionCode() { return info().versionCode; }
     get isForeground() { return nativeGet(this, 'isForeground'); }
     get biometricManager() { return nativeCallObject(this, '@biometricManager', []); }
+    get connectivityManager() { return nativeCallObject(this, '@connectivityManager', []); }
 
     openURL(url) {
       if (arguments.length < 1) {

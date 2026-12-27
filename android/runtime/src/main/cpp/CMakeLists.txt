@@ -29,9 +29,11 @@ add_library(nacre SHARED
   NacreDrawingHelpers.cpp
   NacreBiometricHelpers.cpp
   NacreWidgetsHelpers.cpp
+  NacreSystemHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp
+  generated/NacreSystemGen.cpp
   "${CORE_ENGINE}/Engine.cpp"
   "${CORE_ENGINE}/TextCodec.cpp"
   "${CORE_ENGINE}/WebGlobals.cpp"

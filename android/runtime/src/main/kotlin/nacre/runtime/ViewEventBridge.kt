@@ -24,6 +24,7 @@ internal class ViewEventBridge(
         var hasIntercept = false
         var hasScrollSlot = false
         var hasEditorActionSlot = false
+        var hasInsetsSlot = false
         var textWatcher: TextWatcher? = null
         var layoutListener: View.OnLayoutChangeListener? = null
     }
@@ -209,13 +210,28 @@ internal class ViewEventBridge(
                 view.setOnEditorActionListener(null)
             }
         }
+
+        val wantInsets = "insetschange" in state.subscribed
+        if (wantInsets && !state.hasInsetsSlot) {
+            state.hasInsetsSlot = true
+            view.setOnApplyWindowInsetsListener { v, insets ->
+                val target = state.ref.get()
+                if (target != null && "insetschange" in state.subscribed) {
+                    emitter.obj(target, "insetschange", insets, "WindowInsetsEvent")
+                }
+                v.onApplyWindowInsets(insets)
+            }
+        } else if (!wantInsets && state.hasInsetsSlot) {
+            state.hasInsetsSlot = false
+            view.setOnApplyWindowInsetsListener(null)
+        }
     }
 
     companion object {
         private val TOUCH_EVENTS = setOf("touchstart", "touchmove", "touchend", "touchcancel")
         private val TEXT_VIEW_EVENTS = setOf("input", "editoraction")
         private val SUPPORTED = setOf(
-            "click", "longclick", "focus", "blur", "layout", "scroll", "touchintercept",
+            "click", "longclick", "focus", "blur", "layout", "scroll", "insetschange", "touchintercept",
         ) + TOUCH_EVENTS + TEXT_VIEW_EVENTS
 
         fun editorActionName(actionId: Int): String = when (actionId and EditorInfo.IME_MASK_ACTION) {

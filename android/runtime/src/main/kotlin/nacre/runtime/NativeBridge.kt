@@ -9,6 +9,8 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -178,11 +180,22 @@ internal class NativeBridge(
         managerTarget = biometricManager,
         serviceProvider = { biometricService },
     )
-
-    private val domains: List<Domain> = run {
-        val domainHost = DomainHost(app, settle, emitter, onMemoryPressure, appLifecycle, biometricManager)
-        registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
+    private val connectivityBridge = ConnectivityBridge.create(app, emitter)
+    private val frameCallbacks = FrameCallbackCoordinator.create { callbackId, nanos ->
+        invokeCallback(callbackId, "[$nanos]")
     }
+
+    private val domainHost = DomainHost(
+        app = app,
+        settle = settle,
+        emitter = emitter,
+        onMemoryPressure = onMemoryPressure,
+        appLifecycle = appLifecycle,
+        biometricManager = biometricManager,
+        connectivityManager = connectivityBridge.managerTarget,
+    )
+    private val domains: List<Domain> =
+        registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
 
     fun activityLifecycleState(id: Long): String {
         val act = obj(id) as? Activity ?: throw NacreTypeError("lifecycleState: target is not an Activity")
@@ -443,6 +456,7 @@ internal class NativeBridge(
             biometricCoordinator.subscribedAuthHelp = on
             return
         }
+        if (target is NacreConnectivityManager && connectivityBridge.subscribe(type, on)) return
         viewEvents.subscribe(target, type, on)
     }
 
@@ -533,8 +547,24 @@ internal class NativeBridge(
     fun cryptoOp(op: String, hash: String, iterations: Int, length: Int, inputs: Array<ByteArray>,
                  callId: Int) = subtleCrypto.run(op, hash, iterations, length, inputs, callId)
 
+    fun connectivityActiveNetwork(): Network? =
+        (connectivityBridge.managerTarget as NacreConnectivityManager).system?.activeNetwork
+
+    fun connectivityIsMetered(): Boolean =
+        (connectivityBridge.managerTarget as NacreConnectivityManager).system?.isActiveNetworkMetered ?: false
+
+    fun connectivityNetworkCapabilities(networkId: Long): NetworkCapabilities? {
+        val network = obj(networkId) as? Network ?: return null
+        return (connectivityBridge.managerTarget as NacreConnectivityManager).system?.getNetworkCapabilities(network)
+    }
+
+    fun postFrameCallback(callbackId: Int): Int = frameCallbacks.post(callbackId)
+
+    fun removeFrameCallback(token: Int) = frameCallbacks.remove(token)
+
     fun close() {
         appLifecycle.close()
+        connectivityBridge.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()
