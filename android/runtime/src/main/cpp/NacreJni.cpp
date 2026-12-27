@@ -19,6 +19,7 @@
 #include "NacreDrawingHelpers.h"
 #include "NacreWidgetsHelpers.h"
 #include "NacreSystemHelpers.h"
+#include "NacreListsLayoutHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -953,6 +954,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterSystemGen(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterSystemHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterBiometricHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterListsLayoutHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {
@@ -1169,6 +1171,14 @@ Java_nacre_runtime_NacreRuntime_nativeCallCallbackJson(JNIEnv* env, jclass, jlon
   if (!runtime || !runtime->engine) return;
   runtime->engine->CallCallbackJSON(callback_id, FromBytes(env, args_json));
   AfterTask(runtime);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_nacre_runtime_NacreRuntime_nativeReleaseCallback(JNIEnv*, jclass, jlong handle,
+                                                      jint callback_id) {
+  Runtime* runtime = FromHandle(handle);
+  if (!runtime || !runtime->engine) return;
+  runtime->engine->ReleaseCallback(callback_id);
 }
 
 extern "C" JNIEXPORT void JNICALL

@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONObject
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
@@ -25,6 +26,7 @@ internal class ViewEventBridge(
         var hasScrollSlot = false
         var hasEditorActionSlot = false
         var hasInsetsSlot = false
+        var recyclerScrollListener: RecyclerView.OnScrollListener? = null
         var textWatcher: TextWatcher? = null
         var layoutListener: View.OnLayoutChangeListener? = null
     }
@@ -36,6 +38,7 @@ internal class ViewEventBridge(
         if (type !in SUPPORTED) return false
         if (type == "touchintercept" && target !is TouchInterceptable) return false
         if (type in TEXT_VIEW_EVENTS && target !is TextView) return false
+        if (type == "scrollstatechange" && target !is RecyclerView) return false
 
         val state = if (on) {
             states.getOrPut(target) { ViewState(target) }
@@ -165,15 +168,50 @@ internal class ViewEventBridge(
         }
 
         val wantScroll = "scroll" in state.subscribed
-        if (wantScroll && !state.hasScrollSlot) {
-            state.hasScrollSlot = true
-            view.setOnScrollChangeListener { _, scrollX, scrollY, oldScrollX, oldScrollY ->
-                val target = state.ref.get() ?: return@setOnScrollChangeListener
-                dispatchScrollNow(target, scrollX, scrollY, oldScrollX, oldScrollY)
+        val wantScrollState = "scrollstatechange" in state.subscribed
+        if (view is RecyclerView) {
+            if ((wantScroll || wantScrollState) && state.recyclerScrollListener == null) {
+                val listener = object : RecyclerView.OnScrollListener() {
+                    override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                        val target = state.ref.get() ?: return
+                        if ("scroll" in state.subscribed) {
+                            val sx = rv.computeHorizontalScrollOffset()
+                            val sy = rv.computeVerticalScrollOffset()
+                            val payload = JSONObject()
+                                .put("scrollX", sx)
+                                .put("scrollY", sy)
+                                .put("oldScrollX", sx - dx)
+                                .put("oldScrollY", sy - dy)
+                                .toString()
+                            emitter.jsonNow(target, "scroll", payload, "ScrollEvent", false)
+                        }
+                    }
+
+                    override fun onScrollStateChanged(rv: RecyclerView, newState: Int) {
+                        val target = state.ref.get() ?: return
+                        if ("scrollstatechange" in state.subscribed) {
+                            val payload = JSONObject().put("state", scrollStateName(newState)).toString()
+                            emitter.jsonNow(target, "scrollstatechange", payload, "ScrollStateEvent", false)
+                        }
+                    }
+                }
+                state.recyclerScrollListener = listener
+                view.addOnScrollListener(listener)
+            } else if (!wantScroll && !wantScrollState && state.recyclerScrollListener != null) {
+                view.removeOnScrollListener(state.recyclerScrollListener!!)
+                state.recyclerScrollListener = null
             }
-        } else if (!wantScroll && state.hasScrollSlot) {
-            state.hasScrollSlot = false
-            view.setOnScrollChangeListener(null)
+        } else {
+            if (wantScroll && !state.hasScrollSlot) {
+                state.hasScrollSlot = true
+                view.setOnScrollChangeListener { _, scrollX, scrollY, oldScrollX, oldScrollY ->
+                    val target = state.ref.get() ?: return@setOnScrollChangeListener
+                    dispatchScrollNow(target, scrollX, scrollY, oldScrollX, oldScrollY)
+                }
+            } else if (!wantScroll && state.hasScrollSlot) {
+                state.hasScrollSlot = false
+                view.setOnScrollChangeListener(null)
+            }
         }
 
         if (view is TextView) {
@@ -231,8 +269,15 @@ internal class ViewEventBridge(
         private val TOUCH_EVENTS = setOf("touchstart", "touchmove", "touchend", "touchcancel")
         private val TEXT_VIEW_EVENTS = setOf("input", "editoraction")
         private val SUPPORTED = setOf(
-            "click", "longclick", "focus", "blur", "layout", "scroll", "insetschange", "touchintercept",
+            "click", "longclick", "focus", "blur", "layout", "scroll", "scrollstatechange",
+            "insetschange", "touchintercept",
         ) + TOUCH_EVENTS + TEXT_VIEW_EVENTS
+
+        fun scrollStateName(state: Int): String = when (state) {
+            RecyclerView.SCROLL_STATE_DRAGGING -> "dragging"
+            RecyclerView.SCROLL_STATE_SETTLING -> "settling"
+            else -> "idle"
+        }
 
         fun editorActionName(actionId: Int): String = when (actionId and EditorInfo.IME_MASK_ACTION) {
             EditorInfo.IME_ACTION_DONE -> "done"

@@ -43,6 +43,8 @@ internal class NativeBridge(
     private val onMemoryPressure: () -> Unit = {},
     private val onIdsForgotten: (List<Long>) -> Unit = {},
     private val invokeCallback: (Int, String) -> Unit = { _, _ -> },
+    private val invokeCallbackNow: (Int, String) -> Unit = { _, _ -> },
+    private val releaseCallback: (Int) -> Unit = {},
 ) {
     // Where events go out. Implemented in NacreRuntime: posted to the next turn on the main thread,
     // then handed to the engine
@@ -561,6 +563,77 @@ internal class NativeBridge(
     fun postFrameCallback(callbackId: Int): Int = frameCallbacks.post(callbackId)
 
     fun removeFrameCallback(token: Int) = frameCallbacks.remove(token)
+
+    private var pendingRecyclerViewType: Int = 0
+
+    fun createRecyclerAdapter(
+        createCbId: Int,
+        bindCbId: Int,
+        recycleCbId: Int,
+        viewTypeCbId: Int,
+        itemCount: Int,
+    ): NacreRecyclerAdapter {
+        lateinit var adapter: NacreRecyclerAdapter
+        adapter = NacreRecyclerAdapter(
+            onCreateRequest = { slotId, viewType -> invokeCallbackNow(createCbId, "[$slotId,$viewType]") },
+            onBindRequest = { viewKey, position -> invokeCallbackNow(bindCbId, "[$viewKey,$position]") },
+            onRecycleRequest = if (recycleCbId > 0) {
+                { viewKey -> invokeCallbackNow(recycleCbId, "[$viewKey]") }
+            } else null,
+            onViewTypeRequest = if (viewTypeCbId > 0) {
+                { position ->
+                    pendingRecyclerViewType = 0
+                    invokeCallbackNow(viewTypeCbId, "[$position]")
+                    pendingRecyclerViewType
+                }
+            } else null,
+            onDispose = {
+                releaseCallback(createCbId)
+                releaseCallback(bindCbId)
+                if (recycleCbId > 0) releaseCallback(recycleCbId)
+                if (viewTypeCbId > 0) releaseCallback(viewTypeCbId)
+            },
+        )
+        adapter.updateItemCount(itemCount)
+        return adapter
+    }
+
+    fun recyclerDeliverCreatedView(adapterId: Long, slotId: Int, viewId: Long, viewKey: Int) {
+        val adapter = obj(adapterId) as? NacreRecyclerAdapter
+            ?: throw NacreTypeError("RecyclerAdapter: invalid adapter")
+        val view = obj(viewId) as? View
+            ?: throw NacreTypeError("RecyclerAdapter.onCreateView must return a View")
+        adapter.deliverCreatedView(slotId, view, viewKey)
+    }
+
+    fun recyclerSetPendingViewType(viewType: Int) {
+        pendingRecyclerViewType = viewType
+    }
+
+    fun recyclerItemCount(adapterId: Long): Int =
+        (obj(adapterId) as? NacreRecyclerAdapter)?.itemCount ?: 0
+
+    fun recyclerUpdateItemCount(adapterId: Long, count: Int) {
+        val adapter = obj(adapterId) as? NacreRecyclerAdapter
+            ?: throw NacreTypeError("RecyclerAdapter: invalid adapter")
+        adapter.updateItemCount(count)
+    }
+
+    fun recyclerNotify(adapterId: Long, op: String, arg0: Int, arg1: Int) {
+        val adapter = obj(adapterId) as? NacreRecyclerAdapter
+            ?: throw NacreTypeError("RecyclerAdapter: invalid adapter")
+        when (op) {
+            "dataSetChanged" -> adapter.notifyDataSetChanged()
+            "itemChanged" -> adapter.notifyItemChanged(arg0)
+            "itemInserted" -> adapter.notifyItemInserted(arg0)
+            "itemRemoved" -> adapter.notifyItemRemoved(arg0)
+            "itemMoved" -> adapter.notifyItemMoved(arg0, arg1)
+            "itemRangeChanged" -> adapter.notifyItemRangeChanged(arg0, arg1)
+            "itemRangeInserted" -> adapter.notifyItemRangeInserted(arg0, arg1)
+            "itemRangeRemoved" -> adapter.notifyItemRangeRemoved(arg0, arg1)
+            "dispose" -> adapter.dispose()
+        }
+    }
 
     fun close() {
         appLifecycle.close()

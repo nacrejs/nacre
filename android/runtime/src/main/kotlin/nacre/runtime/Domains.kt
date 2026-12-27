@@ -22,6 +22,11 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.StaggeredGridLayoutManager
 
 private class CoreSystemDomain(host: DomainHost) : Domain(host) {
     override val classes: Map<Class<*>, String> = mapOf(
@@ -44,6 +49,16 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         ViewGroup.MarginLayoutParams::class.java to "MarginLayoutParams",
         LinearLayout.LayoutParams::class.java to "LinearLayoutParams",
         FrameLayout.LayoutParams::class.java to "FrameLayoutParams",
+        ConstraintLayout::class.java to "ConstraintLayout",
+        NacreConstraintLayout::class.java to "ConstraintLayout",
+        ConstraintLayout.LayoutParams::class.java to "ConstraintLayoutParams",
+        RecyclerView::class.java to "RecyclerView",
+        NacreRecyclerView::class.java to "RecyclerView",
+        RecyclerView.LayoutManager::class.java to "RecyclerLayoutManager",
+        LinearLayoutManager::class.java to "LinearLayoutManager",
+        GridLayoutManager::class.java to "GridLayoutManager",
+        StaggeredGridLayoutManager::class.java to "StaggeredGridLayoutManager",
+        NacreRecyclerAdapter::class.java to "RecyclerAdapter",
         Drawable::class.java to "Drawable",
         ColorDrawable::class.java to "ColorDrawable",
         GradientDrawable::class.java to "GradientDrawable",

@@ -87,5 +87,9 @@
     blocked: ['boolean', false],
   });
 
+  defineEventClass('ScrollStateEvent', Event, {
+    state: ['string', 'idle'],
+  });
+
   ctx.MotionEvent = MotionEvent;
 })

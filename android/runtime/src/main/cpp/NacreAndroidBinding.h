@@ -24,3 +24,4 @@ void RegisterDrawingGen(nacre::Engine* engine, int sdk_int);
 void RegisterWidgetsGen(nacre::Engine* engine, int sdk_int);
 void RegisterSystemGen(nacre::Engine* engine, int sdk_int);
 void RegisterBiometricHelpers(nacre::Engine* engine, int sdk_int);
+void RegisterListsLayoutHelpers(nacre::Engine* engine, int sdk_int);

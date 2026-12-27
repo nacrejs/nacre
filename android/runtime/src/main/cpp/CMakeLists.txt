@@ -30,6 +30,7 @@ add_library(nacre SHARED
   NacreBiometricHelpers.cpp
   NacreWidgetsHelpers.cpp
   NacreSystemHelpers.cpp
+  NacreListsLayoutHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp

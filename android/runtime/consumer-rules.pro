@@ -28,6 +28,27 @@
 -keep class nacre.runtime.DrawingHelper {
     public static <methods>;
 }
+-keep class androidx.constraintlayout.widget.ConstraintLayout$LayoutParams {
+    <init>(int, int);
+    <init>(android.view.ViewGroup$LayoutParams);
+    <fields>;
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.LinearLayoutManager {
+    <init>(android.content.Context, int, boolean);
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.GridLayoutManager {
+    <init>(android.content.Context, int, int, boolean);
+    <methods>;
+}
+-keep class androidx.recyclerview.widget.StaggeredGridLayoutManager {
+    <init>(int, int);
+    <methods>;
+}
+-keep class nacre.runtime.NacreRecyclerAdapter {
+    <methods>;
+}
 
 # The native methods: C++ exports them as Java_nacre_runtime_NacreRuntime_*, so the class name and
 # the method names must stay.

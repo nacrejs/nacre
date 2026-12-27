@@ -32,6 +32,7 @@ import { stepDrawing } from './steps/drawing.js';
 import { stepBiometric } from './steps/biometric.js';
 import { stepWidgets } from './steps/widgets.js';
 import { stepSystem } from './steps/system.js';
+import { stepLists } from './steps/lists.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -97,6 +98,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepBiometric', () => stepBiometric(ctx));
   await runAsync('stepWidgets', () => stepWidgets(ctx));
   await runAsync('stepSystem', () => stepSystem(ctx));
+  await runAsync('stepLists', () => stepLists(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
   await runAsync('stepFetchStream', () => stepFetchStream(ctx));
   await runAsync('stepBlobSlice', () => stepBlobSlice(ctx));
