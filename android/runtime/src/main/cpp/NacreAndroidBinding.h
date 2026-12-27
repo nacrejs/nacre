@@ -32,3 +32,4 @@ void RegisterImageHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterListExtrasHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterTextHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterContentShareHelpers(nacre::Engine* engine, int sdk_int);
+void RegisterAutofillHelpers(nacre::Engine* engine, int sdk_int);

@@ -36,6 +36,7 @@ import { stepLists } from './steps/lists.js';
 import { stepListExtras } from './steps/list-extras.js';
 import { stepTextExtras } from './steps/text-extras.js';
 import { stepContentShare } from './steps/content-share.js';
+import { stepModulesAutofill, watchNativeModules } from './steps/modules-autofill.js';
 import { stepStorage } from './steps/storage.js';
 import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
@@ -99,6 +100,7 @@ const created = new Promise((resolve) => {
     clearTimeout(timer);
     assert('第一个 activitycreate 在 main.js 的顶层跑完之后才来', topLevelFinished, true);
     assert('activitycreate 携带 Activity 实例', e.activity instanceof Activity, true);
+    watchNativeModules();
     resolve(e.activity);
   }, { once: true });
 });
@@ -117,6 +119,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepListExtras', () => stepListExtras(ctx));
   await runAsync('stepTextExtras', () => stepTextExtras(ctx));
   await runAsync('stepContentShare', () => stepContentShare(ctx));
+  await runAsync('stepModulesAutofill', () => stepModulesAutofill(ctx));
   await runAsync('stepStorage', () => stepStorage(ctx));
   await runAsync('stepBuild', () => stepBuild(ctx));
   await runAsync('stepClipboard', () => stepClipboard(ctx));

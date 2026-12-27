@@ -25,6 +25,7 @@ internal class DomainHost(
     val image: ImageServices? = null,
     val contentResolver: ContentResolverService? = null,
     val share: ShareService? = null,
+    val nativeModules: NativeModulesService? = null,
     val lookupActivity: ((Long) -> Activity?)? = null,
 )
 

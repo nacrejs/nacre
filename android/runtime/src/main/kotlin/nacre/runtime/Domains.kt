@@ -139,6 +139,8 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         ValueAnimator::class.java to "ValueAnimator",
         ObjectAnimator::class.java to "ObjectAnimator",
         AnimatedImageDrawable::class.java to "AnimatedImageDrawable",
+        NativeModuleHub::class.java to "NativeModules",
+        NacreAutofillManager::class.java to "AutofillManager",
         Typeface::class.java to "Typeface",
         SpannableStringBuilder::class.java to "SpannableStringBuilder",
         ForegroundColorSpan::class.java to "ForegroundColorSpan",
@@ -161,6 +163,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         target is Application && name == "@storage" -> host.storage?.prefs
         target is Application && name == "@clipboardManager" -> host.clipboard?.manager
         target is Application && name == "@contentResolver" -> host.app.contentResolver
+        target is Application && name == "nativeModules" -> host.nativeModules?.getHub()
         else -> NOT_MINE
     }
 
@@ -177,7 +180,19 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         }
     }
 
+    override fun call(target: Any, name: String, args: List<*>, objects: List<Any?>): String? {
+        if (target is NativeModuleHub) {
+            return host.nativeModules?.call(name, args)
+        }
+        return null
+    }
+
     override fun callAsync(target: Any, name: String, args: List<*>, objects: List<Any?>, callId: Int): Boolean {
+        if (target is NativeModuleHub && name == "callAsync") {
+            val svc = host.nativeModules ?: return false
+            svc.callAsync(args, callId)
+            return true
+        }
         if (target is ComponentActivity && name == "requestPermissions") {
             val raw = args.getOrNull(0) as? List<*>
                 ?: throw NacreTypeError("requestPermissions: expected an array of permission names")

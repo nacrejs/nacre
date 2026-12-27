@@ -226,6 +226,8 @@ internal class NativeBridge(
     private val contentResolverService = ContentResolverService(app, settle)
     private val receiveContentService = ReceiveContentService(invokeCallbackNow, releaseCallback)
     private val shareService = ShareService(app, settle)
+    private val nativeModulesService = NativeModulesService(app, settle, emitter)
+    private val autofillService = AutofillService()
 
     private val domainHost = DomainHost(
         app = app,
@@ -240,6 +242,7 @@ internal class NativeBridge(
         image = imageServices,
         contentResolver = contentResolverService,
         share = shareService,
+        nativeModules = nativeModulesService,
         lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
@@ -1155,6 +1158,61 @@ internal class NativeBridge(
     fun activityInspectShareJson(optionsJson: String): String =
         shareService.inspectJson(optionsJson)
 
+    fun viewGetAutofillHintsJson(viewId: Long): String {
+        val v = obj(viewId) as? View ?: return "[]"
+        val hints = v.autofillHints ?: return "[]"
+        val arr = JSONArray()
+        for (h in hints) arr.put(h)
+        return arr.toString()
+    }
+
+    fun viewSetAutofillHints(viewId: Long, hints: Array<String>) {
+        val v = obj(viewId) as? View ?: throw NacreTypeError("autofillHints: target is not a View")
+        val validated = AutofillBridge.validateHints(hints.toList())
+        if (validated.isEmpty()) v.setAutofillHints(null) else v.setAutofillHints(*validated)
+    }
+
+    fun viewGetImportantForAutofill(viewId: Long): String {
+        val v = obj(viewId) as? View ?: return "auto"
+        return AutofillBridge.importantForAutofillName(v.importantForAutofill)
+    }
+
+    fun viewSetImportantForAutofill(viewId: Long, name: String): String {
+        val v = obj(viewId) as? View ?: throw NacreTypeError("importantForAutofill: target is not a View")
+        return try {
+            v.importantForAutofill = AutofillBridge.importantForAutofillCode(name)
+            ""
+        } catch (e: NacreTypeError) {
+            e.message ?: "invalid importantForAutofill"
+        }
+    }
+
+    fun activityAutofillManager(actId: Long): NacreAutofillManager {
+        val act = obj(actId) as? Activity ?: throw NacreTypeError("autofillManager: target is not an Activity")
+        return autofillService.managerFor(act)
+    }
+
+    fun autofillReadFlag(mgrId: Long, prop: String): Boolean {
+        val mgr = obj(mgrId) as? NacreAutofillManager ?: return false
+        return autofillService.readFlag(mgr, prop)
+    }
+
+    fun autofillCommit(mgrId: Long) {
+        val mgr = obj(mgrId) as? NacreAutofillManager ?: return
+        autofillService.commit(mgr)
+    }
+
+    fun autofillCancel(mgrId: Long) {
+        val mgr = obj(mgrId) as? NacreAutofillManager ?: return
+        autofillService.cancel(mgr)
+    }
+
+    fun autofillRequestAutofill(mgrId: Long, viewId: Long) {
+        val mgr = obj(mgrId) as? NacreAutofillManager ?: return
+        val v = obj(viewId) as? View ?: throw NacreTypeError("requestAutofill: parameter 1 is not of type 'View'")
+        autofillService.requestAutofill(mgr, v)
+    }
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1166,6 +1224,7 @@ internal class NativeBridge(
         contentResolverService.close()
         receiveContentService.close()
         shareService.close()
+        nativeModulesService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()
@@ -1179,6 +1238,7 @@ internal class NativeBridge(
         val text = when (error) {
             is NacreTypeError -> error.message ?: "TypeError"
             is NacreRangeError -> "\u0001RangeError\u0001${error.message ?: "RangeError"}"
+            is NacreInvalidStateError -> "\u0001InvalidStateError\u0001${error.message ?: "InvalidStateError"}"
             // Java heap exhausted: RangeError, like other out-of-memory cases, without Java's class
             // name
             is OutOfMemoryError -> "\u0001RangeError\u0001${outOfMemoryText(error)}"
