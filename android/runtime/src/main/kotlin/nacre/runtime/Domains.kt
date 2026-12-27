@@ -3,6 +3,8 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.content.ClipboardManager
+import android.content.SharedPreferences
 import android.graphics.Insets
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
@@ -22,7 +24,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import org.json.JSONArray
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -71,6 +76,9 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         WindowInsets::class.java to "WindowInsets",
         WindowInsetsController::class.java to "WindowInsetsController",
         Choreographer::class.java to "Choreographer",
+        SharedPreferences::class.java to "SharedPreferences",
+        ClipboardManager::class.java to "ClipboardManager",
+        Toast::class.java to "Toast",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
@@ -79,11 +87,16 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
     override fun callObject(target: Any, name: String, args: List<*>, objects: List<Any?>): Any? = when {
         target is Application && name == "@biometricManager" -> host.biometricManager
         target is Application && name == "@connectivityManager" -> host.connectivityManager
+        target is Application && name == "@storage" -> host.storage?.prefs
+        target is Application && name == "@clipboardManager" -> host.clipboard?.manager
         else -> NOT_MINE
     }
 
     override fun read(target: Any, name: String): String? {
         if (target !is Application) return null
+        if (name == "@requestedPermissions") {
+            return JSONArray(PermissionsCoordinator.requestedPermissions(target)).toString()
+        }
         val lifecycle = host.appLifecycle ?: return null
         return when (name) {
             "@packageInfo" -> lifecycle.packageInfoJson()
@@ -93,6 +106,15 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
     }
 
     override fun callAsync(target: Any, name: String, args: List<*>, objects: List<Any?>, callId: Int): Boolean {
+        if (target is ComponentActivity && name == "requestPermissions") {
+            val raw = args.getOrNull(0) as? List<*>
+                ?: throw NacreTypeError("requestPermissions: expected an array of permission names")
+            val names = raw.map {
+                it as? String ?: throw NacreTypeError("requestPermissions: expected a permission name")
+            }
+            PermissionsCoordinator.requestPermissions(target, names, callId, host.settle)
+            return true
+        }
         if (target !is Application) return false
         val lifecycle = host.appLifecycle ?: return false
         return when (name) {

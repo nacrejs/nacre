@@ -20,6 +20,7 @@
 #include "NacreWidgetsHelpers.h"
 #include "NacreSystemHelpers.h"
 #include "NacreListsLayoutHelpers.h"
+#include "NacreDeviceHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -955,6 +956,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterSystemHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterBiometricHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterListsLayoutHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterDeviceHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

@@ -9,11 +9,14 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.content.ClipboardManager
+import android.content.SharedPreferences
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.widget.Toast
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Collections
@@ -183,6 +186,8 @@ internal class NativeBridge(
         serviceProvider = { biometricService },
     )
     private val connectivityBridge = ConnectivityBridge.create(app, emitter)
+    private val storageBridge = StorageBridge(app, emitter)
+    private val clipboardBridge = ClipboardBridge(app, emitter)
     private val frameCallbacks = FrameCallbackCoordinator.create { callbackId, nanos ->
         invokeCallback(callbackId, "[$nanos]")
     }
@@ -195,6 +200,8 @@ internal class NativeBridge(
         appLifecycle = appLifecycle,
         biometricManager = biometricManager,
         connectivityManager = connectivityBridge.managerTarget,
+        storage = storageBridge,
+        clipboard = clipboardBridge,
     )
     private val domains: List<Domain> =
         registeredDomains(domainHost) + extensionFactories.map { it(domainHost) }
@@ -459,6 +466,8 @@ internal class NativeBridge(
             return
         }
         if (target is NacreConnectivityManager && connectivityBridge.subscribe(type, on)) return
+        if (target is SharedPreferences && storageBridge.subscribe(type, on)) return
+        if (target is ClipboardManager && clipboardBridge.subscribe(type, on)) return
         viewEvents.subscribe(target, type, on)
     }
 
@@ -635,9 +644,39 @@ internal class NativeBridge(
         }
     }
 
+    fun storageGet(key: String): String? = storageBridge.get(key)
+    fun storageSet(key: String, json: String) = storageBridge.set(key, json)
+    fun storageRemove(key: String) = storageBridge.remove(key)
+    fun storageHas(key: String): Boolean = storageBridge.has(key)
+    fun storageKeysJson(): String = storageBridge.keysJson()
+    fun storageClear() = storageBridge.clear()
+
+    fun clipboardPrimaryClipJson(): String? = clipboardBridge.primaryClipJson()
+    fun clipboardPrimaryClipDescriptionJson(): String? = clipboardBridge.primaryClipDescriptionJson()
+    fun clipboardSetPrimaryClipJson(json: String?) = clipboardBridge.setPrimaryClipJson(json)
+
+    fun createToast(text: String, durationName: String): Toast =
+        ToastCoordinator.createToast(domainHost.app, text, durationName, emitter)
+
+    fun setToastDuration(toastId: Long, durationName: String) {
+        val toast = obj(toastId) as? Toast ?: throw NacreTypeError("duration: target is not a Toast")
+        toast.duration = ToastCoordinator.durationValue(durationName)
+    }
+
+    fun checkSelfPermission(permission: String): String =
+        PermissionsCoordinator.checkResult(domainHost.app.checkSelfPermission(permission))
+
+    fun requestPermissionsCallback(activityId: Long, names: Array<String>, callbackId: Int) {
+        val activity = obj(activityId) as? androidx.activity.ComponentActivity
+            ?: throw NacreTypeError("requestPermissions: the activity has been destroyed")
+        PermissionsCoordinator.requestPermissions(activity, names.toList(), callbackId, biometricCallbackSettle)
+    }
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
+        storageBridge.close()
+        clipboardBridge.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

@@ -19,6 +19,8 @@ internal class DomainHost(
     val appLifecycle: AppLifecycleService? = null,
     val biometricManager: Any? = null,
     val connectivityManager: Any? = null,
+    val storage: StorageBridge? = null,
+    val clipboard: ClipboardBridge? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {

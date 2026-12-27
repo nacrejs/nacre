@@ -33,6 +33,11 @@ import { stepBiometric } from './steps/biometric.js';
 import { stepWidgets } from './steps/widgets.js';
 import { stepSystem } from './steps/system.js';
 import { stepLists } from './steps/lists.js';
+import { stepStorage } from './steps/storage.js';
+import { stepBuild } from './steps/build.js';
+import { stepClipboard } from './steps/clipboard.js';
+import { stepToast } from './steps/toast.js';
+import { stepPermissions } from './steps/permissions.js';
 
 /** @typedef {{ assert: typeof assert, activity?: Activity }} StepContext */
 /** @type {StepContext} */
@@ -99,6 +104,11 @@ const coreAsyncDone = (async () => {
   await runAsync('stepWidgets', () => stepWidgets(ctx));
   await runAsync('stepSystem', () => stepSystem(ctx));
   await runAsync('stepLists', () => stepLists(ctx));
+  await runAsync('stepStorage', () => stepStorage(ctx));
+  await runAsync('stepBuild', () => stepBuild(ctx));
+  await runAsync('stepClipboard', () => stepClipboard(ctx));
+  await runAsync('stepToast', () => stepToast(ctx));
+  await runAsync('stepPermissions', () => stepPermissions(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
   await runAsync('stepFetchStream', () => stepFetchStream(ctx));
   await runAsync('stepBlobSlice', () => stepBlobSlice(ctx));
