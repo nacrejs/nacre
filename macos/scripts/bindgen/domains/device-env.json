@@ -1,8 +1,13 @@
 {
-  "classes": ["NSUserDefaults"],
+  "classes": ["NSUserDefaults", "NSRunLoop"],
   "include": {
-    "NSUserDefaults": []
+    "NSUserDefaults": [],
+    "NSRunLoop": []
   },
+  "preambleDts": [
+    "declare function requestAnimationFrame(callback: (time: number) => void): number;",
+    "declare function cancelAnimationFrame(handle: number): void;"
+  ],
   "extraDts": {
     "NSUserDefaults": [
       "static readonly standardUserDefaults: NSUserDefaults;",
@@ -13,6 +18,10 @@
       "addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;",
       "removeEventListener(type: 'change', callback: ((event: Event) => void) | null): void;",
       "removeEventListener(type: string, callback: EventListener | null): void;"
+    ],
+    "NSRunLoop": [
+      "static readonly mainRunLoop: NSRunLoop;",
+      "static readonly currentRunLoop: NSRunLoop;"
     ]
   }
 }

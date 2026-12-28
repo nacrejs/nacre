@@ -5,6 +5,7 @@
   const { Event, defineEventClass } = ctx;
 
   defineEventClass('CAAnimationEvent', Event, { finished: ['boolean', false] });
+  defineEventClass('CADisplayLinkEvent', Event, { frame: ['any', null] });
   defineEventClass('NSTrackingAreaEvent', Event, { nativeEvent: ['NSEvent?', null] });
 
   const NSGestureRecognizerEvent = defineEventClass('NSGestureRecognizerEvent', Event, {

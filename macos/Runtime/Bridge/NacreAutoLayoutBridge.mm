@@ -218,6 +218,13 @@ static void Constraint_Static_deactivateConstraints(nacre::NativeCall& call, voi
   ConstraintStaticSetActive(call, false, "deactivateConstraints");
 }
 
+static void Constraint_animator(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "animator");
+  if (!raw) return;
+  NSLayoutConstraint* c = (__bridge NSLayoutConstraint*)raw;
+  call.ReturnNative({NacreKeep([c animator]), "NSLayoutConstraint"});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreAutoLayoutBridgeRegistration : NSObject
@@ -249,7 +256,7 @@ static void Constraint_Static_deactivateConstraints(nacre::NativeCall& call, voi
           {"isActive", LayoutConstraintIsActive_Get, LayoutConstraintIsActive_Set, nullptr},
           {"priority", LayoutConstraintPriority_Get, LayoutConstraintPriority_Set, nullptr},
       },
-      {}, {},
+      {{"animator", Constraint_animator, nullptr}}, {},
       {
           {"activateConstraints", Constraint_Static_activateConstraints, nullptr},
           {"deactivateConstraints", Constraint_Static_deactivateConstraints, nullptr},

@@ -1,6 +1,8 @@
 {
   "types": {},
-  "protocols": {},
+  "protocols": {
+    "CAAnimation": ["CAMediaTiming"]
+  },
   "exclude": {
     "NSView": [
       "layout",
@@ -12,6 +14,7 @@
   "methods": {},
   "classResolvers": {
     "CALayer": "LayerClassName",
+    "CAAnimation": "AnimationClassName",
     "NSGestureRecognizer": "GestureRecognizerClassName"
   },
   "backOwnSlots": {
@@ -30,9 +33,18 @@
   },
   "protectedCtor": [
     "NSGestureRecognizer",
-    "NSText"
+    "NSText",
+    "CAAnimation",
+    "CAPropertyAnimation"
   ],
   "nonConstructable": [
+    "CAMediaTimingFunction",
+    "CAAnimation",
+    "CAPropertyAnimation",
+    "CATransaction",
+    "NSAnimationContext",
+    "NSRunLoop",
+    "CADisplayLink",
     "NSResponder",
     "NSGestureRecognizer",
     "NSText",

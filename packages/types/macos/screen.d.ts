@@ -9,4 +9,5 @@ declare class NSScreen extends NSObject {
   readonly backingScaleFactor: number;
   readonly localizedName: string;
   static readonly screens: readonly NSScreen[];
+  displayLink(): CADisplayLink;
 }

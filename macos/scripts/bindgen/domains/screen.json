@@ -12,7 +12,8 @@
   },
   "extraDts": {
     "NSScreen": [
-      "static readonly screens: readonly NSScreen[];"
+      "static readonly screens: readonly NSScreen[];",
+      "displayLink(): CADisplayLink;"
     ]
   }
 }

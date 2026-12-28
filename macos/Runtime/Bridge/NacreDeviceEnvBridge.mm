@@ -55,6 +55,14 @@ static void Defaults_registerDefaults(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
+static void RunLoop_Static_mainRunLoop_Get(nacre::NativeCall& call, void*) {
+  call.ReturnNative({NacreKeep(NSRunLoop.mainRunLoop), "NSRunLoop"});
+}
+
+static void RunLoop_Static_currentRunLoop_Get(nacre::NativeCall& call, void*) {
+  call.ReturnNative({NacreKeep(NSRunLoop.currentRunLoop), "NSRunLoop"});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreDeviceEnvBridgeRegistration : NSObject
@@ -62,6 +70,13 @@ static void Defaults_registerDefaults(nacre::NativeCall& call, void*) {
 @implementation NacreDeviceEnvBridgeRegistration
 + (void)load {
   using namespace nacre_bridge;
+  NacreExtendNativeClass(
+      "NSRunLoop", {}, {},
+      {
+          {"mainRunLoop", RunLoop_Static_mainRunLoop_Get, nullptr, nullptr},
+          {"currentRunLoop", RunLoop_Static_currentRunLoop_Get, nullptr, nullptr},
+      },
+      {});
   NacreExtendNativeClass(
       "NSUserDefaults",
       {},

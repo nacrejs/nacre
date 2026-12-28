@@ -459,6 +459,21 @@ static void Window_makeFirstResponder(nacre::NativeCall& call, void*) {
   call.ReturnBool(ok == YES);
 }
 
+static void Window_displayLink(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "displayLink");
+  if (!raw) return;
+  NSWindow* win = (__bridge NSWindow*)raw;
+  CADisplayLink* link = NacreCreateDisplayLink(win);
+  call.ReturnNative({NacreKeep(link), "CADisplayLink"});
+}
+
+static void Window_animator(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "animator");
+  if (!raw) return;
+  NSWindow* win = (__bridge NSWindow*)raw;
+  call.ReturnNative({NacreKeep([win animator]), WindowClassName(win)});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreWindowBridgeRegistration : NSObject
@@ -477,6 +492,8 @@ static void Window_makeFirstResponder(nacre::NativeCall& call, void*) {
       {
           {"makeFirstResponder", Window_makeFirstResponder, nullptr},
           {"endSheet", Window_endSheet, nullptr},
+          {"displayLink", Window_displayLink, nullptr},
+          {"animator", Window_animator, nullptr},
           {"setFrame", Window_setFrame, nullptr},
           {"makeKeyAndOrderFront", Window_makeKeyAndOrderFront, nullptr},
           {"orderFront", Window_orderFront, nullptr},

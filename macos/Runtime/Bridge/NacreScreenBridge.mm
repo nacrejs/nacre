@@ -13,6 +13,14 @@ static void Screen_Static_screens_Get(nacre::NativeCall& call, void*) {
   call.ReturnNativeArray(refs);
 }
 
+static void Screen_displayLink(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "displayLink");
+  if (!raw) return;
+  NSScreen* screen = (__bridge NSScreen*)raw;
+  CADisplayLink* link = NacreCreateDisplayLink(screen);
+  call.ReturnNative({NacreKeep(link), "CADisplayLink"});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreScreenBridgeRegistration : NSObject
@@ -21,7 +29,8 @@ static void Screen_Static_screens_Get(nacre::NativeCall& call, void*) {
 + (void)load {
   using namespace nacre_bridge;
   NacreExtendNativeClass(
-      "NSScreen", {}, {},
+      "NSScreen", {},
+      {{"displayLink", Screen_displayLink, nullptr}},
       {{"screens", Screen_Static_screens_Get, nullptr, nullptr}}, {});
 }
 @end

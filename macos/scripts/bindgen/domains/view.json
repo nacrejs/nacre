@@ -59,7 +59,9 @@
       "removeTrackingArea(trackingArea: NSTrackingArea): void;",
       "readonly gestureRecognizers: readonly NSGestureRecognizer[];",
       "addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
-      "removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;"
+      "removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
+      "displayLink(): CADisplayLink;",
+      "animator(): this;"
     ]
   }
 }

@@ -18,5 +18,13 @@ namespace nacre_bridge {
     d.unconstructable_hint = "is created by the runtime, not by new";
     NacreRegisterNativeClass(std::move(d));
   }
+  {
+    nacre::NativeClassDef d;
+    d.name = "NSRunLoop";
+    d.super_name = "NSObject";
+    d.constructable = false;
+    d.unconstructable_hint = "is created by the runtime, not by new";
+    NacreRegisterNativeClass(std::move(d));
+  }
 }
 @end

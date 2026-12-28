@@ -81,6 +81,8 @@
       "toggleFullScreen(sender: NSObject | null): void;",
       "performClose(sender: NSObject | null): void;",
       "setFrame(frameRect: CGRectLike, options: { display: boolean }): void;",
+      "displayLink(): CADisplayLink;",
+      "animator(): this;",
       "beginSheet(sheetWindow: NSWindow): Promise<NSModalResponse>;",
       "endSheet(sheetWindow: NSWindow, options?: { returnCode?: NSModalResponse }): void;"
     ],

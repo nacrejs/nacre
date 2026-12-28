@@ -36,6 +36,22 @@
     toString() { return 'CGSize(' + this.width + ', ' + this.height + ')'; }
   });
 
+  const CAFrameRateRange = define(globalThis, 'CAFrameRateRange', class CAFrameRateRange {
+    constructor(minimum, maximum, preferred) {
+      defineStructFields(this, [
+        ['minimum', num(minimum)],
+        ['maximum', num(maximum)],
+        ['preferred', num(preferred === undefined ? 0 : preferred)],
+      ]);
+    }
+    static get default() {
+      return new CAFrameRateRange(0, 0, 0);
+    }
+    toString() {
+      return 'CAFrameRateRange(' + this.minimum + ', ' + this.maximum + ', ' + this.preferred + ')';
+    }
+  });
+
   const CGRect = define(globalThis, 'CGRect', class CGRect {
     constructor(x, y, width, height) {
       defineStructFields(this, [['x', num(x)], ['y', num(y)],
@@ -187,19 +203,23 @@
   const INSETS_FIELDS = ['top', 'left', 'bottom', 'right'];
   const TRANSFORM_FIELDS = ['a', 'b', 'c', 'd', 'tx', 'ty'];
   const TRANSFORM3D_FIELDS = T3D;
+  const FRAME_RATE_FIELDS = ['minimum', 'maximum', 'preferred'];
   const toRect = (o) => (o == null ? null : new CGRect(o.x, o.y, o.width, o.height));
   const toPoint = (o) => (o == null ? null : new CGPoint(o.x, o.y));
   const toSize = (o) => (o == null ? null : new CGSize(o.width, o.height));
+  const toFrameRateRange = (o) =>
+    (o == null ? null : new CAFrameRateRange(o.minimum, o.maximum, o.preferred));
   const toTransform3D = (o) => (o == null ? null : fromArray(T3D.map((f) => o[f])));
   const toInsets = (o) =>
     (o == null ? null : new NSEdgeInsets(o.top, o.left, o.bottom, o.right));
 
   ctx.platformCloneClasses = [
     'CGPoint', 'CGSize', 'CGRect', 'NSEdgeInsets', 'NSDirectionalEdgeInsets',
-    'CGAffineTransform', 'CATransform3D', 'NSRange',
+    'CGAffineTransform', 'CATransform3D', 'CAFrameRateRange', 'NSRange',
   ];
 
   Object.assign(ctx, {
+    FRAME_RATE_FIELDS,
     INSETS_FIELDS,
     POINT_FIELDS,
     RECT_FIELDS,
@@ -208,6 +228,7 @@
     defineStructFields,
     mul4,
     structArg,
+    toFrameRateRange,
     toInsets,
     toPoint,
     toRect,

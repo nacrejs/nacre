@@ -9,6 +9,7 @@ import { stepInputAndGestures } from './steps/input-and-gestures.js';
 import { stepMediaAppearancePasteboard } from './steps/media-appearance-pasteboard.js';
 import { stepAttributedTextView } from './steps/attributed-textview.js';
 import { stepDesktopPanelsWorkspace } from './steps/desktop-panels-workspace.js';
+import { stepGraphicsAndAnimation } from './steps/graphics-animation.js';
 
 let showcaseWindow = null;
 
@@ -78,6 +79,7 @@ application.addEventListener('applicationdidfinishlaunching', async () => {
   await stepMediaAppearancePasteboard();
   await stepAttributedTextView();
   await stepDesktopPanelsWorkspace();
+  await stepGraphicsAndAnimation();
 
   const { asserts, failed } = assertStats();
   const passed = asserts - failed;

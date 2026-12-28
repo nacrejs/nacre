@@ -41,6 +41,7 @@ declare class NSLayoutConstraint extends NSObject {
   priority: number;
   static activateConstraints(constraints: readonly NSLayoutConstraint[]): void;
   static deactivateConstraints(constraints: readonly NSLayoutConstraint[]): void;
+  animator(): this;
 }
 
 declare class NSLayoutXAxisAnchor extends NSLayoutAnchor {

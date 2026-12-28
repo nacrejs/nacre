@@ -74,6 +74,8 @@ declare class NSWindow extends NSResponder {
   toggleFullScreen(sender: NSObject | null): void;
   performClose(sender: NSObject | null): void;
   setFrame(frameRect: CGRectLike, options: { display: boolean }): void;
+  displayLink(): CADisplayLink;
+  animator(): this;
   beginSheet(sheetWindow: NSWindow): Promise<NSModalResponse>;
   endSheet(sheetWindow: NSWindow, options?: { returnCode?: NSModalResponse }): void;
   addEventListener<K extends keyof NSWindowEventMap>(type: K, callback: ((event: NSWindowEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;

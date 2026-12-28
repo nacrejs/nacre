@@ -4,7 +4,9 @@
 namespace nacre_bridge {
 
 const char* LayerClassName(CALayer* layer) {
-  (void)layer;
+  if ([layer isKindOfClass:CAShapeLayer.class]) return "CAShapeLayer";
+  if ([layer isKindOfClass:CAGradientLayer.class]) return "CAGradientLayer";
+  if ([layer isKindOfClass:CATextLayer.class]) return "CATextLayer";
   return "CALayer";
 }
 
@@ -233,6 +235,21 @@ static void View_removeGestureRecognizer(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
+static void View_displayLink(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "displayLink");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  CADisplayLink* link = NacreCreateDisplayLink(view);
+  call.ReturnNative({NacreKeep(link), "CADisplayLink"});
+}
+
+static void View_animator(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "animator");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  call.ReturnNative({NacreKeep([view animator]), ResponderClassName(view)});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreViewBridgeRegistration : NSObject
@@ -258,6 +275,8 @@ static void View_removeGestureRecognizer(nacre::NativeCall& call, void*) {
           {"removeTrackingArea", View_removeTrackingArea, nullptr},
           {"addGestureRecognizer", View_addGestureRecognizer, nullptr},
           {"removeGestureRecognizer", View_removeGestureRecognizer, nullptr},
+          {"displayLink", View_displayLink, nullptr},
+          {"animator", View_animator, nullptr},
       });
 }
 @end

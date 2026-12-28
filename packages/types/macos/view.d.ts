@@ -55,6 +55,8 @@ declare class NSView extends NSResponder {
   readonly gestureRecognizers: readonly NSGestureRecognizer[];
   addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
   removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
+  displayLink(): CADisplayLink;
+  animator(): this;
 }
 
 declare class NSClipView extends NSView {

@@ -87,3 +87,15 @@ declare class CATransform3D {
   readonly affineTransform: CGAffineTransform;
   toString(): string;
 }
+
+declare class CAFrameRateRange {
+  constructor(minimum: number, maximum: number, preferred?: number);
+  readonly minimum: number;
+  readonly maximum: number;
+  readonly preferred: number;
+  static readonly default: CAFrameRateRange;
+  toString(): string;
+}
+type CAFrameRateRangeLike =
+  | CAFrameRateRange
+  | { minimum: number; maximum: number; preferred?: number };

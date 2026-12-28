@@ -73,7 +73,8 @@
       "isActive: boolean;",
       "priority: number;",
       "static activateConstraints(constraints: readonly NSLayoutConstraint[]): void;",
-      "static deactivateConstraints(constraints: readonly NSLayoutConstraint[]): void;"
+      "static deactivateConstraints(constraints: readonly NSLayoutConstraint[]): void;",
+      "animator(): this;"
     ]
   }
 }

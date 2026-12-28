@@ -385,6 +385,16 @@ CATransform3D JSONToTransform3D(id v) {
   return t;
 }
 
+NSDictionary* FrameRateRangeToJSON(CAFrameRateRange r) {
+  return @{@"minimum": @(r.minimum), @"maximum": @(r.maximum), @"preferred": @(r.preferred)};
+}
+
+CAFrameRateRange JSONToFrameRateRange(id v) {
+  NSDictionary* d = [v isKindOfClass:NSDictionary.class] ? v : @{};
+  return CAFrameRateRangeMake(SafeNumber(d[@"minimum"]), SafeNumber(d[@"maximum"]),
+                              SafeNumber(d[@"preferred"]));
+}
+
 std::string InfoDictionaryJSON() {
   NSDictionary* info = NSBundle.mainBundle.infoDictionary ?: @{};
   id safe = SanitizeForJSON(info);

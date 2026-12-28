@@ -42,12 +42,14 @@ NSDictionary* InsetsToJSON(NSEdgeInsets i);
 NSDictionary* RectToJSON(CGRect r);
 NSDictionary* TransformToJSON(CGAffineTransform t);
 NSDictionary* Transform3DToJSON(CATransform3D t);
+NSDictionary* FrameRateRangeToJSON(CAFrameRateRange r);
 CGPoint JSONToPoint(id v);
 CGSize JSONToSize(id v);
 CGRect JSONToRect(id v);
 NSEdgeInsets JSONToInsets(id v);
 CGAffineTransform JSONToTransform(id v);
 CATransform3D JSONToTransform3D(id v);
+CAFrameRateRange JSONToFrameRateRange(id v);
 
 double SafeNumber(id value);
 
@@ -81,6 +83,8 @@ static inline bool ReadBridgeCGPointValue(nacre::NativeCall& call, nacre::JsValu
 
 // ---- AppKit bridge helpers ----
 const char* LayerClassName(CALayer* _Nullable layer);
+const char* AnimationClassName(CAAnimation* _Nullable anim);
+CADisplayLink* _Nullable NacreCreateDisplayLink(id owner);
 const char* AnchorClassName(NSLayoutAnchor* _Nullable anchor);
 const char* GestureRecognizerClassName(NSGestureRecognizer* _Nullable recognizer);
 const char* ResponderClassName(NSResponder* _Nullable responder);

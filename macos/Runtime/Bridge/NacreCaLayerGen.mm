@@ -3,6 +3,53 @@
 
 namespace nacre_bridge {
 
+static NSDictionary<NSString*, NSNumber*>* CaLayerCACornerMaskMaskMap(void) {
+  static NSDictionary<NSString*, NSNumber*>* result = nil;
+  static dispatch_once_t onceToken;
+  dispatch_once(&onceToken, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
+    map[@"minXMinY"] = @(kCALayerMinXMinYCorner);
+    map[@"maxXMinY"] = @(kCALayerMaxXMinYCorner);
+    map[@"minXMaxY"] = @(kCALayerMinXMaxYCorner);
+    map[@"maxXMaxY"] = @(kCALayerMaxXMaxYCorner);
+    result = [map copy];
+  });
+  return result;
+}
+
+static bool CaLayerCACornerMaskFromNames(const std::vector<std::string>& names, CACornerMask* out, std::string* bad) {
+  CACornerMask bits = 0;
+  NSDictionary<NSString*, NSNumber*>* map = CaLayerCACornerMaskMaskMap();
+  for (const std::string& n : names) {
+    NSNumber* num = map[@(n.c_str())];
+    if (num == nil) { *bad = n; return false; }
+    bits |= (CACornerMask)[num unsignedIntegerValue];
+  }
+  *out = bits;
+  return true;
+}
+
+static std::string ExpectedForCaLayerCACornerMask(void) {
+  NSDictionary<NSString*, NSNumber*>* map = CaLayerCACornerMaskMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  return [[keys componentsJoinedByString:@", "] UTF8String];
+}
+
+static std::vector<std::string> NamesInCaLayerCACornerMask(CACornerMask value) {
+  std::vector<std::string> out;
+  NSDictionary<NSString*, NSNumber*>* map = CaLayerCACornerMaskMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  for (NSString* key in keys) {
+    NSUInteger bit = [map[key] unsignedIntegerValue];
+    if (bit != 0 && (value & bit) == bit) out.push_back(key.UTF8String);
+  }
+  return out;
+}
+
 static void CaLayerCALayer_Ctor(nacre::NativeCall& call, void*) {
   CALayer* obj = [[CALayer alloc] init];
   call.BindSelf({NacreKeep(obj), "CALayer"});
@@ -73,6 +120,45 @@ static void CaLayerCALayer_zPosition_Set(nacre::NativeCall& call, void*) {
   o.zPosition = val;
 }
 
+static void CaLayerCALayer_anchorPoint_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "anchorPoint: no native object is attached" : "anchorPoint: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CGPoint val = o.anchorPoint;
+  double fields[] = {val.x, val.y};
+  call.ReturnStruct("CGPoint", fields, 2);
+}
+
+static void CaLayerCALayer_anchorPoint_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "anchorPoint: no native object is attached" : "anchorPoint: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  nacre::JsValue val_obj = call.Arg(0);
+  double val_x = 0.0;
+  double val_y = 0.0;
+  if (!call.ReadDoubleField(val_obj, "x", "anchorPoint.x", &val_x)) return;
+  if (!call.ReadDoubleField(val_obj, "y", "anchorPoint.y", &val_y)) return;
+  CGPoint val = CGPointMake(val_x, val_y);
+  o.anchorPoint = val;
+}
+
+static void CaLayerCALayer_anchorPointZ_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "anchorPointZ: no native object is attached" : "anchorPointZ: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnNumber(static_cast<double>(o.anchorPointZ));
+}
+
+static void CaLayerCALayer_anchorPointZ_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "anchorPointZ: no native object is attached" : "anchorPointZ: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  double val_raw = 0.0;
+  if (!call.AsDouble(0, "anchorPointZ", &val_raw)) return;
+  CGFloat val = static_cast<CGFloat>(val_raw);
+  o.anchorPointZ = val;
+}
+
 static void CaLayerCALayer_frame_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "frame: no native object is attached" : "frame: Illegal invocation"); return; }
@@ -115,12 +201,63 @@ static void CaLayerCALayer_isHidden_Set(nacre::NativeCall& call, void*) {
   o.hidden = val;
 }
 
+static void CaLayerCALayer_isDoubleSided_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isDoubleSided: no native object is attached" : "isDoubleSided: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.isDoubleSided);
+}
+
+static void CaLayerCALayer_isDoubleSided_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isDoubleSided: no native object is attached" : "isDoubleSided: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.doubleSided = val;
+}
+
+static void CaLayerCALayer_isGeometryFlipped_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isGeometryFlipped: no native object is attached" : "isGeometryFlipped: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.isGeometryFlipped);
+}
+
+static void CaLayerCALayer_isGeometryFlipped_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isGeometryFlipped: no native object is attached" : "isGeometryFlipped: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.geometryFlipped = val;
+}
+
 static void CaLayerCALayer_superlayer_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "superlayer: no native object is attached" : "superlayer: Illegal invocation"); return; }
   CALayer* o = (__bridge CALayer*)raw;
   CALayer* ret = o.superlayer;
   call.ReturnOwnedNative("superlayer", {NacreKeep(ret), LayerClassName(ret)});
+}
+
+static void CaLayerCALayer_mask_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "mask: no native object is attached" : "mask: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CALayer* ret = o.mask;
+  call.ReturnOwnedNative("mask", {NacreKeep(ret), LayerClassName(ret)});
+}
+
+static void CaLayerCALayer_mask_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "mask: no native object is attached" : "mask: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  void* val_ptr = nullptr;
+  if (!call.AsNativeSetter(0, "CALayer", true, "mask", &val_ptr)) return;
+  CALayer* val = (__bridge CALayer*)val_ptr;
+  o.mask = val;
+  call.Own("mask", call.Arg(0));
 }
 
 static void CaLayerCALayer_masksToBounds_Get(nacre::NativeCall& call, void*) {
@@ -139,6 +276,32 @@ static void CaLayerCALayer_masksToBounds_Set(nacre::NativeCall& call, void*) {
   o.masksToBounds = val;
 }
 
+static void CaLayerCALayer_contentsRect_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "contentsRect: no native object is attached" : "contentsRect: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CGRect val = o.contentsRect;
+  double fields[] = {val.origin.x, val.origin.y, val.size.width, val.size.height};
+  call.ReturnStruct("CGRect", fields, 4);
+}
+
+static void CaLayerCALayer_contentsRect_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "contentsRect: no native object is attached" : "contentsRect: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  nacre::JsValue val_obj = call.Arg(0);
+  double val_x = 0.0;
+  double val_y = 0.0;
+  double val_width = 0.0;
+  double val_height = 0.0;
+  if (!call.ReadDoubleField(val_obj, "x", "contentsRect.x", &val_x)) return;
+  if (!call.ReadDoubleField(val_obj, "y", "contentsRect.y", &val_y)) return;
+  if (!call.ReadDoubleField(val_obj, "width", "contentsRect.width", &val_width)) return;
+  if (!call.ReadDoubleField(val_obj, "height", "contentsRect.height", &val_height)) return;
+  CGRect val = CGRectMake(val_x, val_y, val_width, val_height);
+  o.contentsRect = val;
+}
+
 static void CaLayerCALayer_contentsScale_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "contentsScale: no native object is attached" : "contentsScale: Illegal invocation"); return; }
@@ -154,6 +317,64 @@ static void CaLayerCALayer_contentsScale_Set(nacre::NativeCall& call, void*) {
   if (!call.AsDouble(0, "contentsScale", &val_raw)) return;
   CGFloat val = static_cast<CGFloat>(val_raw);
   o.contentsScale = val;
+}
+
+static void CaLayerCALayer_contentsCenter_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "contentsCenter: no native object is attached" : "contentsCenter: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CGRect val = o.contentsCenter;
+  double fields[] = {val.origin.x, val.origin.y, val.size.width, val.size.height};
+  call.ReturnStruct("CGRect", fields, 4);
+}
+
+static void CaLayerCALayer_contentsCenter_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "contentsCenter: no native object is attached" : "contentsCenter: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  nacre::JsValue val_obj = call.Arg(0);
+  double val_x = 0.0;
+  double val_y = 0.0;
+  double val_width = 0.0;
+  double val_height = 0.0;
+  if (!call.ReadDoubleField(val_obj, "x", "contentsCenter.x", &val_x)) return;
+  if (!call.ReadDoubleField(val_obj, "y", "contentsCenter.y", &val_y)) return;
+  if (!call.ReadDoubleField(val_obj, "width", "contentsCenter.width", &val_width)) return;
+  if (!call.ReadDoubleField(val_obj, "height", "contentsCenter.height", &val_height)) return;
+  CGRect val = CGRectMake(val_x, val_y, val_width, val_height);
+  o.contentsCenter = val;
+}
+
+static void CaLayerCALayer_isOpaque_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isOpaque: no native object is attached" : "isOpaque: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.isOpaque);
+}
+
+static void CaLayerCALayer_isOpaque_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isOpaque: no native object is attached" : "isOpaque: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.opaque = val;
+}
+
+static void CaLayerCALayer_needsDisplayOnBoundsChange_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "needsDisplayOnBoundsChange: no native object is attached" : "needsDisplayOnBoundsChange: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.needsDisplayOnBoundsChange);
+}
+
+static void CaLayerCALayer_needsDisplayOnBoundsChange_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "needsDisplayOnBoundsChange: no native object is attached" : "needsDisplayOnBoundsChange: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.needsDisplayOnBoundsChange = val;
 }
 
 static void CaLayerCALayer_backgroundColor_Get(nacre::NativeCall& call, void*) {
@@ -189,6 +410,28 @@ static void CaLayerCALayer_cornerRadius_Set(nacre::NativeCall& call, void*) {
   if (!call.AsDouble(0, "cornerRadius", &val_raw)) return;
   CGFloat val = static_cast<CGFloat>(val_raw);
   o.cornerRadius = val;
+}
+
+static void CaLayerCALayer_maskedCorners_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "maskedCorners: no native object is attached" : "maskedCorners: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnStringArray(NamesInCaLayerCACornerMask(o.maskedCorners));
+}
+
+static void CaLayerCALayer_maskedCorners_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "maskedCorners: no native object is attached" : "maskedCorners: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  std::vector<std::string> val_names;
+  if (!call.AsStringArray(0, "maskedCorners", &val_names)) return;
+  CACornerMask val;
+  std::string val_bad;
+  if (!CaLayerCACornerMaskFromNames(val_names, &val, &val_bad)) {
+    call.Warn("unknown option '" + val_bad + "' for maskedCorners; expected one of " + ExpectedForCaLayerCACornerMask() + ", ignored");
+    return;
+  }
+  o.maskedCorners = val;
 }
 
 static void CaLayerCALayer_borderWidth_Get(nacre::NativeCall& call, void*) {
@@ -243,6 +486,218 @@ static void CaLayerCALayer_opacity_Set(nacre::NativeCall& call, void*) {
   o.opacity = val;
 }
 
+static void CaLayerCALayer_allowsGroupOpacity_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "allowsGroupOpacity: no native object is attached" : "allowsGroupOpacity: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.allowsGroupOpacity);
+}
+
+static void CaLayerCALayer_allowsGroupOpacity_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "allowsGroupOpacity: no native object is attached" : "allowsGroupOpacity: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.allowsGroupOpacity = val;
+}
+
+static void CaLayerCALayer_shouldRasterize_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shouldRasterize: no native object is attached" : "shouldRasterize: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnBool(o.shouldRasterize);
+}
+
+static void CaLayerCALayer_shouldRasterize_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shouldRasterize: no native object is attached" : "shouldRasterize: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.shouldRasterize = val;
+}
+
+static void CaLayerCALayer_rasterizationScale_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "rasterizationScale: no native object is attached" : "rasterizationScale: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnNumber(static_cast<double>(o.rasterizationScale));
+}
+
+static void CaLayerCALayer_rasterizationScale_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "rasterizationScale: no native object is attached" : "rasterizationScale: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  double val_raw = 0.0;
+  if (!call.AsDouble(0, "rasterizationScale", &val_raw)) return;
+  CGFloat val = static_cast<CGFloat>(val_raw);
+  o.rasterizationScale = val;
+}
+
+static void CaLayerCALayer_shadowColor_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowColor: no native object is attached" : "shadowColor: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CGColorRef cg = o.shadowColor;
+  call.ReturnNative({NacreKeep(cg != nil ? [NSColor colorWithCGColor:cg] : nil), "NSColor"});
+}
+
+static void CaLayerCALayer_shadowColor_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowColor: no native object is attached" : "shadowColor: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  void* val_ptr = nullptr;
+  if (!call.AsNativeSetter(0, "NSColor", true, "shadowColor", &val_ptr)) return;
+  CGColorRef val = val_ptr ? [(__bridge NSColor*)val_ptr CGColor] : nil;
+  o.shadowColor = val;
+}
+
+static void CaLayerCALayer_shadowOpacity_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowOpacity: no native object is attached" : "shadowOpacity: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnNumber(static_cast<double>(o.shadowOpacity));
+}
+
+static void CaLayerCALayer_shadowOpacity_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowOpacity: no native object is attached" : "shadowOpacity: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  double val_raw = 0.0;
+  if (!call.AsDouble(0, "shadowOpacity", &val_raw)) return;
+  float val = static_cast<float>(val_raw);
+  o.shadowOpacity = val;
+}
+
+static void CaLayerCALayer_shadowOffset_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowOffset: no native object is attached" : "shadowOffset: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  CGSize val = o.shadowOffset;
+  double fields[] = {val.width, val.height};
+  call.ReturnStruct("CGSize", fields, 2);
+}
+
+static void CaLayerCALayer_shadowOffset_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowOffset: no native object is attached" : "shadowOffset: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  nacre::JsValue val_obj = call.Arg(0);
+  double val_width = 0.0;
+  double val_height = 0.0;
+  if (!call.ReadDoubleField(val_obj, "width", "shadowOffset.width", &val_width)) return;
+  if (!call.ReadDoubleField(val_obj, "height", "shadowOffset.height", &val_height)) return;
+  CGSize val = CGSizeMake(val_width, val_height);
+  o.shadowOffset = val;
+}
+
+static void CaLayerCALayer_shadowRadius_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowRadius: no native object is attached" : "shadowRadius: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  call.ReturnNumber(static_cast<double>(o.shadowRadius));
+}
+
+static void CaLayerCALayer_shadowRadius_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "shadowRadius: no native object is attached" : "shadowRadius: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  double val_raw = 0.0;
+  if (!call.AsDouble(0, "shadowRadius", &val_raw)) return;
+  CGFloat val = static_cast<CGFloat>(val_raw);
+  o.shadowRadius = val;
+}
+
+static void CaLayerCALayer_name_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "name: no native object is attached" : "name: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  NSString* s = o.name;
+  if (s == nil) call.ReturnNull(); else call.ReturnUtf16(Utf16FromNSString(s));
+}
+
+static void CaLayerCALayer_name_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "name: no native object is attached" : "name: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  bool val_null = false;
+  std::u16string val_u16;
+  if (!call.AsUtf16OrNull(0, &val_null, &val_u16)) return;
+  NSString* val = val_null ? nil : NSStringFromUtf16(val_u16);
+  o.name = val;
+}
+
+static void CaLayerCALayer_removeFromSuperlayer(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "removeFromSuperlayer: no native object is attached" : "removeFromSuperlayer: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o removeFromSuperlayer];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_setNeedsDisplay(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "setNeedsDisplay: no native object is attached" : "setNeedsDisplay: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o setNeedsDisplay];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_displayIfNeeded(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "displayIfNeeded: no native object is attached" : "displayIfNeeded: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o displayIfNeeded];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_setNeedsLayout(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "setNeedsLayout: no native object is attached" : "setNeedsLayout: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o setNeedsLayout];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_layoutIfNeeded(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "layoutIfNeeded: no native object is attached" : "layoutIfNeeded: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o layoutIfNeeded];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_removeAllAnimations(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "removeAllAnimations: no native object is attached" : "removeAllAnimations: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  [o removeAllAnimations];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_removeAnimationForKey(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "removeAnimationForKey: no native object is attached" : "removeAnimationForKey: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  std::u16string a0_u16;
+  if (!call.AsUtf16(0, &a0_u16)) return;
+  NSString* a0 = NSStringFromUtf16(a0_u16);
+  [o removeAnimationForKey:a0];
+  call.ReturnUndefined();
+}
+
+static void CaLayerCALayer_animationForKey(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "animationForKey: no native object is attached" : "animationForKey: Illegal invocation"); return; }
+  CALayer* o = (__bridge CALayer*)raw;
+  std::u16string a0_u16;
+  if (!call.AsUtf16(0, &a0_u16)) return;
+  NSString* a0 = NSStringFromUtf16(a0_u16);
+  CAAnimation* ret = [o animationForKey:a0];
+  call.ReturnNative({NacreKeep(ret), AnimationClassName(ret)});
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreCaLayerGenRegistration : NSObject
@@ -259,16 +714,42 @@ static void CaLayerCALayer_opacity_Set(nacre::NativeCall& call, void*) {
     d.properties.push_back({"bounds", CaLayerCALayer_bounds_Get, CaLayerCALayer_bounds_Set, nullptr});
     d.properties.push_back({"position", CaLayerCALayer_position_Get, CaLayerCALayer_position_Set, nullptr});
     d.properties.push_back({"zPosition", CaLayerCALayer_zPosition_Get, CaLayerCALayer_zPosition_Set, nullptr});
+    d.properties.push_back({"anchorPoint", CaLayerCALayer_anchorPoint_Get, CaLayerCALayer_anchorPoint_Set, nullptr});
+    d.properties.push_back({"anchorPointZ", CaLayerCALayer_anchorPointZ_Get, CaLayerCALayer_anchorPointZ_Set, nullptr});
     d.properties.push_back({"frame", CaLayerCALayer_frame_Get, CaLayerCALayer_frame_Set, nullptr});
     d.properties.push_back({"isHidden", CaLayerCALayer_isHidden_Get, CaLayerCALayer_isHidden_Set, nullptr});
+    d.properties.push_back({"isDoubleSided", CaLayerCALayer_isDoubleSided_Get, CaLayerCALayer_isDoubleSided_Set, nullptr});
+    d.properties.push_back({"isGeometryFlipped", CaLayerCALayer_isGeometryFlipped_Get, CaLayerCALayer_isGeometryFlipped_Set, nullptr});
     d.properties.push_back({"superlayer", CaLayerCALayer_superlayer_Get, nullptr, nullptr});
+    d.properties.push_back({"mask", CaLayerCALayer_mask_Get, CaLayerCALayer_mask_Set, nullptr});
     d.properties.push_back({"masksToBounds", CaLayerCALayer_masksToBounds_Get, CaLayerCALayer_masksToBounds_Set, nullptr});
+    d.properties.push_back({"contentsRect", CaLayerCALayer_contentsRect_Get, CaLayerCALayer_contentsRect_Set, nullptr});
     d.properties.push_back({"contentsScale", CaLayerCALayer_contentsScale_Get, CaLayerCALayer_contentsScale_Set, nullptr});
+    d.properties.push_back({"contentsCenter", CaLayerCALayer_contentsCenter_Get, CaLayerCALayer_contentsCenter_Set, nullptr});
+    d.properties.push_back({"isOpaque", CaLayerCALayer_isOpaque_Get, CaLayerCALayer_isOpaque_Set, nullptr});
+    d.properties.push_back({"needsDisplayOnBoundsChange", CaLayerCALayer_needsDisplayOnBoundsChange_Get, CaLayerCALayer_needsDisplayOnBoundsChange_Set, nullptr});
     d.properties.push_back({"backgroundColor", CaLayerCALayer_backgroundColor_Get, CaLayerCALayer_backgroundColor_Set, nullptr});
     d.properties.push_back({"cornerRadius", CaLayerCALayer_cornerRadius_Get, CaLayerCALayer_cornerRadius_Set, nullptr});
+    d.properties.push_back({"maskedCorners", CaLayerCALayer_maskedCorners_Get, CaLayerCALayer_maskedCorners_Set, nullptr});
     d.properties.push_back({"borderWidth", CaLayerCALayer_borderWidth_Get, CaLayerCALayer_borderWidth_Set, nullptr});
     d.properties.push_back({"borderColor", CaLayerCALayer_borderColor_Get, CaLayerCALayer_borderColor_Set, nullptr});
     d.properties.push_back({"opacity", CaLayerCALayer_opacity_Get, CaLayerCALayer_opacity_Set, nullptr});
+    d.properties.push_back({"allowsGroupOpacity", CaLayerCALayer_allowsGroupOpacity_Get, CaLayerCALayer_allowsGroupOpacity_Set, nullptr});
+    d.properties.push_back({"shouldRasterize", CaLayerCALayer_shouldRasterize_Get, CaLayerCALayer_shouldRasterize_Set, nullptr});
+    d.properties.push_back({"rasterizationScale", CaLayerCALayer_rasterizationScale_Get, CaLayerCALayer_rasterizationScale_Set, nullptr});
+    d.properties.push_back({"shadowColor", CaLayerCALayer_shadowColor_Get, CaLayerCALayer_shadowColor_Set, nullptr});
+    d.properties.push_back({"shadowOpacity", CaLayerCALayer_shadowOpacity_Get, CaLayerCALayer_shadowOpacity_Set, nullptr});
+    d.properties.push_back({"shadowOffset", CaLayerCALayer_shadowOffset_Get, CaLayerCALayer_shadowOffset_Set, nullptr});
+    d.properties.push_back({"shadowRadius", CaLayerCALayer_shadowRadius_Get, CaLayerCALayer_shadowRadius_Set, nullptr});
+    d.properties.push_back({"name", CaLayerCALayer_name_Get, CaLayerCALayer_name_Set, nullptr});
+    d.methods.push_back({"removeFromSuperlayer", CaLayerCALayer_removeFromSuperlayer, nullptr});
+    d.methods.push_back({"setNeedsDisplay", CaLayerCALayer_setNeedsDisplay, nullptr});
+    d.methods.push_back({"displayIfNeeded", CaLayerCALayer_displayIfNeeded, nullptr});
+    d.methods.push_back({"setNeedsLayout", CaLayerCALayer_setNeedsLayout, nullptr});
+    d.methods.push_back({"layoutIfNeeded", CaLayerCALayer_layoutIfNeeded, nullptr});
+    d.methods.push_back({"removeAllAnimations", CaLayerCALayer_removeAllAnimations, nullptr});
+    d.methods.push_back({"removeAnimationForKey", CaLayerCALayer_removeAnimationForKey, nullptr});
+    d.methods.push_back({"animationForKey", CaLayerCALayer_animationForKey, nullptr});
     NacreRegisterNativeClass(std::move(d));
   }
 }
