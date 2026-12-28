@@ -106,7 +106,7 @@ A request fails when connecting, sending, or receiving makes no progress for 60 
 
 ### What requests carry automatically
 
-- **Cookies**: none. `fetch()` doesn't save cookies the server writes with `Set-Cookie`, and doesn't send any cookies automatically. When the server requires a cookie, write it into the `Cookie` request header yourself. The cookies of a [`WebView`](../web-view.md) are managed by its [`Session`](../session.md) and have nothing to do with `fetch()`.
+- **Cookies**: none. `fetch()` doesn't save cookies the server writes with `Set-Cookie`, and doesn't send any cookies automatically. When the server requires a cookie, write it into the `Cookie` request header yourself. The cookies of a [`WebView`](../web-view.md) are managed by [`CookieManager`](../cookie-manager.md) and have nothing to do with `fetch()`.
 - **Redirects**: when the server returns 301 or 302, the new URL is requested automatically, and `fetch()` gets the final response. Following can't be disabled; see [`redirected`](../response/redirected.md).
 - **Caching**: there is no cache; every request goes to the server.
 

@@ -20,10 +20,12 @@ A boolean.
 ## Examples
 
 ```js
-const card = new TextView();
-const open = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0, 200], autoCancel: true });
-const close = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0], autoCancel: true });
-console.log(open.autoCancel, close.autoCancel);
+application.addEventListener('activitycreate', (e) => {
+  const card = new TextView(e.activity);
+  const open = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0, 200], autoCancel: true });
+  const close = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0], autoCancel: true });
+  console.log(open.autoCancel, close.autoCancel);
+});
 ```
 
 **Result**: The console prints `true true`. After the card is put in an activity, calling `close.start()` while `open` is playing cancels `open`, and the card goes from its current position back to 0.
@@ -34,4 +36,4 @@ console.log(open.autoCancel, close.autoCancel);
 
 ## See also
 
-- [`View.animate()`](../view/animate.md): a later call on the same property automatically takes over from an earlier one
+- [`View.animate()`](../view.md#instance-methods): a later call on the same property automatically takes over from an earlier one

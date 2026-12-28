@@ -13,11 +13,11 @@ A frozen object, or `null`.
 
 | Action | Members of `arguments` |
 | --- | --- |
-| `'setProgress'` | `value`: the new value, in the same units as [`accessibilityRangeInfo`](../view/accessibilityrangeinfo.md) |
+| `'setProgress'` | `value`: the new value, in the same units as [`accessibilityRangeInfo`](../view.md#instance-properties) |
 | `'setText'` | `text`: the new text |
 | `'setSelection'` | `start`, `end`: the selected part, UTF-16 indices, `end` not included. Both `null` removes the selection |
 | `'scrollToPosition'` | `row`, `column`: which row and column to scroll to, counted from 0 |
-| `'moveWindow'` | `x`, `y`: where on the screen to move the window, in dp |
+| `'moveWindow'` | `x`, `y`: where on the screen to move the window, in native pixels (`px`) |
 | `'nextAtMovementGranularity'`, `'previousAtMovementGranularity'` | `granularity`: what to move by, `'character'`, `'word'`, `'line'`, `'paragraph'`, `'page'`; `extendSelection`: whether to select along the way, a boolean |
 | `'nextHtmlElement'`, `'previousHtmlElement'` | `element`: which kind of web element to jump to, such as `'BUTTON'` |
 | `'scrollInDirection'` | `direction`: which way to scroll, `'backward'`, `'forward'`, `'left'`, `'up'`, `'right'`, `'down'`. The action exists from Android 14 |
@@ -28,21 +28,25 @@ A frozen object, or `null`.
 - For the actions in the table, `arguments` is always an object with all the members listed; a member the screen reader didn't give is `null` (`extendSelection` not given is `false`, `text` not given is `''`).
 - For the other standard actions and for custom actions, `arguments` is `null`.
 - Created with [`new`](constructor.md), it is a frozen copy of the `options.arguments` passed in; not given, it is `null`.
-- When code calls [`performAccessibilityAction()`](../view/performaccessibilityaction.md), it is the arguments passed in, tidied up as in the table.
+- When code calls [`performAccessibilityAction()`](../view.md#instance-methods), it is the arguments passed in, tidied up as in the table.
 
 ## Examples
 
 ```js
-const amount = new View();
-amount.contentDescription = 'Transfer amount';
-amount.accessibilityRole = 'slider';
-amount.accessibilityRangeInfo = { type: 'int', min: 0, max: 1000, current: 100 };
-amount.accessibilityActions = [{ action: 'setProgress' }];
-amount.addEventListener('accessibilityaction', (e) => {
-  if (e.action === 'setProgress' && e.arguments !== null) {
-    console.log('set to', e.arguments.value);
-    e.preventDefault();
-  }
+application.addEventListener('activitycreate', (e) => {
+  const amount = new View(e.activity);
+  amount.layoutParams = new LayoutParams(200, 40);
+  amount.contentDescription = 'Transfer amount';
+  amount.accessibilityRole = 'slider';
+  amount.accessibilityRangeInfo = { type: 'int', min: 0, max: 1000, current: 100 };
+  amount.accessibilityActions = [{ action: 'setProgress' }];
+  amount.addEventListener('accessibilityaction', (ev) => {
+    if (ev.action === 'setProgress' && ev.arguments !== null) {
+      console.log('set to', ev.arguments.value);
+      ev.preventDefault();
+    }
+  });
+  e.activity.setContentView(amount);
 });
 ```
 
@@ -58,7 +62,7 @@ The `args` of `AccessibilityDelegate.performAccessibilityAction(host, action, ar
 | `ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE` | `text` |
 | `ACTION_ARGUMENT_SELECTION_START_INT`, `ACTION_ARGUMENT_SELECTION_END_INT` | `start`, `end` |
 | `ACTION_ARGUMENT_ROW_INT`, `ACTION_ARGUMENT_COLUMN_INT` | `row`, `column` |
-| `ACTION_ARGUMENT_MOVE_WINDOW_X`, `ACTION_ARGUMENT_MOVE_WINDOW_Y` (pixels) | `x`, `y` (dp) |
+| `ACTION_ARGUMENT_MOVE_WINDOW_X`, `ACTION_ARGUMENT_MOVE_WINDOW_Y` (pixels) | `x`, `y` (`px`) |
 | `ACTION_ARGUMENT_MOVEMENT_GRANULARITY_INT`, `ACTION_ARGUMENT_EXTEND_SELECTION_BOOLEAN` | `granularity`, `extendSelection` |
 | `ACTION_ARGUMENT_HTML_ELEMENT_STRING` | `element` |
 | `ACTION_ARGUMENT_DIRECTION_INT` (`View.FOCUS_DOWN` and so on) | `direction` (`'down'` and so on) |
@@ -70,5 +74,5 @@ The arguments of `ACTION_SET_EXTENDED_SELECTION` are positions in the text of ot
 ## See also
 
 - [`action`](action.md): which action it is
-- [`performAccessibilityAction()`](../view/performaccessibilityaction.md): do an action with arguments
+- [`performAccessibilityAction()`](../view.md#instance-methods): do an action with arguments
 - [`AccessibilityActionEvent`](../accessibility-action-event.md)

@@ -5,7 +5,7 @@ native: "android.app.Notification.Builder#addAction"
 
 # `ANotification`：`actions` 属性
 
-**`actions`** 只读属性是通知上的按钮，最多 3 个。用户点了一个按钮，App 打开，`application` 上派发 [`notificationclick`](../application/notificationclick-event.md)，事件的 [`action`](../notification-event/action.md) 是这个按钮的 `id`。
+**`actions`** 只读属性是通知上的按钮，最多 3 个。用户点了一个按钮，App 打开，`application` 上派发 [`notificationclick`](../notification-manager.md)，事件的 [`action`](../notification-event/action.md) 是这个按钮的 `id`。
 
 ## 值
 
@@ -64,5 +64,5 @@ application.addEventListener('notificationclick', (e) => {
 
 ## 参见
 
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [`NotificationEvent.action`](../notification-event/action.md)

@@ -48,14 +48,14 @@ requestAutofill(view)
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const fill = new TextView();
+  const fill = new TextView(activity);
   fill.text = '从密码管理器填写';
   fill.addEventListener('click', () => {
     if (activity.autofillManager.isEnabled) activity.autofillManager.requestAutofill(password);
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 
   page.addView(password);
   page.addView(fill);
-  activity.contentView = page;
+  activity.setContentView(page);
 });
 ```
 
@@ -71,7 +71,7 @@ application.addEventListener('activitycreate', (e) => {
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const field = new EditText();
+  const field = new EditText(e.activity);
   try {
     e.activity.autofillManager.requestAutofill(field);
   } catch (err) {
@@ -89,4 +89,4 @@ application.addEventListener('activitycreate', (e) => {
 ## 参见
 
 - [`isEnabled`](isenabled.md)：自动填充开没开
-- [`autofillHints`](../view/autofillhints.md)：告诉服务这个视图里该填什么
+- [`autofillHints`](../view.md)：告诉服务这个视图里该填什么

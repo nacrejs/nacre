@@ -40,4 +40,4 @@ console.log(n.when === sentAt);
 
 - [`showWhen`](showwhen.md): whether the notification shows this moment
 - [`activeNotifications`](../notification-manager/activenotifications.md): `postTime` is the moment it was posted
-- [Units](../units.md#time-milliseconds): the unit of time
+- [Units](../units.md#time-milliseconds-and-nanoseconds): the unit of time

@@ -14,24 +14,24 @@ native: "android.animation.ObjectAnimator#setFloatValues"
 - 可读：是。读回的是写进去的数组的冻结副本；没再写过时，每次读到的是同一个数组。
 - 可写：是。随时能写。播放中写的新值在下一次播放时生效。
 - 默认值：没有，构造时必须给。
-- 单位和 [`propertyName`](propertyname.md) 表里的一样：长度是 dp，角度是度，`alpha` 是 0 到 1 的比例。
+- 单位和 [`propertyName`](propertyname.md) 表里的一样：长度是 `px`，角度是度，`alpha` 是 0 到 1 的比例。
 - 只有一个值：从属性现在的值动到它。
 - 只收数，不收颜色。
 
 ### 写错时
 
 - 和 [`ValueAnimator` 的 `values`](../value-animator/values.md#写错时) 一样：空数组抛 `RangeError`，不是数组、有 `NaN` 抛 `TypeError`。
-- 是颜色：抛 `TypeError`，比如 `values: alpha takes numbers, not colors`。
-- `propertyName` 是 `'alpha'` 时，有不在 0 到 1 之间的数：抛 `RangeError`：`values: expected a number between 0 and 1, got 2`。
+- 是颜色字符串：抛 `TypeError`：`values: color strings are not accepted`。
+- `propertyName` 是 `'alpha'` 时，有不在 0 到 1 之间的数：抛 `RangeError`：`values: alpha must be between 0 and 1`。
 - 以上几种都保持原来的值。
 
 ## 示例
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const box = new TextView();
+  const box = new TextView(e.activity);
   box.text = '淡出到一半';
-  e.activity.contentView = box;
+  e.activity.setContentView(box);
 
   const dim = new ObjectAnimator({ target: box, propertyName: 'alpha', values: [0.25], duration: 100 });
   dim.addEventListener('end', () => { console.log(box.alpha); });
@@ -43,7 +43,7 @@ application.addEventListener('activitycreate', (e) => {
 
 ## 对应的 Android API
 
-`ObjectAnimator.setFloatValues(float…)`、`setIntValues(int…)`。JS 里长度写 dp，由运行时按目标所在页面的密度换成像素。
+`ObjectAnimator.setFloatValues(float…)`、`setIntValues(int…)`。长度直接使用原生像素（`px`）。
 
 ## 参见
 

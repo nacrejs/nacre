@@ -14,16 +14,16 @@ status: partial
 
 | 属性 | 单位 |
 | --- | --- |
-| [`alpha`](view/alpha.md) | 0 到 1 的比例 |
-| [`translationX`](view/translationx.md)、[`translationY`](view/translationy.md)、[`translationZ`](view/translationz.md) | dp |
-| [`scaleX`](view/scalex.md)、[`scaleY`](view/scaley.md) | 倍数 |
-| [`rotation`](view/rotation.md)、[`rotationX`](view/rotationx.md)、[`rotationY`](view/rotationy.md) | 度 |
-| [`elevation`](view/elevation.md) | dp |
-| [`scrollX`](view/scrollx.md)、[`scrollY`](view/scrolly.md) | dp |
+| [`alpha`](view.md#实例属性) | 0 到 1 的比例 |
+| [`translationX`](view.md#实例属性)、[`translationY`](view.md#实例属性)、[`translationZ`](view.md#实例属性) | `px` |
+| [`scaleX`](view.md#实例属性)、[`scaleY`](view.md#实例属性) | 倍数 |
+| [`rotation`](view.md#实例属性)、[`rotationX`](view.md#实例属性)、[`rotationY`](view.md#实例属性) | 度 |
+| [`elevation`](view.md#实例属性) | `px` |
+| [`scrollX`](view.md#实例属性)、[`scrollY`](view.md#实例属性) | `px` |
 
-目标视图要在页面上才能开始播放。播放中目标离开页面（从树上拿下来，或者页面被销毁），这一次播放被取消。每次播放结束，目标视图上那个属性在 JS 里读到的值和屏幕上的对上：播到头的是终点的值，被取消的是取消那一刻的值。
+目标视图要在页面上（已挂载到窗口）才能开始播放。播放中目标离开页面（从树上拿下来，或者页面被销毁），这一次播放被取消。每次播放结束，目标视图上那个属性在 JS 里读到的值和屏幕上的对上：播到头的是终点的值，被取消的是取消那一刻的值。
 
-只播一次的视图动画，用 [`view.animate()`](view/animate.md) 更简单：它一次能改几个属性，返回一个 `Promise`。要反复播放、无限重复、中途暂停、跳到某一刻，用 `ObjectAnimator`。
+只播一次的视图动画，用 [`view.animate()`](view.md#实例方法) 更简单：它一次能改几个属性，返回一个 `Promise`。要反复播放、无限重复、中途暂停、跳到某一刻，用 `ObjectAnimator`。
 
 **继承关系**：[`EventTarget`](event-target.md) → [`Animator`](animator.md) → [`ValueAnimator`](value-animator.md) → `ObjectAnimator`
 
@@ -49,13 +49,13 @@ status: partial
 
 都继承自 [`Animator`](animator.md) 和 [`ValueAnimator`](value-animator.md)：[`start()`](animator/start.md)、[`cancel()`](animator/cancel.md)、[`end()`](animator/end.md)、[`pause()`](animator/pause.md)、[`resume()`](animator/resume.md)、[`reverse()`](value-animator/reverse.md)。
 
-`start()`、`end()`、`reverse()` 和写 `currentPlayTime` 要求目标视图在页面上，目标是自由的视图时抛 `DOMException`（`InvalidStateError`）。
+`start()`、`end()`、`reverse()` 要求目标视图已挂载到窗口，目标是自由的视图时抛 `DOMException`（`InvalidStateError`）。
 
 ## 事件
 
 都继承自 [`Animator`](animator.md)：[`start`](animator/start-event.md)、[`update`](animator/update-event.md)、[`repeat`](animator/repeat-event.md)、[`end`](animator/end-event.md)、[`cancel`](animator/cancel-event.md)、[`pause`](animator/pause-event.md)、[`resume`](animator/resume-event.md)。
 
-目标视图在播放中离开页面时，派发 `cancel` 和 `end`。
+目标视图在播放中离开窗口时，派发 `cancel` 和 `end`。
 
 ## 示例
 
@@ -65,20 +65,19 @@ status: partial
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const root = new LinearLayout();
+  const root = new LinearLayout(e.activity);
   root.orientation = 'vertical';
-  root.paddingTop = 160;
-  root.paddingStart = 24;
-  const card = new TextView();
+  root.setPadding(24, 160, 24, 24);
+  const card = new TextView(e.activity);
   card.text = '左右摆动';
-  card.textSize = 20;
+  card.setTextSize(0, 48);
   root.addView(card);
-  e.activity.contentView = root;
+  e.activity.setContentView(root);
 
   const swing = new ObjectAnimator({
     target: card,
     propertyName: 'translationX',
-    values: [0, 40],
+    values: [0, 80],
     duration: 600,
     repeatCount: Infinity,
     repeatMode: 'reverse',
@@ -87,20 +86,20 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面出现后，「左右摆动」在原位置和右边 40 dp 之间来回移动，不停。
+**效果**：页面出现后，「左右摆动」在原位置和右边 80 px 之间来回移动，不停。
 
 ### 读到动画中途的值
 
 ```js
 application.addEventListener('activitycreate', async (e) => {
-  const box = new TextView();
+  const box = new TextView(e.activity);
   box.text = '移动';
-  e.activity.contentView = box;
+  e.activity.setContentView(box);
 
   const slide = new ObjectAnimator({
     target: box,
     propertyName: 'translationY',
-    values: [0, 100],
+    values: [0, 200],
     duration: 1000,
     interpolator: new LinearInterpolator(),
   });
@@ -110,15 +109,15 @@ application.addEventListener('activitycreate', async (e) => {
 });
 ```
 
-**结果**：控制台输出 0 到 100 之间的一个数。视图在页面上时，动画改的属性读到的是屏幕上此刻的值。
+**结果**：控制台输出 0 到 200 之间的一个数。视图在页面上时，动画改的属性读到的是屏幕上此刻的值。
 
 ## 对应的 Android API
 
 | Java | JS |
 | --- | --- |
-| `ObjectAnimator.ofFloat(view, "translationX", 0f, px)` | `new ObjectAnimator({ target: view, propertyName: 'translationX', values: [0, 40] })`，值是 dp |
+| `ObjectAnimator.ofFloat(view, "translationX", 0f, 80f)` | `new ObjectAnimator({ target: view, propertyName: 'translationX', values: [0, 80] })`，值是 `px` |
 | `ObjectAnimator.ofFloat(view, View.ALPHA, 0f, 1f)` | `new ObjectAnimator({ target: view, propertyName: 'alpha', values: [0, 1] })` |
-| `ObjectAnimator.ofInt(view, "scrollY", px)` | `new ObjectAnimator({ target: view, propertyName: 'scrollY', values: [120] })`，值是 dp |
+| `ObjectAnimator.ofInt(view, "scrollY", 120)` | `new ObjectAnimator({ target: view, propertyName: 'scrollY', values: [120] })`，值是 `px` |
 | `animator.setAutoCancel(true)` | `animator.autoCancel = true` |
 | `animator.setTarget(view)` | `animator.target = view` |
 
@@ -127,5 +126,5 @@ Java 能按名字改任何有 setter 的属性；JS 里只能改上面表里的�
 ## 参见
 
 - [`ValueAnimator`](value-animator.md)：时长、速度曲线、重复
-- [`View.animate()`](view/animate.md)：只播一次的视图动画
+- [`View.animate()`](view.md#实例方法)：只播一次的视图动画
 - [让视图动起来](../guides/animation.md)

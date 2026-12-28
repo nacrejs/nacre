@@ -11,11 +11,28 @@ native: android.graphics.SweepGradient
 
 ## 构造函数
 
-`new SweepGradient({ centerX, centerY, colors })`
+```js
+new SweepGradient(cx, cy, color0, color1)
+new SweepGradient(cx, cy, colors, positions)
+```
 
-- `centerX`、`centerY`：扫描中心坐标，单位 px。
-- `colors`：至少 2 个 CSS 颜色字符串，或 `{ color, offset }` 停止点数组（`0`–`1` 对应顺时针一圈）。
+- `cx`、`cy`：扫描中心坐标，单位 px。
+- `color0`、`color1`：起止 32 位 ARGB 整数颜色。
+- `colors`：32 位 ARGB 整数颜色数组（至少 2 个）。
+- `positions`：与 `colors` 等长的 `0`–`1` 停止点数组（对应顺时针一圈），或 `null` 表示均匀分布。
+
+## 示例
+
+```js
+const sg = new SweepGradient(50, 50, Color.RED, Color.GREEN);
+```
 
 ## 对应的 Android API
 
 `android.graphics.SweepGradient`。
+
+## 参见
+
+- [`Shader`](shader.md)
+- [`Paint`](paint.md)
+- [`Color`](color.md)

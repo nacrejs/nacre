@@ -43,7 +43,7 @@ None (`undefined`).
 
 - For the same event name, registering the same function more than once counts only once.
 - Callbacks for most native events don't run at the moment something happens; they run later. A few events are dispatched on the spot, as each one's page says. See [How the runtime works](../how-it-works.md#events).
-- An exception thrown by a listener doesn't affect the other listeners for the same event; the runtime fires [`error`](../application/error-event.md) on `application`.
+- An exception thrown by a listener doesn't affect the other listeners for the same event; the runtime fires [`error`](../application.md) on `application`.
 - Listeners the runtime registers itself (for example, `fetch()` listening to the `signal` passed to it) don't go through this method. If a subclass overrides `addEventListener()`, or one object has its `addEventListener` replaced, only `addEventListener()` calls written in JS go through the override. This matches the browser.
 
 ## Examples

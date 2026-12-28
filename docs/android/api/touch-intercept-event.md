@@ -5,7 +5,7 @@ native: "android.view.ViewGroup#onInterceptTouchEvent"
 
 # `TouchInterceptEvent`
 
-**`TouchInterceptEvent`** 是 [`ViewGroup`](view-group.md) 的 [`touchintercept`](view-group/touchintercept-event.md) 事件对象：当触摸正准备发给子视图时同步派发，带着那一刻的触摸数据。监听器调用 `preventDefault()` 就能当场拦截后续手势。
+**`TouchInterceptEvent`** 是 [`ViewGroup`](view-group.md) 的 [`touchintercept`](view-group.md#事件) 事件对象：当触摸正准备发给子视图时同步派发，带着那一刻的触摸数据。监听器调用 `preventDefault()` 就能当场拦截后续手势。
 
 **继承关系**：[`Event`](event.md) → `TouchInterceptEvent`
 
@@ -29,25 +29,28 @@ native: "android.view.ViewGroup#onInterceptTouchEvent"
 
 | 对象 | 事件 |
 | --- | --- |
-| [`ViewGroup`](view-group.md) | [`touchintercept`](view-group/touchintercept-event.md) |
+| [`ViewGroup`](view-group.md) | [`touchintercept`](view-group.md#事件) |
 
-由运行时派发时可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 拦截整段手势，子视图收到 [`touchcancel`](view/touchcancel-event.md)。
+由运行时派发时可以取消：`cancelable` 是 `true`，调用 `preventDefault()` 拦截整段手势，子视图收到 [`touchcancel`](view.md#事件)。
 
 ## 示例
 
 ```js
-const sheet = new LinearLayout();
-sheet.orientation = 'vertical';
-let startY = 0;
-sheet.addEventListener('touchintercept', (e) => {
-  const touch = e.motionEvent;
-  if (touch === null) return;
-  if (touch.type === 'touchstart') startY = touch.pointers[0].y;
-  else if (touch.type === 'touchmove' && touch.pointers[0].y - startY > 12) e.preventDefault();
+application.addEventListener('activitycreate', (e) => {
+  const sheet = new LinearLayout(e.activity);
+  sheet.orientation = 'vertical';
+  let startY = 0;
+  sheet.addEventListener('touchintercept', (ev) => {
+    const touch = ev.motionEvent;
+    if (touch === null || touch.pointers.length === 0) return;
+    if (touch.type === 'touchstart') startY = touch.pointers[0].y;
+    else if (touch.type === 'touchmove' && touch.pointers[0].y - startY > 32) ev.preventDefault();
+  });
+  e.activity.setContentView(sheet);
 });
 ```
 
-**效果**：向下拖动超过 12 dp 时拦截，父容器接管后续触摸；轻点时放给子视图。
+**效果**：向下拖动超过 32 px 时拦截，父容器接管后续触摸；轻点时放给子视图。
 
 ## 对应的 Android API
 

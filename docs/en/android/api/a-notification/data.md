@@ -16,7 +16,7 @@ A copy of the data given in the constructor: a string, a finite number, a boolea
 - Defaults to `null`: no data. Giving `null` or `undefined` in the constructor is `null` too.
 - What is stored is the value at the moment of construction: changing the object you passed in afterward doesn't change `data`.
 - Properties of an object whose value is `undefined` are treated as not written: giving `{ a: undefined, b: 1 }` reads back `{ b: 1 }`.
-- After the notification is posted, the same data appears on the event objects of [`notificationclick`](../application/notificationclick-event.md) and [`notificationclose`](../application/notificationclose-event.md), and in [`activeNotifications`](../notification-manager/activenotifications.md).
+- After the notification is posted, the same data appears on the event objects of [`notificationclick`](../notification-manager.md) and [`notificationclose`](../notification-manager.md), and in [`activeNotifications`](../notification-manager/activenotifications.md).
 - The data is stored in the system with the notification: if the user taps the notification after the app's process is gone, the event still has it.
 
 Put in an identifier that finds the content (an order number, a conversation id), and fetch the latest content by that identifier when the notification is opened. Don't put in the whole content; the notification may be tapped long afterward.
@@ -70,4 +70,4 @@ try {
 ## See also
 
 - [`NotificationEvent.data`](../notification-event/data.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)

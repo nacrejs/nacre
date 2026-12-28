@@ -12,7 +12,7 @@ type: reference
 
 - 只读。给它赋值抛 `TypeError`。
 - `notificationclick`：App 已经有页面时，是那个已有的页面，和它 `activitycreate` 里的 `e.activity` 是同一个对象。在 Pixel 6（Android 17）上验证过它是一个 `Activity`。
-- `notificationclick`，点通知让系统新建了一个页面时：是这个新页面。它的 [`activitycreate`](../application/activitycreate-event.md) 在 `notificationclick` 之前派发，所以在 `activitycreate` 里建好的界面这时已经在了。
+- `notificationclick`，点通知让系统新建了一个页面时：是这个新页面。它的 [`activitycreate`](../application.md) 在 `notificationclick` 之前派发，所以在 `activitycreate` 里建好的界面这时已经在了。
 - `notificationclose`：总是 `null`。在 Pixel 6（Android 17）上验证过。
 - 自己用 [`new NotificationEvent()`](constructor.md) 建的，是构造时给的值，不给是 `null`。
 
@@ -23,10 +23,10 @@ type: reference
 const titles = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
-  const title = new TextView();
+  const title = new TextView(e.activity);
   title.text = '首页';
-  title.paddingTop = 80;
-  e.activity.contentView = title;
+  title.setPadding(24, 80, 24, 24);
+  e.activity.setContentView(title);
   titles.set(e.activity, title);
 });
 
@@ -47,5 +47,5 @@ application.addEventListener('notificationclick', (e) => {
 ## 参见
 
 - [`Activity`](../activity.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [发通知](../../guides/notifications.md)

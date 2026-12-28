@@ -9,22 +9,25 @@ The **`action`** property is the name of the standard action: which action the s
 
 ## Value
 
-A string, one of the names in the table of [`accessibilityActions`](../view/accessibilityactions.md#value), such as `'click'` or `'expand'`; `null` for a custom action.
+A string, one of the names in the table of [`accessibilityActions`](../view.md#instance-properties), such as `'click'` or `'expand'`; `null` for a custom action.
 
 - Read-only. Assigning to it throws `TypeError`.
-- A double tap with the screen reader gives `'click'`, the screen reader's focus moving here gives `'accessibilityFocus'`, and code calling [`performAccessibilityAction()`](../view/performaccessibilityaction.md) gives the name passed in.
+- A double tap with the screen reader gives `'click'`, the screen reader's focus moving here gives `'accessibilityFocus'`, and code calling [`performAccessibilityAction()`](../view.md#instance-methods) gives the name passed in.
 - When created with [`new`](constructor.md) and not given, it is `null`.
 
 ## Examples
 
 ```js
-const card = new LinearLayout();
-card.accessibilityActions = [{ action: 'dismiss', label: 'Do not show again' }];
-card.addEventListener('accessibilityaction', (e) => {
-  if (e.action === 'dismiss') {
-    card.visibility = 'gone';
-    e.preventDefault();
-  }
+application.addEventListener('activitycreate', (e) => {
+  const card = new LinearLayout(e.activity);
+  card.accessibilityActions = [{ action: 'dismiss', label: 'Do not show again' }];
+  card.addEventListener('accessibilityaction', (ev) => {
+    if (ev.action === 'dismiss') {
+      card.visibility = 'gone';
+      ev.preventDefault();
+    }
+  });
+  e.activity.setContentView(card);
 });
 ```
 

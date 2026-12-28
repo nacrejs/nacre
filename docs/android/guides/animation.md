@@ -6,7 +6,7 @@
 
 | 要做的事 | 用什么 |
 | --- | --- |
-| 把视图的几个属性动到给定的值，只动一次 | [`view.animate()`](../api/view/animate.md)，返回一个 `Promise` |
+| 把视图的几个属性动到给定的值，只动一次 | [`view.animate()`](../api/view.md#实例方法)，返回一个 `Promise` |
 | 让视图的一个属性反复播放、暂停、跳到某一刻 | [`ObjectAnimator`](../api/object-animator.md) |
 | 动的不是视图属性：一个数字、一种颜色，或者用同一个值改几样东西 | [`ValueAnimator`](../api/value-animator.md) |
 | 按自己的规则逐帧计算：跟着时间算位置、物理模拟 | [`requestAnimationFrame()`](../api/request-animation-frame.md) |
@@ -14,9 +14,9 @@
 ## 推荐的做法
 
 - **只动一次的，用 `view.animate()`，`await` 它的结果。** 跑完兑现 `true`，被打断兑现 `false`，结束后要做的事写在 `await` 后面。
-- **视图放进页面之后再开始动画。** 视图自由时，`animate()` 返回的 `Promise` 被拒绝（`InvalidStateError`），`ObjectAnimator` 的 `start()` 抛 `InvalidStateError`。界面在 `activitycreate` 里建，建好、放进页面之后再开始。
+- **视图放进页面并挂载到窗口之后再开始动画。** 视图未挂载时，`animate()` 返回的 `Promise` 被拒绝（`InvalidStateError`），`ObjectAnimator` 的 `start()` 抛 `InvalidStateError`。界面在 `activitycreate` 里建，建好、放进页面之后再开始。
 - **起点先设好，再动到终点。** `animate()` 从属性现在的值动到给定的值，要淡入，先把 `alpha` 设成 0。
-- **用户关掉了动画时，逐帧计算的动画要自己处理。** `animate()`、`ValueAnimator`、`ObjectAnimator` 会自动直接到终点；`requestAnimationFrame()` 照样每一帧执行，要自己读 [`application.animatorDurationScale`](../api/application/animatordurationscale.md)。
+- **用户关掉了动画时，逐帧计算的动画要自己处理。** `animate()`、`ValueAnimator`、`ObjectAnimator` 会自动直接到终点；`requestAnimationFrame()` 照样每一帧执行，要自己读 [`application.animatorDurationScale`](../api/application.md#实例属性)。
 
 ## 第一个例子
 
@@ -24,27 +24,26 @@
 
 ```js
 application.addEventListener('activitycreate', async (e) => {
-  const root = new LinearLayout();
+  const activity = e.activity;
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  root.paddingTop = 120;
-  root.paddingStart = 24;
-  root.paddingEnd = 24;
+  root.setPadding(48, 240, 48, 48);
 
-  const title = new TextView();
+  const title = new TextView(activity);
   title.text = '欢迎回来';
-  title.textSize = 28;
-  // 起点：透明，在终点下面 24 dp
+  title.setTextSize(0, 72);
+  // 起点：透明，在终点下面 48 px
   title.alpha = 0;
-  title.translationY = 24;
+  title.translationY = 48;
 
-  const note = new TextView();
+  const note = new TextView(activity);
   note.text = '上次看到第 12 页';
-  note.textSize = 16;
+  note.setTextSize(0, 42);
   note.alpha = 0;
 
   root.addView(title);
   root.addView(note);
-  e.activity.contentView = root;
+  activity.setContentView(root);
 
   // 放进页面之后再开始动画
   const finished = await title.animate({ alpha: 1, translationY: 0 }, { duration: 400 });
@@ -56,20 +55,23 @@ application.addEventListener('activitycreate', async (e) => {
 
 **效果**
 
-- 页面出现后，「欢迎回来」从下面 24 dp 处一边上移一边淡入，用 0.4 秒。
+- 页面出现后，「欢迎回来」从下面 48 px 处一边上移一边淡入，用 0.4 秒。
 - 标题到位后，「上次看到第 12 页」用 0.3 秒淡入。
 
-`translationY` 是视图在排版位置上的平移，单位是 dp，不影响别的视图的位置。能用 `animate()` 动的属性有 `alpha`、`translationX`、`translationY`、`translationZ`、`scaleX`、`scaleY`、`rotation`、`rotationX`、`rotationY`，见 [`animate()`](../api/view/animate.md)。
+`translationY` 是视图在排版位置上的平移，单位是 `px`，不影响别的视图的位置。能用 `animate()` 动的属性有 `alpha`、`elevation`、`translationX`、`translationY`、`translationZ`、`scaleX`、`scaleY`、`rotation`、`rotationX`、`rotationY`，见 [`animate()`](../api/view.md#实例方法)。
 
-单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
+单独试下面某一节时，先在 `activitycreate` 里建好 `card` 并放进页面，再把那一节的代码接在后面：
 
 ```js
-const card = new TextView();
-card.text = '一张卡片';
-card.textSize = 20;
+application.addEventListener('activitycreate', async (e) => {
+  const activity = e.activity;
+  const card = new TextView(activity);
+  card.text = '一张卡片';
+  card.setTextSize(0, 52);
+  activity.setContentView(card);
+  // 接上下面的代码
+});
 ```
-
-`card` 要先放进页面，动画才会跑：比如在 `activitycreate` 里把它写进 `e.activity.contentView` 之后，再接上那一节的代码。
 
 ## 动画结束后做下一件事
 
@@ -99,11 +101,12 @@ await card.animate({ scaleX: 1.2, scaleY: 1.2, rotation: 15 }, { duration: 250 }
 几个视图一起动，各调各的 `animate()`，用 `Promise.all()` 等它们都结束：
 
 ```js
-const other = new TextView();
+const other = new TextView(activity);
 other.text = '另一张卡片';
+// 假设 card 和 other 都已加入页面里的父容器
 const results = await Promise.all([
-  card.animate({ translationX: -40 }, { duration: 300 }),
-  other.animate({ translationX: 40 }, { duration: 300 }),
+  card.animate({ translationX: -80 }, { duration: 300 }),
+  other.animate({ translationX: 80 }, { duration: 300 }),
 ]);
 console.log(results);
 ```
@@ -115,7 +118,7 @@ console.log(results);
 `delay` 是开始之前等多久，毫秒。等待期间属性不变。给一组视图依次加大 `delay`，它们一个接一个地出现：
 
 ```js
-const rows = [new TextView(), new TextView(), new TextView()];
+const rows = [new TextView(activity), new TextView(activity), new TextView(activity)];
 rows.forEach((row, i) => {
   row.text = '第 ' + (i + 1) + ' 行';
   row.alpha = 0;
@@ -138,7 +141,7 @@ await card.animate({ translationY: 200 }, {
 });
 ```
 
-**效果**：`card` 往下移动 200 dp，到底时弹几下才停住。
+**效果**：`card` 往下移动 200 px，到底时弹几下才停住。
 
 能用的插值器：
 
@@ -150,7 +153,7 @@ await card.animate({ translationY: 200 }, {
 | [`AccelerateDecelerateInterpolator`](../api/accelerate-decelerate-interpolator.md) | 先加速后减速 |
 | [`AnticipateInterpolator`](../api/anticipate-interpolator.md) | 先往回退一点，再往前 |
 | [`OvershootInterpolator`](../api/overshoot-interpolator.md) | 冲过终点，再回来 |
-| [`AnticipateOvershootInterpolator`](../api/anticipate-overshoot-interpolator.md) | 先往回退，再冲过终点，再回来 |
+| [`AnticipateOvershootInterpolator`](../api/anticipate-overshoot-interpolator.md) | 先往回退，冲过终点，再回来 |
 | [`BounceInterpolator`](../api/bounce-interpolator.md) | 到终点时弹几下 |
 | [`CycleInterpolator`](../api/cycle-interpolator.md) | 按正弦来回几次 |
 | [`PathInterpolator`](../api/path-interpolator.md) | 一条三次贝塞尔曲线，和 CSS 的 `cubic-bezier()` 一样 |
@@ -162,8 +165,7 @@ const standard = new PathInterpolator({ x1: 0.2, y1: 0, x2: 0, y2: 1 });
 await card.animate({ translationX: 120 }, { duration: 300, interpolator: standard });
 ```
 
-**效果**：`card` 按 `cubic-bezier(0.2, 0, 0, 1)` 这条曲线向右移动 120 dp：开始得快，最后慢慢停住。
-
+**效果**：`card` 按 `cubic-bezier(0.2, 0, 0, 1)` 这条曲线向右移动 120 px：开始得快，最后慢慢停住。
 
 ## 中途停下
 
@@ -237,8 +239,8 @@ setTimeout(() => { blink.cancel(); }, 3000);
 [`ValueAnimator`](../api/value-animator.md) 只算值，不改任何东西：每一帧派发一次 [`update`](../api/animator/update-event.md)，在监听器里读 [`animatedValue`](../api/value-animator/animatedvalue.md)，自己拿它改文字、颜色或者几个视图。
 
 ```js
-const total = new TextView();
-total.textSize = 32;
+const total = new TextView(activity);
+total.setTextSize(0, 80);
 const count = new ValueAnimator({ values: [0, 1280], duration: 1000 });
 count.addEventListener('update', () => {
   const value = count.animatedValue;
@@ -255,7 +257,7 @@ count.start();
 const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
 tint.addEventListener('update', () => {
   const color = tint.animatedValue;
-  if (typeof color === 'string') card.textColor = color;
+  if (typeof color === 'string') card.setTextColor(Color.parseColor(color));
 });
 tint.start();
 ```
@@ -291,7 +293,7 @@ setTimeout(() => cancelAnimationFrame(handle), 5000);
 
 ## 用户关掉了动画
 
-用户在无障碍设置里打开「移除动画」时，[`application.animatorDurationScale`](../api/application/animatordurationscale.md) 是 0：
+用户在无障碍设置里打开「移除动画」时，[`application.animatorDurationScale`](../api/application.md#实例属性) 是 0：
 
 - `animate()` 马上到终点，兑现 `true`。
 - `ValueAnimator`、`ObjectAnimator` 一开始就结束，派发 `end`。
@@ -315,8 +317,8 @@ application.addEventListener('animatordurationscalechange', () => {
 
 ## 参见
 
-- [`View.animate()`](../api/view/animate.md)：全部参数和被打断的情况
+- [`View.animate()`](../api/view.md#实例方法)：全部参数和被打断的情况
 - [`ObjectAnimator`](../api/object-animator.md)、[`ValueAnimator`](../api/value-animator.md)、[`Animator`](../api/animator.md)：能反复播放的动画和它们的事件
 - [`BaseInterpolator`](../api/base-interpolator.md)：速度曲线，和自己写一条
 - [`requestAnimationFrame()`](../api/request-animation-frame.md)
-- [单位](../api/units.md)：dp、毫秒、度
+- [单位](../api/units.md)：`px`、毫秒、度

@@ -49,4 +49,4 @@ if (manager.isTouchExplorationEnabled) {
 ## See also
 
 - [`AccessibilityManager`](../accessibility-manager.md)
-- [`accessibilityLiveRegion`](../view/accessibilityliveregion.md): have the screen reader read out content when it changes
+- [`accessibilityLiveRegion`](../view.md#instance-properties): have the screen reader read out content when it changes

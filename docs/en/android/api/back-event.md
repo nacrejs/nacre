@@ -6,67 +6,56 @@ status: partial
 
 # `BackEvent`
 
-**`BackEvent`** is the event object for the two events on an activity that mark the start and the progress of a back gesture. It carries how far the gesture has gone ([`progress`](back-event/progress.md)), where the finger is ([`touchX`](back-event/touchx.md), [`touchY`](back-event/touchy.md)), and which edge it came in from ([`swipeEdge`](back-event/swipeedge.md)).
-
-The back gesture is the user swiping inward from the left or right edge of the screen: letting go after swiping far enough is a back, and letting go after swiping back to the edge is giving up. Pressing the back button also counts as a back. These events are dispatched to JS only when the activity's [`handlesBack`](activity/handlesback.md) is `true`; see the guide [Handle the back button and the back gesture](../guides/back.md).
+**`BackEvent`** is the event object for [`Activity`](activity.md)'s `backstart` and `backprogress` events (dispatched when `activity.handlesBack === true` on Android 14+). Coordinates are in **native physical pixels (`px`)**.
 
 **Inheritance**: [`Event`](event.md) → `BackEvent`
 
 ## Constructor
 
-[`BackEvent()`](back-event/constructor.md)
+```js
+new BackEvent(type, init?)
+```
 
-Creates an event object yourself, to dispatch with `dispatchEvent()` and simulate a back gesture in tests.
+- `type`: `string`.
+- `init`: optional `{ progress?: number, touchX?: number | null, touchY?: number | null, swipeEdge?: 'left' | 'right' | 'none', cancelable?: boolean }`.
 
 ## Instance properties
 
-It also inherits the properties of [`Event`](event.md).
+Also inherits properties from [`Event`](event.md).
 
 | Property | Description |
 | --- | --- |
-| [`progress`](back-event/progress.md) <small>read-only</small> | How far the gesture has gone, 0 to 1 |
-| [`touchX`](back-event/touchx.md) <small>read-only</small> | The finger's x coordinate in the window, in dp. `null` when the back button is pressed |
-| [`touchY`](back-event/touchy.md) <small>read-only</small> | The finger's y coordinate in the window, in dp. `null` when the back button is pressed |
-| [`swipeEdge`](back-event/swipeedge.md) <small>read-only</small> | Which edge it came in from: `'left'`, `'right'`, or `'none'` when the back button is pressed |
+| `progress` <small>read-only</small> | Gesture progress from 0 to 1 |
+| `touchX` <small>read-only</small> | Touch x-coordinate in window native `px`, or `null` when triggered without touch (such as Back key) |
+| `touchY` <small>read-only</small> | Touch y-coordinate in window native `px`, or `null` when triggered without touch |
+| `swipeEdge` <small>read-only</small> | Edge where the gesture started: `'left'`, `'right'`, or `'none'` |
 
-The properties are on the prototype, not on the event object itself: `Object.keys(event)` and `{ ...event }` don't get them, so read them directly.
+## Events using this class
 
-## Which events are this class
-
-| Object | Events |
+| Target | Events |
 | --- | --- |
-| [`Activity`](activity.md) | [`backstart`](activity/backstart-event.md), [`backprogress`](activity/backprogress-event.md) |
+| [`Activity`](activity.md) | `backstart`, `backprogress` |
 
-[`back`](activity/back-event.md) and [`backcancel`](activity/backcancel-event.md), which mark the end of a back gesture, are ordinary [`Event`](event.md) objects and don't carry these fields.
+Completion (`back`) and cancellation (`backcancel`) dispatch plain [`Event`](event.md) instances.
 
-`backstart` and `backprogress` exist only from Android 14. Android 13 and earlier dispatch only `back`.
-
-`backstart` and `backprogress` dispatched by the runtime can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is the activity.
-
-## Examples
+## Example
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
   activity.handlesBack = true;
-  activity.addEventListener('backstart', (ev) => {
-    console.log('Start', ev.swipeEdge, ev.progress, ev.touchX, ev.touchY);
+  activity.addEventListener('backprogress', (ev) => {
+    console.log(ev.swipeEdge, ev.progress, ev.touchX, ev.touchY);
   });
-  activity.addEventListener('back', () => console.log('Back'));
 });
 ```
 
-**Effect**: On a Pixel 6 (Android 17):
-
-- When the back button is pressed, the console prints `Start none 0 null null` and then `Back`.
-- When you swipe inward from the left edge of the screen far enough and let go, the console first prints `Start left …` followed by the finger's position (in dp), and finally `Back`.
-
 ## Corresponding Android API
 
-AndroidX's `BackEventCompat`, the parameter of `OnBackPressedCallback.handleOnBackStarted(backEvent)` and `handleOnBackProgressed(backEvent)`. Differences from Java: the unit of `touchX` and `touchY` is dp, not pixels; when Java's `swipeEdge` is `EDGE_NONE`, `touchX` and `touchY` here are `null`; and `swipeEdge` is a string, not an integer constant.
+`androidx.activity.BackEventCompat`. Coordinates `touchX` and `touchY` are in native `px` (`null` when not touch-driven), and `swipeEdge` is a string enum.
 
 ## See also
 
-- [Handle the back button and the back gesture](../guides/back.md)
-- [`handlesBack`](activity/handlesback.md)
-- [`backstart`](activity/backstart-event.md), [`backprogress`](activity/backprogress-event.md)
+- [`Activity`](activity.md): `handlesBack` and back events
+- [Handling Back and back gestures](../guides/back.md)
+- [Units](units.md): native `px`

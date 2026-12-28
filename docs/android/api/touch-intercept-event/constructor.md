@@ -27,7 +27,7 @@ new TouchInterceptEvent(type, { motionEvent, cancelable })
 
 **`options.cancelable`**
 
-布尔值，可选，默认 `false`。运行时派发 [`touchintercept`](../view-group/touchintercept-event.md) 时设成 `true`。
+布尔值，可选，默认 `false`。运行时派发 [`touchintercept`](../view-group.md#事件) 时设成 `true`。
 
 ### 返回值
 
@@ -44,12 +44,14 @@ new TouchInterceptEvent(type, { motionEvent, cancelable })
 ## 示例
 
 ```js
-const box = new LinearLayout();
-box.addEventListener('touchintercept', (e) => {
-  console.log(e.motionEvent === touch, e.cancelable);
+application.addEventListener('activitycreate', (e) => {
+  const box = new LinearLayout(e.activity);
+  const touch = new MotionEvent('touchstart', { pointers: [{ x: 10, y: 10 }], actionIndex: 0 });
+  box.addEventListener('touchintercept', (ev) => {
+    console.log(ev.motionEvent === touch, ev.cancelable);
+  });
+  box.dispatchEvent(new TouchInterceptEvent('touchintercept', { motionEvent: touch, cancelable: true }));
 });
-const touch = new MotionEvent('touchstart', { pointers: [{ x: 10, y: 10 }], actionIndex: 0 });
-box.dispatchEvent(new TouchInterceptEvent('touchintercept', { motionEvent: touch, cancelable: true }));
 ```
 
 **结果**：控制台输出 `true true`。`dispatchEvent()` 只调用 JS 里的监听器，不会让原生容器拦截手势。

@@ -31,7 +31,7 @@ Choose by how much the notification matters to the user: what the user is waitin
 Writing anything other than these five names in the constructor throws `TypeError`:
 
 ```
-TypeError: Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high
+TypeError: Failed to construct 'NotificationChannel': init.importance: invalid value "max"
 ```
 
 ## Examples

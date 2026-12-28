@@ -13,7 +13,7 @@ status: partial
 - [`ValueAnimator`](value-animator.md): computes a series of numbers or colors over a period of time. Read the current value in the `update` event and decide for yourself what to do with it.
 - [`ObjectAnimator`](object-animator.md): changes one property of one view over a period of time.
 
-Once built, an animator can be played many times, and each completed play dispatches an `end`, so its ending is signaled by an event. For an animation that plays once and only changes view properties, use [`view.animate()`](view/animate.md), which returns a `Promise`.
+Once built, an animator can be played many times, and each completed play dispatches an `end`, so its ending is signaled by an event. For an animation that plays once and only changes view properties, use [`view.animate()`](view.md#instance-methods), which returns a `Promise`.
 
 An animator has nothing to do with activities: once created it can be read, written and played, and there is no free or attached state. Only an `ObjectAnimator` requires its target view to be in an activity before it can start playing.
 
@@ -98,5 +98,5 @@ Callbacks that take parameters in Java, such as `onAnimationEnd(Animator animati
 ## See also
 
 - [`ValueAnimator`](value-animator.md), [`ObjectAnimator`](object-animator.md): the two subclasses you can create
-- [`View.animate()`](view/animate.md): a view animation that plays once, returning a `Promise`
+- [`View.animate()`](view.md#instance-methods): a view animation that plays once, returning a `Promise`
 - [Making views move](../guides/animation.md)

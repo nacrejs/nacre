@@ -5,22 +5,29 @@ native: android.text.style.BackgroundColorSpan
 
 # `BackgroundColorSpan`
 
-**`BackgroundColorSpan`** sets the background highlight color behind a range inside [`SpannableStringBuilder`](spannable-string-builder.md).
+**`BackgroundColorSpan`** sets the background highlight color for a range in [`SpannableStringBuilder`](spannable-string-builder.md).
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new BackgroundColorSpan(color)`
+```js
+new BackgroundColorSpan(color)
+```
 
-`color` must be a valid CSS color string; invalid strings throw `TypeError`.
+- `color`: 32-bit ARGB integer color (see [`Color`](color.md)).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `color` <small>read-only</small> | Color string passed to the constructor |
+| `color` <small>read-only</small> | 32-bit ARGB integer color |
 
 ## Corresponding Android API
 
 `android.text.style.BackgroundColorSpan`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`Color`](color.md)

@@ -10,15 +10,15 @@ status: partial
 
 自动填充服务是用户在系统设置里选的一个程序，比如密码管理器。它记住用户填过的账号、密码、地址、信用卡，用户点进一个输入框时给出候选，选了就替用户填上；一次填写完成后，它提示用户把新填的内容存下来。
 
-用户点进页面上一个服务要看的输入框时，系统自己开始一次填写，把页面上的表单交给服务。每个输入框里该填什么，用视图的 [`autofillHints`](view/autofillhints.md) 告诉服务；服务看不看一个视图，由视图的 [`importantForAutofill`](view/importantforautofill.md) 决定。
+用户点进页面上一个服务要看的输入框时，系统自己开始一次填写，把页面上的表单交给服务。每个输入框里该填什么，用视图的 [`autofillHints`](view.md) 告诉服务；服务看不看一个视图，由视图的 [`importantForAutofill`](view.md) 决定。
 
-每个页面有一个，从页面的 [`autofillManager`](activity/autofillmanager.md) 拿到。
+每个页面有一个，从页面的 [`autofillManager`](activity.md) 拿到。
 
 **继承关系**：`AutofillManager` 不继承别的类。
 
 ## 构造函数
 
-不能用 `new` 创建。`new AutofillManager()` 抛 `TypeError: Illegal constructor: AutofillManager is created by the system, not by new`。用页面的 [`autofillManager`](activity/autofillmanager.md)，同一个页面每次读到的是同一个对象。
+不能用 `new` 创建。`new AutofillManager()` 抛 `TypeError: Illegal constructor: AutofillManager is created by the system, not by new`。用页面的 [`autofillManager`](activity.md)，同一个页面每次读到的是同一个对象。
 
 ## 实例属性
 
@@ -28,7 +28,7 @@ status: partial
 | [`hasEnabledAutofillServices`](autofill-manager/hasenabledautofillservices.md) <small>只读</small> | 这个 App 自己是不是用户选的自动填充服务 |
 | [`isAutofillSupported`](autofill-manager/isautofillsupported.md) <small>只读</small> | 这台手机支不支持自动填充 |
 
-三个值都没有变化事件：Android 不通知它们变了。用户可能在系统设置里改，回到 App 时页面派发 [`resume`](activity/resume-event.md)，在那里再读一次。
+三个值都没有变化事件：Android 不通知它们变了。用户可能在系统设置里改，回到 App 时页面派发 [`resume`](activity.md)，在那里再读一次。
 
 ## 实例方法
 
@@ -63,23 +63,23 @@ status: partial
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const form = new LinearLayout();
+  const form = new LinearLayout(activity);
   form.orientation = 'vertical';
 
-  const account = new EditText();
+  const account = new EditText(activity);
   account.hint = '邮箱';
-  account.inputType = 'email';
-  account.isMultiline = false;
+  account.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+  account.setSingleLine(true);
   account.autofillHints = ['emailAddress', 'username'];
 
-  const password = new EditText();
+  const password = new EditText(activity);
   password.hint = '密码';
-  password.inputType = 'password';
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const submit = new TextView();
+  const submit = new TextView(activity);
   submit.text = '登录';
-  submit.textSize = 18;
+  submit.setTextSize(0, 36);
   submit.addEventListener('click', async () => {
     const response = await fetch('https://example.com/login', {
       method: 'POST',
@@ -94,7 +94,7 @@ application.addEventListener('activitycreate', (e) => {
   form.addView(account);
   form.addView(password);
   form.addView(submit);
-  activity.contentView = form;
+  activity.setContentView(form);
 });
 ```
 
@@ -110,14 +110,14 @@ application.addEventListener('activitycreate', (e) => {
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const fill = new TextView();
+  const fill = new TextView(activity);
   fill.text = '从密码管理器填写';
   fill.addEventListener('click', () => {
     activity.autofillManager.requestAutofill(password);
@@ -125,7 +125,7 @@ application.addEventListener('activitycreate', (e) => {
 
   page.addView(password);
   page.addView(fill);
-  activity.contentView = page;
+  activity.setContentView(page);
 
   activity.addEventListener('resume', () => {
     fill.visibility = activity.autofillManager.isEnabled ? 'visible' : 'gone';
@@ -157,7 +157,7 @@ Java 的 `AUTOFILL_HINT_*`、`IMPORTANT_FOR_AUTOFILL_*` 常量在这里写成字
 ## 参见
 
 - [`Activity`](activity.md)：`autofillManager` 挂在它上面
-- [`autofillHints`](view/autofillhints.md)：一个视图里该填什么
-- [`importantForAutofill`](view/importantforautofill.md)：服务看不看一个视图
+- [`autofillHints`](view.md)：一个视图里该填什么
+- [`importantForAutofill`](view.md)：服务看不看一个视图
 - [`EditText`](edit-text.md)：输入框
-- [做一个输入框](../guides/text-input.md#做一个表单)
+- [做一个输入框](../guides/text-input.md#动作键与表单跳转)

@@ -45,7 +45,7 @@ It is not a view method; it can be called at any time, with no need to wait for 
 - Too few arguments: `getRecommendedTimeoutMillis: 2 arguments required, but only 1 present`.
 - `originalTimeout` doesn't convert to a finite number: `getRecommendedTimeoutMillis: originalTimeout: expected a finite number, got NaN`.
 - `uiContentFlags` is not an array: `getRecommendedTimeoutMillis: uiContentFlags must be an array of content names, got "text"`.
-- The array has an unrecognized name: `getRecommendedTimeoutMillis has no value "images"; expected one of: icons / text / controls`.
+- The array has an unrecognized name: `getRecommendedTimeoutMillis: invalid value "images"`.
 
 **`RangeError`**
 

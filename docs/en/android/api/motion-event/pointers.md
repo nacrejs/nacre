@@ -13,14 +13,14 @@ A frozen array in which each item is a finger:
 
 | Field | Description |
 | --- | --- |
-| `id` | The finger's id, 0 to 31. The id of the same finger doesn't change from press to lift |
-| `x`, `y` | The position relative to the top-left corner of the view, in dp, possibly fractional |
-| `screenX`, `screenY` | The position relative to the top-left corner of the screen, in dp |
+| `id` | The finger's id, usually starting at 0. The id of the same finger doesn't change from press to lift |
+| `x`, `y` | The position relative to the top-left corner of the view, in `px`, possibly fractional |
+| `screenX`, `screenY` | The position relative to the top-left corner of the screen, in `px` |
 | `pressure` | How hard it presses, usually between 0 and 1, but it can exceed 1 |
 | `size` | The contact area, a ratio between 0 and 1 converted by the device |
-| `touchMajor`, `touchMinor` | The major and minor axes of the ellipse where the finger touches the screen, in dp |
-| `toolMajor`, `toolMinor` | The major and minor axes of the ellipse of the touch tool itself, in dp |
-| `orientation` | The orientation of the ellipse, in degrees, between -180 and 180 |
+| `touchMajor`, `touchMinor` | The major and minor axes of the ellipse where the finger touches the screen, in `px` |
+| `toolMajor`, `toolMinor` | The major and minor axes of the ellipse of the touch tool itself, in `px` |
+| `orientation` | The orientation of the ellipse, in radians (matching Android's `getOrientation()`) |
 | `toolType` | What is touching, see the table below |
 
 The values of `toolType`:
@@ -40,25 +40,26 @@ The values of `toolType`:
 - The index of the same finger may differ between two consecutive events (after another finger lifts). To recognize the same finger, compare `id`, not the index.
 - When created with [`new MotionEvent()`](constructor.md), each item is validated, filled with defaults, and frozen; without `pointers` it is `[]`.
 
-On a Pixel 6 (Android 17), a tap at the exact center of a 411.4 × 44.6 dp view read an `x` of 205.7 and a `y` of 22.1; for a finger sliding across 300 pixels, both `x` and `screenX` traveled 114.29 dp (on this phone 1 dp is 2.625 pixels).
-
 ## Examples
 
 ```js
-const pad = new TextView();
-pad.text = 'Press me';
-pad.addEventListener('touchstart', (e) => {
-  for (const p of e.pointers) {
-    console.log(p.id, p.x.toFixed(1), p.y.toFixed(1), p.screenX.toFixed(1), p.screenY.toFixed(1), p.toolType);
-  }
+application.addEventListener('activitycreate', (e) => {
+  const pad = new TextView(e.activity);
+  pad.text = 'Press me';
+  pad.addEventListener('touchstart', (ev) => {
+    for (const p of ev.pointers) {
+      console.log(p.id, p.x.toFixed(1), p.y.toFixed(1), p.screenX.toFixed(1), p.screenY.toFixed(1), p.toolType);
+    }
+  });
+  e.activity.setContentView(pad);
 });
 ```
 
-**Effect**: After `pad` is put in an activity, pressing down with one finger prints one line in the console: `0`, the position relative to `pad`, the position relative to the screen, `finger`. The `screenY` relative to the screen is larger than `y` by the part above `pad`.
+**Effect**: After `pad` is put in an activity, pressing down with one finger prints one line in the console: `0`, the `px` position relative to `pad`, the `px` position relative to the screen, `finger`. The `screenY` relative to the screen is larger than `y` by the part above `pad`.
 
 ## Corresponding Android API
 
-`MotionEvent.getPointerCount()` and the index-based `getPointerId(i)`, `getX(i)`, `getY(i)`, `getRawX(i)`, `getRawY(i)`, `getPressure(i)`, `getSize(i)`, `getTouchMajor(i)`, `getTouchMinor(i)`, `getToolMajor(i)`, `getToolMinor(i)`, `getOrientation(i)`, `getToolType(i)`. Lengths are converted from pixels to dp and `orientation` from radians to degrees; `toolType` is a string with the `TOOL_TYPE_` prefix removed: `TOOL_TYPE_FINGER` is written `'finger'`.
+`MotionEvent.getPointerCount()` and the index-based `getPointerId(i)`, `getX(i)`, `getY(i)`, `getRawX(i)`, `getRawY(i)`, `getPressure(i)`, `getSize(i)`, `getTouchMajor(i)`, `getTouchMinor(i)`, `getToolMajor(i)`, `getToolMinor(i)`, `getOrientation(i)`, `getToolType(i)`. Lengths stay in native pixels (`px`) and `orientation` stays in radians; `toolType` is a string with the `TOOL_TYPE_` prefix removed: `TOOL_TYPE_FINGER` is written `'finger'`.
 
 ## See also
 

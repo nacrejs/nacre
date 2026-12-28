@@ -6,7 +6,7 @@ status: partial
 
 # `LocationManager`
 
-**`LocationManager`** 表示系统的定位服务：从手机的定位来源取位置，在 App 要的时候持续送来新的位置，还管着系统的「位置信息」开关。整个 App 只有一个，从 [`application.locationManager`](application/locationmanager.md) 拿到。
+**`LocationManager`** 表示系统的定位服务：从手机的定位来源取位置，在 App 要的时候持续送来新的位置，还管着系统的「位置信息」开关。整个 App 只有一个，从 [`application.locationManager`](application.md) 拿到。
 
 取到的位置是一个 [`ALocation`](a-location.md)：经纬度、精度、海拔、速度、方向，以及定位的时刻。
 
@@ -20,7 +20,7 @@ status: partial
 
 ## 构造函数
 
-不能用 `new` 创建。`new LocationManager()` 抛 `TypeError`，信息是 `Illegal constructor: LocationManager is created by the system, not by new`。用 [`application.locationManager`](application/locationmanager.md)，每次读到的是同一个对象。
+不能用 `new` 创建。`new LocationManager()` 抛 `TypeError`，信息是 `Illegal constructor: LocationManager is created by the system, not by new`。用 [`application.locationManager`](application.md)，每次读到的是同一个对象。
 
 ## 静态属性
 
@@ -79,7 +79,7 @@ status: partial
 
 ## 权限
 
-取位置要用户同意下面两个运行时权限中的一个。先在 `nacre.config.json` 的 `permissions` 里声明（见[配置 App](../guides/project-config.md#声明权限)），再用 [`activity.requestPermissions()`](activity/requestpermissions.md) 向用户申请：
+取位置要用户同意下面两个运行时权限中的一个。先在 `nacre.config.json` 的 `permissions` 里声明（见[配置 App](../guides/project-config.md#声明权限)），再用 [`activity.requestPermissions()`](activity.md) 向用户申请：
 
 | 权限 | 能拿到什么 |
 | --- | --- |

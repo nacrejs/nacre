@@ -6,36 +6,37 @@ status: partial
 
 # `OpenURLEvent`
 
-**`OpenURLEvent`** is the event object of the [`openurl`](application/openurl-event.md) event on `application`: a link opened this app. It carries the address of the link, [`url`](open-url-event/url.md), and the activity that received it, [`activity`](open-url-event/activity.md).
+**`OpenURLEvent`** is the event object for [`application`](application.md)'s `openurl` event, dispatched when a URL opens the app and carrying [`url`](#instance-properties) and [`activity`](#instance-properties).
 
 **Inheritance**: [`Event`](event.md) → `OpenURLEvent`
 
 ## Constructor
 
-[`OpenURLEvent()`](open-url-event/constructor.md)
+```js
+new OpenURLEvent(type, init)
+```
 
-Creates an event object yourself, to dispatch with `dispatchEvent()` and simulate an open in a test. `activity` is required.
+- `type`: `string`.
+- `init`: `{ url?: string, activity: Activity, cancelable?: boolean }`. `activity` is required (throws `TypeError` if omitted or not an [`Activity`](activity.md)); `url` defaults to `''`.
 
 ## Instance properties
 
-It also inherits the properties of [`Event`](event.md).
+Also inherits properties from [`Event`](event.md).
 
 | Property | Description |
 | --- | --- |
-| [`url`](open-url-event/url.md) <small>read-only</small> | The full address the system gave, as is |
-| [`activity`](open-url-event/activity.md) <small>read-only</small> | The activity that received the link |
+| `url` <small>read-only</small> | The full URL string that opened the app |
+| `activity` <small>read-only</small> | The [`Activity`](activity.md) that received the link |
 
-The properties are on the prototype, not on the event object itself: `Object.keys(event)` and `{ ...event }` don't get them; read them directly.
+## Events using this class
 
-## Which events are this class
-
-| Object | Event |
+| Target | Events |
 | --- | --- |
-| [`Application`](application.md) | [`openurl`](application/openurl-event.md) |
+| [`Application`](application.md) | `openurl` |
 
-An `openurl` dispatched by the runtime can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is `application`.
+System-dispatched `openurl` events have `cancelable: false` and `target === application`.
 
-## Examples
+## Example
 
 ```js
 application.addEventListener('openurl', (e) => {
@@ -43,14 +44,11 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is open and gets opened by `myapp://orders/42`, the console prints `true myapp://orders/42 true`.
-
 ## Corresponding Android API
 
-The `Intent` that opens the activity: `url` is the string of `intent.getData()`, and `activity` is the activity that received this `Intent` (the activity whose `getIntent()` it is, or the activity on which `onNewIntent()` is called).
+`intent.getDataString()` from `android.content.Intent` and the receiving `Activity`.
 
 ## See also
 
-- [`openurl`](application/openurl-event.md)
-- [Handle links that open the app](../guides/open-links.md)
-- [`openURL()`](application/openurl.md): the other way around, opening a URL from this app
+- [`Application`](application.md): `openurl` and `openURL()`
+- [Handling links that open the app](../guides/open-links.md)

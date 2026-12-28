@@ -12,24 +12,27 @@ The read-only **`clip`** property is the content the view received: a [`ClipData
 A `ClipData`: a description ([`description`](../clip-data/description.md)) plus one or more items ([`items`](../clip-data/items.md)), each with three members `text`, `htmlText` and `uri`.
 
 - Read-only. Assigning to it throws `TypeError`.
-- Every read on the same event object returns the same `ClipData`. [`remaining`](remaining.md) also starts as this object.
+- Every read on the same event object returns the same `ClipData`. When dispatched by the runtime, [`remaining`](remaining.md) also starts as this object.
 - When the user pastes text, it is the content on the clipboard: when `pasted` is pasted, `clip.items[0].text` is `'pasted'`.
-- When the keyboard sends an image or the user drags a file in, the `uri` of an item is a `content://` address, and the content has to be read with [`application.contentResolver`](../application/contentresolver.md); `description.mimeTypes` is the type of the content, such as `['image/gif']`.
-- Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the content is the same as what was passed in, but it isn't the same object.
+- When the keyboard sends an image or the user drags a file in, the `uri` of an item is a `content://` address, and the content has to be read with [`application.contentResolver`](../application.md#instance-properties); `description.mimeTypes` is the type of the content, such as `['image/gif']`.
+- Dispatched by [`performReceiveContent()`](../view.md#instance-methods): the content is the same as what was passed in, but it isn't the same object.
 - Created with [`new`](constructor.md): the `ClipData` that was given.
 
 ## Examples
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['text/*'];
-  field.addEventListener('receivecontent', (e) => {
-    for (const item of e.clip.items) {
-      console.log(item.text, item.uri);
-    }
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['text/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      for (const item of ev.clip.items) {
+        console.log(item.text, item.uri);
+      }
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **Effect**: After the text field is put in an activity, when the user pastes `pasted` into it, the console prints `pasted null`, and `pasted` is inserted in the text field.

@@ -28,14 +28,14 @@ Inherits [`getInterpolation()`](base-interpolator/getinterpolation.md) from [`Ba
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const field = new TextView();
+  const field = new TextView(e.activity);
   field.text = 'Wrong password';
-  e.activity.contentView = field;
+  e.activity.setContentView(field);
 
   const shake = new ObjectAnimator({
     target: field,
     propertyName: 'translationX',
-    values: [0, 12],
+    values: [0, 24],
     duration: 400,
     interpolator: new CycleInterpolator(3),
   });
@@ -43,7 +43,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: After the activity appears, "Wrong password" shakes left and right 3 times, each time 12 dp away from its position, and finally returns to its position.
+**Effect**: After the activity appears, "Wrong password" shakes left and right 3 times, each time 24 px away from its position, and finally returns to its position.
 
 ## Corresponding Android API
 

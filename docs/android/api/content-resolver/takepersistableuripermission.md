@@ -20,7 +20,7 @@ takePersistableUriPermission(uri, options)
 
 **`uri`**
 
-要保留授权的地址，字符串，比如 [`pickVisualMedia()`](../activity/pickvisualmedia.md) 兑现的地址。先按字符串转换（`String()`）。
+要保留授权的地址，字符串，比如 [`pickVisualMedia()`](../activity.md) 兑现的地址。先按字符串转换（`String()`）。
 
 **`options`** <small>可选</small>
 
@@ -110,6 +110,6 @@ keepOwnImage();
 
 - [`releasePersistableUriPermission()`](releasepersistableuripermission.md)：放掉保留的授权
 - [`persistedUriPermissions`](persisteduripermissions.md)：保留着哪些授权
-- [`pickVisualMedia()`](../activity/pickvisualmedia.md)：让用户选照片，得到地址
+- [`pickVisualMedia()`](../activity.md)：让用户选照片，得到地址
 - [让用户选照片，把图片存进相册](../../guides/photos.md)
 - [`ContentResolver`](../content-resolver.md)

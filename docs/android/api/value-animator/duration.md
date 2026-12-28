@@ -11,17 +11,17 @@ native: "android.animation.ValueAnimator#setDuration"
 
 数，0 或更大。
 
-- 可读：是。读回的是写进去的数。
+- 可读：是。读回的是写进去的数（四舍五入到整毫秒）。
 - 可写：是。随时能写，animator 不需要放进页面。
 - 默认值：`300`。
 - 有重复时，每一遍都用这么久。不包括 [`startDelay`](startdelay.md)。
-- 实际的时长还要乘以系统的动画时长缩放 [`application.animatorDurationScale`](../application/animatordurationscale.md)。缩放是 0 时动画一开始就结束。
-- 交给系统时四舍五入到整毫秒，读回的还是写进去的数。
+- 实际的时长还要乘以系统的动画时长缩放 [`application.animatorDurationScale`](../application.md#实例属性)。缩放是 0 时动画一开始就结束。
+- 交给系统时四舍五入到整毫秒。
 - 播放中写的新值在下一次播放时生效。
 
 ### 写错时
 
-- 负数：抛 `RangeError`：`duration: expected a number not less than 0, got -1`。
+- 负数：抛 `RangeError`：`duration: expected a non-negative number, got -1`。
 - 不是有限的数（`'long'`、`NaN`、`Infinity`）：抛 `TypeError`，比如 `duration: expected a finite number, got "long"`。
 - 抛了之后值不变。字符串里的数照常转换：`'250'` 得到 250。
 

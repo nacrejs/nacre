@@ -10,15 +10,15 @@ status: partial
 
 An autofill service is a program the user picks in the system settings, such as a password manager. It remembers the accounts, passwords, addresses, and credit cards the user has entered; when the user taps into a text field it offers suggestions, and when the user picks one it fills it in for them. When a fill is completed, it offers to save what the user newly entered.
 
-When the user taps into a text field on the activity that the service looks at, the system starts a fill by itself and hands the form on the activity to the service. Tell the service what each text field holds with the view's [`autofillHints`](view/autofillhints.md); whether the service looks at a view is decided by the view's [`importantForAutofill`](view/importantforautofill.md).
+When the user taps into a text field on the activity that the service looks at, the system starts a fill by itself and hands the form on the activity to the service. Tell the service what each text field holds with the view's [`autofillHints`](view.md); whether the service looks at a view is decided by the view's [`importantForAutofill`](view.md).
 
-Each activity has one, which you get from the activity's [`autofillManager`](activity/autofillmanager.md).
+Each activity has one, which you get from the activity's [`autofillManager`](activity.md).
 
 **Inheritance**: `AutofillManager` doesn't inherit from any other class.
 
 ## Constructor
 
-Can't be created with `new`. `new AutofillManager()` throws `TypeError: Illegal constructor: AutofillManager is created by the system, not by new`. Use the activity's [`autofillManager`](activity/autofillmanager.md); for the same activity every read gives the same object.
+Can't be created with `new`. `new AutofillManager()` throws `TypeError: Illegal constructor: AutofillManager is created by the system, not by new`. Use the activity's [`autofillManager`](activity.md); for the same activity every read gives the same object.
 
 ## Instance properties
 
@@ -28,7 +28,7 @@ Can't be created with `new`. `new AutofillManager()` throws `TypeError: Illegal 
 | [`hasEnabledAutofillServices`](autofill-manager/hasenabledautofillservices.md) <small>read-only</small> | Whether this app itself is the autofill service the user picked |
 | [`isAutofillSupported`](autofill-manager/isautofillsupported.md) <small>read-only</small> | Whether this phone supports autofill |
 
-None of the three values has a change event: Android doesn't announce that they changed. The user may change them in the system settings; when they come back to the app the activity dispatches [`resume`](activity/resume-event.md), so read them again there.
+None of the three values has a change event: Android doesn't announce that they changed. The user may change them in the system settings; when they come back to the app the activity dispatches [`resume`](activity.md), so read them again there.
 
 ## Instance methods
 
@@ -63,23 +63,23 @@ Starting from a blank app. The email field and the password field tell the servi
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const form = new LinearLayout();
+  const form = new LinearLayout(activity);
   form.orientation = 'vertical';
 
-  const account = new EditText();
+  const account = new EditText(activity);
   account.hint = 'Email';
-  account.inputType = 'email';
-  account.isMultiline = false;
+  account.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+  account.setSingleLine(true);
   account.autofillHints = ['emailAddress', 'username'];
 
-  const password = new EditText();
+  const password = new EditText(activity);
   password.hint = 'Password';
-  password.inputType = 'password';
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const submit = new TextView();
+  const submit = new TextView(activity);
   submit.text = 'Sign in';
-  submit.textSize = 18;
+  submit.setTextSize(0, 36);
   submit.addEventListener('click', async () => {
     const response = await fetch('https://example.com/login', {
       method: 'POST',
@@ -94,7 +94,7 @@ application.addEventListener('activitycreate', (e) => {
   form.addView(account);
   form.addView(password);
   form.addView(submit);
-  activity.contentView = form;
+  activity.setContentView(form);
 });
 ```
 
@@ -110,14 +110,14 @@ While autofill is on, show "Fill from password manager" below the password field
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const fill = new TextView();
+  const fill = new TextView(activity);
   fill.text = 'Fill from password manager';
   fill.addEventListener('click', () => {
     activity.autofillManager.requestAutofill(password);
@@ -125,7 +125,7 @@ application.addEventListener('activitycreate', (e) => {
 
   page.addView(password);
   page.addView(fill);
-  activity.contentView = page;
+  activity.setContentView(page);
 
   activity.addEventListener('resume', () => {
     fill.visibility = activity.autofillManager.isEnabled ? 'visible' : 'gone';
@@ -157,7 +157,7 @@ Java's `AUTOFILL_HINT_*` and `IMPORTANT_FOR_AUTOFILL_*` constants are written as
 ## See also
 
 - [`Activity`](activity.md): `autofillManager` hangs off it
-- [`autofillHints`](view/autofillhints.md): what a view holds
-- [`importantForAutofill`](view/importantforautofill.md): whether the service looks at a view
+- [`autofillHints`](view.md): what a view holds
+- [`importantForAutofill`](view.md): whether the service looks at a view
 - [`EditText`](edit-text.md): text fields
-- [Build a text field](../guides/text-input.md#build-a-form)
+- [Build a text field](../guides/text-input.md#ime-action-keys)

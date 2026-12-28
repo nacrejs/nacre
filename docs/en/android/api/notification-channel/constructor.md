@@ -42,7 +42,7 @@ Optional. Whether the app's icon on the home screen may show a dot for this kind
 
 **`init.lightColor`**
 
-Optional. The notification light's color, a [color](../colors.md) string such as `'#00ff00'`. When not given, or given as `null`, it is `null`: no light. See [`lightColor`](lightcolor.md).
+Optional. The notification light's color, a 32-bit ARGB integer such as `Color.RED`. When not given, or given as `null`, it is `null`: no light. See [`lightColor`](lightcolor.md).
 
 **`init.vibrationPattern`**
 
@@ -65,8 +65,8 @@ A new `NotificationChannel`, frozen. Every property reads back what was written 
 - `id` not given: `Failed to construct 'NotificationChannel': init.id is required`. The same when `name` isn't given, with `id` replaced by `name`. This is also the error when the argument is `null` or `undefined`.
 - `id` is an empty string: `Failed to construct 'NotificationChannel': init.id is empty`. The same for `name`.
 - `importance` not given: `Failed to construct 'NotificationChannel': init.importance is required`
-- `importance` isn't one of the five names: `Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high`
-- `lightColor` isn't a valid color: `Failed to construct 'NotificationChannel': init.lightColor: "#GGG" is not a valid color`
+- `importance` isn't one of the five names: `Failed to construct 'NotificationChannel': init.importance: invalid value "max"`
+- `lightColor` isn't a finite number: `Failed to construct 'NotificationChannel': init.lightColor must be a finite ARGB color integer, got "#GGG"`
 - `vibrationPattern` isn't an array: `Failed to construct 'NotificationChannel': init.vibrationPattern must be an array of durations, got 100`
 - `vibrationPattern` has an item that can't be converted to a finite number: `Failed to construct 'NotificationChannel': init.vibrationPattern: expected a finite number, got "x"`
 - `sound` is an empty string: `Failed to construct 'NotificationChannel': init.sound is empty`
@@ -111,7 +111,7 @@ try {
 }
 ```
 
-**Result**: The console prints `TypeError Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high`.
+**Result**: The console prints `TypeError Failed to construct 'NotificationChannel': init.importance: invalid value "max"`.
 
 ## Corresponding Android API
 

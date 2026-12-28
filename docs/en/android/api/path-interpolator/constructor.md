@@ -31,18 +31,15 @@ A new `PathInterpolator`.
 
 ### Exceptions
 
-Every error message starts with `Failed to construct 'PathInterpolator': `; only the second half is written below.
-
 **`TypeError`**
 
-- No argument is passed: `1 argument required, but only 0 present.`
-- The argument is not an object, for example four numbers passed the Java way: `parameter 1 is not of type 'object'.`
-- A member is missing: for example `required member y2 is undefined.`
-- A member is not a finite number: for example `x1: expected a finite number, got "x"`.
+- No argument is passed: `Failed to construct 'PathInterpolator': 1 argument required, but only 0 present.`
+- The argument is not an object, for example four numbers passed the Java way: `Failed to construct 'PathInterpolator': parameter 1 is not of type 'object'.`
+- A member is missing or not a finite number: for example `x1: expected a finite number, got "x"`.
 
 **`RangeError`**
 
-- `x1` or `x2` is not between 0 and 1: for example `x1: expected a number between 0 and 1, got 2`.
+- `x1` or `x2` is not between 0 and 1: `PathInterpolator: x1 and x2 must be between 0 and 1`.
 
 ## Examples
 

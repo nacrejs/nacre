@@ -1,41 +1,41 @@
-# Handling the back button and the back gesture
+# Handling Back and back gestures
 
-This guide covers how to let JS take over the back button and the back gesture: going back one level in the app's own stack of pages made from views, and animating along with the back gesture as it follows the finger. It uses the [`handlesBack`](../api/activity/handlesback.md) property of [`Activity`](../api/activity.md) and the four events [`back`](../api/activity/back-event.md), [`backstart`](../api/activity/backstart-event.md), [`backprogress`](../api/activity/backprogress-event.md) and [`backcancel`](../api/activity/backcancel-event.md); the event object for the gesture is [`BackEvent`](../api/back-event.md).
+This guide explains how to intercept Back button presses and back gestures in JS: popping your own in-app view stack and animating alongside predictive back gestures. It uses `handlesBack`, `back`, `backstart`, `backprogress`, and `backcancel` on [`Activity`](../api/activity.md), together with [`BackEvent`](../api/back-event.md).
 
-The user has two ways to go back: pressing the back button (the button in three-button navigation), or using the back gesture (swiping inward from the left or right edge of the screen). "Back" below includes both.
+Users trigger Back either by pressing the Back button or by swiping inward from the left or right screen edge. Both are referred to as "Back" below.
 
-## Recommended approach
+## Recommended practices
 
-- **Set `handlesBack` to `true` when there is something to go back to, and back to `false` when there isn't.** The system needs to know who handles a back before the user starts it, and can't wait for JS to answer on the spot. So every time the page stack changes (one level pushed, one level popped, an overlay opened or closed), set `handlesBack` right immediately.
-- **Go back one level in `back`.** `back` means the user completed a back: released the gesture, or pressed the back button.
-- **When animating along with the gesture, move in `backprogress`, and finish in `back` and `backcancel`.** Pressing the back button doesn't dispatch `backprogress`, so the finishing in `back` must be able to start from any position.
-- **After going back to the home page, set `handlesBack` back to `false`.** From then on back is handled by the system, and the user can leave the app with back.
+- **Set `handlesBack = true` whenever there is something to pop, and `false` otherwise.** Android needs to know who owns Back before the gesture begins, so keep `handlesBack` in sync whenever your view stack or overlay state changes.
+- **Pop a layer in `back`.** `back` fires when the user completes Back (releasing a committed swipe or pressing the Back button).
+- **For predictive back animations, update in `backprogress` and finish in `back` / `backcancel`.** Button presses do not emit `backprogress`, so your `back` handler must animate cleanly from any position.
+- **Reset `handlesBack = false` at the home screen** so the system can leave or close the app on the next Back.
 
-## A first example
+## First example
 
-Starting from an empty app: tapping the home page pushes a detail page, and back returns to the home page.
+Starting from an empty app: tapping the home screen pushes a detail view, and Back pops it.
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new FrameLayout();
+  const dp = (n) => Math.round(n * activity.density);
 
-  const home = new TextView();
-  home.text = 'Home: tap to open the details';
-  home.textSize = 20;
-  home.paddingTop = 80;
-  home.paddingStart = 24;
-  home.layout = { width: 'matchParent', height: 'matchParent' };
-  root.addView(home);
+  const root = new FrameLayout(activity);
+
+  const home = new TextView(activity);
+  home.text = 'Home: tap to open detail';
+  home.setTextSize(0, dp(20));
+  home.setPadding(dp(24), dp(80), dp(24), 0);
+  home.isClickable = true;
+  root.addView(home, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
   /** @type {View[]} */
   const stack = [];
 
   /** @param {View} page */
   function push(page) {
-    page.layout = { width: 'matchParent', height: 'matchParent' };
-    page.background = new ColorDrawable('#ffffff');
-    root.addView(page);
+    page.background = new ColorDrawable(Color.WHITE);
+    root.addView(page, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
     stack.push(page);
     activity.handlesBack = true;
   }
@@ -47,101 +47,100 @@ application.addEventListener('activitycreate', (e) => {
   }
 
   home.addEventListener('click', () => {
-    const detail = new TextView();
-    detail.text = 'Details: press back to return to the home page';
-    detail.textSize = 20;
-    detail.paddingTop = 80;
-    detail.paddingStart = 24;
+    const detail = new TextView(activity);
+    detail.text = 'Detail: press Back to return';
+    detail.setTextSize(0, dp(20));
+    detail.setPadding(dp(24), dp(80), dp(24), 0);
     push(detail);
   });
 
   activity.addEventListener('back', pop);
-  activity.contentView = root;
+  activity.setContentView(root);
 });
 ```
 
 **Effect**
 
-- Tapping the home page puts the detail page on top of it.
-- Pressing the back button or using the back gesture on the detail page removes it and returns to the home page. The app doesn't exit, and the activity stays in the foreground.
-- Going back again on the home page, `handlesBack` is already `false` and the system handles it: the activity is closed, or the app moves to the background, see [When back isn't handled](#when-back-isnt-handled) below.
+- Tapping Home overlays the detail view on top.
+- Pressing Back or swiping Back removes the detail view and returns to Home while staying in the foreground.
+- Pressing Back again on Home lets the system handle it because `handlesBack` is `false`.
 
-## Which events come with a back
+## Events dispatched during Back
 
-While `handlesBack` is `true`, the activity dispatches these events in order; while it is `false`, it dispatches none of them. Measured on a Pixel 6 (Android 17):
+When `handlesBack` is `true`, the activity dispatches these events (none are dispatched when `handlesBack` is `false`):
 
-| What the user did | Events |
+| User action | Events |
 | --- | --- |
-| Pressed the back button | `backstart`, `back`. No `backprogress` in between |
-| Swiped inward from the edge, released | `backstart`, some `backprogress`, `back` |
-| Swiped inward from the edge, swiped back to the edge and released | Starts with `backstart` and ends with `backcancel`, no `back` |
+| Press Back button | `backstart`, `back` (Android 14+); no `backprogress` |
+| Swipe inward from an edge and release | `backstart`, zero or more `backprogress`, `back` (Android 14+) |
+| Swipe inward, then slide back to edge and release | `backstart`, zero or more `backprogress`, `backcancel` (Android 14+) |
 
-The event object of `backstart` and `backprogress` is [`BackEvent`](../api/back-event.md):
+`backstart` and `backprogress` deliver [`BackEvent`](../api/back-event.md):
 
 | Field | Meaning |
 | --- | --- |
-| [`progress`](../api/back-event/progress.md) | How far the gesture has gone, 0 to 1 |
-| [`touchX`](../api/back-event/touchx.md), [`touchY`](../api/back-event/touchy.md) | The position of the finger in the window, in dp. There is no finger when the back button is pressed, and it is `null` |
-| [`swipeEdge`](../api/back-event/swipeedge.md) | The edge the gesture swiped in from: `'left'`, `'right'`; `'none'` when the back button is pressed |
+| `progress` | Gesture progress from 0 to 1 |
+| `touchX`, `touchY` | Finger position in the window in **native `px`**, or `null` when triggered by the Back button |
+| `swipeEdge` | Edge where the gesture began: `'left'`, `'right'`, or `'none'` |
 
-`back` and `backcancel` are plain [`Event`](../api/event.md)s and carry no fields.
+`back` and `backcancel` are plain [`Event`](../api/event.md) objects.
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
   activity.handlesBack = true;
-  activity.addEventListener('backstart', (e) => {
-    console.log('back started', e.swipeEdge, e.touchX, e.touchY);
+  activity.addEventListener('backstart', (ev) => {
+    console.log('back start', ev.swipeEdge, ev.touchX, ev.touchY);
   });
-  activity.addEventListener('back', () => console.log('back completed'));
-  activity.addEventListener('backcancel', () => console.log('back abandoned'));
+  activity.addEventListener('back', () => console.log('back complete'));
+  activity.addEventListener('backcancel', () => console.log('back canceled'));
 });
 ```
 
 **Effect**
 
-- Pressing the back button: prints `back started none null null`, then `back completed`.
-- Swiping inward from the left edge and releasing: prints `back started left` plus the finger's position (in dp), then `back completed`. On a Pixel 6, with the finger starting the swipe at half the screen height, `touchY` is about 457.
-- Swiping out and then back to the edge and releasing: prints `back started left …`, then `back abandoned`.
+- Back button press logs `back start none null null` followed by `back complete`.
+- Left-edge swipe and release logs `back start left` with native `px` coordinates followed by `back complete`.
+- Sliding back to the edge logs `back start left …` followed by `back canceled`.
 
-A few things to note:
+Key points:
 
-- These events can't be canceled. Whether this back is handled is decided by the value of `handlesBack` before the user starts the back.
-- The callback runs a little after the thing happened.
-- Android 13 and earlier have no `backstart`, `backprogress` or `backcancel`, and dispatch only `back`. The code must also go back one level correctly when it receives only `back`.
+- These events are not cancelable; ownership is decided beforehand by `handlesBack`.
+- Android 13 and earlier only dispatch `back` without `backstart`, `backprogress`, or `backcancel`, so your `back` handler should always work on its own.
 
-## Animating along with the back gesture
+## Animating with a back gesture
 
-While the user swipes inward from the edge, let the top layer move outward with the finger, slide away on release, and slide back on abandon:
+Translate the top view during `backprogress`, animate off-screen on `back`, and animate back to `0` on `backcancel`:
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new FrameLayout();
+  const dp = (n) => Math.round(n * activity.density);
+  const root = new FrameLayout(activity);
 
-  const home = new TextView();
+  const home = new TextView(activity);
   home.text = 'Home';
-  home.paddingTop = 80;
-  home.layout = { width: 'matchParent', height: 'matchParent' };
-  const detail = new TextView();
-  detail.text = 'Details: swipe right from the left edge';
-  detail.paddingTop = 80;
-  detail.background = new ColorDrawable('#ffffff');
-  detail.layout = { width: 'matchParent', height: 'matchParent' };
-  root.addView(home);
-  root.addView(detail);
-  activity.contentView = root;
+  home.setPadding(dp(24), dp(80), dp(24), 0);
+  root.addView(home, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+
+  const detail = new TextView(activity);
+  detail.text = 'Detail: swipe right from left edge';
+  detail.setPadding(dp(24), dp(80), dp(24), 0);
+  detail.background = new ColorDrawable(Color.WHITE);
+  root.addView(detail, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+
+  activity.setContentView(root);
   activity.handlesBack = true;
 
-  activity.addEventListener('backprogress', (e) => {
-    // The detail page moves right as far as the gesture has gone, at most 120 dp
-    detail.translationX = e.progress * 120;
+  activity.addEventListener('backprogress', (ev) => {
+    // Shift right by up to 120 dp converted to native px
+    detail.translationX = ev.progress * dp(120);
   });
   activity.addEventListener('backcancel', () => {
     detail.animate({ translationX: 0 }, { duration: 150 });
   });
   activity.addEventListener('back', async () => {
-    const width = detail.frame?.width ?? 400;
+    const width = detail.width > 0 ? detail.width : dp(400);
     await detail.animate({ translationX: width }, { duration: 200 });
     root.removeView(detail);
     activity.handlesBack = false;
@@ -151,33 +150,28 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- Swiping inward from the left edge, the detail page moves right with the finger, revealing the home page underneath.
-- Releasing: the detail page slides out past the right edge of the screen from where it is, and is then removed.
-- Swiping back to the edge and releasing: the detail page slides back to where it was.
-- Pressing the back button: there is no `backprogress`, and the detail page slides out directly from where it is.
+- Swiping inward shifts the detail view to the right, revealing Home underneath.
+- Releasing slides it off the right edge and removes it.
+- Sliding back to the edge animates it back to its resting position.
+- Pressing the Back button skips `backprogress` and slides it out cleanly from `0`.
 
-`progress` doesn't necessarily reach 1 on release: measured once on a Pixel 6, after swiping across and releasing, the back completed and the last `backprogress` had a `progress` of 0.435. So the animation in `back` starts from the current `translationX`; don't assume the previous frame has reached the end.
+## Closing overlays with Back
 
-## Closing an overlay with back while it is open
+Overlays such as dialogs and bottom sheets are built from views too. Set `handlesBack = true` while an overlay is open, close it in `back`, and restore `handlesBack` based on any remaining navigation stack; see [Building overlays and menus with views](overlays.md).
 
-Overlays such as dialogs and menus are also made from views. When you open an overlay, set `handlesBack` to `true`, close the overlay in `back`, and after closing it set `handlesBack` back according to the state of the page stack. For how to write it, see [Building dialogs and menus from views](overlays.md).
+## When JS does not intercept Back
 
-## When back isn't handled
+When `handlesBack` is `false` (the default), the system handles Back and no back events fire on the activity:
 
-When `handlesBack` is `false` (the default), the system handles back by its own rules, and the activity dispatches none of these four events:
+- If the activity finishes, `application` dispatches `activitydestroy`.
+- On Android 12+, pressing Back on the root launcher activity moves the app to the background without destroying the activity, dispatching `pause` and `stop`.
 
-- The activity is closed: it is destroyed, and [`activitydestroy`](../api/application/activitydestroy-event.md) is dispatched on `application`. On a Pixel 6 (Android 17), this is what pressing back does in an app launched from the command line.
-- From Android 12, when back is pressed on the first activity of an app opened from the home screen, the system moves the app to the background and the activity isn't destroyed; only `pause` and `stop` are dispatched.
-
-Both cases dispatch `pause` and `stop`, so save the data you need to keep when leaving in `pause`, not only in `activitydestroy`. See [Handling activities and their lifecycle](activities.md#saving-data-when-leaving-the-activity).
-
-After the activity is destroyed, `handlesBack` can still be read and written, but no longer has any effect.
+In both cases `pause` and `stop` fire, so persist unsaved state in `pause`; see [Handling activities and their lifecycle](activities.md#saving-data-when-leaving-an-activity).
 
 ## See also
 
-- [`handlesBack`](../api/activity/handlesback.md)
-- [`back`](../api/activity/back-event.md), [`backstart`](../api/activity/backstart-event.md), [`backprogress`](../api/activity/backprogress-event.md), [`backcancel`](../api/activity/backcancel-event.md)
-- [`BackEvent`](../api/back-event.md): the progress of the gesture, the position of the finger, the edge it swiped in from
-- [`animate()`](../api/view/animate.md): the animations on release and on abandon
-- [Handling activities and their lifecycle](activities.md): what happens after the activity is closed
-- [Building dialogs and menus from views](overlays.md)
+- [`Activity`](../api/activity.md): `handlesBack` and back events
+- [`BackEvent`](../api/back-event.md): gesture progress, native `px` coordinates, and `swipeEdge`
+- [Units](../api/units.md): native `px` and `activity.density`
+- [Handling activities and their lifecycle](activities.md)
+- [Building overlays and menus with views](overlays.md)

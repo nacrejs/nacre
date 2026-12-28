@@ -11,11 +11,10 @@ The read-only **`accessibilityFocusColor`** property is the color of the screen 
 
 ## Value
 
-A [color](../colors.md) string, lowercase `'#rrggbb'` or `'#rrggbbaa'`.
+A 32-bit ARGB integer (the same integer format accepted by `Color` and [`GradientDrawable.setStroke()`](../gradient-drawable.md)).
 
 - Readable: yes. Every read asks the system for the current value.
 - Writable: no. Assigning to it throws `TypeError`.
-- On a Pixel 6 (Android 17) it reads `'#39b500bf'`: green at 75% opacity.
 - The system doesn't announce changes to it, so there is no change event. Read it again when you need it.
 - The thickness of the box is [`accessibilityFocusStrokeWidth`](accessibilityfocusstrokewidth.md).
 
@@ -27,22 +26,21 @@ const box = new GradientDrawable();
 const color = manager.accessibilityFocusColor;
 const width = manager.accessibilityFocusStrokeWidth;
 if (color !== undefined && width !== undefined) {
-  box.strokeColor = color;
-  box.strokeWidth = width;
+  box.setStroke(width, color);
 }
 console.log(color);
 ```
 
 **Effect**
 
-- From Android 12, the border of `box` has the same color and thickness as the screen reader's focus box, and the console prints the color, for example `#39b500bf`.
+- From Android 12, the border of `box` has the same color and thickness as the screen reader's focus box, and the console prints the 32-bit ARGB integer.
 - On Android 11 `box` has no border, and the console prints `undefined`.
 
 ## Corresponding Android API
 
-`AccessibilityManager.getAccessibilityFocusColor()`, turned into a read-only property. Java gives an ARGB integer; here it is a color string.
+`AccessibilityManager.getAccessibilityFocusColor()`, turned into a read-only property. Matches Java by returning a 32-bit ARGB integer.
 
 ## See also
 
 - [`accessibilityFocusStrokeWidth`](accessibilityfocusstrokewidth.md): the thickness of the box
-- [Colors](../colors.md): how color strings are written
+- [`Color`](../color.md): constructing and inspecting ARGB color integers

@@ -28,9 +28,9 @@ animator.addEventListener('update', (event) => { })
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const label = new TextView();
-  label.textSize = 32;
-  e.activity.contentView = label;
+  const label = new TextView(e.activity);
+  label.setTextSize(0, 64);
+  e.activity.setContentView(label);
 
   const count = new ValueAnimator({ values: [0, 500], duration: 1500, interpolator: new LinearInterpolator() });
   count.addEventListener('update', () => {

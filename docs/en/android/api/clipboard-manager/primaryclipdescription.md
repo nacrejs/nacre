@@ -23,18 +23,21 @@ To decide whether to show a "Paste" button, reading it is enough: when it isn't 
 ### Show "Paste" only when the clipboard has text
 
 ```js
-const cm = application.clipboardManager;
-const paste = new TextView();
-paste.text = 'Paste';
+application.addEventListener('activitycreate', (e) => {
+  const cm = application.clipboardManager;
+  const paste = new TextView(e.activity);
+  paste.text = 'Paste';
 
-function update() {
-  const d = cm.primaryClipDescription;
-  const hasText = d !== null && (d.mimeTypes.includes('text/plain') || d.mimeTypes.includes('text/html'));
-  paste.visibility = hasText ? 'visible' : 'gone';
-}
+  function update() {
+    const d = cm.primaryClipDescription;
+    const hasText = d !== null && (d.mimeTypes.includes('text/plain') || d.mimeTypes.includes('text/html'));
+    paste.visibility = hasText ? 'visible' : 'gone';
+  }
 
-update();
-cm.addEventListener('primaryclipchange', update);
+  update();
+  cm.addEventListener('primaryclipchange', update);
+  e.activity.setContentView(paste);
+});
 ```
 
 **Effect**: "Paste" is shown while the clipboard has text; after the clipboard is cleared it takes up no space.

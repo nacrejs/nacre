@@ -8,7 +8,7 @@ status: partial
 
 **`ValueAnimator`** represents an animation that computes a series of values over a period of time: it changes from the first to the last value of [`values`](value-animator/values.md), computes the current value on each frame, and dispatches an [`update`](animator/update-event.md) each time. The values can be numbers or colors.
 
-It doesn't change anything directly. Read [`animatedValue`](value-animator/animatedvalue.md) in the `update` listener and decide for yourself what to do with it: change text, change a color, change the properties of several views. To change just one property of one view, its subclass [`ObjectAnimator`](object-animator.md) is simpler; to play once and only change view properties, use [`view.animate()`](view/animate.md).
+It doesn't change anything directly. Read [`animatedValue`](value-animator/animatedvalue.md) in the `update` listener and decide for yourself what to do with it: change text, change a color, change the properties of several views. To change just one property of one view, its subclass [`ObjectAnimator`](object-animator.md) is simpler; to play once and only change view properties, use [`view.animate()`](view.md#instance-methods).
 
 A `ValueAnimator` is created with options. Its settings (duration, delay, speed curve, repetition) are readable and writable properties, and what you read back is what you wrote; the readings during playback (current value, progress, whether it is playing) are provided by the system and are read-only. The same `ValueAnimator` can be played over and over, and both finishing and canceling dispatch [`end`](animator/end-event.md).
 
@@ -77,10 +77,10 @@ Starting from a blank app, once the activity appears, make an amount rise from 0
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const amount = new TextView();
-  amount.textSize = 40;
+  const amount = new TextView(e.activity);
+  amount.setTextSize(0, 80);
   amount.text = '0';
-  e.activity.contentView = amount;
+  e.activity.setContentView(amount);
 
   const count = new ValueAnimator({ values: [0, 1280], duration: 1000 });
   count.addEventListener('update', () => {
@@ -96,17 +96,21 @@ application.addEventListener('activitycreate', (e) => {
 ### Fading between two colors
 
 ```js
-const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
-const title = new TextView();
-title.text = 'Color fade';
-tint.addEventListener('update', () => {
-  const color = tint.animatedValue;
-  if (typeof color === 'string') title.textColor = color;
+application.addEventListener('activitycreate', (e) => {
+  const title = new TextView(e.activity);
+  title.text = 'Color fade';
+  e.activity.setContentView(title);
+
+  const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
+  tint.addEventListener('update', () => {
+    const color = tint.animatedValue;
+    if (typeof color === 'string') title.setTextColor(Color.parseColor(color));
+  });
+  tint.start();
 });
-tint.start();
 ```
 
-**Effect**: After `title` is put in an activity, the text color fades from blue to magenta over 0.8 seconds.
+**Effect**: After the activity appears, the text color fades from blue to magenta over 0.8 seconds.
 
 ## Corresponding Android API
 
@@ -120,7 +124,7 @@ tint.start();
 | `animator.setRepeatMode(ValueAnimator.REVERSE)` | `animator.repeatMode = 'reverse'` |
 | `animator.getAnimatedValue()` | `animator.animatedValue` |
 | `animator.setCurrentPlayTime(150)` | `animator.currentPlayTime = 150` |
-| `ValueAnimator.getDurationScale()` | [`application.animatorDurationScale`](application/animatordurationscale.md) |
+| `ValueAnimator.getDurationScale()` | [`application.animatorDurationScale`](application.md#instance-properties) |
 
 ## See also
 

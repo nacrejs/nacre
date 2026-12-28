@@ -10,7 +10,7 @@ status: partial
 
 帧是屏幕的一次刷新。屏幕每秒刷新固定的次数，每次刷新之前系统先处理这一帧要改的东西，再把画面画出来。一次 `requestAnimationFrame()` 只执行一次回调；要每一帧都执行，在回调里再请求下一帧。这样逐帧改视图的属性，改动的次数和屏幕刷新的次数一样。
 
-只是把视图的属性在一段时间里从一个值变到另一个值，用 [`view.animate()`](view/animate.md)；要算一串值、在每一帧读它，用 [`ValueAnimator`](value-animator.md)；要按自己的规则逐帧计算（跟着时间算位置、做物理模拟），用这两个函数。怎么选见指南[让视图动起来](../guides/animation.md)。
+只是把视图的属性在一段时间里从一个值变到另一个值，用 [`view.animate()`](view.md#实例方法)；要算一串值、在每一帧读它，用 [`ValueAnimator`](value-animator.md)；要按自己的规则逐帧计算（跟着时间算位置、做物理模拟），用这两个函数。怎么选见指南[让视图动起来](../guides/animation.md)。
 
 ## 函数
 
@@ -73,27 +73,27 @@ cancelAnimationFrame(handle)
 - 回调里再请求的，排到再下一帧，拿到的 `time` 更晚。
 - 一个回调抛了异常，同一帧别的回调照样执行。这个异常按没被捕获的异常处理，见[运行时怎么工作](how-it-works.md#写错了会怎样)。
 - 一帧正在执行回调时取消一个还没轮到的回调，它就不再执行。
-- `time` 不晚于回调真正开始执行的那一刻：在回调里读 `performance.now()`，比 `time` 大。在 Pixel 6（Android 17）上两者相差不到 100 毫秒。
-- 两帧之间隔多久由屏幕的刷新率决定。在 Pixel 6（Android 17，屏幕 90 Hz）上，连续 30 帧的平均间隔是 11.07 毫秒。
-- 系统的动画时长缩放（[`application.animatorDurationScale`](application/animatordurationscale.md)）不影响它：缩放是 0 时回调照样每一帧执行。
+- `time` 不晚于回调真正开始执行的那一刻：在回调里读 `performance.now()`，比 `time` 大。
+- 两帧之间隔多久由屏幕的刷新率决定。
+- 系统的动画时长缩放（[`application.animatorDurationScale`](application.md#实例属性)）不影响它：缩放是 0 时回调照样每一帧执行。
 - App 在后台时系统不画帧，回调等到 App 回到前台再执行。
 
 ## 示例
 
 ### 让文字跟着时间移动
 
-从空白 App 开始，让一行字在 2 秒里向右移动 200 dp。
+从空白 App 开始，让一行字在 2 秒里向右移动 200 px。
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const root = new LinearLayout();
+  const root = new LinearLayout(e.activity);
   root.orientation = 'vertical';
-  root.paddingTop = 120;
-  const dot = new TextView();
+  root.setPadding(0, 120, 0, 0);
+  const dot = new TextView(e.activity);
   dot.text = '移动的字';
-  dot.textSize = 20;
+  dot.setTextSize(0, 48);
   root.addView(dot);
-  e.activity.contentView = root;
+  e.activity.setContentView(root);
 
   let start = -1;
   /** @param {number} time */
@@ -109,7 +109,7 @@ application.addEventListener('activitycreate', (e) => {
 
 **效果**
 
-- 页面出现后，「移动的字」匀速向右移动，2 秒后停在原位置右边 200 dp 处。
+- 页面出现后，「移动的字」匀速向右移动，2 秒后停在原位置右边 200 px 处。
 - 位置按时间算，不按帧数算：某一帧来晚了，下一帧直接画到该在的位置。
 
 ### 停下
@@ -146,7 +146,7 @@ setTimeout(() => {
 ## 参见
 
 - [让视图动起来](../guides/animation.md)：`animate()`、`ValueAnimator` 和逐帧动画怎么选
-- [`View.animate()`](view/animate.md)：把视图的属性动到给定的值
+- [`View.animate()`](view.md#实例方法)：把视图的属性动到给定的值
 - [`ValueAnimator`](value-animator.md)：在一段时间里算出一串值
 - [`performance`](performance.md)：`performance.now()`
-- [单位](units.md#时间毫秒)
+- [单位](units.md#时间毫秒与纳秒)

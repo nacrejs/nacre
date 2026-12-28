@@ -8,7 +8,7 @@ status: partial
 
 **`SharedPreferences`** represents the app's local storage: a set of key-value pairs where the key is a string and the value is a string, number, boolean, array or plain object. Values are kept on the phone and can still be read after the app's process ends and starts again. It is for user settings and small amounts of state, such as the theme, the last page opened, or the launch count.
 
-There is only one `SharedPreferences` in an app, and you get it from [`application.storage`](application/storage.md). It does not depend on an activity, so you can use it at the top level of `main.js`.
+There is only one `SharedPreferences` in an app, and you get it from [`application.storage`](application.md). It does not depend on an activity, so you can use it at the top level of `main.js`.
 
 Reading and writing are both synchronous: [`get()`](shared-preferences/get.md) returns the value directly, and when [`set()`](shared-preferences/set.md) returns the new value is already in effect, so reading right after it gives the new value. The system writes to the phone's storage in the background, and your code does not wait for it.
 
@@ -18,7 +18,7 @@ Files and large chunks of data belong in [`application.fileSystem`](file-system.
 
 ## Constructor
 
-It cannot be created with `new`: `new SharedPreferences()` throws a `TypeError` with the message `Illegal constructor: SharedPreferences is created by the system, not by new`. The only instance comes from [`application.storage`](application/storage.md).
+It cannot be created with `new`: `new SharedPreferences()` throws a `TypeError` with the message `Illegal constructor: SharedPreferences is created by the system, not by new`. The only instance comes from [`application.storage`](application.md).
 
 ## Instance methods
 
@@ -112,6 +112,6 @@ Values are all encoded as JSON text and stored with `putString` in a file of the
 ## See also
 
 - [Save user settings](../guides/save-settings.md): choosing between the two kinds of storage, defaults, storing objects and times, listening for changes
-- [`application.storage`](application/storage.md): where to get it
+- [`application.storage`](application.md): where to get it
 - [`FileSystem`](file-system.md): files and large chunks of data go there
 - [`SharedPreferencesChangeEvent`](shared-preferences-change-event.md): the event object of the `change` event

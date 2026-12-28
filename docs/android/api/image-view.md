@@ -1,150 +1,68 @@
 ---
 type: reference
 native: android.widget.ImageView
-status: partial
 ---
 
 # `ImageView`
 
-**`ImageView`** 表示屏幕上显示一张图的视图。显示的内容是一个 [`Drawable`](drawable.md)：解码出来的图包在 [`BitmapDrawable`](bitmap-drawable.md) 里，动图是 [`AnimatedImageDrawable`](animated-image-drawable.md)，纯色、渐变这类外观也可以。
+**`ImageView`** 表示在屏幕上显示图片或任意 [`Drawable`](drawable.md) 的视图。尺寸属性单位为原生像素（px）。
 
-`ImageView` 不读文件，也不解码。图片文件先用 [`AImageDecoder`](a-image-decoder.md) 解码，再写进 [`drawable`](image-view/drawable.md)。图和视图的宽高比不一样时怎么放进去，由 [`scaleType`](image-view/scaletype.md) 决定。
+**继承关系**：[`EventTarget`](event-target.md) → [`View`](view.md) → `ImageView`
 
-`ImageView` 自己的属性全部是[状态](native-classes.md#四类成员)：视图自由时就能写，写进去的值原样读回。它没有自己的页面值、方法和事件。长度的单位是 [dp](units.md)。
-
-**继承关系**：`EventTarget` → [`View`](view.md) → `ImageView`
-
-怎么读图片文件、让图片铺满或放进视图、播放动图，见指南[显示图片](../guides/images.md)。
+怎么解码图片文件并放进 `ImageView`，见指南[显示图片](../guides/images.md)。
 
 ## 构造函数
 
-[`ImageView()`](image-view/constructor.md)
+```js
+new ImageView(activity)
+```
 
-创建一个自由的 `ImageView`，什么都不显示。
+- `activity`：[`Activity`](activity.md) 实例。
 
 ## 实例属性
 
-还继承 [`View`](view.md) 的属性。`ImageView` 常用的继承属性是 [`layout`](view/layout.md)（定宽高）、`paddingTop` 等四个内边距、[`background`](view/background.md)、[`alpha`](view/alpha.md)。
-
-显示什么：
+还继承 [`View`](view.md) 的属性，例如 `layoutParams`、`background`、`alpha`。
 
 | 属性 | 说明 |
 | --- | --- |
-| [`drawable`](image-view/drawable.md) | 显示的内容，任何 `Drawable` |
-
-怎么放进视图：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`scaleType`](image-view/scaletype.md) | 图和视图比例不一样时怎么缩放、对齐 |
-| [`adjustViewBounds`](image-view/adjustviewbounds.md) | 视图的大小是否按图的宽高比调整 |
-| [`maxWidth`](image-view/maxwidth.md) | 按图的比例调整大小时，宽最多多少 dp |
-| [`maxHeight`](image-view/maxheight.md) | 按图的比例调整大小时，高最多多少 dp |
-| [`cropToPadding`](image-view/croptopadding.md) | 图是否只画在内边距以内 |
-
-颜色和透明度：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`imageAlpha`](image-view/imagealpha.md) | 图的不透明度，0 到 1 |
-| [`colorFilter`](image-view/colorfilter.md) | 用一种颜色给图上色 |
-
-按基线和文字对齐：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`baseline`](image-view/baseline.md) | 图的基线到顶边多少 dp，`null` 是没有基线 |
-| [`baselineAlignBottom`](image-view/baselinealignbottom.md) | 把底边当成基线 |
+| `drawable` | 当前显示的 [`Drawable`](drawable.md) 或 `null` |
+| `scaleType` | 缩放与对齐模式（`ImageViewScaleType`）：`'center'`、`'centerCrop'`、`'centerInside'`、`'fitCenter'`（默认）、`'fitEnd'`、`'fitStart'`、`'fitXy'`、`'matrix'` |
+| `adjustViewBounds` | 是否按图片宽高比调整视图边界（注意：在 Android 原生实现里，把 `adjustViewBounds` 设为 `true` 会把 `scaleType` 重置为 `'fitCenter'`，若两者都要改请先设 `adjustViewBounds` 再设 `scaleType`） |
+| `maxWidth` | 启用 `adjustViewBounds` 时的最大宽度，px |
+| `maxHeight` | 启用 `adjustViewBounds` 时的最大高度，px |
+| `cropToPadding` | 是否将绘制裁在内边距范围内，默认 `false` |
+| `imageAlpha` | 图片自身透明度，整数 `0..255` |
+| `imageTintList` | 图片着色 [`ColorStateList`](color-state-list.md) 或 `null` |
 
 ## 实例方法
 
-`ImageView` 没有自己的方法。继承 [`View`](view.md) 的方法，比如 [`measure()`](view/measure.md)、[`animate()`](view/animate.md)。
+还继承 [`View`](view.md) 的方法。
 
-## 事件
-
-`ImageView` 没有自己的事件。常用的是继承自 [`View`](view.md) 的这几个：
-
-| 事件 | 什么时候派发 |
+| 方法 | 说明 |
 | --- | --- |
-| [`click`](view/click-event.md) | 用户点了这张图 |
-| [`layoutchange`](view/layoutchange-event.md) | 位置或大小变了，比如换了一张大小不同的图之后 |
-
-## 视图的大小和图的大小
-
-`ImageView` 的宽高是 `'wrapContent'` 时，视图的大小由图决定，图上一个像素占多大由 [`Bitmap`](bitmap.md) 的 [`density`](bitmap/density.md) 决定：
-
-- `density` 是 `null`（[`AImageDecoder.decodeBitmap()`](a-image-decoder/decodebitmap.md) 解出来的图是这样）：图上一个像素是屏幕上一个像素。在 Pixel 6 上 1 dp 是 2.625 个像素，40 像素宽的图排出来是 15.24 dp。
-- `density` 是 160：图上一个像素是 1 dp。
-
-宽高写成固定的 dp 时，视图的大小和图无关，图按 `scaleType` 放进视图。
+| `setImageBitmap(bitmap)` | 显示 [`Bitmap`](bitmap.md)（传 `null` 清空） |
+| `setImageDrawable(drawable)` | 显示 [`Drawable`](drawable.md)（传 `null` 清空） |
 
 ## 示例
 
-### 显示项目里的一张图
-
-从空白 App 开始，在页面顶上显示 `assets/images/cover.jpg`，撑满宽度、高 200 dp。
-
 ```js
-application.addEventListener('activitycreate', async (e) => {
-  const activity = e.activity;
-  const root = new LinearLayout();
-  root.orientation = 'vertical';
-
-  const cover = new ImageView();
-  cover.layout = { width: 'matchParent', height: 200 };
-  cover.scaleType = 'centerCrop';
-  root.addView(cover);
-  activity.contentView = root;
-
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    root.paddingTop = insets.systemBars.top;
-  });
-
-  // 文件在项目的 assets/images/cover.jpg
-  const bitmap = await AImageDecoder.decodeBitmap('images/cover.jpg');
-  cover.drawable = new BitmapDrawable(bitmap);
-});
+const img = new ImageView(activity);
+img.adjustViewBounds = true;
+img.scaleType = 'centerCrop';
+img.imageAlpha = 200;
+img.imageTintList = ColorStateList.valueOf(Color.CYAN);
+img.setImageBitmap(bitmap);
 ```
-
-**效果**
-
-- 页面一出来，状态栏下面是一块 200 dp 高的空白。
-- 解码完成后图出现在这块地方，保持宽高比放大到铺满，多出的部分裁掉。
-
-### 给图标上色
-
-```js
-const icon = new ImageView();
-icon.layout = { width: 24, height: 24 };
-icon.colorFilter = { color: '#3366cc' };
-console.log(icon.colorFilter?.mode);
-```
-
-**结果**：控制台输出 `srcAtop`。`icon` 放进页面、显示一个图标之后，图标不透明的部分画成蓝色。
 
 ## 对应的 Android API
 
-| Java | JS |
-| --- | --- |
-| `new ImageView(context)` | `new ImageView()` |
-| `iv.setImageDrawable(d)` / `getDrawable()` | `iv.drawable = d` / `iv.drawable` |
-| `iv.setImageBitmap(bitmap)` | `iv.drawable = new BitmapDrawable(bitmap)` |
-| `iv.setScaleType(ImageView.ScaleType.CENTER_CROP)` | `iv.scaleType = 'centerCrop'` |
-| `iv.setAdjustViewBounds(true)` | `iv.adjustViewBounds = true` |
-| `iv.setMaxWidth(px)` | `iv.maxWidth = 120`（dp） |
-| `iv.setImageAlpha(128)` | `iv.imageAlpha = 0.5` |
-| `iv.setColorFilter(Color.BLUE)` | `iv.colorFilter = { color: '#0000ff' }` |
-| `iv.setColorFilter(color, PorterDuff.Mode.MULTIPLY)` | `iv.colorFilter = { color, mode: 'multiply' }` |
-| `iv.clearColorFilter()` | `iv.colorFilter = null` |
-| `iv.setBaseline(px)` / `iv.setBaseline(-1)` | `iv.baseline = 8`（dp） / `iv.baseline = null` |
-| `iv.setBaselineAlignBottom(true)` | `iv.baselineAlignBottom = true` |
+`android.widget.ImageView`。
 
 ## 参见
 
-- [显示图片](../guides/images.md)：读图片文件、缩放、动图、从网络下载的图
-- [`AImageDecoder`](a-image-decoder.md)：把图片文件解码成 `Bitmap` 或 `Drawable`
-- [`BitmapDrawable`](bitmap-drawable.md)：把 `Bitmap` 包成能显示的 `Drawable`
-- [`AnimatedImageDrawable`](animated-image-drawable.md)：动图
-- [`View`](view.md)：宽高、内边距、点击事件
+- [`View`](view.md)
+- [`Drawable`](drawable.md)
+- [`Bitmap`](bitmap.md)
+- [`AImageDecoder`](a-image-decoder.md)
+- [`ColorStateList`](color-state-list.md)
+- [显示图片](../guides/images.md)

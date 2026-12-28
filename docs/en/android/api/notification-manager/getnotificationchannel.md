@@ -25,7 +25,7 @@ A [`NotificationChannel`](../notification-channel.md), or `null`.
 
 - `null` when there is no channel with this `id`: it was never created, or it has been deleted.
 - Each property is the current value in the system, not the value written when the channel was created. What the user changed in the system settings (for example, turning off the sound, or turning off the whole channel) reads as changed.
-- [`lightColor`](../notification-channel/lightcolor.md) reads the color the system stored, written as lowercase `'#rrggbb'`, or `'#rrggbbaa'` with transparency; it isn't necessarily the same string written when the channel was created: written as `'#F00'`, it reads as `'#ff0000'`.
+- [`lightColor`](../notification-channel/lightcolor.md) reads the 32-bit ARGB color integer stored by the system (or `null`).
 - [`vibrationPattern`](../notification-channel/vibrationpattern.md) reads `[]` for the system's default vibration, and `null` for no vibration.
 - Each call returns a new object. When the channel's settings change, an object you already have isn't updated; call it again.
 

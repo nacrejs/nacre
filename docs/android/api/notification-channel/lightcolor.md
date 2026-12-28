@@ -9,35 +9,35 @@ native: "android.app.NotificationChannel#getLightColor"
 
 ## 值
 
-一个[颜色](../colors.md)字符串，或者 `null`。
+一个 32 位 ARGB 颜色整数（例如 `Color.GREEN`），或者 `null`。
 
-- 可读：是。读回构造时写的字符串，原样：写 `'#F00'` 读回 `'#F00'`。
+- 可读：是。读回构造时写的 32 位整数值。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：不亮灯。
-- [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统保存的颜色，写成小写的 `'#rrggbb'`，带透明度时 `'#rrggbbaa'`：建的时候写 `'#F00'`，读到 `'#ff0000'`。
+- [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) 读到的是系统保存的颜色整数（或 `null`）。
 - 很多手机没有通知灯，设了也看不到。
 
 ### 写错时
 
-构造时写的不是合法的颜色，抛 `TypeError`：
+构造时写的不是有限数字，抛 `TypeError`：
 
 ```
-TypeError: Failed to construct 'NotificationChannel': init.lightColor: "#GGG" is not a valid color
+TypeError: Failed to construct 'NotificationChannel': init.lightColor must be a finite ARGB color integer, got "#GGG"
 ```
 
 ## 示例
 
 ```js
-const channel = new NotificationChannel({ id: 'chat', name: '聊天消息', importance: 'high', lightColor: '#00ff00' });
-console.log(channel.lightColor);
+const channel = new NotificationChannel({ id: 'chat', name: '聊天消息', importance: 'high', lightColor: Color.GREEN });
+console.log(channel.lightColor === Color.GREEN);
 ```
 
-**结果**：控制台输出 `#00ff00`。
+**结果**：控制台输出 `true`。
 
 ## 对应的 Android API
 
-`NotificationChannel.enableLights(boolean)` 和 `setLightColor(int)` 合成这一个值：`null` 是 `enableLights(false)`，一个颜色是 `enableLights(true)` 加 `setLightColor()`。读是 `shouldShowLights()` 和 `getLightColor()`。Java 的颜色是 ARGB 整数，这里是 CSS 写法的字符串，见[颜色](../colors.md)。
+`NotificationChannel.enableLights(boolean)` 和 `setLightColor(int)` 合成这一个值：`null` 是 `enableLights(false)`，传入整数是 `enableLights(true)` 加 `setLightColor()`。读是 `shouldShowLights()` 和 `getLightColor()`。
 
 ## 参见
 
-- [颜色](../colors.md)：能写哪些颜色
+- [`Color`](../color.md)：预定义的颜色整数常量

@@ -20,7 +20,7 @@ Each member of options is also a property with the same name; see the property p
 
 **`options.values`**
 
-Required. The values it passes through in order: at least one, all numbers or all [color](../colors.md) strings. See [`values`](values.md).
+Required. The values it passes through in order: at least one, all numbers or all CSS color strings. See [`values`](values.md).
 
 **`options.duration`**
 
@@ -54,20 +54,19 @@ All members are checked before creation, and one wrong member throws, so you nev
 
 - No argument: `1 argument required, but only 0 present.`
 - The argument is not an object: `parameter 1 is not of type 'object'.`
-- No `values`: `required member values is undefined.`
-- `values` is not an array: `values: expected an array, got 5`.
-- `values` mixes numbers and strings: `values: values must be all numbers or all colors`.
-- `values` contains a number that is not finite: `values: expected a finite number, got NaN`.
-- `values` contains an invalid color: `values: "nope" is not a valid color`.
+- `values` is missing or not an array: `values must be an array`.
+- `values` mixes numbers and strings, or contains a number that is not finite: `values[0] must be a finite number` (the index matches the offending element).
+- `values` contains an invalid color: `values: invalid CSS color "nope"`.
 - `duration` or `startDelay` is not a finite number: for example `duration: expected a finite number, got "long"`.
-- `interpolator` is not an interpolator: `interpolator: expected a BaseInterpolator, got Object`.
-- `repeatCount` is `NaN` or can't be converted to a number: `repeatCount: expected a number, got "infinite"`.
+- `interpolator` is not an interpolator: `interpolator: expected a BaseInterpolator or null, got Object`.
+- `repeatCount` is `NaN` or can't be converted to a number: `repeatCount: expected a non-negative integer or Infinity`.
 - `repeatMode` is wrong: `repeatMode has no value "pingpong"; expected one of: restart / reverse`.
 
 **`RangeError`**
 
-- `values` is an empty array: `values: at least 1 value is required, got 0`.
-- `duration`, `startDelay` or `repeatCount` is negative: for example `duration: expected a number not less than 0, got -1`.
+- `values` is an empty array: `values must not be empty`.
+- `duration` or `startDelay` is negative: for example `duration: expected a non-negative number, got -1`.
+- `repeatCount` is negative: `repeatCount: expected a non-negative integer or Infinity`.
 
 ## Examples
 
@@ -91,7 +90,7 @@ try {
 }
 ```
 
-**Result**: The console prints `RangeError: Failed to construct 'ValueAnimator': values: at least 1 value is required, got 0`.
+**Result**: The console prints `RangeError: Failed to construct 'ValueAnimator': values must not be empty`.
 
 ## Corresponding Android API
 

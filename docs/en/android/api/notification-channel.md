@@ -78,7 +78,7 @@ console.log(manager.getNotificationChannel('promotions')?.importance);
 | `new NotificationChannel(id, name, importance)` | `new NotificationChannel({ id, name, importance })` |
 | `channel.setDescription(text)` | `description: text` |
 | `channel.setShowBadge(b)` | `showBadge: b` |
-| `channel.enableLights(true)` plus `setLightColor(color)` | `lightColor: '#rrggbb'` |
+| `channel.enableLights(true)` plus `setLightColor(color)` | `lightColor: Color.RED` (32-bit ARGB integer) |
 | `channel.enableLights(false)` | `lightColor: null` (the default) |
 | `channel.enableVibration(true)` plus `setVibrationPattern(pattern)` | `vibrationPattern: [...]` |
 | `channel.enableVibration(true)` without a pattern | `vibrationPattern: []` |

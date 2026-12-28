@@ -13,7 +13,7 @@ A number, a string, or `null`.
 
 - Readable: yes. Each read is the system's value at that moment.
 - Writable: no. Assigning to it throws `TypeError`.
-- A numeric animation reads a number; a color animation reads a color string in the form `'#rrggbb'` or `'#rrggbbaa'` (lowercase letters, and without the last two digits when opaque).
+- A numeric animation reads a number; a color animation reads a lowercase `'#rrggbb'` string when opaque, or `'rgba(r, g, b, alpha)'` when translucent.
 - It is `null` when no value has been computed yet.
 - Read in an [`update`](../animator/update-event.md) listener during playback, it gives this frame's value.
 - After it finishes it stays at the last value; when canceled with [`cancel()`](../animator/cancel.md) it stays at the value of the moment of cancellation.

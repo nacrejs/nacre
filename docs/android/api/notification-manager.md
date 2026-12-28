@@ -6,15 +6,15 @@ status: partial
 
 # `NotificationManager`
 
-**`NotificationManager`** 表示系统里属于本 App 的通知：建通知渠道、发通知、取消通知、查看现在显示着哪几条。整个 App 只有一个，从 [`application.notificationManager`](application/notificationmanager.md) 拿到。
+**`NotificationManager`** 表示系统里属于本 App 的通知：建通知渠道、发通知、取消通知、查看现在显示着哪几条。整个 App 只有一个，从 [`application.notificationManager`](application.md) 拿到。
 
 通知是 App 在后台、甚至没有打开时也能告诉用户一件事的方式。一条通知显示在通知栏里：用户从屏幕顶端往下拉出来的那个列表；屏幕顶端的状态栏上同时出现它的小图标。用户点通知会打开 App，把它划掉它就不再显示。
 
 每条通知都属于一个**通知渠道**（[`NotificationChannel`](notification-channel.md)）：App 的一类通知，比如「订单」「聊天消息」。渠道决定这一类通知有多打扰人：出不出声、会不会在屏幕顶端弹出来。用户在系统设置里按渠道开关通知、改声音。发通知之前，先把它要发到的渠道建好。
 
-一条通知的内容是一个 [`ANotification`](a-notification.md)，用 [`notify()`](notification-manager/notify.md) 发出去。用户点了通知或者它上面的按钮，`application` 上派发 [`notificationclick`](application/notificationclick-event.md)；用户把它划掉，派发 [`notificationclose`](application/notificationclose-event.md)。
+一条通知的内容是一个 [`ANotification`](a-notification.md)，用 [`notify()`](notification-manager/notify.md) 发出去。用户点了通知或者它上面的按钮，`application` 上派发 [`notificationclick`](notification-manager.md)；用户把它划掉，派发 [`notificationclose`](notification-manager.md)。
 
-从 Android 13 起，发通知要用户同意运行时权限 `android.permission.POST_NOTIFICATIONS`：在 `nacre.config.json` 里声明，用 [`activity.requestPermissions()`](activity/requestpermissions.md) 申请。
+从 Android 13 起，发通知要用户同意运行时权限 `android.permission.POST_NOTIFICATIONS`：在 `nacre.config.json` 里声明，用 [`activity.requestPermissions()`](activity.md) 申请。
 
 **继承关系**：`EventTarget` → `NotificationManager`
 
@@ -22,7 +22,7 @@ status: partial
 
 ## 构造函数
 
-不能用 `new` 创建。`new NotificationManager()` 抛 `TypeError`。用 [`application.notificationManager`](application/notificationmanager.md)，每次读到的是同一个对象。
+不能用 `new` 创建。`new NotificationManager()` 抛 `TypeError`。用 [`application.notificationManager`](application.md)，每次读到的是同一个对象。
 
 ## 实例属性
 
@@ -56,8 +56,8 @@ status: partial
 | --- | --- |
 | [`notificationsenabledchange`](notification-manager/notificationsenabledchange-event.md) | 用户在系统设置里关掉或者打开了本 App 的通知 |
 | [`channelblockchange`](notification-manager/channelblockchange-event.md) | 用户在系统设置里关掉或者打开了一个渠道 |
-| [`notificationclick`](application/notificationclick-event.md)（在 `application` 上） | 用户点了一条通知或者通知上的按钮 |
-| [`notificationclose`](application/notificationclose-event.md)（在 `application` 上） | 用户划掉了一条通知 |
+| [`notificationclick`](notification-manager.md)（在 `application` 上） | 用户点了一条通知或者通知上的按钮 |
+| [`notificationclose`](notification-manager.md)（在 `application` 上） | 用户划掉了一条通知 |
 
 ## 通知的 id 和 tag
 
@@ -90,11 +90,10 @@ application.addEventListener('notificationclick', (e) => {
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = '发通知';
-  button.textSize = 24;
-  button.paddingTop = 80;
-  button.paddingStart = 24;
+  button.setTextSize(0, 48);
+  button.setPadding(24, 80, 24, 24);
   button.addEventListener('click', async () => {
     if (!manager.areNotificationsEnabled) {
       const result = await activity.requestPermissions([POST]);
@@ -110,7 +109,7 @@ application.addEventListener('activitycreate', (e) => {
       data: { order: 'A-1024' },
     }));
   });
-  activity.contentView = button;
+  activity.setContentView(button);
 });
 ```
 

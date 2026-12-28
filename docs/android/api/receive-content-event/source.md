@@ -13,7 +13,7 @@ native: "android.view.ContentInfo#getSource"
 
 | 取值 | 内容从哪来 |
 | --- | --- |
-| `'app'` | App 自己的代码调了 [`performReceiveContent()`](../view/performreceivecontent.md)，没给 `source` |
+| `'app'` | App 自己的代码调了 [`performReceiveContent()`](../view.md#实例方法)，没给 `source` |
 | `'clipboard'` | 用户粘贴了剪贴板上的内容 |
 | `'inputMethod'` | 键盘（输入法）发来的，比如用户在键盘里选了一张图片或 GIF |
 | `'dragAndDrop'` | 用户把内容拖到视图上放下 |
@@ -22,19 +22,22 @@ native: "android.view.ContentInfo#getSource"
 
 - 只读。给它赋值抛 `TypeError`。
 - 用户粘贴时是 `'clipboard'`。
-- [`performReceiveContent()`](../view/performreceivecontent.md) 派发的：是传进去的 `source`，没传是 `'app'`。
-- 用 [`new`](constructor.md) 创建的：是给的值。
+- [`performReceiveContent()`](../view.md#实例方法) 派发的：是传进去的 `source`，没传是 `'app'`。
+- 用 [`new`](constructor.md) 创建的：是给的值，没给是 `'app'`。
 
 ## 示例
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['text/*'];
-  field.addEventListener('receivecontent', (e) => {
-    if (e.source === 'clipboard') console.log('用户粘贴了');
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['text/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      if (ev.source === 'clipboard') console.log('用户粘贴了');
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **效果**：放进页面后，用户在输入框里粘贴，控制台输出 `用户粘贴了`。
@@ -46,4 +49,4 @@ if ('receiveContentMimeTypes' in View.prototype) {
 ## 参见
 
 - [`ReceiveContentEvent`](../receive-content-event.md)
-- [`performReceiveContent()`](../view/performreceivecontent.md)：自己交内容时给 `source`
+- [`performReceiveContent()`](../view.md#实例方法)：自己交内容时给 `source`

@@ -1,6 +1,6 @@
 # 用指纹、人脸或锁屏密码验证用户
 
-这一篇讲怎么在用户查看余额、付款这类敏感操作之前，确认拿着手机的是手机的主人：在配置里声明权限，先查能不能验证，弹出系统的验证对话框，以及用户取消了、验证不了时怎么办。用到 [`BiometricManager`](../api/biometric-manager.md)、[`BiometricPrompt`](../api/biometric-prompt.md) 和 [`BiometricHelpEvent`](../api/biometric-help-event.md)。
+这一篇讲怎么在用户查看余额、付款这类敏感操作之前，确认拿着手机的是手机的主人：在配置里声明权限，先查能不能验证，弹出系统的验证对话框，以及用户取消了、验证不了时怎么办。用到 [`BiometricManager`](../api/biometric-manager.md)（`application.biometricManager`）和 [`BiometricAuthHelpEvent`](../api/biometric-auth-help-event.md)。
 
 几个词：
 
@@ -14,9 +14,9 @@ App 拿不到指纹、人脸本身，只能知道用户通过了没有。
 
 - **先用 `canAuthenticate()` 查能不能用，再决定显不显示入口。** 手机没有录入指纹时，不显示「用指纹登录」，直接用 App 自己的密码登录。
 - **每次要用之前都查一次。** 用户随时可以录入、删除指纹，系统不通知 App。
-- **关掉按钮写成用户接下来能做的事。** 比如「用密码登录」，用户点了，App 转去自己的密码登录。
+- **取消按钮写成用户接下来能做的事。** 比如「用密码登录」，用户点了，App 转去自己的密码登录。
 - **付款这类敏感操作用 `'biometricStrong'`，可以加上 `'deviceCredential'`。** 允许锁屏密码时，没有录入指纹的用户也能验证。
-- **按 `cause.code` 处理拒绝，不按 `message`。** `message` 是系统给的原话，跟着手机的语言变。
+- **按 `err.name` 和 `err.code` 处理拒绝，不按 `err.message`。** `message` 可能跟着系统语言变化。
 
 ## 第一个例子
 
@@ -28,37 +28,39 @@ App 拿不到指纹、人脸本身，只能知道用户通过了没有。
 }
 ```
 
-它是普通权限：声明了，装上 App 就有，不弹对话框问用户。改了 `permissions` 之后重新生成工程、重新装到手机上，见[配置 App](project-config.md#声明权限)。没声明时，调 `canAuthenticate()`、`authenticate()` 这些方法抛 `TypeError`，报错里说了要加到 `permissions` 里。
+它是普通权限：声明了，装上 App 就有，不弹对话框问用户。改了 `permissions` 之后重新生成工程、重新装到手机上，见[配置 App](project-config.md#声明权限)。
 
-然后在 `main.js` 里，用户点「查看余额」时先查能不能用生物识别，能用就弹出验证对话框：
+然后在 `main.js` 里，用户点「查看余额」时先查能不能用生物识别，能用就调用 `application.biometricManager.authenticate()` 弹出验证对话框：
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = '查看余额';
-  button.textSize = 24;
-  button.paddingTop = 80;
-  button.paddingStart = 24;
+  button.setTextSize(0, 48);
+  button.setPadding(32, 80, 32, 32);
+
   button.addEventListener('click', async () => {
-    const status = application.biometricManager.canAuthenticate(['biometricWeak']);
+    const bm = application.biometricManager;
+    const status = bm.canAuthenticate(['biometricWeak']);
     if (status !== 'success') {
       console.log('不能用生物识别', status);
       return;
     }
-    const prompt = new BiometricPrompt({
-      title: '验证身份',
-      subtitle: '查看余额前先确认是你本人',
-      negativeButtonText: '用密码登录',
-    });
     try {
-      const result = await prompt.authenticate(activity);
+      const result = await bm.authenticate({
+        title: '验证身份',
+        subtitle: '查看余额前先确认是你本人',
+        negativeButtonText: '用密码登录',
+        activity,
+      });
       console.log('验证通过', result.authenticationType);
     } catch (err) {
-      if (err instanceof DOMException) console.log('没有通过', err.name);
+      if (err instanceof DOMException) console.log('没有通过', err.name, err.code);
     }
   });
-  activity.contentView = button;
+
+  activity.setContentView(button);
 });
 ```
 
@@ -67,9 +69,9 @@ application.addEventListener('activitycreate', (e) => {
 - 手机没有录入任何指纹、人脸时，点「查看余额」，控制台输出 `不能用生物识别 errorNoneEnrolled`，不弹对话框。
 - 录入了时，点「查看余额」，弹出系统的验证对话框，上面有「用密码登录」按钮。
 - 用户用录入过的指纹验证，对话框关掉，控制台输出 `验证通过 biometric`。
-- 用户点「用密码登录」或者按返回键，对话框关掉，控制台输出 `没有通过 NotAllowedError`。
+- 用户点「用密码登录」或者按返回键，对话框关掉，控制台输出 `没有通过 AbortError userCanceled`。
 
-下面各节沿用这里的 `activity`。单独试某一节时，先写下面几行，再接着写那一节的代码：
+下面各节沿用这里的 `activity` 和 `manager`：
 
 ```js
 const activity = application.activities[0];
@@ -100,7 +102,7 @@ console.log(biometricEntry());
 **效果**：手机录入了指纹时，输出 `用指纹或人脸登录`；没有录入时，输出 `在系统设置里录入指纹后，可以用指纹登录`；没有传感器这类别的原因，输出 `null`，App 不显示这个入口。
 
 - 结果只是调用这一刻的，每次调用都向系统问一次。
-- 用户可能离开 App 去系统设置里录入指纹，回来时再查一次：
+- 用户可能离开 App 去系统设置里录入指纹，回来时在页面 `resume` 事件里再查一次：
 
 ```js
 activity.addEventListener('resume', () => {
@@ -112,19 +114,20 @@ activity.addEventListener('resume', () => {
 
 ## 允许用锁屏密码代替
 
-`allowedAuthenticators` 里写上 `'deviceCredential'`，用户也可以输锁屏密码验证。这时不能给 `negativeButtonText`：对话框上没有关掉按钮，有改用锁屏密码的入口。
+`allowedAuthenticators` 里写上 `'deviceCredential'`，用户也可以输锁屏密码验证。这时不能给 `negativeButtonText`：对话框上没有取消按钮，而是提供改用锁屏密码的入口。
 
 ```js
 async function confirmPayment() {
-  const methods = /** @type {const} */ (['biometricStrong', 'deviceCredential']);
+  /** @type {BiometricAuthenticator[]} */
+  const methods = ['biometricStrong', 'deviceCredential'];
   if (manager.canAuthenticate(methods) !== 'success') return false;
-  const prompt = new BiometricPrompt({
-    title: '确认付款',
-    description: '向 example.com 付款 128.00 元',
-    allowedAuthenticators: methods,
-  });
   try {
-    const { authenticationType } = await prompt.authenticate(activity);
+    const { authenticationType } = await manager.authenticate({
+      title: '确认付款',
+      description: '向 example.com 付款 128.00 元',
+      allowedAuthenticators: methods,
+      activity,
+    });
     console.log('已确认', authenticationType);
     return true;
   } catch (err) {
@@ -146,130 +149,116 @@ confirmPayment().then((ok) => console.log('付款', ok ? '继续' : '取消'));
 
 ## 用户取消了、验证不了时
 
-`authenticate()` 的 `Promise` 被拒绝时，错误是 `DOMException`。`name` 说明大类，`cause.code` 说明具体原因：
+`authenticate()` 的 `Promise` 被拒绝时，错误是带 `.name` 和 `.code` 的 [`DOMException`](../api/dom-exception.md)：
 
 ```js
 /**
- * 弹出对话框，返回结果：'ok'、'password'、'cancel'、'locked' 或 'unavailable'
- * @param {BiometricPrompt} prompt
+ * 弹出对话框，返回结果：'ok'、'cancel'、'locked' 或 'unavailable'
  */
-async function verify(prompt) {
+async function verify() {
   try {
-    await prompt.authenticate(activity);
+    await manager.authenticate({
+      title: '登录',
+      negativeButtonText: '用密码登录',
+      activity,
+    });
     return 'ok';
   } catch (err) {
     if (!(err instanceof DOMException)) throw err;
-    const cause = /** @type {BiometricPromptError | undefined} */ (err.cause);
-    if (cause === undefined) return 'cancel';
-    switch (cause.code) {
-      case 'negativeButton':
-        return 'password';
-      case 'lockout':
-      case 'lockoutPermanent':
-        return 'locked';
-      default:
-        return err.name === 'NotSupportedError' ? 'unavailable' : 'cancel';
-    }
+    const code = /** @type {string | undefined} */ (/** @type {any} */ (err).code);
+    if (code === 'lockout' || code === 'lockoutPermanent') return 'locked';
+    if (err.name === 'NotAllowedError' || err.name === 'NotSupportedError') return 'unavailable';
+    return 'cancel';
   }
 }
 
-verify(new BiometricPrompt({ title: '登录', negativeButtonText: '用密码登录' })).then((result) => {
+verify().then((result) => {
   console.log(result);
 });
 ```
 
-**效果**：用户点「用密码登录」，输出 `password`；按返回键，输出 `cancel`。
+**效果**：用户点「用密码登录」或按返回键，输出 `cancel`；未录入生物特征或无硬件时，输出 `unavailable`。
 
 各种原因怎么处理：
 
-| `name` | `cause.code` | 怎么处理 |
+| `err.name` | `err.code` | 怎么处理 |
 | --- | --- | --- |
-| `NotAllowedError` | `'negativeButton'` | 用户点了关掉按钮：转去 App 自己的密码登录 |
-| `NotAllowedError` | `'userCanceled'` | 用户按返回键关掉了：留在原来的界面，什么都不做 |
-| `NotAllowedError` | `'lockout'`、`'lockoutPermanent'` | 失败太多次，生物识别被锁住了：改用 App 自己的密码登录 |
-| `AbortError` | `'canceled'` | 系统取消了，比如 App 离开了前台：用户回来后再点一次就行 |
-| `NotSupportedError` | `'noBiometrics'` 等 | 现在不能验证：改用 App 自己的密码登录 |
-| `TimeoutError`、`UnknownError` | `'timeout'` 等 | 让用户再试一次 |
+| `'AbortError'` | `'userCanceled'` | 用户按返回键或点了取消按钮：留在原界面或转去密码登录 |
+| `'AbortError'` | `'canceled'` | `AbortSignal` 取消或系统取消（例如 App 离开前台）：用户回来后再点一次 |
+| `'SecurityError'` | `'lockout'`、`'lockoutPermanent'` | 失败太多次被锁定：改用 App 自己的密码登录 |
+| `'NotAllowedError'` | `'noBiometrics'`、`'noDeviceCredential'`、`'notEnabledForApps'` | 未录入或被禁用：改用 App 自己的密码登录 |
+| `'NotSupportedError'` | `'hwNotPresent'` | 设备无硬件：改用 App 自己的密码登录 |
+| `'TimeoutError'` | `'timeout'` | 认证超时：提示用户再试一次 |
 
-全部原因见 [`authenticate()`](../api/biometric-prompt/authenticate.md#返回值)。
+全部错误码见 [`BiometricManager`](../api/biometric-manager.md#authenticate)。
 
 ## 用代码关掉对话框
 
-给 `authenticate()` 一个 `signal`，取消它就关掉对话框，`Promise` 拒绝成 `signal.reason`：
+给 `authenticate()` 传一个 [`AbortSignal`](../api/abort-signal.md)（作为第二个参数或 `options.signal`），中止它就关掉对话框，`Promise` 以 `AbortError` 拒绝：
 
 ```js
 const controller = new AbortController();
-const prompt = new BiometricPrompt({ title: '解锁', negativeButtonText: '取消' });
-prompt.authenticate(activity, { signal: controller.signal }).catch((err) => {
-  console.log(err === controller.signal.reason);
+manager.authenticate({
+  title: '解锁',
+  negativeButtonText: '取消',
+  activity,
+}, controller.signal).catch((err) => {
+  if (err instanceof DOMException) console.log(err.name, err.code);
 });
 setTimeout(() => controller.abort(), 10000);
 ```
 
-**效果**：对话框弹出 10 秒后关掉，控制台输出 `true`。
+**效果**：对话框弹出 10 秒后关掉，控制台输出 `AbortError canceled`。
 
-- `signal` 拒绝出来的错误没有 `cause`，和用户、系统关掉对话框分得开。
-- App 离开前台时系统自己会取消，不用为这个写代码：`Promise` 拒绝成 `AbortError`，`cause.code` 是 `'canceled'`。
+## 接收传感器提示
 
-## 告诉用户怎么按
-
-对话框弹着时，`BiometricPrompt` 上派发两个事件：用户试了一次没被认出来时派发 `authenticationfailed`；传感器读的时候系统给出提示时派发 `authenticationhelp`，事件对象是 `BiometricHelpEvent`。
+传感器读的时候如果系统给出提示（例如手指移动过快、传感器脏了），`BiometricManager` 上会派发 `authhelp` 事件，事件对象是 [`BiometricAuthHelpEvent`](../api/biometric-auth-help-event.md)：
 
 ```js
-const prompt = new BiometricPrompt({ title: '解锁', negativeButtonText: '取消' });
-let failures = 0;
-prompt.addEventListener('authenticationfailed', () => {
-  failures += 1;
-  if (failures === 3) console.log('认不出来的话，可以点「取消」改用密码');
-});
-prompt.addEventListener('authenticationhelp', (e) => {
+/** @param {BiometricAuthHelpEvent} e */
+const onHelp = (e) => {
   console.log(e.helpCode, e.helpString);
-});
-prompt.authenticate(activity).catch(() => {});
+};
+manager.addEventListener('authhelp', onHelp);
+manager.authenticate({ title: '解锁', negativeButtonText: '取消', activity })
+  .catch(() => {})
+  .finally(() => manager.removeEventListener('authhelp', onHelp));
 ```
 
-**效果**：用户连续三次按了没录入的手指，第三次后输出 `认不出来的话，可以点「取消」改用密码`；手指只按到传感器的一角时，输出 `acquiredPartial` 和系统给的那句话。
-
-- 这两个事件都不会让 `Promise` 拒绝：对话框还在，用户可以再试。
-- 事件在稍后派发，都在 `Promise` 有结果之前到；有了结果之后不再派发。
+**效果**：手指只按到传感器的一角时，输出 `acquiredPartial` 和系统给的那句话。这个事件不会让 `Promise` 拒绝，对话框还在，用户可以继续重试。
 
 ## 刚验证过就不再问
 
-Android 15 起，`getLastAuthenticationTime()` 给出用户上一次用强生物识别或锁屏密码验证通过的时刻，和 `performance.now()` 同一个钟。用户刚验证过时，可以不再弹对话框：
+Android 15 起，`getLastAuthenticationTime()` 给出用户上一次用强生物识别或锁屏密码验证通过的 Unix 毫秒时间戳，与 `Date.now()` 同一个时钟。用户刚验证过时，可以不再弹对话框：
 
 ```js
 /** @param {number} ms 多少毫秒之内算刚验证过 */
 function verifiedWithin(ms) {
-  if (manager.getLastAuthenticationTime === undefined) return false;
   const last = manager.getLastAuthenticationTime(['biometricStrong', 'deviceCredential']);
-  return last !== null && performance.now() - last < ms;
+  return last !== null && Date.now() - last < ms;
 }
 
 console.log(verifiedWithin(30000) ? '30 秒内验证过' : '要验证');
 ```
 
-**效果**：用户 30 秒内用强生物识别或锁屏密码验证通过过，输出 `30 秒内验证过`，否则输出 `要验证`。Android 14 及以下总是输出 `要验证`。这个记录是系统的，用户解锁手机也算。
+**效果**：用户 30 秒内用强生物识别或锁屏密码验证通过过，输出 `30 秒内验证过`，否则输出 `要验证`。Android 14 及以下返回 `null`，所以输出 `要验证`。这个记录是系统的，用户解锁手机也算。
 
 ## 按钮上用系统的说法
 
-Android 12 起，`getStrings()` 给出系统怎么称呼这几种验证方式，App 自己的按钮用它，说法和系统一样、跟着手机的语言：
+Android 12 起，`getStrings()` 给出系统怎么称呼这几种验证方式，App 自己的按钮用它，说法和系统一样、跟着手机的语言；Android 12 以下各字段返回 `null`：
 
 ```js
-const login = new TextView();
+const login = new TextView(activity);
 login.text = '验证身份';
-if (manager.getStrings !== undefined) {
-  const label = manager.getStrings(['biometricWeak']).buttonLabel;
-  if (label !== null) login.text = label;
-}
+const label = manager.getStrings(['biometricWeak']).buttonLabel;
+if (label !== null) login.text = label;
 ```
 
-**效果**：Android 12 起，`login` 上是系统给的按钮文字；Android 11 上，或者系统给不出时，是 `验证身份`。
+**效果**：Android 12 起，`login` 上是系统给的按钮文字；Android 11 上，或者系统给不出时，保持 `验证身份`。
 
 ## 参见
 
-- [`BiometricManager`](../api/biometric-manager.md)：能不能验证
-- [`BiometricPrompt`](../api/biometric-prompt.md)：验证对话框
-- [`authenticate()`](../api/biometric-prompt/authenticate.md)：被拒绝时的全部原因
-- [`BiometricHelpEvent`](../api/biometric-help-event.md)：传感器读的时候系统给的提示
+- [`BiometricManager`](../api/biometric-manager.md)：检查能力、发起认证与读取本地化文案
+- [`BiometricAuthHelpEvent`](../api/biometric-auth-help-event.md)：传感器采集时的提示事件
 - [配置 App](project-config.md#声明权限)：在 `nacre.config.json` 里声明权限
 - [处理页面和它的生命周期](activities.md)：`resume` 等页面事件

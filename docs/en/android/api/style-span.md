@@ -7,20 +7,27 @@ native: android.text.style.StyleSpan
 
 **`StyleSpan`** applies normal, bold, italic, or bold-italic styling to a range in [`SpannableStringBuilder`](spannable-string-builder.md).
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new StyleSpan(style)`
+```js
+new StyleSpan(style)
+```
 
-`style` must be `'normal'`, `'bold'`, `'italic'`, or `'boldItalic'`; invalid values throw `TypeError`.
+- `style`: style name (`SpanStyle`): `'normal'`, `'bold'`, `'italic'`, or `'boldItalic'` (invalid throws `TypeError`).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `style` <small>read-only</small> | The style name |
+| `style` <small>read-only</small> | Style name (`SpanStyle`) |
 
 ## Corresponding Android API
 
 `android.text.style.StyleSpan`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`TypefaceSpan`](typeface-span.md)

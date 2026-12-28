@@ -1,140 +1,86 @@
 ---
 type: reference
 native: android.view.ViewGroup
-status: partial
 ---
 
 # `ViewGroup`
 
-**`ViewGroup`** is the base class of containers that can hold any number of child views. It manages the tree of child views: adding, removing, and ordering them; where the children are placed is decided by the concrete subclass.
+**`ViewGroup`** is the abstract base class for container views that hold child views. It provides child-tree operations (`addView`, `removeView`, `getChildAt`), clipping controls, and touch interception.
 
-`ViewGroup` can't be created directly with `new`; use one of its subclasses:
+`ViewGroup` cannot be constructed directly with `new`. Instantiate concrete subclasses such as [`LinearLayout`](linear-layout.md), [`FrameLayout`](frame-layout.md), [`ConstraintLayout`](constraint-layout.md), [`ScrollView`](scroll-view.md), [`HorizontalScrollView`](horizontal-scroll-view.md), or [`RecyclerView`](recycler-view.md).
 
-| Subclass | How it places children |
-| --- | --- |
-| [`LinearLayout`](linear-layout.md) | In a single row or column |
-| [`FrameLayout`](frame-layout.md) | Stacked on top of each other, each sticking to a side according to its own `layout.gravity` |
-| [`ConstraintLayout`](constraint-layout.md) | By constraints, aligned to the edges of the container or of other children |
+**Inheritance**: [`EventTarget`](event-target.md) → [`View`](view.md) → `ViewGroup`
 
-[`ScrollView`](scroll-view.md) and [`HorizontalScrollView`](horizontal-scroll-view.md) hold a single piece of content, and the children of a [`RecyclerView`](recycler-view.md) are added and removed by the system; they are not `ViewGroup`s and have no `addView()`.
-
-The tree of children is kept in JS: you can build a tree among free containers too, and `children` and `parent` can be read at any time; when a container is put into an activity, the whole tree is put in together. See [Native classes](native-classes.md#the-tree-is-kept-in-js).
-
-**Inheritance**: `EventTarget` → [`View`](view.md) → `ViewGroup`
-
-To learn how to lay out with these three containers, see the guide [Laying out with layout containers](../guides/layouts.md).
+See [Arranging views with layout containers](../guides/layouts.md) for layout usage.
 
 ## Constructor
 
-None. `new ViewGroup()` throws `TypeError`:
-
-```
-Illegal constructor: ViewGroup is abstract and cannot be constructed; extend a concrete class such as LinearLayout
-```
-
-A JS class that extends `ViewGroup` directly (`class MyGroup extends ViewGroup {}`) throws the same way on `new`. To make your own container, extend `LinearLayout`, `FrameLayout`, or `ConstraintLayout`.
+Not directly constructable. Calling `new ViewGroup()` throws a `TypeError`.
 
 ## Instance properties
 
-It also inherits the properties of [`View`](view.md), such as `layout`, padding, and `background`.
+Inherits all properties from [`View`](view.md), such as `layoutParams`, `visibility`, and `alpha`.
 
 | Property | Description |
 | --- | --- |
-| [`children`](view-group/children.md) <small>read-only</small> | All child views, as a frozen array |
-| [`clipChildren`](view-group/clipchildren.md) | Whether the part of a child that goes outside the container is drawn |
-| [`clipToPadding`](view-group/cliptopadding.md) | Whether children are drawn into the container's padding |
-| [`touchIntercept`](view-group/touchintercept.md) | When the container steals touches from its descendants |
+| `childCount` <small>read-only</small> | Number of direct child views |
+| `clipChildren` | Whether children are clipped to their bounds when drawing |
+| `clipToPadding` | Whether children are clipped to the container's padding area |
+| `touchIntercept` | Touch interception mode: `'none'`, `'always'`, `'vertical'`, `'horizontal'`, or `'drag'` |
 
 ## Instance methods
 
-It also inherits the methods of [`View`](view.md), such as `measure()` and `animate()`.
+Inherits all methods from [`View`](view.md).
 
 | Method | Description |
 | --- | --- |
-| [`addView()`](view-group/addview.md) | Adds a child view, or moves it to another position |
-| [`removeView()`](view-group/removeview.md) | Removes a child view |
-| [`removeAllViews()`](view-group/removeallviews.md) | Removes all child views |
+| `addView(child)` | Appends a child view |
+| `addView(child, index)` | Inserts a child view at `index` |
+| `addView(child, params)` | Appends a child view with the given [`LayoutParams`](layout-params.md) |
+| `addView(child, index, params)` | Inserts a child view at `index` with the given [`LayoutParams`](layout-params.md) |
+| `getChildAt(index)` | Returns the child [`View`](view.md) at `index` |
+| `removeView(view)` | Removes the given child view |
+| `removeAllViews()` | Removes all child views |
 
 ## Events
 
-Besides inheriting the [events](view.md#events) of `View`, such as `click` and `layoutchange`, it has an interception query dispatched before delivering touches to children:
+Inherits all events from [`View`](view.md#events) and adds:
 
-| Event | Description |
-| --- | --- |
-| [`touchintercept`](view-group/touchintercept-event.md) | Dispatched synchronously before delivering a touch to children; call `preventDefault()` to intercept |
-
-## Tree rules
-
-- A view has only one parent at a time. Adding it under another container moves it over; you don't need to remove it first.
-- The tree can't contain a cycle: adding a container itself or one of its ancestors into it throws `HierarchyRequestError`.
-- Removing a view that isn't one of its children throws `NotFoundError`.
-- When the container is in an activity, a view added to it is put into the same activity right away; a removed view is taken off the activity and becomes free again. Its state and listeners are kept.
-- When a view moves from one container to another, its [`layout`](view/layout.md) goes with it: the fields you have written are carried over and read by the new parent; width and height you haven't written are replaced by the new parent's defaults.
+| Event | Event class | When dispatched |
+| --- | --- | --- |
+| `touchintercept` | [`TouchInterceptEvent`](touch-intercept-event.md) | Dispatched **synchronously** before a touch reaches child views; call `event.preventDefault()` to intercept |
 
 ## Examples
 
 ```js
-const screen = new LinearLayout();
-screen.orientation = 'vertical';
-const header = new FrameLayout();
-const body = new LinearLayout();
-screen.addView(header);
-screen.addView(body);
-const title = new TextView();
-title.text = 'Settings';
-header.addView(title);
-console.log(screen.children.length, title.parent === header, title.activity);
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const root = new LinearLayout(activity);
+  root.orientation = 'vertical';
+  root.clipChildren = false;
+
+  const first = new TextView(activity);
+  first.text = 'First';
+  const second = new TextView(activity);
+  second.text = 'Second';
+
+  root.addView(second);
+  root.addView(first, 0);
+  console.log(root.childCount, root.getChildAt(0) === first);
+
+  activity.setContentView(root);
+});
 ```
-
-**Result**: The console prints `2 true null`: the tree is built, but it hasn't been put into an activity yet, so `title.activity` is `null`.
-
-```js
-class Toolbar extends LinearLayout {
-  /** @param {string} title */
-  constructor(title) {
-    super();
-    this.paddingStart = 16;
-    this.paddingEnd = 16;
-    const label = new TextView();
-    label.text = title;
-    label.layout = { width: 0, height: 'wrapContent', weight: 1 };
-    this.addView(label);
-  }
-
-  /** @param {View} action */
-  addAction(action) {
-    this.addView(action);
-  }
-}
-const toolbar = new Toolbar('Settings');
-toolbar.addAction(new View());
-console.log(toolbar.children.length, toolbar instanceof ViewGroup);
-```
-
-**Result**: The console prints `2 true`: a title plus a button. A JS class extends `LinearLayout` to wrap a group of views into your own container.
 
 ## Corresponding Android API
 
-| Java | JS |
-| --- | --- |
-| `group.addView(child)` | `group.addView(child)` |
-| `group.addView(child, 0)` | `group.addView(child, { index: 0 })` |
-| `group.addView(child, params)` | `child.layout = { … }; group.addView(child)` |
-| `group.removeView(child)` | `group.removeView(child)` |
-| `group.removeViewAt(i)` | `group.removeView(group.children[i])` |
-| `group.removeAllViews()` | `group.removeAllViews()` |
-| `group.getChildCount()` | `group.children.length` |
-| `group.getChildAt(i)` | `group.children[i]` |
-| `group.indexOfChild(child)` | `group.children.indexOf(child)` |
-| `group.setClipChildren(false)` | `group.clipChildren = false` |
-
-- In Java, adding a view that already has a parent throws `IllegalStateException`; here it is simply moved over.
-- In Java, removing a view that isn't a child does nothing; here it throws `NotFoundError`.
-- In Java you can extend `ViewGroup` and override `onMeasure()` and `onLayout()` to write your own layout; here inheritance exists only in the JS layer, and the system never calls methods that JS overrides. See [Native classes](native-classes.md#inheritance).
+`android.view.ViewGroup`.
 
 ## See also
 
-- [`View`](view.md): the inherited members
-- [Laying out with layout containers](../guides/layouts.md)
-- [Placing views on the screen](../guides/views.md): build a tree, put it into an activity, take it off
-- [Native classes](native-classes.md#inheritance): JS classes extending native classes
+- [`View`](view.md)
+- [`LinearLayout`](linear-layout.md)
+- [`FrameLayout`](frame-layout.md)
+- [`ConstraintLayout`](constraint-layout.md)
+- [`LayoutParams`](layout-params.md)
+- [`TouchInterceptEvent`](touch-intercept-event.md)

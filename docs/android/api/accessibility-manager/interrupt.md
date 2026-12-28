@@ -49,4 +49,4 @@ if (manager.isTouchExplorationEnabled) {
 ## 参见
 
 - [`AccessibilityManager`](../accessibility-manager.md)
-- [`accessibilityLiveRegion`](../view/accessibilityliveregion.md)：内容变了时让读屏念出来
+- [`accessibilityLiveRegion`](../view.md#实例属性)：内容变了时让读屏念出来

@@ -23,24 +23,22 @@ new BounceInterpolator()
 
 ### 异常
 
-**`TypeError`**
-
-- 传了一个参数，它不是对象、也不是 `null` 或 `undefined`：`Failed to construct 'BounceInterpolator': parameter 1 is not of type 'object'.`
+无。
 
 ## 示例
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const ball = new TextView();
+  const ball = new TextView(e.activity);
   ball.text = '●';
-  ball.textSize = 40;
+  ball.setTextSize(0, 80);
   ball.translationY = -300;
-  e.activity.contentView = ball;
+  e.activity.setContentView(ball);
   ball.animate({ translationY: 0 }, { duration: 800, interpolator: new BounceInterpolator() });
 });
 ```
 
-**效果**：页面出现后，`●` 从上方 300 dp 处落下，到位置上弹几下停住。
+**效果**：页面出现后，`●` 从上方 300 px 处落下，到位置上弹几下停住。
 
 ## 对应的 Android API
 

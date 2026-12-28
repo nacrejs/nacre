@@ -9,35 +9,35 @@ The **`lightColor`** read-only property is the notification light's color: on ph
 
 ## Value
 
-A [color](../colors.md) string, or `null`.
+A 32-bit ARGB color integer (such as `Color.GREEN`), or `null`.
 
-- Readable: yes. Reads back the string written in the constructor, unchanged: writing `'#F00'` reads back `'#F00'`.
+- Readable: yes. Reads back the 32-bit integer written in the constructor.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: no light.
-- What [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads is the color the system saved, written as a lowercase `'#rrggbb'`, or `'#rrggbbaa'` with transparency: when the channel was created with `'#F00'`, it reads `'#ff0000'`.
+- [`getNotificationChannel()`](../notification-manager/getnotificationchannel.md) reads back the color integer saved by the system (or `null`).
 - Many phones have no notification light, and then setting it has no visible effect.
 
 ### Invalid values
 
-Writing anything other than a valid color in the constructor throws `TypeError`:
+Writing anything other than a finite number in the constructor throws `TypeError`:
 
 ```
-TypeError: Failed to construct 'NotificationChannel': init.lightColor: "#GGG" is not a valid color
+TypeError: Failed to construct 'NotificationChannel': init.lightColor must be a finite ARGB color integer, got "#GGG"
 ```
 
 ## Examples
 
 ```js
-const channel = new NotificationChannel({ id: 'chat', name: 'Chat messages', importance: 'high', lightColor: '#00ff00' });
-console.log(channel.lightColor);
+const channel = new NotificationChannel({ id: 'chat', name: 'Chat messages', importance: 'high', lightColor: Color.GREEN });
+console.log(channel.lightColor === Color.GREEN);
 ```
 
-**Result**: The console prints `#00ff00`.
+**Result**: The console prints `true`.
 
 ## Corresponding Android API
 
-`NotificationChannel.enableLights(boolean)` and `setLightColor(int)` combined into this one value: `null` is `enableLights(false)`, and a color is `enableLights(true)` plus `setLightColor()`. Reading is `shouldShowLights()` and `getLightColor()`. Java's color is an ARGB integer; here it is a string in CSS notation; see [Colors](../colors.md).
+`NotificationChannel.enableLights(boolean)` and `setLightColor(int)` combined into this one value: `null` is `enableLights(false)`, and an integer is `enableLights(true)` plus `setLightColor()`. Reading is `shouldShowLights()` and `getLightColor()`.
 
 ## See also
 
-- [Colors](../colors.md): which colors you can write
+- [`Color`](../color.md): predefined color integer constants

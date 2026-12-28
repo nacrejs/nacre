@@ -7,7 +7,7 @@ native: "android.view.MotionEvent#obtain"
 
 **`MotionEvent()`** 构造函数创建一个 [`MotionEvent`](../motion-event.md)。
 
-系统派发触摸事件时运行时自己创建它。App 的代码用它造一段触摸数据，交给 [`VelocityTracker`](../velocity-tracker.md) 的 [`addMovement()`](../velocity-tracker/addmovement.md)，或者用 [`dispatchEvent()`](../event-target/dispatchevent.md) 派发出去，试一试监听器。
+系统派发触摸事件时运行时自己创建它。App 的代码可以用它建一个事件对象，用 [`dispatchEvent()`](../event-target/dispatchevent.md) 派发出去，试一试监听器。
 
 ## 语法
 
@@ -20,31 +20,32 @@ new MotionEvent(type, { pointers, actionIndex, downTime, eventTime, history, can
 
 **`type`**
 
-事件名，字符串。交给 `addMovement()` 的事件只能是 `'touchstart'`、`'touchmove'`、`'touchend'`、`'touchcancel'`；只用来派发的话，什么名字都行。
+事件名，字符串。什么名字都行，系统派发的是 `'touchstart'`、`'touchmove'`、`'touchend'`、`'touchcancel'`。
 
 **`options.pointers`**
 
-可选，对应 [`pointers`](pointers.md)：屏幕上的手指，一个数组，每一项是一根手指。不传是 `[]`。每根手指要有 `x`、`y`（dp），其余字段可以不写；运行时会检查并转成规范、冻结的对象：
+可选，对应 [`pointers`](pointers.md)：屏幕上的手指，一个数组，每一项是一根手指。不传或不是数组时是 `[]`。每根手指坐标的单位是 `px`，缺少或非有限数的字段会补默认值，并转成冻结的对象：
 
-| 字段 | 不写时 |
+| 字段 | 不写或无效时 |
 | --- | --- |
-| `id` | 这根手指在数组里的下标 |
-| `screenX`、`screenY` | `0` |
+| `id` | `0` |
+| `x`、`y` | `0` |
+| `screenX`、`screenY` | 与该项的 `x`、`y` 相同 |
 | `pressure` | `1` |
 | `size`、`touchMajor`、`touchMinor`、`toolMajor`、`toolMinor`、`orientation` | `0` |
-| `toolType` | `'finger'` |
+| `toolType` | `'unknown'` |
 
 **`options.actionIndex`**
 
-可选，对应 [`actionIndex`](actionindex.md)：刚按下或刚抬起的手指在 `pointers` 里的下标，整数，或者 `null`。按 `Number()` 转换后去掉小数部分：`'1'` 得到 `1`。不传是 `null`。
+可选，对应 [`actionIndex`](actionindex.md)：刚按下或刚抬起的手指在 `pointers` 里的下标，整数，或者 `null`。按 `Number()` 转换后去掉小数部分：`'1'` 得到 `1`。不传或传 `null` 是 `null`。
 
 **`options.downTime`**、**`options.eventTime`**
 
-可选，对应 [`downTime`](downtime.md) 和 [`eventTime`](eventtime.md)：第一根手指按下的时刻、这次事件的时刻，毫秒，和 `performance.now()` 同一个时钟。按 `Number()` 转换。不传是 `0`。
+可选，对应 [`downTime`](downtime.md) 和 [`eventTime`](eventtime.md)：第一根手指按下的时刻、这次事件的时刻，毫秒。按 `Number()` 转换。不传是 `0`。
 
 **`options.history`**
 
-可选，对应 [`history`](history.md)：在这次事件之前攒下的采样，一个数组，每一项是 `{ eventTime, pointers }`，最早的在前。不传是 `[]`。每一项的采样个数必须和事件的 `pointers` 一致，每个采样同样在构造时检查、补全默认值并冻结。
+可选，对应 [`history`](history.md)：在这次事件之前攒下的采样，一个数组，每一项是 `{ eventTime, pointers }`，最早的在前。不传或不是数组时是 `[]`。每个采样在构造时补全默认值并冻结。
 
 **`options.cancelable`**
 
@@ -59,53 +60,32 @@ new MotionEvent(type, { pointers, actionIndex, downTime, eventTime, history, can
 **`TypeError`**
 
 - 没传事件名：`Failed to construct 'MotionEvent': 1 argument required, but only 0 present.`
-- `downTime`、`eventTime`、`actionIndex` 转不成有限的数，比如 `MotionEvent: init.downTime must be a finite number, got "abc"`。
-- `pointers`、`history` 不是数组，或其中某一项不是对象 / 缺少必需字段 / 类型不对，比如 `MotionEvent: init.pointers must be an array, got 5`。
+- `downTime` 或 `eventTime` 转不成有限的数，比如 `MotionEvent: init.downTime must be a finite number, got "abc"`。
 - 不带 `new`，当成函数调用。
-
-**`RangeError`**
-
-- 手指 `id` 不在 0 到 31 之间或有重复，或 `history` 里某个采样的手指个数和事件的 `pointers` 不一致。
 
 ## 示例
 
 ```js
-const tracker = new VelocityTracker();
-const start = performance.now();
-tracker.addMovement(new MotionEvent('touchstart', {
-  pointers: [{ x: 100, y: 300 }],
-  actionIndex: 0,
-  downTime: start,
-  eventTime: start,
-}));
-for (let i = 1; i <= 5; i++) {
-  tracker.addMovement(new MotionEvent('touchmove', {
-    pointers: [{ x: 100 + i * 10, y: 300 }],
-    downTime: start,
-    eventTime: start + i * 10,
+application.addEventListener('activitycreate', (e) => {
+  const label = new TextView(e.activity);
+  label.addEventListener('touchstart', (ev) => {
+    console.log(ev.pointers[0].x, ev.pointers[0].toolType);
+  });
+  label.dispatchEvent(new MotionEvent('touchstart', {
+    pointers: [{ id: 1, x: 50, y: 80, toolType: 'finger' }],
+    actionIndex: 0,
+    cancelable: true,
   }));
-}
-const v = tracker.getVelocity();
-if (v !== null) console.log(Math.round(v.x), Math.round(v.y));
-```
-
-**结果**：控制台输出 `1000 0`：手指每 10 毫秒往右移动 10 dp，也就是每秒 1000 dp。
-
-```js
-const label = new TextView();
-label.addEventListener('touchstart', (e) => {
-  console.log(e.pointers[0].x);
 });
-label.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 12, y: 8 }], actionIndex: 0 }));
 ```
 
-**结果**：控制台输出 `12`。`dispatchEvent()` 只调用 JS 里的监听器，系统不会以为有手指按下。
+**结果**：控制台输出 `50 finger`。`dispatchEvent()` 只调用 JS 里的监听器，系统不会以为有手指按下。
 
 ## 对应的 Android API
 
-`MotionEvent.obtain(downTime, eventTime, action, pointerCount, pointerProperties, pointerCoords, …)`。JS 里用事件名代替 `action`，手指的编号、工具和坐标写在同一个对象里，坐标是 dp；历史采样写在 `history` 里，不用 `addBatch()`。
+`MotionEvent.obtain(downTime, eventTime, action, pointerCount, pointerProperties, pointerCoords, …)`。JS 里用事件名代替 `action`，手指的编号、工具和坐标写在同一个对象里，坐标单位是 `px`；历史采样写在 `history` 里，不用 `addBatch()`。
 
 ## 参见
 
-- [`VelocityTracker`：`addMovement()`](../velocity-tracker/addmovement.md)：把造的事件交给它算速度
+- [`MotionEvent`](../motion-event.md)
 - [`dispatchEvent()`](../event-target/dispatchevent.md)

@@ -5,22 +5,29 @@ native: android.text.style.ForegroundColorSpan
 
 # `ForegroundColorSpan`
 
-**`ForegroundColorSpan`** sets the foreground text color of a range inside [`SpannableStringBuilder`](spannable-string-builder.md).
+**`ForegroundColorSpan`** sets the foreground text color for a range in [`SpannableStringBuilder`](spannable-string-builder.md).
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new ForegroundColorSpan(color)`
+```js
+new ForegroundColorSpan(color)
+```
 
-`color` must be a valid CSS color string; invalid strings throw `TypeError`.
+- `color`: 32-bit ARGB integer color (see [`Color`](color.md)).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `color` <small>read-only</small> | Color string passed to the constructor |
+| `color` <small>read-only</small> | 32-bit ARGB integer color |
 
 ## Corresponding Android API
 
 `android.text.style.ForegroundColorSpan`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`Color`](color.md)

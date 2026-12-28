@@ -31,18 +31,15 @@ new PathInterpolator({ x1, y1, x2, y2 })
 
 ### 异常
 
-报错的开头都是 `Failed to construct 'PathInterpolator': `，下面只写后半句。
-
 **`TypeError`**
 
-- 不传参数：`1 argument required, but only 0 present.`
-- 参数不是对象，比如照 Java 的写法传四个数：`parameter 1 is not of type 'object'.`
-- 少一个成员：比如 `required member y2 is undefined.`
-- 成员不是有限的数：比如 `x1: expected a finite number, got "x"`。
+- 不传参数：`Failed to construct 'PathInterpolator': 1 argument required, but only 0 present.`
+- 参数不是对象，比如照 Java 的写法传四个数：`Failed to construct 'PathInterpolator': parameter 1 is not of type 'object'.`
+- 少一个成员或成员不是有限的数：比如 `x1: expected a finite number, got "x"`。
 
 **`RangeError`**
 
-- `x1` 或 `x2` 不在 0 到 1 之间：比如 `x1: expected a number between 0 and 1, got 2`。
+- `x1` 或 `x2` 不在 0 到 1 之间：`PathInterpolator: x1 and x2 must be between 0 and 1`。
 
 ## 示例
 

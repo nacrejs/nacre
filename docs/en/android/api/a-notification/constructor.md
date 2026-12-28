@@ -50,7 +50,7 @@ Optional. The category, such as `'msg'` or `'alarm'`. A string; other values are
 
 **`options.color`**
 
-Optional. The accent color, a [color](../colors.md) string. Not given, or `null`: `null`. See [`color`](color.md).
+Optional. The accent color, a 32-bit ARGB integer (such as `Color.BLUE`). Not given, or `null`: `null`. See [`color`](color.md).
 
 **`options.number`**
 
@@ -108,14 +108,14 @@ When an exception is thrown, nothing is created.
 - `channelId` is an empty string: `Failed to construct 'ANotification': options.channelId is empty`
 - `smallIcon` isn't a `Bitmap`: `Failed to construct 'ANotification': options.smallIcon must be a Bitmap, got Object`. The same for `largeIcon`.
 - `when` can't be converted to a finite number: `Failed to construct 'ANotification': options.when must be a finite number, got "today"`
-- `color` isn't a valid color: `Failed to construct 'ANotification': options.color: "#GGG" is not a valid color`
+- `color` isn't a finite number: `Failed to construct 'ANotification': options.color must be a finite ARGB color integer, got "#GGG"`
 - `number` or `timeoutAfter` can't be converted to a finite number: for example `Failed to construct 'ANotification': options.number: expected a finite number, got "x"`
-- `visibility` isn't one of the three names: `Failed to construct 'ANotification': options.visibility has no value "hidden"; expected one of: secret / private / public`
+- `visibility` isn't one of the three names: `Failed to construct 'ANotification': options.visibility: invalid value "hidden"`
 - `publicVersion` isn't an `ANotification`: `Failed to construct 'ANotification': options.publicVersion must be an ANotification, got Object`
 - `progress` isn't an object: `Failed to construct 'ANotification': options.progress must be an object, got 50`
 - `progress` has no `max`, or `max` or `progress` can't be converted to a finite number: for example `Failed to construct 'ANotification': options.progress.max: expected a finite number, got undefined`
 - `style` isn't an object: `Failed to construct 'ANotification': options.style must be an object, got "bigText"`
-- `style.type` isn't one of the three: `Failed to construct 'ANotification': options.style.type has no value "media"; expected one of: bigText / bigPicture / inbox`
+- `style.type` isn't one of the three: `Failed to construct 'ANotification': options.style: unknown style "media"`
 - A `bigPicture` style with no picture: `Failed to construct 'ANotification': options.style.bigPicture is required`; a picture that isn't a `Bitmap`: `Failed to construct 'ANotification': options.style.bigPicture must be a Bitmap, got Object`
 - The `lines` of an `inbox` style isn't an array: `Failed to construct 'ANotification': options.style.lines must be an array of strings, got undefined`
 - `actions` isn't an array: `Failed to construct 'ANotification': options.actions must be an array, got "reply"`

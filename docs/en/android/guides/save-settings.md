@@ -148,19 +148,22 @@ if (typeof stamp === 'number') {
 When a setting is shown in several places, update them all in `change`, and the code that changes the setting only needs to `set()`:
 
 ```js
-const label = new TextView();
-label.text = 'Font size: ' + (storage.get('fontSize') ?? 16);
+application.addEventListener('activitycreate', (e) => {
+  const label = new TextView(e.activity);
+  label.text = 'Font size: ' + (storage.get('fontSize') ?? 16);
 
-/** @param {SharedPreferencesChangeEvent} e */
-const onChange = (e) => {
-  if (e.key === 'fontSize' || e.key === null) {
-    label.text = 'Font size: ' + (storage.get('fontSize') ?? 16);
-  }
-};
-storage.addEventListener('change', onChange);
+  /** @param {SharedPreferencesChangeEvent} ev */
+  const onChange = (ev) => {
+    if (ev.key === 'fontSize' || ev.key === null) {
+      label.text = 'Font size: ' + (storage.get('fontSize') ?? 16);
+    }
+  };
+  storage.addEventListener('change', onChange);
 
-storage.set('fontSize', 20);
-console.log('set has returned', label.text);
+  storage.set('fontSize', 20);
+  console.log('set has returned', label.text);
+  e.activity.setContentView(label);
+});
 ```
 
 **Result**: it first prints `set has returned Font size: 16` (when no font size was stored before). After the current stretch of code has finished, the listener runs, and the text of `label` becomes `Font size: 20`. Once it is in a page, what you see is `Font size: 20`.

@@ -8,7 +8,7 @@ status: partial
 
 **`BaseInterpolator`** is the base class of interpolators. An interpolator is the speed curve of an animation: it converts the progress of time into the progress of the value. The progress of time goes evenly from 0 to 1, while the progress of the value follows the curve: it can start slow and end fast, start fast and end slow, or overshoot and come back.
 
-Interpolators are used in three places: the [`interpolator`](value-animator/interpolator.md) property of [`ValueAnimator`](value-animator.md) and [`ObjectAnimator`](object-animator.md), and the `interpolator` option of [`view.animate()`](view/animate.md). When none is given in these three places (`null` is written), Android's default curve is used: accelerate first, then decelerate.
+Interpolators are used in three places: the [`interpolator`](value-animator/interpolator.md) property of [`ValueAnimator`](value-animator.md) and [`ObjectAnimator`](object-animator.md), and the `interpolator` option of [`view.animate()`](view.md#instance-methods). When none is given in these three places (`null` is written), Android's default curve is used: accelerate first, then decelerate.
 
 An interpolator can't be changed once it is created, and it has no readable properties: to change a parameter, create a new one. The same interpolator can be used by several animations at once. An interpolator is unrelated to an activity and can be used as soon as it is created.
 
@@ -45,7 +45,7 @@ Create one of the subclasses below:
 
 ## Subclassing interpolators
 
-A JS class can extend these subclasses, for example `class Ease extends LinearInterpolator {}`, and `new Ease()` behaves like `LinearInterpolator`. Inheritance exists only at the JS level: overriding `getInterpolation()` in a subclass only affects the result when JS calls it itself; the animation's curve doesn't change. For a custom curve, use [`PathInterpolator`](path-interpolator.md). A class that extends `BaseInterpolator` directly can't be created with `new` either. See [Native classes](native-classes.md#inheritance).
+A JS class can extend these subclasses, for example `class Ease extends LinearInterpolator {}`, and `new Ease()` behaves like `LinearInterpolator`. Inheritance exists only at the JS level: overriding `getInterpolation()` in a subclass only affects the result when JS calls it itself; the animation's curve doesn't change. For a custom curve, use [`PathInterpolator`](path-interpolator.md). A class that extends `BaseInterpolator` directly can't be created with `new` either. See [Native classes](native-classes.md#subclassing-and-custom-data).
 
 ## Examples
 
@@ -69,5 +69,5 @@ for (const [name, curve] of Object.entries(curves)) {
 ## See also
 
 - [`interpolator` of `ValueAnimator`](value-animator/interpolator.md)
-- [`View.animate()`](view/animate.md)
+- [`View.animate()`](view.md#instance-methods)
 - [Making views move](../guides/animation.md#changing-the-speed-curve)

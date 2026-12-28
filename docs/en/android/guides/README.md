@@ -57,9 +57,9 @@ Each guide walks through getting one thing done on Android, step by step. For th
 
 | Page | Description |
 | --- | --- |
-| [Displaying web pages](web-pages.md) | Load and display web pages with `WebView` |
-| [Exchanging messages between a web page and the app](web-page-messaging.md) | Preload scripts, and sending and receiving messages between a web page and the app |
-| [Managing a web page's sign-in state](web-login.md) | Storage partitions and cookies |
+| [Displaying web pages](web-pages.md) | Load and display web pages with native `WebView` and `WebSettings` |
+| [Exchanging messages between a web page and the app](web-page-messaging.md) | Bidirectional messaging using `WebMessage` and `WebMessagePort` |
+| [Managing a web page's sign-in state](web-login.md) | Managing cookies and origin storage with `CookieManager` and `WebStorage` |
 
 ## Data
 

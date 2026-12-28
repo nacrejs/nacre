@@ -1,6 +1,6 @@
 # Getting the location
 
-This guide covers how to get the phone's current position: asking for the location permission, getting one position, receiving positions continuously while an activity is visible and stopping when it isn't, and what to do when the user turns off the system's location setting. It uses [`LocationManager`](../api/location-manager.md) (available from [`application.locationManager`](../api/application/locationmanager.md)), the position [`ALocation`](../api/a-location.md) and the event [`LocationChangeEvent`](../api/location-change-event.md).
+This guide covers how to get the phone's current position: asking for the location permission, getting one position, receiving positions continuously while an activity is visible and stopping when it isn't, and what to do when the user turns off the system's location setting. It uses [`LocationManager`](../api/location-manager.md) (available from [`application.locationManager`](../api/application.md)), the position [`ALocation`](../api/a-location.md) and the event [`LocationChangeEvent`](../api/location-change-event.md).
 
 A way the phone works out a position is called a **location provider**, and each has a name: `'gps'` fixes positions with satellites, `'network'` from nearby cell towers and Wi-Fi, `'fused'` (from Android 12) has the system combine several ways, and `'passive'` only receives the positions other apps asked for. Every method that gets positions says which provider to get them from; see [`LocationManager`](../api/location-manager.md#providers).
 
@@ -36,11 +36,10 @@ const manager = application.locationManager;
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const label = new TextView();
+  const label = new TextView(activity);
   label.text = 'Tap here to see where I am';
-  label.textSize = 24;
-  label.paddingTop = 80;
-  label.paddingStart = 24;
+  label.setTextSize(0, 48);
+  label.setPadding(24, 80, 24, 24);
   label.addEventListener('click', async () => {
     if (application.checkSelfPermission(FINE) !== 'granted') {
       const result = await activity.requestPermissions([COARSE, FINE]);
@@ -55,7 +54,7 @@ application.addEventListener('activitycreate', (e) => {
       ? 'No position'
       : location.latitude.toFixed(5) + ', ' + location.longitude.toFixed(5);
   });
-  activity.contentView = label;
+  activity.setContentView(label);
 });
 ```
 
@@ -177,7 +176,7 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 
 ## Receiving positions while the activity is visible
 
-For features that follow the position all the time, such as navigation and workout tracking, use [`requestLocationUpdates()`](../api/location-manager/requestlocationupdates.md) to start receiving positions continuously; they arrive as the [`locationchange`](../api/location-manager/locationchange-event.md) event on `application.locationManager`. Start in the activity's [`start`](../api/activity/start-event.md), and stop with [`removeUpdates()`](../api/location-manager/removeupdates.md) in its [`stop`](../api/activity/stop-event.md):
+For features that follow the position all the time, such as navigation and workout tracking, use [`requestLocationUpdates()`](../api/location-manager/requestlocationupdates.md) to start receiving positions continuously; they arrive as the [`locationchange`](../api/location-manager/locationchange-event.md) event on `application.locationManager`. Start in the activity's [`start`](../api/activity.md), and stop with [`removeUpdates()`](../api/location-manager/removeupdates.md) in its [`stop`](../api/activity.md):
 
 ```js
 manager.addEventListener('locationchange', (e) => {
@@ -199,7 +198,7 @@ if (activity.lifecycleState === 'started' || activity.lifecycleState === 'resume
 
 **Effect**: With the precise location permission and the activity visible, it prints the current latitude and longitude about every 2 seconds. It stops when the user switches to another app, and carries on when they switch back.
 
-- When the activity is already visible, `start` isn't fired again, so the last line checks [`lifecycleState`](../api/activity/lifecyclestate.md) and starts right away if the activity is already visible. When you subscribe to `start` in the `activitycreate` callback, you don't need that line.
+- When the activity is already visible, `start` isn't fired again, so the last line checks [`lifecycleState`](../api/activity.md) and starts right away if the activity is already visible. When you subscribe to `start` in the `activitycreate` callback, you don't need that line.
 - Calling `requestLocationUpdates()` again for the same provider switches to the new parameters; you don't get two streams.
 - When the activity is closed it also receives `stop`, and positions stop with it.
 - After the app goes to the background, the system no longer sends positions to an app that only has while-in-use permission.
@@ -294,7 +293,7 @@ try {
 | An argument below its minimum, such as a negative `interval` | `RangeError`, thrown on the spot |
 | An option that exists from Android 12 given on Android 11 | `NotSupportedError` (a `DOMException`), thrown on the spot |
 
-When the user revokes the location permission in the system settings, the system ends the app's process; see [Requesting runtime permissions](permissions.md#the-user-changed-a-permission-in-the-system-settings).
+When the user revokes the location permission in the system settings, the system ends the app's process; see [Requesting runtime permissions](permissions.md#when-the-user-changes-permissions-in-system-settings).
 
 ## See also
 

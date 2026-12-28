@@ -7,7 +7,7 @@ native: android.content.SharedPreferences.OnSharedPreferenceChangeListener
 
 **`SharedPreferencesChangeEvent`** 表示本地存储里的值变了：哪个键被写入或删除，或者整个存储被清空。
 
-[`application.storage`](application/storage.md) 的 [`change`](shared-preferences/change-event.md) 事件是它。
+[`application.storage`](application.md) 的 [`change`](shared-preferences/change-event.md) 事件是它。
 
 **继承关系**：[`Event`](event.md) → `SharedPreferencesChangeEvent`
 

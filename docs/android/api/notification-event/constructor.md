@@ -39,7 +39,7 @@ new NotificationEvent(type, { id, tag, action, data, activity, cancelable })
 
 **`options.activity`**
 
-可选，对应 [`activity`](activity.md)。一个 [`Activity`](../activity.md) 或者 `null`，原样放进事件对象。不给是 `null`。`Activity` 不能 `new`，要从 [`activitycreate`](../application/activitycreate-event.md) 或者 [`application.activities`](../application/activities.md) 里拿一个。
+可选，对应 [`activity`](activity.md)。一个 [`Activity`](../activity.md) 或者 `null`，原样放进事件对象。不给是 `null`。`Activity` 不能 `new`，要从 [`activitycreate`](../application.md) 或者 [`application.activities`](../../guides/activities.md) 里拿一个。
 
 **`options.cancelable`**
 
@@ -93,5 +93,5 @@ application.addEventListener('activitycreate', (e) => {
 ## 参见
 
 - [`NotificationEvent`](../notification-event.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [`dispatchEvent()`](../event-target/dispatchevent.md)：把自己建的事件派发出去

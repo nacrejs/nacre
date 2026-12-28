@@ -8,7 +8,7 @@ status: partial
 
 **`FileSystem`** 表示 App 自己的文件存储。它给出四个目录的路径（三个能读写的，一个是项目的 `assets/` 在安装包里的位置，只能读），并提供读文件、写文件、建目录、列目录、删除、移动、复制、查文件信息的方法。
 
-App 里只有一个 `FileSystem`，从 [`application.fileSystem`](application/filesystem.md) 拿到。它不依赖页面，`main.js` 的顶层就能用。
+App 里只有一个 `FileSystem`，从 [`application.fileSystem`](application.md) 拿到。它不依赖页面，`main.js` 的顶层就能用。
 
 读写的方法都返回 `Promise`。读写在后台的线程上进行，期间界面照常响应。同时发出的几个操作各自进行，完成的先后不一定是调用的先后；要按顺序做，就一个一个 `await`。出错时 `Promise` 被拒绝，不会兑现成 `false` 或 `null`，拒绝的值见[出错时得到什么](#出错时得到什么)。
 
@@ -18,7 +18,7 @@ App 里只有一个 `FileSystem`，从 [`application.fileSystem`](application/fi
 
 ## 构造函数
 
-不能用 `new` 创建：`new FileSystem()` 抛 `TypeError`，信息是 `Illegal constructor: FileSystem is created by the system, not by new`。唯一的实例从 [`application.fileSystem`](application/filesystem.md) 拿到。
+不能用 `new` 创建：`new FileSystem()` 抛 `TypeError`，信息是 `Illegal constructor: FileSystem is created by the system, not by new`。唯一的实例从 [`application.fileSystem`](application.md) 拿到。
 
 ## 实例属性
 
@@ -188,6 +188,6 @@ Java 的这些方法在调用的线程上同步执行；这里都在后台的线
 ## 参见
 
 - [读写文件](../guides/files.md)：选哪个目录、存 JSON、缓存下载的图片、按错误类别处理
-- [`application.fileSystem`](application/filesystem.md)：从哪里拿到它
+- [`application.fileSystem`](application.md)：从哪里拿到它
 - [`Blob`](blob.md)：`writeBytes()` 收的值
 - [`SharedPreferences`](shared-preferences.md)：设置和少量状态放那里

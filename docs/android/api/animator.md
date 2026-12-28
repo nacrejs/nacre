@@ -13,7 +13,7 @@ status: partial
 - [`ValueAnimator`](value-animator.md)：在一段时间里算出一串数或颜色，在 `update` 事件里读当前的值，自己决定拿它做什么。
 - [`ObjectAnimator`](object-animator.md)：在一段时间里改一个视图的一个属性。
 
-一个 animator 建好之后可以播放很多次，每播完一次派发一次 `end`，所以它的结束用事件通知。只播一次、只改视图属性的动画，用 [`view.animate()`](view/animate.md)，它返回一个 `Promise`。
+一个 animator 建好之后可以播放很多次，每播完一次派发一次 `end`，所以它的结束用事件通知。只播一次、只改视图属性的动画，用 [`view.animate()`](view.md#实例方法)，它返回一个 `Promise`。
 
 animator 和页面无关：建出来就能读写、能播放，不分自由和挂上。只有 `ObjectAnimator` 要求它的目标视图在页面上才能开始播放。
 
@@ -98,5 +98,5 @@ Java 的 `onAnimationEnd(Animator animation, boolean isReverse)` 这类带参数
 ## 参见
 
 - [`ValueAnimator`](value-animator.md)、[`ObjectAnimator`](object-animator.md)：能建出来用的两个子类
-- [`View.animate()`](view/animate.md)：只播一次的视图动画，返回 `Promise`
+- [`View.animate()`](view.md#实例方法)：只播一次的视图动画，返回 `Promise`
 - [让视图动起来](../guides/animation.md)

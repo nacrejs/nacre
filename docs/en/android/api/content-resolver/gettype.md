@@ -52,16 +52,19 @@ console.log(application.contentResolver.getType('https://example.com/a.png'));
 ### Handle only the images received
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['image/*'];
-  field.addEventListener('receivecontent', (e) => {
-    for (const item of e.clip.items) {
-      if (item.uri === null) continue;
-      console.log(item.uri, application.contentResolver.getType(item.uri));
-    }
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if ('receiveContentMimeTypes' in View.prototype) {
+    field.receiveContentMimeTypes = ['image/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      for (const item of ev.clip.items) {
+        if (item.uri === null) continue;
+        console.log(item.uri, application.contentResolver.getType(item.uri));
+      }
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **Effect**: After the text field is put in an activity, when the keyboard sends a GIF, the console prints its address and `image/gif`.

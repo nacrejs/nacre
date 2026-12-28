@@ -5,7 +5,7 @@ status: partial
 
 # `NotificationEvent`
 
-**`NotificationEvent`** 是 `application` 上 [`notificationclick`](application/notificationclick-event.md) 和 [`notificationclose`](application/notificationclose-event.md) 两个事件的事件对象：用户点了本 App 的一条通知（或者它上面的按钮），或者把它划掉了。它带着是哪一条通知（[`id`](notification-event/id.md)、[`tag`](notification-event/tag.md)）、点的是哪个按钮（[`action`](notification-event/action.md)）、通知的数据（[`data`](notification-event/data.md)）和打开的页面（[`activity`](notification-event/activity.md)）。
+**`NotificationEvent`** 是 `application` 上 [`notificationclick`](notification-manager.md) 和 [`notificationclose`](notification-manager.md) 两个事件的事件对象：用户点了本 App 的一条通知（或者它上面的按钮），或者把它划掉了。它带着是哪一条通知（[`id`](notification-event/id.md)、[`tag`](notification-event/tag.md)）、点的是哪个按钮（[`action`](notification-event/action.md)）、通知的数据（[`data`](notification-event/data.md)）和打开的页面（[`activity`](notification-event/activity.md)）。
 
 **继承关系**：[`Event`](event.md) → `NotificationEvent`
 
@@ -33,8 +33,8 @@ status: partial
 
 | 对象 | 事件 |
 | --- | --- |
-| [`Application`](application.md) | [`notificationclick`](application/notificationclick-event.md) |
-| [`Application`](application.md) | [`notificationclose`](application/notificationclose-event.md) |
+| [`Application`](application.md) | [`notificationclick`](notification-manager.md) |
+| [`Application`](application.md) | [`notificationclose`](notification-manager.md) |
 
 运行时派发的这两个事件不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。`target` 是 `application`。
 
@@ -61,6 +61,6 @@ application.addEventListener('notificationclose', (e) => {
 
 ## 参见
 
-- [`notificationclick`](application/notificationclick-event.md)、[`notificationclose`](application/notificationclose-event.md)
+- [`notificationclick`](notification-manager.md)、[`notificationclose`](notification-manager.md)
 - [`ANotification`](a-notification.md)：通知的内容
 - [发通知](../guides/notifications.md)

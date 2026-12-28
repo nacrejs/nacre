@@ -1,324 +1,219 @@
 ---
 type: reference
 native: android.view.View
-status: partial
 ---
 
 # `View`
 
-**`View`** 是屏幕上一切东西的基类：一块矩形区域，在页面上占一个位置，可以有背景、能接收触摸。文字、图片、输入框、容器都是 `View` 的子类，这一页的成员它们都有。
+**`View`** 是屏幕上一切界面的基类：一块占位的矩形区域，使用原生物理像素（`px`）表示位置、大小和内边距，支持背景、变换、焦点、无障碍以及触摸和点击事件。
 
-`new View()` 本身是一块空的矩形，没有内容。用它做色块、分隔线、留白、点击区域。
+所有视图（[`ViewGroup`](view-group.md)、[`LinearLayout`](linear-layout.md)、[`FrameLayout`](frame-layout.md)、[`ConstraintLayout`](constraint-layout.md)、[`ScrollView`](scroll-view.md)、[`TextView`](text-view.md)、[`EditText`](edit-text.md)、[`ImageView`](image-view.md)、[`RecyclerView`](recycler-view.md)、[`WebView`](web-view.md) 等）都继承自 `View`。
 
-视图建出来是[自由](native-classes.md#视图建出来是自由的)的：不属于任何页面，屏幕上看不到。把它放进页面的树（写成页面的 [`contentView`](activity/contentview.md)，或者加进一个已经在页面上的容器）才显示出来。成员分四类，自由时的表现不一样：
+**继承关系**：[`EventTarget`](event-target.md) → `View`
 
-- **状态**（内边距、背景、`layout` 这些）：自由时就能写，写进去的值原样读回，放进页面之后生效。
-- **页面值**（`frame`、`locationInWindow` 这些排版结果）：自由时是 `null`。
-- **动作**（`focus()`、`performClick()` 这些）：自由时抛 `InvalidStateError`。
-- **事件**：自由时就能加监听器，放进页面之后开始收到。
-
-详见[原生类](native-classes.md#四类成员)。
-
-**继承关系**：`EventTarget` → `View`
-
-子类：[`ViewGroup`](view-group.md)（[`LinearLayout`](linear-layout.md)、[`FrameLayout`](frame-layout.md)、[`ConstraintLayout`](constraint-layout.md)）、[`TextView`](text-view.md)（[`EditText`](edit-text.md)）、[`ImageView`](image-view.md)、[`ScrollView`](scroll-view.md)、[`HorizontalScrollView`](horizontal-scroll-view.md)、[`RecyclerView`](recycler-view.md)、[`WebView`](web-view.md)。
-
-怎么建视图、搭成树、放进页面，见指南[在屏幕上摆放视图](../guides/views.md)。
+怎么构建视图树并挂载到页面上，见指南[在屏幕上摆放视图](../guides/views.md)。
 
 ## 构造函数
 
-[`View()`](view/constructor.md)
+```js
+new View(activity)
+```
 
-建一个自由的空视图。不收参数。
+- `activity`：[`Activity`](activity.md)。必传，传其他值或省略抛 `TypeError`。
 
-## 实例属性
-
-长度的单位都是 [dp](units.md)。
-
-树和页面：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`activity`](view/activity.md) <small>只读</small> | 视图所在的页面，自由时是 `null` |
-| [`parent`](view/parent.md) <small>只读</small> | 父视图，没有时是 `null` |
-
-大小和位置：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`layout`](view/layout.md) | 在父视图里要多大、外边距、权重、靠哪边、约束 |
-| [`paddingTop`](view/paddingtop.md) | 上内边距 |
-| [`paddingBottom`](view/paddingbottom.md) | 下内边距 |
-| [`paddingStart`](view/paddingstart.md) | 起始一边的内边距（从左往右写的语言里是左边） |
-| [`paddingEnd`](view/paddingend.md) | 结束一边的内边距（从左往右写的语言里是右边） |
-| [`minimumWidth`](view/minimumwidth.md) | 最小宽度 |
-| [`minimumHeight`](view/minimumheight.md) | 最小高度 |
-| [`frame`](view/frame.md) <small>只读</small> | 排版之后相对父视图的位置和大小 |
-| [`locationInWindow`](view/locationinwindow.md) <small>只读</small> | 在窗口里的位置 |
-| [`locationOnScreen`](view/locationonscreen.md) <small>只读</small> | 在屏幕上的位置 |
-
-外观：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`background`](view/background.md) | 画在内容后面的 `Drawable` |
-| [`foreground`](view/foreground.md) | 画在内容上面的 `Drawable` |
-| [`alpha`](view/alpha.md) | 不透明度，0–1 |
-| [`visibility`](view/visibility.md) | 显示、隐藏但占位置、隐藏且不占位置 |
-| [`elevation`](view/elevation.md) | 离父视图多高，按轮廓投阴影 |
-| [`outlineProvider`](view/outlineprovider.md) | 轮廓从哪来 |
-| [`clipToOutline`](view/cliptooutline.md) | 内容是否按轮廓裁掉（比如圆角） |
-| [`outlineAmbientShadowColor`](view/outlineambientshadowcolor.md) | 阴影四周散开那部分的颜色 |
-| [`outlineSpotShadowColor`](view/outlinespotshadowcolor.md) | 阴影有方向那部分的颜色 |
-| [`renderEffect`](view/rendereffect.md) | 加在整个视图上的效果，比如模糊。Android 12 起才有 |
-| [`clipBounds`](view/clipbounds.md) | 只画这个矩形里面的部分 |
-| [`textAlignment`](view/textalignment.md) | 文字怎么对齐 |
-
-方向（从右往左写的语言）：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`layoutDirection`](view/layoutdirection.md) | 按哪个方向排版：从左往右还是从右往左 |
-| [`textDirection`](view/textdirection.md) | 一段文字按哪个方向排 |
-
-变换（不改排版的位置，只改画在哪）：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`translationX`](view/translationx.md) | 向右挪多少 |
-| [`translationY`](view/translationy.md) | 向下挪多少 |
-| [`translationZ`](view/translationz.md) | 在 `elevation` 之上再抬高多少 |
-| [`scaleX`](view/scalex.md) | 水平缩放 |
-| [`scaleY`](view/scaley.md) | 竖直缩放 |
-| [`rotation`](view/rotation.md) | 在屏幕平面里转多少度 |
-| [`rotationX`](view/rotationx.md) | 绕水平轴转多少度 |
-| [`rotationY`](view/rotationy.md) | 绕竖直轴转多少度 |
-| [`pivot`](view/pivot.md) | 缩放和旋转的中心 |
-| [`cameraDistance`](view/cameradistance.md) | 绕轴转时，相机离视图多远 |
-
-触摸：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`isEnabled`](view/isenabled.md) | 是否可用。不可用时收不到触摸和点击 |
-| [`allowClickWhenDisabled`](view/allowclickwhendisabled.md) | 不可用时还能不能被点。Android 12 起才有 |
-| [`isClickable`](view/isclickable.md) | 是否能被点 |
-| [`isLongClickable`](view/islongclickable.md) | 是否能被长按 |
-| [`isPressed`](view/ispressed.md) | 是否处在按下的状态 |
-| [`isSelected`](view/isselected.md) | 是否是选中的那一个（现在这一页的标签）。写父视图时子视图跟着变 |
-| [`disallowsParentIntercept`](view/disallowsparentintercept.md) | 不让父视图（比如滚动视图）把手势抢走 |
-| [`filterTouchesWhenObscured`](view/filtertoucheswhenobscured.md) | 被别的窗口挡着时丢掉触摸 |
-| [`systemGestureExclusionRects`](view/systemgestureexclusionrects.md) | 从屏幕边缘往里滑时，哪些地方交给视图、不当成返回手势 |
-| [`isHapticFeedbackEnabled`](view/ishapticfeedbackenabled.md) | 系统是否为它振动（比如长按时） |
-| [`isSoundEffectsEnabled`](view/issoundeffectsenabled.md) | 点击时是否播放点击音 |
-
-屏幕：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`keepScreenOn`](view/keepscreenon.md) | 这个视图显示着的时候，屏幕不自己熄灭 |
-| [`contentSensitivity`](view/contentsensitivity.md) | 内容敏不敏感：共享屏幕和录屏时藏不藏起来。Android 15 起才有 |
-
-焦点：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`focusable`](view/focusable.md) | 能不能拿到焦点 |
-| [`isFocused`](view/isfocused.md) <small>只读</small> | 现在是不是有焦点，自由时是 `null` |
-
-接收内容（粘贴、键盘发来的图片、拖放）：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`receiveContentMimeTypes`](view/receivecontentmimetypes.md) | 自己会处理的之外，还收哪些类型的内容，比如图片。Android 12 起才有 |
-
-滚动：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`scrollX`](view/scrollx.md) | 水平滚动位置 |
-| [`scrollY`](view/scrolly.md) | 竖直滚动位置 |
-| [`overScrollMode`](view/overscrollmode.md) | 滚到头之后还能不能往外拉 |
-| [`isNestedScrollingEnabled`](view/isnestedscrollingenabled.md) | 是否和父视图一起参与嵌套滚动 |
-
-滚动条和边缘渐隐：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`isVerticalScrollBarEnabled`](view/isverticalscrollbarenabled.md) | 显示竖直滚动条 |
-| [`isHorizontalScrollBarEnabled`](view/ishorizontalscrollbarenabled.md) | 显示水平滚动条 |
-| [`isScrollbarFadingEnabled`](view/isscrollbarfadingenabled.md) | 不滚动时滚动条是否淡出 |
-| [`scrollBarFadeDuration`](view/scrollbarfadeduration.md) | 滚动条淡出用多久，毫秒 |
-| [`scrollBarDefaultDelayBeforeFade`](view/scrollbardefaultdelaybeforefade.md) | 停止滚动多久之后开始淡出，毫秒 |
-| [`scrollBarSize`](view/scrollbarsize.md) | 滚动条的粗细 |
-| [`scrollBarStyle`](view/scrollbarstyle.md) | 滚动条画在内边距里面还是外面 |
-| [`verticalScrollbarPosition`](view/verticalscrollbarposition.md) | 竖直滚动条在哪一边 |
-| [`verticalScrollbarThumbDrawable`](view/verticalscrollbarthumbdrawable.md) | 竖直滚动条的滑块 |
-| [`verticalScrollbarTrackDrawable`](view/verticalscrollbartrackdrawable.md) | 竖直滚动条的轨道 |
-| [`horizontalScrollbarThumbDrawable`](view/horizontalscrollbarthumbdrawable.md) | 水平滚动条的滑块 |
-| [`horizontalScrollbarTrackDrawable`](view/horizontalscrollbartrackdrawable.md) | 水平滚动条的轨道 |
-| [`scrollIndicators`](view/scrollindicators.md) | 内容还能往哪边滚时，在那条边上画一条细线 |
-| [`isVerticalFadingEdgeEnabled`](view/isverticalfadingedgeenabled.md) | 内容在上下边缘淡出 |
-| [`isHorizontalFadingEdgeEnabled`](view/ishorizontalfadingedgeenabled.md) | 内容在左右边缘淡出 |
-| [`fadingEdgeLength`](view/fadingedgelength.md) | 淡出的那一段多长 |
-
-无障碍（读屏念什么、怎么念）：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`contentDescription`](view/contentdescription.md) | 读屏念的名字：它是什么 |
-| [`stateDescription`](view/statedescription.md) | 状态的文字，念在名字后面 |
-| [`tooltipText`](view/tooltiptext.md) | 长按时显示的一行提示 |
-| [`accessibilityPaneTitle`](view/accessibilitypanetitle.md) | 浮层、面板的标题，出现时读屏会念 |
-| [`isAccessibilityHeading`](view/isaccessibilityheading.md) | 标成标题，读屏用户可以按标题跳 |
-| [`isScreenReaderFocusable`](view/isscreenreaderfocusable.md) | 读屏把它当成一个整体停下来念 |
-| [`importantForAccessibility`](view/importantforaccessibility.md) | 读屏会不会停在它上面，能不能看到它里面的内容 |
-| [`accessibilityLiveRegion`](view/accessibilityliveregion.md) | 内容变了时读屏要不要自己念出来 |
-| [`accessibilityDataSensitive`](view/accessibilitydatasensitive.md) | 对别的无障碍服务藏起来。Android 14 起才有 |
-| [`labelFor`](view/labelfor.md) | 它是哪个视图（比如输入框）的标签 |
-| [`accessibilityTraversalBefore`](view/accessibilitytraversalbefore.md) | 读屏先念它，再念那个视图 |
-| [`accessibilityTraversalAfter`](view/accessibilitytraversalafter.md) | 读屏先念那个视图，再念它 |
-| [`accessibilityRole`](view/accessibilityrole.md) | 读屏当它是什么：按钮、开关、复选框…… |
-| [`accessibilityRoleDescription`](view/accessibilityroledescription.md) | 读屏念它是什么时用的词：标签页、链接…… |
-| [`accessibilityChecked`](view/accessibilitychecked.md) | 读屏念的勾选状态 |
-| [`accessibilityExpanded`](view/accessibilityexpanded.md) | 读屏念的展开状态。Android 16 起才有 |
-| [`accessibilityRangeInfo`](view/accessibilityrangeinfo.md) | 滑块、进度条的值和上下限 |
-| [`accessibilityCollectionInfo`](view/accessibilitycollectioninfo.md) | 容器里的视图排成的列表、表格有几行几列 |
-| [`accessibilityCollectionItemInfo`](view/accessibilitycollectioniteminfo.md) | 它在列表、表格的第几行第几列 |
-| [`accessibilityActions`](view/accessibilityactions.md) | 读屏在它上面提供哪些操作 |
-| [`isAccessibilityFocused`](view/isaccessibilityfocused.md) <small>只读</small> | 读屏的焦点现在在不在它上面，自由时是 `null` |
-
-自动填充（密码管理器这类服务认出表单）：
-
-| 属性 | 说明 |
-| --- | --- |
-| [`autofillHints`](view/autofillhints.md) | 告诉自动填充服务这个视图里该填什么：用户名、密码、邮箱…… |
-| [`importantForAutofill`](view/importantforautofill.md) | 自动填充服务看不看它，以及它里面的视图 |
-
-## 实例方法
+## 静态方法
 
 | 方法 | 说明 |
 | --- | --- |
-| [`measure()`](view/measure.md) | 按给的条件量一次要多大 |
-| [`animate()`](view/animate.md) | 把几个属性用动画改到新的值，返回 `Promise` |
-| [`focus()`](view/focus.md) | 拿到焦点 |
-| [`blur()`](view/blur.md) | 放掉焦点 |
-| [`findFocus()`](view/findfocus.md) | 查找自己及子树里当前拿到焦点的 JS 视图 |
-| [`requestDisallowInterceptTouchEvent()`](view/requestdisallowintercepttouchevent.md) | 在手势进行中动态请求父视图不要拦截或放行拦截 |
-| [`canScroll()`](view/canscroll.md) | 还能不能往某个方向滚 |
-| [`performClick()`](view/performclick.md) | 用代码点一下 |
-| [`performLongClick()`](view/performlongclick.md) | 用代码长按一下 |
-| [`performHapticFeedback()`](view/performhapticfeedback.md) | 振动一下 |
-| [`playSoundEffect()`](view/playsoundeffect.md) | 播放一种系统的提示音，比如点击声 |
-| [`performAccessibilityAction()`](view/performaccessibilityaction.md) | 用代码做一个读屏的操作 |
-| [`performReceiveContent()`](view/performreceivecontent.md) | 用代码交给它一份内容，和用户粘贴一样。Android 12 起才有 |
+| `generateViewId()` | 生成一个正整数且在当前进程内唯一的视图 ID，常用于 [`ConstraintLayout`](constraint-layout.md) 约束引用 |
 
-继承自 [`EventTarget`](event-target.md)：[`addEventListener()`](event-target/addeventlistener.md)、[`removeEventListener()`](event-target/removeeventlistener.md)、[`dispatchEvent()`](event-target/dispatchevent.md)。
+## 实例属性
+
+长度、位置、大小和内边距的单位均为原生物理像素（`px`）；可通过 `activity.density` 获取屏幕密度自行换算。
+
+标识、尺寸与布局：
+
+| 属性 | 说明 |
+| --- | --- |
+| `id` | 视图的整数 ID，配合 `View.generateViewId()` 与 `ConstraintLayout.getViewById()` 使用 |
+| `layoutParams` | 父容器使用的布局参数 [`LayoutParams`](layout-params.md)（或其子类）实例，或 `null` |
+| `width` <small>只读</small> | 排版后的实际宽度（`px`） |
+| `height` <small>只读</small> | 排版后的实际高度（`px`） |
+| `measuredWidth` <small>只读</small> | 最近一次测量得到的宽度（`px`） |
+| `measuredHeight` <small>只读</small> | 最近一次测量得到的高度（`px`） |
+| `left` | 相对父视图左边的坐标（`px`） |
+| `top` | 相对父视图顶边的坐标（`px`） |
+| `right` | 相对父视图右边的坐标（`px`） |
+| `bottom` | 相对父视图底边的坐标（`px`） |
+| `minimumWidth` | 最小宽度（`px`） |
+| `minimumHeight` | 最小高度（`px`） |
+| `paddingLeft` <small>只读</small> | 左内边距（`px`），通过 `setPadding()` 设置 |
+| `paddingTop` <small>只读</small> | 上内边距（`px`），通过 `setPadding()` 设置 |
+| `paddingRight` <small>只读</small> | 右内边距（`px`），通过 `setPadding()` 设置 |
+| `paddingBottom` <small>只读</small> | 下内边距（`px`），通过 `setPadding()` 设置 |
+| `rootWindowInsets` <small>只读</small> | 从根视图获取的当前 [`WindowInsets`](window-insets.md)，尚未挂载时为 `null` |
+
+外观与图形变换：
+
+| 属性 | 说明 |
+| --- | --- |
+| `visibility` | 可见性：`'visible'`、`'invisible'` 或 `'gone'` |
+| `alpha` | 不透明度，范围 `0` 到 `1` |
+| `elevation` | 阴影高度（`px`） |
+| `clipToOutline` | 是否按轮廓裁切绘制内容 |
+| `background` | 背景 [`Drawable`](drawable.md)，或 `null` |
+| `foreground` | 前景 [`Drawable`](drawable.md)，或 `null` |
+| `backgroundTintList` | 背景着色 [`ColorStateList`](color-state-list.md)，或 `null` |
+| `foregroundTintList` | 前景着色 [`ColorStateList`](color-state-list.md)，或 `null` |
+| `translationX` | 水平绘制偏移（`px`） |
+| `translationY` | 竖直绘制偏移（`px`） |
+| `scaleX` | 水平缩放比例 |
+| `scaleY` | 竖直缩放比例 |
+| `rotation` | 平面旋转角度（度） |
+| `pivotX` | 旋转与缩放的轴心 X 坐标（`px`） |
+| `pivotY` | 旋转与缩放的轴心 Y 坐标（`px`） |
+| `textAlignment` | 文本对齐方式：`'inherit'`、`'gravity'`、`'textStart'`、`'textEnd'`、`'center'`、`'viewStart'`、`'viewEnd'` |
+
+交互、焦点与滚动：
+
+| 属性 | 说明 |
+| --- | --- |
+| `isEnabled` | 是否启用；禁用后不响应用户点击与触摸 |
+| `isClickable` | 是否可点击 |
+| `isLongClickable` | 是否可长按 |
+| `isFocusable` <small>只读</small> | 是否可获取焦点，通过 `setFocusable()` 设置 |
+| `isFocusableInTouchMode` | 在触摸模式下是否可获取焦点 |
+| `isFocused` <small>只读</small> | 当前是否拥有焦点 |
+| `isPressed` | 是否处于按下状态 |
+| `isSelected` | 是否处于选中状态 |
+| `isHapticFeedbackEnabled` | 是否允许触发触觉反馈 |
+| `scrollX` | 水平滚动偏移（`px`） |
+| `scrollY` | 竖直滚动偏移（`px`） |
+| `overScrollMode` | 越界滚动模式：`'always'`、`'ifContentScrolls'` 或 `'never'` |
+| `isNestedScrollingEnabled` | 是否启用嵌套滚动 |
+
+屏幕、自动填充、内容接收与无障碍：
+
+| 属性 | 说明 |
+| --- | --- |
+| `keepScreenOn` | 该视图可见时是否保持屏幕常亮 |
+| `autofillHints` | 自动填充提示数组（只读快照写入后生效） |
+| `importantForAutofill` | 是否参与自动填充 |
+| `receiveContentMimeTypes` | 可通过拖放/粘贴接收的 MIME 类型数组（Android 12 起可用） |
+| `contentDescription` | 无障碍朗读描述文本，或 `null` |
+| `stateDescription` | 无障碍状态描述文本，或 `null` |
+| `tooltipText` | 长按或悬停提示文本，或 `null` |
+| `accessibilityPaneTitle` | 无障碍面板标题，或 `null` |
+| `isAccessibilityHeading` | 是否标记为无障碍标题 |
+| `isScreenReaderFocusable` | 屏幕阅读器是否可将此视图作为整体聚焦 |
+| `accessibilityLiveRegion` | 无障碍实时区域播报策略 |
+| `accessibilityDataSensitive` | 无障碍数据敏感性（Android 14 起可用） |
+| `labelFor` | 指向被该视图标注的目标 `View`，或 `null` |
+| `accessibilityTraversalBefore` | 无障碍焦点遍历顺序：位于指定 `View` 之前 |
+| `accessibilityTraversalAfter` | 无障碍焦点遍历顺序：位于指定 `View` 之后 |
+| `importantForAccessibility` | 对无障碍服务的重要性 |
+| `accessibilityRole` | 无障碍语义角色，或 `null` |
+| `accessibilityChecked` | 无障碍勾选状态：`boolean \| 'partial' \| null` |
+| `accessibilityActions` | 自定义与标准无障碍操作列表 |
+| `accessibilityRoleDescription` | 无障碍角色自定义说明文本，或 `null` |
+| `accessibilityRangeInfo` | 无障碍范围信息，或 `null` |
+| `accessibilityExpanded` | 无障碍展开状态（Android 16 起可用） |
+| `accessibilityCollectionInfo` | 无障碍集合容器信息，或 `null` |
+| `accessibilityCollectionItemInfo` | 无障碍集合子项信息，或 `null` |
+| `isAccessibilityFocused` <small>只读</small> | 当前是否拥有无障碍焦点 |
+
+## 实例方法
+
+继承 [`EventTarget`](event-target.md) 的 `addEventListener()`、`removeEventListener()`、`dispatchEvent()`。
+
+布局、绘制与内边距：
+
+| 方法 | 说明 |
+| --- | --- |
+| `setPadding(left, top, right, bottom)` | 一次设置四边内边距（`px`） |
+| `invalidate()` | 请求重绘当前视图 |
+| `requestLayout()` | 请求重新测量并排版 |
+| `bringToFront()` | 将当前视图移到父容器子视图顺序的最前面（Z 轴最上层） |
+| `requestApplyInsets()` | 请求系统重新分发窗口边衬（触发 `insetschange`） |
+
+交互、焦点与触觉：
+
+| 方法 | 说明 |
+| --- | --- |
+| `hasOnClickListeners()` | 返回是否注册了点击监听 |
+| `hasOnLongClickListeners()` | 返回是否注册了长按监听 |
+| `performClick()` | 以代码触发一次点击（需可点击或有监听器时返回 `true`） |
+| `performLongClick()` | 以代码触发一次长按 |
+| `setFocusable(focusable)` | 设置视图是否可获取焦点 |
+| `requestFocus()` | 请求获取输入焦点，成功返回 `true` |
+| `clearFocus()` | 清除当前输入焦点 |
+| `findFocus()` | 在自身及子树中查找当前拥有焦点的 `View` |
+| `requestDisallowInterceptTouchEvent(disallow)` | 在当前手势期间请求父容器不要拦截触摸事件 |
+| `performHapticFeedback(feedback, options?)` | 触发指定类型的触觉反馈，返回是否执行成功 |
+
+滚动与动画：
+
+| 方法 | 说明 |
+| --- | --- |
+| `scrollTo(x, y)` | 立即将内容滚动到 `(x, y)`（`px`） |
+| `scrollBy(dx, dy)` | 在当前滚动位置上偏移 `(dx, dy)`（`px`） |
+| `animate(to, options?)` | 对属性执行属性动画，返回 `Promise<boolean>` |
+
+无障碍与内容接收：
+
+| 方法 | 说明 |
+| --- | --- |
+| `performAccessibilityAction(action, arguments?)` | 触发指定无障碍操作 |
+| `performReceiveContent(options)` | 触发内容接收处理（Android 12 起可用） |
 
 ## 事件
 
-用 `addEventListener()` 监听。
-
-| 事件 | 什么时候派发 |
-| --- | --- |
-| [`click`](view/click-event.md) | 用户点了视图 |
-| [`longclick`](view/longclick-event.md) | 用户长按了视图 |
-| [`touchstart`](view/touchstart-event.md) | 手指在视图上按下。事件是 [`MotionEvent`](motion-event.md) |
-| [`touchmove`](view/touchmove-event.md) | 手指移动 |
-| [`touchend`](view/touchend-event.md) | 手指抬起 |
-| [`touchcancel`](view/touchcancel-event.md) | 手势被拿走了（比如被滚动的父视图接管） |
-| [`focus`](view/focus-event.md) | 拿到了焦点 |
-| [`blur`](view/blur-event.md) | 失去了焦点 |
-| [`receivecontent`](view/receivecontent-event.md) | 收到了一份内容：粘贴、键盘发来图片、拖放。事件是 [`ReceiveContentEvent`](receive-content-event.md) |
-| [`layoutchange`](view/layoutchange-event.md) | 排版之后，位置或大小变了 |
-| [`scroll`](view/scroll-event.md) | 滚动位置变了 |
-| [`accessibilityaction`](view/accessibilityaction-event.md) | 用读屏的用户对它做了一个操作。事件是 [`AccessibilityActionEvent`](accessibility-action-event.md) |
-| [`accessibilityfocus`](view/accessibilityfocus-event.md) | 读屏的焦点移到它上面 |
-| [`accessibilityblur`](view/accessibilityblur-event.md) | 读屏的焦点离开它 |
-
-不认识的事件名不报错，当成自定义的事件，用 `dispatchEvent()` 派发。
+| 事件 | 事件类 | 什么时候派发 |
+| --- | --- | --- |
+| `click` | [`Event`](event.md) | 视图被点击时**异步**派发到下一轮事件循环 |
+| `longclick` | [`Event`](event.md) | 视图被长按时**同步**派发，调 `preventDefault()` 表示已消费长按 |
+| `touchstart` | [`MotionEvent`](motion-event.md) | 手指按下时**同步**派发，调 `preventDefault()` 拦截视图默认触摸处理 |
+| `touchmove` | [`MotionEvent`](motion-event.md) | 手指移动时**同步**派发，可调用 `preventDefault()` |
+| `touchend` | [`MotionEvent`](motion-event.md) | 手指抬起时**同步**派发，可调用 `preventDefault()` |
+| `touchcancel` | [`MotionEvent`](motion-event.md) | 触摸手势被取消时**同步**派发，可调用 `preventDefault()` |
+| `focus` | [`Event`](event.md) | 视图获得焦点时异步派发 |
+| `blur` | [`Event`](event.md) | 视图失去焦点时异步派发 |
+| `layout` | [`Event`](event.md) | 视图完成排版且位置或尺寸发生变化时**同步**派发（不可取消） |
+| `scroll` | [`ScrollEvent`](scroll-event.md) | 视图滚动位置改变时**同步**派发（不可取消） |
+| `insetschange` | `WindowInsetsEvent` | 系统分发窗口边衬时派发，带 `event.insets`（[`WindowInsets`](window-insets.md)） |
+| `receivecontent` | [`ReceiveContentEvent`](receive-content-event.md) | 视图接收粘贴或拖放内容时派发 |
+| `accessibilityaction` | [`AccessibilityActionEvent`](accessibility-action-event.md) | 无障碍服务执行操作时派发 |
+| `accessibilityfocus` | [`Event`](event.md) | 获得无障碍焦点时派发 |
+| `accessibilityblur` | [`Event`](event.md) | 失去无障碍焦点时派发 |
 
 ## 示例
-
-### 一块色块和一条分隔线
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new LinearLayout();
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
 
-  const header = new View();
-  header.layout = { width: 'matchParent', height: 120 };
-  header.background = new ColorDrawable('#1e88e5');
-
-  const divider = new View();
-  divider.layout = { width: 'matchParent', height: 1, margin: { top: 16 } };
-  divider.background = new ColorDrawable('#e0e0e0');
-
-  root.addView(header);
-  root.addView(divider);
-  activity.contentView = root;
-
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    root.paddingTop = insets.systemBars.top;
+  const box = new View(activity);
+  box.background = new ColorDrawable(0xff1e88e5 | 0);
+  box.isClickable = true;
+  box.addEventListener('click', () => {
+    box.alpha = box.alpha < 1 ? 1 : 0.5;
   });
+
+  root.addView(box, new LinearLayoutParams(240, 240));
+  activity.setContentView(root);
 });
 ```
-
-**效果**：状态栏下面是一块和屏幕一样宽、120 dp 高的蓝色色块，再往下 16 dp 是一条 1 dp 高的浅灰线。
-
-### 一块能点的区域
-
-```js
-const card = new FrameLayout();
-card.paddingTop = 16;
-card.paddingBottom = 16;
-card.paddingStart = 16;
-card.paddingEnd = 16;
-card.background = new ColorDrawable('#f5f5f5');
-const title = new TextView();
-title.text = '账户与安全';
-card.addView(title);
-card.addEventListener('click', () => {
-  console.log('打开账户与安全');
-});
-```
-
-**效果**：`card` 放进页面后，点卡片，包括四周 16 dp 的内边距，控制台输出「打开账户与安全」。点在文字上也算点卡片：`title` 没有 `click` 监听器，这一下交给卡片。
 
 ## 对应的 Android API
 
-| Java | JS |
-| --- | --- |
-| `new View(context)` | `new View()` |
-| `view.setPaddingRelative(16, 8, 16, 8)`（像素） | `view.paddingStart = 16; view.paddingTop = 8; …`（dp） |
-| `view.setLayoutParams(new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))` | `view.layout = { width: 'matchParent', height: 'wrapContent' }` |
-| `view.getLeft()`、`getTop()`、`getWidth()`、`getHeight()` | `view.frame` |
-| `view.getLocationInWindow(xy)` | `view.locationInWindow` |
-| `view.setVisibility(View.GONE)` | `view.visibility = 'gone'` |
-| `view.setBackgroundColor(Color.parseColor("#1e88e5"))` | `view.background = new ColorDrawable('#1e88e5')` |
-| `view.setOnClickListener(listener)` | `view.addEventListener('click', listener)` |
-| `view.addOnLayoutChangeListener(listener)` | `view.addEventListener('layoutchange', listener)` |
-| `view.setKeepScreenOn(true)` | `view.keepScreenOn = true` |
-| `view.setAutofillHints(View.AUTOFILL_HINT_PASSWORD)` | `view.autofillHints = ['password']` |
-| `view.setOnReceiveContentListener(mimeTypes, listener)` | `view.receiveContentMimeTypes = mimeTypes`，加上 `view.addEventListener('receivecontent', listener)` |
-| `view.setLayoutDirection(View.LAYOUT_DIRECTION_RTL)` | `view.layoutDirection = 'rtl'` |
-| `view.setClipBounds(new Rect(0, 0, 200, 100))`（像素） | `view.clipBounds = { x: 0, y: 0, width: 200, height: 100 }`（dp） |
-| `view.getParent()` | `view.parent` |
-| `view.getContext()` | `view.activity` |
-| `view.setId(…)`、`findViewById(…)` | 直接拿着 JS 对象 |
-
-- Java 建视图要传页面；这里 `new` 不收参数，放进哪个页面的树才属于哪个页面。
-- 长度都是 dp，不是像素。
-- 水平方向只有 start、end，没有 left、right：`setPadding()` 写成四个 `padding*` 属性。
-- Java 的 getter、setter 合成一个属性：`setAlpha()` / `getAlpha()` 是 `alpha`。
+`android.view.View`。所有坐标、尺寸与内边距均直接对应原生 `px`，不做隐式密度缩放；构造函数必须传入 `Activity`。
 
 ## 参见
 
-- [在屏幕上摆放视图](../guides/views.md)：建视图、搭树、放进页面、隐藏和移除
-- [用布局容器排版](../guides/layouts.md)：`LinearLayout`、`FrameLayout`、`ConstraintLayout`
-- [原生类](native-classes.md)：自由和挂上、四类成员、继承
-- [单位](units.md)：dp
+- [`ViewGroup`](view-group.md)
+- [`LayoutParams`](layout-params.md)
+- [`ScrollEvent`](scroll-event.md)
+- [`MotionEvent`](motion-event.md)
+- [在屏幕上摆放视图](../guides/views.md)

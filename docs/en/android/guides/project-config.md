@@ -53,7 +53,7 @@ Writing a key of the other platform (`bundleId`, `version`, `buildNumber`, `depl
 
 `applicationId` has at least two segments separated by `.`, each starting with a letter and using only letters, digits and `_`, such as `com.example.shop`.
 
-`versionName` is the version number shown to users and can be any non-empty string. `versionCode` is an integer between 1 and 2100000000, which the system and app stores use to decide which version is newer. In JS you read these two values from [`application.versionName`](../api/application/versionname.md) and [`application.versionCode`](../api/application/versioncode.md).
+`versionName` is the version number shown to users and can be any non-empty string. `versionCode` is an integer between 1 and 2100000000, which the system and app stores use to decide which version is newer. In JS you read these two values from [`application.versionName`](../api/application.md) and [`application.versionCode`](../api/application.md).
 
 `minSdk` is an integer between 30 and 37. A phone whose system API level is lower than it cannot install this app.
 
@@ -72,7 +72,7 @@ Writing a key of the other platform (`bundleId`, `version`, `buildNumber`, `depl
 
 - From Android 13, "App languages" in the system settings can pick a language for this app on its own, and what is listed are the languages in `languages`. It also appears there when only one language is written.
 - Of the translations that come with the libraries the app depends on, only these languages are kept. The system goes through the user's language list and picks the first one that matches among these: when the user's list is "Japanese, Simplified Chinese", Simplified Chinese is picked.
-- The language picked is the first in `locales` of the activity's [`configuration`](../api/activity/configuration.md).
+- The language picked is the first in `locales` of the activity's [`configuration`](../api/activity.md).
 
 Rules:
 
@@ -182,7 +182,7 @@ Without `launch.png`, the center of the launch screen is the app's icon. When th
 }
 ```
 
-**Effect**: the generated app registers the `shop` scheme, and links of the form `shop://…` can open it. When the app is opened by a link, `application` dispatches [`openurl`](../api/application/openurl-event.md), and `url` is the whole link.
+**Effect**: the generated app registers the `shop` scheme, and links of the form `shop://…` can open it. When the app is opened by a link, `application` dispatches [`openurl`](../api/application.md), and `url` is the whole link.
 
 - A scheme name has no `://`, starts with a letter, and uses only letters, digits, `+`, `-` and `.`.
 - **It must be lowercase**: Android matches scheme names case-sensitively.

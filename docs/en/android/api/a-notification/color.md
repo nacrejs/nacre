@@ -9,29 +9,29 @@ The **`color`** read-only property is the notification's accent color: the syste
 
 ## Value
 
-A [color](../colors.md) string, or `null`.
+A 32-bit ARGB color integer (such as `Color.BLUE`), or `null`.
 
-- Readable: yes. Reads back the string written in the constructor, as is: writing `'#1A73E8'` reads back `'#1A73E8'`.
+- Readable: yes. Reads back the 32-bit integer written in the constructor.
 - Writable: no. Assigning to it throws `TypeError`.
 - Defaults to `null`: the system's color is used.
 
 ### Invalid values
 
-A value in the constructor that isn't a valid color throws `TypeError`: `Failed to construct 'ANotification': options.color: "#GGG" is not a valid color`. For the colors you can write, see [Colors](../colors.md).
+A value in the constructor that isn't a finite number throws `TypeError`: `Failed to construct 'ANotification': options.color must be a finite ARGB color integer, got "#GGG"`.
 
 ## Examples
 
 ```js
-const n = new ANotification({ channelId: 'orders', contentTitle: 'Order shipped', color: '#1A73E8' });
-console.log(n.color);
+const n = new ANotification({ channelId: 'orders', contentTitle: 'Order shipped', color: Color.BLUE });
+console.log(n.color === Color.BLUE);
 ```
 
-**Result**: The console prints `#1A73E8`.
+**Result**: The console prints `true`.
 
 ## Corresponding Android API
 
-`Notification.Builder.setColor(int)`. A color in Java is an ARGB integer; here it is a string in CSS notation. See [Colors](../colors.md).
+`Notification.Builder.setColor(int)`, passing a 32-bit ARGB integer directly.
 
 ## See also
 
-- [Colors](../colors.md)
+- [`Color`](../color.md)

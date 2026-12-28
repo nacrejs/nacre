@@ -7,7 +7,7 @@ web: Blob
 
 **`Blob`** represents an immutable chunk of binary data. Its contents aren't held in JS memory; the JS side has only [`size`](blob/size.md) and [`type`](blob/type.md). Call its methods when you need to read the contents.
 
-A `Blob` comes from one of these places: [`res.blob()`](response/blob.md) gives downloaded content, [`new Blob(parts)`](blob/constructor.md) creates one from strings or bytes you have, [`bitmap.compress()`](bitmap/compress.md) encodes an image into a file, and [`contentResolver.read()`](content-resolver/read.md) reads content another App hands over by an address such as `content://`.
+A `Blob` comes from one of these places: [`res.blob()`](response/blob.md) gives downloaded content, [`new Blob(parts)`](blob/constructor.md) creates one from strings or bytes you have, [`bitmap.compress()`](bitmap.md) encodes an image into a file, and [`contentResolver.read()`](content-resolver/read.md) reads content another App hands over by an address such as `content://`.
 
 A `Blob` can be passed to these APIs: [`fetch()`](fetch.md) to send as a request body, `send()` of [`WebSocket`](websocket.md) to send as a binary message, `decodeHeader()`, `decodeBitmap()`, and `decodeDrawable()` of [`AImageDecoder`](a-image-decoder.md) to decode an image, and `writeBytes()` of [`application.fileSystem`](file-system.md) to write to a file.
 

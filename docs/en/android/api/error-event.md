@@ -6,7 +6,7 @@ status: partial
 
 # `ErrorEvent`
 
-**`ErrorEvent`** represents an uncaught exception. It is the event object of the [`error`](application/error-event.md) event on [`application`](application.md), and carries the thrown value, the name of the script that failed, and the line number.
+**`ErrorEvent`** represents an uncaught exception. It is the event object of the [`error`](application.md) event on [`application`](application.md), and carries the thrown value, the name of the script that failed, and the line number.
 
 **Inheritance**: [`Event`](event.md) → `ErrorEvent`
 
@@ -34,7 +34,7 @@ These properties live on the prototype, not on the event object itself: `Object.
 
 | Object | Events |
 | --- | --- |
-| [`application`](application.md) | [`error`](application/error-event.md) |
+| [`application`](application.md) | [`error`](application.md) |
 | [`WebSocket`](websocket.md) | [`error`](websocket/error-event.md) |
 
 `error` on `application` can be canceled: `cancelable` is `true`, and calling `preventDefault()` stops the runtime from printing its default error log. `error` on `WebSocket` can't be canceled and carries only [`message`](error-event/message.md): `filename` is an empty string, `lineno` and `colno` are 0, and `error` is `undefined`.
@@ -53,6 +53,6 @@ throw new Error('Broken');
 
 ## See also
 
-- [`error`](application/error-event.md)
+- [`error`](application.md)
 - [`error` of `WebSocket`](websocket/error-event.md)
 - [Handling errors in one place](../guides/handle-errors.md)

@@ -43,7 +43,7 @@ addEventListener(type, callback, { once })
 
 - 同一个事件名下，同一个函数重复注册只算一次。
 - 大多数原生事件的回调不是在事情发生的那一刻执行，而是稍后执行；少数事件当场派发，各在自己的页面上写明。见[运行时怎么工作](../how-it-works.md#事件)。
-- 监听器抛出的异常不影响同一个事件的其余监听器，运行时在 `application` 上派发 [`error`](../application/error-event.md)。
+- 监听器抛出的异常不影响同一个事件的其余监听器，运行时在 `application` 上派发 [`error`](../application.md)。
 - 运行时自己登记的监听器（比如 `fetch()` 监听传给它的 `signal`）不经过这个方法。子类覆写了 `addEventListener()`，或者在一个对象上换了 `addEventListener`，只有 JS 里写的 `addEventListener()` 调用走覆写的那个。这一条和浏览器一致。
 
 ## 示例

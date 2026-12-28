@@ -22,7 +22,7 @@ None.
 None (`undefined`).
 
 - The system removes the notifications a little later: when it returns, some may still be in [`activeNotifications`](activenotifications.md), and it is empty after a moment. Verified on a Pixel 6 (Android 17).
-- It doesn't dispatch [`notificationclose`](../application/notificationclose-event.md). Verified on a Pixel 6 (Android 17).
+- It doesn't dispatch [`notificationclose`](../notification-manager.md). Verified on a Pixel 6 (Android 17).
 - Channels aren't affected; they are still there.
 
 ### Exceptions

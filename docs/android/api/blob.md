@@ -7,7 +7,7 @@ web: Blob
 
 **`Blob`** 表示一块不可修改的二进制数据。它的内容不放在 JS 的内存里，JS 这边只有 [`size`](blob/size.md) 和 [`type`](blob/type.md)。需要读内容时调用它的方法。
 
-`Blob` 从这几处来：[`res.blob()`](response/blob.md) 得到下载的内容，[`new Blob(parts)`](blob/constructor.md) 用手头的字符串或字节创建，[`bitmap.compress()`](bitmap/compress.md) 把图片编码成文件，[`contentResolver.read()`](content-resolver/read.md) 按 `content://` 这类地址读别的 App 交来的内容。
+`Blob` 从这几处来：[`res.blob()`](response/blob.md) 得到下载的内容，[`new Blob(parts)`](blob/constructor.md) 用手头的字符串或字节创建，[`bitmap.compress()`](bitmap.md) 把图片编码成文件，[`contentResolver.read()`](content-resolver/read.md) 按 `content://` 这类地址读别的 App 交来的内容。
 
 `Blob` 可以交给这些 API：[`fetch()`](fetch.md) 当请求体发送，[`WebSocket`](websocket.md) 的 `send()` 当二进制消息发送，[`AImageDecoder`](a-image-decoder.md) 的 `decodeHeader()`、`decodeBitmap()`、`decodeDrawable()` 解码图片，[`application.fileSystem`](file-system.md) 的 `writeBytes()` 写进文件。
 

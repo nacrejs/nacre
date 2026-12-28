@@ -1,246 +1,194 @@
 # 避开系统栏和刘海
 
-这一篇讲怎么让页面的内容不被状态栏、导航条和摄像头开孔挡住，同时让背景铺满整个屏幕。用到页面的 [`windowInsets`](../api/activity/windowinsets.md) 属性和 [`windowinsetschange`](../api/activity/windowinsetschange-event.md) 事件，值的类型是 [`WindowInsets`](../api/window-insets.md) 和 [`Insets`](../api/insets.md)。
+这一篇讲怎么让页面的内容不被状态栏、导航条和摄像头开孔挡住，同时让背景铺满整个屏幕。用到 [`View`](../api/view.md) 上的 `insetschange` 事件与 `rootWindowInsets` 属性、[`WindowInsets`](../api/window-insets.md)、[`WindowInsetsType`](../api/window-insets-type.md)、[`Insets`](../api/insets.md) 以及 [`WindowInsetsController`](../api/window-insets-controller.md)。
 
-页面的内容铺满整个窗口，包括状态栏（屏幕顶上显示时间和电量的那一条）和导航条（屏幕底下的手势条或者三个按键）底下。系统不会替 App 把内容往里缩。这些被系统的东西占着的边叫**窗口边衬**（window insets）：读出四条边各被占了多少，自己给视图加内边距。边衬的单位是 [dp](../api/units.md)，和内边距的单位相同，可以直接写进 `paddingTop` 这类属性。
+页面的内容默认铺满整个窗口（Edge-to-Edge），包括状态栏和导航条底下。系统不会替 App 把内容往里缩：要让内容不被挡住，读窗口边衬并给视图设置内边距。边衬与内边距均使用**原生物理像素（`px`）**。
 
 ## 推荐的做法
 
-- **在 `activitycreate` 里订页面的 `windowinsetschange`，在监听器里读 `activity.windowInsets`、设内边距。** `activitycreate` 那一刻窗口还没挂到屏幕上，`windowInsets` 是 `null`；挂上之后系统给一次边衬，页面派发第一次 `windowinsetschange`。
-- **不写死状态栏和导航条的高度。** 它们因手机、横竖屏、分屏而不同：分屏时上半的窗口底边是 0，下半的窗口顶边是 0。照读到的值设。
-- **背景铺到边上，只把内容往里缩。** 把边衬加在带背景的那个视图的内边距上：背景画满整个视图，内边距只把文字和子视图往里挪。
-- **横屏时同时看 `displayCutout`。** `systemBars` 不包括摄像头开孔；横过来之后开孔转到侧边，每条边取两者里大的。
-- **监听器按当时的值把内边距整个设一遍，不在上一次的值上加减。** 同样的值可能连着来两次。
+- **在根视图上监听 `insetschange` 事件，在监听器里读取 `ev.insets.getInsets(...)` 并设置内边距。** `activitycreate` 那一刻窗口还没完成挂载，`rootWindowInsets` 可能还是 `null`；挂载并派发边衬后，视图会收到 `insetschange`（也可以在 `setContentView()` 之后调用 `root.requestApplyInsets()` 主动请求一次）。
+- **不写死状态栏和导航条的高度。** 它们因设备、横竖屏和分屏状态而异，始终按读取到的 `px` 值设置。
+- **背景铺到边上，只把内容往里缩。** 把边衬加在带背景视图的 `setPadding()` 上，背景色就会延伸到系统栏下方，同时文字和子视图保持在安全区内。
+- **横屏时同时考虑 `WindowInsetsType.displayCutout()`。** `WindowInsetsType.systemBars()` 不包括摄像头开孔；组合掩码 `WindowInsetsType.systemBars() | WindowInsetsType.displayCutout()` 可以同时避开系统栏与开孔。
+- **每次按当前值完整重设内边距，不要累加。**
 
 ## 第一个例子
 
-从空白 App 开始：一个页面，顶上是标题栏，底下是按钮栏。两条栏的底色铺到屏幕边上，文字不被状态栏和导航条挡住。
+从空白 App 开始：顶上是标题栏，底下是按钮栏。两条栏的底色铺到屏幕边上，文字不被状态栏和导航条挡住。
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
+  const dp = (n) => Math.round(n * activity.density);
 
-  const root = new LinearLayout();
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  root.background = new ColorDrawable('#ffffff');
+  root.background = new ColorDrawable(Color.WHITE);
 
-  const header = new TextView();
+  const header = new TextView(activity);
   header.text = '订单';
-  header.textSize = 20;
-  header.background = new ColorDrawable('#e3f2fd');
-  header.paddingStart = 16;
-  header.layout = { width: 'matchParent' };
+  header.setTextSize(0, dp(20));
+  header.background = new ColorDrawable(Color.parseColor('#FFE3F2FD'));
 
-  const body = new TextView();
+  const body = new TextView(activity);
   body.text = '这里是页面的内容';
-  body.paddingStart = 16;
-  body.paddingTop = 16;
-  body.layout = { width: 'matchParent', height: 0, weight: 1 };
+  body.setPadding(dp(16), dp(16), dp(16), dp(16));
 
-  const footer = new TextView();
+  const footer = new TextView(activity);
   footer.text = '去结算';
-  footer.textSize = 18;
-  footer.gravity = ['centerHorizontal'];
-  footer.background = new ColorDrawable('#eeeeee');
-  footer.layout = { width: 'matchParent' };
+  footer.setTextSize(0, dp(18));
+  footer.gravity = Gravity.CENTER_HORIZONTAL;
+  footer.background = new ColorDrawable(Color.parseColor('#FFEEEEEE'));
 
-  root.addView(header);
-  root.addView(body);
-  root.addView(footer);
-  activity.contentView = root;
+  root.addView(header, new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+  root.addView(body, new LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+  root.addView(footer, new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+  activity.setContentView(root);
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    const bars = insets.systemBars;
-    // 标题栏的底色铺到状态栏底下，文字在状态栏下面
-    header.paddingTop = bars.top + 12;
-    header.paddingBottom = 12;
-    // 按钮栏的底色铺到导航条底下，文字在导航条上面
-    footer.paddingTop = 12;
-    footer.paddingBottom = bars.bottom + 12;
-    // Insets 的 left、right 是屏幕的左右；从右往左写的语言里，start 是右边
-    const rtl = activity.configuration.layoutDirection === 'rtl';
-    root.paddingStart = rtl ? bars.right : bars.left;
-    root.paddingEnd = rtl ? bars.left : bars.right;
+  root.addEventListener('insetschange', (ev) => {
+    const bars = ev.insets.getInsets(WindowInsetsType.systemBars());
+    root.setPadding(bars.left, 0, bars.right, 0);
+    header.setPadding(dp(16), bars.top + dp(12), dp(16), dp(12));
+    footer.setPadding(dp(16), dp(12), dp(16), bars.bottom + dp(12));
   });
 });
 ```
 
 **效果**
 
-- 标题栏的浅蓝底色从屏幕最顶上开始，状态栏显示在它上面；「订单」两个字在状态栏下面 12 dp。
-- 按钮栏的灰色底色一直铺到屏幕最底下；「去结算」在导航条上面 12 dp。
-- 中间的内容占满两条栏之间的空间。
-
-在 Pixel 6（Android 17，手势导航）上竖屏时，`systemBars` 是左 0、上约 48.76、右 0、下 24 dp，所以标题栏的上内边距约 60.76 dp，按钮栏的下内边距 36 dp。
+- 标题栏浅蓝底色铺到屏幕最顶部，文字位于状态栏下方 `12 dp` 对应的原生像素处。
+- 按钮栏底色铺到屏幕最底部，文字位于导航条上方。
+- 中间内容占满剩余空间。
 
 ## 边衬什么时候来、什么时候变
 
-| 时候 | 读 `activity.windowInsets` | `windowinsetschange` |
+| 时候 | `root.rootWindowInsets` | `insetschange` |
 | --- | --- | --- |
-| `activitycreate` 的回调里 | `null` | 还没派发 |
-| 窗口挂到屏幕上之后 | 一个 `WindowInsets` | 派发第一次 |
-| 转屏、进出分屏、拖分屏的分隔条 | 新的值 | 派发 |
-| 键盘弹出、收起 | `ime` 变了 | 派发 |
-| 页面销毁之后 | `null` | 不再派发 |
+| `activitycreate` 回调刚创建视图时 | `null` | 还没派发 |
+| 窗口挂载并完成边衬分发后 | [`WindowInsets`](../api/window-insets.md) 实例 | 派发给监听中的视图 |
+| 转屏、进出分屏、系统栏显隐、键盘弹出收起 | 最新快照 | 再次派发 |
 
-转屏时页面不会被重建，每次变化都会派发 `windowinsetschange`。
-
-- `windowinsetschange` 是普通的 [`Event`](../api/event.md)，不带边衬的值，也不能取消。在监听器里读一次 `activity.windowInsets`。
-- 它是当场派发的：系统分发边衬时就调监听器，不排到下一轮。
-- `activity.windowInsets` 每次读都是一份新的快照，手里那一份不会跟着变。要新的值就再读一次。
-- 偶尔会连着来两次、值一样。所以监听器按当时的值设内边距，不要累加。
+`root.requestApplyInsets()` 可以在需要时显式触发一次边衬重分发。
 
 ## 横屏时避开摄像头开孔
 
-`systemBars` 只包括状态栏和导航条（还有窗口模式下窗口顶上的标题栏），不包括摄像头开孔。在 Pixel 6 上竖屏时开孔在顶上、被状态栏盖着，两者的顶边一样高；横过来之后开孔转到侧边，`systemBars` 的左右两边不包括它。每条边在 `systemBars` 和 `displayCutout` 里取大的：
+直接组合 `WindowInsetsType.systemBars() | WindowInsetsType.displayCutout()`：
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new LinearLayout();
+  const dp = (n) => Math.round(n * activity.density);
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  const title = new TextView();
-  title.text = '横过来也不被开孔挡住';
-  title.textSize = 24;
-  root.addView(title);
-  activity.contentView = root;
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    const bars = insets.systemBars;
-    const cutout = insets.displayCutout;
-    const left = Math.max(bars.left, cutout.left);
-    const right = Math.max(bars.right, cutout.right);
-    const rtl = activity.configuration.layoutDirection === 'rtl';
-    root.paddingStart = rtl ? right : left;
-    root.paddingEnd = rtl ? left : right;
-    root.paddingTop = Math.max(bars.top, cutout.top);
-    root.paddingBottom = Math.max(bars.bottom, cutout.bottom);
+  const title = new TextView(activity);
+  title.text = '横过来也不被开孔挡住';
+  title.setTextSize(0, dp(24));
+  root.addView(title);
+  activity.setContentView(root);
+
+  const safeMask = WindowInsetsType.systemBars() | WindowInsetsType.displayCutout();
+  root.addEventListener('insetschange', (ev) => {
+    const safe = ev.insets.getInsets(safeMask);
+    root.setPadding(safe.left, safe.top, safe.right, safe.bottom);
   });
 });
 ```
 
-**效果**
-
-- 竖屏时，标题在状态栏下面。
-- 横过来之后，标题不被侧边的摄像头开孔挡住。
-
-在 Pixel 6（Android 17，手势导航）上横过来时，`systemBars` 是左 0、上约 28.2、右 0、下 24 dp：横屏的状态栏矮一截，手势条还在底边。
-
-## 分屏时
-
-两个 App 上下分屏时，状态栏只压着上半的窗口，导航条只压着下半的窗口。在 Pixel 6（Android 17，手势导航）上手动量到的 `systemBars`：
-
-| 窗口在哪 | 窗口大小 | `systemBars`（左、上、右、下，dp） |
-| --- | --- | --- |
-| 全屏 | 411 × 914 dp | 0、48.8、0、24 |
-| 分屏，在上半 | 411 × 452 dp | 0、48.8、0、0 |
-| 分屏，在下半 | 411 × 452 dp | 0、0、0、24 |
-| 在下半，分隔条往下拖之后 | 411 × 313 dp | 0、0、0、24 |
-
-每次变化都派发了 `windowinsetschange`。上面两个例子不用改：照 `systemBars` 往里缩，在上半就只缩顶上，在下半就只缩底下。窗口的大小从页面的 [`configuration`](../api/activity/configuration.md) 读，见[处理页面和它的生命周期](activities.md#处理配置变化)。
+**效果**：竖屏避开状态栏和导航条，横屏时同时避开侧边的摄像头开孔或刘海。
 
 ## 让贴边拖动的东西避开系统手势
 
-用手势导航时，从屏幕左右边缘往里滑是返回，从底边往上滑是回桌面。系统拿来认这些手势的区域是 [`systemGestures`](../api/window-insets/systemgestures.md)。横着拖的滑块这类控件，左右各留出这么宽，用户就不会从系统手势的区域开始拖：
+手势导航模式下，屏幕左右边缘和底边存在系统手势识别区，可通过 `WindowInsetsType.systemGestures()` 读取：
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new LinearLayout();
+  const dp = (n) => Math.round(n * activity.density);
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  const track = new View();
-  track.background = new ColorDrawable('#bbdefb');
-  track.layout = { width: 'matchParent', height: 48 };
-  root.addView(track);
-  activity.contentView = root;
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    const gestures = insets.systemGestures;
-    const bars = insets.systemBars;
-    root.paddingTop = bars.top;
+  const track = new View(activity);
+  track.background = new ColorDrawable(Color.parseColor('#FFBBDEFB'));
+  const trackLp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, dp(48));
+  root.addView(track, trackLp);
+  activity.setContentView(root);
+
+  root.addEventListener('insetschange', (ev) => {
+    const bars = ev.insets.getInsets(WindowInsetsType.systemBars());
+    const gestures = ev.insets.getInsets(WindowInsetsType.systemGestures());
+    root.setPadding(0, bars.top, 0, 0);
     const edge = Math.max(gestures.left, gestures.right);
-    track.layout.margin = { start: edge, end: edge };
+    trackLp.setMargins(edge, 0, edge, 0);
+    track.layoutParams = trackLp;
   });
 });
 ```
 
-**效果**：浅蓝的长条在状态栏下面，左右两端各离屏幕边缘一个系统手势区域的宽度。在 Pixel 6（Android 17，手势导航）上分屏、在下半的窗口时，`systemGestures` 量到的是左 29.7、上 0、右 29.7、下 32 dp。
+**效果**：浅蓝横条左右各自缩进一个系统手势区域宽度（原生 `px`），不与侧滑返回冲突。
 
 ## 全屏：藏起系统栏
 
-看视频、看图这类要占满整个屏幕的页面，用页面的 [`windowInsetsController`](../api/activity/windowinsetscontroller.md) 把状态栏和导航条藏起来：
+全屏看图、看视频时，使用 [`activity.windowInsetsController`](../api/window-insets-controller.md)：
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new FrameLayout();
-  root.background = new ColorDrawable('#000000');
-  activity.contentView = root;
+  const root = new FrameLayout(activity);
+  root.background = new ColorDrawable(Color.BLACK);
+  activity.setContentView(root);
 
-  const bars = activity.windowInsetsController;
-  // 从屏幕边缘滑一下，栏在内容上面露出来一会儿，又自己藏回去
-  bars.systemBarsBehavior = 'showTransientBarsBySwipe';
-  bars.hide(['systemBars']);
+  const ic = activity.windowInsetsController;
+  if (ic) {
+    ic.systemBarsBehavior = 'showTransientBarsBySwipe';
+    ic.hide(WindowInsetsType.systemBars());
+  }
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    console.log(insets.isVisible('statusBars') ? '状态栏在显示' : '状态栏藏起来了');
+  root.addEventListener('insetschange', (ev) => {
+    const visible = ev.insets.isVisible(WindowInsetsType.statusBars());
+    console.log(visible ? '状态栏在显示' : '状态栏藏起来了');
   });
 });
 ```
 
-**效果**
-
-- 页面全黑，看不到状态栏和导航条。
-- 栏藏起来之后页面派发 `windowinsetschange`，输出 `状态栏藏起来了`。这时 `systemBars` 四条边都是 0，前面按 `systemBars` 设内边距的写法不用改，内容会铺到屏幕边上。
-- 从屏幕顶边往下滑，栏在内容上面露出来，过一会儿又藏回去。
-
-退出全屏用 [`show(['systemBars'])`](../api/window-insets-controller/show.md)。只藏一种栏时写 `'statusBars'` 或 `'navigationBars'`。栏在不在用 [`isVisible()`](../api/window-insets/isvisible.md) 分开问 `'statusBars'` 和 `'navigationBars'`。[`systemBarsBehavior`](../api/window-insets-controller/systembarsbehavior.md) 不改时是 `'default'`：滑一下栏就回来，并且留着。
+退出全屏调用 `ic.show(WindowInsetsType.systemBars())`。只隐藏或显示某一种栏时传入 `WindowInsetsType.statusBars()` 或 `WindowInsetsType.navigationBars()`。
 
 ## 浅色背景上用深色的栏图标
 
-状态栏和导航条画在页面的内容上面，栏上的时间、电量图标和导航条的颜色要和底下的背景分得开。背景是浅色时，用 [`systemBarsAppearance`](../api/window-insets-controller/systembarsappearance.md) 把图标换成深色；跟着深色模式切换时，在 [`configurationchange`](../api/activity/configurationchange-event.md) 里再设一次：
+使用 `setSystemBarsAppearance(appearance, mask)` 设置状态栏和导航条的浅色/深色图标，并结合 `configurationchange` 跟随深色模式切换：
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new FrameLayout();
-  activity.contentView = root;
+  const root = new FrameLayout(activity);
+  activity.setContentView(root);
 
   const apply = () => {
     const night = activity.configuration.isNightModeActive;
-    root.background = new ColorDrawable(night ? '#121212' : '#fafafa');
-    activity.windowInsetsController.systemBarsAppearance =
-      night ? [] : ['lightStatusBars', 'lightNavigationBars'];
+    root.background = new ColorDrawable(night ? Color.parseColor('#FF121212') : Color.parseColor('#FFFAFAFA'));
+    const ic = activity.windowInsetsController;
+    if (ic) {
+      const mask = ['lightStatusBars', 'lightNavigationBars'];
+      ic.setSystemBarsAppearance(night ? [] : mask, mask);
+    }
   };
   apply();
   activity.addEventListener('configurationchange', apply);
 });
 ```
 
-**效果**
-
-- 浅色模式下背景是浅灰，状态栏的图标和导航条是深色的。
-- 切到深色模式，背景变深，图标变回浅色。
+**效果**：浅色模式下状态栏图标和导航条为深色，深色模式下自动切换回浅色。
 
 ## 键盘弹出时
 
-软键盘占的边是 [`ime`](../api/window-insets/ime.md)（IME 是输入法，屏幕上的软键盘就是它），键盘收起时四条边都是 0。键盘弹出、收起时页面也派发 `windowinsetschange`。系统会不会把整个窗口往上推，由页面的 [`softInputAdjust`](../api/activity/softinputadjust.md) 决定。让输入栏跟着键盘走的做法，见[跟着键盘移动界面](keyboard.md)。
+软键盘占用的边衬可通过 `ev.insets.getInsets(WindowInsetsType.ime())` 读取，键盘收起时四条边均为 `0`。键盘弹出时窗口调整行为与逐帧跟随动画，见[跟着键盘移动界面](keyboard.md)。
 
 ## 参见
 
-- [`WindowInsets`](../api/window-insets.md)：各项边衬，以及做什么事用哪一项
-- [`Insets`](../api/insets.md)：四条边各占多少
-- [`windowInsets`](../api/activity/windowinsets.md)、[`windowinsetschange`](../api/activity/windowinsetschange-event.md)
-- [`paddingTop`](../api/view/paddingtop.md)、[`paddingStart`](../api/view/paddingstart.md)：内边距
-- [单位](../api/units.md)：dp
+- [`WindowInsets`](../api/window-insets.md)
+- [`WindowInsetsType`](../api/window-insets-type.md)
+- [`WindowInsetsEvent`](../api/window-insets-event.md)
+- [`Insets`](../api/insets.md)
+- [`WindowInsetsController`](../api/window-insets-controller.md)
+- [单位](../api/units.md)：原生 `px` 与 `activity.density`
 - [跟着键盘移动界面](keyboard.md)
-- [用布局容器排版](layouts.md)
-- [`WindowInsetsController`](../api/window-insets-controller.md)：藏起、显示系统栏，设栏上图标的深浅

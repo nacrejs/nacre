@@ -6,37 +6,36 @@ status: partial
 
 # `ActivityEvent`
 
-**`ActivityEvent`** is the event object of the two events on `application` that report activities coming and going. It carries the activity the event is about: [`activity`](activity-event/activity.md).
-
-An activity is a window the system creates for the app; the interface lives in it. See [`Activity`](activity.md).
+**`ActivityEvent`** is the event object for [`application`](application.md)'s `activitycreate` and `activitydestroy` events, carrying the associated [`activity`](#instance-properties).
 
 **Inheritance**: [`Event`](event.md) → `ActivityEvent`
 
 ## Constructor
 
-[`ActivityEvent()`](activity-event/constructor.md)
+```js
+new ActivityEvent(type, init)
+```
 
-Creates an event object yourself, to dispatch with `dispatchEvent()` and simulate in tests. `activity` is required.
+- `type`: `string`.
+- `init`: `{ activity: Activity, cancelable?: boolean }`. `activity` is required; omitting it or passing a non-[`Activity`](activity.md) throws `TypeError`.
 
 ## Instance properties
 
-Also inherits the properties of [`Event`](event.md).
+Also inherits properties from [`Event`](event.md).
 
 | Property | Description |
 | --- | --- |
-| [`activity`](activity-event/activity.md) <small>read-only</small> | The activity that was created or is about to be destroyed |
+| `activity` <small>read-only</small> | The created or being-destroyed [`Activity`](activity.md) |
 
-The property is on the prototype, not on the event object itself: `Object.keys(event)` and `{ ...event }` don't get it, so read it directly.
+## Events using this class
 
-## Which events use this class
-
-| Object | Events |
+| Target | Events |
 | --- | --- |
-| [`Application`](application.md) | [`activitycreate`](application/activitycreate-event.md), [`activitydestroy`](application/activitydestroy-event.md) |
+| [`Application`](application.md) | `activitycreate`, `activitydestroy` |
 
-These two events, dispatched by the runtime, can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is `application`.
+Both system-dispatched events have `cancelable: false` and `target === application`.
 
-## Examples
+## Example
 
 ```js
 application.addEventListener('activitycreate', (e) => {
@@ -44,14 +43,12 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: When the system creates an activity, the console prints `true created`.
-
 ## Corresponding Android API
 
-`onActivityPostCreated(activity, savedInstanceState)` and `onActivityDestroyed(activity)` of `Application.ActivityLifecycleCallbacks`. In Java the activity is a parameter of the callback; here it is a property of the event object. `savedInstanceState` is not on the event.
+`Application.ActivityLifecycleCallbacks`: `onActivityPostCreated(activity, savedInstanceState)` and `onActivityDestroyed(activity)`.
 
 ## See also
 
-- [`activitycreate`](application/activitycreate-event.md), [`activitydestroy`](application/activitydestroy-event.md)
+- [`Application`](application.md)
 - [`Activity`](activity.md)
-- [Handle activities and their lifecycle](../guides/activities.md)
+- [Handling activities and their lifecycle](../guides/activities.md)

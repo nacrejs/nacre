@@ -29,7 +29,7 @@ getProviders({ enabledOnly })
 
 一个冻结的字符串数组，每项是一个定位来源的名字，比如 `'gps'`。每次调用返回一个新的数组。
 
-- 不管 App 有没有定位权限，结果都一样：列的是系统有哪些来源、开没开，不是 App 能用哪些。能不能用看权限，用 [`application.checkSelfPermission()`](../application/checkselfpermission.md) 查。
+- 不管 App 有没有定位权限，结果都一样：列的是系统有哪些来源、开没开，不是 App 能用哪些。能不能用看权限，用 [`application.checkSelfPermission()`](../application.md) 查。
 - `enabledOnly: true` 的结果是不带参数的结果的一部分：其中 [`isProviderEnabled()`](isproviderenabled.md) 是 `true` 的那些。
 - 取位置的方法只认这个列表里的名字，别的名字抛 `TypeError`。
 - 在 Pixel 6（Android 17）上，没有定位权限时结果里也有 `'passive'`。别的名字和顺序看手机。

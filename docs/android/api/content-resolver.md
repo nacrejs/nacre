@@ -8,15 +8,15 @@ status: partial
 
 **`ContentResolver`** 表示按地址读写内容的入口：给它一个 `content://` 这类地址，它告诉你那里是什么类型的内容，并把内容读出来；它也能往一个集合里加记录，改、删记录，写记录的内容，比如把一张图片存进系统的媒体库。
 
-在 Android 上，App 之间交给对方的图片、文件通常不是一个文件路径，而是一个 `content://` 开头的地址。内容由另一个 App（或者系统）保管，只有它知道内容在哪；这个 App 能不能读，也由它决定。键盘发来的图片、拖进来的文件、剪贴板上的某些内容、用户在照片选择器里选的照片，到手的都是这样的地址：[`ReceiveContentEvent`](receive-content-event.md) 的 `clip`、[`ClipData`](clip-data.md) 里 `uri` 不是 `null` 的项、[`pickVisualMedia()`](activity/pickvisualmedia.md) 兑现的数组。要拿到内容本身，就用 `ContentResolver` 读。
+在 Android 上，App 之间交给对方的图片、文件通常不是一个文件路径，而是一个 `content://` 开头的地址。内容由另一个 App（或者系统）保管，只有它知道内容在哪；这个 App 能不能读，也由它决定。键盘发来的图片、拖进来的文件、剪贴板上的某些内容、用户在照片选择器里选的照片，到手的都是这样的地址：[`ReceiveContentEvent`](receive-content-event.md) 的 `clip`、[`ClipData`](clip-data.md) 里 `uri` 不是 `null` 的项、[`pickVisualMedia()`](activity.md) 兑现的数组。要拿到内容本身，就用 `ContentResolver` 读。
 
-整个 App 只有一个 `ContentResolver`，从 [`application.contentResolver`](application/contentresolver.md) 拿到。所有 Android 版本上都有，不依赖页面，`main.js` 的最外层就能用。
+整个 App 只有一个 `ContentResolver`，从 [`application.contentResolver`](application.md) 拿到。所有 Android 版本上都有，不依赖页面，`main.js` 的最外层就能用。
 
 **继承关系**：`ContentResolver` 不继承任何类。
 
 ## 构造函数
 
-不能用 `new` 创建：`new ContentResolver()` 抛 `TypeError`，信息是 `Illegal constructor: ContentResolver is created by the system, not by new`。唯一的实例从 [`application.contentResolver`](application/contentresolver.md) 拿到，每次读到的是同一个对象。
+不能用 `new` 创建：`new ContentResolver()` 抛 `TypeError`，信息是 `Illegal constructor: ContentResolver is created by the system, not by new`。唯一的实例从 [`application.contentResolver`](application.md) 拿到，每次读到的是同一个对象。
 
 ## 实例属性
 
@@ -59,7 +59,7 @@ status: partial
 
 网络上的地址（`https://…`）用 [`fetch()`](fetch.md) 读。App 自己的文件用 [`application.fileSystem`](file-system.md) 读。
 
-能不能读一个 `content://` 地址，由保管内容的 App 决定。不让读时，`read()` 返回的 `Promise` 以 `NotAllowedError` 被拒绝。键盘发来图片时，读它的权限随内容一起给到这个 App，在 [`receivecontent`](view/receivecontent-event.md) 的监听器里就调 `read()`。照片选择器选回来的地址，到 App 的进程结束为止都能读；要在 App 下次打开后还能读，用 [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md) 保留授权。
+能不能读一个 `content://` 地址，由保管内容的 App 决定。不让读时，`read()` 返回的 `Promise` 以 `NotAllowedError` 被拒绝。键盘发来图片时，读它的权限随内容一起给到这个 App，在 [`receivecontent`](view.md) 的监听器里就调 `read()`。照片选择器选回来的地址，到 App 的进程结束为止都能读；要在 App 下次打开后还能读，用 [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md) 保留授权。
 
 ## 集合和记录
 
@@ -97,13 +97,13 @@ readIcon();
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const root = new LinearLayout();
+  const root = new LinearLayout(e.activity);
   root.orientation = 'vertical';
-  const field = new EditText();
-  const preview = new ImageView();
+  const field = new EditText(e.activity);
+  const preview = new ImageView(e.activity);
   root.addView(field);
   root.addView(preview);
-  e.activity.contentView = root;
+  e.activity.setContentView(root);
 
   if (!('receiveContentMimeTypes' in View.prototype)) return;
   field.receiveContentMimeTypes = ['image/*'];
@@ -114,7 +114,7 @@ application.addEventListener('activitycreate', (e) => {
     application.contentResolver.read(item.uri)
       .then((blob) => AImageDecoder.decodeBitmap(blob))
       .then((bitmap) => {
-        preview.drawable = new BitmapDrawable(bitmap);
+        preview.setImageDrawable(new BitmapDrawable(e.activity, bitmap));
       })
       .catch((err) => console.log('读不出这张图片', err.name));
   });
@@ -129,9 +129,9 @@ application.addEventListener('activitycreate', (e) => {
 
 ```js
 async function saveImage() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#ff0000');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(Color.RED);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;
@@ -170,10 +170,10 @@ Java 的地址是 `Uri` 对象，这里是字符串。Java 的 `openInputStream(
 
 ## 参见
 
-- [`receivecontent`](view/receivecontent-event.md)：键盘发图片、粘贴、拖放进来的内容从这里到手
+- [`receivecontent`](view.md)：键盘发图片、粘贴、拖放进来的内容从这里到手
 - [`ClipData`](clip-data.md)：`items` 里的 `uri` 是要用它读的地址
 - [`AImageDecoder`](a-image-decoder.md)：把读到的 `Blob` 解码成图片
 - [`FileSystem`](file-system.md)：读写 App 自己的文件
 - [`MediaStore`](media-store.md)：系统媒体库的集合地址和列名
-- [`pickVisualMedia()`](activity/pickvisualmedia.md)：让用户选照片和视频，得到地址
+- [`pickVisualMedia()`](activity.md)：让用户选照片和视频，得到地址
 - [让用户选照片，把图片存进相册](../guides/photos.md)

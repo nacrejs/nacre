@@ -9,29 +9,29 @@ native: "android.app.Notification.Builder#setColor"
 
 ## 值
 
-一个[颜色](../colors.md)字符串，或者 `null`。
+一个 32 位 ARGB 颜色整数（例如 `Color.BLUE`），或者 `null`。
 
-- 可读：是。读回构造时写的字符串，原样：写 `'#1A73E8'` 读回 `'#1A73E8'`。
+- 可读：是。读回构造时写的 32 位整数值。
 - 可写：否。给它赋值抛 `TypeError`。
 - 默认 `null`：用系统的颜色。
 
 ### 写错时
 
-构造时写的不是合法的颜色，抛 `TypeError`：`Failed to construct 'ANotification': options.color: "#GGG" is not a valid color`。能写哪些颜色见[颜色](../colors.md)。
+构造时写的不是有限数字，抛 `TypeError`：`Failed to construct 'ANotification': options.color must be a finite ARGB color integer, got "#GGG"`。
 
 ## 示例
 
 ```js
-const n = new ANotification({ channelId: 'orders', contentTitle: '订单已发货', color: '#1A73E8' });
-console.log(n.color);
+const n = new ANotification({ channelId: 'orders', contentTitle: '订单已发货', color: Color.BLUE });
+console.log(n.color === Color.BLUE);
 ```
 
-**结果**：控制台输出 `#1A73E8`。
+**结果**：控制台输出 `true`。
 
 ## 对应的 Android API
 
-`Notification.Builder.setColor(int)`。Java 的颜色是 ARGB 整数，这里是 CSS 写法的字符串，见[颜色](../colors.md)。
+`Notification.Builder.setColor(int)`，直接传入 32 位 ARGB 整数。
 
 ## 参见
 
-- [颜色](../colors.md)
+- [`Color`](../color.md)

@@ -3,7 +3,7 @@
 This guide covers setting up Firebase Cloud Messaging (FCM) remote push notifications on Android with `@nacrejs/android-push`: preparing and placing `google-services.json`, initializing lazily to get a device token, receiving messages, handling notification taps, and managing topic subscriptions.
 
 - Requires Google Play services and a Firebase project; vendor push channels for mainland China OEMs are not included.
-- Notification permissions and notification channels are not duplicated here: continue using the core [`requestPermissions()`](../api/activity/requestpermissions.md) and [`NotificationManager`](../api/notification-manager.md); see [Posting notifications](notifications.md).
+- Notification permissions and notification channels are not duplicated here: continue using the core [`requestPermissions()`](../api/activity.md) and [`NotificationManager`](../api/notification-manager.md); see [Posting notifications](notifications.md).
 
 ## Installation and configuration
 

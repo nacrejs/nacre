@@ -20,9 +20,10 @@ Nacre macOS exposes shared Web standards alongside the AppKit, Foundation, Quart
 | Gestures | `NSGestureRecognizer`, `NSClickGestureRecognizer`, `NSPressGestureRecognizer`, `NSPanGestureRecognizer`, `NSMagnificationGestureRecognizer`, `NSRotationGestureRecognizer` |
 | Screen & Window | `NSScreen`, `NSWindow` (`firstResponder`, `makeFirstResponder`, `acceptsMouseMovedEvents`, `toolbarStyle`, `collectionBehavior`, `beginSheet`/`endSheet`, and window resize/move/focus/fullscreen/miniaturize/close events), `NSPanel`, `NSVisualEffectView` |
 | Panels, Status Bar & Workspace | `UTType`, `NSSavePanel`, `NSOpenPanel`, `NSStatusBar`, `NSStatusItem`, `NSStatusBarButton`, `NSWorkspace` (`willsleep`, `didwake`, `screensdidsleep`, `screensdidwake`, `sessiondidbecomeactive`, `sessiondidresignactive`, `accessibilitydisplayoptionsdidchange` events) |
-| Views & Layers | `NSView`, `NSClipView`, `CALayer` |
+| Views & Layers | `NSView`, `NSClipView`, `CALayer`, `CAShapeLayer`, `CAGradientLayer`, `CATextLayer`, `NSBezierPath` |
+| Animation & Display Link | `CAMediaTimingFunction`, `CAAnimation`, `CAPropertyAnimation`, `CABasicAnimation`, `CASpringAnimation`, `CAKeyframeAnimation`, `CAAnimationGroup`, `CATransaction`, `NSAnimationContext` (and `animator()`), `CADisplayLink`, `NSRunLoop`, `requestAnimationFrame` / `cancelAnimationFrame` |
 | Layout & Scroll | `NSLayoutGuide`, `NSLayoutAnchor`, `NSLayoutXAxisAnchor`, `NSLayoutYAxisAnchor`, `NSLayoutDimension`, `NSLayoutConstraint`, `NSStackView`, `NSScrollView` |
 | Controls & Style | `NSControl`, `NSButton` (`action` event), `NSTextField` (`action`, `change`, `end` events), `NSImage`, `NSImageView`, `NSColor`, `NSColorSpace`, `NSFont`, `NSAppearance` |
 | Rich Text & Editor | `NSAttributedString`, `NSMutableAttributedString`, `NSParagraphStyle`, `NSMutableParagraphStyle`, `NSShadow`, `NSText`, `NSTextView` (`change`, `didbeginediting`, `didendediting`, `selectionchange` events) |
 | Menus, Pasteboard & Storage | `NSMenu`, `NSMenuItem` (`action` event), `NSPasteboard`, `NSUserDefaults` (`change` event) |
-| Structs | `CGPoint`, `CGSize`, `CGRect`, `NSEdgeInsets`, `NSDirectionalEdgeInsets`, `NSRange`, `CGAffineTransform`, `CATransform3D` |
+| Structs | `CGPoint`, `CGSize`, `CGRect`, `NSEdgeInsets`, `NSDirectionalEdgeInsets`, `NSRange`, `CGAffineTransform`, `CATransform3D`, `CAFrameRateRange` |

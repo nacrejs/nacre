@@ -29,7 +29,7 @@ The whole options object can be left out; `null` or `undefined` counts as left o
 
 A frozen array of strings, each the name of a location provider, such as `'gps'`. Every call returns a new array.
 
-- The result is the same whether or not the app has a location permission: it lists which providers the system has and whether they are on, not which ones the app may use. Whether the app may use them depends on the permission; check with [`application.checkSelfPermission()`](../application/checkselfpermission.md).
+- The result is the same whether or not the app has a location permission: it lists which providers the system has and whether they are on, not which ones the app may use. Whether the app may use them depends on the permission; check with [`application.checkSelfPermission()`](../application.md).
 - The result with `enabledOnly: true` is part of the result without arguments: the ones for which [`isProviderEnabled()`](isproviderenabled.md) is `true`.
 - The methods that get positions accept only names in this list; any other name throws `TypeError`.
 - On a Pixel 6 (Android 17), the result includes `'passive'` even without a location permission. The other names and their order depend on the phone.

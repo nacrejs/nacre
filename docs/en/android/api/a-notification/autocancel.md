@@ -15,8 +15,8 @@ A boolean.
 - Writable: no. Assigning to it throws `TypeError`.
 - `false` (default): the notification stays after it is tapped. The app has to [`cancel()`](../notification-manager/cancel.md) it, or the user swipes it away.
 - `true`: the notification disappears after it is tapped.
-- Whichever the value, tapping the notification opens the app and dispatches [`notificationclick`](../application/notificationclick-event.md).
-- Disappearing on its own doesn't dispatch [`notificationclose`](../application/notificationclose-event.md).
+- Whichever the value, tapping the notification opens the app and dispatches [`notificationclick`](../notification-manager.md).
+- Disappearing on its own doesn't dispatch [`notificationclose`](../notification-manager.md).
 - It covers tapping the notification itself. To make the notification go away after a button on it is tapped, call `cancel()` in `notificationclick`.
 
 Set it to `true` for notifications that tell the user one thing and are done once opened (a new message, an order's status).

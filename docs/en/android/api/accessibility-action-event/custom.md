@@ -9,7 +9,7 @@ The **`custom`** property is the name of the custom action: which of the app's o
 
 ## Value
 
-A string, the `custom` written in a `{ custom, label }` of [`accessibilityActions`](../view/accessibilityactions.md); `null` for a standard action.
+A string, the `custom` written in a `{ custom, label }` of [`accessibilityActions`](../view.md#instance-properties); `null` for a standard action.
 
 - Read-only. Assigning to it throws `TypeError`.
 - It is the name the app made up, not the `label` the screen reader reads: when the `label` is switched to another language, it doesn't change.
@@ -18,14 +18,17 @@ A string, the `custom` written in a `{ custom, label }` of [`accessibilityAction
 ## Examples
 
 ```js
-const message = new TextView();
-message.text = 'Meeting tomorrow at 3 p.m.';
-message.accessibilityActions = [
-  { custom: 'reply', label: 'Reply' },
-  { custom: 'forward', label: 'Forward' },
-];
-message.addEventListener('accessibilityaction', (e) => {
-  if (e.custom !== null) console.log('Chose', e.custom);
+application.addEventListener('activitycreate', (e) => {
+  const message = new TextView(e.activity);
+  message.text = 'Meeting tomorrow at 3 p.m.';
+  message.accessibilityActions = [
+    { custom: 'reply', label: 'Reply' },
+    { custom: 'forward', label: 'Forward' },
+  ];
+  message.addEventListener('accessibilityaction', (ev) => {
+    if (ev.custom !== null) console.log('Chose', ev.custom);
+  });
+  e.activity.setContentView(message);
 });
 ```
 

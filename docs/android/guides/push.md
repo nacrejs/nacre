@@ -3,7 +3,7 @@
 这一篇讲怎么用 `@nacrejs/android-push` 在 Android 上接入 Firebase Cloud Messaging（FCM）远程推送：准备并放置 `google-services.json`，在需要时初始化并获取设备 token，接收推送消息、响应点击打开以及订阅主题。
 
 - 需要 Google Play 服务与 Firebase 项目；不包含国内厂商推送通道。
-- 发通知弹窗所需的权限和渠道不重复封装，仍用核心的 [`requestPermissions()`](../api/activity/requestpermissions.md) 和 [`NotificationManager`](../api/notification-manager.md)，见[发通知](notifications.md)。
+- 发通知弹窗所需的权限和渠道不重复封装，仍用核心的 [`requestPermissions()`](../api/activity.md) 和 [`NotificationManager`](../api/notification-manager.md)，见[发通知](notifications.md)。
 
 ## 安装和准备配置
 

@@ -70,7 +70,7 @@ console.log('已经运行 ' + Math.round(performance.now()) + ' 毫秒');
 
 **结果**：输出一行，形如 `已经运行 85 毫秒`。
 
-最后一个页面关掉之后从桌面再打开 App，进程还在时不重新计时，所以这里读到的不是这一次打开之后过了多久。要量这一次打开之后的时间，在 `application` 的 [`activitycreate`](../api/application/activitycreate-event.md) 事件里记下 `performance.now()`，之后的读数减去它。
+最后一个页面关掉之后从桌面再打开 App，进程还在时不重新计时，所以这里读到的不是这一次打开之后过了多久。要量这一次打开之后的时间，在 `application` 的 [`activitycreate`](../api/application.md) 事件里记下 `performance.now()`，之后的读数减去它。
 
 ## 把读数换算成日期
 

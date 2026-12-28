@@ -6,35 +6,34 @@ status: partial
 
 # `TrimMemoryEvent`
 
-**`TrimMemoryEvent`** is the event object of the [`trimmemory`](application/trimmemory-event.md) event on `application`: the system wants the app to free memory. It carries how tight memory is, [`level`](trim-memory-event/level.md).
+**`TrimMemoryEvent`** is the event object for [`application`](application.md)'s `trimmemory` event, dispatched when the system requests the app to trim memory and carrying [`level`](#instance-properties).
 
 **Inheritance**: [`Event`](event.md) → `TrimMemoryEvent`
 
 ## Constructor
 
-[`TrimMemoryEvent()`](trim-memory-event/constructor.md)
+```js
+new TrimMemoryEvent(type, init)
+```
 
-Creates an event object yourself, to dispatch with `dispatchEvent()` and simulate a low-memory warning in a test.
+- `type`: `string`.
+- `init`: `{ level: TrimMemoryLevel, cancelable?: boolean }`. `level` must be a valid trim memory level; empty or unknown values throw `TypeError`.
 
 ## Instance properties
 
-It also inherits the properties of [`Event`](event.md).
+Also inherits properties from [`Event`](event.md).
 
 | Property | Description |
 | --- | --- |
-| [`level`](trim-memory-event/level.md) <small>read-only</small> | How tight memory is, a string |
+| `level` <small>read-only</small> | Memory pressure level: `'runningModerate'`, `'runningLow'`, `'runningCritical'`, `'uiHidden'`, `'background'`, `'moderate'`, or `'complete'` |
 
-The property is on the prototype, not on the event object itself: `Object.keys(event)` and `{ ...event }` don't get it; read it directly.
+## Events using this class
 
-## Which events are this class
-
-| Object | Event |
+| Target | Events |
 | --- | --- |
-| [`Application`](application.md) | [`trimmemory`](application/trimmemory-event.md) |
+| [`Application`](application.md) | `trimmemory` |
 
-A `trimmemory` dispatched by the runtime can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is `application`.
-
-## Examples
+## Example
 
 ```js
 application.addEventListener('trimmemory', (e) => {
@@ -42,13 +41,11 @@ application.addEventListener('trimmemory', (e) => {
 });
 ```
 
-**Effect**: Run `adb shell am send-trim-memory com.example.shop RUNNING_LOW` on the computer, and the console prints `true runningLow`.
-
 ## Corresponding Android API
 
-`ComponentCallbacks2.onTrimMemory(int level)`. In Java the level is the integer parameter of the callback; here it is the string `level` on the event object.
+`ComponentCallbacks2.onTrimMemory(int level)`, mapping integer constants to camelCase strings (for example, `TRIM_MEMORY_RUNNING_LOW` → `'runningLow'`).
 
 ## See also
 
-- [`trimmemory`](application/trimmemory-event.md)
-- [Handle activities and their lifecycle](../guides/activities.md)
+- [`Application`](application.md)
+- [Handling activities and their lifecycle](../guides/activities.md)

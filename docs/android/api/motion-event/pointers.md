@@ -13,14 +13,14 @@ native: "android.view.MotionEvent#getPointerCount"
 
 | 字段 | 说明 |
 | --- | --- |
-| `id` | 手指的编号，0 到 31。同一根手指从按下到抬起编号不变 |
-| `x`、`y` | 相对视图左上角的位置，dp，可能是小数 |
-| `screenX`、`screenY` | 相对屏幕左上角的位置，dp |
+| `id` | 手指的编号，通常从 0 开始。同一根手指从按下到抬起编号不变 |
+| `x`、`y` | 相对视图左上角的位置，单位 `px`，可能是小数 |
+| `screenX`、`screenY` | 相对屏幕左上角的位置，单位 `px` |
 | `pressure` | 按得多重，通常在 0 到 1 之间，也可能超过 1 |
 | `size` | 接触面积，设备换算成的 0 到 1 之间的比例 |
-| `touchMajor`、`touchMinor` | 手指和屏幕接触的椭圆的长轴、短轴，dp |
-| `toolMajor`、`toolMinor` | 触摸工具本身的椭圆的长轴、短轴，dp |
-| `orientation` | 椭圆的方向，度，在 -180 到 180 之间 |
+| `touchMajor`、`touchMinor` | 手指和屏幕接触的椭圆的长轴、短轴，单位 `px` |
+| `toolMajor`、`toolMinor` | 触摸工具本身的椭圆的长轴、短轴，单位 `px` |
+| `orientation` | 椭圆的方向，弧度（与 Android 原生 `getOrientation()` 一致） |
 | `toolType` | 用什么在触摸，见下表 |
 
 `toolType` 的取值：
@@ -40,25 +40,26 @@ native: "android.view.MotionEvent#getPointerCount"
 - 同一根手指在相邻两次事件里的下标可能不同（别的手指抬起之后）。要认出同一根手指，比较 `id`，不比较下标。
 - 用 [`new MotionEvent()`](constructor.md) 创建时，数组里的每一项会被检查、补全默认值并冻结；没写 `pointers` 是 `[]`。
 
-在 Pixel 6（Android 17）上，点在一个 411.4 × 44.6 dp 的视图正中，读到 `x` 是 205.7、`y` 是 22.1；手指滑过 300 像素，`x` 和 `screenX` 都走了 114.29 dp（这台手机上 1 dp 是 2.625 像素）。
-
 ## 示例
 
 ```js
-const pad = new TextView();
-pad.text = '按我';
-pad.addEventListener('touchstart', (e) => {
-  for (const p of e.pointers) {
-    console.log(p.id, p.x.toFixed(1), p.y.toFixed(1), p.screenX.toFixed(1), p.screenY.toFixed(1), p.toolType);
-  }
+application.addEventListener('activitycreate', (e) => {
+  const pad = new TextView(e.activity);
+  pad.text = '按我';
+  pad.addEventListener('touchstart', (ev) => {
+    for (const p of ev.pointers) {
+      console.log(p.id, p.x.toFixed(1), p.y.toFixed(1), p.screenX.toFixed(1), p.screenY.toFixed(1), p.toolType);
+    }
+  });
+  e.activity.setContentView(pad);
 });
 ```
 
-**效果**：`pad` 放进页面后，用一根手指按下，控制台输出一行：`0`，相对 `pad` 的位置，相对屏幕的位置，`finger`。相对屏幕的 `screenY` 比 `y` 大，差的是 `pad` 上面的那一截。
+**效果**：`pad` 放进页面后，用一根手指按下，控制台输出一行：`0`，相对 `pad` 的 `px` 位置，相对屏幕的 `px` 位置，`finger`。相对屏幕的 `screenY` 比 `y` 大，差的是 `pad` 上面的那一截。
 
 ## 对应的 Android API
 
-`MotionEvent.getPointerCount()` 和按下标读的 `getPointerId(i)`、`getX(i)`、`getY(i)`、`getRawX(i)`、`getRawY(i)`、`getPressure(i)`、`getSize(i)`、`getTouchMajor(i)`、`getTouchMinor(i)`、`getToolMajor(i)`、`getToolMinor(i)`、`getOrientation(i)`、`getToolType(i)`。长度从像素换成了 dp，`orientation` 从弧度换成了度；`toolType` 是去掉 `TOOL_TYPE_` 前缀的字符串：`TOOL_TYPE_FINGER` 写成 `'finger'`。
+`MotionEvent.getPointerCount()` 和按下标读的 `getPointerId(i)`、`getX(i)`、`getY(i)`、`getRawX(i)`、`getRawY(i)`、`getPressure(i)`、`getSize(i)`、`getTouchMajor(i)`、`getTouchMinor(i)`、`getToolMajor(i)`、`getToolMinor(i)`、`getOrientation(i)`、`getToolType(i)`。长度保持原生像素 `px`，`orientation` 保持原生弧度；`toolType` 是去掉 `TOOL_TYPE_` 前缀的字符串：`TOOL_TYPE_FINGER` 写成 `'finger'`。
 
 ## 参见
 

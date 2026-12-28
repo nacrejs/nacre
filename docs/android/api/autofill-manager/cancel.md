@@ -40,23 +40,23 @@ cancel()
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const form = new LinearLayout();
+  const form = new LinearLayout(activity);
   form.orientation = 'vertical';
 
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const close = new TextView();
+  const close = new TextView(activity);
   close.text = '以后再说';
   close.addEventListener('click', () => {
     activity.autofillManager.cancel();
-    activity.contentView = null;
+    activity.setContentView(new View(activity));
   });
 
   form.addView(password);
   form.addView(close);
-  activity.contentView = form;
+  activity.setContentView(form);
 });
 ```
 

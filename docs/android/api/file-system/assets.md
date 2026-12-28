@@ -30,7 +30,7 @@ native: android.content.res.AssetManager
 - 读一个不存在的文件，`name` 是 `'NotFoundError'`，`cause.name` 是 `'FileNotFoundException'`。
 - 路径里的 `..` 照常往上一级：`fs.assets + '/images/../data/hello.txt'` 读的是 `assets/data/hello.txt`。
 
-别的读项目资源的 API 收的是相对 `assets/` 的路径，不加这个前缀：[`Typeface.createFromAsset()`](../typeface/createfromasset.md)、[`AImageDecoder`](../a-image-decoder.md)、[`loadFile()`](../web-contents/loadfile.md)。
+别的读项目资源的 API 收的是相对 `assets/` 的路径，不加这个前缀：[`Typeface.createFromAsset()`](../typeface.md)、[`AImageDecoder`](../a-image-decoder.md)。
 
 ## 示例
 

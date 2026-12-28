@@ -1,6 +1,6 @@
 # 获取位置
 
-这一篇讲怎么拿到手机现在的位置：申请定位权限，取一次位置，在页面看得见时持续收位置并在看不见时停下，以及用户关掉了系统的「位置信息」开关时怎么办。用到 [`LocationManager`](../api/location-manager.md)（从 [`application.locationManager`](../api/application/locationmanager.md) 拿到）、位置 [`ALocation`](../api/a-location.md) 和事件 [`LocationChangeEvent`](../api/location-change-event.md)。
+这一篇讲怎么拿到手机现在的位置：申请定位权限，取一次位置，在页面看得见时持续收位置并在看不见时停下，以及用户关掉了系统的「位置信息」开关时怎么办。用到 [`LocationManager`](../api/location-manager.md)（从 [`application.locationManager`](../api/application.md) 拿到）、位置 [`ALocation`](../api/a-location.md) 和事件 [`LocationChangeEvent`](../api/location-change-event.md)。
 
 手机上算出位置的方式叫**定位来源**（provider），每种有一个名字：`'gps'` 用卫星定位，`'network'` 按附近的基站和 Wi-Fi 定位，`'fused'`（Android 12 起）由系统综合几种方式定位，`'passive'` 只收别的 App 要来的位置。取位置的方法都要指定从哪个来源取，见 [`LocationManager`](../api/location-manager.md#定位来源)。
 
@@ -36,11 +36,10 @@ const manager = application.locationManager;
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const label = new TextView();
+  const label = new TextView(activity);
   label.text = '点这里看看我在哪';
-  label.textSize = 24;
-  label.paddingTop = 80;
-  label.paddingStart = 24;
+  label.setTextSize(0, 48);
+  label.setPadding(24, 80, 24, 24);
   label.addEventListener('click', async () => {
     if (application.checkSelfPermission(FINE) !== 'granted') {
       const result = await activity.requestPermissions([COARSE, FINE]);
@@ -55,7 +54,7 @@ application.addEventListener('activitycreate', (e) => {
       ? '没有定到位'
       : location.latitude.toFixed(5) + ', ' + location.longitude.toFixed(5);
   });
-  activity.contentView = label;
+  activity.setContentView(label);
 });
 ```
 
@@ -177,7 +176,7 @@ manager.getCurrentLocation(LocationManager.GPS_PROVIDER, { signal: controller.si
 
 ## 页面看得见时持续收位置
 
-导航、运动记录这类要一直跟着位置走的功能，用 [`requestLocationUpdates()`](../api/location-manager/requestlocationupdates.md) 开始持续收位置，位置从 `application.locationManager` 上的 [`locationchange`](../api/location-manager/locationchange-event.md) 事件来。在页面的 [`start`](../api/activity/start-event.md) 里开始，在 [`stop`](../api/activity/stop-event.md) 里用 [`removeUpdates()`](../api/location-manager/removeupdates.md) 停掉：
+导航、运动记录这类要一直跟着位置走的功能，用 [`requestLocationUpdates()`](../api/location-manager/requestlocationupdates.md) 开始持续收位置，位置从 `application.locationManager` 上的 [`locationchange`](../api/location-manager/locationchange-event.md) 事件来。在页面的 [`start`](../api/activity.md) 里开始，在 [`stop`](../api/activity.md) 里用 [`removeUpdates()`](../api/location-manager/removeupdates.md) 停掉：
 
 ```js
 manager.addEventListener('locationchange', (e) => {
@@ -199,7 +198,7 @@ if (activity.lifecycleState === 'started' || activity.lifecycleState === 'resume
 
 **效果**：有了精确位置的权限、页面看得见时，大约每 2 秒输出一次现在的经纬度。切到别的 App 时停下；切回来时接着输出。
 
-- 页面已经看得见时，`start` 不会补发，所以最后一行先看一下 [`lifecycleState`](../api/activity/lifecyclestate.md)，已经看得见就马上开始。在 `activitycreate` 的回调里订 `start` 时，不用这一行。
+- 页面已经看得见时，`start` 不会补发，所以最后一行先看一下 [`lifecycleState`](../api/activity.md)，已经看得见就马上开始。在 `activitycreate` 的回调里订 `start` 时，不用这一行。
 - 对同一个来源再调一次 `requestLocationUpdates()`，是换成新的参数，不会收到两份。
 - 页面被关掉时也会收到 `stop`，位置跟着停掉。
 - App 退到后台之后，系统不再给只有使用期间权限的 App 送位置。

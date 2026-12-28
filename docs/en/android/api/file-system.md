@@ -8,7 +8,7 @@ status: partial
 
 **`FileSystem`** represents the app's own file storage. It gives the paths of four directories (three that can be read and written, and one that is where the project's `assets/` sits in the install package, read-only), and provides methods to read files, write files, create directories, list directories, delete, move, copy, and look up file information.
 
-There is only one `FileSystem` in an app, and you get it from [`application.fileSystem`](application/filesystem.md). It does not depend on an activity, so you can use it at the top level of `main.js`.
+There is only one `FileSystem` in an app, and you get it from [`application.fileSystem`](application.md). It does not depend on an activity, so you can use it at the top level of `main.js`.
 
 The read and write methods all return a `Promise`. Reading and writing happen on a background thread, and the UI keeps responding meanwhile. Several operations issued at the same time each proceed on their own, and they do not necessarily finish in the order they were called; to do things in order, `await` them one by one. On failure the `Promise` is rejected, and it never fulfills with `false` or `null`; for the rejection value, see [What you get on errors](#what-you-get-on-errors).
 
@@ -18,7 +18,7 @@ User settings and small amounts of state belong in [`application.storage`](share
 
 ## Constructor
 
-It cannot be created with `new`: `new FileSystem()` throws a `TypeError` with the message `Illegal constructor: FileSystem is created by the system, not by new`. The only instance comes from [`application.fileSystem`](application/filesystem.md).
+It cannot be created with `new`: `new FileSystem()` throws a `TypeError` with the message `Illegal constructor: FileSystem is created by the system, not by new`. The only instance comes from [`application.fileSystem`](application.md).
 
 ## Instance properties
 
@@ -188,6 +188,6 @@ These Java methods run synchronously on the calling thread; here they all run on
 ## See also
 
 - [Read and write files](../guides/files.md): choosing a directory, storing JSON, caching downloaded images, handling errors by category
-- [`application.fileSystem`](application/filesystem.md): where to get it
+- [`application.fileSystem`](application.md): where to get it
 - [`Blob`](blob.md): the value `writeBytes()` takes
 - [`SharedPreferences`](shared-preferences.md): settings and small amounts of state belong there

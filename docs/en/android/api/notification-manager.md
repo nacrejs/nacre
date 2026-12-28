@@ -6,15 +6,15 @@ status: partial
 
 # `NotificationManager`
 
-**`NotificationManager`** represents this app's notifications in the system: it creates notification channels, posts notifications, cancels them, and lists the ones showing now. There is one for the whole app, available from [`application.notificationManager`](application/notificationmanager.md).
+**`NotificationManager`** represents this app's notifications in the system: it creates notification channels, posts notifications, cancels them, and lists the ones showing now. There is one for the whole app, available from [`application.notificationManager`](application.md).
 
 A notification is how an app tells the user something while it is in the background, or even when it isn't open. A notification shows in the notification shade: the list the user pulls down from the top of the screen; at the same time its small icon appears in the status bar at the top of the screen. Tapping a notification opens the app; swiping it away removes it.
 
 Every notification belongs to a **notification channel** ([`NotificationChannel`](notification-channel.md)): one kind of the app's notifications, such as "Orders" or "Chat messages". The channel decides how intrusive that kind of notification is: whether it makes a sound, and whether it pops up at the top of the screen. In the system settings the user turns notifications on and off, and changes sounds, per channel. Before posting a notification, create the channel it goes to.
 
-The content of a notification is an [`ANotification`](a-notification.md), posted with [`notify()`](notification-manager/notify.md). When the user taps a notification or a button on it, [`notificationclick`](application/notificationclick-event.md) is dispatched on `application`; when the user swipes it away, [`notificationclose`](application/notificationclose-event.md) is dispatched.
+The content of a notification is an [`ANotification`](a-notification.md), posted with [`notify()`](notification-manager/notify.md). When the user taps a notification or a button on it, [`notificationclick`](notification-manager.md) is dispatched on `application`; when the user swipes it away, [`notificationclose`](notification-manager.md) is dispatched.
 
-From Android 13, posting notifications requires the user to grant the runtime permission `android.permission.POST_NOTIFICATIONS`: declare it in `nacre.config.json` and ask for it with [`activity.requestPermissions()`](activity/requestpermissions.md).
+From Android 13, posting notifications requires the user to grant the runtime permission `android.permission.POST_NOTIFICATIONS`: declare it in `nacre.config.json` and ask for it with [`activity.requestPermissions()`](activity.md).
 
 **Inheritance**: `EventTarget` → `NotificationManager`
 
@@ -22,7 +22,7 @@ For creating channels, asking for the permission, posting notifications and resp
 
 ## Constructor
 
-It can't be created with `new`. `new NotificationManager()` throws `TypeError`. Use [`application.notificationManager`](application/notificationmanager.md); every read returns the same object.
+It can't be created with `new`. `new NotificationManager()` throws `TypeError`. Use [`application.notificationManager`](application.md); every read returns the same object.
 
 ## Instance properties
 
@@ -56,8 +56,8 @@ Notifications:
 | --- | --- |
 | [`notificationsenabledchange`](notification-manager/notificationsenabledchange-event.md) | The user turned this app's notifications off or on in the system settings |
 | [`channelblockchange`](notification-manager/channelblockchange-event.md) | The user turned a channel off or on in the system settings |
-| [`notificationclick`](application/notificationclick-event.md) (on `application`) | The user tapped a notification or a button on it |
-| [`notificationclose`](application/notificationclose-event.md) (on `application`) | The user swiped a notification away |
+| [`notificationclick`](notification-manager.md) (on `application`) | The user tapped a notification or a button on it |
+| [`notificationclose`](notification-manager.md) (on `application`) | The user swiped a notification away |
 
 ## Notification IDs and tags
 
@@ -90,11 +90,10 @@ application.addEventListener('notificationclick', (e) => {
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = 'Post notification';
-  button.textSize = 24;
-  button.paddingTop = 80;
-  button.paddingStart = 24;
+  button.setTextSize(0, 48);
+  button.setPadding(24, 80, 24, 24);
   button.addEventListener('click', async () => {
     if (!manager.areNotificationsEnabled) {
       const result = await activity.requestPermissions([POST]);
@@ -110,7 +109,7 @@ application.addEventListener('activitycreate', (e) => {
       data: { order: 'A-1024' },
     }));
   });
-  activity.contentView = button;
+  activity.setContentView(button);
 });
 ```
 

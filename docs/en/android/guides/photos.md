@@ -1,6 +1,6 @@
 # Letting the user pick photos, saving images to the gallery
 
-This guide covers three things: letting the user pick photos with the system's photo picker, saving images the App made into the gallery, and letting the App still read a photo the user picked the next time it opens. It uses [`Activity`](../api/activity.md)'s [`pickVisualMedia()`](../api/activity/pickvisualmedia.md), the read and write methods of [`ContentResolver`](../api/content-resolver.md) ([`application.contentResolver`](../api/application/contentresolver.md)), and [`MediaStore`](../api/media-store.md), which gives the gallery's addresses and column names.
+This guide covers three things: letting the user pick photos with the system's photo picker, saving images the App made into the gallery, and letting the App still read a photo the user picked the next time it opens. It uses [`Activity`](../api/activity.md)'s [`pickVisualMedia()`](../api/activity.md), the read and write methods of [`ContentResolver`](../api/content-resolver.md) ([`application.contentResolver`](../api/application.md)), and [`MediaStore`](../api/media-store.md), which gives the gallery's addresses and column names.
 
 Photos and videos on the phone live in shared storage: the part of storage every App on the phone can see, separate from each App's own storage ([`application.fileSystem`](../api/file-system.md)). The system's media library keeps a record of the files in shared storage, and a gallery App shows the images in the media library. An App doesn't read or write these files by file path. It uses addresses starting with `content://`: an address points to content the system keeps, and you hand it to `application.contentResolver` to read or write.
 
@@ -19,28 +19,25 @@ Starting from a blank App: a line reading "Pick a photo" on the page, and an are
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = 'Pick a photo';
-  button.textSize = 20;
-  button.paddingStart = 16;
-  button.paddingTop = 16;
-  button.paddingBottom = 16;
+  button.setTextSize(0, 40);
+  button.setPadding(16, 16, 16, 16);
 
-  const photo = new ImageView();
-  photo.layout = { width: 'matchParent', height: 300 };
+  const photo = new ImageView(activity);
+  photo.layoutParams = new LinearLayoutParams(LayoutParams.MATCH_PARENT, 600);
   photo.scaleType = 'centerCrop';
 
   page.addView(button);
   page.addView(photo);
-  activity.contentView = page;
+  activity.setContentView(page);
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    page.paddingTop = insets.systemBars.top;
+  page.addEventListener('insetschange', (ev) => {
+    const top = ev.insets.getInsets(WindowInsetsType.systemBars()).top;
+    page.setPadding(0, top, 0, 0);
   });
 
   button.addEventListener('click', async () => {
@@ -53,19 +50,19 @@ application.addEventListener('activitycreate', (e) => {
     const blob = await application.contentResolver.read(uri);
     // 4. Photos are usually large; decode at 1/4 of the width and height
     const bitmap = await AImageDecoder.decodeBitmap(blob, { targetSampleSize: 4 });
-    photo.drawable = new BitmapDrawable(bitmap);
+    photo.setImageDrawable(new BitmapDrawable(activity, bitmap));
   });
 });
 ```
 
 **Effect**
 
-- Below the status bar is "Pick a photo", and below that is a blank area that fills the width and is 300 dp tall.
+- Below the status bar is "Pick a photo", and below that is a blank area that fills the width and is 600 px tall.
 - Tapping "Pick a photo" opens the system's photo picker over the page, listing only photos.
 - Tapping a photo closes the picker, and the photo fills the area below.
 - Closing the picker with the back key without picking leaves the page unchanged.
 
-To decode a large photo at the size it is displayed, see [Showing images](images.md#decoding-to-the-displayed-size).
+To decode a large photo at the size it is displayed, see [Showing images](images.md#decoding-at-display-size).
 
 The sections below keep using `activity` and `resolver`. To try a section on its own, write these lines first, then that section's code:
 
@@ -182,9 +179,9 @@ Saving an image the App drew or downloaded into the gallery takes three steps:
 ```js
 async function saveToGallery() {
   // A 256 × 256 pixel image, encoded as PNG
-  const bitmap = Bitmap.createBitmap({ width: 256, height: 256 });
-  bitmap.eraseColor('#2196f3');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(256, 256, 'argb8888');
+  bitmap.eraseColor(0xff2196f3 | 0);
+  const png = bitmap.compress('png');
 
   const columns = MediaStore.MediaColumns;
   // 1. Add a row to the images collection on the phone's built-in storage, marked "being written" first
@@ -261,11 +258,11 @@ async function removeSaved(/** @type {string} */ uri) {
 | `'QuotaExceededError'` | The phone's storage is full |
 | `'OperationError'` | Any other reason, such as a column value the system doesn't accept |
 
-When an argument is wrong (an empty column name, a value that is a function, `write()` content that isn't bytes), the `Promise` is rejected with `TypeError`. When `pickVisualMedia()`'s options are wrong, it throws right away; see its [reference page](../api/activity/pickvisualmedia.md#exceptions).
+When an argument is wrong (an empty column name, a value that is a function, `write()` content that isn't bytes), the `Promise` is rejected with `TypeError`. When `pickVisualMedia()`'s options are wrong, it throws right away; see its [reference page](../api/activity.md).
 
 ## See also
 
-- [`pickVisualMedia()`](../api/activity/pickvisualmedia.md): open the photo picker
+- [`pickVisualMedia()`](../api/activity.md): open the photo picker
 - [`ContentResolver`](../api/content-resolver.md): read and write content by address
 - [`MediaStore`](../api/media-store.md): the gallery's addresses and column names
 - [Showing images](images.md): decode and display a photo you read

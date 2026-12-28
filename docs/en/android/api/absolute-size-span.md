@@ -5,24 +5,31 @@ native: android.text.style.AbsoluteSizeSpan
 
 # `AbsoluteSizeSpan`
 
-**`AbsoluteSizeSpan`** sets an absolute font size in dp for a range in [`SpannableStringBuilder`](spannable-string-builder.md).
+**`AbsoluteSizeSpan`** sets an absolute font size for a range in [`SpannableStringBuilder`](spannable-string-builder.md).
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new AbsoluteSizeSpan(size, options?)`
+```js
+new AbsoluteSizeSpan(size, dip?)
+```
 
-- `size`: Font size in dp; must be greater than `0` (otherwise throws `RangeError`).
-- `options.fontScaling`: Whether to scale with the system font size; defaults to `true` (matching [`TextView.fontScaling`](text-view/fontscaling.md)).
+- `size`: positive integer font size (non-positive throws `RangeError`).
+- `dip`: optional boolean (default `false`). When `false`, `size` is in pixels (px); when `true`, `size` is in density-independent pixels (dp).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `size` <small>read-only</small> | Font size in dp |
-| `fontScaling` <small>read-only</small> | Whether the size scales with system font size |
+| `size` <small>read-only</small> | Font size integer |
+| `dip` <small>read-only</small> | Whether `size` is interpreted in dp (`false` means px) |
 
 ## Corresponding Android API
 
 `android.text.style.AbsoluteSizeSpan`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`RelativeSizeSpan`](relative-size-span.md)

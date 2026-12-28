@@ -5,7 +5,7 @@ native: "android.app.Notification.Builder#addAction"
 
 # `ANotification`: `actions` property
 
-The **`actions`** read-only property is the buttons on the notification, at most 3. When the user taps a button, the app opens and [`notificationclick`](../application/notificationclick-event.md) is dispatched on `application`; the event's [`action`](../notification-event/action.md) is that button's `id`.
+The **`actions`** read-only property is the buttons on the notification, at most 3. When the user taps a button, the app opens and [`notificationclick`](../notification-manager.md) is dispatched on `application`; the event's [`action`](../notification-event/action.md) is that button's `id`.
 
 ## Value
 
@@ -64,5 +64,5 @@ Whether an action like confirming receipt should ask the user to confirm again i
 
 ## See also
 
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [`NotificationEvent.action`](../notification-event/action.md)

@@ -23,18 +23,21 @@ native: "android.content.ClipboardManager#getPrimaryClipDescription"
 ### 剪贴板上有文字时才显示「粘贴」
 
 ```js
-const cm = application.clipboardManager;
-const paste = new TextView();
-paste.text = '粘贴';
+application.addEventListener('activitycreate', (e) => {
+  const cm = application.clipboardManager;
+  const paste = new TextView(e.activity);
+  paste.text = '粘贴';
 
-function update() {
-  const d = cm.primaryClipDescription;
-  const hasText = d !== null && (d.mimeTypes.includes('text/plain') || d.mimeTypes.includes('text/html'));
-  paste.visibility = hasText ? 'visible' : 'gone';
-}
+  function update() {
+    const d = cm.primaryClipDescription;
+    const hasText = d !== null && (d.mimeTypes.includes('text/plain') || d.mimeTypes.includes('text/html'));
+    paste.visibility = hasText ? 'visible' : 'gone';
+  }
 
-update();
-cm.addEventListener('primaryclipchange', update);
+  update();
+  cm.addEventListener('primaryclipchange', update);
+  e.activity.setContentView(paste);
+});
 ```
 
 **效果**：剪贴板上有文字时「粘贴」显示出来，剪贴板清空后它不占位置。

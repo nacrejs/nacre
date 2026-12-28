@@ -38,17 +38,16 @@ Edit main.js and run it again.
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
 
-  const screen = new LinearLayout();
+  const screen = new LinearLayout(activity);
   screen.orientation = 'vertical';
-  screen.gravity = ['centerHorizontal', 'centerVertical'];
   // …
-  activity.contentView = screen;
+  activity.setContentView(screen);
   // …
   console.log('Hello from Nacre');
 });
 ```
 
-`main.js` 在 App 的进程启动时执行，这时还没有页面。`activitycreate` 在系统建好一个页面（Activity，Android 里一屏界面的单位）时派发，界面在这里建、交给页面的 [`contentView`](../api/activity/contentview.md)。详见 [`application`](../api/application.md) 和[处理页面和它的生命周期](activities.md)。项目里其余的文件见[项目里每样东西是什么](#项目里每样东西是什么)。
+`main.js` 在 App 的进程启动时执行，这时还没有页面。`activitycreate` 在系统建好一个页面（Activity，Android 里一屏界面的单位）时派发，界面在这里建、通过页面的 [`setContentView()`](../api/activity.md) 挂上去。详见 [`application`](../api/application.md) 和[处理页面和它的生命周期](activities.md)。项目里其余的文件见[项目里每样东西是什么](#项目里每样东西是什么)。
 
 ## 2. 跑起来
 
@@ -89,10 +88,10 @@ JS 打在安装包里，**每次改了都要重新编译、重新装**，`npm st
 npm run check
 ```
 
-**效果**：没有输出，就是没问题。把 `'centerVertical'` 改成 `'centerVerticall'` 再跑，它会告诉你：
+**效果**：没有输出，就是没问题。把 `'vertical'` 改成 `'verticall'` 再跑，它会告诉你：
 
 ```
-main.js(17,41): error TS2820: Type '"centerVerticall"' is not assignable to type 'LayoutGravity'. Did you mean '"centerVertical"'?
+main.js(17,24): error TS2820: Type '"verticall"' is not assignable to type 'LinearLayoutOrientation'. Did you mean '"vertical"'?
 ```
 
 类型检查是第一道防线，很多错**只有它查得出来**：属性名拼错了运行时不会报（见[原生类](../api/native-classes.md)），所以别跳过这一步。编辑器里的补全和报错也来自同一份类型，`main.js` 第一行的 `/// <reference types="@nacrejs/types/android" />` 把它引进来。一个项目只用一个平台的类型，`@nacrejs/types` 和 `@nacrejs/types/android` 不能一起引。

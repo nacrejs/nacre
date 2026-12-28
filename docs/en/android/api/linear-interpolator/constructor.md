@@ -23,9 +23,7 @@ A new `LinearInterpolator`.
 
 ### Exceptions
 
-**`TypeError`**
-
-- One argument is passed and it is not an object, nor `null` or `undefined`: `Failed to construct 'LinearInterpolator': parameter 1 is not of type 'object'.`
+None.
 
 ## Examples
 

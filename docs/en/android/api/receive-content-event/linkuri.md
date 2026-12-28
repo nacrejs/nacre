@@ -15,19 +15,22 @@ A string or `null`.
 - When an address came with the content, it is that address, usually `https://…`. Whether content sent by the keyboard carries an address, and which one, is up to the keyboard.
 - When no address came with it, it is `null`.
 - The content itself isn't at this address: to read the content, read the `uri` of the items in [`clip`](clip.md). `linkUri` is only for showing or recording where the content is from.
-- Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the `linkUri` that was passed in, or `null` when none was passed.
+- Dispatched by [`performReceiveContent()`](../view.md#instance-methods): the `linkUri` that was passed in, or `null` when none was passed.
 - Created with [`new`](constructor.md) without giving it: `null`.
 
 ## Examples
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['image/*'];
-  field.addEventListener('receivecontent', (e) => {
-    if (e.linkUri !== null) console.log('Source: ' + e.linkUri);
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['image/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      if (ev.linkUri !== null) console.log('Source: ' + ev.linkUri);
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **Effect**: After the text field is put in an activity, when the keyboard sends a GIF with a web address attached, the console prints `Source: ` followed by that address.

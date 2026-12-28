@@ -6,7 +6,7 @@ This guide covers how to use [timers](../api/timers.md) to run code after a dela
 
 - **For periodic tasks, use `setInterval()` when the callback does only synchronous work, and chained `setTimeout()` when the callback waits for an asynchronous result.** `setInterval()` runs when the time comes, regardless of whether the asynchronous operation started by the previous callback has finished. If the callback makes a network request and the request is slower than the interval, several requests end up in flight at once. The chained pattern waits until the previous run finishes before scheduling the next; see [Running an asynchronous task periodically](#running-an-asynchronous-task-periodically).
 - **Don't use a fixed delay to wait for something else to finish.** A delay is a lower bound; how long it actually takes depends on how busy things are. To wait for something, listen for its event, or check periodically; see [Waiting for a condition](#waiting-for-a-condition).
-- **Don't use timers for animation.** Timer callbacks aren't synchronized with screen refreshes. For content that updates every frame, use [`requestAnimationFrame()`](../api/request-animation-frame.md), which calls back once per frame; to just change a view's property from one value to another, use [`view.animate()`](../api/view/animate.md).
+- **Don't use timers for animation.** Timer callbacks aren't synchronized with screen refreshes. For content that updates every frame, use [`requestAnimationFrame()`](../api/request-animation-frame.md), which calls back once per frame; to just change a view's property from one value to another, use [`view.animate()`](../api/view.md).
 - **Don't measure time by counting timer firings.** `setInterval(fn, 1000)` running 60 times doesn't mean 60 seconds have passed. Read [`performance.now()`](../api/performance/now.md) twice and subtract.
 - **Don't count with `setInterval()` to work out how long the app stayed in the background.** Record the times of leaving and returning with the activity's `stop` and `start` events; see [Working out how long the app stayed in the background](#working-out-how-long-the-app-stayed-in-the-background).
 
@@ -178,7 +178,7 @@ Whether `setTimeout(fn, 0)` or a system event happening at the same moment arriv
 
 ## Working out how long the app stayed in the background
 
-When the user leaves the app, the activity receives the [`stop`](../api/activity/stop-event.md) event, and when they come back, the [`start`](../api/activity/start-event.md) event. Record the time in `stop`, read it again in `start`, and subtract:
+When the user leaves the app, the activity receives the [`stop`](../api/activity.md) event, and when they come back, the [`start`](../api/activity.md) event. Record the time in `stop`, read it again in `start`, and subtract:
 
 ```js
 let hiddenAt = 0;

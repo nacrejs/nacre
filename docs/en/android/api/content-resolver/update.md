@@ -60,9 +60,9 @@ It doesn't throw on the spot. Wrong arguments reject the `Promise` with `TypeErr
 
 ```js
 async function saveBlueSquare() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#0000ff');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(Color.BLUE);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;

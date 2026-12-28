@@ -13,8 +13,8 @@ native: "android.view.MotionEvent#getHistorySize"
 
 | 字段 | 说明 |
 | --- | --- |
-| `eventTime` | 这个采样的时刻，毫秒，和 `performance.now()` 同一个时钟 |
-| `pointers` | 每根手指这时的位置，顺序和这次事件的 [`pointers`](pointers.md) 一样。每一项有 `x`、`y`、`pressure`、`size`、`touchMajor`、`touchMinor`、`toolMajor`、`toolMinor`、`orientation`，含义和 `pointers` 里的同名字段一样 |
+| `eventTime` | 这个采样的时刻，毫秒 |
+| `pointers` | 每根手指这时的位置，顺序和这次事件的 [`pointers`](pointers.md) 一样。每一项有 `x`、`y`、`pressure`、`size`、`touchMajor`、`touchMinor`、`toolMajor`、`toolMinor`、`orientation`，含义和单位（`px`、弧度）和 `pointers` 里的同名字段一样 |
 
 - 可读：是。
 - 可写：否。给它赋值抛 `TypeError`。
@@ -22,34 +22,33 @@ native: "android.view.MotionEvent#getHistorySize"
 - 没有攒下采样时是 `[]`。
 - 用 [`new MotionEvent()`](constructor.md) 创建时没给，是 `[]`。
 
-在 Pixel 6（Android 17）上，305 毫秒的一次滑动收到 27 个 `touchmove`，每个都带着 `history`。
-
 ## 示例
 
 画手指走过的线时，先画 `history` 里的点，再画这次事件的点，线才不会缺：
 
 ```js
-const canvas = new View();
-/** @type {{ x: number, y: number }[]} */
-const points = [];
-canvas.addEventListener('touchmove', (e) => {
-  for (const sample of e.history) {
-    points.push({ x: sample.pointers[0].x, y: sample.pointers[0].y });
-  }
-  points.push({ x: e.pointers[0].x, y: e.pointers[0].y });
-  console.log('一共记了', points.length, '个点');
+application.addEventListener('activitycreate', (e) => {
+  const canvas = new View(e.activity);
+  /** @type {{ x: number, y: number }[]} */
+  const points = [];
+  canvas.addEventListener('touchmove', (ev) => {
+    for (const sample of ev.history) {
+      points.push({ x: sample.pointers[0].x, y: sample.pointers[0].y });
+    }
+    points.push({ x: ev.pointers[0].x, y: ev.pointers[0].y });
+    console.log('一共记了', points.length, '个点');
+  });
+  e.activity.setContentView(canvas);
 });
 ```
 
-**效果**：`canvas` 放进页面后，手指在上面移动，`points` 按时间顺序记下手指经过的每一个采样点。
-
-[`VelocityTracker`](../velocity-tracker.md) 的 [`addMovement()`](../velocity-tracker/addmovement.md) 会把 `history` 里的采样一起算进速度，交给它时不用拆开。
+**效果**：`canvas` 放进页面后，手指在上面移动，`points` 按时间顺序记下手指经过的每一个采样点（`px`）。
 
 ## 对应的 Android API
 
-`MotionEvent.getHistorySize()` 和 `getHistoricalX(i, h)`、`getHistoricalY(i, h)`、`getHistoricalEventTime(h)` 等。`event.getHistoricalX(i, h)` 写成 `event.history[h].pointers[i].x`，单位是 dp。
+`MotionEvent.getHistorySize()` 和 `getHistoricalX(i, h)`、`getHistoricalY(i, h)`、`getHistoricalEventTime(h)` 等。`event.getHistoricalX(i, h)` 写成 `event.history[h].pointers[i].x`，单位是 `px`。
 
 ## 参见
 
 - [`pointers`](pointers.md)
-- [`touchmove`](../view/touchmove-event.md)
+- [`touchmove`](../view.md#事件)

@@ -57,13 +57,13 @@ status: partial
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const save = new TextView();
+  const save = new TextView(e.activity);
   save.text = '保存';
-  save.textSize = 24;
+  save.setTextSize(0, 48);
   save.addEventListener('click', () => {
     new Toast({ text: '已保存' }).show();
   });
-  e.activity.contentView = save;
+  e.activity.setContentView(save);
 });
 ```
 

@@ -9,22 +9,25 @@ native: "android.view.View.AccessibilityDelegate#performAccessibilityAction"
 
 ## 值
 
-字符串，[`accessibilityActions`](../view/accessibilityactions.md#值) 那张表里的名字之一，比如 `'click'`、`'expand'`；是自定义操作时是 `null`。
+字符串，[`accessibilityActions`](../view.md#实例属性) 那张表里的名字之一，比如 `'click'`、`'expand'`；是自定义操作时是 `null`。
 
 - 只读。给它赋值抛 `TypeError`。
-- 用读屏点两下是 `'click'`，读屏的焦点移过来是 `'accessibilityFocus'`，代码调 [`performAccessibilityAction()`](../view/performaccessibilityaction.md) 是传进去的名字。
+- 用读屏点两下是 `'click'`，读屏的焦点移过来是 `'accessibilityFocus'`，代码调 [`performAccessibilityAction()`](../view.md#实例方法) 是传进去的名字。
 - 用 [`new`](constructor.md) 创建时没给，是 `null`。
 
 ## 示例
 
 ```js
-const card = new LinearLayout();
-card.accessibilityActions = [{ action: 'dismiss', label: '不再显示' }];
-card.addEventListener('accessibilityaction', (e) => {
-  if (e.action === 'dismiss') {
-    card.visibility = 'gone';
-    e.preventDefault();
-  }
+application.addEventListener('activitycreate', (e) => {
+  const card = new LinearLayout(e.activity);
+  card.accessibilityActions = [{ action: 'dismiss', label: '不再显示' }];
+  card.addEventListener('accessibilityaction', (ev) => {
+    if (ev.action === 'dismiss') {
+      card.visibility = 'gone';
+      ev.preventDefault();
+    }
+  });
+  e.activity.setContentView(card);
 });
 ```
 

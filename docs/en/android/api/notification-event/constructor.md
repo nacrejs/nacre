@@ -39,7 +39,7 @@ Optional. Corresponds to [`data`](data.md). Any value, put into the event object
 
 **`options.activity`**
 
-Optional. Corresponds to [`activity`](activity.md). An [`Activity`](../activity.md) or `null`, put into the event object as is. If omitted, it is `null`. `Activity` can't be created with `new`; get one from [`activitycreate`](../application/activitycreate-event.md) or [`application.activities`](../application/activities.md).
+Optional. Corresponds to [`activity`](activity.md). An [`Activity`](../activity.md) or `null`, put into the event object as is. If omitted, it is `null`. `Activity` can't be created with `new`; get one from [`activitycreate`](../application.md) or [`application.activities`](../../guides/activities.md).
 
 **`options.cancelable`**
 
@@ -93,5 +93,5 @@ There is no corresponding system API. When the user taps or swipes away a notifi
 ## See also
 
 - [`NotificationEvent`](../notification-event.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [`dispatchEvent()`](../event-target/dispatchevent.md): dispatches an event you created

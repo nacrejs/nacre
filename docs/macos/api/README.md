@@ -20,9 +20,10 @@ Nacre macOS 暴露核心 Web 标准以及以下 AppKit / Foundation / QuartzCore
 | 手势识别 | `NSGestureRecognizer`、`NSClickGestureRecognizer`、`NSPressGestureRecognizer`、`NSPanGestureRecognizer`、`NSMagnificationGestureRecognizer`、`NSRotationGestureRecognizer` |
 | 屏幕与窗口 | `NSScreen`、`NSWindow`（含 `firstResponder`、`makeFirstResponder`、`acceptsMouseMovedEvents`、`toolbarStyle`、`collectionBehavior`、`beginSheet`/`endSheet` 及缩放到全屏等窗口事件）、`NSPanel`、`NSVisualEffectView` |
 | 系统面板、状态栏与工作区 | `UTType`、`NSSavePanel`、`NSOpenPanel`、`NSStatusBar`、`NSStatusItem`、`NSStatusBarButton`、`NSWorkspace`（`willsleep`、`didwake`、`screensdidsleep`、`screensdidwake`、`sessiondidbecomeactive`、`sessiondidresignactive`、`accessibilitydisplayoptionsdidchange` 事件） |
-| 视图与图层 | `NSView`、`NSClipView`、`CALayer` |
+| 视图与图层 | `NSView`、`NSClipView`、`CALayer`、`CAShapeLayer`、`CAGradientLayer`、`CATextLayer`、`NSBezierPath` |
+| 动画与帧同步 | `CAMediaTimingFunction`、`CAAnimation`、`CAPropertyAnimation`、`CABasicAnimation`、`CASpringAnimation`、`CAKeyframeAnimation`、`CAAnimationGroup`、`CATransaction`、`NSAnimationContext`（及 `animator()`）、`CADisplayLink`、`NSRunLoop`、`requestAnimationFrame` / `cancelAnimationFrame` |
 | 布局与滚动 | `NSLayoutGuide`、`NSLayoutAnchor`、`NSLayoutXAxisAnchor`、`NSLayoutYAxisAnchor`、`NSLayoutDimension`、`NSLayoutConstraint`、`NSStackView`、`NSScrollView` |
 | 控件与样式 | `NSControl`、`NSButton`（`action` 事件）、`NSTextField`（`action`、`change`、`end` 事件）、`NSImage`、`NSImageView`、`NSColor`、`NSColorSpace`、`NSFont`、`NSAppearance` |
 | 富文本与编辑器 | `NSAttributedString`、`NSMutableAttributedString`、`NSParagraphStyle`、`NSMutableParagraphStyle`、`NSShadow`、`NSText`、`NSTextView`（`change`、`didbeginediting`、`didendediting`、`selectionchange` 事件） |
 | 菜单、剪贴板与存储 | `NSMenu`、`NSMenuItem`（`action` 事件）、`NSPasteboard`、`NSUserDefaults`（`change` 事件） |
-| 结构体 | `CGPoint`、`CGSize`、`CGRect`、`NSEdgeInsets`、`NSDirectionalEdgeInsets`、`NSRange`、`CGAffineTransform`、`CATransform3D` |
+| 结构体 | `CGPoint`、`CGSize`、`CGRect`、`NSEdgeInsets`、`NSDirectionalEdgeInsets`、`NSRange`、`CGAffineTransform`、`CATransform3D`、`CAFrameRateRange` |

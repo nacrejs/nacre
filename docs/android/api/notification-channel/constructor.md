@@ -42,7 +42,7 @@ new NotificationChannel({ id, name, importance, description, showBadge, lightCol
 
 **`init.lightColor`**
 
-可选。通知灯的颜色，一个[颜色](../colors.md)字符串，比如 `'#00ff00'`。不给、给 `null` 时是 `null`：不亮灯。见 [`lightColor`](lightcolor.md)。
+可选。通知灯的颜色，32 位 ARGB 整数，比如 `Color.RED`。不给、给 `null` 时是 `null`：不亮灯。见 [`lightColor`](lightcolor.md)。
 
 **`init.vibrationPattern`**
 
@@ -65,8 +65,8 @@ new NotificationChannel({ id, name, importance, description, showBadge, lightCol
 - 没给 `id`：`Failed to construct 'NotificationChannel': init.id is required`。没给 `name` 时同样，`id` 换成 `name`。参数是 `null` 或 `undefined` 时也是这一条。
 - `id` 是空串：`Failed to construct 'NotificationChannel': init.id is empty`。`name` 同样。
 - 没给 `importance`：`Failed to construct 'NotificationChannel': init.importance is required`
-- `importance` 不是那五个名字之一：`Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high`
-- `lightColor` 不是合法的颜色：`Failed to construct 'NotificationChannel': init.lightColor: "#GGG" is not a valid color`
+- `importance` 不是那五个名字之一：`Failed to construct 'NotificationChannel': init.importance: invalid value "max"`
+- `lightColor` 不是有限数字：`Failed to construct 'NotificationChannel': init.lightColor must be a finite ARGB color integer, got "#GGG"`
 - `vibrationPattern` 不是数组：`Failed to construct 'NotificationChannel': init.vibrationPattern must be an array of durations, got 100`
 - `vibrationPattern` 里有转不成有限数的：`Failed to construct 'NotificationChannel': init.vibrationPattern: expected a finite number, got "x"`
 - `sound` 是空串：`Failed to construct 'NotificationChannel': init.sound is empty`
@@ -111,7 +111,7 @@ try {
 }
 ```
 
-**结果**：控制台输出 `TypeError Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high`。
+**结果**：控制台输出 `TypeError Failed to construct 'NotificationChannel': init.importance: invalid value "max"`。
 
 ## 对应的 Android API
 

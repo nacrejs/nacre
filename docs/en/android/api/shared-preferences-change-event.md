@@ -7,7 +7,7 @@ native: android.content.SharedPreferences.OnSharedPreferenceChangeListener
 
 **`SharedPreferencesChangeEvent`** says that a value in local storage changed: which key was written or deleted, or that the whole storage was cleared.
 
-The [`change`](shared-preferences/change-event.md) event of [`application.storage`](application/storage.md) is one.
+The [`change`](shared-preferences/change-event.md) event of [`application.storage`](application.md) is one.
 
 **Inheritance**: [`Event`](event.md) → `SharedPreferencesChangeEvent`
 

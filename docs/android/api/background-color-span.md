@@ -11,16 +11,23 @@ native: android.text.style.BackgroundColorSpan
 
 ## 构造函数
 
-`new BackgroundColorSpan(color)`
+```js
+new BackgroundColorSpan(color)
+```
 
-`color` 必须是合法的 CSS 颜色字符串；无效颜色抛 `TypeError`。
+- `color`：32 位 ARGB 整数颜色（见 [`Color`](color.md)）。
 
 ## 实例属性
 
 | 属性 | 说明 |
 | --- | --- |
-| `color` <small>只读</small> | 构造时传入的颜色字符串 |
+| `color` <small>只读</small> | 32 位 ARGB 整数颜色 |
 
 ## 对应的 Android API
 
 `android.text.style.BackgroundColorSpan`。
+
+## 参见
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`Color`](color.md)

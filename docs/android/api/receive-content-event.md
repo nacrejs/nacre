@@ -5,11 +5,11 @@ native: android.view.ContentInfo
 
 # `ReceiveContentEvent`
 
-**`ReceiveContentEvent`** 表示视图收到了一份内容：用户粘贴、键盘（输入法）发来一张图片、用户把内容拖进来放下，或者 App 的代码调了 [`performReceiveContent()`](view/performreceivecontent.md)。
+**`ReceiveContentEvent`** 表示视图收到了一份内容：用户粘贴、键盘（输入法）发来一张图片、用户把内容拖进来放下，或者 App 的代码调了 [`performReceiveContent()`](view.md#实例方法)。
 
-[`View`](view.md) 的 [`receivecontent`](view/receivecontent-event.md) 事件是它。[`clip`](receive-content-event/clip.md) 是收到的内容，[`source`](receive-content-event/source.md) 说明内容从哪来。监听器处理掉其中的一部分或全部，把剩下的写进 [`remaining`](receive-content-event/remaining.md)；剩下的交给视图自己处理，比如输入框把文字插进去。
+[`View`](view.md) 的 [`receivecontent`](view.md#事件) 事件是它。[`clip`](receive-content-event/clip.md) 是收到的内容，[`source`](receive-content-event/source.md) 说明内容从哪来。监听器处理掉其中的一部分或全部，把剩下的写进 [`remaining`](receive-content-event/remaining.md)；剩下的交给视图自己处理，比如输入框把文字插进去。
 
-从 Android 12 起才有这个类。Android 11 上全局没有 `ReceiveContentEvent` 这个名字，直接写会抛 `ReferenceError`；用之前先判断 `typeof ReceiveContentEvent !== 'undefined'`。
+视图上的 [`receiveContentMimeTypes`](view.md#实例属性) 和 [`performReceiveContent()`](view.md#实例方法) 从 Android 12（API 31）起才提供，在 Android 11 上视图没有这两个成员；用之前先检查 `Build.VERSION.SDK_INT >= 31` 或 `'receiveContentMimeTypes' in View.prototype`。
 
 **继承关系**：[`Event`](event.md) → `ReceiveContentEvent`
 
@@ -37,7 +37,7 @@ native: android.view.ContentInfo
 
 | 对象 | 事件 |
 | --- | --- |
-| [`View`](view.md) 和它的子类 | [`receivecontent`](view/receivecontent-event.md) |
+| [`View`](view.md) 和它的子类 | [`receivecontent`](view.md#事件) |
 
 不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。不让视图处理某部分内容，就不把它留在 `remaining` 里。
 
@@ -46,27 +46,30 @@ native: android.view.ContentInfo
 输入框自己读收到的图片，别的内容照常交给输入框。
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['image/*'];
-  field.addEventListener('receivecontent', (e) => {
-    console.log(e.source);
-    const resolver = application.contentResolver;
-    const rest = [];
-    for (const item of e.clip.items) {
-      const type = item.uri === null ? null : resolver.getType(item.uri);
-      if (item.uri === null || type === null || !type.startsWith('image/')) {
-        rest.push(item);
-        continue;
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['image/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      console.log(ev.source);
+      const resolver = application.contentResolver;
+      const rest = [];
+      for (const item of ev.clip.items) {
+        const type = item.uri === null ? null : resolver.getType(item.uri);
+        if (item.uri === null || type === null || !type.startsWith('image/')) {
+          rest.push(item);
+          continue;
+        }
+        resolver.read(item.uri)
+          .then((blob) => console.log('收到', blob.type, blob.size))
+          .catch((err) => console.log('读不出来', err.name));
       }
-      resolver.read(item.uri)
-        .then((blob) => console.log('收到', blob.type, blob.size))
-        .catch((err) => console.log('读不出来', err.name));
-    }
-    if (rest.length === e.clip.items.length) return;
-    e.remaining = rest.length === 0 ? null : new ClipData({ items: rest });
-  });
-}
+      if (rest.length === ev.clip.items.length) return;
+      ev.remaining = rest.length === 0 ? null : new ClipData({ items: rest });
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **效果**
@@ -88,7 +91,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 ## 参见
 
-- [`receivecontent`](view/receivecontent-event.md)：什么时候派发
-- [`receiveContentMimeTypes`](view/receivecontentmimetypes.md)：视图收哪些类型
+- [`receivecontent`](view.md#事件)：什么时候派发
+- [`receiveContentMimeTypes`](view.md#实例属性)：视图收哪些类型
 - [`ContentResolver`](content-resolver.md)：读 `clip` 里的 `content://` 地址
 - [`ClipData`](clip-data.md)：`clip` 和 `remaining` 的类型

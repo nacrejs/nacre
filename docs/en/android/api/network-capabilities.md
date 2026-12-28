@@ -6,7 +6,7 @@ status: partial
 
 # `NetworkCapabilities`
 
-**`NetworkCapabilities`** is a snapshot of a network's transports, capability flags, estimated bandwidth, and signal strength, returned by [`ConnectivityManager.activeNetworkCapabilities`](connectivity-manager.md#instance-properties) or [`NetworkCapabilitiesEvent`](network-capabilities-event.md).
+**`NetworkCapabilities`** represents a snapshot of a network's transports, capability flags, bandwidth estimates, and signal strength, returned by [`ConnectivityManager.getNetworkCapabilities()`](connectivity-manager.md#instance-methods) or [`NetworkCapabilitiesEvent`](network-capabilities-event.md).
 
 ## Constructor
 
@@ -16,18 +16,18 @@ Cannot be constructed with `new`. `new NetworkCapabilities()` throws `TypeError`
 
 | Property | Description |
 | --- | --- |
-| `linkDownstreamBandwidthKbps` <small>read-only</small> | Estimated downstream bandwidth, in Kbps |
-| `linkUpstreamBandwidthKbps` <small>read-only</small> | Estimated upstream bandwidth, in Kbps |
-| `signalStrength` <small>read-only</small> | Signal strength in dBm, or `null` when unspecified |
+| `linkDownstreamBandwidthKbps` <small>read-only</small> | Estimated downstream bandwidth in Kbps |
+| `linkUpstreamBandwidthKbps` <small>read-only</small> | Estimated upstream bandwidth in Kbps |
+| `signalStrength` <small>read-only</small> | Signal strength value |
 
 ## Instance methods
 
 | Method | Description |
 | --- | --- |
-| `hasTransport(transport)` | Whether the network uses this transport (`'cellular'`, `'wifi'`, `'bluetooth'`, `'ethernet'`, `'vpn'`, `'wifiAware'`, `'lowpan'`, `'usb'`; `'usb'` requires Android 12+) |
-| `hasCapability(capability)` | Whether the network has this capability (`'internet'`, `'notMetered'`, `'validated'`, `'notRestricted'`, `'trusted'`, `'notVpn'`, `'captivePortal'`, `'notRoaming'`, `'foreground'`, `'notCongested'`, `'notSuspended'`, `'temporarilyNotMetered'`, `'mms'`, `'supl'`, `'dun'`, `'fota'`, `'ims'`, `'cbs'`, `'wifiP2p'`, `'ia'`, `'rcs'`, `'xcap'`, `'eims'`, `'mcx'`) |
+| `hasTransport(transportType)` | Whether the network uses that transport: `'cellular'`, `'wifi'`, `'bluetooth'`, `'ethernet'`, `'vpn'`, `'wifiAware'`, `'lowpan'`, `'usb'`, `'thread'`, `'satellite'` |
+| `hasCapability(capability)` | Whether the network has that capability: `'mms'`, `'supl'`, `'dun'`, `'fota'`, `'ims'`, `'cbs'`, `'wifiP2p'`, `'ia'`, `'rcs'`, `'xcap'`, `'eims'`, `'notMetered'`, `'internet'`, `'notRestricted'`, `'trusted'`, `'notVpn'`, `'captivePortal'`, `'notRoaming'`, `'foreground'`, `'notCongested'`, `'notSuspended'`, `'mcx'`, `'temporarilyNotMetered'`, `'enterprise'`, `'headUnit'`, `'mmtel'`, `'prioritizeLatency'`, `'prioritizeBandwidth'`, `'localNetwork'`, `'notBandwidthConstrained'`, `'prioritizeUnifiedCommunications'` |
 
-Missing arguments or unrecognized enum names throw `TypeError`.
+Missing arguments or unknown enum names throw `TypeError`.
 
 ## Corresponding Android API
 

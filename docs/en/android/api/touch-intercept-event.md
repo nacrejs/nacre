@@ -5,7 +5,7 @@ native: "android.view.ViewGroup#onInterceptTouchEvent"
 
 # `TouchInterceptEvent`
 
-**`TouchInterceptEvent`** is the event object of [`ViewGroup`](view-group.md)'s [`touchintercept`](view-group/touchintercept-event.md) event: dispatched synchronously when touches are about to reach children, carrying the touch event at that moment. Calling `preventDefault()` in a listener intercepts the rest of the gesture on the spot.
+**`TouchInterceptEvent`** is the event object of [`ViewGroup`](view-group.md)'s [`touchintercept`](view-group.md#events) event: dispatched synchronously when touches are about to reach children, carrying the touch event at that moment. Calling `preventDefault()` in a listener intercepts the rest of the gesture on the spot.
 
 **Inheritance**: [`Event`](event.md) → `TouchInterceptEvent`
 
@@ -29,25 +29,28 @@ This property is on the prototype, not on the event object itself: `Object.keys(
 
 | Object | Event |
 | --- | --- |
-| [`ViewGroup`](view-group.md) | [`touchintercept`](view-group/touchintercept-event.md) |
+| [`ViewGroup`](view-group.md) | [`touchintercept`](view-group.md#events) |
 
-When dispatched by the runtime it is cancelable: `cancelable` is `true`, and calling `preventDefault()` intercepts the rest of the gesture so children receive [`touchcancel`](view/touchcancel-event.md).
+When dispatched by the runtime it is cancelable: `cancelable` is `true`, and calling `preventDefault()` intercepts the rest of the gesture so children receive [`touchcancel`](view.md#events).
 
 ## Examples
 
 ```js
-const sheet = new LinearLayout();
-sheet.orientation = 'vertical';
-let startY = 0;
-sheet.addEventListener('touchintercept', (e) => {
-  const touch = e.motionEvent;
-  if (touch === null) return;
-  if (touch.type === 'touchstart') startY = touch.pointers[0].y;
-  else if (touch.type === 'touchmove' && touch.pointers[0].y - startY > 12) e.preventDefault();
+application.addEventListener('activitycreate', (e) => {
+  const sheet = new LinearLayout(e.activity);
+  sheet.orientation = 'vertical';
+  let startY = 0;
+  sheet.addEventListener('touchintercept', (ev) => {
+    const touch = ev.motionEvent;
+    if (touch === null || touch.pointers.length === 0) return;
+    if (touch.type === 'touchstart') startY = touch.pointers[0].y;
+    else if (touch.type === 'touchmove' && touch.pointers[0].y - startY > 32) ev.preventDefault();
+  });
+  e.activity.setContentView(sheet);
 });
 ```
 
-**Effect**: Dragging down past 12 dp intercepts so the parent takes over the rest of the touches; a tap passes through to children.
+**Effect**: Dragging down past 32 px intercepts so the parent takes over the rest of the touches; a tap passes through to children.
 
 ## Corresponding Android API
 

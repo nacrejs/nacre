@@ -20,10 +20,12 @@ native: "android.animation.ObjectAnimator#setAutoCancel"
 ## 示例
 
 ```js
-const card = new TextView();
-const open = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0, 200], autoCancel: true });
-const close = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0], autoCancel: true });
-console.log(open.autoCancel, close.autoCancel);
+application.addEventListener('activitycreate', (e) => {
+  const card = new TextView(e.activity);
+  const open = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0, 200], autoCancel: true });
+  const close = new ObjectAnimator({ target: card, propertyName: 'translationX', values: [0], autoCancel: true });
+  console.log(open.autoCancel, close.autoCancel);
+});
 ```
 
 **结果**：控制台输出 `true true`。放进页面后，`open` 正在播时调 `close.start()`，`open` 被取消，卡片从当前的位置回到 0。
@@ -34,4 +36,4 @@ console.log(open.autoCancel, close.autoCancel);
 
 ## 参见
 
-- [`View.animate()`](../view/animate.md)：同一个属性上后调的自动接走先调的
+- [`View.animate()`](../view.md#实例方法)：同一个属性上后调的自动接走先调的

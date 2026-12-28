@@ -31,17 +31,17 @@ A new `OvershootInterpolator`.
 **`TypeError`**
 
 - The argument is not an object, for example passing a number directly the Java way, `new OvershootInterpolator(2)`: `Failed to construct 'OvershootInterpolator': parameter 1 is not of type 'object'.`
-- `tension` is not a finite number: `Failed to construct 'OvershootInterpolator': expected a finite number, got "x"`.
+- `tension` is not a finite number: `tension: expected a finite number, got "x"`.
 
 ## Examples
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const badge = new TextView();
+  const badge = new TextView(e.activity);
   badge.text = 'New';
   badge.scaleX = 0;
   badge.scaleY = 0;
-  e.activity.contentView = badge;
+  e.activity.setContentView(badge);
   badge.animate({ scaleX: 1, scaleY: 1 }, { duration: 400, interpolator: new OvershootInterpolator({ tension: 3 }) });
 });
 ```

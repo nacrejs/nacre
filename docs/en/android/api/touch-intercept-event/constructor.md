@@ -27,7 +27,7 @@ Optional. Corresponds to [`motionEvent`](motionevent.md): a [`MotionEvent`](../m
 
 **`options.cancelable`**
 
-Optional boolean. The default is `false`. The runtime sets it to `true` when dispatching [`touchintercept`](../view-group/touchintercept-event.md).
+Optional boolean. The default is `false`. The runtime sets it to `true` when dispatching [`touchintercept`](../view-group.md#events).
 
 ### Return value
 
@@ -44,12 +44,14 @@ The new `TouchInterceptEvent`.
 ## Examples
 
 ```js
-const box = new LinearLayout();
-box.addEventListener('touchintercept', (e) => {
-  console.log(e.motionEvent === touch, e.cancelable);
+application.addEventListener('activitycreate', (e) => {
+  const box = new LinearLayout(e.activity);
+  const touch = new MotionEvent('touchstart', { pointers: [{ x: 10, y: 10 }], actionIndex: 0 });
+  box.addEventListener('touchintercept', (ev) => {
+    console.log(ev.motionEvent === touch, ev.cancelable);
+  });
+  box.dispatchEvent(new TouchInterceptEvent('touchintercept', { motionEvent: touch, cancelable: true }));
 });
-const touch = new MotionEvent('touchstart', { pointers: [{ x: 10, y: 10 }], actionIndex: 0 });
-box.dispatchEvent(new TouchInterceptEvent('touchintercept', { motionEvent: touch, cancelable: true }));
 ```
 
 **Result**: The console prints `true true`. `dispatchEvent()` only calls the listeners in JS and doesn't make the native container intercept a gesture.

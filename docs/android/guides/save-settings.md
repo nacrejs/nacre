@@ -148,19 +148,22 @@ if (typeof stamp === 'number') {
 一个设置在好几处显示时，在 `change` 里统一更新，改设置的代码只管 `set()`：
 
 ```js
-const label = new TextView();
-label.text = '字号：' + (storage.get('fontSize') ?? 16);
+application.addEventListener('activitycreate', (e) => {
+  const label = new TextView(e.activity);
+  label.text = '字号：' + (storage.get('fontSize') ?? 16);
 
-/** @param {SharedPreferencesChangeEvent} e */
-const onChange = (e) => {
-  if (e.key === 'fontSize' || e.key === null) {
-    label.text = '字号：' + (storage.get('fontSize') ?? 16);
-  }
-};
-storage.addEventListener('change', onChange);
+  /** @param {SharedPreferencesChangeEvent} ev */
+  const onChange = (ev) => {
+    if (ev.key === 'fontSize' || ev.key === null) {
+      label.text = '字号：' + (storage.get('fontSize') ?? 16);
+    }
+  };
+  storage.addEventListener('change', onChange);
 
-storage.set('fontSize', 20);
-console.log('set 已返回', label.text);
+  storage.set('fontSize', 20);
+  console.log('set 已返回', label.text);
+  e.activity.setContentView(label);
+});
 ```
 
 **结果**：先输出 `set 已返回 字号：16`（原来没存过字号时）。当前这段代码执行完之后监听器执行，`label` 的文字变成 `字号：20`。放进页面后看到的是 `字号：20`。

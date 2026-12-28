@@ -70,7 +70,7 @@ console.log('Running for ' + Math.round(performance.now()) + ' ms');
 
 **Result**: logs one line, such as `Running for 85 ms`.
 
-When the user closes the last activity and opens the app again from the home screen while the process is still alive, the clock doesn't restart, so this doesn't read how long it has been since this opening. To measure from this opening, record `performance.now()` in the [`activitycreate`](../api/application/activitycreate-event.md) event of `application` and subtract it from later readings.
+When the user closes the last activity and opens the app again from the home screen while the process is still alive, the clock doesn't restart, so this doesn't read how long it has been since this opening. To measure from this opening, record `performance.now()` in the [`activitycreate`](../api/application.md) event of `application` and subtract it from later readings.
 
 ## Converting a reading to a date
 

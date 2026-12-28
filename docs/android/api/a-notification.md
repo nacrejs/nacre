@@ -12,7 +12,7 @@ status: partial
 
 `ANotification` 是一个值：建好之后不能改，对象和它里面的数组、对象都是冻结的，每个属性读回构造时写的值。用 [`new ANotification()`](a-notification/constructor.md) 建，交给 [`notify()`](notification-manager/notify.md) 发出去。同一个 `ANotification` 可以发好几次，每次用不同的 `id`。要改一条已经显示着的通知，建一个新的 `ANotification`，用同一个 `id` 和 `tag` 再 `notify()` 一次。
 
-用户点了这条通知，或者它上面的按钮，App 打开，`application` 上派发 [`notificationclick`](application/notificationclick-event.md)；用户把它划掉，派发 [`notificationclose`](application/notificationclose-event.md)。两个事件都带着这条通知的 [`data`](a-notification/data.md)。
+用户点了这条通知，或者它上面的按钮，App 打开，`application` 上派发 [`notificationclick`](notification-manager.md)；用户把它划掉，派发 [`notificationclose`](notification-manager.md)。两个事件都带着这条通知的 [`data`](a-notification/data.md)。
 
 **继承关系**：没有父类。
 
@@ -112,7 +112,7 @@ application.addEventListener('notificationclick', (e) => {
 | `builder.setSmallIcon(Icon.createWithBitmap(b))`、`setLargeIcon(b)` | `smallIcon: b`、`largeIcon: b` |
 | `builder.setAutoCancel(b)`、`setOngoing(b)`、`setOnlyAlertOnce(b)` | `autoCancel`、`ongoing`、`onlyAlertOnce` |
 | `builder.setWhen(ms)`、`setShowWhen(b)` | `when`、`showWhen` |
-| `builder.setCategory(c)`、`setColor(argb)`、`setNumber(n)` | `category`、`color: '#rrggbb'`、`number` |
+| `builder.setCategory(c)`、`setColor(argb)`、`setNumber(n)` | `category`、`color: Color.BLUE`（32 位 ARGB 整数）、`number` |
 | `builder.setVisibility(v)`、`setPublicVersion(n)` | `visibility: 'private'`、`publicVersion` |
 | `builder.setTimeoutAfter(ms)` | `timeoutAfter` |
 | `builder.setProgress(max, progress, indeterminate)` | `progress: { max, progress, indeterminate }` |

@@ -31,17 +31,17 @@ options 写 `null` 或不写，都当成空的。
 **`TypeError`**
 
 - 参数不是对象，比如照 Java 的写法直接传一个数 `new OvershootInterpolator(2)`：`Failed to construct 'OvershootInterpolator': parameter 1 is not of type 'object'.`
-- `tension` 不是有限的数：`Failed to construct 'OvershootInterpolator': expected a finite number, got "x"`。
+- `tension` 不是有限的数：`tension: expected a finite number, got "x"`。
 
 ## 示例
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const badge = new TextView();
+  const badge = new TextView(e.activity);
   badge.text = '新';
   badge.scaleX = 0;
   badge.scaleY = 0;
-  e.activity.contentView = badge;
+  e.activity.setContentView(badge);
   badge.animate({ scaleX: 1, scaleY: 1 }, { duration: 400, interpolator: new OvershootInterpolator({ tension: 3 }) });
 });
 ```

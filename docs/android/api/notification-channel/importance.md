@@ -31,7 +31,7 @@ native: "android.app.NotificationChannel#getImportance"
 构造时写的不是这五个名字之一，抛 `TypeError`：
 
 ```
-TypeError: Failed to construct 'NotificationChannel': init.importance has no value "max"; expected one of: none / min / low / default / high
+TypeError: Failed to construct 'NotificationChannel': init.importance: invalid value "max"
 ```
 
 ## 示例

@@ -1,237 +1,139 @@
 ---
 type: reference
 native: android.webkit.WebView
-status: partial
 ---
 
 # `WebView`
 
-**`WebView`** 表示一个显示网页的视图。把它放进页面，让它加载一个地址，网页就显示在它的范围里，用户可以在里面点链接、填表单、滚动。
+**`WebView`** 表示 Android 原生系统网页视图。把它放进 `Activity` 的视图树后，可以用 [`loadUrl()`](#实例方法)、[`loadData()`](#实例方法) 或 [`loadDataWithBaseURL()`](#实例方法) 加载网页内容，并通过事件接收页面生命周期、报错、标题、进度与控制台输出。
 
-`WebView` 只管视图本身：放在哪、多大、显示还是隐藏，都用[视图](view.md)的属性。视图里的那张网页是 [`WebContents`](web-contents.md)，从 [`webContents`](web-view/webcontents.md) 属性得到。加载地址、后退前进、监听加载过程、在网页里执行脚本、和网页互发消息，都在它上面。网页的 cookie、`localStorage` 和缓存存在哪里，由[存储分区](#存储分区)决定；App 读写 cookie、清数据用 [`Session`](session.md)。
+**继承关系**：[`EventTarget`](event-target.md) → [`View`](view.md) → [`ViewGroup`](view-group.md) → `WebView`
 
-`WebView` 里的子视图由系统管，所以它在 JS 里继承 `View`，不是 `ViewGroup`，没有 `addView()`。JS 的类可以继承它。
-
-**继承关系**：`EventTarget` → [`View`](view.md) → `WebView`
-
-怎么显示一张网页、处理加载失败、限制网页能去的地址，见指南[显示网页](../guides/web-pages.md)。网页和 App 互发消息，见[让网页和 App 互发消息](../guides/web-page-messaging.md)。cookie 和登录状态，见[管理网页的登录状态](../guides/web-login.md)。
+怎么显示网页、拦截跳转和在网页里执行脚本，见指南[显示网页](../guides/web-pages.md)。网页与 App 双向通信，见[让网页和 App 互发消息](../guides/web-page-messaging.md)。登录态与 cookie 管理，见[管理网页的登录状态](../guides/web-login.md)。
 
 ## 构造函数
 
-[`WebView()`](web-view/constructor.md)
+```js
+new WebView(activity)
+```
 
-创建一个自由的 `WebView`。可以指定存储分区、预加载脚本，以及网页自己的脚本执不执行，创建之后不能改。
+- `activity`：[`Activity`](activity.md)。必传，传其他值或省略抛 `TypeError`。
 
-## 静态属性
+## 静态方法
 
-[`WebView.webContentsDebuggingEnabled`](web-view/webcontentsdebuggingenabled.md)
-
-App 里的网页能不能在电脑上用 Chrome 的开发者工具检查。整个 App 一个开关，默认 `false`。
+| 方法 | 说明 |
+| --- | --- |
+| `getCurrentWebViewPackage()` | 返回当前系统 WebView 包信息 `{ packageName, versionName }`；不可用时返回 `null` |
+| `setWebContentsDebuggingEnabled(enabled)` | 开启或关闭 Chrome DevTools 远程调试（整个进程生效） |
+| `clearClientCertPreferences(onCleared?)` | 清除客户端证书选择偏好；可选传入完成回调 `() => void` |
 
 ## 实例属性
 
-还继承 [`View`](view.md) 的属性。`WebView` 常用的继承属性是 [`layout`](view/layout.md)、[`visibility`](view/visibility.md)。
+还继承 [`ViewGroup`](view-group.md) 与 [`View`](view.md) 的全部属性，例如 `layoutParams`、`visibility`。
 
 | 属性 | 说明 |
 | --- | --- |
-| [`webContents`](web-view/webcontents.md) <small>只读</small> | 视图里的那张网页 |
+| `settings` <small>只读</small> | 关联的 [`WebSettings`](web-settings.md) 设置对象 |
+| `url` <small>只读</small> | 当前页面的 URL；尚未加载时为 `null` |
+| `originalUrl` <small>只读</small> | 当前页面的原始请求 URL；尚未加载时为 `null` |
+| `title` <small>只读</small> | 当前页面的标题；未设置时为 `null` |
+| `progress` <small>只读</small> | 当前页面加载进度，0 到 100 的整数 |
+| `contentHeight` <small>只读</small> | 网页内容的高度（原生像素） |
+| `favicon` <small>只读</small> | 当前页面的图标 [`Bitmap`](bitmap.md)；没有时为 `null` |
+
+`WebViewClient` 与 `WebChromeClient` 由运行时内部挂载并管理，对应的回调通过事件暴露。
 
 ## 实例方法
 
-全部继承自 [`View`](view.md)。
+还继承 [`ViewGroup`](view-group.md) 与 [`View`](view.md) 的全部方法。
+
+| 方法 | 说明 |
+| --- | --- |
+| `destroy()` | 停止加载并销毁底层 WebView；建议在不再使用或页面销毁前调用，重复调用安全 |
+| `loadUrl(url, additionalHttpHeaders?)` | 加载指定 URL，可选传入额外 HTTP 请求头对象 `Record<string, string>` |
+| `postUrl(url, postData)` | 以 `POST` 方式加载 URL，`postData` 为 `Blob`、`ArrayBuffer` 或视图（如 `Uint8Array`） |
+| `loadData(data, mimeType?, encoding?)` | 直接加载一段字符串内容（如 `'text/html'`、`'utf-8'`） |
+| `loadDataWithBaseURL(baseUrl, data, mimeType?, encoding?, historyUrl?)` | 指定基准 URL 和历史记录 URL 后加载字符串内容 |
+| `reload()` | 重新加载当前页面 |
+| `stopLoading()` | 停止当前加载 |
+| `canGoBack()` | 返回是否可以后退 |
+| `canGoForward()` | 返回是否可以前进 |
+| `canGoBackOrForward(steps)` | 返回是否能前进或后退指定步数 |
+| `goBack()` | 后退一页 |
+| `goForward()` | 前进一页 |
+| `goBackOrForward(steps)` | 按步数前进或后退历史记录（负数为后退） |
+| `clearCache(includeDiskFiles)` | 清理内存缓存；`includeDiskFiles` 为 `true` 时同时清磁盘缓存 |
+| `clearFormData()` | 清除自动填充的表单数据 |
+| `clearHistory()` | 清除内部后退/前进历史记录 |
+| `clearMatches()` | 清除 `findAllAsync()` 产生的页面高亮查找结果 |
+| `clearSslPreferences()` | 清除 SSL 证书错误偏好缓存 |
+| `copyBackForwardList()` | 返回当前后退/前进历史列表的 [`WebBackForwardList`](web-back-forward-list.md) 快照 |
+| `onPause()` | 暂停 WebView 内部的挂起逻辑与动画 |
+| `onResume()` | 恢复此前通过 `onPause()` 暂停的状态 |
+| `pauseTimers()` | 全局暂停所有 WebView 的布局、解析与 JS 定时器 |
+| `resumeTimers()` | 恢复由 `pauseTimers()` 暂停的定时器 |
+| `pageUp(top)` | 向上翻半页；`top` 为 `true` 时直接滚到顶部，返回是否实际滚动 |
+| `pageDown(bottom)` | 向下翻半页；`bottom` 为 `true` 时直接滚到底部，返回是否实际滚动 |
+| `flingScroll(vx, vy)` | 按指定初速度（像素/秒）触发惯性滚动 |
+| `zoomIn()` | 放大网页内容，返回是否还能继续改变 |
+| `zoomOut()` | 缩小网页内容，返回是否还能继续改变 |
+| `zoomBy(zoomFactor)` | 按给定倍率缩放当前网页 |
+| `findAllAsync(find)` | 异步高亮查找页面内的文本 |
+| `findNext(forward)` | 在查找结果中跳到下一个（`true`）或上一个（`false`）匹配项 |
+| `evaluateJavascript(script, resultCallback?)` | 在当前页面上下文异步执行 JS，结果通过 `resultCallback(jsonResult)` 返回 JSON 编码字符串 |
+| `createWebMessageChannel()` | 创建一对互通的 [`WebMessagePort`](web-message-port.md)（返回二元组 `[port1, port2]`） |
+| `postWebMessage(message, targetOrigin)` | 向页面投递 [`WebMessage`](web-message.md)，可附带转移 `WebMessagePort` |
 
 ## 事件
 
-`WebView` 没有自己的事件。网页的事件（开始加载、加载完、加载失败、标题变了）都在 [`webContents`](web-contents.md#事件) 上。
-
-## 放进页面之后才有网页
-
-页面（Activity）是系统为 App 创建的窗口，见 [`Activity`](activity.md)。`WebView` 和别的视图一样，建出来是[自由](native-classes.md#视图建出来是自由的)的。放进页面的树之后，系统才在那个页面上建出网页。
-
-| | 自由 | 放进页面之后 |
+| 事件 | 事件类 | 什么时候派发 |
 | --- | --- | --- |
-| `loadURL()`、`executeJavaScript()`、`send()`、`reload()`、`stop()`、`goBack()` 这类动作 | 当场抛 `InvalidStateError`，比如 `Failed to execute 'loadURL': the view is not attached to an activity` | 执行 |
-| `getURL()`、`getTitle()` | `''` | 网页现在的值 |
-| `isLoading()`、`canGoBack()`、`canGoForward()` | `false` | 网页现在的值 |
-| 监听 `webContents` 的事件 | 可以，放进页面之后开始收到 | 可以 |
-| `webContents`、`session`、`ipc.handle()` | 照常用 | 照常用 |
-
-所以要先把 `WebView` 放进页面，再加载。
-
-- **从树上拿下来，网页不销毁。** 拿下来期间它又是自由的：读 `getURL()` 是空串，动作抛 `InvalidStateError`。放回同一个页面的树上，还是原来那张网页。
-- **放进另一个页面，是一张新的网页。** 原来加载的内容、历史都没有了，要重新加载。
-- **页面销毁时，用过它的网页跟着销毁。** `webContents` 上派发 [`destroyed`](web-contents/destroyed-event.md)，之后不能再用，要显示网页就在新的页面上新建一个 `WebView`。
-
-## 网页内容不受信任
-
-网页的内容来自服务器，网页里还可能引入第三方的脚本。App 不能假定网页里执行的代码是自己写的。
-
-- **运行时不会把 App 的任何能力自动提供给网页。** 一张没有配预加载脚本的 `WebView`，网页里没有任何办法调用 App 的 JS、读 App 的文件或存储。它能做的只有普通网页能做的事。
-- **消息通道是网页进入 App 的唯一入口。** 只有建 `WebView` 时用 `webPreferences.preload` 指定了[预加载脚本](#预加载脚本)，网页里才有消息通道。App 收到消息后做什么，完全由 App 自己的监听器决定。
-- **预加载脚本和网页的脚本不隔离。** 两者在同一个环境里执行。网页里的任何脚本，包括第三方脚本，都可以调用预加载脚本提供的对象，也可以绕过它直接往消息通道里发消息。所以检查必须写在 App 这一侧。
-- **`<iframe>` 里发来的消息 App 不接收。** 预加载脚本只在主文档里执行，`<iframe>` 里往通道里发的消息被丢掉。
-
-从网页来的数据有三处：消息的频道名和参数、[`executeJavaScript()`](web-contents/executejavascript.md) 的结果、[`will-navigate`](web-contents/will-navigate-event.md) 事件里的地址。这三处都要当作不可信的输入，用之前检查类型和取值范围。写法见[在 App 这一侧检查每一条消息](../guides/web-page-messaging.md#在-app-这一侧检查每一条消息)。
-
-## 预加载脚本
-
-预加载脚本是建 `WebView` 时用 `webPreferences.preload` 指定的一个 JS 文件，一般放在项目的 `assets/` 下，和 App 一起打包；也可以是 App 写在手机上的文件，路径的写法见 [`WebView()`](web-view/constructor.md)。它在网页里执行，不在 App 的 JS 里执行，所以不能写进 `main.js`，也用不了 App 这边的任何对象。
-
-| | |
-| --- | --- |
-| 什么时候执行 | 每张网页的文档开始加载时，在网页自己的任何脚本之前。那时还没有 `<body>` |
-| 在哪里执行 | 只在主文档里。`<iframe>` 里不执行 |
-| 换了网页 | 重新执行一遍 |
-| 能用什么 | 网页里能用的一切（`document`、`window`），外加 `ipcRenderer` 和 `contextBridge` 两个名字。这两个名字不是网页的全局变量，网页自己的脚本里没有它们 |
-| 网页用内容安全策略禁止了脚本 | 照常执行，消息照常收发。受限的只是网页自己的脚本 |
-| 执行时抛了异常 | 抛之前的语句已经执行，网页照常加载，`webContents` 上派发 [`preload-error`](web-contents/preload-error-event.md) |
-
-预加载脚本里写 `ipcRenderer` 和 `contextBridge` 的代码不参与 `@nacrejs/types` 的类型检查：它们只存在于网页里。
-
-### `ipcRenderer`
-
-网页那一头的消息通道。
-
-| 成员 | 作用 |
-| --- | --- |
-| `send(channel, ...args)` | 给 App 发一条单向消息。App 那边派发 [`ipc-message`](web-contents/ipc-message-event.md)。参数里有函数或 Symbol 时当场抛 `TypeError` |
-| `invoke(channel, ...args)` | 向 App 要一个结果，返回 `Promise`。App 用 [`ipc.handle()`](web-contents/ipc.md) 登记的处理函数的返回值就是兑现的值；处理函数抛了、或者 App 没登记这个频道，`Promise` 以 `Error` 拒绝 |
-| `on(channel, listener)` | 收 App 用 [`send()`](web-contents/send.md) 发来的消息。`listener` 收到 `(event, ...args)`。返回 `ipcRenderer` |
-| `addListener(channel, listener)` | 同 `on` |
-| `once(channel, listener)` | 同 `on`，只收一次 |
-| `off(channel, listener)` | 移除一个监听器。返回 `ipcRenderer` |
-| `removeListener(channel, listener)` | 同 `off` |
-| `removeAllListeners([channel])` | 移除一个频道的全部监听器；不传频道时移除所有频道的 |
-
-`listener` 不是函数时抛 `TypeError: The listener must be a function`。`listener` 里抛的异常在网页的控制台里输出成错误，App 这边收到一条 `console-message`。
-
-### `contextBridge`
-
-| 成员 | 作用 |
-| --- | --- |
-| `exposeInMainWorld(key, api)` | 把 `api` 挂到网页的 `window[key]` 上。挂上之后网页不能把它换成别的值，但能修改 `api` 的成员。`window` 上已经有这个名字时抛 `Error: Cannot bind an API on top of an existing property on the window object` |
-
-## 存储分区
-
-存储分区是网页的 cookie、`localStorage`、IndexedDB 和缓存存放的那一份数据。建 `WebView` 时用 `webPreferences.partition` 指定用哪一个，之后不能改。
-
-| `partition` 的值 | 数据存在哪 |
-| --- | --- |
-| 不写、空串或者 `'persist:'` | 默认的那一份。所有不写 `partition` 的网页共用 |
-| `'persist:名字'` | 名字对应的那一份。写了同一个名字的网页共用 |
-
-- 不同分区之间互相看不到数据（实测：`localStorage` 和 cookie）。
-- 每个分区的数据都存在 App 自己的存储里，App 重启之后还在。
-- 不带 `persist:` 的名字抛 `NotSupportedError`，见 [`WebView()`](web-view/constructor.md#异常)。
-
-分区里的 cookie 由 App 读写、数据由 App 清掉，见 [`Session`](session.md)。
-
-网页的 cookie 只属于网页。[`fetch`](fetch.md) 发请求时不带这些 cookie，也不存服务器回来的 cookie。
-
-## 手机上的 WebView 版本
-
-网页由手机上的 Android System WebView 显示。它是系统里负责显示网页的组件，和 Android 系统分开更新。下面几项要它的版本足够新，太旧时当场抛 `NotSupportedError`（返回 `Promise` 的方法以它拒绝），报错里写明缺的是哪一项：
-
-- `webPreferences.preload`：预加载脚本和消息。
-- `webPreferences.partition` 写了名字、[`session.fromPartition()`](session/frompartition.md) 写了名字：命名的分区。
-- [`cookies.get()`](session/cookies-get.md)、[`cookies.remove()`](session/cookies-remove.md)：读 cookie。
-- [`clearStorageData()`](session/clearstoragedata.md) 不带 `storages`：全清。
-
-不用这几项的话，`WebView` 和 `webContents` 的其余成员照常能用。在 Pixel 6（Android 17，WebView 157）上这几项都能用。
-
-## 网页里哪些功能和浏览器里不一样
-
-| 网页里的功能 | 在 `WebView` 里 |
-| --- | --- |
-| 点链接、提交表单、脚本跳转 | 正常。App 可以用 [`will-navigate`](web-contents/will-navigate-event.md) 拦住 |
-| 脚本 | 默认开着。建 `WebView` 时写 `webPreferences: { javascript: false }` 关掉 |
-| `localStorage` | 开着，存在[存储分区](#存储分区)里 |
-| 明文的 `http://` 地址 | `nacre.config.json` 的 `cleartextDomains` 里列出的主机可以加载，见[配置 App](../guides/project-config.md)。没列出的被系统拦截、加载失败 |
-| `alert()`、`confirm()`、`prompt()` | 不显示对话框。`alert()` 立刻返回，`confirm()` 返回 `false`，`prompt()` 返回 `null`。 |
-| 打开新窗口（`window.open`、`target="_blank"` 的链接） | 不打开新窗口。 |
-| 网页的 `console` 输出 | 不出现在 App 的日志里。App 要看就监听 [`console-message`](web-contents/console-message-event.md) |
+| `overrideurlloading` | [`WebResourceRequestEvent`](web-resource-request-event.md) | 网页请求加载新地址时**同步**派发，调 `event.preventDefault()` 可拦截此次跳转 |
+| `pagestarted` | [`WebViewPageEvent`](web-view-page-event.md) | 主文档开始加载 |
+| `pagecommitvisible` | [`WebViewPageEvent`](web-view-page-event.md) | 新页面首帧可视内容已提交渲染 |
+| `pagefinished` | [`WebViewPageEvent`](web-view-page-event.md) | 主文档加载完成 |
+| `receivederror` | [`WebViewErrorEvent`](web-view-error-event.md) | 主文档或资源请求发生底层网络/加载错误 |
+| `receivedhttperror` | [`WebViewHttpErrorEvent`](web-view-http-error-event.md) | 服务器返回大于等于 400 的 HTTP 错误状态码 |
+| `renderprocessgone` | [`WebViewRenderProcessGoneEvent`](web-view-render-process-gone-event.md) | 渲染进程崩溃或被系统回收时**同步**派发，调 `event.preventDefault()` 表示 App 已处理 |
+| `receivedtitle` | [`WebViewTitleEvent`](web-view-title-event.md) | 页面标题发生变化 |
+| `progresschanged` | [`WebViewProgressEvent`](web-view-progress-event.md) | 页面加载进度变化（0–100） |
+| `consolemessage` | [`WebViewConsoleMessageEvent`](web-view-console-message-event.md) | 网页向控制台输出日志 |
+| `createwindow` | [`WebViewCreateWindowEvent`](web-view-create-window-event.md) | 网页请求打开新窗口（需配合 `settings.supportMultipleWindows`） |
+| `closewindow` | [`Event`](event.md) | 网页请求关闭当前窗口 |
 
 ## 示例
 
-### 占满屏幕的网页
-
-从空白 App 开始，显示一张占满系统栏以内区域的网页，并把加载过程输出到控制台。
-
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const activity = e.activity;
-  const root = new LinearLayout();
-  root.orientation = 'vertical';
+  const act = e.activity;
+  const web = new WebView(act);
+  web.layoutParams = new LayoutParams(-1, -1);
+  act.setContentView(web);
 
-  // 1. 建一个 WebView，宽高占满父视图
-  const web = new WebView();
-  web.layout = { width: 'matchParent', height: 'matchParent' };
-  root.addView(web);
-  activity.contentView = root;
+  web.settings.javaScriptEnabled = true;
 
-  // 内容默认铺满整个屏幕。按状态栏和导航条的高度往里缩
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    root.paddingTop = insets.systemBars.top;
-    root.paddingBottom = insets.systemBars.bottom;
+  web.addEventListener('overrideurlloading', (ev) => {
+    if (!ev.url.startsWith('https://')) ev.preventDefault();
+  });
+  web.addEventListener('pagefinished', () => {
+    web.evaluateJavascript('document.title', (res) => {
+      console.log('title JSON:', res);
+    });
   });
 
-  // 2. 网页的事都在 webContents 上
-  const contents = web.webContents;
-  contents.addEventListener('did-navigate', (event) => {
-    console.log('到了', event.url);
-  });
-  contents.addEventListener('page-title-updated', (event) => {
-    console.log('标题', event.title);
-  });
-  contents.addEventListener('did-fail-load', (event) => {
-    console.log('加载失败', event.errorCode, event.validatedURL);
-  });
-
-  // 3. 放进页面之后才能加载。返回的 Promise 在加载完时兑现
-  contents.loadURL('https://example.com/').then(() => {
-    console.log('加载完', contents.getURL());
-  }, () => {});
+  web.loadUrl('https://example.com/');
 });
 ```
 
-**效果**
-
-- 屏幕上显示 example.com 的网页，上边在状态栏下面，下边在导航条上面。
-- 控制台输出 `到了 https://example.com/`、`加载完 https://example.com/` 和 `标题 Example Domain`。标题那一行可能在「加载完」之后才出现。
-- 加载失败时输出 `加载失败`、错误码和地址，比如域名解析不了时错误码是 `-2`。
-
-### 用独立的分区
-
-```js
-const shop = new WebView({ webPreferences: { partition: 'persist:shop' } });
-const other = new WebView();
-console.log(shop.webContents.session === session.fromPartition('persist:shop'));
-console.log(other.webContents.session === session.defaultSession);
-```
-
-**结果**：输出两次 `true`。`shop` 的数据存在 `persist:shop` 那一份里，和默认分区隔开。
-
 ## 对应的 Android API
 
-| Java | JS |
-| --- | --- |
-| `new WebView(context)` | `new WebView()` |
-| `webView.getSettings().setJavaScriptEnabled(true)`、`setDomStorageEnabled(true)` | 默认就是这样 |
-| `webView.getSettings().setJavaScriptEnabled(false)` | `new WebView({ webPreferences: { javascript: false } })` |
-| `WebView.setWebContentsDebuggingEnabled(enabled)` | `WebView.webContentsDebuggingEnabled = enabled` |
-| `WebViewCompat.setProfile(webView, name)`（AndroidX `webkit`） | `new WebView({ webPreferences: { partition: 'persist:name' } })` |
-| `WebViewCompat.addDocumentStartJavaScript(…)` 加 `WebViewCompat.addWebMessageListener(…)`（AndroidX `webkit`） | `new WebView({ webPreferences: { preload } })` |
-| `WebViewClient`、`WebChromeClient` 的回调 | `webContents` 上的事件 |
-
-`webContents`、`session` 这一组的名字和写法照 Electron。
+`android.webkit.WebView`、`android.webkit.WebViewClient`、`android.webkit.WebChromeClient`。
 
 ## 参见
 
-- [显示网页](../guides/web-pages.md)：加载、处理失败、限制跳转、本地网页的完整写法
-- [让网页和 App 互发消息](../guides/web-page-messaging.md)：预加载脚本和消息的完整写法
-- [`WebContents`](web-contents.md)：视图里的那张网页，加载和事件都在它上面
-- [`Session`](session.md)：读写网页的 cookie、清数据
-- [`View`](view.md)：`WebView` 的位置、大小、显示隐藏都用它的成员
-- [`fetch`](fetch.md)：只要数据、不需要显示网页时用它
+- [`WebSettings`](web-settings.md)
+- [`CookieManager`](cookie-manager.md)
+- [`WebStorage`](web-storage.md)
+- [`WebMessage`](web-message.md)
+- [`WebMessagePort`](web-message-port.md)
+- [显示网页](../guides/web-pages.md)

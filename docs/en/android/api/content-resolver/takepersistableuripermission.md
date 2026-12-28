@@ -20,7 +20,7 @@ takePersistableUriPermission(uri, options)
 
 **`uri`**
 
-The address whose grant to keep, a string, such as an address [`pickVisualMedia()`](../activity/pickvisualmedia.md) fulfilled with. It is converted as a string (`String()`) first.
+The address whose grant to keep, a string, such as an address [`pickVisualMedia()`](../activity.md) fulfilled with. It is converted as a string (`String()`) first.
 
 **`options`** <small>optional</small>
 
@@ -110,6 +110,6 @@ keepOwnImage();
 
 - [`releasePersistableUriPermission()`](releasepersistableuripermission.md): give a kept grant back
 - [`persistedUriPermissions`](persisteduripermissions.md): which grants are kept
-- [`pickVisualMedia()`](../activity/pickvisualmedia.md): let the user pick photos and get their addresses
+- [`pickVisualMedia()`](../activity.md): let the user pick photos and get their addresses
 - [Letting the user pick photos, saving images to the gallery](../../guides/photos.md)
 - [`ContentResolver`](../content-resolver.md)

@@ -5,22 +5,29 @@ native: android.text.style.TypefaceSpan
 
 # `TypefaceSpan`
 
-**`TypefaceSpan`** applies a [`Typeface`](typeface.md) to a range of text in [`SpannableStringBuilder`](spannable-string-builder.md).
+**`TypefaceSpan`** applies a custom [`Typeface`](typeface.md) to a range in [`SpannableStringBuilder`](spannable-string-builder.md).
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new TypefaceSpan(typeface)`
+```js
+new TypefaceSpan(typeface)
+```
 
-`typeface` must be a [`Typeface`](typeface.md) instance; otherwise throws `TypeError`.
+- `typeface`: a [`Typeface`](typeface.md) instance (passing anything else throws `TypeError`).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `typeface` <small>read-only</small> | The `Typeface` instance |
+| `typeface` <small>read-only</small> | [`Typeface`](typeface.md) instance or `null` |
 
 ## Corresponding Android API
 
 `android.text.style.TypefaceSpan(Typeface)`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`Typeface`](typeface.md)

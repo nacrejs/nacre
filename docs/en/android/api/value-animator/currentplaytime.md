@@ -15,13 +15,12 @@ A number, 0 or greater, in milliseconds.
 - Writable: yes. After writing, [`animatedValue`](animatedvalue.md) and [`animatedFraction`](animatedfraction.md) immediately become the values of that moment.
 - It is rounded to a whole millisecond when handed to the system.
 - When written as [`duration`](duration.md), `animatedValue` is the last value.
-- For an `ObjectAnimator`, the target view must be in an activity when you write it; after writing, the target view's property also jumps to the value of that moment.
+- After writing it on an `ObjectAnimator`, the target view's property also updates to the value of that moment.
 
 ### Invalid values
 
-- A negative number: throws `RangeError`: `currentPlayTime: expected a number not less than 0, got -1`.
+- A negative number: throws `RangeError`: `currentPlayTime: expected a non-negative number`.
 - Not a finite number: throws `TypeError`, for example `currentPlayTime: expected a finite number, got "x"`.
-- The target view of an `ObjectAnimator` is free: throws `DOMException` (`InvalidStateError`): `Failed to execute 'currentPlayTime': the view is not attached to an activity`.
 
 ## Examples
 

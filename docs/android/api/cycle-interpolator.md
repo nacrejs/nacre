@@ -28,14 +28,14 @@ status: partial
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const field = new TextView();
+  const field = new TextView(e.activity);
   field.text = '密码不对';
-  e.activity.contentView = field;
+  e.activity.setContentView(field);
 
   const shake = new ObjectAnimator({
     target: field,
     propertyName: 'translationX',
-    values: [0, 12],
+    values: [0, 24],
     duration: 400,
     interpolator: new CycleInterpolator(3),
   });
@@ -43,7 +43,7 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**效果**：页面出现后，「密码不对」左右摇 3 下，每次偏离原位置 12 dp，最后回到原位置。
+**效果**：页面出现后，「密码不对」左右摇 3 下，每次偏离原位置 24 px，最后回到原位置。
 
 ## 对应的 Android API
 

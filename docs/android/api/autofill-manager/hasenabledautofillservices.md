@@ -16,7 +16,7 @@ native: "android.view.autofill.AutofillManager#hasEnabledAutofillServices"
 - `true`：这个 App 自己带着一个自动填充服务（比如由[原生模块](../native-modules.md)带进来），而且用户选的就是它。
 - `false`：用户选的不是这个 App 的服务，或者没选服务。
 - 它不回答「用户有没有选自动填充服务」：别的 App 的服务开着时，这里也是 `false`。要知道自动填充对这个 App 开没开，看 [`isEnabled`](isenabled.md)。
-- 没有变化事件：Android 不通知它变了。回到 App 时页面派发 [`resume`](../activity/resume-event.md)，在那里再读一次。
+- 没有变化事件：Android 不通知它变了。回到 App 时页面派发 [`resume`](../activity.md)，在那里再读一次。
 - 页面销毁之后读出销毁那一刻的值。
 - 在 Pixel 6（Android 17）上读到的是布尔值。
 

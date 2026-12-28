@@ -6,7 +6,7 @@ There are three ways to write an animation. Pick by what you want to do:
 
 | What you want to do | What to use |
 | --- | --- |
-| Animate a few of a view's properties to given values, once | [`view.animate()`](../api/view/animate.md), which returns a `Promise` |
+| Animate a few of a view's properties to given values, once | [`view.animate()`](../api/view.md#instance-methods), which returns a `Promise` |
 | Play one property of a view repeatedly, pause it, or jump to a given moment | [`ObjectAnimator`](../api/object-animator.md) |
 | Animate something that isn't a view property: a number, a color, or one value that changes several things | [`ValueAnimator`](../api/value-animator.md) |
 | Compute frame by frame by your own rules: positions that follow time, physics simulation | [`requestAnimationFrame()`](../api/request-animation-frame.md) |
@@ -14,9 +14,9 @@ There are three ways to write an animation. Pick by what you want to do:
 ## Recommended practices
 
 - **For something that moves once, use `view.animate()` and `await` its result.** It fulfills with `true` when it finishes and with `false` when it is interrupted; what to do afterward goes after the `await`.
-- **Start an animation after the view has been put in an activity.** While a view is free, the `Promise` returned by `animate()` is rejected (`InvalidStateError`), and `start()` on an `ObjectAnimator` throws `InvalidStateError`. Build the UI in `activitycreate`, and start once it is built and put in the activity.
+- **Start an animation after the view has been put in an activity and attached to a window.** While a view is detached, the `Promise` returned by `animate()` is rejected (`InvalidStateError`), and `start()` on an `ObjectAnimator` throws `InvalidStateError`. Build the UI in `activitycreate`, and start once it is built and put in the activity.
 - **Set the start state first, then animate to the end.** `animate()` goes from the property's current value to the given value; to fade in, set `alpha` to 0 first.
-- **When the user has turned animations off, animations computed frame by frame have to handle it themselves.** `animate()`, `ValueAnimator`, and `ObjectAnimator` go straight to the end automatically; `requestAnimationFrame()` still runs on every frame, so read [`application.animatorDurationScale`](../api/application/animatordurationscale.md) yourself.
+- **When the user has turned animations off, animations computed frame by frame have to handle it themselves.** `animate()`, `ValueAnimator`, and `ObjectAnimator` go straight to the end automatically; `requestAnimationFrame()` still runs on every frame, so read [`application.animatorDurationScale`](../api/application.md#instance-properties) yourself.
 
 ## A first example
 
@@ -24,27 +24,26 @@ Starting from an empty app: after the activity appears, a title fades in from be
 
 ```js
 application.addEventListener('activitycreate', async (e) => {
-  const root = new LinearLayout();
+  const activity = e.activity;
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  root.paddingTop = 120;
-  root.paddingStart = 24;
-  root.paddingEnd = 24;
+  root.setPadding(48, 240, 48, 48);
 
-  const title = new TextView();
+  const title = new TextView(activity);
   title.text = 'Welcome back';
-  title.textSize = 28;
-  // Start: transparent, 24 dp below the end position
+  title.setTextSize(0, 72);
+  // Start: transparent, 48 px below the end position
   title.alpha = 0;
-  title.translationY = 24;
+  title.translationY = 48;
 
-  const note = new TextView();
+  const note = new TextView(activity);
   note.text = 'You stopped at page 12';
-  note.textSize = 16;
+  note.setTextSize(0, 42);
   note.alpha = 0;
 
   root.addView(title);
   root.addView(note);
-  e.activity.contentView = root;
+  activity.setContentView(root);
 
   // Start the animation after the view is in the activity
   const finished = await title.animate({ alpha: 1, translationY: 0 }, { duration: 400 });
@@ -56,20 +55,23 @@ application.addEventListener('activitycreate', async (e) => {
 
 **Effect**
 
-- After the activity appears, "Welcome back" moves up from 24 dp below while fading in, over 0.4 seconds.
+- After the activity appears, "Welcome back" moves up from 48 px below while fading in, over 0.4 seconds.
 - Once the title is in place, "You stopped at page 12" fades in over 0.3 seconds.
 
-`translationY` is the view's translation from its laid-out position, in dp, and doesn't affect the positions of other views. The properties `animate()` can animate are `alpha`, `translationX`, `translationY`, `translationZ`, `scaleX`, `scaleY`, `rotation`, `rotationX`, and `rotationY`; see [`animate()`](../api/view/animate.md).
+`translationY` is the view's translation from its laid-out position, in `px`, and doesn't affect the positions of other views. The properties `animate()` can animate are `alpha`, `elevation`, `translationX`, `translationY`, `translationZ`, `scaleX`, `scaleY`, `rotation`, `rotationX`, and `rotationY`; see [`animate()`](../api/view.md#instance-methods).
 
-To try one of the sections below on its own, write these lines first, then follow them with that section's code:
+To try one of the sections below on its own, create `card` inside `activitycreate` and put it in the activity first, then follow with that section's code:
 
 ```js
-const card = new TextView();
-card.text = 'A card';
-card.textSize = 20;
+application.addEventListener('activitycreate', async (e) => {
+  const activity = e.activity;
+  const card = new TextView(activity);
+  card.text = 'A card';
+  card.setTextSize(0, 52);
+  activity.setContentView(card);
+  // Put the section's code here
+});
 ```
-
-`card` has to be put in an activity first for the animation to run: for example, after writing it to `e.activity.contentView` in `activitycreate`, follow with that section's code.
 
 ## Doing the next thing after an animation ends
 
@@ -99,11 +101,12 @@ await card.animate({ scaleX: 1.2, scaleY: 1.2, rotation: 15 }, { duration: 250 }
 To move several views together, call `animate()` on each and wait for all of them to finish with `Promise.all()`:
 
 ```js
-const other = new TextView();
+const other = new TextView(activity);
 other.text = 'Another card';
+// Assuming card and other are both added to a parent container in the activity
 const results = await Promise.all([
-  card.animate({ translationX: -40 }, { duration: 300 }),
-  other.animate({ translationX: 40 }, { duration: 300 }),
+  card.animate({ translationX: -80 }, { duration: 300 }),
+  other.animate({ translationX: 80 }, { duration: 300 }),
 ]);
 console.log(results);
 ```
@@ -115,7 +118,7 @@ console.log(results);
 `delay` is how long to wait before starting, in milliseconds. The properties don't change during the wait. Give a group of views an increasing `delay`, and they appear one after another:
 
 ```js
-const rows = [new TextView(), new TextView(), new TextView()];
+const rows = [new TextView(activity), new TextView(activity), new TextView(activity)];
 rows.forEach((row, i) => {
   row.text = 'Row ' + (i + 1);
   row.alpha = 0;
@@ -138,7 +141,7 @@ await card.animate({ translationY: 200 }, {
 });
 ```
 
-**Effect**: `card` moves down 200 dp and bounces a few times at the bottom before it settles.
+**Effect**: `card` moves down 200 px and bounces a few times at the bottom before it settles.
 
 The interpolators you can use:
 
@@ -162,8 +165,7 @@ const standard = new PathInterpolator({ x1: 0.2, y1: 0, x2: 0, y2: 1 });
 await card.animate({ translationX: 120 }, { duration: 300, interpolator: standard });
 ```
 
-**Effect**: `card` moves 120 dp to the right along the curve `cubic-bezier(0.2, 0, 0, 1)`: it starts fast and slowly comes to rest at the end.
-
+**Effect**: `card` moves 120 px to the right along the curve `cubic-bezier(0.2, 0, 0, 1)`: it starts fast and slowly comes to rest at the end.
 
 ## Stopping midway
 
@@ -237,8 +239,8 @@ When the activity is destroyed, an `ObjectAnimator` that is still playing is can
 [`ValueAnimator`](../api/value-animator.md) only computes values and doesn't change anything: it dispatches an [`update`](../api/animator/update-event.md) event on every frame, and in the listener you read [`animatedValue`](../api/value-animator/animatedvalue.md) and use it to change text, colors, or several views yourself.
 
 ```js
-const total = new TextView();
-total.textSize = 32;
+const total = new TextView(activity);
+total.setTextSize(0, 80);
 const count = new ValueAnimator({ values: [0, 1280], duration: 1000 });
 count.addEventListener('update', () => {
   const value = count.animatedValue;
@@ -255,7 +257,7 @@ When `values` are written as colors, what is computed is the color between the t
 const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
 tint.addEventListener('update', () => {
   const color = tint.animatedValue;
-  if (typeof color === 'string') card.textColor = color;
+  if (typeof color === 'string') card.setTextColor(Color.parseColor(color));
 });
 tint.start();
 ```
@@ -291,7 +293,7 @@ The `time` the callback receives is in milliseconds and uses the same clock as [
 
 ## When the user has turned animations off
 
-When the user turns on "Remove animations" in the accessibility settings, [`application.animatorDurationScale`](../api/application/animatordurationscale.md) is 0:
+When the user turns on "Remove animations" in the accessibility settings, [`application.animatorDurationScale`](../api/application.md#instance-properties) is 0:
 
 - `animate()` goes to the end right away and fulfills with `true`.
 - `ValueAnimator` and `ObjectAnimator` end as soon as they start and dispatch `end`.
@@ -315,8 +317,8 @@ application.addEventListener('animatordurationscalechange', () => {
 
 ## See also
 
-- [`View.animate()`](../api/view/animate.md): all the parameters and what happens when interrupted
+- [`View.animate()`](../api/view.md#instance-methods): all the parameters and what happens when interrupted
 - [`ObjectAnimator`](../api/object-animator.md), [`ValueAnimator`](../api/value-animator.md), [`Animator`](../api/animator.md): animations that can play repeatedly, and their events
 - [`BaseInterpolator`](../api/base-interpolator.md): speed curves, and writing your own
 - [`requestAnimationFrame()`](../api/request-animation-frame.md)
-- [Units](../api/units.md): dp, milliseconds, degrees
+- [Units](../api/units.md): `px`, milliseconds, degrees

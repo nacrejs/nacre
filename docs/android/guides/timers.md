@@ -6,7 +6,7 @@
 
 - **周期性的任务，回调里只做同步的事时用 `setInterval()`；回调里要等异步结果时用链式的 `setTimeout()`。** `setInterval()` 到时间就执行，不管上一次回调发起的异步操作有没有结束。回调里发网络请求时，请求比间隔慢，就会同时有几个请求在进行。链式的写法是等上一次做完，再安排下一次，见[定期执行一个异步任务](#定期执行一个异步任务)。
 - **不要用固定的延迟去等另一件事完成。** 延迟是下限，实际等多久取决于当时有多忙。要等一件事，就监听它的事件，或者隔一段时间检查一次，见[等一个条件成立](#等一个条件成立)。
-- **做动画不要用定时器。** 定时器的回调和屏幕刷新不同步。每帧都要更新的内容用 [`requestAnimationFrame()`](../api/request-animation-frame.md)，它在每一帧回调一次；只是把视图的属性从一个值变到另一个值，用 [`view.animate()`](../api/view/animate.md)。
+- **做动画不要用定时器。** 定时器的回调和屏幕刷新不同步。每帧都要更新的内容用 [`requestAnimationFrame()`](../api/request-animation-frame.md)，它在每一帧回调一次；只是把视图的属性从一个值变到另一个值，用 [`view.animate()`](../api/view.md)。
 - **量时间不要靠定时器的次数。** `setInterval(fn, 1000)` 执行了 60 次不代表过了 60 秒。用 [`performance.now()`](../api/performance/now.md) 读两次相减。
 - **算 App 在后台停留了多久，不要靠 `setInterval()` 计数。** 用页面的 `stop` 和 `start` 事件记下离开和回来的时刻，见[算 App 在后台停留了多久](#算-app-在后台停留了多久)。
 
@@ -178,7 +178,7 @@ console.log('同步');
 
 ## 算 App 在后台停留了多久
 
-离开 App 时页面收到 [`stop`](../api/activity/stop-event.md) 事件，回来时收到 [`start`](../api/activity/start-event.md) 事件。在 `stop` 里记下时刻，在 `start` 里再读一次，两者相减：
+离开 App 时页面收到 [`stop`](../api/activity.md) 事件，回来时收到 [`start`](../api/activity.md) 事件。在 `stop` 里记下时刻，在 `start` 里再读一次，两者相减：
 
 ```js
 let hiddenAt = 0;

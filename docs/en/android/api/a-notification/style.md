@@ -33,7 +33,7 @@ All three kinds also have two more members:
 An invalid value in the constructor throws `TypeError`:
 
 - Not an object: `Failed to construct 'ANotification': options.style must be an object, got "bigText"`
-- `type` isn't one of the three: `Failed to construct 'ANotification': options.style.type has no value "media"; expected one of: bigText / bigPicture / inbox`
+- `type` isn't one of the three: `Failed to construct 'ANotification': options.style: unknown style "media"`
 - A `bigPicture` style without a picture: `Failed to construct 'ANotification': options.style.bigPicture is required`
 - `bigPicture` isn't a `Bitmap`: `Failed to construct 'ANotification': options.style.bigPicture must be a Bitmap, got Object`
 - The `lines` of an `inbox` style isn't an array: `Failed to construct 'ANotification': options.style.lines must be an array of strings, got undefined`

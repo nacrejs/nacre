@@ -5,11 +5,11 @@ native: android.view.ContentInfo
 
 # `ReceiveContentEvent`
 
-**`ReceiveContentEvent`** represents a view receiving a piece of content: the user pasted, the keyboard (input method) sent an image, the user dragged content in and dropped it, or the app's code called [`performReceiveContent()`](view/performreceivecontent.md).
+**`ReceiveContentEvent`** represents a view receiving a piece of content: the user pasted, the keyboard (input method) sent an image, the user dragged content in and dropped it, or the app's code called [`performReceiveContent()`](view.md#instance-methods).
 
-The [`receivecontent`](view/receivecontent-event.md) event of [`View`](view.md) is a `ReceiveContentEvent`. [`clip`](receive-content-event/clip.md) is the content received, and [`source`](receive-content-event/source.md) says where it came from. A listener handles part or all of it and writes what is left to [`remaining`](receive-content-event/remaining.md); what is left goes to the view's own handling, for example a text field inserting the text.
+The [`receivecontent`](view.md#events) event of [`View`](view.md) is a `ReceiveContentEvent`. [`clip`](receive-content-event/clip.md) is the content received, and [`source`](receive-content-event/source.md) says where it came from. A listener handles part or all of it and writes what is left to [`remaining`](receive-content-event/remaining.md); what is left goes to the view's own handling, for example a text field inserting the text.
 
-This class exists only from Android 12. On Android 11 there is no global named `ReceiveContentEvent`, and writing it throws a `ReferenceError`; check `typeof ReceiveContentEvent !== 'undefined'` before using it.
+[`receiveContentMimeTypes`](view.md#instance-properties) and [`performReceiveContent()`](view.md#instance-methods) on `View` exist only from Android 12 (API 31); on Android 11 views do not have these two members. Check `Build.VERSION.SDK_INT >= 31` or `'receiveContentMimeTypes' in View.prototype` before using them.
 
 **Inheritance**: [`Event`](event.md) → `ReceiveContentEvent`
 
@@ -37,7 +37,7 @@ Also inherits properties from [`Event`](event.md); the most commonly used are `t
 
 | Object | Event |
 | --- | --- |
-| [`View`](view.md) and its subclasses | [`receivecontent`](view/receivecontent-event.md) |
+| [`View`](view.md) and its subclasses | [`receivecontent`](view.md#events) |
 
 It can't be canceled: `cancelable` is `false`, and `preventDefault()` has no effect. To keep the view from handling part of the content, don't leave that part in `remaining`.
 
@@ -46,27 +46,30 @@ It can't be canceled: `cancelable` is `false`, and `preventDefault()` has no eff
 A text field reads the images it receives itself, and passes other content on to the text field as usual.
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['image/*'];
-  field.addEventListener('receivecontent', (e) => {
-    console.log(e.source);
-    const resolver = application.contentResolver;
-    const rest = [];
-    for (const item of e.clip.items) {
-      const type = item.uri === null ? null : resolver.getType(item.uri);
-      if (item.uri === null || type === null || !type.startsWith('image/')) {
-        rest.push(item);
-        continue;
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['image/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      console.log(ev.source);
+      const resolver = application.contentResolver;
+      const rest = [];
+      for (const item of ev.clip.items) {
+        const type = item.uri === null ? null : resolver.getType(item.uri);
+        if (item.uri === null || type === null || !type.startsWith('image/')) {
+          rest.push(item);
+          continue;
+        }
+        resolver.read(item.uri)
+          .then((blob) => console.log('Received', blob.type, blob.size))
+          .catch((err) => console.log('Could not read', err.name));
       }
-      resolver.read(item.uri)
-        .then((blob) => console.log('Received', blob.type, blob.size))
-        .catch((err) => console.log('Could not read', err.name));
-    }
-    if (rest.length === e.clip.items.length) return;
-    e.remaining = rest.length === 0 ? null : new ClipData({ items: rest });
-  });
-}
+      if (rest.length === ev.clip.items.length) return;
+      ev.remaining = rest.length === 0 ? null : new ClipData({ items: rest });
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **Effect**
@@ -88,7 +91,7 @@ if ('receiveContentMimeTypes' in View.prototype) {
 
 ## See also
 
-- [`receivecontent`](view/receivecontent-event.md): when it is dispatched
-- [`receiveContentMimeTypes`](view/receivecontentmimetypes.md): which types the view takes
+- [`receivecontent`](view.md#events): when it is dispatched
+- [`receiveContentMimeTypes`](view.md#instance-properties): which types the view takes
 - [`ContentResolver`](content-resolver.md): read the `content://` addresses in `clip`
 - [`ClipData`](clip-data.md): the type of `clip` and `remaining`

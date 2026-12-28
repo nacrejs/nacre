@@ -20,7 +20,7 @@ native: "android.animation.ValueAnimator#setInterpolator"
 
 ### 写错时
 
-不是插值器：抛 `TypeError`，值不变。普通对象报 `interpolator: expected a BaseInterpolator, got Object`；JS 的函数报 `interpolator: expected a BaseInterpolator, got Function`。速度曲线只能用 [`BaseInterpolator`](../base-interpolator.md) 的子类表达，自定义的曲线用 [`PathInterpolator`](../path-interpolator.md)。
+不是插值器：抛 `TypeError`，值不变。普通对象报 `interpolator: expected a BaseInterpolator or null, got Object`；JS 的函数报 `interpolator: expected a BaseInterpolator or null, got Function`。速度曲线只能用 [`BaseInterpolator`](../base-interpolator.md) 的子类表达，自定义的曲线用 [`PathInterpolator`](../path-interpolator.md)。
 
 ## 示例
 

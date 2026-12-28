@@ -110,4 +110,4 @@ The static fields of `android.os.Build` and `android.os.Build.VERSION`, with the
 ## See also
 
 - [`Build.VERSION`](build/version.md): the system version
-- [`Configuration`](configuration.md): the activity's current orientation, size and language, which change
+- [`Activity`](activity.md): the activity's `configuration` property for current orientation, size, and language, which can change
