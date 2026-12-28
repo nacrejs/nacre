@@ -28,6 +28,7 @@ internal class DomainHost(
     val nativeModules: NativeModulesService? = null,
     val notifications: NotificationServices? = null,
     val location: LocationServices? = null,
+    val media: MediaServices? = null,
     val lookupActivity: ((Long) -> Activity?)? = null,
 )
 

@@ -13,6 +13,7 @@
 /// <reference path="./android/content-share.d.ts" />
 /// <reference path="./android/autofill.d.ts" />
 /// <reference path="./android/notifications-location.d.ts" />
+/// <reference path="./android/media.d.ts" />
 /// <reference path="./android/biometric.d.ts" />
 /// <reference path="./android/system.d.ts" />
 /// <reference path="./android/device.d.ts" />

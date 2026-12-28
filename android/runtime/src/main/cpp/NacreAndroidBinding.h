@@ -34,3 +34,4 @@ void RegisterTextHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterContentShareHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterAutofillHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterNotificationLocationHelpers(nacre::Engine* engine, int sdk_int);
+void RegisterMediaHelpers(nacre::Engine* engine, int sdk_int);

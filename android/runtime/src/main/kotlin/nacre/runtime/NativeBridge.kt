@@ -232,6 +232,7 @@ internal class NativeBridge(
     private val autofillService = AutofillService()
     private val notificationService = NotificationServices(app, emitter)
     private val locationService = LocationServices(app, settle, emitter)
+    private val mediaService = MediaServices(app, settle)
 
     private val domainHost = DomainHost(
         app = app,
@@ -249,6 +250,7 @@ internal class NativeBridge(
         nativeModules = nativeModulesService,
         notifications = notificationService,
         location = locationService,
+        media = mediaService,
         lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
@@ -1271,6 +1273,22 @@ internal class NativeBridge(
 
     fun locationCancelCurrent(token: Int) = locationService.cancelCurrentLocation(token)
 
+    fun mediaConstantsJson(): String = mediaService.mediaConstantsJson()
+
+    fun mediaGetContentUri(collection: String, volumeName: String): String =
+        mediaService.getContentUri(collection, volumeName)
+
+    fun mediaPickImagesMaxLimit(): Int = mediaService.pickImagesMaxLimit()
+
+    fun mediaPersistedUriPermissionsJson(): String = mediaService.persistedUriPermissionsJson()
+
+    fun mediaTakeOrReleasePersistablePermissionJson(
+        take: Boolean,
+        uri: String,
+        read: Boolean,
+        write: Boolean,
+    ): String = mediaService.takeOrReleasePersistablePermissionJson(take, uri, read, write)
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1285,6 +1303,7 @@ internal class NativeBridge(
         nativeModulesService.close()
         notificationService.close()
         locationService.close()
+        mediaService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

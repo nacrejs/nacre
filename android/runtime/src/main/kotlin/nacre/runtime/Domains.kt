@@ -285,6 +285,62 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
                 loc.getCurrentLocation(provider, quality, duration, token, callId)
                 return true
             }
+            "@mediaInsert" -> {
+                val m = host.media ?: return false
+                val uri = args.getOrNull(0) as? String ?: ""
+                val valuesJson = args.getOrNull(1) as? String ?: "{}"
+                m.insert(uri, valuesJson, callId)
+                return true
+            }
+            "@mediaUpdate" -> {
+                val m = host.media ?: return false
+                val uri = args.getOrNull(0) as? String ?: ""
+                val valuesJson = args.getOrNull(1) as? String ?: "{}"
+                m.update(uri, valuesJson, callId)
+                return true
+            }
+            "@mediaDelete" -> {
+                val m = host.media ?: return false
+                val uri = args.getOrNull(0) as? String ?: ""
+                m.delete(uri, callId)
+                return true
+            }
+            "@mediaWrite" -> {
+                val m = host.media ?: return false
+                val uri = args.getOrNull(0) as? String ?: ""
+                val append = args.getOrNull(1) == true
+                val blob = objects.getOrNull(2) as? NacreBlob
+                if (blob == null) {
+                    host.settle.reject(callId, "TypeError", "write: expected a Blob")
+                } else {
+                    m.write(uri, append, blob, callId)
+                }
+                return true
+            }
+            "@pickVisualMedia" -> {
+                val m = host.media ?: return false
+                val actId = (args.getOrNull(0) as? Number)?.toLong() ?: 0L
+                val optsJson = args.getOrNull(1) as? String ?: "{}"
+                val act = host.lookupActivity?.invoke(actId)
+                if (act == null) {
+                    host.settle.reject(callId, "AbortError", "The activity was destroyed before the user picked")
+                } else {
+                    m.pickVisualMedia(act, optsJson, callId)
+                }
+                return true
+            }
+            "@takePicture" -> {
+                val m = host.media ?: return false
+                val actId = (args.getOrNull(0) as? Number)?.toLong() ?: 0L
+                val rawPath = args.getOrNull(1) as? String
+                val act = host.lookupActivity?.invoke(actId)
+                if (act == null) {
+                    host.settle.reject(callId, "AbortError", "The activity was destroyed before the user took a picture")
+                } else {
+                    m.takePicture(act, rawPath, callId)
+                }
+                return true
+            }
         }
         val lifecycle = host.appLifecycle ?: return false
         return when (name) {
