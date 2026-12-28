@@ -86,6 +86,8 @@ Input, selection, and handles:
 | `selectionStart` <small>read-only</small> | Selection start index |
 | `selectionEnd` <small>read-only</small> | Selection end index |
 | `selectAllOnFocus` | Whether to select all text when focused |
+| `isCursorVisible` | Whether the cursor is visible |
+| `showSoftInputOnFocus` | Whether soft input opens automatically on focus |
 | `textCursorDrawable` | Cursor [`Drawable`](drawable.md) or `null` |
 | `textSelectHandle` | Selection handle [`Drawable`](drawable.md) or `null` |
 | `textSelectHandleLeft` | Left selection handle [`Drawable`](drawable.md) or `null` |

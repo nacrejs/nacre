@@ -72,6 +72,8 @@ interface TextView {
   isElegantTextHeight: boolean;
   isFallbackLineSpacing: boolean;
   selectAllOnFocus: boolean;
+  isCursorVisible: boolean;
+  showSoftInputOnFocus: boolean;
   textCursorDrawable: Drawable | null;
   textSelectHandle: Drawable | null;
   textSelectHandleLeft: Drawable | null;
@@ -85,8 +87,6 @@ interface TextView {
 
 interface EditText {
   maxLength: number | null;
-  isCursorVisible: boolean;
-  showSoftInputOnFocus: boolean;
   selection: { readonly start: number; readonly end: number };
   imeHintLocales: readonly string[] | null;
 }

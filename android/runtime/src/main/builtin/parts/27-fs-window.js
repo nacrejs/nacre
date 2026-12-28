@@ -7,6 +7,7 @@
     Activity,
     Application,
     DOMException,
+    addEventListenerOn,
     application,
     define,
     defineNativeClass,
@@ -338,7 +339,7 @@
     lastWindowState.set(activity, snap);
   }
 
-  application.addEventListener('activitydestroy', (e) => {
+  addEventListenerOn(application, 'activitydestroy', (e) => {
     try { captureSnapshot(e.activity); } catch {}
   });
 
@@ -507,16 +508,17 @@
   });
 
   // Warn once if a listener is added for 'screenshot' on Android 14+ without DETECT_SCREEN_CAPTURE
-  const rawAddListener = ap.addEventListener;
+  const addListenerDesc = Object.getOwnPropertyDescriptor(ap, 'addEventListener');
+  const rawAddListener = addListenerDesc && addListenerDesc.value;
   let warnedScreenCapture = false;
-  if (globalThis.Build.VERSION.SDK_INT >= 34 && typeof rawAddListener === 'function') {
+  if (globalThis.Build.VERSION.SDK_INT >= 34) {
     define(ap, 'addEventListener', function addEventListener(type, cb, opts) {
       if (type === 'screenshot' && !warnedScreenCapture && !rawCanScreenCapture.call(this)) {
         warnedScreenCapture = true;
         console.warn("[Nacre] screenshot: the App does not declare android.permission.DETECT_SCREEN_CAPTURE " +
                      "(add it to nacre.config.json's permissions); the event will not be sent");
       }
-      return rawAddListener.call(this, type, cb, opts);
+      return rawAddListener ? rawAddListener.call(this, type, cb, opts) : addEventListenerOn(this, type, cb, opts);
     });
   }
 })

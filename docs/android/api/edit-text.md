@@ -21,13 +21,11 @@ new EditText(activity)
 
 ## 实例属性
 
-还继承 [`TextView`](text-view.md)（例如 `text`、`hint`、`inputType`、`imeOptions`、`selectionStart`、`selectionEnd`）和 [`View`](view.md)（例如 `isFocusableInTouchMode`、`layoutParams`、`background`）的全部属性。
+还继承 [`TextView`](text-view.md)（例如 `text`、`hint`、`inputType`、`imeOptions`、`isCursorVisible`、`showSoftInputOnFocus`、`selectionStart`、`selectionEnd`）和 [`View`](view.md)（例如 `isFocusableInTouchMode`、`layoutParams`、`background`）的全部属性。
 
 | 属性 | 说明 |
 | --- | --- |
 | `maxLength` | 最大字符长度限制，或 `null` 表示不限制（写负数抛 `RangeError`） |
-| `isCursorVisible` | 是否显示光标 |
-| `showSoftInputOnFocus` | 获得焦点时是否自动弹出软键盘 |
 | `selection` | 冻结对象 `{ start, end }`；写入负数或 `start > end` 抛 `RangeError`，超出文本长度时截断到末尾 |
 | `imeHintLocales` | 建议输入法使用的 BCP 47 语言标签只读数组或 `null` |
 

@@ -21,13 +21,11 @@ new EditText(activity)
 
 ## Instance properties
 
-Also inherits all [`TextView`](text-view.md) properties (such as `text`, `hint`, `inputType`, `imeOptions`, `selectionStart`, `selectionEnd`) and [`View`](view.md) properties (such as `isFocusableInTouchMode`, `layoutParams`, `background`).
+Also inherits all [`TextView`](text-view.md) properties (such as `text`, `hint`, `inputType`, `imeOptions`, `isCursorVisible`, `showSoftInputOnFocus`, `selectionStart`, `selectionEnd`) and [`View`](view.md) properties (such as `isFocusableInTouchMode`, `layoutParams`, `background`).
 
 | Property | Description |
 | --- | --- |
 | `maxLength` | Maximum character limit or `null` for unlimited (negative throws `RangeError`) |
-| `isCursorVisible` | Whether the cursor is visible |
-| `showSoftInputOnFocus` | Whether soft input opens automatically on focus |
 | `selection` | Frozen `{ start, end }` object; negative or `start > end` throws `RangeError`, values past text length clamp to the end |
 | `imeHintLocales` | Frozen array of BCP 47 language tags hinted to the IME, or `null` |
 

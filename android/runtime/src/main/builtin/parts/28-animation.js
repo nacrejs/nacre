@@ -225,7 +225,7 @@
     addEventListenerOn(inst, 'end', () => {
       if (!inst.isRunning && !inst.isStarted) {
         heldAnimators.delete(inst);
-        if (inst[kAnimState] && inst[kAnimState].isObject && !inst.target._isAttachedToWindow) {
+        if (inst[kAnimState] && inst[kAnimState].isObject && !isViewAttached(inst.target)) {
           oaRelease.call(inst);
           inst[kAnimState].released = true;
         }
@@ -382,7 +382,7 @@
 
   define(Animator.prototype, 'start', function start() {
     const st = animStateOf(this, 'start');
-    if (st.isObject && !st.target._isAttachedToWindow) {
+    if (st.isObject && !isViewAttached(st.target)) {
       throw new DOMException("Failed to execute 'start' on 'ObjectAnimator': target View is not attached to a window",
                              'InvalidStateError');
     }
@@ -396,7 +396,7 @@
 
   define(Animator.prototype, 'end', function end() {
     const st = animStateOf(this, 'end');
-    if (st.isObject && !st.target._isAttachedToWindow) {
+    if (st.isObject && !isViewAttached(st.target)) {
       throw new DOMException("Failed to execute 'end' on 'ObjectAnimator': target View is not attached to a window",
                              'InvalidStateError');
     }
@@ -409,7 +409,7 @@
 
   define(NativeVA.prototype, 'reverse', function reverse() {
     const st = animStateOf(this, 'reverse');
-    if (st.isObject && !st.target._isAttachedToWindow) {
+    if (st.isObject && !isViewAttached(st.target)) {
       throw new DOMException("Failed to execute 'reverse' on 'ObjectAnimator': target View is not attached to a window",
                              'InvalidStateError');
     }
@@ -472,8 +472,11 @@
 
   const rawViewStartAnimate = View.prototype._startAnimate;
   const rawViewCancelAnimate = View.prototype._cancelAnimate;
+  const attachedDesc = Object.getOwnPropertyDescriptor(View.prototype, '_isAttachedToWindow');
+  const isViewAttached = attachedDesc && attachedDesc.get ? (v) => attachedDesc.get.call(v) : () => false;
   delete View.prototype._startAnimate;
   delete View.prototype._cancelAnimate;
+  delete View.prototype._isAttachedToWindow;
 
   const VIEW_ANIMATE_PROPS = new Set([
     'alpha', 'translationX', 'translationY', 'translationZ',
@@ -515,7 +518,7 @@
         propValues.push(n);
       }
 
-      if (!this._isAttachedToWindow) {
+      if (!isViewAttached(this)) {
         throw new DOMException("Failed to execute 'animate' on 'View': View is not attached to a window", 'InvalidStateError');
       }
       if (signal && signal.aborted) return Promise.resolve(false);
@@ -718,11 +721,13 @@
     }
   }
 
-  const origAddListener = ap.addEventListener;
-  const origRemoveListener = ap.removeEventListener;
+  const addListenerDesc = Object.getOwnPropertyDescriptor(ap, 'addEventListener');
+  const removeListenerDesc = Object.getOwnPropertyDescriptor(ap, 'removeEventListener');
+  const origAddListener = addListenerDesc && addListenerDesc.value;
+  const origRemoveListener = removeListenerDesc && removeListenerDesc.value;
 
   define(ap, 'addEventListener', function addEventListener(type, cb, opts) {
-    const res = origAddListener.call(this, type, cb, opts);
+    const res = origAddListener ? origAddListener.call(this, type, cb, opts) : addEventListenerOn(this, type, cb, opts);
     if (INSET_ANIM_TYPES.has(type) && !isActivityDestroyed(this)) {
       let rec = insetRecords.get(this);
       if (rec === undefined) {
@@ -740,7 +745,7 @@
   });
 
   define(ap, 'removeEventListener', function removeEventListener(type, cb) {
-    const res = origRemoveListener.call(this, type, cb);
+    const res = origRemoveListener ? origRemoveListener.call(this, type, cb) : removeEventListenerOn(this, type, cb);
     if (INSET_ANIM_TYPES.has(type)) {
       const rec = insetRecords.get(this);
       if (rec !== undefined) {
@@ -760,7 +765,7 @@
   });
 
   const lastAdjust = new WeakMap();
-  application.addEventListener('activitydestroy', (e) => {
+  addEventListenerOn(application, 'activitydestroy', (e) => {
     try { lastAdjust.set(e.activity, rawSoftAdjust.call(e.activity)); } catch {}
   });
 

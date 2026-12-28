@@ -2,7 +2,7 @@
 (function (ctx) {
   'use strict';
 
-  const { DOMException, Event, define, defineEventClass } = ctx;
+  const { DOMException, Event, addEventListenerOn, define, defineEventClass, removeEventListenerOn } = ctx;
 
   defineEventClass('BiometricAuthHelpEvent', Event, {
     helpCode: ['string', ''],
@@ -11,6 +11,9 @@
 
   const BiometricManager = globalThis.BiometricManager;
   if (typeof BiometricManager !== 'function') return;
+
+  const startAuthenticationRaw = BiometricManager.prototype._startAuthentication;
+  delete BiometricManager.prototype._startAuthentication;
 
   function toError(raw) {
     const err = new DOMException(raw.message || raw.code || 'Biometric error', raw.name || 'UnknownError');
@@ -46,13 +49,13 @@
           try { this.cancelAuthentication(token); } catch (_) {}
         }
       };
-      if (sig) sig.addEventListener('abort', onAbort, { once: true });
+      if (sig) addEventListenerOn(sig, 'abort', onAbort, { once: true });
 
       try {
-        token = this._startAuthentication(act, JSON.stringify(payload), (result) => {
+        token = startAuthenticationRaw.call(this, act, JSON.stringify(payload), (result) => {
           if (settled) return;
           settled = true;
-          if (sig) sig.removeEventListener('abort', onAbort);
+          if (sig) removeEventListenerOn(sig, 'abort', onAbort);
           if (result && result['@error']) {
             reject(toError(result['@error']));
           } else {
@@ -61,7 +64,7 @@
         });
       } catch (err) {
         settled = true;
-        if (sig) sig.removeEventListener('abort', onAbort);
+        if (sig) removeEventListenerOn(sig, 'abort', onAbort);
         reject(err);
       }
     });

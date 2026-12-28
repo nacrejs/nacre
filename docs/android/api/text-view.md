@@ -86,6 +86,8 @@ new TextView(activity)
 | `selectionStart` <small>只读</small> | 当前选区起始下标 |
 | `selectionEnd` <small>只读</small> | 当前选区结束下标 |
 | `selectAllOnFocus` | 获得焦点时是否全选 |
+| `isCursorVisible` | 是否显示光标 |
+| `showSoftInputOnFocus` | 获得焦点时是否自动弹出软键盘 |
 | `textCursorDrawable` | 光标 [`Drawable`](drawable.md) 或 `null` |
 | `textSelectHandle` | 选择光标句柄 [`Drawable`](drawable.md) 或 `null` |
 | `textSelectHandleLeft` | 左侧选择句柄 [`Drawable`](drawable.md) 或 `null` |
