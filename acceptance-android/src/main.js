@@ -40,6 +40,7 @@ import { stepModulesAutofill, watchNativeModules } from './steps/modules-autofil
 import { stepNotificationsLocation } from './steps/notifications-location.js';
 import { stepMedia, stepTakePicture } from './steps/media.js';
 import { stepAccessibility, stepAccessibilityTalkBack } from './steps/accessibility.js';
+import { stepWebView } from './steps/webview.js';
 import { stepStorage } from './steps/storage.js';
 import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
@@ -137,6 +138,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepTakePicture', () => stepTakePicture(ctx));
   await runAsync('stepNotificationsLocation', () => stepNotificationsLocation(ctx));
   await runAsync('stepAccessibility', () => stepAccessibility(ctx));
+  await runAsync('stepWebView', () => stepWebView(ctx));
   await runAsync('stepFileSystem', () => stepFileSystem(ctx));
   await runAsync('stepKeyStore', () => stepKeyStore(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));

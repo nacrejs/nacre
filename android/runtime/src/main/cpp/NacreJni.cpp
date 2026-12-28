@@ -31,6 +31,7 @@
 #include "NacreNotificationLocationHelpers.h"
 #include "NacreMediaHelpers.h"
 #include "NacreAccessibilityHelpers.h"
+#include "NacreWebViewHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -977,6 +978,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterNotificationLocationHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterMediaHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterAccessibilityHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterWebViewHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

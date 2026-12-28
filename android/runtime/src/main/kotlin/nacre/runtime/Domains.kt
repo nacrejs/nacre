@@ -9,6 +9,13 @@ import android.app.Application
 import android.app.NotificationManager
 import android.location.LocationManager
 import android.view.accessibility.AccessibilityManager
+import android.webkit.CookieManager
+import android.webkit.WebBackForwardList
+import android.webkit.WebHistoryItem
+import android.webkit.WebMessagePort
+import android.webkit.WebSettings
+import android.webkit.WebStorage
+import android.webkit.WebView
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AnticipateInterpolator
@@ -158,6 +165,13 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         NotificationManager::class.java to "NotificationManager",
         LocationManager::class.java to "LocationManager",
         AccessibilityManager::class.java to "AccessibilityManager",
+        WebView::class.java to "WebView",
+        WebSettings::class.java to "WebSettings",
+        CookieManager::class.java to "CookieManager",
+        WebStorage::class.java to "WebStorage",
+        WebBackForwardList::class.java to "WebBackForwardList",
+        WebHistoryItem::class.java to "WebHistoryItem",
+        WebMessagePort::class.java to "WebMessagePort",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =

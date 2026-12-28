@@ -30,6 +30,7 @@ internal class DomainHost(
     val location: LocationServices? = null,
     val media: MediaServices? = null,
     val accessibility: AccessibilityServices? = null,
+    val webView: WebViewServices? = null,
     val lookupActivity: ((Long) -> Activity?)? = null,
 )
 

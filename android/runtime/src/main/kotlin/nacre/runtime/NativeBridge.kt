@@ -29,6 +29,13 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.WindowInsets
 import android.view.accessibility.AccessibilityManager
+import android.webkit.CookieManager
+import android.webkit.WebBackForwardList
+import android.webkit.WebHistoryItem
+import android.webkit.WebMessagePort
+import android.webkit.WebSettings
+import android.webkit.WebStorage
+import android.webkit.WebView
 import android.widget.Toast
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -236,6 +243,12 @@ internal class NativeBridge(
     private val mediaService = MediaServices(app, settle)
     private val accessibilityService = AccessibilityServices(app, emitter)
     private val accessibilityDelegateService = AccessibilityDelegateServices(emitter)
+    private val webViewService = WebViewServices(
+        app = app,
+        emitter = emitter,
+        invokeCallback = { cbId, json -> invokeCallback(cbId, json) },
+        releaseCallback = releaseCallback,
+    )
 
     private val domainHost = DomainHost(
         app = app,
@@ -255,6 +268,7 @@ internal class NativeBridge(
         location = locationService,
         media = mediaService,
         accessibility = accessibilityService,
+        webView = webViewService,
         lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
@@ -532,6 +546,8 @@ internal class NativeBridge(
         if (target is NotificationManager && notificationService.subscribe(target, type, on)) return
         if (target is LocationManager && locationService.subscribe(type, on)) return
         if (target is AccessibilityManager && accessibilityService.subscribe(type, on)) return
+        if (target is WebView && webViewService.subscribeWebView(target, type, on)) return
+        if (target is WebMessagePort && webViewService.subscribePort(target, type, on)) return
         if (target is View && accessibilityDelegateService.subscribe(target, type, on)) return
         viewEvents.subscribe(target, type, on)
     }
@@ -1456,6 +1472,361 @@ internal class NativeBridge(
             argsJson,
         )
 
+    // ---- WebView / android.webkit ----
+
+    private fun requireWebView(id: Long, what: String): WebView =
+        obj(id) as? WebView ?: throw NacreTypeError("$what: target is not a WebView")
+
+    private fun requireWebSettings(id: Long, what: String): WebSettings =
+        obj(id) as? WebSettings ?: throw NacreTypeError("$what: target is not a WebSettings")
+
+    private fun requireCookieManager(id: Long, what: String): CookieManager =
+        obj(id) as? CookieManager ?: throw NacreTypeError("$what: target is not a CookieManager")
+
+    private fun requireWebStorage(id: Long, what: String): WebStorage =
+        obj(id) as? WebStorage ?: throw NacreTypeError("$what: target is not a WebStorage")
+
+    private fun requireBackForwardList(id: Long, what: String): WebBackForwardList =
+        obj(id) as? WebBackForwardList ?: throw NacreTypeError("$what: target is not a WebBackForwardList")
+
+    private fun requireHistoryItem(id: Long, what: String): WebHistoryItem =
+        obj(id) as? WebHistoryItem ?: throw NacreTypeError("$what: target is not a WebHistoryItem")
+
+    private fun requireWebMessagePort(id: Long, what: String): WebMessagePort =
+        obj(id) as? WebMessagePort ?: throw NacreTypeError("$what: target is not a WebMessagePort")
+
+    fun webViewCreate(actId: Long): WebView {
+        val act = obj(actId) as? Activity ?: throw NacreTypeError("WebView: parameter 1 is not of type 'Activity'")
+        return webViewService.createWebView(act)
+    }
+
+    fun webViewDestroy(wvId: Long) = webViewService.destroyWebView(requireWebView(wvId, "destroy"))
+
+    fun webViewSettings(wvId: Long): WebSettings = requireWebView(wvId, "settings").settings
+
+    fun webViewUrl(wvId: Long): String? = requireWebView(wvId, "url").url
+
+    fun webViewOriginalUrl(wvId: Long): String? = requireWebView(wvId, "originalUrl").originalUrl
+
+    fun webViewTitle(wvId: Long): String? = requireWebView(wvId, "title").title
+
+    fun webViewProgress(wvId: Long): Int = requireWebView(wvId, "progress").progress
+
+    fun webViewContentHeight(wvId: Long): Int = requireWebView(wvId, "contentHeight").contentHeight
+
+    fun webViewFavicon(wvId: Long): Bitmap? = requireWebView(wvId, "favicon").favicon
+
+    fun webViewCanGoBack(wvId: Long): Boolean = requireWebView(wvId, "canGoBack").canGoBack()
+
+    fun webViewCanGoForward(wvId: Long): Boolean = requireWebView(wvId, "canGoForward").canGoForward()
+
+    fun webViewCanGoBackOrForward(wvId: Long, steps: Int): Boolean =
+        requireWebView(wvId, "canGoBackOrForward").canGoBackOrForward(steps)
+
+    fun webViewLoadUrl(wvId: Long, url: String, headersJson: String?) =
+        webViewService.loadUrl(requireWebView(wvId, "loadUrl"), url, headersJson)
+
+    fun webViewPostUrl(wvId: Long, url: String, blobId: Long) {
+        val wv = requireWebView(wvId, "postUrl")
+        val blob = obj(blobId) as? NacreBlob ?: throw NacreTypeError("postUrl: expected binary data")
+        wv.postUrl(url, blob.data)
+    }
+
+    fun webViewLoadData(wvId: Long, data: String, mimeType: String?, encoding: String?) =
+        requireWebView(wvId, "loadData").loadData(data, mimeType, encoding)
+
+    fun webViewLoadDataWithBaseURL(
+        wvId: Long,
+        baseUrl: String?,
+        data: String,
+        mimeType: String?,
+        encoding: String?,
+        historyUrl: String?,
+    ) = requireWebView(wvId, "loadDataWithBaseURL").loadDataWithBaseURL(baseUrl, data, mimeType, encoding, historyUrl)
+
+    fun webViewReload(wvId: Long) = requireWebView(wvId, "reload").reload()
+
+    fun webViewStopLoading(wvId: Long) = requireWebView(wvId, "stopLoading").stopLoading()
+
+    fun webViewGoBack(wvId: Long) = requireWebView(wvId, "goBack").goBack()
+
+    fun webViewGoForward(wvId: Long) = requireWebView(wvId, "goForward").goForward()
+
+    fun webViewGoBackOrForward(wvId: Long, steps: Int) =
+        requireWebView(wvId, "goBackOrForward").goBackOrForward(steps)
+
+    fun webViewClearCache(wvId: Long, includeDiskFiles: Boolean) =
+        requireWebView(wvId, "clearCache").clearCache(includeDiskFiles)
+
+    fun webViewClearFormData(wvId: Long) = requireWebView(wvId, "clearFormData").clearFormData()
+
+    fun webViewClearHistory(wvId: Long) = requireWebView(wvId, "clearHistory").clearHistory()
+
+    fun webViewClearMatches(wvId: Long) = requireWebView(wvId, "clearMatches").clearMatches()
+
+    fun webViewClearSslPreferences(wvId: Long) = requireWebView(wvId, "clearSslPreferences").clearSslPreferences()
+
+    fun webViewCopyBackForwardList(wvId: Long): WebBackForwardList =
+        requireWebView(wvId, "copyBackForwardList").copyBackForwardList()
+
+    fun webViewOnPause(wvId: Long) = requireWebView(wvId, "onPause").onPause()
+
+    fun webViewOnResume(wvId: Long) = requireWebView(wvId, "onResume").onResume()
+
+    fun webViewPauseTimers(wvId: Long) = requireWebView(wvId, "pauseTimers").pauseTimers()
+
+    fun webViewResumeTimers(wvId: Long) = requireWebView(wvId, "resumeTimers").resumeTimers()
+
+    fun webViewPageUp(wvId: Long, top: Boolean): Boolean = requireWebView(wvId, "pageUp").pageUp(top)
+
+    fun webViewPageDown(wvId: Long, bottom: Boolean): Boolean = requireWebView(wvId, "pageDown").pageDown(bottom)
+
+    fun webViewFlingScroll(wvId: Long, vx: Int, vy: Int) = requireWebView(wvId, "flingScroll").flingScroll(vx, vy)
+
+    fun webViewZoomIn(wvId: Long): Boolean = requireWebView(wvId, "zoomIn").zoomIn()
+
+    fun webViewZoomOut(wvId: Long): Boolean = requireWebView(wvId, "zoomOut").zoomOut()
+
+    fun webViewZoomBy(wvId: Long, factor: Float) = requireWebView(wvId, "zoomBy").zoomBy(factor)
+
+    fun webViewFindAllAsync(wvId: Long, find: String) = requireWebView(wvId, "findAllAsync").findAllAsync(find)
+
+    fun webViewFindNext(wvId: Long, forward: Boolean) = requireWebView(wvId, "findNext").findNext(forward)
+
+    fun webViewEvaluateJavascript(wvId: Long, script: String, cbId: Int) =
+        webViewService.evaluateJavascript(requireWebView(wvId, "evaluateJavascript"), script, cbId)
+
+    fun webViewCreateWebMessageChannel(wvId: Long): Array<WebMessagePort> =
+        webViewService.createWebMessageChannel(requireWebView(wvId, "createWebMessageChannel"))
+
+    fun webViewPostWebMessage(wvId: Long, data: String?, portIds: LongArray, targetOrigin: String) {
+        val wv = requireWebView(wvId, "postWebMessage")
+        val ports = if (portIds.isEmpty()) null else Array(portIds.size) { i ->
+            requireWebMessagePort(portIds[i], "postWebMessage")
+        }
+        webViewService.postWebMessage(wv, data, ports, targetOrigin)
+    }
+
+    fun webViewCurrentPackageJson(): String = webViewService.currentWebViewPackageJson()
+
+    fun webViewSetDebuggingEnabled(enabled: Boolean) = WebView.setWebContentsDebuggingEnabled(enabled)
+
+    fun webViewClearClientCertPreferences(cbId: Int) = webViewService.clearClientCertPreferences(cbId)
+
+    fun webSettingsBoolGet(id: Long, prop: String): Boolean {
+        val s = requireWebSettings(id, prop)
+        return when (prop) {
+            "javaScriptEnabled" -> s.javaScriptEnabled
+            "domStorageEnabled" -> s.domStorageEnabled
+            "databaseEnabled" -> s.databaseEnabled
+            "allowFileAccess" -> s.allowFileAccess
+            "allowContentAccess" -> s.allowContentAccess
+            "allowFileAccessFromFileURLs" -> @Suppress("DEPRECATION") s.allowFileAccessFromFileURLs
+            "allowUniversalAccessFromFileURLs" -> @Suppress("DEPRECATION") s.allowUniversalAccessFromFileURLs
+            "javaScriptCanOpenWindowsAutomatically" -> s.javaScriptCanOpenWindowsAutomatically
+            "supportMultipleWindows" -> s.supportMultipleWindows()
+            "supportZoom" -> s.supportZoom()
+            "loadsImagesAutomatically" -> s.loadsImagesAutomatically
+            "blockNetworkImage" -> s.blockNetworkImage
+            "blockNetworkLoads" -> s.blockNetworkLoads
+            "mediaPlaybackRequiresUserGesture" -> s.mediaPlaybackRequiresUserGesture
+            "useWideViewPort" -> s.useWideViewPort
+            "loadWithOverviewMode" -> s.loadWithOverviewMode
+            "builtInZoomControls" -> s.builtInZoomControls
+            "displayZoomControls" -> s.displayZoomControls
+            "safeBrowsingEnabled" -> s.safeBrowsingEnabled
+            "offscreenPreRaster" -> s.offscreenPreRaster
+            "algorithmicDarkeningAllowed" -> Build.VERSION.SDK_INT >= 33 && s.isAlgorithmicDarkeningAllowed
+            else -> false
+        }
+    }
+
+    fun webSettingsBoolSet(id: Long, prop: String, v: Boolean) {
+        val s = requireWebSettings(id, prop)
+        when (prop) {
+            "javaScriptEnabled" -> s.javaScriptEnabled = v
+            "domStorageEnabled" -> s.domStorageEnabled = v
+            "databaseEnabled" -> s.databaseEnabled = v
+            "allowFileAccess" -> s.allowFileAccess = v
+            "allowContentAccess" -> s.allowContentAccess = v
+            "allowFileAccessFromFileURLs" -> @Suppress("DEPRECATION") { s.allowFileAccessFromFileURLs = v }
+            "allowUniversalAccessFromFileURLs" -> @Suppress("DEPRECATION") { s.allowUniversalAccessFromFileURLs = v }
+            "javaScriptCanOpenWindowsAutomatically" -> s.javaScriptCanOpenWindowsAutomatically = v
+            "supportMultipleWindows" -> s.setSupportMultipleWindows(v)
+            "supportZoom" -> s.setSupportZoom(v)
+            "loadsImagesAutomatically" -> s.loadsImagesAutomatically = v
+            "blockNetworkImage" -> s.blockNetworkImage = v
+            "blockNetworkLoads" -> s.blockNetworkLoads = v
+            "mediaPlaybackRequiresUserGesture" -> s.mediaPlaybackRequiresUserGesture = v
+            "useWideViewPort" -> s.useWideViewPort = v
+            "loadWithOverviewMode" -> s.loadWithOverviewMode = v
+            "builtInZoomControls" -> s.builtInZoomControls = v
+            "displayZoomControls" -> s.displayZoomControls = v
+            "safeBrowsingEnabled" -> s.safeBrowsingEnabled = v
+            "offscreenPreRaster" -> s.offscreenPreRaster = v
+            "algorithmicDarkeningAllowed" -> if (Build.VERSION.SDK_INT >= 33) s.isAlgorithmicDarkeningAllowed = v
+        }
+    }
+
+    fun webSettingsIntGet(id: Long, prop: String): Int {
+        val s = requireWebSettings(id, prop)
+        return when (prop) {
+            "defaultFontSize" -> s.defaultFontSize
+            "defaultFixedFontSize" -> s.defaultFixedFontSize
+            "minimumFontSize" -> s.minimumFontSize
+            "minimumLogicalFontSize" -> s.minimumLogicalFontSize
+            "textZoom" -> s.textZoom
+            else -> 0
+        }
+    }
+
+    fun webSettingsIntSet(id: Long, prop: String, v: Int) {
+        val s = requireWebSettings(id, prop)
+        when (prop) {
+            "defaultFontSize" -> s.defaultFontSize = v
+            "defaultFixedFontSize" -> s.defaultFixedFontSize = v
+            "minimumFontSize" -> s.minimumFontSize = v
+            "minimumLogicalFontSize" -> s.minimumLogicalFontSize = v
+            "textZoom" -> s.textZoom = v
+        }
+    }
+
+    fun webSettingsStringGet(id: Long, prop: String): String {
+        val s = requireWebSettings(id, prop)
+        return when (prop) {
+            "userAgentString" -> s.userAgentString ?: ""
+            "defaultTextEncodingName" -> s.defaultTextEncodingName ?: ""
+            else -> ""
+        }
+    }
+
+    fun webSettingsStringSet(id: Long, prop: String, v: String) {
+        val s = requireWebSettings(id, prop)
+        when (prop) {
+            "userAgentString" -> s.userAgentString = v
+            "defaultTextEncodingName" -> s.defaultTextEncodingName = v
+        }
+    }
+
+    fun webSettingsCacheModeGet(id: Long): String =
+        WebViewBridge.cacheModeName(requireWebSettings(id, "cacheMode").cacheMode)
+
+    fun webSettingsCacheModeSet(id: Long, name: String): String = try {
+        requireWebSettings(id, "cacheMode").cacheMode = WebViewBridge.cacheModeCode(name)
+        ""
+    } catch (e: NacreTypeError) {
+        e.message ?: "invalid cacheMode"
+    }
+
+    fun webSettingsMixedContentGet(id: Long): String =
+        WebViewBridge.mixedContentName(requireWebSettings(id, "mixedContentMode").mixedContentMode)
+
+    fun webSettingsMixedContentSet(id: Long, name: String): String = try {
+        requireWebSettings(id, "mixedContentMode").mixedContentMode = WebViewBridge.mixedContentCode(name)
+        ""
+    } catch (e: NacreTypeError) {
+        e.message ?: "invalid mixedContentMode"
+    }
+
+    fun webSettingsDefaultUserAgent(): String = webViewService.defaultUserAgent()
+
+    fun cookieManagerGetInstance(): CookieManager = CookieManager.getInstance()
+
+    fun cookieManagerAcceptCookie(id: Long): Boolean =
+        requireCookieManager(id, "acceptCookie").acceptCookie()
+
+    fun cookieManagerSetAcceptCookie(id: Long, accept: Boolean) =
+        requireCookieManager(id, "setAcceptCookie").setAcceptCookie(accept)
+
+    fun cookieManagerAcceptThirdParty(id: Long, wvId: Long): Boolean =
+        requireCookieManager(id, "acceptThirdPartyCookies")
+            .acceptThirdPartyCookies(requireWebView(wvId, "acceptThirdPartyCookies"))
+
+    fun cookieManagerSetAcceptThirdParty(id: Long, wvId: Long, accept: Boolean) =
+        requireCookieManager(id, "setAcceptThirdPartyCookies")
+            .setAcceptThirdPartyCookies(requireWebView(wvId, "setAcceptThirdPartyCookies"), accept)
+
+    fun cookieManagerSetCookie(id: Long, url: String, value: String, cbId: Int) {
+        requireCookieManager(id, "setCookie")
+        webViewService.setCookie(url, value, cbId)
+    }
+
+    fun cookieManagerGetCookie(id: Long, url: String): String? =
+        requireCookieManager(id, "getCookie").getCookie(url)
+
+    fun cookieManagerRemoveSessionCookies(id: Long, cbId: Int) {
+        requireCookieManager(id, "removeSessionCookies")
+        webViewService.removeSessionCookies(cbId)
+    }
+
+    fun cookieManagerRemoveAllCookies(id: Long, cbId: Int) {
+        requireCookieManager(id, "removeAllCookies")
+        webViewService.removeAllCookies(cbId)
+    }
+
+    fun cookieManagerHasCookies(id: Long): Boolean =
+        requireCookieManager(id, "hasCookies").hasCookies()
+
+    fun cookieManagerFlush(id: Long) = requireCookieManager(id, "flush").flush()
+
+    fun webStorageGetInstance(): WebStorage = WebStorage.getInstance()
+
+    fun webStorageDeleteOrigin(id: Long, origin: String) =
+        requireWebStorage(id, "deleteOrigin").deleteOrigin(origin)
+
+    fun webStorageDeleteAllData(id: Long) =
+        requireWebStorage(id, "deleteAllData").deleteAllData()
+
+    fun webStorageGetOrigins(id: Long, cbId: Int) {
+        requireWebStorage(id, "getOrigins")
+        webViewService.webStorageGetOrigins(cbId)
+    }
+
+    fun webStorageGetQuota(id: Long, origin: String, cbId: Int) {
+        requireWebStorage(id, "getQuotaForOrigin")
+        webViewService.webStorageGetQuota(origin, cbId)
+    }
+
+    fun webStorageGetUsage(id: Long, origin: String, cbId: Int) {
+        requireWebStorage(id, "getUsageForOrigin")
+        webViewService.webStorageGetUsage(origin, cbId)
+    }
+
+    fun bfListCurrentIndex(id: Long): Int =
+        requireBackForwardList(id, "currentIndex").currentIndex
+
+    fun bfListSize(id: Long): Int =
+        requireBackForwardList(id, "size").size
+
+    fun bfListCurrentItem(id: Long): WebHistoryItem? =
+        requireBackForwardList(id, "currentItem").currentItem
+
+    fun bfListGetItemAtIndex(id: Long, index: Int): WebHistoryItem? {
+        val list = requireBackForwardList(id, "getItemAtIndex")
+        if (index < 0 || index >= list.size) return null
+        return list.getItemAtIndex(index)
+    }
+
+    fun historyItemUrl(id: Long): String = requireHistoryItem(id, "url").url ?: ""
+
+    fun historyItemOriginalUrl(id: Long): String = requireHistoryItem(id, "originalUrl").originalUrl ?: ""
+
+    fun historyItemTitle(id: Long): String = requireHistoryItem(id, "title").title ?: ""
+
+    fun historyItemFavicon(id: Long): Bitmap? = requireHistoryItem(id, "favicon").favicon
+
+    fun webMessagePortPostMessage(id: Long, data: String?, portIds: LongArray) {
+        val port = requireWebMessagePort(id, "postMessage")
+        val ports = if (portIds.isEmpty()) null else Array(portIds.size) { i ->
+            requireWebMessagePort(portIds[i], "postMessage")
+        }
+        webViewService.postPortMessage(port, data, ports)
+    }
+
+    fun webMessagePortClose(id: Long) = requireWebMessagePort(id, "close").close()
+
+    fun webMessagePortTakePorts(token: Int): Array<WebMessagePort> = webViewService.takeMessagePorts(token)
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1472,6 +1843,7 @@ internal class NativeBridge(
         locationService.close()
         mediaService.close()
         accessibilityService.close()
+        webViewService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

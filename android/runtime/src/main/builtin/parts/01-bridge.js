@@ -268,6 +268,10 @@
       ctx.onLocationChange(wrapper, payload);
       return false;
     }
+    if (type === '@webmessage' && typeof ctx.onWebMessage === 'function') {
+      ctx.onWebMessage(wrapper, payload);
+      return false;
+    }
     if (rebuilt && !alwaysEmitted.has(wrapper.constructor.name)) {
       console.warn('[Nacre] ' + wrapper.constructor.name + ' fired "' + type +
                    '" after its JS wrapper was collected; its listeners are gone ' +
