@@ -2,14 +2,28 @@
 
 type NSWindowTitleVisibility = 'visible' | 'hidden';
 
+type NSWindowToolbarStyle = 'automatic' | 'expanded' | 'preference' | 'unified' | 'unifiedCompact';
+
 type NSWindowStyleMask = 'titled' | 'closable' | 'miniaturizable' | 'resizable' | 'unifiedTitleAndToolbar' | 'fullScreen' | 'fullSizeContentView' | 'utilityWindow' | 'docModalWindow' | 'nonactivatingPanel' | 'hudWindow';
 
-type NSWindowEventType = 'windowdidresize' | 'windowdidmove' | 'windowdidbecomekey' | 'windowdidresignkey' | 'windowwillclose' | 'windowshouldclose';
+type NSWindowCollectionBehavior = 'canJoinAllSpaces' | 'moveToActiveSpace' | 'managed' | 'transient' | 'stationary' | 'participatesInCycle' | 'ignoresCycle' | 'fullScreenPrimary' | 'fullScreenAuxiliary' | 'fullScreenNone' | 'fullScreenAllowsTiling' | 'fullScreenDisallowsTiling' | 'primary' | 'auxiliary' | 'canJoinAllApplications';
+
+type NSModalResponse = 'OK' | 'cancel' | 'continue' | 'stop' | 'abort';
+
+type NSWindowEventType = 'windowdidresize' | 'windowdidmove' | 'windowdidbecomekey' | 'windowdidresignkey' | 'windowwillminiaturize' | 'windowdidminiaturize' | 'windowdiddeminiaturize' | 'windowwillenterfullscreen' | 'windowdidenterfullscreen' | 'windowwillexitfullscreen' | 'windowdidexitfullscreen' | 'windowdidchangebackingproperties' | 'windowwillclose' | 'windowshouldclose';
 interface NSWindowEventMap {
   'windowdidresize': Event;
   'windowdidmove': Event;
   'windowdidbecomekey': Event;
   'windowdidresignkey': Event;
+  'windowwillminiaturize': Event;
+  'windowdidminiaturize': Event;
+  'windowdiddeminiaturize': Event;
+  'windowwillenterfullscreen': Event;
+  'windowdidenterfullscreen': Event;
+  'windowwillexitfullscreen': Event;
+  'windowdidexitfullscreen': Event;
+  'windowdidchangebackingproperties': Event;
   'windowwillclose': Event;
   /** Cancelable via `preventDefault()` (`windowShouldClose:` -> `returnFalse`). */
   'windowshouldclose': Event;
@@ -19,18 +33,22 @@ declare class NSWindow extends NSResponder {
   title: string;
   titleVisibility: NSWindowTitleVisibility;
   titlebarAppearsTransparent: boolean;
+  toolbarStyle: NSWindowToolbarStyle;
   contentView: NSView | null;
   styleMask: NSWindowStyleMask[];
   readonly frame: CGRect;
   readonly isZoomed: boolean;
   readonly isMiniaturized: boolean;
   backgroundColor: NSColor | null;
+  isMovableByWindowBackground: boolean;
   readonly isVisible: boolean;
   readonly isKeyWindow: boolean;
   readonly isMainWindow: boolean;
   readonly backingScaleFactor: number;
+  level: number;
   hasShadow: boolean;
   isOpaque: boolean;
+  collectionBehavior: NSWindowCollectionBehavior[];
   get minSize(): CGSize;
   set minSize(value: CGSizeLike);
   get maxSize(): CGSize;
@@ -43,6 +61,9 @@ declare class NSWindow extends NSResponder {
   readonly firstResponder: NSResponder | null;
   appearance: NSAppearance | null;
   readonly effectiveAppearance: NSAppearance;
+  readonly sheets: readonly NSWindow[];
+  readonly attachedSheet: NSWindow | null;
+  readonly sheetParent: NSWindow | null;
   makeFirstResponder(responder: NSResponder | null): boolean;
   makeKeyAndOrderFront(sender: NSObject | null): void;
   orderFront(sender: NSObject | null): void;
@@ -53,8 +74,17 @@ declare class NSWindow extends NSResponder {
   toggleFullScreen(sender: NSObject | null): void;
   performClose(sender: NSObject | null): void;
   setFrame(frameRect: CGRectLike, options: { display: boolean }): void;
+  beginSheet(sheetWindow: NSWindow): Promise<NSModalResponse>;
+  endSheet(sheetWindow: NSWindow, options?: { returnCode?: NSModalResponse }): void;
   addEventListener<K extends keyof NSWindowEventMap>(type: K, callback: ((event: NSWindowEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;
   addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
   removeEventListener<K extends keyof NSWindowEventMap>(type: K, callback: ((event: NSWindowEventMap[K]) => void) | null): void;
   removeEventListener(type: string, callback: EventListener | null): void;
+}
+
+declare class NSPanel extends NSWindow {
+  isFloatingPanel: boolean;
+  becomesKeyOnlyIfNeeded: boolean;
+  worksWhenModal: boolean;
+  constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });
 }

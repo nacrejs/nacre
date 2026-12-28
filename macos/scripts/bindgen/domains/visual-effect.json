@@ -1,0 +1,20 @@
+{
+  "classes": ["NSVisualEffectView"],
+  "include": {
+    "NSVisualEffectView": [
+      "material",
+      "blendingMode",
+      "state",
+      "isEmphasized",
+      "maskImage"
+    ]
+  },
+  "customCtor": {
+    "NSVisualEffectView": "NacreVisualEffectView_Ctor"
+  },
+  "extraDts": {
+    "NSVisualEffectView": [
+      "constructor(frame?: CGRectLike);"
+    ]
+  }
+}

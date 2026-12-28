@@ -18,7 +18,8 @@ Nacre macOS exposes shared Web standards alongside the AppKit, Foundation, Quart
 | Base & Events | `NSObject`, `NSResponder` (`menu`, `acceptsFirstResponder`), `NSEvent` (`addLocalMonitorForEventsMatchingMask` / `removeMonitor`, `mouseLocation`) |
 | Cursors & Tracking | `NSCursor`, `NSTrackingArea` (`mouseenter`, `mouseexit`, `mousemove`, `cursorupdate` events) |
 | Gestures | `NSGestureRecognizer`, `NSClickGestureRecognizer`, `NSPressGestureRecognizer`, `NSPanGestureRecognizer`, `NSMagnificationGestureRecognizer`, `NSRotationGestureRecognizer` |
-| Screen & Window | `NSScreen`, `NSWindow` (`firstResponder`, `makeFirstResponder`, `acceptsMouseMovedEvents`, plus `windowdidresize`, `windowdidmove`, `windowdidbecomekey`, `windowdidresignkey`, `windowwillclose`, and cancelable `windowshouldclose`) |
+| Screen & Window | `NSScreen`, `NSWindow` (`firstResponder`, `makeFirstResponder`, `acceptsMouseMovedEvents`, `toolbarStyle`, `collectionBehavior`, `beginSheet`/`endSheet`, and window resize/move/focus/fullscreen/miniaturize/close events), `NSPanel`, `NSVisualEffectView` |
+| Panels, Status Bar & Workspace | `UTType`, `NSSavePanel`, `NSOpenPanel`, `NSStatusBar`, `NSStatusItem`, `NSStatusBarButton`, `NSWorkspace` (`willsleep`, `didwake`, `screensdidsleep`, `screensdidwake`, `sessiondidbecomeactive`, `sessiondidresignactive`, `accessibilitydisplayoptionsdidchange` events) |
 | Views & Layers | `NSView`, `NSClipView`, `CALayer` |
 | Layout & Scroll | `NSLayoutGuide`, `NSLayoutAnchor`, `NSLayoutXAxisAnchor`, `NSLayoutYAxisAnchor`, `NSLayoutDimension`, `NSLayoutConstraint`, `NSStackView`, `NSScrollView` |
 | Controls & Style | `NSControl`, `NSButton` (`action` event), `NSTextField` (`action`, `change`, `end` events), `NSImage`, `NSImageView`, `NSColor`, `NSColorSpace`, `NSFont`, `NSAppearance` |

@@ -53,6 +53,7 @@ targets:
       - sdk: Security.framework
       - sdk: CryptoKit.framework
       - sdk: Network.framework
+      - sdk: UniformTypeIdentifiers.framework
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.runtime

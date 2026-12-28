@@ -34,6 +34,40 @@ static std::string ExpectedForWindowNSWindowTitleVisibility(void) {
   return [[keys componentsJoinedByString:@", "] UTF8String];
 }
 
+static NSDictionary<NSString*, NSNumber*>* WindowNSWindowToolbarStyleMap(void) {
+  static NSDictionary<NSString*, NSNumber*>* result = nil;
+  static dispatch_once_t onceToken;
+  dispatch_once(&onceToken, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
+    map[@"automatic"] = @(NSWindowToolbarStyleAutomatic);
+    map[@"expanded"] = @(NSWindowToolbarStyleExpanded);
+    map[@"preference"] = @(NSWindowToolbarStylePreference);
+    map[@"unified"] = @(NSWindowToolbarStyleUnified);
+    map[@"unifiedCompact"] = @(NSWindowToolbarStyleUnifiedCompact);
+    result = [map copy];
+  });
+  return result;
+}
+
+static bool WindowNSWindowToolbarStyleFromName(const std::string& name, NSWindowToolbarStyle* out) {
+  NSNumber* num = WindowNSWindowToolbarStyleMap()[@(name.c_str())];
+  if (num == nil) return false;
+  *out = (NSWindowToolbarStyle)[num integerValue];
+  return true;
+}
+
+static std::string NameForWindowNSWindowToolbarStyle(NSWindowToolbarStyle value) {
+  for (NSString* key in WindowNSWindowToolbarStyleMap()) {
+    if ([WindowNSWindowToolbarStyleMap()[key] integerValue] == (NSInteger)value) return key.UTF8String;
+  }
+  return "";
+}
+
+static std::string ExpectedForWindowNSWindowToolbarStyle(void) {
+  NSArray<NSString*>* keys = [[WindowNSWindowToolbarStyleMap() allKeys] sortedArrayUsingSelector:@selector(compare:)];
+  return [[keys componentsJoinedByString:@", "] UTF8String];
+}
+
 static NSDictionary<NSString*, NSNumber*>* WindowNSWindowStyleMaskMaskMap(void) {
   static NSDictionary<NSString*, NSNumber*>* result = nil;
   static dispatch_once_t onceToken;
@@ -78,6 +112,64 @@ static std::string ExpectedForWindowNSWindowStyleMask(void) {
 static std::vector<std::string> NamesInWindowNSWindowStyleMask(NSWindowStyleMask value) {
   std::vector<std::string> out;
   NSDictionary<NSString*, NSNumber*>* map = WindowNSWindowStyleMaskMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  for (NSString* key in keys) {
+    NSUInteger bit = [map[key] unsignedIntegerValue];
+    if (bit != 0 && (value & bit) == bit) out.push_back(key.UTF8String);
+  }
+  return out;
+}
+
+static NSDictionary<NSString*, NSNumber*>* WindowNSWindowCollectionBehaviorMaskMap(void) {
+  static NSDictionary<NSString*, NSNumber*>* result = nil;
+  static dispatch_once_t onceToken;
+  dispatch_once(&onceToken, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
+    map[@"canJoinAllSpaces"] = @(NSWindowCollectionBehaviorCanJoinAllSpaces);
+    map[@"moveToActiveSpace"] = @(NSWindowCollectionBehaviorMoveToActiveSpace);
+    map[@"managed"] = @(NSWindowCollectionBehaviorManaged);
+    map[@"transient"] = @(NSWindowCollectionBehaviorTransient);
+    map[@"stationary"] = @(NSWindowCollectionBehaviorStationary);
+    map[@"participatesInCycle"] = @(NSWindowCollectionBehaviorParticipatesInCycle);
+    map[@"ignoresCycle"] = @(NSWindowCollectionBehaviorIgnoresCycle);
+    map[@"fullScreenPrimary"] = @(NSWindowCollectionBehaviorFullScreenPrimary);
+    map[@"fullScreenAuxiliary"] = @(NSWindowCollectionBehaviorFullScreenAuxiliary);
+    map[@"fullScreenNone"] = @(NSWindowCollectionBehaviorFullScreenNone);
+    map[@"fullScreenAllowsTiling"] = @(NSWindowCollectionBehaviorFullScreenAllowsTiling);
+    map[@"fullScreenDisallowsTiling"] = @(NSWindowCollectionBehaviorFullScreenDisallowsTiling);
+    map[@"primary"] = @(NSWindowCollectionBehaviorPrimary);
+    map[@"auxiliary"] = @(NSWindowCollectionBehaviorAuxiliary);
+    map[@"canJoinAllApplications"] = @(NSWindowCollectionBehaviorCanJoinAllApplications);
+    result = [map copy];
+  });
+  return result;
+}
+
+static bool WindowNSWindowCollectionBehaviorFromNames(const std::vector<std::string>& names, NSWindowCollectionBehavior* out, std::string* bad) {
+  NSWindowCollectionBehavior bits = 0;
+  NSDictionary<NSString*, NSNumber*>* map = WindowNSWindowCollectionBehaviorMaskMap();
+  for (const std::string& n : names) {
+    NSNumber* num = map[@(n.c_str())];
+    if (num == nil) { *bad = n; return false; }
+    bits |= (NSWindowCollectionBehavior)[num unsignedIntegerValue];
+  }
+  *out = bits;
+  return true;
+}
+
+static std::string ExpectedForWindowNSWindowCollectionBehavior(void) {
+  NSDictionary<NSString*, NSNumber*>* map = WindowNSWindowCollectionBehaviorMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  return [[keys componentsJoinedByString:@", "] UTF8String];
+}
+
+static std::vector<std::string> NamesInWindowNSWindowCollectionBehavior(NSWindowCollectionBehavior value) {
+  std::vector<std::string> out;
+  NSDictionary<NSString*, NSNumber*>* map = WindowNSWindowCollectionBehaviorMaskMap();
   NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
     return [map[a] compare:map[b]];
   }];
@@ -143,6 +235,28 @@ static void WindowNSWindow_titlebarAppearsTransparent_Set(nacre::NativeCall& cal
   bool val = false;
   if (!call.AsBool(0, &val)) return;
   o.titlebarAppearsTransparent = val;
+}
+
+static void WindowNSWindow_toolbarStyle_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "toolbarStyle: no native object is attached" : "toolbarStyle: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  std::string name = NameForWindowNSWindowToolbarStyle(o.toolbarStyle);
+  if (name.empty()) call.ReturnNull(); else call.ReturnString(name);
+}
+
+static void WindowNSWindow_toolbarStyle_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "toolbarStyle: no native object is attached" : "toolbarStyle: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  std::string val_name;
+  if (!call.AsString(0, &val_name)) return;
+  NSWindowToolbarStyle val;
+  if (!WindowNSWindowToolbarStyleFromName(val_name, &val)) {
+    call.Warn("unknown enum value '" + val_name + "' for toolbarStyle; expected one of " + ExpectedForWindowNSWindowToolbarStyle() + ", ignored");
+    return;
+  }
+  o.toolbarStyle = val;
 }
 
 static void WindowNSWindow_contentView_Get(nacre::NativeCall& call, void*) {
@@ -226,6 +340,22 @@ static void WindowNSWindow_backgroundColor_Set(nacre::NativeCall& call, void*) {
   call.Own("backgroundColor", call.Arg(0));
 }
 
+static void WindowNSWindow_isMovableByWindowBackground_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isMovableByWindowBackground: no native object is attached" : "isMovableByWindowBackground: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  call.ReturnBool(o.isMovableByWindowBackground);
+}
+
+static void WindowNSWindow_isMovableByWindowBackground_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isMovableByWindowBackground: no native object is attached" : "isMovableByWindowBackground: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.movableByWindowBackground = val;
+}
+
 static void WindowNSWindow_isVisible_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isVisible: no native object is attached" : "isVisible: Illegal invocation"); return; }
@@ -252,6 +382,23 @@ static void WindowNSWindow_backingScaleFactor_Get(nacre::NativeCall& call, void*
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "backingScaleFactor: no native object is attached" : "backingScaleFactor: Illegal invocation"); return; }
   NSWindow* o = (__bridge NSWindow*)raw;
   call.ReturnNumber(static_cast<double>(o.backingScaleFactor));
+}
+
+static void WindowNSWindow_level_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "level: no native object is attached" : "level: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  call.ReturnInt(static_cast<int64_t>(o.level));
+}
+
+static void WindowNSWindow_level_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "level: no native object is attached" : "level: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  int64_t val_raw = 0;
+  if (!call.AsInt64(0, "level", &val_raw)) return;
+  NSWindowLevel val = static_cast<NSWindowLevel>(val_raw);
+  o.level = val;
 }
 
 static void WindowNSWindow_hasShadow_Get(nacre::NativeCall& call, void*) {
@@ -284,6 +431,28 @@ static void WindowNSWindow_isOpaque_Set(nacre::NativeCall& call, void*) {
   bool val = false;
   if (!call.AsBool(0, &val)) return;
   o.opaque = val;
+}
+
+static void WindowNSWindow_collectionBehavior_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "collectionBehavior: no native object is attached" : "collectionBehavior: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  call.ReturnStringArray(NamesInWindowNSWindowCollectionBehavior(o.collectionBehavior));
+}
+
+static void WindowNSWindow_collectionBehavior_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "collectionBehavior: no native object is attached" : "collectionBehavior: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  std::vector<std::string> val_names;
+  if (!call.AsStringArray(0, "collectionBehavior", &val_names)) return;
+  NSWindowCollectionBehavior val;
+  std::string val_bad;
+  if (!WindowNSWindowCollectionBehaviorFromNames(val_names, &val, &val_bad)) {
+    call.Warn("unknown option '" + val_bad + "' for collectionBehavior; expected one of " + ExpectedForWindowNSWindowCollectionBehavior() + ", ignored");
+    return;
+  }
+  o.collectionBehavior = val;
 }
 
 static void WindowNSWindow_minSize_Get(nacre::NativeCall& call, void*) {
@@ -370,6 +539,56 @@ static void WindowNSWindow_layoutIfNeeded(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
+extern void NacrePanel_Ctor(nacre::NativeCall& call, void*);
+
+static void WindowNSPanel_isFloatingPanel_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isFloatingPanel: no native object is attached" : "isFloatingPanel: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  call.ReturnBool(o.isFloatingPanel);
+}
+
+static void WindowNSPanel_isFloatingPanel_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isFloatingPanel: no native object is attached" : "isFloatingPanel: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.floatingPanel = val;
+}
+
+static void WindowNSPanel_becomesKeyOnlyIfNeeded_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "becomesKeyOnlyIfNeeded: no native object is attached" : "becomesKeyOnlyIfNeeded: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  call.ReturnBool(o.becomesKeyOnlyIfNeeded);
+}
+
+static void WindowNSPanel_becomesKeyOnlyIfNeeded_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "becomesKeyOnlyIfNeeded: no native object is attached" : "becomesKeyOnlyIfNeeded: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.becomesKeyOnlyIfNeeded = val;
+}
+
+static void WindowNSPanel_worksWhenModal_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "worksWhenModal: no native object is attached" : "worksWhenModal: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  call.ReturnBool(o.worksWhenModal);
+}
+
+static void WindowNSPanel_worksWhenModal_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "worksWhenModal: no native object is attached" : "worksWhenModal: Illegal invocation"); return; }
+  NSPanel* o = (__bridge NSPanel*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.worksWhenModal = val;
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreWindowGenRegistration : NSObject
@@ -386,24 +605,39 @@ static void WindowNSWindow_layoutIfNeeded(nacre::NativeCall& call, void*) {
     d.properties.push_back({"title", WindowNSWindow_title_Get, WindowNSWindow_title_Set, nullptr});
     d.properties.push_back({"titleVisibility", WindowNSWindow_titleVisibility_Get, WindowNSWindow_titleVisibility_Set, nullptr});
     d.properties.push_back({"titlebarAppearsTransparent", WindowNSWindow_titlebarAppearsTransparent_Get, WindowNSWindow_titlebarAppearsTransparent_Set, nullptr});
+    d.properties.push_back({"toolbarStyle", WindowNSWindow_toolbarStyle_Get, WindowNSWindow_toolbarStyle_Set, nullptr});
     d.properties.push_back({"contentView", WindowNSWindow_contentView_Get, WindowNSWindow_contentView_Set, nullptr});
     d.properties.push_back({"styleMask", WindowNSWindow_styleMask_Get, WindowNSWindow_styleMask_Set, nullptr});
     d.properties.push_back({"frame", WindowNSWindow_frame_Get, nullptr, nullptr});
     d.properties.push_back({"isZoomed", WindowNSWindow_isZoomed_Get, nullptr, nullptr});
     d.properties.push_back({"isMiniaturized", WindowNSWindow_isMiniaturized_Get, nullptr, nullptr});
     d.properties.push_back({"backgroundColor", WindowNSWindow_backgroundColor_Get, WindowNSWindow_backgroundColor_Set, nullptr});
+    d.properties.push_back({"isMovableByWindowBackground", WindowNSWindow_isMovableByWindowBackground_Get, WindowNSWindow_isMovableByWindowBackground_Set, nullptr});
     d.properties.push_back({"isVisible", WindowNSWindow_isVisible_Get, nullptr, nullptr});
     d.properties.push_back({"isKeyWindow", WindowNSWindow_isKeyWindow_Get, nullptr, nullptr});
     d.properties.push_back({"isMainWindow", WindowNSWindow_isMainWindow_Get, nullptr, nullptr});
     d.properties.push_back({"backingScaleFactor", WindowNSWindow_backingScaleFactor_Get, nullptr, nullptr});
+    d.properties.push_back({"level", WindowNSWindow_level_Get, WindowNSWindow_level_Set, nullptr});
     d.properties.push_back({"hasShadow", WindowNSWindow_hasShadow_Get, WindowNSWindow_hasShadow_Set, nullptr});
     d.properties.push_back({"isOpaque", WindowNSWindow_isOpaque_Get, WindowNSWindow_isOpaque_Set, nullptr});
+    d.properties.push_back({"collectionBehavior", WindowNSWindow_collectionBehavior_Get, WindowNSWindow_collectionBehavior_Set, nullptr});
     d.properties.push_back({"minSize", WindowNSWindow_minSize_Get, WindowNSWindow_minSize_Set, nullptr});
     d.properties.push_back({"maxSize", WindowNSWindow_maxSize_Get, WindowNSWindow_maxSize_Set, nullptr});
     d.properties.push_back({"acceptsMouseMovedEvents", WindowNSWindow_acceptsMouseMovedEvents_Get, WindowNSWindow_acceptsMouseMovedEvents_Set, nullptr});
     d.methods.push_back({"close", WindowNSWindow_close, nullptr});
     d.methods.push_back({"center", WindowNSWindow_center, nullptr});
     d.methods.push_back({"layoutIfNeeded", WindowNSWindow_layoutIfNeeded, nullptr});
+    NacreRegisterNativeClass(std::move(d));
+  }
+  {
+    nacre::NativeClassDef d;
+    d.name = "NSPanel";
+    d.super_name = "NSWindow";
+    d.constructable = true;
+    d.ctor = NacrePanel_Ctor;
+    d.properties.push_back({"isFloatingPanel", WindowNSPanel_isFloatingPanel_Get, WindowNSPanel_isFloatingPanel_Set, nullptr});
+    d.properties.push_back({"becomesKeyOnlyIfNeeded", WindowNSPanel_becomesKeyOnlyIfNeeded_Get, WindowNSPanel_becomesKeyOnlyIfNeeded_Set, nullptr});
+    d.properties.push_back({"worksWhenModal", WindowNSPanel_worksWhenModal_Get, WindowNSPanel_worksWhenModal_Set, nullptr});
     NacreRegisterNativeClass(std::move(d));
   }
 }
