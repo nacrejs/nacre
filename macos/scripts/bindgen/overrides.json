@@ -29,16 +29,21 @@
     }
   },
   "protectedCtor": [
-    "NSGestureRecognizer"
+    "NSGestureRecognizer",
+    "NSText"
   ],
   "nonConstructable": [
     "NSResponder",
     "NSGestureRecognizer",
+    "NSText",
+    "NSImage",
+    "NSPasteboard",
+    "NSAppearance",
+    "NSColorSpace",
     "NSScreen",
     "NSColor",
     "NSFont",
     "NSEvent",
-    "NSCursor",
     "NSApplication",
     "NSUserDefaults",
     "NSLayoutConstraint",

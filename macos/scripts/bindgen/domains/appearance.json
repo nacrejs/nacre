@@ -1,0 +1,29 @@
+{
+  "classes": ["NSAppearance", "NSColorSpace"],
+  "include": {
+    "NSAppearance": [
+      "allowsVibrancy"
+    ],
+    "NSColorSpace": [
+      "numberOfColorComponents",
+      "localizedName"
+    ]
+  },
+  "preambleDts": [
+    "type NSAppearanceName = 'aqua' | 'darkAqua' | 'vibrantLight' | 'vibrantDark' | 'accessibilityHighContrastAqua' | 'accessibilityHighContrastDarkAqua' | 'accessibilityHighContrastVibrantLight' | 'accessibilityHighContrastVibrantDark';"
+  ],
+  "extraDts": {
+    "NSAppearance": [
+      "readonly name: NSAppearanceName;",
+      "static readonly currentDrawingAppearance: NSAppearance;",
+      "static appearanceNamed(name: NSAppearanceName): NSAppearance | null;",
+      "bestMatchFromAppearancesWithNames(names: readonly NSAppearanceName[]): NSAppearanceName | null;"
+    ],
+    "NSColorSpace": [
+      "static readonly sRGBColorSpace: NSColorSpace;",
+      "static readonly displayP3ColorSpace: NSColorSpace;",
+      "static readonly genericRGBColorSpace: NSColorSpace;",
+      "static readonly deviceRGBColorSpace: NSColorSpace;"
+    ]
+  }
+}

@@ -104,6 +104,25 @@ void NacreTrackingArea_Ctor(nacre::NativeCall& call, void*) {
   call.BindSelf({NacreKeep(area), "NSTrackingArea"});
 }
 
+void NacreCursor_Ctor(nacre::NativeCall& call, void*) {
+  if (call.ArgCount() < 2 || call.IsNullOrUndefined(0) || call.IsNullOrUndefined(1)) {
+    call.ThrowTypeError("new NSCursor requires (image, { hotSpot })");
+    return;
+  }
+  void* imgPtr = nullptr;
+  if (!call.AsNative(0, "NSImage", false, "NSCursor image", &imgPtr)) return;
+  if (!call.HasField(1, "hotSpot")) {
+    call.ThrowTypeError("new NSCursor requires { hotSpot }");
+    return;
+  }
+  CGPoint hotSpot;
+  if (!ReadBridgeCGPointValue(call, call.Field(call.Arg(1), "hotSpot"), "hotSpot", &hotSpot, true)) {
+    return;
+  }
+  NSCursor* cursor = [[NSCursor alloc] initWithImage:(__bridge NSImage*)imgPtr hotSpot:hotSpot];
+  call.BindSelf({NacreKeep(cursor), "NSCursor"});
+}
+
 #define NACRE_STATIC_CURSOR(Prop)                                          \
   static void Cursor_Static_##Prop##_Get(nacre::NativeCall& call, void*) { \
     NSCursor* c = NSCursor.Prop;                                           \

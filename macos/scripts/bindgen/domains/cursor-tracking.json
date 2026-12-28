@@ -3,6 +3,7 @@
   "include": {
     "NSCursor": [
       "hotSpot",
+      "image",
       "push",
       "set"
     ],
@@ -12,6 +13,7 @@
     ]
   },
   "customCtor": {
+    "NSCursor": "NacreCursor_Ctor",
     "NSTrackingArea": "NacreTrackingArea_Ctor"
   },
   "events": {
@@ -33,6 +35,7 @@
   },
   "extraDts": {
     "NSCursor": [
+      "constructor(image: NSImage, options: { hotSpot: CGPointLike });",
       "static readonly currentCursor: NSCursor;",
       "static readonly currentSystemCursor: NSCursor | null;",
       "static readonly arrowCursor: NSCursor;",

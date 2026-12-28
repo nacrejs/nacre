@@ -37,6 +37,8 @@ declare class NSView extends NSResponder {
   hitTest(point: CGPointLike): NSView | null;
   layoutSubtreeIfNeeded(): void;
   constructor(frame?: CGRectLike);
+  appearance: NSAppearance | null;
+  readonly effectiveAppearance: NSAppearance;
   readonly subviews: readonly NSView[];
   readonly layoutGuides: readonly NSLayoutGuide[];
   addSubview(view: NSView): void;

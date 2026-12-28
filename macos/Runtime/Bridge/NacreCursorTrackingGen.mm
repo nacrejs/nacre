@@ -56,6 +56,15 @@ static std::vector<std::string> NamesInCursorTrackingNSTrackingAreaOptions(NSTra
   return out;
 }
 
+extern void NacreCursor_Ctor(nacre::NativeCall& call, void*);
+
+static void CursorTrackingNSCursor_image_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "image: no native object is attached" : "image: Illegal invocation"); return; }
+  NSCursor* o = (__bridge NSCursor*)raw;
+  call.ReturnOwnedNative("image", {NacreKeep(o.image), "NSImage"});
+}
+
 static void CursorTrackingNSCursor_hotSpot_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "hotSpot: no native object is attached" : "hotSpot: Illegal invocation"); return; }
@@ -110,8 +119,9 @@ static void CursorTrackingNSTrackingArea_options_Get(nacre::NativeCall& call, vo
     nacre::NativeClassDef d;
     d.name = "NSCursor";
     d.super_name = "NSObject";
-    d.constructable = false;
-    d.unconstructable_hint = "is created by the runtime, not by new";
+    d.constructable = true;
+    d.ctor = NacreCursor_Ctor;
+    d.properties.push_back({"image", CursorTrackingNSCursor_image_Get, nullptr, nullptr});
     d.properties.push_back({"hotSpot", CursorTrackingNSCursor_hotSpot_Get, nullptr, nullptr});
     d.methods.push_back({"push", CursorTrackingNSCursor_push, nullptr});
     d.methods.push_back({"set", CursorTrackingNSCursor_set, nullptr});

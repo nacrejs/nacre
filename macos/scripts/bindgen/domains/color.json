@@ -17,7 +17,20 @@
       "secondaryLabelColor",
       "controlBackgroundColor",
       "colorWithSRGBRed",
-      "colorWithRed"
+      "colorWithRed",
+      "colorWithAlphaComponent"
+    ]
+  },
+  "extraDts": {
+    "NSColor": [
+      "static colorWithDisplayP3Red(red: number, options: { green: number; blue: number; alpha: number }): NSColor;",
+      "static colorWithWhite(white: number, options: { alpha: number }): NSColor;",
+      "readonly redComponent: number;",
+      "readonly greenComponent: number;",
+      "readonly blueComponent: number;",
+      "readonly alphaComponent: number;",
+      "colorUsingColorSpace(space: NSColorSpace): NSColor | null;",
+      "blendedColorWithFraction(fraction: number, options: { ofColor: NSColor }): NSColor | null;"
     ]
   }
 }

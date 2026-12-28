@@ -44,6 +44,15 @@ static bool FontWeightFromArg(nacre::NativeCall& call, nacre::JsValue v, NSFontW
 static void Font_Static_systemFontOfSize(nacre::NativeCall& call, void*) {
   double size = 0.0;
   if (!call.AsDouble(0, "size", &size)) return;
+  if (call.ArgCount() > 1 && !call.IsNullOrUndefined(1) && call.HasField(1, "weight")) {
+    nacre::JsValue wv = call.Field(call.Arg(1), "weight");
+    if (call.DescribeValue(wv) != "undefined") {
+      NSFontWeight weight = NSFontWeightRegular;
+      if (!FontWeightFromArg(call, wv, &weight)) return;
+      call.ReturnNative({NacreKeep([NSFont systemFontOfSize:size weight:weight]), "NSFont"});
+      return;
+    }
+  }
   call.ReturnNative({NacreKeep([NSFont systemFontOfSize:size]), "NSFont"});
 }
 

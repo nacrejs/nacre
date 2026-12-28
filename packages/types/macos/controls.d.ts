@@ -18,6 +18,7 @@ declare class NSControl extends NSView {
   stringValue: string;
   font: NSFont | null;
   alignment: NSTextAlignment;
+  attributedStringValue: NSAttributedString;
   performClick(sender: NSObject | null): void;
   addEventListener<K extends keyof NSControlEventMap>(type: K, callback: ((event: NSControlEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;
   addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
@@ -30,6 +31,7 @@ declare class NSButton extends NSControl {
   title: string;
   bezelStyle: NSBezelStyle;
   state: number;
+  attributedTitle: NSAttributedString;
 }
 
 declare class NSTextField extends NSControl {
@@ -41,6 +43,7 @@ declare class NSTextField extends NSControl {
   isBezeled: boolean;
   isEditable: boolean;
   isSelectable: boolean;
+  placeholderAttributedString: NSAttributedString | null;
   addEventListener<K extends keyof NSTextFieldEventMap>(type: K, callback: ((event: NSTextFieldEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;
   addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
   removeEventListener<K extends keyof NSTextFieldEventMap>(type: K, callback: ((event: NSTextFieldEventMap[K]) => void) | null): void;

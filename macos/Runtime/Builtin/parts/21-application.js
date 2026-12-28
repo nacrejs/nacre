@@ -78,6 +78,20 @@
       if (app) app.mainMenu = v;
     }
 
+    get appearance() {
+      const app = nsApp();
+      return app ? app.appearance : null;
+    }
+    set appearance(v) {
+      const app = nsApp();
+      if (app) app.appearance = v;
+    }
+
+    get effectiveAppearance() {
+      const app = nsApp();
+      return app ? app.effectiveAppearance : undefined;
+    }
+
     get windows() {
       const app = nsApp();
       return app ? app.windows : [];

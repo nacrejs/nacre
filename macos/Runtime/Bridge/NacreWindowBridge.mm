@@ -228,7 +228,10 @@ const char* ResponderClassName(NSResponder* responder) {
   if ([responder isKindOfClass:NSWindow.class]) return "NSWindow";
   if ([responder isKindOfClass:NSButton.class]) return "NSButton";
   if ([responder isKindOfClass:NSTextField.class]) return "NSTextField";
+  if ([responder isKindOfClass:NSImageView.class]) return "NSImageView";
   if ([responder isKindOfClass:NSControl.class]) return "NSControl";
+  if ([responder isKindOfClass:NSTextView.class]) return "NSTextView";
+  if ([responder isKindOfClass:NSText.class]) return "NSText";
   if ([responder isKindOfClass:NSStackView.class]) return "NSStackView";
   if ([responder isKindOfClass:NSScrollView.class]) return "NSScrollView";
   if ([responder isKindOfClass:NSClipView.class]) return "NSClipView";

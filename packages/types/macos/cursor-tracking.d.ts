@@ -14,10 +14,11 @@ interface NSTrackingAreaEventMap {
 }
 
 declare class NSCursor extends NSObject {
-  private constructor();
+  readonly image: NSImage;
   readonly hotSpot: CGPoint;
   push(): void;
   set(): void;
+  constructor(image: NSImage, options: { hotSpot: CGPointLike });
   static readonly currentCursor: NSCursor;
   static readonly currentSystemCursor: NSCursor | null;
   static readonly arrowCursor: NSCursor;

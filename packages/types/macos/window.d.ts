@@ -41,6 +41,8 @@ declare class NSWindow extends NSResponder {
   layoutIfNeeded(): void;
   constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });
   readonly firstResponder: NSResponder | null;
+  appearance: NSAppearance | null;
+  readonly effectiveAppearance: NSAppearance;
   makeFirstResponder(responder: NSResponder | null): boolean;
   makeKeyAndOrderFront(sender: NSObject | null): void;
   orderFront(sender: NSObject | null): void;

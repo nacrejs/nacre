@@ -103,6 +103,58 @@ static NacreSubscribed ControlsSubscribe(id object, NSString* type, BOOL on, std
   return NacreSubscribed::UnknownEvent;
 }
 
+static void Control_attributedStringValue_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "attributedStringValue");
+  if (!raw) return;
+  NSControl* ctrl = (__bridge NSControl*)raw;
+  call.ReturnNative({NacreKeep(ctrl.attributedStringValue), "NSAttributedString"});
+}
+
+static void Control_attributedStringValue_Set(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "attributedStringValue");
+  if (!raw) return;
+  NSControl* ctrl = (__bridge NSControl*)raw;
+  void* attrPtr = nullptr;
+  if (!call.AsNative(0, "NSAttributedString", false, "attributedStringValue", &attrPtr)) return;
+  ctrl.attributedStringValue = (__bridge NSAttributedString*)attrPtr;
+}
+
+static void Button_attributedTitle_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "attributedTitle");
+  if (!raw) return;
+  NSButton* btn = (__bridge NSButton*)raw;
+  call.ReturnNative({NacreKeep(btn.attributedTitle), "NSAttributedString"});
+}
+
+static void Button_attributedTitle_Set(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "attributedTitle");
+  if (!raw) return;
+  NSButton* btn = (__bridge NSButton*)raw;
+  void* attrPtr = nullptr;
+  if (!call.AsNative(0, "NSAttributedString", false, "attributedTitle", &attrPtr)) return;
+  btn.attributedTitle = (__bridge NSAttributedString*)attrPtr;
+}
+
+static void TextField_placeholderAttributedString_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "placeholderAttributedString");
+  if (!raw) return;
+  NSTextField* tf = (__bridge NSTextField*)raw;
+  NSAttributedString* s = tf.placeholderAttributedString;
+  if (s == nil) call.ReturnNull();
+  else call.ReturnNative({NacreKeep(s), "NSAttributedString"});
+}
+
+static void TextField_placeholderAttributedString_Set(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "placeholderAttributedString");
+  if (!raw) return;
+  NSTextField* tf = (__bridge NSTextField*)raw;
+  void* attrPtr = nullptr;
+  if (!call.AsNative(0, "NSAttributedString", true, "placeholderAttributedString", &attrPtr)) {
+    return;
+  }
+  tf.placeholderAttributedString = (__bridge NSAttributedString*)attrPtr;
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreControlsBridgeRegistration : NSObject
@@ -111,8 +163,21 @@ static NacreSubscribed ControlsSubscribe(id object, NSString* type, BOOL on, std
 + (void)load {
   using namespace nacre_bridge;
   NacreExtendNativeClass(
-      "NSControl", {},
+      "NSControl",
+      {{"attributedStringValue", Control_attributedStringValue_Get,
+        Control_attributedStringValue_Set, nullptr}},
       {{"performClick", Control_performClick, nullptr}});
+
+  NacreExtendNativeClass(
+      "NSButton",
+      {{"attributedTitle", Button_attributedTitle_Get, Button_attributedTitle_Set, nullptr}},
+      {});
+
+  NacreExtendNativeClass(
+      "NSTextField",
+      {{"placeholderAttributedString", TextField_placeholderAttributedString_Get,
+        TextField_placeholderAttributedString_Set, nullptr}},
+      {});
 
   NacreDomain d;
   d.name = "controls";

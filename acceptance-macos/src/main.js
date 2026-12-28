@@ -6,6 +6,8 @@ import { stepViewAndLayer } from './steps/view-and-layer.js';
 import { stepLayoutAndScroll } from './steps/layout-and-scroll.js';
 import { stepControlsMenuStyle } from './steps/controls-menu-style.js';
 import { stepInputAndGestures } from './steps/input-and-gestures.js';
+import { stepMediaAppearancePasteboard } from './steps/media-appearance-pasteboard.js';
+import { stepAttributedTextView } from './steps/attributed-textview.js';
 
 let showcaseWindow = null;
 
@@ -72,6 +74,8 @@ application.addEventListener('applicationdidfinishlaunching', async () => {
   stepLayoutAndScroll();
   await stepControlsMenuStyle();
   await stepInputAndGestures();
+  await stepMediaAppearancePasteboard();
+  await stepAttributedTextView();
 
   const { asserts, failed } = assertStats();
   const passed = asserts - failed;

@@ -72,6 +72,13 @@
     }
   });
 
+  const NSRange = define(globalThis, 'NSRange', class NSRange {
+    constructor(location, length) {
+      defineStructFields(this, [['location', num(location)], ['length', num(length)]]);
+    }
+    toString() { return 'NSRange(' + this.location + ', ' + this.length + ')'; }
+  });
+
   const CGAffineTransform = define(globalThis, 'CGAffineTransform',
     class CGAffineTransform {
       constructor(a, b, c, d, tx, ty) {

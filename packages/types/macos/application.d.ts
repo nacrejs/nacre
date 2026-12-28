@@ -8,6 +8,7 @@ type ApplicationEventType =
   | 'applicationdidfinishlaunching'
   | 'applicationshouldterminate'
   | 'applicationshouldhandlereopen'
+  | 'effectiveappearancechange'
   | 'beforeterminate'
   | 'active'
   | 'inactive'
@@ -34,6 +35,7 @@ interface ApplicationEventMap {
   'applicationshouldterminate': Event;
   /** Cancelable via `preventDefault()` (`applicationShouldHandleReopen:hasVisibleWindows:`). */
   'applicationshouldhandlereopen': ApplicationReopenEvent;
+  'effectiveappearancechange': Event;
   'beforeterminate': Event;
   'active': Event;
   'inactive': Event;
@@ -51,6 +53,8 @@ declare class NSApplication extends NSResponder {
   readonly keyWindow: NSWindow | null;
   readonly mainWindow: NSWindow | null;
   mainMenu: NSMenu | null;
+  appearance: NSAppearance | null;
+  readonly effectiveAppearance: NSAppearance;
   activationPolicy: NSApplicationActivationPolicy;
   terminatesAfterLastWindowClosed: boolean;
   activate(): void;
@@ -69,6 +73,8 @@ declare class Application extends EventTarget {
   activationPolicy: NSApplicationActivationPolicy;
   terminatesAfterLastWindowClosed: boolean;
   mainMenu: NSMenu | null;
+  appearance: NSAppearance | null;
+  readonly effectiveAppearance: NSAppearance;
   readonly windows: readonly NSWindow[];
   readonly keyWindow: NSWindow | null;
   readonly mainWindow: NSWindow | null;

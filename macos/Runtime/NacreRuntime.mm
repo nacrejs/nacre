@@ -665,6 +665,28 @@ nacre::NativeObjectRef CreateBlob(
                 }];
     [self->_observers addObject:token];
   }];
+
+  [NSApplication.sharedApplication addObserver:self
+                                    forKeyPath:@"effectiveAppearance"
+                                       options:0
+                                       context:nullptr];
+}
+
+- (void)observeValueForKeyPath:(NSString*)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary<NSKeyValueChangeKey, id>*)change
+                       context:(void*)context {
+  (void)change;
+  (void)context;
+  if (object == NSApplication.sharedApplication &&
+      [keyPath isEqualToString:@"effectiveAppearance"]) {
+    auto engine = _engine;
+    [self postToJS:^{
+      if (*engine) (*engine)->EmitAppEvent("effectiveappearancechange");
+    }];
+    return;
+  }
+  [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
 }
 
 - (nacre_bridge::NacreSubscribed)setSubscription:(id)object
@@ -774,6 +796,9 @@ nacre::NativeObjectRef CreateBlob(
 }
 
 - (void)dealloc {
+  if (_started) {
+    [NSApplication.sharedApplication removeObserver:self forKeyPath:@"effectiveAppearance"];
+  }
   for (id token in _observers) [NSNotificationCenter.defaultCenter removeObserver:token];
   [_observers removeAllObjects];
   if (_idleObserver) {

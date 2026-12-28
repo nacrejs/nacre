@@ -8,11 +8,14 @@
       "boldSystemFontOfSize"
     ]
   },
+  "preambleDts": [
+    "type NSFontWeight = number | 'ultraLight' | 'thin' | 'light' | 'regular' | 'medium' | 'semibold' | 'bold' | 'heavy' | 'black';"
+  ],
   "extraDts": {
     "NSFont": [
-      "static systemFontOfSize(size: number): NSFont;",
+      "static systemFontOfSize(size: number, options?: { weight?: NSFontWeight }): NSFont;",
       "static fontWithName(fontName: string, options: { size: number }): NSFont | null;",
-      "static monospacedSystemFontOfSize(size: number, options: { weight: number | 'ultraLight' | 'thin' | 'light' | 'regular' | 'medium' | 'semibold' | 'bold' | 'heavy' | 'black' }): NSFont;"
+      "static monospacedSystemFontOfSize(size: number, options: { weight: NSFontWeight }): NSFont;"
     ]
   }
 }

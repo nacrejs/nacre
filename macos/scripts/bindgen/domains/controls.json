@@ -41,7 +41,14 @@
   },
   "extraDts": {
     "NSControl": [
+      "attributedStringValue: NSAttributedString;",
       "performClick(sender: NSObject | null): void;"
+    ],
+    "NSButton": [
+      "attributedTitle: NSAttributedString;"
+    ],
+    "NSTextField": [
+      "placeholderAttributedString: NSAttributedString | null;"
     ]
   }
 }

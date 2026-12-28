@@ -59,6 +59,16 @@ static void ColorNSColor_Static_systemGrayColor_Get(nacre::NativeCall& call, voi
   call.ReturnNative({NacreKeep(NSColor.systemGrayColor), "NSColor"});
 }
 
+static void ColorNSColor_colorWithAlphaComponent(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "colorWithAlphaComponent: no native object is attached" : "colorWithAlphaComponent: Illegal invocation"); return; }
+  NSColor* o = (__bridge NSColor*)raw;
+  double a0_raw = 0.0;
+  if (!call.AsDouble(0, "colorWithAlphaComponent", &a0_raw)) return;
+  CGFloat a0 = static_cast<CGFloat>(a0_raw);
+  call.ReturnNative({NacreKeep([o colorWithAlphaComponent:a0]), "NSColor"});
+}
+
 static void ColorNSColor_Static_colorWithSRGBRed(nacre::NativeCall& call, void*) {
   nacre::JsValue opts = call.Arg(1);
   if (!call.HasField(1, "green")) { call.ThrowTypeError("colorWithSRGBRed needs { green }"); return; }
@@ -106,6 +116,7 @@ static void ColorNSColor_Static_colorWithSRGBRed(nacre::NativeCall& call, void*)
     d.static_properties.push_back({"systemGreenColor", ColorNSColor_Static_systemGreenColor_Get, nullptr, nullptr});
     d.static_properties.push_back({"systemBlueColor", ColorNSColor_Static_systemBlueColor_Get, nullptr, nullptr});
     d.static_properties.push_back({"systemGrayColor", ColorNSColor_Static_systemGrayColor_Get, nullptr, nullptr});
+    d.methods.push_back({"colorWithAlphaComponent", ColorNSColor_colorWithAlphaComponent, nullptr});
     d.static_methods.push_back({"colorWithSRGBRed", ColorNSColor_Static_colorWithSRGBRed, nullptr});
     NacreRegisterNativeClass(std::move(d));
   }
