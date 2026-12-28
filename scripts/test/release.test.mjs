@@ -155,6 +155,28 @@ test('set version: updates every package version, the dependencies between packa
                'a:\n        MARKETING_VERSION: "0.0.2"\n        NACRE_VERSION: "0.0.2-beta.3"\nb:\n        MARKETING_VERSION: "0.0.2"\n');
 });
 
+test('set version: updates macos/project.yml when present alongside ios/project.yml', () => {
+  const root = repo({ types: good('@nacrejs/types', 'types') });
+  fs.mkdirSync(path.join(root, 'macos'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'macos', 'project.yml'),
+                   'a:\n        MARKETING_VERSION: "0.1.0"\n        NACRE_VERSION: "0.1.0"\n');
+  setVersion(root, '0.0.2-beta.3');
+  assert.equal(fs.readFileSync(path.join(root, 'macos', 'project.yml'), 'utf8'),
+               'a:\n        MARKETING_VERSION: "0.0.2"\n        NACRE_VERSION: "0.0.2-beta.3"\n');
+});
+
+test('publish order puts @nacrejs/macos before @nacrejs/cli', () => {
+  const root = repo({
+    types: good('@nacrejs/types', 'types'),
+    ios: good('@nacrejs/ios', 'ios'),
+    macos: good('@nacrejs/macos', 'macos'),
+    cli: good('@nacrejs/cli', 'cli'),
+    camera: good('@nacrejs/camera', 'camera'),
+  });
+  const order = publishOrder(root).map((p) => p.name);
+  assert.ok(order.indexOf('@nacrejs/macos') < order.indexOf('@nacrejs/cli'), order.join(', '));
+});
+
 // The Android manifest holds the runtime's version (the generated project fetches nacre:runtime
 // from the package's maven/ by it). The manifest has comments and blank lines; only this one value
 // changes, everything else stays as it was

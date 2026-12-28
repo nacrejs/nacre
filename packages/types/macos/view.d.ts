@@ -2,6 +2,30 @@
 
 type NSAutoresizingMaskOptions = 'minXMargin' | 'widthSizable' | 'maxXMargin' | 'minYMargin' | 'heightSizable' | 'maxYMargin';
 
+type NSDragOperation = 'none' | 'copy' | 'link' | 'generic' | 'private' | 'move' | 'delete' | 'every';
+
+declare class NSDraggingEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<NSDraggingEvent, 'draggingLocation' | 'draggingSourceOperationMask' | 'draggingPasteboard' | 'draggingSequenceNumber' | 'dropOperation'>>);
+  readonly draggingLocation: CGPoint | null;
+  readonly draggingSourceOperationMask: readonly NSDragOperation[];
+  readonly draggingPasteboard: NSPasteboard | null;
+  readonly draggingSequenceNumber: number;
+  dropOperation: NSDragOperation;
+}
+type NSViewEventType = 'draggingentered' | 'draggingupdated' | 'draggingexited' | 'preparefordragoperation' | 'performdragoperation' | 'concludedragoperation';
+interface NSViewEventMap {
+  /** Synchronous field answer (`dropOperation` on `NSDraggingDestination#draggingEntered:`). */
+  'draggingentered': NSDraggingEvent;
+  /** Synchronous field answer (`dropOperation` on `NSDraggingDestination#draggingUpdated:`). */
+  'draggingupdated': NSDraggingEvent;
+  'draggingexited': NSDraggingEvent;
+  /** Cancelable via `preventDefault()` (`NSDraggingDestination#prepareForDragOperation:` -> `returnFalse`). */
+  'preparefordragoperation': NSDraggingEvent;
+  /** Cancelable via `preventDefault()` (`NSDraggingDestination#performDragOperation:` -> `returnFalse`). */
+  'performdragoperation': NSDraggingEvent;
+  'concludedragoperation': NSDraggingEvent;
+}
+
 declare class NSView extends NSResponder {
   readonly window: NSWindow | null;
   readonly superview: NSView | null;
@@ -36,6 +60,7 @@ declare class NSView extends NSResponder {
   removeFromSuperview(): void;
   hitTest(point: CGPointLike): NSView | null;
   layoutSubtreeIfNeeded(): void;
+  unregisterDraggedTypes(): void;
   constructor(frame?: CGRectLike);
   appearance: NSAppearance | null;
   readonly effectiveAppearance: NSAppearance;
@@ -56,8 +81,14 @@ declare class NSView extends NSResponder {
   addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
   removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
   identifier: string | null;
+  readonly registeredDraggedTypes: readonly string[];
+  registerForDraggedTypes(newTypes: readonly string[]): void;
   displayLink(): CADisplayLink;
   animator(): this;
+  addEventListener<K extends keyof NSViewEventMap>(type: K, callback: ((event: NSViewEventMap[K]) => void) | null, options?: AddEventListenerOptions): void;
+  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
+  removeEventListener<K extends keyof NSViewEventMap>(type: K, callback: ((event: NSViewEventMap[K]) => void) | null): void;
+  removeEventListener(type: string, callback: EventListener | null): void;
 }
 
 declare class NSClipView extends NSView {

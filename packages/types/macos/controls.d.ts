@@ -4,7 +4,7 @@ type NSTextAlignment = 'left' | 'center' | 'right' | 'justified' | 'natural';
 
 type NSBezelStyle = 'automatic' | 'push' | 'flexiblePush' | 'disclosure' | 'circular' | 'helpButton' | 'smallSquare' | 'toolbar' | 'accessoryBarAction' | 'accessoryBar' | 'pushDisclosure' | 'badge' | 'glass' | 'shadowlessSquare' | 'texturedSquare';
 
-interface NSControlEventMap {
+interface NSControlEventMap extends NSViewEventMap {
   'action': Event;
 }
 interface NSTextFieldEventMap extends NSControlEventMap {

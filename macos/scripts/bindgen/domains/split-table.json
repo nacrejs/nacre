@@ -122,6 +122,7 @@
   ],
   "events": {
     "NSSplitView": {
+      "extends": "NSViewEventMap",
       "typeAlias": "NSSplitViewEventType",
       "types": {
         "willresizesubviews": { "dispatch": "async" },

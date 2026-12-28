@@ -13,7 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const {
-  CLI_VERSION, IOS_PKG, ANDROID_PKG, tmp, write, stubs, nacre,
+  CLI_VERSION, IOS_PKG, ANDROID_PKG, MACOS_PKG, tmp, write, stubs, nacre,
 } = require('./support');
 const { pngSize } = require('../lib/common.js');
 
@@ -34,14 +34,14 @@ function create(args, { state = {}, cwd } = {}) {
 test('no --platform and no terminal to ask in: error, nothing is written', () => {
   const out = create(['my-app']);
   assert.equal(out.status, 1);
-  assert.equal(out.stderr.trim(), 'nacre: --platform must be "ios" or "android"');
+  assert.equal(out.stderr.trim(), 'nacre: --platform must be "ios", "android", or "macos"');
   assert.equal(out.exists('my-app'), false);
 });
 
 test('--platform with another value: the same error', () => {
   const out = create(['my-app', '--platform', 'web']);
   assert.equal(out.status, 1);
-  assert.match(out.stderr, /^nacre: --platform must be "ios" or "android"/);
+  assert.match(out.stderr, /^nacre: --platform must be "ios", "android", or "macos"/);
   assert.equal(out.exists('my-app'), false);
 });
 
@@ -121,6 +121,9 @@ test('the name comes from the directory name, made of letters and digits; the ID
     const android = create([dir, '--platform', 'android', '--no-install']);
     assert.equal(android.status, 0, android.stderr);
     assert.equal(android.json(dir + '/nacre.config.json').applicationId, id, dir);
+    const macos = create([dir, '--platform', 'macos', '--no-install']);
+    assert.equal(macos.status, 0, macos.stderr);
+    assert.equal(macos.json(dir + '/nacre.config.json').bundleId, id, dir);
   }
 });
 
@@ -172,7 +175,18 @@ test('Android: the files written', () => {
   assert.deepEqual(pngSize(path.join(out.cwd, 'shop', 'icon-foreground.png')), { width: 432, height: 432 });
 });
 
-test('nacre.config.json: platform, name, ID, a light and dark launch screen background, and on Android the icon background', () => {
+test('macOS: the files written', () => {
+  const out = create(['shop', '--platform', 'macos', '--no-install']);
+  assert.equal(out.status, 0, out.stderr);
+  assert.deepEqual(fs.readdirSync(path.join(out.cwd, 'shop')).sort(),
+                   ['.gitignore', 'icon.png', 'main.js', 'nacre.config.json', 'package.json', 'tsconfig.json']);
+  assert.deepEqual(out.read('shop/.gitignore').split('\n').filter(Boolean), ['node_modules/', 'macos/']);
+  assert.equal(out.read('shop/main.js'), fs.readFileSync(path.join(TEMPLATES, 'macos', 'main.js'), 'utf8'));
+  assert.equal(out.read('shop/tsconfig.json'), fs.readFileSync(path.join(TEMPLATES, 'macos', 'tsconfig.json'), 'utf8'));
+  assert.deepEqual(pngSize(path.join(out.cwd, 'shop', 'icon.png')), { width: 1024, height: 1024 });
+});
+
+test('nacre.config.json: platform, name, ID, a light and dark launch screen background on iOS/Android, iconBackground on Android', () => {
   const ios = create(['shop', '--platform', 'ios', '--no-install']).json('shop/nacre.config.json');
   assert.deepEqual(ios, {
     platform: 'ios', name: 'Shop', bundleId: 'com.example.shop',
@@ -183,10 +197,14 @@ test('nacre.config.json: platform, name, ID, a light and dark launch screen back
     platform: 'android', name: 'Shop', applicationId: 'com.example.shop',
     launchScreen: { light: '#ffffff', dark: '#101826' }, iconBackground: '#ffffff',
   });
+  const macos = create(['shop', '--platform', 'macos', '--no-install']).json('shop/nacre.config.json');
+  assert.deepEqual(macos, {
+    platform: 'macos', name: 'Shop', bundleId: 'com.example.shop',
+  });
 });
 
 test('package.json: the @nacrejs packages pinned to exactly this version, typescript, check and start', () => {
-  for (const platform of ['ios', 'android']) {
+  for (const platform of ['ios', 'android', 'macos']) {
     const pkg = create(['flower-shop', '--platform', platform, '--no-install']).json('flower-shop/package.json');
     assert.equal(pkg.name, 'flower-shop');
     assert.equal(pkg.private, true);
@@ -210,11 +228,14 @@ test('package.json name: lowercase, made safe for npm', () => {
 test('main.js references the types of its platform and has no import or export', () => {
   const ios = fs.readFileSync(path.join(TEMPLATES, 'ios', 'main.js'), 'utf8');
   const android = fs.readFileSync(path.join(TEMPLATES, 'android', 'main.js'), 'utf8');
+  const macos = fs.readFileSync(path.join(TEMPLATES, 'macos', 'main.js'), 'utf8');
   assert.match(ios.split('\n')[0], /^\/\/\/ <reference types="@nacrejs\/types" \/>$/);
   assert.match(android.split('\n')[0], /^\/\/\/ <reference types="@nacrejs\/types\/android" \/>$/);
-  for (const text of [ios, android]) assert.doesNotMatch(text, /^\s*(import|export)\b/m);
+  assert.match(macos.split('\n')[0], /^\/\/\/ <reference types="@nacrejs\/types\/macos" \/>$/);
+  for (const text of [ios, android, macos]) assert.doesNotMatch(text, /^\s*(import|export)\b/m);
   assert.match(ios, /sceneconnect/);
   assert.match(android, /activitycreate/);
+  assert.match(macos, /applicationdidfinishlaunching/);
 });
 
 // ---- npm install ----
@@ -256,7 +277,7 @@ test('what to do next: cd into the project and npm start', () => {
 // ---- The project created is one generate accepts ----
 
 test('the created project generates as is (icon, launch screen and icon background accepted)', () => {
-  for (const [platform, pkg] of [['ios', IOS_PKG], ['android', ANDROID_PKG]]) {
+  for (const [platform, pkg] of [['ios', IOS_PKG], ['android', ANDROID_PKG], ['macos', MACOS_PKG]]) {
     const out = create(['shop', '--platform', platform, '--no-install']);
     assert.equal(out.status, 0, out.stderr);
     const dir = path.join(out.cwd, 'shop');

@@ -131,6 +131,7 @@
       }
     },
     "WKWebView": {
+      "extends": "NSViewEventMap",
       "types": {
         "beforenavigate": {
           "event": "WKNavigationActionEvent",

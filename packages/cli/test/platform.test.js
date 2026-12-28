@@ -17,11 +17,12 @@ const { test } = require('node:test');
 
 const CLI = path.resolve(__dirname, '..', 'bin', 'nacre.js');
 const IOS_PKG = path.resolve(__dirname, '..', '..', 'ios');
+const MACOS_PKG = path.resolve(__dirname, '..', '..', 'macos');
 
 /**
  * Create a project and run the command once.
  * @param {object} config the content of nacre.config.json
- * @param {{ ios?: boolean }} [installed] which platform packages are installed (default: @nacrejs/ios installed)
+ * @param {{ ios?: boolean, macos?: boolean }} [installed] which platform packages are installed (default: @nacrejs/ios installed)
  * @param {Record<string, string>} [files] extra files in the project (directories in the path are created)
  */
 function generate(config, installed = { ios: true }, files = {}) {
@@ -30,6 +31,11 @@ function generate(config, installed = { ios: true }, files = {}) {
     const at = path.join(dir, 'node_modules', '@nacrejs', 'ios');
     fs.mkdirSync(path.dirname(at), { recursive: true });
     fs.symlinkSync(IOS_PKG, at, 'dir');
+  }
+  if (installed.macos) {
+    const at = path.join(dir, 'node_modules', '@nacrejs', 'macos');
+    fs.mkdirSync(path.dirname(at), { recursive: true });
+    fs.symlinkSync(MACOS_PKG, at, 'dir');
   }
   for (const [file, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -55,21 +61,32 @@ function assertRejected(out) {
   assert.match(out.stderr, /^nacre: /);
   assert.equal(out.exists('ios'), false, 'ios/ was generated despite the error');
   assert.equal(out.exists('android'), false, 'android/ was generated despite the error');
+  assert.equal(out.exists('macos'), false, 'macos/ was generated despite the error');
 }
 
-test('platform is ios: generates ios/, not android/', () => {
+test('platform is ios: generates ios/, not android/ or macos/', () => {
   const out = generate(IOS);
   assert.equal(out.ok, true, out.stderr);
   assert.equal(out.exists('ios/project.yml'), true);
   assert.equal(out.exists('android'), false);
+  assert.equal(out.exists('macos'), false);
 });
 
-test('platform missing: error says to set platform, lists ios and android', () => {
+test('platform is macos: generates macos/, not ios/ or android/', () => {
+  const out = generate({ platform: 'macos', name: 'Shop', bundleId: 'com.example.shop' }, { macos: true });
+  assert.equal(out.ok, true, out.stderr);
+  assert.equal(out.exists('macos/project.yml'), true);
+  assert.equal(out.exists('ios'), false);
+  assert.equal(out.exists('android'), false);
+});
+
+test('platform missing: error says to set platform, lists ios, android, and macos', () => {
   const out = generate({ name: 'Shop', bundleId: 'com.example.shop' });
   assertRejected(out);
   assert.match(out.stderr, /"platform"/);
   assert.match(out.stderr, /"ios"/);
   assert.match(out.stderr, /"android"/);
+  assert.match(out.stderr, /"macos"/);
 });
 
 for (const [what, platform] of [
@@ -79,11 +96,11 @@ for (const [what, platform] of [
   ['not a string', true],
   ['an array', ['ios']],
 ]) {
-  test('platform is ' + what + ': error, lists ios and android', () => {
+  test('platform is ' + what + ': error, lists ios, android, and macos', () => {
     const out = generate({ ...IOS, platform });
     assertRejected(out);
     assert.match(out.stderr, /"platform"/);
-    assert.match(out.stderr, /"ios" or "android"/);
+    assert.match(out.stderr, /"ios", "android", or "macos"/);
   });
 }
 
@@ -211,6 +228,29 @@ for (const file of ['icon-foreground.png', 'icon-background.png', 'icon-monochro
     assert.match(out.stderr, /icon\.png/);
   });
 }
+
+test('platform is macos, @nacrejs/macos not installed: error says to install it', () => {
+  const out = generate({ platform: 'macos', name: 'Shop', bundleId: 'com.example.shop' }, { ios: false, macos: false });
+  assertRejected(out);
+  assert.match(out.stderr, /@nacrejs\/macos is not installed/);
+  assert.match(out.stderr, /npm install @nacrejs\/macos/);
+});
+
+test('macOS project with Android or iOS-only keys/files fails clearly', () => {
+  const MACOS = { platform: 'macos', name: 'Shop', bundleId: 'com.example.shop' };
+  const errOri = generate({ ...MACOS, orientations: ['portrait'] }, { macos: true });
+  assertRejected(errOri);
+  assert.match(errOri.stderr, /"orientations"/);
+  const errAppId = generate({ ...MACOS, applicationId: 'com.example.shop' }, { macos: true });
+  assertRejected(errAppId);
+  assert.match(errAppId.stderr, /"applicationId"/);
+  const errLaunch = generate(MACOS, { macos: true }, { 'launch.png': 'png' });
+  assertRejected(errLaunch);
+  assert.match(errLaunch.stderr, /launch\.png/);
+  const errAndroidIcon = generate(MACOS, { macos: true }, { 'icon-foreground.png': 'png' });
+  assertRejected(errAndroidIcon);
+  assert.match(errAndroidIcon.stderr, /icon-foreground\.png/);
+});
 
 test('a file name in the wrong case does not count as the other platform: Icon.png in an Android project is not reported', () => {
   const out = generate(ANDROID, { ios: false }, { 'Icon.png': 'png' });

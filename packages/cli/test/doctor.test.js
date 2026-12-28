@@ -30,13 +30,13 @@ const ANDROID_OK = { devices: [PHONE], avds: [AVD] };
 
 /**
  * Run nacre doctor.
- * @param {'ios' | 'android' | null} platform the project's platform; null: a directory with no project
+ * @param {'ios' | 'android' | 'macos' | null} platform the project's platform; null: a directory with no project
  */
 function doctor(platform, state, { tools, sdk, host = MAC, args = [], config, files, env: extra } = {}) {
   const dir = platform ? makeProject({ platform, config, files }) : tmp('nacre-cli-empty-');
   const stub = stubs(state, {
-    tools: tools || (platform === 'android' ? ['java'] : platform === 'ios' ? IOS_TOOLS : [...IOS_TOOLS, 'java']),
-    sdk: sdk === undefined ? platform !== 'ios' : sdk,
+    tools: tools || (platform === 'android' ? ['java'] : (platform === 'ios' || platform === 'macos') ? IOS_TOOLS : [...IOS_TOOLS, 'java']),
+    sdk: sdk === undefined ? (platform === 'android' || platform === null) : sdk,
   });
   const out = nacre(['doctor', dir, ...args], { env: { ...stub.env, ...extra }, host });
   return { ...out, dir, stub };
@@ -275,9 +275,36 @@ test('what doctor assumes without a platform package is what the manifests in th
   const { DEFAULTS } = require('../lib/doctor.js');
   const ios = JSON.parse(fs.readFileSync(path.join(__dirname, '../../ios/nacre-ios.json'), 'utf8'));
   const android = JSON.parse(fs.readFileSync(path.join(__dirname, '../../android/nacre-android.json'), 'utf8'));
+  const macos = JSON.parse(fs.readFileSync(path.join(__dirname, '../../macos/nacre-macos.json'), 'utf8'));
   assert.equal(DEFAULTS.deploymentTarget, ios.deploymentTarget);
+  assert.equal(DEFAULTS.macosDeploymentTarget, macos.deploymentTarget);
   assert.equal(DEFAULTS.sdk.min, android.sdk.min);
   assert.equal(DEFAULTS.sdk.compile, android.sdk.compile);
   assert.equal(DEFAULTS.ndkVersion, android.ndkVersion);
   assert.deepEqual(DEFAULTS.abis, android.abis);
+});
+
+// ---- macOS ----
+
+test('a macOS project with everything in place: all ✓, exit 0, no iOS simulator or Android checks', () => {
+  const out = doctor('macos', {});
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  ok(out, 'Node.js 22.11.0');
+  ok(out, 'nacre.config.json');
+  ok(out, 'main.js');
+  ok(out, '@nacrejs/macos');
+  ok(out, 'Apple Silicon');
+  ok(out, 'Xcode 26.0');
+  ok(out, 'XcodeGen');
+  assert.doesNotMatch(out.stdout, /simulator|JDK|ANDROID_HOME|adb/);
+  assert.doesNotMatch(out.stdout, /^\s*✗ /m);
+});
+
+test('a macOS project on Linux or Intel Mac: ✗', () => {
+  const nonMac = doctor('macos', {}, { host: { platform: 'linux', arch: 'x64', node: '22.11.0' } });
+  assert.equal(nonMac.status, 1);
+  missing(nonMac, 'macOS: building');
+  const intel = doctor('macos', { arm64: false }, { host: { ...MAC, arch: 'x64' } });
+  assert.equal(intel.status, 1);
+  missing(intel, 'Apple Silicon');
 });

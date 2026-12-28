@@ -350,12 +350,16 @@ bool NacreDomainClassCallObject(const std::string& className, NSString* sel,
 }
 
 NacreSubscribed NacreDomainSubscribe(id object, NSString* type, BOOL on, std::string* error) {
+  bool sawUnknown = false;
   for (const DomainEntry& e : SortedDomains()) {
     if (e.domain.subscribe == nullptr || !Owns(e, object)) continue;
     NacreSubscribed answer = e.domain.subscribe(object, type, on, error);
-    if (answer.kind != NacreSubscribed::NotMine) return answer;
+    if (answer.kind == NacreSubscribed::Handled) {
+      return answer;
+    }
+    if (answer.kind == NacreSubscribed::UnknownEvent) sawUnknown = true;
   }
-  return false;
+  return sawUnknown ? NacreSubscribed::UnknownEvent : NacreSubscribed::NotMine;
 }
 
 // ---- Top-level dispatchers used by EngineHost ----

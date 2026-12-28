@@ -17,6 +17,7 @@ const { makeProject, nacre } = require('./support');
 const OUTFILE = {
   ios: 'ios/JS/main.js',
   android: 'android/app/src/main/assets/main.js',
+  macos: 'macos/JS/main.js',
 };
 
 function generate(platform, { config, files } = {}) {
@@ -34,7 +35,7 @@ function assertRejected(out, platform, pattern) {
   assert.equal(out.exists(platform), false, platform + '/ was written despite the error');
 }
 
-for (const platform of ['ios', 'android']) {
+for (const platform of ['ios', 'android', 'macos']) {
   const other = platform === 'ios' ? 'android' : 'ios';
 
   test(platform + ': no entry: main.js in the project root is copied to ' + OUTFILE[platform], () => {
@@ -122,8 +123,8 @@ for (const platform of ['ios', 'android']) {
   });
 }
 
-test('the old js fields are gone from both manifests', () => {
-  for (const manifest of ['../../ios/nacre-ios.json', '../../android/nacre-android.json']) {
+test('the old js fields are gone from all manifests', () => {
+  for (const manifest of ['../../ios/nacre-ios.json', '../../android/nacre-android.json', '../../macos/nacre-macos.json']) {
     const js = JSON.parse(fs.readFileSync(path.join(__dirname, manifest), 'utf8')).js;
     for (const key of ['entry', 'format', 'platform', 'charset', 'minify']) {
       assert.equal(js[key], undefined, manifest + ' still has js.' + key);

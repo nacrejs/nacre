@@ -36,7 +36,7 @@ interface NSOutlineViewDataSource<T = any> {
 }
 
 type NSSplitViewEventType = 'willresizesubviews' | 'didresizesubviews';
-interface NSSplitViewEventMap {
+interface NSSplitViewEventMap extends NSViewEventMap {
   'willresizesubviews': Event;
   'didresizesubviews': Event;
 }

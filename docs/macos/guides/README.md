@@ -25,11 +25,21 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 - `application.terminatesAfterLastWindowClosed` 默认为 `false`；如需关闭最后一个窗口后自动退出，将其设为 `true`。
 - 监听 `application` 的 `applicationshouldterminate` 或 `NSWindow` 的 `windowshouldclose` 时，调用 `event.preventDefault()` 可同步阻止退出或关窗。
 
+## CLI 创建与运行
+
+```bash
+npx @nacrejs/cli create my-app --platform macos
+cd my-app
+npm start
+```
+
 ## 本地验证
 
 ```bash
 cd acceptance-macos && npm run check
 bash macos/scripts/check-api.sh
+bash macos/scripts/build-xcframework.sh
 bash macos/scripts/run-app.sh
 bash macos/scripts/run-app.sh --release
+bash scripts/smoke-macos.sh --run
 ```

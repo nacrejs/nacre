@@ -18,6 +18,7 @@ const CLI_VERSION = JSON.parse(fs.readFileSync(path.join(CLI_DIR, 'package.json'
 const REPO = path.resolve(CLI_DIR, '..', '..');
 const IOS_PKG = path.join(REPO, 'packages', 'ios');
 const ANDROID_PKG = path.join(REPO, 'packages', 'android');
+const MACOS_PKG = path.join(REPO, 'packages', 'macos');
 const FAKE_HOST = path.join(__dirname, 'fake-host.js');
 const STUB_TOOL = path.join(__dirname, 'stub-tool.js');
 
@@ -49,6 +50,16 @@ function fakeIosPackage({ version = '1.0.0', manifest = {} } = {}) {
   return dir;
 }
 
+function fakeMacosPackage({ version = '1.0.0', manifest = {} } = {}) {
+  const dir = tmp('nacre-cli-macos-pkg-');
+  const real = JSON.parse(fs.readFileSync(path.join(MACOS_PKG, 'nacre-macos.json'), 'utf8'));
+  write(path.join(dir, 'nacre-macos.json'), JSON.stringify({ ...real, ...manifest }, null, 2));
+  write(path.join(dir, 'package.json'), JSON.stringify({ name: '@nacrejs/macos', version }));
+  fs.cpSync(path.join(MACOS_PKG, 'template'), path.join(dir, 'template'), { recursive: true });
+  write(path.join(dir, 'Nacre.xcframework', 'Info.plist'), '<plist/>\n');
+  return dir;
+}
+
 /**
  * A fake @nacrejs/android: the real manifest (with overrides) and template, except that gradlew is
  * the stub, plus an empty prebuilt runtime in maven/ at the manifest's version.
@@ -73,8 +84,8 @@ function fakeAndroidPackage({ version = '1.0.0', manifest = {} } = {}) {
 function fakeCapability(projectDir, name, { platform = 'ios', version = '1.0.0', runtimeVersion } = {}) {
   const dir = path.join(projectDir, 'node_modules', ...name.split('/'));
   write(path.join(dir, 'package.json'), JSON.stringify({ name, version }));
-  if (platform === 'ios') {
-    write(path.join(dir, 'nacre-ios.json'), JSON.stringify({
+  if (platform === 'ios' || platform === 'macos') {
+    write(path.join(dir, 'nacre-' + platform + '.json'), JSON.stringify({
       capability: 'fake', xcframework: 'NacreFake.xcframework',
       requires: { runtimeVersion: runtimeVersion || '0.1.0' },
     }));
@@ -94,11 +105,12 @@ function fakeCapability(projectDir, name, { platform = 'ios', version = '1.0.0',
 
 const IOS_CONFIG = { platform: 'ios', name: 'Shop', bundleId: 'com.example.shop' };
 const ANDROID_CONFIG = { platform: 'android', name: 'Shop', applicationId: 'com.example.shop' };
+const MACOS_CONFIG = { platform: 'macos', name: 'Shop', bundleId: 'com.example.shop' };
 
 /**
  * A project in a new temporary directory.
  * @param {object} options
- * @param {'ios' | 'android'} options.platform
+ * @param {'ios' | 'android' | 'macos'} options.platform
  * @param {object} [options.config] laid over the minimal config of that platform
  * @param {Record<string, string | Buffer>} [options.files] extra files (relative path -> content);
  *   main.js is written unless given here (null leaves it out)
@@ -106,7 +118,7 @@ const ANDROID_CONFIG = { platform: 'android', name: 'Shop', applicationId: 'com.
  */
 function makeProject({ platform, config = {}, files = {}, pkg } = {}) {
   const dir = tmp('nacre-cli-project-');
-  const base = platform === 'ios' ? IOS_CONFIG : ANDROID_CONFIG;
+  const base = platform === 'ios' ? IOS_CONFIG : platform === 'macos' ? MACOS_CONFIG : ANDROID_CONFIG;
   write(path.join(dir, 'nacre.config.json'), JSON.stringify({ ...base, ...config }));
   write(path.join(dir, 'package.json'), JSON.stringify({ name: 'shop', private: true }));
   const all = { 'main.js': "console.log('hello');\n", ...files };
@@ -115,7 +127,7 @@ function makeProject({ platform, config = {}, files = {}, pkg } = {}) {
   }
   const at = path.join(dir, 'node_modules', '@nacrejs', platform);
   fs.mkdirSync(path.dirname(at), { recursive: true });
-  const target = pkg || (platform === 'ios' ? fakeIosPackage() : fakeAndroidPackage());
+  const target = pkg || (platform === 'ios' ? fakeIosPackage() : platform === 'macos' ? fakeMacosPackage() : fakeAndroidPackage());
   fs.symlinkSync(target, at, 'dir');
   return dir;
 }
@@ -205,6 +217,6 @@ function pngHeader(width, height) {
 }
 
 module.exports = {
-  CLI, CLI_DIR, CLI_VERSION, REPO, IOS_PKG, ANDROID_PKG, IOS_CONFIG, ANDROID_CONFIG,
-  tmp, write, fakeIosPackage, fakeAndroidPackage, fakeCapability, makeProject, stubs, nacre, pngHeader,
+  CLI, CLI_DIR, CLI_VERSION, REPO, IOS_PKG, ANDROID_PKG, MACOS_PKG, IOS_CONFIG, ANDROID_CONFIG, MACOS_CONFIG,
+  tmp, write, fakeIosPackage, fakeMacosPackage, fakeAndroidPackage, fakeCapability, makeProject, stubs, nacre, pngHeader,
 };

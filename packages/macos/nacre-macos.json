@@ -1,0 +1,26 @@
+{
+  "//": "What the host macOS project must satisfy. The CLI reads this manifest to configure the generated project.",
+  "manifestVersion": 1,
+  "runtimeVersion": "0.1.0",
+  "xcframework": "Nacre.xcframework",
+  "moduleName": "Nacre",
+
+  "deploymentTarget": "14.0",
+  "architectures": ["arm64"],
+
+  "projectSettings": {
+    "DEAD_CODE_STRIPPING": "YES"
+  },
+
+  "appSettings": {
+    "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/../Frameworks"],
+    "OTHER_LDFLAGS": ["$(inherited)", "-Wl,-stack_size,0x800000"],
+    "ENABLE_DEBUG_DYLIB": "NO"
+  },
+
+  "js": {
+    "directory": "JS",
+    "outfile": "macos/JS/main.js",
+    "assets": "assets"
+  }
+}

@@ -25,11 +25,21 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 - `application.terminatesAfterLastWindowClosed` defaults to `false`; set it to `true` if closing the last window should terminate the app.
 - Calling `event.preventDefault()` inside `application`'s `applicationshouldterminate` or an `NSWindow`'s `windowshouldclose` listener synchronously cancels termination or closing.
 
+## CLI Quickstart
+
+```bash
+npx @nacrejs/cli create my-app --platform macos
+cd my-app
+npm start
+```
+
 ## Local Verification
 
 ```bash
 cd acceptance-macos && npm run check
 bash macos/scripts/check-api.sh
+bash macos/scripts/build-xcframework.sh
 bash macos/scripts/run-app.sh
 bash macos/scripts/run-app.sh --release
+bash scripts/smoke-macos.sh --run
 ```

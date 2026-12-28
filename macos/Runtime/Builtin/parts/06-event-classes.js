@@ -28,6 +28,13 @@
   const NSGestureRecognizerEvent = defineEventClass('NSGestureRecognizerEvent', Event, {
     location: ['CGPoint?', null],
   });
+  defineEventClass('NSDraggingEvent', Event, {
+    draggingLocation: ['CGPoint?', null],
+    draggingSourceOperationMask: ['frozenArray', () => Object.freeze([])],
+    draggingPasteboard: ['NSPasteboard?', null],
+    draggingSequenceNumber: ['integer', 0],
+    dropOperation: ['string', 'none'],
+  }, { writable: ['dropOperation'] });
   defineEventClass('NSPanGestureRecognizerEvent', NSGestureRecognizerEvent, {
     translation: ['CGPoint?', null], velocity: ['CGPoint?', null],
   });

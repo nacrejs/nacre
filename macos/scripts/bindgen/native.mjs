@@ -388,6 +388,7 @@ export function validateEventsSpec(classes, events, eventClasses) {
       name,
       extends: spec.extends || 'Event',
       fields: { ...fields },
+      writable: new Set(Array.isArray(spec.writable) ? spec.writable : []),
       initFields: Array.isArray(spec.initFields) ? [...spec.initFields] : null,
       requiredInit: spec.requiredInit === true,
     });
@@ -511,7 +512,8 @@ function renderEventDTSLines({ events, eventClasses }) {
       }
     }
     for (const [k, t] of ownEntries) {
-      lines.push('  readonly ' + k + ': ' + t + ';');
+      const prefix = spec.writable && spec.writable.has(k) ? '  ' : '  readonly ';
+      lines.push(prefix + k + ': ' + t + ';');
     }
     lines.push('}');
   }

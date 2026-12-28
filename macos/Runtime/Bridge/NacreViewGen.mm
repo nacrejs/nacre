@@ -463,6 +463,14 @@ static void ViewNSView_layoutSubtreeIfNeeded(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
+static void ViewNSView_unregisterDraggedTypes(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "unregisterDraggedTypes: no native object is attached" : "unregisterDraggedTypes: Illegal invocation"); return; }
+  NSView* o = (__bridge NSView*)raw;
+  [o unregisterDraggedTypes];
+  call.ReturnUndefined();
+}
+
 static void ViewNSClipView_Ctor(nacre::NativeCall& call, void*) {
   NSClipView* obj = [[NSClipView alloc] init];
   call.BindSelf({NacreKeep(obj), "NSClipView"});
@@ -512,6 +520,7 @@ static void ViewNSClipView_Ctor(nacre::NativeCall& call, void*) {
     d.methods.push_back({"removeFromSuperview", ViewNSView_removeFromSuperview, nullptr});
     d.methods.push_back({"hitTest", ViewNSView_hitTest, nullptr});
     d.methods.push_back({"layoutSubtreeIfNeeded", ViewNSView_layoutSubtreeIfNeeded, nullptr});
+    d.methods.push_back({"unregisterDraggedTypes", ViewNSView_unregisterDraggedTypes, nullptr});
     NacreRegisterNativeClass(std::move(d));
   }
   {

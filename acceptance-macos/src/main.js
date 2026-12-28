@@ -11,6 +11,7 @@ import { stepAttributedTextView } from './steps/attributed-textview.js';
 import { stepDesktopPanelsWorkspace } from './steps/desktop-panels-workspace.js';
 import { stepGraphicsAndAnimation } from './steps/graphics-animation.js';
 import { stepSplitTableWeb } from './steps/split-table-web.js';
+import { stepDragging } from './steps/dragging.js';
 
 let showcaseWindow = null;
 
@@ -82,6 +83,7 @@ application.addEventListener('applicationdidfinishlaunching', async () => {
   await stepDesktopPanelsWorkspace();
   await stepGraphicsAndAnimation();
   await stepSplitTableWeb();
+  stepDragging();
 
   const { asserts, failed } = assertStats();
   const passed = asserts - failed;

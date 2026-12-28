@@ -79,11 +79,19 @@ function xcodebuild() {
   // A build: leave the product where xcodebuild puts it
   const project = option('-project');
   const derived = option('-derivedDataPath');
+  const destination = option('-destination') || '';
   const configuration = option('-configuration') || 'Debug';
   if (project && derived) {
     const name = path.basename(project, '.xcodeproj');
-    fs.mkdirSync(path.join(derived, 'Build', 'Products', configuration + '-iphonesimulator', name + '.app'),
-                 { recursive: true });
+    if (destination.includes('platform=macOS')) {
+      const bin = path.join(derived, 'Build', 'Products', configuration, name + '.app', 'Contents', 'MacOS', name);
+      fs.mkdirSync(path.dirname(bin), { recursive: true });
+      fs.writeFileSync(bin, '#!/bin/sh\necho ' + JSON.stringify(state.launchOutput || 'launched macos stub') + '\n');
+      fs.chmodSync(bin, 0o755);
+    } else {
+      fs.mkdirSync(path.join(derived, 'Build', 'Products', configuration + '-iphonesimulator', name + '.app'),
+                   { recursive: true });
+    }
   }
   return 0;
 }

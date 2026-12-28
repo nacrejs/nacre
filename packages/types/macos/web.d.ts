@@ -43,7 +43,7 @@ interface WKUserContentControllerEventMap {
 interface WKHTTPCookieStoreEventMap {
   'change': Event;
 }
-interface WKWebViewEventMap {
+interface WKWebViewEventMap extends NSViewEventMap {
   /** Cancelable via `preventDefault()` (`WKNavigationDelegate#webView:decidePolicyForNavigationAction:decisionHandler:` -> `custom`). */
   'beforenavigate': WKNavigationActionEvent;
   'start': Event;

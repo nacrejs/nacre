@@ -21,6 +21,7 @@
       "removeFromSuperview",
       "layoutSubtreeIfNeeded",
       "hitTest",
+      "unregisterDraggedTypes",
       "leadingAnchor",
       "trailingAnchor",
       "leftAnchor",
@@ -38,6 +39,60 @@
   },
   "customCtor": {
     "NSView": "NacreView_Ctor"
+  },
+  "preambleDts": [
+    "type NSDragOperation = 'none' | 'copy' | 'link' | 'generic' | 'private' | 'move' | 'delete' | 'every';"
+  ],
+  "eventClasses": {
+    "NSDraggingEvent": {
+      "fields": {
+        "draggingLocation": "CGPoint | null",
+        "draggingSourceOperationMask": "readonly NSDragOperation[]",
+        "draggingPasteboard": "NSPasteboard | null",
+        "draggingSequenceNumber": "number",
+        "dropOperation": "NSDragOperation"
+      },
+      "writable": ["dropOperation"]
+    }
+  },
+  "events": {
+    "NSView": {
+      "typeAlias": "NSViewEventType",
+      "types": {
+        "draggingentered": {
+          "dispatch": "sync-answer",
+          "delegate": "NSDraggingDestination#draggingEntered:",
+          "answerField": "dropOperation",
+          "event": "NSDraggingEvent"
+        },
+        "draggingupdated": {
+          "dispatch": "sync-answer",
+          "delegate": "NSDraggingDestination#draggingUpdated:",
+          "answerField": "dropOperation",
+          "event": "NSDraggingEvent"
+        },
+        "draggingexited": {
+          "dispatch": "async",
+          "event": "NSDraggingEvent"
+        },
+        "preparefordragoperation": {
+          "dispatch": "sync-cancel",
+          "delegate": "NSDraggingDestination#prepareForDragOperation:",
+          "onPrevent": "returnFalse",
+          "event": "NSDraggingEvent"
+        },
+        "performdragoperation": {
+          "dispatch": "sync-cancel",
+          "delegate": "NSDraggingDestination#performDragOperation:",
+          "onPrevent": "returnFalse",
+          "event": "NSDraggingEvent"
+        },
+        "concludedragoperation": {
+          "dispatch": "async",
+          "event": "NSDraggingEvent"
+        }
+      }
+    }
   },
   "extraDts": {
     "NSView": [
@@ -61,6 +116,8 @@
       "addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
       "removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
       "identifier: string | null;",
+      "readonly registeredDraggedTypes: readonly string[];",
+      "registerForDraggedTypes(newTypes: readonly string[]): void;",
       "displayLink(): CADisplayLink;",
       "animator(): this;"
     ]

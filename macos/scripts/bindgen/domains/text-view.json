@@ -32,6 +32,7 @@
   },
   "events": {
     "NSTextView": {
+      "extends": "NSViewEventMap",
       "types": {
         "change": { "dispatch": "async" },
         "didbeginediting": { "dispatch": "async" },
