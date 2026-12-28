@@ -163,6 +163,76 @@ static void View_convertRect(nacre::NativeCall& call, void*) {
   call.ReturnStruct("CGRect", fields, 4);
 }
 
+static void View_trackingAreas_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "trackingAreas");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  std::vector<nacre::NativeObjectRef> refs;
+  refs.reserve(view.trackingAreas.count);
+  for (NSTrackingArea* area in view.trackingAreas) {
+    refs.push_back({NacreKeep(area), "NSTrackingArea"});
+  }
+  call.ReturnNativeArray(refs);
+}
+
+static void View_addTrackingArea(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "addTrackingArea");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  void* areaPtr = nullptr;
+  if (!call.AsNative(0, "NSTrackingArea", false, "addTrackingArea", &areaPtr)) return;
+  [view addTrackingArea:(__bridge NSTrackingArea*)areaPtr];
+  call.OwnOne("trackingAreas", call.Arg(0));
+  call.ReturnUndefined();
+}
+
+static void View_removeTrackingArea(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "removeTrackingArea");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  void* areaPtr = nullptr;
+  if (!call.AsNative(0, "NSTrackingArea", false, "removeTrackingArea", &areaPtr)) return;
+  [view removeTrackingArea:(__bridge NSTrackingArea*)areaPtr];
+  call.Disown("trackingAreas", call.Arg(0));
+  call.ReturnUndefined();
+}
+
+static void View_gestureRecognizers_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "gestureRecognizers");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  std::vector<nacre::NativeObjectRef> refs;
+  refs.reserve(view.gestureRecognizers.count);
+  for (NSGestureRecognizer* g in view.gestureRecognizers) {
+    refs.push_back({NacreKeep(g), GestureRecognizerClassName(g)});
+  }
+  call.ReturnNativeArray(refs);
+}
+
+static void View_addGestureRecognizer(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "addGestureRecognizer");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  void* gPtr = nullptr;
+  if (!call.AsNative(0, "NSGestureRecognizer", false, "addGestureRecognizer", &gPtr)) return;
+  NSGestureRecognizer* g = (__bridge NSGestureRecognizer*)gPtr;
+  [view addGestureRecognizer:g];
+  call.OwnOne("gestureRecognizers", call.Arg(0));
+  call.ReturnUndefined();
+}
+
+static void View_removeGestureRecognizer(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "removeGestureRecognizer");
+  if (!raw) return;
+  NSView* view = (__bridge NSView*)raw;
+  void* gPtr = nullptr;
+  if (!call.AsNative(0, "NSGestureRecognizer", false, "removeGestureRecognizer", &gPtr)) return;
+  NSGestureRecognizer* g = (__bridge NSGestureRecognizer*)gPtr;
+  [view removeGestureRecognizer:g];
+  call.Disown("gestureRecognizers", call.Arg(0));
+  call.ReturnUndefined();
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreViewBridgeRegistration : NSObject
@@ -175,6 +245,8 @@ static void View_convertRect(nacre::NativeCall& call, void*) {
       {
           {"subviews", View_subviews_Get, nullptr, nullptr},
           {"layoutGuides", View_layoutGuides_Get, nullptr, nullptr},
+          {"trackingAreas", View_trackingAreas_Get, nullptr, nullptr},
+          {"gestureRecognizers", View_gestureRecognizers_Get, nullptr, nullptr},
       },
       {
           {"addSubview", View_addSubview, nullptr},
@@ -182,6 +254,10 @@ static void View_convertRect(nacre::NativeCall& call, void*) {
           {"removeLayoutGuide", View_removeLayoutGuide, nullptr},
           {"convertPoint", View_convertPoint, nullptr},
           {"convertRect", View_convertRect, nullptr},
+          {"addTrackingArea", View_addTrackingArea, nullptr},
+          {"removeTrackingArea", View_removeTrackingArea, nullptr},
+          {"addGestureRecognizer", View_addGestureRecognizer, nullptr},
+          {"removeGestureRecognizer", View_removeGestureRecognizer, nullptr},
       });
 }
 @end

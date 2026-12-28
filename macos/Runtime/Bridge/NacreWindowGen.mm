@@ -330,6 +330,22 @@ static void WindowNSWindow_maxSize_Set(nacre::NativeCall& call, void*) {
   o.maxSize = val;
 }
 
+static void WindowNSWindow_acceptsMouseMovedEvents_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "acceptsMouseMovedEvents: no native object is attached" : "acceptsMouseMovedEvents: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  call.ReturnBool(o.acceptsMouseMovedEvents);
+}
+
+static void WindowNSWindow_acceptsMouseMovedEvents_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "acceptsMouseMovedEvents: no native object is attached" : "acceptsMouseMovedEvents: Illegal invocation"); return; }
+  NSWindow* o = (__bridge NSWindow*)raw;
+  bool val = false;
+  if (!call.AsBool(0, &val)) return;
+  o.acceptsMouseMovedEvents = val;
+}
+
 static void WindowNSWindow_close(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "close: no native object is attached" : "close: Illegal invocation"); return; }
@@ -384,6 +400,7 @@ static void WindowNSWindow_layoutIfNeeded(nacre::NativeCall& call, void*) {
     d.properties.push_back({"isOpaque", WindowNSWindow_isOpaque_Get, WindowNSWindow_isOpaque_Set, nullptr});
     d.properties.push_back({"minSize", WindowNSWindow_minSize_Get, WindowNSWindow_minSize_Set, nullptr});
     d.properties.push_back({"maxSize", WindowNSWindow_maxSize_Get, WindowNSWindow_maxSize_Set, nullptr});
+    d.properties.push_back({"acceptsMouseMovedEvents", WindowNSWindow_acceptsMouseMovedEvents_Get, WindowNSWindow_acceptsMouseMovedEvents_Set, nullptr});
     d.methods.push_back({"close", WindowNSWindow_close, nullptr});
     d.methods.push_back({"center", WindowNSWindow_center, nullptr});
     d.methods.push_back({"layoutIfNeeded", WindowNSWindow_layoutIfNeeded, nullptr});

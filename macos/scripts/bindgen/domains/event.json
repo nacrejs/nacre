@@ -11,12 +11,30 @@
       "buttonNumber",
       "clickCount",
       "scrollingDeltaX",
-      "scrollingDeltaY"
+      "scrollingDeltaY",
+      "timestamp",
+      "window",
+      "deltaX",
+      "deltaY",
+      "deltaZ",
+      "hasPreciseScrollingDeltas",
+      "magnification",
+      "rotation",
+      "phase",
+      "momentumPhase"
     ]
   },
+  "preambleDts": [
+    "type NSEventMask = 'leftMouseDown' | 'leftMouseUp' | 'rightMouseDown' | 'rightMouseUp' | 'mouseMoved' | 'leftMouseDragged' | 'rightMouseDragged' | 'mouseEntered' | 'mouseExited' | 'keyDown' | 'keyUp' | 'flagsChanged' | 'appKitDefined' | 'systemDefined' | 'applicationDefined' | 'periodic' | 'cursorUpdate' | 'scrollWheel' | 'tabletPoint' | 'tabletProximity' | 'otherMouseDown' | 'otherMouseUp' | 'otherMouseDragged' | 'gesture' | 'magnify' | 'swipe' | 'rotate' | 'beginGesture' | 'endGesture' | 'smartMagnify' | 'pressure' | 'directTouch' | 'changeMode' | 'any';"
+  ],
   "extraDts": {
     "NSEvent": [
-      "static readonly modifierFlags: NSEventModifierFlags[];"
+      "readonly isARepeat: boolean;",
+      "static readonly modifierFlags: NSEventModifierFlags[];",
+      "static readonly mouseLocation: CGPoint;",
+      "static readonly pressedMouseButtons: number;",
+      "static addLocalMonitorForEventsMatchingMask(mask: readonly NSEventMask[], options: { handler: (event: NSEvent) => NSEvent | null | void }): NSObject | null;",
+      "static removeMonitor(eventMonitor: NSObject): void;"
     ]
   }
 }

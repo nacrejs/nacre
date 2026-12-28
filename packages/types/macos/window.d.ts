@@ -35,10 +35,13 @@ declare class NSWindow extends NSResponder {
   set minSize(value: CGSizeLike);
   get maxSize(): CGSize;
   set maxSize(value: CGSizeLike);
+  acceptsMouseMovedEvents: boolean;
   close(): void;
   center(): void;
   layoutIfNeeded(): void;
   constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });
+  readonly firstResponder: NSResponder | null;
+  makeFirstResponder(responder: NSResponder | null): boolean;
   makeKeyAndOrderFront(sender: NSObject | null): void;
   orderFront(sender: NSObject | null): void;
   orderOut(sender: NSObject | null): void;

@@ -4,17 +4,36 @@ type NSEventType = 'leftMouseDown' | 'leftMouseUp' | 'rightMouseDown' | 'rightMo
 
 type NSEventModifierFlags = 'capsLock' | 'shift' | 'control' | 'option' | 'command' | 'numericPad' | 'help' | 'function';
 
+type NSEventPhase = 'began' | 'stationary' | 'changed' | 'ended' | 'cancelled' | 'mayBegin';
+
+type NSEventMask = 'leftMouseDown' | 'leftMouseUp' | 'rightMouseDown' | 'rightMouseUp' | 'mouseMoved' | 'leftMouseDragged' | 'rightMouseDragged' | 'mouseEntered' | 'mouseExited' | 'keyDown' | 'keyUp' | 'flagsChanged' | 'appKitDefined' | 'systemDefined' | 'applicationDefined' | 'periodic' | 'cursorUpdate' | 'scrollWheel' | 'tabletPoint' | 'tabletProximity' | 'otherMouseDown' | 'otherMouseUp' | 'otherMouseDragged' | 'gesture' | 'magnify' | 'swipe' | 'rotate' | 'beginGesture' | 'endGesture' | 'smartMagnify' | 'pressure' | 'directTouch' | 'changeMode' | 'any';
+
 declare class NSEvent extends NSObject {
   private constructor();
   readonly type: NSEventType;
   readonly modifierFlags: NSEventModifierFlags[];
+  readonly timestamp: number;
+  readonly window: NSWindow | null;
   readonly clickCount: number;
   readonly buttonNumber: number;
   readonly locationInWindow: CGPoint;
+  readonly deltaX: number;
+  readonly deltaY: number;
+  readonly deltaZ: number;
+  readonly hasPreciseScrollingDeltas: boolean;
   readonly scrollingDeltaX: number;
   readonly scrollingDeltaY: number;
+  readonly momentumPhase: NSEventPhase[];
   readonly characters: string | null;
   readonly charactersIgnoringModifiers: string | null;
   readonly keyCode: number;
+  readonly magnification: number;
+  readonly rotation: number;
+  readonly phase: NSEventPhase[];
+  readonly isARepeat: boolean;
   static readonly modifierFlags: NSEventModifierFlags[];
+  static readonly mouseLocation: CGPoint;
+  static readonly pressedMouseButtons: number;
+  static addLocalMonitorForEventsMatchingMask(mask: readonly NSEventMask[], options: { handler: (event: NSEvent) => NSEvent | null | void }): NSObject | null;
+  static removeMonitor(eventMonitor: NSObject): void;
 }

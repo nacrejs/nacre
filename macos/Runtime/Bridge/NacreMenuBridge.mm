@@ -79,6 +79,53 @@ static NacreSubscribed MenuItemSubscribe(id object, NSString* type, BOOL on, std
   return NacreSubscribed::Handled;
 }
 
+static void Menu_Static_popUpContextMenu(nacre::NativeCall& call, void*) {
+  void* menuPtr = nullptr;
+  if (!call.AsNative(0, "NSMenu", false, "popUpContextMenu", &menuPtr)) return;
+  if (call.ArgCount() < 2 || !call.HasField(1, "withEvent") || !call.HasField(1, "forView")) {
+    call.ThrowTypeError("popUpContextMenu requires { withEvent, forView }");
+    return;
+  }
+  void* eventPtr = nullptr;
+  if (!call.AsNativeValue(call.Field(call.Arg(1), "withEvent"), "NSEvent", false, "withEvent",
+                          &eventPtr)) {
+    return;
+  }
+  void* viewPtr = nullptr;
+  if (!call.AsNativeValue(call.Field(call.Arg(1), "forView"), "NSView", false, "forView",
+                          &viewPtr)) {
+    return;
+  }
+  [NSMenu popUpContextMenu:(__bridge NSMenu*)menuPtr
+                 withEvent:(__bridge NSEvent*)eventPtr
+                   forView:(__bridge NSView*)viewPtr];
+  call.ReturnUndefined();
+}
+
+static void Menu_popUpMenuPositioningItem(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "popUpMenuPositioningItem");
+  if (!raw) return;
+  NSMenu* menu = (__bridge NSMenu*)raw;
+  void* itemPtr = nullptr;
+  if (!call.AsNative(0, "NSMenuItem", true, "popUpMenuPositioningItem", &itemPtr)) return;
+  if (call.ArgCount() < 2 || !call.HasField(1, "atLocation") || !call.HasField(1, "inView")) {
+    call.ThrowTypeError("popUpMenuPositioningItem requires { atLocation, inView }");
+    return;
+  }
+  CGPoint loc;
+  if (!ReadBridgeCGPointValue(call, call.Field(call.Arg(1), "atLocation"), "atLocation", &loc, true)) {
+    return;
+  }
+  void* viewPtr = nullptr;
+  if (!call.AsNativeValue(call.Field(call.Arg(1), "inView"), "NSView", true, "inView", &viewPtr)) {
+    return;
+  }
+  BOOL ok = [menu popUpMenuPositioningItem:(__bridge NSMenuItem*)itemPtr
+                                atLocation:loc
+                                    inView:(__bridge NSView*)viewPtr];
+  call.ReturnBool(ok == YES);
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreMenuBridgeRegistration : NSObject
@@ -89,7 +136,9 @@ static NacreSubscribed MenuItemSubscribe(id object, NSString* type, BOOL on, std
   NacreExtendNativeClass(
       "NSMenu",
       {{"items", Menu_items_Get, nullptr, nullptr}},
-      {});
+      {{"popUpMenuPositioningItem", Menu_popUpMenuPositioningItem, nullptr}},
+      {},
+      {{"popUpContextMenu", Menu_Static_popUpContextMenu, nullptr}});
 
   NacreDomain d;
   d.name = "menu";

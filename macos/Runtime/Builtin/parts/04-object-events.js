@@ -14,9 +14,9 @@
   } = ctx;
 
   const internalEventHandlers = new Map();
-  const payloadField = new Map();
+  const payloadField = new Map([['NSTrackingAreaEvent', 'nativeEvent']]);
   const eventFieldConverters = new Map();
-  const alwaysEmitted = new Set(['NSWindow', 'WebSocket']);
+  const alwaysEmitted = new Set(['NSWindow', 'WebSocket', 'NSTrackingArea']);
 
   native.setObjectEventSink(function (wrapper, type, payload, rebuilt, cancelable, answerField,
                                       eventClass) {

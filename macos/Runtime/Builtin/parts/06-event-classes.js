@@ -5,4 +5,28 @@
   const { Event, defineEventClass } = ctx;
 
   defineEventClass('CAAnimationEvent', Event, { finished: ['boolean', false] });
+  defineEventClass('NSTrackingAreaEvent', Event, { nativeEvent: ['NSEvent?', null] });
+
+  const NSGestureRecognizerEvent = defineEventClass('NSGestureRecognizerEvent', Event, {
+    location: ['CGPoint?', null],
+  });
+  defineEventClass('NSPanGestureRecognizerEvent', NSGestureRecognizerEvent, {
+    translation: ['CGPoint?', null], velocity: ['CGPoint?', null],
+  });
+  defineEventClass('NSMagnificationGestureRecognizerEvent', NSGestureRecognizerEvent, {
+    magnification: ['number', 0],
+  });
+  defineEventClass('NSRotationGestureRecognizerEvent', NSGestureRecognizerEvent, {
+    rotation: ['number', 0],
+  });
+
+  const OpenURLEvent = defineEventClass('OpenURLEvent', Event, {
+    url: ['string', ''],
+    urls: ['frozenArray', () => Object.freeze([])],
+  });
+  const ApplicationReopenEvent = defineEventClass('ApplicationReopenEvent', Event, {
+    hasVisibleWindows: ['boolean', false],
+  });
+
+  Object.assign(ctx, { ApplicationReopenEvent, OpenURLEvent });
 });

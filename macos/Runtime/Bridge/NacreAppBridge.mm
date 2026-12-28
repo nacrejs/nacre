@@ -125,6 +125,30 @@ static BOOL HookedShouldTerminateAfterLastWindowClosed(id self, SEL _cmd, NSAppl
   return gTerminatesAfterLastWindowClosed;
 }
 
+static void HookedOpenURLs(id self, SEL _cmd, NSApplication* sender, NSArray<NSURL*>* urls) {
+  (void)self;
+  (void)_cmd;
+  NSMutableArray<NSString*>* strs = [NSMutableArray arrayWithCapacity:urls.count];
+  for (NSURL* u in urls) {
+    if (u.absoluteString) [strs addObject:u.absoluteString];
+  }
+  NSDictionary* dict = @{
+    @"url": strs.firstObject ?: @"",
+    @"urls": strs,
+  };
+  NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
+  NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+  NacreEmitEventWithJSON(sender, "NSApplication", @"@openurls", json, nullptr);
+}
+
+static BOOL HookedShouldHandleReopen(id self, SEL _cmd, NSApplication* sender, BOOL hasVisibleWindows) {
+  (void)self;
+  (void)_cmd;
+  NSString* json = hasVisibleWindows ? @"{\"hasVisibleWindows\":true}" : @"{\"hasVisibleWindows\":false}";
+  BOOL prevented = NacreEmitEventSync(sender, "NSApplication", @"@reopen", json, nullptr);
+  return prevented ? NO : YES;
+}
+
 void InstallAppDelegateHooks(id runtime) {
   (void)runtime;
   id<NSApplicationDelegate> delegate = NSApplication.sharedApplication.delegate;
@@ -143,6 +167,14 @@ void InstallAppDelegateHooks(id runtime) {
   SEL selLast = @selector(applicationShouldTerminateAfterLastWindowClosed:);
   if (!class_getInstanceMethod(cls, selLast)) {
     class_addMethod(cls, selLast, (IMP)HookedShouldTerminateAfterLastWindowClosed, "c@:@");
+  }
+  SEL selOpen = @selector(application:openURLs:);
+  if (!class_getInstanceMethod(cls, selOpen)) {
+    class_addMethod(cls, selOpen, (IMP)HookedOpenURLs, "v@:@@");
+  }
+  SEL selReopen = @selector(applicationShouldHandleReopen:hasVisibleWindows:);
+  if (!class_getInstanceMethod(cls, selReopen)) {
+    class_addMethod(cls, selReopen, (IMP)HookedShouldHandleReopen, "c@:@c");
   }
   // Re-assign delegate so AppKit re-caches respondsToSelector: flags.
   NSApplication.sharedApplication.delegate = nil;

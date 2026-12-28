@@ -1,0 +1,137 @@
+{
+  "classes": [
+    "NSGestureRecognizer",
+    "NSClickGestureRecognizer",
+    "NSPressGestureRecognizer",
+    "NSPanGestureRecognizer",
+    "NSMagnificationGestureRecognizer",
+    "NSRotationGestureRecognizer"
+  ],
+  "include": {
+    "NSGestureRecognizer": [
+      "isEnabled",
+      "state",
+      "delaysPrimaryMouseButtonEvents",
+      "delaysSecondaryMouseButtonEvents",
+      "delaysOtherMouseButtonEvents",
+      "delaysKeyEvents",
+      "delaysMagnificationEvents",
+      "delaysRotationEvents",
+      "locationInView",
+      "reset"
+    ],
+    "NSClickGestureRecognizer": [
+      "buttonMask"
+    ],
+    "NSPressGestureRecognizer": [
+      "buttonMask"
+    ],
+    "NSPanGestureRecognizer": [
+      "buttonMask",
+      "translationInView",
+      "setTranslation",
+      "velocityInView"
+    ],
+    "NSMagnificationGestureRecognizer": [
+      "magnification"
+    ],
+    "NSRotationGestureRecognizer": [
+      "rotation",
+      "rotationInDegrees"
+    ]
+  },
+  "events": {
+    "NSGestureRecognizer": {
+      "types": {
+        "beforebegin": { "dispatch": "sync-cancel", "delegate": "gestureRecognizerShouldBegin:", "onPrevent": "returnFalse", "eventClass": "NSGestureRecognizerEvent" },
+        "began": { "dispatch": "async", "eventClass": "NSGestureRecognizerEvent" },
+        "changed": { "dispatch": "async", "eventClass": "NSGestureRecognizerEvent" },
+        "ended": { "dispatch": "async", "eventClass": "NSGestureRecognizerEvent" },
+        "cancelled": { "dispatch": "async", "eventClass": "NSGestureRecognizerEvent" }
+      }
+    },
+    "NSPanGestureRecognizer": {
+      "inherits": "NSGestureRecognizer",
+      "types": {
+        "began": { "dispatch": "async", "eventClass": "NSPanGestureRecognizerEvent" },
+        "changed": { "dispatch": "async", "eventClass": "NSPanGestureRecognizerEvent" },
+        "ended": { "dispatch": "async", "eventClass": "NSPanGestureRecognizerEvent" },
+        "cancelled": { "dispatch": "async", "eventClass": "NSPanGestureRecognizerEvent" }
+      }
+    },
+    "NSMagnificationGestureRecognizer": {
+      "inherits": "NSGestureRecognizer",
+      "types": {
+        "began": { "dispatch": "async", "eventClass": "NSMagnificationGestureRecognizerEvent" },
+        "changed": { "dispatch": "async", "eventClass": "NSMagnificationGestureRecognizerEvent" },
+        "ended": { "dispatch": "async", "eventClass": "NSMagnificationGestureRecognizerEvent" },
+        "cancelled": { "dispatch": "async", "eventClass": "NSMagnificationGestureRecognizerEvent" }
+      }
+    },
+    "NSRotationGestureRecognizer": {
+      "inherits": "NSGestureRecognizer",
+      "types": {
+        "began": { "dispatch": "async", "eventClass": "NSRotationGestureRecognizerEvent" },
+        "changed": { "dispatch": "async", "eventClass": "NSRotationGestureRecognizerEvent" },
+        "ended": { "dispatch": "async", "eventClass": "NSRotationGestureRecognizerEvent" },
+        "cancelled": { "dispatch": "async", "eventClass": "NSRotationGestureRecognizerEvent" }
+      }
+    }
+  },
+  "eventClasses": {
+    "NSGestureRecognizerEvent": {
+      "fields": {
+        "location": "CGPoint | null"
+      }
+    },
+    "NSPanGestureRecognizerEvent": {
+      "extends": "NSGestureRecognizerEvent",
+      "fields": {
+        "translation": "CGPoint | null",
+        "velocity": "CGPoint | null"
+      }
+    },
+    "NSMagnificationGestureRecognizerEvent": {
+      "extends": "NSGestureRecognizerEvent",
+      "fields": {
+        "magnification": "number"
+      }
+    },
+    "NSRotationGestureRecognizerEvent": {
+      "extends": "NSGestureRecognizerEvent",
+      "fields": {
+        "rotation": "number"
+      }
+    }
+  },
+  "extraDts": {
+    "NSGestureRecognizer": [
+      "readonly view: NSView | null;",
+      "locationInView(view: NSView | null): CGPoint;"
+    ],
+    "NSClickGestureRecognizer": [
+      "constructor();",
+      "numberOfClicksRequired: number;",
+      "numberOfTouchesRequired: number;"
+    ],
+    "NSPressGestureRecognizer": [
+      "constructor();",
+      "minimumPressDuration: number;",
+      "allowableMovement: number;",
+      "numberOfTouchesRequired: number;"
+    ],
+    "NSPanGestureRecognizer": [
+      "constructor();",
+      "numberOfTouchesRequired: number;",
+      "translationInView(view: NSView | null): CGPoint;",
+      "velocityInView(view: NSView | null): CGPoint;",
+      "setTranslation(translation: CGPointLike, options: { inView: NSView | null }): void;"
+    ],
+    "NSMagnificationGestureRecognizer": [
+      "constructor();"
+    ],
+    "NSRotationGestureRecognizer": [
+      "constructor();"
+    ]
+  }
+}

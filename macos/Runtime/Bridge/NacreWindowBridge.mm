@@ -224,6 +224,40 @@ static NacreSubscribed WindowSubscribe(id object, NSString* type, BOOL on, std::
   return NacreSubscribed::Handled;
 }
 
+const char* ResponderClassName(NSResponder* responder) {
+  if ([responder isKindOfClass:NSWindow.class]) return "NSWindow";
+  if ([responder isKindOfClass:NSButton.class]) return "NSButton";
+  if ([responder isKindOfClass:NSTextField.class]) return "NSTextField";
+  if ([responder isKindOfClass:NSControl.class]) return "NSControl";
+  if ([responder isKindOfClass:NSStackView.class]) return "NSStackView";
+  if ([responder isKindOfClass:NSScrollView.class]) return "NSScrollView";
+  if ([responder isKindOfClass:NSClipView.class]) return "NSClipView";
+  if ([responder isKindOfClass:NSView.class]) return "NSView";
+  return "NSResponder";
+}
+
+static void Window_firstResponder_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "firstResponder");
+  if (!raw) return;
+  NSWindow* win = (__bridge NSWindow*)raw;
+  NSResponder* r = win.firstResponder;
+  if (r == nil) {
+    call.ReturnNull();
+    return;
+  }
+  call.ReturnNative({NacreKeep(r), ResponderClassName(r)});
+}
+
+static void Window_makeFirstResponder(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "makeFirstResponder");
+  if (!raw) return;
+  NSWindow* win = (__bridge NSWindow*)raw;
+  void* rPtr = nullptr;
+  if (!call.AsNative(0, "NSResponder", true, "makeFirstResponder", &rPtr)) return;
+  BOOL ok = [win makeFirstResponder:(__bridge NSResponder*)rPtr];
+  call.ReturnBool(ok == YES);
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreWindowBridgeRegistration : NSObject
@@ -232,8 +266,12 @@ static NacreSubscribed WindowSubscribe(id object, NSString* type, BOOL on, std::
 + (void)load {
   using namespace nacre_bridge;
   NacreExtendNativeClass(
-      "NSWindow", {},
+      "NSWindow",
       {
+          {"firstResponder", Window_firstResponder_Get, nullptr, nullptr},
+      },
+      {
+          {"makeFirstResponder", Window_makeFirstResponder, nullptr},
           {"setFrame", Window_setFrame, nullptr},
           {"makeKeyAndOrderFront", Window_makeKeyAndOrderFront, nullptr},
           {"orderFront", Window_orderFront, nullptr},

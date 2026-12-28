@@ -7,22 +7,38 @@ type NSApplicationActivationPolicy = 'regular' | 'accessory' | 'prohibited';
 type ApplicationEventType =
   | 'applicationdidfinishlaunching'
   | 'applicationshouldterminate'
+  | 'applicationshouldhandlereopen'
   | 'beforeterminate'
   | 'active'
   | 'inactive'
   | 'localechange'
+  | 'openurl'
   | 'error'
   | 'unhandledrejection'
   | 'rejectionhandled';
+
+declare class OpenURLEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<OpenURLEvent, 'url' | 'urls'>>);
+  readonly url: string;
+  readonly urls: readonly string[];
+}
+
+declare class ApplicationReopenEvent extends Event {
+  constructor(type: string, init?: EventInit & Partial<Pick<ApplicationReopenEvent, 'hasVisibleWindows'>>);
+  readonly hasVisibleWindows: boolean;
+}
 
 interface ApplicationEventMap {
   'applicationdidfinishlaunching': Event;
   /** Cancelable via `preventDefault()` (`applicationShouldTerminate:`). */
   'applicationshouldterminate': Event;
+  /** Cancelable via `preventDefault()` (`applicationShouldHandleReopen:hasVisibleWindows:`). */
+  'applicationshouldhandlereopen': ApplicationReopenEvent;
   'beforeterminate': Event;
   'active': Event;
   'inactive': Event;
   'localechange': Event;
+  'openurl': OpenURLEvent;
   'error': ErrorEvent;
   'unhandledrejection': PromiseRejectionEvent;
   'rejectionhandled': PromiseRejectionEvent;

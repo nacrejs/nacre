@@ -1,0 +1,67 @@
+{
+  "classes": ["NSCursor", "NSTrackingArea"],
+  "include": {
+    "NSCursor": [
+      "hotSpot",
+      "push",
+      "set"
+    ],
+    "NSTrackingArea": [
+      "rect",
+      "options"
+    ]
+  },
+  "customCtor": {
+    "NSTrackingArea": "NacreTrackingArea_Ctor"
+  },
+  "events": {
+    "NSTrackingArea": {
+      "types": {
+        "mouseenter": { "dispatch": "async", "eventClass": "NSTrackingAreaEvent" },
+        "mouseexit": { "dispatch": "async", "eventClass": "NSTrackingAreaEvent" },
+        "mousemove": { "dispatch": "async", "eventClass": "NSTrackingAreaEvent" },
+        "cursorupdate": { "dispatch": "async", "eventClass": "NSTrackingAreaEvent" }
+      }
+    }
+  },
+  "eventClasses": {
+    "NSTrackingAreaEvent": {
+      "fields": {
+        "nativeEvent": "NSEvent | null"
+      }
+    }
+  },
+  "extraDts": {
+    "NSCursor": [
+      "static readonly currentCursor: NSCursor;",
+      "static readonly currentSystemCursor: NSCursor | null;",
+      "static readonly arrowCursor: NSCursor;",
+      "static readonly IBeamCursor: NSCursor;",
+      "static readonly IBeamCursorForVerticalLayout: NSCursor;",
+      "static readonly pointingHandCursor: NSCursor;",
+      "static readonly closedHandCursor: NSCursor;",
+      "static readonly openHandCursor: NSCursor;",
+      "static readonly crosshairCursor: NSCursor;",
+      "static readonly disappearingItemCursor: NSCursor;",
+      "static readonly operationNotAllowedCursor: NSCursor;",
+      "static readonly dragLinkCursor: NSCursor;",
+      "static readonly dragCopyCursor: NSCursor;",
+      "static readonly contextualMenuCursor: NSCursor;",
+      "static readonly resizeLeftCursor: NSCursor;",
+      "static readonly resizeRightCursor: NSCursor;",
+      "static readonly resizeLeftRightCursor: NSCursor;",
+      "static readonly resizeUpCursor: NSCursor;",
+      "static readonly resizeDownCursor: NSCursor;",
+      "static readonly resizeUpDownCursor: NSCursor;",
+      "static readonly zoomInCursor: NSCursor;",
+      "static readonly zoomOutCursor: NSCursor;",
+      "static pop(): void;",
+      "static hide(): void;",
+      "static unhide(): void;",
+      "static setHiddenUntilMouseMoves(flag: boolean): void;"
+    ],
+    "NSTrackingArea": [
+      "constructor(rect: CGRectLike, options: { options: readonly NSTrackingAreaOptions[] });"
+    ]
+  }
+}

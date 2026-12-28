@@ -5,6 +5,7 @@ import { stepScreenAndWindow } from './steps/screen-and-window.js';
 import { stepViewAndLayer } from './steps/view-and-layer.js';
 import { stepLayoutAndScroll } from './steps/layout-and-scroll.js';
 import { stepControlsMenuStyle } from './steps/controls-menu-style.js';
+import { stepInputAndGestures } from './steps/input-and-gestures.js';
 
 let showcaseWindow = null;
 
@@ -70,6 +71,7 @@ application.addEventListener('applicationdidfinishlaunching', async () => {
   stepViewAndLayer();
   stepLayoutAndScroll();
   await stepControlsMenuStyle();
+  await stepInputAndGestures();
 
   const { asserts, failed } = assertStats();
   const passed = asserts - failed;

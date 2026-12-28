@@ -82,6 +82,8 @@ static inline bool ReadBridgeCGPointValue(nacre::NativeCall& call, nacre::JsValu
 // ---- AppKit bridge helpers ----
 const char* LayerClassName(CALayer* _Nullable layer);
 const char* AnchorClassName(NSLayoutAnchor* _Nullable anchor);
+const char* GestureRecognizerClassName(NSGestureRecognizer* _Nullable recognizer);
+const char* ResponderClassName(NSResponder* _Nullable responder);
 void InstallAppDelegateHooks(id runtime);
 bool WindowStyleMaskFromNames(const std::vector<std::string>& names,
                               NSWindowStyleMask* out, std::string* bad);

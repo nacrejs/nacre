@@ -47,6 +47,12 @@ declare class NSView extends NSResponder {
   convertPoint(point: CGPointLike, options: { fromView: NSView | null }): CGPoint;
   convertRect(rect: CGRectLike, options: { toView: NSView | null }): CGRect;
   convertRect(rect: CGRectLike, options: { fromView: NSView | null }): CGRect;
+  readonly trackingAreas: readonly NSTrackingArea[];
+  addTrackingArea(trackingArea: NSTrackingArea): void;
+  removeTrackingArea(trackingArea: NSTrackingArea): void;
+  readonly gestureRecognizers: readonly NSGestureRecognizer[];
+  addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
+  removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
 }
 
 declare class NSClipView extends NSView {

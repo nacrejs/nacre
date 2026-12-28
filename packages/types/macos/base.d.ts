@@ -8,6 +8,7 @@ declare class NSResponder extends NSObject {
   protected constructor();
   nextResponder: NSResponder | null;
   readonly acceptsFirstResponder: boolean;
+  menu: NSMenu | null;
   becomeFirstResponder(): boolean;
   resignFirstResponder(): boolean;
 }

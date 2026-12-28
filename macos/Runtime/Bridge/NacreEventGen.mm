@@ -174,6 +174,55 @@ static std::vector<std::string> NamesInEventNSEventModifierFlags(NSEventModifier
   return out;
 }
 
+static NSDictionary<NSString*, NSNumber*>* EventNSEventPhaseMaskMap(void) {
+  static NSDictionary<NSString*, NSNumber*>* result = nil;
+  static dispatch_once_t onceToken;
+  dispatch_once(&onceToken, ^{
+    NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
+    map[@"began"] = @(NSEventPhaseBegan);
+    map[@"stationary"] = @(NSEventPhaseStationary);
+    map[@"changed"] = @(NSEventPhaseChanged);
+    map[@"ended"] = @(NSEventPhaseEnded);
+    map[@"cancelled"] = @(NSEventPhaseCancelled);
+    map[@"mayBegin"] = @(NSEventPhaseMayBegin);
+    result = [map copy];
+  });
+  return result;
+}
+
+static bool EventNSEventPhaseFromNames(const std::vector<std::string>& names, NSEventPhase* out, std::string* bad) {
+  NSEventPhase bits = 0;
+  NSDictionary<NSString*, NSNumber*>* map = EventNSEventPhaseMaskMap();
+  for (const std::string& n : names) {
+    NSNumber* num = map[@(n.c_str())];
+    if (num == nil) { *bad = n; return false; }
+    bits |= (NSEventPhase)[num unsignedIntegerValue];
+  }
+  *out = bits;
+  return true;
+}
+
+static std::string ExpectedForEventNSEventPhase(void) {
+  NSDictionary<NSString*, NSNumber*>* map = EventNSEventPhaseMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  return [[keys componentsJoinedByString:@", "] UTF8String];
+}
+
+static std::vector<std::string> NamesInEventNSEventPhase(NSEventPhase value) {
+  std::vector<std::string> out;
+  NSDictionary<NSString*, NSNumber*>* map = EventNSEventPhaseMaskMap();
+  NSArray<NSString*>* keys = [map.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+    return [map[a] compare:map[b]];
+  }];
+  for (NSString* key in keys) {
+    NSUInteger bit = [map[key] unsignedIntegerValue];
+    if (bit != 0 && (value & bit) == bit) out.push_back(key.UTF8String);
+  }
+  return out;
+}
+
 static void EventNSEvent_type_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "type: no native object is attached" : "type: Illegal invocation"); return; }
@@ -187,6 +236,20 @@ static void EventNSEvent_modifierFlags_Get(nacre::NativeCall& call, void*) {
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "modifierFlags: no native object is attached" : "modifierFlags: Illegal invocation"); return; }
   NSEvent* o = (__bridge NSEvent*)raw;
   call.ReturnStringArray(NamesInEventNSEventModifierFlags(o.modifierFlags));
+}
+
+static void EventNSEvent_timestamp_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "timestamp: no native object is attached" : "timestamp: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.timestamp));
+}
+
+static void EventNSEvent_window_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "window: no native object is attached" : "window: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNative({NacreKeep(o.window), "NSWindow"});
 }
 
 static void EventNSEvent_clickCount_Get(nacre::NativeCall& call, void*) {
@@ -212,6 +275,34 @@ static void EventNSEvent_locationInWindow_Get(nacre::NativeCall& call, void*) {
   call.ReturnStruct("CGPoint", fields, 2);
 }
 
+static void EventNSEvent_deltaX_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "deltaX: no native object is attached" : "deltaX: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.deltaX));
+}
+
+static void EventNSEvent_deltaY_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "deltaY: no native object is attached" : "deltaY: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.deltaY));
+}
+
+static void EventNSEvent_deltaZ_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "deltaZ: no native object is attached" : "deltaZ: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.deltaZ));
+}
+
+static void EventNSEvent_hasPreciseScrollingDeltas_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "hasPreciseScrollingDeltas: no native object is attached" : "hasPreciseScrollingDeltas: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnBool(o.hasPreciseScrollingDeltas);
+}
+
 static void EventNSEvent_scrollingDeltaX_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "scrollingDeltaX: no native object is attached" : "scrollingDeltaX: Illegal invocation"); return; }
@@ -224,6 +315,13 @@ static void EventNSEvent_scrollingDeltaY_Get(nacre::NativeCall& call, void*) {
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "scrollingDeltaY: no native object is attached" : "scrollingDeltaY: Illegal invocation"); return; }
   NSEvent* o = (__bridge NSEvent*)raw;
   call.ReturnNumber(static_cast<double>(o.scrollingDeltaY));
+}
+
+static void EventNSEvent_momentumPhase_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "momentumPhase: no native object is attached" : "momentumPhase: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnStringArray(NamesInEventNSEventPhase(o.momentumPhase));
 }
 
 static void EventNSEvent_characters_Get(nacre::NativeCall& call, void*) {
@@ -249,6 +347,27 @@ static void EventNSEvent_keyCode_Get(nacre::NativeCall& call, void*) {
   call.ReturnInt(static_cast<int64_t>(o.keyCode));
 }
 
+static void EventNSEvent_magnification_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "magnification: no native object is attached" : "magnification: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.magnification));
+}
+
+static void EventNSEvent_rotation_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "rotation: no native object is attached" : "rotation: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnNumber(static_cast<double>(o.rotation));
+}
+
+static void EventNSEvent_phase_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "phase: no native object is attached" : "phase: Illegal invocation"); return; }
+  NSEvent* o = (__bridge NSEvent*)raw;
+  call.ReturnStringArray(NamesInEventNSEventPhase(o.phase));
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreEventGenRegistration : NSObject
@@ -264,14 +383,24 @@ static void EventNSEvent_keyCode_Get(nacre::NativeCall& call, void*) {
     d.unconstructable_hint = "is created by the runtime, not by new";
     d.properties.push_back({"type", EventNSEvent_type_Get, nullptr, nullptr});
     d.properties.push_back({"modifierFlags", EventNSEvent_modifierFlags_Get, nullptr, nullptr});
+    d.properties.push_back({"timestamp", EventNSEvent_timestamp_Get, nullptr, nullptr});
+    d.properties.push_back({"window", EventNSEvent_window_Get, nullptr, nullptr});
     d.properties.push_back({"clickCount", EventNSEvent_clickCount_Get, nullptr, nullptr});
     d.properties.push_back({"buttonNumber", EventNSEvent_buttonNumber_Get, nullptr, nullptr});
     d.properties.push_back({"locationInWindow", EventNSEvent_locationInWindow_Get, nullptr, nullptr});
+    d.properties.push_back({"deltaX", EventNSEvent_deltaX_Get, nullptr, nullptr});
+    d.properties.push_back({"deltaY", EventNSEvent_deltaY_Get, nullptr, nullptr});
+    d.properties.push_back({"deltaZ", EventNSEvent_deltaZ_Get, nullptr, nullptr});
+    d.properties.push_back({"hasPreciseScrollingDeltas", EventNSEvent_hasPreciseScrollingDeltas_Get, nullptr, nullptr});
     d.properties.push_back({"scrollingDeltaX", EventNSEvent_scrollingDeltaX_Get, nullptr, nullptr});
     d.properties.push_back({"scrollingDeltaY", EventNSEvent_scrollingDeltaY_Get, nullptr, nullptr});
+    d.properties.push_back({"momentumPhase", EventNSEvent_momentumPhase_Get, nullptr, nullptr});
     d.properties.push_back({"characters", EventNSEvent_characters_Get, nullptr, nullptr});
     d.properties.push_back({"charactersIgnoringModifiers", EventNSEvent_charactersIgnoringModifiers_Get, nullptr, nullptr});
     d.properties.push_back({"keyCode", EventNSEvent_keyCode_Get, nullptr, nullptr});
+    d.properties.push_back({"magnification", EventNSEvent_magnification_Get, nullptr, nullptr});
+    d.properties.push_back({"rotation", EventNSEvent_rotation_Get, nullptr, nullptr});
+    d.properties.push_back({"phase", EventNSEvent_phase_Get, nullptr, nullptr});
     NacreRegisterNativeClass(std::move(d));
   }
 }

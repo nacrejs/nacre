@@ -7,7 +7,7 @@ Nacre macOS exposes shared Web standards alongside the AppKit, Foundation, Quart
 | Name | Description |
 | --- | --- |
 | `application` / `Application` | App singleton exposing `info`, `bundleIdentifier`, `version`, `build`, `isActive`, `layoutDirection`, `activationPolicy`, `terminatesAfterLastWindowClosed`, `mainMenu`, `windows`, `keyWindow`, `mainWindow`, `fileSystem`, `storage`, `activate()`, `hide()`, `unhide()`, `terminate()`, `openURL(url)`, and `nativeModules`. |
-| `application` events | `applicationdidfinishlaunching`, `applicationshouldterminate` (cancelable via `preventDefault()`), `beforeterminate`, `active`, `inactive`, `localechange`, `error`, `unhandledrejection`, `rejectionhandled`. |
+| `application` events | `applicationdidfinishlaunching`, `applicationshouldterminate` (cancelable via `preventDefault()`), `applicationshouldhandlereopen` (cancelable via `preventDefault()`, `ApplicationReopenEvent`), `openurl` (`OpenURLEvent`), `beforeterminate`, `active`, `inactive`, `localechange`, `error`, `unhandledrejection`, `rejectionhandled`. |
 | `FileSystem` | `documents`, `caches`, `applicationSupport`, `temporary`, and `assets` directory constants plus async file operations. |
 | `NSError` | System error object (not constructible with `new`) carrying `name`, `domain`, and `code`. |
 
@@ -15,8 +15,10 @@ Nacre macOS exposes shared Web standards alongside the AppKit, Foundation, Quart
 
 | Category | Classes |
 | --- | --- |
-| Base & Events | `NSObject`, `NSResponder`, `NSEvent` |
-| Screen & Window | `NSScreen`, `NSWindow` (events: `windowdidresize`, `windowdidmove`, `windowdidbecomekey`, `windowdidresignkey`, `windowwillclose`, and cancelable `windowshouldclose`) |
+| Base & Events | `NSObject`, `NSResponder` (`menu`, `acceptsFirstResponder`), `NSEvent` (`addLocalMonitorForEventsMatchingMask` / `removeMonitor`, `mouseLocation`) |
+| Cursors & Tracking | `NSCursor`, `NSTrackingArea` (`mouseenter`, `mouseexit`, `mousemove`, `cursorupdate` events) |
+| Gestures | `NSGestureRecognizer`, `NSClickGestureRecognizer`, `NSPressGestureRecognizer`, `NSPanGestureRecognizer`, `NSMagnificationGestureRecognizer`, `NSRotationGestureRecognizer` |
+| Screen & Window | `NSScreen`, `NSWindow` (`firstResponder`, `makeFirstResponder`, `acceptsMouseMovedEvents`, plus `windowdidresize`, `windowdidmove`, `windowdidbecomekey`, `windowdidresignkey`, `windowwillclose`, and cancelable `windowshouldclose`) |
 | Views & Layers | `NSView`, `NSClipView`, `CALayer` |
 | Layout & Scroll | `NSLayoutGuide`, `NSLayoutAnchor`, `NSLayoutXAxisAnchor`, `NSLayoutYAxisAnchor`, `NSLayoutDimension`, `NSLayoutConstraint`, `NSStackView`, `NSScrollView` |
 | Controls & Style | `NSControl`, `NSButton` (`action` event), `NSTextField` (`action`, `change`, `end` events), `NSColor`, `NSFont` |

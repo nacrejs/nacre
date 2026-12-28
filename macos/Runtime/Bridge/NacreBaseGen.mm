@@ -27,6 +27,24 @@ static void BaseNSResponder_acceptsFirstResponder_Get(nacre::NativeCall& call, v
   call.ReturnBool(o.acceptsFirstResponder);
 }
 
+static void BaseNSResponder_menu_Get(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "menu: no native object is attached" : "menu: Illegal invocation"); return; }
+  NSResponder* o = (__bridge NSResponder*)raw;
+  call.ReturnOwnedNative("menu", {NacreKeep(o.menu), "NSMenu"});
+}
+
+static void BaseNSResponder_menu_Set(nacre::NativeCall& call, void*) {
+  auto* raw = call.SelfPtr();
+  if (!raw) { call.ThrowTypeError(call.IsInstance() ? "menu: no native object is attached" : "menu: Illegal invocation"); return; }
+  NSResponder* o = (__bridge NSResponder*)raw;
+  void* val_ptr = nullptr;
+  if (!call.AsNativeSetter(0, "NSMenu", true, "menu", &val_ptr)) return;
+  NSMenu* val = (__bridge NSMenu*)val_ptr;
+  o.menu = val;
+  call.Own("menu", call.Arg(0));
+}
+
 static void BaseNSResponder_becomeFirstResponder(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "becomeFirstResponder: no native object is attached" : "becomeFirstResponder: Illegal invocation"); return; }
@@ -56,6 +74,7 @@ static void BaseNSResponder_resignFirstResponder(nacre::NativeCall& call, void*)
     d.unconstructable_hint = "cannot be constructed";
     d.properties.push_back({"nextResponder", BaseNSResponder_nextResponder_Get, BaseNSResponder_nextResponder_Set, nullptr});
     d.properties.push_back({"acceptsFirstResponder", BaseNSResponder_acceptsFirstResponder_Get, nullptr, nullptr});
+    d.properties.push_back({"menu", BaseNSResponder_menu_Get, BaseNSResponder_menu_Set, nullptr});
     d.methods.push_back({"becomeFirstResponder", BaseNSResponder_becomeFirstResponder, nullptr});
     d.methods.push_back({"resignFirstResponder", BaseNSResponder_resignFirstResponder, nullptr});
     NacreRegisterNativeClass(std::move(d));

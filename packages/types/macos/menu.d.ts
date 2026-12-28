@@ -13,6 +13,8 @@ declare class NSMenu extends NSObject {
   performActionForItemAtIndex(index: number): void;
   constructor(title?: string);
   readonly items: readonly NSMenuItem[];
+  static popUpContextMenu(menu: NSMenu, options: { withEvent: NSEvent; forView: NSView }): void;
+  popUpMenuPositioningItem(item: NSMenuItem | null, options: { atLocation: CGPointLike; inView: NSView | null }): boolean;
 }
 
 declare class NSMenuItem extends NSObject {

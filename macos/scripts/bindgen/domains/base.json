@@ -5,7 +5,8 @@
       "becomeFirstResponder",
       "resignFirstResponder",
       "acceptsFirstResponder",
-      "nextResponder"
+      "nextResponder",
+      "menu"
     ]
   },
   "preambleDts": [

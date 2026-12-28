@@ -34,7 +34,9 @@
   "extraDts": {
     "NSMenu": [
       "constructor(title?: string);",
-      "readonly items: readonly NSMenuItem[];"
+      "readonly items: readonly NSMenuItem[];",
+      "static popUpContextMenu(menu: NSMenu, options: { withEvent: NSEvent; forView: NSView }): void;",
+      "popUpMenuPositioningItem(item: NSMenuItem | null, options: { atLocation: CGPointLike; inView: NSView | null }): boolean;"
     ],
     "NSMenuItem": [
       "constructor(title?: string, keyEquivalent?: string);"

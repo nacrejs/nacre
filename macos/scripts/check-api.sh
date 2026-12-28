@@ -186,7 +186,7 @@ if not notif_map:
     fail('ApplicationEvents', 'notification map not found in NacreRuntime.mm')
 else:
     ev_runtime = set(re.findall(r':\s*\@"([a-z]+)"', notif_map.group(1)))
-    ev_runtime.update({'applicationshouldterminate', 'error', 'unhandledrejection', 'rejectionhandled'})
+    ev_runtime.update({'applicationshouldterminate', 'applicationshouldhandlereopen', 'openurl', 'error', 'unhandledrejection', 'rejectionhandled'})
     ev_dts_block = re.search(r'interface ApplicationEventMap \{(.*?)\}', dts_text, re.S)
     if not ev_dts_block:
         fail('ApplicationEvents', 'ApplicationEventMap not found in application.d.ts')

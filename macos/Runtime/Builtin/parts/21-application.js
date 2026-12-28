@@ -3,9 +3,11 @@
   'use strict';
 
   const {
+    ApplicationReopenEvent,
     ErrorEvent,
     Event,
     EventTarget,
+    OpenURLEvent,
     PromiseRejectionEvent,
     dispatchEventOn,
     internalEventHandlers,
@@ -124,6 +126,22 @@
 
   internalEventHandlers.set('@shouldterminate', function () {
     const event = new Event('applicationshouldterminate', { cancelable: true });
+    return !dispatchEventOn(application, event);
+  });
+
+  internalEventHandlers.set('@openurls', function (wrapper, payload) {
+    const urls = payload && Array.isArray(payload.urls) ? payload.urls : [];
+    const url = payload && typeof payload.url === 'string' ? payload.url : (urls[0] || '');
+    dispatchEventOn(application, new OpenURLEvent('openurl', { url, urls }));
+    return false;
+  });
+
+  internalEventHandlers.set('@reopen', function (wrapper, payload) {
+    const hasVisibleWindows = Boolean(payload && payload.hasVisibleWindows);
+    const event = new ApplicationReopenEvent('applicationshouldhandlereopen', {
+      hasVisibleWindows,
+      cancelable: true,
+    });
     return !dispatchEventOn(application, event);
   });
 
