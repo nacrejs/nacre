@@ -6,6 +6,23 @@
 
   defineEventClass('CAAnimationEvent', Event, { finished: ['boolean', false] });
   defineEventClass('CADisplayLinkEvent', Event, { frame: ['any', null] });
+  defineEventClass('WKScriptMessageEvent', Event, {
+    name: ['string', ''],
+    body: ['any', null],
+    webView: ['WKWebView?', null],
+    isMainFrame: ['boolean', true],
+  });
+  defineEventClass('WKNavigationActionEvent', Event, {
+    url: ['string', ''],
+    isMainFrame: ['boolean', true],
+    navigationType: ['string', 'other'],
+  });
+  defineEventClass('WKNavigationCommitEvent', Event, { statusCode: ['number', -1] });
+  defineEventClass('WKNavigationFailEvent', Event, {
+    errorCode: ['number', 0],
+    errorDescription: ['string', ''],
+    url: ['string', ''],
+  });
   defineEventClass('NSTrackingAreaEvent', Event, { nativeEvent: ['NSEvent?', null] });
 
   const NSGestureRecognizerEvent = defineEventClass('NSGestureRecognizerEvent', Event, {

@@ -10,6 +10,7 @@ import { stepMediaAppearancePasteboard } from './steps/media-appearance-pasteboa
 import { stepAttributedTextView } from './steps/attributed-textview.js';
 import { stepDesktopPanelsWorkspace } from './steps/desktop-panels-workspace.js';
 import { stepGraphicsAndAnimation } from './steps/graphics-animation.js';
+import { stepSplitTableWeb } from './steps/split-table-web.js';
 
 let showcaseWindow = null;
 
@@ -80,6 +81,7 @@ application.addEventListener('applicationdidfinishlaunching', async () => {
   await stepAttributedTextView();
   await stepDesktopPanelsWorkspace();
   await stepGraphicsAndAnimation();
+  await stepSplitTableWeb();
 
   const { asserts, failed } = assertStats();
   const passed = asserts - failed;

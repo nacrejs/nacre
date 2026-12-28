@@ -38,6 +38,8 @@
     "CAPropertyAnimation"
   ],
   "nonConstructable": [
+    "WKHTTPCookieStore",
+    "WKWebsiteDataStore",
     "CAMediaTimingFunction",
     "CAAnimation",
     "CAPropertyAnimation",

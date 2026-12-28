@@ -54,7 +54,7 @@ for m in re.finditer(r'declare class (\w+)(?:\s+extends\s+\w+)?\s*\{(.*?)^\}', d
             s = s[len('readonly '):].strip()
         elif s.startswith(('get ', 'set ')):
             s = s[4:].strip()
-        mm_id = re.match(r'^(\w+)\s*[:(]', s)
+        mm_id = re.match(r'^(\w+)\s*(?:<[^>]+>)?\s*[:(]', s)
         if not mm_id:
             continue
         name = mm_id.group(1)
@@ -87,17 +87,20 @@ for m in re.finditer(r'nacre::NativeClassDef d;\s*(.*?)NacreRegisterNativeClass\
     rec = ensure_cls(nm.group(1))
     for pat in (r'd\.properties\.push_back\(\{"([^"]+)"', r'd\.methods\.push_back\(\{"([^"]+)"'):
         for item in re.findall(pat, blk):
-            rec['instance'].add(item)
+            if not item.startswith('__'):
+                rec['instance'].add(item)
     for pat in (r'd\.static_properties\.push_back\(\{"([^"]+)"', r'd\.static_methods\.push_back\(\{"([^"]+)"'):
         for item in re.findall(pat, blk):
-            rec['static'].add(item)
+            if not item.startswith('__'):
+                rec['static'].add(item)
     for field, bucket in (('properties', 'instance'), ('methods', 'instance'),
                           ('static_properties', 'static'), ('static_methods', 'static')):
         fm = re.search(rf'd\.{field}\s*=\s*\{{', blk)
         if fm:
             sub = braced_block(blk, fm.end())
             for item in re.findall(r'\{\s*"([^"]+)"', sub):
-                rec[bucket].add(item)
+                if not item.startswith('__'):
+                    rec[bucket].add(item)
 
 # Parse NacreExtendNativeClass("Cls", props, methods, [staticProps, staticMethods])
 def parse_arglist(text, start):
@@ -146,7 +149,8 @@ for m in re.finditer(r'NacreExtendNativeClass\s*\(', mm_text):
     for idx, bucket in ((1, 'instance'), (2, 'instance'), (3, 'static'), (4, 'static')):
         if idx < len(args):
             for item in re.findall(r'\{\s*"([^"]+)"', args[idx]):
-                rec[bucket].add(item)
+                if not item.startswith('__'):
+                    rec[bucket].add(item)
 
 for cls, rec in sorted(native_classes.items()):
     if cls not in dts_classes:

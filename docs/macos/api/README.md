@@ -22,7 +22,9 @@ Nacre macOS 暴露核心 Web 标准以及以下 AppKit / Foundation / QuartzCore
 | 系统面板、状态栏与工作区 | `UTType`、`NSSavePanel`、`NSOpenPanel`、`NSStatusBar`、`NSStatusItem`、`NSStatusBarButton`、`NSWorkspace`（`willsleep`、`didwake`、`screensdidsleep`、`screensdidwake`、`sessiondidbecomeactive`、`sessiondidresignactive`、`accessibilitydisplayoptionsdidchange` 事件） |
 | 视图与图层 | `NSView`、`NSClipView`、`CALayer`、`CAShapeLayer`、`CAGradientLayer`、`CATextLayer`、`NSBezierPath` |
 | 动画与帧同步 | `CAMediaTimingFunction`、`CAAnimation`、`CAPropertyAnimation`、`CABasicAnimation`、`CASpringAnimation`、`CAKeyframeAnimation`、`CAAnimationGroup`、`CATransaction`、`NSAnimationContext`（及 `animator()`）、`CADisplayLink`、`NSRunLoop`、`requestAnimationFrame` / `cancelAnimationFrame` |
-| 布局与滚动 | `NSLayoutGuide`、`NSLayoutAnchor`、`NSLayoutXAxisAnchor`、`NSLayoutYAxisAnchor`、`NSLayoutDimension`、`NSLayoutConstraint`、`NSStackView`、`NSScrollView` |
+| 布局与滚动 | `NSLayoutGuide`、`NSLayoutAnchor`、`NSLayoutXAxisAnchor`、`NSLayoutYAxisAnchor`、`NSLayoutDimension`、`NSLayoutConstraint`、`NSStackView`、`NSScrollView`、`NSSplitView`（`willresizesubviews`、`didresizesubviews` 事件） |
+| 表格与树形列表 | `NSTableColumn`、`NSTableRowView`、`NSTableView`（`selectionchange`、`selectionchanging`、`columnmove`、`columnresize` 事件）、`NSOutlineView`（`itemwillexpand`、`itemdidexpand`、`itemwillcollapse`、`itemdidcollapse` 事件） |
+| 网页与会话存储 | `WKWebView`（`beforenavigate`、`start`、`commit`、`finish`、`fail`、`terminate`、`createwebview`、`titlechange` 事件）、`WKWebViewConfiguration`、`WKUserContentController`（`scriptmessage` 事件）、`WKUserScript`、`WKWebpagePreferences`、`WKWebsiteDataStore`、`WKHTTPCookieStore`（`change` 事件）、`NSHTTPCookie` |
 | 控件与样式 | `NSControl`、`NSButton`（`action` 事件）、`NSTextField`（`action`、`change`、`end` 事件）、`NSImage`、`NSImageView`、`NSColor`、`NSColorSpace`、`NSFont`、`NSAppearance` |
 | 富文本与编辑器 | `NSAttributedString`、`NSMutableAttributedString`、`NSParagraphStyle`、`NSMutableParagraphStyle`、`NSShadow`、`NSText`、`NSTextView`（`change`、`didbeginediting`、`didendediting`、`selectionchange` 事件） |
 | 菜单、剪贴板与存储 | `NSMenu`、`NSMenuItem`（`action` 事件）、`NSPasteboard`、`NSUserDefaults`（`change` 事件） |

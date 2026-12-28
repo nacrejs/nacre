@@ -54,6 +54,7 @@ targets:
       - sdk: CryptoKit.framework
       - sdk: Network.framework
       - sdk: UniformTypeIdentifiers.framework
+      - sdk: WebKit.framework
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nacre.runtime

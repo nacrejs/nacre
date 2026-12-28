@@ -250,6 +250,23 @@ static void View_animator(nacre::NativeCall& call, void*) {
   call.ReturnNative({NacreKeep([view animator]), ResponderClassName(view)});
 }
 
+static void View_identifier_Get(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "identifier");
+  if (!raw) return;
+  NSUserInterfaceItemIdentifier ident = ((__bridge NSView*)raw).identifier;
+  if (ident == nil) call.ReturnNull();
+  else call.ReturnUtf16(Utf16FromNSString(ident));
+}
+
+static void View_identifier_Set(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "identifier");
+  if (!raw) return;
+  bool isNull = false;
+  std::u16string u16;
+  if (!call.AsUtf16OrNull(0, &isNull, &u16)) return;
+  ((__bridge NSView*)raw).identifier = isNull ? nil : NSStringFromUtf16(u16);
+}
+
 }  // namespace nacre_bridge
 
 @interface NacreViewBridgeRegistration : NSObject
@@ -260,6 +277,7 @@ static void View_animator(nacre::NativeCall& call, void*) {
   NacreExtendNativeClass(
       "NSView",
       {
+          {"identifier", View_identifier_Get, View_identifier_Set, nullptr},
           {"subviews", View_subviews_Get, nullptr, nullptr},
           {"layoutGuides", View_layoutGuides_Get, nullptr, nullptr},
           {"trackingAreas", View_trackingAreas_Get, nullptr, nullptr},

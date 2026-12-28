@@ -273,6 +273,12 @@ const char* ResponderClassName(NSResponder* responder) {
   if ([responder isKindOfClass:NSStackView.class]) return "NSStackView";
   if ([responder isKindOfClass:NSScrollView.class]) return "NSScrollView";
   if ([responder isKindOfClass:NSClipView.class]) return "NSClipView";
+  if ([responder isKindOfClass:NSSplitView.class]) return "NSSplitView";
+  if ([responder isKindOfClass:NSOutlineView.class]) return "NSOutlineView";
+  if ([responder isKindOfClass:NSTableView.class]) return "NSTableView";
+  if ([responder isKindOfClass:NSTableRowView.class]) return "NSTableRowView";
+  Class wkCls = NSClassFromString(@"WKWebView");
+  if (wkCls != Nil && [responder isKindOfClass:wkCls]) return "WKWebView";
   if ([responder isKindOfClass:NSView.class]) return "NSView";
   return "NSResponder";
 }

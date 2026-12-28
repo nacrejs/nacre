@@ -1,0 +1,201 @@
+{
+  "classes": [
+    "NSSplitView",
+    "NSTableColumn",
+    "NSTableRowView",
+    "NSTableView",
+    "NSOutlineView"
+  ],
+  "include": {
+    "NSSplitView": [
+      "isVertical",
+      "dividerStyle",
+      "arrangesAllSubviews",
+      "dividerColor",
+      "dividerThickness",
+      "adjustSubviews",
+      "isSubviewCollapsed",
+      "minPossiblePositionOfDividerAtIndex",
+      "maxPossiblePositionOfDividerAtIndex"
+    ],
+    "NSTableColumn": [
+      "width",
+      "minWidth",
+      "maxWidth",
+      "title",
+      "isEditable",
+      "headerToolTip",
+      "isHidden",
+      "resizingMask",
+      "tableView",
+      "sizeToFit"
+    ],
+    "NSTableRowView": [
+      "selectionHighlightStyle",
+      "isEmphasized",
+      "isGroupRowStyle",
+      "isSelected",
+      "backgroundColor",
+      "numberOfColumns"
+    ],
+    "NSTableView": [
+      "allowsColumnReordering",
+      "allowsColumnResizing",
+      "columnAutoresizingStyle",
+      "gridStyleMask",
+      "intercellSpacing",
+      "usesAlternatingRowBackgroundColors",
+      "backgroundColor",
+      "gridColor",
+      "rowSizeStyle",
+      "effectiveRowSizeStyle",
+      "rowHeight",
+      "style",
+      "effectiveStyle",
+      "selectionHighlightStyle",
+      "numberOfColumns",
+      "numberOfRows",
+      "editedColumn",
+      "editedRow",
+      "clickedColumn",
+      "clickedRow",
+      "allowsMultipleSelection",
+      "allowsEmptySelection",
+      "allowsColumnSelection",
+      "selectedColumn",
+      "selectedRow",
+      "numberOfSelectedColumns",
+      "numberOfSelectedRows",
+      "addTableColumn",
+      "removeTableColumn",
+      "tile",
+      "sizeToFit",
+      "sizeLastColumnToFit",
+      "scrollRowToVisible",
+      "scrollColumnToVisible",
+      "reloadData",
+      "noteNumberOfRowsChanged",
+      "deselectColumn",
+      "deselectRow",
+      "isColumnSelected",
+      "isRowSelected",
+      "rectOfColumn",
+      "rectOfRow",
+      "columnAtPoint"
+    ],
+    "NSOutlineView": [
+      "outlineTableColumn",
+      "indentationPerLevel",
+      "indentationMarkerFollowsCell",
+      "autoresizesOutlineColumn",
+      "autosaveExpandedItems"
+    ]
+  },
+  "customCtor": {
+    "NSSplitView": "NacreTable_NSSplitView_Ctor",
+    "NSTableColumn": "NacreTable_NSTableColumn_Ctor",
+    "NSTableRowView": "NacreTable_NSTableRowView_Ctor",
+    "NSTableView": "NacreTable_NSTableView_Ctor",
+    "NSOutlineView": "NacreTable_NSOutlineView_Ctor"
+  },
+  "preambleDts": [
+    "interface NSTableViewDataSource {",
+    "  numberOfRows(tableView: NSTableView): number;",
+    "  viewForColumn(tableView: NSTableView, tableColumn: NSTableColumn | null, row: number): NSView | null;",
+    "  rowView?(tableView: NSTableView, row: number): NSTableRowView | null;",
+    "  heightOfRow?(tableView: NSTableView, row: number): number;",
+    "  isGroupRow?(tableView: NSTableView, row: number): boolean;",
+    "  shouldSelectRow?(tableView: NSTableView, row: number): boolean;",
+    "}",
+    "",
+    "interface NSOutlineViewDataSource<T = any> {",
+    "  numberOfChildrenOfItem(outlineView: NSOutlineView, item: T | null): number;",
+    "  childOfItem(outlineView: NSOutlineView, index: number, item: T | null): T;",
+    "  isItemExpandable(outlineView: NSOutlineView, item: T): boolean;",
+    "  viewForColumn(outlineView: NSOutlineView, tableColumn: NSTableColumn | null, item: T): NSView | null;",
+    "  rowView?(outlineView: NSOutlineView, item: T): NSTableRowView | null;",
+    "  heightOfRowByItem?(outlineView: NSOutlineView, item: T): number;",
+    "  isGroupItem?(outlineView: NSOutlineView, item: T): boolean;",
+    "  shouldExpandItem?(outlineView: NSOutlineView, item: T): boolean;",
+    "  shouldCollapseItem?(outlineView: NSOutlineView, item: T): boolean;",
+    "}"
+  ],
+  "events": {
+    "NSSplitView": {
+      "typeAlias": "NSSplitViewEventType",
+      "types": {
+        "willresizesubviews": { "dispatch": "async" },
+        "didresizesubviews": { "dispatch": "async" }
+      }
+    },
+    "NSTableView": {
+      "extends": "NSControlEventMap",
+      "typeAlias": "NSTableViewEventType",
+      "types": {
+        "selectionchange": { "dispatch": "async" },
+        "selectionchanging": { "dispatch": "async" },
+        "columnmove": { "dispatch": "async" },
+        "columnresize": { "dispatch": "async" }
+      }
+    },
+    "NSOutlineView": {
+      "extends": "NSTableViewEventMap",
+      "typeAlias": "NSOutlineViewEventType",
+      "types": {
+        "itemwillexpand": { "dispatch": "async" },
+        "itemdidexpand": { "dispatch": "async" },
+        "itemwillcollapse": { "dispatch": "async" },
+        "itemdidcollapse": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSSplitView": [
+      "constructor(frame?: CGRectLike);",
+      "autosaveName: string | null;",
+      "readonly arrangedSubviews: readonly NSView[];",
+      "addArrangedSubview(view: NSView): void;",
+      "insertArrangedSubview(view: NSView, options: { atIndex: number }): void;",
+      "removeArrangedSubview(view: NSView): void;",
+      "setPosition(position: number, options: { ofDividerAtIndex: number }): void;",
+      "holdingPriorityForSubviewAtIndex(subviewIndex: number): number;",
+      "setHoldingPriority(priority: number, options: { forSubviewAtIndex: number }): void;"
+    ],
+    "NSTableColumn": [
+      "constructor(identifier: string);",
+      "identifier: string;"
+    ],
+    "NSTableRowView": [
+      "constructor(frame?: CGRectLike);"
+    ],
+    "NSTableView": [
+      "constructor(frame?: CGRectLike);",
+      "headerView: NSView | null;",
+      "readonly tableColumns: readonly NSTableColumn[];",
+      "readonly selectedRows: readonly number[];",
+      "readonly selectedColumns: readonly number[];",
+      "tableColumnWithIdentifier(identifier: string): NSTableColumn | null;",
+      "moveColumn(columnIndex: number, options: { toColumn: number }): void;",
+      "makeViewWithIdentifier(identifier: string): NSView | null;",
+      "selectRowIndexes(indexes: readonly number[], options: { byExtendingSelection: boolean }): void;",
+      "deselectAll(sender?: NSObject | null): void;",
+      "reloadDataForRowIndexes(rowIndexes: readonly number[], options: { columnIndexes: readonly number[] }): void;",
+      "noteHeightOfRowsWithIndexesChanged(rowIndexes: readonly number[]): void;",
+      "setDataSource(dataSource: NSTableViewDataSource | null): void;"
+    ],
+    "NSOutlineView": [
+      "constructor(frame?: CGRectLike);",
+      "expandItem(item: unknown, options?: { expandChildren?: boolean }): void;",
+      "collapseItem(item: unknown, options?: { collapseChildren?: boolean }): void;",
+      "reloadItem(item: unknown, options?: { reloadChildren?: boolean }): void;",
+      "isItemExpanded(item: unknown): boolean;",
+      "parentForItem(item: unknown): unknown;",
+      "childIndexForItem(item: unknown): number;",
+      "itemAtRow(row: number): unknown;",
+      "rowForItem(item: unknown): number;",
+      "levelForItem(item: unknown): number;",
+      "levelForRow(row: number): number;",
+      "setOutlineDataSource<T = any>(dataSource: NSOutlineViewDataSource<T> | null): void;"
+    ]
+  }
+}

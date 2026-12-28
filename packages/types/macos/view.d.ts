@@ -55,6 +55,7 @@ declare class NSView extends NSResponder {
   readonly gestureRecognizers: readonly NSGestureRecognizer[];
   addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
   removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;
+  identifier: string | null;
   displayLink(): CADisplayLink;
   animator(): this;
 }
