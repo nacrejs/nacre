@@ -6,6 +6,8 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
+import android.app.NotificationManager
+import android.location.LocationManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AnticipateInterpolator
@@ -152,6 +154,8 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         StrikethroughSpan::class.java to "StrikethroughSpan",
         TypefaceSpan::class.java to "TypefaceSpan",
         NacreClickableSpan::class.java to "ClickableSpan",
+        NotificationManager::class.java to "NotificationManager",
+        LocationManager::class.java to "LocationManager",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
@@ -164,6 +168,8 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         target is Application && name == "@clipboardManager" -> host.clipboard?.manager
         target is Application && name == "@contentResolver" -> host.app.contentResolver
         target is Application && name == "nativeModules" -> host.nativeModules?.getHub()
+        target is Application && name == "notificationManager" -> host.notifications?.manager
+        target is Application && name == "locationManager" -> host.location?.manager
         else -> NOT_MINE
     }
 
@@ -268,6 +274,15 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
                 } else {
                     sh.share(act, optsJson, callId)
                 }
+                return true
+            }
+            "@getCurrentLocation" -> {
+                val loc = host.location ?: return false
+                val provider = args.getOrNull(0) as? String ?: ""
+                val quality = args.getOrNull(1) as? String
+                val duration = (args.getOrNull(2) as? Number)?.toLong() ?: 0L
+                val token = (args.getOrNull(3) as? Number)?.toInt() ?: 0
+                loc.getCurrentLocation(provider, quality, duration, token, callId)
                 return true
             }
         }

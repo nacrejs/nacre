@@ -12,11 +12,13 @@ import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
+import android.app.NotificationManager
 import android.content.ClipboardManager
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Typeface
 import android.graphics.drawable.AnimatedImageDrawable
+import android.location.LocationManager
 import android.text.SpannableStringBuilder
 import android.widget.EditText
 import android.widget.TextView
@@ -228,6 +230,8 @@ internal class NativeBridge(
     private val shareService = ShareService(app, settle)
     private val nativeModulesService = NativeModulesService(app, settle, emitter)
     private val autofillService = AutofillService()
+    private val notificationService = NotificationServices(app, emitter)
+    private val locationService = LocationServices(app, settle, emitter)
 
     private val domainHost = DomainHost(
         app = app,
@@ -243,6 +247,8 @@ internal class NativeBridge(
         contentResolver = contentResolverService,
         share = shareService,
         nativeModules = nativeModulesService,
+        notifications = notificationService,
+        location = locationService,
         lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
@@ -502,6 +508,7 @@ internal class NativeBridge(
         val target = obj(id) ?: return
         for (d in domainsFor(target)) if (d.subscribe(target, type, on)) return
         if (target is Application && appLifecycle.subscribeApp(type, on)) return
+        if (target is Application && notificationService.subscribe(target, type, on)) return
         if (target is Application && type == "animatordurationscalechange") {
             animatorBridge.subscribeDurationScale(on)
             return
@@ -516,6 +523,8 @@ internal class NativeBridge(
         if (target is NacreConnectivityManager && connectivityBridge.subscribe(type, on)) return
         if (target is SharedPreferences && storageBridge.subscribe(type, on)) return
         if (target is ClipboardManager && clipboardBridge.subscribe(type, on)) return
+        if (target is NotificationManager && notificationService.subscribe(target, type, on)) return
+        if (target is LocationManager && locationService.subscribe(type, on)) return
         viewEvents.subscribe(target, type, on)
     }
 
@@ -1213,6 +1222,55 @@ internal class NativeBridge(
         autofillService.requestAutofill(mgr, v)
     }
 
+    fun notificationAreEnabled(): Boolean = notificationService.areNotificationsEnabled()
+
+    fun notificationChannelsJson(): String = notificationService.notificationChannelsJson()
+
+    fun notificationGetChannelJson(id: String): String = notificationService.getNotificationChannelJson(id)
+
+    fun notificationCreateChannel(specJson: String) = notificationService.createNotificationChannel(specJson)
+
+    fun notificationDeleteChannel(id: String) = notificationService.deleteNotificationChannel(id)
+
+    fun notificationActiveNotificationsJson(): String = notificationService.activeNotificationsJson()
+
+    fun notificationNotifyJson(id: Int, tag: String?, specJson: String, bitmapIds: LongArray): String {
+        val bitmaps = Array(bitmapIds.size) { i -> obj(bitmapIds[i]) as? Bitmap }
+        return notificationService.notifyJson(id, tag, specJson, bitmaps)
+    }
+
+    fun notificationCancel(id: Int, tag: String?) = notificationService.cancel(id, tag)
+
+    fun notificationCancelAll() = notificationService.cancelAll()
+
+    fun locationMonotonicNowMs(): Double = locationService.monotonicNowMs()
+
+    fun locationIsEnabled(): Boolean = locationService.manager.isLocationEnabled
+
+    fun locationProvidersJson(enabledOnly: Boolean): String = locationService.providersJson(enabledOnly)
+
+    fun locationHasProvider(provider: String): Boolean {
+        if (Build.VERSION.SDK_INT < 31) return false
+        return locationService.manager.hasProvider(provider)
+    }
+
+    fun locationIsProviderEnabled(provider: String): Boolean {
+        if (provider.isEmpty()) throw NacreTypeError("isProviderEnabled: the provider name is empty")
+        if (provider !in locationService.manager.allProviders) {
+            throw NacreTypeError("isProviderEnabled: there is no provider named \"$provider\"")
+        }
+        return locationService.manager.isProviderEnabled(provider)
+    }
+
+    fun locationLastKnownJson(provider: String): String = locationService.getLastKnownLocationJson(provider)
+
+    fun locationRequestUpdatesJson(provider: String, requestJson: String): String =
+        locationService.requestLocationUpdatesJson(provider, requestJson)
+
+    fun locationRemoveUpdates(provider: String) = locationService.removeUpdates(provider)
+
+    fun locationCancelCurrent(token: Int) = locationService.cancelCurrentLocation(token)
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1225,6 +1283,8 @@ internal class NativeBridge(
         receiveContentService.close()
         shareService.close()
         nativeModulesService.close()
+        notificationService.close()
+        locationService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

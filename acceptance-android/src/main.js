@@ -37,6 +37,7 @@ import { stepListExtras } from './steps/list-extras.js';
 import { stepTextExtras } from './steps/text-extras.js';
 import { stepContentShare } from './steps/content-share.js';
 import { stepModulesAutofill, watchNativeModules } from './steps/modules-autofill.js';
+import { stepNotificationsLocation } from './steps/notifications-location.js';
 import { stepStorage } from './steps/storage.js';
 import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
@@ -130,6 +131,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepScreenshot', () => stepScreenshot(ctx));
   await runAsync('stepWindow', () => stepWindow(ctx));
   await runAsync('stepPermissions', () => stepPermissions(ctx));
+  await runAsync('stepNotificationsLocation', () => stepNotificationsLocation(ctx));
   await runAsync('stepFileSystem', () => stepFileSystem(ctx));
   await runAsync('stepKeyStore', () => stepKeyStore(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));

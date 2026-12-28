@@ -28,6 +28,7 @@
 #include "NacreTextHelpers.h"
 #include "NacreContentShareHelpers.h"
 #include "NacreAutofillHelpers.h"
+#include "NacreNotificationLocationHelpers.h"
 #include "UrlParts.h"
 
 namespace {
@@ -971,6 +972,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterTextHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterContentShareHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterAutofillHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterNotificationLocationHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

@@ -260,6 +260,14 @@
       ctx.onOpenURLNotice(wrapper, payload && payload.url);
       return false;
     }
+    if (type === '@notificationclick' && typeof ctx.onNotificationClick === 'function') {
+      ctx.onNotificationClick(wrapper, payload);
+      return false;
+    }
+    if (type === '@locationchange' && typeof ctx.onLocationChange === 'function') {
+      ctx.onLocationChange(wrapper, payload);
+      return false;
+    }
     if (rebuilt && !alwaysEmitted.has(wrapper.constructor.name)) {
       console.warn('[Nacre] ' + wrapper.constructor.name + ' fired "' + type +
                    '" after its JS wrapper was collected; its listeners are gone ' +
