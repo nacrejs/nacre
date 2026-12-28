@@ -28,6 +28,7 @@ import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.WindowInsets
+import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -233,6 +234,8 @@ internal class NativeBridge(
     private val notificationService = NotificationServices(app, emitter)
     private val locationService = LocationServices(app, settle, emitter)
     private val mediaService = MediaServices(app, settle)
+    private val accessibilityService = AccessibilityServices(app, emitter)
+    private val accessibilityDelegateService = AccessibilityDelegateServices(emitter)
 
     private val domainHost = DomainHost(
         app = app,
@@ -251,6 +254,7 @@ internal class NativeBridge(
         notifications = notificationService,
         location = locationService,
         media = mediaService,
+        accessibility = accessibilityService,
         lookupActivity = { id -> obj(id) as? Activity },
     )
     private val domains: List<Domain> =
@@ -527,6 +531,8 @@ internal class NativeBridge(
         if (target is ClipboardManager && clipboardBridge.subscribe(type, on)) return
         if (target is NotificationManager && notificationService.subscribe(target, type, on)) return
         if (target is LocationManager && locationService.subscribe(type, on)) return
+        if (target is AccessibilityManager && accessibilityService.subscribe(type, on)) return
+        if (target is View && accessibilityDelegateService.subscribe(target, type, on)) return
         viewEvents.subscribe(target, type, on)
     }
 
@@ -1289,6 +1295,167 @@ internal class NativeBridge(
         write: Boolean,
     ): String = mediaService.takeOrReleasePersistablePermissionJson(take, uri, read, write)
 
+    fun accessibilityIsEnabled(): Boolean = accessibilityService.isEnabled()
+
+    fun accessibilityIsTouchExplorationEnabled(): Boolean = accessibilityService.isTouchExplorationEnabled()
+
+    fun accessibilityFocusColor(): Int = accessibilityService.focusColor()
+
+    fun accessibilityFocusStrokeWidth(): Int = accessibilityService.focusStrokeWidth()
+
+    fun accessibilityIsAudioDescriptionRequested(): Boolean = accessibilityService.isAudioDescriptionRequested()
+
+    fun accessibilityIsHighContrastTextEnabled(): Boolean = accessibilityService.isHighContrastTextEnabled()
+
+    fun accessibilityRecommendedTimeout(originalTimeout: Int, flags: Array<String>): Int =
+        accessibilityService.getRecommendedTimeoutMillis(originalTimeout, flags.toList())
+
+    fun accessibilityInterrupt() = accessibilityService.interrupt()
+
+    fun accessibilityHasSortDirection(): Boolean = accessibilityDelegateService.hasSortDirection()
+
+    private fun requireView(viewId: Long, what: String): View =
+        obj(viewId) as? View ?: throw NacreTypeError("$what: target is not a View")
+
+    fun viewGetContentDescription(viewId: Long): String? =
+        accessibilityDelegateService.getContentDescription(requireView(viewId, "contentDescription"))
+
+    fun viewSetContentDescription(viewId: Long, text: String?) =
+        accessibilityDelegateService.setContentDescription(requireView(viewId, "contentDescription"), text)
+
+    fun viewGetStateDescription(viewId: Long): String? =
+        accessibilityDelegateService.getStateDescription(requireView(viewId, "stateDescription"))
+
+    fun viewSetStateDescription(viewId: Long, text: String?) =
+        accessibilityDelegateService.setStateDescription(requireView(viewId, "stateDescription"), text)
+
+    fun viewGetTooltipText(viewId: Long): String? =
+        accessibilityDelegateService.getTooltipText(requireView(viewId, "tooltipText"))
+
+    fun viewSetTooltipText(viewId: Long, text: String?) =
+        accessibilityDelegateService.setTooltipText(requireView(viewId, "tooltipText"), text)
+
+    fun viewGetAccessibilityPaneTitle(viewId: Long): String? =
+        accessibilityDelegateService.getAccessibilityPaneTitle(requireView(viewId, "accessibilityPaneTitle"))
+
+    fun viewSetAccessibilityPaneTitle(viewId: Long, title: String?) =
+        accessibilityDelegateService.setAccessibilityPaneTitle(requireView(viewId, "accessibilityPaneTitle"), title)
+
+    fun viewGetIsAccessibilityHeading(viewId: Long): Boolean =
+        accessibilityDelegateService.getIsAccessibilityHeading(requireView(viewId, "isAccessibilityHeading"))
+
+    fun viewSetIsAccessibilityHeading(viewId: Long, v: Boolean) =
+        accessibilityDelegateService.setIsAccessibilityHeading(requireView(viewId, "isAccessibilityHeading"), v)
+
+    fun viewGetIsScreenReaderFocusable(viewId: Long): Boolean =
+        accessibilityDelegateService.getIsScreenReaderFocusable(requireView(viewId, "isScreenReaderFocusable"))
+
+    fun viewSetIsScreenReaderFocusable(viewId: Long, v: Boolean) =
+        accessibilityDelegateService.setIsScreenReaderFocusable(requireView(viewId, "isScreenReaderFocusable"), v)
+
+    fun viewGetAccessibilityLiveRegion(viewId: Long): String =
+        accessibilityDelegateService.getAccessibilityLiveRegion(requireView(viewId, "accessibilityLiveRegion"))
+
+    fun viewSetAccessibilityLiveRegion(viewId: Long, name: String): String =
+        accessibilityDelegateService.setAccessibilityLiveRegion(requireView(viewId, "accessibilityLiveRegion"), name)
+
+    fun viewGetImportantForAccessibility(viewId: Long): String =
+        accessibilityDelegateService.getImportantForAccessibility(requireView(viewId, "importantForAccessibility"))
+
+    fun viewSetImportantForAccessibility(viewId: Long, name: String): String =
+        accessibilityDelegateService.setImportantForAccessibility(requireView(viewId, "importantForAccessibility"), name)
+
+    fun viewGetAccessibilityDataSensitive(viewId: Long): String =
+        accessibilityDelegateService.getAccessibilityDataSensitive(requireView(viewId, "accessibilityDataSensitive"))
+
+    fun viewSetAccessibilityDataSensitive(viewId: Long, name: String): String =
+        accessibilityDelegateService.setAccessibilityDataSensitive(requireView(viewId, "accessibilityDataSensitive"), name)
+
+    fun viewGetLabelFor(viewId: Long): View? =
+        accessibilityDelegateService.getLabelFor(requireView(viewId, "labelFor"))
+
+    fun viewSetLabelFor(viewId: Long, targetId: Long) =
+        accessibilityDelegateService.setLabelFor(
+            requireView(viewId, "labelFor"),
+            if (targetId == 0L) null else requireView(targetId, "labelFor"),
+        )
+
+    fun viewGetTraversalBefore(viewId: Long): View? =
+        accessibilityDelegateService.getTraversalBefore(requireView(viewId, "accessibilityTraversalBefore"))
+
+    fun viewSetTraversalBefore(viewId: Long, targetId: Long) =
+        accessibilityDelegateService.setTraversalBefore(
+            requireView(viewId, "accessibilityTraversalBefore"),
+            if (targetId == 0L) null else requireView(targetId, "accessibilityTraversalBefore"),
+        )
+
+    fun viewGetTraversalAfter(viewId: Long): View? =
+        accessibilityDelegateService.getTraversalAfter(requireView(viewId, "accessibilityTraversalAfter"))
+
+    fun viewSetTraversalAfter(viewId: Long, targetId: Long) =
+        accessibilityDelegateService.setTraversalAfter(
+            requireView(viewId, "accessibilityTraversalAfter"),
+            if (targetId == 0L) null else requireView(targetId, "accessibilityTraversalAfter"),
+        )
+
+    fun viewIsAccessibilityFocused(viewId: Long): Boolean =
+        accessibilityDelegateService.isAccessibilityFocused(requireView(viewId, "isAccessibilityFocused"))
+
+    fun viewGetAccessibilityRole(viewId: Long): String? =
+        accessibilityDelegateService.getRole(requireView(viewId, "accessibilityRole"))
+
+    fun viewSetAccessibilityRole(viewId: Long, role: String?): String =
+        accessibilityDelegateService.setRole(requireView(viewId, "accessibilityRole"), role)
+
+    fun viewGetAccessibilityCheckedJson(viewId: Long): String =
+        accessibilityDelegateService.getCheckedJson(requireView(viewId, "accessibilityChecked"))
+
+    fun viewSetAccessibilityCheckedJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setCheckedJson(requireView(viewId, "accessibilityChecked"), json)
+
+    fun viewGetAccessibilityActionsJson(viewId: Long): String =
+        accessibilityDelegateService.getActionsJson(requireView(viewId, "accessibilityActions"))
+
+    fun viewSetAccessibilityActionsJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setActionsJson(requireView(viewId, "accessibilityActions"), json)
+
+    fun viewGetAccessibilityRoleDescription(viewId: Long): String? =
+        accessibilityDelegateService.getRoleDescription(requireView(viewId, "accessibilityRoleDescription"))
+
+    fun viewSetAccessibilityRoleDescription(viewId: Long, desc: String?) =
+        accessibilityDelegateService.setRoleDescription(requireView(viewId, "accessibilityRoleDescription"), desc)
+
+    fun viewGetAccessibilityRangeInfoJson(viewId: Long): String =
+        accessibilityDelegateService.getRangeInfoJson(requireView(viewId, "accessibilityRangeInfo"))
+
+    fun viewSetAccessibilityRangeInfoJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setRangeInfoJson(requireView(viewId, "accessibilityRangeInfo"), json)
+
+    fun viewGetAccessibilityExpandedJson(viewId: Long): String =
+        accessibilityDelegateService.getExpandedJson(requireView(viewId, "accessibilityExpanded"))
+
+    fun viewSetAccessibilityExpandedJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setExpandedJson(requireView(viewId, "accessibilityExpanded"), json)
+
+    fun viewGetAccessibilityCollectionInfoJson(viewId: Long): String =
+        accessibilityDelegateService.getCollectionInfoJson(requireView(viewId, "accessibilityCollectionInfo"))
+
+    fun viewSetAccessibilityCollectionInfoJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setCollectionInfoJson(requireView(viewId, "accessibilityCollectionInfo"), json)
+
+    fun viewGetAccessibilityCollectionItemInfoJson(viewId: Long): String =
+        accessibilityDelegateService.getCollectionItemInfoJson(requireView(viewId, "accessibilityCollectionItemInfo"))
+
+    fun viewSetAccessibilityCollectionItemInfoJson(viewId: Long, json: String): String =
+        accessibilityDelegateService.setCollectionItemInfoJson(requireView(viewId, "accessibilityCollectionItemInfo"), json)
+
+    fun viewPerformAccessibilityAction(viewId: Long, actionName: String, argsJson: String?): Boolean =
+        accessibilityDelegateService.performAccessibilityAction(
+            requireView(viewId, "performAccessibilityAction"),
+            actionName,
+            argsJson,
+        )
+
     fun close() {
         appLifecycle.close()
         connectivityBridge.close()
@@ -1304,6 +1471,7 @@ internal class NativeBridge(
         notificationService.close()
         locationService.close()
         mediaService.close()
+        accessibilityService.close()
         fetch.close()
         subtleCrypto.close()
         readWork.shutdownNow()

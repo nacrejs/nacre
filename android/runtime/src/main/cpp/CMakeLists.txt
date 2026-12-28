@@ -41,6 +41,7 @@ add_library(nacre SHARED
   NacreAutofillHelpers.cpp
   NacreNotificationLocationHelpers.cpp
   NacreMediaHelpers.cpp
+  NacreAccessibilityHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp

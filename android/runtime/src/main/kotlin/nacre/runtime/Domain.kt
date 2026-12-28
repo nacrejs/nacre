@@ -29,6 +29,7 @@ internal class DomainHost(
     val notifications: NotificationServices? = null,
     val location: LocationServices? = null,
     val media: MediaServices? = null,
+    val accessibility: AccessibilityServices? = null,
     val lookupActivity: ((Long) -> Activity?)? = null,
 )
 

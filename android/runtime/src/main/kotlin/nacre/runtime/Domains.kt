@@ -8,6 +8,7 @@ import android.app.Activity
 import android.app.Application
 import android.app.NotificationManager
 import android.location.LocationManager
+import android.view.accessibility.AccessibilityManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AnticipateInterpolator
@@ -156,6 +157,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         NacreClickableSpan::class.java to "ClickableSpan",
         NotificationManager::class.java to "NotificationManager",
         LocationManager::class.java to "LocationManager",
+        AccessibilityManager::class.java to "AccessibilityManager",
     )
 
     override fun construct(className: String, args: List<*>, objects: List<Any?>): Any? =
@@ -170,6 +172,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         target is Application && name == "nativeModules" -> host.nativeModules?.getHub()
         target is Application && name == "notificationManager" -> host.notifications?.manager
         target is Application && name == "locationManager" -> host.location?.manager
+        target is Application && name == "accessibilityManager" -> host.accessibility?.manager
         else -> NOT_MINE
     }
 

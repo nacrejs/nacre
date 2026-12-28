@@ -39,6 +39,7 @@ import { stepContentShare } from './steps/content-share.js';
 import { stepModulesAutofill, watchNativeModules } from './steps/modules-autofill.js';
 import { stepNotificationsLocation } from './steps/notifications-location.js';
 import { stepMedia, stepTakePicture } from './steps/media.js';
+import { stepAccessibility, stepAccessibilityTalkBack } from './steps/accessibility.js';
 import { stepStorage } from './steps/storage.js';
 import { stepBuild } from './steps/build.js';
 import { stepClipboard } from './steps/clipboard.js';
@@ -135,6 +136,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepPermissions', () => stepPermissions(ctx));
   await runAsync('stepTakePicture', () => stepTakePicture(ctx));
   await runAsync('stepNotificationsLocation', () => stepNotificationsLocation(ctx));
+  await runAsync('stepAccessibility', () => stepAccessibility(ctx));
   await runAsync('stepFileSystem', () => stepFileSystem(ctx));
   await runAsync('stepKeyStore', () => stepKeyStore(ctx));
   await runAsync('stepFetch', () => stepFetch(ctx));
@@ -146,6 +148,7 @@ const coreAsyncDone = (async () => {
   await runAsync('stepCryptoSubtleOkp', () => stepCryptoSubtleOkp(ctx));
   await runAsync('stepErrorEvents', () => stepErrorEvents(ctx));
   await runAsync('stepRejectionHandled', () => stepRejectionHandled(ctx));
+  await runAsync('stepAccessibilityTalkBack', () => stepAccessibilityTalkBack(ctx));
 })();
 
 let seen = assertStats().asserts;
