@@ -1,77 +1,123 @@
 /// <reference types="@nacrejs/types/android" />
 // Lists on Android: RecyclerView reusing views, switching list/grid layout, drag reorder & swipe delete.
 
-const { products, startItems } = buildCatalog();
+const VIEW_TYPE_HEADER = 0;
+const VIEW_TYPE_CARD = 1;
 
 application.addEventListener('activitycreate', (e) => {
-  // 1. Set up RecyclerView with linear/grid layouts and drag/swipe types
-  const list = new RecyclerView();
-  const column = new LinearLayoutManager();
-  const grid = new GridLayoutManager({ spanCount: 3, spanSizes: { header: 3 } });
+  const activity = e.activity;
+  /** @param {number} dp */
+  const px = (dp) => Math.round(dp * activity.density);
+  const catalog = buildCatalog();
+  const items = catalog.items;
+  let productCount = catalog.productCount;
+
+  // 1. Set up RecyclerView with linear/grid layouts
+  const list = new RecyclerView(activity);
+  list.clipToPadding = false;
+  const column = new LinearLayoutManager(activity, 'vertical', false);
+  const grid = new GridLayoutManager(activity, 3, 'vertical', false);
+  grid.setSpanSizeLookup((pos) => (items[pos]?.viewType === VIEW_TYPE_HEADER ? 3 : 1));
   list.layoutManager = column;
-  list.items = startItems.filter((item) => item.viewType === 'header' || products.has(item.id));
-  list.layout = { width: 'matchParent', height: 0, weight: 1 };
-  list.dragViewTypes = list.swipeViewTypes = ['card'];
-  list.dragDirections = ['up', 'down'];
-  list.swipeDirections = ['left', 'right'];
+  list.layoutParams = new LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1);
 
-  const { status, toggle } = layoutPage(e.activity, list);
+  const { status, toggle } = layoutPage(activity, px, list);
 
-  // 2. Create reusable views once per screenful (`createview`)
+  // 2. Create reusable views once per screenful (`onCreateView`) and populate them (`onBindView`)
   /** @type {WeakMap<View, { fill: GradientDrawable | null, number: number }>} */
   const parts = new WeakMap();
   let created = 0;
-  const updateStatus = () => { status.text = `${products.size} items, ${created} views created`; };
+  const updateStatus = () => { status.text = `${productCount} items, ${created} views created`; };
+  updateStatus();
 
-  list.addEventListener('createview', (ev) => {
-    const view = new TextView();
-    let fill = null;
-    if (ev.viewType === 'header') {
-      view.paddingStart = 12;
-      view.gravity = ['centerVertical'];
-      view.layout = { width: 'matchParent', height: 40 };
-    } else {
-      const look = pressable('#ffffff', 12);
-      fill = look.fill;
-      view.background = look.ripple;
-      view.gravity = ['centerHorizontal', 'centerVertical'];
-      view.layout = { width: 'matchParent', height: 72, margin: 4 };
-      view.addEventListener('click', () => {
-        const pos = list.positionOf(view);
-        if (pos !== null) console.log('tapped ' + titleOf(idOf(list.items[pos])));
-      });
-    }
-    parts.set(view, { fill, number: ++created });
-    updateStatus();
-    ev.view = view;
+  const adapter = new RecyclerAdapter({
+    itemCount: items.length,
+    onGetItemViewType(position) {
+      return items[position]?.viewType ?? VIEW_TYPE_CARD;
+    },
+    onCreateView(viewType) {
+      const view = new TextView(activity);
+      let fill = null;
+      if (viewType === VIEW_TYPE_HEADER) {
+        view.setPadding(px(12), 0, px(12), 0);
+        view.gravity = Gravity.CENTER_VERTICAL;
+        view.layoutParams = new LayoutParams(LayoutParams.MATCH_PARENT, px(40));
+      } else {
+        fill = rounded(Color.WHITE, px(12));
+        view.background = fill;
+        pressable(view, Color.argb(0x33, 0, 0, 0));
+        view.gravity = Gravity.CENTER;
+        const lp = new MarginLayoutParams(LayoutParams.MATCH_PARENT, px(72));
+        lp.setMargins(px(4), px(4), px(4), px(4));
+        view.layoutParams = lp;
+        view.addEventListener('click', () => {
+          const pos = list.getChildAdapterPosition(view);
+          if (pos !== RecyclerView.NO_POSITION && items[pos]) {
+            console.log('tapped ' + items[pos].title);
+          }
+        });
+      }
+      parts.set(view, { fill, number: ++created });
+      updateStatus();
+      return view;
+    },
+    onBindView(view, position) {
+      const cell = parts.get(view);
+      const item = items[position];
+      if (!cell || !item || !(view instanceof TextView)) return;
+      if (item.viewType === VIEW_TYPE_HEADER) {
+        view.text = item.title;
+      } else {
+        view.text = item.title + '\nview #' + cell.number;
+        if (cell.fill !== null) cell.fill.setColor(item.color);
+      }
+    },
+    onViewRecycled(view) {
+      view.foreground = null;
+    },
   });
+  list.adapter = adapter;
 
-  // 3. Populate new or recycled views (`bindview`)
-  list.addEventListener('bindview', (ev) => {
-    const cell = ev.view === null ? undefined : parts.get(ev.view);
-    if (cell === undefined || !(ev.view instanceof TextView)) return;
-    const id = String(ev.id);
-    const product = products.get(id);
-    if (product === undefined) {
-      ev.view.text = 'GROUP ' + id.slice('header-'.length);
-    } else {
-      ev.view.text = product.title + '\nview #' + cell.number;
-      if (cell.fill !== null) cell.fill.color = product.color;
-    }
+  // 3. Drag reorder, swipe dismissal & list/grid toggle
+  let isGrid = false;
+  const helper = new ItemTouchHelper({
+    dragDirs(rv, view) {
+      const pos = rv.getChildAdapterPosition(view);
+      if (pos === RecyclerView.NO_POSITION || items[pos]?.viewType !== VIEW_TYPE_CARD) return 0;
+      return isGrid
+        ? ItemTouchHelper.UP | ItemTouchHelper.DOWN | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT
+        : ItemTouchHelper.UP | ItemTouchHelper.DOWN;
+    },
+    swipeDirs(rv, view) {
+      if (isGrid) return 0;
+      const pos = rv.getChildAdapterPosition(view);
+      if (pos === RecyclerView.NO_POSITION || items[pos]?.viewType !== VIEW_TYPE_CARD) return 0;
+      return ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT;
+    },
+    onMove(_rv, _src, _target, fromPos, toPos) {
+      const [moved] = items.splice(fromPos, 1);
+      if (!moved) return false;
+      items.splice(toPos, 0, moved);
+      adapter.notifyItemMoved(fromPos, toPos);
+      return true;
+    },
+    onSwiped(_view, _direction, position) {
+      const removed = items[position];
+      if (!removed || removed.viewType !== VIEW_TYPE_CARD) return;
+      items.splice(position, 1);
+      adapter.itemCount = items.length;
+      adapter.notifyItemRemoved(position);
+      productCount -= 1;
+      console.log('deleted ' + removed.title);
+      updateStatus();
+    },
   });
+  helper.attachToRecyclerView(list);
 
-  // 4. Swipe dismissal & list/grid toggle
-  list.addEventListener('itemdismiss', (ev) => {
-    console.log('deleted ' + titleOf(String(ev.id)));
-    products.delete(String(ev.id));
-    updateStatus();
-  });
   toggle.addEventListener('click', () => {
-    const toGrid = list.layoutManager === column;
-    list.layoutManager = toGrid ? grid : column;
-    list.dragDirections = toGrid ? ['up', 'down', 'left', 'right'] : ['up', 'down'];
-    list.swipeDirections = toGrid ? [] : ['left', 'right'];
-    toggle.text = toGrid ? 'List' : 'Grid';
+    isGrid = !isGrid;
+    list.layoutManager = isGrid ? grid : column;
+    toggle.text = isGrid ? 'List' : 'Grid';
   });
 
   console.log('list example ready');
@@ -81,66 +127,70 @@ application.addEventListener('activitycreate', (e) => {
 function buildCatalog() {
   const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
   const colors = ['#ffcdd2', '#f8bbd0', '#e1bee7', '#d1c4e9', '#c5cae9',
-                  '#bbdefb', '#b2dfdb', '#c8e6c9', '#ffe0b2', '#d7ccc8'];
+                  '#bbdefb', '#b2dfdb', '#c8e6c9', '#ffe0b2', '#d7ccc8'].map((c) => Color.parseColor(c));
 
-  /** @type {Map<string, { title: string, color: string }>} */
-  const products = new Map();
-  /** @type {{ id: string, viewType: string }[]} */
-  const startItems = [];
+  /** @type {({ viewType: typeof VIEW_TYPE_HEADER, title: string } | { viewType: typeof VIEW_TYPE_CARD, title: string, color: number })[]} */
+  const items = [];
+  let productCount = 0;
   for (const group of names) {
-    startItems.push({ id: 'header-' + group, viewType: 'header' });
+    items.push({ viewType: VIEW_TYPE_HEADER, title: 'GROUP ' + group });
     for (let i = 0; i < 20; i++) {
-      const n = products.size + 1;
-      products.set('item-' + n, { title: 'Item ' + n, color: colors[n % colors.length] });
-      startItems.push({ id: 'item-' + n, viewType: 'card' });
+      productCount += 1;
+      items.push({ viewType: VIEW_TYPE_CARD, title: 'Item ' + productCount, color: colors[productCount % colors.length] });
     }
   }
-  return { products, startItems };
+  return { items, productCount };
 }
 
-/** @param {RecyclerViewItem} item */
-const idOf = (item) => String(typeof item === 'object' ? item.id : item);
-/** @param {string} id */
-const titleOf = (id) => products.get(id)?.title ?? id;
-
-/** @param {string} color @param {number} radius */
-function pressable(color, radius) {
+/** @param {number} color @param {number} radius */
+function rounded(color, radius) {
   const fill = new GradientDrawable();
-  fill.color = color;
-  fill.cornerRadius = radius;
-  const ripple = new RippleDrawable('#00000033');
-  ripple.content = fill;
-  return { ripple, fill };
+  fill.setColor(color);
+  fill.setCornerRadius(radius);
+  return fill;
 }
 
-/** @param {Activity} activity @param {RecyclerView} list */
-function layoutPage(activity, list) {
-  const status = new TextView();
-  status.layout = { width: 0, height: 'wrapContent', weight: 1 };
-  const toggle = new TextView();
+/** @param {View} view @param {number} overlayColor */
+function pressable(view, overlayColor) {
+  const overlay = new ColorDrawable(overlayColor);
+  view.addEventListener('touchstart', () => { view.foreground = overlay; });
+  view.addEventListener('touchend', () => { view.foreground = null; });
+  view.addEventListener('touchcancel', () => { view.foreground = null; });
+}
+
+/** @param {Activity} activity @param {(dp: number) => number} px @param {RecyclerView} list */
+function layoutPage(activity, px, list) {
+  const status = new TextView(activity);
+  const statusLp = new LinearLayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
+  statusLp.gravity = Gravity.CENTER_VERTICAL;
+
+  const toggle = new TextView(activity);
   toggle.text = 'Grid';
-  toggle.background = pressable('#e8f0fe', 18).ripple;
-  toggle.paddingStart = toggle.paddingEnd = 16;
-  toggle.paddingTop = toggle.paddingBottom = 8;
+  toggle.background = rounded(Color.parseColor('#e8f0fe'), px(18));
+  pressable(toggle, Color.argb(0x33, 0, 0, 0));
+  toggle.setPadding(px(16), px(8), px(16), px(8));
+  const toggleLp = new LinearLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+  toggleLp.gravity = Gravity.CENTER_VERTICAL;
 
-  const bar = new LinearLayout();
-  bar.gravity = ['centerVertical'];
-  bar.paddingStart = bar.paddingEnd = 16;
-  bar.addView(status);
-  bar.addView(toggle);
-  const root = new LinearLayout();
+  const bar = new LinearLayout(activity);
+  bar.orientation = 'horizontal';
+  bar.setPadding(px(16), 0, px(16), 0);
+  bar.addView(status, statusLp);
+  bar.addView(toggle, toggleLp);
+
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  root.addView(bar);
+  root.addView(bar, new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
   root.addView(list);
-  activity.contentView = root;
+  activity.setContentView(root);
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    const { systemBars: bars, displayCutout: cutout } = insets;
-    root.paddingTop = Math.max(bars.top, cutout.top) + 8;
-    root.paddingStart = root.paddingEnd = Math.max(bars.left, bars.right, cutout.left, cutout.right);
-    list.paddingBottom = Math.max(bars.bottom, cutout.bottom);
+  root.addEventListener('insetschange', (ev) => {
+    const bars = ev.insets.getInsets(WindowInsetsType.systemBars());
+    const cutout = ev.insets.getInsets(WindowInsetsType.displayCutout());
+    const side = Math.max(bars.left, bars.right, cutout.left, cutout.right);
+    root.setPadding(side, Math.max(bars.top, cutout.top) + px(8), side, 0);
+    list.setPadding(0, 0, 0, Math.max(bars.bottom, cutout.bottom));
   });
+  root.requestApplyInsets();
   return { status, toggle };
 }

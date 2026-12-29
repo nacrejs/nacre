@@ -283,7 +283,7 @@ xcodebuild -create-xcframework -framework build/device.xcarchive/Products/Librar
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework"
 }
 ```
@@ -390,7 +390,7 @@ SDK 是动态的 `.xcframework` 时，App 里必须有它：你的模块在启�
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework",
   "vendoredFrameworks": ["vendor/RiskSDK.xcframework"]
 }
@@ -419,7 +419,7 @@ SDK 是静态库（`.a`，或者静态的 `.xcframework`）时，不要列在 `v
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework",
   "systemFrameworks": ["CoreTelephony.framework", "libz.tbd"]
 }

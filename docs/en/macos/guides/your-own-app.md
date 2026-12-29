@@ -11,15 +11,22 @@ Create a macOS app with Nacre from scratch: one command scaffolds the project, a
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`. Nacre writes a project spec and XcodeGen turns it into an Xcode project |
 | Node | 20 or later |
 
-Run `npx @nacrejs/cli doctor` to check what is missing on your machine.
+Run `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` to check what is missing on your machine.
 
 ## 1. Create the Project
 
+Because packages are published on GitHub Releases rather than npm, pass `--no-install` to scaffold the project first and then install the three `.tgz` packages from the release:
+
 ```bash
-npx @nacrejs/cli create my-app --platform macos
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**Result**: `my-app/` is created with dependencies installed, and the terminal prints the next step:
+**Result**: `my-app/` is created with dependencies installed, and `nacre create` prints the next step after writing the files:
 
 ```
 Next:
@@ -52,7 +59,6 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 ## 2. Run It
 
 ```bash
-cd my-app
 npm start
 ```
 

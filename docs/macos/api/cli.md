@@ -24,6 +24,17 @@ nacre create <目录> [--platform macos] [--name <名字>] [--id <包名>] [--no
 | `--id` | `bundleId`，默认 `com.example.<小写名字>` |
 | `--no-install` | 仅写文件，不执行 `npm install` |
 
+因为包发布在 GitHub Releases 而非 npm，建项目时传 `--no-install`，再从 Release 安装三个 `.tgz` 包：
+
+```bash
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
+```
+
 ## `nacre run`
 
 ```
@@ -50,4 +61,4 @@ nacre generate [目录] [--no-xcodegen] [--runtime=framework|source] [--runtime-
 nacre doctor [目录]
 ```
 
-检查 Node.js（20+）、Apple Silicon（arm64）、Xcode（26+）和 XcodeGen，以及当前项目的 `nacre.config.json`、JS 入口与 `@nacrejs/macos` 包是否齐备。
+检查 Node.js（20+）、Apple Silicon（arm64）、Xcode（26+）和 XcodeGen，以及当前项目的 `nacre.config.json`、JS 入口与 `@nacrejs/macos` 包是否齐备。在项目目录外可以直接运行 `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`。

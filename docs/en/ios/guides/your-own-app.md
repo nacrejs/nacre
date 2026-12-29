@@ -11,19 +11,27 @@ Build an iOS app with Nacre from scratch: one command creates the project, and o
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`. Nacre generates a project description, and XcodeGen turns it into an Xcode project |
 | Node | 20 or later |
 
-If any of these is missing, `npx @nacrejs/cli doctor` lists it and says how to install it.
+If any of these is missing, `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` lists it and says how to install it.
 
 ## 1. Create the project
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  nacre create my-app --platform ios --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**Effect**: the `my-app/` directory is created with its dependencies installed, and the last lines in the terminal are:
+Because `@nacrejs/*` packages are distributed on GitHub Releases rather than npm, pass `--no-install` and install the `.tgz` packages from the release (`npm install -D ...` also resolves `typescript` from npm via `package.json`).
+
+**Effect**: the `my-app/` directory is created with its dependencies installed; when `nacre create` finishes, its last lines are:
 
 ```
 Next:
-  cd my-app && npm start
+  cd my-app && npm install && npm start
 
 npm start runs nacre run: it builds the app, runs it in the iOS simulator and shows its log here.
 Edit main.js and run it again.
@@ -60,7 +68,7 @@ npm start
 
 ```
 Running com.example.myapp on iPhone 17 (iOS 26.0) (Ctrl+C to stop)
-[nacre] Nacre 0.0.4, V8 14.9.207.39 initialized in …
+[nacre] Nacre 0.2.0, V8 14.9.207.39 initialized in …
 [nacre] builtin script ready in … (61 parts)
 [nacre] main.js finished in …
 Hello from Nacre
@@ -112,7 +120,7 @@ my-app/
 
 `nacre.config.json` holds the app's name (`name`), bundle ID (`bundleId`) and the launch screen's background color. The display name, supported languages and usage descriptions go here too; see [Configuring the app](project-config.md).
 
-In `package.json`, `@nacrejs/cli`, `@nacrejs/ios` and `@nacrejs/types` have the same version number; upgrade them together.
+In `package.json`, `@nacrejs/cli`, `@nacrejs/ios` and `@nacrejs/types` have the same version number; upgrade them together by reinstalling with the matching release `.tgz` URLs.
 
 `icon.png` is the app icon on the Home Screen: a 1024×1024-pixel PNG with a fixed file name, in the project's root directory. `nacre create` puts a default one there; replace it with your own image. For the other icon file format and the details, see [App icon in Configuring the app](project-config.md#app-icon).
 
@@ -154,10 +162,10 @@ Add the line `"entry": "dist/main.js"` to `nacre.config.json`, change `include` 
 
 Some capabilities aren't in the core; each is a separate package that you install to use. For all packages, see [Core and capability packages](../api/capabilities.md). The example below uses Keychain (`@nacrejs/keychain`). It doesn't need a usage description; packages that do also need a line in `nacre.config.json`; see [Configuring the app](project-config.md).
 
-Install the same version as `@nacrejs/ios` (replace `0.0.4` with the version of `@nacrejs/ios` in `package.json`). When the versions don't match, generating stops and says which version is needed:
+Install the same version as `@nacrejs/ios` (replace `0.2.0` with the version of `@nacrejs/ios` in `package.json`). When the versions don't match, generating stops and says which version is needed:
 
 ```bash
-npm install -D @nacrejs/keychain@0.0.4
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-keychain-0.2.0.tgz
 ```
 
 Add a line at the top of `main.js` to bring in its types:

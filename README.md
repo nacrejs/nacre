@@ -19,12 +19,16 @@ An early release that can already build a real app.
 ## Getting started
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform ios --no-install
 cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 npm start
 ```
 
-`create` writes a new project whose app is one `main.js` and installs its packages; `npm start` (`nacre run`) builds the app and opens it in the iOS simulator. With `--platform android` the app runs on a connected Android phone or an emulator. If something is missing on your computer, `npx nacre doctor` says what and how to get it.
+`create --no-install` writes a new project whose app is one `main.js`, `npm install -D` installs the packages from [GitHub Releases](https://github.com/nacrejs/nacre/releases/tag/v0.2.0), and `npm start` (`nacre run`) builds the app and opens it in the iOS simulator. Use `--platform android` with `nacrejs-android-0.2.0.tgz` to run on a connected Android phone or an emulator, or `--platform macos` with `nacrejs-macos-0.2.0.tgz` for a macOS app. If something is missing on your computer, `npx nacre doctor` says what and how to get it.
 
 | Package | What it provides |
 | --- | --- |

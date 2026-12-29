@@ -1,11 +1,10 @@
 // A minimal React renderer for Android views, built on react-reconciler. React works out what
-// changed; this file turns the changes into calls on native objects: `new TextView()`, property
-// setters, addView / removeView, addEventListener. There is no DOM and no layout engine: a
-// LinearLayout lays out its children, each child says how in its `layout` prop.
+// changed; this file turns the changes into calls on native objects: `new TextView(activity)`,
+// property setters, addView / removeView, addEventListener. There is no DOM and no layout engine.
 //
 // The host components (the lowercase tags):
 // - The tag is the native class with a lowercase first letter: <textView> is a TextView
-// - A prop is the native property of the same name (`textSize`, `background`, `layout`...)
+// - A prop is the native property of the same name (`textSize`, `background`, `layoutParams`...)
 // - `onXxx` listens for the native event `xxx`: `onClick` is `click`, `onInput` is `input`
 // - Raw text may only go inside <textView>, which shows its text children joined together
 // - <editText text={...}> is a controlled field
@@ -22,14 +21,13 @@ import { createContext } from 'react';
  */
 
 /**
- * The host components: tag -> how to create the view. A new view is free: its native object is
- * made when it joins an activity's tree
- * @type {Record<string, () => View>}
+ * The host components: tag -> how to create the view.
+ * @type {Record<string, (activity: Activity) => View>}
  */
 const HOST = {
-  linearLayout: () => new LinearLayout(),
-  textView: () => new TextView(),
-  editText: () => new EditText(),
+  linearLayout: (activity) => new LinearLayout(activity),
+  textView: (activity) => new TextView(activity),
+  editText: (activity) => new EditText(activity),
 };
 
 /**
@@ -46,14 +44,14 @@ function extra(view) {
   return found;
 }
 
-// Handlers run at discrete priority, like a click in React DOM: the state updates they make are
-// committed in a microtask, before the next native event, so a controlled field is never stale
+/** @type {WeakMap<ViewGroup, Activity>} */
+const rootActivities = new WeakMap();
+
 let currentPriority = NoEventPriority;
 
 /** @param {View} view @param {string} name @param {unknown} handler */
 function setListener(view, name, handler) {
   const { listeners } = extra(view);
-  // Remove the previous listener first: never registered twice, never a stale closure
   const previous = listeners.get(name);
   if (previous) view.removeEventListener(name, previous);
   listeners.delete(name);
@@ -75,10 +73,17 @@ function setProp(view, key, value) {
   } else if (key === 'text' && view instanceof EditText) {
     // Write only when it differs: the field already shows what the user typed, and writing `text`
     // moves the caret to the start
-    if (view.text !== value) view.text = value == null ? '' : String(value);
-  } else if (key === 'layout') {
-    // `layout` reads back as a live object (like el.style); null sets it back to the defaults
-    Reflect.set(view, key, value ?? null);
+    const next = value == null ? '' : String(value);
+    if (view.text !== next) view.text = next;
+  } else if (key === 'padding') {
+    const [l, t, r, b] = Array.isArray(value) ? value : [0, 0, 0, 0];
+    view.setPadding(l, t, r, b);
+  } else if (key === 'singleLine' && view instanceof TextView) {
+    view.setSingleLine(Boolean(value));
+  } else if (key === 'textColor' && view instanceof TextView) {
+    const { defaults } = extra(view);
+    if (!defaults.has(key)) defaults.set(key, view.textColor);
+    view.setTextColor(typeof value === 'number' ? value : /** @type {number} */ (defaults.get(key)));
   } else {
     const { defaults } = extra(view);
     if (!defaults.has(key)) defaults.set(key, Reflect.get(view, key));
@@ -91,6 +96,14 @@ function showText(label) {
   if (label instanceof TextView) label.text = extra(label).texts.map((n) => (n.hidden ? '' : n.text)).join('');
 }
 
+/** @param {ViewGroup} parent @param {View} child */
+function indexOfChild(parent, child) {
+  for (let i = 0; i < parent.childCount; i++) {
+    if (parent.getChildAt(i) === child) return i;
+  }
+  return -1;
+}
+
 /** @param {View} parent @param {View | TextNode} child @param {View | TextNode | null} before */
 function attach(parent, child, before) {
   if (!(child instanceof View)) {
@@ -101,10 +114,10 @@ function attach(parent, child, before) {
     child.label = parent;
     showText(parent);
   } else if (parent instanceof ViewGroup) {
-    // A moved view is taken out first, so the index is worked out without it
-    if (child.parent === parent) parent.removeView(child);
-    const index = before instanceof View ? parent.children.indexOf(before) : -1;
-    parent.addView(child, index >= 0 ? { index } : undefined);
+    if (indexOfChild(parent, child) >= 0) parent.removeView(child);
+    const index = before instanceof View ? indexOfChild(parent, before) : -1;
+    if (index >= 0) parent.addView(child, index);
+    else parent.addView(child);
   }
 }
 
@@ -131,7 +144,9 @@ const hostConfig = {
     if (parentType === 'editText') throw new Error(`<${type}> is inside <editText>, which cannot hold children`);
     const create = Object.hasOwn(HOST, type) ? HOST[type] : undefined;
     if (!create) throw new Error(`Unknown host component <${type}>; known: ${Object.keys(HOST).join(', ')}`);
-    const view = create();
+    const activity = rootActivities.get(root);
+    if (!activity) throw new Error('Missing Activity for React root container');
+    const view = create(activity);
     for (const key in props) if (props[key] !== undefined) setProp(view, key, props[key]);
     return view;
   },
@@ -146,7 +161,6 @@ const hostConfig = {
   prepareForCommit: () => null,
   resetAfterCommit() {},
   preparePortalMount() {},
-  // Mutation: the changes React worked out, applied to the native views
   appendChild: (parent, child) => attach(parent, child, null),
   appendChildToContainer: (container, child) => attach(container, child, null),
   insertBefore: (parent, child, before) => attach(parent, child, before),
@@ -159,13 +173,10 @@ const hostConfig = {
     for (const key in newProps) if (newProps[key] !== oldProps[key]) setProp(view, key, newProps[key]);
   },
   commitTextUpdate(node, oldText, newText) { node.text = newText; showText(node.label); },
-  // <Suspense> and <Activity> hide content while keeping it
   hideInstance(view) { view.visibility = 'gone'; },
   unhideInstance(view, props) { Reflect.set(view, 'visibility', props.visibility ?? 'visible'); },
   hideTextInstance(node) { node.hidden = true; showText(node.label); },
   unhideTextInstance(node, text) { node.hidden = false; node.text = text; showText(node.label); },
-  // Scheduling. Nacre has setTimeout and queueMicrotask but no MessageChannel: the scheduler
-  // package falls back to setTimeout on its own
   scheduleTimeout: setTimeout, cancelTimeout: clearTimeout, noTimeout: -1,
   supportsMicrotasks: true, scheduleMicrotask: queueMicrotask,
   setCurrentUpdatePriority(priority) { currentPriority = priority; },
@@ -174,7 +185,6 @@ const hostConfig = {
   resolveEventType: () => null, resolveEventTimeStamp: () => -1.1, trackSchedulerEvent() {},
   shouldAttemptEagerTransition: () => false,
   requestPostPaintCallback(callback) { setTimeout(() => callback(performance.now())); },
-  // Not used here: forms, commits that wait for resources, scopes, DevTools hooks
   NotPendingTransition: null, HostTransitionContext: createContext(null), resetFormInstance() {},
   maySuspendCommit: () => false, maySuspendCommitOnUpdate: () => false, maySuspendCommitInSyncRender: () => false,
   preloadInstance: () => true, startSuspendingCommit: () => null, suspendInstance() {},
@@ -189,10 +199,13 @@ const reconciler = createReconciler(hostConfig);
 const roots = new WeakMap();
 
 /**
- * Render into `container` (a LinearLayout or another ViewGroup), or update what is there. Synchronous:
- * the views are in place when it returns. @param {import('react').ReactNode} element @param {ViewGroup} container
+ * Render into `container` (a LinearLayout or another ViewGroup), or update what is there.
+ * @param {import('react').ReactNode} element
+ * @param {ViewGroup} container
+ * @param {Activity} [activity]
  */
-export function render(element, container) {
+export function render(element, container, activity) {
+  if (activity) rootActivities.set(container, activity);
   let root = roots.get(container);
   if (!root) {
     const { defaultOnUncaughtError, defaultOnCaughtError, defaultOnRecoverableError } = reconciler;
@@ -204,8 +217,9 @@ export function render(element, container) {
   reconciler.flushSyncWork();
 }
 
-/** Unmount what `render` put into `container`: effects clean up, views are removed. @param {ViewGroup} container */
+/** Unmount what `render` put into `container`. @param {ViewGroup} container */
 export function unmount(container) {
   render(null, container);
   roots.delete(container);
+  rootActivities.delete(container);
 }

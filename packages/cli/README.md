@@ -7,14 +7,18 @@ The command-line tool for [Nacre](https://nacrejs.github.io/nacre/), a JavaScrip
 ## Get started
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform ios --no-install
 cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 npm start
 ```
 
-**Effect**: `my-app/` is created with its dependencies installed, and `npm start` (`nacre run`) builds the app, runs it in the iOS simulator and shows its log in the terminal. Use `--platform android` for an Android app; it runs on a connected phone, or starts an emulator. The app is all in `main.js`: edit it and run `npm start` again.
+**Effect**: `create --no-install` scaffolds `my-app/`, `npm install -D` installs the packages from [GitHub Releases](https://github.com/nacrejs/nacre/releases/tag/v0.2.0), and `npm start` (`nacre run`) builds the app, runs it in the iOS simulator and shows its log in the terminal. Use `--platform android` with `nacrejs-android-0.2.0.tgz` for an Android app (runs on a connected phone, or starts an emulator), or `--platform macos` with `nacrejs-macos-0.2.0.tgz` for a macOS app. The app is all in `main.js`: edit it and run `npm start` again.
 
-If something is missing (Xcode, XcodeGen, a JDK, the Android SDK, a simulator or emulator), `npx @nacrejs/cli doctor` lists it and says how to install it.
+If something is missing (Xcode, XcodeGen, a JDK, the Android SDK, a simulator or emulator), `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` lists it and says how to install it.
 
 ## Commands
 
@@ -27,7 +31,7 @@ If something is missing (Xcode, XcodeGen, a JDK, the Android SDK, a simulator or
 
 `[dir]` is the project directory, the current directory by default. `nacre <command> --help` lists a command's options. Every option is described in the CLI reference for [iOS](https://nacrejs.github.io/nacre/ios/api/cli) and for [Android](https://nacrejs.github.io/nacre/android/api/cli).
 
-The command takes everything it puts into `ios/` from [`@nacrejs/ios`](https://www.npmjs.com/package/@nacrejs/ios), everything it puts into `android/` from [`@nacrejs/android`](https://www.npmjs.com/package/@nacrejs/android), and everything it puts into `macos/` from [`@nacrejs/macos`](https://www.npmjs.com/package/@nacrejs/macos), installed in the project. A project made by `nacre create` has the command, its platform's package and [`@nacrejs/types`](https://www.npmjs.com/package/@nacrejs/types) at the same version.
+The command takes everything it puts into `ios/` from [`@nacrejs/ios`](https://github.com/nacrejs/nacre/tree/main/packages/ios), everything it puts into `android/` from [`@nacrejs/android`](https://github.com/nacrejs/nacre/tree/main/packages/android), and everything it puts into `macos/` from [`@nacrejs/macos`](https://github.com/nacrejs/nacre/tree/main/packages/macos), installed in the project. A project made by `nacre create` uses the command, its platform's package and [`@nacrejs/types`](https://github.com/nacrejs/nacre/tree/main/packages/types) at the same version.
 
 ## The project
 

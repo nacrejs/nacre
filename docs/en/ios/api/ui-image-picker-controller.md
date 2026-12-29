@@ -23,7 +23,7 @@ Taking photos is not in the core; you need to install the `@nacrejs/camera` pack
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/camera
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-camera-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an extra `NacreCamera.framework`; projects that do not install it have no such framework in their output.

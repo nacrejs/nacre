@@ -10,7 +10,7 @@
 安装能力包：
 
 ```sh
-npm install @nacrejs/android-push
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-push-0.2.0.tgz
 ```
 
 在 Firebase Console 的 Android 应用设置页面填写和 `nacre.config.json` 中 `applicationId` 一致的包名，下载 `google-services.json`，原样放到项目根目录的 `assets/google-services.json`。执行 `nacre generate` 时会自动把它带进安装包（`assets/app/google-services.json`）。

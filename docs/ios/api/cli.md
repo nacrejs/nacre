@@ -35,17 +35,24 @@ nacre create <目录> [--platform ios|android] [--name <名字>] [--id <包名>]
 | `--no-install` | 只写文件，不跑 `npm install` |
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  nacre create my-app --platform ios --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**效果**：建出 `my-app/`，装好依赖，终端里打出：
+由于 `@nacrejs/*` 包通过 GitHub Releases 分发而不在 npm 上，这里传 `--no-install` 跳过自动安装，再从 Release 安装对应的 `.tgz` 包（`package.json` 里的 `typescript` 会在执行 `npm install -D …` 时顺带从 npm 装好）。
+
+**效果**：建出 `my-app/` 并装好依赖，`nacre create` 结束时打出：
 
 ```
 Created my-app: iOS app "MyApp", com.example.myapp
-Running npm install...
-…
+
 Next:
-  cd my-app && npm start
+  cd my-app && npm install && npm start
 
 npm start runs nacre run: it builds the app, runs it in the iOS simulator and shows its log here.
 Edit main.js and run it again.
@@ -62,7 +69,7 @@ Edit main.js and run it again.
 | `icon.png` | App 图标，一张 1024×1024 像素的 PNG。换成自己的图，文件名不变 |
 | `.gitignore` | 不提交 `node_modules/` 和生成的 `ios/` |
 
-`package.json` 里的 `@nacrejs/cli`、`@nacrejs/ios`、`@nacrejs/types` 写的是和这个 `@nacrejs/cli` 完全相同的版本号。这几个包总是同一个版本一起发布，同一个版本的命令、运行时和类型是一起测过的。升级时三个一起改。
+`package.json` 里的 `@nacrejs/cli`、`@nacrejs/ios`、`@nacrejs/types` 写的是和这个 `@nacrejs/cli` 完全相同的版本号。这几个包总是同一个版本一起发布，同一个版本的命令、运行时和类型是一起测过的。升级时三个一起换成新版本的 `.tgz` 地址重新 `npm install -D`。
 
 ### 写错时
 
@@ -109,7 +116,7 @@ Generating ios/ (not generated yet)
 Building for iPhone 17 (iOS 26.0)...
 Booting iPhone 17 (iOS 26.0)...
 Running com.example.myapp on iPhone 17 (iOS 26.0) (Ctrl+C to stop)
-[nacre] Nacre 0.0.4, V8 14.9.207.39 initialized in …
+[nacre] Nacre 0.2.0, V8 14.9.207.39 initialized in …
 [nacre] builtin script ready in … (61 parts)
 [nacre] main.js finished in …
 Hello from Nacre
@@ -192,6 +199,8 @@ nacre doctor [目录]
 npx nacre doctor
 ```
 
+在项目外（还没有装 `@nacrejs/cli` 时），可以用 `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`。
+
 **效果**（这台 Mac 上还没有建模拟器）：
 
 ```
@@ -201,7 +210,7 @@ General
   ✓ Node.js 22.12.0
   ✓ nacre.config.json: iOS app "MyApp"
   ✓ JS entry main.js
-  ✓ @nacrejs/ios 0.0.4
+  ✓ @nacrejs/ios 0.2.0
 
 iOS
   ✓ Apple Silicon Mac

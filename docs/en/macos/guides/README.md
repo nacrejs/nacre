@@ -38,9 +38,15 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 
 ## CLI Quickstart
 
+Because packages are published on GitHub Releases rather than npm, pass `--no-install` when creating a project and then install the three `.tgz` packages from the release:
+
 ```bash
-npx @nacrejs/cli create my-app --platform macos
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
 cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 npm start
 ```
 

@@ -3,7 +3,7 @@
 Live camera capture for [Nacre](https://github.com/nacrejs/nacre): show the camera feed, and recognize QR codes, barcodes and faces in it.
 
 ```sh
-npm install @nacrejs/av-capture
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-av-capture-0.2.0.tgz
 ```
 
 Installing the package is what adds `AVCaptureSession`, `AVCaptureDevice`, `AVCaptureDeviceInput`, `AVCaptureMetadataOutput` and `AVCaptureVideoPreviewLayer` to your app. It needs a camera usage description: put it in `nacre.config.json`.

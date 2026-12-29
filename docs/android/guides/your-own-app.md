@@ -12,15 +12,22 @@
 | Android SDK | 装好 platform-tools 和 Android SDK Platform 37（Android Studio 的 SDK Manager 里能装，命令行是 `sdkmanager "platform-tools" "platforms;android-37.0"`），并把环境变量 `ANDROID_HOME` 设成 SDK 的目录 |
 | 手机或模拟器 | Android 11 或更新、arm64 的手机，在开发者选项里打开「USB 调试」，用线连着电脑；或者一个 arm64 的模拟器（Apple 芯片的 Mac 上能跑），在 Android Studio 的 Device Manager 里建 |
 
-缺了哪样，`npx @nacrejs/cli doctor` 会列出来，并说明怎么装。
+缺了哪样，`npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` 会列出来，并说明怎么装。
 
 ## 1. 建项目
 
+因为包发布在 GitHub Releases 而非 npm，这里传 `--no-install` 先生成项目骨架，再从 Release 安装三个 `.tgz` 包：
+
 ```bash
-npx @nacrejs/cli create shop --platform android
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create shop --platform android --no-install
+cd shop
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**效果**：建出 `shop/` 目录，装好依赖，终端最后几行是：
+**效果**：建出 `shop/` 目录并装好依赖。`nacre create` 写好项目文件后会提示下一步：
 
 ```
 Next:
@@ -52,7 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 ## 2. 跑起来
 
 ```bash
-cd shop
 npm start
 ```
 
@@ -118,7 +124,7 @@ shop/
 
 `nacre.config.json` 里写着平台（`platform`）、App 的名字（`name`）、包名（`applicationId`，Android 用它区分不同的 App）、图标的背景色和启动屏的底色。显示名、语言、权限也写在这里，见[配置 App](project-config.md)。
 
-`package.json` 里 `@nacrejs/cli`、`@nacrejs/android`、`@nacrejs/types` 是同一个版本号，升级时一起改。
+`package.json` 里 `@nacrejs/cli`、`@nacrejs/android`、`@nacrejs/types` 是同一个版本号，升级时一起把三个 Release `.tgz` 包换成对应版本。
 
 几张图都放在项目的根目录，文件名固定，尺寸有要求，见[配置 App](project-config.md)。`nacre create` 放了一张默认的 `icon-foreground.png`，换成自己的图即可；删掉它 App 照常能跑，桌面上是系统默认的图标。
 

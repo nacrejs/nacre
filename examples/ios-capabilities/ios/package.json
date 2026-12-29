@@ -8,12 +8,12 @@
     "start": "nacre run"
   },
   "devDependencies": {
-    "@nacrejs/cli": "0.1.0-rc.3",
-    "@nacrejs/ios": "0.1.0-rc.3",
-    "@nacrejs/keychain": "0.1.0-rc.3",
-    "@nacrejs/local-authentication": "0.1.0-rc.3",
-    "@nacrejs/photos": "0.1.0-rc.3",
-    "@nacrejs/types": "0.1.0-rc.3",
+    "@nacrejs/cli": "0.2.0",
+    "@nacrejs/ios": "0.2.0",
+    "@nacrejs/keychain": "0.2.0",
+    "@nacrejs/local-authentication": "0.2.0",
+    "@nacrejs/photos": "0.2.0",
+    "@nacrejs/types": "0.2.0",
     "typescript": "5.9.3"
   },
   "license": "MIT"

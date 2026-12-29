@@ -10,7 +10,7 @@ This guide covers setting up Firebase Cloud Messaging (FCM) remote push notifica
 Install the capability package:
 
 ```sh
-npm install @nacrejs/android-push
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-push-0.2.0.tgz
 ```
 
 Register an Android app in Firebase Console with a package name matching `applicationId` in `nacre.config.json`, download `google-services.json`, and place it at `assets/google-services.json` in your project root. Running `nacre generate` bundles it automatically (`assets/app/google-services.json`).

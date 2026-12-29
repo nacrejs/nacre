@@ -41,7 +41,7 @@ This package needs no usage description in `nacre.config.json`: when asking the 
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/user-notifications
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-user-notifications-0.2.0.tgz
 ```
 
 **Effect**: the next time `ios/` is generated, the project embeds an extra `NacreUserNotifications.framework`. Projects that do not install it do not have it in their build output.

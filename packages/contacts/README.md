@@ -13,7 +13,7 @@ In a Nacre project, two steps.
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/contacts
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-contacts-0.2.0.tgz
 ```
 
 **2. Bring in its types at the top of the entry file.**

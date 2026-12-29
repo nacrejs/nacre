@@ -23,7 +23,7 @@ status: partial
 第一步，在项目里装这个包：
 
 ```bash
-npm install @nacrejs/app-tracking-transparency
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-app-tracking-transparency-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacreAppTrackingTransparency.framework`。不装的项目，App 不包含它。

@@ -1,7 +1,7 @@
 {
   "capability": "android-push",
   "requires": {
-    "runtimeVersion": "0.1.0-rc.3"
+    "runtimeVersion": "0.2.0"
   },
   "project": ":push",
   "maven": "maven",

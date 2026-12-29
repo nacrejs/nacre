@@ -25,7 +25,7 @@ On an error the command prints one line starting with `nacre:` and exits with co
 nacre create <dir> [--platform ios|android] [--name <name>] [--id <id>] [--no-install]
 ```
 
-Creates a new project in `<dir>`, then runs `npm install` in it. `<dir>` must not exist yet, or must be empty (a directory with only `.git` counts as empty); `.` is the current directory.
+Creates a new project in `<dir>`, then runs `npm install` in it (unless `--no-install` is passed). `<dir>` must not exist yet, or must be empty (a directory with only `.git` counts as empty); `.` is the current directory.
 
 | Option | Meaning |
 | --- | --- |
@@ -34,8 +34,15 @@ Creates a new project in `<dir>`, then runs `npm install` in it. `<dir>` must no
 | `--id` | The package name (`applicationId`). Defaults to `com.example.` followed by the name in lowercase: `com.example.myshop` |
 | `--no-install` | Only writes the files, without running `npm install` |
 
+Because packages are published on GitHub Releases rather than npm, pass `--no-install` to scaffold the project first and then install the three `.tgz` packages from the release:
+
 ```bash
-npx @nacrejs/cli create shop --platform android
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create shop --platform android --no-install
+cd shop
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
 **Effect**: `shop/` is created with its dependencies installed, and the terminal shows:
@@ -62,7 +69,7 @@ The new project contains:
 | `icon-foreground.png` | The foreground of the app icon, a 432×432-pixel PNG. Replace it with your own image under the same file name |
 | `.gitignore` | Keeps `node_modules/` and the generated `android/` out of version control |
 
-In `package.json`, `@nacrejs/cli`, `@nacrejs/android` and `@nacrejs/types` are set to exactly the version of this `@nacrejs/cli`. These packages are always released together at one version, and the command, the runtime and the types of one version are tested together. Upgrade all three together.
+In `package.json`, `@nacrejs/cli`, `@nacrejs/android` and `@nacrejs/types` are set to the exact version of this `@nacrejs/cli`. These packages are always released together at one version, and the command, the runtime and the types of one version are tested together. When upgrading, replace all three with the matching Release `.tgz` packages together.
 
 ### Invalid values
 
@@ -195,7 +202,7 @@ The whole `android/` directory is generated: anything edited by hand is overwrit
 nacre doctor [dir] [--runtime=source]
 ```
 
-Checks what building and running the project needs: Node, the project's configuration and JS entry, the installed `@nacrejs/android`, the JDK, the Android SDK and its SDK Platform, `adb`, and the devices and AVDs that can run the app. When the directory has no `nacre.config.json`, it checks what both platforms need.
+Checks what building and running the project needs: Node, the project's configuration and JS entry, the installed `@nacrejs/android`, the JDK, the Android SDK and its SDK Platform, `adb`, and the devices and AVDs that can run the app. When the directory has no `nacre.config.json`, it checks what both platforms need; outside a project directory you can run `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`.
 
 Each check is one line: `✓` means it is there; `✗` means it is missing and building or running would fail, with how to get it in the indented lines below; `!` is worth knowing but does not stop the app from running, such as a connected device that cannot run the app. The exit code is 1 when there is a `✗`.
 
@@ -212,7 +219,7 @@ General
   ✓ Node.js 22.12.0
   ✓ nacre.config.json: Android app "Shop"
   ✓ JS entry main.js
-  ✓ @nacrejs/android 0.0.4
+  ✓ @nacrejs/android 0.2.0
 
 Android
   ✓ JDK 21.0.13.1 (JAVA_HOME)

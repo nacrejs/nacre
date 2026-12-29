@@ -1,8 +1,8 @@
-// Builds the docs: the home page, the iOS site and the Android site, one after another, into
-// .vitepress/dist/ (the home page at the root, the platform sites in ios/ and android/). Then writes
-// the redirect pages:
+// Builds the docs: the home page, the iOS site, the Android site, and the macOS site, one after
+// another, into .vitepress/dist/ (the home page at the root, the platform sites in ios/, android/,
+// and macos/). Then writes the redirect pages:
 //
-// - ios/ and android/ have no page of their own at the root: it goes to the site's guides
+// - ios/, android/, and macos/ have no page of their own at the root: it goes to the site's guides
 // - the iOS pages used to be at /nacre/api/…, /nacre/guides/… (and /nacre/zh/…). Those addresses
 //   are in published package READMEs and in bookmarks, so each one sends the reader to the same
 //   page under /nacre/ios/, keeping the #anchor
@@ -18,7 +18,7 @@ const docs = dirname(fileURLToPath(import.meta.url));
 const dist = join(docs, '.vitepress/dist');
 const ROOT = '/nacre/';
 
-for (const site of ['home', 'ios', 'android']) {
+for (const site of ['home', 'ios', 'android', 'macos']) {
   console.log(`\n== Building the ${site} site`);
   const r = spawnSync('npx', ['vitepress', 'build'], {
     cwd: docs,
@@ -63,7 +63,7 @@ function pages(dir) {
 }
 
 // The root of each platform site goes to its guides
-for (const site of ['ios', 'android']) {
+for (const site of ['ios', 'android', 'macos']) {
   redirect(join(dist, site, 'index.html'), `${ROOT}${site}/guides/`);
   redirect(join(dist, site, 'zh/index.html'), `${ROOT}${site}/zh/guides/`);
 }
@@ -81,4 +81,4 @@ for (const [src, prefix] of [['en/ios', ''], ['ios', 'zh/']]) {
     count++;
   }
 }
-console.log(`\nRedirects: ${count} old iOS addresses → ${ROOT}ios/, and the two platform roots → their guides`);
+console.log(`\nRedirects: ${count} old iOS addresses → ${ROOT}ios/, and the platform roots → their guides`);

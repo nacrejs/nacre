@@ -33,7 +33,7 @@ Android 的库编出来是一个 `.aar` 文件。**Maven 仓库**是按「坐标
 在包的目录里建 `library/`，放一个只有一个库的 Gradle 工程。编译时要用到运行时的类，它们在 `@nacrejs/android` 这个包里，先把它装成开发依赖：
 
 ```bash
-npm install -D @nacrejs/android
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz
 ```
 
 把 `node_modules/@nacrejs/android/template/` 里的 `gradlew`、`gradlew.bat` 和 `gradle/` 目录复制进 `library/`，这样 Gradle 的版本和生成的 App 工程一样。编库要的 JDK 和 Android SDK 和编 App 一样，见[建一个 Android App](your-own-app.md#需要什么)。
@@ -118,7 +118,7 @@ android {
 
 dependencies {
     // 编译时用运行时的类，库里不带运行时：App 自己带着
-    compileOnly("nacre:runtime:0.0.3")
+    compileOnly("nacre:runtime:0.2.0")
     // 第三方的 SDK（假想的）
     implementation("com.example.risksdk:risksdk:2.1.0")
 }
@@ -373,7 +373,7 @@ JS 那边得到一个 `Error`，`name`、`message`、`code` 就是这里给的�
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.0.3" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "dependency": "com.example:risk:1.0.0",
   "maven": "maven"
 }
@@ -448,7 +448,7 @@ export function onLevelChange(listener) {
   },
   "files": ["index.js", "index.d.ts", "nacre-android.json", "maven"],
   "peerDependencies": { "@nacrejs/types": "*" },
-  "devDependencies": { "@nacrejs/android": "0.0.3" }
+  "devDependencies": { "@nacrejs/android": "0.2.0" }
 }
 ```
 
@@ -504,7 +504,7 @@ SDK 的接入文档要求「在工程里添加以下仓库」时，这个仓库�
   ```json
   {
     "capability": "risk",
-    "requires": { "runtimeVersion": "0.0.3" },
+    "requires": { "runtimeVersion": "0.2.0" },
     "dependency": "com.example:risk:1.0.0",
     "maven": "maven",
     "repositories": ["https://maven.example.com/releases"]

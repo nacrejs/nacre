@@ -23,7 +23,7 @@ For how to request authorization at the right moment, see the guide [Requesting 
 Step one: install the package in your project:
 
 ```bash
-npm install @nacrejs/app-tracking-transparency
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-app-tracking-transparency-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds one more framework, `NacreAppTrackingTransparency.framework`. Projects that do not install it do not include it in the app.

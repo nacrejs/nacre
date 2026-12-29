@@ -1,6 +1,6 @@
 {
   "name": "@nacrejs/macos",
-  "version": "0.1.0-rc.3",
+  "version": "0.2.0",
   "description": "Nacre's macOS deliverable: the prebuilt runtime, the project template and the manifest. Read by @nacrejs/cli",
   "license": "MIT",
   "homepage": "https://nacrejs.github.io/nacre/",

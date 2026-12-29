@@ -28,7 +28,7 @@ status: partial
 **1. 装包。**
 
 ```bash
-npm install @nacrejs/core-location
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-core-location-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacreCoreLocation.framework`。不装的项目，产物里没有它。

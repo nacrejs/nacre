@@ -63,13 +63,13 @@ export default {
       sub: 'A plain npm project with a main.js.',
       steps: {
         ios: [
-          ['Create', 'Scaffolds the project, writes main.js, and installs the dependencies.'],
-          ['Run', 'Runs nacre run (calls nacre generate automatically when needed), builds, and launches in the simulator.'],
+          ['Create', 'Scaffolds the project and writes main.js.'],
+          ['Install and run', 'Installs the runtime packages from GitHub Releases, then runs nacre run (calling nacre generate when needed) and launches in the simulator.'],
           ['Check', 'Runs TypeScript over your JavaScript before you build.'],
         ],
         android: [
-          ['Create', 'Scaffolds the project, writes main.js, and installs the dependencies.'],
-          ['Run', 'Runs nacre run (calls nacre generate automatically when needed), builds, and installs on your phone or emulator.'],
+          ['Create', 'Scaffolds the project and writes main.js.'],
+          ['Install and run', 'Installs the runtime packages from GitHub Releases, then runs nacre run (calling nacre generate when needed) on your phone or emulator.'],
           ['Check', 'Runs TypeScript over your JavaScript before you build.'],
         ],
       },
@@ -102,8 +102,8 @@ export default {
         { title: 'iOS', links: [['Get started', 'ios:guides/your-own-app'], ['Guides', 'ios:guides/'], ['API reference', 'ios:api/'], ['Core and packages', 'ios:api/capabilities']] },
         { title: 'Android', links: [['Get started', 'android:guides/your-own-app'], ['Guides', 'android:guides/'], ['API reference', 'android:api/']] },
         { title: 'Community', links: [['GitHub', 'https://github.com/nacrejs/nacre'], ['Ask a question or report a bug', 'https://github.com/nacrejs/nacre/issues']] },
-        { title: 'Packages', links: [['@nacrejs/ios', 'https://www.npmjs.com/package/@nacrejs/ios'], ['@nacrejs/android', 'https://www.npmjs.com/package/@nacrejs/android'], ['@nacrejs/cli', 'https://www.npmjs.com/package/@nacrejs/cli'], ['@nacrejs/types', 'https://www.npmjs.com/package/@nacrejs/types']] },
-        { title: 'Project', links: [['Versions on npm', 'https://www.npmjs.com/package/@nacrejs/ios?activeTab=versions'], ['License', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
+        { title: 'Packages', links: [['@nacrejs/ios', 'https://github.com/nacrejs/nacre/tree/main/packages/ios'], ['@nacrejs/android', 'https://github.com/nacrejs/nacre/tree/main/packages/android'], ['@nacrejs/cli', 'https://github.com/nacrejs/nacre/tree/main/packages/cli'], ['@nacrejs/types', 'https://github.com/nacrejs/nacre/tree/main/packages/types']] },
+        { title: 'Project', links: [['GitHub Releases', 'https://github.com/nacrejs/nacre/releases'], ['License', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
       ],
       note: '© 2026 Nacre Contributors · Released under the MIT License',
     },
@@ -168,13 +168,13 @@ export default {
       sub: '一个普通的 npm 项目，加一个 main.js。',
       steps: {
         ios: [
-          ['创建', '建出项目目录、写入 main.js 并装好依赖。'],
-          ['运行', '执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并启动到模拟器上。'],
+          ['创建', '建出项目目录并写入 main.js。'],
+          ['安装并运行', '从 GitHub Releases 装好依赖包，再执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并启动到模拟器上。'],
           ['检查类型', '在运行前用 TypeScript 查一遍你的 JavaScript。'],
         ],
         android: [
-          ['创建', '建出项目目录、写入 main.js 并装好依赖。'],
-          ['运行', '执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并装到手机或模拟器上。'],
+          ['创建', '建出项目目录并写入 main.js。'],
+          ['安装并运行', '从 GitHub Releases 装好依赖包，再执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并装到手机或模拟器上。'],
           ['检查类型', '在运行前用 TypeScript 查一遍你的 JavaScript。'],
         ],
       },
@@ -204,8 +204,8 @@ export default {
         { title: 'iOS', links: [['开始用', 'ios:guides/your-own-app'], ['指南', 'ios:guides/'], ['API 参考', 'ios:api/'], ['核心和能力包', 'ios:api/capabilities']] },
         { title: 'Android', links: [['开始用', 'android:guides/your-own-app'], ['指南', 'android:guides/'], ['API 参考', 'android:api/']] },
         { title: '社区', links: [['GitHub', 'https://github.com/nacrejs/nacre'], ['提问和报 bug', 'https://github.com/nacrejs/nacre/issues']] },
-        { title: '包', links: [['@nacrejs/ios', 'https://www.npmjs.com/package/@nacrejs/ios'], ['@nacrejs/android', 'https://www.npmjs.com/package/@nacrejs/android'], ['@nacrejs/cli', 'https://www.npmjs.com/package/@nacrejs/cli'], ['@nacrejs/types', 'https://www.npmjs.com/package/@nacrejs/types']] },
-        { title: '项目', links: [['npm 上的版本', 'https://www.npmjs.com/package/@nacrejs/ios?activeTab=versions'], ['许可证', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
+        { title: '包', links: [['@nacrejs/ios', 'https://github.com/nacrejs/nacre/tree/main/packages/ios'], ['@nacrejs/android', 'https://github.com/nacrejs/nacre/tree/main/packages/android'], ['@nacrejs/cli', 'https://github.com/nacrejs/nacre/tree/main/packages/cli'], ['@nacrejs/types', 'https://github.com/nacrejs/nacre/tree/main/packages/types']] },
+        { title: '项目', links: [['GitHub Releases', 'https://github.com/nacrejs/nacre/releases'], ['许可证', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
       ],
       note: '© 2026 Nacre Contributors · 以 MIT 许可发布',
     },
@@ -225,7 +225,7 @@ export const caps = {
       { en: 'Text input', zh: '文字输入', api: 'UITextField · keyboard events', link: 'guides/text-fields' },
       { en: 'Networking', zh: '网络', api: 'fetch · WebSocket · streams', link: 'guides/fetch' },
       { en: 'Storage & files', zh: '存储和文件', api: 'application.storage · fileSystem', link: 'guides/save-settings' },
-      { en: 'Web views', zh: '网页', api: 'WebView · webContents', link: 'guides/web-pages' },
+      { en: 'Web views', zh: '网页', api: 'WKWebView · WKUserScript', link: 'guides/web-pages' },
       { en: 'Formatting', zh: '按地区格式化', api: 'Intl.NumberFormat · DateTimeFormat', link: 'guides/format-numbers' },
       { en: 'Device bits', zh: '设备上的小能力', api: 'clipboard · haptics · crypto', link: 'guides/haptics' },
       { en: 'Native modules', zh: '原生模块', api: 'bring in third-party SDKs', zhApi: '接入第三方 SDK', link: 'guides/native-modules' },
@@ -254,7 +254,7 @@ export const caps = {
       { en: 'Lists', zh: '列表', api: 'RecyclerView · drag and swipe', zhApi: 'RecyclerView · 拖动和滑动', link: 'guides/lists' },
       { en: 'Networking', zh: '网络', api: 'fetch · WebSocket · streams', link: 'guides/fetch' },
       { en: 'Storage & files', zh: '存储和文件', api: 'application.storage · fileSystem', link: 'guides/save-settings' },
-      { en: 'Web views', zh: '网页', api: 'WebView · webContents', link: 'guides/web-pages' },
+      { en: 'Web views', zh: '网页', api: 'WebView · WebSettings', link: 'guides/web-pages' },
       { en: 'Formatting', zh: '按地区格式化', api: 'Intl.NumberFormat · DateTimeFormat', link: 'guides/format-numbers' },
       { en: 'Native modules', zh: '原生模块', api: 'bring in third-party SDKs', zhApi: '接入第三方 SDK', link: 'guides/native-modules' },
     ],
@@ -264,13 +264,13 @@ export const caps = {
 
 export const commands = {
   ios: [
-    'npx @nacrejs/cli create my-app --platform ios',
-    'cd my-app && npm start',
+    'npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform ios --no-install',
+    'cd my-app && npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz && npm start',
     'npm run check',
   ],
   android: [
-    'npx @nacrejs/cli create my-app --platform android',
-    'cd my-app && npm start',
+    'npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform android --no-install',
+    'cd my-app && npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz && npm start',
     'npm run check',
   ],
 };

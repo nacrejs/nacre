@@ -31,7 +31,7 @@ For how to let the user pick a contact, a phone number, or several people, see t
 The contact picker is a separate capability package. Install it in your project:
 
 ```bash
-npm install @nacrejs/contacts
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-contacts-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an additional `NacreContacts.framework`; projects that don't install it don't have it in their build output.

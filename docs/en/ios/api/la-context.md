@@ -23,7 +23,7 @@ For how to use it for a complete confirmation, see the guide [Confirming identit
 Step one: install the package in your project:
 
 ```bash
-npm install @nacrejs/local-authentication
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-local-authentication-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds one more framework, `NacreLocalAuthentication.framework`. Projects that do not install it do not have it in their build.

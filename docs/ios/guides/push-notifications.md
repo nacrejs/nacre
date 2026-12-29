@@ -73,7 +73,7 @@ const push = application.remoteNotifications;
 ## 装包和写 entitlement
 
 ```bash
-npm install @nacrejs/push
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-push-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacrePush.framework`，`application.remoteNotifications` 有了。
@@ -192,7 +192,7 @@ push.addEventListener('tokenchange', () => {
 能看见的推送到了、被点了，和本地通知一样由 `@nacrejs/user-notifications` 的 [`UNUserNotificationCenter`](../api/un-user-notification-center.md) 报告。展示它要用户同意这个 App 发通知，先装 `@nacrejs/user-notifications`：
 
 ```bash
-npm install @nacrejs/user-notifications
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-user-notifications-0.2.0.tgz
 ```
 
 **效果**：工程里多嵌一个 `NacreUserNotifications.framework`，有了 `UNUserNotificationCenter`。
