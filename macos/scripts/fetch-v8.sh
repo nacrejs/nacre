@@ -23,13 +23,6 @@ ARCHIVE="v8-$VERSION-macos-arm64.tar.gz"
 SHA_MACOS="2c9276294990c94cd99adcef6d9bab99ffc22d5d85a53cd23cf5ecf90fad5ad4"
 
 mkdir -p "$CACHE"
-# Reuse a pre-populated archive from local run cache if its SHA256 already matches.
-LEGACY_ARCHIVE="$ROOT/Vendor/.v8-cache/run-52057755621/$ARCHIVE"
-if [ ! -f "$CACHE/$ARCHIVE" ] && [ -f "$LEGACY_ARCHIVE" ]; then
-  if ( cd "$ROOT/Vendor/.v8-cache/run-52057755621" && printf '%s  %s\n' "$SHA_MACOS" "$ARCHIVE" | shasum -a 256 -c - >/dev/null 2>&1 ); then
-    cp "$LEGACY_ARCHIVE" "$CACHE/$ARCHIVE"
-  fi
-fi
 
 if [ ! -f "$CACHE/$ARCHIVE" ]; then
   echo "Downloading $ARCHIVE"

@@ -5,10 +5,12 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { makeProject, nacre, pngHeader, write, REPO } = require('./support');
+const { makeProject, nacre, pngHeader, stubs, write, REPO } = require('./support');
 
 function generate(opts = {}) {
   const dir = makeProject({ platform: 'macos', ...opts });
@@ -88,4 +90,60 @@ test('urlSchemes, deploymentTarget, languages, and entitlements are emitted in m
   assert.equal(out.exists('macos/JS/assets/data.txt'), true);
   assert.equal(out.exists('macos/App/en.lproj/InfoPlist.strings'), true);
   assert.equal(out.exists('macos/App/zh-Hans.lproj/InfoPlist.strings'), true);
+});
+
+test('source mode runs xcodegen in a clean runtime source directory before generating the host project', () => {
+  const runtimeSrc = fs.mkdtempSync(path.join(os.tmpdir(), 'nacre-mac-runtime-'));
+  write(path.join(runtimeSrc, 'project.yml'), 'name: "Nacre"\n');
+
+  const noGenDir = makeProject({ platform: 'macos' });
+  const stubNoGen = stubs();
+  const noGen = nacre(['generate', noGenDir, '--runtime=source', '--runtime-path=' + runtimeSrc, '--no-xcodegen'],
+                      { env: stubNoGen.env, host: { platform: 'darwin', arch: 'arm64' } });
+  assert.equal(noGen.status, 0, noGen.stderr);
+  assert.equal(fs.existsSync(path.join(runtimeSrc, 'Nacre.xcodeproj')), false);
+  assert.equal(stubNoGen.calls('xcodegen').length, 0);
+
+  const dir = makeProject({ platform: 'macos' });
+  const stub = stubs();
+  const out = nacre(['generate', dir, '--runtime=source', '--runtime-path=' + runtimeSrc],
+                    { env: stub.env, host: { platform: 'darwin', arch: 'arm64' } });
+  assert.equal(out.status, 0, out.stderr);
+  assert.equal(fs.existsSync(path.join(runtimeSrc, 'Nacre.xcodeproj', 'project.pbxproj')), true);
+  assert.equal(fs.existsSync(path.join(dir, 'macos', 'Shop.xcodeproj', 'project.pbxproj')), true);
+
+  const genCalls = stub.log().filter((c) => c.tool === 'xcodegen' && c.args[0] === 'generate');
+  assert.equal(genCalls.length, 2);
+  assert.equal(fs.realpathSync(genCalls[0].cwd), fs.realpathSync(runtimeSrc));
+  assert.equal(fs.realpathSync(genCalls[1].cwd), fs.realpathSync(path.join(dir, 'macos')));
+});
+
+test('source mode succeeds with real xcodegen on a clean runtime directory without Nacre.xcodeproj', () => {
+  let hasRealXcodegen = false;
+  try {
+    execFileSync('xcodegen', ['--version'], { stdio: 'ignore' });
+    hasRealXcodegen = process.platform === 'darwin';
+  } catch {}
+  if (!hasRealXcodegen) return;
+
+  const runtimeSrc = fs.mkdtempSync(path.join(os.tmpdir(), 'nacre-mac-real-runtime-'));
+  write(path.join(runtimeSrc, 'Sources', 'Nacre.swift'), 'public final class NacreStub {}\n');
+  write(path.join(runtimeSrc, 'project.yml'), [
+    'name: Nacre',
+    'options:',
+    '  deploymentTarget:',
+    '    macOS: "14.0"',
+    'targets:',
+    '  Nacre:',
+    '    type: framework',
+    '    platform: macOS',
+    '    sources: [Sources]',
+    '',
+  ].join('\n'));
+
+  const dir = makeProject({ platform: 'macos' });
+  const out = nacre(['generate', dir, '--runtime=source', '--runtime-path=' + runtimeSrc]);
+  assert.equal(out.status, 0, out.stderr);
+  assert.equal(fs.existsSync(path.join(runtimeSrc, 'Nacre.xcodeproj', 'project.pbxproj')), true);
+  assert.equal(fs.existsSync(path.join(dir, 'macos', 'Shop.xcodeproj', 'project.pbxproj')), true);
 });

@@ -34,74 +34,72 @@ static const void* kNacreOutlineProxyKey = &kNacreOutlineProxyKey;
 }
 @end
 
-static nacre_bridge::NacreSyncResult CallTableSyncBlock(NSInteger blockId, NSString* args) {
+static nacre_bridge::NacreSyncResult EmitTableSync(id view, const char* className, NSString* eventType,
+                                                   NSString* json) {
   nacre_bridge::ScopedSyncResult scope;
-  nacre_bridge::NacreCallBlock(blockId, args);
+  nacre_bridge::NacreEmitEventNow(view, className, eventType, json, nullptr);
   return scope.Result();
 }
 
 @interface NacreTableProxy : NSObject <NSTableViewDataSource, NSTableViewDelegate>
 @property(nonatomic, strong) NSMutableSet<NSString*>* types;
-@property(nonatomic) NSInteger numberOfRowsId;
-@property(nonatomic) NSInteger viewForColumnId;
-@property(nonatomic) NSInteger rowViewId;
-@property(nonatomic) NSInteger heightOfRowId;
-@property(nonatomic) NSInteger isGroupRowId;
-@property(nonatomic) NSInteger shouldSelectRowId;
+@property(nonatomic) BOOL hasDataSource;
 @end
 
 @implementation NacreTableProxy
 
+- (void)dealloc {
+  _hasDataSource = NO;
+  [_types removeAllObjects];
+}
+
 - (NSInteger)numberOfRowsInTableView:(NSTableView*)tableView {
-  (void)tableView;
-  if (self.numberOfRowsId <= 0) return 0;
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.numberOfRowsId, @"[]");
-  return ans.HasValue() ? static_cast<NSInteger>(ans.numberValue) : 0;
+  if (!self.hasDataSource) return 0;
+  nacre_bridge::NacreSyncResult ans =
+      EmitTableSync(tableView, "NSTableView", @"@tableds", @"{\"op\":\"numberOfRows\"}");
+  return !ans.IsNullOrUndefined() ? static_cast<NSInteger>(ans.numberValue) : 0;
 }
 
 - (nullable NSView*)tableView:(NSTableView*)tableView
            viewForTableColumn:(nullable NSTableColumn*)tableColumn
                           row:(NSInteger)row {
-  if (self.viewForColumnId <= 0) return nil;
+  if (!self.hasDataSource) return nil;
   NSInteger colIdx = tableColumn != nil ? [tableView.tableColumns indexOfObjectIdenticalTo:tableColumn] : NSNotFound;
-  NSString* args = [NSString stringWithFormat:@"[%ld,%ld]",
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"viewForColumn\",\"col\":%ld,\"row\":%ld}",
                     colIdx == NSNotFound ? -1L : static_cast<long>(colIdx),
                     static_cast<long>(row)];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.viewForColumnId, args);
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(tableView, "NSTableView", @"@tableds", json);
   id obj = ans.objectValue;
   return [obj isKindOfClass:NSView.class] ? (NSView*)obj : nil;
 }
 
 - (nullable NSTableRowView*)tableView:(NSTableView*)tableView rowViewForRow:(NSInteger)row {
-  (void)tableView;
-  if (self.rowViewId <= 0) return nil;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.rowViewId, args);
+  if (!self.hasDataSource) return nil;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"rowView\",\"row\":%ld}", static_cast<long>(row)];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(tableView, "NSTableView", @"@tableds", json);
   id obj = ans.objectValue;
   return [obj isKindOfClass:NSTableRowView.class] ? (NSTableRowView*)obj : nil;
 }
 
 - (CGFloat)tableView:(NSTableView*)tableView heightOfRow:(NSInteger)row {
-  if (self.heightOfRowId <= 0) return tableView.rowHeight;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.heightOfRowId, args);
-  return (ans.HasValue() && ans.numberValue > 0) ? ans.numberValue : tableView.rowHeight;
+  if (!self.hasDataSource) return tableView.rowHeight;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"heightOfRow\",\"row\":%ld}", static_cast<long>(row)];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(tableView, "NSTableView", @"@tableds", json);
+  return (!ans.IsNullOrUndefined() && ans.numberValue > 0) ? ans.numberValue : tableView.rowHeight;
 }
 
 - (BOOL)tableView:(NSTableView*)tableView isGroupRow:(NSInteger)row {
-  (void)tableView;
-  if (self.isGroupRowId <= 0) return NO;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isGroupRowId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
+  if (!self.hasDataSource) return NO;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"isGroupRow\",\"row\":%ld}", static_cast<long>(row)];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(tableView, "NSTableView", @"@tableds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (BOOL)tableView:(NSTableView*)tableView shouldSelectRow:(NSInteger)row {
-  (void)tableView;
-  if (self.shouldSelectRowId <= 0) return YES;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldSelectRowId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
+  if (!self.hasDataSource) return YES;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"shouldSelectRow\",\"row\":%ld}", static_cast<long>(row)];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(tableView, "NSTableView", @"@tableds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (void)tableViewSelectionDidChange:(NSNotification*)note {
@@ -126,15 +124,7 @@ static nacre_bridge::NacreSyncResult CallTableSyncBlock(NSInteger blockId, NSStr
 @interface NacreOutlineProxy : NSObject <NSOutlineViewDataSource, NSOutlineViewDelegate>
 @property(nonatomic, strong) NSMutableSet<NSString*>* types;
 @property(nonatomic, strong) NSMutableDictionary<NSNumber*, NacreOutlineToken*>* tokens;
-@property(nonatomic) NSInteger numberOfChildrenId;
-@property(nonatomic) NSInteger childOfItemId;
-@property(nonatomic) NSInteger isItemExpandableId;
-@property(nonatomic) NSInteger viewForColumnId;
-@property(nonatomic) NSInteger rowViewId;
-@property(nonatomic) NSInteger heightOfRowByItemId;
-@property(nonatomic) NSInteger isGroupItemId;
-@property(nonatomic) NSInteger shouldExpandItemId;
-@property(nonatomic) NSInteger shouldCollapseItemId;
+@property(nonatomic) BOOL hasDataSource;
 @end
 
 @implementation NacreOutlineProxy
@@ -145,6 +135,12 @@ static nacre_bridge::NacreSyncResult CallTableSyncBlock(NSInteger blockId, NSStr
     _tokens = [NSMutableDictionary dictionary];
   }
   return self;
+}
+
+- (void)dealloc {
+  _hasDataSource = NO;
+  [_tokens removeAllObjects];
+  [_types removeAllObjects];
 }
 
 - (NacreOutlineToken*)tokenForId:(NSInteger)itemId {
@@ -163,82 +159,83 @@ static nacre_bridge::NacreSyncResult CallTableSyncBlock(NSInteger blockId, NSStr
 }
 
 - (NSInteger)outlineView:(NSOutlineView*)outlineView numberOfChildrenOfItem:(nullable id)item {
-  (void)outlineView;
-  if (self.numberOfChildrenId <= 0) return 0;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.numberOfChildrenId, args);
-  return ans.HasValue() ? static_cast<NSInteger>(ans.numberValue) : 0;
+  if (!self.hasDataSource) return 0;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"numberOfChildrenOfItem\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return !ans.IsNullOrUndefined() ? static_cast<NSInteger>(ans.numberValue) : 0;
 }
 
 - (id)outlineView:(NSOutlineView*)outlineView child:(NSInteger)index ofItem:(nullable id)item {
-  (void)outlineView;
-  if (self.childOfItemId <= 0) return [NSNull null];
-  NSString* args = [NSString stringWithFormat:@"[%ld,%ld]", static_cast<long>(index),
+  if (!self.hasDataSource) return [NSNull null];
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"childOfItem\",\"index\":%ld,\"item\":%ld}",
+                    static_cast<long>(index),
                     static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.childOfItemId, args);
-  NacreOutlineToken* tok = ans.HasValue() ? [self tokenForId:static_cast<NSInteger>(ans.intValue)] : nil;
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  NacreOutlineToken* tok = !ans.IsNullOrUndefined() ? [self tokenForId:static_cast<NSInteger>(ans.intValue)] : nil;
   return tok ?: (id)[NSNull null];
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView isItemExpandable:(id)item {
-  (void)outlineView;
-  if (self.isItemExpandableId <= 0) return NO;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isItemExpandableId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
+  if (!self.hasDataSource) return NO;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"isItemExpandable\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (nullable NSView*)outlineView:(NSOutlineView*)outlineView
              viewForTableColumn:(nullable NSTableColumn*)tableColumn
                            item:(id)item {
-  if (self.viewForColumnId <= 0) return nil;
+  if (!self.hasDataSource) return nil;
   NSInteger colIdx = tableColumn != nil ? [outlineView.tableColumns indexOfObjectIdenticalTo:tableColumn] : NSNotFound;
-  NSString* args = [NSString stringWithFormat:@"[%ld,%ld]",
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"viewForColumn\",\"col\":%ld,\"item\":%ld}",
                     colIdx == NSNotFound ? -1L : static_cast<long>(colIdx),
                     static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.viewForColumnId, args);
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
   id obj = ans.objectValue;
   return [obj isKindOfClass:NSView.class] ? (NSView*)obj : nil;
 }
 
 - (nullable NSTableRowView*)outlineView:(NSOutlineView*)outlineView rowViewForItem:(id)item {
-  (void)outlineView;
-  if (self.rowViewId <= 0) return nil;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.rowViewId, args);
+  if (!self.hasDataSource) return nil;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"rowView\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
   id obj = ans.objectValue;
   return [obj isKindOfClass:NSTableRowView.class] ? (NSTableRowView*)obj : nil;
 }
 
 - (CGFloat)outlineView:(NSOutlineView*)outlineView heightOfRowByItem:(id)item {
-  if (self.heightOfRowByItemId <= 0) return outlineView.rowHeight;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.heightOfRowByItemId, args);
-  return (ans.HasValue() && ans.numberValue > 0) ? ans.numberValue : outlineView.rowHeight;
+  if (!self.hasDataSource) return outlineView.rowHeight;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"heightOfRowByItem\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return (!ans.IsNullOrUndefined() && ans.numberValue > 0) ? ans.numberValue : outlineView.rowHeight;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView isGroupItem:(id)item {
-  (void)outlineView;
-  if (self.isGroupItemId <= 0) return NO;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isGroupItemId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
+  if (!self.hasDataSource) return NO;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"isGroupItem\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView shouldExpandItem:(id)item {
-  (void)outlineView;
-  if (self.shouldExpandItemId <= 0) return YES;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldExpandItemId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
+  if (!self.hasDataSource) return YES;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"shouldExpandItem\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView shouldCollapseItem:(id)item {
-  (void)outlineView;
-  if (self.shouldCollapseItemId <= 0) return YES;
-  NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldCollapseItemId, args);
-  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
+  if (!self.hasDataSource) return YES;
+  NSString* json = [NSString stringWithFormat:@"{\"op\":\"shouldCollapseItem\",\"item\":%ld}",
+                    static_cast<long>([NacreOutlineProxy idOfItem:item])];
+  nacre_bridge::NacreSyncResult ans = EmitTableSync(outlineView, "NSOutlineView", @"@outlineds", json);
+  return !ans.IsNullOrUndefined() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (void)outlineViewSelectionDidChange:(NSNotification*)note {
@@ -641,28 +638,20 @@ static void TableView_noteHeightOfRowsWithIndexesChanged(nacre::NativeCall& call
   call.ReturnUndefined();
 }
 
-static void TableView_setDataSourceIds(nacre::NativeCall& call, void*) {
-  auto* raw = RequireBridgeSelf(call, "__setDataSourceIds");
+static void TableView_setDataSourceActive(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "__setDataSourceActive");
   if (!raw) return;
   NSTableView* tv = (__bridge NSTableView*)raw;
   NacreTableProxy* p = EnsureTableProxy(tv);
-  if (call.ArgCount() < 6) { call.ReturnUndefined(); return; }
-  int64_t ids[6] = {};
-  for (int i = 0; i < 6; i++) {
-    if (!call.AsInt64(i, "callbackId", &ids[i])) return;
-  }
-  p.numberOfRowsId = static_cast<NSInteger>(ids[0]);
-  p.viewForColumnId = static_cast<NSInteger>(ids[1]);
-  p.rowViewId = static_cast<NSInteger>(ids[2]);
-  p.heightOfRowId = static_cast<NSInteger>(ids[3]);
-  p.isGroupRowId = static_cast<NSInteger>(ids[4]);
-  p.shouldSelectRowId = static_cast<NSInteger>(ids[5]);
-  if (ids[0] > 0) {
+  bool active = false;
+  call.AsBool(0, &active);
+  p.hasDataSource = active ? YES : NO;
+  if (active) {
     tv.dataSource = p;
     tv.delegate = p;
   } else {
     if (tv.dataSource == p) tv.dataSource = nil;
-    if (tv.delegate == p) tv.delegate = nil;
+    if (tv.delegate == p && p.types.count == 0) tv.delegate = nil;
   }
   call.ReturnUndefined();
 }
@@ -774,31 +763,21 @@ static void OutlineView_levelForRow(nacre::NativeCall& call, void*) {
   call.ReturnInt([(__bridge NSOutlineView*)raw levelForRow:row]);
 }
 
-static void OutlineView_setOutlineDataSourceIds(nacre::NativeCall& call, void*) {
-  auto* raw = RequireBridgeSelf(call, "__setOutlineDataSourceIds");
+static void OutlineView_setOutlineDataSourceActive(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "__setOutlineDataSourceActive");
   if (!raw) return;
   NSOutlineView* ov = (__bridge NSOutlineView*)raw;
   NacreOutlineProxy* p = EnsureOutlineProxy(ov);
-  if (call.ArgCount() < 9) { call.ReturnUndefined(); return; }
-  int64_t ids[9] = {};
-  for (int i = 0; i < 9; i++) {
-    if (!call.AsInt64(i, "callbackId", &ids[i])) return;
-  }
-  p.numberOfChildrenId = static_cast<NSInteger>(ids[0]);
-  p.childOfItemId = static_cast<NSInteger>(ids[1]);
-  p.isItemExpandableId = static_cast<NSInteger>(ids[2]);
-  p.viewForColumnId = static_cast<NSInteger>(ids[3]);
-  p.rowViewId = static_cast<NSInteger>(ids[4]);
-  p.heightOfRowByItemId = static_cast<NSInteger>(ids[5]);
-  p.isGroupItemId = static_cast<NSInteger>(ids[6]);
-  p.shouldExpandItemId = static_cast<NSInteger>(ids[7]);
-  p.shouldCollapseItemId = static_cast<NSInteger>(ids[8]);
-  if (ids[0] > 0) {
+  bool active = false;
+  call.AsBool(0, &active);
+  p.hasDataSource = active ? YES : NO;
+  [p.tokens removeAllObjects];
+  if (active) {
     ov.dataSource = p;
     ov.delegate = p;
   } else {
     if (ov.dataSource == p) ov.dataSource = nil;
-    if (ov.delegate == p) ov.delegate = nil;
+    if (ov.delegate == p && p.types.count == 0) ov.delegate = nil;
   }
   call.ReturnUndefined();
 }
@@ -913,7 +892,7 @@ static NacreSubscribed SplitTableSubscribe(id object, NSString* type, BOOL on, s
           {"reloadDataForRowIndexes", TableView_reloadDataForRowIndexes, nullptr},
           {"noteHeightOfRowsWithIndexesChanged", TableView_noteHeightOfRowsWithIndexesChanged, nullptr},
           {"setDataSource", TableView_setDataSource, nullptr},
-          {"__setDataSourceIds", TableView_setDataSourceIds, nullptr},
+          {"__setDataSourceActive", TableView_setDataSourceActive, nullptr},
       });
 
   NacreExtendNativeClass(
@@ -939,7 +918,7 @@ static NacreSubscribed SplitTableSubscribe(id object, NSString* type, BOOL on, s
           {"__itemAtRowToken", OutlineView_itemAtRowToken, nullptr},
           {"__rowForItemToken", OutlineView_rowForItemToken, nullptr},
           {"__levelForItemToken", OutlineView_levelForItemToken, nullptr},
-          {"__setOutlineDataSourceIds", OutlineView_setOutlineDataSourceIds, nullptr},
+          {"__setOutlineDataSourceActive", OutlineView_setOutlineDataSourceActive, nullptr},
       });
 
   NacreDomain d;
