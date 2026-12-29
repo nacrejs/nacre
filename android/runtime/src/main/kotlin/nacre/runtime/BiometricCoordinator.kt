@@ -11,6 +11,7 @@ import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 internal object BiometricCodes {
@@ -155,11 +156,24 @@ internal class BiometricCoordinator(
 ) {
     private val activeSessions = ConcurrentHashMap<Int, () -> Unit>()
     private val nextToken = AtomicInteger(1)
+    private val closed = AtomicBoolean(false)
     @Volatile
     var subscribedAuthHelp: Boolean = false
 
     fun activeSessionCount(): Int = activeSessions.size
     fun allocateToken(): Int = nextToken.getAndIncrement()
+
+    /** Closes the coordinator and cancels every active prompt session idempotently. */
+    fun close() {
+        if (!closed.compareAndSet(false, true)) return
+        subscribedAuthHelp = false
+        val tokens = activeSessions.keys.toList()
+        for (token in tokens) {
+            activeSessions.remove(token)?.let { cancel ->
+                runCatching { cancel() }
+            }
+        }
+    }
 
     fun call(name: String, args: List<*>): String? = when (name) {
         "canAuthenticate" -> {
@@ -211,6 +225,10 @@ internal class BiometricCoordinator(
         callId: Int,
     ) {
         val config = validateOptions(options)
+        if (closed.get()) {
+            settle.json(callId, errorJson("AbortError", "canceled", "Runtime is closed"))
+            return
+        }
         val service = serviceProvider()
         if (service == null) {
             settle.json(
@@ -227,11 +245,12 @@ internal class BiometricCoordinator(
             return
         }
 
-        val finished = java.util.concurrent.atomic.AtomicBoolean(false)
+        val finished = AtomicBoolean(false)
         val callbacks = object : PromptCallbacks {
             override fun onSucceeded(authType: Int) {
                 if (!finished.compareAndSet(false, true)) return
                 activeSessions.remove(token)
+                if (closed.get()) return
                 val authTypeName = when (authType) {
                     BiometricPrompt.AUTHENTICATION_RESULT_TYPE_DEVICE_CREDENTIAL -> "deviceCredential"
                     else -> "biometric"
@@ -247,7 +266,7 @@ internal class BiometricCoordinator(
             }
 
             override fun onHelp(helpCode: Int, helpString: String?) {
-                if (!subscribedAuthHelp) return
+                if (closed.get() || !subscribedAuthHelp) return
                 val codeName = helpCodes.name(helpCode) ?: "acquiredVendor"
                 val json = JSONObject()
                     .put("helpCode", codeName)
@@ -259,6 +278,7 @@ internal class BiometricCoordinator(
             override fun onError(errorCode: Int, errString: String?) {
                 if (!finished.compareAndSet(false, true)) return
                 activeSessions.remove(token)
+                if (closed.get()) return
                 val (name, code) = mapPromptError(errorCode)
                 settle.json(callId, errorJson(name, code, errString ?: code))
             }
@@ -268,14 +288,20 @@ internal class BiometricCoordinator(
             val cancelFn = service.startPrompt(hostActivity, config, callbacks)
             if (!finished.get()) {
                 activeSessions[token] = cancelFn
+                if (closed.get()) {
+                    activeSessions.remove(token)?.let { cancel -> runCatching { cancel() } }
+                    finished.set(true)
+                }
             }
         } catch (t: Throwable) {
             if (finished.compareAndSet(false, true)) {
                 activeSessions.remove(token)
-                settle.json(
-                    callId,
-                    errorJson("UnknownError", "unknown", t.message ?: "BiometricPrompt failed"),
-                )
+                if (!closed.get()) {
+                    settle.json(
+                        callId,
+                        errorJson("UnknownError", "unknown", t.message ?: "BiometricPrompt failed"),
+                    )
+                }
             }
         }
     }

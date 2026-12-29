@@ -187,6 +187,30 @@ export async function stepTextExtras(ctx) {
     thrown(() => ssb.setSpan(absSpan, 0, 999)) instanceof RangeError,
     true);
 
+  // append() must validate all spans and flags before mutating buffer
+  const ssbAtomic = new SpannableStringBuilder('Keep');
+  const keepSpan = new UnderlineSpan();
+  ssbAtomic.setSpan(keepSpan, 0, 4, 'exclusiveInclusive');
+  assert('textExtras: append with non-TextSpan native object throws TypeError',
+    thrown(() => ssbAtomic.append('X', [new UnderlineSpan(), /** @type {any} */ (new SpannableStringBuilder('invalid'))])) instanceof TypeError,
+    true);
+  assert('textExtras: append throwing preserves text', ssbAtomic.toString(), 'Keep');
+  assert('textExtras: append throwing preserves existing spans', ssbAtomic.getSpans().length, 1);
+  assert('textExtras: append throwing preserves span instance and range',
+    ssbAtomic.getSpans()[0] === keepSpan && ssbAtomic.getSpanStart(keepSpan) === 0 && ssbAtomic.getSpanEnd(keepSpan) === 4 &&
+      ssbAtomic.getSpanFlags(keepSpan) === 'exclusiveInclusive',
+    true);
+  assert('textExtras: append with invalid flags throws TypeError without mutating',
+    thrown(() => ssbAtomic.append('Y', [new UnderlineSpan()], /** @type {any} */ ('badFlag'))) instanceof TypeError &&
+      ssbAtomic.toString() === 'Keep' && ssbAtomic.getSpans().length === 1,
+    true);
+  assert('textExtras: removeSpan/getSpanStart/getSpanEnd/getSpanFlags reject non-TextSpan native object',
+    thrown(() => ssbAtomic.removeSpan(/** @type {any} */ (ssbAtomic))) instanceof TypeError &&
+      thrown(() => ssbAtomic.getSpanStart(/** @type {any} */ (ssbAtomic))) instanceof TypeError &&
+      thrown(() => ssbAtomic.getSpanEnd(/** @type {any} */ (ssbAtomic))) instanceof TypeError &&
+      thrown(() => ssbAtomic.getSpanFlags(/** @type {any} */ (ssbAtomic))) instanceof TypeError,
+    true);
+
   tv.setSpannableText(ssb);
   assert('textExtras: tv.setSpannableText preserves text', tv.text, 'Hi My Bold Link');
 

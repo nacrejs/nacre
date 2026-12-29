@@ -1120,17 +1120,23 @@ void Ssb_replace(nacre::NativeCall& call, void*) {
   call.ReturnValue(call.Self());
 }
 
+void* RequireSpanArg(nacre::NativeCall& call, int index, const char* method) {
+  void* span_ptr = call.RawNativePtr(call.Arg(index));
+  if (!span_ptr) {
+    call.ThrowTypeError(std::string(method) + ": invalid TextSpan");
+    return nullptr;
+  }
+  return span_ptr;
+}
+
 void Ssb_setSpan(nacre::NativeCall& call, void*) {
   if (!NacreRequireSelf(call, "setSpan")) return;
   if (call.ArgCount() < 3) {
     call.ThrowTypeError("setSpan: expected (span, start, end, flags?)");
     return;
   }
-  void* span_ptr = call.RawNativePtr(call.Arg(0));
-  if (!span_ptr) {
-    call.ThrowTypeError("setSpan: invalid TextSpan");
-    return;
-  }
+  void* span_ptr = RequireSpanArg(call, 0, "setSpan");
+  if (!span_ptr) return;
   int64_t start = 0, end = 0;
   if (!call.AsInt64(1, "start", &start) || !call.AsInt64(2, "end", &end)) return;
   std::u16string flag = u"exclusiveExclusive";
@@ -1147,21 +1153,17 @@ void Ssb_setSpan(nacre::NativeCall& call, void*) {
 }
 
 void Ssb_removeSpan(nacre::NativeCall& call, void*) {
-  jobject self = NacreRequireSelf(call, "removeSpan");
-  if (!self) return;
+  if (!NacreRequireSelf(call, "removeSpan")) return;
   if (call.ArgCount() < 1) {
     call.ThrowTypeError("removeSpan: 1 argument required");
     return;
   }
-  void* span_ptr = call.RawNativePtr(call.Arg(0));
-  if (!span_ptr) {
-    call.ThrowTypeError("removeSpan: invalid TextSpan");
-    return;
-  }
+  void* span_ptr = RequireSpanArg(call, 0, "removeSpan");
+  if (!span_ptr) return;
   JNIEnv* env = NacreCurrentEnv();
-  static jclass cls = NacreFindGlobalClass(env, kSsbClass);
-  static jmethodID mid = env->GetMethodID(cls, "removeSpan", "(Ljava/lang/Object;)V");
-  env->CallVoidMethod(self, mid, NacreObject(env, span_ptr));
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "spannableRemoveSpan", "(JJ)V");
+  env->CallVoidMethod(NacreBridge(), mid, ObjId(call.SelfPtr()), ObjId(span_ptr));
   if (NacreCheckJavaException(env, call)) return;
   call.ReturnValue(call.Self());
 }
@@ -1216,21 +1218,19 @@ void Ssb_getSpansRaw(nacre::NativeCall& call, void*) {
 
 void Ssb_spanBoundary(nacre::NativeCall& call, void* data) {
   const char* method = static_cast<const char*>(data);
-  jobject self = NacreRequireSelf(call, method);
-  if (!self) return;
+  if (!NacreRequireSelf(call, method)) return;
   if (call.ArgCount() < 1) {
     call.ThrowTypeError(std::string(method) + ": 1 argument required");
     return;
   }
-  void* span_ptr = call.RawNativePtr(call.Arg(0));
-  if (!span_ptr) {
-    call.ThrowTypeError(std::string(method) + ": invalid TextSpan");
-    return;
-  }
+  void* span_ptr = RequireSpanArg(call, 0, method);
+  if (!span_ptr) return;
+  bool is_end = std::string(method) == "getSpanEnd";
   JNIEnv* env = NacreCurrentEnv();
-  static jclass cls = NacreFindGlobalClass(env, kSsbClass);
-  jmethodID mid = env->GetMethodID(cls, method, "(Ljava/lang/Object;)I");
-  jint pos = env->CallIntMethod(self, mid, NacreObject(env, span_ptr));
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "spannableSpanBoundary", "(JJZ)I");
+  jint pos = env->CallIntMethod(NacreBridge(), mid, ObjId(call.SelfPtr()), ObjId(span_ptr),
+                                is_end ? JNI_TRUE : JNI_FALSE);
   if (NacreCheckJavaException(env, call)) return;
   call.ReturnInt(static_cast<int64_t>(pos));
 }
@@ -1241,11 +1241,8 @@ void Ssb_getSpanFlags(nacre::NativeCall& call, void*) {
     call.ThrowTypeError("getSpanFlags: 1 argument required");
     return;
   }
-  void* span_ptr = call.RawNativePtr(call.Arg(0));
-  if (!span_ptr) {
-    call.ThrowTypeError("getSpanFlags: invalid TextSpan");
-    return;
-  }
+  void* span_ptr = RequireSpanArg(call, 0, "getSpanFlags");
+  if (!span_ptr) return;
   JNIEnv* env = NacreCurrentEnv();
   static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
   static jmethodID mid = env->GetMethodID(cls, "spannableGetSpanFlags", "(JJ)Ljava/lang/String;");

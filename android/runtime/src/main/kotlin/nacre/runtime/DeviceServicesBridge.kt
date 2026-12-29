@@ -69,7 +69,7 @@ internal class StorageBridge(
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         coordinator.onChanged(key)
     }
-    private val coordinator: StorageCoordinator by lazy {
+    private val coordinatorDelegate = lazy {
         StorageCoordinator(
             emitter = emitter,
             target = prefs,
@@ -82,9 +82,12 @@ internal class StorageBridge(
             },
         )
     }
+    private val coordinator: StorageCoordinator by coordinatorDelegate
 
     fun subscribe(type: String, on: Boolean): Boolean = coordinator.subscribe(type, on)
-    fun close() = coordinator.close()
+    fun close() {
+        if (coordinatorDelegate.isInitialized()) coordinatorDelegate.value.close()
+    }
 
     fun get(key: String): String? = try {
         prefs.getString(key, null)
@@ -155,7 +158,7 @@ internal class ClipboardBridge(
     private val listener = ClipboardManager.OnPrimaryClipChangedListener {
         coordinator.onPrimaryClipChanged()
     }
-    private val coordinator: ClipboardCoordinator by lazy {
+    private val coordinatorDelegate = lazy {
         ClipboardCoordinator(
             emitter = emitter,
             target = manager,
@@ -168,9 +171,12 @@ internal class ClipboardBridge(
             },
         )
     }
+    private val coordinator: ClipboardCoordinator by coordinatorDelegate
 
     fun subscribe(type: String, on: Boolean): Boolean = coordinator.subscribe(type, on)
-    fun close() = coordinator.close()
+    fun close() {
+        if (coordinatorDelegate.isInitialized()) coordinatorDelegate.value.close()
+    }
 
     fun primaryClipJson(): String? = manager.primaryClip?.let { clipJson(it).toString() }
 

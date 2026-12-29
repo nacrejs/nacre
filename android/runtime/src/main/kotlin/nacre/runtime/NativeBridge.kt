@@ -72,6 +72,7 @@ internal class NativeBridge(
     private val invokeCallback: (Int, String) -> Unit = { _, _ -> },
     private val invokeCallbackNow: (Int, String) -> Unit = { _, _ -> },
     private val releaseCallback: (Int) -> Unit = {},
+    private val biometricServiceOverride: BiometricService? = null,
 ) {
     // Where events go out. Implemented in NacreRuntime: posted to the next turn on the main thread,
     // then handed to the engine
@@ -190,7 +191,7 @@ internal class NativeBridge(
 
     internal val appLifecycle = AppLifecycleService(app, settle, emitter, onMemoryPressure)
     internal val biometricManager = NacreBiometricManager()
-    private val biometricService = AndroidBiometricService(app)
+    private val biometricService: BiometricService = biometricServiceOverride ?: AndroidBiometricService(app)
     private val biometricCallbackSettle = object : Settle {
         override fun json(callId: Int, json: String) = invokeCallback(callId, "[$json]")
         override fun bytes(callId: Int, data: ByteArray) {}
@@ -1113,8 +1114,18 @@ internal class NativeBridge(
         textSpannable.setTextViewEnum(tv, prop, name)
     }
 
+    private fun requireSsb(ssbId: Long, method: String): SpannableStringBuilder =
+        obj(ssbId) as? SpannableStringBuilder
+            ?: throw NacreTypeError("$method: target is not a SpannableStringBuilder")
+
+    private fun requireSsbAndSpan(ssbId: Long, spanId: Long, method: String): Pair<SpannableStringBuilder, Any> {
+        val ssb = requireSsb(ssbId, method)
+        val span = obj(spanId) ?: throw NacreTypeError("$method: invalid TextSpan")
+        return ssb to span
+    }
+
     fun spannableAppend(ssbId: Long, text: String, spanIds: LongArray, flagName: String) {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("append: target is not a SpannableStringBuilder")
+        val ssb = requireSsb(ssbId, "append")
         val spans = Array(spanIds.size) { i ->
             obj(spanIds[i]) ?: throw NacreTypeError("append: invalid TextSpan")
         }
@@ -1122,34 +1133,37 @@ internal class NativeBridge(
     }
 
     fun spannableInsert(ssbId: Long, where: Int, text: String) {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("insert: target is not a SpannableStringBuilder")
-        textSpannable.spannableInsert(ssb, where, text)
+        textSpannable.spannableInsert(requireSsb(ssbId, "insert"), where, text)
     }
 
     fun spannableDelete(ssbId: Long, start: Int, end: Int) {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("delete: target is not a SpannableStringBuilder")
-        textSpannable.spannableDelete(ssb, start, end)
+        textSpannable.spannableDelete(requireSsb(ssbId, "delete"), start, end)
     }
 
     fun spannableReplace(ssbId: Long, start: Int, end: Int, text: String) {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("replace: target is not a SpannableStringBuilder")
-        textSpannable.spannableReplace(ssb, start, end, text)
+        textSpannable.spannableReplace(requireSsb(ssbId, "replace"), start, end, text)
     }
 
     fun spannableSetSpan(ssbId: Long, spanId: Long, start: Int, end: Int, flagName: String) {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("setSpan: target is not a SpannableStringBuilder")
-        val span = obj(spanId) ?: throw NacreTypeError("setSpan: invalid TextSpan")
+        val (ssb, span) = requireSsbAndSpan(ssbId, spanId, "setSpan")
         textSpannable.spannableSetSpan(ssb, span, start, end, flagName)
     }
 
-    fun spannableGetSpans(ssbId: Long, start: Int, end: Int): Array<Any> {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("getSpans: target is not a SpannableStringBuilder")
-        return textSpannable.spannableGetSpans(ssb, start, end)
+    fun spannableRemoveSpan(ssbId: Long, spanId: Long) {
+        val (ssb, span) = requireSsbAndSpan(ssbId, spanId, "removeSpan")
+        textSpannable.spannableRemoveSpan(ssb, span)
     }
 
+    fun spannableSpanBoundary(ssbId: Long, spanId: Long, end: Boolean): Int {
+        val (ssb, span) = requireSsbAndSpan(ssbId, spanId, if (end) "getSpanEnd" else "getSpanStart")
+        return textSpannable.spannableSpanBoundary(ssb, span, end)
+    }
+
+    fun spannableGetSpans(ssbId: Long, start: Int, end: Int): Array<Any> =
+        textSpannable.spannableGetSpans(requireSsb(ssbId, "getSpans"), start, end)
+
     fun spannableGetSpanFlags(ssbId: Long, spanId: Long): String? {
-        val ssb = obj(ssbId) as? SpannableStringBuilder ?: throw NacreTypeError("getSpanFlags: target is not a SpannableStringBuilder")
-        val span = obj(spanId) ?: throw NacreTypeError("getSpanFlags: invalid TextSpan")
+        val (ssb, span) = requireSsbAndSpan(ssbId, spanId, "getSpanFlags")
         return textSpannable.spannableGetSpanFlags(ssb, span)
     }
 
@@ -1828,6 +1842,7 @@ internal class NativeBridge(
     fun webMessagePortTakePorts(token: Int): Array<WebMessagePort> = webViewService.takeMessagePorts(token)
 
     fun close() {
+        biometricCoordinator.close()
         appLifecycle.close()
         connectivityBridge.close()
         storageBridge.close()

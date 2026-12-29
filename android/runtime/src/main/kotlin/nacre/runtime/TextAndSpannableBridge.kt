@@ -317,6 +317,42 @@ internal object TextExtrasBridge {
             arr.put(list.get(i).toLanguageTag())
         }
         return arr.toString()
+        // SDK check helper for Android 13 / 15 gated enum variants
+        // Retained helpers live below alongside span validation so both JVM tests and Android callers
+        // share the same atomic validation boundary.
+    }
+
+    fun isKnownSpan(o: Any): Boolean =
+        o is ForegroundColorSpan ||
+            o is BackgroundColorSpan ||
+            o is AbsoluteSizeSpan ||
+            o is RelativeSizeSpan ||
+            o is StyleSpan ||
+            o is UnderlineSpan ||
+            o is StrikethroughSpan ||
+            o is TypefaceSpan ||
+            o is ClickableSpan
+
+    fun requireSpan(span: Any, method: String, isSpan: (Any) -> Boolean = ::isKnownSpan): Any {
+        if (!isSpan(span)) throw NacreTypeError("$method: invalid TextSpan")
+        return span
+    }
+
+    fun appendAtomic(
+        currentLength: () -> Int,
+        appendText: () -> Unit,
+        applySpan: (span: Any, start: Int, end: Int, flags: Int) -> Unit,
+        spans: Array<Any>,
+        flagName: String,
+        isSpan: (Any) -> Boolean = ::isKnownSpan,
+    ) {
+        // Validate every argument before mutating the buffer so failures leave it unchanged.
+        val code = spanFlagCode(flagName)
+        for (sp in spans) requireSpan(sp, "append", isSpan)
+        val start = currentLength()
+        appendText()
+        val end = currentLength()
+        for (sp in spans) applySpan(sp, start, end, code)
     }
 }
 
@@ -472,26 +508,14 @@ internal class TextAndSpannableServices(
         }
     }
 
-    private fun isKnownSpan(o: Any): Boolean =
-        o is ForegroundColorSpan ||
-            o is BackgroundColorSpan ||
-            o is AbsoluteSizeSpan ||
-            o is RelativeSizeSpan ||
-            o is StyleSpan ||
-            o is UnderlineSpan ||
-            o is StrikethroughSpan ||
-            o is TypefaceSpan ||
-            o is ClickableSpan
-
     fun spannableAppend(ssb: SpannableStringBuilder, text: String, spans: Array<Any>, flagName: String) {
-        val code = TextExtrasBridge.spanFlagCode(flagName)
-        val start = ssb.length
-        ssb.append(text)
-        val end = ssb.length
-        for (sp in spans) {
-            if (!isKnownSpan(sp)) throw NacreTypeError("append: invalid TextSpan")
-            ssb.setSpan(sp, start, end, code)
-        }
+        TextExtrasBridge.appendAtomic(
+            currentLength = { ssb.length },
+            appendText = { ssb.append(text) },
+            applySpan = { sp, start, end, code -> ssb.setSpan(sp, start, end, code) },
+            spans = spans,
+            flagName = flagName,
+        )
     }
 
     fun spannableInsert(ssb: SpannableStringBuilder, where: Int, text: String) {
@@ -512,18 +536,28 @@ internal class TextAndSpannableServices(
     }
 
     fun spannableSetSpan(ssb: SpannableStringBuilder, span: Any, start: Int, end: Int, flagName: String) {
-        if (!isKnownSpan(span)) throw NacreTypeError("setSpan: invalid TextSpan")
+        TextExtrasBridge.requireSpan(span, "setSpan")
         TextExtrasBridge.validateSpanRange(start, end, ssb.length, "setSpan")
         ssb.setSpan(span, start, end, TextExtrasBridge.spanFlagCode(flagName))
     }
 
+    fun spannableRemoveSpan(ssb: SpannableStringBuilder, span: Any) {
+        TextExtrasBridge.requireSpan(span, "removeSpan")
+        ssb.removeSpan(span)
+    }
+
+    fun spannableSpanBoundary(ssb: SpannableStringBuilder, span: Any, end: Boolean): Int {
+        TextExtrasBridge.requireSpan(span, if (end) "getSpanEnd" else "getSpanStart")
+        return if (end) ssb.getSpanEnd(span) else ssb.getSpanStart(span)
+    }
+
     fun spannableGetSpans(ssb: SpannableStringBuilder, start: Int, end: Int): Array<Any> {
         TextExtrasBridge.validateSpanRange(start, end, ssb.length, "getSpans")
-        return ssb.getSpans(start, end, Any::class.java).filter(::isKnownSpan).toTypedArray()
+        return ssb.getSpans(start, end, Any::class.java).filter(TextExtrasBridge::isKnownSpan).toTypedArray()
     }
 
     fun spannableGetSpanFlags(ssb: SpannableStringBuilder, span: Any): String? {
-        if (!isKnownSpan(span)) throw NacreTypeError("getSpanFlags: invalid TextSpan")
+        TextExtrasBridge.requireSpan(span, "getSpanFlags")
         val raw = ssb.getSpanFlags(span)
         return if (raw == 0) null else TextExtrasBridge.spanFlagName(raw)
     }
