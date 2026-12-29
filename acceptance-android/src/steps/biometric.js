@@ -77,6 +77,26 @@ export async function stepBiometric(ctx) {
   }
   assert('biometric: 已中止的 AbortSignal 立即以 AbortError 拒绝', abortErr instanceof DOMException && abortErr.name === 'AbortError', true);
 
+  // Abort triggered while reading options getter must still reject with AbortError before native start
+  const getterController = new AbortController();
+  let getterAbortErr = null;
+  try {
+    await bm.authenticate(
+      {
+        get title() {
+          getterController.abort();
+          return 'Verify';
+        },
+        negativeButtonText: 'Cancel',
+        activity,
+      },
+      getterController.signal,
+    );
+  } catch (err) {
+    getterAbortErr = err;
+  }
+  assert('biometric: 读取 options.title getter 期间触发取消仍以 AbortError 拒绝', getterAbortErr instanceof DOMException && getterAbortErr.name === 'AbortError', true);
+
   // Option validation errors reject cleanly
   let emptyTitleErr = null;
   try {

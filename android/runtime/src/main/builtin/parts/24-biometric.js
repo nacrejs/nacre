@@ -21,39 +21,74 @@
     return err;
   }
 
-  define(BiometricManager.prototype, 'authenticate', function authenticate(options, signal) {
-    const Signal = globalThis.AbortSignal;
+  function abortedError() {
+    return toError({ name: 'AbortError', code: 'canceled', message: 'Aborted' });
+  }
+
+  function resolveSignal(options, signal) {
     if (options === null || typeof options !== 'object') {
-      return Promise.reject(new TypeError('authenticate: options must be an object'));
+      throw new TypeError('authenticate: options must be an object');
     }
+    const Signal = globalThis.AbortSignal;
     const sig = signal !== undefined ? signal : options.signal;
     if (sig !== undefined && sig !== null && (typeof Signal !== 'function' || !(sig instanceof Signal))) {
-      return Promise.reject(new TypeError('authenticate: signal must be an AbortSignal'));
+      throw new TypeError('authenticate: signal must be an AbortSignal');
     }
-    if (sig && sig.aborted) {
-      return Promise.reject(toError({ name: 'AbortError', code: 'canceled', message: 'Aborted' }));
-    }
+    return sig ?? null;
+  }
 
+  function serializeAuthRequest(options) {
     const act = options.activity !== undefined ? options.activity : null;
     const payload = {};
     for (const k of Object.keys(options)) {
       if (k !== 'activity' && k !== 'signal') payload[k] = options[k];
     }
+    return { activity: act, optionsJson: JSON.stringify(payload) };
+  }
+
+  define(BiometricManager.prototype, 'authenticate', function authenticate(options, signal) {
+    let sig;
+    let serialized;
+    try {
+      sig = resolveSignal(options, signal);
+      // Materialize all user-provided getters/toJSON before inspecting AbortSignal state.
+      serialized = serializeAuthRequest(options);
+    } catch (err) {
+      return Promise.reject(err);
+    }
+    if (sig && sig.aborted) {
+      return Promise.reject(abortedError());
+    }
 
     return new Promise((resolve, reject) => {
       let settled = false;
+      let abortRequested = false;
       let token = 0;
-      const onAbort = () => {
+
+      const finishAbort = () => {
         if (settled) return;
+        settled = true;
+        if (sig) removeEventListenerOn(sig, 'abort', onAbort);
+        reject(abortedError());
+      };
+
+      const onAbort = () => {
+        abortRequested = true;
         if (token > 0) {
           try { this.cancelAuthentication(token); } catch (_) {}
         }
+        finishAbort();
       };
+
       if (sig) addEventListenerOn(sig, 'abort', onAbort, { once: true });
 
       try {
-        token = startAuthenticationRaw.call(this, act, JSON.stringify(payload), (result) => {
+        token = startAuthenticationRaw.call(this, serialized.activity, serialized.optionsJson, (result) => {
           if (settled) return;
+          if (abortRequested || (sig && sig.aborted)) {
+            finishAbort();
+            return;
+          }
           settled = true;
           if (sig) removeEventListenerOn(sig, 'abort', onAbort);
           if (result && result['@error']) {
@@ -62,10 +97,18 @@
             resolve(result);
           }
         });
+        if (abortRequested || (sig && sig.aborted)) {
+          if (token > 0) {
+            try { this.cancelAuthentication(token); } catch (_) {}
+          }
+          finishAbort();
+        }
       } catch (err) {
-        settled = true;
-        if (sig) removeEventListenerOn(sig, 'abort', onAbort);
-        reject(err);
+        if (!settled) {
+          settled = true;
+          if (sig) removeEventListenerOn(sig, 'abort', onAbort);
+          reject((abortRequested || (sig && sig.aborted)) ? abortedError() : err);
+        }
       }
     });
   });
