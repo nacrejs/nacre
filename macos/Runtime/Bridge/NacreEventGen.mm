@@ -3,91 +3,40 @@
 
 namespace nacre_bridge {
 
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
 static NSDictionary<NSString*, NSNumber*>* EventNSEventTypeMap(void) {
   static NSDictionary<NSString*, NSNumber*>* result = nil;
   static dispatch_once_t onceToken;
   dispatch_once(&onceToken, ^{
     NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"leftMouseDown"] = @(NSEventTypeLeftMouseDown);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"leftMouseUp"] = @(NSEventTypeLeftMouseUp);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"rightMouseDown"] = @(NSEventTypeRightMouseDown);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"rightMouseUp"] = @(NSEventTypeRightMouseUp);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"mouseMoved"] = @(NSEventTypeMouseMoved);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"leftMouseDragged"] = @(NSEventTypeLeftMouseDragged);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"rightMouseDragged"] = @(NSEventTypeRightMouseDragged);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"mouseEntered"] = @(NSEventTypeMouseEntered);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"mouseExited"] = @(NSEventTypeMouseExited);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"keyDown"] = @(NSEventTypeKeyDown);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"keyUp"] = @(NSEventTypeKeyUp);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"flagsChanged"] = @(NSEventTypeFlagsChanged);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"appKitDefined"] = @(NSEventTypeAppKitDefined);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"systemDefined"] = @(NSEventTypeSystemDefined);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"applicationDefined"] = @(NSEventTypeApplicationDefined);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"periodic"] = @(NSEventTypePeriodic);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"cursorUpdate"] = @(NSEventTypeCursorUpdate);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"scrollWheel"] = @(NSEventTypeScrollWheel);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"tabletPoint"] = @(NSEventTypeTabletPoint);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"tabletProximity"] = @(NSEventTypeTabletProximity);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"otherMouseDown"] = @(NSEventTypeOtherMouseDown);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"otherMouseUp"] = @(NSEventTypeOtherMouseUp);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"otherMouseDragged"] = @(NSEventTypeOtherMouseDragged);
-#endif
+    map[@"leftMouseDown"] = @(NSEventTypeLeftMouseDown);
+    map[@"leftMouseUp"] = @(NSEventTypeLeftMouseUp);
+    map[@"rightMouseDown"] = @(NSEventTypeRightMouseDown);
+    map[@"rightMouseUp"] = @(NSEventTypeRightMouseUp);
+    map[@"mouseMoved"] = @(NSEventTypeMouseMoved);
+    map[@"leftMouseDragged"] = @(NSEventTypeLeftMouseDragged);
+    map[@"rightMouseDragged"] = @(NSEventTypeRightMouseDragged);
+    map[@"mouseEntered"] = @(NSEventTypeMouseEntered);
+    map[@"mouseExited"] = @(NSEventTypeMouseExited);
+    map[@"keyDown"] = @(NSEventTypeKeyDown);
+    map[@"keyUp"] = @(NSEventTypeKeyUp);
+    map[@"flagsChanged"] = @(NSEventTypeFlagsChanged);
+    map[@"appKitDefined"] = @(NSEventTypeAppKitDefined);
+    map[@"systemDefined"] = @(NSEventTypeSystemDefined);
+    map[@"applicationDefined"] = @(NSEventTypeApplicationDefined);
+    map[@"periodic"] = @(NSEventTypePeriodic);
+    map[@"cursorUpdate"] = @(NSEventTypeCursorUpdate);
+    map[@"scrollWheel"] = @(NSEventTypeScrollWheel);
+    map[@"tabletPoint"] = @(NSEventTypeTabletPoint);
+    map[@"tabletProximity"] = @(NSEventTypeTabletProximity);
+    map[@"otherMouseDown"] = @(NSEventTypeOtherMouseDown);
+    map[@"otherMouseUp"] = @(NSEventTypeOtherMouseUp);
+    map[@"otherMouseDragged"] = @(NSEventTypeOtherMouseDragged);
     map[@"gesture"] = @(NSEventTypeGesture);
     map[@"magnify"] = @(NSEventTypeMagnify);
     map[@"swipe"] = @(NSEventTypeSwipe);
     map[@"rotate"] = @(NSEventTypeRotate);
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"beginGesture"] = @(NSEventTypeBeginGesture);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"endGesture"] = @(NSEventTypeEndGesture);
-#endif
+    map[@"beginGesture"] = @(NSEventTypeBeginGesture);
+    map[@"endGesture"] = @(NSEventTypeEndGesture);
     map[@"smartMagnify"] = @(NSEventTypeSmartMagnify);
     map[@"quickLook"] = @(NSEventTypeQuickLook);
     map[@"pressure"] = @(NSEventTypePressure);
@@ -101,7 +50,6 @@ static NSDictionary<NSString*, NSNumber*>* EventNSEventTypeMap(void) {
   return result;
 }
 
-static bool EventNSEventTypeFromName(const std::string& name, NSEventType* out) API_AVAILABLE(macos(26.0));
 static bool EventNSEventTypeFromName(const std::string& name, NSEventType* out) {
   NSNumber* num = EventNSEventTypeMap()[@(name.c_str())];
   if (num == nil) return false;
@@ -109,7 +57,6 @@ static bool EventNSEventTypeFromName(const std::string& name, NSEventType* out) 
   return true;
 }
 
-static std::string NameForEventNSEventType(NSEventType value) API_AVAILABLE(macos(26.0));
 static std::string NameForEventNSEventType(NSEventType value) {
   for (NSString* key in EventNSEventTypeMap()) {
     if ([EventNSEventTypeMap()[key] integerValue] == (NSInteger)value) return key.UTF8String;
@@ -122,7 +69,6 @@ static std::string ExpectedForEventNSEventType(void) {
   return [[keys componentsJoinedByString:@", "] UTF8String];
 }
 
-#endif
 static NSDictionary<NSString*, NSNumber*>* EventNSEventModifierFlagsMaskMap(void) {
   static NSDictionary<NSString*, NSNumber*>* result = nil;
   static dispatch_once_t onceToken;

@@ -4,7 +4,6 @@
 
   const {
     define,
-    dispatchEventOn,
     extendNativePrototype,
     nativeCallAsync,
   } = ctx;
@@ -61,32 +60,6 @@
       }
       return nativeCallAsync(this, 'evaluateJavaScript', [javaScriptString])
         .then((res) => (res && 'value' in res ? res.value : undefined));
-    }
-  });
-
-  // ---- WKUserContentController ----
-  const NativeUCC = globalThis.WKUserContentController;
-  const origAddScriptMessageHandler = NativeUCC.prototype.addScriptMessageHandler;
-  const takeScriptWebView = NativeUCC.prototype.__takeScriptWebView;
-  delete NativeUCC.prototype.__takeScriptWebView;
-  let scriptHandlerRegistered = false;
-
-  extendNativePrototype(NativeUCC, class {
-    addScriptMessageHandler(name) {
-      if (!scriptHandlerRegistered) {
-        scriptHandlerRegistered = true;
-        ctx.internalEventHandlers.set('@scriptmessage', (ucc, payload) => {
-          if (!payload || typeof payload !== 'object') return;
-          const webView = takeScriptWebView.call(ucc, payload.token || 0);
-          dispatchEventOn(ucc, new globalThis.WKScriptMessageEvent('scriptmessage', {
-            name: payload.name,
-            body: payload.body,
-            webView,
-            isMainFrame: payload.isMainFrame,
-          }));
-        });
-      }
-      origAddScriptMessageHandler.call(this, name);
     }
   });
 

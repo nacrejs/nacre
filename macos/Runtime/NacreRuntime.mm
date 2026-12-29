@@ -25,6 +25,23 @@ const void* kNacreDefaultsObserverKey = &kNacreDefaultsObserverKey;
 }
 @end
 
+static std::string InjectEventAttachments(
+    const std::string& json,
+    const std::vector<NacreEventAttachment>& attachments) {
+  if (attachments.empty()) return json;
+  id parsed = (json.empty() || json == "null") ? nil : DecodeJSON(json);
+  NSMutableDictionary* dict = [parsed isKindOfClass:NSDictionary.class]
+      ? [parsed mutableCopy]
+      : [NSMutableDictionary dictionary];
+  NSMutableArray<NSString*>* fields =
+      [NSMutableArray arrayWithCapacity:attachments.size()];
+  for (const NacreEventAttachment& att : attachments) {
+    [fields addObject:@(att.field.c_str())];
+  }
+  dict[@"__nacreAttachments"] = fields;
+  return EncodeJSON(dict);
+}
+
 static std::string DescribeException(const char* where, NSException* e) {
   NSString* text = [NSString stringWithFormat:@"%s raised %@: %@", where, e.name,
                                               e.reason ?: @"(no reason)"];
@@ -429,7 +446,8 @@ nacre::NativeObjectRef CreateBlob(
   };
 
   NacreSetEventSink(^(id object, const char* className, NSString* type, NSString* json,
-                      id payload, const char* payloadClass, const char* eventClass) {
+                      id payload, const char* payloadClass, const char* eventClass,
+                      const std::vector<NacreEventAttachment>& attachments) {
     NacreRuntime* strongSelf = weakSelf;
     if (strongSelf == nil) return;
     if (json != nil) {
@@ -437,6 +455,7 @@ nacre::NativeObjectRef CreateBlob(
                        from:object
                   className:className
                        json:json.UTF8String
+                attachments:attachments
                  eventClass:eventClass];
     } else if (payloadClass != nullptr) {
       [strongSelf emitEvent:type
@@ -451,15 +470,18 @@ nacre::NativeObjectRef CreateBlob(
   });
   NacreSetSyncSinks(
       ^BOOL(id object, const char* className, NSString* type, NSString* json, BOOL cancelable,
-            const char* eventClass) {
+            const char* eventClass, const std::vector<NacreEventAttachment>& attachments) {
         NacreRuntime* strongSelf = weakSelf;
         if (strongSelf == nil) return NO;
         auto eng = strongSelf->_engine;
         if (!*eng) return NO;
         const bool nested = (*eng)->IsInJS();
+        const std::string payload = InjectEventAttachments(
+            json != nil ? json.UTF8String : "null", attachments);
+        ScopedEventAttachments attScope(attachments);
         const bool prevented = (*eng)->EmitObjectEventWithJSON(
             {NacreKeep(object), className}, type.UTF8String,
-            json != nil ? json.UTF8String : "null", cancelable == YES,
+            payload, cancelable == YES,
             eventClass != nullptr ? eventClass : "");
         if (!nested) (*eng)->PumpMessageLoop();
         return prevented ? YES : NO;
@@ -482,15 +504,19 @@ nacre::NativeObjectRef CreateBlob(
         if (!nested) (*eng)->PumpMessageLoop();
       });
   NacreSetAnswerSink(^NSString*(id object, const char* className, NSString* type,
-                                NSString* json, NSString* field, const char* eventClass) {
+                                NSString* json, NSString* field, const char* eventClass,
+                                const std::vector<NacreEventAttachment>& attachments) {
     NacreRuntime* strongSelf = weakSelf;
     if (strongSelf == nil) return nil;
     auto eng = strongSelf->_engine;
     if (!*eng) return nil;
     const bool nested = (*eng)->IsInJS();
+    const std::string payload = InjectEventAttachments(
+        json != nil ? json.UTF8String : "null", attachments);
+    ScopedEventAttachments attScope(attachments);
     const std::string answer = (*eng)->EmitObjectEventForAnswer(
         {NacreKeep(object), className}, type.UTF8String,
-        json != nil ? json.UTF8String : "null", field.UTF8String,
+        payload, field.UTF8String,
         eventClass != nullptr ? eventClass : "");
     if (!nested) (*eng)->PumpMessageLoop();
     return answer.empty() ? nil : @(answer.c_str());
@@ -775,13 +801,24 @@ nacre::NativeObjectRef CreateBlob(
         className:(const char*)className
              json:(const std::string&)json
        eventClass:(const char*)eventClass {
+  [self emitEvent:type from:object className:className json:json attachments:{} eventClass:eventClass];
+}
+
+- (void)emitEvent:(NSString*)type
+             from:(id)object
+        className:(const char*)className
+             json:(const std::string&)json
+      attachments:(std::vector<NacreEventAttachment>)attachments
+       eventClass:(const char*)eventClass {
   auto engine = _engine;
   std::string t = type.UTF8String;
   std::string cls = className;
-  std::string payload = json;
+  std::string payload = InjectEventAttachments(json, attachments);
   std::string eventCls = eventClass != nullptr ? eventClass : "";
+  __block std::vector<NacreEventAttachment> atts = std::move(attachments);
   [self postToJS:^{
     if (*engine) {
+      ScopedEventAttachments attScope(std::move(atts));
       (*engine)->EmitObjectEventWithJSON({NacreKeep(object), cls}, t, payload, false, eventCls);
     }
   }];

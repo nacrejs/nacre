@@ -413,9 +413,16 @@ void NacreExtendNativeClass(const char* className,
 // 'UIControlTouchEvent' that a built-in script registered with ctx.defineEventClass). "Which event
 // is which class" is written in one place only, here. Without it (nullptr) it is a plain Event and
 // the payload's fields can't be attached
+struct NacreEventAttachment {
+  std::string field;
+  id _Nullable object = nil;
+  const char* className = "NSObject";
+};
+
 void NacreEmitEvent(id object, const char* className, NSString* type);
 void NacreEmitEventWithJSON(id object, const char* className, NSString* type,
-                            NSString* _Nullable json, const char* _Nullable eventClass = nullptr);
+                            NSString* _Nullable json, const char* _Nullable eventClass = nullptr,
+                            const std::vector<NacreEventAttachment>& attachments = {});
 void NacreEmitEventWithObject(id object, const char* className, NSString* type,
                               id _Nullable payload, const char* payloadClass,
                               const char* _Nullable eventClass = nullptr);
@@ -438,7 +445,8 @@ void NacreEmitEventWithObject(id object, const char* className, NSString* type,
 // happens as usual.
 // json is the fields the event carries (the text of a JSON object); pass nil if there are none.
 BOOL NacreEmitEventSync(id object, const char* className, NSString* type,
-                        NSString* _Nullable json, const char* _Nullable eventClass = nullptr);
+                        NSString* _Nullable json, const char* _Nullable eventClass = nullptr,
+                        const std::vector<NacreEventAttachment>& attachments = {});
 
 // "Notification on the spot": the system isn't waiting for an answer, but at this moment it is
 // doing something JS needs to follow along with. The first case is the keyboard: the system sends
@@ -457,9 +465,10 @@ void NacreEmitEventNow(id object, const char* className, NSString* type,
 // JSON can't represent, threw, or there is no engine or it isn't the main thread, nil is returned:
 // the caller uses the system's original value, and must also check the shape of the returned value
 // itself. Main thread only
-NSString* _Nullable NacreEmitEventForAnswer(id object, const char* className, NSString* type,
-                                            NSString* json, NSString* field,
-                                            const char* _Nullable eventClass = nullptr);
+NSString* _Nullable NacreEmitEventForAnswer(
+    id object, const char* className, NSString* type, NSString* json, NSString* field,
+    const char* _Nullable eventClass = nullptr,
+    const std::vector<NacreEventAttachment>& attachments = {});
 
 // The "a piece of code run on the spot" kind (UIKit takes a block and runs it inside the call): the
 // JS side registers that code under a number (the built-in scripts' callWithBlock / registerBlock)

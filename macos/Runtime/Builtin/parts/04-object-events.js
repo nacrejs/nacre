@@ -17,9 +17,22 @@
   const payloadField = new Map([['NSTrackingAreaEvent', 'nativeEvent']]);
   const eventFieldConverters = new Map();
   const alwaysEmitted = new Set(['NSWindow', 'WebSocket', 'NSTrackingArea']);
+  const takeEventAttachment = typeof NSObject === 'function' ? NSObject.__takeEventAttachment : undefined;
+  if (typeof NSObject === 'function' && '__takeEventAttachment' in NSObject) {
+    delete NSObject.__takeEventAttachment;
+  }
 
   native.setObjectEventSink(function (wrapper, type, payload, rebuilt, cancelable, answerField,
                                       eventClass) {
+    if (payload !== null && typeof payload === 'object' &&
+        Array.isArray(payload.__nacreAttachments)) {
+      const fields = payload.__nacreAttachments;
+      delete payload.__nacreAttachments;
+      for (const field of fields) {
+        payload[field] = typeof takeEventAttachment === 'function'
+          ? takeEventAttachment(field) : null;
+      }
+    }
     const internal = internalEventHandlers.get(type);
     if (internal !== undefined) {
       return Boolean(internal(wrapper, payload, cancelable));

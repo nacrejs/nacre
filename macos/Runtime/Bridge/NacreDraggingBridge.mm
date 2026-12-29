@@ -5,29 +5,6 @@
 
 static const void* kNacreDragSubscribedTypesKey = &kNacreDragSubscribedTypesKey;
 
-static NSMutableDictionary<NSNumber*, NSPasteboard*>* DraggingPasteboardParcels(void) {
-  static NSMutableDictionary<NSNumber*, NSPasteboard*>* parcels;
-  static dispatch_once_t once;
-  dispatch_once(&once, ^{ parcels = [NSMutableDictionary dictionary]; });
-  return parcels;
-}
-
-static NSInteger DepositDraggingPasteboard(NSPasteboard* _Nullable pb) {
-  if (pb == nil) return 0;
-  static NSInteger nextId = 0;
-  nextId += 1;
-  DraggingPasteboardParcels()[@(nextId)] = pb;
-  return nextId;
-}
-
-static NSPasteboard* _Nullable TakeDraggingPasteboard(NSInteger token) {
-  if (token <= 0) return nil;
-  NSNumber* key = @(token);
-  NSPasteboard* pb = DraggingPasteboardParcels()[key];
-  if (pb != nil) [DraggingPasteboardParcels() removeObjectForKey:key];
-  return pb;
-}
-
 static NSMutableSet<NSString*>* SubscribedDragTypesForView(NSView* view, BOOL create) {
   NSMutableSet<NSString*>* set = objc_getAssociatedObject(view, kNacreDragSubscribedTypesKey);
   if (set == nil && create) {
@@ -77,15 +54,19 @@ static NSDragOperation DragOperationFromAnswerJSON(NSString* _Nullable answerJSO
 
 static NSString* _Nullable PayloadJSONForDragInfo(id<NSDraggingInfo> _Nullable sender) {
   if (sender == nil) return nil;
-  NSInteger pbToken = DepositDraggingPasteboard(sender.draggingPasteboard);
   NSDictionary* payload = @{
     @"draggingLocation": nacre_bridge::PointToJSON(sender.draggingLocation),
     @"draggingSourceOperationMask": NameArrayForDragMask(sender.draggingSourceOperationMask),
-    @"draggingPasteboardToken": @(pbToken),
     @"draggingSequenceNumber": @(sender.draggingSequenceNumber),
     @"dropOperation": @"none",
   };
   return @(nacre_bridge::EncodeJSON(payload).c_str());
+}
+
+static std::vector<nacre_bridge::NacreEventAttachment> AttachmentsForDragInfo(
+    id<NSDraggingInfo> _Nullable sender) {
+  if (sender == nil || sender.draggingPasteboard == nil) return {};
+  return {{"draggingPasteboard", sender.draggingPasteboard, "NSPasteboard"}};
 }
 
 // ---- NSView NSDraggingDestination swizzles ----
@@ -105,7 +86,7 @@ static NSDragOperation Nacre_draggingEntered(NSView* self, SEL _cmd, id<NSDraggi
     NSString* json = PayloadJSONForDragInfo(sender);
     NSString* answer = nacre_bridge::NacreEmitEventForAnswer(
         self, nacre_bridge::ResponderClassName(self), @"draggingentered", json, @"dropOperation",
-        "NSDraggingEvent");
+        "NSDraggingEvent", AttachmentsForDragInfo(sender));
     return DragOperationFromAnswerJSON(answer);
   }
   return sOrigDraggingEntered ? sOrigDraggingEntered(self, _cmd, sender) : NSDragOperationNone;
@@ -116,7 +97,7 @@ static NSDragOperation Nacre_draggingUpdated(NSView* self, SEL _cmd, id<NSDraggi
     NSString* json = PayloadJSONForDragInfo(sender);
     NSString* answer = nacre_bridge::NacreEmitEventForAnswer(
         self, nacre_bridge::ResponderClassName(self), @"draggingupdated", json, @"dropOperation",
-        "NSDraggingEvent");
+        "NSDraggingEvent", AttachmentsForDragInfo(sender));
     return DragOperationFromAnswerJSON(answer);
   }
   return sOrigDraggingUpdated ? sOrigDraggingUpdated(self, _cmd, sender) : NSDragOperationNone;
@@ -126,7 +107,8 @@ static void Nacre_draggingExited(NSView* self, SEL _cmd, id<NSDraggingInfo> _Nul
   if (ViewWantsDragType(self, @"draggingexited")) {
     NSString* json = PayloadJSONForDragInfo(sender);
     nacre_bridge::NacreEmitEventWithJSON(self, nacre_bridge::ResponderClassName(self),
-                                         @"draggingexited", json, "NSDraggingEvent");
+                                         @"draggingexited", json, "NSDraggingEvent",
+                                         AttachmentsForDragInfo(sender));
     return;
   }
   if (sOrigDraggingExited) sOrigDraggingExited(self, _cmd, sender);
@@ -137,7 +119,8 @@ static BOOL Nacre_prepareForDragOperation(NSView* self, SEL _cmd, id<NSDraggingI
     NSString* json = PayloadJSONForDragInfo(sender);
     BOOL prevented = nacre_bridge::NacreEmitEventSync(self, nacre_bridge::ResponderClassName(self),
                                                       @"preparefordragoperation", json,
-                                                      "NSDraggingEvent");
+                                                      "NSDraggingEvent",
+                                                      AttachmentsForDragInfo(sender));
     return !prevented;
   }
   return sOrigPrepareForDragOperation ? sOrigPrepareForDragOperation(self, _cmd, sender) : NO;
@@ -148,7 +131,8 @@ static BOOL Nacre_performDragOperation(NSView* self, SEL _cmd, id<NSDraggingInfo
     NSString* json = PayloadJSONForDragInfo(sender);
     BOOL prevented = nacre_bridge::NacreEmitEventSync(self, nacre_bridge::ResponderClassName(self),
                                                       @"performdragoperation", json,
-                                                      "NSDraggingEvent");
+                                                      "NSDraggingEvent",
+                                                      AttachmentsForDragInfo(sender));
     return !prevented;
   }
   return sOrigPerformDragOperation ? sOrigPerformDragOperation(self, _cmd, sender) : NO;
@@ -159,7 +143,8 @@ static void Nacre_concludeDragOperation(NSView* self, SEL _cmd,
   if (ViewWantsDragType(self, @"concludedragoperation")) {
     NSString* json = PayloadJSONForDragInfo(sender);
     nacre_bridge::NacreEmitEventWithJSON(self, nacre_bridge::ResponderClassName(self),
-                                         @"concludedragoperation", json, "NSDraggingEvent");
+                                         @"concludedragoperation", json, "NSDraggingEvent",
+                                         AttachmentsForDragInfo(sender));
     return;
   }
   if (sOrigConcludeDragOperation) sOrigConcludeDragOperation(self, _cmd, sender);
@@ -266,18 +251,6 @@ static void View_registerForDraggedTypes(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
-static void View_takeDraggingPasteboard(nacre::NativeCall& call, void*) {
-  if (call.ArgCount() < 1) {
-    call.ReturnNull();
-    return;
-  }
-  int64_t token = 0;
-  if (!call.AsInt64(0, "__takeDraggingPasteboard", &token)) return;
-  NSPasteboard* pb = TakeDraggingPasteboard(static_cast<NSInteger>(token));
-  if (pb == nil) call.ReturnNull();
-  else call.ReturnNative({NacreKeep(pb), "NSPasteboard"});
-}
-
 static NacreSubscribed DraggingSubscribe(id object, NSString* type, BOOL on, std::string* error) {
   (void)error;
   if (![object isKindOfClass:NSView.class]) return NacreSubscribed::NotMine;
@@ -310,7 +283,6 @@ static NacreSubscribed DraggingSubscribe(id object, NSString* type, BOOL on, std
       {{"registeredDraggedTypes", View_registeredDraggedTypes_Get, nullptr, nullptr}},
       {
           {"registerForDraggedTypes", View_registerForDraggedTypes, nullptr},
-          {"__takeDraggingPasteboard", View_takeDraggingPasteboard, nullptr},
       });
 
   NacreDomain d;

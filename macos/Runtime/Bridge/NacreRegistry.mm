@@ -526,27 +526,29 @@ void NacreSetSyncSinks(NacreSyncAsk ask, NacreBlockCall call) {
 }
 
 BOOL NacreEmitEventSync(id object, const char* className, NSString* type, NSString* json,
-                        const char* eventClass) {
+                        const char* eventClass,
+                        const std::vector<NacreEventAttachment>& attachments) {
   NacreSyncAsk ask = SyncAsk();
   if (ask == nil || !NSThread.isMainThread) {
     if (ask != nil) WriteRuntimeLog([NSString stringWithFormat:
         @"sync event \"%@\" dropped: not on the main thread", type]);
     return NO;
   }
-  return ask(object, className, type, json, YES, eventClass);
+  return ask(object, className, type, json, YES, eventClass, attachments);
 }
 
 void NacreSetAnswerSink(NacreAnswerAsk ask) { AnswerAsk() = [ask copy]; }
 
 NSString* NacreEmitEventForAnswer(id object, const char* className, NSString* type,
-                                  NSString* json, NSString* field, const char* eventClass) {
+                                  NSString* json, NSString* field, const char* eventClass,
+                                  const std::vector<NacreEventAttachment>& attachments) {
   NacreAnswerAsk ask = AnswerAsk();
   if (ask == nil || !NSThread.isMainThread) {
     if (ask != nil) WriteRuntimeLog([NSString stringWithFormat:
         @"event \"%@\" dropped: not on the main thread", type]);
     return nil;
   }
-  return ask(object, className, type, json, field, eventClass);
+  return ask(object, className, type, json, field, eventClass, attachments);
 }
 
 void NacreEmitEventNow(id object, const char* className, NSString* type, NSString* json,
@@ -557,7 +559,7 @@ void NacreEmitEventNow(id object, const char* className, NSString* type, NSStrin
         @"event \"%@\" dropped: not on the main thread", type]);
     return;
   }
-  ask(object, className, type, json, NO, eventClass);
+  ask(object, className, type, json, NO, eventClass, {});
 }
 
 void NacreCallBlock(NSInteger blockId, NSString* argsJSON) {
@@ -580,7 +582,36 @@ std::vector<NacreSyncResult>& SyncResultStack() {
   static std::vector<NacreSyncResult> stack;
   return stack;
 }
+
+std::vector<std::vector<NacreEventAttachment>>& EventAttachmentStack() {
+  static std::vector<std::vector<NacreEventAttachment>> stack;
+  return stack;
+}
 }  // namespace
+
+ScopedEventAttachments::ScopedEventAttachments(std::vector<NacreEventAttachment> items) {
+  EventAttachmentStack().push_back(std::move(items));
+}
+
+ScopedEventAttachments::~ScopedEventAttachments() {
+  if (!EventAttachmentStack().empty()) EventAttachmentStack().pop_back();
+}
+
+bool TakeActiveEventAttachment(const std::string& field, nacre::NativeObjectRef* out) {
+  if (EventAttachmentStack().empty()) return false;
+  std::vector<NacreEventAttachment>& frame = EventAttachmentStack().back();
+  for (auto it = frame.begin(); it != frame.end(); ++it) {
+    if (it->field != field) continue;
+    if (it->object != nil) {
+      *out = {NacreKeep(it->object), it->className ? it->className : "NSObject"};
+    } else {
+      *out = {};
+    }
+    frame.erase(it);
+    return true;
+  }
+  return false;
+}
 
 ScopedSyncResult::ScopedSyncResult() { SyncResultStack().push_back({}); }
 
@@ -629,19 +660,22 @@ void NacreSetEventSink(NacreEventSink sink) { EventSink() = [sink copy]; }
 
 void NacreEmitEvent(id object, const char* className, NSString* type) {
   NacreEventSink sink = EventSink();
-  if (sink != nil) sink(object, className, type, nil, nil, nullptr, nullptr);
+  if (sink != nil) sink(object, className, type, nil, nil, nullptr, nullptr, {});
 }
 
 void NacreEmitEventWithJSON(id object, const char* className, NSString* type,
-                            NSString* json, const char* eventClass) {
+                            NSString* json, const char* eventClass,
+                            const std::vector<NacreEventAttachment>& attachments) {
   NacreEventSink sink = EventSink();
-  if (sink != nil) sink(object, className, type, json ?: @"null", nil, nullptr, eventClass);
+  if (sink != nil) {
+    sink(object, className, type, json ?: @"null", nil, nullptr, eventClass, attachments);
+  }
 }
 
 void NacreEmitEventWithObject(id object, const char* className, NSString* type,
                               id payload, const char* payloadClass, const char* eventClass) {
   NacreEventSink sink = EventSink();
-  if (sink != nil) sink(object, className, type, nil, payload, payloadClass, eventClass);
+  if (sink != nil) sink(object, className, type, nil, payload, payloadClass, eventClass, {});
 }
 
 void NacreRegisterAsyncMethodHandler(NacreAsyncMethodHandler handler) {

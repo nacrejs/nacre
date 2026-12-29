@@ -37,59 +37,33 @@ static std::string ExpectedForControlsNSTextAlignment(void) {
   return [[keys componentsJoinedByString:@", "] UTF8String];
 }
 
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
 static NSDictionary<NSString*, NSNumber*>* ControlsNSBezelStyleMap(void) {
   static NSDictionary<NSString*, NSNumber*>* result = nil;
   static dispatch_once_t onceToken;
   dispatch_once(&onceToken, ^{
     NSMutableDictionary<NSString*, NSNumber*>* map = [NSMutableDictionary dictionary];
     map[@"automatic"] = @(NSBezelStyleAutomatic);
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"push"] = @(NSBezelStylePush);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"flexiblePush"] = @(NSBezelStyleFlexiblePush);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"disclosure"] = @(NSBezelStyleDisclosure);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"circular"] = @(NSBezelStyleCircular);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"helpButton"] = @(NSBezelStyleHelpButton);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"smallSquare"] = @(NSBezelStyleSmallSquare);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"toolbar"] = @(NSBezelStyleToolbar);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"accessoryBarAction"] = @(NSBezelStyleAccessoryBarAction);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"accessoryBar"] = @(NSBezelStyleAccessoryBar);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"pushDisclosure"] = @(NSBezelStylePushDisclosure);
-#endif
+    map[@"push"] = @(NSBezelStylePush);
+    map[@"flexiblePush"] = @(NSBezelStyleFlexiblePush);
+    map[@"disclosure"] = @(NSBezelStyleDisclosure);
+    map[@"circular"] = @(NSBezelStyleCircular);
+    map[@"helpButton"] = @(NSBezelStyleHelpButton);
+    map[@"smallSquare"] = @(NSBezelStyleSmallSquare);
+    map[@"toolbar"] = @(NSBezelStyleToolbar);
+    map[@"accessoryBarAction"] = @(NSBezelStyleAccessoryBarAction);
+    map[@"accessoryBar"] = @(NSBezelStyleAccessoryBar);
+    map[@"pushDisclosure"] = @(NSBezelStylePushDisclosure);
     map[@"badge"] = @(NSBezelStyleBadge);
 #if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
     if (@available(macOS 26.0, *)) map[@"glass"] = @(NSBezelStyleGlass);
 #endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"shadowlessSquare"] = @(NSBezelStyleShadowlessSquare);
-#endif
-#if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
-    if (@available(macOS 26.0, *)) map[@"texturedSquare"] = @(NSBezelStyleTexturedSquare);
-#endif
+    map[@"shadowlessSquare"] = @(NSBezelStyleShadowlessSquare);
+    map[@"texturedSquare"] = @(NSBezelStyleTexturedSquare);
     result = [map copy];
   });
   return result;
 }
 
-static bool ControlsNSBezelStyleFromName(const std::string& name, NSBezelStyle* out) API_AVAILABLE(macos(26.0));
 static bool ControlsNSBezelStyleFromName(const std::string& name, NSBezelStyle* out) {
   NSNumber* num = ControlsNSBezelStyleMap()[@(name.c_str())];
   if (num == nil) return false;
@@ -97,7 +71,6 @@ static bool ControlsNSBezelStyleFromName(const std::string& name, NSBezelStyle* 
   return true;
 }
 
-static std::string NameForControlsNSBezelStyle(NSBezelStyle value) API_AVAILABLE(macos(26.0));
 static std::string NameForControlsNSBezelStyle(NSBezelStyle value) {
   for (NSString* key in ControlsNSBezelStyleMap()) {
     if ([ControlsNSBezelStyleMap()[key] integerValue] == (NSInteger)value) return key.UTF8String;
@@ -110,7 +83,6 @@ static std::string ExpectedForControlsNSBezelStyle(void) {
   return [[keys componentsJoinedByString:@", "] UTF8String];
 }
 
-#endif
 static void ControlsNSControl_isEnabled_Get(nacre::NativeCall& call, void*) {
   auto* raw = call.SelfPtr();
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "isEnabled: no native object is attached" : "isEnabled: Illegal invocation"); return; }

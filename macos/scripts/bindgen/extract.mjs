@@ -297,6 +297,18 @@ function evaluate(node, env, unsigned) {
   }
 }
 
+function enumDeclText(node) {
+  if (node._file === undefined || node._begin === undefined) return '';
+  const bytes = sourceBytes(node._file);
+  const end = node._end === undefined ? node._begin : node._end;
+  const decl = slice(node._file, node._begin, end + 1);
+  const brace = decl.indexOf('{');
+  const head = brace === -1 ? decl : decl.slice(0, brace);
+  const semicolon = bytes.indexOf(';', end);
+  const tail = semicolon === -1 ? '' : slice(node._file, end, semicolon + 1);
+  return head + ' ' + tail;
+}
+
 function describeEnum(node) {
   const underlying = node.fixedUnderlyingType ? node.fixedUnderlyingType.qualType : null;
   const unsigned = /unsigned/.test((node.fixedUnderlyingType || {}).desugaredQualType || underlying || '');
@@ -318,7 +330,7 @@ function describeEnum(node) {
   }
   return { name: node.name || null, type: underlying,
            options: (node.inner || []).some((c) => c.kind === 'FlagEnumAttr'),
-           ...availability(node, textBeforeDecl(node)), constants };
+           ...availability({ ...node, _text: enumDeclText(node) }, textBeforeDecl(node)), constants };
 }
 
 // ---------------------------------------------------------------- entry point

@@ -186,17 +186,29 @@ void NacreInstallNativeClasses(nacre::Engine* engine);
 
 typedef void (^NacreEventSink)(id object, const char* className, NSString* type,
                                NSString* json, id payload, const char* payloadClass,
-                               const char* eventClass);
+                               const char* eventClass,
+                               const std::vector<NacreEventAttachment>& attachments);
 void NacreSetEventSink(NacreEventSink sink);
 
 typedef BOOL (^NacreSyncAsk)(id object, const char* className, NSString* type,
-                             NSString* json, BOOL cancelable, const char* eventClass);
+                             NSString* json, BOOL cancelable, const char* eventClass,
+                             const std::vector<NacreEventAttachment>& attachments);
 typedef void (^NacreBlockCall)(NSInteger blockId, NSString* argsJSON, BOOL later);
 void NacreSetSyncSinks(NacreSyncAsk ask, NacreBlockCall call);
-typedef NSString* _Nullable (^NacreAnswerAsk)(id object, const char* className, NSString* type,
-                                              NSString* json, NSString* field,
-                                              const char* eventClass);
+typedef NSString* _Nullable (^NacreAnswerAsk)(
+    id object, const char* className, NSString* type, NSString* json, NSString* field,
+    const char* eventClass, const std::vector<NacreEventAttachment>& attachments);
 void NacreSetAnswerSink(NacreAnswerAsk ask);
+
+class ScopedEventAttachments {
+ public:
+  explicit ScopedEventAttachments(std::vector<NacreEventAttachment> items);
+  ~ScopedEventAttachments();
+  ScopedEventAttachments(const ScopedEventAttachments&) = delete;
+  ScopedEventAttachments& operator=(const ScopedEventAttachments&) = delete;
+};
+
+bool TakeActiveEventAttachment(const std::string& field, nacre::NativeObjectRef* out);
 
 // Shared synchronous JS return channel (stack-scoped to support nested native-to-JS calls).
 struct NacreSyncResult {

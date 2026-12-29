@@ -32,29 +32,6 @@ static const void* kNacreWebScriptRelayKey = &kNacreWebScriptRelayKey;
 static const void* kNacreWebHandlerNamesKey = &kNacreWebHandlerNamesKey;
 static void* kNacreWebTitleKVO = &kNacreWebTitleKVO;
 
-static NSMutableDictionary<NSNumber*, WKWebView*>* ScriptWebViewParcels(void) {
-  static NSMutableDictionary<NSNumber*, WKWebView*>* parcels;
-  static dispatch_once_t once;
-  dispatch_once(&once, ^{ parcels = [NSMutableDictionary dictionary]; });
-  return parcels;
-}
-
-static NSInteger DepositScriptWebView(WKWebView* _Nullable webView) {
-  if (webView == nil) return 0;
-  static NSInteger nextId = 0;
-  nextId += 1;
-  ScriptWebViewParcels()[@(nextId)] = webView;
-  return nextId;
-}
-
-static WKWebView* _Nullable TakeScriptWebView(NSInteger token) {
-  if (token <= 0) return nil;
-  NSNumber* key = @(token);
-  WKWebView* wv = ScriptWebViewParcels()[key];
-  if (wv != nil) [ScriptWebViewParcels() removeObjectForKey:key];
-  return wv;
-}
-
 @interface NacreWebScriptMessageRelay : NSObject <WKScriptMessageHandler>
 @property(nonatomic, weak) WKUserContentController* controller;
 @property(nonatomic) BOOL subscribed;
@@ -67,15 +44,18 @@ static WKWebView* _Nullable TakeScriptWebView(NSInteger token) {
   WKUserContentController* target = self.controller ?: userContentController;
   if (!self.subscribed || target == nil) return;
   id safeBody = nacre_bridge::SanitizeForJSON(message.body) ?: NSNull.null;
-  NSInteger token = DepositScriptWebView(message.webView);
   NSDictionary* payload = @{
-    @"token": @(token),
     @"name": message.name ?: @"",
     @"body": safeBody,
     @"isMainFrame": @(message.frameInfo != nil ? message.frameInfo.isMainFrame : YES),
   };
-  nacre_bridge::NacreEmitEventWithJSON(target, "WKUserContentController", @"@scriptmessage",
-                                       @(nacre_bridge::EncodeJSON(payload).c_str()), nullptr);
+  std::vector<nacre_bridge::NacreEventAttachment> atts;
+  if (message.webView != nil) {
+    atts.push_back({"webView", message.webView, "WKWebView"});
+  }
+  nacre_bridge::NacreEmitEventWithJSON(target, "WKUserContentController", @"scriptmessage",
+                                       @(nacre_bridge::EncodeJSON(payload).c_str()),
+                                       "WKScriptMessageEvent", atts);
 }
 
 @end
@@ -386,16 +366,6 @@ static void WebUCC_removeAllScriptMessageHandlers(nacre::NativeCall& call, void*
   call.ReturnUndefined();
 }
 
-static void WebUCC_takeScriptWebView(nacre::NativeCall& call, void*) {
-  auto* raw = RequireBridgeSelf(call, "__takeScriptWebView");
-  if (!raw) return;
-  int64_t token = 0;
-  if (!call.AsInt64(0, "__takeScriptWebView", &token)) return;
-  WKWebView* wv = TakeScriptWebView(static_cast<NSInteger>(token));
-  if (wv == nil) call.ReturnNull();
-  else call.ReturnNative({NacreKeep(wv), "WKWebView"});
-}
-
 // ---- WKWebView ----
 
 void NacreWeb_WKWebView_Ctor(nacre::NativeCall& call, void*) {
@@ -580,7 +550,6 @@ static NacreSubscribed WebSubscribe(id object, NSString* type, BOOL on, std::str
           {"addScriptMessageHandler", WebUCC_addScriptMessageHandler, nullptr},
           {"removeScriptMessageHandlerForName", WebUCC_removeScriptMessageHandlerForName, nullptr},
           {"removeAllScriptMessageHandlers", WebUCC_removeAllScriptMessageHandlers, nullptr},
-          {"__takeScriptWebView", WebUCC_takeScriptWebView, nullptr},
       });
   NacreExtendNativeClass(
       "WKWebView",
