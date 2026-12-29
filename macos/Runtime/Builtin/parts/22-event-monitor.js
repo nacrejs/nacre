@@ -2,7 +2,7 @@
 (function (ctx) {
   'use strict';
 
-  const { internalEventHandlers } = ctx;
+  const { internalEventHandlers, syncReturn } = ctx;
   if (typeof globalThis.NSEvent !== 'function') return;
 
   const Cls = globalThis.NSEvent;
@@ -17,8 +17,15 @@
   internalEventHandlers.set('@localmonitor', function (eventWrapper, payload) {
     const id = payload && payload.id;
     const fn = handlers.get(id);
-    if (!fn) return false;
-    return fn(eventWrapper) === null;
+    if (!fn) {
+      syncReturn(undefined);
+      return;
+    }
+    const result = fn(eventWrapper);
+    if (result !== undefined && result !== null && !(result instanceof Cls)) {
+      throw new TypeError('NSEvent local monitor handler must return an NSEvent, null, or undefined');
+    }
+    syncReturn(result);
   });
 
   Object.defineProperty(Cls, 'addLocalMonitorForEventsMatchingMask', {

@@ -55,24 +55,43 @@
   let displayLink = null;
   let fallbackTimer = null;
 
+  function stopPump() {
+    if (displayLink !== null) displayLink.isPaused = true;
+    if (fallbackTimer !== null) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+  }
+
+  function flushAnimationFrame() {
+    if (rafQueue.size === 0) {
+      stopPump();
+      return;
+    }
+    // Snapshot only the IDs queued before this frame starts; entries deleted via
+    // cancelAnimationFrame mid-frame are skipped, and callbacks queued during
+    // execution remain in rafQueue for the next frame.
+    const frameIds = Array.from(rafQueue.keys());
+    const now = performance.now();
+    for (const id of frameIds) {
+      const fn = rafQueue.get(id);
+      if (fn === undefined) continue;
+      rafQueue.delete(id);
+      try { fn(now); } catch (err) { queueMicrotask(() => { throw err; }); }
+    }
+    if (rafQueue.size === 0) {
+      stopPump();
+    } else {
+      ensurePump();
+    }
+  }
+
   function ensurePump() {
     if (rafQueue.size === 0) return;
     if (displayLink === null && typeof NSScreen === 'function' && NSScreen.mainScreen) {
       try {
         const link = NSScreen.mainScreen.displayLink();
-        link.addEventListener('tick', () => {
-          if (rafQueue.size === 0) {
-            link.isPaused = true;
-            return;
-          }
-          const batch = Array.from(rafQueue.entries());
-          rafQueue.clear();
-          const now = performance.now();
-          for (const [, fn] of batch) {
-            try { fn(now); } catch (err) { queueMicrotask(() => { throw err; }); }
-          }
-          if (rafQueue.size === 0 && displayLink === link) link.isPaused = true;
-        });
+        link.addEventListener('tick', flushAnimationFrame);
         link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
         displayLink = link;
       } catch {
@@ -86,12 +105,7 @@
     if (fallbackTimer === null) {
       fallbackTimer = setTimeout(() => {
         fallbackTimer = null;
-        const batch = Array.from(rafQueue.entries());
-        rafQueue.clear();
-        const now = performance.now();
-        for (const [, fn] of batch) {
-          try { fn(now); } catch (err) { queueMicrotask(() => { throw err; }); }
-        }
+        flushAnimationFrame();
       }, 16);
     }
   }
@@ -108,13 +122,7 @@
 
   function cancelAnimationFrame(handle) {
     rafQueue.delete(handle);
-    if (rafQueue.size === 0) {
-      if (displayLink !== null) displayLink.isPaused = true;
-      if (fallbackTimer !== null) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
-    }
+    if (rafQueue.size === 0) stopPump();
   }
 
   define(globalThis, 'requestAnimationFrame', requestAnimationFrame);

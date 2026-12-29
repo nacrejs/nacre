@@ -20,14 +20,14 @@
 
   native.setObjectEventSink(function (wrapper, type, payload, rebuilt, cancelable, answerField,
                                       eventClass) {
+    const internal = internalEventHandlers.get(type);
+    if (internal !== undefined) {
+      return Boolean(internal(wrapper, payload, cancelable));
+    }
     if (rebuilt && !alwaysEmitted.has(wrapper.constructor.name)) {
       console.warn('[Nacre] ' + wrapper.constructor.name + ' fired "' + type +
                    '" after its JS wrapper was collected; its listeners are gone ' +
                    'and this event was dropped.');
-    }
-    const internal = internalEventHandlers.get(type);
-    if (internal !== undefined) {
-      return Boolean(internal(wrapper, payload, cancelable));
     }
     let EventClass = Event;
     if (typeof eventClass === 'string') {

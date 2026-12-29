@@ -198,6 +198,32 @@ typedef NSString* _Nullable (^NacreAnswerAsk)(id object, const char* className, 
                                               const char* eventClass);
 void NacreSetAnswerSink(NacreAnswerAsk ask);
 
+// Shared synchronous JS return channel (stack-scoped to support nested native-to-JS calls).
+struct NacreSyncResult {
+  enum class Kind { Unset, Undefined, Null, Bool, Number, Object };
+  Kind kind = Kind::Unset;
+  bool boolValue = false;
+  double numberValue = 0.0;
+  int64_t intValue = 0;
+  id objectValue = nil;
+
+  bool HasValue() const { return kind != Kind::Unset; }
+  bool IsNullOrUndefined() const {
+    return kind == Kind::Unset || kind == Kind::Undefined || kind == Kind::Null;
+  }
+};
+
+class ScopedSyncResult {
+ public:
+  ScopedSyncResult();
+  ~ScopedSyncResult();
+  ScopedSyncResult(const ScopedSyncResult&) = delete;
+  ScopedSyncResult& operator=(const ScopedSyncResult&) = delete;
+  const NacreSyncResult& Result() const;
+};
+
+void WriteActiveSyncResult(nacre::NativeCall& call);
+
 // ---- File system ----
 bool FileSystemCallAsync(id object, const std::string& name, const std::string& argsJSON,
                          const std::vector<void*>& argPtrs, NacreAsyncDone done);

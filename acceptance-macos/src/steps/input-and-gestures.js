@@ -49,6 +49,54 @@ export async function stepInputAndGestures() {
       assert('removeMonitor called cleanly', true, true);
     }
 
+    // End-to-end AppKit local monitor verification: passthrough, swallow (null), and replacement NSEvent.
+    const probe = application.nativeModules.get('acceptance-event-probe');
+    assert('acceptance-event-probe native module loaded', probe !== null, true);
+    if (probe) {
+      /** @type {NSEvent | null} */
+      let replacementEvent = null;
+      /** @type {'passthrough' | 'capture' | 'swallow' | 'replace'} */
+      let mode = 'capture';
+
+      const e2eMonitor = NSEvent.addLocalMonitorForEventsMatchingMask(['leftMouseDown'], {
+        handler: (ev) => {
+          if (mode === 'capture') {
+            replacementEvent = ev;
+            return undefined;
+          }
+          if (mode === 'passthrough') {
+            return undefined;
+          }
+          if (mode === 'swallow') {
+            return null;
+          }
+          return replacementEvent;
+        },
+      });
+      assert('e2e localMonitor registered', e2eMonitor instanceof NSObject, true);
+
+      try {
+        mode = 'capture';
+        const capturedOut = /** @type {any} */ (probe.call('pumpMouseEvent', 42, 84, 3));
+        assert('localMonitor passthrough/capture keeps coordinates', capturedOut.dispatched === true && capturedOut.x === 42 && capturedOut.y === 84 && capturedOut.clickCount === 3, true);
+        assert('localMonitor captured replacement NSEvent', /** @type {unknown} */ (replacementEvent) instanceof NSEvent, true);
+
+        mode = 'passthrough';
+        const passOut = /** @type {any} */ (probe.call('pumpMouseEvent', 15, 25, 1));
+        assert('localMonitor undefined passthrough preserves dispatched event', passOut.dispatched === true && passOut.x === 15 && passOut.y === 25 && passOut.clickCount === 1, true);
+
+        mode = 'swallow';
+        const swallowOut = /** @type {any} */ (probe.call('pumpMouseEvent', 9, 9, 1));
+        assert('localMonitor null swallows event', swallowOut.dispatched, false);
+
+        mode = 'replace';
+        const replaceOut = /** @type {any} */ (probe.call('pumpMouseEvent', 77, 11, 1));
+        assert('localMonitor replacement delivers replacement NSEvent to AppKit', replaceOut.dispatched === true && replaceOut.x === 42 && replaceOut.y === 84 && replaceOut.clickCount === 3, true);
+      } finally {
+        if (e2eMonitor) NSEvent.removeMonitor(e2eMonitor);
+      }
+    }
+
     // 2. NSCursor
     assert('new NSCursor() throws TypeError', caught(() => new /** @type {any} */ (NSCursor)()) instanceof TypeError, true);
     for (const name of /** @type {const} */ ([

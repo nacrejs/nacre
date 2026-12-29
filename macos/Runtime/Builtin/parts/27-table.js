@@ -2,18 +2,14 @@
 (function (ctx) {
   'use strict';
 
-  const { extendNativePrototype, registerBlock, releaseBlock } = ctx;
+  const { extendNativePrototype, registerBlock, releaseBlock, syncReturn } = ctx;
 
   const TableView = globalThis.NSTableView;
   const OutlineView = globalThis.NSOutlineView;
 
   const tvProto = TableView.prototype;
-  const syncReturn = tvProto.__syncReturn;
   const setDataSourceIds = tvProto.__setDataSourceIds;
-  delete tvProto.__syncReturn;
   delete tvProto.__setDataSourceIds;
-
-  const tableRecords = new WeakMap();
 
   function clearBlocks(list) {
     if (!Array.isArray(list)) return;
@@ -22,47 +18,97 @@
     }
   }
 
+  /**
+   * Transactionally swaps a callback-based native data source.
+   * Validation, block allocation, and native attachment all complete before any
+   * previous callbacks or state are replaced or released.
+   */
+  function swapDataSource({
+    target,
+    dataSource,
+    requiredKeys,
+    specs,
+    emptyIds,
+    errorMessage,
+    getPreviousBlockIds,
+    attachIds,
+    onCommit,
+    onClear,
+  }) {
+    if (dataSource == null) {
+      const prevIds = getPreviousBlockIds();
+      attachIds.apply(target, emptyIds);
+      onClear();
+      clearBlocks(prevIds);
+      return;
+    }
+
+    if (typeof dataSource !== 'object') {
+      throw new TypeError(errorMessage);
+    }
+    for (const key of requiredKeys) {
+      if (typeof dataSource[key] !== 'function') {
+        throw new TypeError(errorMessage);
+      }
+    }
+
+    const allocated = [];
+    const nextIds = [];
+    try {
+      for (const [key, makeHandler] of specs) {
+        if (typeof dataSource[key] === 'function') {
+          const id = registerBlock(makeHandler(dataSource));
+          allocated.push(id);
+          nextIds.push(id);
+        } else {
+          nextIds.push(0);
+        }
+      }
+      attachIds.apply(target, nextIds);
+    } catch (err) {
+      clearBlocks(allocated);
+      throw err;
+    }
+
+    const prevIds = getPreviousBlockIds();
+    onCommit(nextIds);
+    clearBlocks(prevIds);
+  }
+
+  const tableRecords = new WeakMap();
+  const TABLE_REQUIRED = ['numberOfRows', 'viewForColumn'];
+  const TABLE_EMPTY_IDS = [0, 0, 0, 0, 0, 0];
+  const TABLE_ERROR = 'NSTableView.setDataSource requires { numberOfRows, viewForColumn, ... } or null';
+
+  function makeTableSpecs(tv) {
+    return [
+      ['numberOfRows', (ds) => () => syncReturn(Number(ds.numberOfRows(tv)))],
+      ['viewForColumn', (ds) => (colIdx, row) => {
+        const col = colIdx >= 0 ? tv.tableColumns[colIdx] || null : null;
+        syncReturn(ds.viewForColumn(tv, col, row));
+      }],
+      ['rowView', (ds) => (row) => syncReturn(ds.rowView(tv, row))],
+      ['heightOfRow', (ds) => (row) => syncReturn(Number(ds.heightOfRow(tv, row)))],
+      ['isGroupRow', (ds) => (row) => syncReturn(Boolean(ds.isGroupRow(tv, row)))],
+      ['shouldSelectRow', (ds) => (row) => syncReturn(Boolean(ds.shouldSelectRow(tv, row)))],
+    ];
+  }
+
   extendNativePrototype(TableView, class {
     setDataSource(dataSource) {
       const prev = tableRecords.get(this);
-      if (prev) clearBlocks(prev.blockIds);
-      if (dataSource == null) {
-        tableRecords.delete(this);
-        setDataSourceIds.call(this, 0, 0, 0, 0, 0, 0);
-        return;
-      }
-      if (typeof dataSource !== 'object' ||
-          typeof dataSource.numberOfRows !== 'function' ||
-          typeof dataSource.viewForColumn !== 'function') {
-        throw new TypeError(
-          'NSTableView.setDataSource requires { numberOfRows, viewForColumn, ... } or null');
-      }
-      const tv = this;
-      const numberOfRowsId = registerBlock(() => {
-        syncReturn.call(tv, Number(dataSource.numberOfRows(tv)));
+      swapDataSource({
+        target: this,
+        dataSource,
+        requiredKeys: TABLE_REQUIRED,
+        specs: makeTableSpecs(this),
+        emptyIds: TABLE_EMPTY_IDS,
+        errorMessage: TABLE_ERROR,
+        getPreviousBlockIds: () => (prev ? prev.blockIds : null),
+        attachIds: setDataSourceIds,
+        onClear: () => tableRecords.delete(this),
+        onCommit: (blockIds) => tableRecords.set(this, { dataSource, blockIds }),
       });
-      const viewForColumnId = registerBlock((colIdx, row) => {
-        const col = colIdx >= 0 ? tv.tableColumns[colIdx] || null : null;
-        syncReturn.call(tv, dataSource.viewForColumn(tv, col, row));
-      });
-      const rowViewId = typeof dataSource.rowView === 'function'
-        ? registerBlock((row) => syncReturn.call(tv, dataSource.rowView(tv, row)))
-        : 0;
-      const heightOfRowId = typeof dataSource.heightOfRow === 'function'
-        ? registerBlock((row) => syncReturn.call(tv, Number(dataSource.heightOfRow(tv, row))))
-        : 0;
-      const isGroupRowId = typeof dataSource.isGroupRow === 'function'
-        ? registerBlock((row) => syncReturn.call(tv, Boolean(dataSource.isGroupRow(tv, row))))
-        : 0;
-      const shouldSelectRowId = typeof dataSource.shouldSelectRow === 'function'
-        ? registerBlock((row) => syncReturn.call(tv, Boolean(dataSource.shouldSelectRow(tv, row))))
-        : 0;
-
-      const blockIds = [
-        numberOfRowsId, viewForColumnId, rowViewId, heightOfRowId, isGroupRowId, shouldSelectRowId,
-      ];
-      tableRecords.set(this, { dataSource, blockIds });
-      setDataSourceIds.call(this, ...blockIds);
     }
   });
 
@@ -90,17 +136,30 @@
   delete ovProto.__setOutlineDataSourceIds;
 
   const outlineRecords = new WeakMap();
+  const OUTLINE_REQUIRED = [
+    'numberOfChildrenOfItem',
+    'childOfItem',
+    'isItemExpandable',
+    'viewForColumn',
+  ];
+  const OUTLINE_EMPTY_IDS = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const OUTLINE_ERROR =
+    'NSOutlineView.setOutlineDataSource requires { numberOfChildrenOfItem, childOfItem, isItemExpandable, viewForColumn, ... } or null';
+
+  function createOutlineState() {
+    return {
+      nextId: 1,
+      itemToId: new Map(),
+      idToItem: new Map(),
+      blockIds: [],
+      dataSource: null,
+    };
+  }
 
   function getOutlineState(ov) {
     let st = outlineRecords.get(ov);
     if (!st) {
-      st = {
-        nextId: 1,
-        itemToId: new Map(),
-        idToItem: new Map(),
-        blockIds: [],
-        dataSource: null,
-      };
+      st = createOutlineState();
       outlineRecords.set(ov, st);
     }
     return st;
@@ -124,61 +183,46 @@
     return st ? (st.idToItem.get(token) ?? null) : null;
   }
 
+  function makeOutlineSpecs(ov) {
+    return [
+      ['numberOfChildrenOfItem', (ds) => (tok) => syncReturn(Number(ds.numberOfChildrenOfItem(ov, itemForToken(ov, tok))))],
+      ['childOfItem', (ds) => (index, tok) => {
+        const child = ds.childOfItem(ov, index, itemForToken(ov, tok));
+        syncReturn(internItem(ov, child));
+      }],
+      ['isItemExpandable', (ds) => (tok) => syncReturn(Boolean(ds.isItemExpandable(ov, itemForToken(ov, tok))))],
+      ['viewForColumn', (ds) => (colIdx, tok) => {
+        const col = colIdx >= 0 ? ov.tableColumns[colIdx] || null : null;
+        syncReturn(ds.viewForColumn(ov, col, itemForToken(ov, tok)));
+      }],
+      ['rowView', (ds) => (tok) => syncReturn(ds.rowView(ov, itemForToken(ov, tok)))],
+      ['heightOfRowByItem', (ds) => (tok) => syncReturn(Number(ds.heightOfRowByItem(ov, itemForToken(ov, tok))))],
+      ['isGroupItem', (ds) => (tok) => syncReturn(Boolean(ds.isGroupItem(ov, itemForToken(ov, tok))))],
+      ['shouldExpandItem', (ds) => (tok) => syncReturn(Boolean(ds.shouldExpandItem(ov, itemForToken(ov, tok))))],
+      ['shouldCollapseItem', (ds) => (tok) => syncReturn(Boolean(ds.shouldCollapseItem(ov, itemForToken(ov, tok))))],
+    ];
+  }
+
   extendNativePrototype(OutlineView, class {
     setOutlineDataSource(dataSource) {
-      const st = getOutlineState(this);
-      clearBlocks(st.blockIds);
-      st.blockIds = [];
-      st.itemToId.clear();
-      st.idToItem.clear();
-      st.nextId = 1;
-      if (dataSource == null) {
-        st.dataSource = null;
-        setOutlineIds.call(this, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        return;
-      }
-      if (typeof dataSource !== 'object' ||
-          typeof dataSource.numberOfChildrenOfItem !== 'function' ||
-          typeof dataSource.childOfItem !== 'function' ||
-          typeof dataSource.isItemExpandable !== 'function' ||
-          typeof dataSource.viewForColumn !== 'function') {
-        throw new TypeError(
-          'NSOutlineView.setOutlineDataSource requires { numberOfChildrenOfItem, childOfItem, isItemExpandable, viewForColumn, ... } or null');
-      }
-      const ov = this;
-      const numId = registerBlock((tok) => {
-        syncReturn.call(ov, Number(dataSource.numberOfChildrenOfItem(ov, itemForToken(ov, tok))));
+      const prev = outlineRecords.get(this);
+      swapDataSource({
+        target: this,
+        dataSource,
+        requiredKeys: OUTLINE_REQUIRED,
+        specs: makeOutlineSpecs(this),
+        emptyIds: OUTLINE_EMPTY_IDS,
+        errorMessage: OUTLINE_ERROR,
+        getPreviousBlockIds: () => (prev ? prev.blockIds : null),
+        attachIds: setOutlineIds,
+        onClear: () => outlineRecords.delete(this),
+        onCommit: (blockIds) => {
+          const next = createOutlineState();
+          next.dataSource = dataSource;
+          next.blockIds = blockIds;
+          outlineRecords.set(this, next);
+        },
       });
-      const childId = registerBlock((index, tok) => {
-        const child = dataSource.childOfItem(ov, index, itemForToken(ov, tok));
-        syncReturn.call(ov, internItem(ov, child));
-      });
-      const expId = registerBlock((tok) => {
-        syncReturn.call(ov, Boolean(dataSource.isItemExpandable(ov, itemForToken(ov, tok))));
-      });
-      const viewId = registerBlock((colIdx, tok) => {
-        const col = colIdx >= 0 ? ov.tableColumns[colIdx] || null : null;
-        syncReturn.call(ov, dataSource.viewForColumn(ov, col, itemForToken(ov, tok)));
-      });
-      const rowViewId = typeof dataSource.rowView === 'function'
-        ? registerBlock((tok) => syncReturn.call(ov, dataSource.rowView(ov, itemForToken(ov, tok))))
-        : 0;
-      const heightId = typeof dataSource.heightOfRowByItem === 'function'
-        ? registerBlock((tok) => syncReturn.call(ov, Number(dataSource.heightOfRowByItem(ov, itemForToken(ov, tok)))))
-        : 0;
-      const groupId = typeof dataSource.isGroupItem === 'function'
-        ? registerBlock((tok) => syncReturn.call(ov, Boolean(dataSource.isGroupItem(ov, itemForToken(ov, tok)))))
-        : 0;
-      const shouldExpId = typeof dataSource.shouldExpandItem === 'function'
-        ? registerBlock((tok) => syncReturn.call(ov, Boolean(dataSource.shouldExpandItem(ov, itemForToken(ov, tok)))))
-        : 0;
-      const shouldColId = typeof dataSource.shouldCollapseItem === 'function'
-        ? registerBlock((tok) => syncReturn.call(ov, Boolean(dataSource.shouldCollapseItem(ov, itemForToken(ov, tok)))))
-        : 0;
-
-      st.dataSource = dataSource;
-      st.blockIds = [numId, childId, expId, viewId, rowViewId, heightId, groupId, shouldExpId, shouldColId];
-      setOutlineIds.call(this, ...st.blockIds);
     }
 
     expandItem(item, options) {

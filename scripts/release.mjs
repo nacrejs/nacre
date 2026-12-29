@@ -123,8 +123,11 @@ export function checkPackage(root, dir, version, { unbuilt = [] } = {}) {
   } else {
     for (const file of pkg.files) {
       if (!unbuilt.includes(file) && !fs.existsSync(path.join(at, file))) {
+        const buildScript = dir === 'macos' || who === '@nacrejs/macos'
+          ? 'macos/scripts/build-xcframework.sh'
+          : 'ios/scripts/build-xcframework.sh';
         add('"files" lists ' + file + ', which does not exist' +
-            (file.endsWith('.xcframework') ? ' (run ios/scripts/build-xcframework.sh first)' : ''));
+            (file.endsWith('.xcframework') ? ' (run ' + buildScript + ' first)' : ''));
       }
     }
   }

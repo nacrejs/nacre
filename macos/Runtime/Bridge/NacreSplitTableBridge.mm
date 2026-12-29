@@ -34,19 +34,11 @@ static const void* kNacreOutlineProxyKey = &kNacreOutlineProxyKey;
 }
 @end
 
-namespace {
-struct TableSyncAnswer {
-  bool hasValue = false;
-  bool boolValue = false;
-  double numberValue = 0.0;
-  int64_t intValue = 0;
-  void* ptrValue = nullptr;
-};
-std::vector<TableSyncAnswer>& AnswerStack() {
-  static std::vector<TableSyncAnswer> stack;
-  return stack;
+static nacre_bridge::NacreSyncResult CallTableSyncBlock(NSInteger blockId, NSString* args) {
+  nacre_bridge::ScopedSyncResult scope;
+  nacre_bridge::NacreCallBlock(blockId, args);
+  return scope.Result();
 }
-}  // namespace
 
 @interface NacreTableProxy : NSObject <NSTableViewDataSource, NSTableViewDelegate>
 @property(nonatomic, strong) NSMutableSet<NSString*>* types;
@@ -63,11 +55,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
 - (NSInteger)numberOfRowsInTableView:(NSTableView*)tableView {
   (void)tableView;
   if (self.numberOfRowsId <= 0) return 0;
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.numberOfRowsId, @"[]");
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? static_cast<NSInteger>(ans.numberValue) : 0;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.numberOfRowsId, @"[]");
+  return ans.HasValue() ? static_cast<NSInteger>(ans.numberValue) : 0;
 }
 
 - (nullable NSView*)tableView:(NSTableView*)tableView
@@ -78,11 +67,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   NSString* args = [NSString stringWithFormat:@"[%ld,%ld]",
                     colIdx == NSNotFound ? -1L : static_cast<long>(colIdx),
                     static_cast<long>(row)];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.viewForColumnId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  id obj = ans.hasValue && ans.ptrValue != nullptr ? (__bridge id)ans.ptrValue : nil;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.viewForColumnId, args);
+  id obj = ans.objectValue;
   return [obj isKindOfClass:NSView.class] ? (NSView*)obj : nil;
 }
 
@@ -90,44 +76,32 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   (void)tableView;
   if (self.rowViewId <= 0) return nil;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.rowViewId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  id obj = ans.hasValue && ans.ptrValue != nullptr ? (__bridge id)ans.ptrValue : nil;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.rowViewId, args);
+  id obj = ans.objectValue;
   return [obj isKindOfClass:NSTableRowView.class] ? (NSTableRowView*)obj : nil;
 }
 
 - (CGFloat)tableView:(NSTableView*)tableView heightOfRow:(NSInteger)row {
   if (self.heightOfRowId <= 0) return tableView.rowHeight;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.heightOfRowId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return (ans.hasValue && ans.numberValue > 0) ? ans.numberValue : tableView.rowHeight;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.heightOfRowId, args);
+  return (ans.HasValue() && ans.numberValue > 0) ? ans.numberValue : tableView.rowHeight;
 }
 
 - (BOOL)tableView:(NSTableView*)tableView isGroupRow:(NSInteger)row {
   (void)tableView;
   if (self.isGroupRowId <= 0) return NO;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.isGroupRowId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : NO;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isGroupRowId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (BOOL)tableView:(NSTableView*)tableView shouldSelectRow:(NSInteger)row {
   (void)tableView;
   if (self.shouldSelectRowId <= 0) return YES;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>(row)];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.shouldSelectRowId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : YES;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldSelectRowId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (void)tableViewSelectionDidChange:(NSNotification*)note {
@@ -192,11 +166,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   (void)outlineView;
   if (self.numberOfChildrenId <= 0) return 0;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.numberOfChildrenId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? static_cast<NSInteger>(ans.numberValue) : 0;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.numberOfChildrenId, args);
+  return ans.HasValue() ? static_cast<NSInteger>(ans.numberValue) : 0;
 }
 
 - (id)outlineView:(NSOutlineView*)outlineView child:(NSInteger)index ofItem:(nullable id)item {
@@ -204,11 +175,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   if (self.childOfItemId <= 0) return [NSNull null];
   NSString* args = [NSString stringWithFormat:@"[%ld,%ld]", static_cast<long>(index),
                     static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.childOfItemId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  NacreOutlineToken* tok = ans.hasValue ? [self tokenForId:static_cast<NSInteger>(ans.intValue)] : nil;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.childOfItemId, args);
+  NacreOutlineToken* tok = ans.HasValue() ? [self tokenForId:static_cast<NSInteger>(ans.intValue)] : nil;
   return tok ?: (id)[NSNull null];
 }
 
@@ -216,11 +184,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   (void)outlineView;
   if (self.isItemExpandableId <= 0) return NO;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.isItemExpandableId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : NO;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isItemExpandableId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (nullable NSView*)outlineView:(NSOutlineView*)outlineView
@@ -231,11 +196,8 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   NSString* args = [NSString stringWithFormat:@"[%ld,%ld]",
                     colIdx == NSNotFound ? -1L : static_cast<long>(colIdx),
                     static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.viewForColumnId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  id obj = ans.hasValue && ans.ptrValue != nullptr ? (__bridge id)ans.ptrValue : nil;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.viewForColumnId, args);
+  id obj = ans.objectValue;
   return [obj isKindOfClass:NSView.class] ? (NSView*)obj : nil;
 }
 
@@ -243,55 +205,40 @@ std::vector<TableSyncAnswer>& AnswerStack() {
   (void)outlineView;
   if (self.rowViewId <= 0) return nil;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.rowViewId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  id obj = ans.hasValue && ans.ptrValue != nullptr ? (__bridge id)ans.ptrValue : nil;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.rowViewId, args);
+  id obj = ans.objectValue;
   return [obj isKindOfClass:NSTableRowView.class] ? (NSTableRowView*)obj : nil;
 }
 
 - (CGFloat)outlineView:(NSOutlineView*)outlineView heightOfRowByItem:(id)item {
   if (self.heightOfRowByItemId <= 0) return outlineView.rowHeight;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.heightOfRowByItemId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return (ans.hasValue && ans.numberValue > 0) ? ans.numberValue : outlineView.rowHeight;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.heightOfRowByItemId, args);
+  return (ans.HasValue() && ans.numberValue > 0) ? ans.numberValue : outlineView.rowHeight;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView isGroupItem:(id)item {
   (void)outlineView;
   if (self.isGroupItemId <= 0) return NO;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.isGroupItemId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : NO;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.isGroupItemId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : NO;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView shouldExpandItem:(id)item {
   (void)outlineView;
   if (self.shouldExpandItemId <= 0) return YES;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.shouldExpandItemId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : YES;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldExpandItemId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (BOOL)outlineView:(NSOutlineView*)outlineView shouldCollapseItem:(id)item {
   (void)outlineView;
   if (self.shouldCollapseItemId <= 0) return YES;
   NSString* args = [NSString stringWithFormat:@"[%ld]", static_cast<long>([NacreOutlineProxy idOfItem:item])];
-  AnswerStack().push_back({});
-  nacre_bridge::NacreCallBlock(self.shouldCollapseItemId, args);
-  TableSyncAnswer ans = AnswerStack().back();
-  AnswerStack().pop_back();
-  return ans.hasValue ? (ans.boolValue ? YES : NO) : YES;
+  nacre_bridge::NacreSyncResult ans = CallTableSyncBlock(self.shouldCollapseItemId, args);
+  return ans.HasValue() ? (ans.boolValue ? YES : NO) : YES;
 }
 
 - (void)outlineViewSelectionDidChange:(NSNotification*)note {
@@ -694,33 +641,6 @@ static void TableView_noteHeightOfRowsWithIndexesChanged(nacre::NativeCall& call
   call.ReturnUndefined();
 }
 
-static void TableView_syncReturn(nacre::NativeCall& call, void*) {
-  if (AnswerStack().empty()) { call.ReturnUndefined(); return; }
-  TableSyncAnswer& ans = AnswerStack().back();
-  ans.hasValue = true;
-  if (call.ArgCount() == 0 || call.IsNullOrUndefined(0)) {
-    ans.ptrValue = nullptr;
-    ans.boolValue = false;
-    ans.numberValue = 0;
-    ans.intValue = 0;
-  } else {
-    nacre::JsValue v = call.Arg(0);
-    if (call.IsBoolValue(v)) {
-      bool b = false;
-      call.AsBool(0, &b);
-      ans.boolValue = b;
-    } else if (call.IsNumberValue(v)) {
-      double d = 0;
-      call.AsDoubleValue(v, "callback result", &d);
-      ans.numberValue = d;
-      ans.intValue = static_cast<int64_t>(d);
-    } else {
-      ans.ptrValue = call.RawNativePtr(v);
-    }
-  }
-  call.ReturnUndefined();
-}
-
 static void TableView_setDataSourceIds(nacre::NativeCall& call, void*) {
   auto* raw = RequireBridgeSelf(call, "__setDataSourceIds");
   if (!raw) return;
@@ -993,7 +913,6 @@ static NacreSubscribed SplitTableSubscribe(id object, NSString* type, BOOL on, s
           {"reloadDataForRowIndexes", TableView_reloadDataForRowIndexes, nullptr},
           {"noteHeightOfRowsWithIndexesChanged", TableView_noteHeightOfRowsWithIndexesChanged, nullptr},
           {"setDataSource", TableView_setDataSource, nullptr},
-          {"__syncReturn", TableView_syncReturn, nullptr},
           {"__setDataSourceIds", TableView_setDataSourceIds, nullptr},
       });
 

@@ -140,8 +140,22 @@ static void Event_Static_addLocalMonitor(nacre::NativeCall& call, void*) {
   NSString* payloadJSON = [NSString stringWithFormat:@"{\"id\":%lld}", (long long)monitorId];
   id token = [NSEvent addLocalMonitorForEventsMatchingMask:mask
                                                    handler:^NSEvent*(NSEvent* event) {
-    BOOL swallowed = NacreEmitEventSync(event, "NSEvent", @"@localmonitor", payloadJSON, nullptr);
-    return swallowed ? nil : event;
+    nacre_bridge::ScopedSyncResult sync;
+    NacreEmitEventNow(event, "NSEvent", @"@localmonitor", payloadJSON, nullptr);
+    const nacre_bridge::NacreSyncResult& res = sync.Result();
+    switch (res.kind) {
+      case nacre_bridge::NacreSyncResult::Kind::Null:
+        return nil;
+      case nacre_bridge::NacreSyncResult::Kind::Object: {
+        id obj = res.objectValue;
+        return [obj isKindOfClass:NSEvent.class] ? (NSEvent*)obj : event;
+      }
+      case nacre_bridge::NacreSyncResult::Kind::Unset:
+      case nacre_bridge::NacreSyncResult::Kind::Undefined:
+      case nacre_bridge::NacreSyncResult::Kind::Bool:
+      case nacre_bridge::NacreSyncResult::Kind::Number:
+        return event;
+    }
   }];
   if (token == nil) {
     call.ReturnNull();

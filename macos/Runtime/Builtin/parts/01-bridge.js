@@ -9,6 +9,11 @@
 
   const { define, kHandle, native } = ctx;
 
+  const syncReturn = typeof NSObject === 'function' ? NSObject.__syncReturn : undefined;
+  if (typeof NSObject === 'function' && '__syncReturn' in NSObject) {
+    delete NSObject.__syncReturn;
+  }
+
   const nativeClasses = Object.create(null);
   // Reverse lookup: class -> native class name. Construction uses it to tell whether the class
   // being `new`ed is one of the runtime's own
@@ -488,6 +493,7 @@
     requireNative,
     subscribeNative,
     superviewOf,
+    syncReturn,
     toBoolean,
     toInteger,
     toNumber,

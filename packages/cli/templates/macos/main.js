@@ -5,7 +5,9 @@ application.addEventListener('applicationdidfinishlaunching', () => {
     new CGRect(0, 0, 640, 420),
     { styleMask: ['titled', 'closable', 'miniaturizable', 'resizable'], backing: 'buffered', defer: false }
   );
-  window.title = application.info.name || 'Nacre';
+  window.title = typeof application.info.name === 'string' && application.info.name
+    ? application.info.name
+    : 'Nacre';
   window.backgroundColor = NSColor.windowBackgroundColor;
 
   const content = window.contentView;

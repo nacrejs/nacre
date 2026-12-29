@@ -56,12 +56,21 @@ jobs:
       # Android packaging tool tests below
       - name: Android types agree with the built-in scripts and the enum tables
         run: node android/scripts/check-types.mjs
+      - name: 'macOS acceptance suite: type check'
+        working-directory: acceptance-macos
+        run: |
+          npm ci
+          npm run check
+      - name: macOS API check and builtin unit tests
+        run: |
+          bash macos/scripts/check-api.sh
+          node --test macos/scripts/test/*.test.mjs
       # The main.js files nacre create copies into a new project, checked against the types in the
       # repository: the acceptance suite installed above links node_modules/@nacrejs/types to
       # packages/types, and its TypeScript is the one pinned for the repository
       - name: 'CLI templates: type check'
         run: |
-          for platform in ios android; do
+          for platform in ios android macos; do
             acceptance/node_modules/.bin/tsc -p "packages/cli/templates/$platform" --typeRoots "$PWD/acceptance/node_modules"
           done
       - name: CLI tests
@@ -82,7 +91,7 @@ jobs:
         # fails its exit code is nonzero and this step fails
         run: >-
           perl -ne 'if (/\$[A-Za-z_][A-Za-z0-9_]*[^\x00-\x7F]/) { print "::error file=$ARGV,line=$.::\$var is directly followed by a non-ASCII character, use \${var}\n"; $bad = 1 }
-          close ARGV if eof; END { exit($bad ? 1 : 0) }' ios/scripts/*.sh scripts/*.sh android/scripts/*.sh
+          close ARGV if eof; END { exit($bad ? 1 : 0) }' ios/scripts/*.sh macos/scripts/*.sh scripts/*.sh android/scripts/*.sh
 
   # Builds the docs site without deploying it (deploying is in docs.yml and only runs on merges to
   # main). Links are already checked in static; this checks what lies outside the Markdown: the home
@@ -211,10 +220,18 @@ jobs:
         with:
           path: ios/Vendor/.v8-cache
           key: v8-${{ hashFiles('ios/scripts/fetch-v8.sh') }}
-      - name: Fetch V8
+      - name: Fetch iOS V8
         run: bash ios/scripts/fetch-v8.sh
-      - name: Build the runtime and capability packages from source
+      - uses: actions/cache@v4
+        with:
+          path: macos/Vendor/.v8-cache
+          key: macos-v8-${{ hashFiles('macos/scripts/fetch-v8.sh') }}
+      - name: Fetch macOS V8
+        run: bash macos/scripts/fetch-v8.sh
+      - name: Build the iOS runtime and capability packages from source
         run: bash ios/scripts/build-xcframework.sh
+      - name: Build the macOS runtime from source
+        run: bash macos/scripts/build-xcframework.sh
       # Logs require signing in to read, annotations are public: list what was built in one
       # annotation. Runs whether or not the steps before it succeeded
       - name: What was built
@@ -226,5 +243,7 @@ jobs:
       # Linux, and smoke-android.sh checks it there with release.mjs check-android
       - name: Check that every package is complete
         run: node scripts/release.mjs check-ios
-      - name: 'Smoke test: create a project, install only the built packages, generate and build'
+      - name: 'Smoke test (iOS): create a project, install only the built packages, generate and build'
         run: bash scripts/smoke.sh
+      - name: 'Smoke test (macOS): create a project, install only the built packages, generate and build'
+        run: bash scripts/smoke-macos.sh

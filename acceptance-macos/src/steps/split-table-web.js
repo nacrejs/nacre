@@ -175,6 +175,11 @@ export async function stepSplitTableWeb() {
   table.noteNumberOfRowsChanged();
   table.sizeLastColumnToFit();
   assert('setDataSource invalid throws TypeError', caught(() => table.setDataSource(/** @type {any} */ ({}))) instanceof TypeError, true);
+  assert('table keeps existing numberOfRows after invalid setDataSource', table.numberOfRows, 3);
+  const builtBefore = builtCells;
+  table.reloadData();
+  tableScroll.layoutSubtreeIfNeeded();
+  assert('table existing dataSource still renders after failed swap', builtCells > builtBefore && table.numberOfRows === 3, true);
 
   // ---- NSOutlineView ----
   const leaf1 = { label: 'Leaf 1' };
@@ -244,6 +249,13 @@ export async function stepSplitTableWeb() {
   assert('outline.parentForItem(leaf1) === folderA', outline.parentForItem(leaf1), folderA);
   assert('outline.childIndexForItem(leaf2) === 1', outline.childIndexForItem(leaf2), 1);
   assert('outline expand events fired', willExpand >= 1 && didExpand >= 1, true);
+
+  assert('setOutlineDataSource invalid throws TypeError', caught(() => outline.setOutlineDataSource(/** @type {any} */ ({}))) instanceof TypeError, true);
+  assert('outline keeps rows after invalid swap', outline.numberOfRows, 4);
+  assert('outline keeps itemAtRow after invalid swap', outline.itemAtRow(1), leaf1);
+  assert('outline keeps rowForItem after invalid swap', outline.rowForItem(leaf2), 2);
+  assert('outline keeps parentForItem after invalid swap', outline.parentForItem(leaf1), folderA);
+  assert('outline keeps isItemExpanded after invalid swap', outline.isItemExpanded(folderA), true);
 
   outline.collapseItem(folderA);
   await waitMs(40);

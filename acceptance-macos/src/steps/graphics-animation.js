@@ -395,14 +395,28 @@ export async function stepGraphicsAndAnimation() {
   link.addToRunLoop(NSRunLoop.mainRunLoop, { forMode: 'common' });
 
   let rafTime = 0;
+  /** @type {string[]} */
+  const rafOrder = [];
   const rafFired = await new Promise((resolve) => {
     const cancelledId = requestAnimationFrame(() => {
       rafTime = -1;
     });
     cancelAnimationFrame(cancelledId);
+    let sameFrameCancelTarget = 0;
     requestAnimationFrame((t) => {
       if (rafTime !== -1) rafTime = t;
-      resolve(true);
+      rafOrder.push('A');
+      cancelAnimationFrame(sameFrameCancelTarget);
+      requestAnimationFrame(() => {
+        rafOrder.push('D-next');
+        resolve(true);
+      });
+    });
+    sameFrameCancelTarget = requestAnimationFrame(() => {
+      rafOrder.push('B-cancelled');
+    });
+    requestAnimationFrame(() => {
+      rafOrder.push('C');
     });
     setTimeout(() => resolve(false), 600);
   });
@@ -412,6 +426,7 @@ export async function stepGraphicsAndAnimation() {
   link.invalidate();
 
   assert('requestAnimationFrame fired and cancelled callback stayed skipped', rafFired === true && rafTime > 0, true);
+  assert('requestAnimationFrame same-frame cancel skipped B and deferred D to next frame', rafOrder.join(','), 'A,C,D-next');
   assert('CADisplayLink tick fired at least once', ticks >= 1, true);
   const lastFrame = frames[frames.length - 1] ?? null;
   assert('CADisplayLinkEvent.frame has finite timestamp', lastFrame !== null && Number.isFinite(lastFrame.timestamp), true);

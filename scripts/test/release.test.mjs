@@ -118,6 +118,15 @@ for (const [what, change, expected] of [
   });
 }
 
+test('incomplete: @nacrejs/macos missing xcframework points to macos build script', () => {
+  const one = good('@nacrejs/macos', 'macos', { files: ['Nacre.xcframework'] });
+  delete one.files['Nacre.xcframework'];
+  const root = repo({ macos: one });
+  const problems = checkPackage(root, 'macos', '0.0.1');
+  assert.equal(problems.length, 1, JSON.stringify(problems));
+  assert.match(problems[0], /macos\/scripts\/build-xcframework\.sh/);
+});
+
 test('depends on other Nacre packages pinned to the same version: no problems', () => {
   const one = good('@nacrejs/camera', 'camera',
                    { peerDependencies: { '@nacrejs/ios': '0.0.1', '@nacrejs/types': '0.0.1' } });

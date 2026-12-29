@@ -575,6 +575,55 @@ void NacreCallBlockLater(NSInteger blockId, NSString* argsJSON) {
   if (call != nil) call(blockId, argsJSON ?: @"[]", YES);
 }
 
+namespace {
+std::vector<NacreSyncResult>& SyncResultStack() {
+  static std::vector<NacreSyncResult> stack;
+  return stack;
+}
+}  // namespace
+
+ScopedSyncResult::ScopedSyncResult() { SyncResultStack().push_back({}); }
+
+ScopedSyncResult::~ScopedSyncResult() {
+  if (!SyncResultStack().empty()) SyncResultStack().pop_back();
+}
+
+const NacreSyncResult& ScopedSyncResult::Result() const { return SyncResultStack().back(); }
+
+void WriteActiveSyncResult(nacre::NativeCall& call) {
+  if (SyncResultStack().empty()) return;
+  NacreSyncResult& out = SyncResultStack().back();
+  out = NacreSyncResult{};
+  if (call.ArgCount() == 0) {
+    out.kind = NacreSyncResult::Kind::Undefined;
+    return;
+  }
+  nacre::JsValue v = call.Arg(0);
+  if (call.IsNullOrUndefined(0)) {
+    out.kind = call.DescribeValue(v) == "null" ? NacreSyncResult::Kind::Null
+                                               : NacreSyncResult::Kind::Undefined;
+    return;
+  }
+  if (call.IsBoolValue(v)) {
+    bool b = false;
+    call.AsBool(0, &b);
+    out.kind = NacreSyncResult::Kind::Bool;
+    out.boolValue = b;
+    return;
+  }
+  if (call.IsNumberValue(v)) {
+    double d = 0.0;
+    call.AsDoubleValue(v, "callback result", &d);
+    out.kind = NacreSyncResult::Kind::Number;
+    out.numberValue = d;
+    out.intValue = static_cast<int64_t>(d);
+    return;
+  }
+  void* ptr = call.RawNativePtr(v);
+  out.kind = NacreSyncResult::Kind::Object;
+  out.objectValue = ptr != nullptr ? (__bridge id)ptr : nil;
+}
+
 // ---- Event outlet ----
 void NacreSetEventSink(NacreEventSink sink) { EventSink() = [sink copy]; }
 
