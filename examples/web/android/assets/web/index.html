@@ -3,22 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nacre web example</title>
-<!-- The styles are inline on purpose: the app loads this page under an https:// address (see
-     main.js), so a relative <link href="style.css"> would be looked for on that site. -->
+<title>Nacre Android WebView</title>
 <style>
   :root {
     color-scheme: light dark;
-    --page: #ffffff; --card: #f2f2f7; --text: #1c1c1e; --muted: #6e6e73; --accent: #007aff;
+    --page: #ffffff; --card: #f2f2f7; --text: #1c1c1e; --muted: #6e6e73; --accent: #0a64d6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --page: #000000; --card: #1c1c1e; --text: #f2f2f7; --muted: #98989f; --accent: #0a84ff;
+      --page: #000000; --card: #1c1c1e; --text: #f2f2f7; --muted: #98989f; --accent: #4d9cff;
     }
   }
   body {
     margin: 0; padding: 16px; background: var(--page); color: var(--text);
-    font: 16px/1.4 -apple-system, system-ui, sans-serif;
+    font: 16px/1.4 system-ui, sans-serif;
   }
   h1 { font-size: 20px; margin: 0 0 4px; }
   h2 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
@@ -28,61 +26,78 @@
     font: inherit; font-size: 15px; color: #ffffff; background: var(--accent);
     border: 0; border-radius: 8px; padding: 8px 12px; margin: 8px 8px 0 0;
   }
-  code, output { font: 13px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  code, output { font: 13px monospace; overflow-wrap: anywhere; }
   output { display: block; }
   ul { margin: 0; padding-left: 20px; }
   .empty { color: var(--muted); }
 </style>
 </head>
 <body>
-  <h1>Hello from assets/web/</h1>
+  <h1>WebView inside Android</h1>
   <p>This page's address: <code id="address"></code></p>
 
   <section>
-    <h2>Ask the app</h2>
+    <h2>1. Page ↔ App (WebMessagePort)</h2>
     <output id="answer" class="empty">Only native code knows which device this is.</output>
     <button id="ask">Which device is this?</button>
   </section>
 
   <section>
-    <h2>Messages from the app</h2>
+    <h2>2. App → Page (evaluateJavascript)</h2>
     <ul id="notes"><li class="empty">None yet: tap "Send to page" in the app.</li></ul>
   </section>
 
   <section>
-    <h2>Cookies this page sees</h2>
+    <h2>3. Navigation guard (overrideurlloading)</h2>
+    <a href="https://blocked.invalid/">Try blocked navigation (prevented in App)</a>
+  </section>
+
+  <section>
+    <h2>4. Shared cookies (CookieManager)</h2>
     <output id="cookie"></output>
     <button id="read">Read again</button>
     <button id="write">Set one here</button>
   </section>
 
   <script>
-    // `app` was put on window by the app's preload script, before this script ran
     const $ = (id) => document.getElementById(id);
     $('address').textContent = location.href;
 
-    // Request / response: the Promise settles with what the app's handler returned
-    $('ask').addEventListener('click', async () => {
-      const answer = $('answer');
-      answer.className = '';
-      try {
-        const device = await app.getDeviceInfo();
-        answer.textContent = device.model + ', ' + device.system;
-      } catch (error) {
-        answer.textContent = error.message;
-      }
+    let appPort = null;
+    window.addEventListener('message', (ev) => {
+      if (!ev.ports || !ev.ports[0]) return;
+      appPort = ev.ports[0];
+      appPort.onmessage = (m) => {
+        try {
+          const msg = JSON.parse(m.data);
+          if (msg.type === 'device-info') {
+            const answer = $('answer');
+            answer.className = '';
+            answer.textContent = msg.data.model + ', ' + msg.data.system;
+          }
+        } catch {
+          // Ignore non-JSON messages
+        }
+      };
     });
 
-    // App to page: each note the app sends goes to the top of the list
-    app.onNote((text) => {
+    $('ask').addEventListener('click', () => {
+      if (!appPort) {
+        $('answer').textContent = 'Message channel is not ready yet.';
+        return;
+      }
+      appPort.postMessage('device-info');
+    });
+
+    window.onNativeNote = (text) => {
       const list = $('notes');
       if (list.querySelector('.empty')) list.textContent = '';
       const item = document.createElement('li');
       item.textContent = text;
       list.prepend(item);
-    });
+    };
 
-    // Cookies: the ones the app sets for this address show up here, and the app lists ours
     const showCookie = () => {
       $('cookie').textContent = 'document.cookie = "' + document.cookie + '"';
     };
@@ -93,7 +108,7 @@
       showCookie();
     });
     $('read').addEventListener('click', showCookie);
-    app.onCookiesChanged(showCookie);
+    window.onCookiesChanged = showCookie;
     showCookie();
   </script>
 </body>

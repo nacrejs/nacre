@@ -1,7 +1,8 @@
 /// <reference types="@nacrejs/types" />
-// Web pages on iOS: WebView with a preload script, two-way IPC and shared session cookies.
+// Web pages on iOS: pure-native WKWebView, WKUserScript, WKUserContentController,
+// WKHTTPCookieStore, beforenavigate, and evaluateJavaScript.
 
-// Loaded as a data: URL with SITE as base URL so the page and native cookies share https://example.com.
+// Loaded via loadHTMLString with SITE as baseURL so the page and cookies share https://example.com.
 const ORIGIN = 'https://example.com';
 const SITE = ORIGIN + '/';
 const fs = application.fileSystem;
@@ -9,53 +10,96 @@ const fs = application.fileSystem;
 application.addEventListener('sceneconnect', (e) => {
   const { row, log, mountWebView } = layoutPage(e.scene);
 
-  // 1. Create the WebView with a preload script that exposes `app` to the page
-  const web = new WebView({ webPreferences: { preload: fs.assets + '/web/preload.js' } });
-  const contents = web.webContents;
-  const cookies = contents.session.cookies;
+  // 1. Configure WKUserContentController with a startup script and message handler
+  const ucc = new WKUserContentController();
+  const bridgeScript = new WKUserScript(
+    'window.nacreApp = { post: (payload) => window.webkit.messageHandlers.app.postMessage(payload) };',
+    { injectionTime: 'atDocumentStart', forMainFrameOnly: true }
+  );
+  ucc.addUserScript(bridgeScript);
+  ucc.addScriptMessageHandler('app');
 
-  // 2. Page -> App (request / response): handle ipcRenderer.invoke('device-info')
-  contents.ipc.handle('device-info', (event) => {
-    if (!event.sender.getURL().startsWith(SITE)) throw new Error('not allowed');
-    log('the page asked which device this is');
-    const device = UIDevice.currentDevice;
-    return { model: device.model, system: device.systemName + ' ' + device.systemVersion };
+  const cfg = new WKWebViewConfiguration();
+  cfg.userContentController = ucc;
+  cfg.websiteDataStore = WKWebsiteDataStore.nonPersistentDataStore();
+  const dataStore = cfg.websiteDataStore;
+  const cookies = dataStore.httpCookieStore;
+
+  const web = new WKWebView(cfg);
+
+  // 2. Page -> App (WKScriptMessageHandler) & App -> Page (evaluateJavaScript)
+  ucc.addEventListener('scriptmessage', (ev) => {
+    if (ev.webView !== web || !(web.URL || '').startsWith(SITE)) return;
+    const body = ev.body;
+    if (body !== null && typeof body === 'object' && /** @type {Record<string, unknown>} */ (body).action === 'device-info') {
+      log('the page asked which device this is');
+      const device = UIDevice.currentDevice;
+      const info = { model: device.model, system: device.systemName + ' ' + device.systemVersion };
+      web.evaluateJavaScript(`window.onDeviceInfo?.(${JSON.stringify(info)})`)
+        .catch((error) => log('evaluateJavaScript failed: ' + error));
+      return;
+    }
+    log(`message (${ev.name}): ${JSON.stringify(body)}`);
   });
 
-  // 3. App -> Page: push messages to ipcRenderer.on('note')
+  // 3. Block untrusted navigations synchronously
+  web.addEventListener('beforenavigate', (ev) => {
+    if (ev.url.includes('blocked.invalid')) {
+      ev.preventDefault();
+      log('blocked navigation to ' + ev.url);
+    }
+  });
+
+  let readyLogged = false;
+  web.addEventListener('finish', () => {
+    if (!readyLogged) {
+      readyLogged = true;
+      console.log('web example ready');
+    }
+  });
+
+  // 4. App -> Page: evaluateJavaScript
   let notes = 0;
-  row([['Send to page', () => {
+  row([['Send to page', async () => {
     notes += 1;
-    contents.send('note', 'Note #' + notes + ' from native code');
+    const text = 'Note #' + notes + ' from native code';
+    await web.evaluateJavaScript(`window.onNativeNote?.(${JSON.stringify(text)})`);
     log('sent note #' + notes);
   }]]);
 
-  // 4. Session cookies shared between native code and the page
+  // 5. Session cookies shared between native code and the page
   let sets = 0;
   row([
     ['Set cookie', async () => {
       sets += 1;
-      await cookies.set({ url: SITE, name: 'from_app', value: String(sets) });
+      await cookies.setCookie(new NSHTTPCookie({
+        name: 'from_app',
+        value: String(sets),
+        domain: 'example.com',
+        path: '/',
+        secure: true,
+      }));
       log('set from_app=' + sets);
-      contents.send('cookies-changed');
+      await web.evaluateJavaScript('window.onCookiesChanged?.()');
     }],
     ['List', async () => {
-      const list = await cookies.get({ url: SITE });
+      const list = await cookies.getAllCookies();
       log(list.length === 0 ? 'no cookies' : list.map((c) => c.name + '=' + c.value).join('; '));
     }],
     ['Clear', async () => {
-      await contents.session.clearStorageData({ origin: ORIGIN, storages: ['cookies'] });
+      const list = await cookies.getAllCookies();
+      for (const c of list) await cookies.deleteCookie(c);
+      await dataStore.removeDataOfTypes(WKWebsiteDataStore.allWebsiteDataTypes(), { modifiedSince: new Date(0) });
       log('cleared the cookies of ' + ORIGIN);
-      contents.send('cookies-changed');
+      await web.evaluateJavaScript('window.onCookiesChanged?.()');
     }],
   ]);
 
-  // 5. Attach the WebView below the controls and load assets/web/index.html
+  // 6. Attach the WKWebView below the controls and load assets/web/index.html
   mountWebView(web);
   fs.readText(fs.assets + '/web/index.html')
-    .then((html) => contents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html),
-                                     { baseURLForDataURL: SITE }))
-    .then(() => console.log('web example ready'), (error) => log('could not load the page: ' + error));
+    .then((html) => web.loadHTMLString(html, { baseURL: SITE }))
+    .catch((error) => log('could not load the page: ' + error));
 });
 
 // ---- Page layout ----
@@ -113,7 +157,7 @@ function layoutPage(scene) {
     column.addArrangedSubview(bar);
   };
 
-  /** @param {WebView} web */
+  /** @param {WKWebView} web */
   const mountWebView = (web) => {
     column.addArrangedSubview(logView);
     web.translatesAutoresizingMaskIntoConstraints = false;

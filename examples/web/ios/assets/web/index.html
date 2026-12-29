@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nacre web example</title>
-<!-- The styles are inline on purpose: the app loads this page under an https:// address (see
-     main.js), so a relative <link href="style.css"> would be looked for on that site. -->
+<title>Nacre iOS WKWebView</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -28,6 +26,7 @@
     font: inherit; font-size: 15px; color: #ffffff; background: var(--accent);
     border: 0; border-radius: 8px; padding: 8px 12px; margin: 8px 8px 0 0;
   }
+  a { color: var(--accent); }
   code, output { font: 13px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
   output { display: block; }
   ul { margin: 0; padding-left: 20px; }
@@ -35,54 +34,55 @@
 </style>
 </head>
 <body>
-  <h1>Hello from assets/web/</h1>
+  <h1>WKWebView inside UIKit</h1>
   <p>This page's address: <code id="address"></code></p>
 
   <section>
-    <h2>Ask the app</h2>
+    <h2>1. Page → App (WKScriptMessageHandler)</h2>
     <output id="answer" class="empty">Only native code knows which device this is.</output>
     <button id="ask">Which device is this?</button>
   </section>
 
   <section>
-    <h2>Messages from the app</h2>
+    <h2>2. App → Page (evaluateJavaScript)</h2>
     <ul id="notes"><li class="empty">None yet: tap "Send to page" in the app.</li></ul>
   </section>
 
   <section>
-    <h2>Cookies this page sees</h2>
+    <h2>3. Navigation guard (beforenavigate)</h2>
+    <a href="https://blocked.invalid/">Try blocked navigation (prevented in App)</a>
+  </section>
+
+  <section>
+    <h2>4. Shared cookies (WKHTTPCookieStore)</h2>
     <output id="cookie"></output>
     <button id="read">Read again</button>
     <button id="write">Set one here</button>
   </section>
 
   <script>
-    // `app` was put on window by the app's preload script, before this script ran
+    // `window.nacreApp` was injected by WKUserScript at document start
     const $ = (id) => document.getElementById(id);
     $('address').textContent = location.href;
 
-    // Request / response: the Promise settles with what the app's handler returned
-    $('ask').addEventListener('click', async () => {
-      const answer = $('answer');
-      answer.className = '';
-      try {
-        const device = await app.getDeviceInfo();
-        answer.textContent = device.model + ', ' + device.system;
-      } catch (error) {
-        answer.textContent = error.message;
-      }
+    $('ask').addEventListener('click', () => {
+      window.nacreApp.post({ action: 'device-info' });
     });
 
-    // App to page: each note the app sends goes to the top of the list
-    app.onNote((text) => {
+    window.onDeviceInfo = (device) => {
+      const answer = $('answer');
+      answer.className = '';
+      answer.textContent = device.model + ', ' + device.system;
+    };
+
+    window.onNativeNote = (text) => {
       const list = $('notes');
       if (list.querySelector('.empty')) list.textContent = '';
       const item = document.createElement('li');
       item.textContent = text;
       list.prepend(item);
-    });
+    };
 
-    // Cookies: the ones the app sets for this address show up here, and the app lists ours
     const showCookie = () => {
       $('cookie').textContent = 'document.cookie = "' + document.cookie + '"';
     };
@@ -93,7 +93,7 @@
       showCookie();
     });
     $('read').addEventListener('click', showCookie);
-    app.onCookiesChanged(showCookie);
+    window.onCookiesChanged = showCookie;
     showCookie();
   </script>
 </body>

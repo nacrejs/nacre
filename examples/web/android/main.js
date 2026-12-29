@@ -1,91 +1,135 @@
 /// <reference types="@nacrejs/types/android" />
-// Web pages on Android: WebView with a preload script, two-way IPC and shared session cookies.
+// Web pages on Android: pure-native WebView, WebSettings, CookieManager, WebStorage,
+// WebMessagePort channel, evaluateJavascript, and overrideurlloading.
 
-// Loaded as a data: URL with SITE as base URL so the page and native cookies share https://example.com.
+// Loaded via loadDataWithBaseURL with SITE as baseUrl so the page and cookies share https://example.com.
 const ORIGIN = 'https://example.com';
 const SITE = ORIGIN + '/';
 const fs = application.fileSystem;
 
 application.addEventListener('activitycreate', (e) => {
-  const { row, log, mountWebView } = layoutPage(e.activity);
+  const activity = e.activity;
+  const { row, log, mountWebView } = layoutPage(activity);
 
-  // 1. Create the WebView with a preload script (relative to assets/) that exposes `app`
-  const web = new WebView({ webPreferences: { preload: 'web/preload.js' } });
-  const contents = web.webContents;
-  const cookies = contents.session.cookies;
+  // 1. Create the WebView and configure WebSettings
+  const web = new WebView(activity);
+  const settings = web.settings;
+  settings.javaScriptEnabled = true;
+  settings.domStorageEnabled = true;
 
-  // 2. Page -> App (request / response): handle ipcRenderer.invoke('device-info')
-  contents.ipc.handle('device-info', (event) => {
-    if (!event.sender.getURL().startsWith(SITE)) throw new Error('not allowed');
-    log('the page asked which device this is');
-    const model = Build.MANUFACTURER + ' ' + Build.MODEL;
-    return { model, system: 'Android ' + Build.VERSION.RELEASE };
+  const cookies = CookieManager.getInstance();
+  cookies.setAcceptCookie(true);
+  cookies.setAcceptThirdPartyCookies(web, true);
+  const storage = WebStorage.getInstance();
+
+  // 2. Two-way messaging via WebMessageChannel once page loading finishes
+  /** @type {WebMessagePort | null} */
+  let pagePort = null;
+  let readyLogged = false;
+
+  web.addEventListener('pagefinished', () => {
+    if (pagePort) pagePort.close();
+    const [nativePort, remotePort] = web.createWebMessageChannel();
+    pagePort = nativePort;
+    nativePort.addEventListener('message', (ev) => {
+      if (ev.data === 'device-info') {
+        if (!(web.url || '').startsWith(SITE)) return;
+        log('the page asked which device this is');
+        const info = { model: Build.MANUFACTURER + ' ' + Build.MODEL, system: 'Android ' + Build.VERSION.RELEASE };
+        nativePort.postMessage(new WebMessage(JSON.stringify({ type: 'device-info', data: info })));
+      } else if (ev.data !== null) {
+        log('from page: ' + ev.data);
+      }
+    });
+    web.postWebMessage(new WebMessage('init', [remotePort]), ORIGIN);
+
+    if (!readyLogged) {
+      readyLogged = true;
+      console.log('web example ready');
+    }
   });
 
-  // 3. App -> Page: push messages to ipcRenderer.on('note')
+  // 3. Block untrusted navigations synchronously via overrideurlloading
+  web.addEventListener('overrideurlloading', (ev) => {
+    if (ev.url.includes('blocked.invalid')) {
+      ev.preventDefault();
+      log('blocked navigation to ' + ev.url);
+    }
+  });
+
+  // 4. App -> Page: evaluateJavascript
   let notes = 0;
   row([['Send to page', () => {
     notes += 1;
-    contents.send('note', 'Note #' + notes + ' from native code');
-    log('sent note #' + notes);
+    const text = 'Note #' + notes + ' from native code';
+    web.evaluateJavascript(`window.onNativeNote?.(${JSON.stringify(text)})`, () => {
+      log('sent note #' + notes);
+    });
   }]]);
 
-  // 4. Session cookies shared between native code and the page
+  // 5. Session cookies and origin storage shared between native code and the page
   let sets = 0;
   row([
-    ['Set cookie', async () => {
+    ['Set cookie', () => {
       sets += 1;
-      await cookies.set({ url: SITE, name: 'from_app', value: String(sets) });
-      log('set from_app=' + sets);
-      contents.send('cookies-changed');
+      cookies.setCookie(SITE, `from_app=${sets}; Path=/`, (accepted) => {
+        cookies.flush();
+        log(`set from_app=${sets} (${accepted ? 'ok' : 'rejected'})`);
+        web.evaluateJavascript('window.onCookiesChanged?.()');
+      });
     }],
-    ['List', async () => {
-      const list = await cookies.get({ url: SITE });
-      log(list.length === 0 ? 'no cookies' : list.map((c) => c.name + '=' + c.value).join('; '));
+    ['List', () => {
+      const header = cookies.getCookie(SITE);
+      log(header ? header : 'no cookies');
     }],
-    ['Clear', async () => {
-      await contents.session.clearStorageData({ origin: ORIGIN, storages: ['cookies'] });
-      log('cleared the cookies of ' + ORIGIN);
-      contents.send('cookies-changed');
+    ['Clear', () => {
+      storage.deleteOrigin(ORIGIN);
+      cookies.removeAllCookies(() => {
+        cookies.flush();
+        log('cleared cookies and storage of ' + ORIGIN);
+        web.evaluateJavascript('window.onCookiesChanged?.()');
+      });
     }],
   ]);
 
-  // 5. Attach the WebView to the activity before loading assets/web/index.html
+  // 6. Attach the WebView to the activity before loading assets/web/index.html
   mountWebView(web);
   fs.readText(fs.assets + '/web/index.html')
-    .then((html) => contents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html),
-                                     { baseURLForDataURL: SITE }))
-    .then(() => console.log('web example ready'), (error) => log('could not load the page: ' + error));
+    .then((html) => web.loadDataWithBaseURL(SITE, html, 'text/html', 'utf-8', SITE))
+    .catch((error) => log('could not load the page: ' + error));
 });
 
 // ---- Page layout ----
 /** @param {Activity} activity */
 function layoutPage(activity) {
-  const root = new LinearLayout();
+  /** @param {number} n */
+  const dp = (n) => Math.round(n * activity.density);
+
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  root.background = new ColorDrawable('#ffffff');
+  root.background = new ColorDrawable(Color.WHITE);
 
-  const panel = new LinearLayout();
+  const panel = new LinearLayout(activity);
   panel.orientation = 'vertical';
-  panel.layout = { width: 'matchParent', height: 'wrapContent' };
-  panel.paddingStart = 16;
-  panel.paddingEnd = 16;
-  root.addView(panel);
+  panel.setPadding(dp(16), 0, dp(16), 0);
+  root.addView(panel, new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
-  const title = new TextView();
+  const title = new TextView(activity);
   title.text = 'Web page';
-  title.textSize = 26;
-  title.textColor = '#1c1c1e';
+  title.textSize = dp(26);
+  title.setTextColor(0xff1c1c1e);
   title.typeface = Typeface.create(null, { weight: 700 });
   panel.addView(title);
 
-  const logView = new TextView();
-  logView.textSize = 12;
-  logView.textColor = '#5f6368';
+  const logView = new TextView(activity);
+  logView.textSize = dp(12);
+  logView.setTextColor(0xff5f6368);
   logView.typeface = Typeface.MONOSPACE;
   logView.minLines = 4;
   logView.maxLines = 4;
-  logView.layout = { width: 'matchParent', height: 'wrapContent', margin: { top: 12, bottom: 12 } };
+  const logLp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+  logLp.setMargins(0, dp(12), 0, dp(12));
+  logView.layoutParams = logLp;
   /** @type {string[]} */
   const lines = [];
   /** @param {string} text */
@@ -97,45 +141,43 @@ function layoutPage(activity) {
 
   /** @param {[string, () => unknown][]} items */
   const row = (items) => {
-    const bar = new LinearLayout();
-    bar.layout = { width: 'matchParent', height: 44, margin: { top: 8 } };
+    const bar = new LinearLayout(activity);
+    bar.orientation = 'horizontal';
+    const barLp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, dp(44));
+    barLp.setMargins(0, dp(8), 0, 0);
     items.forEach(([text, onClick], index) => {
-      const button = new TextView();
+      const button = new TextView(activity);
       button.text = text;
-      button.textSize = 15;
-      button.textColor = '#0a64d6';
-      button.gravity = ['centerHorizontal', 'centerVertical'];
+      button.textSize = dp(15);
+      button.setTextColor(0xff0a64d6);
+      button.gravity = Gravity.CENTER;
       const fill = new GradientDrawable();
-      fill.color = '#eef0f5';
-      fill.cornerRadius = 10;
-      const ripple = new RippleDrawable('#00000020');
-      ripple.content = fill;
-      button.background = ripple;
-      button.layout = { width: 0, height: 'matchParent', weight: 1, margin: { start: index === 0 ? 0 : 8 } };
+      fill.setColor(0xffeef0f5);
+      fill.setCornerRadius(dp(10));
+      button.background = fill;
+      const btnLp = new LinearLayoutParams(0, LayoutParams.MATCH_PARENT, 1);
+      btnLp.setMargins(index === 0 ? 0 : dp(8), 0, 0, 0);
       button.addEventListener('click', () => {
         Promise.resolve(onClick()).catch((error) => log('failed: ' + error));
       });
-      bar.addView(button);
+      bar.addView(button, btnLp);
     });
-    panel.addView(bar);
+    panel.addView(bar, barLp);
   };
 
   /** @param {WebView} web */
   const mountWebView = (web) => {
     panel.addView(logView);
-    web.layout = { width: 'matchParent', height: 0, weight: 1 };
-    root.addView(web);
-    activity.contentView = root;
-    activity.addEventListener('windowinsetschange', () => {
-      const insets = activity.windowInsets;
-      if (insets === null) return;
-      const bars = insets.systemBars;
-      const rtl = activity.configuration.layoutDirection === 'rtl';
-      root.paddingTop = bars.top + 8;
-      root.paddingBottom = bars.bottom;
-      root.paddingStart = rtl ? bars.right : bars.left;
-      root.paddingEnd = rtl ? bars.left : bars.right;
-    });
+    root.addView(web, new LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+    /** @param {WindowInsets} wi */
+    const applyInsets = (wi) => {
+      const bars = wi.getInsets(WindowInsetsType.systemBars());
+      root.setPadding(bars.left, bars.top + dp(8), bars.right, bars.bottom);
+    };
+    root.addEventListener('insetschange', (ev) => applyInsets(ev.insets));
+    activity.setContentView(root);
+    if (root.rootWindowInsets) applyInsets(root.rootWindowInsets);
+    root.requestApplyInsets();
   };
   return { row, log, mountWebView };
 }
