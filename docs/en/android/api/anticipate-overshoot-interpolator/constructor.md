@@ -35,7 +35,7 @@ A new `AnticipateOvershootInterpolator`.
 **`TypeError`**
 
 - The argument is not an object, for example `new AnticipateOvershootInterpolator(2, 1.5)` written the Java way: `Failed to construct 'AnticipateOvershootInterpolator': parameter 1 is not of type 'object'.`
-- `tension` or `extraTension` is not a finite number: `Failed to construct 'AnticipateOvershootInterpolator': expected a finite number, got "x"`.
+- `tension` or `extraTension` is not a finite number: `tension: expected a finite number, got "x"`.
 
 ## Examples
 

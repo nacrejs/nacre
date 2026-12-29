@@ -8,15 +8,15 @@ status: partial
 
 **`ContentResolver`** represents the entry point for reading and writing content by address: give it an address such as `content://…`, and it tells you what type of content is there and reads the content out; it can also add rows to a collection, change and delete rows, and write a row's content, such as saving an image to the system's media store.
 
-On Android, images and files that apps hand to each other are usually not a file path but an address starting with `content://`. The content is kept by another app (or the system), and only that app knows where the content is; it also decides whether this app may read it. Images sent by the keyboard, files dragged in, some content on the clipboard, and photos the user picks in the photo picker all arrive as such addresses: the `clip` of a [`ReceiveContentEvent`](receive-content-event.md), the items of a [`ClipData`](clip-data.md) whose `uri` is not `null`, and the array [`pickVisualMedia()`](activity/pickvisualmedia.md) fulfills with. To get the content itself, read it with `ContentResolver`.
+On Android, images and files that apps hand to each other are usually not a file path but an address starting with `content://`. The content is kept by another app (or the system), and only that app knows where the content is; it also decides whether this app may read it. Images sent by the keyboard, files dragged in, some content on the clipboard, and photos the user picks in the photo picker all arrive as such addresses: the `clip` of a [`ReceiveContentEvent`](receive-content-event.md), the items of a [`ClipData`](clip-data.md) whose `uri` is not `null`, and the array [`pickVisualMedia()`](activity.md) fulfills with. To get the content itself, read it with `ContentResolver`.
 
-There is one `ContentResolver` for the whole app, available from [`application.contentResolver`](application/contentresolver.md). It exists on every Android version, doesn't depend on an activity, and can be used at the top level of `main.js`.
+There is one `ContentResolver` for the whole app, available from [`application.contentResolver`](application.md). It exists on every Android version, doesn't depend on an activity, and can be used at the top level of `main.js`.
 
 **Inheritance**: `ContentResolver` doesn't inherit from any class.
 
 ## Constructor
 
-It can't be created with `new`: `new ContentResolver()` throws `TypeError` with the message `Illegal constructor: ContentResolver is created by the system, not by new`. The only instance comes from [`application.contentResolver`](application/contentresolver.md), and every read returns the same object.
+It can't be created with `new`: `new ContentResolver()` throws `TypeError` with the message `Illegal constructor: ContentResolver is created by the system, not by new`. The only instance comes from [`application.contentResolver`](application.md), and every read returns the same object.
 
 ## Instance properties
 
@@ -59,7 +59,7 @@ Keeping grants:
 
 Read addresses on the network (`https://…`) with [`fetch()`](fetch.md). Read the app's own files with [`application.fileSystem`](file-system.md).
 
-Whether a `content://` address can be read is decided by the app that keeps the content. When it doesn't allow it, the `Promise` returned by `read()` is rejected with `NotAllowedError`. When the keyboard sends an image, the permission to read it comes to this app together with the content; call `read()` inside the [`receivecontent`](view/receivecontent-event.md) listener. Addresses from the photo picker can be read until the App's process ends; to read them again after the App is next opened, keep the grant with [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md).
+Whether a `content://` address can be read is decided by the app that keeps the content. When it doesn't allow it, the `Promise` returned by `read()` is rejected with `NotAllowedError`. When the keyboard sends an image, the permission to read it comes to this app together with the content; call `read()` inside the [`receivecontent`](view.md) listener. Addresses from the photo picker can be read until the App's process ends; to read them again after the App is next opened, keep the grant with [`takePersistableUriPermission()`](content-resolver/takepersistableuripermission.md).
 
 ## Collections and rows
 
@@ -97,13 +97,13 @@ A text field takes images; when the keyboard sends an image, it is shown below t
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const root = new LinearLayout();
+  const root = new LinearLayout(e.activity);
   root.orientation = 'vertical';
-  const field = new EditText();
-  const preview = new ImageView();
+  const field = new EditText(e.activity);
+  const preview = new ImageView(e.activity);
   root.addView(field);
   root.addView(preview);
-  e.activity.contentView = root;
+  e.activity.setContentView(root);
 
   if (!('receiveContentMimeTypes' in View.prototype)) return;
   field.receiveContentMimeTypes = ['image/*'];
@@ -114,7 +114,7 @@ application.addEventListener('activitycreate', (e) => {
     application.contentResolver.read(item.uri)
       .then((blob) => AImageDecoder.decodeBitmap(blob))
       .then((bitmap) => {
-        preview.drawable = new BitmapDrawable(bitmap);
+        preview.setImageDrawable(new BitmapDrawable(e.activity, bitmap));
       })
       .catch((err) => console.log('Could not read the image', err.name));
   });
@@ -129,9 +129,9 @@ Saving a file takes three steps: `insert()` a row whose `IS_PENDING` is 1, `writ
 
 ```js
 async function saveImage() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#ff0000');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(Color.RED);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;
@@ -170,10 +170,10 @@ Java's addresses are `Uri` objects; here they are strings. Java's `openInputStre
 
 ## See also
 
-- [`receivecontent`](view/receivecontent-event.md): images sent by the keyboard, and content pasted or dropped in, arrive here
+- [`receivecontent`](view.md): images sent by the keyboard, and content pasted or dropped in, arrive here
 - [`ClipData`](clip-data.md): the `uri` in `items` is an address to read with it
 - [`AImageDecoder`](a-image-decoder.md): decode the `Blob` that was read into an image
 - [`FileSystem`](file-system.md): read and write the app's own files
 - [`MediaStore`](media-store.md): the system media store's collection addresses and column names
-- [`pickVisualMedia()`](activity/pickvisualmedia.md): let the user pick photos and videos and get their addresses
+- [`pickVisualMedia()`](activity.md): let the user pick photos and videos and get their addresses
 - [Letting the user pick photos, saving images to the gallery](../guides/photos.md)

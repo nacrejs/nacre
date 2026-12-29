@@ -1,19 +1,7 @@
 // Device information: Build and Build.VERSION.
-//
-// Java's static fields, under the same names. They are values, not settings: read-only (writing
-// throws TypeError in strict mode), arrays are frozen, and new Build() throws TypeError. Fields that
-// only exist from a later Android are missing on older systems (SOC_MODEL from 12, SDK_INT_FULL
-// from 16, STRONGBOX_MODEL from 17). TIME is the build time in milliseconds since 1970 (new
-// Date(Build.TIME) works). Not provided: the deprecated CPU_ABI, CPU_ABI2, RADIO, SERIAL and
-// VERSION.SDK; getSerial() (needs a permission ordinary apps can't get); getMajorSdkVersion /
-// getMinorSdkVersion (computed from SDK_INT_FULL); VERSION_CODES (compare SDK_INT with numbers).
-//
-// The values are compared with the phone's own system properties, read over adb through the test
-// server's /getprop on the Mac: that catches one field handed over under another's name.
 import { TEST_SERVER_ORIGIN } from '../../../acceptance/src/test-server-config.js';
 
 /**
- * What was thrown: "没抛" (not thrown) if nothing was thrown, otherwise the error's name
  * @param {() => unknown} fn
  */
 function thrown(fn) {
@@ -41,7 +29,6 @@ export async function stepBuild(ctx) {
   assert('Build.VERSION 是对象', typeof B.VERSION, 'object');
   const V = B.VERSION;
 
-  // ---- Types ----
   const strings = ['BOARD', 'BOOTLOADER', 'BRAND', 'DEVICE', 'DISPLAY', 'FINGERPRINT', 'HARDWARE', 'HOST',
                    'ID', 'MANUFACTURER', 'MODEL', 'PRODUCT', 'TAGS', 'TYPE', 'USER'];
   assert('字符串字段都是字符串', strings.filter((k) => typeof B[k] !== 'string').join(','), '');
@@ -57,7 +44,6 @@ export async function stepBuild(ctx) {
   assert('VERSION 的字符串字段都是字符串',
          ['BASE_OS', 'CODENAME', 'INCREMENTAL', 'RELEASE', 'RELEASE_OR_CODENAME', 'SECURITY_PATCH']
            .filter((k) => typeof V[k] !== 'string').join(','), '');
-  // Fields that only exist from a later Android
   assert('SOC_MODEL 在 12 起才有', 'SOC_MODEL' in B, V.SDK_INT >= 31);
   assert('SKU 在 12 起才有', 'SKU' in B, V.SDK_INT >= 31);
   assert('MEDIA_PERFORMANCE_CLASS 在 12 起才有', 'MEDIA_PERFORMANCE_CLASS' in V, V.SDK_INT >= 31);
@@ -67,7 +53,6 @@ export async function stepBuild(ctx) {
   if (V.SDK_INT >= 36) {
     assert('SDK_INT_FULL 的整数部分就是 SDK_INT', Math.floor(V.SDK_INT_FULL / 100000), V.SDK_INT);
   }
-  // The fingerprint is put together from other fields, in this fixed format
   assert('FINGERPRINT 由其他字段拼成',
          B.FINGERPRINT,
          `${B.BRAND}/${B.PRODUCT}/${B.DEVICE}:${V.RELEASE_OR_CODENAME}/${B.ID}/${V.INCREMENTAL}:${B.TYPE}/${B.TAGS}`);
@@ -89,20 +74,17 @@ export async function stepBuild(ctx) {
     assert('getBackportedFixStatus 在 16 QPR2 之前没有', 'getBackportedFixStatus' in B, false);
   }
 
-  // ---- Read-only ----
   assert('写 Build.MODEL 抛 TypeError', thrown(() => { B.MODEL = 'x'; }), 'TypeError');
   assert('写 Build.VERSION.SDK_INT 抛 TypeError', thrown(() => { V.SDK_INT = 1; }), 'TypeError');
   assert('写 Build.VERSION 抛 TypeError', thrown(() => { B.VERSION = {}; }), 'TypeError');
   assert('往 SUPPORTED_ABIS 里加抛 TypeError', thrown(() => { B.SUPPORTED_ABIS.push('x'); }), 'TypeError');
   assert('两次读到的是同一个数组', B.SUPPORTED_ABIS === B.SUPPORTED_ABIS, true);
 
-  // ---- Not provided ----
   for (const k of ['CPU_ABI', 'CPU_ABI2', 'RADIO', 'SERIAL', 'getSerial', 'getMajorSdkVersion', 'VERSION_CODES']) {
     assert('不提供 Build.' + k, k in B, false);
   }
   assert('不提供 Build.VERSION.SDK', 'SDK' in V, false);
 
-  // ---- The same as the phone's system properties ----
   /** @type {Record<string, () => unknown>} */
   const props = {
     'ro.product.model': () => B.MODEL,

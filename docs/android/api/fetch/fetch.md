@@ -106,7 +106,7 @@ fetch(input, init)
 
 ### 请求自动带上什么
 
-- **cookie**：不带。`fetch()` 不保存服务器用 `Set-Cookie` 写的 cookie，也不自动带上任何 cookie。服务器要求带 cookie 时，自己把它写进 `Cookie` 请求头。[`WebView`](../web-view.md) 的 cookie 由它的 [`Session`](../session.md) 管理，和 `fetch()` 没有关系。
+- **cookie**：不带。`fetch()` 不保存服务器用 `Set-Cookie` 写的 cookie，也不自动带上任何 cookie。服务器要求带 cookie 时，自己把它写进 `Cookie` 请求头。[`WebView`](../web-view.md) 的 cookie 由 [`CookieManager`](../cookie-manager.md) 管理，和 `fetch()` 没有关系。
 - **重定向**：服务器返回 301、302 时，自动请求新的地址，`fetch()` 得到的是最终的响应。不能禁止跟随，见 [`redirected`](../response/redirected.md)。
 - **缓存**：没有缓存，每个请求都发到服务器。
 

@@ -1,6 +1,6 @@
 # 让用户选照片，把图片存进相册
 
-这一篇讲三件事：用系统的照片选择器让用户选照片，把 App 做出来的图片存进相册，让 App 下次打开时还能读用户选过的照片。用到 [`Activity`](../api/activity.md) 的 [`pickVisualMedia()`](../api/activity/pickvisualmedia.md)，[`ContentResolver`](../api/content-resolver.md)（[`application.contentResolver`](../api/application/contentresolver.md)）的读、写方法，和给出相册地址、列名的 [`MediaStore`](../api/media-store.md)。
+这一篇讲三件事：用系统的照片选择器让用户选照片，把 App 做出来的图片存进相册，让 App 下次打开时还能读用户选过的照片。用到 [`Activity`](../api/activity.md) 的 [`pickVisualMedia()`](../api/activity.md)，[`ContentResolver`](../api/content-resolver.md)（[`application.contentResolver`](../api/application.md)）的读、写方法，和给出相册地址、列名的 [`MediaStore`](../api/media-store.md)。
 
 手机上的照片、视频放在共享存储里：手机上所有 App 都能看到的那部分存储，和每个 App 自己的那块存储（[`application.fileSystem`](../api/file-system.md)）分开。共享存储里的文件由系统的媒体库登记，相册 App 显示的就是媒体库里的图片。App 读写这些文件不用文件路径，用 `content://` 开头的地址：地址指向系统保管的一份内容，交给 `application.contentResolver` 读写。
 
@@ -19,28 +19,25 @@
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = '选一张照片';
-  button.textSize = 20;
-  button.paddingStart = 16;
-  button.paddingTop = 16;
-  button.paddingBottom = 16;
+  button.setTextSize(0, 40);
+  button.setPadding(16, 16, 16, 16);
 
-  const photo = new ImageView();
-  photo.layout = { width: 'matchParent', height: 300 };
+  const photo = new ImageView(activity);
+  photo.layoutParams = new LinearLayoutParams(LayoutParams.MATCH_PARENT, 600);
   photo.scaleType = 'centerCrop';
 
   page.addView(button);
   page.addView(photo);
-  activity.contentView = page;
+  activity.setContentView(page);
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    page.paddingTop = insets.systemBars.top;
+  page.addEventListener('insetschange', (ev) => {
+    const top = ev.insets.getInsets(WindowInsetsType.systemBars()).top;
+    page.setPadding(0, top, 0, 0);
   });
 
   button.addEventListener('click', async () => {
@@ -53,14 +50,14 @@ application.addEventListener('activitycreate', (e) => {
     const blob = await application.contentResolver.read(uri);
     // 4. 照片通常很大，按宽高的 1/4 解码
     const bitmap = await AImageDecoder.decodeBitmap(blob, { targetSampleSize: 4 });
-    photo.drawable = new BitmapDrawable(bitmap);
+    photo.setImageDrawable(new BitmapDrawable(activity, bitmap));
   });
 });
 ```
 
 **效果**
 
-- 状态栏下面是「选一张照片」，下面是一块撑满宽度、300 dp 高的空白。
+- 状态栏下面是「选一张照片」，下面是一块撑满宽度、600 像素高的空白。
 - 点「选一张照片」，系统的照片选择器盖在页面上面打开，只列出照片。
 - 点一张照片，选择器关掉，照片铺满下面那块地方。
 - 不选、按返回键关掉选择器，页面不变。
@@ -182,9 +179,9 @@ App 自己画的、下载的图片，存进相册分三步：
 ```js
 async function saveToGallery() {
   // 一张 256 × 256 像素的图，编码成 PNG
-  const bitmap = Bitmap.createBitmap({ width: 256, height: 256 });
-  bitmap.eraseColor('#2196f3');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(256, 256, 'argb8888');
+  bitmap.eraseColor(0xff2196f3 | 0);
+  const png = bitmap.compress('png');
 
   const columns = MediaStore.MediaColumns;
   // 1. 在手机自带存储的图片集合里加一条记录，先标成「正在写」
@@ -261,11 +258,11 @@ async function removeSaved(/** @type {string} */ uri) {
 | `'QuotaExceededError'` | 手机的存储空间满了 |
 | `'OperationError'` | 别的原因，比如列的值不对 |
 
-参数写错（列名是空串、值是函数、`write()` 的内容不是字节）时，`Promise` 以 `TypeError` 被拒绝。`pickVisualMedia()` 的选项写错时当场抛出，见它的[参考页](../api/activity/pickvisualmedia.md#异常)。
+参数写错（列名是空串、值是函数、`write()` 的内容不是字节）时，`Promise` 以 `TypeError` 被拒绝。`pickVisualMedia()` 的选项写错时当场抛出，见它的[参考页](../api/activity.md)。
 
 ## 参见
 
-- [`pickVisualMedia()`](../api/activity/pickvisualmedia.md)：打开照片选择器
+- [`pickVisualMedia()`](../api/activity.md)：打开照片选择器
 - [`ContentResolver`](../api/content-resolver.md)：按地址读写内容
 - [`MediaStore`](../api/media-store.md)：相册的地址和列名
 - [显示图片](images.md)：把读出来的照片解码、显示

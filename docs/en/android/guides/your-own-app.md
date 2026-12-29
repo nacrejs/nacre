@@ -38,17 +38,16 @@ Edit main.js and run it again.
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
 
-  const screen = new LinearLayout();
+  const screen = new LinearLayout(activity);
   screen.orientation = 'vertical';
-  screen.gravity = ['centerHorizontal', 'centerVertical'];
   // …
-  activity.contentView = screen;
+  activity.setContentView(screen);
   // …
   console.log('Hello from Nacre');
 });
 ```
 
-`main.js` runs when the app's process starts, and there is no activity yet at that point. `activitycreate` is dispatched when the system has created an activity (an Activity, the unit of one screen of UI in Android), and the UI is built here and handed to the activity's [`contentView`](../api/activity/contentview.md). For details, see [`application`](../api/application.md) and [Handle activities and their lifecycle](activities.md). The other files in the project are described in [What each thing in the project is](#what-each-thing-in-the-project-is).
+`main.js` runs when the app's process starts, and there is no activity yet at that point. `activitycreate` is dispatched when the system has created an activity (an Activity, the unit of one screen of UI in Android), and the UI is built here and attached via the activity's [`setContentView()`](../api/activity.md). For details, see [`application`](../api/application.md) and [Handle activities and their lifecycle](activities.md). The other files in the project are described in [What each thing in the project is](#what-each-thing-in-the-project-is).
 
 ## 2. Run it
 
@@ -89,10 +88,10 @@ The JS is packed into the install package, so **every change means building and 
 npm run check
 ```
 
-**Effect**: no output means no problems. Change `'centerVertical'` to `'centerVerticall'` and run it again, and it tells you:
+**Effect**: no output means no problems. Change `'vertical'` to `'verticall'` and run it again, and it tells you:
 
 ```
-main.js(17,41): error TS2820: Type '"centerVerticall"' is not assignable to type 'LayoutGravity'. Did you mean '"centerVertical"'?
+main.js(17,24): error TS2820: Type '"verticall"' is not assignable to type 'LinearLayoutOrientation'. Did you mean '"vertical"'?
 ```
 
 Type checking is the first line of defense, and many mistakes **only it can catch**: a misspelled property name isn't reported at runtime (see [Native classes](../api/native-classes.md)), so don't skip this step. Completion and errors in the editor come from the same types, which the first line of `main.js`, `/// <reference types="@nacrejs/types/android" />`, brings in. A project uses the types of one platform only: `@nacrejs/types` and `@nacrejs/types/android` can't be referenced together.

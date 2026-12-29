@@ -1,0 +1,54 @@
+{
+  "classes": ["UTType", "NSSavePanel", "NSOpenPanel"],
+  "imports": ["<UniformTypeIdentifiers/UniformTypeIdentifiers.h>"],
+  "include": {
+    "UTType": [
+      "identifier",
+      "preferredFilenameExtension"
+    ],
+    "NSSavePanel": [
+      "allowsOtherFileTypes",
+      "canCreateDirectories",
+      "canSelectHiddenExtension",
+      "isExtensionHidden",
+      "treatsFilePackagesAsDirectories",
+      "showsHiddenFiles",
+      "showsTagField",
+      "prompt",
+      "nameFieldLabel",
+      "nameFieldStringValue",
+      "message",
+      "accessoryView",
+      "ok",
+      "cancel"
+    ],
+    "NSOpenPanel": [
+      "resolvesAliases",
+      "allowsMultipleSelection",
+      "canChooseFiles",
+      "canChooseDirectories",
+      "canResolveUbiquitousConflicts",
+      "canDownloadUbiquitousContents"
+    ]
+  },
+  "extraDts": {
+    "UTType": [
+      "static typeWithIdentifier(identifier: string): UTType | null;",
+      "static typeWithFilenameExtension(filenameExtension: string): UTType | null;"
+    ],
+    "NSSavePanel": [
+      "static savePanel(): NSSavePanel;",
+      "readonly URL: URL | null;",
+      "directoryURL: URL | string | null;",
+      "allowedContentTypes: UTType[];",
+      "beginWithCompletionHandler(): Promise<NSModalResponse>;",
+      "beginSheetModalForWindow(sheetWindow: NSWindow): Promise<NSModalResponse>;",
+      "ok(sender: NSObject | null): void;",
+      "cancel(sender: NSObject | null): void;"
+    ],
+    "NSOpenPanel": [
+      "static openPanel(): NSOpenPanel;",
+      "readonly URLs: URL[];"
+    ]
+  }
+}

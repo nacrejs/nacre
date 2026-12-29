@@ -1,0 +1,8 @@
+# Downloaded by scripts/fetch-v8.sh
+Vendor/
+# Generated from project.yml
+Nacre.xcodeproj/
+# Build output
+build/
+DerivedData/
+xcuserdata/

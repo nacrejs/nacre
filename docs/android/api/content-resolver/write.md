@@ -74,9 +74,9 @@ write(uri, data, options)
 
 ```js
 async function saveGreenSquare() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#00ff00');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(Color.GREEN);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;
@@ -107,8 +107,8 @@ saveGreenSquare();
 
 ```js
 async function writeInTwoParts() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  const bytes = new Uint8Array(await (await bitmap.compress({ format: 'png' })).arrayBuffer());
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  const bytes = new Uint8Array(await bitmap.compress('png').arrayBuffer());
   const half = Math.floor(bytes.length / 2);
 
   const resolver = application.contentResolver;

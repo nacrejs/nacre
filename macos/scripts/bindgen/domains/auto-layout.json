@@ -1,0 +1,80 @@
+{
+  "classes": [
+    "NSLayoutGuide",
+    "NSLayoutAnchor",
+    "NSLayoutXAxisAnchor",
+    "NSLayoutYAxisAnchor",
+    "NSLayoutDimension",
+    "NSLayoutConstraint"
+  ],
+  "include": {
+    "NSLayoutGuide": [
+      "frame",
+      "identifier",
+      "leadingAnchor",
+      "trailingAnchor",
+      "leftAnchor",
+      "rightAnchor",
+      "topAnchor",
+      "bottomAnchor",
+      "widthAnchor",
+      "heightAnchor",
+      "centerXAnchor",
+      "centerYAnchor"
+    ],
+    "NSLayoutAnchor": [],
+    "NSLayoutXAxisAnchor": [],
+    "NSLayoutYAxisAnchor": [],
+    "NSLayoutDimension": [],
+    "NSLayoutConstraint": [
+      "constant",
+      "identifier",
+      "multiplier",
+      "relation",
+      "firstAttribute",
+      "secondAttribute",
+      "firstAnchor",
+      "secondAnchor"
+    ]
+  },
+  "overrides": {
+    "classResolvers": {
+      "NSLayoutAnchor": "AnchorClassName"
+    }
+  },
+  "extraDts": {
+    "NSLayoutGuide": [
+      "readonly owningView: NSView | null;"
+    ],
+    "NSLayoutAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutAnchor, options?: { constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutXAxisAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutXAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutYAxisAnchor": [
+      "constraintEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutYAxisAnchor, options?: { constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutDimension": [
+      "constraintEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToConstant(value: number): NSLayoutConstraint;",
+      "constraintEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;",
+      "constraintGreaterThanOrEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;",
+      "constraintLessThanOrEqualToAnchor(other: NSLayoutDimension, options?: { multiplier?: number; constant?: number }): NSLayoutConstraint;"
+    ],
+    "NSLayoutConstraint": [
+      "isActive: boolean;",
+      "priority: number;",
+      "static activateConstraints(constraints: readonly NSLayoutConstraint[]): void;",
+      "static deactivateConstraints(constraints: readonly NSLayoutConstraint[]): void;",
+      "animator(): this;"
+    ]
+  }
+}

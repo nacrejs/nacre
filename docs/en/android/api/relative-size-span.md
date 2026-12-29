@@ -5,22 +5,29 @@ native: android.text.style.RelativeSizeSpan
 
 # `RelativeSizeSpan`
 
-**`RelativeSizeSpan`** scales the font size of a range in [`SpannableStringBuilder`](spannable-string-builder.md) by `proportion`.
+**`RelativeSizeSpan`** scales the font size of a range in [`SpannableStringBuilder`](spannable-string-builder.md) by a multiplier.
 
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new RelativeSizeSpan(proportion)`
+```js
+new RelativeSizeSpan(proportion)
+```
 
-`proportion` must be greater than `0` (otherwise throws `RangeError`).
+- `proportion`: positive finite scale multiplier (for example `0.8` or `1.5`; otherwise throws `RangeError`).
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `proportion` <small>read-only</small> | Size multiplier |
+| `proportion` <small>read-only</small> | Scale multiplier |
 
 ## Corresponding Android API
 
 `android.text.style.RelativeSizeSpan`.
+
+## See also
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`AbsoluteSizeSpan`](absolute-size-span.md)

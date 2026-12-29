@@ -57,13 +57,13 @@ Starting from a blank App:
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const save = new TextView();
+  const save = new TextView(e.activity);
   save.text = 'Save';
-  save.textSize = 24;
+  save.setTextSize(0, 48);
   save.addEventListener('click', () => {
     new Toast({ text: 'Saved' }).show();
   });
-  e.activity.contentView = save;
+  e.activity.setContentView(save);
 });
 ```
 

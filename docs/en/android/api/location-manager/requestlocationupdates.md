@@ -91,7 +91,7 @@ A member is smaller than its minimum:
 
 - Calling it again for the same provider switches to the new parameters; it doesn't start a second stream.
 - Several providers can be received at the same time, each on its own. The [`provider`](../location-change-event/provider.md) of `locationchange` says which provider a position came from.
-- Positions keep coming until [`removeUpdates()`](removeupdates.md) is called. If positions are only wanted while an activity is visible, stop them in the activity's [`stop`](../activity/stop-event.md); see the guide [Getting the location](../../guides/location.md#receiving-positions-while-the-activity-is-visible).
+- Positions keep coming until [`removeUpdates()`](removeupdates.md) is called. If positions are only wanted while an activity is visible, stop them in the activity's [`stop`](../activity.md); see the guide [Getting the location](../../guides/location.md#receiving-positions-while-the-activity-is-visible).
 
 ## Examples
 

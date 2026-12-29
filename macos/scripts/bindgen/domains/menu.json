@@ -1,0 +1,45 @@
+{
+  "classes": ["NSMenu", "NSMenuItem"],
+  "include": {
+    "NSMenu": [
+      "title",
+      "addItem",
+      "insertItem",
+      "removeItem",
+      "removeAllItems",
+      "performActionForItemAtIndex"
+    ],
+    "NSMenuItem": [
+      "title",
+      "keyEquivalent",
+      "keyEquivalentModifierMask",
+      "isEnabled",
+      "state",
+      "submenu",
+      "isSeparatorItem",
+      "separatorItem"
+    ]
+  },
+  "customCtor": {
+    "NSMenu": "NacreMenu_Ctor",
+    "NSMenuItem": "NacreMenuItem_Ctor"
+  },
+  "events": {
+    "NSMenuItem": {
+      "types": {
+        "action": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSMenu": [
+      "constructor(title?: string);",
+      "readonly items: readonly NSMenuItem[];",
+      "static popUpContextMenu(menu: NSMenu, options: { withEvent: NSEvent; forView: NSView }): void;",
+      "popUpMenuPositioningItem(item: NSMenuItem | null, options: { atLocation: CGPointLike; inView: NSView | null }): boolean;"
+    ],
+    "NSMenuItem": [
+      "constructor(title?: string, keyEquivalent?: string);"
+    ]
+  }
+}

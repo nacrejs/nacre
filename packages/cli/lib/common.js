@@ -17,8 +17,8 @@ const path = require('path');
 const MANIFEST_VERSION = 1;
 
 const CLI_VERSION = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).version;
-const PLATFORMS = ['ios', 'android'];
-const PLATFORM_NAMES = { ios: 'iOS', android: 'Android' };
+const PLATFORMS = ['ios', 'android', 'macos'];
+const PLATFORM_NAMES = { ios: 'iOS', android: 'Android', macos: 'macOS' };
 
 // An error to show the user as is: bin/nacre.js prints "nacre: <message>" and exits with 1. Thrown,
 // not exited on the spot, so nacre doctor can catch what nacre generate would say and report it as
@@ -38,7 +38,8 @@ function copyDir(from, to) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b);
+    if (entry.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(a), b);
+    else if (entry.isDirectory()) copyDir(a, b);
     else fs.copyFileSync(a, b);
   }
 }
@@ -70,6 +71,22 @@ const OTHER_PLATFORM_KEYS = {
       versionCode: 'the build number is "buildNumber", a string',
       minSdk: 'the lowest supported system is "deploymentTarget", an iOS version such as "18.0"',
       screenOrientation: 'the allowed orientations are "orientations", a list',
+      permissions: 'there is no permission list; usage descriptions for permissions go in "infoPlist"',
+      cleartextDomains: 'plain HTTP is allowed per domain with NSAppTransportSecurity in "infoPlist"',
+      iconBackground: 'the app icon is one picture, icon.png or icon.icon, with no separate background',
+    },
+  },
+  // iOS/Android-only keys in a macOS project
+  macos: {
+    owner: 'not used on macOS',
+    keys: {
+      applicationId: 'the bundle identifier is "bundleId"',
+      versionName: 'the version shown to users is "version"',
+      versionCode: 'the build number is "buildNumber", a string',
+      minSdk: 'the lowest supported system is "deploymentTarget", a macOS version such as "14.0"',
+      screenOrientation: 'macOS windows do not use "screenOrientation"',
+      orientations: 'macOS windows do not use "orientations"',
+      launchScreen: 'macOS apps do not use "launchScreen"',
       permissions: 'there is no permission list; usage descriptions for permissions go in "infoPlist"',
       cleartextDomains: 'plain HTTP is allowed per domain with NSAppTransportSecurity in "infoPlist"',
       iconBackground: 'the app icon is one picture, icon.png or icon.icon, with no separate background',
@@ -108,6 +125,16 @@ const OTHER_PLATFORM_FILES = {
       'icon-foreground.png': IOS_ICON_HINT,
       'icon-background.png': IOS_ICON_HINT,
       'icon-monochrome.png': IOS_ICON_HINT,
+    },
+  },
+  macos: {
+    owner: 'an iOS/Android file',
+    files: {
+      'icon-foreground.png': IOS_ICON_HINT,
+      'icon-background.png': IOS_ICON_HINT,
+      'icon-monochrome.png': IOS_ICON_HINT,
+      'launch.png': 'macOS apps do not have a launch screen image',
+      'launch.storyboard': 'macOS apps do not have a launch storyboard',
     },
   },
 };
@@ -308,11 +335,11 @@ function readConfig(projectDir) {
   const moveKeys = 'move the keys inside "ios"' + (nested.length > 0 ? ' (' + nested.join(', ') + ')' : '') +
                    ' to the top level';
   if (config.platform === undefined) {
-    fail('nacre.config.json needs "platform": "ios" or "android"; a project targets one platform' +
+    fail('nacre.config.json needs "platform": "ios", "android", or "macos"; a project targets one platform' +
          (config.ios !== undefined ? '. The "ios" section is gone: add "platform": "ios" and ' + moveKeys : ''));
   }
   if (!PLATFORMS.includes(config.platform)) {
-    fail('"platform" in nacre.config.json must be "ios" or "android"; got ' + JSON.stringify(config.platform));
+    fail('"platform" in nacre.config.json must be "ios", "android", or "macos"; got ' + JSON.stringify(config.platform));
   }
   if (config.ios !== undefined) {
     fail('"ios" in nacre.config.json is no longer a section: ' + moveKeys + ', next to "platform"');
@@ -448,7 +475,7 @@ function packageState(dir, platform, { runtimeMode = 'framework', isOwn = false,
     version: fs.existsSync(pkgJson) ? JSON.parse(fs.readFileSync(pkgJson, 'utf8')).version || null : null,
     manifest: raw === null ? null : sha256(raw),
   };
-  if (platform === 'ios') {
+  if (platform === 'ios' || platform === 'macos') {
     const includeMain = runtimeMode !== 'source' || (!isOwn && manifest !== null && manifest.target === undefined);
     state.artifacts = iosArtifactStates(realDir, manifest, includeMain);
   }

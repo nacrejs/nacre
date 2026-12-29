@@ -79,9 +79,9 @@ Adding the App's own files to the system's media store needs no permission. Savi
 
 ```js
 async function saveRedSquare() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#ff0000');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(Color.RED);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;

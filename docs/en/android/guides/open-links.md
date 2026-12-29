@@ -1,33 +1,27 @@
 # Handling links that open the app
 
-This guide covers how to receive a link and go to the matching interface when the user taps a link that points to this app. It uses the [`openurl`](../api/application/openurl-event.md) event on [`application`](../api/application.md); the event object is [`OpenURLEvent`](../api/open-url-event.md).
+This guide explains how to receive deep links targeting your app and route to the appropriate screen using the `openurl` event on [`application`](../api/application.md) and [`OpenURLEvent`](../api/open-url-event.md).
 
-A link that can open this app is an address with a custom scheme, like `myapp://orders/42`, where `myapp` is a scheme name the app declares itself.
+Links that open your app use custom URL schemes such as `myapp://orders/42`, where `myapp` is declared in your project configuration.
 
-## Recommended approach
+## Recommended practices
 
-- **Register the listener at the top level of `main.js`, on `application`.** If `application` has no listener when the link arrives, the link is lost, and the event isn't replayed. An `openurl` registered on an activity is never dispatched.
-- **Build the interface synchronously in the `activitycreate` callback, and only navigate in the `openurl` callback.** When a link opens a new activity along with the app, `openurl` always comes after that activity's `activitycreate`, so the interface is already there when the callback runs. So "the app was opened by a link" and "the app was open and received another link" use the same code.
-- **Use `e.activity` to find the interface to navigate.** It is the activity that received the link.
-- **The address is external input and can't be trusted directly.** Any app can build an address starting with `myapp://` to open this app; the runtime doesn't check the content of the address and hands it to JS as it is. Navigating to a page by address is fine; operations such as transferring money, changing settings or logging in must not be run on the strength of the parameters in the address alone, and the user should confirm them in the interface.
+- **Register the listener at top level in `main.js` on `application`.** If no listener is attached when a link arrives, the link is lost and not replayed. `openurl` never dispatches on an `Activity`.
+- **Build the base UI synchronously in `activitycreate`, and perform navigation in `openurl`.** When a link launches a new activity, `openurl` is queued after that activity's `activitycreate`, so the base UI is already in place.
+- **Use `e.activity` to locate the target window.** It identifies the activity that received the link.
+- **Treat incoming URLs as untrusted input.** Any app can launch yours with an arbitrary `myapp://` URL. Navigating to a screen is fine, but sensitive actions (transfers, settings changes, sign-in) should require explicit confirmation in UI.
 
-## A first link
+## First link
 
-First declare the scheme name in the project's `nacre.config.json`:
+Declare your custom scheme in `nacre.config.json`:
 
 ```json
 { "urlSchemes": ["myapp"] }
 ```
 
-A scheme name must start with a lowercase letter, followed by lowercase letters, digits, `+`, `-` and `.`, and doesn't include `://`. Names such as `http` and `https` that aren't custom schemes can't be declared. When it's written wrong, the command that generates the project stops with an error, for example when an uppercase letter is written:
+Scheme names must start with a lowercase letter followed by lowercase letters, digits, `+`, `-`, or `.` (without `://`). Standard schemes such as `http` or `https` cannot be declared here. After changing `urlSchemes`, regenerate and reinstall the native project; see [Configuring the app](project-config.md).
 
-```
-nacre: urlSchemes: "MyApp" must be lowercase: Android matches schemes case-sensitively and expects them in lowercase
-```
-
-After changing `urlSchemes`, generate the project again and install it on the phone again, see [Configuring the app](project-config.md).
-
-Then listen for `openurl` at the top level of `main.js`. `e.url` is a string; take it apart with [`URL`](../api/url.md):
+Then listen to `openurl` at top level in `main.js` and parse `e.url` with [`URL`](../api/url.md):
 
 ```js
 application.addEventListener('openurl', (e) => {
@@ -36,77 +30,70 @@ application.addEventListener('openurl', (e) => {
 });
 ```
 
-**Effect**: When the app is opened by `myapp://orders/42?ref=mail`, the console prints `opened myapp: orders /42 mail`.
+**Effect**: Opening `myapp://orders/42?ref=mail` logs `opened myapp: orders /42 mail`.
 
-On a computer you can try it without another app, by having the phone open this address with adb:
+You can test deep links from a computer with `adb`:
 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d 'myapp://orders/42?ref=mail'
 ```
 
-### When it is received
+### When `openurl` fires
 
-| The app's situation at the time | What happens |
+| App state | What happens |
 | --- | --- |
-| There is an activity | The link is handed to the activity that is already there, and no new activity is created. When the app is in the foreground, the activity dispatches `pause` and `resume` in order, with `openurl` on `application` between the two |
-| The process is there, but there is no activity at all (the last activity was closed) | The system creates a new activity. `activitycreate` is dispatched first, then `openurl`, then this activity's `start` and `resume` |
-| The process isn't there | The system starts the process and runs `main.js` first, then creates a new activity and dispatches `openurl` as in the previous row |
+| Activity exists | Delivered to the existing activity without creating a new one |
+| Process alive, no activity | System creates a new activity, dispatching `activitycreate`, then `openurl`, then `start` and `resume` |
+| Process not running | System starts the process, runs `main.js`, creates an activity, and dispatches `activitycreate` followed by `openurl` |
 
-Each link dispatches `openurl` only once.
+Each link dispatches `openurl` once. Returning from the launcher or Recents without a URL does not dispatch it.
 
-Cases where `openurl` isn't dispatched:
+## Routing to a view
 
-- The user returns to the app from the home screen or the recent tasks without a link.
-- The system recreates the activity, for example when coming back from the recent tasks after the system ended the process: the activity still carries the original link, which doesn't count as being opened this time.
-- From Android 17, when the app is updated while in the foreground, the system brings the activity back up with the original link that opened it: this time it isn't dispatched.
-
-## Navigating to a page by link
-
-In the callback, use `e.activity` to find that activity's interface. The example below keeps each activity's root view in a `WeakMap`, and when `myapp://orders/…` is received it puts an order page on top:
+Track each activity's root container in a `WeakMap` and push an overlay view when `myapp://orders/…` arrives:
 
 ```js
 /** @type {WeakMap<Activity, FrameLayout>} */
 const roots = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
-  const root = new FrameLayout();
-  const home = new TextView();
+  const activity = e.activity;
+  const dp = (n) => Math.round(n * activity.density);
+  const root = new FrameLayout(activity);
+  const home = new TextView(activity);
   home.text = 'Home';
-  home.paddingTop = 80;
-  home.paddingStart = 24;
+  home.setPadding(dp(24), dp(80), dp(24), 0);
   root.addView(home);
-  e.activity.contentView = root;
-  roots.set(e.activity, root);
+  activity.setContentView(root);
+  roots.set(activity, root);
 });
 
 application.addEventListener('openurl', (e) => {
   const root = roots.get(e.activity);
   if (root === undefined) return;
   const url = new URL(e.url);
-  if (url.hostname !== 'orders') return;   // Addresses it doesn't recognize aren't handled
-  const page = new TextView();
+  if (url.hostname !== 'orders') return;   // Ignore unrecognized hosts
+
+  const dp = (n) => Math.round(n * e.activity.density);
+  const page = new TextView(e.activity);
   page.text = 'Order ' + url.pathname.slice(1);
-  page.paddingTop = 80;
-  page.paddingStart = 24;
-  page.background = new ColorDrawable('#ffffff');
-  page.layout = { width: 'matchParent', height: 'matchParent' };
-  root.addView(page);
+  page.setPadding(dp(24), dp(80), dp(24), 0);
+  page.background = new ColorDrawable(Color.WHITE);
+  root.addView(page, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
   e.activity.handlesBack = true;
 });
 ```
 
 **Effect**
 
-- Opening `myapp://orders/42` puts a layer on top of the home page, showing "Order 42". When the app has no activity and is opened by this link, the home page is built first, and the order page is put on top right away.
-- Opening `myapp://settings` does nothing.
+- Opening `myapp://orders/42` covers Home with a view showing `Order 42`. Even when launched cold with no activity, Home is created first and the order view is layered on top.
+- Opening `myapp://settings` is ignored.
 
-`handlesBack = true` makes JS handle it when the user presses back; for how to go back to the home page, see [Handling the back button and the back gesture](back.md).
+Using `WeakMap` keyed by `Activity` ensures destroyed activities are not retained in memory.
 
-The `WeakMap` is keyed by activity: after an activity is destroyed, this entry doesn't keep the activity in memory.
+## Simulating a link in tests
 
-## Simulating an open in a test
-
-Construct an [`OpenURLEvent`](../api/open-url-event.md) yourself and dispatch it on `application`. `activity` must be given:
+Construct an [`OpenURLEvent`](../api/open-url-event.md) and dispatch it on `application` (`activity` is required):
 
 ```js
 application.addEventListener('activitycreate', (e) => {
@@ -117,24 +104,24 @@ application.addEventListener('activitycreate', (e) => {
 });
 ```
 
-**Effect**: The `openurl` listener is called once, `e.url` is `'myapp://orders/42'`, and `e.activity` is this activity. Nothing happens on the system's side. Without `activity`, or with something that isn't an activity, the constructor throws `TypeError`, see [`OpenURLEvent()`](../api/open-url-event/constructor.md).
+**Effect**: Your `openurl` listener runs with `e.url === 'myapp://orders/42'` and `e.activity` set to the activity, with no system side effects. Omitting `activity` or passing a non-`Activity` throws `TypeError`.
 
-## Opening other links from the app
+## Opening external URLs from the app
 
-The other way around, to have the system open a link (open a web page in the browser, open another app), use [`application.openURL()`](../api/application/openurl.md):
+To ask Android to open a link in a browser or another app, call [`application.openURL()`](../api/application.md#instance-methods):
 
 ```js
 const opened = await application.openURL('https://example.com');
 console.log(opened);
 ```
 
-**Result**: When the phone has a browser, the browser opens this page and the console prints `true`; this app's activity receives `pause` and `stop` in order. When no app can open this address (for example a scheme no app declares), it resolves with `false` and doesn't reject. It can also be called when there is no activity.
+**Result**: Resolves to `true` when an app handles the URL, or `false` when no app can handle the scheme or access is denied (never rejects for unresolvable URLs). Works even when no activity exists.
 
 ## See also
 
-- [`openurl`](../api/application/openurl-event.md), [`OpenURLEvent`](../api/open-url-event.md)
-- [`openURL()`](../api/application/openurl.md): opening a link outward
+- [`Application`](../api/application.md): `openurl` and `openURL()`
+- [`OpenURLEvent`](../api/open-url-event.md)
 - [Configuring the app](project-config.md): `urlSchemes` in `nacre.config.json`
-- [`URL`](../api/url.md): taking an address apart
-- [Handling activities and their lifecycle](activities.md): `activitycreate` and the activity's events
-- [Handling the back button and the back gesture](back.md)
+- [`URL`](../api/url.md): parsing URLs
+- [Handling activities and their lifecycle](activities.md)
+- [Handling Back and back gestures](back.md)

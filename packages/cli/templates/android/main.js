@@ -11,38 +11,37 @@
 // (when the user leaves the app, for example), so the UI goes into each one that is created
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
+  /** @param {number} dp */
+  const px = (dp) => Math.round(dp * activity.density);
 
-  const screen = new LinearLayout();
-  screen.orientation = 'vertical';
-  screen.gravity = ['centerHorizontal', 'centerVertical'];
-  screen.background = new ColorDrawable('#ffffff');
+  const root = new FrameLayout(activity);
+  root.background = new ColorDrawable(Color.WHITE);
 
-  // In a vertical LinearLayout a child is as wide as the layout unless told otherwise: make both as
-  // wide as their text, so the layout's gravity centers them
-  const title = new TextView();
+  const column = new LinearLayout(activity);
+  column.orientation = 'vertical';
+
+  const title = new TextView(activity);
   title.text = 'Hello, Nacre';
-  title.textSize = 28;
-  title.textColor = '#1d1d1f';
-  title.layout.width = 'wrapContent';
+  title.setTextSize(2, 28);
+  title.setTextColor(Color.parseColor('#1d1d1f'));
+  const titleLp = new LinearLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+  titleLp.gravity = Gravity.CENTER_HORIZONTAL;
+  title.layoutParams = titleLp;
 
-  // A rounded blue background, with the ripple Android shows on a press drawn over it
   const shape = new GradientDrawable();
-  shape.color = '#3366cc';
-  shape.cornerRadius = 12;
-  const ripple = new RippleDrawable('#ffffff55');
-  ripple.content = shape;
+  shape.setColor(Color.parseColor('#3366cc'));
+  shape.setCornerRadius(px(12));
 
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = 'Tap me';
-  button.textSize = 18;
-  button.textColor = '#ffffff';
-  button.background = ripple;
-  button.paddingStart = 24;
-  button.paddingEnd = 24;
-  button.paddingTop = 12;
-  button.paddingBottom = 12;
-  button.layout.width = 'wrapContent';
-  button.layout.margin = { top: 24 };
+  button.setTextSize(2, 18);
+  button.setTextColor(Color.WHITE);
+  button.background = shape;
+  button.setPadding(px(24), px(12), px(24), px(12));
+  const btnLp = new LinearLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+  btnLp.gravity = Gravity.CENTER_HORIZONTAL;
+  btnLp.setMargins(0, px(24), 0, 0);
+  button.layoutParams = btnLp;
 
   let taps = 0;
   button.addEventListener('click', () => {
@@ -51,21 +50,22 @@ application.addEventListener('activitycreate', (e) => {
     console.log('tapped ' + taps);
   });
 
-  screen.addView(title);
-  screen.addView(button);
-  activity.contentView = screen;
+  column.addView(title);
+  column.addView(button);
+  root.addView(
+    column,
+    new FrameLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER),
+  );
+  activity.setContentView(root);
 
-  // Keep clear of the status bar and the navigation bar: pad the screen by what they take up
+  // Keep clear of the status bar and the navigation bar: pad the root by what they take up
   const fitBars = () => {
-    const insets = activity.windowInsets;
+    const insets = root.rootWindowInsets;
     if (insets === null) return;
-    const bars = insets.systemBars;
-    screen.paddingTop = bars.top;
-    screen.paddingBottom = bars.bottom;
-    screen.paddingStart = bars.left;
-    screen.paddingEnd = bars.right;
+    const bars = insets.getInsets(WindowInsetsType.systemBars());
+    root.setPadding(bars.left, bars.top, bars.right, bars.bottom);
   };
-  activity.addEventListener('windowinsetschange', fitBars);
+  root.addEventListener('insetschange', fitBars);
   fitBars();
 
   console.log('Hello from Nacre');

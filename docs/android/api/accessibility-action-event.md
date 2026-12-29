@@ -5,9 +5,9 @@ native: android.view.View.AccessibilityDelegate
 
 # `AccessibilityActionEvent`
 
-**`AccessibilityActionEvent`** 表示用读屏（TalkBack）的用户对视图做了一个操作，或者代码调了 [`performAccessibilityAction()`](view/performaccessibilityaction.md)。
+**`AccessibilityActionEvent`** 表示用读屏（TalkBack）的用户对视图做了一个操作，或者代码调了 [`performAccessibilityAction()`](view.md#实例方法)。
 
-[`View`](view.md) 的 [`accessibilityaction`](view/accessibilityaction-event.md) 事件是它。它说明是哪个操作：标准操作的名字在 `action` 里，App 自己的自定义操作的名字在 `custom` 里，两个只有一个不是 `null`。
+[`View`](view.md) 的 [`accessibilityaction`](view.md#事件) 事件是它。它说明是哪个操作：标准操作的名字在 `action` 里，App 自己的自定义操作的名字在 `custom` 里，两个只有一个不是 `null`。
 
 **继承关系**：[`Event`](event.md) → `AccessibilityActionEvent`
 
@@ -33,20 +33,22 @@ native: android.view.View.AccessibilityDelegate
 
 | 对象 | 事件 |
 | --- | --- |
-| [`View`](view.md) | [`accessibilityaction`](view/accessibilityaction-event.md) |
+| [`View`](view.md) | [`accessibilityaction`](view.md#事件) |
 
 运行时派发的标准操作可以取消：`cancelable` 是 `true`。监听器是当场执行的，系统等监听器全部执行完，再决定做不做默认的那一步。自定义操作没有默认的那一步，`cancelable` 是 `false`。
 
 ## 示例
 
 ```js
-const row = new TextView();
-row.text = '周五的会议纪要';
-row.accessibilityActions = [{ custom: 'delete', label: '删除' }];
-row.addEventListener('accessibilityaction', (e) => {
-  console.log(e.action, e.custom);
+application.addEventListener('activitycreate', (e) => {
+  const row = new TextView(e.activity);
+  row.text = '周五的会议纪要';
+  row.accessibilityActions = [{ custom: 'delete', label: '删除' }];
+  row.addEventListener('accessibilityaction', (ev) => {
+    console.log(ev.action, ev.custom);
+  });
+  row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 'delete' }));
 });
-row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 'delete' }));
 ```
 
 **结果**：控制台输出 `null delete`。自己派发的事件只执行监听器，系统什么都不做。
@@ -57,5 +59,5 @@ row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 
 
 ## 参见
 
-- [`accessibilityaction`](view/accessibilityaction-event.md)：派发这个事件的地方
-- [`accessibilityActions`](view/accessibilityactions.md)：读屏在视图上提供哪些操作
+- [`accessibilityaction`](view.md#事件)：派发这个事件的地方
+- [`accessibilityActions`](view.md#实例属性)：读屏在视图上提供哪些操作

@@ -29,7 +29,7 @@ native: "android.app.Notification.Builder#setVisibility"
 构造时写的不是这三个名字之一（包括 `null`），抛 `TypeError`：
 
 ```
-TypeError: Failed to construct 'ANotification': options.visibility has no value "hidden"; expected one of: secret / private / public
+TypeError: Failed to construct 'ANotification': options.visibility: invalid value "hidden"
 ```
 
 ## 示例

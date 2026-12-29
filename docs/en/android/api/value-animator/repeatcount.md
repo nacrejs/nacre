@@ -21,8 +21,8 @@ An integer 0 or greater, or `Infinity`.
 
 ### Invalid values
 
-- A negative number: throws `RangeError`: `repeatCount: expected a number not less than 0, got -1`.
-- Can't be converted to a number (`'infinite'`, `NaN`): throws `TypeError`, for example `repeatCount: expected a number, got "infinite"`. For infinite repetition, write `Infinity`.
+- A negative number: throws `RangeError`: `repeatCount: expected a non-negative integer or Infinity`.
+- Can't be converted to a number (`'infinite'`, `NaN`): throws `TypeError`: `repeatCount: expected a non-negative integer or Infinity`. For infinite repetition, write `Infinity`.
 - After a throw the value doesn't change.
 
 ## Examples

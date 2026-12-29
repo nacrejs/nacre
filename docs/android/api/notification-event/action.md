@@ -41,4 +41,4 @@ Java 给每个按钮一个 `PendingIntent`（`Notification.Builder.addAction()` 
 ## 参见
 
 - [`ANotification.actions`](../a-notification/actions.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)

@@ -1,0 +1,76 @@
+{
+  "types": {},
+  "protocols": {
+    "CAAnimation": ["CAMediaTiming"]
+  },
+  "exclude": {
+    "NSView": [
+      "layout",
+      "updateConstraints",
+      "drawRect",
+      "viewWillDraw"
+    ]
+  },
+  "methods": {},
+  "classResolvers": {
+    "CALayer": "LayerClassName",
+    "CAAnimation": "AnimationClassName",
+    "NSGestureRecognizer": "GestureRecognizerClassName"
+  },
+  "backOwnSlots": {
+    "NSView": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    },
+    "NSLayoutGuide": {
+      "NSLayoutAnchor": "item",
+      "NSLayoutXAxisAnchor": "item",
+      "NSLayoutYAxisAnchor": "item",
+      "NSLayoutDimension": "item"
+    }
+  },
+  "protectedCtor": [
+    "NSGestureRecognizer",
+    "NSText",
+    "CAAnimation",
+    "CAPropertyAnimation"
+  ],
+  "nonConstructable": [
+    "WKHTTPCookieStore",
+    "WKWebsiteDataStore",
+    "CAMediaTimingFunction",
+    "CAAnimation",
+    "CAPropertyAnimation",
+    "CATransaction",
+    "NSAnimationContext",
+    "NSRunLoop",
+    "CADisplayLink",
+    "NSResponder",
+    "NSGestureRecognizer",
+    "NSText",
+    "NSImage",
+    "NSPasteboard",
+    "NSAppearance",
+    "NSColorSpace",
+    "UTType",
+    "NSSavePanel",
+    "NSOpenPanel",
+    "NSStatusBar",
+    "NSStatusItem",
+    "NSStatusBarButton",
+    "NSWorkspace",
+    "NSScreen",
+    "NSColor",
+    "NSFont",
+    "NSEvent",
+    "NSApplication",
+    "NSUserDefaults",
+    "NSLayoutConstraint",
+    "NSLayoutAnchor",
+    "NSLayoutXAxisAnchor",
+    "NSLayoutYAxisAnchor",
+    "NSLayoutDimension"
+  ]
+}

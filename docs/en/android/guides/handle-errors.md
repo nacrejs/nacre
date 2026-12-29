@@ -1,24 +1,24 @@
-# Handling errors in one place
+# Handling errors globally
 
-This guide covers how to catch every uncaught exception and every unhandled `Promise` rejection in the app in one place. It uses two events on [`application`](../api/application.md): [`error`](../api/application/error-event.md) and [`unhandledrejection`](../api/application/unhandledrejection-event.md); the event objects are [`ErrorEvent`](../api/error-event.md) and [`PromiseRejectionEvent`](../api/promise-rejection-event.md).
+This guide explains how to catch all uncaught exceptions and unhandled `Promise` rejections in one place using `error` and `unhandledrejection` on [`application`](../api/application.md), backed by [`ErrorEvent`](../api/error-event.md) and [`PromiseRejectionEvent`](../api/promise-rejection-event.md).
 
-An uncaught exception doesn't make the app exit: the piece of code that threw stops running, and the rest keeps running as usual, with listeners still in place, timers still firing and the interface still operable. See [How the runtime works](../api/how-it-works.md#what-happens-when-you-write-something-wrong).
+Uncaught exceptions do not terminate the app: the throwing call stack aborts, while listeners, timers, and UI continue running normally. See [How the runtime works](../api/how-it-works.md#errors).
 
-## Recommended approach
+## Recommended practices
 
-- **Write the listeners of the two events at the very top of `main.js`, and hand them to the same function.** They don't receive exceptions thrown by top-level code placed before them.
-- **You don't need to wrap callbacks.** Exceptions thrown inside event listeners also dispatch `error`, so errors in the `activitycreate` callback or in a tap callback go into this function as well.
-- **Keep top-level code to a minimum, and build the interface in `activitycreate`.** `main.js` runs only once, when the process starts. When the top level throws, the top-level code after that line no longer runs; if the `activitycreate` listener comes later and isn't registered, every activity that arrives afterwards is blank, until the system ends the process.
-- **Whether to call `preventDefault()` depends on whether your own handling replaces the default log.** `preventDefault()` cancels only the default log the runtime prints. The exception has already happened, and the interrupted code doesn't resume.
+- **Register both listeners at the very top of `main.js`.** Top-level throws that happen before the listeners are attached cannot be caught by them.
+- **No need to wrap every callback.** Exceptions thrown inside event listeners also dispatch `error` on `application`.
+- **Keep top-level code minimal and build UI inside `activitycreate`.** `main.js` runs once per process; if an uncaught top-level throw skips registering `activitycreate`, incoming activities will be blank.
+- **Call `preventDefault()` only if you replace default logging.** `preventDefault()` suppresses the runtime's default console error line; it does not resume aborted code.
 
-## A first error handler
+## First error handler
 
 Starting from an empty app:
 
 ```js
 /** @param {unknown} reason */
 function report(reason) {
-  console.error('Something went wrong', String(reason));
+  console.error('Error:', String(reason));
 }
 
 application.addEventListener('error', (e) => {
@@ -31,71 +31,68 @@ application.addEventListener('unhandledrejection', (e) => {
 });
 
 application.addEventListener('activitycreate', (e) => {
-  const label = new TextView();
-  label.text = 'Interface built';
-  label.paddingTop = 80;
-  e.activity.contentView = label;
-  throw new Error('Error while building the interface');
+  const activity = e.activity;
+  const label = new TextView(activity);
+  label.text = 'UI ready';
+  label.setPadding(0, Math.round(80 * activity.density), 0, 0);
+  activity.setContentView(label);
+  throw new Error('Failed while building UI');
 });
 ```
 
 **Effect**
 
-- The activity shows "Interface built". The code before the `throw` has finished running, and the content is shown as usual.
-- The console prints `Something went wrong Error: Error while building the interface`. `preventDefault()` was called, so there is no default log starting with `Uncaught`.
+- The screen shows `UI ready` because code before `throw` already ran.
+- The console prints `Error: Error: Failed while building UI` without the default `Uncaught` log because `preventDefault()` was called.
 - The app keeps running.
 
-When a listener throws, `error` is dispatched on the spot on `application`, the other listeners of the same event run as usual, and the place that called `dispatchEvent()` doesn't receive the exception.
+When a listener throws, remaining listeners on the same event still run and `dispatchEvent()` does not rethrow to its caller.
 
-> **Note**: When a listener of `error` itself throws, the runtime doesn't dispatch another `error` for it, and only prints the default log to the console.
+> **Note**: If an `error` listener itself throws, the runtime logs it directly without dispatching another `error` event.
 
-## Seeing where the error happened
+## Inspecting where the error occurred
 
 ```js
 application.addEventListener('error', (e) => {
-  console.log('error location', e.filename, e.lineno);
-  console.log('is it an Error object', e.error instanceof Error);
+  console.log('location:', e.filename, e.lineno);
+  console.log('is Error:', e.error instanceof Error);
   e.preventDefault();
 });
 
 setTimeout(() => {
-  throw new Error('An exception nobody catches in a timer');
+  throw new Error('Uncaught in timer');
 }, 0);
 ```
 
 **Effect**
 
-- The console prints `error location main.js` plus the line number of the `throw`.
-- The console prints `is it an Error object true`.
-- Because `preventDefault()` was called, the runtime no longer prints the default error log. Without it, the runtime prints an error-level log whose first line is `Uncaught Error: An exception nobody catches in a timer`, followed by the location of the error and the call stack.
+- Prints `location: main.js` followed by the line number of `throw`.
+- Prints `is Error: true`.
+- Calling `preventDefault()` suppresses default logging.
 
-[`filename`](../api/error-event/filename.md) and [`lineno`](../api/error-event/lineno.md) point to the bundled `main.js`, not the source file before bundling. To find the code that failed, open the bundle and look at that line. [`message`](../api/error-event/message.md) is a one-line summary that includes the description of the exception.
-
-The event object of `error` can be canceled: `cancelable` is `true`, and after `preventDefault()` is called `defaultPrevented` is `true`.
+[`filename`](../api/error-event.md) and `lineno` refer to the bundled `main.js`. `error` is cancelable (`cancelable === true`, `defaultPrevented === true` after `preventDefault()`).
 
 ## Catching unhandled Promise rejections
 
 ```js
 application.addEventListener('unhandledrejection', (e) => {
-  console.log('unhandled rejection', String(e.reason));
+  console.log('Unhandled rejection:', String(e.reason));
   e.preventDefault();
 });
 
-Promise.reject(new Error('A rejection nobody catches'));
+Promise.reject(new Error('Nobody handled this'));
 ```
 
 **Effect**
 
-- The console prints `unhandled rejection Error: A rejection nobody catches`.
-- Because `preventDefault()` was called, the runtime no longer prints the default log. Without it, the runtime prints an error-level log that begins with `Uncaught (in promise)`, followed by the reason for the rejection.
+- Prints `Unhandled rejection: Error: Nobody handled this`.
+- Calling `preventDefault()` suppresses the default `Uncaught (in promise)` log.
 
-[`promise`](../api/promise-rejection-event/promise.md) on the event object is the rejected `Promise`, and [`reason`](../api/promise-rejection-event/reason.md) is the reason for the rejection.
+`e.promise` is the rejected `Promise` and `e.reason` is the rejection reason. Exceptions thrown inside `async` functions without an `await` arrive here too.
 
-Exceptions thrown inside an `async` function that nobody `await`s also come here. A rejection whose handler is attached within the same turn isn't reported. The runtime schedules the report at the end of the task queue, so attaching a handler afterwards with `setTimeout(fn, 0)` after the rejection is still in time.
+## When a rejection is handled later
 
-## Handled after being reported
-
-When a Promise has been reported as an unhandled rejection and a handler is attached to it later, the runtime dispatches [`rejectionhandled`](../api/application/rejectionhandled-event.md) on `application` as well. Use it to take back an error you already sent to your own server.
+If a `Promise` was already reported via `unhandledrejection` and later gets a handler attached, `application` dispatches `rejectionhandled`:
 
 ```js
 const reported = new Map();
@@ -104,22 +101,22 @@ application.addEventListener('unhandledrejection', (e) => {
   e.preventDefault();
 });
 application.addEventListener('rejectionhandled', (e) => {
-  console.log('handled later', reported.get(e.promise));
+  console.log('Handled later:', reported.get(e.promise));
   reported.delete(e.promise);
 });
 
-const p = Promise.reject(new Error('handled later on'));
+const p = Promise.reject(new Error('Handled later'));
 setTimeout(() => p.catch(() => {}), 1000);
 ```
 
 **Effect**
 
-- `unhandledrejection` is dispatched first.
-- One second later the handler is attached, and then the console prints `handled later Error: handled later on`.
+- `unhandledrejection` fires first.
+- After 1 second when `.catch()` is attached, `Handled later: Error: Handled later` is logged.
 
-`rejectionhandled` can't be canceled, and it is dispatched only once per Promise.
+`rejectionhandled` is not cancelable and fires at most once per `Promise`.
 
-## Sending errors to your own server
+## Sending errors to your server
 
 ```js
 /** @param {string} kind @param {unknown} reason */
@@ -137,14 +134,13 @@ application.addEventListener('error', (e) => send('error', e.error));
 application.addEventListener('unhandledrejection', (e) => send('rejection', e.reason));
 ```
 
-**Effect**: Every uncaught exception and unhandled rejection is sent as a POST request to `https://example.com/errors`, with the app's version name. `preventDefault()` wasn't called, so the console still has the default log.
-
-`fetch()` is followed by `.catch()`: when sending fails, it doesn't produce another unhandled rejection, so it doesn't go into `unhandledrejection` again and form a loop.
+**Effect**: Every uncaught error and unhandled rejection posts JSON to `https://example.com/errors`. Chaining `.catch(() => {})` prevents failed uploads from triggering another `unhandledrejection`.
 
 ## See also
 
-- [`error`](../api/application/error-event.md), [`ErrorEvent`](../api/error-event.md)
-- [`unhandledrejection`](../api/application/unhandledrejection-event.md), [`rejectionhandled`](../api/application/rejectionhandled-event.md), [`PromiseRejectionEvent`](../api/promise-rejection-event.md)
-- [How the runtime works](../api/how-it-works.md#what-happens-when-you-write-something-wrong): which mistakes throw, and what they throw
-- [`DOMException`](../api/dom-exception.md): the named errors the runtime throws
-- [Timers](../api/timers.md): the timing of the `unhandledrejection` report is related to it
+- [`Application`](../api/application.md): `error`, `unhandledrejection`, `rejectionhandled`
+- [`ErrorEvent`](../api/error-event.md)
+- [`PromiseRejectionEvent`](../api/promise-rejection-event.md)
+- [How the runtime works](../api/how-it-works.md#errors): which mistakes throw what
+- [`DOMException`](../api/dom-exception.md): named runtime errors
+- [Timers](../api/timers.md)

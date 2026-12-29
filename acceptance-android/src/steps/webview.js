@@ -1,19 +1,7 @@
-// Web pages, first step: WebView and webContents.
-//
-// The shape follows this group on iOS (which follows Electron): WebView is the view, webContents is
-// the page inside it.
-// Where Android differs:
-// - In JS, WebView extends View (not ViewGroup), and JS classes can extend it
-// - There is no page while not attached to an activity: actions such as loading and running scripts
-//   throw InvalidStateError on the spot
-// - will-navigate carries hasGesture (the user tapped) and has no navigationType; the system does
-//   not ask when the page goes back or forward by itself, but does ask when it reloads itself
-// - did-navigate's httpResponseCode is only set when the server answered with 400 or above,
-//   otherwise it is null (the system does not report successful status codes)
-// - did-fail-load's errorCode is one of WebViewClient's ERROR_* constants
-//
-// Loads data: URLs, local pages under the project's assets/web/, and the local test server
-// (127.0.0.1:47831).
+// Acceptance tests for pure-native android.webkit WebView, WebSettings, CookieManager,
+// WebStorage, WebBackForwardList, WebHistoryItem, WebMessage, and WebMessagePort.
+
+import { TEST_SERVER_ORIGIN } from '../../../acceptance/src/test-server-config.js';
 
 /** @param {() => unknown} fn */
 function thrown(fn) {
@@ -21,29 +9,28 @@ function thrown(fn) {
     fn();
     return '没抛';
   } catch (err) {
-    return err instanceof Error ? err.name + ': ' + err.message : String(err);
+    return err instanceof Error ? err.name : typeof err;
   }
 }
 
-/** How a Promise ended: 'ok' if fulfilled, the error's name if rejected
- * @param {Promise<unknown>} p */
-const outcome = (p) => p.then(() => 'ok', (err) => (err instanceof Error ? err.name : String(err)));
+/** @param {() => unknown} fn */
+function warnings(fn) {
+  const original = console.warn;
+  /** @type {string[]} */
+  const seen = [];
+  console.warn = (/** @type {unknown} */ first) => { seen.push(String(first)); };
+  try {
+    fn();
+  } finally {
+    console.warn = original;
+  }
+  return seen.join(' | ');
+}
 
 /** @param {number} ms */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * Same as outcome, waiting at most ms milliseconds, '超时' (timed out) after that
- * @param {Promise<unknown>} p
- * @param {number} ms
- */
-const within = (p, ms) => Promise.race([outcome(p), sleep(ms).then(() => '超时')]);
-
-/**
- * Waits until fn() is true, for at most ms milliseconds
- * @param {() => boolean} fn
- * @param {number} ms
- */
+/** @param {() => boolean} fn @param {number} ms */
 async function waitFor(fn, ms) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
@@ -53,408 +40,388 @@ async function waitFor(fn, ms) {
   return fn();
 }
 
-/** A small page with its own title @param {string} title @param {string} [body] */
-const pageURL = (title, body = '') =>
-  'data:text/html;charset=utf-8,' + encodeURIComponent(
-    '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>' + title + '</title><body style="font:17px sans-serif;padding:16px"><h3>' + title + '</h3>' + body);
+/**
+ * @param {WebView} wv
+ * @param {string} script
+ * @returns {Promise<string>}
+ */
+function evalJs(wv, script) {
+  return new Promise((resolve) => {
+    wv.evaluateJavascript(script, (res) => resolve(res));
+  });
+}
 
-const SERVER = 'http://127.0.0.1:47831';
-
-/** @param {import("../main.js").StepContext} ctx */
-export async function stepWebView(ctx) {
-  const { assert } = ctx;
-  const activity = /** @type {Activity} */ (ctx.activity);
-  console.log('--- 网页 ---');
-
-  // ===== What it is when created (free) =====
-  const web = new WebView();
-  const contents = web.webContents;
-  assert('网页：WebView 是 View', web instanceof View, true);
-  assert('网页：WebView 不是 ViewGroup（里面的东西由系统管）', web instanceof ViewGroup, false);
-  assert('网页：webContents 是 WebContents', contents instanceof WebContents, true);
-  assert('网页：读两次 webContents 是同一个对象', web.webContents === contents, true);
-  assert('网页：WebContents 不能自己建',
-         thrown(() => new /** @type {any} */ (WebContents)()),
-         'TypeError: Illegal constructor: WebContents is created by the system, not by new');
-  class MyWeb extends WebView {}
-  const mine = new MyWeb();
-  assert('网页：JS 的类可以继承 WebView', mine instanceof WebView && mine.webContents instanceof WebContents, true);
-
-  assert('网页：自由时 getURL() 是空串', contents.getURL(), '');
-  assert('网页：自由时 getTitle() 是空串', contents.getTitle(), '');
-  assert('网页：自由时 isLoading() 是 false', contents.isLoading(), false);
-  assert('网页：isDestroyed() 是 false', contents.isDestroyed(), false);
-  assert('网页：isCrashed() 是 false', contents.isCrashed(), false);
-  const history = contents.navigationHistory;
-  assert('网页：读两次 navigationHistory 是同一个对象', contents.navigationHistory === history, true);
-  assert('网页：自由时不能后退', history.canGoBack(), false);
-  assert('网页：自由时不能前进', history.canGoForward(), false);
-
-  const notAttached = (/** @type {string} */ what) =>
-    "InvalidStateError: Failed to execute '" + what + "': the view is not attached to an activity";
-  assert('网页：自由时 loadURL 当场抛', thrown(() => contents.loadURL(pageURL('x'))), notAttached('loadURL'));
-  assert('网页：自由时 loadFile 当场抛', thrown(() => contents.loadFile('web/nav.html')), notAttached('loadFile'));
-  assert('网页：自由时 executeJavaScript 当场抛', thrown(() => contents.executeJavaScript('1')), notAttached('executeJavaScript'));
-  assert('网页：自由时 reload 当场抛', thrown(() => contents.reload()), notAttached('reload'));
-  assert('网页：自由时 stop 当场抛', thrown(() => contents.stop()), notAttached('stop'));
-  assert('网页：自由时 goBack 当场抛', thrown(() => history.goBack()), notAttached('goBack'));
-  assert('网页：自由时 goForward 当场抛', thrown(() => history.goForward()), notAttached('goForward'));
-
-  // ===== Attach =====
-  const screen = new LinearLayout();
-  screen.orientation = 'vertical';
-  const insets = activity.windowInsets;
-  screen.paddingTop = insets === null ? 60 : insets.systemBars.top + 8;
-  web.layout.width = 'matchParent';
-  web.layout.height = 360;
-  screen.addView(web);
-  activity.contentView = screen;
-  await sleep(300);
-
-  /** @type {Event[]} */
-  const log = [];
-  for (const type of ['will-navigate', 'did-start-loading', 'did-navigate', 'did-finish-load',
-                      'did-fail-load', 'did-stop-loading', 'page-title-updated']) {
-    contents.addEventListener(type, (e) => { log.push(e); });
-  }
-  const loads = () => log.map((e) => e.type)
-    .filter((t) => t !== 'page-title-updated' && t !== 'will-navigate').join(',');
-  const first = (/** @type {string} */ type) => log.find((e) => e.type === type);
-
-  // ===== loadURL =====
-  const urlA = pageURL('甲');
-  const loading = contents.loadURL(urlA);
-  assert('网页：loadURL 返回 Promise', loading instanceof Promise, true);
-  assert('网页：加载完，兑现成 undefined', await loading, undefined);
-  assert('网页：加载完 getTitle()', contents.getTitle(), '甲');
-  assert('网页：加载完 getURL() 是那个地址', contents.getURL(), urlA);
-  assert('网页：加载完 isLoading() 是 false', contents.isLoading(), false);
-  assert('网页：四个加载事件按顺序各来一次', loads(), 'did-start-loading,did-navigate,did-finish-load,did-stop-loading');
-  const navigated = /** @type {WebContentsDidNavigateEvent} */ (first('did-navigate'));
-  assert('网页：did-navigate 是 WebContentsDidNavigateEvent', navigated instanceof WebContentsDidNavigateEvent, true);
-  assert('网页：did-navigate 带着地址', navigated.url, urlA);
-  assert('网页：data: 地址的 httpResponseCode 是 null', navigated.httpResponseCode, null);
-  assert('网页：事件的 target 是 webContents', navigated.target === contents, true);
-  assert('网页：别的事件不可取消', navigated.cancelable, false);
-  await waitFor(() => log.some((e) => e.type === 'page-title-updated'), 1000);
-  const titled = /** @type {WebContentsPageTitleUpdatedEvent | undefined} */ (first('page-title-updated'));
-  assert('网页：page-title-updated 带着标题', titled === undefined ? '没来' : titled.title, '甲');
-
-  // ===== Second page, back, forward, reload =====
-  const urlB = pageURL('乙');
-  await contents.loadURL(urlB);
-  assert('网页：第二页加载完', contents.getTitle(), '乙');
-  assert('网页：现在能后退', history.canGoBack(), true);
-  assert('网页：还不能前进', history.canGoForward(), false);
-  log.length = 0;
-  history.goBack();
-  await waitFor(() => contents.getTitle() === '甲' && !contents.isLoading(), 3000);
-  assert('网页：后退之后回到第一页', contents.getTitle(), '甲');
-  assert('网页：后退之后能前进', history.canGoForward(), true);
-  assert('网页：后退到头了，不能再退', history.canGoBack(), false);
-  assert('网页：不能后退时 goBack() 什么都不做', thrown(() => history.goBack()), '没抛');
-  history.goForward();
-  await waitFor(() => contents.getTitle() === '乙' && !contents.isLoading(), 3000);
-  assert('网页：前进之后是第二页', contents.getTitle(), '乙');
-  contents.reload();
-  await waitFor(() => log.filter((e) => e.type === 'did-stop-loading').length >= 3, 3000);
-  assert('网页：reload() 之后还是第二页', contents.getTitle(), '乙');
-  assert('网页：loadURL、后退、前进、reload() 都不派发 will-navigate',
-         log.some((e) => e.type === 'will-navigate'), false);
-
-  // ===== Load failures =====
-  assert('网页：地址没带协议，拒绝 TypeError', await outcome(contents.loadURL('example.com')), 'TypeError');
-  assert('网页：空地址，拒绝 TypeError', await outcome(contents.loadURL('')), 'TypeError');
-
-  log.length = 0;
-  /** @type {any} */
-  let failure = null;
-  try {
-    await contents.loadURL('https://nacre-does-not-exist.invalid/');
-  } catch (err) {
-    failure = err;
-  }
-  assert('网页：域名解析不了，拒绝成 DOMException NetworkError',
-         failure instanceof DOMException ? failure.name : String(failure), 'NetworkError');
-  const failed = /** @type {WebContentsDidFailLoadEvent | undefined} */ (first('did-fail-load'));
-  assert('网页：同时来一次 did-fail-load', log.filter((e) => e.type === 'did-fail-load').length, 1);
-  assert('网页：did-fail-load 是 WebContentsDidFailLoadEvent', failed instanceof WebContentsDidFailLoadEvent, true);
-  assert('网页：域名解析不了的 errorCode 是 ERROR_HOST_LOOKUP（-2）', failed === undefined ? '没来' : failed.errorCode, -2);
-  assert('网页：validatedURL 是失败的那个地址',
-         failed === undefined ? '没来' : failed.validatedURL, 'https://nacre-does-not-exist.invalid/');
-  assert('网页：isMainFrame 是 true', failed === undefined ? '没来' : failed.isMainFrame, true);
-  assert('网页：errorDescription 是字符串', typeof (failed === undefined ? null : failed.errorDescription), 'string');
-  assert('网页：拒绝的 cause 是 WebResourceError', failure && failure.cause ? failure.cause.name : '没有', 'WebResourceError');
-  assert('网页：cause.code 和 did-fail-load 的 errorCode 是同一个数',
-         failure && failure.cause && failed ? failure.cause.code === failed.errorCode : false, true);
-  assert('网页：失败也来 did-stop-loading', log.some((e) => e.type === 'did-stop-loading'), true);
-  assert('网页：失败不来 did-finish-load', log.some((e) => e.type === 'did-finish-load'), false);
-  console.log('  网页：加载失败之后 getURL() = ' + contents.getURL());
-
-  const firstLoad = contents.loadURL(pageURL('前一次'));
-  const secondLoad = contents.loadURL(pageURL('后一次'));
-  assert('网页：连着加载两次，前一次拒绝 AbortError', await outcome(firstLoad), 'AbortError');
-  assert('网页：连着加载两次，后一次兑现', await outcome(secondLoad), 'ok');
-  assert('网页：停在后一次那一页', contents.getTitle(), '后一次');
-
-  const endless = contents.loadURL(SERVER + '/endless');
-  await sleep(300);
-  contents.stop();
-  assert('网页：stop() 停掉的加载拒绝 AbortError', await outcome(endless), 'AbortError');
-
-  log.length = 0;
-  assert('网页：服务器回 404，加载本身算成功', await outcome(contents.loadURL(SERVER + '/status?code=404')), 'ok');
-  const http404 = /** @type {WebContentsDidNavigateEvent | undefined} */ (first('did-navigate'));
-  assert('网页：404 的状态码在 did-navigate 上', http404 === undefined ? '没来' : http404.httpResponseCode, 404);
-  log.length = 0;
-  await contents.loadURL(SERVER + '/ping');
-  const http200 = /** @type {WebContentsDidNavigateEvent | undefined} */ (first('did-navigate'));
-  assert('网页：200 的状态码系统不告诉，是 null', http200 === undefined ? '没来' : http200.httpResponseCode, null);
-
-  // ===== loadFile: a local page under the project's assets/ =====
-  log.length = 0;
-  const fileLoading = contents.loadFile('web/nav.html');
-  assert('网页：loadFile 返回 Promise，兑现 undefined', await fileLoading, undefined);
-  assert('网页：相对路径相对项目的 assets/', contents.getURL(), 'file:///android_asset/app/web/nav.html');
-  const local = /** @type {WebContentsDidNavigateEvent | undefined} */ (first('did-navigate'));
-  assert('网页：本地网页的 httpResponseCode 是 null', local === undefined ? '没来' : local.httpResponseCode, null);
-  assert('网页：子目录里的脚本执行了', contents.getTitle(), 'nav ran');
-  assert('网页：旁边的样式表生效了',
-         await contents.executeJavaScript('getComputedStyle(document.body).color'), 'rgb(1, 2, 3)');
-  await sleep(200);
-  assert('网页：上一级目录里的图片加载出来了',
-         await contents.executeJavaScript('document.getElementById("img").naturalWidth > 0'), true);
-  await contents.loadFile('web/nav.html', { query: { a: '1' }, hash: 'section' });
-  assert('网页：loadFile 带 query 和 hash', contents.getURL(), 'file:///android_asset/app/web/nav.html?a=1#section');
-  await contents.loadFile('web/nav.html', { search: 'b=2', query: { a: '1' } });
-  assert('网页：search 和 query 都给时 search 优先', contents.getURL(), 'file:///android_asset/app/web/nav.html?b=2');
-  assert('网页：没有这个本地文件，拒绝', await outcome(contents.loadFile('web/none.html')), 'NetworkError');
-
-  const fs = application.fileSystem;
-  const own = fs.files + '/acceptance-page.html';
-  await fs.writeText(own, '<!doctype html><title>own</title><body>own</body>');
-  await contents.loadFile(own);
-  assert('网页：绝对路径原样用（App 自己写的文件）', contents.getTitle(), 'own');
-  assert('网页：绝对路径的地址', contents.getURL(), 'file://' + own);
-  await fs.remove(own);
-
-  // ===== Changing only the part after #: a jump within the same page, no reload =====
-  // The system does not report the start of this navigation; without handling it the Promise would
-  // hang until the next load displaced it. As in Electron, the four load events are not dispatched
-  // either
-  await contents.loadFile('web/nav.html');
-  const plainURL = contents.getURL();
-  await contents.executeJavaScript('window.kept = 7; 0');
-  log.length = 0;
-  assert('网页：只改 #，loadURL 兑现', await within(contents.loadURL(plainURL + '#part'), 3000), 'ok');
-  assert('网页：只改 #，getURL() 带着新的 #', contents.getURL(), plainURL + '#part');
-  assert('网页：只改 #，网页没有重新加载', await contents.executeJavaScript('window.kept'), 7);
-  assert('网页：只改 #，网页里的 location.hash 变了', await contents.executeJavaScript('location.hash'), '#part');
-  assert('网页：只改 #，不派发加载的事件', loads(), '');
-  assert('网页：只改 #，兑现之后 isLoading() 是 false', contents.isLoading(), false);
-  assert('网页：再换一个 #，也兑现', await within(contents.loadURL(plainURL + '#other'), 3000), 'ok');
-  assert('网页：loadFile 只改 hash，也兑现', await within(contents.loadFile('web/nav.html', { hash: 'part' }), 3000), 'ok');
-  assert('网页：几次只改 # 之后，网页还是原来那一张', await contents.executeJavaScript('window.kept'), 7);
-  assert('网页：几次只改 # 都不派发加载的事件', loads(), '');
-
-  // ===== will-navigate =====
-  await contents.loadFile('web/nav.html');
-  log.length = 0;
-  /** @type {WebContentsWillNavigateEvent[]} */
-  const asked = [];
-  let block = true;
-  /** @param {Event} e */
-  const guard = (e) => {
-    asked.push(/** @type {WebContentsWillNavigateEvent} */ (e));
-    if (block) e.preventDefault();
-  };
-  contents.addEventListener('will-navigate', guard);
-
-  await contents.executeJavaScript('location.href = "next.html"; 0');
-  await sleep(500);
-  assert('网页：脚本改 location，派发一次 will-navigate', asked.length, 1);
-  const will = asked[0];
-  assert('网页：will-navigate 是 WebContentsWillNavigateEvent', will instanceof WebContentsWillNavigateEvent, true);
-  assert('网页：will-navigate 带着要去的地址', will ? will.url : '没来', 'file:///android_asset/app/web/next.html');
-  assert('网页：isMainFrame 是 true', will ? will.isMainFrame : '没来', true);
-  assert('网页：脚本跳转的 hasGesture 是 false', will ? will.hasGesture : '没来', false);
-  assert('网页：will-navigate 可以取消', will ? will.cancelable : '没来', true);
-  assert('网页：拦住之后 defaultPrevented 是 true', will ? will.defaultPrevented : '没来', true);
-  assert('网页：will-navigate 的 target 是 webContents', will ? will.target === contents : '没来', true);
-  assert('网页：拦住之后一个加载事件都没有', loads(), '');
-  assert('网页：拦住之后网页留在原地', contents.getTitle(), 'nav ran');
-  assert('网页：拦住之后 isLoading() 是 false', contents.isLoading(), false);
-
-  const askedFor = async (/** @type {string} */ code) => {
-    asked.length = 0;
-    log.length = 0;
-    await contents.executeJavaScript(code);
-    await sleep(500);
-    return asked.map((e) => e.url).join(' | ');
-  };
-  assert('网页：点链接，问一次，地址是链接的地址',
-         await askedFor('document.getElementById("next").click(); 0'), 'file:///android_asset/app/web/next.html');
-  assert('网页：提交表单（GET），问一次，地址带着表单的值',
-         await askedFor('document.getElementById("form").submit(); 0'), 'file:///android_asset/app/web/next.html?q=hi');
-  assert('网页：tel: 链接，地址原样给', await askedFor('document.getElementById("tel").click(); 0'), 'tel:10086');
-  assert('网页：tel: 链接拦住了，没有加载失败', log.some((e) => e.type === 'did-fail-load'), false);
-  assert('网页：自定义协议的链接，地址原样给',
-         await askedFor('document.getElementById("custom").click(); 0'), 'nacre-test://open?x=1');
-  assert('网页：只改 #，不问', await askedFor('document.getElementById("hash").click(); 0'), '');
-  assert('网页：只改 #，地址确实变了', contents.getURL(), 'file:///android_asset/app/web/nav.html#section');
-  assert('网页：<iframe> 里的跳转，不问',
-         await askedFor('document.getElementById("frame").contentWindow.location.href = "next.html"; 0'), '');
-  assert('网页：网页自己 location.reload()，也来问，地址是现在的地址',
-         await askedFor('location.reload(); 0'), 'file:///android_asset/app/web/nav.html#section');
-  await waitFor(() => !contents.isLoading(), 3000);
-
-  // Not blocked: the navigation happens as usual
-  block = false;
-  asked.length = 0;
-  log.length = 0;
-  await contents.executeJavaScript('location.href = "next.html"; 0');
-  await waitFor(() => contents.getTitle() === 'next' && !contents.isLoading(), 3000);
-  assert('网页：不拦，照样问一次', asked.length, 1);
-  assert('网页：不拦，defaultPrevented 是 false', asked.length > 0 ? asked[0].defaultPrevented : '没来', false);
-  assert('网页：不拦，跳转照常发生', contents.getTitle(), 'next');
-  assert('网页：网页自己 history.back()，系统不来问', await askedFor('history.back(); 0'), '');
-  await waitFor(() => contents.getTitle() === 'nav ran' && !contents.isLoading(), 3000);
-  assert('网页：history.back() 回到了上一页', contents.getTitle(), 'nav ran');
-
-  // A listener throws: the navigation happens as usual
-  contents.removeEventListener('will-navigate', guard);
-  const throwing = () => { throw new Error('监听器故意抛的'); };
-  contents.addEventListener('will-navigate', throwing);
-  await contents.executeJavaScript('location.href = "next.html"; 0');
-  await waitFor(() => contents.getTitle() === 'next' && !contents.isLoading(), 3000);
-  assert('网页：监听器抛了，跳转照常发生', contents.getTitle(), 'next');
-  contents.removeEventListener('will-navigate', throwing);
-
-  // Block it and call loadURL yourself: loadURL does not come back around to ask again
-  await contents.loadFile('web/nav.html');
-  asked.length = 0;
-  const redirect = (/** @type {Event} */ e) => {
-    asked.push(/** @type {WebContentsWillNavigateEvent} */ (e));
-    e.preventDefault();
-    contents.loadURL(pageURL('自己加载的'));
-  };
-  contents.addEventListener('will-navigate', redirect);
-  await contents.executeJavaScript('location.href = "next.html"; 0');
-  await waitFor(() => contents.getTitle() === '自己加载的' && !contents.isLoading(), 3000);
-  contents.removeEventListener('will-navigate', redirect);
-  // Wait for the page to come to a full stop: if another load event came while a later script runs,
-  // the pending result would be rejected as "the page changed"
-  await sleep(300);
-  assert('网页：拦住再自己 loadURL，只问了一次', asked.length, 1);
-  assert('网页：拦住再自己 loadURL，到了自己加载的那一页', contents.getTitle(), '自己加载的');
-
-  // Calling loadFile right after the page's own navigation was allowed, before the system says
-  // loading has started: what is awaited is this load finishing. The system's "loading started"
-  // comes over a hundred milliseconds late; otherwise the start and finish of the original
-  // navigation were taken for this one, loadFile fulfilled early, the scripts after it landed on
-  // the old page that was about to be replaced, the system never called back, and the acceptance
-  // run hung
-  await contents.loadFile('web/nav.html');
-  await sleep(300);
-  await contents.executeJavaScript('location.href = "next.html"; 0');
-  await contents.loadFile('web/nav.html');
-  assert('网页：跳转刚放行就 loadFile，等到的是 loadFile 的那一页', contents.getURL(),
-         'file:///android_asset/app/web/nav.html');
-  await sleep(500);
-  await waitFor(() => !contents.isLoading(), 3000);
-
-  // ===== executeJavaScript =====
-  const run = async (/** @type {string} */ code) => {
-    try {
-      return await contents.executeJavaScript(code);
-    } catch (err) {
-      return 'REJECTED ' + (err instanceof Error ? err.name + ': ' + err.message : String(err));
+/**
+ * @param {WebView} wv
+ * @param {() => void} trigger
+ * @param {number} [timeoutMs]
+ * @returns {Promise<string | null>}
+ */
+function waitPageFinished(wv, trigger, timeoutMs = 8000) {
+  return new Promise((resolve) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      wv.removeEventListener('pagefinished', onFinish);
+      resolve(null);
+    }, timeoutMs);
+    /** @param {WebViewPageEvent} e */
+    function onFinish(e) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      wv.removeEventListener('pagefinished', onFinish);
+      resolve(e.url);
     }
+    wv.addEventListener('pagefinished', onFinish);
+    trigger();
+  });
+}
+
+/** @param {import('../main.js').StepContext} ctx */
+export async function stepWebView(ctx) {
+  const { assert, activity } = ctx;
+  console.log('--- WebView (android.webkit) ---');
+  if (!activity) {
+    assert('有页面', false, true);
+    return;
+  }
+
+  // ===== Constructor & Static guards =====
+  assert('WebView 无参报错', thrown(() => new /** @type {any} */ (WebView)()), 'TypeError');
+  assert('WebView 错误参数报错', thrown(() => new /** @type {any} */ (WebView)('nope')), 'TypeError');
+  assert('WebSettings 不能直接 new', thrown(() => new /** @type {any} */ (WebSettings)()), 'TypeError');
+  assert('CookieManager 不能直接 new', thrown(() => new /** @type {any} */ (CookieManager)()), 'TypeError');
+  assert('WebStorage 不能直接 new', thrown(() => new /** @type {any} */ (WebStorage)()), 'TypeError');
+  assert('WebBackForwardList 不能直接 new', thrown(() => new /** @type {any} */ (WebBackForwardList)()), 'TypeError');
+  assert('WebHistoryItem 不能直接 new', thrown(() => new /** @type {any} */ (WebHistoryItem)()), 'TypeError');
+  assert('WebMessagePort 不能直接 new', thrown(() => new /** @type {any} */ (WebMessagePort)()), 'TypeError');
+
+  assert('WebMessage 无参报错', thrown(() => new /** @type {any} */ (WebMessage)()), 'TypeError');
+  assert('WebMessage 非数组 ports 报错', thrown(() => new /** @type {any} */ (WebMessage)('x', 'bad')), 'TypeError');
+  assert('WebMessage 非 port 元素报错', thrown(() => new /** @type {any} */ (WebMessage)('x', [123])), 'TypeError');
+  const wmDataOnly = new WebMessage('hello', null);
+  assert('WebMessage.data 保留', wmDataOnly.data, 'hello');
+  assert('WebMessage.ports 默认 null', wmDataOnly.ports, null);
+
+  const reqEv = new WebResourceRequestEvent('overrideurlloading', {
+    url: 'https://example.com/a',
+    method: 'POST',
+    isForMainFrame: true,
+    isRedirect: false,
+    hasGesture: true,
+    requestHeaders: { 'X-One': '1' },
+  });
+  assert('WebResourceRequestEvent.url', reqEv.url, 'https://example.com/a');
+  assert('WebResourceRequestEvent.method', reqEv.method, 'POST');
+  assert('WebResourceRequestEvent.requestHeaders', reqEv.requestHeaders['X-One'], '1');
+
+  const defaultUa = WebSettings.getDefaultUserAgent();
+  assert('WebSettings.getDefaultUserAgent 非空', typeof defaultUa === 'string' && defaultUa.length > 0, true);
+  const pkg = WebView.getCurrentWebViewPackage();
+  assert('WebView.getCurrentWebViewPackage 返回对象或 null', pkg === null || typeof pkg.packageName === 'string', true);
+  WebView.setWebContentsDebuggingEnabled(true);
+  WebView.setWebContentsDebuggingEnabled(false);
+
+  let certCleared = false;
+  WebView.clearClientCertPreferences(() => { certCleared = true; });
+  assert('clearClientCertPreferences 回调触发', await waitFor(() => certCleared, 3000), true);
+
+  // ===== Mount WebView + WebSettings =====
+  const container = new FrameLayout(activity);
+  const wv = new WebView(activity);
+  assert('WebView 继承 ViewGroup', wv instanceof ViewGroup, true);
+  assert('WebView 继承 View', wv instanceof View, true);
+
+  wv.layoutParams = new LayoutParams(-1, 600);
+  container.addView(wv);
+  activity.setContentView(container);
+
+  const settings = wv.settings;
+  assert('wv.settings 是 WebSettings', settings instanceof WebSettings, true);
+  assert('wv.settings 多次读取同实例', wv.settings === settings, true);
+
+  settings.javaScriptEnabled = true;
+  settings.domStorageEnabled = true;
+  settings.databaseEnabled = true;
+  settings.allowFileAccess = false;
+  settings.allowContentAccess = true;
+  settings.allowFileAccessFromFileURLs = false;
+  settings.allowUniversalAccessFromFileURLs = false;
+  settings.javaScriptCanOpenWindowsAutomatically = false;
+  settings.supportMultipleWindows = false;
+  settings.supportZoom = true;
+  settings.loadsImagesAutomatically = true;
+  settings.blockNetworkImage = false;
+  settings.blockNetworkLoads = false;
+  settings.mediaPlaybackRequiresUserGesture = false;
+  settings.useWideViewPort = true;
+  settings.loadWithOverviewMode = true;
+  settings.builtInZoomControls = true;
+  settings.displayZoomControls = false;
+  settings.safeBrowsingEnabled = true;
+  settings.offscreenPreRaster = true;
+
+  assert('javaScriptEnabled', settings.javaScriptEnabled, true);
+  assert('domStorageEnabled', settings.domStorageEnabled, true);
+  assert('databaseEnabled 是布尔', typeof settings.databaseEnabled, 'boolean');
+  assert('allowFileAccess', settings.allowFileAccess, false);
+  assert('allowContentAccess', settings.allowContentAccess, true);
+  assert('builtInZoomControls', settings.builtInZoomControls, true);
+  assert('displayZoomControls', settings.displayZoomControls, false);
+
+  if (Build.VERSION.SDK_INT >= 33) {
+    const prevDark = settings.algorithmicDarkeningAllowed;
+    settings.algorithmicDarkeningAllowed = !prevDark;
+    assert('algorithmicDarkeningAllowed 可写', settings.algorithmicDarkeningAllowed, !prevDark);
+    settings.algorithmicDarkeningAllowed = prevDark;
+  }
+
+  settings.defaultFontSize = 18;
+  settings.defaultFixedFontSize = 15;
+  settings.minimumFontSize = 10;
+  settings.minimumLogicalFontSize = 10;
+  settings.textZoom = 110;
+  settings.defaultTextEncodingName = 'utf-8';
+  settings.userAgentString = defaultUa + ' NacreTest/1';
+  assert('defaultFontSize', settings.defaultFontSize, 18);
+  assert('defaultFixedFontSize', settings.defaultFixedFontSize, 15);
+  assert('minimumFontSize', settings.minimumFontSize, 10);
+  assert('minimumLogicalFontSize', settings.minimumLogicalFontSize, 10);
+  assert('textZoom', settings.textZoom, 110);
+  assert('userAgentString 包含 NacreTest/1', settings.userAgentString.includes('NacreTest/1'), true);
+
+  settings.cacheMode = 'noCache';
+  assert('cacheMode 设置生效', settings.cacheMode, 'noCache');
+  const cacheWarn = warnings(() => { /** @type {any} */ (settings).cacheMode = 'bogusCache'; });
+  assert('cacheMode 非法值告警', cacheWarn.includes('[Nacre]'), true);
+  assert('cacheMode 非法值被忽略', settings.cacheMode, 'noCache');
+
+  settings.mixedContentMode = 'compatibilityMode';
+  assert('mixedContentMode 设置生效', settings.mixedContentMode, 'compatibilityMode');
+  const mixedWarn = warnings(() => { /** @type {any} */ (settings).mixedContentMode = 'bogusMixed'; });
+  assert('mixedContentMode 非法值告警', mixedWarn.includes('[Nacre]'), true);
+  assert('mixedContentMode 非法值被忽略', settings.mixedContentMode, 'compatibilityMode');
+
+  // ===== loadDataWithBaseURL, Events, evaluateJavascript =====
+  /** @type {WebViewPageEvent[]} */
+  const startedEvents = [];
+  /** @type {WebViewPageEvent[]} */
+  const commitEvents = [];
+  /** @type {WebViewTitleEvent[]} */
+  const titleEvents = [];
+  /** @type {WebViewProgressEvent[]} */
+  const progressEvents = [];
+  /** @type {WebViewConsoleMessageEvent[]} */
+  const consoleEvents = [];
+
+  const onStarted = (/** @type {WebViewPageEvent} */ e) => startedEvents.push(e);
+  const onCommit = (/** @type {WebViewPageEvent} */ e) => commitEvents.push(e);
+  const onTitle = (/** @type {WebViewTitleEvent} */ e) => titleEvents.push(e);
+  const onProgress = (/** @type {WebViewProgressEvent} */ e) => progressEvents.push(e);
+  const onConsole = (/** @type {WebViewConsoleMessageEvent} */ e) => consoleEvents.push(e);
+
+  wv.addEventListener('pagestarted', onStarted);
+  wv.addEventListener('pagecommitvisible', onCommit);
+  wv.addEventListener('receivedtitle', onTitle);
+  wv.addEventListener('progresschanged', onProgress);
+  wv.addEventListener('consolemessage', onConsole);
+
+  const page1Html = [
+    '<!doctype html><html><head><meta charset="utf-8"><title>测试标题 One</title></head>',
+    '<body><h1 id="h">你好 WebView</h1>',
+    '<a id="navLink" href="' + TEST_SERVER_ORIGIN + '/ping">go</a>',
+    '<script>',
+    'console.log("hello wv console");',
+    'localStorage.setItem("wv_key", "wv_val");',
+    'window.__sum = function(a, b) { return a + b; };',
+    'window.addEventListener("message", function(ev) {',
+    '  var port = ev.ports && ev.ports[0];',
+    '  if (!port) return;',
+    '  port.onmessage = function(m) { port.postMessage("pong:" + m.data); };',
+    '  port.postMessage("ready");',
+    '});',
+    '</script></body></html>',
+  ].join('');
+
+  const page1Url = await waitPageFinished(wv, () => {
+    wv.loadDataWithBaseURL(TEST_SERVER_ORIGIN + '/', page1Html, 'text/html', 'utf-8', TEST_SERVER_ORIGIN + '/base1');
+  });
+
+  assert('loadDataWithBaseURL pagefinished 触发', typeof page1Url === 'string' && page1Url.length > 0, true);
+  assert('pagestarted 触发且是 WebViewPageEvent', startedEvents.some((e) => e instanceof WebViewPageEvent), true);
+  assert('pagecommitvisible 触发且是 WebViewPageEvent', await waitFor(() => commitEvents.some((e) => e instanceof WebViewPageEvent), 4000), true);
+  assert('receivedtitle 触发且带中文标题', titleEvents.some((e) => e instanceof WebViewTitleEvent && e.title === '测试标题 One'), true);
+  assert('progresschanged 到达 100', progressEvents.some((e) => e instanceof WebViewProgressEvent && e.progress === 100), true);
+  assert('consolemessage 捕获 console.log', consoleEvents.some((e) => e instanceof WebViewConsoleMessageEvent && e.message.includes('hello wv console') && e.messageLevel === 'log'), true);
+  assert('wv.title 读取中文', wv.title, '测试标题 One');
+  assert('wv.progress 为 100', wv.progress, 100);
+  assert('wv.contentHeight 非负', wv.contentHeight >= 0, true);
+  assert('evaluateJavascript 数值计算', await evalJs(wv, 'window.__sum(20, 22)'), '42');
+  assert('evaluateJavascript 中文返回', await evalJs(wv, 'document.title'), '"测试标题 One"');
+  wv.evaluateJavascript('void 0');
+
+  // ===== WebMessage & WebMessagePort two-way communication =====
+  const [port1, port2] = wv.createWebMessageChannel();
+  assert('createWebMessageChannel 返回 WebMessagePort', port1 instanceof WebMessagePort && port2 instanceof WebMessagePort, true);
+  assert('port.postMessage 参数校验', thrown(() => port1.postMessage(/** @type {any} */ ('raw'))), 'TypeError');
+  assert('wv.postWebMessage 参数校验', thrown(() => wv.postWebMessage(/** @type {any} */ ('raw'), '*')), 'TypeError');
+
+  /** @type {(string | null)[]} */
+  const portReplies = [];
+  port1.addEventListener('message', (e) => {
+    assert('WebMessageEvent 类型', e instanceof WebMessageEvent, true);
+    portReplies.push(e.data);
+  });
+
+  wv.postWebMessage(new WebMessage('init', [port2]), TEST_SERVER_ORIGIN);
+  assert('收到页面 ready 消息', await waitFor(() => portReplies.includes('ready'), 4000), true);
+  port1.postMessage(new WebMessage('ping-中文'));
+  assert('端口双向通信收到 pong:ping-中文', await waitFor(() => portReplies.includes('pong:ping-中文'), 4000), true);
+  port1.close();
+
+  // ===== cancelable overrideurlloading =====
+  /** @type {WebResourceRequestEvent[]} */
+  const overrideEvents = [];
+  const onOverride = (/** @type {WebResourceRequestEvent} */ e) => {
+    overrideEvents.push(e);
+    e.preventDefault();
   };
-  assert('网页：执行脚本，数', await run('6 * 7'), 42);
-  assert('网页：执行脚本，字符串', await run('"a" + "b"'), 'ab');
-  assert('网页：执行脚本，布尔', await run('1 < 2'), true);
-  assert('网页：执行脚本，null', await run('null'), null);
-  assert('网页：执行脚本，undefined', await run('undefined'), undefined);
-  assert('网页：执行脚本，数组', JSON.stringify(await run('[1, "a", null]')), '[1,"a",null]');
-  assert('网页：执行脚本，对象（undefined 的成员没有了）',
-         JSON.stringify(await run('({ a: 1, b: undefined, c: "x" })')), '{"a":1,"c":"x"}');
-  assert('网页：执行脚本，对象的成员顺序和网页里一样',
-         Object.keys(await run('({ z: 1, a: 2, m: 3 })')).join(','), 'z,a,m');
-  assert('网页：执行脚本，Map 带回来是空对象', JSON.stringify(await run('new Map([[1, 2]])')), '{}');
-  assert('网页：执行脚本，日期变成字符串', await run('new Date(0)'), '1970-01-01T00:00:00.000Z');
-  assert('网页：执行脚本，NaN 变成 null', await run('NaN'), null);
-  assert('网页：执行脚本，结果是 Promise 就等它', await run('Promise.resolve(42)'), 42);
-  assert('网页：执行脚本，结尾带分号也算表达式', await run('Promise.resolve(43);'), 43);
-  assert('网页：执行脚本，过一会儿才兑现的 Promise',
-         await run('new Promise((r) => setTimeout(() => r("late"), 300))'), 'late');
-  assert('网页：执行脚本，表达式里可以写 await', await run('await Promise.resolve(5)'), 5);
-  assert('网页：执行脚本，结尾有行注释', await run('1 + 2 // 注释'), 3);
-  assert('网页：执行脚本，被拒绝的 Promise，这边也拒绝',
-         await run('Promise.reject(new Error("no"))'), 'REJECTED Error: Error: no');
-  assert('网页：执行脚本，多条语句取最后的值', await run('var a = 1; a + 1'), 2);
-  assert('网页：执行脚本，函数声明进了网页的全局',
-         (await run('function declared() { return 9; }')) === undefined && await run('declared()'), 9);
-  assert('网页：执行脚本，网页里抛了就拒绝，带着原文', await run('throw new Error("boom")'), 'REJECTED Error: Error: boom');
-  assert('网页：执行脚本，语法错也拒绝',
-         String(await run('this is not (javascript')).startsWith('REJECTED Error: SyntaxError'), true);
-  assert('网页：执行脚本，结果是函数，带不回来',
-         String(await run('(function () {})')).startsWith('REJECTED TypeError: executeJavaScript'), true);
-  assert('网页：执行脚本，结果是 DOM 节点，带不回来',
-         String(await run('document.body')).startsWith('REJECTED TypeError: executeJavaScript'), true);
-  assert('网页：执行脚本，多条语句的结果是 Promise，不等，带不回来',
-         String(await run('var p = Promise.resolve(1); p')).startsWith('REJECTED TypeError: executeJavaScript'), true);
-  assert('网页：执行脚本，改了网页', await run('document.title = "改过"; 5'), 5);
-  await waitFor(() => contents.getTitle() === '改过', 1000);
-  assert('网页：执行脚本，网页确实被改了', contents.getTitle(), '改过');
-  const pending = contents.executeJavaScript('new Promise(() => {})');
-  await sleep(100);
-  await contents.loadURL(pageURL('换了'));
-  assert('网页：等着的 Promise 网页换了，拒绝 AbortError', await outcome(pending), 'AbortError');
+  wv.addEventListener('overrideurlloading', onOverride);
+  await evalJs(wv, 'document.getElementById("navLink").click()');
+  assert('overrideurlloading 拦截触发', await waitFor(() => overrideEvents.some((e) => e.url.includes('/ping')), 4000), true);
+  const blockedEv = overrideEvents.find((e) => e.url.includes('/ping'));
+  assert('overrideurlloading 是 WebResourceRequestEvent 且可取消', blockedEv instanceof WebResourceRequestEvent && blockedEv.cancelable, true);
+  await sleep(150);
+  assert('preventDefault 后页面未跳转到 /ping', !(wv.url || '').includes('/ping'), true);
+  wv.removeEventListener('overrideurlloading', onOverride);
 
-  // ===== console-message =====
-  /** @type {WebContentsConsoleMessageEvent[]} */
-  const messages = [];
-  const onMessage = (/** @type {Event} */ e) => { messages.push(/** @type {WebContentsConsoleMessageEvent} */ (e)); };
-  contents.addEventListener('console-message', onMessage);
-  await contents.executeJavaScript('console.log("你好", 1); console.warn("w"); console.error("e"); console.debug("d"); 0');
-  await waitFor(() => messages.length >= 4, 2000);
-  // The system reports console.debug as an ordinary log (measured), so it is 'info'
-  assert('网页：console 的四个级别',
-         messages.map((m) => m.level + ':' + m.message).join(' | '), 'info:你好 1 | warning:w | error:e | info:d');
-  const message = messages[0];
-  assert('网页：console-message 是 WebContentsConsoleMessageEvent',
-         message instanceof WebContentsConsoleMessageEvent, true);
-  assert('网页：lineNumber 是数', typeof (message ? message.lineNumber : null), 'number');
-  assert('网页：sourceId 是字符串', typeof (message ? message.sourceId : null), 'string');
-  messages.length = 0;
-  await contents.executeJavaScript('setTimeout(() => { throw new Error("没接住"); }); 0');
-  await waitFor(() => messages.length >= 1, 2000);
-  assert('网页：网页里没接住的异常，level 是 error',
-         messages.length > 0 ? messages[0].level + ':' + messages[0].message.includes('没接住') : '没来', 'error:true');
-  contents.removeEventListener('console-message', onMessage);
+  // ===== loadUrl + headers, postUrl, history, zoom, find =====
+  assert('loadUrl 无参报错', thrown(() => /** @type {any} */ (wv).loadUrl()), 'TypeError');
+  assert('loadUrl 非字符串 header 值报错', thrown(() => wv.loadUrl(TEST_SERVER_ORIGIN + '/echo', /** @type {any} */ ({ 'X-Bad': 1 }))), 'TypeError');
 
-  // ===== close() =====
-  let destroyed = 0;
-  contents.addEventListener('destroyed', () => { destroyed++; });
-  // close() while a multi-statement script has not returned yet: the system never calls back, so
-  // without handling it the Promise would never settle
-  const unfinished = contents.executeJavaScript('var a = 1; a + 1');
-  contents.close();
-  assert('网页：多条语句的脚本还没回来就 close()，拒绝成 AbortError', await within(unfinished, 3000), 'AbortError');
-  await sleep(100);
-  assert('网页：close() 之后 isDestroyed() 是 true', contents.isDestroyed(), true);
-  assert('网页：close() 派发一次 destroyed', destroyed, 1);
-  const gone = (/** @type {string} */ what) =>
-    "InvalidStateError: Failed to execute '" + what + "' on 'WebContents': the web contents is destroyed";
-  assert('网页：销毁之后 loadURL 当场抛', thrown(() => contents.loadURL(pageURL('x'))), gone('loadURL'));
-  assert('网页：销毁之后 getURL 当场抛', thrown(() => contents.getURL()), gone('getURL'));
-  assert('网页：销毁之后 goBack 当场抛', thrown(() => history.goBack()), gone('goBack'));
-  assert('网页：再 close() 一次什么都不做', thrown(() => contents.close()), '没抛');
-  await sleep(100);
-  assert('网页：再 close() 不再派发 destroyed', destroyed, 1);
-  assert('网页：WebView 本身还在视图树里', web.parent === screen, true);
+  const echoFinish = await waitPageFinished(wv, () => {
+    wv.loadUrl(TEST_SERVER_ORIGIN + '/echo', { 'X-Nacre-Web': 'echo-header' });
+  });
+  assert('loadUrl /echo 加载完成', typeof echoFinish === 'string' && echoFinish.includes('/echo'), true);
+  const echoJsonRaw = await evalJs(wv, 'document.body.innerText');
+  const echoParsed = JSON.parse(JSON.parse(echoJsonRaw));
+  assert('loadUrl 自定义请求头送达服务端', echoParsed.headers['x-nacre-web'], 'echo-header');
+  assert('loadUrl 自定义 User-Agent 送达服务端', String(echoParsed.headers['user-agent'] || '').includes('NacreTest/1'), true);
 
-  activity.contentView = null;
+  assert('postUrl 错误体类型报错', thrown(() => wv.postUrl(TEST_SERVER_ORIGIN + '/echo', /** @type {any} */ ('bad'))), 'TypeError');
+  const postBytes = new TextEncoder().encode('k=v_post');
+  const postFinish = await waitPageFinished(wv, () => {
+    wv.postUrl(TEST_SERVER_ORIGIN + '/echo', postBytes);
+  });
+  assert('postUrl /echo 加载完成', typeof postFinish === 'string' && postFinish.includes('/echo'), true);
+  const postParsed = JSON.parse(JSON.parse(await evalJs(wv, 'document.body.innerText')));
+  assert('postUrl 发送 POST 与载荷', postParsed.method === 'POST' && postParsed.body === 'k=v_post', true);
+
+  const bf = wv.copyBackForwardList();
+  assert('copyBackForwardList 是 WebBackForwardList', bf instanceof WebBackForwardList, true);
+  assert('history size >= 2', bf.size >= 2, true);
+  assert('history currentItem 是 WebHistoryItem', bf.currentItem instanceof WebHistoryItem, true);
+  assert('history item[0] 是 WebHistoryItem', bf.getItemAtIndex(0) instanceof WebHistoryItem, true);
+  assert('history item 越界返回 null', bf.getItemAtIndex(999), null);
+  assert('canGoBack 为 true', wv.canGoBack(), true);
+  assert('canGoBackOrForward(-1) 为 true', wv.canGoBackOrForward(-1), true);
+
+  const backFinish = await waitPageFinished(wv, () => { wv.goBack(); });
+  assert('goBack 后可 goForward', backFinish !== null && wv.canGoForward(), true);
+  await waitPageFinished(wv, () => { wv.goForward(); });
+  await waitPageFinished(wv, () => { wv.reload(); });
+  wv.stopLoading();
+
+  wv.findAllAsync('POST');
+  wv.findNext(true);
+  wv.clearMatches();
+  wv.pageUp(false);
+  wv.pageDown(false);
+  wv.flingScroll(0, 10);
+  wv.zoomIn();
+  wv.zoomOut();
+  wv.zoomBy(1.1);
+  wv.onPause();
+  wv.onResume();
+  wv.pauseTimers();
+  wv.resumeTimers();
+
+  // ===== receivedhttperror & receivederror =====
+  /** @type {WebViewHttpErrorEvent[]} */
+  const httpErrors = [];
+  wv.addEventListener('receivedhttperror', (e) => httpErrors.push(e));
+  await waitPageFinished(wv, () => {
+    wv.loadUrl(TEST_SERVER_ORIGIN + '/status?code=404');
+  });
+  assert('receivedhttperror 捕获 404', await waitFor(() => httpErrors.some((e) => e instanceof WebViewHttpErrorEvent && e.statusCode === 404), 4000), true);
+
+  /** @type {WebViewErrorEvent[]} */
+  const netErrors = [];
+  wv.addEventListener('receivederror', (e) => netErrors.push(e));
+  await waitPageFinished(wv, () => {
+    wv.loadUrl('http://127.0.0.1:1/unreachable');
+  });
+  assert('receivederror 捕获网络失败', await waitFor(() => netErrors.some((e) => e instanceof WebViewErrorEvent && e.errorCode < 0), 4000), true);
+
+  // loadData sanity
+  const dataUrl = await waitPageFinished(wv, () => {
+    wv.loadData('<html><body><p>loadData-ok</p></body></html>', 'text/html', 'utf-8');
+  });
+  assert('loadData 完成', typeof dataUrl === 'string', true);
+
+  // ===== CookieManager & WebStorage =====
+  const cm = CookieManager.getInstance();
+  assert('CookieManager.getInstance 类型', cm instanceof CookieManager, true);
+  cm.setAcceptCookie(true);
+  assert('acceptCookie', cm.acceptCookie(), true);
+  cm.setAcceptThirdPartyCookies(wv, true);
+  assert('acceptThirdPartyCookies', cm.acceptThirdPartyCookies(wv), true);
+
+  let setCookieOk = false;
+  let setCookieDone = false;
+  cm.setCookie(TEST_SERVER_ORIGIN, 'nacre_test=ok_1; Path=/', (accepted) => {
+    setCookieOk = accepted;
+    setCookieDone = true;
+  });
+  assert('CookieManager.setCookie 回调完成', await waitFor(() => setCookieDone, 3000) && setCookieOk, true);
+  cm.flush();
+  const cookieHeader = cm.getCookie(TEST_SERVER_ORIGIN);
+  assert('CookieManager.getCookie 读回 cookie', typeof cookieHeader === 'string' && cookieHeader.includes('nacre_test=ok_1'), true);
+  assert('CookieManager.hasCookies', cm.hasCookies(), true);
+
+  let removedAllDone = false;
+  cm.removeSessionCookies(null);
+  cm.removeAllCookies(() => { removedAllDone = true; });
+  assert('CookieManager.removeAllCookies 回调完成', await waitFor(() => removedAllDone, 3000), true);
+
+  const ws = WebStorage.getInstance();
+  assert('WebStorage.getInstance 类型', ws instanceof WebStorage, true);
+  /** @type {Record<string, WebStorageOrigin> | null} */
+  let origins = null;
+  ws.getOrigins((map) => { origins = map; });
+  assert('WebStorage.getOrigins 回调完成', await waitFor(() => origins !== null, 3000) && typeof origins === 'object', true);
+  let quotaDone = false;
+  let usageDone = false;
+  ws.getQuotaForOrigin(TEST_SERVER_ORIGIN, () => { quotaDone = true; });
+  ws.getUsageForOrigin(TEST_SERVER_ORIGIN, () => { usageDone = true; });
+  assert('WebStorage getQuota/getUsage 回调完成', await waitFor(() => quotaDone && usageDone, 3000), true);
+  ws.deleteOrigin(TEST_SERVER_ORIGIN);
+  ws.deleteAllData();
+
+  wv.clearFormData();
+  wv.clearHistory();
+  wv.clearCache(false);
+  wv.clearSslPreferences();
+
+  wv.removeEventListener('pagestarted', onStarted);
+  wv.removeEventListener('pagecommitvisible', onCommit);
+  wv.removeEventListener('receivedtitle', onTitle);
+  wv.removeEventListener('progresschanged', onProgress);
+  wv.removeEventListener('consolemessage', onConsole);
+
+  wv.destroy();
+  wv.destroy();
+  activity.setContentView(new View(activity));
 }

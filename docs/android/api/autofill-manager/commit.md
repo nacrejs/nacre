@@ -41,17 +41,17 @@ commit()
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const form = new LinearLayout();
+  const form = new LinearLayout(activity);
   form.orientation = 'vertical';
 
-  const account = new EditText();
+  const account = new EditText(activity);
   account.autofillHints = ['username'];
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
-  password.imeAction = 'done';
+  password.imeOptions = EditorInfo.IME_ACTION_DONE;
 
-  password.addEventListener('imeaction', async () => {
+  password.addEventListener('editoraction', async () => {
     const response = await fetch('https://example.com/login', {
       method: 'POST',
       body: JSON.stringify({ account: account.text, password: password.text }),
@@ -61,7 +61,7 @@ application.addEventListener('activitycreate', (e) => {
 
   form.addView(account);
   form.addView(password);
-  activity.contentView = form;
+  activity.setContentView(form);
 });
 ```
 
@@ -74,5 +74,5 @@ application.addEventListener('activitycreate', (e) => {
 ## 参见
 
 - [`cancel()`](cancel.md)：结束这次填写，不保存
-- [`autofillHints`](../view/autofillhints.md)：告诉服务每个输入框该填什么
+- [`autofillHints`](../view.md)：告诉服务每个输入框该填什么
 - [`AutofillManager`](../autofill-manager.md#一次填写什么时候结束)：一次填写什么时候结束

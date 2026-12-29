@@ -23,15 +23,11 @@ start()
 
 ### 异常
 
-`ValueAnimator` 不抛。`ObjectAnimator` 在下面两种情况下抛：
+`ValueAnimator` 不抛。`ObjectAnimator` 在目标视图未挂载到窗口时抛：
 
 **`DOMException`**（`InvalidStateError`）
 
-- 目标视图（[`target`](../object-animator/target.md)）是自由的，不在任何页面上：`Failed to execute 'start': the view is not attached to an activity`。
-
-**`RangeError`**
-
-- [`values`](../object-animator/values.md) 超出了目标属性的范围，比如 `alpha` 的值不在 0 到 1 之间：`start: expected a number between 0 and 1, got 2`。
+- 目标视图（[`target`](../object-animator/target.md)）未挂载到窗口：`Failed to execute 'start' on 'ObjectAnimator': target View is not attached to a window`。
 
 抛了之后动画没有开始，`isStarted` 还是 `false`。
 
@@ -40,7 +36,7 @@ start()
 - 先等 [`startDelay`](../value-animator/startdelay.md) 毫秒，再从 [`values`](../value-animator/values.md) 的第一个值播到最后一个值，用 [`duration`](../value-animator/duration.md) 毫秒。
 - 调完 `start()`，[`isStarted`](../value-animator/isstarted.md) 马上是 `true`。`start` 事件稍后才派发，不在这一行里当场派发。
 - 播完一次之后可以再调 `start()` 播第二次。两次之间改过的设置（`values`、`duration` 等）在下一次播放时生效。
-- [`application.animatorDurationScale`](../application/animatordurationscale.md) 是 0 时，动画一开始就结束，马上派发 `end`。
+- [`application.animatorDurationScale`](../application.md#实例属性) 是 0 时，动画一开始就结束，马上派发 `end`。
 
 ## 示例
 

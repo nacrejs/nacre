@@ -21,8 +21,8 @@ native: "android.animation.ValueAnimator#setRepeatCount"
 
 ### 写错时
 
-- 负数：抛 `RangeError`：`repeatCount: expected a number not less than 0, got -1`。
-- 转不成数（`'infinite'`、`NaN`）：抛 `TypeError`，比如 `repeatCount: expected a number, got "infinite"`。无限次写 `Infinity`。
+- 负数：抛 `RangeError`：`repeatCount: expected a non-negative integer or Infinity`。
+- 转不成数（`'infinite'`、`NaN`）：抛 `TypeError`：`repeatCount: expected a non-negative integer or Infinity`。无限次写 `Infinity`。
 - 抛了之后值不变。
 
 ## 示例

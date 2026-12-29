@@ -1,15 +1,15 @@
 # 跟着键盘移动界面
 
-输入框拿到焦点时，键盘从屏幕底部弹出来，盖住页面下面的一部分。这一篇讲怎么让输入框和它旁边的按钮不被挡住：系统默认怎么做，怎么换成自己移动内容，怎么一帧一帧地跟着键盘的动画走，以及几种没有动画的变化。涉及 [`Activity`](../api/activity.md) 的 [`softInputAdjust`](../api/activity/softinputadjust.md)、[`windowInsets`](../api/activity/windowinsets.md) 和键盘动画的四个事件。
+输入框拿到焦点时，键盘从屏幕底部弹出来，盖住页面下面的一部分。这一篇讲怎么让输入框和它旁边的按钮不被挡住：怎么设置 `softInputAdjust`，怎么一帧一帧地跟着键盘动画走，以及没有动画时的 `insetschange` 更新。涉及 [`Activity`](../api/activity.md) 的 `softInputAdjust` 和四个键盘动画事件，以及 [`View`](../api/view.md) 的 `insetschange` 和 `rootWindowInsets`。
 
-键盘占的地方用窗口边衬表示。窗口边衬是窗口四条边上被系统的东西占掉的宽度，单位是 dp：状态栏占顶边，导航条占底边，键盘也占底边。键盘占的那份在 `activity.windowInsets.ime` 里，键盘收起时四条边都是 0。状态栏和导航条怎么处理见[避开系统栏和刘海](window-insets.md)。
+键盘占用的边衬可通过 `WindowInsets.getInsets(WindowInsetsType.ime())` 读取，单位是**原生物理像素（`px`）**；键盘收起时四条边都是 `0`。状态栏和导航条的处理见[避开系统栏和刘海](window-insets.md)。
 
 ## 推荐的做法
 
-- **写 `activity.softInputAdjust = 'resize'`，自己移动内容。** 系统默认把整个页面往上推，只推到光标那一行露出来，输入框的下半截和下面的按钮还压在键盘底下。
-- **跟着动画逐帧移动。** 监听 `windowinsetsanimationprogress`，每一帧的键盘高度从事件的 `windowInsets` 读，不读 `activity.windowInsets`。
-- **没有动画的变化照 `windowinsetschange` 移动。** 切到表情面板这类变化，系统不放动画，只派发 `windowinsetschange`。动画进行中（`windowinsetsanimationprepare` 到 `windowinsetsanimationend` 之间）不照它移动。
-- **`windowinsetsanimationend` 之后再读一次 `activity.windowInsets`。** 用返回手势收起键盘、划到一半放弃时，`end` 之后键盘又回来了。
+- **写 `activity.softInputAdjust = 'resize'`，自己移动内容。** 这样系统不会整页顶推，界面可按原生 `px` 精确移动或调整内边距。
+- **跟着动画逐帧移动。** 监听 `Activity` 的 `windowinsetsanimationprogress`，每一帧的键盘高度从 `ev.windowInsets` 读取。
+- **没有动画的变化照 `View` 的 `insetschange` 移动。** 动画进行中（`windowinsetsanimationprepare` 到 `windowinsetsanimationend` 之间）忽略 `insetschange`，避免提前跳到终点。
+- **`windowinsetsanimationend` 之后再读一次 `root.rootWindowInsets`。** 交互手势收起键盘若中途取消，键盘回到展开高度，需要按结束后的实际边衬对齐。
 
 ## 第一个例子
 
@@ -18,35 +18,35 @@
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  // 1. 系统不推页面，由下面的代码移动输入栏
+  const dp = (n) => Math.round(n * activity.density);
+
+  // 1. 由 JS 自己根据边衬移动输入栏
   activity.softInputAdjust = 'resize';
 
-  const root = new LinearLayout();
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
 
-  const messages = new TextView();
+  const messages = new TextView(activity);
   messages.text = '这里是聊天记录';
-  messages.paddingStart = 16;
-  messages.layout = { width: 'matchParent', height: 0, weight: 1 };
+  messages.setPadding(dp(16), 0, dp(16), 0);
 
-  const bar = new EditText();
+  const bar = new EditText(activity);
   bar.hint = '说点什么';
-  bar.isMultiline = false;
-  bar.background = new ColorDrawable('#f2f3f5');
-  bar.paddingStart = 16;
-  bar.paddingEnd = 16;
-  bar.layout = { width: 'matchParent', height: 56 };
+  bar.setSingleLine(true);
+  bar.background = new ColorDrawable(Color.parseColor('#FFF2F3F5'));
+  bar.setPadding(dp(16), 0, dp(16), 0);
 
-  root.addView(messages);
-  root.addView(bar);
-  activity.contentView = root;
+  root.addView(messages, new LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+  root.addView(bar, new LinearLayoutParams(LayoutParams.MATCH_PARENT, dp(56)));
+  activity.setContentView(root);
 
-  // 2. 按窗口边衬摆放：避开状态栏和导航条；键盘比导航条高出多少，输入栏往上挪多少
+  // 2. 按窗口边衬（原生 px）摆放：键盘比导航条高出多少，输入栏往上挪多少
   /** @param {WindowInsets} insets */
   function place(insets) {
-    root.paddingTop = insets.systemBars.top;
-    root.paddingBottom = insets.systemBars.bottom;
-    bar.translationY = -Math.max(0, insets.ime.bottom - insets.systemBars.bottom);
+    const bars = insets.getInsets(WindowInsetsType.systemBars());
+    const ime = insets.getInsets(WindowInsetsType.ime());
+    root.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+    bar.translationY = -Math.max(0, ime.bottom - bars.bottom);
   }
 
   // 3. 键盘动画进行中时，由每一帧的事件来摆放
@@ -59,158 +59,89 @@ application.addEventListener('activitycreate', (e) => {
   });
   activity.addEventListener('windowinsetsanimationend', () => {
     animating = false;
-    const insets = activity.windowInsets;
-    if (insets !== null) place(insets);
+    if (root.rootWindowInsets !== null) place(root.rootWindowInsets);
   });
 
   // 4. 没有动画的变化：页面刚显示、切到表情面板
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null || animating) return;
-    place(insets);
+  root.addEventListener('insetschange', (ev) => {
+    if (!animating) place(ev.insets);
   });
 });
 ```
 
 **效果**
 
-- 页面上面是消息，最下面是一条浅灰色的输入栏，在导航条上面。
-- 点输入栏，键盘从底部弹出来，输入栏跟着键盘往上移，每一帧都贴在键盘上面。
+- 点输入栏，键盘从底部弹出来，输入栏跟着键盘一帧一帧往上移，贴在键盘上方。
 - 键盘收起时，输入栏跟着回到底部。
-- 切到表情面板、键盘变高时，输入栏移到新的高度。
+- 如果希望消息区高度随键盘压缩而非被输入栏遮挡，可在 `place()` 中改写 `root.setPadding(bars.left, bars.top, bars.right, Math.max(ime.bottom, bars.bottom))` 并保持 `bar.translationY = 0`。
 
-在 Pixel 6（Android 17）上实测（`softInputAdjust` 是 `'resize'`，在 `windowinsetsanimationprogress` 里把最下面的输入栏往上挪 `ime.bottom - systemBars.bottom`）：键盘弹出、收起的每一帧，输入栏的下沿和键盘的上沿相差不到 1 像素。
+## `softInputAdjust` 模式
 
-四个要点：
+`activity.softInputAdjust` 决定键盘弹出时窗口的行为：
 
-- `softInputAdjust` 写成 `'resize'` 之后，系统不推页面，页面的大小也不变，只有窗口边衬变了。内容要靠代码移动。
-- 每一帧的事件是当场派发的，监听器里改的属性和键盘这一帧画在一起。
-- 这里用 [`translationY`](../api/view/translationy.md) 移动输入栏：只挪画出来的位置，不重新排版。输入栏往上挪了之后，会盖住消息区的最下面一段。要让消息区跟着变矮、最后一条消息露出来，改 `root.paddingBottom` 而不是 `translationY`，`place()` 里写成 `root.paddingBottom = Math.max(insets.ime.bottom, insets.systemBars.bottom)`。这种写法每一帧都重新排版。
-- 页面刚显示时没有键盘动画，第一次摆放来自 `windowinsetschange`。
-
-## 系统默认怎么做
-
-`softInputAdjust` 决定键盘弹出时系统推不推页面：
-
-| 取值 | 系统做什么 |
+| 取值 | 作用 |
 | --- | --- |
-| `'unspecified'` | 默认值。系统自己选：页面里有看得见的、能滚动的容器时按 `'resize'` 做，没有时按 `'pan'` 做 |
-| `'pan'` | 把整个页面往上推，推到拿焦点的输入框的光标露出来为止 |
-| `'resize'` | 不推，页面的大小也不变。只有窗口边衬变了 |
-| `'nothing'` | 不推。窗口边衬照样变 |
+| `'unspecified'` | 默认值，由系统决定 |
+| `'pan'` | 系统自动平移窗口以露出焦点光标 |
+| `'resize'` | 调整窗口或边衬以腾出键盘空间（推荐用于自定义跟随） |
+| `'nothing'` | 不平移也不压缩窗口，边衬仍通过事件通知 |
 
-四个取值下，键盘动画的事件和 `windowinsetschange` 都照样派发。
-
-在 Pixel 6（Android 17）上，一个没有滚动容器的页面，最下面的输入框拿到焦点时量到：
-
-| `softInputAdjust` | 整个页面 | 最下面的输入框 |
-| --- | --- | --- |
-| `'unspecified'`、`'pan'` | 往上推了 287.2 dp | 上沿到了 539 dp，键盘的上沿在 568 dp，输入框的下半截还在键盘底下 |
-| `'resize'`、`'nothing'` | 不动 | 不动，整个在键盘底下 |
-
-所以 `'pan'` 只保证光标那一行看得见。输入框外面的边框、下面的「发送」按钮，还压在键盘底下。要整条输入栏都露出来，写 `'resize'` 自己移动。
-
-页面里有滚动容器时，`'unspecified'` 按 `'resize'` 做，系统不推页面，输入框可能整个被键盘挡住。
+写入非法字符串时控制台输出警告并保持原值。
 
 ## 读键盘有多高
 
 ```js
-application.addEventListener('activitycreate', (e) => {
-  const activity = e.activity;
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    console.log('键盘占了底下 ' + insets.ime.bottom + ' dp');
-  });
+root.addEventListener('insetschange', (ev) => {
+  const ime = ev.insets.getInsets(WindowInsetsType.ime());
+  console.log('键盘占了底下 ' + ime.bottom + ' px');
 });
 ```
 
-**效果**：键盘弹出、收起之后，控制台输出键盘占的高度；收起时是 `0`。在 Pixel 6（Android 17）上用 Gboard，弹出时约 346.29 dp。
-
-- `ime.bottom` 包含导航条那一段：键盘弹着时，它比 `systemBars.bottom` 大，多出来的才是键盘盖住的内容区。
-- `activity.windowInsets` 在页面的窗口还没显示出来（`activitycreate` 里）和页面销毁之后是 `null`，所以先判空。
-- `windowinsetschange` 是当场派发的。
+**效果**：键盘弹出、收起后输出键盘底边高度（原生 `px`）；收起时为 `0`。
 
 ## 一帧一帧地跟着键盘的动画
 
 键盘弹出、收起时，页面上依次派发：
 
-| 顺序 | 事件 | 这时 |
-| --- | --- | --- |
-| 1 | [`windowinsetsanimationprepare`](../api/activity/windowinsetsanimationprepare-event.md) | 动画要开始了。读 `activity.windowInsets` 还是开始时的值 |
-| 2 | [`windowinsetschange`](../api/activity/windowinsetschange-event.md) | `activity.windowInsets` 已经是结束时的值 |
-| 3 | [`windowinsetsanimationstart`](../api/activity/windowinsetsanimationstart-event.md) | 动画开始。动画对象的 `lowerBound`、`upperBound` 有了 |
-| 4 | [`windowinsetsanimationprogress`](../api/activity/windowinsetsanimationprogress-event.md) | 每一帧一次。事件的 `windowInsets` 是这一帧的值 |
-| 5 | [`windowinsetsanimationend`](../api/activity/windowinsetsanimationend-event.md) | 动画结束 |
+| 顺序 | 目标 | 事件 | 这时 |
+| --- | --- | --- | --- |
+| 1 | `Activity` | `windowinsetsanimationprepare` | 动画准备开始 |
+| 2 | `View` | `insetschange` | 窗口目标边衬已更新 |
+| 3 | `Activity` | `windowinsetsanimationstart` | 动画开始，`lowerBound` / `upperBound`（原生 `px`）就绪 |
+| 4 | `Activity` | `windowinsetsanimationprogress` | 每一帧一次，通过 `ev.windowInsets` 读取该帧边衬 |
+| 5 | `Activity` | `windowinsetsanimationend` | 动画结束 |
 
-四个动画事件都是当场派发的，不能取消。从第 2 步起，`activity.windowInsets` 一直是结束时的值，所以动画进行中，每一帧的值只能从 `windowinsetsanimationprogress` 的 `windowInsets` 读。照 `windowinsetschange` 移动的代码要跳过动画进行中的那一次，不然内容在第一帧就跳到了终点。
-
-每个事件带的 [`WindowInsetsAnimation`](../api/window-insets-animation.md) 描述这一次动画，同一次动画在几个事件里是同一个对象：
+同一次动画在四个动画事件中共享同一个 [`WindowInsetsAnimation`](../api/window-insets-animation.md) 实例：
 
 ```js
-application.addEventListener('activitycreate', (e) => {
-  const activity = e.activity;
-  activity.addEventListener('windowinsetsanimationstart', (ev) => {
-    const a = ev.animation;
-    if (a === null || !a.types.includes('ime')) return;
-    const height = a.upperBound === null ? 0 : a.upperBound.bottom;
-    console.log('键盘动画', a.duration, height);
-  });
+activity.addEventListener('windowinsetsanimationstart', (ev) => {
+  const a = ev.animation;
+  if (a === null || (a.typeMask & WindowInsetsType.ime()) === 0) return;
+  const height = a.upperBound === null ? 0 : a.upperBound.bottom;
+  console.log('键盘动画时长(ms):', a.durationMillis, '高度(px):', height);
 });
 ```
 
-**效果**：键盘弹出、收起时，控制台输出动画的时长（毫秒）和键盘的高度（dp）。在 Pixel 6（Android 17）上用 Gboard，弹出和收起的时长都是 285，高度都约是 346.29。
+## 主动弹出和收起键盘
 
-在 Pixel 6（Android 17）上量到的：
+可以通过 [`Activity`](../api/activity.md) 的 `showSoftInput(view)` 与 `hideSoftInput(view?)` 控制键盘显隐：
 
-- 弹出、收起都是 285 毫秒，`windowinsetsanimationprogress` 来 26 到 28 次，相邻两次隔 11 到 18 毫秒。
-- 收起时 `lowerBound.bottom` 也是 0、`upperBound.bottom` 也是键盘的高，不是反过来的。
-- 每一帧的 `ime.bottom` 等于 `lowerBound.bottom + (upperBound.bottom - lowerBound.bottom) * interpolatedFraction`，相差不到 1 dp。
+```js
+field.requestFocus();
+activity.showSoftInput(field);
 
-## 没有动画的变化
+// 收起键盘
+activity.hideSoftInput(field);
+field.clearFocus();
+```
 
-有些变化系统不放动画，只派发 `windowinsetschange`，四个动画事件都不来。在 Pixel 6（Android 17）上用 Gboard 量到的：
-
-- 切到表情面板：`ime.bottom` 从 346.3 dp 直接变成 470.1 dp。换回字母键盘时反过来。
-- 表情面板展开：每 10 毫秒左右派发一次，`ime.bottom` 从 441.5 dp 一步步变到 547.4 dp。
-- 同一个键盘里换中英文：键盘的高度不变，什么事件都没有。
-
-所以除了动画事件，还要听 `windowinsetschange`，像第一个例子那样。
-
-## 用返回手势收起键盘
-
-用户从屏幕边上划返回手势，键盘跟着手指往下收。这时也派发四个动画事件，动画对象的 `duration` 是 `null`，因为它跟着手指走、没有固定的时长。在 Pixel 6（Android 17）上量到 56 到 84 帧。
-
-用户划到一半放弃时，键盘回到原来的位置：
-
-- 照样派发 `windowinsetsanimationend`，动画对象的 `fraction` 是 1。
-- 紧接着派发一次 `windowinsetschange`，`ime.bottom` 回到键盘的高。键盘弹回来时没有动画。
-
-所以看到 `end` 不能就当键盘收起了。`end` 的监听器里读一次 `activity.windowInsets`，按它摆放，第一个例子就是这么做的。
-
-## 键盘弹着时转屏
-
-在 Pixel 6（Android 17）上用 Gboard 量到的：
-
-- 转成横屏时，Gboard 铺满整个屏幕，不占窗口边衬：`ime.bottom` 是 0。键盘动画照样来，200 毫秒，`upperBound.bottom` 是 0。
-- 转回竖屏时，100 毫秒里来了三次 `windowinsetschange`，`ime.bottom` 依次是 482.3、0、346.3 dp，然后键盘照常弹出（285 毫秒）。
-
-中间那两个值是系统给的，照它们移动的内容会跳一下。
-
-## 弹出和收起键盘
-
-键盘跟着输入框的焦点走：
-
-- 用户点输入框，或者代码调 [`focus()`](../api/view/focus.md)，键盘弹出。
-- 代码调 [`blur()`](../api/view/blur.md)，键盘收起。
-
-拿到焦点时不想弹系统键盘，写输入框的 [`showSoftInputOnFocus`](../api/edit-text/showsoftinputonfocus.md) 为 `false`。详见[做一个输入框](text-input.md#用代码拿焦点和收起键盘)。
+拿到焦点时不想自动弹出软键盘，可设置输入框的 `showSoftInputOnFocus = false`。详见[做一个输入框](text-input.md)。
 
 ## 参见
 
-- [`Activity`](../api/activity.md)：`softInputAdjust`、`windowInsets` 和这几个事件
-- [`WindowInsetsAnimation`](../api/window-insets-animation.md)：一次键盘动画
-- [`WindowInsetsAnimationEvent`](../api/window-insets-animation-event.md)、[`WindowInsetsAnimationProgressEvent`](../api/window-insets-animation-progress-event.md)：动画事件的事件对象
-- [`WindowInsets`](../api/window-insets.md)：窗口边衬
-- [避开系统栏和刘海](window-insets.md)：状态栏、导航条
+- [`Activity`](../api/activity.md)：`softInputAdjust`、`showSoftInput()`、`hideSoftInput()`
+- [`WindowInsetsAnimation`](../api/window-insets-animation.md)
+- [`WindowInsetsAnimationEvent`](../api/window-insets-animation-event.md)、[`WindowInsetsAnimationProgressEvent`](../api/window-insets-animation-progress-event.md)
+- [`WindowInsets`](../api/window-insets.md)、[`WindowInsetsType`](../api/window-insets-type.md)
+- [避开系统栏和刘海](window-insets.md)
 - [做一个输入框](text-input.md)

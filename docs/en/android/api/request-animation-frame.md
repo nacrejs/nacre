@@ -10,7 +10,7 @@ status: partial
 
 A frame is one refresh of the screen. The screen refreshes a fixed number of times per second; before each refresh the system handles what changes in this frame, then draws the picture. One `requestAnimationFrame()` runs its callback once; to run on every frame, request the next frame inside the callback. Changing a view's properties frame by frame this way makes as many changes as the screen refreshes.
 
-To only change a view's property from one value to another over a period of time, use [`view.animate()`](view/animate.md). To compute a series of values and read them on every frame, use [`ValueAnimator`](value-animator.md). To compute frame by frame by your own rules (positions that follow time, physics simulation), use these two functions. For how to choose, see the guide [Making views move](../guides/animation.md).
+To only change a view's property from one value to another over a period of time, use [`view.animate()`](view.md#instance-methods). To compute a series of values and read them on every frame, use [`ValueAnimator`](value-animator.md). To compute frame by frame by your own rules (positions that follow time, physics simulation), use these two functions. For how to choose, see the guide [Making views move](../guides/animation.md).
 
 ## Functions
 
@@ -71,29 +71,29 @@ None. An unknown handle, a callback that has already run, or no argument all do 
 - It does not run inside `requestAnimationFrame()`; the earliest is the next frame.
 - Several callbacks due on the same frame run in the order they were requested and get the same `time`.
 - A callback requested inside a callback goes to the frame after next and gets a later `time`.
-- If one callback throws, the other callbacks of the same frame still run. The exception is handled as an uncaught exception; see [How the runtime works](how-it-works.md#what-happens-when-you-write-something-wrong).
+- If one callback throws, the other callbacks of the same frame still run. The exception is handled as an uncaught exception; see [How the runtime works](how-it-works.md#errors).
 - Canceling a callback that has not had its turn yet, while a frame is running callbacks, stops it from running.
-- `time` is not later than the moment the callback actually starts: reading `performance.now()` in the callback gives a number larger than `time`. On a Pixel 6 (Android 17) the two differ by less than 100 ms.
-- The interval between two frames is determined by the screen's refresh rate. On a Pixel 6 (Android 17, 90 Hz screen), the average interval over 30 consecutive frames is 11.07 ms.
-- The system's animator duration scale ([`application.animatorDurationScale`](application/animatordurationscale.md)) does not affect it: with a scale of 0, callbacks still run on every frame.
+- `time` is not later than the moment the callback actually starts: reading `performance.now()` in the callback gives a number larger than `time`.
+- The interval between two frames is determined by the screen's refresh rate.
+- The system's animator duration scale ([`application.animatorDurationScale`](application.md#instance-properties)) does not affect it: with a scale of 0, callbacks still run on every frame.
 - While the app is in the background the system does not draw frames; callbacks wait until the app returns to the foreground.
 
 ## Examples
 
 ### Moving text with time
 
-Starting from a blank app, move a line of text 200 dp to the right over 2 seconds.
+Starting from a blank app, move a line of text 200 px to the right over 2 seconds.
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const root = new LinearLayout();
+  const root = new LinearLayout(e.activity);
   root.orientation = 'vertical';
-  root.paddingTop = 120;
-  const dot = new TextView();
+  root.setPadding(0, 120, 0, 0);
+  const dot = new TextView(e.activity);
   dot.text = 'Moving text';
-  dot.textSize = 20;
+  dot.setTextSize(0, 48);
   root.addView(dot);
-  e.activity.contentView = root;
+  e.activity.setContentView(root);
 
   let start = -1;
   /** @param {number} time */
@@ -109,7 +109,7 @@ application.addEventListener('activitycreate', (e) => {
 
 **Effect**
 
-- After the activity appears, "Moving text" moves right at a constant speed and stops 200 dp to the right of its original position after 2 seconds.
+- After the activity appears, "Moving text" moves right at a constant speed and stops 200 px to the right of its original position after 2 seconds.
 - The position is computed from time, not from the frame count: if one frame comes late, the next frame draws straight to where the text should be.
 
 ### Stopping
@@ -146,7 +146,7 @@ Cancel with the handle returned by `requestAnimationFrame()`, not with the callb
 ## See also
 
 - [Making views move](../guides/animation.md): how to choose between `animate()`, `ValueAnimator` and frame-by-frame animation
-- [`View.animate()`](view/animate.md): animate a view's properties to given values
+- [`View.animate()`](view.md#instance-methods): animate a view's properties to given values
 - [`ValueAnimator`](value-animator.md): compute a series of values over time
 - [`performance`](performance.md): `performance.now()`
-- [Units](units.md#time-milliseconds)
+- [Units](units.md#time-milliseconds-and-nanoseconds)

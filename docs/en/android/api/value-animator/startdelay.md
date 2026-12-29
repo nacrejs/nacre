@@ -11,16 +11,16 @@ The **`startDelay`** property is how long to wait after calling [`start()`](../a
 
 A number, 0 or greater.
 
-- Readable: yes. You read back the number you wrote.
+- Readable: yes. You read back the number you wrote (rounded to whole milliseconds).
 - Writable: yes. It can be written at any time; the animator doesn't need to be in an activity.
 - Default: `0`.
 - During the wait, [`isStarted`](isstarted.md) is `true` and [`isRunning`](isrunning.md) is `false`.
 - [`currentPlayTime`](currentplaytime.md) doesn't count this wait.
-- It is rounded to whole milliseconds when handed to the system, and you still read back the number you wrote.
+- It is rounded to whole milliseconds when handed to the system.
 
 ### Invalid values
 
-- A negative number: throws `RangeError`: `startDelay: expected a number not less than 0, got -5`.
+- A negative number: throws `RangeError`: `startDelay: expected a non-negative number, got -5`.
 - Not a finite number: throws `TypeError`, for example `startDelay: expected a finite number, got "x"`.
 - After a throw the value doesn't change.
 
@@ -41,4 +41,4 @@ console.log(later.isStarted, later.isRunning);
 ## See also
 
 - [`duration`](duration.md)
-- The `delay` of [`View.animate()`](../view/animate.md)
+- The `delay` of [`View.animate()`](../view.md#instance-methods)

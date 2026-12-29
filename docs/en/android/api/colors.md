@@ -4,87 +4,101 @@ type: concept
 
 # Colors
 
-In Nacre's Android API, colors are always written as strings, in the same format as CSS hex and `rgb()`:
+In Nacre's Android APIs, colors are **32-bit ARGB integers** (`number`), matching Android's `android.graphics.Color`. You can construct or parse them using the static constants and methods on `Color`.
 
 ```js
-const label = new TextView();
-label.textColor = '#3366cc';
-label.highlightColor = 'rgba(51, 102, 204, 0.3)';
-console.log(label.textColor);
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const label = new TextView(activity);
+  label.text = 'Colored text';
+  label.setTextColor(Color.parseColor('#FF3366CC'));
+  label.background = new ColorDrawable(Color.argb(40, 51, 102, 204));
+  activity.setContentView(label);
+});
 ```
 
-**Result**: The console prints `#3366cc`.
+## `Color` constants and methods
 
-Text colors, background colors, border colors, shadow colors, and gradient colors all use this format. Which properties accept a color is written on their own member pages.
+`Color` cannot be constructed with `new` (`new Color()` throws `TypeError`); all members are static:
 
-## What you can write
+### Static constants
 
-| Format | Example | Description |
-| --- | --- | --- |
-| `#rgb` | `'#f00'` | One hex digit per component |
-| `#rgba` | `'#f008'` | The last digit is the opacity |
-| `#rrggbb` | `'#ff0000'` | Two hex digits per component |
-| `#rrggbbaa` | `'#ff000080'` | The last two digits are the opacity: `00` is fully transparent, `ff` is opaque |
-| `rgb()` / `rgba()` | `'rgb(0, 128, 255)'`, `'rgba(0,0,0,0.5)'` | Components are numbers from 0 to 255 or percentages; the opacity is a number from 0 to 1 or a percentage |
-| Space-separated `rgb()` | `'rgb(0 0 0 / 50%)'` | After the slash is the opacity |
-| `transparent` | `'transparent'` | Fully transparent |
+| Constant | Meaning |
+| --- | --- |
+| `Color.BLACK` | Opaque black |
+| `Color.BLUE` | Opaque blue |
+| `Color.CYAN` | Opaque cyan |
+| `Color.DKGRAY` | Opaque dark gray |
+| `Color.GRAY` | Opaque gray |
+| `Color.GREEN` | Opaque green |
+| `Color.LTGRAY` | Opaque light gray |
+| `Color.MAGENTA` | Opaque magenta |
+| `Color.RED` | Opaque red |
+| `Color.TRANSPARENT` | Fully transparent (`0x00000000`) |
+| `Color.WHITE` | Opaque white |
+| `Color.YELLOW` | Opaque yellow |
 
-- Letters are case-insensitive, and surrounding spaces don't matter: `'#F00'`, `'RGB(1, 2, 3)'`, and `'  #abcdef  '` all work.
-- Components outside the range are clamped into the range by CSS rules: `'rgb(300, -5, 0)'` is drawn as `rgb(255, 0, 0)`.
+### Constructing and extracting components
 
-> **Note**: In 8-digit hex the opacity comes **last**, as in CSS, which is the opposite of Java's `Color.parseColor()` (its opacity comes first, `#AARRGGBB`). Copying `'#80FF0000'` from Android code gives you a different color.
+| Method | Description |
+| --- | --- |
+| `Color.argb(alpha, red, green, blue)` | Packs four 0–255 integers into a 32-bit ARGB integer |
+| `Color.rgb(red, green, blue)` | Packs red, green, and blue (0–255) into an opaque color integer (`alpha = 255`) |
+| `Color.parseColor(colorString)` | Parses `#RRGGBB`, `#AARRGGBB`, or standard Android color names (such as `'red'`, `'blue'`); throws if invalid |
+| `Color.alpha(color)` | Extracts the 0–255 alpha component |
+| `Color.red(color)` | Extracts the 0–255 red component |
+| `Color.green(color)` | Extracts the 0–255 green component |
+| `Color.blue(color)` | Extracts the 0–255 blue component |
 
-Color names (`'red'`) and `hsl()` aren't supported.
+> **Note**: `Color.parseColor()` follows Android's convention where 8-digit hex puts alpha **first** (`#AARRGGBB`), opposite to CSS `#RRGGBBAA`. Semi-transparent red is `'#80FF0000'`, not `'#FF000080'`.
 
-## What you read back is the string you wrote
+## Passing integers directly
 
-A color property reads back exactly the string you wrote, with spaces and case unchanged:
+You can also pass signed 32-bit integers directly (typically written `0xff112233 | 0` or produced via `Color.argb` / `Color.parseColor`):
 
 ```js
-const label = new TextView();
-label.textColor = 'RGB(1, 2, 3)';
-console.log(label.textColor);
+const c = Color.argb(0xff, 0x12, 0x34, 0x56);
+console.log(Color.alpha(c), Color.red(c), Color.green(c), Color.blue(c));
+// 255 18 52 86
 ```
 
-**Result**: The console prints `RGB(1, 2, 3)`.
-
-A color property that was never written reads as its default, and the default is written as `'#rrggbb'` or `'#rrggbbaa'`; for example, `TextView`'s `textColor` defaults to `'#000000de'`.
-
-## What happens when you write something wrong
-
-**Properties**: No exception is thrown. The console prints a warning, and the property keeps its previous color:
-
-```js
-const label = new TextView();
-label.textColor = '#123456';
-label.textColor = '#GGG';
-console.log(label.textColor);
-```
-
-**Result**
-
-- The console first prints the warning: `[Nacre] textColor: "#GGG" is not a valid color, ignored`. The warning starts with the property name.
-- Then it prints `#123456`.
-
-`'red'`, `'#12345'`, `'rgb(1, 2)'`, an empty string, `null`, and a number are also wrong, and are handled the same way.
-
-**Constructor arguments**: `TypeError` is thrown. For example, `new ColorDrawable('#GGG')`.
+For tint properties that expect a color state list (such as `ImageView.imageTintList`, `View.backgroundTintList`, or `View.foregroundTintList`), use `ColorStateList.valueOf(color)` or `colorStateList.withAlpha(alpha)`.
 
 ## Dark mode
 
-Colors are fixed values and don't change automatically with the system's dark mode. To change colors along with dark mode, read the activity configuration's [`isNightModeActive`](configuration/isnightmodeactive.md) and set the colors again in the activity's [`configurationchange`](activity/configurationchange-event.md) event.
+Views and color values do not update automatically when the system switches to dark mode. Read `activity.configuration.isNightModeActive` and re-apply colors inside the activity's `configurationchange` event:
 
-## Comparison with Android's native style
+```js
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const root = new FrameLayout(activity);
+  const label = new TextView(activity);
+  label.text = 'Follows dark mode';
+  root.addView(label);
+  activity.setContentView(root);
+
+  const applyTheme = () => {
+    const dark = activity.configuration.isNightModeActive;
+    root.background = new ColorDrawable(dark ? Color.parseColor('#FF121212') : Color.WHITE);
+    label.setTextColor(dark ? Color.WHITE : Color.BLACK);
+  };
+  applyTheme();
+  activity.addEventListener('configurationchange', applyTheme);
+});
+```
+
+## Comparison with Android native APIs
 
 | Java | JS |
 | --- | --- |
-| `tv.setTextColor(Color.parseColor("#3366CC"))` | `tv.textColor = '#3366CC'` |
-| `tv.setTextColor(Color.argb(128, 255, 0, 0))` | `tv.textColor = '#ff000080'` or `'rgba(255, 0, 0, 0.5)'` |
-| `Color.TRANSPARENT` | `'transparent'` |
-| `view.setBackgroundColor(Color.RED)` | `view.background = new ColorDrawable('#ff0000')` |
+| `tv.setTextColor(Color.parseColor("#3366CC"))` | `tv.setTextColor(Color.parseColor('#3366CC'))` |
+| `tv.setTextColor(Color.argb(128, 255, 0, 0))` | `tv.setTextColor(Color.argb(128, 255, 0, 0))` |
+| `Color.TRANSPARENT` | `Color.TRANSPARENT` |
+| `view.setBackground(new ColorDrawable(Color.RED))` | `view.background = new ColorDrawable(Color.RED)` |
 
 ## See also
 
-- [`ColorDrawable`](color-drawable.md): a background filled with one color
-- [`GradientDrawable`](gradient-drawable.md): rounded corners, borders, and gradients
-- [Setting backgrounds, rounded corners, borders, and shadows](../guides/appearance.md)
+- [`ColorDrawable`](color-drawable.md): solid-color background drawable
+- [`GradientDrawable`](gradient-drawable.md): rounded corners, strokes, and gradients
+- [`Activity`](activity.md): `configuration.isNightModeActive` and `configurationchange`
+- [Backgrounds, corners, borders, and shadows](../guides/appearance.md)

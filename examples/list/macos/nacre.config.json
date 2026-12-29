@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreList",
+  "bundleId": "com.example.listmacos"
+}

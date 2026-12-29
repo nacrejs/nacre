@@ -11,16 +11,16 @@ native: "android.animation.ValueAnimator#setStartDelay"
 
 数，0 或更大。
 
-- 可读：是。读回的是写进去的数。
+- 可读：是。读回的是写进去的数（四舍五入到整毫秒）。
 - 可写：是。随时能写，animator 不需要放进页面。
 - 默认值：`0`。
 - 等待的期间 [`isStarted`](isstarted.md) 是 `true`，[`isRunning`](isrunning.md) 是 `false`。
 - [`currentPlayTime`](currentplaytime.md) 不算这段等待。
-- 交给系统时四舍五入到整毫秒，读回的还是写进去的数。
+- 交给系统时四舍五入到整毫秒。
 
 ### 写错时
 
-- 负数：抛 `RangeError`：`startDelay: expected a number not less than 0, got -5`。
+- 负数：抛 `RangeError`：`startDelay: expected a non-negative number, got -5`。
 - 不是有限的数：抛 `TypeError`，比如 `startDelay: expected a finite number, got "x"`。
 - 抛了之后值不变。
 
@@ -41,4 +41,4 @@ console.log(later.isStarted, later.isRunning);
 ## 参见
 
 - [`duration`](duration.md)
-- [`View.animate()`](../view/animate.md) 的 `delay`
+- [`View.animate()`](../view.md#实例方法) 的 `delay`

@@ -1,0 +1,98 @@
+{
+  "classes": ["NSBezierPath", "CAShapeLayer", "CAGradientLayer", "CATextLayer"],
+  "include": {
+    "NSBezierPath": [
+      "isEmpty",
+      "bounds",
+      "controlPointBounds",
+      "currentPoint",
+      "elementCount",
+      "lineWidth",
+      "lineCapStyle",
+      "lineJoinStyle",
+      "windingRule",
+      "miterLimit",
+      "flatness",
+      "bezierPathByFlatteningPath",
+      "bezierPathByReversingPath",
+      "moveToPoint",
+      "lineToPoint",
+      "relativeMoveToPoint",
+      "relativeLineToPoint",
+      "closePath",
+      "removeAllPoints",
+      "appendBezierPath",
+      "appendBezierPathWithRect",
+      "appendBezierPathWithOvalInRect",
+      "containsPoint"
+    ],
+    "CAShapeLayer": [
+      "fillColor",
+      "strokeColor",
+      "strokeStart",
+      "strokeEnd",
+      "lineWidth",
+      "miterLimit",
+      "lineDashPhase"
+    ],
+    "CAGradientLayer": [
+      "startPoint",
+      "endPoint"
+    ],
+    "CATextLayer": [
+      "fontSize",
+      "foregroundColor",
+      "isWrapped",
+      "allowsFontSubpixelQuantization"
+    ]
+  },
+  "overrides": {
+    "methods": {
+      "NSBezierPath": {
+        "appendBezierPath:": {
+          "owns": "none",
+          "why": "appends a copy of the path; does not retain argument"
+        }
+      }
+    }
+  },
+  "preambleDts": [
+    "type CAShapeLayerFillRule = 'nonZero' | 'evenOdd';",
+    "type CAShapeLayerLineCap = 'butt' | 'round' | 'square';",
+    "type CAShapeLayerLineJoin = 'miter' | 'round' | 'bevel';",
+    "type CAGradientLayerType = 'axial' | 'radial' | 'conic';",
+    "type CATextLayerTruncationMode = 'none' | 'start' | 'end' | 'middle';",
+    "type CATextLayerAlignmentMode = 'natural' | 'left' | 'right' | 'center' | 'justified';"
+  ],
+  "extraDts": {
+    "NSBezierPath": [
+      "static bezierPathWithRect(rect: CGRectLike): NSBezierPath;",
+      "static bezierPathWithOvalInRect(rect: CGRectLike): NSBezierPath;",
+      "static bezierPathWithRoundedRect(rect: CGRectLike, options: { xRadius: number; yRadius: number }): NSBezierPath;",
+      "curveToPoint(endPoint: CGPointLike, options: { controlPoint1: CGPointLike; controlPoint2: CGPointLike }): void;",
+      "relativeCurveToPoint(endPoint: CGPointLike, options: { controlPoint1: CGPointLike; controlPoint2: CGPointLike }): void;",
+      "appendBezierPathWithRoundedRect(rect: CGRectLike, options: { xRadius: number; yRadius: number }): void;",
+      "appendBezierPathWithArcWithCenter(center: CGPointLike, options: { radius: number; startAngle: number; endAngle: number; clockwise?: boolean }): void;",
+      "setLineDash(pattern: readonly number[] | null, options?: { phase?: number }): void;",
+      "getLineDash(): { pattern: number[]; phase: number };"
+    ],
+    "CAShapeLayer": [
+      "path: NSBezierPath | null;",
+      "fillRule: CAShapeLayerFillRule;",
+      "lineCap: CAShapeLayerLineCap;",
+      "lineJoin: CAShapeLayerLineJoin;",
+      "lineDashPattern: number[] | null;"
+    ],
+    "CAGradientLayer": [
+      "colors: NSColor[] | null;",
+      "locations: number[] | null;",
+      "type: CAGradientLayerType;"
+    ],
+    "CATextLayer": [
+      "string: string | NSAttributedString | null;",
+      "font: NSFont | null;",
+      "truncationMode: CATextLayerTruncationMode;",
+      "alignmentMode: CATextLayerAlignmentMode;"
+    ]
+  }
+}

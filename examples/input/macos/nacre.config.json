@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreInput",
+  "bundleId": "com.example.inputmacos"
+}

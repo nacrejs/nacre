@@ -31,7 +31,7 @@ options 写 `null` 或不写，都当成空的。
 **`TypeError`**
 
 - 参数不是对象，比如照 Java 的写法直接传一个数 `new DecelerateInterpolator(2)`：`Failed to construct 'DecelerateInterpolator': parameter 1 is not of type 'object'.`
-- `factor` 不是有限的数：`Failed to construct 'DecelerateInterpolator': expected a finite number, got "x"`。
+- `factor` 不是有限的数：`factor: expected a finite number, got "x"`。
 
 ## 示例
 

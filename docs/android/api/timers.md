@@ -64,7 +64,7 @@ Timer callback blocked the main thread for 83 ms; this frame will drop
 
 运行时跟着 App 的进程，不跟着页面停：页面全部关掉之后，定时器照常到期。系统什么时候冻结或结束这个进程由系统决定。
 
-需要知道 App 在后台停留了多久时，不要靠 `setInterval()` 计数。离开 App 时页面收到 [`stop`](activity/stop-event.md) 事件，回来时收到 [`start`](activity/start-event.md) 事件。在 `stop` 里用 `Date.now()` 记下时刻，在 `start` 里再读一次，两者相减。
+需要知道 App 在后台停留了多久时，不要靠 `setInterval()` 计数。离开 App 时页面收到 [`stop`](activity.md) 事件，回来时收到 [`start`](activity.md) 事件。在 `stop` 里用 `Date.now()` 记下时刻，在 `start` 里再读一次，两者相减。
 
 ## 示例
 

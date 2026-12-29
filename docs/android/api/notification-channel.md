@@ -78,7 +78,7 @@ console.log(manager.getNotificationChannel('promotions')?.importance);
 | `new NotificationChannel(id, name, importance)` | `new NotificationChannel({ id, name, importance })` |
 | `channel.setDescription(text)` | `description: text` |
 | `channel.setShowBadge(b)` | `showBadge: b` |
-| `channel.enableLights(true)` 加 `setLightColor(color)` | `lightColor: '#rrggbb'` |
+| `channel.enableLights(true)` 加 `setLightColor(color)` | `lightColor: Color.RED`（32 位 ARGB 整数） |
 | `channel.enableLights(false)` | `lightColor: null`（默认） |
 | `channel.enableVibration(true)` 加 `setVibrationPattern(pattern)` | `vibrationPattern: [...]` |
 | `channel.enableVibration(true)`，不设节奏 | `vibrationPattern: []` |

@@ -1,366 +1,177 @@
-# Set backgrounds, rounded corners, borders and shadows
+# Setting backgrounds, rounded corners, borders, and shadows
 
-This guide covers how to set a background on a view: a solid color, rounded corners, a border, a gradient, a shadow cast according to elevation, a ripple shown on press, and blurring a view.
+This guide explains how to style views with backgrounds and foregrounds: solid colors, rounded corners, borders, gradients, rings, outline clipping, elevation shadows, and custom [`Canvas`](../api/canvas.md) drawing.
 
-A view's background is a [`Drawable`](../api/drawable.md). A `Drawable` is "something that can be drawn": it is not a view and is not in the view tree, and it is shown only when written to a view's [`background`](../api/view/background.md). Rounded corners, borders and gradients are properties of the `Drawable`, not of the view.
+View backgrounds and foregrounds are [`Drawable`](../api/drawable.md) instances assigned to [`View.background`](../api/view.md) or [`View.foreground`](../api/view.md). Colors are 32-bit ARGB integers (see [`Color`](../api/color.md)), and drawing/drawable dimensions are in native pixels (px).
 
-## Recommended practice
+## Recommended practices
 
-- **Use [`GradientDrawable`](../api/gradient-drawable.md) for backgrounds.** Solid color, rounded corners, border, dashed line and gradient are all its properties. When you only want a block of solid color with no rounded corners, [`ColorDrawable`](../api/color-drawable.md) is simpler.
-- **Views with the same style share one `Drawable`.** Change a property once, and every view using it changes. To change only one of them, give it a new `Drawable`.
-- **Use `elevation` for shadows, and give the view a background filled with a color.** The shape of the shadow follows the shape of the background by default.
-- **Add a ripple to views that can be tapped.** Put the original background in the `content` of a [`RippleDrawable`](../api/ripple-drawable.md), then write that `RippleDrawable` to `background`.
-- **Check whether `RenderEffect` exists before blurring.** There is no such class on Android 11.
+- **Use [`ColorDrawable`](../api/color-drawable.md)** for plain solid fills; use [`GradientDrawable`](../api/gradient-drawable.md) for rounded corners, strokes, dashes, gradients, ovals, or rings.
+- **Set `clipToOutline = true`** when you want child content clipped to a rounded background outline.
+- **Use `View.elevation`** with an opaque background fill to cast shadows.
+- **For custom vector or shader artwork**, draw onto a mutable [`Bitmap`](../api/bitmap.md) with [`Canvas`](../api/canvas.md), [`Paint`](../api/paint.md), and [`Path`](../api/path.md), then wrap it in a [`BitmapDrawable`](../api/bitmap-drawable.md).
 
-## A first example
+## First example
 
-Starting from a blank app, put a white card with rounded corners and a shadow on a light gray activity, and below it a blue button that shows a ripple when pressed.
+Place a rounded, bordered, elevated white card on a light gray page.
 
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const px = (dp) => Math.round(dp * activity.density);
+
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
-  page.background = new ColorDrawable('#f2f2f7');
+  page.background = new ColorDrawable(Color.parseColor('#f2f2f7'));
+  page.setPadding(px(16), px(24), px(16), px(16));
 
-  const card = new TextView();
-  card.text = 'This month: $1,280.00';
-  card.textSize = 18;
-  card.paddingStart = 16;
-  card.paddingTop = 16;
-  card.paddingEnd = 16;
-  card.paddingBottom = 16;
-  card.layout = { width: 'matchParent', margin: { start: 16, end: 16 } };
+  const card = new TextView(activity);
+  card.text = 'Monthly statement $1,280.00';
+  card.textSize = px(18);
+  card.setPadding(px(16), px(16), px(16), px(16));
+  card.layoutParams = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+
   const cardBg = new GradientDrawable();
-  cardBg.color = '#ffffff';
-  cardBg.cornerRadius = 12;
+  cardBg.setColor(Color.WHITE);
+  cardBg.cornerRadius = px(12);
+  cardBg.setStroke(px(1), Color.parseColor('#e0e0e0'));
   card.background = cardBg;
-  card.elevation = 4;
-
-  const button = new TextView();
-  button.text = 'Repay';
-  button.textColor = '#ffffff';
-  button.textSize = 17;
-  button.gravity = ['centerHorizontal', 'centerVertical'];
-  button.layout = { width: 'matchParent', height: 48, margin: { top: 16, start: 16, end: 16 } };
-  const buttonBg = new GradientDrawable();
-  buttonBg.color = '#3366cc';
-  buttonBg.cornerRadius = 8;
-  const ripple = new RippleDrawable('#ffffff40');
-  ripple.content = buttonBg;
-  button.background = ripple;
-  button.addEventListener('click', () => {
-    console.log('Repay');
-  });
+  card.elevation = px(4);
 
   page.addView(card);
-  page.addView(button);
-  activity.contentView = page;
-
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    page.paddingTop = insets.systemBars.top + 16;
-  });
+  activity.setContentView(page);
 });
 ```
 
-**Effect**
-
-- The activity is light gray. Below the status bar is a white card with 12 dp rounded corners on all four corners and a faint shadow all around.
-- 16 dp below the card is a blue button with rounded corners, 48 dp high. While it is pressed and held, a patch of semi-transparent white spreads out from the finger's position; after release, the console prints `Repay`.
-
-To try one of the sections below on its own, write these lines first, then follow them with that section's code:
+## Solid color backgrounds
 
 ```js
-const card = new TextView();
-card.text = 'A card';
-const button = new TextView();
-button.text = 'A button';
+card.background = new ColorDrawable(Color.parseColor('#fff8e1'));
 ```
 
-## Set a solid color background
+Update `ColorDrawable.color` at any time to redraw attached views:
 
 ```js
-card.background = new ColorDrawable('#fff8e1');
-```
-
-**Effect**: After it is put in an activity, the whole area of the card is light yellow.
-
-For how to write colors, see [Colors](../api/colors.md). The color of a `ColorDrawable` can still be changed later:
-
-```js
-const bg = new ColorDrawable('#ffffff');
+const bg = new ColorDrawable(Color.WHITE);
 card.background = bg;
-bg.color = '#eeeeee';
+bg.color = Color.LTGRAY;
 ```
 
-**Effect**: After it is put in an activity, the card turns light gray, with no need to write `background` again.
+Assign `null` to `background` to remove the background.
 
-Writing `null` to `background` removes the background, and the view goes back to transparent.
-
-## Add rounded corners
+## Rounded corners
 
 ```js
 const bg = new GradientDrawable();
-bg.color = '#ffffff';
-bg.cornerRadius = 12;
+bg.setColor(Color.WHITE);
+bg.cornerRadius = px(12);
 card.background = bg;
 ```
 
-**Effect**: The card is white, with 12 dp rounded corners on all four corners.
-
-- When the radius is at least half the view's height, the two ends of the short side are semicircles, which suits capsule-shaped buttons.
-- Only the background has rounded corners; the content inside the view is still square. To clip the content to rounded corners too, see [Clip the content to the shape of the background](#clip-the-content-to-the-shape-of-the-background).
-
-### Different corners
+For per-corner radii, pass 8 numbers (top-left, top-right, bottom-right, bottom-left, each as `[rx, ry]` in px) to `setCornerRadii()`:
 
 ```js
 const sheet = new GradientDrawable();
-sheet.color = '#ffffff';
-sheet.cornerRadii = [16, 16, 16, 16, 0, 0, 0, 0];
+sheet.setColor(Color.WHITE);
+const r = px(16);
+sheet.setCornerRadii([r, r, r, r, 0, 0, 0, 0]);
 card.background = sheet;
 ```
 
-**Effect**: The top two corners have 16 dp rounded corners and the bottom two are square, which suits a panel that slides up from the bottom of the screen.
+## Borders and dashed strokes
 
-[`cornerRadii`](../api/gradient-drawable/cornerradii.md) is 8 numbers: starting at the top-left corner and going clockwise, with each corner giving the horizontal radius first, then the vertical radius. After `cornerRadius` is written, `cornerRadii` goes back to `null`, and the four corners are the same again.
-
-## Add a border
-
-```js
-const bg = new GradientDrawable();
-bg.color = '#ffffff';
-bg.cornerRadius = 8;
-bg.strokeWidth = 1;
-bg.strokeColor = '#dddddd';
-card.background = bg;
-```
-
-**Effect**: A thin 1 dp light gray line runs around the card, and the line turns with the rounded corners.
-
-- When `strokeWidth` is 0 (the default) there is no border.
-- When handed to the system the border is converted to a whole number of pixels, at least 1 pixel unless it is 0, so `0.5` can be drawn too.
-
-### A dashed border
+Use `GradientDrawable.setStroke(width, color, dashWidth?, dashGap?)` in px:
 
 ```js
 const dashed = new GradientDrawable();
-dashed.strokeWidth = 1;
-dashed.strokeColor = '#3366cc';
-dashed.strokeDashWidth = 6;
-dashed.strokeDashGap = 3;
+dashed.cornerRadius = px(8);
+dashed.setStroke(px(1), Color.parseColor('#3366cc'), px(6), px(3));
 card.background = dashed;
 ```
 
-**Effect**: A blue dashed line all around, each dash 6 dp long with 3 dp between. `color` isn't written, so inside the frame is transparent.
+## Gradients
 
-## Fill with a gradient
+Pass `orientation` and `colors` to `new GradientDrawable(orientation, colors)` or call `setColors(colors, offsets?)`:
 
 ```js
-const banner = new GradientDrawable();
-banner.colors = ['#4facfe', '#00f2fe'];
-banner.orientation = 'leftRight';
+const banner = new GradientDrawable('leftRight', [
+  Color.parseColor('#4facfe'),
+  Color.parseColor('#00f2fe'),
+]);
+banner.cornerRadius = px(8);
 card.background = banner;
 ```
 
-**Effect**: The card goes from blue on the left to cyan on the right.
-
-- [`orientation`](../api/gradient-drawable/orientation.md) is the direction of the gradient, from the first color to the last, with 8 values: `'topBottom'` (the default), `'bottomTop'`, `'leftRight'`, `'rightLeft'`, and the four diagonals `'tlBr'`, `'brTl'`, `'trBl'`, `'blTr'` (`'tlBr'` is top-left to bottom-right).
-- Only one of solid color and gradient can exist: after writing `colors`, `color` becomes `null`; after writing `color`, `colors` becomes `null`.
-
-### Give each color a position
-
-```js
-const fade = new GradientDrawable();
-fade.colors = [
-  { color: '#00000000', offset: 0 },
-  { color: '#00000000', offset: 0.6 },
-  { color: '#00000099', offset: 1 },
-];
-card.background = fade;
-```
-
-**Effect**: The top 60% of the card is transparent, and from there downward it gradually darkens, which suits laying over the bottom of an image so the white text on top is readable.
-
-`offset` is from 0 (start) to 1 (end). In one array, either every item has a position or none does.
-
-### Radial and sweep gradients
+With normalized `0`–`1` stop offsets or radial/sweep types:
 
 ```js
 const glow = new GradientDrawable();
-glow.colors = ['#ffffff', '#3366cc'];
 glow.gradientType = 'radialGradient';
-glow.gradientRadius = 100;
+glow.gradientRadius = px(100);
+glow.setGradientCenter(0.5, 0.5);
+glow.setColors([Color.WHITE, Color.BLUE], [0.2, 1]);
 card.background = glow;
 ```
 
-**Effect**: From white at the center of the card, it turns blue in rings going outward, with a radius of 100 dp.
-
-A radial gradient must have [`gradientRadius`](../api/gradient-drawable/gradientradius.md) written: when it isn't written, the radius is 0.5 pixels. The center is in the middle by default; move it with [`gradientCenterX`](../api/gradient-drawable/gradientcenterx.md) and [`gradientCenterY`](../api/gradient-drawable/gradientcentery.md), in fractions of the width and height. `'sweepGradient'` makes the color go once around the center.
-
-## Draw a circle
+## Ovals and level-driven rings
 
 ```js
-const dot = new View();
-dot.layout = { width: 12, height: 12 };
+const dot = new View(activity);
+dot.layoutParams = new LinearLayoutParams(px(12), px(12));
 const circle = new GradientDrawable();
 circle.shape = 'oval';
-circle.color = '#ff3b30';
+circle.setColor(Color.RED);
 dot.background = circle;
 ```
 
-**Effect**: After it is put in an activity, `dot` is a red dot 12 dp in diameter. When the view isn't square, it is drawn as an ellipse.
-
-[`shape`](../api/gradient-drawable/shape.md) also has `'line'` (a horizontal line, drawn with the border) and `'ring'` (a ring).
-
-## Cast a shadow
+Combine `shape = 'ring'`, `useLevel = true`, and `level` (`0..10000`) to sweep a partial ring:
 
 ```js
+const ring = new GradientDrawable();
+ring.shape = 'ring';
+ring.useLevel = true;
+ring.innerRadiusRatio = 3;
+ring.thicknessRatio = 10;
+ring.setColor(Color.GREEN);
+ring.level = 7500; // 75% sweep (270 deg)
+```
+
+## Outline clipping and shadows
+
+Set `clipToOutline = true` so child views and contents clip to the rounded background outline:
+
+```js
+const card = new LinearLayout(activity);
 const bg = new GradientDrawable();
-bg.color = '#ffffff';
-bg.cornerRadius = 12;
+bg.setColor(Color.WHITE);
+bg.cornerRadius = px(16);
 card.background = bg;
-card.elevation = 8;
+card.clipToOutline = true;
+card.elevation = px(6);
 ```
 
-**Effect**: The card floats above the activity, with a patch of shadow beneath it, and the shadow's four corners are rounded too.
+## Alpha, tinting, and foregrounds
 
-- [`elevation`](../api/view/elevation.md) is the height at which the view floats above its parent, in dp, default 0, with no shadow.
-- The shape of the shadow is the view's **outline**, decided by [`outlineProvider`](../api/view/outlineprovider.md), which defaults to `'background'`: take the shape of the background. So to get a shadow, the view needs a background filled with a color. When there is no background but you want a shadow, write `outlineProvider = 'bounds'`, and the shadow is cast from the view's rectangle.
-- The shadow is drawn outside the view's area. A parent by default clips its children inside its own padding ([`clipToPadding`](../api/view-group/cliptopadding.md) defaults to `true`), so when a view casting a shadow sits against the edge of its parent's padding, the shadow on that side may be clipped; leave a gap all around with `layout.margin`.
+- [`Drawable.alpha`](../api/drawable.md) (`0..255` integer) controls only the drawable's opacity; [`View.alpha`](../api/view.md) (`0..1` float) affects the entire view and its contents.
+- [`View.backgroundTintList`](../api/view.md) and [`View.foregroundTintList`](../api/view.md) accept a [`ColorStateList`](../api/color-state-list.md).
+- [`View.foreground`](../api/view.md) draws on top of the view's contents, such as a dimming overlay: `card.foreground = new ColorDrawable(Color.argb(0x33, 0, 0, 0))`.
 
-### Rise when pressed
+## Custom drawing with `Canvas` and `Paint`
 
 ```js
-card.addEventListener('click', () => {
-  card.translationZ = card.translationZ === 0 ? 8 : 0;
-});
+const bmp = Bitmap.createBitmap(120, 120, 'argb8888');
+const canvas = new Canvas(bmp);
+const paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+paint.shader = new LinearGradient(0, 0, 120, 120, Color.RED, Color.BLUE, 'clamp');
+canvas.drawCircle(60, 60, 50, paint);
+
+const view = new View(activity);
+view.background = new BitmapDrawable(activity, bmp);
 ```
-
-**Effect**: Each time the card is tapped, it floats 8 dp higher than its original height, or drops back.
-
-The view's actual height is `elevation` plus [`translationZ`](../api/view/translationz.md). Write the resting height in `elevation` and temporary changes in `translationZ`; [`animate()`](../api/view/animate.md) can also animate it.
-
-### The color of the shadow
-
-```js
-card.outlineSpotShadowColor = '#3366cc';
-card.outlineAmbientShadowColor = 'rgba(0, 0, 0, 0.3)';
-```
-
-**Effect**: The shadow has a touch of blue.
-
-The shadow is made of two parts layered together: [`outlineSpotShadowColor`](../api/view/outlinespotshadowcolor.md) is the directional part, and [`outlineAmbientShadowColor`](../api/view/outlineambientshadowcolor.md) is the part that is even all around. Both default to black.
-
-## Clip the content to the shape of the background
-
-When the background has rounded corners, the images and child views inside the view are still square, and the four corners show. Write [`clipToOutline`](../api/view/cliptooutline.md), and the part beyond the outline isn't drawn:
-
-```js
-const photoCard = new LinearLayout();
-const bg = new GradientDrawable();
-bg.color = '#ffffff';
-bg.cornerRadius = 16;
-photoCard.background = bg;
-photoCard.clipToOutline = true;
-```
-
-**Effect**: The images and child views placed in `photoCard` are also clipped to 16 dp rounded corners on all four corners.
-
-## Ripple on press
-
-A [`RippleDrawable`](../api/ripple-drawable.md) normally draws its `content`, and when pressed it draws a ripple on top of it, spreading out from the finger's position:
-
-```js
-const base = new GradientDrawable();
-base.color = '#3366cc';
-base.cornerRadius = 8;
-const ripple = new RippleDrawable('#ffffff40');
-ripple.content = base;
-button.background = ripple;
-button.addEventListener('click', () => {
-  console.log('Tapped');
-});
-```
-
-**Effect**: The button is blue with rounded corners normally; while it is pressed and held, a patch of semi-transparent white spreads out, limited to within the rounded corners.
-
-- The constructor argument is the color of the ripple, usually with opacity, such as `'#ffffff40'` or `'#00000020'`.
-- The ripple is limited to the area of `content`; when there is no `content`, to the area of the view. To specify a different area, write [`mask`](../api/ripple-drawable/mask.md): the ripple is drawn only where the `mask` is opaque, and the `mask` itself isn't shown.
-- For a row that has no fill color normally (an item in a list), just leave out `content`: `row.background = new RippleDrawable('#00000020')`.
-- The ripple appears as the view is pressed, so the view has to be tappable: it has a `click` listener, or [`isClickable`](../api/view/isclickable.md) is `true`.
-
-## Several views sharing one background
-
-```js
-const shared = new GradientDrawable();
-shared.color = '#ffffff';
-shared.cornerRadius = 8;
-const rows = ['Breakfast', 'Lunch', 'Dinner'].map((name) => {
-  const row = new TextView();
-  row.text = name;
-  row.background = shared;
-  return row;
-});
-shared.color = '#fff8e1';
-console.log(rows.length);
-```
-
-**Effect**: After they are put in an activity, all three rows have a light yellow background with rounded corners: the last color change applies to every row.
-
-The properties of a `Drawable` can be changed at any time, and every view using it changes with it. To make only one of the rows change, give that row a new `GradientDrawable`. Lengths in a `Drawable` are in dp, and after the view is put in an activity they are converted to pixels with that activity's density.
-
-## Make the whole background semi-transparent
-
-```js
-const bg = new GradientDrawable();
-bg.color = '#3366cc';
-bg.alpha = 0.5;
-card.background = bg;
-```
-
-**Effect**: The card's background is a semi-transparent blue, and the text on the card isn't affected.
-
-The [`alpha` of a `Drawable`](../api/drawable/alpha.md) applies only to that `Drawable`. To make the whole view semi-transparent along with its text, use the view's [`alpha`](../api/view/alpha.md).
-
-## Blur a view
-
-From Android 12, use [`RenderEffect`](../api/render-effect.md) to blur a whole view. On Android 11 there is no global `RenderEffect`, so check first:
-
-```js
-const balance = new TextView();
-balance.text = 'Balance $ 12,345.00';
-if (typeof RenderEffect !== 'undefined') {
-  balance.renderEffect = RenderEffect.createBlurEffect({ radiusX: 8, radiusY: 8 });
-}
-balance.addEventListener('click', () => {
-  balance.renderEffect = null;
-});
-```
-
-**Effect**: From Android 12, after it is put in an activity the balance is too blurred to read, and tapping makes it clear; on Android 11 it is always clear.
-
-- What is blurred is the content this view itself draws, not what is behind it.
-- The radius is in dp; the larger it is, the blurrier; the two directions can differ.
-- Write `null` to remove the blur.
-
-## A layer over the content
-
-[`foreground`](../api/view/foreground.md) takes a `Drawable` like `background` does, but draws it over the view's content:
-
-```js
-card.foreground = new ColorDrawable('#00000033');
-```
-
-**Effect**: The card, along with the text on it, gets a layer of 20% black over it and looks darker.
-
-It suits dimming when "unavailable" and adding a layer of color when selected. Write `null` to remove it.
 
 ## See also
 
-- [`Drawable`](../api/drawable.md), [`ColorDrawable`](../api/color-drawable.md), [`GradientDrawable`](../api/gradient-drawable.md), [`RippleDrawable`](../api/ripple-drawable.md), [`RenderEffect`](../api/render-effect.md)
-- [`View`](../api/view.md): properties such as `background`, `elevation` and `outlineProvider`
-- [Colors](../api/colors.md): how to write colors
-- [Units](../api/units.md): why dp
-- [Making views move](animation.md): animate elevation and opacity
+- [`Drawable`](../api/drawable.md), [`ColorDrawable`](../api/color-drawable.md), [`GradientDrawable`](../api/gradient-drawable.md), [`BitmapDrawable`](../api/bitmap-drawable.md)
+- [`Color`](../api/color.md), [`ColorStateList`](../api/color-state-list.md)
+- [`Canvas`](../api/canvas.md), [`Paint`](../api/paint.md), [`Path`](../api/path.md), [`Shader`](../api/shader.md)
+- [`View`](../api/view.md)

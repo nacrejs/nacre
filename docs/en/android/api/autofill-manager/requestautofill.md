@@ -48,14 +48,14 @@ The argument is checked first: when `view` isn't a view, the `TypeError` above i
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
 
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
 
-  const fill = new TextView();
+  const fill = new TextView(activity);
   fill.text = 'Fill from password manager';
   fill.addEventListener('click', () => {
     if (activity.autofillManager.isEnabled) activity.autofillManager.requestAutofill(password);
@@ -63,7 +63,7 @@ application.addEventListener('activitycreate', (e) => {
 
   page.addView(password);
   page.addView(fill);
-  activity.contentView = page;
+  activity.setContentView(page);
 });
 ```
 
@@ -71,7 +71,7 @@ application.addEventListener('activitycreate', (e) => {
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const field = new EditText();
+  const field = new EditText(e.activity);
   try {
     e.activity.autofillManager.requestAutofill(field);
   } catch (err) {
@@ -89,4 +89,4 @@ application.addEventListener('activitycreate', (e) => {
 ## See also
 
 - [`isEnabled`](isenabled.md): whether autofill is on
-- [`autofillHints`](../view/autofillhints.md): tell the service what this view holds
+- [`autofillHints`](../view.md): tell the service what this view holds

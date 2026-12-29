@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreWeb",
+  "bundleId": "com.example.webmacos"
+}

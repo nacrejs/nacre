@@ -31,7 +31,7 @@ The argument isn't an `Event`: `Failed to execute 'dispatchEvent': parameter 1 i
 
 ## Description
 
-- An exception thrown by one listener doesn't affect the listeners after it and isn't thrown out of `dispatchEvent()`. The runtime fires [`error`](../application/error-event.md) on `application` for it (verified by testing).
+- An exception thrown by one listener doesn't affect the listeners after it and isn't thrown out of `dispatchEvent()`. The runtime fires [`error`](../application.md) on `application` for it (verified by testing).
 - A listener removed during dispatch doesn't run this time if its turn hasn't come yet. A listener added during dispatch doesn't run this time; it runs on the next dispatch. Both match the browser.
 - Don't give custom events the same names as events the system fires.
 - Events the runtime dispatches don't go through this method: events from native notifications, from user actions, and from methods such as `abort()` go straight to the listeners. If a subclass overrides `dispatchEvent()`, or one object has its `dispatchEvent` replaced, only `dispatchEvent()` calls written in JS go through the override. This matches the browser.

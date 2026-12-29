@@ -19,7 +19,7 @@ const { readApplicationId, GRADLE_NAME_FORBIDDEN } = require('./android.js');
 const TEMPLATES = path.join(__dirname, '..', 'templates');
 const TYPESCRIPT = '^5.9.0';
 const LAUNCH_SCREEN = { light: '#ffffff', dark: '#101826' };
-const ICON = { ios: 'icon.png', android: 'icon-foreground.png' };
+const ICON = { ios: 'icon.png', android: 'icon-foreground.png', macos: 'icon.png' };
 
 // "my-shop" -> "MyShop": the words of the directory name, capitalized and joined; App when nothing
 // is left or it starts with a digit
@@ -42,7 +42,7 @@ function npmName(dirName, name) {
 }
 
 function checkId(platform, id) {
-  if (platform === 'ios') {
+  if (platform === 'ios' || platform === 'macos') {
     if (!isValidBundleId(id)) {
       fail('--id ' + JSON.stringify(id) + ' is not a valid bundle ID: it needs two or more parts separated by dots, ' +
            'each made of letters, digits and -, e.g. "com.example.shop"');
@@ -74,7 +74,7 @@ async function create(dirArg, options) {
   if (platform === undefined && interactive()) {
     platform = PLATFORMS[await choose('Which platform is the app for?', PLATFORMS.map((p) => PLATFORM_NAMES[p]))];
   }
-  if (!PLATFORMS.includes(platform)) fail('--platform must be "ios" or "android"');
+  if (!PLATFORMS.includes(platform)) fail('--platform must be "ios", "android", or "macos"');
 
   const dir = path.resolve(dirArg);
   const dirName = path.basename(dir);
@@ -91,8 +91,8 @@ async function create(dirArg, options) {
   const config = {
     platform,
     name,
-    [platform === 'ios' ? 'bundleId' : 'applicationId']: id,
-    launchScreen: LAUNCH_SCREEN,
+    [platform === 'android' ? 'applicationId' : 'bundleId']: id,
+    ...(platform === 'macos' ? {} : { launchScreen: LAUNCH_SCREEN }),
     ...(platform === 'android' ? { iconBackground: '#ffffff' } : {}),
   };
   const pkg = {
@@ -127,7 +127,11 @@ async function create(dirArg, options) {
            [...cd, 'npm install', 'npm start'].join(' && ') + ' to try again');
     }
   }
-  const where = platform === 'ios' ? 'the iOS simulator' : 'an Android emulator or phone';
+  const where = platform === 'ios'
+    ? 'the iOS simulator'
+    : platform === 'macos'
+      ? 'a macOS app window'
+      : 'an Android emulator or phone';
   console.log('\nNext:\n  ' + [...cd, ...(options.install ? [] : ['npm install']), 'npm start'].join(' && ') +
               '\n\nnpm start runs nacre run: it builds the app, runs it in ' + where + ' and shows its log here.' +
               '\nEdit main.js and run it again.');

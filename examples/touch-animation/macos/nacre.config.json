@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreTouchAnimation",
+  "bundleId": "com.example.touchanimationmacos"
+}

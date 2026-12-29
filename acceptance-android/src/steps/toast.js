@@ -1,31 +1,9 @@
 // Toast: a short line of text the system shows on top of every App for a few seconds.
-//
-// - new Toast({ text, duration }): text is required (converted with String(), null and undefined
-//   give ''), duration is 'short' or 'long' and defaults to 'short'. The App's own context is used;
-//   JS does not pass one. Not tied to any activity.
-// - text and duration are states: they read back what was written and are handed to the system at
-//   show(). Changing them while the toast is showing does not change the one showing.
-// - show() puts it in the system's toast queue; cancel() closes it if it is showing and takes it out
-//   of the queue if it is still waiting. cancel() before show() does nothing.
-// - Events: show (the toast appeared on screen) and close (it went away: its time was up, or
-//   cancel()). Plain Events, dispatched on the next turn, not cancelable. A toast taken out of the
-//   queue before it showed, or one the system refused, gets neither.
-// - From show() until close the runtime keeps the toast, so a toast JS keeps no variable for still
-//   gets its events. A toast the system refused is let go once a toast shown after it appears.
-// - Only text toasts: setView / getView (custom views, deprecated), setGravity / setMargin and their
-//   getters (no-ops for text toasts from Android 11), makeText, addCallback / removeCallback (the
-//   events), the LENGTH_* constants (the duration names) are not there.
-//
-// What the system really got is read through the test server's /toasts (dumpsys notification on
-// the Mac): the text and duration of the App's toasts in the system's queue.
 import { TEST_SERVER_ORIGIN } from '../../../acceptance/src/test-server-config.js';
 
 const PACKAGE = 'com.test.test';
 
-/**
- * What was thrown: "没抛" (not thrown) if nothing was thrown, otherwise "name: message"
- * @param {() => unknown} fn
- */
+/** @param {() => unknown} fn */
 function thrown(fn) {
   try {
     fn();
@@ -35,11 +13,7 @@ function thrown(fn) {
   }
 }
 
-/**
- * Runs fn and collects the warnings logged meanwhile (the first argument of console.warn), joined
- * with ' | '; an empty string if there were none
- * @param {() => unknown} fn
- */
+/** @param {() => unknown} fn */
 function warnings(fn) {
   const original = console.warn;
   /** @type {string[]} */
@@ -56,10 +30,7 @@ function warnings(fn) {
 /** @param {number} ms */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * Waits until fn() is true, for at most ms milliseconds. true if it became true
- * @param {() => boolean} fn @param {number} ms
- */
+/** @param {() => boolean} fn @param {number} ms */
 async function waitFor(fn, ms) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
@@ -69,10 +40,7 @@ async function waitFor(fn, ms) {
   return fn();
 }
 
-/**
- * The App's text toasts in the system's queue right now, the one showing first
- * @returns {Promise<{ text: string, duration: number }[]>}
- */
+/** @returns {Promise<{ text: string, duration: number }[]>} */
 async function systemToasts() {
   const res = await fetch(TEST_SERVER_ORIGIN + '/toasts?package=' + PACKAGE);
   const body = await res.json();
@@ -80,10 +48,7 @@ async function systemToasts() {
   return body.toasts;
 }
 
-/**
- * Records a toast's show and close events with the time each came (performance.now(), ms)
- * @param {Toast} toast
- */
+/** @param {Toast} toast */
 function watch(toast) {
   /** @type {{ show: { event: Event, at: number }[], close: { event: Event, at: number }[] }} */
   const seen = { show: [], close: [] };
@@ -92,17 +57,11 @@ function watch(toast) {
   return seen;
 }
 
-/**
- * Makes garbage until ref's target has been collected, at most 20 rounds; true if it was. Big
- * buffers make V8 run full collections, not only the young generation's. The target is only looked
- * at in the turn after the garbage was made: deref() keeps it alive until the end of its turn
- * @param {WeakRef<object>} ref
- */
+/** @param {WeakRef<object>} ref */
 async function collected(ref) {
   for (let round = 0; round < 20; round++) {
     await sleep(0);
     for (let i = 0; i < 24; i++) new Uint8Array(4 << 20);
-    // Hold enough objects at once to overflow young-gen and force an Old-Space major GC
     /** @type {object[]} */
     let junk = [];
     for (let i = 0; i < 200000; i++) junk.push({ i, s: 'x'.repeat(16) + i });
@@ -113,14 +72,11 @@ async function collected(ref) {
   return false;
 }
 
-/**
- * @param {import("../main.js").StepContext} ctx
- */
+/** @param {import("../main.js").StepContext} ctx */
 export async function stepToast(ctx) {
   const { assert, activity } = ctx;
   console.log('--- Toast ---');
 
-  // ===== Constructor =====
   const t = new Toast({ text: 'Nacre 验收：短' });
   assert('Toast 是 EventTarget', t instanceof EventTarget, true);
   assert('Toast 不是视图', t instanceof View, false);
@@ -128,51 +84,49 @@ export async function stepToast(ctx) {
   assert('duration 不写是 short', t.duration, 'short');
   assert('构造时给 duration', new Toast({ text: 'x', duration: 'long' }).duration, 'long');
   assert('duration 是 undefined 当成没写', new Toast({ text: 'x', duration: undefined }).duration, 'short');
-  // @ts-expect-error text is a string: converted with String()
+  // @ts-expect-error text is converted with String()
   assert('text 照 String() 转', new Toast({ text: 42 }).text, '42');
   // @ts-expect-error null gives the empty string
   assert('text 是 null 得到空串', new Toast({ text: null }).text, '');
   assert('options 是 null 时缺 text', thrown(() => new Toast(/** @type {any} */ (null))),
          "TypeError: Failed to construct 'Toast': required member text is undefined.");
-  // @ts-expect-error the options are required
+  // @ts-expect-error options required
   assert('不传参数', thrown(() => new Toast()),
          "TypeError: Failed to construct 'Toast': 1 argument required, but only 0 present.");
-  // @ts-expect-error the options are an object
+  // @ts-expect-error options must be an object
   assert('参数不是对象', thrown(() => new Toast(5)),
          "TypeError: Failed to construct 'Toast': parameter 1 is not of type 'object'.");
-  // @ts-expect-error text is required
+  // @ts-expect-error text required
   assert('没有 text', thrown(() => new Toast({})),
          "TypeError: Failed to construct 'Toast': required member text is undefined.");
-  // @ts-expect-error duration is 'short' or 'long'
+  // @ts-expect-error duration enum
   assert('构造时 duration 写错', thrown(() => new Toast({ text: 'x', duration: 'medium' })),
          "TypeError: Failed to construct 'Toast': duration has no value \"medium\"; expected one of: short / long");
   assert('不用 new 调抛 TypeError', thrown(() => /** @type {any} */ (Toast)({ text: 'x' })).startsWith('TypeError'), true);
 
-  // ===== text and duration: states =====
   const p = new Toast({ text: 'x' });
-  // @ts-expect-error text is a string
+  // @ts-expect-error text setter coercion
   p.text = 5;
   assert('写 text：照 String() 转', p.text, '5');
-  // @ts-expect-error null gives the empty string
+  // @ts-expect-error text setter coercion
   p.text = null;
   assert('写 text = null：空串', p.text, '');
-  // @ts-expect-error undefined gives the empty string
+  // @ts-expect-error text setter coercion
   p.text = undefined;
   assert('写 text = undefined：空串', p.text, '');
   p.duration = 'long';
   assert('写 duration', p.duration, 'long');
   assert('duration 写错：打警告',
-         // @ts-expect-error duration is 'short' or 'long'
+         // @ts-expect-error duration enum
          warnings(() => { p.duration = 'medium'; }),
          '[Nacre] duration has no value "medium"; expected one of: short / long, ignored');
   assert('duration 写错：值不变', p.duration, 'long');
   assert('duration 写 null：打警告',
-         // @ts-expect-error duration is 'short' or 'long'
+         // @ts-expect-error duration enum
          warnings(() => { p.duration = null; }),
          '[Nacre] duration has no value "null"; expected one of: short / long, ignored');
   assert('duration 写 null：值不变', p.duration, 'long');
 
-  // ===== Not there: only text toasts =====
   for (const name of ['setView', 'getView', 'view', 'setGravity', 'getGravity', 'gravity', 'getXOffset',
                       'getYOffset', 'setMargin', 'getHorizontalMargin', 'getVerticalMargin',
                       'horizontalMargin', 'verticalMargin', 'addCallback', 'removeCallback',
@@ -183,14 +137,12 @@ export async function stepToast(ctx) {
     assert('没有 Toast.' + name, name in Toast, false);
   }
 
-  // ===== The wrong this =====
   assert('show() 的 this 不是 Toast', thrown(() => Toast.prototype.show.call({})).startsWith('TypeError'), true);
   assert('cancel() 的 this 不是 Toast', thrown(() => Toast.prototype.cancel.call({})).startsWith('TypeError'), true);
   assert('读 text 的 this 不是 Toast',
          thrown(() => /** @type {PropertyDescriptor} */ (Object.getOwnPropertyDescriptor(Toast.prototype, 'text')).get?.call({})).startsWith('TypeError'),
          true);
 
-  // ===== Subclasses =====
   class Notice extends Toast {
     /** @param {string} text */
     constructor(text) { super({ text, duration: 'long' }); }
@@ -200,19 +152,16 @@ export async function stepToast(ctx) {
   assert('子类：text', notice.text, '子类');
   assert('子类：duration', notice.duration, 'long');
 
-  // ===== cancel() before show() =====
   assert('还没 show() 就 cancel()：不抛', thrown(() => new Toast({ text: 'x' }).cancel()), '没抛');
 
   if (activity === undefined) {
     assert('有页面', false, true);
     return;
   }
-  // The App must be in the foreground: something on screen
-  const label = new TextView();
+  const label = new TextView(activity);
   label.text = 'Toast';
-  activity.contentView = label;
+  activity.setContentView(label);
 
-  // ===== show(): it appears, then goes away by itself =====
   const seen = watch(t);
   t.show();
   assert('show() 之后 5 秒内收到 show', await waitFor(() => seen.show.length > 0, 5000), true);
@@ -225,7 +174,6 @@ export async function stepToast(ctx) {
   const queue = await systemToasts();
   assert('系统收到的文字', queue[0]?.text, 'Nacre 验收：短');
   assert('系统收到的时长：LENGTH_SHORT', queue[0]?.duration, 0);
-  // Changing the states while it shows does not change the one showing
   t.text = 'Nacre 验收：长';
   t.duration = 'long';
   const after = await systemToasts();
@@ -245,7 +193,6 @@ export async function stepToast(ctx) {
   }
   assert('close 之后系统的队列里没有了', (await systemToasts()).length, 0);
 
-  // ===== show() again: the same object, with the new text and duration =====
   t.show();
   assert('同一个 Toast 再 show()：又收到 show', await waitFor(() => seen.show.length > 1, 5000), true);
   const again = await systemToasts();
@@ -260,7 +207,6 @@ export async function stepToast(ctx) {
     assert('long：显示了 3 到 5.5 秒', ms >= 3000 && ms <= 5500, true);
   }
 
-  // ===== show() twice, then cancel() while it shows =====
   const c = new Toast({ text: 'Nacre 验收：取消' });
   const cs = watch(c);
   c.show();
@@ -282,7 +228,6 @@ export async function stepToast(ctx) {
   assert('显示中 cancel()：close 只来了一次', cs.close.length, 1);
   assert('cancel() 之后系统的队列里没有了', (await systemToasts()).length, 0);
 
-  // ===== cancel() while it waits in the queue =====
   const first = new Toast({ text: 'Nacre 验收：排第一' });
   const second = new Toast({ text: 'Nacre 验收：排第二' });
   const fs = watch(first);
@@ -301,9 +246,6 @@ export async function stepToast(ctx) {
   assert('排着队时 cancel()：不来 show', ss.show.length, 0);
   assert('排着队时 cancel()：不来 close', ss.close.length, 0);
 
-  // ===== The runtime keeps a toast from show() until close =====
-  // A control created at the same time and never shown: once it has been collected, the one under
-  // test would have been too if nothing held it
   let heldClosed = false;
   const { heldRef, controlRef } = (() => {
     const held = new Toast({ text: 'Nacre 验收：没有变量', duration: 'long' });
@@ -316,8 +258,6 @@ export async function stepToast(ctx) {
   assert('JS 不拿着的 Toast：显示完也收得到 close', await waitFor(() => heldClosed, 8000), true);
   assert('关了之后运行时放手：被回收了', await collected(heldRef), true);
 
-  // ===== A toast the system refuses: let go once a toast shown after it appears =====
-  // The system queues at most 5 toasts per App; the sixth is refused and gets neither event
   const firstOfFive = new Toast({ text: 'Nacre 验收：第 1 个' });
   const ffs = watch(firstOfFive);
   firstOfFive.show();
@@ -358,5 +298,5 @@ export async function stepToast(ctx) {
   assert('被系统拒了的：后面的显示了之后，运行时放手了', await collected(refusedRef), true);
   assert('被系统拒了的：两个事件都没来', refusedEvents, 0);
 
-  activity.contentView = null;
+  activity.setContentView(new View(activity));
 }

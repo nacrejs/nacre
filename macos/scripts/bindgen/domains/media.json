@@ -1,0 +1,35 @@
+{
+  "classes": ["NSImage", "NSImageView"],
+  "include": {
+    "NSImage": [
+      "size",
+      "isValid"
+    ],
+    "NSImageView": [
+      "image",
+      "isEditable",
+      "imageScaling",
+      "imageAlignment",
+      "imageFrameStyle",
+      "contentTintColor",
+      "animates",
+      "allowsCutCopyPaste"
+    ]
+  },
+  "customCtor": {
+    "NSImageView": "NacreImageView_Ctor"
+  },
+  "extraDts": {
+    "NSImage": [
+      "isTemplate: boolean;",
+      "readonly TIFFRepresentation: Blob | null;",
+      "static imageNamed(name: string): NSImage | null;",
+      "static imageWithSystemSymbolName(name: string, options?: { accessibilityDescription?: string | null }): NSImage | null;",
+      "static imageWithContentsOfFile(path: string): NSImage | null;",
+      "static imageWithData(data: Blob): NSImage | null;"
+    ],
+    "NSImageView": [
+      "constructor(frame?: CGRectLike);"
+    ]
+  }
+}

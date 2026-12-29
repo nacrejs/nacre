@@ -11,8 +11,15 @@ native: android.text.style.UnderlineSpan
 
 ## 构造函数
 
-`new UnderlineSpan()`
+```js
+new UnderlineSpan()
+```
 
 ## 对应的 Android API
 
 `android.text.style.UnderlineSpan`。
+
+## 参见
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`StrikethroughSpan`](strikethrough-span.md)

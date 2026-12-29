@@ -46,7 +46,7 @@ const SCOPE = '@nacrejs/';
 // meant to be published"
 const UNPUBLISHED = ['@nacrejs/example-module'];
 // Other packages depend on these, so they are published first
-const FIRST = ['@nacrejs/types', '@nacrejs/ios', '@nacrejs/cli'];
+const FIRST = ['@nacrejs/types', '@nacrejs/ios', '@nacrejs/macos', '@nacrejs/cli'];
 
 const VERSION = /^(\d+\.\d+\.\d+)(?:-([a-z]+)(?:\.\d+)?)?$/;
 
@@ -123,8 +123,11 @@ export function checkPackage(root, dir, version, { unbuilt = [] } = {}) {
   } else {
     for (const file of pkg.files) {
       if (!unbuilt.includes(file) && !fs.existsSync(path.join(at, file))) {
+        const buildScript = dir === 'macos' || who === '@nacrejs/macos'
+          ? 'macos/scripts/build-xcframework.sh'
+          : 'ios/scripts/build-xcframework.sh';
         add('"files" lists ' + file + ', which does not exist' +
-            (file.endsWith('.xcframework') ? ' (run ios/scripts/build-xcframework.sh first)' : ''));
+            (file.endsWith('.xcframework') ? ' (run ' + buildScript + ' first)' : ''));
       }
     }
   }
@@ -176,7 +179,11 @@ function checkFrameworkVersions(root, version) {
   for (const p of publishOrder(root)) {
     for (const file of (p.pkg.files || []).filter((f) => f.endsWith('.xcframework'))) {
       const name = path.basename(file, '.xcframework');
-      const plist = path.join(p.at, file, 'ios-arm64', name + '.framework', 'Info.plist');
+      const slice = p.name === '@nacrejs/macos' ? 'macos-arm64' : 'ios-arm64';
+      const rebuildCmd = p.name === '@nacrejs/macos' ? 'macos/scripts/build-xcframework.sh' : 'ios/scripts/build-xcframework.sh';
+      const plist = p.name === '@nacrejs/macos'
+        ? path.join(p.at, file, slice, name + '.framework', 'Versions', 'A', 'Resources', 'Info.plist')
+        : path.join(p.at, file, slice, name + '.framework', 'Info.plist');
       if (!fs.existsSync(plist)) continue;   // if missing, checkPackage has already reported it
       let got = '';
       try {
@@ -187,16 +194,18 @@ function checkFrameworkVersions(root, version) {
       }
       if (got !== want) {
         problems.push(p.name + ': ' + file + ' has version ' + got + ', expected ' + want +
-                      '. It is stale; rerun ios/scripts/build-xcframework.sh');
+                      '. It is stale; rerun ' + rebuildCmd);
       }
       // The runtime also compiles the full version (with the beta suffix) into the binary and
       // prints it in the startup log. Info.plist has only three numeric components and cannot
       // tell beta.1 from beta.2, so the binary is checked separately for this string
-      if (p.name === '@nacrejs/ios') {
-        const binary = path.join(p.at, file, 'ios-arm64', name + '.framework', name);
+      if (p.name === '@nacrejs/ios' || p.name === '@nacrejs/macos') {
+        const binary = p.name === '@nacrejs/macos'
+          ? path.join(p.at, file, slice, name + '.framework', 'Versions', 'A', name)
+          : path.join(p.at, file, slice, name + '.framework', name);
         if (fs.existsSync(binary) && !fs.readFileSync(binary).includes(Buffer.from(version))) {
           problems.push(p.name + ': the binary in ' + file + ' does not contain the version ' + version +
-                        ', so the startup log would print a different version. It is stale; rerun ios/scripts/build-xcframework.sh');
+                        ', so the startup log would print a different version. It is stale; rerun ' + rebuildCmd);
         }
       }
     }
@@ -312,7 +321,7 @@ export function checkAndroidModules(root, version) {
 // which runs there, leaves them out.
 
 const EXAMPLES_DIR = 'examples';
-const PLATFORMS = ['ios', 'android'];
+const PLATFORMS = ['ios', 'android', 'macos'];
 const DEPENDENCY_SECTIONS = ['dependencies', 'devDependencies', 'peerDependencies'];
 
 /** A path relative to the repository, with forward slashes */
@@ -577,6 +586,12 @@ export function setVersion(root, version) {
   writes.push([project, fs.readFileSync(project, 'utf8')
     .replace(/(MARKETING_VERSION: )"[^"]*"/g, '$1"' + core + '"')
     .replace(/(NACRE_VERSION: )"[^"]*"/g, '$1"' + version + '"')]);
+  const macosProject = path.join(root, 'macos', 'project.yml');
+  if (fs.existsSync(macosProject)) {
+    writes.push([macosProject, fs.readFileSync(macosProject, 'utf8')
+      .replace(/(MARKETING_VERSION: )"[^"]*"/g, '$1"' + core + '"')
+      .replace(/(NACRE_VERSION: )"[^"]*"/g, '$1"' + version + '"')]);
+  }
   // The runtime version in the Android manifest. The manifest has comments and blank lines, so only
   // this one value is replaced
   const androidManifest = path.join(root, 'packages', ANDROID_DIR, 'nacre-android.json');

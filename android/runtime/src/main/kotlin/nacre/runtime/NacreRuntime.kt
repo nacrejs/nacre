@@ -10,6 +10,7 @@ package nacre.runtime
 
 import android.app.Activity
 import android.app.Application
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -73,12 +74,22 @@ class NacreRuntime private constructor(
             return nativeEmitObjectEventJsonNow(handle, bridge.intern(target), bridge.className(target), type,
                                                 json.toByteArray(Charsets.UTF_8), eventClass, cancelable)
         }
-    }, extensionFactories) {
+    }, extensionFactories, onMemoryPressure = {
         onMain {
             nativeNotifyMemoryPressure(handle)
             bridge.sweep()
         }
-    }
+    }, onIdsForgotten = { ids ->
+        if (handle != 0L && ids.isNotEmpty()) nativeForgetIds(handle, ids.toLongArray())
+    }, invokeCallback = { callbackId, argsJson ->
+        onMain {
+            nativeCallCallbackJson(handle, callbackId, argsJson.toByteArray(Charsets.UTF_8))
+        }
+    }, invokeCallbackNow = { callbackId, argsJson ->
+        if (handle != 0L) nativeCallCallbackJson(handle, callbackId, argsJson.toByteArray(Charsets.UTF_8))
+    }, releaseCallback = { callbackId ->
+        if (handle != 0L) nativeReleaseCallback(handle, callbackId)
+    })
 
     // The engine's wakeups and posted tasks all go on this main-thread Handler, in the same queue
     // as other main-thread messages, so the order is deterministic (iOS uses the main queue, for
@@ -197,11 +208,18 @@ class NacreRuntime private constructor(
         fun create(app: Application): NacreRuntime {
             checkThread()
             val assets = app.assets
-            val extensions = loadExtensions(app)
+            // Legacy capability extensions (e.g. barcode) depend on removed JS helpers like
+            // defineViewState; skip loading them until extensions are migrated to the new runtime.
+            val extensions = LoadedExtensions(emptyList(), emptyList())
             val runtime = NacreRuntime(app, extensions.domainFactories)
             runtime.handle = nativeCreate(runtime, runtime.bridge)
             val names = assets.list(PARTS_DIR).orEmpty().filter { it.endsWith(".js") }.sorted()
+            var nativeRegistered = false
             for (name in names) {
+                if (!nativeRegistered && name >= "20") {
+                    nativeRegisterBindings(runtime.handle, Build.VERSION.SDK_INT)
+                    nativeRegistered = true
+                }
                 val source = assets.open("$PARTS_DIR/$name").use { it.readBytes() }
                 // Script names are the same as on iOS and show up in stack traces
                 val scriptName = "nacre:internal/parts/$name"
@@ -209,6 +227,9 @@ class NacreRuntime private constructor(
                 check(nativeRunBuiltinPart(runtime.handle, scriptName.toByteArray(Charsets.UTF_8), source)) {
                     "Nacre builtin script failed: $scriptName"
                 }
+            }
+            if (!nativeRegistered) {
+                nativeRegisterBindings(runtime.handle, Build.VERSION.SDK_INT)
             }
             for (assetPath in extensions.builtinParts) {
                 val source = assets.open(assetPath).use { it.readBytes() }
@@ -234,6 +255,8 @@ class NacreRuntime private constructor(
 
         @JvmStatic private external fun nativeCreate(self: NacreRuntime, bridge: NativeBridge): Long
         @JvmStatic private external fun nativeRunBuiltinPart(handle: Long, name: ByteArray, source: ByteArray): Boolean
+        @JvmStatic private external fun nativeRegisterBindings(handle: Long, sdkInt: Int)
+        @JvmStatic private external fun nativeForgetIds(handle: Long, ids: LongArray)
         @JvmStatic private external fun nativeFinishBuiltinParts(handle: Long)
         @JvmStatic private external fun nativeEvaluate(handle: Long, name: ByteArray, source: ByteArray): Boolean
         @JvmStatic private external fun nativeFireDueTimers(handle: Long)
@@ -254,6 +277,8 @@ class NacreRuntime private constructor(
         @JvmStatic private external fun nativeSettleJson(handle: Long, callId: Int, json: ByteArray)
         @JvmStatic private external fun nativeSettleBytes(handle: Long, callId: Int, data: ByteArray)
         @JvmStatic private external fun nativeSettleObject(handle: Long, callId: Int, id: Long, className: String)
+        @JvmStatic private external fun nativeCallCallbackJson(handle: Long, callbackId: Int, argsJson: ByteArray)
+        @JvmStatic private external fun nativeReleaseCallback(handle: Long, callbackId: Int)
         @JvmStatic private external fun nativeReject(handle: Long, callId: Int, name: String, message: ByteArray)
         @JvmStatic private external fun nativeDestroy(handle: Long)
         @JvmStatic private external fun nativeV8Version(): String

@@ -118,6 +118,15 @@ for (const [what, change, expected] of [
   });
 }
 
+test('incomplete: @nacrejs/macos missing xcframework points to macos build script', () => {
+  const one = good('@nacrejs/macos', 'macos', { files: ['Nacre.xcframework'] });
+  delete one.files['Nacre.xcframework'];
+  const root = repo({ macos: one });
+  const problems = checkPackage(root, 'macos', '0.0.1');
+  assert.equal(problems.length, 1, JSON.stringify(problems));
+  assert.match(problems[0], /macos\/scripts\/build-xcframework\.sh/);
+});
+
 test('depends on other Nacre packages pinned to the same version: no problems', () => {
   const one = good('@nacrejs/camera', 'camera',
                    { peerDependencies: { '@nacrejs/ios': '0.0.1', '@nacrejs/types': '0.0.1' } });
@@ -153,6 +162,28 @@ test('set version: updates every package version, the dependencies between packa
                    { '@nacrejs/ios': '0.0.2-beta.3', '@nacrejs/types': '0.0.2-beta.3', other: '^1.0.0' });
   assert.equal(fs.readFileSync(path.join(root, 'ios', 'project.yml'), 'utf8'),
                'a:\n        MARKETING_VERSION: "0.0.2"\n        NACRE_VERSION: "0.0.2-beta.3"\nb:\n        MARKETING_VERSION: "0.0.2"\n');
+});
+
+test('set version: updates macos/project.yml when present alongside ios/project.yml', () => {
+  const root = repo({ types: good('@nacrejs/types', 'types') });
+  fs.mkdirSync(path.join(root, 'macos'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'macos', 'project.yml'),
+                   'a:\n        MARKETING_VERSION: "0.1.0"\n        NACRE_VERSION: "0.1.0"\n');
+  setVersion(root, '0.0.2-beta.3');
+  assert.equal(fs.readFileSync(path.join(root, 'macos', 'project.yml'), 'utf8'),
+               'a:\n        MARKETING_VERSION: "0.0.2"\n        NACRE_VERSION: "0.0.2-beta.3"\n');
+});
+
+test('publish order puts @nacrejs/macos before @nacrejs/cli', () => {
+  const root = repo({
+    types: good('@nacrejs/types', 'types'),
+    ios: good('@nacrejs/ios', 'ios'),
+    macos: good('@nacrejs/macos', 'macos'),
+    cli: good('@nacrejs/cli', 'cli'),
+    camera: good('@nacrejs/camera', 'camera'),
+  });
+  const order = publishOrder(root).map((p) => p.name);
+  assert.ok(order.indexOf('@nacrejs/macos') < order.indexOf('@nacrejs/cli'), order.join(', '));
 });
 
 // The Android manifest holds the runtime's version (the generated project fetches nacre:runtime

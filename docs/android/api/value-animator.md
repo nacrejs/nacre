@@ -8,7 +8,7 @@ status: partial
 
 **`ValueAnimator`** 表示一个在一段时间里算出一串值的动画：从 [`values`](value-animator/values.md) 的第一个值变到最后一个值，每一帧算出当前的值，派发一次 [`update`](animator/update-event.md)。值可以是数，也可以是颜色。
 
-它不直接改任何东西。在 `update` 的监听器里读 [`animatedValue`](value-animator/animatedvalue.md)，自己决定拿这个值做什么：改文字、改颜色、改几个视图的属性。只改一个视图的一个属性，用它的子类 [`ObjectAnimator`](object-animator.md) 更省事；只播一次、只改视图属性，用 [`view.animate()`](view/animate.md)。
+它不直接改任何东西。在 `update` 的监听器里读 [`animatedValue`](value-animator/animatedvalue.md)，自己决定拿这个值做什么：改文字、改颜色、改几个视图的属性。只改一个视图的一个属性，用它的子类 [`ObjectAnimator`](object-animator.md) 更省事；只播一次、只改视图属性，用 [`view.animate()`](view.md#实例方法)。
 
 `ValueAnimator` 用 options 创建。它的设置（时长、延迟、速度曲线、重复）都是可以读写的属性，读回的是写进去的值；播放中的读数（当前的值、进度、是否在播）由系统给出，只读。同一个 `ValueAnimator` 可以反复播放，播完、取消都派发 [`end`](animator/end-event.md)。
 
@@ -77,10 +77,10 @@ status: partial
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const amount = new TextView();
-  amount.textSize = 40;
+  const amount = new TextView(e.activity);
+  amount.setTextSize(0, 80);
   amount.text = '0';
-  e.activity.contentView = amount;
+  e.activity.setContentView(amount);
 
   const count = new ValueAnimator({ values: [0, 1280], duration: 1000 });
   count.addEventListener('update', () => {
@@ -96,17 +96,21 @@ application.addEventListener('activitycreate', (e) => {
 ### 在两种颜色之间渐变
 
 ```js
-const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
-const title = new TextView();
-title.text = '颜色渐变';
-tint.addEventListener('update', () => {
-  const color = tint.animatedValue;
-  if (typeof color === 'string') title.textColor = color;
+application.addEventListener('activitycreate', (e) => {
+  const title = new TextView(e.activity);
+  title.text = '颜色渐变';
+  e.activity.setContentView(title);
+
+  const tint = new ValueAnimator({ values: ['#3366cc', '#cc3366'], duration: 800 });
+  tint.addEventListener('update', () => {
+    const color = tint.animatedValue;
+    if (typeof color === 'string') title.setTextColor(Color.parseColor(color));
+  });
+  tint.start();
 });
-tint.start();
 ```
 
-**效果**：`title` 放进页面后，文字颜色在 0.8 秒里从蓝色渐变到洋红色。
+**效果**：页面出现后，文字颜色在 0.8 秒里从蓝色渐变到洋红色。
 
 ## 对应的 Android API
 
@@ -120,7 +124,7 @@ tint.start();
 | `animator.setRepeatMode(ValueAnimator.REVERSE)` | `animator.repeatMode = 'reverse'` |
 | `animator.getAnimatedValue()` | `animator.animatedValue` |
 | `animator.setCurrentPlayTime(150)` | `animator.currentPlayTime = 150` |
-| `ValueAnimator.getDurationScale()` | [`application.animatorDurationScale`](application/animatordurationscale.md) |
+| `ValueAnimator.getDurationScale()` | [`application.animatorDurationScale`](application.md#实例属性) |
 
 ## 参见
 

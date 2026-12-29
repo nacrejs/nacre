@@ -13,7 +13,7 @@ One of the strings below:
 
 | Value | Where the content came from |
 | --- | --- |
-| `'app'` | The app's own code called [`performReceiveContent()`](../view/performreceivecontent.md) without giving `source` |
+| `'app'` | The app's own code called [`performReceiveContent()`](../view.md#instance-methods) without giving `source` |
 | `'clipboard'` | The user pasted the content on the clipboard |
 | `'inputMethod'` | Sent by the keyboard (input method), for example an image or GIF the user picked in the keyboard |
 | `'dragAndDrop'` | The user dragged the content onto the view and dropped it |
@@ -22,19 +22,22 @@ One of the strings below:
 
 - Read-only. Assigning to it throws `TypeError`.
 - When the user pastes, it is `'clipboard'`.
-- Dispatched by [`performReceiveContent()`](../view/performreceivecontent.md): the `source` that was passed in, or `'app'` when none was passed.
-- Created with [`new`](constructor.md): the value that was given.
+- Dispatched by [`performReceiveContent()`](../view.md#instance-methods): the `source` that was passed in, or `'app'` when none was passed.
+- Created with [`new`](constructor.md): the value that was given, or `'app'` when omitted.
 
 ## Examples
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['text/*'];
-  field.addEventListener('receivecontent', (e) => {
-    if (e.source === 'clipboard') console.log('The user pasted');
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if (Build.VERSION.SDK_INT >= 31) {
+    field.receiveContentMimeTypes = ['text/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      if (ev.source === 'clipboard') console.log('The user pasted');
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **Effect**: After the text field is put in an activity, when the user pastes into it, the console prints `The user pasted`.
@@ -46,4 +49,4 @@ if ('receiveContentMimeTypes' in View.prototype) {
 ## See also
 
 - [`ReceiveContentEvent`](../receive-content-event.md)
-- [`performReceiveContent()`](../view/performreceivecontent.md): give `source` when handing over content yourself
+- [`performReceiveContent()`](../view.md#instance-methods): give `source` when handing over content yourself

@@ -1,6 +1,6 @@
 # Posting notifications
 
-This guide covers how an app posts notifications: creating notification channels, asking the user's permission from Android 13, posting a notification, updating it and canceling it, and what the app does next when the user taps a notification, taps a button on it, or swipes it away. It uses [`NotificationManager`](../api/notification-manager.md), [`NotificationChannel`](../api/notification-channel.md), [`ANotification`](../api/a-notification.md), and the [`notificationclick`](../api/application/notificationclick-event.md) and [`notificationclose`](../api/application/notificationclose-event.md) events on `application`.
+This guide covers how an app posts notifications: creating notification channels, asking the user's permission from Android 13, posting a notification, updating it and canceling it, and what the app does next when the user taps a notification, taps a button on it, or swipes it away. It uses [`NotificationManager`](../api/notification-manager.md), [`NotificationChannel`](../api/notification-channel.md), [`ANotification`](../api/a-notification.md), and the [`notificationclick`](../api/notification-manager.md) and [`notificationclose`](../api/notification-manager.md) events on `application`.
 
 A few terms:
 
@@ -42,11 +42,10 @@ application.addEventListener('notificationclick', (e) => {
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = 'Notify me when it ships';
-  button.textSize = 24;
-  button.paddingTop = 80;
-  button.paddingStart = 24;
+  button.setTextSize(0, 48);
+  button.setPadding(24, 80, 24, 24);
   button.addEventListener('click', async () => {
     if (!manager.areNotificationsEnabled) {
       const result = await activity.requestPermissions([POST]);
@@ -63,7 +62,7 @@ application.addEventListener('activitycreate', (e) => {
       data: { order: 'A-1024' },
     }), { tag: 'order' });
   });
-  activity.contentView = button;
+  activity.setContentView(button);
 });
 ```
 
@@ -130,7 +129,7 @@ manager.deleteNotificationChannel('chat');
 
 ## Asking the user's permission from Android 13
 
-From Android 13, posting notifications requires the user to grant the runtime permission `android.permission.POST_NOTIFICATIONS`. As with other runtime permissions, declare it in `nacre.config.json` first (see [A first notification](#a-first-notification)), and ask for it with [`requestPermissions()`](../api/activity/requestpermissions.md) when it is needed; see [Requesting runtime permissions](permissions.md).
+From Android 13, posting notifications requires the user to grant the runtime permission `android.permission.POST_NOTIFICATIONS`. As with other runtime permissions, declare it in `nacre.config.json` first (see [A first notification](#a-first-notification)), and ask for it with [`requestPermissions()`](../api/activity.md) when it is needed; see [Requesting runtime permissions](permissions.md).
 
 - Before the user grants it, [`areNotificationsEnabled`](../api/notification-manager/arenotificationsenabled.md) is `false`. Then `notify()` doesn't throw, but the notification isn't shown. So read it before posting, and if it is `false`, ask for permission first.
 - Android 11 and 12 don't have this permission, and `areNotificationsEnabled` is `true` by default.
@@ -158,7 +157,7 @@ if (await canNotify()) {
 }
 ```
 
-**Effect**: With the notification permission, it posts right away; without it, the system dialog appears, and it posts only if the user allows it. After the user has denied it twice, the system no longer shows the dialog, and `canNotify()` gets `false` right away; see [Requesting runtime permissions](permissions.md#after-the-user-says-no).
+**Effect**: With the notification permission, it posts right away; without it, the system dialog appears, and it posts only if the user allows it. After the user has denied it twice, the system no longer shows the dialog, and `canNotify()` gets `false` right away; see [Requesting runtime permissions](permissions.md#after-a-denial).
 
 ## Updating a notification
 
@@ -191,12 +190,11 @@ When the user taps a notification, the app opens and comes back to the foregroun
 const titles = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
-  const title = new TextView();
+  const title = new TextView(e.activity);
   title.text = 'Home';
-  title.textSize = 24;
-  title.paddingTop = 80;
-  title.paddingStart = 24;
-  e.activity.contentView = title;
+  title.setTextSize(0, 48);
+  title.setPadding(24, 80, 24, 24);
+  e.activity.setContentView(title);
   titles.set(e.activity, title);
 });
 
@@ -315,7 +313,7 @@ application.dispatchEvent(new NotificationEvent('notificationclick', {
 - [`NotificationManager`](../api/notification-manager.md): creating channels, posting and canceling notifications
 - [`NotificationChannel`](../api/notification-channel.md): notification channels
 - [`ANotification`](../api/a-notification.md): the content of a notification
-- [`notificationclick`](../api/application/notificationclick-event.md), [`notificationclose`](../api/application/notificationclose-event.md), [`NotificationEvent`](../api/notification-event.md)
+- [`notificationclick`](../api/notification-manager.md), [`notificationclose`](../api/notification-manager.md), [`NotificationEvent`](../api/notification-event.md)
 - [Requesting runtime permissions](permissions.md): details of `requestPermissions()`
 - [Configuring the app](project-config.md#declaring-permissions): declaring permissions in `nacre.config.json`
 - [Remote push notifications (FCM)](push.md): getting an FCM token and receiving remote messages with `@nacrejs/android-push`

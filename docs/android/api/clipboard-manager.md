@@ -6,7 +6,7 @@ status: partial
 
 # `ClipboardManager`
 
-**`ClipboardManager`** 表示手机的系统剪贴板：用户复制、粘贴时用的那一块地方。手机上所有 App 共用一个剪贴板，App 放上去的内容别的 App 也能粘贴，别的 App 复制的内容这个 App 也能读到。整个 App 只有一个 `ClipboardManager`，从 [`application.clipboardManager`](application/clipboardmanager.md) 拿到。
+**`ClipboardManager`** 表示手机的系统剪贴板：用户复制、粘贴时用的那一块地方。手机上所有 App 共用一个剪贴板，App 放上去的内容别的 App 也能粘贴，别的 App 复制的内容这个 App 也能读到。整个 App 只有一个 `ClipboardManager`，从 [`application.clipboardManager`](application.md) 拿到。
 
 剪贴板上的内容是一个 [`ClipData`](clip-data.md)：一段说明（[`ClipDescription`](clip-description.md)）加上一项或几项内容，每项是文字、HTML 或者网址。
 
@@ -14,7 +14,7 @@ status: partial
 
 ## 构造函数
 
-不能用 `new` 创建。`new ClipboardManager()` 抛 `TypeError`。用 [`application.clipboardManager`](application/clipboardmanager.md)，每次读到的是同一个对象。
+不能用 `new` 创建。`new ClipboardManager()` 抛 `TypeError`。用 [`application.clipboardManager`](application.md)，每次读到的是同一个对象。
 
 ## 实例属性
 

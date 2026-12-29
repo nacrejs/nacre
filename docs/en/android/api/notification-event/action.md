@@ -41,4 +41,4 @@ Java gives each button a `PendingIntent` (the third argument of `Notification.Bu
 ## See also
 
 - [`ANotification.actions`](../a-notification/actions.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)

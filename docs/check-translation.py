@@ -2,7 +2,7 @@
 """Check that the English docs line up with the Chinese originals.
 
 usage: python3 docs/check-translation.py docs [Chinese file...]
-  No files: checks every Chinese page under docs/ios and docs/android.
+  No files: checks every Chinese page under docs/ios, docs/android, and docs/macos.
   Files given (paths relative to docs/, for example ios/api/ui-button.md): checks only those.
 
 Each Chinese page docs/X.md has an English page docs/en/X.md. Checks:
@@ -34,7 +34,7 @@ def main():
     if len(sys.argv) > 2:
         files = [docs / f for f in sys.argv[2:]]
     else:
-        files = sorted([f for d in ('ios', 'android') for f in (docs / d).rglob('*.md')])
+        files = sorted([f for d in ('ios', 'android', 'macos') for f in (docs / d).rglob('*.md')])
     bad = 0
     for zh in files:
         rel = zh.relative_to(docs)

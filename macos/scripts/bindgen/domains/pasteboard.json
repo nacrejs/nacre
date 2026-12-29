@@ -1,0 +1,33 @@
+{
+  "classes": ["NSPasteboard"],
+  "include": {
+    "NSPasteboard": [
+      "name",
+      "changeCount",
+      "types",
+      "clearContents"
+    ]
+  },
+  "preambleDts": [
+    "type NSPasteboardReadableClass = 'NSString' | 'NSURL' | 'NSImage';",
+    "type NSPasteboardWritableObject = string | URL | NSImage;"
+  ],
+  "extraDts": {
+    "NSPasteboard": [
+      "readonly name: string;",
+      "readonly types: readonly string[] | null;",
+      "static readonly generalPasteboard: NSPasteboard;",
+      "static pasteboardWithName(name: string): NSPasteboard;",
+      "static pasteboardWithUniqueName(): NSPasteboard;",
+      "availableTypeFromArray(types: readonly string[]): string | null;",
+      "stringForType(dataType: string): string | null;",
+      "setString(string: string, options: { forType: string }): boolean;",
+      "dataForType(dataType: string): Blob | null;",
+      "setData(data: Blob | null, options: { forType: string }): boolean;",
+      "propertyListForType(dataType: string): unknown;",
+      "setPropertyList(plist: unknown, options: { forType: string }): boolean;",
+      "writeObjects(objects: readonly NSPasteboardWritableObject[]): boolean;",
+      "readObjectsForClasses(classArray: readonly NSPasteboardReadableClass[]): NSPasteboardWritableObject[] | null;"
+    ]
+  }
+}

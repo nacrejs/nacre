@@ -12,7 +12,7 @@ It is Android's `Notification`. The Web already has an interface named `Notifica
 
 `ANotification` is a value: it can't be changed once created. The object, and the arrays and objects inside it, are frozen, and every property reads back what was written in the constructor. Create one with [`new ANotification()`](a-notification/constructor.md) and post it with [`notify()`](notification-manager/notify.md). The same `ANotification` can be posted several times, each time with a different `id`. To change a notification that is already showing, create a new `ANotification` and `notify()` again with the same `id` and `tag`.
 
-When the user taps the notification or one of its buttons, the app opens and [`notificationclick`](application/notificationclick-event.md) is dispatched on `application`; when the user swipes it away, [`notificationclose`](application/notificationclose-event.md) is dispatched. Both events carry the notification's [`data`](a-notification/data.md).
+When the user taps the notification or one of its buttons, the app opens and [`notificationclick`](notification-manager.md) is dispatched on `application`; when the user swipes it away, [`notificationclose`](notification-manager.md) is dispatched. Both events carry the notification's [`data`](a-notification/data.md).
 
 **Inheritance**: none.
 
@@ -112,7 +112,7 @@ application.addEventListener('notificationclick', (e) => {
 | `builder.setSmallIcon(Icon.createWithBitmap(b))`, `setLargeIcon(b)` | `smallIcon: b`, `largeIcon: b` |
 | `builder.setAutoCancel(b)`, `setOngoing(b)`, `setOnlyAlertOnce(b)` | `autoCancel`, `ongoing`, `onlyAlertOnce` |
 | `builder.setWhen(ms)`, `setShowWhen(b)` | `when`, `showWhen` |
-| `builder.setCategory(c)`, `setColor(argb)`, `setNumber(n)` | `category`, `color: '#rrggbb'`, `number` |
+| `builder.setCategory(c)`, `setColor(argb)`, `setNumber(n)` | `category`, `color: Color.BLUE` (32-bit ARGB integer), `number` |
 | `builder.setVisibility(v)`, `setPublicVersion(n)` | `visibility: 'private'`, `publicVersion` |
 | `builder.setTimeoutAfter(ms)` | `timeoutAfter` |
 | `builder.setProgress(max, progress, indeterminate)` | `progress: { max, progress, indeterminate }` |

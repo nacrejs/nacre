@@ -40,4 +40,4 @@ console.log(n.when === sentAt);
 
 - [`showWhen`](showwhen.md)：通知上显不显示这个时刻
 - [`activeNotifications`](../notification-manager/activenotifications.md)：`postTime` 是发出去的时刻
-- [单位](../units.md#时间毫秒)：时间的单位
+- [单位](../units.md#时间毫秒与纳秒)：时间的单位

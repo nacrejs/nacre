@@ -1,0 +1,38 @@
+{
+  "classes": ["NSStackView", "NSScrollView"],
+  "include": {
+    "NSStackView": [
+      "orientation",
+      "alignment",
+      "distribution",
+      "spacing",
+      "edgeInsets",
+      "addArrangedSubview",
+      "insertArrangedSubview",
+      "removeArrangedSubview"
+    ],
+    "NSScrollView": [
+      "documentView",
+      "contentView",
+      "hasVerticalScroller",
+      "hasHorizontalScroller",
+      "autohidesScrollers",
+      "drawsBackground",
+      "backgroundColor",
+      "borderType"
+    ]
+  },
+  "customCtor": {
+    "NSStackView": "NacreStackView_Ctor",
+    "NSScrollView": "NacreScrollView_Ctor"
+  },
+  "extraDts": {
+    "NSStackView": [
+      "constructor(frame?: CGRectLike);",
+      "readonly views: readonly NSView[];"
+    ],
+    "NSScrollView": [
+      "constructor(frame?: CGRectLike);"
+    ]
+  }
+}

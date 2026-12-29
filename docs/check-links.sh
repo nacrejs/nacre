@@ -18,7 +18,7 @@ def anchors(path):
 
 files = [p for p in pathlib.Path('.').rglob('*.md')
          if 'node_modules' not in p.parts
-         and not str(p).startswith(('ios/build', 'ios/Vendor', 'android/Vendor', 'android/build'))]
+         and not str(p).startswith(('ios/build', 'ios/Vendor', 'android/Vendor', 'android/build', 'macos/build', 'macos/Vendor'))]
 bad = []
 
 def site(q):
@@ -27,6 +27,7 @@ def site(q):
     if p[:2] == ('docs', 'en'): p = ('docs',) + p[2:]
     if p[:2] == ('docs', 'ios'): return 'ios'
     if p[:2] == ('docs', 'android'): return 'android'
+    if p[:2] == ('docs', 'macos'): return 'macos'
     return None
 
 for f in files:

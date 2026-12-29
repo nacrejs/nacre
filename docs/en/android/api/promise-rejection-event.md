@@ -5,7 +5,7 @@ native: PromiseRejectionEvent
 
 # `PromiseRejectionEvent`
 
-**`PromiseRejectionEvent`** represents a notification about a Promise rejection: the rejection wasn't handled, or it was handled after being reported. It is the event object of the [`unhandledrejection`](application/unhandledrejection-event.md) and [`rejectionhandled`](application/rejectionhandled-event.md) events on [`application`](application.md), carrying the rejection reason and the rejected Promise.
+**`PromiseRejectionEvent`** represents a notification about a Promise rejection: the rejection wasn't handled, or it was handled after being reported. It is the event object of the [`unhandledrejection`](application.md) and [`rejectionhandled`](application.md) events on [`application`](application.md), carrying the rejection reason and the rejected Promise.
 
 **Inheritance**: [`Event`](event.md) → `PromiseRejectionEvent`
 
@@ -30,7 +30,7 @@ These properties live on the prototype, not on the event object itself: `Object.
 
 | Object | Events |
 | --- | --- |
-| [`application`](application.md) | [`unhandledrejection`](application/unhandledrejection-event.md), [`rejectionhandled`](application/rejectionhandled-event.md) |
+| [`application`](application.md) | [`unhandledrejection`](application.md), [`rejectionhandled`](application.md) |
 
 `unhandledrejection` can be canceled: `cancelable` is `true`, and calling `preventDefault()` stops the runtime from printing its default error log. `rejectionhandled` can't be canceled.
 
@@ -48,6 +48,6 @@ Promise.reject(new Error('Nobody caught this'));
 
 ## See also
 
-- [`unhandledrejection`](application/unhandledrejection-event.md)
-- [`rejectionhandled`](application/rejectionhandled-event.md)
+- [`unhandledrejection`](application.md)
+- [`rejectionhandled`](application.md)
 - [Handling errors in one place](../guides/handle-errors.md)

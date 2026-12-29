@@ -77,6 +77,8 @@ const GROUP_EN = {
   '文字、图片、外观': 'Text, images, and appearance',
   '触摸和输入': 'Touch and input',
   '动画': 'Animation',
+  '窗口与生命周期': 'Windows and lifecycle',
+  '控件、输入与拖放': 'Controls, input, and drag-and-drop',
   '无障碍': 'Accessibility',
   '数据': 'Data',
   'Web 标准': 'Web standards',
@@ -773,10 +775,11 @@ function androidSidebar(lang) {
           api('TrimMemoryEvent', 'trim-memory-event'),
           api('Activity', 'activity'),
           api('BackEvent', 'back-event'),
-          api('Configuration', 'configuration'),
+          api('Choreographer', 'choreographer'),
           api('WindowInsets', 'window-insets'),
+          api('WindowInsetsType', 'window-insets-type'),
+          api('WindowInsetsEvent', 'window-insets-event'),
           api('WindowInsetsController', 'window-insets-controller'),
-          api('WindowInsetsAnimationController', 'window-insets-animation-controller'),
           api('Insets', 'insets'),
           api('WindowInsetsAnimation', 'window-insets-animation'),
           api('WindowInsetsAnimationEvent', 'window-insets-animation-event'),
@@ -793,23 +796,34 @@ function androidSidebar(lang) {
           api('ConstraintLayout', 'constraint-layout'),
           api('ScrollView', 'scroll-view'),
           api('HorizontalScrollView', 'horizontal-scroll-view'),
+          api('ScrollEvent', 'scroll-event'),
+          api('LayoutParams', 'layout-params'),
+          api('MarginLayoutParams', 'margin-layout-params'),
+          api('LinearLayoutParams', 'linear-layout-params'),
+          api('FrameLayoutParams', 'frame-layout-params'),
+          api('ConstraintLayoutParams', 'constraint-layout-params'),
+          api('Gravity', 'gravity'),
         ],
       },
       {
         text: group('列表'),
         items: [
           api('RecyclerView', 'recycler-view'),
-          api('RecyclerViewCreateEvent', 'recycler-view-create-event'),
-          api('RecyclerViewBindEvent', 'recycler-view-bind-event'),
-          api('RecyclerViewScrollEvent', 'recycler-view-scroll-event'),
-          api('RecyclerViewItemEvent', 'recycler-view-item-event'),
-          api('RecyclerViewItemOffsetEvent', 'recycler-view-item-offset-event'),
-          api('RecyclerViewItemMoveEvent', 'recycler-view-item-move-event'),
-          api('RecyclerViewItemDismissEvent', 'recycler-view-item-dismiss-event'),
+          api('RecyclerAdapter', 'recycler-adapter'),
+          api('RecyclerLayoutManager', 'recycler-layout-manager'),
           api('LinearLayoutManager', 'linear-layout-manager'),
           api('GridLayoutManager', 'grid-layout-manager'),
           api('StaggeredGridLayoutManager', 'staggered-grid-layout-manager'),
+          api('StaggeredGridLayoutManagerParams', 'staggered-grid-layout-manager-params'),
+          api('ScrollStateEvent', 'scroll-state-event'),
+          api('RecyclerItemDecoration', 'recycler-item-decoration'),
+          api('DividerItemDecoration', 'divider-item-decoration'),
+          api('RecyclerItemAnimator', 'recycler-item-animator'),
           api('DefaultItemAnimator', 'default-item-animator'),
+          api('SnapHelper', 'snap-helper'),
+          api('LinearSnapHelper', 'linear-snap-helper'),
+          api('PagerSnapHelper', 'pager-snap-helper'),
+          api('ItemTouchHelper', 'item-touch-helper'),
         ],
       },
       {
@@ -829,14 +843,18 @@ function androidSidebar(lang) {
           api('ClickableSpan', 'clickable-span'),
           api('ImageView', 'image-view'),
           api('AImageDecoder', 'a-image-decoder'),
+          api('BitmapFactory', 'bitmap-factory'),
           api('Bitmap', 'bitmap'),
+          api('Rect', 'rect'),
+          api('RectF', 'rect-f'),
+          api('Matrix', 'matrix'),
+          api('Color', 'color'),
+          api('ColorStateList', 'color-state-list'),
           api('Drawable', 'drawable'),
           api('ColorDrawable', 'color-drawable'),
           api('GradientDrawable', 'gradient-drawable'),
-          api('RippleDrawable', 'ripple-drawable'),
           api('BitmapDrawable', 'bitmap-drawable'),
           api('AnimatedImageDrawable', 'animated-image-drawable'),
-          api('RenderEffect', 'render-effect'),
           api('Canvas', 'canvas'),
           api('Paint', 'paint'),
           api('Path', 'path'),
@@ -845,6 +863,13 @@ function androidSidebar(lang) {
           api('RadialGradient', 'radial-gradient'),
           api('SweepGradient', 'sweep-gradient'),
           api('BitmapShader', 'bitmap-shader'),
+          api('ComposeShader', 'compose-shader'),
+          api('ColorFilter', 'color-filter'),
+          api('PorterDuffColorFilter', 'porter-duff-color-filter'),
+          api('ColorMatrix', 'color-matrix'),
+          api('ColorMatrixColorFilter', 'color-matrix-color-filter'),
+          api('MaskFilter', 'mask-filter'),
+          api('BlurMaskFilter', 'blur-mask-filter'),
         ],
       },
       {
@@ -852,17 +877,11 @@ function androidSidebar(lang) {
         items: [
           api('MotionEvent', 'motion-event'),
           api('TouchInterceptEvent', 'touch-intercept-event'),
-          api('GestureDetector', 'gesture-detector'),
-          api('GestureDetectorEvent', 'gesture-detector-event'),
-          api('GestureDetectorPanEvent', 'gesture-detector-pan-event'),
-          api('GestureDetectorFlingEvent', 'gesture-detector-fling-event'),
-          api('ScaleGestureDetector', 'scale-gesture-detector'),
-          api('ScaleGestureEvent', 'scale-gesture-event'),
-          api('VelocityTracker', 'velocity-tracker'),
-          api('ViewConfiguration', 'view-configuration'),
           api('EditText', 'edit-text'),
-          api('BeforeInputEvent', 'before-input-event'),
-          api('ImeActionEvent', 'ime-action-event'),
+          api('InputType', 'input-type'),
+          api('EditorInfo', 'editor-info'),
+          api('InputEvent', 'input-event'),
+          api('EditorActionEvent', 'editor-action-event'),
           api('ReceiveContentEvent', 'receive-content-event'),
         ],
       },
@@ -890,17 +909,23 @@ function androidSidebar(lang) {
         text: group('网页'),
         items: [
           api('WebView', 'web-view'),
-          api('WebContents', 'web-contents'),
-          api('WebContentsWillNavigateEvent', 'web-contents-will-navigate-event'),
-          api('WebContentsDidNavigateEvent', 'web-contents-did-navigate-event'),
-          api('WebContentsDidFailLoadEvent', 'web-contents-did-fail-load-event'),
-          api('WebContentsPageTitleUpdatedEvent', 'web-contents-page-title-updated-event'),
-          api('WebContentsConsoleMessageEvent', 'web-contents-console-message-event'),
-          api('WebContentsIpcMessageEvent', 'web-contents-ipc-message-event'),
-          api('WebContentsPreloadErrorEvent', 'web-contents-preload-error-event'),
-          api('WebContentsRenderProcessGoneEvent', 'web-contents-render-process-gone-event'),
-          api('FoundInPageEvent', 'found-in-page-event'),
-          api('Session', 'session'),
+          api('WebSettings', 'web-settings'),
+          api('CookieManager', 'cookie-manager'),
+          api('WebStorage', 'web-storage'),
+          api('WebBackForwardList', 'web-back-forward-list'),
+          api('WebHistoryItem', 'web-history-item'),
+          api('WebMessage', 'web-message'),
+          api('WebMessagePort', 'web-message-port'),
+          api('WebResourceRequestEvent', 'web-resource-request-event'),
+          api('WebViewPageEvent', 'web-view-page-event'),
+          api('WebViewErrorEvent', 'web-view-error-event'),
+          api('WebViewHttpErrorEvent', 'web-view-http-error-event'),
+          api('WebViewRenderProcessGoneEvent', 'web-view-render-process-gone-event'),
+          api('WebViewTitleEvent', 'web-view-title-event'),
+          api('WebViewProgressEvent', 'web-view-progress-event'),
+          api('WebViewConsoleMessageEvent', 'web-view-console-message-event'),
+          api('WebViewCreateWindowEvent', 'web-view-create-window-event'),
+          api('WebMessageEvent', 'web-message-event'),
         ],
       },
       {
@@ -923,8 +948,7 @@ function androidSidebar(lang) {
           api('Build', 'build'),
           api('AutofillManager', 'autofill-manager'),
           api('BiometricManager', 'biometric-manager'),
-          api('BiometricPrompt', 'biometric-prompt'),
-          api('BiometricHelpEvent', 'biometric-help-event'),
+          api('BiometricAuthHelpEvent', 'biometric-auth-help-event'),
           api('LocationManager', 'location-manager'),
           api('ALocation', 'a-location'),
           api('LocationChangeEvent', 'location-change-event'),
@@ -933,6 +957,12 @@ function androidSidebar(lang) {
           api('ANotification', 'a-notification'),
           api('NotificationEvent', 'notification-event'),
           api('ChannelBlockChangeEvent', 'channel-block-change-event'),
+          api('ConnectivityManager', 'connectivity-manager'),
+          api('Network', 'network'),
+          api('NetworkCapabilities', 'network-capabilities'),
+          api('NetworkEvent', 'network-event'),
+          api('NetworkCapabilitiesEvent', 'network-capabilities-event'),
+          api('NetworkBlockedEvent', 'network-blocked-event'),
           api('Toast', 'toast'),
         ],
       },
@@ -991,19 +1021,77 @@ function androidSidebar(lang) {
   };
 }
 
-// The docs are three sites, built separately from this one config and deployed together:
+function macosSidebar(lang) {
+  const { api, guide, group, link } = helpers(lang, 'macos/');
+  return {
+    [`${link}guides/`]: [
+      {
+        text: group('开始'),
+        items: [
+          guide('总览', ''),
+          guide('建一个自己的 App', 'your-own-app'),
+          guide('配置 App：图标、语言与权限', 'project-config'),
+        ],
+      },
+      {
+        text: group('窗口与生命周期'),
+        items: [guide('生命周期、窗口与状态栏', 'app-lifecycle-and-windows')],
+      },
+      {
+        text: group('视图和布局'),
+        items: [guide('视图、布局与列表', 'views-layout-and-lists')],
+      },
+      {
+        text: group('控件、输入与拖放'),
+        items: [guide('控件、输入、面板与拖放', 'input-dragging-and-menus')],
+      },
+      {
+        text: group('网页'),
+        items: [guide('显示网页与双向通信', 'web-pages')],
+      },
+      {
+        text: group('图层和动画'),
+        items: [guide('动画、图层与帧同步', 'animation-and-graphics')],
+      },
+      {
+        text: group('原生模块'),
+        items: [guide('写自己的 macOS 原生模块', 'native-modules')],
+      },
+    ],
+    [`${link}api/`]: [
+      {
+        text: group('开始'),
+        items: [
+          api('总览', ''),
+          api('CLI 参考', 'cli'),
+        ],
+      },
+      {
+        text: group('App 和事件'),
+        items: [
+          api('Application / application', 'application'),
+          api('WKWebView 与 WebKit 相关类', 'wk-web-view'),
+          api('nativeModules（原生模块接口）', 'native-modules'),
+        ],
+      },
+    ],
+  };
+}
+
+// Each site has its own base, source root, URL rewrites and sidebar:
 //
 //   home     docs/index.md, docs/en/index.md                 /nacre/          /nacre/zh/
 //   ios      docs/ios/…, docs/en/ios/…                       /nacre/ios/      /nacre/ios/zh/
 //   android  docs/android/…, docs/en/android/…               /nacre/android/  /nacre/android/zh/
+//   macos    docs/macos/…, docs/en/macos/…                   /nacre/macos/    /nacre/macos/zh/
 //
-// NACRE_SITE picks the site (docs/build.mjs builds all three). The two platforms have different
+// NACRE_SITE picks the site (docs/build.mjs builds all sites). The platforms have different
 // APIs, so each has its own navigation, sidebar and search, and a relative link never crosses
 // from one site to another (docs/check-links.sh checks this). Links between sites are absolute
 // URLs on ORIGIN; set NACRE_ORIGIN to preview the merged build locally.
 const SITE = process.env.NACRE_SITE ?? 'home';
-if (!['home', 'ios', 'android'].includes(SITE)) {
-  throw new Error(`NACRE_SITE must be home, ios or android, not ${SITE}`);
+if (!['home', 'ios', 'android', 'macos'].includes(SITE)) {
+  throw new Error(`NACRE_SITE must be home, ios, android or macos, not ${SITE}`);
 }
 const ORIGIN = process.env.NACRE_ORIGIN ?? 'https://nacrejs.github.io';
 const ROOT = '/nacre/';
@@ -1032,40 +1120,55 @@ const REWRITES = {
     'android/guides/README.md': 'zh/guides/index.md',
     'android/:rest*': 'zh/:rest*',
   },
+  macos: {
+    'en/macos/api/README.md': 'api/index.md',
+    'en/macos/guides/README.md': 'guides/index.md',
+    'en/macos/:rest*': ':rest*',
+    'macos/api/README.md': 'zh/api/index.md',
+    'macos/guides/README.md': 'zh/guides/index.md',
+    'macos/:rest*': 'zh/:rest*',
+  },
 };
 // Sources that belong to the other sites. docs/README.md is the in-repository docs index and isn't
 // published on any site
 const EXCLUDE = {
-  home: ['README.md', 'ios/**', 'android/**', 'en/ios/**', 'en/android/**'],
-  ios: ['README.md', 'index.md', 'en/index.md', 'android/**', 'en/android/**'],
-  android: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'en/ios/**'],
+  home: ['README.md', 'ios/**', 'android/**', 'macos/**', 'en/ios/**', 'en/android/**', 'en/macos/**'],
+  ios: ['README.md', 'index.md', 'en/index.md', 'android/**', 'macos/**', 'en/android/**', 'en/macos/**'],
+  android: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'macos/**', 'en/ios/**', 'en/macos/**'],
+  macos: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'android/**', 'en/ios/**', 'en/android/**'],
 };
 
-const SIDEBAR = { home: () => ({}), ios: iosSidebar, android: androidSidebar };
+const SIDEBAR = { home: () => ({}), ios: iosSidebar, android: androidSidebar, macos: macosSidebar };
 
 // The top bar. On a platform site: its guides and API, then a link to the other platform's site.
-// On the home page: the two platform sites. Links to another site carry target: '_self', so the
+// On the home page: the platform sites. Links to another site carry target: '_self', so the
 // browser loads that site instead of the current site's router looking for the page, and noIcon:
 // they are part of the same docs, not external links
 function nav(lang) {
   const zh = lang === 'zh';
   const p = zh ? '/zh/' : '/';
   const other = (site, text) => ({ text, link: siteUrl(site, lang), target: '_self', noIcon: true });
-  if (SITE === 'home') return [other('ios', 'iOS'), other('android', 'Android')];
+  if (SITE === 'home') return [other('ios', 'iOS'), other('android', 'Android'), other('macos', 'macOS')];
+  const others = [
+    SITE !== 'ios' ? other('ios', 'iOS') : null,
+    SITE !== 'android' ? other('android', 'Android') : null,
+    SITE !== 'macos' ? other('macos', 'macOS') : null,
+  ].filter(Boolean);
   return [
     { text: zh ? '指南' : 'Guides', link: `${p}guides/`, activeMatch: `^${p}guides/` },
     { text: 'API', link: `${p}api/`, activeMatch: `^${p}api/` },
-    SITE === 'ios' ? other('android', 'Android') : other('ios', 'iOS'),
+    ...others,
   ];
 }
 
-// The title in the top bar: "Nacre" on the home page, "Nacre iOS" / "Nacre Android" on a platform
+// The title in the top bar: "Nacre" on the home page, "Nacre iOS" / "Nacre Android" / "Nacre macOS" on a platform
 // site. The logo goes back to the home page
-const TITLE = { home: 'Nacre', ios: 'Nacre iOS', android: 'Nacre Android' };
+const TITLE = { home: 'Nacre', ios: 'Nacre iOS', android: 'Nacre Android', macos: 'Nacre macOS' };
 const DESCRIPTION = {
   home: { en: 'Write native apps in JavaScript', zh: '用 JavaScript 写原生 App' },
   ios: { en: 'Write native iOS apps in JavaScript', zh: '用 JavaScript 写原生 iOS App' },
   android: { en: 'Write native Android apps in JavaScript', zh: '用 JavaScript 写原生 Android App' },
+  macos: { en: 'Write native macOS apps in JavaScript', zh: '用 JavaScript 写原生 macOS App' },
 };
 
 export default defineConfig({

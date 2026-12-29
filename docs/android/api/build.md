@@ -110,4 +110,4 @@ console.log('支持的 ABI：' + Build.SUPPORTED_ABIS.join(', '));
 ## 参见
 
 - [`Build.VERSION`](build/version.md)：系统版本
-- [`Configuration`](configuration.md)：页面此刻的屏幕朝向、尺寸、语言，会变
+- [`Activity`](activity.md)：页面的 `configuration` 属性，反映屏幕朝向、尺寸与语言（会随页面变化）

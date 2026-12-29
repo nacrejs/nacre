@@ -18,7 +18,7 @@ API 分两类：
 - 每个类有一个**类页**：它是什么、继承自谁，以及全部属性、方法、事件的清单，每项一句话。点进去是这个成员自己的页面：值、参数、返回值、会抛什么、例子。
 - 怎么用这些类做成一件事，看[指南](../guides/README.md)。
 - 每段代码后面的「效果」或「结果」写的是运行后看到什么。
-- 屏幕上的长度都是 dp，见[单位](units.md)。
+- 屏幕上的长度都是原生像素（`px`），见[单位](units.md)。
 
 ## 写代码时的类型检查
 
@@ -51,25 +51,26 @@ API 分两类：
 | [运行时怎么工作](how-it-works.md) | 代码怎么被执行、页面怎么来去、事件、报错、参数转换 |
 | [CLI 参考](cli.md) | 命令 `nacre`：建项目、生成工程、在手机或模拟器上运行、检查缺什么 |
 | [原生类](native-classes.md) | 类名和成员名、四类成员、视图的自由和挂上、继承 |
-| [单位](units.md) | 长度是 dp，时间是毫秒，角度是度 |
-| [枚举](enums.md) | Java 的整数常量写成字符串 |
-| [颜色](colors.md) | 颜色写成 CSS 的十六进制和 `rgb()` 字符串 |
+| [单位](units.md) | 长度是原生像素（`px`），时间是毫秒，角度是度 |
+| [枚举](enums.md) | Java 的枚举和整型位掩码常量 |
+| [颜色](colors.md) | 颜色写成 32 位 ARGB 整数（含 `Color` 常量） |
 
 ### App 和页面
 
 | 页面 | 说明 |
 | --- | --- |
 | [`Application`](application.md) | 正在运行的这个 App，全局的 `application` |
-| [`ActivityEvent`](activity-event.md) | `activitycreate`、`activitydestroy` 的事件对象 |
+| [`ActivityEvent`](activity-event.md) | `activitycreate`、`activitydestroy` 等页面事件对象 |
 | [`OpenURLEvent`](open-url-event.md) | App 被链接打开时的事件对象 |
 | [`TrimMemoryEvent`](trim-memory-event.md) | 系统要 App 释放内存时的事件对象 |
 | [`Activity`](activity.md) | 页面：系统创建的窗口，界面放在它上面 |
 | [`BackEvent`](back-event.md) | 返回手势的事件对象 |
-| [`Configuration`](configuration.md) | 页面的配置：方向、尺寸、密度、字体大小、深色模式、语言 |
+| [`Choreographer`](choreographer.md) | VSync 帧回调调度器：`Choreographer.getInstance()` |
 | [`WindowInsets`](window-insets.md) | 状态栏、导航条、刘海、键盘各占了窗口的哪些边 |
-| [`WindowInsetsController`](window-insets-controller.md) | 藏起、显示状态栏和导航条，设栏上图标的深浅，或逐帧控制动画 |
-| [`WindowInsetsAnimationController`](window-insets-animation-controller.md) | 交互式逐帧控制键盘或系统栏动画 |
-| [`Insets`](insets.md) | 四条边各占多少 |
+| [`WindowInsetsType`](window-insets-type.md) | 系统栏、键盘与刘海的边衬类型掩码常量 |
+| [`WindowInsetsEvent`](window-insets-event.md) | `insetschange` 边衬变化的事件对象 |
+| [`WindowInsetsController`](window-insets-controller.md) | 藏起、显示状态栏和导航条，设栏上图标的深浅 |
+| [`Insets`](insets.md) | 四条边各占多少（`px`） |
 | [`WindowInsetsAnimation`](window-insets-animation.md) | 一次键盘弹出或收起的动画 |
 | [`WindowInsetsAnimationEvent`](window-insets-animation-event.md) | 键盘动画开始、结束的事件对象 |
 | [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | 键盘动画每一帧的事件对象 |
@@ -85,25 +86,34 @@ API 分两类：
 | [`ConstraintLayout`](constraint-layout.md) | 用约束摆放子视图 |
 | [`ScrollView`](scroll-view.md) | 竖着滚动的一份内容 |
 | [`HorizontalScrollView`](horizontal-scroll-view.md) | 横着滚动的一份内容 |
+| [`ScrollEvent`](scroll-event.md) | 滚动位置变化的事件对象 |
+| [`LayoutParams`](layout-params.md) | 视图在父容器中的基础布局参数 |
+| [`MarginLayoutParams`](margin-layout-params.md) | 带外边距的布局参数 |
+| [`LinearLayoutParams`](linear-layout-params.md) | `LinearLayout` 专用的布局参数（含 `weight` / `gravity`） |
+| [`FrameLayoutParams`](frame-layout-params.md) | `FrameLayout` 专用的布局参数（含 `gravity`） |
+| [`ConstraintLayoutParams`](constraint-layout-params.md) | `ConstraintLayout` 专用的约束布局参数 |
+| [`Gravity`](gravity.md) | 对齐方式与方向位掩码常量 |
 
 ### 列表
 
 | 页面 | 说明 |
 | --- | --- |
 | [`RecyclerView`](recycler-view.md) | 只建看得见的那几行、滚动时复用的列表 |
-| [`RecyclerViewCreateEvent`](recycler-view-create-event.md) | 列表要一个新格子时的事件对象 |
-| [`RecyclerViewBindEvent`](recycler-view-bind-event.md) | 列表要把一项填进格子时的事件对象 |
-| [`RecyclerViewScrollEvent`](recycler-view-scroll-event.md) | 列表滚动的事件对象 |
-| [`RecyclerViewItemEvent`](recycler-view-item-event.md) | 拖动、划走一项的事件对象的基类 |
-| [`RecyclerViewItemOffsetEvent`](recycler-view-item-offset-event.md) | 拖着、划着一项移动时的事件对象 |
-| [`RecyclerViewItemMoveEvent`](recycler-view-item-move-event.md) | 拖动排序换了位置时的事件对象 |
-| [`RecyclerViewItemDismissEvent`](recycler-view-item-dismiss-event.md) | 一项被划走时的事件对象 |
+| [`RecyclerAdapter`](recycler-adapter.md) | 由 JS 驱动视图创建与绑定的列表适配器 |
+| [`RecyclerLayoutManager`](recycler-layout-manager.md) | `RecyclerView` 布局管理器的基类 |
 | [`LinearLayoutManager`](linear-layout-manager.md) | 把列表排成一行或一列 |
 | [`GridLayoutManager`](grid-layout-manager.md) | 把列表排成网格 |
 | [`StaggeredGridLayoutManager`](staggered-grid-layout-manager.md) | 把列表排成瀑布流 |
-| [`RecyclerViewItemDecoration`](recycler-view-item-decoration.md) | 列表项四周间距和纯色分割线 |
+| [`StaggeredGridLayoutManagerParams`](staggered-grid-layout-manager-params.md) | 瀑布流列表项的布局参数 |
+| [`ScrollStateEvent`](scroll-state-event.md) | `RecyclerView` 滚动状态变化的事件对象 |
+| [`RecyclerItemDecoration`](recycler-item-decoration.md) | 列表项间距与自定义装饰 |
+| [`DividerItemDecoration`](divider-item-decoration.md) | 列表标准分割线装饰 |
+| [`RecyclerItemAnimator`](recycler-item-animator.md) | 列表项动画器的基类 |
 | [`DefaultItemAnimator`](default-item-animator.md) | 列表增删、移动时的默认动画 |
-| [`RecyclerViewItemAnimator`](recycler-view-item-animator.md) | 由 JS 驱动的自定义列表项动画 |
+| [`SnapHelper`](snap-helper.md) | 列表停靠辅助基类 |
+| [`LinearSnapHelper`](linear-snap-helper.md) | 居中停靠到单个列表项 |
+| [`PagerSnapHelper`](pager-snap-helper.md) | 按整页吸附滑动 |
+| [`ItemTouchHelper`](item-touch-helper.md) | 列表项拖动排序与滑动删除手势辅助 |
 
 ### 文字、图片、外观
 
@@ -122,23 +132,34 @@ API 分两类：
 | [`TypefaceSpan`](typeface-span.md) | 区间自定义字体样式 |
 | [`ClickableSpan`](clickable-span.md) | 区间可点击链接与 `click` 事件 |
 | [`ImageView`](image-view.md) | 显示图片 |
-| [`AImageDecoder`](a-image-decoder.md) | 把图片文件解码成位图 |
-| [`Bitmap`](bitmap.md) | 解码好的一张图 |
+| [`AImageDecoder`](a-image-decoder.md) | 把图片文件或字节解码成位图或动图 |
+| [`BitmapFactory`](bitmap-factory.md) | 从字节或文件解码 `Bitmap` 或读取尺寸信息 |
+| [`Bitmap`](bitmap.md) | 解码好的一张图或可变像素画布底图 |
+| [`Rect`](rect.md) | 整数像素矩形 |
+| [`RectF`](rect-f.md) | 浮点像素矩形 |
+| [`Matrix`](matrix.md) | 3×3 二维几何变换矩阵 |
+| [`Color`](color.md) | 32 位 ARGB 颜色常量与通道换算 |
+| [`ColorStateList`](color-state-list.md) | 按视图状态切换颜色的列表 |
 | [`Drawable`](drawable.md) | 能画在视图上的东西的基类 |
 | [`ColorDrawable`](color-drawable.md) | 用一种颜色填满 |
 | [`GradientDrawable`](gradient-drawable.md) | 纯色或渐变的形状，带圆角和边框 |
-| [`RippleDrawable`](ripple-drawable.md) | 按下时的水波纹 |
 | [`BitmapDrawable`](bitmap-drawable.md) | 画一张位图 |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | 播放动图 |
-| [`RenderEffect`](render-effect.md) | 模糊等画面效果 |
 | [`Canvas`](canvas.md) | 在可变 `Bitmap` 上做二维矢量与文字绘制 |
-| [`Paint`](paint.md) | 画笔的颜色、描边、渐变与字体设置 |
+| [`Paint`](paint.md) | 画笔的颜色、描边、着色器、混合模式与字体设置 |
 | [`Path`](path.md) | 由直线、曲线和几何轮廓组成的矢量路径 |
 | [`Shader`](shader.md) | 填充或描边用的着色器基类 |
 | [`LinearGradient`](linear-gradient.md) | 线性渐变着色器 |
 | [`RadialGradient`](radial-gradient.md) | 径向渐变着色器 |
 | [`SweepGradient`](sweep-gradient.md) | 扫描（角度）渐变着色器 |
 | [`BitmapShader`](bitmap-shader.md) | 位图平铺纹理着色器 |
+| [`ComposeShader`](compose-shader.md) | 按混合模式组合两个着色器 |
+| [`ColorFilter`](color-filter.md) | 绘制时的颜色滤镜基类 |
+| [`PorterDuffColorFilter`](porter-duff-color-filter.md) | 单色叠加着色滤镜 |
+| [`ColorMatrix`](color-matrix.md) | 4×5 RGBA 颜色变换矩阵 |
+| [`ColorMatrixColorFilter`](color-matrix-color-filter.md) | 基于颜色矩阵的颜色滤镜 |
+| [`MaskFilter`](mask-filter.md) | 绘制时的遮罩滤镜基类 |
+| [`BlurMaskFilter`](blur-mask-filter.md) | 阴影与羽化用的模糊遮罩滤镜 |
 
 ### 触摸和输入
 
@@ -146,17 +167,11 @@ API 分两类：
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | 触摸事件的事件对象 |
 | [`TouchInterceptEvent`](touch-intercept-event.md) | 父视图拦截触摸询问的事件对象 |
-| [`GestureDetector`](gesture-detector.md) | 认出点按、长按、拖动、快速滑动 |
-| [`GestureDetectorEvent`](gesture-detector-event.md) | 手势事件对象的基类 |
-| [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | 拖动的事件对象 |
-| [`GestureDetectorFlingEvent`](gesture-detector-fling-event.md) | 快速滑动的事件对象 |
-| [`ScaleGestureDetector`](scale-gesture-detector.md) | 认出双指缩放 |
-| [`ScaleGestureEvent`](scale-gesture-event.md) | 缩放的事件对象 |
-| [`VelocityTracker`](velocity-tracker.md) | 算手指移动的速度 |
-| [`ViewConfiguration`](view-configuration.md) | 系统定的触摸阈值和时长 |
 | [`EditText`](edit-text.md) | 输入框 |
-| [`BeforeInputEvent`](before-input-event.md) | 输入框里的文字改之前的事件对象 |
-| [`ImeActionEvent`](ime-action-event.md) | 按键盘上的动作键的事件对象 |
+| [`InputType`](input-type.md) | 输入框内容与键盘类型位掩码常量 |
+| [`EditorInfo`](editor-info.md) | 软键盘动作与输入法选项常量 |
+| [`InputEvent`](input-event.md) | `EditText` 内容变化前后的同步拦截与变更事件 |
+| [`EditorActionEvent`](editor-action-event.md) | 软键盘动作键的事件对象 |
 | [`ReceiveContentEvent`](receive-content-event.md) | 视图收到一份内容（粘贴、键盘发来的图片、拖放）的事件对象 |
 
 ### 动画
@@ -183,18 +198,24 @@ API 分两类：
 
 | 页面 | 说明 |
 | --- | --- |
-| [`WebView`](web-view.md) | 显示网页的视图 |
-| [`WebContents`](web-contents.md) | 网页本身：加载、导航、执行脚本、收发消息 |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | 网页要跳到另一个地址之前的事件对象 |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | 网页跳到了另一个地址的事件对象 |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | 网页加载失败的事件对象 |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | 网页的标题变了的事件对象 |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | 网页往控制台输出的事件对象 |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | 网页发来消息的事件对象 |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | 预加载脚本出错的事件对象 |
-| [`WebContentsRenderProcessGoneEvent`](web-contents-render-process-gone-event.md) | 显示网页的进程没了的事件对象 |
-| [`FoundInPageEvent`](found-in-page-event.md) | 网页内查找结果的事件对象 |
-| [`Session`](session.md) | 网页的存储分区和 cookie |
+| [`WebView`](web-view.md) | Android 原生网页视图 |
+| [`WebSettings`](web-settings.md) | `WebView` 的脚本、缓存、缩放与 User-Agent 设置 |
+| [`CookieManager`](cookie-manager.md) | 网页 cookie 读写与清理：`CookieManager.getInstance()` |
+| [`WebStorage`](web-storage.md) | 站点离线存储查询与清理：`WebStorage.getInstance()` |
+| [`WebBackForwardList`](web-back-forward-list.md) | 后退/前进历史记录快照 |
+| [`WebHistoryItem`](web-history-item.md) | 单条浏览历史记录 |
+| [`WebMessage`](web-message.md) | 经消息通道传递的消息载荷与端口 |
+| [`WebMessagePort`](web-message-port.md) | HTML5 消息通道的原生端口 |
+| [`WebResourceRequestEvent`](web-resource-request-event.md) | 网页即将发起跳转时的可取消拦截事件 |
+| [`WebViewPageEvent`](web-view-page-event.md) | 主文档开始加载、首帧提交与加载完成事件 |
+| [`WebViewErrorEvent`](web-view-error-event.md) | 底层网络或资源加载失败事件 |
+| [`WebViewHttpErrorEvent`](web-view-http-error-event.md) | HTTP 4xx/5xx 响应事件 |
+| [`WebViewRenderProcessGoneEvent`](web-view-render-process-gone-event.md) | 渲染进程崩溃或被系统终止的事件 |
+| [`WebViewTitleEvent`](web-view-title-event.md) | 页面标题变化事件 |
+| [`WebViewProgressEvent`](web-view-progress-event.md) | 加载进度变化事件 |
+| [`WebViewConsoleMessageEvent`](web-view-console-message-event.md) | 网页控制台日志事件 |
+| [`WebViewCreateWindowEvent`](web-view-create-window-event.md) | 网页请求打开新窗口的事件 |
+| [`WebMessageEvent`](web-message-event.md) | 消息端口收到消息的事件 |
 
 ### 数据
 
@@ -216,9 +237,8 @@ API 分两类：
 | [`ClipDescription`](clip-description.md) | 剪贴板内容的标签、MIME 类型、放上去的时间 |
 | [`Build`](build.md) | 手机的型号、厂商和系统版本 |
 | [`AutofillManager`](autofill-manager.md) | 页面的自动填充：`activity.autofillManager` |
-| [`BiometricManager`](biometric-manager.md) | 能不能用指纹、人脸、锁屏密码验证：`application.biometricManager` |
-| [`BiometricPrompt`](biometric-prompt.md) | 系统的验证对话框 |
-| [`BiometricHelpEvent`](biometric-help-event.md) | 验证时系统给的提示的事件对象 |
+| [`BiometricManager`](biometric-manager.md) | 能不能用指纹、人脸、锁屏密码验证，以及调起系统验证：`application.biometricManager` |
+| [`BiometricAuthHelpEvent`](biometric-auth-help-event.md) | 验证时系统给的提示的事件对象 |
 | [`LocationManager`](location-manager.md) | 定位：`application.locationManager` |
 | [`ALocation`](a-location.md) | 一个位置：经纬度、精度、时刻 |
 | [`LocationChangeEvent`](location-change-event.md) | 收到新位置的事件对象 |
@@ -228,10 +248,11 @@ API 分两类：
 | [`NotificationEvent`](notification-event.md) | 点了、划掉了通知的事件对象 |
 | [`ChannelBlockChangeEvent`](channel-block-change-event.md) | 用户关了、开了一个通知渠道的事件对象 |
 | [`ConnectivityManager`](connectivity-manager.md) | 网络连接状态与默认网络回调：`application.connectivityManager` |
+| [`Network`](network.md) | 网络实例句柄 |
 | [`NetworkCapabilities`](network-capabilities.md) | 网络的传输方式、能力标志与带宽快照 |
-| [`NetworkCallbackEvent`](network-callback-event.md) | 默认网络可用、丢失的事件对象 |
+| [`NetworkEvent`](network-event.md) | 默认网络可用、丢失的事件对象 |
 | [`NetworkCapabilitiesEvent`](network-capabilities-event.md) | 默认网络能力变化的事件对象 |
-| [`NetworkBlockedStatusEvent`](network-blocked-status-event.md) | 默认网络阻塞状态变化的事件对象 |
+| [`NetworkBlockedEvent`](network-blocked-event.md) | 默认网络阻塞状态变化的事件对象 |
 | [`Toast`](toast.md) | 系统显示几秒就收起的一行文字提示 |
 
 ### 无障碍

@@ -1,6 +1,6 @@
 # `@nacrejs/cli`
 
-The command-line tool for [Nacre](https://nacrejs.github.io/nacre/), a JavaScript runtime for iOS and Android apps. The command is `nacre`: it creates a project, generates its `ios/` or `android/` folder, builds and runs the app, and checks what this computer is missing.
+The command-line tool for [Nacre](https://nacrejs.github.io/nacre/), a JavaScript runtime for iOS, Android, and macOS apps. The command is `nacre`: it creates a project, generates its `ios/`, `android/`, or `macos/` folder, builds and runs the app, and checks what this computer is missing.
 
 [Documentation](https://nacrejs.github.io/nacre/) · [中文文档](https://nacrejs.github.io/nacre/zh/)
 
@@ -20,18 +20,18 @@ If something is missing (Xcode, XcodeGen, a JDK, the Android SDK, a simulator or
 
 | Command | What it does |
 | --- | --- |
-| `nacre create <dir> [--platform ios\|android] [--name <name>] [--id <id>] [--no-install]` | Creates a project in a new or empty directory and runs `npm install` in it |
-| `nacre run [dir] [--target <id>]` | Builds the Debug app and runs it in the iOS simulator, or on an Android phone or emulator, with its log in the terminal. Generates `ios/` or `android/` first when it is missing or out of date |
-| `nacre generate [dir] [--no-xcodegen] [--runtime=framework\|source] [--runtime-path=<dir>]` | Generates `ios/` or `android/` from `nacre.config.json` and copies the JS entry and `assets/` into it |
+| `nacre create <dir> [--platform ios\|android\|macos] [--name <name>] [--id <id>] [--no-install]` | Creates a project in a new or empty directory and runs `npm install` in it |
+| `nacre run [dir] [--target <id>]` | Builds the Debug app and runs it in the iOS simulator, on an Android phone or emulator, or as a macOS app, with its log in the terminal. Generates `ios/`, `android/`, or `macos/` first when it is missing or out of date |
+| `nacre generate [dir] [--no-xcodegen] [--runtime=framework\|source] [--runtime-path=<dir>]` | Generates `ios/`, `android/`, or `macos/` from `nacre.config.json` and copies the JS entry and `assets/` into it |
 | `nacre doctor [dir] [--runtime=source]` | Checks Node, the project, and what building and running needs on each platform |
 
 `[dir]` is the project directory, the current directory by default. `nacre <command> --help` lists a command's options. Every option is described in the CLI reference for [iOS](https://nacrejs.github.io/nacre/ios/api/cli) and for [Android](https://nacrejs.github.io/nacre/android/api/cli).
 
-The command takes everything it puts into `ios/` from [`@nacrejs/ios`](https://www.npmjs.com/package/@nacrejs/ios), and everything it puts into `android/` from [`@nacrejs/android`](https://www.npmjs.com/package/@nacrejs/android), installed in the project. A project made by `nacre create` has the command, its platform's package and [`@nacrejs/types`](https://www.npmjs.com/package/@nacrejs/types) at the same version.
+The command takes everything it puts into `ios/` from [`@nacrejs/ios`](https://www.npmjs.com/package/@nacrejs/ios), everything it puts into `android/` from [`@nacrejs/android`](https://www.npmjs.com/package/@nacrejs/android), and everything it puts into `macos/` from [`@nacrejs/macos`](https://www.npmjs.com/package/@nacrejs/macos), installed in the project. A project made by `nacre create` has the command, its platform's package and [`@nacrejs/types`](https://www.npmjs.com/package/@nacrejs/types) at the same version.
 
 ## The project
 
-The project's settings (platform, name, bundle ID or application ID, languages, permissions, app icon, launch screen) are in `nacre.config.json`. Its `platform`, `"ios"` or `"android"`, is required: it tells the command which folder to generate. See Configuring the app for [iOS](https://nacrejs.github.io/nacre/ios/guides/project-config) and for [Android](https://nacrejs.github.io/nacre/android/guides/project-config).
+The project's settings (platform, name, bundle ID or application ID, languages, permissions, app icon, launch screen) are in `nacre.config.json`. Its `platform`, `"ios"`, `"android"`, or `"macos"`, is required: it tells the command which folder to generate. See Configuring the app for [iOS](https://nacrejs.github.io/nacre/ios/guides/project-config) and for [Android](https://nacrejs.github.io/nacre/android/guides/project-config).
 
 The app's JS is one file, `main.js` by default. To bundle several files, npm packages or TypeScript with a bundler, set `"entry"` in `nacre.config.json` to the bundle (such as `"dist/main.js"`) and bundle before `nacre run`. The bundle must be a plain script (`--format=iife` with esbuild); see the CLI reference for the other requirements.
 

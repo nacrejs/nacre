@@ -1,61 +1,61 @@
 ---
 type: reference
 native: android.text.SpannableStringBuilder
-status: partial
 ---
 
 # `SpannableStringBuilder`
 
-**`SpannableStringBuilder`** is a mutable rich text buffer that attaches foreground/background colors, sizes, bold/italic styles, underlines, strikethroughs, custom typefaces, and clickable links to UTF-16 ranges before assigning to [`TextView.text`](text-view/text.md).
+**`SpannableStringBuilder`** is a mutable rich-text buffer that attaches foreground color, background color, absolute size, relative scale, style, underline, strikethrough, typeface, and clickable spans to UTF-16 ranges, rendered via [`TextView.setSpannableText()`](text-view.md) or [`TextView.text`](text-view.md).
 
-`EditText` remains plain text only; assigning a `SpannableStringBuilder` to [`EditText.text`](edit-text.md) converts it via `toString()`.
-
-**Inheritance**: None.
+**Inheritance**: none.
 
 ## Constructor
 
-`new SpannableStringBuilder(text?)`
+```js
+new SpannableStringBuilder(text?)
+```
 
-Creates an empty buffer, or initializes it with `text`.
+- With no arguments (`undefined` or `null`), creates an empty buffer.
+- `text`: initial plain text string.
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
-| `length` <small>read-only</small> | Length of the plain text in UTF-16 code units |
+| `length` <small>read-only</small> | Current plain-text length in UTF-16 code units |
 
 ## Instance methods
 
 | Method | Description |
 | --- | --- |
-| `toString()` | Returns the plain text string |
-| `append(text, spans?, flags?)` | Appends `text` and optionally applies one span or an array of spans; returns `this` |
-| `insert(where, text)` | Inserts `text` at `where`, updating existing spans per their boundary flags; returns `this` |
-| `delete(start, end)` | Deletes `[start, end)` and updates or removes affected spans per AOSP rules; returns `this` |
-| `replace(start, end, text)` | Replaces `[start, end)` with `text` and updates or removes affected spans per AOSP rules; returns `this` |
-| `setSpan(span, start, end, flags?)` | Sets `span` on `[start, end)`; moves an existing span instead of duplicating. Defaults to `'exclusiveExclusive'` |
+| `toString()` | Returns the current plain text |
+| `append(text, spans?, flags?)` | Appends `text` with an optional single span or array of spans (`flags` defaults to `'exclusiveExclusive'`); returns `this` |
+| `insert(where, text)` | Inserts `text` at `where` (out-of-bounds throws `RangeError`); returns `this` |
+| `delete(start, end)` | Deletes `[start, end)` (out-of-bounds throws `RangeError`); returns `this` |
+| `replace(start, end, text)` | Replaces `[start, end)` with `text` (out-of-bounds throws `RangeError`); returns `this` |
+| `setSpan(span, start, end, flags?)` | Attaches `span` to `[start, end)` (out-of-bounds throws `RangeError`; `flags` defaults to `'exclusiveExclusive'`); returns `this` |
 | `removeSpan(span)` | Removes `span`; returns `this` |
 | `clearSpans()` | Removes all spans while keeping text; returns `this` |
 | `clear()` | Clears both text and spans; returns `this` |
-| `getSpans(options?)` | Returns a frozen array of spans overlapping `{ start, end }` (entire text by default) |
-| `getSpanStart(span)` | Start offset of `span`, or `-1` if not attached |
-| `getSpanEnd(span)` | End offset of `span`, or `-1` if not attached |
-| `getSpanFlags(span)` | Boundary flag (`SpanFlag`), or `null` if not attached |
+| `getSpans(options?)` | Returns a frozen array of spans overlapping `{ start, end }` (defaults to full range) |
+| `getSpanStart(span)` | Returns start index of `span`, or `-1` if absent |
+| `getSpanEnd(span)` | Returns end index of `span`, or `-1` if absent |
+| `getSpanFlags(span)` | Returns the `SpanFlag` of `span`, or `null` if absent |
 
-Supported `flags`: `'exclusiveExclusive'` (default), `'exclusiveInclusive'`, `'inclusiveExclusive'`, `'inclusiveInclusive'`. When `delete` or non-empty `replace` collapses a span inside the edited range, bounds follow `android.text.SpannableStringBuilder`: only `'exclusiveExclusive'` spans are automatically removed, while the other three flags remain attached with updated `MARK`/`POINT` bounds (and all four flags stay spanning the new text on an exact `[start, end)` non-empty `replace`).
+`SpanFlag` values: `'exclusiveExclusive'` (default), `'exclusiveInclusive'`, `'inclusiveExclusive'`, and `'inclusiveInclusive'`.
 
 ## Examples
 
 ```js
-const link = new ClickableSpan({ color: '#1976d2' });
-link.addEventListener('click', () => console.log('Open terms'));
+const link = new ClickableSpan({ color: Color.BLUE, isUnderlineText: false });
+link.addEventListener('click', () => console.log('clicked'));
 
-const text = new SpannableStringBuilder()
-  .append('I agree to the ')
-  .append('Terms of Service', [new StyleSpan('bold'), link]);
+const ssb = new SpannableStringBuilder('Hi ');
+ssb.append('Bold', [new ForegroundColorSpan(Color.RED), new StyleSpan('bold')], 'exclusiveInclusive');
+ssb.append(' Link', link);
 
-const tv = new TextView();
-tv.text = text;
+const tv = new TextView(activity);
+tv.setSpannableText(ssb);
 ```
 
 ## Corresponding Android API
@@ -65,4 +65,12 @@ tv.text = text;
 ## See also
 
 - [`TextView`](text-view.md)
+- [`ForegroundColorSpan`](foreground-color-span.md)
+- [`BackgroundColorSpan`](background-color-span.md)
+- [`AbsoluteSizeSpan`](absolute-size-span.md)
+- [`RelativeSizeSpan`](relative-size-span.md)
+- [`StyleSpan`](style-span.md)
+- [`UnderlineSpan`](underline-span.md)
+- [`StrikethroughSpan`](strikethrough-span.md)
+- [`TypefaceSpan`](typeface-span.md)
 - [`ClickableSpan`](clickable-span.md)

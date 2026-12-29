@@ -5,17 +5,34 @@ native: android.graphics.SweepGradient
 
 # `SweepGradient`
 
-**`SweepGradient`** creates an angular sweep gradient shader around `(centerX, centerY)` for [`Paint.shader`](paint.md).
+**`SweepGradient`** creates a 360-degree angular sweep gradient shader around a center point for [`Paint.shader`](paint.md).
 
 **Inheritance**: [`Shader`](shader.md) → `SweepGradient`
 
 ## Constructor
 
-`new SweepGradient({ centerX, centerY, colors })`
+```js
+new SweepGradient(cx, cy, color0, color1)
+new SweepGradient(cx, cy, colors, positions)
+```
 
-- `centerX`, `centerY`: Sweep center coordinates in px.
-- `colors`: At least two CSS color strings or `{ color, offset }` stop objects (`0`–`1` around the circle).
+- `cx`, `cy`: sweep center coordinates in px.
+- `color0`, `color1`: start and end 32-bit ARGB integer colors.
+- `colors`: array of at least 2 32-bit ARGB integer colors.
+- `positions`: array of `0..1` stop positions matching `colors`, or `null` for even spacing.
+
+## Examples
+
+```js
+const sg = new SweepGradient(50, 50, Color.RED, Color.GREEN);
+```
 
 ## Corresponding Android API
 
 `android.graphics.SweepGradient`.
+
+## See also
+
+- [`Shader`](shader.md)
+- [`Paint`](paint.md)
+- [`Color`](color.md)

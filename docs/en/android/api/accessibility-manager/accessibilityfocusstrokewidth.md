@@ -11,11 +11,10 @@ The read-only **`accessibilityFocusStrokeWidth`** property is how thick the line
 
 ## Value
 
-A number in [dp](../units.md), possibly fractional.
+A non-negative integer in native pixels (`px`).
 
 - Readable: yes. Every read asks the system for the current value.
 - Writable: no. Assigning to it throws `TypeError`.
-- On a Pixel 6 (Android 17) it reads about 4.19 dp (the system gives 11 pixels, and the screen density is 2.625).
 - The system doesn't announce changes to it, so there is no change event. Read it again when you need it.
 - The color of the box is [`accessibilityFocusColor`](accessibilityfocuscolor.md).
 
@@ -25,17 +24,17 @@ A number in [dp](../units.md), possibly fractional.
 const manager = application.accessibilityManager;
 const width = manager.accessibilityFocusStrokeWidth;
 if (width !== undefined) {
-  console.log('Focus box is ' + width.toFixed(1) + ' dp thick');
+  console.log('Focus box is ' + width + ' px thick');
 }
 ```
 
-**Result**: From Android 12 the console prints the thickness of the box, for example `Focus box is 4.2 dp thick` on a Pixel 6; on Android 11 it prints nothing.
+**Result**: From Android 12 the console prints the thickness of the box in `px`; on Android 11 it prints nothing.
 
 ## Corresponding Android API
 
-`AccessibilityManager.getAccessibilityFocusStrokeWidth()`, turned into a read-only property. Java gives pixels; here it is converted to dp with the screen density.
+`AccessibilityManager.getAccessibilityFocusStrokeWidth()`, turned into a read-only property, returning native pixels (`px`) just as in Java.
 
 ## See also
 
 - [`accessibilityFocusColor`](accessibilityfocuscolor.md): the color of the box
-- [Units](../units.md): dp and pixels
+- [Units](../units.md): units reference

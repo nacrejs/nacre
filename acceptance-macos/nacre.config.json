@@ -1,0 +1,6 @@
+{
+  "platform": "macos",
+  "name": "NacreAcceptance",
+  "entry": "dist/main.js",
+  "bundleId": "nacre.acceptance.macos"
+}

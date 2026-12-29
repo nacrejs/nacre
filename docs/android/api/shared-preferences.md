@@ -8,7 +8,7 @@ status: partial
 
 **`SharedPreferences`** 表示 App 的本地存储：一组键值对，键是字符串，值是字符串、数、布尔、数组或普通对象。值保存在手机上，App 的进程结束后再启动还能读到。它用来保存用户设置和少量状态，比如主题、上次打开的页面、启动次数。
 
-App 里只有一个 `SharedPreferences`，从 [`application.storage`](application/storage.md) 拿到。它不依赖页面，`main.js` 的顶层就能用。
+App 里只有一个 `SharedPreferences`，从 [`application.storage`](application.md) 拿到。它不依赖页面，`main.js` 的顶层就能用。
 
 读和写都是同步的：[`get()`](shared-preferences/get.md) 直接返回值，[`set()`](shared-preferences/set.md) 返回时新值已经生效，紧接着读就能读到。写进手机的存储由系统在后台完成，代码不用等。
 
@@ -18,7 +18,7 @@ App 里只有一个 `SharedPreferences`，从 [`application.storage`](applicatio
 
 ## 构造函数
 
-不能用 `new` 创建：`new SharedPreferences()` 抛 `TypeError`，信息是 `Illegal constructor: SharedPreferences is created by the system, not by new`。唯一的实例从 [`application.storage`](application/storage.md) 拿到。
+不能用 `new` 创建：`new SharedPreferences()` 抛 `TypeError`，信息是 `Illegal constructor: SharedPreferences is created by the system, not by new`。唯一的实例从 [`application.storage`](application.md) 拿到。
 
 ## 实例方法
 
@@ -112,6 +112,6 @@ console.log('主题:', theme);
 ## 参见
 
 - [保存用户设置](../guides/save-settings.md)：两种存储怎么选、默认值、存对象和时间、监听变化
-- [`application.storage`](application/storage.md)：从哪里拿到它
+- [`application.storage`](application.md)：从哪里拿到它
 - [`FileSystem`](file-system.md)：文件和大块的数据放那里
 - [`SharedPreferencesChangeEvent`](shared-preferences-change-event.md)：`change` 事件的事件对象

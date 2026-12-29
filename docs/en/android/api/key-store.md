@@ -8,13 +8,13 @@ status: partial
 
 **`KeyStore`** exposes Android's hardware-backed `AndroidKeyStore`: generating, querying, and deleting non-exportable AES-GCM symmetric keys protected in secure hardware when the device provides TEE, and using those keys for authenticated encryption and decryption.
 
-An app has one `KeyStore`, available on [`application.keyStore`](application/keystore.md). It does not depend on an activity and can be used at the top level of `main.js`; every operation runs on a background thread and returns a `Promise`.
+An app has one `KeyStore`, available on [`application.keyStore`](application.md). It does not depend on an activity and can be used at the top level of `main.js`; every operation runs on a background thread and returns a `Promise`.
 
 `KeyStore` itself does not store key-value pairs: the encrypted `iv` and ciphertext can be saved in [`application.storage`](shared-preferences.md) or [`application.fileSystem`](file-system.md), while the key stays inside `AndroidKeyStore` and never hits disk.
 
 ## Constructor
 
-Cannot be constructed with `new`: `new KeyStore()` throws a `TypeError`. Obtain the singleton from [`application.keyStore`](application/keystore.md).
+Cannot be constructed with `new`: `new KeyStore()` throws a `TypeError`. Obtain the singleton from [`application.keyStore`](application.md).
 
 ## Instance methods
 

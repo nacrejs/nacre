@@ -7,7 +7,7 @@ web: fetch()
 
 The **`fetch()`** function sends an HTTP request and returns a `Promise`. The `Promise` fulfills with a [`Response`](response.md) when the server's status code and response headers arrive.
 
-The request runs in the background. While waiting, JS keeps running and the interface stays responsive. Requests don't depend on the interface: they can be sent from anywhere after the app launches, including the top level of a file, without waiting for [`activitycreate`](application/activitycreate-event.md). `fetch()` can request any server and isn't subject to cross-origin rules.
+The request runs in the background. While waiting, JS keeps running and the interface stays responsive. Requests don't depend on the interface: they can be sent from anywhere after the app launches, including the top level of a file, without waiting for [`activitycreate`](application.md). `fetch()` can request any server and isn't subject to cross-origin rules.
 
 Classes used together with `fetch()`:
 

@@ -6,17 +6,18 @@ status: partial
 
 # `WindowInsetsAnimationEvent`
 
-**`WindowInsetsAnimationEvent`** 表示一次窗口边衬动画的开头或结尾：动画要开始了、开始了、结束了。它带着那一次动画 [`animation`](window-insets-animation-event/animation.md)。
-
-它是页面上三个事件的事件对象。动画进行中每一帧的事件是另一个类 [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md)。
+**`WindowInsetsAnimationEvent`** 是 [`Activity`](activity.md) 上 `windowinsetsanimationprepare`、`windowinsetsanimationstart` 和 `windowinsetsanimationend` 三个事件的事件对象，携带关联的 [`animation`](#实例属性)。
 
 **继承关系**：[`Event`](event.md) → `WindowInsetsAnimationEvent`
 
 ## 构造函数
 
-[`WindowInsetsAnimationEvent()`](window-insets-animation-event/constructor.md)
+```js
+new WindowInsetsAnimationEvent(type, init?)
+```
 
-自己建一个事件对象，用 `dispatchEvent()` 派发，在测试里模拟。运行时派发的事件总是带着 `animation`；自己建的不给 `animation` 时它是 `null`。
+- `type`：`string`。
+- `init`：可选 `{ animation?: WindowInsetsAnimation | null, cancelable?: boolean }`。未传入 `animation` 时默认为 `null`。
 
 ## 实例属性
 
@@ -24,39 +25,32 @@ status: partial
 
 | 属性 | 说明 |
 | --- | --- |
-| [`animation`](window-insets-animation-event/animation.md) <small>只读</small> | 这一次动画，一个 [`WindowInsetsAnimation`](window-insets-animation.md) |
-
-属性在原型上，不在事件对象自己身上：`Object.keys(event)` 和 `{ ...event }` 拿不到它，要直接读。
+| `animation` <small>只读</small> | 关联的 [`WindowInsetsAnimation`](window-insets-animation.md) 对象，或 `null` |
 
 ## 哪些事件是这个类
 
 | 对象 | 事件 |
 | --- | --- |
-| [`Activity`](activity.md) | [`windowinsetsanimationprepare`](activity/windowinsetsanimationprepare-event.md)、[`windowinsetsanimationstart`](activity/windowinsetsanimationstart-event.md)、[`windowinsetsanimationend`](activity/windowinsetsanimationend-event.md) |
+| [`Activity`](activity.md) | `windowinsetsanimationprepare`、`windowinsetsanimationstart`、`windowinsetsanimationend` |
 
-运行时派发的这三个事件不能取消：`cancelable` 是 `false`，`preventDefault()` 不起作用。`target` 是页面。
+系统派发时不可取消（`cancelable` 为 `false`）。
 
 ## 示例
 
 ```js
-application.addEventListener('activitycreate', (e) => {
-  const activity = e.activity;
-  activity.addEventListener('windowinsetsanimationstart', (ev) => {
-    const animation = ev.animation;
-    if (animation === null) return;
-    console.log(animation.types.join(','), animation.duration, animation.upperBound?.bottom);
-  });
+activity.addEventListener('windowinsetsanimationstart', (ev) => {
+  const anim = ev.animation;
+  if (!anim) return;
+  console.log(anim.typeMask, anim.durationMillis, anim.upperBound?.bottom);
 });
 ```
 
-**结果**：放一个输入框在页面上，点它弹出键盘时，在 Pixel 6（Android 17，Gboard）上输出的依次是 `ime`、`285` 和约 346.29：动画的类型、时长（毫秒）、键盘的高（dp）。
-
 ## 对应的 Android API
 
-`WindowInsetsAnimation.Callback` 的 `onPrepare(animation)`、`onStart(animation, bounds)`、`onEnd(animation)`。Java 里 `animation` 是回调的参数，这里是事件对象的属性；`onStart` 的 `bounds` 在 `animation.lowerBound`、`animation.upperBound` 上。
+`WindowInsetsAnimation.Callback` 的 `onPrepare(animation)`、`onStart(animation, bounds)` 与 `onEnd(animation)`。
 
 ## 参见
 
-- [`WindowInsetsAnimation`](window-insets-animation.md)：事件带着的动画
-- [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md)：每一帧的事件
+- [`WindowInsetsAnimation`](window-insets-animation.md)
+- [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md)
 - [跟着键盘移动界面](../guides/keyboard.md)

@@ -44,7 +44,7 @@ A number, in degrees, between -180 and 180. 0 is north, 90 is east, -90 is west,
 ```js
 const here = new ALocation({ latitude: 31.2304, longitude: 121.4737 });
 const target = { latitude: 39.9042, longitude: 116.4074 };
-const arrow = new TextView();
+const arrow = new TextView(activity);
 arrow.text = '↑';
 arrow.rotation = here.bearingTo(target);
 console.log(arrow.rotation.toFixed(1));

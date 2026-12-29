@@ -23,24 +23,22 @@ A new `BounceInterpolator`.
 
 ### Exceptions
 
-**`TypeError`**
-
-- One argument is passed and it is not an object, `null` or `undefined`: `Failed to construct 'BounceInterpolator': parameter 1 is not of type 'object'.`
+None.
 
 ## Examples
 
 ```js
 application.addEventListener('activitycreate', (e) => {
-  const ball = new TextView();
+  const ball = new TextView(e.activity);
   ball.text = '●';
-  ball.textSize = 40;
+  ball.setTextSize(0, 80);
   ball.translationY = -300;
-  e.activity.contentView = ball;
+  e.activity.setContentView(ball);
   ball.animate({ translationY: 0 }, { duration: 800, interpolator: new BounceInterpolator() });
 });
 ```
 
-**Effect**: After the activity appears, `●` drops from 300 dp above, bounces a few times at its position and settles.
+**Effect**: After the activity appears, `●` drops from 300 px above, bounces a few times at its position and settles.
 
 ## Corresponding Android API
 

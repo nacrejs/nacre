@@ -47,25 +47,26 @@ The example below places a full-screen `BarcodePreviewView` inside a `FrameLayou
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const root = new FrameLayout();
-  root.layout.width = 'matchParent';
-  root.layout.height = 'matchParent';
+  const root = new FrameLayout(activity);
+  root.layoutParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT);
 
   const preview = new BarcodePreviewView();
-  preview.layout.width = 'matchParent';
-  preview.layout.height = 'matchParent';
   preview.scaleType = 'fillCenter';
   preview.formats = ['qrCode', 'ean13'];
-  root.addView(preview);
+  root.addView(preview, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
-  const torchButton = new TextView();
+  const torchButton = new TextView(activity);
   torchButton.text = 'Torch';
-  torchButton.layout.margin = { top: 48, end: 24 };
-  torchButton.layout.gravity = ['top', 'end'];
+  const torchLp = new FrameLayoutParams(
+    LayoutParams.WRAP_CONTENT,
+    LayoutParams.WRAP_CONTENT,
+    Gravity.TOP | Gravity.END,
+  );
+  torchLp.setMargins(0, 48, 24, 0);
   torchButton.addEventListener('click', () => {
     if (preview.hasTorch) preview.torch = !preview.torch;
   });
-  root.addView(torchButton);
+  root.addView(torchButton, torchLp);
 
   preview.addEventListener('detect', (evt) => {
     const code = evt.barcodes[0];
@@ -77,7 +78,7 @@ application.addEventListener('activitycreate', (e) => {
     console.warn('camera error:', evt.message);
   });
 
-  activity.contentView = root;
+  activity.setContentView(root);
 
   (async () => {
     const perm = await activity.requestPermissions(['android.permission.CAMERA']);

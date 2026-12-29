@@ -1,0 +1,175 @@
+{
+  "classes": [
+    "android.app.Activity",
+    "android.view.View",
+    "android.view.ViewGroup",
+    "android.widget.LinearLayout",
+    "android.widget.TextView"
+  ],
+  "ctor": {
+    "android.app.Activity": "nonConstructable",
+    "android.view.View": "context",
+    "android.view.ViewGroup": "abstract",
+    "android.widget.LinearLayout": "context",
+    "android.widget.TextView": "context"
+  },
+  "hostClass": {
+    "android.widget.LinearLayout": "nacre/runtime/NacreLinearLayout"
+  },
+  "include": {
+    "android.app.Activity": [
+      "currentFocus",
+      "setContentView(android.view.View)"
+    ],
+    "android.view.View": [
+      "id",
+      "visibility",
+      "isEnabled",
+      "isClickable",
+      "isLongClickable",
+      "isFocusable",
+      "isFocusableInTouchMode",
+      "isFocused",
+      "isPressed",
+      "isSelected",
+      "isHapticFeedbackEnabled",
+      "clipToOutline",
+      "alpha",
+      "elevation",
+      "translationX",
+      "translationY",
+      "scaleX",
+      "scaleY",
+      "rotation",
+      "pivotX",
+      "pivotY",
+      "scrollX",
+      "scrollY",
+      "paddingLeft",
+      "paddingTop",
+      "paddingRight",
+      "paddingBottom",
+      "minimumWidth",
+      "minimumHeight",
+      "measuredWidth",
+      "measuredHeight",
+      "left",
+      "top",
+      "right",
+      "bottom",
+      "width",
+      "height",
+      "hasOnClickListeners()",
+      "hasOnLongClickListeners()",
+      "setPadding(int,int,int,int)",
+      "scrollTo(int,int)",
+      "scrollBy(int,int)",
+      "performClick()",
+      "performLongClick()",
+      "setFocusable(boolean)",
+      "requestFocus()",
+      "clearFocus()",
+      "findFocus()",
+      "invalidate()",
+      "requestLayout()",
+      "bringToFront()"
+    ],
+    "android.view.ViewGroup": [
+      "childCount",
+      "clipChildren",
+      "clipToPadding",
+      "addView(android.view.View)",
+      "addView(android.view.View,int)",
+      "removeView(android.view.View)",
+      "removeAllViews()",
+      "getChildAt(int)"
+    ],
+    "android.widget.LinearLayout": [
+      "orientation"
+    ],
+    "android.widget.TextView": [
+      "text",
+      "hint",
+      "maxLines",
+      "gravity",
+      "inputType",
+      "imeOptions",
+      "ellipsize",
+      "lineSpacingExtra",
+      "lineSpacingMultiplier",
+      "includeFontPadding",
+      "compoundDrawablePadding",
+      "selectionStart",
+      "selectionEnd",
+      "setLines(int)",
+      "setMinLines(int)",
+      "setSingleLine(boolean)",
+      "setAllCaps(boolean)",
+      "setTextColor(int)",
+      "setTextSize(int,float)"
+    ]
+  },
+  "eventClasses": {
+    "ScrollEvent": {
+      "fields": {
+        "scrollX": "number",
+        "scrollY": "number",
+        "oldScrollX": "number",
+        "oldScrollY": "number"
+      }
+    },
+    "InputEvent": {
+      "fields": {
+        "text": "string"
+      }
+    },
+    "EditorActionEvent": {
+      "fields": {
+        "action": "'done' | 'go' | 'next' | 'none' | 'previous' | 'search' | 'send' | 'unspecified'"
+      }
+    }
+  },
+  "events": {
+    "android.app.Activity": {
+      "types": {}
+    },
+    "android.view.View": {
+      "types": {
+        "click": { "dispatch": "async", "listener": "View.OnClickListener#onClick" },
+        "longclick": { "dispatch": "sync-cancel", "listener": "View.OnLongClickListener#onLongClick", "onPrevent": "returnTrue" },
+        "touchstart": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchmove": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchend": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "touchcancel": { "event": "MotionEvent", "dispatch": "sync-cancel", "listener": "View.OnTouchListener#onTouch", "onPrevent": "returnTrue" },
+        "focus": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
+        "blur": { "dispatch": "async", "listener": "View.OnFocusChangeListener#onFocusChange" },
+        "layout": { "dispatch": "sync-now", "listener": "View.OnLayoutChangeListener#onLayoutChange" },
+        "scroll": { "event": "ScrollEvent", "dispatch": "sync-now", "listener": "View.OnScrollChangeListener#onScrollChange" }
+      }
+    },
+    "android.widget.TextView": {
+      "extends": "ViewEventMap",
+      "types": {
+        "input": { "event": "InputEvent", "dispatch": "sync-now", "listener": "TextWatcher#afterTextChanged" },
+        "editoraction": { "event": "EditorActionEvent", "dispatch": "sync-cancel", "listener": "TextView.OnEditorActionListener#onEditorAction", "onPrevent": "returnTrue" }
+      }
+    },
+    "android.view.ViewGroup": {
+      "extends": "ViewEventMap",
+      "types": {
+        "touchintercept": { "event": "TouchInterceptEvent", "dispatch": "sync-cancel", "listener": "ViewGroup#onInterceptTouchEvent", "onPrevent": "returnTrue" }
+      }
+    }
+  },
+  "extraDts": {
+    "Activity": [
+      "readonly density: number;"
+    ]
+  },
+  "ownership": {
+    "android.app.Activity#setContentView": { "kind": "slot", "slot": "contentView", "arg": 0 },
+    "android.view.ViewGroup#addView": { "kind": "group", "group": "children", "op": "add", "arg": 0 },
+    "android.view.ViewGroup#removeView": { "kind": "group", "group": "children", "op": "remove", "arg": 0 },
+    "android.view.ViewGroup#removeAllViews": { "kind": "group", "group": "children", "op": "clear" }
+  }
+}

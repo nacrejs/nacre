@@ -55,7 +55,7 @@ request('https://httpbin.org/get')
 
 ## 第一个请求
 
-下面的代码请求一个返回 JSON 的地址，把结果输出到控制台。整段可以直接写在 `main.js` 的顶层，不用等 [`activitycreate`](../api/application/activitycreate-event.md)。
+下面的代码请求一个返回 JSON 的地址，把结果输出到控制台。整段可以直接写在 `main.js` 的顶层，不用等 [`activitycreate`](../api/application.md)。
 
 ```js
 async function load() {
@@ -398,7 +398,7 @@ async function fakeResponse() {
 
 ## App 进入后台之后
 
-离开 App 时页面收到 [`stop`](../api/activity/stop-event.md) 事件，回来时收到 [`start`](../api/activity/start-event.md) 事件。必须完成的请求，在 `start` 的回调里检查结果，失败了重发。
+离开 App 时页面收到 [`stop`](../api/activity.md) 事件，回来时收到 [`start`](../api/activity.md) 事件。必须完成的请求，在 `start` 的回调里检查结果，失败了重发。
 
 ## 带上 cookie
 
@@ -416,7 +416,7 @@ async function sendCookie() {
 
 **结果**：输出 `abc123`。这个测试地址把收到的 cookie 原样返回。
 
-服务器写的 cookie 用 [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md) 读出来，一条一项。[`WebView`](../api/web-view.md) 里网页的 cookie 由它的 [`Session`](../api/session.md) 管理，`fetch()` 不带这些 cookie：用户在网页里登录，不会让 `fetch()` 带上登录状态。
+服务器写的 cookie 用 [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md) 读出来，一条一项。[`WebView`](../api/web-view.md) 里网页的 cookie 由 [`CookieManager`](../api/cookie-manager.md) 管理，`fetch()` 不带这些 cookie：用户在网页里登录，不会让 `fetch()` 带上登录状态。
 
 ## 参见
 

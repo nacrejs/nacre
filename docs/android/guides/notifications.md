@@ -1,6 +1,6 @@
 # 发通知
 
-这一篇讲怎么让 App 发通知：建通知渠道，Android 13 起先请用户同意，发一条通知、更新它、取消它，以及用户点了通知、点了通知上的按钮、把通知划掉时 App 怎么接着做。用到 [`NotificationManager`](../api/notification-manager.md)、[`NotificationChannel`](../api/notification-channel.md)、[`ANotification`](../api/a-notification.md)，和 `application` 上的 [`notificationclick`](../api/application/notificationclick-event.md)、[`notificationclose`](../api/application/notificationclose-event.md) 事件。
+这一篇讲怎么让 App 发通知：建通知渠道，Android 13 起先请用户同意，发一条通知、更新它、取消它，以及用户点了通知、点了通知上的按钮、把通知划掉时 App 怎么接着做。用到 [`NotificationManager`](../api/notification-manager.md)、[`NotificationChannel`](../api/notification-channel.md)、[`ANotification`](../api/a-notification.md)，和 `application` 上的 [`notificationclick`](../api/notification-manager.md)、[`notificationclose`](../api/notification-manager.md) 事件。
 
 几个词：
 
@@ -42,11 +42,10 @@ application.addEventListener('notificationclick', (e) => {
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const button = new TextView();
+  const button = new TextView(activity);
   button.text = '发货时通知我';
-  button.textSize = 24;
-  button.paddingTop = 80;
-  button.paddingStart = 24;
+  button.setTextSize(0, 48);
+  button.setPadding(24, 80, 24, 24);
   button.addEventListener('click', async () => {
     if (!manager.areNotificationsEnabled) {
       const result = await activity.requestPermissions([POST]);
@@ -63,7 +62,7 @@ application.addEventListener('activitycreate', (e) => {
       data: { order: 'A-1024' },
     }), { tag: 'order' });
   });
-  activity.contentView = button;
+  activity.setContentView(button);
 });
 ```
 
@@ -130,7 +129,7 @@ manager.deleteNotificationChannel('chat');
 
 ## Android 13 起先请用户同意
 
-从 Android 13 起，发通知要用户同意运行时权限 `android.permission.POST_NOTIFICATIONS`。和别的运行时权限一样，先在 `nacre.config.json` 里声明（见[第一个通知](#第一个通知)），用到时用 [`requestPermissions()`](../api/activity/requestpermissions.md) 请用户同意，见[申请运行时权限](permissions.md)。
+从 Android 13 起，发通知要用户同意运行时权限 `android.permission.POST_NOTIFICATIONS`。和别的运行时权限一样，先在 `nacre.config.json` 里声明（见[第一个通知](#第一个通知)），用到时用 [`requestPermissions()`](../api/activity.md) 请用户同意，见[申请运行时权限](permissions.md)。
 
 - 用户同意之前，[`areNotificationsEnabled`](../api/notification-manager/arenotificationsenabled.md) 是 `false`。这时 `notify()` 不抛异常，但通知不显示。所以发之前先读它，是 `false` 就先请用户同意。
 - Android 11、12 没有这个权限，`areNotificationsEnabled` 默认是 `true`。
@@ -191,12 +190,11 @@ const timer = setInterval(() => {
 const titles = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
-  const title = new TextView();
+  const title = new TextView(e.activity);
   title.text = '首页';
-  title.textSize = 24;
-  title.paddingTop = 80;
-  title.paddingStart = 24;
-  e.activity.contentView = title;
+  title.setTextSize(0, 48);
+  title.setPadding(24, 80, 24, 24);
+  e.activity.setContentView(title);
   titles.set(e.activity, title);
 });
 
@@ -315,7 +313,7 @@ application.dispatchEvent(new NotificationEvent('notificationclick', {
 - [`NotificationManager`](../api/notification-manager.md)：建渠道、发通知、取消通知
 - [`NotificationChannel`](../api/notification-channel.md)：通知渠道
 - [`ANotification`](../api/a-notification.md)：一条通知的内容
-- [`notificationclick`](../api/application/notificationclick-event.md)、[`notificationclose`](../api/application/notificationclose-event.md)、[`NotificationEvent`](../api/notification-event.md)
+- [`notificationclick`](../api/notification-manager.md)、[`notificationclose`](../api/notification-manager.md)、[`NotificationEvent`](../api/notification-event.md)
 - [申请运行时权限](permissions.md)：`requestPermissions()` 的细节
 - [配置 App](project-config.md#声明权限)：在 `nacre.config.json` 里声明权限
 - [接入远程推送（FCM）](push.md)：通过 `@nacrejs/android-push` 获取 FCM 推送令牌与接收远程消息

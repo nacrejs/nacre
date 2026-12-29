@@ -45,7 +45,7 @@ getRecommendedTimeoutMillis(originalTimeout, uiContentFlags)
 - 少传了参数：`getRecommendedTimeoutMillis: 2 arguments required, but only 1 present`。
 - `originalTimeout` 转出来不是有限数：`getRecommendedTimeoutMillis: originalTimeout: expected a finite number, got NaN`。
 - `uiContentFlags` 不是数组：`getRecommendedTimeoutMillis: uiContentFlags must be an array of content names, got "text"`。
-- 数组里有不认识的名字：`getRecommendedTimeoutMillis has no value "images"; expected one of: icons / text / controls`。
+- 数组里有不认识的名字：`getRecommendedTimeoutMillis: invalid value "images"`。
 
 **`RangeError`**
 

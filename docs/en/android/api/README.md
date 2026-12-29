@@ -18,7 +18,7 @@ The APIs fall into two kinds:
 - Each class has a **class page**: what it is, what it inherits from, and a list of all its properties, methods, and events, one sentence each. Each member's own page has its value, parameters, return value, what it throws, and examples.
 - To see how to use these classes to get something done, read the [guides](../guides/README.md).
 - The "Effect" or "Result" after each piece of code describes what you see when it runs.
-- All on-screen lengths are in dp; see [Units](units.md).
+- All on-screen lengths are in native physical pixels (`px`); see [Units](units.md).
 
 ## Type checking while you write code
 
@@ -51,25 +51,26 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [How the runtime works](how-it-works.md) | How code is run, how activities come and go, events, errors, argument conversion |
 | [CLI reference](cli.md) | The `nacre` command: creating a project, generating its project, running on a phone or emulator, checking what is missing |
 | [Native classes](native-classes.md) | Class and member names, the four kinds of members, views being free and attached, inheritance |
-| [Units](units.md) | Lengths are in dp, times in milliseconds, angles in degrees |
-| [Enums](enums.md) | Java integer constants are written as strings |
-| [Colors](colors.md) | Colors are written as CSS hex and `rgb()` strings |
+| [Units](units.md) | Lengths are in native pixels (`px`), times in milliseconds, angles in degrees |
+| [Enums](enums.md) | Java enums and integer bitmask constants |
+| [Colors](colors.md) | Colors are written as 32-bit ARGB integers (with `Color` constants) |
 
 ### App and activities
 
 | Page | Description |
 | --- | --- |
 | [`Application`](application.md) | The running app, the global `application` |
-| [`ActivityEvent`](activity-event.md) | The event object of `activitycreate` and `activitydestroy` |
+| [`ActivityEvent`](activity-event.md) | Event object for `activitycreate`, `activitydestroy`, and lifecycle events |
 | [`OpenURLEvent`](open-url-event.md) | The event object for when the app is opened by a link |
 | [`TrimMemoryEvent`](trim-memory-event.md) | The event object for when the system asks the app to release memory |
 | [`Activity`](activity.md) | An activity: a window created by the system, on which the interface is placed |
 | [`BackEvent`](back-event.md) | The event object of the back gesture |
-| [`Configuration`](configuration.md) | An activity's configuration: orientation, size, density, font size, dark mode, language |
+| [`Choreographer`](choreographer.md) | VSync frame callback scheduler: `Choreographer.getInstance()` |
 | [`WindowInsets`](window-insets.md) | Which edges of the window the status bar, navigation bar, display cutout, and keyboard occupy |
-| [`WindowInsetsController`](window-insets-controller.md) | Hides and shows the status bar and navigation bar, sets whether their icons are dark, or controls animations frame by frame |
-| [`WindowInsetsAnimationController`](window-insets-animation-controller.md) | Interactive frame-by-frame control over keyboard or system bar animations |
-| [`Insets`](insets.md) | How much each of the four edges occupies |
+| [`WindowInsetsType`](window-insets-type.md) | Bitmask constants for system bars, IME, and display cutout types |
+| [`WindowInsetsEvent`](window-insets-event.md) | Event object for `insetschange` |
+| [`WindowInsetsController`](window-insets-controller.md) | Hides and shows the status bar and navigation bar, sets whether their icons are dark |
+| [`Insets`](insets.md) | How much each of the four edges occupies (`px`) |
 | [`WindowInsetsAnimation`](window-insets-animation.md) | One keyboard show or hide animation |
 | [`WindowInsetsAnimationEvent`](window-insets-animation-event.md) | The event object for a keyboard animation starting or ending |
 | [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | The event object for each frame of a keyboard animation |
@@ -85,25 +86,34 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`ConstraintLayout`](constraint-layout.md) | Positions child views with constraints |
 | [`ScrollView`](scroll-view.md) | One piece of content that scrolls vertically |
 | [`HorizontalScrollView`](horizontal-scroll-view.md) | One piece of content that scrolls horizontally |
+| [`ScrollEvent`](scroll-event.md) | Event object for scroll offset changes |
+| [`LayoutParams`](layout-params.md) | Base layout parameters for a view inside its parent |
+| [`MarginLayoutParams`](margin-layout-params.md) | Layout parameters with margins |
+| [`LinearLayoutParams`](linear-layout-params.md) | Layout parameters for `LinearLayout` (`weight`, `gravity`) |
+| [`FrameLayoutParams`](frame-layout-params.md) | Layout parameters for `FrameLayout` (`gravity`) |
+| [`ConstraintLayoutParams`](constraint-layout-params.md) | Constraint layout parameters for `ConstraintLayout` |
+| [`Gravity`](gravity.md) | Alignment and direction bitmask constants |
 
 ### Lists
 
 | Page | Description |
 | --- | --- |
 | [`RecyclerView`](recycler-view.md) | A list that builds only the visible rows and reuses them as it scrolls |
-| [`RecyclerViewCreateEvent`](recycler-view-create-event.md) | The event object for when the list needs a new cell |
-| [`RecyclerViewBindEvent`](recycler-view-bind-event.md) | The event object for when the list needs to fill an item into a cell |
-| [`RecyclerViewScrollEvent`](recycler-view-scroll-event.md) | The event object of list scrolling |
-| [`RecyclerViewItemEvent`](recycler-view-item-event.md) | The base class of the event objects for dragging and swiping an item |
-| [`RecyclerViewItemOffsetEvent`](recycler-view-item-offset-event.md) | The event object for while an item is being dragged or swiped |
-| [`RecyclerViewItemMoveEvent`](recycler-view-item-move-event.md) | The event object for when drag-to-reorder changes a position |
-| [`RecyclerViewItemDismissEvent`](recycler-view-item-dismiss-event.md) | The event object for when an item is swiped away |
+| [`RecyclerAdapter`](recycler-adapter.md) | JS-driven adapter for creating and binding list items |
+| [`RecyclerLayoutManager`](recycler-layout-manager.md) | Base class for `RecyclerView` layout managers |
 | [`LinearLayoutManager`](linear-layout-manager.md) | Arranges the list in a row or a column |
 | [`GridLayoutManager`](grid-layout-manager.md) | Arranges the list as a grid |
 | [`StaggeredGridLayoutManager`](staggered-grid-layout-manager.md) | Arranges the list as a staggered grid |
-| [`RecyclerViewItemDecoration`](recycler-view-item-decoration.md) | Item offsets and solid-color dividers for list rows |
+| [`StaggeredGridLayoutManagerParams`](staggered-grid-layout-manager-params.md) | Layout parameters for `StaggeredGridLayoutManager` items |
+| [`ScrollStateEvent`](scroll-state-event.md) | Event object for `RecyclerView` scroll state changes |
+| [`RecyclerItemDecoration`](recycler-item-decoration.md) | Item offsets and custom item decorations |
+| [`DividerItemDecoration`](divider-item-decoration.md) | Standard divider item decoration |
+| [`RecyclerItemAnimator`](recycler-item-animator.md) | Base class for `RecyclerView` item animators |
 | [`DefaultItemAnimator`](default-item-animator.md) | The default animation when list items are added, removed, or moved |
-| [`RecyclerViewItemAnimator`](recycler-view-item-animator.md) | Custom JS-driven animation when list items change |
+| [`SnapHelper`](snap-helper.md) | Base helper for snapping scroll positions |
+| [`LinearSnapHelper`](linear-snap-helper.md) | Snaps items to center |
+| [`PagerSnapHelper`](pager-snap-helper.md) | Snaps one page at a time |
+| [`ItemTouchHelper`](item-touch-helper.md) | Drag-to-reorder and swipe-to-dismiss touch helper |
 
 ### Text, images, appearance
 
@@ -122,15 +132,19 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`TypefaceSpan`](typeface-span.md) | Custom `Typeface` span |
 | [`ClickableSpan`](clickable-span.md) | Clickable span dispatching `click` events |
 | [`ImageView`](image-view.md) | Displays an image |
-| [`AImageDecoder`](a-image-decoder.md) | Decodes an image file into a bitmap |
-| [`Bitmap`](bitmap.md) | A decoded image |
+| [`AImageDecoder`](a-image-decoder.md) | Decodes an image file or bytes into a bitmap or animated drawable |
+| [`BitmapFactory`](bitmap-factory.md) | Decodes a `Bitmap` or reads bounds from bytes or files |
+| [`Bitmap`](bitmap.md) | A decoded image or mutable pixel canvas backing |
+| [`Rect`](rect.md) | Integer pixel rectangle |
+| [`RectF`](rect-f.md) | Floating-point pixel rectangle |
+| [`Matrix`](matrix.md) | 3x3 2D transformation matrix |
+| [`Color`](color.md) | 32-bit ARGB color constants and channel helpers |
+| [`ColorStateList`](color-state-list.md) | Color mapping keyed by view state |
 | [`Drawable`](drawable.md) | The base class of things that can be drawn on a view |
 | [`ColorDrawable`](color-drawable.md) | Fills the area with one color |
 | [`GradientDrawable`](gradient-drawable.md) | A solid or gradient shape, with rounded corners and a border |
-| [`RippleDrawable`](ripple-drawable.md) | The ripple shown while pressed |
 | [`BitmapDrawable`](bitmap-drawable.md) | Draws a bitmap |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | Plays an animated image |
-| [`RenderEffect`](render-effect.md) | Visual effects such as blur |
 | [`Canvas`](canvas.md) | 2D vector, bitmap, and text drawing onto a mutable `Bitmap` |
 | [`Paint`](paint.md) | Color, stroke, shader, blend mode, and font styling for `Canvas` |
 | [`Path`](path.md) | Multi-contour vector path of lines, curves, and geometric shapes |
@@ -139,6 +153,13 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`RadialGradient`](radial-gradient.md) | Radial gradient shader |
 | [`SweepGradient`](sweep-gradient.md) | Sweep (angular) gradient shader |
 | [`BitmapShader`](bitmap-shader.md) | Bitmap pattern tiling shader |
+| [`ComposeShader`](compose-shader.md) | Combines two shaders using a blend mode |
+| [`ColorFilter`](color-filter.md) | Base class for paint color filters |
+| [`PorterDuffColorFilter`](porter-duff-color-filter.md) | Single-color PorterDuff tint filter |
+| [`ColorMatrix`](color-matrix.md) | 4x5 RGBA color transform matrix |
+| [`ColorMatrixColorFilter`](color-matrix-color-filter.md) | Color filter driven by a `ColorMatrix` |
+| [`MaskFilter`](mask-filter.md) | Base class for paint mask filters |
+| [`BlurMaskFilter`](blur-mask-filter.md) | Blur mask filter for shadows and feathering |
 
 ### Touch and input
 
@@ -146,17 +167,11 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | The event object of touch events |
 | [`TouchInterceptEvent`](touch-intercept-event.md) | The event object of parent touch interception queries |
-| [`GestureDetector`](gesture-detector.md) | Recognizes tap, long press, drag, and fling |
-| [`GestureDetectorEvent`](gesture-detector-event.md) | The base class of gesture event objects |
-| [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | The event object of a drag |
-| [`GestureDetectorFlingEvent`](gesture-detector-fling-event.md) | The event object of a fling |
-| [`ScaleGestureDetector`](scale-gesture-detector.md) | Recognizes two-finger pinch zoom |
-| [`ScaleGestureEvent`](scale-gesture-event.md) | The event object of a pinch zoom |
-| [`VelocityTracker`](velocity-tracker.md) | Computes how fast a finger moves |
-| [`ViewConfiguration`](view-configuration.md) | Touch thresholds and durations set by the system |
 | [`EditText`](edit-text.md) | A text input |
-| [`BeforeInputEvent`](before-input-event.md) | The event object for before the text in an input changes |
-| [`ImeActionEvent`](ime-action-event.md) | The event object for pressing the action key on the keyboard |
+| [`InputType`](input-type.md) | Input content and keyboard type bitmask constants |
+| [`EditorInfo`](editor-info.md) | IME action and editor option constants |
+| [`InputEvent`](input-event.md) | Synchronous interception and change events on `EditText` |
+| [`EditorActionEvent`](editor-action-event.md) | Event object for IME action keys |
 | [`ReceiveContentEvent`](receive-content-event.md) | The event object for a view receiving content (pasting, an image from the keyboard, drag and drop) |
 
 ### Animation
@@ -183,18 +198,24 @@ Grouped by purpose, in the same order as the sidebar on the left.
 
 | Page | Description |
 | --- | --- |
-| [`WebView`](web-view.md) | A view that displays a web page |
-| [`WebContents`](web-contents.md) | The web page itself: loading, navigation, running scripts, sending and receiving messages |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | The event object for before the page navigates to another address |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | The event object for the page having navigated to another address |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | The event object for a page failing to load |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | The event object for the page's title changing |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | The event object for the page writing to the console |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | The event object for a message sent from the page |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | The event object for a preload script failing |
-| [`WebContentsRenderProcessGoneEvent`](web-contents-render-process-gone-event.md) | The event object for the process that displays the page being gone |
-| [`FoundInPageEvent`](found-in-page-event.md) | The event object for the results of finding text in a page |
-| [`Session`](session.md) | A page's storage partition and cookies |
+| [`WebView`](web-view.md) | Android native web view |
+| [`WebSettings`](web-settings.md) | Scripting, cache, zoom, and User-Agent settings for `WebView` |
+| [`CookieManager`](cookie-manager.md) | Reading, writing, and clearing cookies: `CookieManager.getInstance()` |
+| [`WebStorage`](web-storage.md) | Querying and clearing origin storage: `WebStorage.getInstance()` |
+| [`WebBackForwardList`](web-back-forward-list.md) | Snapshot of back/forward navigation history |
+| [`WebHistoryItem`](web-history-item.md) | Single navigation history entry |
+| [`WebMessage`](web-message.md) | Message payload and transferred ports for channel messaging |
+| [`WebMessagePort`](web-message-port.md) | Native endpoint of an HTML5 message channel |
+| [`WebResourceRequestEvent`](web-resource-request-event.md) | Cancelable event before loading a URL |
+| [`WebViewPageEvent`](web-view-page-event.md) | Events for page start, commit, and finish |
+| [`WebViewErrorEvent`](web-view-error-event.md) | Resource or network error event |
+| [`WebViewHttpErrorEvent`](web-view-http-error-event.md) | HTTP 4xx/5xx error response event |
+| [`WebViewRenderProcessGoneEvent`](web-view-render-process-gone-event.md) | Cancelable event when the renderer process exits or crashes |
+| [`WebViewTitleEvent`](web-view-title-event.md) | Document title change event |
+| [`WebViewProgressEvent`](web-view-progress-event.md) | Page loading progress event |
+| [`WebViewConsoleMessageEvent`](web-view-console-message-event.md) | Page console log event |
+| [`WebViewCreateWindowEvent`](web-view-create-window-event.md) | Request to open a new window |
+| [`WebMessageEvent`](web-message-event.md) | Event when a `WebMessagePort` receives a message |
 
 ### Data
 
@@ -216,9 +237,8 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`ClipDescription`](clip-description.md) | A clip's label, MIME types and when it was put on the clipboard |
 | [`Build`](build.md) | The phone's model, maker and system version |
 | [`AutofillManager`](autofill-manager.md) | An activity's autofill: `activity.autofillManager` |
-| [`BiometricManager`](biometric-manager.md) | Whether the fingerprint, the face or the screen lock can be used to authenticate: `application.biometricManager` |
-| [`BiometricPrompt`](biometric-prompt.md) | The system's authentication dialog |
-| [`BiometricHelpEvent`](biometric-help-event.md) | The event object for a hint the system gives during authentication |
+| [`BiometricManager`](biometric-manager.md) | Checks hardware availability and triggers authentication: `application.biometricManager` |
+| [`BiometricAuthHelpEvent`](biometric-auth-help-event.md) | The event object for a hint the system gives during authentication |
 | [`LocationManager`](location-manager.md) | Location: `application.locationManager` |
 | [`ALocation`](a-location.md) | A position: latitude and longitude, accuracy, time |
 | [`LocationChangeEvent`](location-change-event.md) | The event object for new positions |
@@ -228,10 +248,11 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`NotificationEvent`](notification-event.md) | The event object for a notification tapped or swiped away |
 | [`ChannelBlockChangeEvent`](channel-block-change-event.md) | The event object for the user turning a notification channel off or on |
 | [`ConnectivityManager`](connectivity-manager.md) | Network connectivity status and default network callbacks: `application.connectivityManager` |
+| [`Network`](network.md) | Network instance handle |
 | [`NetworkCapabilities`](network-capabilities.md) | Snapshot of a network's transports, capability flags, and bandwidth |
-| [`NetworkCallbackEvent`](network-callback-event.md) | The event object for a default network becoming available or lost |
+| [`NetworkEvent`](network-event.md) | The event object for a default network becoming available or lost |
 | [`NetworkCapabilitiesEvent`](network-capabilities-event.md) | The event object for default network capability changes |
-| [`NetworkBlockedStatusEvent`](network-blocked-status-event.md) | The event object for default network blocked-status changes |
+| [`NetworkBlockedEvent`](network-blocked-event.md) | The event object for default network blocked-status changes |
 | [`Toast`](toast.md) | A line of text the system shows for a few seconds and then takes away |
 
 ### Accessibility

@@ -5,17 +5,31 @@ native: android.graphics.BitmapShader
 
 # `BitmapShader`
 
-**`BitmapShader`** uses a [`Bitmap`](bitmap.md) as a tiled pattern shader for [`Paint.shader`](paint.md).
+**`BitmapShader`** uses a [`Bitmap`](bitmap.md) as a tiled texture shader for [`Paint.shader`](paint.md).
 
 **Inheritance**: [`Shader`](shader.md) → `BitmapShader`
 
 ## Constructor
 
-`new BitmapShader(bitmap, options?)`
+```js
+new BitmapShader(bitmap, tileX, tileY)
+```
 
-- `bitmap`: A non-recycled [`Bitmap`](bitmap.md); recycled bitmaps throw `InvalidStateError`.
-- `options.tileModeX` / `options.tileModeY`: Horizontal and vertical tiling modes; default `'clamp'`.
+- `bitmap`: a [`Bitmap`](bitmap.md) instance.
+- `tileX`, `tileY`: horizontal and vertical tile modes (`ShaderTileMode`): `'clamp'`, `'repeat'`, `'mirror'`, or `'decal'` (Android 12+).
+
+## Examples
+
+```js
+const bshader = new BitmapShader(bmp, 'repeat', 'repeat');
+```
 
 ## Corresponding Android API
 
 `android.graphics.BitmapShader`.
+
+## See also
+
+- [`Shader`](shader.md)
+- [`Bitmap`](bitmap.md)
+- [`Paint`](paint.md)

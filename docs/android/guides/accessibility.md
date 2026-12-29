@@ -22,34 +22,34 @@
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const page = new LinearLayout();
+  const page = new LinearLayout(activity);
   page.orientation = 'vertical';
-  page.paddingStart = 24;
-  page.paddingEnd = 24;
+  page.setPadding(48, 32, 48, 32);
 
-  const title = new TextView();
+  const title = new TextView(activity);
   title.text = '我的账户';
-  title.textSize = 28;
+  title.setTextSize(0, 72);
   title.isAccessibilityHeading = true;
 
-  const row = new LinearLayout();
+  const row = new LinearLayout(activity);
   row.orientation = 'horizontal';
   row.isScreenReaderFocusable = true;
-  const label = new TextView();
+  const label = new TextView(activity);
   label.text = '余额';
-  const amount = new TextView();
+  const amount = new TextView(activity);
   amount.text = '¥ 1,280.00';
-  amount.layout = { margin: { start: 8 } };
+  const amountParams = new LinearLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+  amountParams.setMargins(16, 0, 0, 0);
   row.addView(label);
-  row.addView(amount);
+  row.addView(amount, amountParams);
 
-  const refresh = new TextView();
+  const refresh = new TextView(activity);
   refresh.text = '↻';
-  refresh.textSize = 24;
+  refresh.setTextSize(0, 64);
   refresh.contentDescription = '刷新余额';
   refresh.accessibilityRole = 'button';
 
-  const status = new TextView();
+  const status = new TextView(activity);
   status.accessibilityLiveRegion = 'polite';
 
   refresh.addEventListener('click', () => {
@@ -61,12 +61,11 @@ application.addEventListener('activitycreate', (e) => {
   page.addView(row);
   page.addView(refresh);
   page.addView(status);
-  activity.contentView = page;
+  activity.setContentView(page);
 
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    page.paddingTop = insets.systemBars.top + 16;
+  page.addEventListener('insetschange', (ev) => {
+    const top = ev.insets.getInsets(WindowInsetsType.systemBars()).top;
+    page.setPadding(48, top + 32, 48, 32);
   });
 });
 ```
@@ -76,13 +75,19 @@ application.addEventListener('activitycreate', (e) => {
 - 屏幕上从上到下是标题「我的账户」、一行「余额 ¥ 1,280.00」、一个 ↻ 符号；点 ↻ 后，余额变成 ¥ 1,300.00，下面出现「余额已更新」。
 - 开着读屏时：「我的账户」被标成标题；余额那一行停一次，两段文字一起念；停在 ↻ 上时念「刷新余额，按钮」，不念那个符号；点了刷新之后，读屏自己念出「余额已更新」。
 
-单独试下面某一节时，先写这几行，再把那一节的代码接在后面：
+单独试下面某一节时，先在 `activitycreate` 里建好页面和图标视图，再把那一节的代码接在后面：
 
 ```js
-const page = new LinearLayout();
-page.orientation = 'vertical';
-const icon = new TextView();
-icon.text = '↻';
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const page = new LinearLayout(activity);
+  page.orientation = 'vertical';
+  const icon = new TextView(activity);
+  icon.text = '↻';
+  page.addView(icon);
+  activity.setContentView(page);
+  // 接上下面的代码
+});
 ```
 
 ## 给只有图标的按钮起名字
@@ -96,16 +101,16 @@ icon.addEventListener('click', () => {
 
 **效果**：读屏停在 `icon` 上时，念「刷新余额」。
 
-- [`contentDescription`](../api/view/contentdescription.md) 是读屏念的**名字**：这个视图是什么。
+- [`contentDescription`](../api/view.md#实例属性) 是读屏念的**名字**：这个视图是什么。
 - 有名字的视图一定是停留点，哪怕它不能点、也没有文字；名字清掉（写 `null` 或 `''`）之后，又由系统决定停不停。
 - 视图自由时就能写，放进页面时交给系统。
 
 ## 说明它是什么
 
-用视图拼的按钮、开关，读屏只念名字，不知道它是按钮还是开关。写 [`accessibilityRole`](../api/view/accessibilityrole.md) 告诉它；能勾选的，再用 [`accessibilityChecked`](../api/view/accessibilitychecked.md) 说勾没勾上：
+用视图拼的按钮、开关，读屏只念名字，不知道它是按钮还是开关。写 [`accessibilityRole`](../api/view.md#实例属性) 告诉它；能勾选的，再用 [`accessibilityChecked`](../api/view.md#实例属性) 说勾没勾上：
 
 ```js
-const toggle = new TextView();
+const toggle = new TextView(activity);
 toggle.text = '消息通知';
 toggle.accessibilityRole = 'switch';
 toggle.accessibilityChecked = false;
@@ -117,16 +122,16 @@ toggle.addEventListener('click', () => {
 **效果**：读屏停在 `toggle` 上时念「关闭」「消息通知」「开关」；点两下之后念「开启」。
 
 - 类型的名字照网页 WAI-ARIA 的 `role`：`'button'`、`'checkbox'`、`'radio'`、`'switch'`、`'img'` 等，全部见 `accessibilityRole`。
-- 表里没有的类型（标签页、链接、卡片），用 [`accessibilityRoleDescription`](../api/view/accessibilityroledescription.md) 写读屏念的词：`tab.accessibilityRoleDescription = '标签页'`，读屏念「标签页」，不念类型自己的说法。
+- 表里没有的类型（标签页、链接、卡片），用 [`accessibilityRoleDescription`](../api/view.md#实例属性) 写读屏念的词：`tab.accessibilityRoleDescription = '标签页'`，读屏念「标签页」，不念类型自己的说法。
 - 它们只改读屏怎么念，不改样子和行为：开关的样子、点了之后做什么，还是 App 自己做。
-- 列表的格子上，在 [`bindview`](../api/recycler-view/bindview-event.md) 里写。读屏开着时，已经显示的格子在 `bindview` 和 `createview` 以外第一次写，要等这个格子滚出去、再被拿来填别的项时才生效。
+- 列表的格子上，在 [`bindview`](../api/recycler-view.md#事件) 里写。读屏开着时，已经显示的格子在 `bindview` 和 `createview` 以外第一次写，要等这个格子滚出去、再被拿来填别的项时才生效。
 
 ## 念出会变的状态
 
-勾选以外的状态，读屏不知道，要写在 [`stateDescription`](../api/view/statedescription.md) 里：
+勾选以外的状态，读屏不知道，要写在 [`stateDescription`](../api/view.md#实例属性) 里：
 
 ```js
-const download = new TextView();
+const download = new TextView(activity);
 download.text = '离线地图';
 download.stateDescription = '未下载';
 download.addEventListener('click', () => {
@@ -140,16 +145,16 @@ download.addEventListener('click', () => {
 
 ## 选中的那一项
 
-一排标签、一组分段按钮里现在选的那一个，写 [`isSelected`](../api/view/isselected.md)：
+一排标签、一组分段按钮里现在选的那一个，写 [`isSelected`](../api/view.md#实例属性)：
 
 ```js
-const tabs = new LinearLayout();
+const tabs = new LinearLayout(activity);
 tabs.orientation = 'horizontal';
 tabs.accessibilityRole = 'tablist';
 /** @type {TextView[]} */
 const items = [];
 for (const name of ['账单', '统计']) {
-  const tab = new TextView();
+  const tab = new TextView(activity);
   tab.text = name;
   tab.accessibilityRoleDescription = '标签页';
   tab.isSelected = name === '账单';
@@ -168,23 +173,23 @@ for (const name of ['账单', '统计']) {
 
 ## 展开和收起
 
-折叠的说明、下拉的菜单，写 [`accessibilityExpanded`](../api/view/accessibilityexpanded.md) 说现在是展开还是收起，再在 [`accessibilityActions`](../api/view/accessibilityactions.md) 里给 `'expand'` 或 `'collapse'`：
+折叠的说明、下拉的菜单，写 [`accessibilityExpanded`](../api/view.md#实例属性) 说现在是展开还是收起，再在 [`accessibilityActions`](../api/view.md#实例属性) 里给 `'expand'` 或 `'collapse'`：
 
 ```js
-const more = new LinearLayout();
-const detail = new TextView();
+const more = new LinearLayout(activity);
+const detail = new TextView(activity);
 detail.text = '手续费按金额的 0.1% 收取。';
 detail.visibility = 'gone';
 more.addView(detail);
 if ('accessibilityExpanded' in more) more.accessibilityExpanded = false;
 more.accessibilityActions = [{ action: 'expand' }];
-more.addEventListener('accessibilityaction', (e) => {
-  if (e.action !== 'expand' && e.action !== 'collapse') return;
-  const open = e.action === 'expand';
+more.addEventListener('accessibilityaction', (ev) => {
+  if (ev.action !== 'expand' && ev.action !== 'collapse') return;
+  const open = ev.action === 'expand';
   detail.visibility = open ? 'visible' : 'gone';
   if ('accessibilityExpanded' in more) more.accessibilityExpanded = open;
   more.accessibilityActions = [{ action: open ? 'collapse' : 'expand' }];
-  e.preventDefault();
+  ev.preventDefault();
 });
 ```
 
@@ -194,25 +199,26 @@ more.addEventListener('accessibilityaction', (e) => {
 
 ## 滑块和进度条
 
-用视图拼的滑块、进度条，写 [`accessibilityRangeInfo`](../api/view/accessibilityrangeinfo.md) 告诉读屏值和上下限，读屏的用户调值时在 `accessibilityaction` 里改它：
+用视图拼的滑块、进度条，写 [`accessibilityRangeInfo`](../api/view.md#实例属性) 告诉读屏值和上下限，读屏的用户调值时在 `accessibilityaction` 里改它：
 
 ```js
-const brightness = new View();
+const brightness = new View(activity);
+brightness.layoutParams = new LayoutParams(200, 40);
 brightness.contentDescription = '亮度';
 brightness.accessibilityRole = 'slider';
 brightness.accessibilityRangeInfo = { type: 'percent', min: 0, max: 100, current: 40 };
 brightness.accessibilityActions = [{ action: 'setProgress' }];
-brightness.addEventListener('accessibilityaction', (e) => {
+brightness.addEventListener('accessibilityaction', (ev) => {
   const range = brightness.accessibilityRangeInfo;
   if (range === null || range.type === 'indeterminate') return;
   let next = range.current;
-  if (e.action === 'scrollForward') next += 10;
-  else if (e.action === 'scrollBackward') next -= 10;
-  else if (e.action === 'setProgress' && e.arguments !== null && typeof e.arguments.value === 'number') {
-    next = e.arguments.value;
+  if (ev.action === 'scrollForward') next += 10;
+  else if (ev.action === 'scrollBackward') next -= 10;
+  else if (ev.action === 'setProgress' && ev.arguments !== null && typeof ev.arguments.value === 'number') {
+    next = ev.arguments.value;
   } else return;
   brightness.accessibilityRangeInfo = { ...range, current: Math.min(100, Math.max(0, next)) };
-  e.preventDefault();
+  ev.preventDefault();
 });
 ```
 
@@ -224,14 +230,14 @@ brightness.addEventListener('accessibilityaction', (e) => {
 
 ## 列表和表格
 
-不是 [`RecyclerView`](../api/recycler-view.md) 的列表，读屏不知道它是列表。在容器上写 [`accessibilityCollectionInfo`](../api/view/accessibilitycollectioninfo.md)，每一项写 [`accessibilityCollectionItemInfo`](../api/view/accessibilitycollectioniteminfo.md)：
+不是 [`RecyclerView`](../api/recycler-view.md) 的列表，读屏不知道它是列表。在容器上写 [`accessibilityCollectionInfo`](../api/view.md#实例属性)，每一项写 [`accessibilityCollectionItemInfo`](../api/view.md#实例属性)：
 
 ```js
-const steps = new LinearLayout();
+const steps = new LinearLayout(activity);
 steps.orientation = 'vertical';
 steps.accessibilityCollectionInfo = { rowCount: 3, columnCount: 1 };
 ['填写信息', '核对', '完成'].forEach((name, i) => {
-  const step = new TextView();
+  const step = new TextView(activity);
   step.text = name;
   step.accessibilityCollectionItemInfo = { rowIndex: i };
   steps.addView(step);
@@ -240,12 +246,12 @@ steps.accessibilityCollectionInfo = { rowCount: 3, columnCount: 1 };
 
 **效果**：读屏进入这一块时念它是一个 3 项的列表，停在「核对」上时念第 2 项。
 
-`RecyclerView` 自己会告诉读屏行数和每个格子的位置，不用写；要改的话（比如不把标题行算进去），在列表上写 `accessibilityCollectionInfo`、在 [`bindview`](../api/recycler-view/bindview-event.md) 里写格子的 `accessibilityCollectionItemInfo`。
+`RecyclerView` 自己会告诉读屏行数和每个格子的位置，不用写；要改的话（比如不把标题行算进去），在列表上写 `accessibilityCollectionInfo`、在 [`bindview`](../api/recycler-view.md#事件) 里写格子的 `accessibilityCollectionItemInfo`。
 
 ## 标出标题
 
 ```js
-const section = new TextView();
+const section = new TextView(activity);
 section.text = '最近交易';
 section.isAccessibilityHeading = true;
 ```
@@ -254,15 +260,15 @@ section.isAccessibilityHeading = true;
 
 ## 把一行当成一样东西
 
-列表的一行、一张卡片常常由几个 `TextView` 拼成。默认读屏一个一个地停；在外层写 [`isScreenReaderFocusable`](../api/view/isscreenreaderfocusable.md)，就停一次、一起念：
+列表的一行、一张卡片常常由几个 `TextView` 拼成。默认读屏一个一个地停；在外层写 [`isScreenReaderFocusable`](../api/view.md#实例属性)，就停一次、一起念：
 
 ```js
-const tradeRow = new LinearLayout();
+const tradeRow = new LinearLayout(activity);
 tradeRow.orientation = 'horizontal';
 tradeRow.isScreenReaderFocusable = true;
-const what = new TextView();
+const what = new TextView(activity);
 what.text = '超市购物';
-const howMuch = new TextView();
+const howMuch = new TextView(activity);
 howMuch.text = '-¥ 86.50';
 tradeRow.addView(what);
 tradeRow.addView(howMuch);
@@ -272,34 +278,34 @@ tradeRow.addView(howMuch);
 
 ## 给读屏加操作
 
-滑开一行露出「删除」、按住拖动排序，这些手势读屏的用户做不了：读屏开着时，手指在屏幕上滑是在视图之间移动。把这些事写进 [`accessibilityActions`](../api/view/accessibilityactions.md)，读屏会把它们列在自己的操作菜单里：
+滑开一行露出「删除」、按住拖动排序，这些手势读屏的用户做不了：读屏开着时，手指在屏幕上滑是在视图之间移动。把这些事写进 [`accessibilityActions`](../api/view.md#实例属性)，读屏会把它们列在自己的操作菜单里：
 
 ```js
-const trade = new TextView();
+const trade = new TextView(activity);
 trade.text = '超市购物 -¥ 86.50';
 trade.accessibilityActions = [
   { custom: 'hide', label: '隐藏这笔交易' },
   { custom: 'report', label: '报告问题' },
 ];
-trade.addEventListener('accessibilityaction', (e) => {
-  if (e.custom === 'hide') trade.visibility = 'gone';
-  if (e.custom === 'report') console.log('报告问题');
+trade.addEventListener('accessibilityaction', (ev) => {
+  if (ev.custom === 'hide') trade.visibility = 'gone';
+  if (ev.custom === 'report') console.log('报告问题');
 });
 ```
 
 **效果**：读屏停在这一行上时，用户打开读屏的操作菜单，看到「隐藏这笔交易」和「报告问题」；选了第一项，这一行消失。
 
 - `custom` 是 App 自己起的名字，事件里靠它认出是哪一项；`label` 是读屏念的词。
-- 读屏自带的操作（点击、长按、展开、收起……）用 `{ action, label }`：写上 `label` 换掉读屏念的词。视图本来不会做的，比如普通视图上的 `'expand'`，在 [`accessibilityaction`](../api/view/accessibilityaction-event.md) 里自己做，再调 `preventDefault()`。
-- 代码也能做一个操作：[`performAccessibilityAction('click')`](../api/view/performaccessibilityaction.md) 和读屏的用户点两下一样，先派发 `accessibilityaction`。带参数的操作把参数写在第二个参数里：`performAccessibilityAction('setProgress', { value: 6 })`。
+- 读屏自带的操作（点击、长按、展开、收起……）用 `{ action, label }`：写上 `label` 换掉读屏念的词。视图本来不会做的，比如普通视图上的 `'expand'`，在 [`accessibilityaction`](../api/view.md#事件) 里自己做，再调 `preventDefault()`。
+- 代码也能做一个操作：[`performAccessibilityAction('click')`](../api/view.md#实例方法) 和读屏的用户点两下一样，先派发 `accessibilityaction`。带参数的操作把参数写在第二个参数里：`performAccessibilityAction('setProgress', { value: 6 })`。
 - 系统自己加的操作，读屏的用户用了反而不对的（一行能点、但点了没有意义），写 `{ action: 'click', remove: true }` 拿掉。只是读屏不再提供，手指照样能点。
 
 ## 跳过纯装饰的视图
 
-只是装饰、不带信息的视图，写 [`importantForAccessibility`](../api/view/importantforaccessibility.md) 为 `'no'`，读屏就不在它上面停：
+只是装饰、不带信息的视图，写 [`importantForAccessibility`](../api/view.md#实例属性) 为 `'no'`，读屏就不在它上面停：
 
 ```js
-const sparkle = new TextView();
+const sparkle = new TextView(activity);
 sparkle.text = '✦';
 sparkle.importantForAccessibility = 'no';
 ```
@@ -314,19 +320,19 @@ sparkle.importantForAccessibility = 'no';
 浮层（用视图拼的弹窗、底部面板）盖在页面上时，读屏还能摸到被盖住的内容。让读屏只在浮层里转：
 
 ```js
-const content = new LinearLayout();
-const sheet = new LinearLayout();
+const content = new LinearLayout(activity);
+const sheet = new LinearLayout(activity);
 sheet.visibility = 'gone';
 sheet.accessibilityPaneTitle = '选择支付方式';
 
-const open = new TextView();
+const open = new TextView(activity);
 open.text = '付款';
 open.addEventListener('click', () => {
   content.importantForAccessibility = 'noHideDescendants';
   sheet.visibility = 'visible';
 });
 
-const close = new TextView();
+const close = new TextView(activity);
 close.text = '取消';
 close.addEventListener('click', () => {
   content.importantForAccessibility = 'auto';
@@ -344,18 +350,18 @@ sheet.addView(close);
 
 `'noHideDescendants'` 让 `content` 连同它里面的视图从读屏里消失，改回 `'auto'` 又出现。
 
-- [`accessibilityPaneTitle`](../api/view/accessibilitypanetitle.md) 写在浮层最外面的那个视图上。设了标题的视图出现时，读屏念这个标题。
+- [`accessibilityPaneTitle`](../api/view.md#实例属性) 写在浮层最外面的那个视图上。设了标题的视图出现时，读屏念这个标题。
 - `content` 默认是 `'auto'`，所以关掉时改回 `'auto'`。如果你给它写过别的值，改回那个值。
 
 怎么用视图拼浮层，见[用视图拼弹窗和菜单](overlays.md)。
 
 ## 内容变了时让读屏念出来
 
-表单的错误信息、加载状态这类会自己变的文字，用户的读屏不一定停在那里。写 [`accessibilityLiveRegion`](../api/view/accessibilityliveregion.md)，内容一变读屏就自己念：
+表单的错误信息、加载状态这类会自己变的文字，用户的读屏不一定停在那里。写 [`accessibilityLiveRegion`](../api/view.md#实例属性)，内容一变读屏就自己念：
 
 ```js
-const error = new TextView();
-error.textColor = '#d32f2f';
+const error = new TextView(activity);
+error.setTextColor(0xffd32f2f | 0);
 error.accessibilityLiveRegion = 'polite';
 error.text = '手机号格式不对';
 ```
@@ -368,12 +374,12 @@ error.text = '手机号格式不对';
 
 ## 说明输入框是填什么的
 
-输入框前面的那行说明，写 [`labelFor`](../api/view/labelfor.md) 指向输入框：
+输入框前面的那行说明，写 [`labelFor`](../api/view.md#实例属性) 指向输入框：
 
 ```js
-const phoneLabel = new TextView();
+const phoneLabel = new TextView(activity);
 phoneLabel.text = '手机号';
-const phone = new EditText();
+const phone = new EditText(activity);
 phoneLabel.labelFor = phone;
 page.addView(phoneLabel);
 page.addView(phone);
@@ -385,14 +391,14 @@ page.addView(phone);
 
 ## 调整阅读顺序
 
-读屏默认按视图在屏幕上的位置排顺序。两栏的排版这类按位置排不对的地方，用 [`accessibilityTraversalBefore`](../api/view/accessibilitytraversalbefore.md)、[`accessibilityTraversalAfter`](../api/view/accessibilitytraversalafter.md) 改：
+读屏默认按视图在屏幕上的位置排顺序。两栏的排版这类按位置排不对的地方，用 [`accessibilityTraversalBefore`](../api/view.md#实例属性)、[`accessibilityTraversalAfter`](../api/view.md#实例属性) 改：
 
 ```js
-const leftTitle = new TextView();
+const leftTitle = new TextView(activity);
 leftTitle.text = '收入';
-const leftValue = new TextView();
+const leftValue = new TextView(activity);
 leftValue.text = '¥ 8,000';
-const rightTitle = new TextView();
+const rightTitle = new TextView(activity);
 rightTitle.text = '支出';
 
 leftTitle.accessibilityTraversalBefore = leftValue;
@@ -411,14 +417,14 @@ icon.tooltipText = '刷新余额';
 
 **效果**：用户长按 `icon` 时，旁边显示「刷新余额」。视图没有 `contentDescription` 时，读屏念这行字。
 
-只有图标的按钮，名字还是写在 `contentDescription` 里；[`tooltipText`](../api/view/tooltiptext.md) 是给看得见屏幕的用户的补充。
+只有图标的按钮，名字还是写在 `contentDescription` 里；[`tooltipText`](../api/view.md#实例属性) 是给看得见屏幕的用户的补充。
 
 ## 挡住敏感的内容
 
 手机上除了读屏，还可能开着别的无障碍服务（比如密码管理器），它们也能读到界面上的内容。从 Android 14 起，密码、银行卡号这类内容可以对它们隐藏：
 
 ```js
-const cardNumber = new EditText();
+const cardNumber = new EditText(activity);
 if ('accessibilityDataSensitive' in View.prototype) {
   cardNumber.accessibilityDataSensitive = 'yes';
 }
@@ -426,11 +432,11 @@ if ('accessibilityDataSensitive' in View.prototype) {
 
 **效果**：Android 14 起，`cardNumber` 的内容对读屏以外的无障碍服务隐藏；Android 11 到 13 上什么都不做。
 
-Android 11 到 13 上视图没有 [`accessibilityDataSensitive`](../api/view/accessibilitydatasensitive.md) 这个属性，用之前先判断。
+Android 11 到 13 上视图没有 [`accessibilityDataSensitive`](../api/view.md#实例属性) 这个属性，用之前先判断。
 
 ## 知道读屏开没开
 
-[`application.accessibilityManager`](../api/application/accessibilitymanager.md) 告诉你读屏开没开，开关时发事件：
+[`application.accessibilityManager`](../api/application.md#实例属性) 告诉你读屏开没开，开关时发事件：
 
 ```js
 const manager = application.accessibilityManager;
@@ -454,7 +460,7 @@ manager.addEventListener('touchexplorationenabledchange', update);
 
 ```js
 const manager = application.accessibilityManager;
-const toast = new TextView();
+const toast = new TextView(activity);
 toast.text = '已复制到剪贴板';
 const ms = manager.getRecommendedTimeoutMillis(3000, ['text']);
 setTimeout(() => {

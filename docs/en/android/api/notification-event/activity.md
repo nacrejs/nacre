@@ -12,7 +12,7 @@ An [`Activity`](../activity.md), or `null`.
 
 - Read-only. Assigning to it throws `TypeError`.
 - `notificationclick`, when the app already has an activity: it is that existing activity, the same object as `e.activity` in its `activitycreate`. Verified on a Pixel 6 (Android 17) that it is an `Activity`.
-- `notificationclick`, when tapping the notification made the system create a new activity: it is the new activity. Its [`activitycreate`](../application/activitycreate-event.md) is dispatched before `notificationclick`, so the UI built in `activitycreate` is already there.
+- `notificationclick`, when tapping the notification made the system create a new activity: it is the new activity. Its [`activitycreate`](../application.md) is dispatched before `notificationclick`, so the UI built in `activitycreate` is already there.
 - `notificationclose`: always `null`. Verified on a Pixel 6 (Android 17).
 - For one you created with [`new NotificationEvent()`](constructor.md), it is the value given to the constructor; `null` if omitted.
 
@@ -23,10 +23,10 @@ An [`Activity`](../activity.md), or `null`.
 const titles = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
-  const title = new TextView();
+  const title = new TextView(e.activity);
   title.text = 'Home';
-  title.paddingTop = 80;
-  e.activity.contentView = title;
+  title.setPadding(24, 80, 24, 24);
+  e.activity.setContentView(title);
   titles.set(e.activity, title);
 });
 
@@ -47,5 +47,5 @@ The activity that received the tap's `Intent`: the activity whose `getIntent()` 
 ## See also
 
 - [`Activity`](../activity.md)
-- [`notificationclick`](../application/notificationclick-event.md)
+- [`notificationclick`](../notification-manager.md)
 - [Posting notifications](../../guides/notifications.md)

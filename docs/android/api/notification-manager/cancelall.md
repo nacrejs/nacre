@@ -22,7 +22,7 @@ cancelAll()
 无（`undefined`）。
 
 - 通知是系统稍后去掉的：返回时 [`activeNotifications`](activenotifications.md) 里可能还有，等一会儿就空了。在 Pixel 6（Android 17）上验证过。
-- 不派发 [`notificationclose`](../application/notificationclose-event.md)。在 Pixel 6（Android 17）上验证过。
+- 不派发 [`notificationclose`](../notification-manager.md)。在 Pixel 6（Android 17）上验证过。
 - 渠道不受影响，还在。
 
 ### 异常

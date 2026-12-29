@@ -6,7 +6,7 @@ status: partial
 
 # `LocationManager`
 
-**`LocationManager`** represents the system's location service: it gets positions from the phone's location providers, keeps sending new positions while the app asks for them, and holds the system's location setting. There is one for the whole app, available from [`application.locationManager`](application/locationmanager.md).
+**`LocationManager`** represents the system's location service: it gets positions from the phone's location providers, keeps sending new positions while the app asks for them, and holds the system's location setting. There is one for the whole app, available from [`application.locationManager`](application.md).
 
 A position is an [`ALocation`](a-location.md): latitude and longitude, accuracy, altitude, speed, direction, and the moment of the fix.
 
@@ -20,7 +20,7 @@ For how to ask for the permission, get one position, and keep receiving position
 
 ## Constructor
 
-It can't be created with `new`. `new LocationManager()` throws `TypeError` with the message `Illegal constructor: LocationManager is created by the system, not by new`. Use [`application.locationManager`](application/locationmanager.md); every read returns the same object.
+It can't be created with `new`. `new LocationManager()` throws `TypeError` with the message `Illegal constructor: LocationManager is created by the system, not by new`. Use [`application.locationManager`](application.md); every read returns the same object.
 
 ## Static properties
 
@@ -79,7 +79,7 @@ To find out which providers a phone has, use [`getProviders()`](location-manager
 
 ## Permissions
 
-Getting positions needs the user to agree to one of the two runtime permissions below. Declare them first in `permissions` in `nacre.config.json` (see [Configuring the app](../guides/project-config.md#declaring-permissions)), then ask the user with [`activity.requestPermissions()`](activity/requestpermissions.md):
+Getting positions needs the user to agree to one of the two runtime permissions below. Declare them first in `permissions` in `nacre.config.json` (see [Configuring the app](../guides/project-config.md#declaring-permissions)), then ask the user with [`activity.requestPermissions()`](activity.md):
 
 | Permission | What it gives |
 | --- | --- |

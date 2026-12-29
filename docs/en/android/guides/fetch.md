@@ -55,7 +55,7 @@ Four more points:
 
 ## The first request
 
-The following code requests an address that returns JSON and prints the result to the console. The whole thing can go at the top level of `main.js`; there is no need to wait for [`activitycreate`](../api/application/activitycreate-event.md).
+The following code requests an address that returns JSON and prints the result to the console. The whole thing can go at the top level of `main.js`; there is no need to wait for [`activitycreate`](../api/application.md).
 
 ```js
 async function load() {
@@ -398,7 +398,7 @@ async function fakeResponse() {
 
 ## After the app goes into the background
 
-When the user leaves the app, the activity receives a [`stop`](../api/activity/stop-event.md) event, and when they come back, a [`start`](../api/activity/start-event.md) event. For requests that must complete, check the result in the `start` callback and resend on failure.
+When the user leaves the app, the activity receives a [`stop`](../api/activity.md) event, and when they come back, a [`start`](../api/activity.md) event. For requests that must complete, check the result in the `start` callback and resend on failure.
 
 ## Sending cookies
 
@@ -416,7 +416,7 @@ async function sendCookie() {
 
 **Result**: Prints `abc123`. This test address echoes back the cookies it receives.
 
-Read the cookies the server writes with [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md), one per item. The cookies of web pages in a [`WebView`](../api/web-view.md) are managed by its [`Session`](../api/session.md), and `fetch()` doesn't send them: a user signing in on a web page doesn't make `fetch()` carry the signed-in state.
+Read the cookies the server writes with [`res.headers.getSetCookie()`](../api/headers/getsetcookie.md), one per item. The cookies of web pages in a [`WebView`](../api/web-view.md) are managed by [`CookieManager`](../api/cookie-manager.md), and `fetch()` doesn't send them: a user signing in on a web page doesn't make `fetch()` carry the signed-in state.
 
 ## See also
 

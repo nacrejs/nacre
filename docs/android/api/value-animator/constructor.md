@@ -20,7 +20,7 @@ options 的每个成员也是同名的属性，取值、默认值和效果见各
 
 **`options.values`**
 
-必填。依次经过的值：至少一个，全部是数，或者全部是[颜色](../colors.md)字符串。见 [`values`](values.md)。
+必填。依次经过的值：至少一个，全部是数，或者全部是 CSS 颜色字符串。见 [`values`](values.md)。
 
 **`options.duration`**
 
@@ -54,20 +54,19 @@ options 的每个成员也是同名的属性，取值、默认值和效果见各
 
 - 不传参数：`1 argument required, but only 0 present.`
 - 参数不是对象：`parameter 1 is not of type 'object'.`
-- 没有 `values`：`required member values is undefined.`
-- `values` 不是数组：`values: expected an array, got 5`。
-- `values` 里数和字符串混着：`values: values must be all numbers or all colors`。
-- `values` 里有不是有限数的数：`values: expected a finite number, got NaN`。
-- `values` 里有写错的颜色：`values: "nope" is not a valid color`。
+- `values` 没传或不是数组：`values must be an array`。
+- `values` 里数和字符串混着、或有不是有限数的数：`values[0] must be a finite number`（下标对应出错的元素）。
+- `values` 里有写错的颜色：`values: invalid CSS color "nope"`。
 - `duration`、`startDelay` 不是有限的数：比如 `duration: expected a finite number, got "long"`。
-- `interpolator` 不是插值器：`interpolator: expected a BaseInterpolator, got Object`。
-- `repeatCount` 是 `NaN` 或者转不成数：`repeatCount: expected a number, got "infinite"`。
+- `interpolator` 不是插值器：`interpolator: expected a BaseInterpolator or null, got Object`。
+- `repeatCount` 是 `NaN` 或者转不成数：`repeatCount: expected a non-negative integer or Infinity`。
 - `repeatMode` 写错：`repeatMode has no value "pingpong"; expected one of: restart / reverse`。
 
 **`RangeError`**
 
-- `values` 是空数组：`values: at least 1 value is required, got 0`。
-- `duration`、`startDelay`、`repeatCount` 是负数：比如 `duration: expected a number not less than 0, got -1`。
+- `values` 是空数组：`values must not be empty`。
+- `duration`、`startDelay` 是负数：比如 `duration: expected a non-negative number, got -1`。
+- `repeatCount` 是负数：`repeatCount: expected a non-negative integer or Infinity`。
 
 ## 示例
 
@@ -91,7 +90,7 @@ try {
 }
 ```
 
-**结果**：控制台输出 `RangeError: Failed to construct 'ValueAnimator': values: at least 1 value is required, got 0`。
+**结果**：控制台输出 `RangeError: Failed to construct 'ValueAnimator': values must not be empty`。
 
 ## 对应的 Android API
 

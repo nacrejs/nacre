@@ -53,8 +53,8 @@ App 删自己存进系统媒体库的文件，不用申请权限，也不弹对�
 
 ```js
 async function saveThenDelete() {
-  const bitmap = Bitmap.createBitmap({ width: 8, height: 8 });
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(8, 8, 'argb8888');
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;

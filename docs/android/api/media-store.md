@@ -8,7 +8,7 @@ status: partial
 
 **`MediaStore`** 给出系统媒体库的地址和列名。系统的媒体库登记着手机上大家共用的照片、视频、音频和下载的文件；相册、照片选择器、文件管理这些 App 都从它读。
 
-这些文件放在手机的共享存储里。共享存储是手机上所有 App 都能看到的那部分存储，和每个 App 自己的那块存储（[`application.fileSystem`](file-system.md) 管的）分开。媒体库由系统保管，App 通过 [`application.contentResolver`](application/contentresolver.md) 和它打交道：
+这些文件放在手机的共享存储里。共享存储是手机上所有 App 都能看到的那部分存储，和每个 App 自己的那块存储（[`application.fileSystem`](file-system.md) 管的）分开。媒体库由系统保管，App 通过 [`application.contentResolver`](application.md) 和它打交道：
 
 - 每一类文件是一个**集合**，有一个 `content://` 地址。比如手机自带存储上的图片集合是 `content://media/external_primary/images/media`。
 - 集合里的每个文件是一条**记录**，有自己的地址。[`insert()`](content-resolver/insert.md) 兑现的就是新记录的地址。
@@ -94,9 +94,9 @@ console.log(MediaStore.MediaColumns.DISPLAY_NAME);
 
 ```js
 async function saveImage() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#ff9800');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(0xffff9800 | 0);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;
@@ -130,5 +130,5 @@ saveImage();
 
 - [让用户选照片，把图片存进相册](../guides/photos.md)
 - [`ContentResolver`](content-resolver.md)：用这里的地址和列名加、改、删记录，读写内容
-- [`pickVisualMedia()`](activity/pickvisualmedia.md)：让用户从媒体库里选照片和视频
+- [`pickVisualMedia()`](activity.md)：让用户从媒体库里选照片和视频
 - [`FileSystem`](file-system.md)：App 自己的那块存储

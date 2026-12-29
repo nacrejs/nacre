@@ -52,16 +52,19 @@ console.log(application.contentResolver.getType('https://example.com/a.png'));
 ### 只处理收到的图片
 
 ```js
-const field = new EditText();
-if ('receiveContentMimeTypes' in View.prototype) {
-  field.receiveContentMimeTypes = ['image/*'];
-  field.addEventListener('receivecontent', (e) => {
-    for (const item of e.clip.items) {
-      if (item.uri === null) continue;
-      console.log(item.uri, application.contentResolver.getType(item.uri));
-    }
-  });
-}
+application.addEventListener('activitycreate', (e) => {
+  const field = new EditText(e.activity);
+  if ('receiveContentMimeTypes' in View.prototype) {
+    field.receiveContentMimeTypes = ['image/*'];
+    field.addEventListener('receivecontent', (ev) => {
+      for (const item of ev.clip.items) {
+        if (item.uri === null) continue;
+        console.log(item.uri, application.contentResolver.getType(item.uri));
+      }
+    });
+  }
+  e.activity.setContentView(field);
+});
 ```
 
 **效果**：放进页面后，键盘发来一张 GIF 时，控制台输出它的地址和 `image/gif`。

@@ -5,7 +5,7 @@ status: partial
 
 # `NotificationEvent`
 
-**`NotificationEvent`** is the event object of two events on `application`, [`notificationclick`](application/notificationclick-event.md) and [`notificationclose`](application/notificationclose-event.md): the user tapped one of this app's notifications (or a button on it), or swiped it away. It carries which notification it was ([`id`](notification-event/id.md), [`tag`](notification-event/tag.md)), which button was tapped ([`action`](notification-event/action.md)), the notification's data ([`data`](notification-event/data.md)) and the activity that was opened ([`activity`](notification-event/activity.md)).
+**`NotificationEvent`** is the event object of two events on `application`, [`notificationclick`](notification-manager.md) and [`notificationclose`](notification-manager.md): the user tapped one of this app's notifications (or a button on it), or swiped it away. It carries which notification it was ([`id`](notification-event/id.md), [`tag`](notification-event/tag.md)), which button was tapped ([`action`](notification-event/action.md)), the notification's data ([`data`](notification-event/data.md)) and the activity that was opened ([`activity`](notification-event/activity.md)).
 
 **Inheritance**: [`Event`](event.md) → `NotificationEvent`
 
@@ -33,8 +33,8 @@ These properties are on the prototype, not on the event object itself: `Object.k
 
 | Object | Event |
 | --- | --- |
-| [`Application`](application.md) | [`notificationclick`](application/notificationclick-event.md) |
-| [`Application`](application.md) | [`notificationclose`](application/notificationclose-event.md) |
+| [`Application`](application.md) | [`notificationclick`](notification-manager.md) |
+| [`Application`](application.md) | [`notificationclose`](notification-manager.md) |
 
 The two events dispatched by the runtime can't be canceled: `cancelable` is `false` and `preventDefault()` has no effect. `target` is `application`.
 
@@ -61,6 +61,6 @@ There is no corresponding Java class. When a notification is tapped, Java reads 
 
 ## See also
 
-- [`notificationclick`](application/notificationclick-event.md), [`notificationclose`](application/notificationclose-event.md)
+- [`notificationclick`](notification-manager.md), [`notificationclose`](notification-manager.md)
 - [`ANotification`](a-notification.md): the notification's content
 - [Posting notifications](../guides/notifications.md)

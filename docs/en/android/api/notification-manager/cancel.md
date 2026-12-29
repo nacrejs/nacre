@@ -29,7 +29,7 @@ Optional. The `tag` of the notification to cancel, a string; other values are co
 None (`undefined`).
 
 - The system removes the notification a little later: when it returns, it may still be in [`activeNotifications`](activenotifications.md), and is gone after a moment. Verified on a Pixel 6 (Android 17).
-- It doesn't dispatch [`notificationclose`](../application/notificationclose-event.md): that event is dispatched only when the user swipes the notification away. Verified on a Pixel 6 (Android 17).
+- It doesn't dispatch [`notificationclose`](../notification-manager.md): that event is dispatched only when the user swipes the notification away. Verified on a Pixel 6 (Android 17).
 - When there is no notification with this `id` and `tag`, it does nothing.
 
 ### Exceptions

@@ -183,10 +183,18 @@ jobs:
         with:
           path: ios/Vendor/.v8-cache
           key: v8-${{ hashFiles('ios/scripts/fetch-v8.sh') }}
-      - name: Fetch V8
+      - name: Fetch iOS V8
         run: bash ios/scripts/fetch-v8.sh
-      - name: Build the runtime and capability packages from source
+      - uses: actions/cache@v4
+        with:
+          path: macos/Vendor/.v8-cache
+          key: macos-v8-${{ hashFiles('macos/scripts/fetch-v8.sh') }}
+      - name: Fetch macOS V8
+        run: bash macos/scripts/fetch-v8.sh
+      - name: Build the iOS runtime and capability packages from source
         run: bash ios/scripts/build-xcframework.sh
+      - name: Build the macOS runtime from source
+        run: bash macos/scripts/build-xcframework.sh
       # Logs require signing in to read, annotations are public: list what was built in one
       # annotation. Runs whether or not the steps before it succeeded
       - name: What was built
@@ -211,8 +219,10 @@ jobs:
       # release (node scripts/smoke-examples.mjs)
       - name: Check that every package is complete and the examples type-check and bundle
         run: node scripts/release.mjs check
-      - name: 'Smoke test: install only the built packages, generate the project and build'
+      - name: 'Smoke test (iOS): install only the built packages, generate the project and build'
         run: bash scripts/smoke.sh
+      - name: 'Smoke test (macOS): install only the built packages, generate the project and build'
+        run: bash scripts/smoke-macos.sh
       - name: Pack tarballs and checksums
         run: |
           node scripts/release.mjs pack build/npm
@@ -229,7 +239,7 @@ jobs:
           base="https://github.com/${{ github.repository }}/releases/download/${tag}"
           notes="$(mktemp)"
           cat > "$notes" <<EOF
-          Nacre ${version} prebuilt packages for iOS and Android.
+          Nacre ${version} prebuilt packages for iOS, macOS, and Android.
 
           ### Android quick install
 
@@ -254,6 +264,15 @@ jobs:
           npm install -D \\
             ${base}/nacrejs-cli-${version}.tgz \\
             ${base}/nacrejs-ios-${version}.tgz \\
+            ${base}/nacrejs-types-${version}.tgz
+          \`\`\`
+
+          ### macOS quick install
+
+          \`\`\`bash
+          npm install -D \\
+            ${base}/nacrejs-cli-${version}.tgz \\
+            ${base}/nacrejs-macos-${version}.tgz \\
             ${base}/nacrejs-types-${version}.tgz
           \`\`\`
 

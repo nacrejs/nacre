@@ -9,24 +9,23 @@ native: "android.animation.ValueAnimator#setValues"
 
 ## 值
 
-数的数组，或者[颜色](../colors.md)字符串的数组，至少有一个元素。
+数的数组，或者 CSS 颜色字符串的数组，至少有一个元素。支持 `#rgb`、`#rrggbb`、`#rrggbbaa`、`rgb(...)`、`rgba(...)` 以及 `'transparent'`、`'black'`、`'white'`、`'red'`、`'green'`、`'blue'`。
 
 - 可读：是。读回的是写进去的数组的冻结副本，元素和顺序都不变；没再写过时，每次读到的是同一个数组。
 - 可写：是。随时能写，animator 不需要放进页面。写进去之后再改原来的数组，属性不变。
 - 默认值：没有，构造时必须给。
 - 全部是数：数的动画，[`animatedValue`](animatedvalue.md) 读出数。
-- 全部是颜色字符串：颜色的动画，按颜色的各个分量渐变，`animatedValue` 读出 `'#rrggbb'` 或 `'#rrggbbaa'` 形式的字符串。颜色的写法见[颜色](../colors.md)。
+- 全部是颜色字符串：颜色的动画，按颜色的各个分量渐变，`animatedValue` 在完全不透明时读出 `'#rrggbb'`，半透明时读出 `'rgba(r, g, b, alpha)'`。
 - 两个以上的值时，一遍的时长平均分给相邻两个值之间的每一段。
 - [`ObjectAnimator`](../object-animator/values.md) 只有一个值时从属性现在的值开始。
 - 播放中写的新值在下一次播放时生效。
 
 ### 写错时
 
-- 是空数组：抛 `RangeError`：`values: at least 1 value is required, got 0`。
-- 不是数组：抛 `TypeError`，比如 `values: expected an array, got 5`。
-- 数和字符串混着：抛 `TypeError`：`values: values must be all numbers or all colors`。
-- 数里有 `NaN`、`Infinity`：抛 `TypeError`，比如 `values: expected a finite number, got NaN`。
-- 颜色写错：不抛异常，控制台输出一条警告，比如 `[Nacre] values: "nope" is not a valid color, ignored`。
+- 是空数组：抛 `RangeError`：`values: values must not be empty`。
+- 不是数组：抛 `TypeError`：`values: values must be an array`。
+- 数和字符串混着，或数里有 `NaN`、`Infinity`：抛 `TypeError`，比如 `values: values[0] must be a finite number`。
+- 颜色写错：不抛异常，控制台输出一条警告，比如 `[Nacre] values: invalid CSS color "nope"`。
 - 以上几种都保持原来的值。
 
 ## 示例

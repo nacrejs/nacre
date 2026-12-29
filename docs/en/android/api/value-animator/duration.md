@@ -11,17 +11,17 @@ The **`duration`** property is how long the animation takes to play one pass, in
 
 A number, 0 or greater.
 
-- Readable: yes. What you read back is the number you wrote.
+- Readable: yes. What you read back is the number you wrote (rounded to whole milliseconds).
 - Writable: yes. It can be written at any time, and the animator doesn't need to be in an activity.
 - Default: `300`.
 - With repetition, every pass takes this long. [`startDelay`](startdelay.md) is not included.
-- The actual duration is also multiplied by the system's animator duration scale, [`application.animatorDurationScale`](../application/animatordurationscale.md). With a scale of 0 the animation ends as soon as it starts.
-- It is rounded to a whole millisecond when handed to the system, and what you read back is still the number you wrote.
+- The actual duration is also multiplied by the system's animator duration scale, [`application.animatorDurationScale`](../application.md#instance-properties). With a scale of 0 the animation ends as soon as it starts.
+- It is rounded to a whole millisecond when handed to the system.
 - A new value written during playback takes effect on the next play.
 
 ### Invalid values
 
-- A negative number: throws `RangeError`: `duration: expected a number not less than 0, got -1`.
+- A negative number: throws `RangeError`: `duration: expected a non-negative number, got -1`.
 - Not a finite number (`'long'`, `NaN`, `Infinity`): throws `TypeError`, for example `duration: expected a finite number, got "long"`.
 - After a throw the value doesn't change. A number in a string is converted as usual: `'250'` gives 250.
 

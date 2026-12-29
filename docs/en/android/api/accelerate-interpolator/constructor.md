@@ -31,7 +31,7 @@ A new `AccelerateInterpolator`.
 **`TypeError`**
 
 - The argument is not an object, for example passing a number directly the Java way, `new AccelerateInterpolator(2)`: `Failed to construct 'AccelerateInterpolator': parameter 1 is not of type 'object'.`
-- `factor` is not a finite number: `Failed to construct 'AccelerateInterpolator': expected a finite number, got "x"`.
+- `factor` is not a finite number: `factor: expected a finite number, got "x"`.
 
 ## Examples
 

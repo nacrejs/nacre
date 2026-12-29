@@ -1,111 +1,85 @@
 ---
 type: reference
 native: android.graphics.ImageDecoder
-status: partial
 ---
 
 # `AImageDecoder`
 
-**`AImageDecoder`** 把图片文件解码成能显示的图：[`Bitmap`](bitmap.md)，或者能直接写进 [`ImageView`](image-view.md) 的 [`BitmapDrawable`](bitmap-drawable.md)、[`AnimatedImageDrawable`](animated-image-drawable.md)。它能读 PNG、JPEG、WebP、GIF、HEIF 等格式。
+**`AImageDecoder`** 在后台线程异步解码图片文件或内存字节，返回 [`Bitmap`](bitmap.md)、[`Drawable`](drawable.md)（静态图为 [`BitmapDrawable`](bitmap-drawable.md)，动图为 [`AnimatedImageDrawable`](animated-image-drawable.md)）或图片头信息 [`AImageDecoder.ImageInfo`](#静态属性)。
 
-它就是 Android 的 `ImageDecoder`。Web 上已经有一个叫 `ImageDecoder` 的接口，所以在 JS 里名字前面加了 `A`，见[原生类](native-classes.md#类名和成员名)。全局上没有 `ImageDecoder` 这个名字。
-
-`AImageDecoder` 只有静态方法。图片从哪里来，直接作为第一个参数传：
-
-- 字符串：相对于项目 `assets/` 目录的路径。文件在 `<项目>/assets/images/photo.png` 时写 `'images/photo.png'`。
-- [`Blob`](blob.md)：比如 [`fetch()`](fetch.md) 下载下来、用 `res.blob()` 读成的图片。
-- `ArrayBuffer`，或者 `Uint8Array` 这类类型化数组、`DataView`。类型化数组和 `DataView` 只读它看得到的那一段字节。
-
-解码在后台进行，三个解码的方法都返回 `Promise`，等待时界面照常响应。参数写错、文件不存在、内容不是图片，`Promise` 都以错误被拒绝，不会当场抛。图片的宽高、解码的尺寸、裁剪的范围，单位都是像素，见[单位](units.md#图片的像素)。
+因为 Web 标准已有 `ImageDecoder`，Android 原生 `android.graphics.ImageDecoder` 在 JS 中命名为 `AImageDecoder`。尺寸与裁剪坐标单位均为像素（px）。
 
 **继承关系**：没有父类。
 
-怎么读项目里的图、按显示的大小解码、解码从网络下载的图，见指南[显示图片](../guides/images.md)。
+怎么按视图尺寸采样解码、加载网络图片和本地文件图片，见指南[显示图片](../guides/images.md)。
 
 ## 构造函数
 
-不能用 `new` 创建。`new AImageDecoder()` 抛：
-
-```
-TypeError: Illegal constructor: AImageDecoder cannot be constructed; use AImageDecoder.decodeBitmap() or AImageDecoder.decodeDrawable()
-```
+不能用 `new` 创建。`new AImageDecoder()` 与 `new AImageDecoder.ImageInfo()` 均抛 `TypeError`。
 
 ## 静态属性
 
 | 属性 | 说明 |
 | --- | --- |
-| [`AImageDecoder.ImageInfo`](a-image-decoder/imageinfo.md) <small>只读</small> | `decodeHeader()` 的结果的类：图的宽高、类型、是不是动图 |
+| `AImageDecoder.ImageInfo` | `decodeHeader()` 返回的图片元信息类，只读属性包括 `width`（px）、`height`（px）、`mimeType`（字符串）、`isAnimated`（布尔值）、`colorSpace`（字符串或 `null`） |
 
 ## 静态方法
 
 | 方法 | 说明 |
 | --- | --- |
-| [`AImageDecoder.decodeHeader()`](a-image-decoder/decodeheader.md) | 只读图的开头，得到宽高、类型、是不是动图，不解码像素 |
-| [`AImageDecoder.decodeBitmap()`](a-image-decoder/decodebitmap.md) | 解码成一个 `Bitmap`。动图得到第一帧 |
-| [`AImageDecoder.decodeDrawable()`](a-image-decoder/decodedrawable.md) | 解码成能写进 `ImageView` 的 `Drawable`。动图得到 `AnimatedImageDrawable` |
-| [`AImageDecoder.isMimeTypeSupported()`](a-image-decoder/ismimetypesupported.md) | 某种图片类型能不能解码 |
+| `AImageDecoder.isMimeTypeSupported(mimeType)` | 同步查询系统是否支持解码该 MIME 类型（传非字符串抛 `TypeError`） |
+| `AImageDecoder.decodeHeader(source)` | 异步只读图片头信息，返回 `Promise<AImageDecoder.ImageInfo>` |
+| `AImageDecoder.decodeBitmap(source, options?)` | 异步解码为 [`Bitmap`](bitmap.md)（动图取第一帧），返回 `Promise<Bitmap>` |
+| `AImageDecoder.decodeDrawable(source, options?)` | 异步解码为 [`Drawable`](drawable.md)（动图返回 [`AnimatedImageDrawable`](animated-image-drawable.md)），返回 `Promise<Drawable>` |
 
-## 解码时的设置
+## 来源与解码选项
 
-`decodeBitmap()` 和 `decodeDrawable()` 的第二个参数是一个可以不传的 options 对象，尺寸都是像素：
+`source`（`ImageDecoderSource`）支持：
 
-| 成员 | 作用 |
+- 非空字符串：相对项目 `assets/` 的路径（如 `'images/halves.png'`）、`application.fileSystem.assets + '/...'` 或绝对文件路径（以 `'/'` 开头）。
+- [`Blob`](blob.md)。
+- `ArrayBuffer` 或 `ArrayBufferView`（如 `Uint8Array`）。
+
+`options`（`ImageDecoderOptions`）全部字段可选：
+
+| 选项 | 说明 |
 | --- | --- |
-| `targetSize` | 解码成这个宽高 |
-| `targetSampleSize` | 解码成原图的 1/n |
-| `crop` | 只解码图的一部分 |
-| `allocator` | 像素放在哪种内存里 |
-| `memorySizePolicy` | 是否允许系统用更省内存的格式 |
-| `mutableRequired` | 解码成可以改的 `Bitmap`（只有 `decodeBitmap()`） |
-| `unpremultipliedRequired` | 颜色分量不预先乘透明度 |
-| `decodeAsAlphaMaskEnabled` | 把单通道的灰度图当成透明度蒙版 |
+| `targetSize` | 目标像素尺寸 `{ width, height }`（正整数）；与 `targetSampleSize` 互斥，同时传会以 `TypeError` 拒绝 |
+| `targetSampleSize` | 整数采样率（`> 0`，如 `2` 表示解码为原图 1/2 宽高）；`<= 0` 以 `RangeError` 拒绝 |
+| `crop` | 裁剪区域 [`Rect`](rect.md) 或 `{ left, top, right, bottom }`（非负整数 px 且 `right > left`、`bottom > top`） |
+| `allocator` | 像素内存分配器：`'default'`、`'software'`、`'sharedMemory'` 或 `'hardware'` |
+| `memorySizePolicy` | 内存策略：`'default'` 或 `'lowRam'` |
+| `mutable` | 是否解码为可变 [`Bitmap`](bitmap.md)（布尔值） |
+| `unpremultiplied` | 是否保留未预乘 alpha 的像素颜色（布尔值） |
+| `decodeAsAlphaMask` | 是否按单通道 alpha 蒙版解码（布尔值） |
 
-每一项的取值和写错时的报错见 [`decodeBitmap()`](a-image-decoder/decodebitmap.md)。
+常见拒绝错误：
+
+- 源文件不存在或读取失败：`DOMException`（`NotFoundError`）。
+- 字节流损坏或格式不支持：`DOMException`（`EncodingError`）。
+- `source` 类型非法或 `targetSize` 与 `targetSampleSize` 冲突：`TypeError`。
+- `targetSampleSize <= 0` 或 `crop` 边界无效：`RangeError`。
 
 ## 示例
 
-### 读图的大小，再按需要解码
-
 ```js
-const info = await AImageDecoder.decodeHeader('images/photo.jpg');
-console.log(info.size.width, info.size.height, info.mimeType);
+const info = await AImageDecoder.decodeHeader('images/halves.png');
+console.log(info.width, info.height, info.mimeType, info.isAnimated);
 
-// 宽超过 1000 像素的图，解码成原图的 1/4
-const options = info.size.width > 1000 ? { targetSampleSize: 4 } : {};
-const bitmap = await AImageDecoder.decodeBitmap('images/photo.jpg', options);
-console.log(bitmap.width, bitmap.height);
+const bmp = await AImageDecoder.decodeBitmap('images/halves.png', {
+  crop: new Rect(20, 0, 40, 30),
+  allocator: 'software',
+});
 ```
-
-**结果**：`assets/images/photo.jpg` 是 4000 × 3000 的 JPEG 时，控制台先输出 `4000 3000 image/jpeg`，再输出 `1000 750`。
-
-### 文件不存在
-
-```js
-try {
-  await AImageDecoder.decodeBitmap('images/missing.png');
-} catch (err) {
-  console.log(err instanceof Error, err.name);
-}
-```
-
-**结果**：`assets/images/missing.png` 不存在时，控制台输出 `true FileNotFoundException`。
 
 ## 对应的 Android API
 
-| Java | JS |
-| --- | --- |
-| `ImageDecoder.createSource(assets, "images/photo.png")` 再 `decodeBitmap(source)` | `await AImageDecoder.decodeBitmap('images/photo.png')` |
-| `ImageDecoder.createSource(byteBuffer)` | 直接传 `Blob`、`ArrayBuffer` 或类型化数组 |
-| `decodeBitmap(source, (decoder, info, src) -> decoder.setTargetSize(w, h))` | `decodeBitmap(input, { targetSize: { width: w, height: h } })` |
-| `decoder.setCrop(new Rect(l, t, r, b))` | `{ crop: { x: l, y: t, width: r - l, height: b - t } }` |
-| `decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE)` | `{ allocator: 'software' }` |
-| `ImageDecoder.isMimeTypeSupported("image/webp")` | `AImageDecoder.isMimeTypeSupported('image/webp')` |
-
-Java 的解码是同步的，在 JS 里都返回 `Promise`，在后台解码。Java 在 `OnHeaderDecodedListener` 里调的那些设置方法，在 JS 里写成第二个参数的成员。
+`android.graphics.ImageDecoder`。
 
 ## 参见
 
-- [显示图片](../guides/images.md)：读项目里的图、按显示的大小解码、从网络下载的图
-- [`Bitmap`](bitmap.md)：`decodeBitmap()` 的结果
-- [`BitmapDrawable`](bitmap-drawable.md)、[`AnimatedImageDrawable`](animated-image-drawable.md)：`decodeDrawable()` 的结果
-- [`ImageView`](image-view.md)：显示解码出来的图
+- [`Bitmap`](bitmap.md)
+- [`AnimatedImageDrawable`](animated-image-drawable.md)
+- [`BitmapDrawable`](bitmap-drawable.md)
+- [`Rect`](rect.md)
+- [显示图片](../guides/images.md)

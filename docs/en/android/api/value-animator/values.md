@@ -9,24 +9,23 @@ The **`values`** property is the values the animation passes through in order: i
 
 ## Value
 
-An array of numbers, or an array of [color](../colors.md) strings, with at least one element.
+An array of numbers, or an array of CSS color strings, with at least one element. Supports `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb(...)`, `rgba(...)`, as well as `'transparent'`, `'black'`, `'white'`, `'red'`, `'green'`, `'blue'`.
 
 - Readable: yes. You read back a frozen copy of the array you wrote, with the same elements in the same order; if you haven't written again, every read returns the same array.
 - Writable: yes. It can be written at any time; the animator doesn't need to be in an activity. Changing the original array after writing it doesn't change the property.
 - Default: none; it must be given when constructing.
 - All numbers: a number animation, and [`animatedValue`](animatedvalue.md) reads as a number.
-- All color strings: a color animation, which fades through the color components, and `animatedValue` reads as a string in the form `'#rrggbb'` or `'#rrggbbaa'`. For how to write colors, see [Colors](../colors.md).
+- All color strings: a color animation, which fades through the color components; `animatedValue` reads as `'#rrggbb'` when opaque and `'rgba(r, g, b, alpha)'` when translucent.
 - With two or more values, the duration of one pass is divided equally among the segments between adjacent values.
 - For [`ObjectAnimator`](../object-animator/values.md) with only one value, it starts from the property's current value.
 - A new value written during playback takes effect on the next play.
 
 ### Invalid values
 
-- An empty array: throws `RangeError`: `values: at least 1 value is required, got 0`.
-- Not an array: throws `TypeError`, for example `values: expected an array, got 5`.
-- Numbers and strings mixed: throws `TypeError`: `values: values must be all numbers or all colors`.
-- A number that is `NaN` or `Infinity`: throws `TypeError`, for example `values: expected a finite number, got NaN`.
-- A wrong color: doesn't throw. The console prints a warning, for example `[Nacre] values: "nope" is not a valid color, ignored`.
+- An empty array: throws `RangeError`: `values: values must not be empty`.
+- Not an array: throws `TypeError`: `values: values must be an array`.
+- Numbers and strings mixed, or a number that is `NaN` or `Infinity`: throws `TypeError`, for example `values: values[0] must be a finite number`.
+- A wrong color: doesn't throw. The console prints a warning, for example `[Nacre] values: invalid CSS color "nope"`.
 - In all of these cases the original value is kept.
 
 ## Examples

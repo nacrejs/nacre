@@ -11,9 +11,11 @@ native: android.text.style.RelativeSizeSpan
 
 ## 构造函数
 
-`new RelativeSizeSpan(proportion)`
+```js
+new RelativeSizeSpan(proportion)
+```
 
-`proportion` 必须大于 `0`（比如 `0.8`、`1.5`），否则抛 `RangeError`。
+- `proportion`：缩放比例（例如 `0.8`、`1.5`），必须大于 `0` 且有限（否则抛 `RangeError`）。
 
 ## 实例属性
 
@@ -24,3 +26,8 @@ native: android.text.style.RelativeSizeSpan
 ## 对应的 Android API
 
 `android.text.style.RelativeSizeSpan`。
+
+## 参见
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`AbsoluteSizeSpan`](absolute-size-span.md)

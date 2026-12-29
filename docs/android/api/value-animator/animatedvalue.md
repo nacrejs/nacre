@@ -13,7 +13,7 @@ native: "android.animation.ValueAnimator#getAnimatedValue"
 
 - 可读：是。每次读都是系统此刻的值。
 - 可写：否。给它赋值抛 `TypeError`。
-- 数的动画读出数；颜色的动画读出 `'#rrggbb'` 或 `'#rrggbbaa'` 形式的颜色字符串（字母小写，不透明时没有最后两位）。
+- 数的动画读出数；颜色的动画在完全不透明时读出 `'#rrggbb'` 形式的小写颜色字符串，半透明时读出 `'rgba(r, g, b, alpha)'`。
 - 还没有算出值时是 `null`。
 - 播放中在 [`update`](../animator/update-event.md) 的监听器里读，拿到这一帧的值。
 - 播完停在最后一个值；被 [`cancel()`](../animator/cancel.md) 取消时停在取消那一刻的值。

@@ -11,8 +11,15 @@ native: android.text.style.StrikethroughSpan
 
 ## 构造函数
 
-`new StrikethroughSpan()`
+```js
+new StrikethroughSpan()
+```
 
 ## 对应的 Android API
 
 `android.text.style.StrikethroughSpan`。
+
+## 参见
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`UnderlineSpan`](underline-span.md)

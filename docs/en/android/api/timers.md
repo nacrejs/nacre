@@ -64,7 +64,7 @@ The exception is reported by the `error` event on [`application`](application.md
 
 The runtime lives as long as the app's process and doesn't stop with the activities: after all activities are closed, timers still fire on time. When the system freezes or ends the process is up to the system.
 
-When you need to know how long the app stayed in the background, don't count with `setInterval()`. When the user leaves the app, the activity receives the [`stop`](activity/stop-event.md) event, and when they come back, the [`start`](activity/start-event.md) event. Record the time with `Date.now()` in `stop`, read it again in `start`, and subtract.
+When you need to know how long the app stayed in the background, don't count with `setInterval()`. When the user leaves the app, the activity receives the [`stop`](activity.md) event, and when they come back, the [`start`](activity.md) event. Record the time with `Date.now()` in `stop`, read it again in `start`, and subtract.
 
 ## Examples
 

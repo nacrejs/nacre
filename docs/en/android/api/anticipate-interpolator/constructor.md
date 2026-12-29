@@ -31,7 +31,7 @@ A new `AnticipateInterpolator`.
 **`TypeError`**
 
 - The argument is not an object, for example passing a number directly the Java way, `new AnticipateInterpolator(2)`: `Failed to construct 'AnticipateInterpolator': parameter 1 is not of type 'object'.`
-- `tension` is not a finite number: `Failed to construct 'AnticipateInterpolator': expected a finite number, got "x"`.
+- `tension` is not a finite number: `tension: expected a finite number, got "x"`.
 
 ## Examples
 

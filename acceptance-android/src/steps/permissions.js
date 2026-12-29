@@ -1,30 +1,7 @@
 // Runtime permissions: application.checkSelfPermission(), activity.requestPermissions(),
 // activity.shouldShowRequestPermissionRationale().
-//
-// - Permission names are the full names, the same strings as in nacre.config.json's permissions
-//   ('android.permission.CAMERA'). This App declares CAMERA and RECORD_AUDIO, and
-//   DETECT_SCREEN_CAPTURE for the screenshot step (a normal permission, like INTERNET, which comes
-//   from the runtime's own manifest: granted at install).
-// - checkSelfPermission(name): 'granted' or 'denied', synchronous, only on application. A permission
-//   that is not declared, or that the system does not have, is 'denied' (Java's answer).
-// - requestPermissions(names): a Promise of { name: 'granted' | 'denied' }, one key per name in the
-//   order asked. Checked on the spot: not an iterable throws TypeError, an empty one RangeError, a
-//   name not declared TypeError (nothing is asked); a request while another one on the same activity
-//   is still waiting throws InvalidStateError. All already granted: resolves without a dialog. The
-//   activity destroyed while waiting: rejects with AbortError. Destroyed already: InvalidStateError.
-// - shouldShowRequestPermissionRationale(name): a boolean; true after the user denied once.
-// - There is no change event (the system has none): granting from outside is read again.
-//
-// The runner sets every declared permission back to "not granted, never asked" before the App
-// starts. The dialog's buttons are tapped by the runner ("permission allow / deny", found by the
-// buttons' resource ids, which do not depend on the phone's language); "grant-permission <name>"
-// grants one from outside, as the Settings app would. This step closes the activity once and opens
-// it again: after that ctx.activity is the new activity.
 
-/**
- * What was thrown: "没抛" (not thrown) if nothing was thrown, otherwise the error's name
- * @param {() => unknown} fn
- */
+/** @param {() => unknown} fn */
 function thrown(fn) {
   try {
     fn();
@@ -34,10 +11,7 @@ function thrown(fn) {
   }
 }
 
-/**
- * The message of what was thrown, or "没抛"
- * @param {() => unknown} fn
- */
+/** @param {() => unknown} fn */
 function thrownMessage(fn) {
   try {
     fn();
@@ -50,10 +24,7 @@ function thrownMessage(fn) {
 /** @param {number} ms */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * Waits until fn() is true, for at most ms milliseconds. true if it became true
- * @param {() => boolean} fn @param {number} ms
- */
+/** @param {() => boolean} fn @param {number} ms */
 async function waitFor(fn, ms) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
@@ -66,11 +37,7 @@ async function waitFor(fn, ms) {
 /** @param {string} what */
 const request = (what) => { console.log('[acceptance] ' + what); };
 
-/**
- * How a promise settled, as text: the value as JSON, "拒绝 <error name>", or "超时" after ms
- * @param {Promise<unknown>} p @param {number} ms
- * @returns {Promise<string>}
- */
+/** @param {Promise<unknown>} p @param {number} ms */
 function outcome(p, ms) {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve('超时'), ms);
@@ -81,11 +48,7 @@ function outcome(p, ms) {
   });
 }
 
-/**
- * The next event of this type on application, or null after ms
- * @param {string} type @param {number} ms
- * @returns {Promise<ActivityEvent | null>}
- */
+/** @param {string} type @param {number} ms */
 function nextApplicationEvent(type, ms) {
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
@@ -105,7 +68,6 @@ function nextApplicationEvent(type, ms) {
 const CAMERA = 'android.permission.CAMERA';
 const AUDIO = 'android.permission.RECORD_AUDIO';
 const INTERNET = 'android.permission.INTERNET';
-// A dangerous permission this App does not declare
 const UNDECLARED = 'android.permission.READ_CALENDAR';
 
 /** @param {import('../main.js').StepContext} ctx */
@@ -118,7 +80,6 @@ export async function stepPermissions(ctx) {
     return;
   }
 
-  // ===== Reading the state =====
   assert('checkSelfPermission 是 application 上的方法', typeof application.checkSelfPermission, 'function');
   assert('页面上没有 checkSelfPermission', 'checkSelfPermission' in activity, false);
   assert('相机一开始是 denied', application.checkSelfPermission(CAMERA), 'denied');
@@ -141,7 +102,6 @@ export async function stepPermissions(ctx) {
   assert('shouldShowRequestPermissionRationale 给空串抛 TypeError',
          thrown(() => activity.shouldShowRequestPermissionRationale('')), 'TypeError');
 
-  // ===== requestPermissions: the arguments, checked on the spot =====
   assert('requestPermissions 不带参数抛 TypeError',
          thrown(() => /** @type {any} */ (activity).requestPermissions()), 'TypeError');
   assert('requestPermissions 给字符串（不是数组）抛 TypeError',
@@ -159,14 +119,12 @@ export async function stepPermissions(ctx) {
   assert('抛了之后什么都没问（shouldShowRequestPermissionRationale 还是 false）',
          activity.shouldShowRequestPermissionRationale(CAMERA), false);
 
-  // ===== All already granted: resolves without a dialog =====
   const already = activity.requestPermissions([INTERNET, INTERNET]);
   assert('requestPermissions 返回 Promise', already instanceof Promise, true);
   assert('已经有的直接兑现，重复的合成一个键', await outcome(already, 5000), '{"android.permission.INTERNET":"granted"}');
   assert('收别的可迭代对象（Set）',
          await outcome(activity.requestPermissions(new Set([INTERNET])), 5000), '{"android.permission.INTERNET":"granted"}');
 
-  // ===== Denying =====
   const first = activity.requestPermissions([CAMERA]);
   assert('还在等结果时再申请抛 InvalidStateError', thrown(() => activity.requestPermissions([AUDIO])), 'InvalidStateError');
   assert('弹出系统的对话框之后页面失去焦点', await waitFor(() => activity.hasWindowFocus === false, 10000), true);
@@ -176,7 +134,6 @@ export async function stepPermissions(ctx) {
   assert('拒绝过一次之后 shouldShowRequestPermissionRationale 是 true',
          activity.shouldShowRequestPermissionRationale(CAMERA), true);
 
-  // ===== Allowing: the previous request has settled, so another can start =====
   await waitFor(() => activity.hasWindowFocus === true, 5000);
   const second = activity.requestPermissions([CAMERA, INTERNET]);
   assert('又弹出对话框', await waitFor(() => activity.hasWindowFocus === false, 10000), true);
@@ -188,7 +145,6 @@ export async function stepPermissions(ctx) {
          activity.shouldShowRequestPermissionRationale(CAMERA), false);
   await waitFor(() => activity.hasWindowFocus === true, 5000);
 
-  // ===== The activity destroyed while waiting =====
   const destroyed = nextApplicationEvent('activitydestroy', 10000);
   const pending = activity.requestPermissions([AUDIO]);
   assert('录音的对话框弹出来了', await waitFor(() => activity.hasWindowFocus === false, 10000), true);
@@ -201,7 +157,6 @@ export async function stepPermissions(ctx) {
          thrown(() => activity.shouldShowRequestPermissionRationale(CAMERA)), 'InvalidStateError');
   assert('销毁之后 checkSelfPermission 照常', application.checkSelfPermission(CAMERA), 'granted');
 
-  // Close the dialog if it is still showing, then open the App again
   request('key back');
   await sleep(1500);
   const created = nextApplicationEvent('activitycreate', 15000);
@@ -212,7 +167,6 @@ export async function stepPermissions(ctx) {
   ctx.activity = next;
   assert('对话框没答，录音还是 denied', application.checkSelfPermission(AUDIO), 'denied');
 
-  // ===== Granted from outside (as in Settings): no event; read it again =====
   request('grant-permission ' + AUDIO);
   assert('在外面授予之后再读是 granted',
          await waitFor(() => application.checkSelfPermission(AUDIO) === 'granted', 10000), true);

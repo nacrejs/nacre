@@ -13,23 +13,23 @@ One of these strings:
 
 | Value | What it changes | Unit |
 | --- | --- | --- |
-| `'alpha'` | [`alpha`](../view/alpha.md): opacity | A ratio from 0 to 1 |
-| `'translationX'` | [`translationX`](../view/translationx.md): translation to the right | dp |
-| `'translationY'` | [`translationY`](../view/translationy.md): translation downward | dp |
-| `'translationZ'` | [`translationZ`](../view/translationz.md): lift on top of `elevation` | dp |
-| `'scaleX'` | [`scaleX`](../view/scalex.md): horizontal scale | A multiplier |
-| `'scaleY'` | [`scaleY`](../view/scaley.md): vertical scale | A multiplier |
-| `'rotation'` | [`rotation`](../view/rotation.md): clockwise rotation in the screen plane | Degrees |
-| `'rotationX'` | [`rotationX`](../view/rotationx.md): rotation around the horizontal axis | Degrees |
-| `'rotationY'` | [`rotationY`](../view/rotationy.md): rotation around the vertical axis | Degrees |
-| `'elevation'` | [`elevation`](../view/elevation.md): height above the parent view, with a shadow | dp |
-| `'scrollX'` | [`scrollX`](../view/scrollx.md): horizontal scroll position | dp |
-| `'scrollY'` | [`scrollY`](../view/scrolly.md): vertical scroll position | dp |
+| `'alpha'` | [`alpha`](../view.md#instance-properties): opacity | A ratio from 0 to 1 |
+| `'translationX'` | [`translationX`](../view.md#instance-properties): translation to the right | `px` |
+| `'translationY'` | [`translationY`](../view.md#instance-properties): translation downward | `px` |
+| `'translationZ'` | [`translationZ`](../view.md#instance-properties): lift on top of `elevation` | `px` |
+| `'scaleX'` | [`scaleX`](../view.md#instance-properties): horizontal scale | A multiplier |
+| `'scaleY'` | [`scaleY`](../view.md#instance-properties): vertical scale | A multiplier |
+| `'rotation'` | [`rotation`](../view.md#instance-properties): clockwise rotation in the screen plane | Degrees |
+| `'rotationX'` | [`rotationX`](../view.md#instance-properties): rotation around the horizontal axis | Degrees |
+| `'rotationY'` | [`rotationY`](../view.md#instance-properties): rotation around the vertical axis | Degrees |
+| `'elevation'` | [`elevation`](../view.md#instance-properties): height above the parent view, with a shadow | `px` |
+| `'scrollX'` | [`scrollX`](../view.md#instance-properties): horizontal scroll position | `px` |
+| `'scrollY'` | [`scrollY`](../view.md#instance-properties): vertical scroll position | `px` |
 
 - Readable: yes.
 - Writable: yes. It can be written at any time. After changing the property, the next play changes the new property.
 - Default: none; it must be given when constructing.
-- `scrollX` and `scrollY` are rounded to whole pixels on every frame.
+- `scrollX` and `scrollY` are rounded to whole pixels.
 
 ### Invalid values
 
@@ -41,18 +41,20 @@ Writing a name that isn't in the table doesn't throw. The console prints a warni
 
 A wrong `options.propertyName` in the constructor throws `TypeError`.
 
-When you change it to `'alpha'`, the existing `values` are not checked; if `values` has a number outside 0 to 1 when playback starts, `start()` throws `RangeError`.
+When you change it to `'alpha'`, the existing `values` are checked; if `values` has a number outside 0 to 1, a `RangeError` (`alpha must be between 0 and 1`) is thrown immediately.
 
 ## Examples
 
 ```js
-const box = new TextView();
-const move = new ObjectAnimator({ target: box, propertyName: 'translationX', values: [0, 24] });
-move.propertyName = 'translationY';
-console.log(move.propertyName);
+application.addEventListener('activitycreate', (e) => {
+  const box = new TextView(e.activity);
+  const move = new ObjectAnimator({ target: box, propertyName: 'translationX', values: [0, 48] });
+  move.propertyName = 'translationY';
+  console.log(move.propertyName);
+});
 ```
 
-**Result**: The console prints `translationY`. After `box` is put in an activity and `move.start()` is called, `box` moves down 24 dp and its horizontal position doesn't change.
+**Result**: The console prints `translationY`. After `box` is put in an activity and `move.start()` is called, `box` moves down 48 px and its horizontal position doesn't change.
 
 ## Corresponding Android API
 

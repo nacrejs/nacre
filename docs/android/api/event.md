@@ -45,16 +45,18 @@ status: partial
 除了 `type`、`target` 还带别的数据的事件，是 `Event` 的子类。一种字段组合是一个类：视图的触摸事件都是 [`MotionEvent`](motion-event.md)，带 `pointers`、`actionIndex` 等字段；视图的 `click` 不带数据，是普通的 `Event`。
 
 - **每个子类都是全局的类。** 能用 `instanceof` 判断，能用 `new` 建一个，再用 `dispatchEvent()` 派发出去试监听器。构造函数的第二个参数里给字段的值，没给的取默认值；`cancelable` 也从这里给。给的值按字段的类型转换，和别处的 API 一样：数用 `Number()` 转、字符串用 `String()` 转，原生对象不转；转换不了抛 `TypeError`。每个字段怎么转，见各个构造函数页。
-- **字段是只读的。** 给它们赋值抛 `TypeError`。唯一能写的是 [`RecyclerViewCreateEvent`](recycler-view-create-event.md) 的 `view`：系统当场要一个新格子，监听器把建好的视图写进去。
+- **字段是只读的。** 给它们赋值抛 `TypeError`。唯一例外是允许在内部状态流转中写入 [`ReceiveContentEvent`](receive-content-event.md) 的 `remaining` 等显式标注可写的字段。
 - **字段在原型上，不在事件对象自己身上。** `Object.keys(event)`、`{ ...event }`、`JSON.stringify(event)` 拿不到它们。要转存或打日志，一个一个读出来。
 - **监听器的参数按事件名定类型。** `view.addEventListener('touchstart', (e) => e.pointers)` 里 `e` 就是 `MotionEvent`，不用转换类型。事件名写错时 `e` 是普通的 `Event`，读事件特有的字段时类型检查会报错。一个变量的类型是几个类的联合时（比如 `WebSocket | View`），有时在它上面调不了 `addEventListener()`，类型检查报 `This expression is not callable`：分开写，或者先把它当成 `EventTarget`。
 
 ```js
-const box = new View();
-box.addEventListener('touchstart', (e) => {
-  console.log(e instanceof MotionEvent, Object.keys(e).includes('pointers'), e.pointers.length);
+application.addEventListener('activitycreate', (ev) => {
+  const box = new View(ev.activity);
+  box.addEventListener('touchstart', (e) => {
+    console.log(e instanceof MotionEvent, Object.keys(e).includes('pointers'), e.pointers.length);
+  });
+  box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }));
 });
-box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }));
 ```
 
 **效果**：输出 `true false 1`：`pointers` 读得到，但不在 `Object.keys()` 里。
@@ -70,39 +72,42 @@ box.dispatchEvent(new MotionEvent('touchstart', { pointers: [{ x: 10, y: 20 }] }
 | [`ErrorEvent`](error-event.md) | `application` 和 `WebSocket` 的 `error` |
 | [`PromiseRejectionEvent`](promise-rejection-event.md) | `application` 的 `unhandledrejection` |
 | **App 和页面** | |
-| [`ActivityEvent`](activity-event.md) | `application` 的 `activitycreate`、`activitydestroy` |
+| [`ActivityEvent`](activity-event.md) | `application` 的 `activitycreate`、`activitydestroy` 等页面事件 |
 | [`OpenURLEvent`](open-url-event.md) | `application` 的 `openurl` |
 | [`TrimMemoryEvent`](trim-memory-event.md) | `application` 的 `trimmemory` |
 | [`BackEvent`](back-event.md) | `Activity` 的 `backstart`、`backprogress` |
-| [`WindowInsetsAnimationEvent`](window-insets-animation-event.md) | `Activity` 的 `windowinsetsanimationprepare`、`windowinsetsanimationstart`、`windowinsetsanimationend` |
-| [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | `Activity` 的 `windowinsetsanimationprogress` |
+| [`WindowInsetsEvent`](window-insets-event.md) | `View` 的 `insetschange` |
+| [`WindowInsetsAnimationEvent`](window-insets-animation-event.md) | `View` 的 `insetsanimationprepare`、`insetsanimationstart`、`insetsanimationend` |
+| [`WindowInsetsAnimationProgressEvent`](window-insets-animation-progress-event.md) | `View` 的 `insetsanimationprogress` |
+| **视图与列表** | |
+| [`ScrollEvent`](scroll-event.md) | `View`、`ScrollView`、`HorizontalScrollView`、`RecyclerView` 的 `scroll` |
+| [`ScrollStateEvent`](scroll-state-event.md) | `RecyclerView` 的 `scrollstatechange` |
 | **触摸和输入** | |
 | [`MotionEvent`](motion-event.md) | `View` 的 `touchstart`、`touchmove`、`touchend`、`touchcancel` |
 | [`TouchInterceptEvent`](touch-intercept-event.md) | `ViewGroup` 的 `touchintercept` |
-| [`GestureDetectorEvent`](gesture-detector-event.md) | `GestureDetector` 的 `down`、`showpress`、`singletapup`、`longpress`、`singletapconfirmed`、`doubletap`、`doubletapevent` |
-| [`GestureDetectorPanEvent`](gesture-detector-pan-event.md) | `GestureDetector` 的 `pan` |
-| [`GestureDetectorFlingEvent`](gesture-detector-fling-event.md) | `GestureDetector` 的 `fling` |
-| [`ScaleGestureEvent`](scale-gesture-event.md) | `ScaleGestureDetector` 的 `scalebegin`、`scale`、`scaleend` |
-| [`BeforeInputEvent`](before-input-event.md) | `EditText` 的 `beforeinput` |
-| [`ImeActionEvent`](ime-action-event.md) | `EditText` 的 `imeaction` |
+| [`InputEvent`](input-event.md) | `EditText` 的 `beforeinput`、`input` |
+| [`EditorActionEvent`](editor-action-event.md) | `EditText` 的 `editoraction` |
+| [`ReceiveContentEvent`](receive-content-event.md) | `View` 的 `receivecontent` |
 | [`AccessibilityActionEvent`](accessibility-action-event.md) | `View` 的 `accessibilityaction` |
-| **列表** | |
-| [`RecyclerViewCreateEvent`](recycler-view-create-event.md) | `RecyclerView` 的 `createview` |
-| [`RecyclerViewBindEvent`](recycler-view-bind-event.md) | `RecyclerView` 的 `bindview` |
-| [`RecyclerViewScrollEvent`](recycler-view-scroll-event.md) | `RecyclerView` 的 `scroll` |
-| [`RecyclerViewItemEvent`](recycler-view-item-event.md) | `RecyclerView` 的 `itemdragstart`、`itemdragend`、`itemswipestart`、`itemswipeend` |
-| [`RecyclerViewItemOffsetEvent`](recycler-view-item-offset-event.md) | `RecyclerView` 的 `itemdragmove`、`itemswipemove` |
-| [`RecyclerViewItemMoveEvent`](recycler-view-item-move-event.md) | `RecyclerView` 的 `itemmove` |
-| [`RecyclerViewItemDismissEvent`](recycler-view-item-dismiss-event.md) | `RecyclerView` 的 `itemdismiss` |
+| **系统能力** | |
+| [`BiometricAuthHelpEvent`](biometric-auth-help-event.md) | `BiometricManager` 的 `authhelp` |
+| [`LocationChangeEvent`](location-change-event.md) | `LocationManager` 的 `locationchange` |
+| [`NotificationEvent`](notification-event.md) | `NotificationManager` 的 `notificationclick`、`notificationaction`、`notificationdismiss` |
+| [`ChannelBlockChangeEvent`](channel-block-change-event.md) | `NotificationManager` 的 `channelblockchange` |
+| [`NetworkEvent`](network-event.md) | `ConnectivityManager` 的 `available`、`lost` |
+| [`NetworkCapabilitiesEvent`](network-capabilities-event.md) | `ConnectivityManager` 的 `capabilitieschange` |
+| [`NetworkBlockedEvent`](network-blocked-event.md) | `ConnectivityManager` 的 `blockedstatuschange` |
 | **网页** | |
-| [`WebContentsWillNavigateEvent`](web-contents-will-navigate-event.md) | `will-navigate` |
-| [`WebContentsDidNavigateEvent`](web-contents-did-navigate-event.md) | `did-navigate` |
-| [`WebContentsDidFailLoadEvent`](web-contents-did-fail-load-event.md) | `did-fail-load` |
-| [`WebContentsIpcMessageEvent`](web-contents-ipc-message-event.md) | `ipc-message` |
-| [`WebContentsPreloadErrorEvent`](web-contents-preload-error-event.md) | `preload-error` |
-| [`WebContentsPageTitleUpdatedEvent`](web-contents-page-title-updated-event.md) | `page-title-updated` |
-| [`WebContentsConsoleMessageEvent`](web-contents-console-message-event.md) | `console-message` |
-| [`WebContentsRenderProcessGoneEvent`](web-contents-render-process-gone-event.md) | `render-process-gone` |
+| [`WebResourceRequestEvent`](web-resource-request-event.md) | `WebView` 的 `overrideurlloading` |
+| [`WebViewPageEvent`](web-view-page-event.md) | `WebView` 的 `pagestarted`、`pagecommitvisible`、`pagefinished` |
+| [`WebViewErrorEvent`](web-view-error-event.md) | `WebView` 的 `receivederror` |
+| [`WebViewHttpErrorEvent`](web-view-http-error-event.md) | `WebView` 的 `receivedhttperror` |
+| [`WebViewRenderProcessGoneEvent`](web-view-render-process-gone-event.md) | `WebView` 的 `renderprocessgone` |
+| [`WebViewTitleEvent`](web-view-title-event.md) | `WebView` 的 `receivedtitle` |
+| [`WebViewProgressEvent`](web-view-progress-event.md) | `WebView` 的 `progresschanged` |
+| [`WebViewConsoleMessageEvent`](web-view-console-message-event.md) | `WebView` 的 `consolemessage` |
+| [`WebViewCreateWindowEvent`](web-view-create-window-event.md) | `WebView` 的 `createwindow` |
+| [`WebMessageEvent`](web-message-event.md) | `WebMessagePort` 的 `message` |
 | **数据** | |
 | [`SharedPreferencesChangeEvent`](shared-preferences-change-event.md) | `SharedPreferences` 的 `change` |
 

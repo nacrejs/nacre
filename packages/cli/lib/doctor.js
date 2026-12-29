@@ -20,6 +20,7 @@ const androidRun = require('./android-run.js');
 // the values in the manifests of that version; a test keeps them equal
 const DEFAULTS = {
   deploymentTarget: '18.0',
+  macosDeploymentTarget: '14.0',
   sdk: { min: 30, compile: 37 },
   ndkVersion: '29.0.14206865',
   abis: ['arm64-v8a'],
@@ -144,6 +145,46 @@ function checkIos(r, config, manifest) {
   r.ok('iPhone simulators with iOS ' + lowest + ' or later: ' + names);
 }
 
+// ---- macOS ----
+
+function checkMacos(r, config, manifest) {
+  if (process.platform !== 'darwin') {
+    r.missing('macOS: building and running a macOS app needs a Mac with Xcode');
+    return;
+  }
+  if (isArm64Host()) r.ok('Apple Silicon Mac');
+  else r.missing('Apple Silicon Mac: this Mac has an Intel processor, and Nacre\'s macOS builds need Apple Silicon (arm64)');
+
+  const xcodeSelect = findExecutable('xcode-select') || '/usr/bin/xcode-select';
+  const developer = run(xcodeSelect, ['-p']).stdout.trim();
+  const xcodebuild = findExecutable('xcodebuild') || '/usr/bin/xcodebuild';
+  const version = /Xcode (\d+(?:\.\d+)*)/.exec(run(xcodebuild, ['-version']).stdout);
+  const useXcode = 'sudo xcode-select -s /Applications/Xcode.app';
+  if (version === null) {
+    if (/CommandLineTools/.test(developer)) {
+      r.missing('Xcode: xcode-select points to the Command Line Tools, not to Xcode',
+                'Install Xcode ' + MIN_XCODE + ' or later, then run: ' + useXcode);
+    } else {
+      r.missing('Xcode: not found', 'Install Xcode ' + MIN_XCODE + ' or later from the App Store, then run: ' + useXcode);
+    }
+  } else if (Number(version[1].split('.')[0]) < MIN_XCODE) {
+    r.missing('Xcode ' + version[1] + ': Nacre needs Xcode ' + MIN_XCODE + ' or later',
+              'Install a newer Xcode, then point to it: ' + useXcode);
+  } else {
+    r.ok('Xcode ' + version[1] + (developer ? ' (' + developer + ')' : ''));
+  }
+
+  const xcodegen = findExecutable('xcodegen');
+  if (xcodegen === null) {
+    r.missing('XcodeGen: not found; it turns macos/project.yml into the Xcode project', 'brew install xcodegen');
+  } else {
+    const v = /(\d+\.\d+(?:\.\d+)?)/.exec(run(xcodegen, ['--version']).stdout);
+    r.ok('XcodeGen' + (v ? ' ' + v[1] : ''));
+  }
+
+  resolveDeploymentTarget(config, manifest, DEFAULTS.macosDeploymentTarget);
+}
+
 // ---- Android ----
 
 // The major version of the JDK java belongs to: "17.0.12" -> 17, "1.8.0_392" -> 8
@@ -245,13 +286,17 @@ function doctor(projectDir, options) {
   checkNode(r);
   let project = { config: null, manifest: null };
   if (hasProject) project = checkProject(r, projectDir);
-  const platforms = project.config ? [project.config.platform] : ['ios', 'android'];
+  const platforms = project.config ? [project.config.platform] : ['ios', 'android', 'macos'];
   for (const platform of platforms) {
     r.section(PLATFORM_NAMES[platform]);
     if (platform === 'ios' && !project.config && process.platform !== 'darwin') {
       r.note('iOS: skipped, building for iOS needs macOS');
     } else if (platform === 'ios') {
       checkIos(r, project.config, project.manifest);
+    } else if (platform === 'macos' && !project.config && process.platform !== 'darwin') {
+      r.note('macOS: skipped, building for macOS needs a Mac');
+    } else if (platform === 'macos') {
+      checkMacos(r, project.config, project.manifest);
     } else {
       checkAndroid(r, project.config, project.manifest, options);
     }

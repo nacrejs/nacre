@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // @nacrejs/cli: the nacre command.
 //
-//   nacre create <dir> --platform ios|android   a new project, ready to run
-//   nacre generate [dir]                         generate ios/ or android/ from nacre.config.json
-//   nacre run [dir]                              build, run in a simulator or emulator, show the log
-//   nacre doctor [dir]                           check this computer has what building needs
+//   nacre create <dir> --platform ios|android|macos   a new project, ready to run
+//   nacre generate [dir]                               generate ios/, android/, or macos/ from nacre.config.json
+//   nacre run [dir]                                    build, run the app, show the log
+//   nacre doctor [dir]                                 check this computer has what building needs
 //
-// **One platform per project**: platform in nacre.config.json, "ios" or "android", decides what is
+// **One platform per project**: platform in nacre.config.json, "ios", "android", or "macos", decides what is
 // generated and where it runs.
 //
 // **This package contains only the command and the starter files of nacre create, nothing that goes
@@ -34,9 +34,9 @@ const COMMANDS = {
     usage: 'nacre create <dir> [options]',
     about: 'Creates a Nacre project in <dir> (. for the current directory, which must be empty), then runs npm install in it.',
     options: [
-      ['--platform <ios|android>', 'the platform of the app; asked when left out in a terminal'],
+      ['--platform <ios|android|macos>', 'the platform of the app; asked when left out in a terminal'],
       ['--name <name>', 'the app name (default: from the directory name)'],
-      ['--id <id>', 'the bundle ID (iOS) or application ID (Android) (default: com.example.<name>)'],
+      ['--id <id>', 'the bundle ID (iOS/macOS) or application ID (Android) (default: com.example.<name>)'],
       ['--no-install', 'only write the files, don\'t run npm install'],
     ],
     values: ['--platform', '--name', '--id'],
@@ -45,9 +45,9 @@ const COMMANDS = {
   },
   generate: {
     usage: 'nacre generate [dir] [options]',
-    about: 'Generates ios/ or android/ in the project (default: the current directory) from nacre.config.json, ' +
+    about: 'Generates ios/, android/, or macos/ in the project (default: the current directory) from nacre.config.json, ' +
            'and copies the JS entry and assets/ into it. The directory can be deleted and generated again any time.',
-    options: [['--no-xcodegen', 'iOS: only write ios/project.yml, don\'t run XcodeGen'], ...RUNTIME_OPTIONS],
+    options: [['--no-xcodegen', 'iOS/macOS: only write project.yml, don\'t run XcodeGen'], ...RUNTIME_OPTIONS],
     values: ['--runtime', '--runtime-path'],
     flags: ['--no-xcodegen'],
     positional: 'dir',
@@ -186,7 +186,11 @@ async function main(argv) {
     require('../lib/' + config.platform + '.js').generate(projectDir, config, options);
     return 0;
   }
-  const runner = config.platform === 'ios' ? '../lib/ios-run.js' : '../lib/android-run.js';
+  const runner = config.platform === 'ios'
+    ? '../lib/ios-run.js'
+    : config.platform === 'macos'
+      ? '../lib/macos-run.js'
+      : '../lib/android-run.js';
   return require(runner).run(projectDir, config, { target: values['--target'] });
 }
 

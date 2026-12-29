@@ -25,18 +25,21 @@ App 自己定了文字颜色和背景的地方（比如文字压在图片上）�
 ## 示例
 
 ```js
-const manager = application.accessibilityManager;
-const caption = new TextView();
-caption.text = '夜景';
+application.addEventListener('activitycreate', (e) => {
+  const manager = application.accessibilityManager;
+  const caption = new TextView(e.activity);
+  caption.text = '夜景';
 
-function applyContrast() {
-  const high = 'isHighContrastTextEnabled' in manager && manager.isHighContrastTextEnabled === true;
-  caption.textColor = high ? '#ffffff' : '#ffffffcc';
-  caption.background = high ? new ColorDrawable('#000000') : null;
-}
+  function applyContrast() {
+    const high = 'isHighContrastTextEnabled' in manager && manager.isHighContrastTextEnabled === true;
+    caption.setTextColor(high ? Color.WHITE : Color.argb(0xcc, 0xff, 0xff, 0xff));
+    caption.background = high ? new ColorDrawable(Color.BLACK) : null;
+  }
 
-applyContrast();
-manager.addEventListener('highcontrasttextenabledchange', applyContrast);
+  applyContrast();
+  manager.addEventListener('highcontrasttextenabledchange', applyContrast);
+  e.activity.setContentView(caption);
+});
 ```
 
 **效果**：`caption` 放进页面后，用户打开高对比度文字时，文字变成不透明的白色、背后有黑底；关掉时变回半透明的白字、没有底色。Android 11 到 15 上一直是半透明的白字。

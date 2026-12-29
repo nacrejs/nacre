@@ -1,0 +1,28 @@
+{
+  "classes": ["NSStatusBar", "NSStatusBarButton", "NSStatusItem"],
+  "include": {
+    "NSStatusBar": [
+      "isVertical",
+      "thickness",
+      "removeStatusItem"
+    ],
+    "NSStatusBarButton": [],
+    "NSStatusItem": [
+      "statusBar",
+      "length",
+      "menu",
+      "button",
+      "behavior",
+      "isVisible",
+      "autosaveName"
+    ]
+  },
+  "extraDts": {
+    "NSStatusBar": [
+      "static readonly systemStatusBar: NSStatusBar;",
+      "static readonly variableLength: number;",
+      "static readonly squareLength: number;",
+      "statusItemWithLength(length: number): NSStatusItem;"
+    ]
+  }
+}

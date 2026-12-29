@@ -274,7 +274,7 @@ const connection = keepConnected('wss://example.com/quotes', (data) => {
 
 ## App 进入后台之后
 
-回到前台时页面收到 [`start`](../api/activity/start-event.md) 事件。回到前台时应当把连接当作可能已经断开来处理：监听 `close` 并重连，或者在 `start` 的回调里发一次心跳消息，看有没有回应。
+回到前台时页面收到 [`start`](../api/activity.md) 事件。回到前台时应当把连接当作可能已经断开来处理：监听 `close` 并重连，或者在 `start` 的回调里发一次心跳消息，看有没有回应。
 
 ## 参见
 

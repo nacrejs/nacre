@@ -1,0 +1,55 @@
+{
+  "classes": ["NSControl", "NSButton", "NSTextField"],
+  "include": {
+    "NSControl": [
+      "isEnabled",
+      "stringValue",
+      "font",
+      "alignment"
+    ],
+    "NSButton": [
+      "title",
+      "bezelStyle",
+      "state"
+    ],
+    "NSTextField": [
+      "placeholderString",
+      "isEditable",
+      "isSelectable",
+      "isBordered",
+      "isBezeled",
+      "drawsBackground",
+      "textColor"
+    ]
+  },
+  "overrides": {
+    "nonConstructable": ["NSControl"]
+  },
+  "events": {
+    "NSControl": {
+      "extends": "NSViewEventMap",
+      "types": {
+        "action": { "dispatch": "async" }
+      }
+    },
+    "NSTextField": {
+      "extends": "NSControlEventMap",
+      "types": {
+        "change": { "dispatch": "async" },
+        "end": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSControl": [
+      "attributedStringValue: NSAttributedString;",
+      "performClick(sender: NSObject | null): void;"
+    ],
+    "NSButton": [
+      "attributedTitle: NSAttributedString;"
+    ],
+    "NSTextField": [
+      "placeholderAttributedString: NSAttributedString | null;"
+    ]
+  }
+}

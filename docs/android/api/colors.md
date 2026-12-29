@@ -4,87 +4,101 @@ type: concept
 
 # 颜色
 
-颜色在 Nacre 的 Android API 里一律写成字符串，写法和 CSS 的十六进制、`rgb()` 一样：
+在 Nacre 的 Android API 里，颜色统一用 **32 位 ARGB 整数**（`number`）表示，与 Android 原生 `android.graphics.Color` 一致。可以通过 `Color` 类的静态常量与方法构造或解析颜色值。
 
 ```js
-const label = new TextView();
-label.textColor = '#3366cc';
-label.highlightColor = 'rgba(51, 102, 204, 0.3)';
-console.log(label.textColor);
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const label = new TextView(activity);
+  label.text = '彩色文字';
+  label.setTextColor(Color.parseColor('#FF3366CC'));
+  label.background = new ColorDrawable(Color.argb(40, 51, 102, 204));
+  activity.setContentView(label);
+});
 ```
 
-**结果**：控制台输出 `#3366cc`。
+## `Color` 常量与方法
 
-文字颜色、背景色、边框色、阴影色、渐变的颜色都用这种写法。哪个属性收颜色，写在它自己的成员页上。
+`Color` 不能用 `new` 创建（`new Color()` 抛 `TypeError`），所有成员都是静态的：
 
-## 能写哪些
+### 静态常量
 
-| 写法 | 例子 | 说明 |
-| --- | --- | --- |
-| `#rgb` | `'#f00'` | 每个分量一位十六进制 |
-| `#rgba` | `'#f008'` | 最后一位是透明度 |
-| `#rrggbb` | `'#ff0000'` | 每个分量两位十六进制 |
-| `#rrggbbaa` | `'#ff000080'` | 最后两位是透明度，`00` 全透明，`ff` 不透明 |
-| `rgb()` / `rgba()` | `'rgb(0, 128, 255)'`、`'rgba(0,0,0,0.5)'` | 分量是 0–255 的数或百分比，透明度是 0–1 的数或百分比 |
-| 空格分隔的 `rgb()` | `'rgb(0 0 0 / 50%)'` | 斜线后面是透明度 |
-| `transparent` | `'transparent'` | 全透明 |
+| 常量 | 含义 |
+| --- | --- |
+| `Color.BLACK` | 不透明纯黑 |
+| `Color.BLUE` | 不透明纯蓝 |
+| `Color.CYAN` | 不透明青色 |
+| `Color.DKGRAY` | 不透明深灰 |
+| `Color.GRAY` | 不透明灰色 |
+| `Color.GREEN` | 不透明纯绿 |
+| `Color.LTGRAY` | 不透明浅灰 |
+| `Color.MAGENTA` | 不透明洋红 |
+| `Color.RED` | 不透明纯红 |
+| `Color.TRANSPARENT` | 全透明（`0x00000000`） |
+| `Color.WHITE` | 不透明纯白 |
+| `Color.YELLOW` | 不透明纯黄 |
 
-- 字母不区分大小写，前后的空格不影响：`'#F00'`、`'RGB(1, 2, 3)'`、`'  #abcdef  '` 都可以。
-- 超出范围的分量按 CSS 的规则收到范围里：`'rgb(300, -5, 0)'` 画出来是 `rgb(255, 0, 0)`。
+### 构造与拆解颜色
 
-> **注意**：8 位十六进制的透明度在**最后**，和 CSS 一样，和 Java 的 `Color.parseColor()` 相反（它的透明度在最前，`#AARRGGBB`）。从 Android 的代码里照抄 `'#80FF0000'`，得到的是另一种颜色。
+| 方法 | 说明 |
+| --- | --- |
+| `Color.argb(alpha, red, green, blue)` | 用四个 0–255 整数合成 32 位 ARGB 颜色整数 |
+| `Color.rgb(red, green, blue)` | 用红、绿、蓝（0–255）合成不透明（alpha 为 255）的颜色整数 |
+| `Color.parseColor(colorString)` | 解析 `#RRGGBB`、`#AARRGGBB` 或 Android 标准颜色名（如 `'red'`、`'blue'`），格式非法时抛错 |
+| `Color.alpha(color)` | 取出 0–255 的透明度分量 |
+| `Color.red(color)` | 取出 0–255 的红色分量 |
+| `Color.green(color)` | 取出 0–255 的绿色分量 |
+| `Color.blue(color)` | 取出 0–255 的蓝色分量 |
 
-不支持颜色名（`'red'`）和 `hsl()`。
+> **注意**：`Color.parseColor()` 遵循 Android 规则，8 位十六进制字符串的透明度在**最前**（`#AARRGGBB`），与 CSS 的 `#RRGGBBAA` 相反。例如半透明红色是 `'#80FF0000'`，而不是 `'#FF000080'`。
 
-## 读回的是写进去的字符串
+## 在 JS 中直接写整数
 
-颜色属性读回的就是写进去的那个字符串，空格和大小写都不变：
+也可以直接传 32 位有符号整数（在 JS 位运算中通常写作 `0xff112233 | 0` 或直接使用 `Color.argb` / `Color.parseColor`）：
 
 ```js
-const label = new TextView();
-label.textColor = 'RGB(1, 2, 3)';
-console.log(label.textColor);
+const c = Color.argb(0xff, 0x12, 0x34, 0x56);
+console.log(Color.alpha(c), Color.red(c), Color.green(c), Color.blue(c));
+// 255 18 52 86
 ```
 
-**结果**：控制台输出 `RGB(1, 2, 3)`。
-
-没写过的颜色属性读到的是默认值，默认值写成 `'#rrggbb'` 或 `'#rrggbbaa'`，比如 `TextView` 的 `textColor` 默认是 `'#000000de'`。
-
-## 写错了会怎样
-
-**属性**：不抛异常。控制台输出一条警告，属性保持原来的颜色：
-
-```js
-const label = new TextView();
-label.textColor = '#123456';
-label.textColor = '#GGG';
-console.log(label.textColor);
-```
-
-**结果**
-
-- 控制台先输出警告：`[Nacre] textColor: "#GGG" is not a valid color, ignored`。警告的开头是属性名。
-- 再输出 `#123456`。
-
-`'red'`、`'#12345'`、`'rgb(1, 2)'`、空字符串、`null`、数字也都是写错，处理方式一样。
-
-**构造函数的参数**：抛 `TypeError`。比如 `new ColorDrawable('#GGG')`。
+对于需要按状态着色的属性（如 `ImageView.imageTintList`、`View.backgroundTintList`、`View.foregroundTintList`），使用 `ColorStateList.valueOf(color)` 或 `colorStateList.withAlpha(alpha)`。
 
 ## 深色模式
 
-颜色是固定的值，不随系统的深色模式自动变化。要跟着深色模式换颜色，读页面配置的 [`isNightModeActive`](configuration/isnightmodeactive.md)，在页面的 [`configurationchange`](activity/configurationchange-event.md) 事件里重新设颜色。
+视图和颜色值不会随系统的深色模式自动切换。要适配深色模式，读页面配置的 `activity.configuration.isNightModeActive`，并在页面的 `configurationchange` 事件里重新设置颜色：
+
+```js
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  const root = new FrameLayout(activity);
+  const label = new TextView(activity);
+  label.text = '跟随深色模式';
+  root.addView(label);
+  activity.setContentView(root);
+
+  const applyTheme = () => {
+    const dark = activity.configuration.isNightModeActive;
+    root.background = new ColorDrawable(dark ? Color.parseColor('#FF121212') : Color.WHITE);
+    label.setTextColor(dark ? Color.WHITE : Color.BLACK);
+  };
+  applyTheme();
+  activity.addEventListener('configurationchange', applyTheme);
+});
+```
 
 ## 与 Android 原生写法的对照
 
 | Java | JS |
 | --- | --- |
-| `tv.setTextColor(Color.parseColor("#3366CC"))` | `tv.textColor = '#3366CC'` |
-| `tv.setTextColor(Color.argb(128, 255, 0, 0))` | `tv.textColor = '#ff000080'` 或 `'rgba(255, 0, 0, 0.5)'` |
-| `Color.TRANSPARENT` | `'transparent'` |
-| `view.setBackgroundColor(Color.RED)` | `view.background = new ColorDrawable('#ff0000')` |
+| `tv.setTextColor(Color.parseColor("#3366CC"))` | `tv.setTextColor(Color.parseColor('#3366CC'))` |
+| `tv.setTextColor(Color.argb(128, 255, 0, 0))` | `tv.setTextColor(Color.argb(128, 255, 0, 0))` |
+| `Color.TRANSPARENT` | `Color.TRANSPARENT` |
+| `view.setBackground(new ColorDrawable(Color.RED))` | `view.background = new ColorDrawable(Color.RED)` |
 
 ## 参见
 
-- [`ColorDrawable`](color-drawable.md)：用一种颜色填满的背景
-- [`GradientDrawable`](gradient-drawable.md)：圆角、边框和渐变
+- [`ColorDrawable`](color-drawable.md)：用纯色填充的背景
+- [`GradientDrawable`](gradient-drawable.md)：圆角、描边与渐变背景
+- [`Activity`](activity.md)：`configuration.isNightModeActive` 与 `configurationchange`
 - [设置背景、圆角、边框和阴影](../guides/appearance.md)

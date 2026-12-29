@@ -26,6 +26,27 @@ set_target_properties(v8_monolith PROPERTIES IMPORTED_LOCATION "${V8_LIB}")
 
 add_library(nacre SHARED
   NacreJni.cpp
+  NacreDrawingHelpers.cpp
+  NacreBiometricHelpers.cpp
+  NacreWidgetsHelpers.cpp
+  NacreSystemHelpers.cpp
+  NacreListsLayoutHelpers.cpp
+  NacreDeviceHelpers.cpp
+  NacreWindowHelpers.cpp
+  NacreAnimationHelpers.cpp
+  NacreImageHelpers.cpp
+  NacreListExtrasHelpers.cpp
+  NacreTextHelpers.cpp
+  NacreContentShareHelpers.cpp
+  NacreAutofillHelpers.cpp
+  NacreNotificationLocationHelpers.cpp
+  NacreMediaHelpers.cpp
+  NacreAccessibilityHelpers.cpp
+  NacreWebViewHelpers.cpp
+  generated/NacreViewGen.cpp
+  generated/NacreDrawingGen.cpp
+  generated/NacreWidgetsGen.cpp
+  generated/NacreSystemGen.cpp
   "${CORE_ENGINE}/Engine.cpp"
   "${CORE_ENGINE}/TextCodec.cpp"
   "${CORE_ENGINE}/WebGlobals.cpp"
@@ -33,7 +54,7 @@ add_library(nacre SHARED
   "${ADA_DIR}/ada.cpp"
 )
 
-target_include_directories(nacre PRIVATE "${CORE_ENGINE}" "${CORE_URL}" "${ADA_DIR}" "${V8_DIR}/include")
+target_include_directories(nacre PRIVATE "." "${CORE_ENGINE}" "${CORE_URL}" "${ADA_DIR}" "${V8_DIR}/include")
 
 # URLPattern isn't needed, so it isn't built in
 target_compile_definitions(nacre PRIVATE ADA_INCLUDE_URL_PATTERN=0)

@@ -275,7 +275,7 @@ A few notes:
 
 ## After the app goes into the background
 
-On returning to the foreground, the activity receives the [`start`](../api/activity/start-event.md) event. On returning to the foreground, treat the connection as possibly dropped: listen for `close` and reconnect, or send a heartbeat message in the `start` callback and see whether an answer arrives.
+On returning to the foreground, the activity receives the [`start`](../api/activity.md) event. On returning to the foreground, treat the connection as possibly dropped: listen for `close` and reconnect, or send a heartbeat message in the `start` callback and see whether an answer arrives.
 
 ## See also
 

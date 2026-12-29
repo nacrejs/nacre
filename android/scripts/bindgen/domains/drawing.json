@@ -1,0 +1,510 @@
+{
+  "imports": [
+    "NacreDrawingHelpers.h"
+  ],
+  "extraEnums": [
+    "android.graphics.Bitmap.CompressFormat",
+    "android.graphics.BlurMaskFilter.Blur"
+  ],
+  "preambleDts": [
+    "interface View {",
+    "  background: Drawable | null;",
+    "  foreground: Drawable | null;",
+    "  backgroundTintList: ColorStateList | null;",
+    "  foregroundTintList: ColorStateList | null;",
+    "}"
+  ],
+  "knownTypes": [
+    "Activity",
+    "Blob"
+  ],
+  "classes": [
+    "android.graphics.Rect",
+    "android.graphics.RectF",
+    "android.graphics.Matrix",
+    "android.graphics.Color",
+    "android.content.res.ColorStateList",
+    "android.graphics.Shader",
+    "android.graphics.LinearGradient",
+    "android.graphics.RadialGradient",
+    "android.graphics.SweepGradient",
+    "android.graphics.BitmapShader",
+    "android.graphics.ComposeShader",
+    "android.graphics.ColorFilter",
+    "android.graphics.PorterDuffColorFilter",
+    "android.graphics.ColorMatrix",
+    "android.graphics.ColorMatrixColorFilter",
+    "android.graphics.MaskFilter",
+    "android.graphics.BlurMaskFilter",
+    "android.graphics.Paint",
+    "android.graphics.Path",
+    "android.graphics.Bitmap",
+    "android.graphics.BitmapFactory",
+    "android.graphics.Canvas",
+    "android.graphics.drawable.Drawable",
+    "android.graphics.drawable.ColorDrawable",
+    "android.graphics.drawable.GradientDrawable",
+    "android.graphics.drawable.BitmapDrawable"
+  ],
+  "ctor": {
+    "android.graphics.Rect": "Drawing_Rect_Ctor",
+    "android.graphics.RectF": "Drawing_RectF_Ctor",
+    "android.graphics.Matrix": "Drawing_Matrix_Ctor",
+    "android.graphics.Color": "nonConstructable",
+    "android.content.res.ColorStateList": "nonConstructable",
+    "android.graphics.Shader": "abstract",
+    "android.graphics.LinearGradient": "Drawing_LinearGradient_Ctor",
+    "android.graphics.RadialGradient": "Drawing_RadialGradient_Ctor",
+    "android.graphics.SweepGradient": "Drawing_SweepGradient_Ctor",
+    "android.graphics.BitmapShader": "Drawing_BitmapShader_Ctor",
+    "android.graphics.ComposeShader": "Drawing_ComposeShader_Ctor",
+    "android.graphics.ColorFilter": "abstract",
+    "android.graphics.PorterDuffColorFilter": "Drawing_PorterDuffColorFilter_Ctor",
+    "android.graphics.ColorMatrix": "Drawing_ColorMatrix_Ctor",
+    "android.graphics.ColorMatrixColorFilter": "Drawing_ColorMatrixColorFilter_Ctor",
+    "android.graphics.MaskFilter": "abstract",
+    "android.graphics.BlurMaskFilter": "Drawing_BlurMaskFilter_Ctor",
+    "android.graphics.Paint": "Drawing_Paint_Ctor",
+    "android.graphics.Path": "Drawing_Path_Ctor",
+    "android.graphics.Bitmap": "nonConstructable",
+    "android.graphics.BitmapFactory": "nonConstructable",
+    "android.graphics.Canvas": "Drawing_Canvas_Ctor",
+    "android.graphics.drawable.Drawable": "abstract",
+    "android.graphics.drawable.ColorDrawable": "Drawing_ColorDrawable_Ctor",
+    "android.graphics.drawable.GradientDrawable": "Drawing_GradientDrawable_Ctor",
+    "android.graphics.drawable.BitmapDrawable": "Drawing_BitmapDrawable_Ctor"
+  },
+  "constants": {
+    "android.graphics.Color": [
+      "BLACK", "BLUE", "CYAN", "DKGRAY", "GRAY", "GREEN",
+      "LTGRAY", "MAGENTA", "RED", "TRANSPARENT", "WHITE", "YELLOW"
+    ],
+    "android.graphics.Matrix": [
+      "MSCALE_X", "MSKEW_X", "MTRANS_X", "MSKEW_Y", "MSCALE_Y", "MTRANS_Y",
+      "MPERSP_0", "MPERSP_1", "MPERSP_2"
+    ],
+    "android.graphics.Paint": [
+      "ANTI_ALIAS_FLAG", "FILTER_BITMAP_FLAG", "DITHER_FLAG", "FAKE_BOLD_TEXT_FLAG",
+      "STRIKE_THRU_TEXT_FLAG", "UNDERLINE_TEXT_FLAG"
+    ],
+    "android.graphics.Bitmap": [
+      "DENSITY_NONE"
+    ],
+    "android.graphics.drawable.GradientDrawable": [
+      "RECTANGLE", "OVAL", "LINE", "RING",
+      "LINEAR_GRADIENT", "RADIAL_GRADIENT", "SWEEP_GRADIENT"
+    ]
+  },
+  "include": {
+    "android.graphics.Rect": [
+      "setEmpty()",
+      "width()",
+      "height()",
+      "centerX()",
+      "centerY()",
+      "exactCenterX()",
+      "exactCenterY()",
+      "isEmpty()",
+      "offset(int,int)",
+      "offsetTo(int,int)",
+      "inset(int,int)",
+      "sort()",
+      "contains(int,int)",
+      "contains(int,int,int,int)",
+      "contains(android.graphics.Rect)",
+      "intersect(int,int,int,int)",
+      "intersect(android.graphics.Rect)",
+      "intersects(int,int,int,int)",
+      "intersects(android.graphics.Rect,android.graphics.Rect)",
+      "union(int,int)",
+      "union(int,int,int,int)",
+      "union(android.graphics.Rect)"
+    ],
+    "android.graphics.RectF": [
+      "setEmpty()",
+      "width()",
+      "height()",
+      "centerX()",
+      "centerY()",
+      "isEmpty()",
+      "offset(float,float)",
+      "offsetTo(float,float)",
+      "inset(float,float)",
+      "sort()",
+      "round(android.graphics.Rect)",
+      "roundOut(android.graphics.Rect)",
+      "contains(float,float)",
+      "contains(float,float,float,float)",
+      "contains(android.graphics.RectF)",
+      "intersect(float,float,float,float)",
+      "intersect(android.graphics.RectF)",
+      "intersects(float,float,float,float)",
+      "intersects(android.graphics.RectF,android.graphics.RectF)",
+      "union(float,float)",
+      "union(float,float,float,float)",
+      "union(android.graphics.RectF)"
+    ],
+    "android.graphics.Matrix": [
+      "reset()",
+      "set(android.graphics.Matrix)",
+      "invert(android.graphics.Matrix)",
+      "isIdentity()",
+      "isAffine()",
+      "preTranslate(float,float)",
+      "postTranslate(float,float)",
+      "preScale(float,float)",
+      "preScale(float,float,float,float)",
+      "postScale(float,float)",
+      "postScale(float,float,float,float)",
+      "preRotate(float)",
+      "preRotate(float,float,float)",
+      "postRotate(float)",
+      "postRotate(float,float,float)",
+      "preSkew(float,float)",
+      "preSkew(float,float,float,float)",
+      "postSkew(float,float)",
+      "postSkew(float,float,float,float)",
+      "preConcat(android.graphics.Matrix)",
+      "postConcat(android.graphics.Matrix)",
+      "mapRadius(float)",
+      "mapRect(android.graphics.RectF)",
+      "mapRect(android.graphics.RectF,android.graphics.RectF)"
+    ],
+    "android.graphics.Color": [
+      "argb(int,int,int,int)",
+      "rgb(int,int,int)",
+      "alpha(int)",
+      "red(int)",
+      "green(int)",
+      "blue(int)",
+      "parseColor(java.lang.String)"
+    ],
+    "android.content.res.ColorStateList": [
+      "defaultColor",
+      "isOpaque",
+      "isStateful",
+      "valueOf(int)",
+      "withAlpha(int)"
+    ],
+    "android.graphics.Shader": [
+      "setLocalMatrix(android.graphics.Matrix)",
+      "getLocalMatrix(android.graphics.Matrix)"
+    ],
+    "android.graphics.LinearGradient": [],
+    "android.graphics.RadialGradient": [],
+    "android.graphics.SweepGradient": [],
+    "android.graphics.BitmapShader": [],
+    "android.graphics.ComposeShader": [],
+    "android.graphics.ColorFilter": [],
+    "android.graphics.PorterDuffColorFilter": [],
+    "android.graphics.ColorMatrix": [
+      "reset()",
+      "set(android.graphics.ColorMatrix)",
+      "setSaturation(float)",
+      "setScale(float,float,float,float)",
+      "setRotate(int,float)",
+      "preConcat(android.graphics.ColorMatrix)",
+      "postConcat(android.graphics.ColorMatrix)"
+    ],
+    "android.graphics.ColorMatrixColorFilter": [],
+    "android.graphics.MaskFilter": [],
+    "android.graphics.BlurMaskFilter": [],
+    "android.graphics.Paint": [
+      "flags",
+      "color",
+      "alpha",
+      "style",
+      "strokeWidth",
+      "strokeMiter",
+      "strokeCap",
+      "strokeJoin",
+      "textSize",
+      "textAlign",
+      "letterSpacing",
+      "isAntiAlias",
+      "isDither",
+      "isFilterBitmap",
+      "isStrikeThruText",
+      "isUnderlineText",
+      "isFakeBoldText",
+      "shadowLayerColor",
+      "shadowLayerDx",
+      "shadowLayerDy",
+      "shadowLayerRadius",
+      "reset()",
+      "set(android.graphics.Paint)",
+      "setARGB(int,int,int,int)",
+      "setShadowLayer(float,float,float,int)",
+      "clearShadowLayer()",
+      "getShader()",
+      "getColorFilter()",
+      "getMaskFilter()",
+      "measureText(java.lang.String)",
+      "ascent()",
+      "descent()",
+      "getFontSpacing()"
+    ],
+    "android.graphics.Path": [
+      "fillType",
+      "isEmpty",
+      "isInverseFillType",
+      "reset()",
+      "rewind()",
+      "close()",
+      "moveTo(float,float)",
+      "rMoveTo(float,float)",
+      "lineTo(float,float)",
+      "rLineTo(float,float)",
+      "quadTo(float,float,float,float)",
+      "rQuadTo(float,float,float,float)",
+      "cubicTo(float,float,float,float,float,float)",
+      "rCubicTo(float,float,float,float,float,float)",
+      "arcTo(float,float,float,float,float,float,boolean)",
+      "arcTo(android.graphics.RectF,float,float,boolean)",
+      "addRect(float,float,float,float,android.graphics.Path.Direction)",
+      "addRect(android.graphics.RectF,android.graphics.Path.Direction)",
+      "addRoundRect(float,float,float,float,float,float,android.graphics.Path.Direction)",
+      "addRoundRect(android.graphics.RectF,float,float,android.graphics.Path.Direction)",
+      "addCircle(float,float,float,android.graphics.Path.Direction)",
+      "addOval(float,float,float,float,android.graphics.Path.Direction)",
+      "addOval(android.graphics.RectF,android.graphics.Path.Direction)",
+      "addArc(float,float,float,float,float,float)",
+      "addArc(android.graphics.RectF,float,float)",
+      "addPath(android.graphics.Path)",
+      "addPath(android.graphics.Path,float,float)",
+      "addPath(android.graphics.Path,android.graphics.Matrix)",
+      "offset(float,float)",
+      "transform(android.graphics.Matrix)",
+      "op(android.graphics.Path,android.graphics.Path.Op)"
+    ],
+    "android.graphics.Bitmap": [
+      "width",
+      "height",
+      "density",
+      "isMutable",
+      "isRecycled",
+      "hasAlpha",
+      "config",
+      "byteCount",
+      "allocationByteCount",
+      "recycle()",
+      "eraseColor(int)",
+      "getPixel(int,int)",
+      "setPixel(int,int,int)",
+      "hasMipMap()",
+      "setHasMipMap(boolean)",
+      "copy(android.graphics.Bitmap.Config,boolean)",
+      "createBitmap(int,int,android.graphics.Bitmap.Config)",
+      "createScaledBitmap(android.graphics.Bitmap,int,int,boolean)"
+    ],
+    "android.graphics.BitmapFactory": [
+      "decodeFile(java.lang.String)"
+    ],
+    "android.graphics.Canvas": [
+      "saveCount",
+      "width",
+      "height",
+      "density",
+      "save()",
+      "restore()",
+      "restoreToCount(int)",
+      "translate(float,float)",
+      "scale(float,float)",
+      "scale(float,float,float,float)",
+      "rotate(float)",
+      "rotate(float,float,float)",
+      "skew(float,float)",
+      "concat(android.graphics.Matrix)",
+      "clipPath(android.graphics.Path)",
+      "clipOutPath(android.graphics.Path)",
+      "drawColor(int)",
+      "drawARGB(int,int,int,int)",
+      "drawRGB(int,int,int)",
+      "drawPaint(android.graphics.Paint)",
+      "drawPoint(float,float,android.graphics.Paint)",
+      "drawLine(float,float,float,float,android.graphics.Paint)",
+      "drawRoundRect(float,float,float,float,float,float,android.graphics.Paint)",
+      "drawOval(float,float,float,float,android.graphics.Paint)",
+      "drawCircle(float,float,float,android.graphics.Paint)",
+      "drawArc(float,float,float,float,float,float,boolean,android.graphics.Paint)",
+      "drawPath(android.graphics.Path,android.graphics.Paint)",
+      "drawText(java.lang.String,float,float,android.graphics.Paint)"
+    ],
+    "android.graphics.drawable.Drawable": [
+      "level",
+      "alpha",
+      "intrinsicWidth",
+      "intrinsicHeight",
+      "minimumWidth",
+      "minimumHeight",
+      "isStateful",
+      "isVisible",
+      "setLevel(int)",
+      "setBounds(int,int,int,int)",
+      "setBounds(android.graphics.Rect)",
+      "copyBounds()",
+      "draw(android.graphics.Canvas)",
+      "invalidateSelf()",
+      "mutate()",
+      "setTint(int)",
+      "setTintList(android.content.res.ColorStateList)",
+      "setTintMode(android.graphics.PorterDuff.Mode)",
+      "clearColorFilter()"
+    ],
+    "android.graphics.drawable.ColorDrawable": [
+      "color"
+    ],
+    "android.graphics.drawable.GradientDrawable": [
+      "useLevel",
+      "shape",
+      "gradientType",
+      "orientation",
+      "cornerRadius",
+      "gradientCenterX",
+      "gradientCenterY",
+      "gradientRadius",
+      "innerRadius",
+      "innerRadiusRatio",
+      "thickness",
+      "thicknessRatio",
+      "setColor(int)",
+      "setCornerRadius(float)",
+      "setGradientCenter(float,float)",
+      "setSize(int,int)",
+      "setStroke(int,int)",
+      "setStroke(int,int,float,float)",
+      "setPadding(int,int,int,int)"
+    ],
+    "android.graphics.drawable.BitmapDrawable": [
+      "bitmap",
+      "gravity",
+      "tileModeX",
+      "tileModeY",
+      "hasAntiAlias()",
+      "setAntiAlias(boolean)",
+      "isFilterBitmap()",
+      "setFilterBitmap(boolean)"
+    ]
+  },
+  "extraDts": {
+    "Rect": [
+      "constructor();",
+      "constructor(src: Rect);",
+      "constructor(left: number, top: number, right: number, bottom: number);",
+      "left: number;",
+      "top: number;",
+      "right: number;",
+      "bottom: number;",
+      "set(src: Rect): void;",
+      "set(left: number, top: number, right: number, bottom: number): void;"
+    ],
+    "RectF": [
+      "constructor();",
+      "constructor(src: RectF | Rect);",
+      "constructor(left: number, top: number, right: number, bottom: number);",
+      "left: number;",
+      "top: number;",
+      "right: number;",
+      "bottom: number;",
+      "set(src: RectF | Rect): void;",
+      "set(left: number, top: number, right: number, bottom: number): void;"
+    ],
+    "Matrix": [
+      "constructor();",
+      "constructor(src: Matrix);",
+      "getValues(): number[];",
+      "setValues(values: number[]): void;"
+    ],
+    "LinearGradient": [
+      "constructor(x0: number, y0: number, x1: number, y1: number, color0: number, color1: number, tile: ShaderTileMode);",
+      "constructor(x0: number, y0: number, x1: number, y1: number, colors: number[], positions: number[] | null, tile: ShaderTileMode);"
+    ],
+    "RadialGradient": [
+      "constructor(centerX: number, centerY: number, radius: number, centerColor: number, edgeColor: number, tile: ShaderTileMode);",
+      "constructor(centerX: number, centerY: number, radius: number, colors: number[], stops: number[] | null, tile: ShaderTileMode);"
+    ],
+    "SweepGradient": [
+      "constructor(cx: number, cy: number, color0: number, color1: number);",
+      "constructor(cx: number, cy: number, colors: number[], positions: number[] | null);"
+    ],
+    "BitmapShader": [
+      "constructor(bitmap: Bitmap, tileX: ShaderTileMode, tileY: ShaderTileMode);"
+    ],
+    "ComposeShader": [
+      "constructor(shaderA: Shader, shaderB: Shader, mode: PorterDuffMode);"
+    ],
+    "PorterDuffColorFilter": [
+      "constructor(color: number, mode: PorterDuffMode);"
+    ],
+    "ColorMatrix": [
+      "constructor();",
+      "constructor(src: ColorMatrix);",
+      "constructor(array: number[]);",
+      "getArray(): number[];",
+      "setValues(array: number[]): void;"
+    ],
+    "ColorMatrixColorFilter": [
+      "constructor(matrix: ColorMatrix | number[]);"
+    ],
+    "BlurMaskFilter": [
+      "constructor(radius: number, style: BlurMaskFilterBlur);"
+    ],
+    "Paint": [
+      "constructor();",
+      "constructor(flags: number);",
+      "constructor(paint: Paint);",
+      "shader: Shader | null;",
+      "colorFilter: ColorFilter | null;",
+      "maskFilter: MaskFilter | null;",
+      "setShader(shader: Shader | null): Shader | null;",
+      "setColorFilter(filter: ColorFilter | null): ColorFilter | null;",
+      "setMaskFilter(filter: MaskFilter | null): MaskFilter | null;"
+    ],
+    "Path": [
+      "constructor();",
+      "constructor(src?: Path | null);"
+    ],
+    "Bitmap": [
+      "compress(format: BitmapCompressFormat, quality?: number): Blob;"
+    ],
+    "BitmapFactory": [
+      "static decodeBlob(blob: Blob): Bitmap | null;",
+      "static decodeBytes(data: Blob | ArrayBuffer | ArrayBufferView): Bitmap | null;"
+    ],
+    "Canvas": [
+      "constructor();",
+      "constructor(bitmap: Bitmap);",
+      "setBitmap(bitmap: Bitmap | null): void;",
+      "setMatrix(matrix: Matrix | null): void;",
+      "clipRect(rect: Rect | RectF): boolean;",
+      "clipRect(left: number, top: number, right: number, bottom: number): boolean;",
+      "clipOutRect(rect: Rect | RectF): boolean;",
+      "clipOutRect(left: number, top: number, right: number, bottom: number): boolean;",
+      "drawRect(rect: Rect | RectF, paint: Paint): void;",
+      "drawRect(left: number, top: number, right: number, bottom: number, paint: Paint): void;",
+      "drawBitmap(bitmap: Bitmap, left: number, top: number, paint?: Paint | null): void;",
+      "drawBitmap(bitmap: Bitmap, matrix: Matrix, paint?: Paint | null): void;",
+      "drawBitmap(bitmap: Bitmap, src: Rect | null, dst: Rect | RectF, paint?: Paint | null): void;"
+    ],
+    "Drawable": [
+      "colorFilter: ColorFilter | null;",
+      "setColorFilter(filter: ColorFilter | null): void;"
+    ],
+    "ColorDrawable": [
+      "constructor();",
+      "constructor(color: number);"
+    ],
+    "GradientDrawable": [
+      "constructor();",
+      "constructor(orientation: GradientDrawableOrientation, colors: number[]);",
+      "setColors(colors: number[], offsets?: number[] | null): void;",
+      "getColors(): number[] | null;",
+      "setCornerRadii(radii: number[]): void;",
+      "getCornerRadii(): number[] | null;",
+      "setColorList(colorStateList: ColorStateList | null): void;"
+    ],
+    "BitmapDrawable": [
+      "constructor(activity: Activity, bitmap: Bitmap);"
+    ]
+  }
+}

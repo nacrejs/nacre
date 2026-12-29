@@ -1,11 +1,4 @@
 // AndroidKeyStore: application.keyStore (class KeyStore).
-//
-// Hardware-backed (when the device has TEE; StrongBox and biometric authentication are not
-// required) non-exportable AES-GCM key management and encryption/decryption.
-//
-// Also checks persistence across processes alongside application.storage: if the previous run
-// stored an encrypted token payload under a fixed key alias, this run decrypts it with the
-// surviving KeyStore key before writing a fresh encrypted payload.
 
 const ALIAS_MAIN = 'acceptance.keystore.main';
 const ALIAS_TEMP = 'acceptance.keystore.temp';
@@ -29,11 +22,7 @@ function syncThrown(fn) {
   }
 }
 
-/**
- * Inspects how a Promise settles: "resolved:<summary>" or "rejected:<Error.name>[:hasCause]".
- * @param {Promise<unknown>} p
- * @param {(v: unknown) => string} [summarize]
- */
+/** @param {Promise<unknown>} p @param {(v: unknown) => string} [summarize] */
 async function settled(p, summarize) {
   if (!(p instanceof Promise)) return 'notPromise:' + typeof p;
   try {
@@ -76,7 +65,6 @@ export async function stepKeyStore(ctx) {
   const { assert } = ctx;
   console.log('--- KeyStore ---');
 
-  // ---- Globals & singleton ----
   assert('KeyStore 类存在', typeof KeyStore, 'function');
   const ks = application.keyStore;
   assert('application.keyStore 是 KeyStore', ks instanceof KeyStore, true);
@@ -85,7 +73,6 @@ export async function stepKeyStore(ctx) {
   assert('KeyStore 不能用 new 构造',
          syncThrown(() => new /** @type {any} */ (KeyStore)()), 'TypeError');
 
-  // Calling prototype methods on non-KeyStore receiver rejects with TypeError (not thrown synchronously)
   const fake = Object.create(KeyStore.prototype);
   assert('假实例调 hasKey 拒绝成 TypeError',
          await settled(KeyStore.prototype.hasKey.call({}, 'a')), 'rejected:TypeError');
@@ -103,7 +90,6 @@ export async function stepKeyStore(ctx) {
          await settled(KeyStore.prototype.decrypt.call({}, 'a', new Uint8Array(20), { iv: new Uint8Array(12) })),
          'rejected:TypeError');
 
-  // ---- Argument validation rejections ----
   assert('generateKey 缺参拒绝 TypeError',
          await settled(/** @type {any} */ (ks).generateKey()), 'rejected:TypeError');
   assert('generateKey 空别名拒绝 TypeError',
@@ -128,7 +114,6 @@ export async function stepKeyStore(ctx) {
   assert('deleteKey 非字符串拒绝 TypeError', await settled(ks.deleteKey(/** @type {any} */ (null))), 'rejected:TypeError');
   assert('getKeyInfo 空别名拒绝 TypeError', await settled(ks.getKeyInfo('')), 'rejected:TypeError');
 
-  // Clean slate for test aliases
   await ks.deleteKey(ALIAS_MAIN);
   await ks.deleteKey(ALIAS_TEMP);
 
@@ -136,7 +121,6 @@ export async function stepKeyStore(ctx) {
   assert('不存在的别名 getKeyInfo 为 null', await ks.getKeyInfo(ALIAS_MAIN), null);
   assert('deleteKey 删除不存在的别名幂等完成', await settled(ks.deleteKey('acceptance.keystore.missing')), 'resolved:undefined');
 
-  // ---- Generate, overwrite, aliases, KeyInfo ----
   await ks.generateKey(ALIAS_MAIN);
   assert('generateKey 默认生成后 hasKey 为 true', await ks.hasKey(ALIAS_MAIN), true);
 
@@ -167,7 +151,6 @@ export async function stepKeyStore(ctx) {
   const infoTemp256 = await ks.getKeyInfo(ALIAS_TEMP);
   assert('overwrite: true 可覆盖为 256 位', infoTemp256 !== null && infoTemp256.keySize, 256);
 
-  // ---- Encrypt / Decrypt validation rejections ----
   assert('encrypt 空别名拒绝 TypeError',
          await settled(ks.encrypt('', new Uint8Array([1, 2]))), 'rejected:TypeError');
   assert('encrypt 非 BufferSource(字符串) 拒绝 TypeError',
@@ -205,7 +188,6 @@ export async function stepKeyStore(ctx) {
          await settled(ks.decrypt('acceptance.keystore.missing', new Uint8Array(24), { iv: new Uint8Array(12) })),
          'rejected:DOMException:NotFoundError');
 
-  // ---- Encrypt / Decrypt roundtrip & security properties ----
   const enc = new TextEncoder();
   const dec = new TextDecoder();
   const tokenText = JSON.stringify({ access: 'tok_abc123', refresh: 'ref_xyz789', ts: 1700000000 });
@@ -229,13 +211,11 @@ export async function stepKeyStore(ctx) {
   assert('decrypt 返回 Uint8Array', opened1 instanceof Uint8Array, true);
   assert('decrypt 还原明文内容一致', dec.decode(opened1), tokenText);
 
-  // Empty plaintext (0 bytes -> 16 bytes tag only)
   const sealedEmpty = await ks.encrypt(ALIAS_MAIN, new Uint8Array(0));
   assert('0 字节明文加密产出 16 字节 tag', sealedEmpty.ciphertext.byteLength, 16);
   const openedEmpty = await ks.decrypt(ALIAS_MAIN, sealedEmpty.ciphertext, { iv: sealedEmpty.iv });
   assert('0 字节明文解密还原为空 Uint8Array', openedEmpty.byteLength, 0);
 
-  // TypedArray subview with non-zero byteOffset, ArrayBuffer, DataView
   const backing = new Uint8Array([99, 99, 10, 20, 30, 40, 88, 88]);
   const sub = new Uint8Array(backing.buffer, 2, 4);
   const aadBacking = new Uint8Array([77, 1, 2, 3, 77]);
@@ -248,7 +228,6 @@ export async function stepKeyStore(ctx) {
   assert('TypedArray 子视图与 DataView/ArrayBuffer + AAD 往返一致',
          bytesEqual(openedSub, sub), true);
 
-  // Tamper detection
   const tamperedCipher = sealed1.ciphertext.slice();
   tamperedCipher[0] ^= 0xff;
   assert('篡改密文拒绝为 OperationError',
@@ -273,7 +252,6 @@ export async function stepKeyStore(ctx) {
          (await settled(ks.decrypt(ALIAS_TEMP, sealed1.ciphertext, { iv: sealed1.iv }))).startsWith('rejected:DOMException:OperationError'),
          true);
 
-  // Delete key
   await ks.deleteKey(ALIAS_TEMP);
   assert('deleteKey 后 hasKey 变为 false', await ks.hasKey(ALIAS_TEMP), false);
   assert('deleteKey 后 getKeyInfo 变为 null', await ks.getKeyInfo(ALIAS_TEMP), null);
@@ -281,10 +259,8 @@ export async function stepKeyStore(ctx) {
   assert('deleteKey 后用该别名加密拒绝 NotFoundError',
          await settled(ks.encrypt(ALIAS_TEMP, new Uint8Array([1]))), 'rejected:DOMException:NotFoundError');
 
-  // Clean up ephemeral keys
   await ks.deleteKey(ALIAS_MAIN);
 
-  // ---- Cross-process persistence combined with application.storage ----
   const prevRaw = /** @type {{ iv?: unknown; ciphertext?: unknown } | null} */ (application.storage.get(STORAGE_PERSIST_KEY));
   const persistKeyExists = await ks.hasKey(ALIAS_PERSIST);
   if (prevRaw !== null && typeof prevRaw === 'object' && !Array.isArray(prevRaw) &&
@@ -305,9 +281,7 @@ export async function stepKeyStore(ctx) {
     ciphertext: toBase64(freshSealed.ciphertext),
   });
   const storedBack = /** @type {{ iv: string; ciphertext: string }} */ (application.storage.get(STORAGE_PERSIST_KEY));
-  const reopened = await ks.decrypt(ALIAS_PERSIST, fromBase64(storedBack.ciphertext), {
-    iv: fromBase64(storedBack.iv),
-  });
-  assert('结合 application.storage 存储密文并当场解密一致',
-         dec.decode(reopened), 'nacre-keystore-token-v1');
+  assert('storage 存下的密文可在当前进程解密',
+         dec.decode(await ks.decrypt(ALIAS_PERSIST, fromBase64(storedBack.ciphertext), { iv: fromBase64(storedBack.iv) })),
+         'nacre-keystore-token-v1');
 }

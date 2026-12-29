@@ -31,7 +31,7 @@ options 写 `null` 或不写，都当成空的。
 **`TypeError`**
 
 - 参数不是对象，比如照 Java 的写法直接传一个数 `new AnticipateInterpolator(2)`：`Failed to construct 'AnticipateInterpolator': parameter 1 is not of type 'object'.`
-- `tension` 不是有限的数：`Failed to construct 'AnticipateInterpolator': expected a finite number, got "x"`。
+- `tension` 不是有限的数：`tension: expected a finite number, got "x"`。
 
 ## 示例
 

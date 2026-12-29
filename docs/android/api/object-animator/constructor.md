@@ -28,7 +28,7 @@ options 的每个成员也是同名的属性，取值、默认值和效果见各
 
 **`options.values`**
 
-必填。依次经过的值，至少一个，全部是数，用这个属性的单位：长度是 dp，角度是度，`alpha` 是 0 到 1。只有一个值时，从属性现在的值动到它。见 [`values`](values.md)。
+必填。依次经过的值，至少一个，全部是数，用这个属性的单位：长度是 `px`，角度是度，`alpha` 是 0 到 1。只有一个值时，从属性现在的值动到它。见 [`values`](values.md)。
 
 **`options.autoCancel`**
 
@@ -44,26 +44,28 @@ options 的每个成员也是同名的属性，取值、默认值和效果见各
 
 ### 异常
 
-报错的开头都是 `Failed to construct 'ObjectAnimator': `，下面只写后半句。`ValueAnimator()` 的那些报错这里也有。
+报错的开头都是 `Failed to construct 'ObjectAnimator': `，下面只写后半句。`ValueAnimator()` 里常见参数（`duration`、`startDelay`、`repeatCount`、`repeatMode`、`interpolator`）的报错这里也有。
 
 **`TypeError`**
 
-- 没有 `target`：`required member target is undefined.`
-- `target` 不是视图：`target: expected a View, got Object`。
-- 没有 `propertyName`：`required member propertyName is undefined.`
-- `propertyName` 不在表里：`propertyName has no value "backgroundColor"; expected one of: alpha / translationX / translationY / translationZ / scaleX / scaleY / rotation / rotationX / rotationY / elevation / scrollX / scrollY`。
-- `values` 是颜色：`values: alpha takes numbers, not colors`（`alpha` 换成写的属性名）。
+- `target` 没给或不是视图：`target must be a View, got Object`。
+- `propertyName` 没给或不在表里：`propertyName must be one of: alpha / translationX / translationY / translationZ / scaleX / scaleY / rotation / rotationX / rotationY / elevation / scrollX / scrollY`。
+- `values` 是颜色字符串：`color strings are not accepted`。
+- `values` 不是数组或含非有限数：`values must be an array` / `values[0] must be a finite number`。
 
 **`RangeError`**
 
-- `propertyName` 是 `'alpha'`，`values` 里有不在 0 到 1 之间的数：`values: expected a number between 0 and 1, got 1.5`。
+- `values` 是空数组：`values must not be empty`。
+- `propertyName` 是 `'alpha'`，`values` 里有不在 0 到 1 之间的数：`alpha must be between 0 and 1`。
 
 ## 示例
 
 ```js
-const card = new TextView();
-const fadeOut = new ObjectAnimator({ target: card, propertyName: 'alpha', values: [1, 0], duration: 250 });
-console.log(fadeOut.target === card, fadeOut.propertyName, fadeOut.autoCancel);
+application.addEventListener('activitycreate', (e) => {
+  const card = new TextView(e.activity);
+  const fadeOut = new ObjectAnimator({ target: card, propertyName: 'alpha', values: [1, 0], duration: 250 });
+  console.log(fadeOut.target === card, fadeOut.propertyName, fadeOut.autoCancel);
+});
 ```
 
 **结果**：控制台输出 `true alpha false`。`card` 还是自由的，建 animator 不要求它在页面上；放进页面之后才能 `start()`。

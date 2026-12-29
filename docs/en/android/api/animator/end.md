@@ -23,15 +23,11 @@ None (`undefined`).
 
 ### Exceptions
 
-`ValueAnimator` doesn't throw. `ObjectAnimator` throws in the following two cases:
+`ValueAnimator` doesn't throw. `ObjectAnimator` throws when the target view is not attached to a window:
 
 **`DOMException`** (`InvalidStateError`)
 
-- The target view is free and not in any activity: `Failed to execute 'end': the view is not attached to an activity`.
-
-**`RangeError`**
-
-- [`values`](../object-animator/values.md) is outside the range of the target property, for example an `alpha` value not between 0 and 1: `end: expected a number between 0 and 1, got 2`.
+- The target view is not attached to a window: `Failed to execute 'end' on 'ObjectAnimator': target View is not attached to a window`.
 
 ## Description
 

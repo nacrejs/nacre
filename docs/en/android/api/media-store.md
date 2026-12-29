@@ -8,7 +8,7 @@ status: partial
 
 **`MediaStore`** gives the addresses and column names of the system's media store. The system's media store records the photos, videos, audio and downloaded files on the phone that all apps share; gallery apps, the photo picker and file managers all read from it.
 
-These files are in the phone's shared storage. Shared storage is the part of the phone's storage that every app can see, separate from each app's own storage (the one [`application.fileSystem`](file-system.md) manages). The media store is kept by the system, and the App works with it through [`application.contentResolver`](application/contentresolver.md):
+These files are in the phone's shared storage. Shared storage is the part of the phone's storage that every app can see, separate from each app's own storage (the one [`application.fileSystem`](file-system.md) manages). The media store is kept by the system, and the App works with it through [`application.contentResolver`](application.md):
 
 - Each kind of file is a **collection** with a `content://` address. Images on the phone's built-in storage, for example, are the collection `content://media/external_primary/images/media`.
 - Each file in a collection is a **row** with its own address. [`insert()`](content-resolver/insert.md) fulfills with the new row's address.
@@ -94,9 +94,9 @@ console.log(MediaStore.MediaColumns.DISPLAY_NAME);
 
 ```js
 async function saveImage() {
-  const bitmap = Bitmap.createBitmap({ width: 64, height: 64 });
-  bitmap.eraseColor('#ff9800');
-  const png = await bitmap.compress({ format: 'png' });
+  const bitmap = Bitmap.createBitmap(64, 64, 'argb8888');
+  bitmap.eraseColor(0xffff9800 | 0);
+  const png = bitmap.compress('png');
 
   const resolver = application.contentResolver;
   const columns = MediaStore.MediaColumns;
@@ -130,5 +130,5 @@ The static members of `android.provider.MediaStore`, with the same names. Where 
 
 - [Letting the user pick photos, saving images to the gallery](../guides/photos.md)
 - [`ContentResolver`](content-resolver.md): add, change and delete rows, and read and write content, with these addresses and column names
-- [`pickVisualMedia()`](activity/pickvisualmedia.md): let the user pick photos and videos from the media store
+- [`pickVisualMedia()`](activity.md): let the user pick photos and videos from the media store
 - [`FileSystem`](file-system.md): the App's own storage

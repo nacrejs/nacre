@@ -16,7 +16,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const {
-  CLI_VERSION, REPO, makeProject, fakeIosPackage, fakeAndroidPackage, fakeCapability, stubs, nacre, write, pngHeader,
+  CLI_VERSION, REPO, makeProject, fakeIosPackage, fakeMacosPackage, fakeAndroidPackage, fakeCapability, stubs, nacre, write, pngHeader,
 } = require('./support');
 
 const MAC = { platform: 'darwin', arch: 'arm64' };
@@ -28,6 +28,15 @@ function iosProject(options = {}) {
   const pkg = options.pkg || fakeIosPackage();
   const dir = makeProject({ platform: 'ios', pkg, ...options });
   const stub = stubs(SIMULATOR);
+  const run = () => nacre(['run', dir], { env: stub.env, host: MAC });
+  const regenerations = () => stub.calls('xcodegen').filter((args) => args.startsWith('generate')).length;
+  return { dir, pkg, stub, run, regenerations };
+}
+
+function macosProject(options = {}) {
+  const pkg = options.pkg || fakeMacosPackage();
+  const dir = makeProject({ platform: 'macos', pkg, ...options });
+  const stub = stubs({});
   const run = () => nacre(['run', dir], { env: stub.env, host: MAC });
   const regenerations = () => stub.calls('xcodegen').filter((args) => args.startsWith('generate')).length;
   return { dir, pkg, stub, run, regenerations };
@@ -378,4 +387,29 @@ test('Android: the installed @nacrejs/android or a native module package updated
   assert.equal(out.status, 0, out.stderr);
   assert.equal(p.regenerated(), true);
   assert.match(out.stdout, /@acme\/risk/);
+});
+
+// ---- macOS: the same rules ----
+
+test('macOS: the first run generates macos/; the second only copies the JS', () => {
+  const p = macosProject();
+  const first = p.run();
+  assert.equal(first.status, 0, first.stderr);
+  assert.equal(p.regenerations(), 1);
+  assert.match(first.stdout, /Generating macos\//);
+  const second = p.run();
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(p.regenerations(), 1);
+  assert.match(second.stdout, /macos\/ is up to date/);
+});
+
+test('macOS: rebuilding @nacrejs/macos xcframework in place regenerates macos/', () => {
+  const p = macosProject();
+  assert.equal(p.run().status, 0);
+  assert.equal(p.regenerations(), 1);
+  write(path.join(p.pkg, 'Nacre.xcframework', 'Info.plist'), '<plist version="2"/>\n');
+  const rebuilt = p.run();
+  assert.equal(rebuilt.status, 0, rebuilt.stderr);
+  assert.equal(p.regenerations(), 2);
+  assert.match(rebuilt.stdout, /@nacrejs\/macos/);
 });

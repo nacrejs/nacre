@@ -1,0 +1,17 @@
+{
+  "name": "nacre-example-hello-macos",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Minimal macOS window with a label and a button",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "start": "nacre run"
+  },
+  "devDependencies": {
+    "@nacrejs/cli": "0.1.0-rc.3",
+    "@nacrejs/macos": "0.1.0-rc.3",
+    "@nacrejs/types": "0.1.0-rc.3",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

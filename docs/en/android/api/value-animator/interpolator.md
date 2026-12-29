@@ -20,7 +20,7 @@ An [interpolator](../base-interpolator.md), or `null`.
 
 ### Invalid values
 
-Not an interpolator: throws `TypeError`, and the value doesn't change. A plain object reports `interpolator: expected a BaseInterpolator, got Object`; a JS function reports `interpolator: expected a BaseInterpolator, got Function`. A speed curve can only be expressed with a subclass of [`BaseInterpolator`](../base-interpolator.md); for a custom curve use [`PathInterpolator`](../path-interpolator.md).
+Not an interpolator: throws `TypeError`, and the value doesn't change. A plain object reports `interpolator: expected a BaseInterpolator or null, got Object`; a JS function reports `interpolator: expected a BaseInterpolator or null, got Function`. A speed curve can only be expressed with a subclass of [`BaseInterpolator`](../base-interpolator.md); for a custom curve use [`PathInterpolator`](../path-interpolator.md).
 
 ## Examples
 

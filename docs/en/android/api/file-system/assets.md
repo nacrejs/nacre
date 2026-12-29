@@ -30,7 +30,7 @@ A string, always `'/android_asset/app'`.
 - Reading a file that does not exist gives a `name` of `'NotFoundError'` and a `cause.name` of `'FileNotFoundException'`.
 - `..` in a path goes up one level as usual: `fs.assets + '/images/../data/hello.txt'` reads `assets/data/hello.txt`.
 
-Other APIs that read project resources take a path relative to `assets/`, without this prefix: [`Typeface.createFromAsset()`](../typeface/createfromasset.md), [`AImageDecoder`](../a-image-decoder.md), [`loadFile()`](../web-contents/loadfile.md).
+Other APIs that read project resources take a path relative to `assets/`, without this prefix: [`Typeface.createFromAsset()`](../typeface.md), [`AImageDecoder`](../a-image-decoder.md).
 
 ## Examples
 

@@ -23,15 +23,11 @@ None (`undefined`).
 
 ### Exceptions
 
-`ValueAnimator` doesn't throw. `ObjectAnimator` throws in the following two cases:
+`ValueAnimator` doesn't throw. `ObjectAnimator` throws when the target view is not attached to a window:
 
 **`DOMException`** (`InvalidStateError`)
 
-- The target view ([`target`](../object-animator/target.md)) is free and not in any activity: `Failed to execute 'start': the view is not attached to an activity`.
-
-**`RangeError`**
-
-- [`values`](../object-animator/values.md) is outside the range of the target property, for example an `alpha` value not between 0 and 1: `start: expected a number between 0 and 1, got 2`.
+- The target view ([`target`](../object-animator/target.md)) is not attached to a window: `Failed to execute 'start' on 'ObjectAnimator': target View is not attached to a window`.
 
 After a throw the animation has not started, and `isStarted` is still `false`.
 
@@ -40,7 +36,7 @@ After a throw the animation has not started, and `isStarted` is still `false`.
 - It first waits [`startDelay`](../value-animator/startdelay.md) milliseconds, then plays from the first value to the last value of [`values`](../value-animator/values.md), taking [`duration`](../value-animator/duration.md) milliseconds.
 - Right after `start()`, [`isStarted`](../value-animator/isstarted.md) is `true`. The `start` event is dispatched a little later, not synchronously inside that line.
 - After one play finishes you can call `start()` again for a second play. Settings changed between the two plays (`values`, `duration` and so on) take effect on the next play.
-- When [`application.animatorDurationScale`](../application/animatordurationscale.md) is 0, the animation ends as soon as it starts, and `end` is dispatched immediately.
+- When [`application.animatorDurationScale`](../application.md#instance-properties) is 0, the animation ends as soon as it starts, and `end` is dispatched immediately.
 
 ## Examples
 

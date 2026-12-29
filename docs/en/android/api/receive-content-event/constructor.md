@@ -6,13 +6,11 @@ type: reference
 
 The **`ReceiveContentEvent()`** constructor creates a [`ReceiveContentEvent`](../receive-content-event.md).
 
-It exists only from Android 12. On Android 11 there is no global named `ReceiveContentEvent`, and writing it throws a `ReferenceError`; check `typeof ReceiveContentEvent !== 'undefined'` before using it.
-
 ## Syntax
 
 ```
-new ReceiveContentEvent(type, { clip, source })
-new ReceiveContentEvent(type, { clip, source, isPlainTextRequested, linkUri, cancelable })
+new ReceiveContentEvent(type, { clip })
+new ReceiveContentEvent(type, { clip, source, isPlainTextRequested, linkUri, remaining, cancelable })
 ```
 
 ### Parameters
@@ -23,11 +21,11 @@ The event name, converted to a string with `String()`. The runtime dispatches `'
 
 **`options.clip`**
 
-Required. Corresponds to [`clip`](clip.md), and is also the initial value of [`remaining`](remaining.md). A [`ClipData`](../clip-data.md), put into the event object as it is, not copied.
+Required. Corresponds to [`clip`](clip.md). A [`ClipData`](../clip-data.md), put into the event object as it is, not copied.
 
 **`options.source`**
 
-Required. Corresponds to [`source`](source.md). Converted to a string with `String()`; it must be one of the six names: `'app'`, `'clipboard'`, `'inputMethod'`, `'dragAndDrop'`, `'autofill'`, `'processText'`.
+Optional. Corresponds to [`source`](source.md). Converted to a string with `String()`; it must be one of the six names: `'app'`, `'clipboard'`, `'inputMethod'`, `'dragAndDrop'`, `'autofill'`, `'processText'`. Defaults to `'app'`.
 
 **`options.isPlainTextRequested`**
 
@@ -36,6 +34,10 @@ Optional. Corresponds to [`isPlainTextRequested`](isplaintextrequested.md). Conv
 **`options.linkUri`**
 
 Optional. Corresponds to [`linkUri`](linkuri.md). Converted to a string with `String()`; `null` stays `null`. Defaults to `null`.
+
+**`options.remaining`**
+
+Optional. Corresponds to [`remaining`](remaining.md). A [`ClipData`](../clip-data.md) or `null`. Defaults to `null` when omitted on construction (the runtime sets it to `clip` when dispatching `receivecontent`).
 
 **`options.cancelable`**
 
@@ -50,10 +52,8 @@ The new `ReceiveContentEvent`.
 **`TypeError`**
 
 - The event name is missing: `Failed to construct 'ReceiveContentEvent': 1 argument required, but only 0 present.`
-- `clip` isn't given, or the whole options is `null` or `undefined`: `Failed to construct 'ReceiveContentEvent': required member clip is undefined.`
-- `source` isn't given: `Failed to construct 'ReceiveContentEvent': required member source is undefined.`
-- `clip` isn't a `ClipData`: for example `ReceiveContentEvent: init.clip must be a ClipData, got "hello"`.
-- `source` isn't one of the six names: for example `ReceiveContentEvent: init.source has no value "keyboard"; expected one of: app / clipboard / inputMethod / dragAndDrop / autofill / processText`.
+- `clip` isn't a `ClipData` (including when `options` or `clip` is omitted): for example `ReceiveContentEvent: init.clip must be a ClipData, got undefined`.
+- `source` isn't one of the six names: for example `ReceiveContentEvent: init.source has invalid value "keyboard"`.
 - Called as a function, without `new`.
 
 ## Description
@@ -63,18 +63,20 @@ An event you dispatch yourself only runs the listeners: the value a listener wri
 ## Examples
 
 ```js
-if (typeof ReceiveContentEvent !== 'undefined') {
-  const clip = new ClipData({ items: [{ text: 'hello' }] });
-  const event = new ReceiveContentEvent('receivecontent', { clip, source: 'app' });
-  console.log(event.remaining === event.clip, event.isPlainTextRequested, event.linkUri, event.cancelable);
-}
+const clip = new ClipData({ items: [{ text: 'hello' }] });
+const event = new ReceiveContentEvent('receivecontent', {
+  clip,
+  source: 'clipboard',
+  remaining: null,
+});
+console.log(event.clip === clip, event.source, event.remaining, event.isPlainTextRequested, event.linkUri);
 ```
 
-**Result**: From Android 12, the console prints `true false null false`.
+**Result**: The console prints `true clipboard null false null`.
 
 ## Corresponding Android API
 
-There is no corresponding Java constructor. Java builds a `ContentInfo` with `new ContentInfo.Builder(clip, source)` and passes it to [`performReceiveContent()`](../view/performreceivecontent.md); what corresponds here is that method's options.
+There is no corresponding Java constructor. Java builds a `ContentInfo` with `new ContentInfo.Builder(clip, source)` and passes it to [`performReceiveContent()`](../view.md#instance-methods); what corresponds here is that method's options.
 
 ## See also
 

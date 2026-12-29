@@ -53,7 +53,7 @@ API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，
 
 `applicationId` 至少两段，用 `.` 分开，每段以字母开头，只用字母、数字和 `_`，比如 `com.example.shop`。
 
-`versionName` 是给用户看的版本号，任意非空字符串。`versionCode` 是 1 到 2100000000 之间的整数，系统和应用商店用它判断哪个版本更新。JS 里从 [`application.versionName`](../api/application/versionname.md) 和 [`application.versionCode`](../api/application/versioncode.md) 读到这两个值。
+`versionName` 是给用户看的版本号，任意非空字符串。`versionCode` 是 1 到 2100000000 之间的整数，系统和应用商店用它判断哪个版本更新。JS 里从 [`application.versionName`](../api/application.md) 和 [`application.versionCode`](../api/application.md) 读到这两个值。
 
 `minSdk` 是 30 到 37 之间的整数。系统的 API 级别比它小的手机装不上这个 App。
 
@@ -72,7 +72,7 @@ API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，
 
 - 从 Android 13 起，系统设置里的「应用语言」能给这个 App 单独选语言，列出的就是 `languages` 里的这几种。只写了一种语言时也会出现在那里。
 - App 依赖的库自带的翻译只留下这几种语言。系统按用户的语言列表，从这几种里挑第一个对得上的：用户的列表是「日语、简体中文」时，挑中简体中文。
-- 挑中的语言是页面 [`configuration`](../api/activity/configuration.md) 的 `locales` 里的第一个。
+- 挑中的语言是页面 [`configuration`](../api/activity.md) 的 `locales` 里的第一个。
 
 规则：
 
@@ -182,7 +182,7 @@ Android 的 App 图标是两层叠起来的：前景和背景。桌面按手机�
 }
 ```
 
-**效果**：生成的 App 登记了 `shop` 这个协议，`shop://…` 的链接能打开它。App 被链接打开时，`application` 派发 [`openurl`](../api/application/openurl-event.md)，`url` 是整个链接。
+**效果**：生成的 App 登记了 `shop` 这个协议，`shop://…` 的链接能打开它。App 被链接打开时，`application` 派发 [`openurl`](../api/application.md)，`url` 是整个链接。
 
 - 协议名不带 `://`，以字母开头，只用字母、数字、`+`、`-`、`.`。
 - **必须小写**：Android 认协议名时分大小写。

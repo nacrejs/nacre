@@ -6,7 +6,7 @@ status: partial
 
 # `ClipboardManager`
 
-**`ClipboardManager`** represents the phone's system clipboard: the place used when the user copies and pastes. All apps on the phone share one clipboard: what an app puts on it can be pasted in other apps, and what other apps copy can be read by this app. There is one `ClipboardManager` for the whole app, available from [`application.clipboardManager`](application/clipboardmanager.md).
+**`ClipboardManager`** represents the phone's system clipboard: the place used when the user copies and pastes. All apps on the phone share one clipboard: what an app puts on it can be pasted in other apps, and what other apps copy can be read by this app. There is one `ClipboardManager` for the whole app, available from [`application.clipboardManager`](application.md).
 
 The content on the clipboard is a [`ClipData`](clip-data.md): a description ([`ClipDescription`](clip-description.md)) plus one or more items, each of which is text, HTML or a URL.
 
@@ -14,7 +14,7 @@ The content on the clipboard is a [`ClipData`](clip-data.md): a description ([`C
 
 ## Constructor
 
-It can't be created with `new`. `new ClipboardManager()` throws `TypeError`. Use [`application.clipboardManager`](application/clipboardmanager.md); every read returns the same object.
+It can't be created with `new`. `new ClipboardManager()` throws `TypeError`. Use [`application.clipboardManager`](application.md); every read returns the same object.
 
 ## Instance properties
 

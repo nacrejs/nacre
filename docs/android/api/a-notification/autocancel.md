@@ -15,8 +15,8 @@ native: "android.app.Notification.Builder#setAutoCancel"
 - 可写：否。给它赋值抛 `TypeError`。
 - `false`（默认）：点了之后通知还在，要 App 自己 [`cancel()`](../notification-manager/cancel.md)，或者用户划掉。
 - `true`：点了之后通知消失。
-- 不管是哪个值，点通知都会打开 App、派发 [`notificationclick`](../application/notificationclick-event.md)。
-- 自动消失不派发 [`notificationclose`](../application/notificationclose-event.md)。
+- 不管是哪个值，点通知都会打开 App、派发 [`notificationclick`](../notification-manager.md)。
+- 自动消失不派发 [`notificationclose`](../notification-manager.md)。
 - 它管的是点通知本身。要在点通知上的按钮之后让通知消失，在 `notificationclick` 里调 `cancel()`。
 
 告诉用户一件事、点开就看完了的通知（新消息、订单状态），设成 `true`。

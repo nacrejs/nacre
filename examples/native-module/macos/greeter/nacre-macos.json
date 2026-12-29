@@ -1,0 +1,7 @@
+{
+  "capability": "greeter",
+  "requires": {
+    "runtimeVersion": "0.1.0"
+  },
+  "xcframework": "GreeterModule.xcframework"
+}

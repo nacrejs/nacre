@@ -7,7 +7,7 @@ web: fetch()
 
 **`fetch()`** 函数发出一个 HTTP 请求，返回一个 `Promise`。服务器的状态码和响应头到达时，这个 `Promise` 完成，得到一个 [`Response`](response.md)。
 
-请求在后台进行。等待期间 JS 继续执行，界面照常响应。请求不依赖界面，App 启动后在任何地方都可以发，包括文件顶层，不用等 [`activitycreate`](application/activitycreate-event.md)。`fetch()` 可以请求任何服务器，不受跨域规则限制。
+请求在后台进行。等待期间 JS 继续执行，界面照常响应。请求不依赖界面，App 启动后在任何地方都可以发，包括文件顶层，不用等 [`activitycreate`](application.md)。`fetch()` 可以请求任何服务器，不受跨域规则限制。
 
 和 `fetch()` 一起使用的几个类：
 

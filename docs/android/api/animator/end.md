@@ -23,15 +23,11 @@ end()
 
 ### 异常
 
-`ValueAnimator` 不抛。`ObjectAnimator` 在下面两种情况下抛：
+`ValueAnimator` 不抛。`ObjectAnimator` 在目标视图未挂载到窗口时抛：
 
 **`DOMException`**（`InvalidStateError`）
 
-- 目标视图是自由的，不在任何页面上：`Failed to execute 'end': the view is not attached to an activity`。
-
-**`RangeError`**
-
-- [`values`](../object-animator/values.md) 超出了目标属性的范围，比如 `alpha` 的值不在 0 到 1 之间：`end: expected a number between 0 and 1, got 2`。
+- 目标视图未挂载到窗口：`Failed to execute 'end' on 'ObjectAnimator': target View is not attached to a window`。
 
 ## 说明
 

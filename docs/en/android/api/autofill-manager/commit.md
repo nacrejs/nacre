@@ -41,17 +41,17 @@ Called after the activity is destroyed, it throws `InvalidStateError`: `Failed t
 ```js
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  const form = new LinearLayout();
+  const form = new LinearLayout(activity);
   form.orientation = 'vertical';
 
-  const account = new EditText();
+  const account = new EditText(activity);
   account.autofillHints = ['username'];
-  const password = new EditText();
-  password.inputType = 'password';
+  const password = new EditText(activity);
+  password.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
   password.autofillHints = ['password'];
-  password.imeAction = 'done';
+  password.imeOptions = EditorInfo.IME_ACTION_DONE;
 
-  password.addEventListener('imeaction', async () => {
+  password.addEventListener('editoraction', async () => {
     const response = await fetch('https://example.com/login', {
       method: 'POST',
       body: JSON.stringify({ account: account.text, password: password.text }),
@@ -61,7 +61,7 @@ application.addEventListener('activitycreate', (e) => {
 
   form.addView(account);
   form.addView(password);
-  activity.contentView = form;
+  activity.setContentView(form);
 });
 ```
 
@@ -74,5 +74,5 @@ application.addEventListener('activitycreate', (e) => {
 ## See also
 
 - [`cancel()`](cancel.md): end this fill without saving
-- [`autofillHints`](../view/autofillhints.md): tell the service what each text field holds
+- [`autofillHints`](../view.md): tell the service what each text field holds
 - [`AutofillManager`](../autofill-manager.md#when-a-fill-ends): when a fill ends

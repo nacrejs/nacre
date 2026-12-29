@@ -11,16 +11,23 @@ native: android.text.style.StyleSpan
 
 ## 构造函数
 
-`new StyleSpan(style)`
+```js
+new StyleSpan(style)
+```
 
-`style` 取值：`'normal'`、`'bold'`、`'italic'`、`'boldItalic'`；无效值抛 `TypeError`。
+- `style`：字型名称（`SpanStyle`）：`'normal'`、`'bold'`、`'italic'` 或 `'boldItalic'`；无效值抛 `TypeError`。
 
 ## 实例属性
 
 | 属性 | 说明 |
 | --- | --- |
-| `style` <small>只读</small> | 样式名 |
+| `style` <small>只读</small> | 样式名（`SpanStyle`） |
 
 ## 对应的 Android API
 
 `android.text.style.StyleSpan`。
+
+## 参见
+
+- [`SpannableStringBuilder`](spannable-string-builder.md)
+- [`TypefaceSpan`](typeface-span.md)

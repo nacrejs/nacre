@@ -50,7 +50,7 @@ new ANotification({ channelId, contentTitle, contentText, actions, data, … })
 
 **`options.color`**
 
-可选。强调色，一个[颜色](../colors.md)字符串。不给、给 `null` 时是 `null`。见 [`color`](color.md)。
+可选。强调色，一个 32 位 ARGB 整数（例如 `Color.BLUE`）。不给、给 `null` 时是 `null`。见 [`color`](color.md)。
 
 **`options.number`**
 
@@ -108,14 +108,14 @@ new ANotification({ channelId, contentTitle, contentText, actions, data, … })
 - `channelId` 是空串：`Failed to construct 'ANotification': options.channelId is empty`
 - `smallIcon` 不是 `Bitmap`：`Failed to construct 'ANotification': options.smallIcon must be a Bitmap, got Object`。`largeIcon` 同样。
 - `when` 转不成有限的数：`Failed to construct 'ANotification': options.when must be a finite number, got "today"`
-- `color` 不是合法的颜色：`Failed to construct 'ANotification': options.color: "#GGG" is not a valid color`
+- `color` 不是有限数字：`Failed to construct 'ANotification': options.color must be a finite ARGB color integer, got "#GGG"`
 - `number`、`timeoutAfter` 转不成有限的数：比如 `Failed to construct 'ANotification': options.number: expected a finite number, got "x"`
-- `visibility` 不是那三个名字之一：`Failed to construct 'ANotification': options.visibility has no value "hidden"; expected one of: secret / private / public`
+- `visibility` 不是那三个名字之一：`Failed to construct 'ANotification': options.visibility: invalid value "hidden"`
 - `publicVersion` 不是 `ANotification`：`Failed to construct 'ANotification': options.publicVersion must be an ANotification, got Object`
 - `progress` 不是对象：`Failed to construct 'ANotification': options.progress must be an object, got 50`
 - `progress` 没给 `max`，或者 `max`、`progress` 转不成有限的数：比如 `Failed to construct 'ANotification': options.progress.max: expected a finite number, got undefined`
 - `style` 不是对象：`Failed to construct 'ANotification': options.style must be an object, got "bigText"`
-- `style.type` 不是那三种之一：`Failed to construct 'ANotification': options.style.type has no value "media"; expected one of: bigText / bigPicture / inbox`
+- `style.type` 不是那三种之一：`Failed to construct 'ANotification': options.style: unknown style "media"`
 - `bigPicture` 样式没给图：`Failed to construct 'ANotification': options.style.bigPicture is required`；给的不是 `Bitmap`：`Failed to construct 'ANotification': options.style.bigPicture must be a Bitmap, got Object`
 - `inbox` 样式的 `lines` 不是数组：`Failed to construct 'ANotification': options.style.lines must be an array of strings, got undefined`
 - `actions` 不是数组：`Failed to construct 'ANotification': options.actions must be an array, got "reply"`

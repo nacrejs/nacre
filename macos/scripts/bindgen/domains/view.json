@@ -1,0 +1,125 @@
+{
+  "classes": ["NSView", "NSClipView"],
+  "include": {
+    "NSView": [
+      "frame",
+      "bounds",
+      "wantsLayer",
+      "layer",
+      "superview",
+      "window",
+      "isHidden",
+      "alphaValue",
+      "toolTip",
+      "isFlipped",
+      "translatesAutoresizingMaskIntoConstraints",
+      "autoresizingMask",
+      "fittingSize",
+      "intrinsicContentSize",
+      "needsLayout",
+      "needsDisplay",
+      "removeFromSuperview",
+      "layoutSubtreeIfNeeded",
+      "hitTest",
+      "unregisterDraggedTypes",
+      "leadingAnchor",
+      "trailingAnchor",
+      "leftAnchor",
+      "rightAnchor",
+      "topAnchor",
+      "bottomAnchor",
+      "widthAnchor",
+      "heightAnchor",
+      "centerXAnchor",
+      "centerYAnchor",
+      "firstBaselineAnchor",
+      "lastBaselineAnchor"
+    ],
+    "NSClipView": []
+  },
+  "customCtor": {
+    "NSView": "NacreView_Ctor"
+  },
+  "preambleDts": [
+    "type NSDragOperation = 'none' | 'copy' | 'link' | 'generic' | 'private' | 'move' | 'delete' | 'every';"
+  ],
+  "eventClasses": {
+    "NSDraggingEvent": {
+      "fields": {
+        "draggingLocation": "CGPoint | null",
+        "draggingSourceOperationMask": "readonly NSDragOperation[]",
+        "draggingPasteboard": "NSPasteboard | null",
+        "draggingSequenceNumber": "number",
+        "dropOperation": "NSDragOperation"
+      },
+      "writable": ["dropOperation"]
+    }
+  },
+  "events": {
+    "NSView": {
+      "typeAlias": "NSViewEventType",
+      "types": {
+        "draggingentered": {
+          "dispatch": "sync-answer",
+          "delegate": "NSDraggingDestination#draggingEntered:",
+          "answerField": "dropOperation",
+          "event": "NSDraggingEvent"
+        },
+        "draggingupdated": {
+          "dispatch": "sync-answer",
+          "delegate": "NSDraggingDestination#draggingUpdated:",
+          "answerField": "dropOperation",
+          "event": "NSDraggingEvent"
+        },
+        "draggingexited": {
+          "dispatch": "async",
+          "event": "NSDraggingEvent"
+        },
+        "preparefordragoperation": {
+          "dispatch": "sync-cancel",
+          "delegate": "NSDraggingDestination#prepareForDragOperation:",
+          "onPrevent": "returnFalse",
+          "event": "NSDraggingEvent"
+        },
+        "performdragoperation": {
+          "dispatch": "sync-cancel",
+          "delegate": "NSDraggingDestination#performDragOperation:",
+          "onPrevent": "returnFalse",
+          "event": "NSDraggingEvent"
+        },
+        "concludedragoperation": {
+          "dispatch": "async",
+          "event": "NSDraggingEvent"
+        }
+      }
+    }
+  },
+  "extraDts": {
+    "NSView": [
+      "constructor(frame?: CGRectLike);",
+      "appearance: NSAppearance | null;",
+      "readonly effectiveAppearance: NSAppearance;",
+      "readonly subviews: readonly NSView[];",
+      "readonly layoutGuides: readonly NSLayoutGuide[];",
+      "addSubview(view: NSView): void;",
+      "addSubview(view: NSView, options: { positioned: NSWindowOrderingMode; relativeTo: NSView | null }): void;",
+      "addLayoutGuide(guide: NSLayoutGuide): void;",
+      "removeLayoutGuide(guide: NSLayoutGuide): void;",
+      "convertPoint(point: CGPointLike, options: { toView: NSView | null }): CGPoint;",
+      "convertPoint(point: CGPointLike, options: { fromView: NSView | null }): CGPoint;",
+      "convertRect(rect: CGRectLike, options: { toView: NSView | null }): CGRect;",
+      "convertRect(rect: CGRectLike, options: { fromView: NSView | null }): CGRect;",
+      "readonly trackingAreas: readonly NSTrackingArea[];",
+      "addTrackingArea(trackingArea: NSTrackingArea): void;",
+      "removeTrackingArea(trackingArea: NSTrackingArea): void;",
+      "readonly gestureRecognizers: readonly NSGestureRecognizer[];",
+      "addGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
+      "removeGestureRecognizer(gestureRecognizer: NSGestureRecognizer): void;",
+      "identifier: string | null;",
+      "readonly registeredDraggedTypes: readonly string[];",
+      "registerForDraggedTypes(newTypes: readonly string[]): void;",
+      "displayLink(): CADisplayLink;",
+      "animator(): this;"
+    ]
+  }
+}

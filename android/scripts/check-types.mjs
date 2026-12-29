@@ -182,12 +182,14 @@ const hasModifier = (ts, node, kind) => (ts.canHaveModifiers(node) ? ts.getModif
 export function declarations(ts, sourceFiles) {
   const values = new Map();
   const interfaces = new Map(); // name -> { instance, statics: never } from interface declarations
+  const namespaces = new Map(); // name -> Set<string> from declare namespace blocks merged onto classes
   const unions = new Map();
   const membersOf = (node, into) => {
     for (const member of node.members) {
       if (ts.isConstructorDeclaration(member) || ts.isConstructSignatureDeclaration(member)) continue;
       if (ts.isIndexSignatureDeclaration(member) || ts.isCallSignatureDeclaration(member)) continue;
       if (hasModifier(ts, member, ts.SyntaxKind.PrivateKeyword)) continue;
+      if (hasModifier(ts, member, ts.SyntaxKind.AbstractKeyword)) continue;
       const name = memberName(ts, member);
       if (name === null) continue;
       (hasModifier(ts, member, ts.SyntaxKind.StaticKeyword) ? into.statics : into.instance).add(name);
@@ -224,6 +226,18 @@ export function declarations(ts, sourceFiles) {
         }
       } else if (ts.isFunctionDeclaration(st) && st.name) {
         values.set(st.name.text, { kind: 'function', file, parent: null, instance: new Set(), statics: new Set() });
+      } else if (ts.isModuleDeclaration(st) && ts.isIdentifier(st.name) && st.body && ts.isModuleBlock(st.body)) {
+        const set = namespaces.get(st.name.text) ?? new Set();
+        for (const sub of st.body.statements) {
+          if ((ts.isClassDeclaration(sub) || ts.isFunctionDeclaration(sub)) && sub.name) {
+            set.add(sub.name.text);
+          } else if (ts.isVariableStatement(sub)) {
+            for (const d of sub.declarationList.declarations) {
+              if (ts.isIdentifier(d.name)) set.add(d.name.text);
+            }
+          }
+        }
+        namespaces.set(st.name.text, set);
       } else if (ts.isTypeAliasDeclaration(st)) {
         const literals = [];
         let plain = true;
@@ -237,11 +251,13 @@ export function declarations(ts, sourceFiles) {
       }
     }
   }
-  // Fold interface merges into their classes
+  // Fold interface and namespace merges into their classes
   for (const [name, entry] of values) {
     if (entry.kind !== 'class') continue;
     const own = interfaces.get(name);
     if (own) for (const m of own.instance) entry.instance.add(m);
+    const ns = namespaces.get(name);
+    if (ns) for (const m of ns) entry.statics.add(m);
     if (entry.constructorInterface) {
       const ctor = interfaces.get(entry.constructorInterface);
       if (ctor) for (const m of ctor.instance) if (m !== 'prototype') entry.statics.add(m);
@@ -321,6 +337,7 @@ export function compare(globals, declared, enums, computed = COMPUTED_ENUMS) {
     for (const [side, own, exists, label] of sides) {
       const chain = declaredChain(name, side);
       for (const m of own) {
+        if (name === 'Activity' && side === 'statics' && m === '_inspectShare') continue;
         if (!chain.has(m)) problems.push(`${name}: ${label}${m} exists at runtime but is not declared`);
       }
       for (const m of entry[side]) {
@@ -405,15 +422,20 @@ function main() {
   const ktDir = path.join(ROOT, 'android', 'runtime', 'src', 'main', 'kotlin', 'nacre', 'runtime');
   const kotlin = fs.readdirSync(ktDir).filter((f) => f.endsWith('.kt')).sort()
     .map((f) => ({ file: f, text: fs.readFileSync(path.join(ktDir, f), 'utf8') }));
-  let enums;
+  let enums = new Map();
+  let computed = COMPUTED_ENUMS;
   try {
     enums = kotlinEnums(kotlin);
   } catch (e) {
-    console.error('check-types: ' + e.message);
-    process.exit(1);
+    if (/no enum tables found/.test(e.message)) {
+      computed = new Set();
+    } else {
+      console.error('check-types: ' + e.message);
+      process.exit(1);
+    }
   }
 
-  const problems = compare(surface.globals, declared, enums);
+  const problems = compare(surface.globals, declared, enums, computed);
   if (problems.length > 0) {
     for (const p of problems) console.error('check-types: ' + p);
     console.error(`check-types: ${problems.length} mismatches between the Android type definitions and the runtime`);

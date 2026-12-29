@@ -91,7 +91,7 @@ requestLocationUpdates(provider, { interval, minUpdateDistance, quality, minUpda
 
 - 对同一个来源再调一次，是换成新的参数，不是再开一份。
 - 几个来源可以同时收，各收各的。`locationchange` 的 [`provider`](../location-change-event/provider.md) 说明是哪个来源的位置。
-- 位置一直送来，直到调用 [`removeUpdates()`](removeupdates.md)。只在页面看得见时要位置的，在页面的 [`stop`](../activity/stop-event.md) 里停掉，见指南[获取位置](../../guides/location.md#页面看得见时持续收位置)。
+- 位置一直送来，直到调用 [`removeUpdates()`](removeupdates.md)。只在页面看得见时要位置的，在页面的 [`stop`](../activity.md) 里停掉，见指南[获取位置](../../guides/location.md#页面看得见时持续收位置)。
 
 ## 示例
 

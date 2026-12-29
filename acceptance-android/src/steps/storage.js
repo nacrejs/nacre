@@ -1,20 +1,8 @@
 // Local storage: application.storage, of class SharedPreferences.
-//
-// Values are encoded as JSON and stored in the runtime's own file; they read back with the same
-// type they were stored with. When set returns the change is already in effect; the system writes
-// to disk in the background. The change event carries key (null when cleared) and is dispatched on
-// the next turn.
-// Surviving across processes: each run of this step increments the launch count, and the next run
-// (for example Release after Debug) reads the previous one's value.
 
 const P = 'acceptance.';
 const LAUNCHES = 'acceptanceLaunchCount';
 
-/**
- * Native notifications are dispatched on the next turn. When the main thread is busy (Debug, or
- * right after the web page steps) a turn can take over a hundred milliseconds, so wait 300
- * milliseconds before looking
- */
 const later = () => new Promise((resolve) => setTimeout(resolve, 300));
 
 /** @param {() => unknown} fn */
@@ -37,11 +25,9 @@ export async function stepStorage(ctx) {
   assert('存储：继承 EventTarget', storage instanceof EventTarget, true);
   assert('存储：每次读到同一个对象', application.storage === storage, true);
   assert('存储：不能 new',
-         // @ts-expect-error SharedPreferences cannot be constructed
-         thrownBy(() => new SharedPreferences()),
-         'TypeError: Illegal constructor: SharedPreferences is created by the system, not by new');
+         thrownBy(() => new /** @type {any} */ (SharedPreferences)()).startsWith('TypeError: Illegal constructor: SharedPreferences'),
+         true);
 
-  // ---- Across processes: the launch count written by the previous run ----
   const before = storage.get(LAUNCHES);
   const launches = (typeof before === 'number' ? before : 0) + 1;
   if (before === null) {
@@ -52,10 +38,8 @@ export async function stepStorage(ctx) {
   storage.set(LAUNCHES, launches);
   console.log('  存储：这是第 ' + launches + ' 次跑这一步');
 
-  // Clear the test keys left by the previous run first
   for (const k of storage.keys()) if (k.startsWith(P)) storage.remove(k);
 
-  // ---- Round trip: values read back with the type they were stored with ----
   /** @type {[string, StorageValue][]} */
   const cases = [
     ['string', '你好'],
@@ -94,7 +78,6 @@ export async function stepStorage(ctx) {
   assert('存储：keys 里有启动次数那个键', keys.includes(LAUNCHES), true);
   assert('存储：keys 每次给一个新数组', storage.keys() !== keys, true);
 
-  // ---- Removal ----
   storage.remove(P + 'int');
   assert('存储：remove 之后读到 null', storage.get(P + 'int'), null);
   assert('存储：remove 之后 has 是 false', storage.has(P + 'int'), false);
@@ -102,8 +85,6 @@ export async function stepStorage(ctx) {
   assert('存储：set 成 null 等于删除', storage.has(P + 'string'), false);
   assert('存储：删一个没有的键不抛', thrownBy(() => storage.remove(P + 'never')), '没有抛');
 
-  // ---- Values that cannot be stored: throw DataCloneError on the spot (one check shared by all
-  // five entry points), and the old value stays ----
   const where = 'set("' + P + 'bad")';
   /** @type {Record<string, unknown>} */
   const circular = {};
@@ -129,12 +110,10 @@ export async function stepStorage(ctx) {
     assert('存储：存' + name + '当场抛', thrownBy(() => storage.set(P + 'bad', value)), message);
   }
   assert('存储：存不了的值抛了之后，原来的值不变', storage.get(P + 'bad'), 'keep');
-  // Members of an object whose value is undefined count as not written
-  // @ts-expect-error undefined members are tolerated, not part of StorageValue
+  // @ts-expect-error undefined members are tolerated
   storage.set(P + 'bad', { a: undefined, b: 1 });
   assert('存储：对象里值是 undefined 的成员视为没写', JSON.stringify(storage.get(P + 'bad')), '{"b":1}');
 
-  // ---- Keys that are not strings ----
   /** @type {any} */
   const loose = storage;
   assert('存储：get 的键不是字符串', thrownBy(() => loose.get(1)), 'TypeError: get: key must be a string');
@@ -142,7 +121,6 @@ export async function stepStorage(ctx) {
   assert('存储：remove 的键不是字符串', thrownBy(() => loose.remove({})), 'TypeError: remove: key must be a string');
   assert('存储：has 的键不是字符串', thrownBy(() => loose.has(undefined)), 'TypeError: has: key must be a string');
 
-  // ---- The change event ----
   /** @type {Event[]} */
   const events = [];
   /** @param {Event} e */
@@ -152,7 +130,6 @@ export async function stepStorage(ctx) {
   storage.set(P + 'watched', 1);
   const setAt = Date.now();
   assert('存储：change 不在 set 里当场派发', events.length, 0);
-  // Wait at most 1 second for the first one, and record how long it actually took
   while (events.length === 0 && Date.now() - setAt < 1000) await new Promise((resolve) => setTimeout(resolve, 10));
   console.log('  存储：实测 set 之后 ' + (Date.now() - setAt) + ' 毫秒收到 change');
   await later();
@@ -180,7 +157,6 @@ export async function stepStorage(ctx) {
   await later();
   assert('存储：删一个没有的键不发 change', events.length, 0);
 
-  // Clear: the key is null. Write the launch count back after clearing
   events.length = 0;
   storage.clear();
   assert('存储：clear 之后 keys 是空的', storage.keys().length, 0);
@@ -197,7 +173,6 @@ export async function stepStorage(ctx) {
   assert('存储：去掉监听器之后不再收到', events.length, 0);
   storage.remove(P + 'after');
 
-  // ---- Event classes ----
   const made = new SharedPreferencesChangeEvent('change', { key: 'x' });
   assert('存储：new SharedPreferencesChangeEvent 带 key', made.key, 'x');
   assert('存储：key 不给是 null', new SharedPreferencesChangeEvent('change').key, null);

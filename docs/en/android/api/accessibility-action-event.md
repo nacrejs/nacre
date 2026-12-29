@@ -5,9 +5,9 @@ native: android.view.View.AccessibilityDelegate
 
 # `AccessibilityActionEvent`
 
-**`AccessibilityActionEvent`** represents a screen reader (TalkBack) user performing an action on a view, or code calling [`performAccessibilityAction()`](view/performaccessibilityaction.md).
+**`AccessibilityActionEvent`** represents a screen reader (TalkBack) user performing an action on a view, or code calling [`performAccessibilityAction()`](view.md#instance-methods).
 
-The [`accessibilityaction`](view/accessibilityaction-event.md) event of [`View`](view.md) is an `AccessibilityActionEvent`. It says which action it is: the name of a standard action is in `action`, and the name of the app's own custom action is in `custom`; exactly one of the two is not `null`.
+The [`accessibilityaction`](view.md#events) event of [`View`](view.md) is an `AccessibilityActionEvent`. It says which action it is: the name of a standard action is in `action`, and the name of the app's own custom action is in `custom`; exactly one of the two is not `null`.
 
 **Inheritance**: [`Event`](event.md) → `AccessibilityActionEvent`
 
@@ -33,20 +33,22 @@ These three properties are on the prototype, not on the event object itself: `Ob
 
 | Object | Event |
 | --- | --- |
-| [`View`](view.md) | [`accessibilityaction`](view/accessibilityaction-event.md) |
+| [`View`](view.md) | [`accessibilityaction`](view.md#events) |
 
 A standard action fired by the runtime is cancelable: `cancelable` is `true`. Listeners run on the spot, and the system decides whether to do the default step only after all listeners have run. A custom action has no default step, and `cancelable` is `false`.
 
 ## Examples
 
 ```js
-const row = new TextView();
-row.text = 'Meeting notes for Friday';
-row.accessibilityActions = [{ custom: 'delete', label: 'Delete' }];
-row.addEventListener('accessibilityaction', (e) => {
-  console.log(e.action, e.custom);
+application.addEventListener('activitycreate', (e) => {
+  const row = new TextView(e.activity);
+  row.text = 'Meeting notes for Friday';
+  row.accessibilityActions = [{ custom: 'delete', label: 'Delete' }];
+  row.addEventListener('accessibilityaction', (ev) => {
+    console.log(ev.action, ev.custom);
+  });
+  row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 'delete' }));
 });
-row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 'delete' }));
 ```
 
 **Result**: The console prints `null delete`. An event you fire yourself only runs the listeners; the system does nothing.
@@ -57,5 +59,5 @@ row.dispatchEvent(new AccessibilityActionEvent('accessibilityaction', { custom: 
 
 ## See also
 
-- [`accessibilityaction`](view/accessibilityaction-event.md): where this event is fired
-- [`accessibilityActions`](view/accessibilityactions.md): which actions the screen reader offers on a view
+- [`accessibilityaction`](view.md#events): where this event is fired
+- [`accessibilityActions`](view.md#instance-properties): which actions the screen reader offers on a view

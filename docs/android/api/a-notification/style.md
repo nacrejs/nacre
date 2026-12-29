@@ -33,7 +33,7 @@ native: "android.app.Notification.Builder#setStyle"
 构造时写错，抛 `TypeError`：
 
 - 不是对象：`Failed to construct 'ANotification': options.style must be an object, got "bigText"`
-- `type` 不是那三种之一：`Failed to construct 'ANotification': options.style.type has no value "media"; expected one of: bigText / bigPicture / inbox`
+- `type` 不是那三种之一：`Failed to construct 'ANotification': options.style: unknown style "media"`
 - `bigPicture` 样式没给图：`Failed to construct 'ANotification': options.style.bigPicture is required`
 - `bigPicture` 不是 `Bitmap`：`Failed to construct 'ANotification': options.style.bigPicture must be a Bitmap, got Object`
 - `inbox` 样式的 `lines` 不是数组：`Failed to construct 'ANotification': options.style.lines must be an array of strings, got undefined`

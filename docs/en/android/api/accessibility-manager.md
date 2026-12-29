@@ -6,7 +6,7 @@ status: partial
 
 # `AccessibilityManager`
 
-**`AccessibilityManager`** represents the state of the accessibility services on the phone and the user's accessibility settings: whether the screen reader (TalkBack) is on, whether any other accessibility service is on, how long the interface should stay up when the user has asked for more time in the accessibility settings, what the screen reader's focus box looks like, and whether the user asked for audio description or turned on high contrast text. There is one for the whole app, available from [`application.accessibilityManager`](application/accessibilitymanager.md).
+**`AccessibilityManager`** represents the state of the accessibility services on the phone and the user's accessibility settings: whether the screen reader (TalkBack) is on, whether any other accessibility service is on, how long the interface should stay up when the user has asked for more time in the accessibility settings, what the screen reader's focus box looks like, and whether the user asked for audio description or turned on high contrast text. There is one for the whole app, available from [`application.accessibilityManager`](application.md#instance-properties).
 
 An accessibility service is a program in the system that helps the user operate the phone. The screen reader is the most common one: it reads out what is on the screen, for users who can't see the screen well.
 
@@ -16,7 +16,7 @@ For how to give views the names and states the screen reader reads out, see the 
 
 ## Constructor
 
-It can't be created with `new`. `new AccessibilityManager()` throws `TypeError`. Use [`application.accessibilityManager`](application/accessibilitymanager.md); every read returns the same object.
+It can't be created with `new`. `new AccessibilityManager()` throws `TypeError`. Use [`application.accessibilityManager`](application.md#instance-properties); every read returns the same object.
 
 ## Instance properties
 
@@ -31,8 +31,8 @@ The user's accessibility settings. Properties that only exist from a later Andro
 
 | Property | Description |
 | --- | --- |
-| [`accessibilityFocusColor`](accessibility-manager/accessibilityfocuscolor.md) <small>read-only</small> | The color of the screen reader's focus box. From Android 12 |
-| [`accessibilityFocusStrokeWidth`](accessibility-manager/accessibilityfocusstrokewidth.md) <small>read-only</small> | How thick the line of the screen reader's focus box is, in dp. From Android 12 |
+| [`accessibilityFocusColor`](accessibility-manager/accessibilityfocuscolor.md) <small>read-only</small> | The 32-bit ARGB focus highlight color integer. From Android 12 |
+| [`accessibilityFocusStrokeWidth`](accessibility-manager/accessibilityfocusstrokewidth.md) <small>read-only</small> | How thick the line of the screen reader's focus box is, in `px`. From Android 12 |
 | [`isAudioDescriptionRequested`](accessibility-manager/isaudiodescriptionrequested.md) <small>read-only</small> | Whether the user asked for videos to come with audio description by default. From Android 13 |
 | [`isHighContrastTextEnabled`](accessibility-manager/ishighcontrasttextenabled.md) <small>read-only</small> | Whether the user turned on high contrast text. From Android 16 |
 
@@ -107,8 +107,8 @@ When a screen reader such as TalkBack is switched on and off, `isTouchExploratio
 | `am.addTouchExplorationStateChangeListener(l)` | `am.addEventListener('touchexplorationenabledchange', …)` |
 | `am.getRecommendedTimeoutMillis(3000, FLAG_CONTENT_TEXT \| FLAG_CONTENT_CONTROLS)` | `am.getRecommendedTimeoutMillis(3000, ['text', 'controls'])` |
 | `am.interrupt()` | `am.interrupt()` |
-| `am.getAccessibilityFocusColor()` | `am.accessibilityFocusColor` (a color string) |
-| `am.getAccessibilityFocusStrokeWidth()` | `am.accessibilityFocusStrokeWidth` (dp) |
+| `am.getAccessibilityFocusColor()` | `am.accessibilityFocusColor` (32-bit ARGB integer) |
+| `am.getAccessibilityFocusStrokeWidth()` | `am.accessibilityFocusStrokeWidth` (`px`) |
 | `am.isAudioDescriptionRequested()` | `am.isAudioDescriptionRequested` |
 | `am.addAudioDescriptionRequestedChangeListener(executor, l)` | `am.addEventListener('audiodescriptionrequestedchange', …)` |
 | `am.isHighContrastTextEnabled()` | `am.isHighContrastTextEnabled` |

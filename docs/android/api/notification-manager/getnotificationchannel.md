@@ -25,7 +25,7 @@ getNotificationChannel(id)
 
 - 没有这个 `id` 的渠道时是 `null`：没建过，或者已经删了。
 - 各个属性是系统里现在的值，不是建的时候写的值。用户在系统设置里改过的（比如关掉了声音、关掉了整个渠道），读到的是改过之后的。
-- [`lightColor`](../notification-channel/lightcolor.md) 读到的是系统保存的颜色，写成小写的 `'#rrggbb'`，带透明度时是 `'#rrggbbaa'`，不一定和建的时候写的字符串一样：建的时候写 `'#F00'`，读到 `'#ff0000'`。
+- [`lightColor`](../notification-channel/lightcolor.md) 读到的是系统保存的 32 位 ARGB 整数（或 `null`）。
 - [`vibrationPattern`](../notification-channel/vibrationpattern.md) 读到 `[]` 表示用系统默认的振动方式，读到 `null` 表示不振动。
 - 每次调用得到一个新的对象。渠道的设置变了不会改到已经拿到的对象上，要再调一次。
 

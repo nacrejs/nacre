@@ -1,0 +1,183 @@
+{
+  "classes": [
+    "CAMediaTimingFunction",
+    "CAAnimation",
+    "CAPropertyAnimation",
+    "CABasicAnimation",
+    "CASpringAnimation",
+    "CAKeyframeAnimation",
+    "CAAnimationGroup",
+    "CATransaction",
+    "NSAnimationContext",
+    "CADisplayLink"
+  ],
+  "include": {
+    "CAMediaTimingFunction": [],
+    "CAAnimation": [
+      "timingFunction",
+      "beginTime",
+      "duration",
+      "speed",
+      "timeOffset",
+      "repeatCount",
+      "repeatDuration",
+      "autoreverses",
+      "isRemovedOnCompletion",
+      "preferredFrameRateRange"
+    ],
+    "CAPropertyAnimation": [
+      "keyPath",
+      "isAdditive",
+      "isCumulative"
+    ],
+    "CABasicAnimation": [],
+    "CASpringAnimation": [
+      "mass",
+      "stiffness",
+      "damping",
+      "initialVelocity",
+      "allowsOverdamping",
+      "settlingDuration",
+      "perceptualDuration",
+      "bounce"
+    ],
+    "CAKeyframeAnimation": [],
+    "CAAnimationGroup": [],
+    "CATransaction": [],
+    "NSAnimationContext": [
+      "duration",
+      "timingFunction",
+      "allowsImplicitAnimation"
+    ],
+    "CADisplayLink": [
+      "timestamp",
+      "duration",
+      "targetTimestamp",
+      "isPaused",
+      "preferredFrameRateRange"
+    ]
+  },
+  "customCtor": {
+    "CABasicAnimation": "NacreAnim_CABasicAnimation_Ctor",
+    "CASpringAnimation": "NacreAnim_CASpringAnimation_Ctor",
+    "CAKeyframeAnimation": "NacreAnim_CAKeyframeAnimation_Ctor"
+  },
+  "preambleDts": [
+    "type CAMediaTimingFunctionName = 'linear' | 'easeIn' | 'easeOut' | 'easeInEaseOut' | 'default';",
+    "type CAMediaTimingFillMode = 'forwards' | 'backwards' | 'both' | 'removed';",
+    "type CAAnimationCalculationMode = 'linear' | 'discrete' | 'paced' | 'cubic' | 'cubicPaced';",
+    "type CAAnimationRotationMode = 'auto' | 'autoReverse';",
+    "type NSRunLoopMode = 'default' | 'common';",
+    "",
+    "type CAAnimationValue =",
+    "  | number",
+    "  | NSColor",
+    "  | NSBezierPath",
+    "  | NSImage",
+    "  | CGPoint",
+    "  | CGSize",
+    "  | CGRect",
+    "  | CATransform3D;",
+    "",
+    "type CAAnimationValueInput =",
+    "  | number",
+    "  | NSColor",
+    "  | NSBezierPath",
+    "  | NSImage",
+    "  | CGPointLike",
+    "  | CGSizeLike",
+    "  | CGRectLike",
+    "  | CATransform3D;",
+    "",
+    "interface CADisplayLinkFrame {",
+    "  readonly timestamp: number;",
+    "  readonly duration: number;",
+    "  readonly targetTimestamp: number;",
+    "}"
+  ],
+  "eventClasses": {
+    "CAAnimationEvent": {
+      "fields": { "finished": "boolean" }
+    },
+    "CADisplayLinkEvent": {
+      "fields": { "frame": "CADisplayLinkFrame | null" }
+    }
+  },
+  "events": {
+    "CAAnimation": {
+      "typeAlias": "CAAnimationEventType",
+      "types": {
+        "start": { "dispatch": "async" },
+        "stop": { "dispatch": "async", "event": "CAAnimationEvent" }
+      }
+    },
+    "CADisplayLink": {
+      "typeAlias": "CADisplayLinkEventType",
+      "types": {
+        "tick": { "dispatch": "async", "event": "CADisplayLinkEvent" }
+      }
+    }
+  },
+  "extraDts": {
+    "CAMediaTimingFunction": [
+      "static functionWithName(name: CAMediaTimingFunctionName): CAMediaTimingFunction;",
+      "static functionWithControlPoints(c1x: number, c1y: number, c2x: number, c2y: number): CAMediaTimingFunction;",
+      "controlPointAtIndex(index: number): [number, number];"
+    ],
+    "CAAnimation": [
+      "fillMode: CAMediaTimingFillMode;"
+    ],
+    "CABasicAnimation": [
+      "constructor(keyPath?: string | null);",
+      "static animationWithKeyPath(keyPath?: string | null): CABasicAnimation;",
+      "get fromValue(): CAAnimationValue | null;",
+      "set fromValue(value: CAAnimationValueInput | null);",
+      "get toValue(): CAAnimationValue | null;",
+      "set toValue(value: CAAnimationValueInput | null);",
+      "get byValue(): CAAnimationValue | null;",
+      "set byValue(value: CAAnimationValueInput | null);"
+    ],
+    "CASpringAnimation": [
+      "constructor(keyPath?: string | null);",
+      "static animationWithKeyPath(keyPath?: string | null): CASpringAnimation;",
+      "static animationWithPerceptualDuration(perceptualDuration: number, options?: { bounce?: number }): CASpringAnimation;"
+    ],
+    "CAKeyframeAnimation": [
+      "constructor(keyPath?: string | null);",
+      "static animationWithKeyPath(keyPath?: string | null): CAKeyframeAnimation;",
+      "get values(): CAAnimationValue[] | null;",
+      "set values(value: CAAnimationValueInput[] | null);",
+      "path: NSBezierPath | null;",
+      "keyTimes: number[] | null;",
+      "timingFunctions: CAMediaTimingFunction[] | null;",
+      "calculationMode: CAAnimationCalculationMode;",
+      "rotationMode: CAAnimationRotationMode | null;"
+    ],
+    "CAAnimationGroup": [
+      "animations: CAAnimation[] | null;"
+    ],
+    "CATransaction": [
+      "static begin(): void;",
+      "static commit(): void;",
+      "static flush(): void;",
+      "static disableActions(): boolean;",
+      "static setDisableActions(value: boolean): void;",
+      "static animationDuration(): number;",
+      "static setAnimationDuration(value: number): void;",
+      "static animationTimingFunction(): CAMediaTimingFunction | null;",
+      "static setAnimationTimingFunction(value: CAMediaTimingFunction | null): void;",
+      "static setCompletionBlock(block: (() => void) | null): void;"
+    ],
+    "NSAnimationContext": [
+      "static readonly currentContext: NSAnimationContext;",
+      "static beginGrouping(): void;",
+      "static endGrouping(): void;",
+      "static runAnimationGroup(changes: (context: NSAnimationContext) => void): Promise<void>;"
+    ],
+    "CADisplayLink": [
+      "addToRunLoop(runLoop: NSRunLoop, options?: { forMode?: NSRunLoopMode }): void;",
+      "removeFromRunLoop(runLoop: NSRunLoop, options?: { forMode?: NSRunLoopMode }): void;",
+      "invalidate(): void;"
+    ]
+  }
+}

@@ -1,28 +1,39 @@
-// application: the upper-layer object for the app layer (defined by Nacre itself, not an
-// Android class).
-//
-// This is one part of the built-in scripts: the whole file is a single function expression; the
-// runtime compiles and runs the parts in file name order, and calls each resulting function once
-// with the shared ctx.
-//
-// The runtime lives and dies with the app's process, while activities come and go: the runtime is
-// created at process start and runs main.js; activities are created by the system, which dispatches
-// activitycreate synchronously once one is created (after onCreate, before the first frame) and
-// activitydestroy synchronously when it is destroyed (inside onDestroy); JS gets them from the
-// events. Only activities extending NacreActivity are handed to JS. application.activities is the
-// activities that exist now, possibly none. Lifecycle, the back key and so on are in 33-app.js.
+// Application singleton, lifecycle/trimmemory/openurl/back events, and Activity event classes.
 (function (ctx) {
   'use strict';
 
   const {
-    Activity, ErrorEvent, Event, EventTarget, PromiseRejectionEvent, dispatchEventOn, native, pageOf,
-    releaseActivity,
+    ErrorEvent,
+    Event,
+    EventTarget,
+    PromiseRejectionEvent,
+    constructNative,
+    defineEventClass,
+    defineNativeClass,
+    describeValue,
+    dispatchEventOn,
+    kSubscribe,
+    native,
+    nativeCallAsync,
+    nativeCallObject,
+    nativeGet,
+    subscribeNative,
   } = ctx;
 
-  const kToken = Symbol('application');
+  // Activity is registered natively via RegisterViewGen before this part runs.
+  const Activity = globalThis.Activity;
 
-  // The activities that exist now: a frozen array, replaced with a new one when it changes
+  const kToken = Symbol('application');
   let activities = Object.freeze([]);
+  let packageInfo = null;
+  const appNativeEvents = new Set([
+    'foreground', 'background', 'trimmemory', 'openurl', 'animatordurationscalechange',
+  ]);
+
+  function info() {
+    if (packageInfo === null) packageInfo = nativeGet(ctx.application, '@packageInfo');
+    return packageInfo;
+  }
 
   class Application extends EventTarget {
     constructor(token) {
@@ -30,49 +41,91 @@
       super();
     }
 
-    // The activities that exist now. application is global, so the activities and their content
-    // stay alive
     get activities() {
       return activities;
     }
+
+    get packageName() { return info().packageName; }
+    get versionName() { return info().versionName; }
+    get versionCode() { return info().versionCode; }
+    get isForeground() { return nativeGet(this, 'isForeground'); }
+    get biometricManager() { return nativeCallObject(this, '@biometricManager', []); }
+    get connectivityManager() { return nativeCallObject(this, '@connectivityManager', []); }
+
+    openURL(url) {
+      if (arguments.length < 1) {
+        return Promise.reject(new TypeError("Failed to execute 'openURL' on 'Application': 1 argument required, but only 0 present."));
+      }
+      return nativeCallAsync(this, 'openURL', [String(url)]);
+    }
+
+    openSettings() {
+      return nativeCallAsync(this, 'openSettings', []);
+    }
+
+    [kSubscribe](type, on) {
+      if (appNativeEvents.has(type)) subscribeNative(this, type, on);
+    }
   }
+  defineNativeClass('Application', Application);
 
   const application = new Application(kToken);
+  constructNative(application, Application, 'Application', []);
 
-  // The event class for activitycreate and activitydestroy: carries which activity, required
-  const ActivityEvent = ctx.defineEventClass('ActivityEvent', Event, { activity: ['any', null] }, {
+  const ActivityEvent = defineEventClass('ActivityEvent', Event, { activity: ['any', null] }, {
     check(o) {
       if (!(o.activity instanceof Activity)) {
         throw new TypeError("Failed to construct 'ActivityEvent': init.activity must be an Activity, got " +
-                            ctx.describeValue(o.activity));
+                            describeValue(o.activity));
       }
     },
   });
 
-  // The runtime's entry point for dispatching app-level events. The return value tells the engine
-  // whether anyone called preventDefault (false means someone did)
+  const OpenURLEvent = defineEventClass('OpenURLEvent', Event, {
+    url: ['string', ''],
+    activity: ['any', null],
+  }, {
+    check(o) {
+      if (!(o.activity instanceof Activity)) {
+        throw new TypeError("Failed to construct 'OpenURLEvent': init.activity must be an Activity, got " +
+                            describeValue(o.activity));
+      }
+    },
+  });
+
+  defineEventClass('TrimMemoryEvent', Event, { level: ['string', ''] }, {
+    check(o) {
+      if (typeof o.level !== 'string' || o.level.length === 0) {
+        throw new TypeError("Failed to construct 'TrimMemoryEvent': init.level must be a non-empty string");
+      }
+    },
+  });
+
+  defineEventClass('BackEvent', Event, {
+    progress: ['number', 0],
+    touchX: ['number?', null],
+    touchY: ['number?', null],
+    swipeEdge: ['string', 'none'],
+  });
+
+  function onOpenURLNotice(activity, url) {
+    if (typeof url !== 'string') return;
+    dispatchEventOn(application, new OpenURLEvent('openurl', { url, activity }));
+  }
+
   native.setEventSink(function (type, payload) {
     if (type === 'activitycreate') {
-      // Register the activity first, then dispatch: in listeners activities already includes it
       const activity = payload.activity;
-      pageOf(activity);
       activities = Object.freeze([...activities, activity]);
       dispatchEventOn(application, new ActivityEvent(type, { activity }));
       return true;
     }
     if (type === 'activitydestroy') {
-      // Dispatch first, then remove: listeners can still use the activity and its content. After
-      // dispatching, the content becomes free again
       const activity = payload.activity;
       dispatchEventOn(application, new ActivityEvent(type, { activity }));
-      releaseActivity(activity);
       activities = Object.freeze(activities.filter((a) => a !== activity));
       return true;
     }
-    // Uncaught exceptions and unhandled rejections: the engine hands them over synchronously on the
-    // JS thread, and they are dispatched, as on the Web, as cancelable ErrorEvent /
-    // PromiseRejectionEvent. If preventDefault() is called the engine does not print its default
-    // log line. Same as the iOS file of the same name
     if (type === 'error') {
       return dispatchEventOn(application, new ErrorEvent(type, Object.assign({ cancelable: true }, payload)));
     }
@@ -80,13 +133,11 @@
       return dispatchEventOn(application,
         new PromiseRejectionEvent(type, Object.assign({ cancelable: true }, payload)));
     }
-    // A rejection already reported got a handler later: fired by the engine in a queued task, not
-    // cancelable, as on the Web
     if (type === 'rejectionhandled') {
       return dispatchEventOn(application, new PromiseRejectionEvent(type, payload));
     }
     return true;
   });
 
-  Object.assign(ctx, { Application, application });
+  Object.assign(ctx, { Activity, Application, application, onOpenURLNotice });
 })

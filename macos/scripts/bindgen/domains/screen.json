@@ -1,0 +1,19 @@
+{
+  "classes": ["NSScreen"],
+  "include": {
+    "NSScreen": [
+      "mainScreen",
+      "deepestScreen",
+      "frame",
+      "visibleFrame",
+      "backingScaleFactor",
+      "localizedName"
+    ]
+  },
+  "extraDts": {
+    "NSScreen": [
+      "static readonly screens: readonly NSScreen[];",
+      "displayLink(): CADisplayLink;"
+    ]
+  }
+}

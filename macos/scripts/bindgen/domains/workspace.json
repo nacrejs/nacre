@@ -1,0 +1,35 @@
+{
+  "classes": ["NSWorkspace"],
+  "include": {
+    "NSWorkspace": [
+      "accessibilityDisplayShouldIncreaseContrast",
+      "accessibilityDisplayShouldDifferentiateWithoutColor",
+      "accessibilityDisplayShouldReduceTransparency",
+      "accessibilityDisplayShouldReduceMotion",
+      "accessibilityDisplayShouldInvertColors"
+    ]
+  },
+  "events": {
+    "NSWorkspace": {
+      "types": {
+        "willsleep": { "dispatch": "async" },
+        "didwake": { "dispatch": "async" },
+        "screensdidsleep": { "dispatch": "async" },
+        "screensdidwake": { "dispatch": "async" },
+        "sessiondidbecomeactive": { "dispatch": "async" },
+        "sessiondidresignactive": { "dispatch": "async" },
+        "accessibilitydisplayoptionsdidchange": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSWorkspace": [
+      "static readonly sharedWorkspace: NSWorkspace;",
+      "openURL(url: string | URL): boolean;",
+      "activateFileViewerSelectingURLs(urls: readonly (string | URL)[]): void;",
+      "iconForFile(fullPath: string): NSImage;",
+      "URLForApplicationWithBundleIdentifier(bundleIdentifier: string): URL | null;",
+      "URLForApplicationToOpenURL(url: string | URL): URL | null;"
+    ]
+  }
+}

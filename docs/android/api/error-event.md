@@ -6,7 +6,7 @@ status: partial
 
 # `ErrorEvent`
 
-**`ErrorEvent`** 表示一次没被捕获的异常。它是 [`application`](application.md) 上 [`error`](application/error-event.md) 事件的事件对象，带着抛出来的值、出错的脚本名和行号。
+**`ErrorEvent`** 表示一次没被捕获的异常。它是 [`application`](application.md) 上 [`error`](application.md) 事件的事件对象，带着抛出来的值、出错的脚本名和行号。
 
 **继承关系**：[`Event`](event.md) → `ErrorEvent`
 
@@ -34,7 +34,7 @@ status: partial
 
 | 对象 | 事件 |
 | --- | --- |
-| [`application`](application.md) | [`error`](application/error-event.md) |
+| [`application`](application.md) | [`error`](application.md) |
 | [`WebSocket`](websocket.md) | [`error`](websocket/error-event.md) |
 
 `application` 的 `error` 可以取消：`cancelable` 是 `true`，调 `preventDefault()` 的效果是运行时不再输出默认的错误日志。`WebSocket` 的 `error` 不能取消，只带 [`message`](error-event/message.md)：`filename` 是空串，`lineno`、`colno` 是 0，`error` 是 `undefined`。
@@ -53,6 +53,6 @@ throw new Error('坏了');
 
 ## 参见
 
-- [`error`](application/error-event.md)
+- [`error`](application.md)
 - [`WebSocket` 的 `error`](websocket/error-event.md)
 - [统一处理错误](../guides/handle-errors.md)

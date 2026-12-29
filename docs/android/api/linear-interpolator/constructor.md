@@ -23,9 +23,7 @@ new LinearInterpolator()
 
 ### 异常
 
-**`TypeError`**
-
-- 传了一个参数，它不是对象、也不是 `null` 或 `undefined`：`Failed to construct 'LinearInterpolator': parameter 1 is not of type 'object'.`
+无。
 
 ## 示例
 

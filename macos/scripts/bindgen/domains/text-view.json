@@ -1,0 +1,56 @@
+{
+  "classes": ["NSText", "NSTextView"],
+  "include": {
+    "NSText": [
+      "string",
+      "isEditable",
+      "isSelectable",
+      "isRichText",
+      "importsGraphics",
+      "drawsBackground",
+      "backgroundColor",
+      "font",
+      "textColor",
+      "alignment",
+      "minSize",
+      "maxSize",
+      "isHorizontallyResizable",
+      "isVerticallyResizable",
+      "selectedRange"
+    ],
+    "NSTextView": [
+      "allowsUndo",
+      "usesFindBar",
+      "isIncrementalSearchingEnabled",
+      "insertionPointColor",
+      "isAutomaticQuoteSubstitutionEnabled",
+      "isAutomaticDashSubstitutionEnabled"
+    ]
+  },
+  "customCtor": {
+    "NSTextView": "NacreTextView_Ctor"
+  },
+  "events": {
+    "NSTextView": {
+      "extends": "NSViewEventMap",
+      "types": {
+        "change": { "dispatch": "async" },
+        "didbeginediting": { "dispatch": "async" },
+        "didendediting": { "dispatch": "async" },
+        "selectionchange": { "dispatch": "async" }
+      }
+    }
+  },
+  "extraDts": {
+    "NSText": [
+      "get selectedRange(): NSRange;",
+      "set selectedRange(value: NSRangeLike);"
+    ],
+    "NSTextView": [
+      "constructor(frame?: CGRectLike);",
+      "readonly textStorage: NSMutableAttributedString | null;",
+      "setSelectedRange(charRange: NSRangeLike): void;",
+      "insertText(string: string | NSAttributedString, options: { replacementRange: NSRangeLike }): void;"
+    ]
+  }
+}

@@ -8,13 +8,13 @@ status: partial
 
 **`KeyStore`** 暴露 Android 系统的 `AndroidKeyStore` 硬件密钥库：在设备安全区（支持 TEE 时自动由硬件保护）里生成、查询和删除不可导出的 AES-GCM 对称密钥，并使用这些密钥对字节数据做认证加解密。
 
-App 里只有一个 `KeyStore`，从 [`application.keyStore`](application/keystore.md) 拿到。它不依赖页面，`main.js` 顶层即可调用；所有操作都在后台线程执行并返回 `Promise`。
+App 里只有一个 `KeyStore`，从 [`application.keyStore`](application.md) 拿到。它不依赖页面，`main.js` 顶层即可调用；所有操作都在后台线程执行并返回 `Promise`。
 
 `KeyStore` 本身不提供键值存储：加密后的 `iv` 与密文可以放进 [`application.storage`](shared-preferences.md) 或 [`application.fileSystem`](file-system.md)，密钥始终留在系统密钥库里不落盘。
 
 ## 构造函数
 
-不能用 `new` 创建：`new KeyStore()` 抛 `TypeError`。唯一的实例从 [`application.keyStore`](application/keystore.md) 拿到。
+不能用 `new` 创建：`new KeyStore()` 抛 `TypeError`。唯一的实例从 [`application.keyStore`](application.md) 拿到。
 
 ## 实例方法
 

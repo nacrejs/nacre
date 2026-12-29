@@ -5,7 +5,7 @@ native: PromiseRejectionEvent
 
 # `PromiseRejectionEvent`
 
-**`PromiseRejectionEvent`** 表示和一次 Promise 拒绝有关的通知：拒绝没有被处理，或者上报之后又被处理了。它是 [`application`](application.md) 上 [`unhandledrejection`](application/unhandledrejection-event.md) 和 [`rejectionhandled`](application/rejectionhandled-event.md) 两个事件的事件对象，带着拒绝的原因和被拒绝的 Promise。
+**`PromiseRejectionEvent`** 表示和一次 Promise 拒绝有关的通知：拒绝没有被处理，或者上报之后又被处理了。它是 [`application`](application.md) 上 [`unhandledrejection`](application.md) 和 [`rejectionhandled`](application.md) 两个事件的事件对象，带着拒绝的原因和被拒绝的 Promise。
 
 **继承关系**：[`Event`](event.md) → `PromiseRejectionEvent`
 
@@ -30,7 +30,7 @@ native: PromiseRejectionEvent
 
 | 对象 | 事件 |
 | --- | --- |
-| [`application`](application.md) | [`unhandledrejection`](application/unhandledrejection-event.md)、[`rejectionhandled`](application/rejectionhandled-event.md) |
+| [`application`](application.md) | [`unhandledrejection`](application.md)、[`rejectionhandled`](application.md) |
 
 `unhandledrejection` 可以取消：`cancelable` 是 `true`，调 `preventDefault()` 的效果是运行时不再输出默认的错误日志。`rejectionhandled` 不能取消。
 
@@ -48,6 +48,6 @@ Promise.reject(new Error('没人接'));
 
 ## 参见
 
-- [`unhandledrejection`](application/unhandledrejection-event.md)
-- [`rejectionhandled`](application/rejectionhandled-event.md)
+- [`unhandledrejection`](application.md)
+- [`rejectionhandled`](application.md)
 - [统一处理错误](../guides/handle-errors.md)

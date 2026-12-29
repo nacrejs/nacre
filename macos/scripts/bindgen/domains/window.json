@@ -1,0 +1,93 @@
+{
+  "classes": ["NSWindow", "NSPanel"],
+  "include": {
+    "NSWindow": [
+      "title",
+      "titleVisibility",
+      "titlebarAppearsTransparent",
+      "toolbarStyle",
+      "isMovableByWindowBackground",
+      "level",
+      "collectionBehavior",
+      "contentView",
+      "styleMask",
+      "frame",
+      "isVisible",
+      "isKeyWindow",
+      "isMainWindow",
+      "isMiniaturized",
+      "isZoomed",
+      "backingScaleFactor",
+      "backgroundColor",
+      "isOpaque",
+      "hasShadow",
+      "acceptsMouseMovedEvents",
+      "minSize",
+      "maxSize",
+      "close",
+      "center",
+      "layoutIfNeeded"
+    ],
+    "NSPanel": [
+      "isFloatingPanel",
+      "becomesKeyOnlyIfNeeded",
+      "worksWhenModal"
+    ]
+  },
+  "customCtor": {
+    "NSWindow": "NacreWindow_Ctor",
+    "NSPanel": "NacrePanel_Ctor"
+  },
+  "events": {
+    "NSWindow": {
+      "typeAlias": "NSWindowEventType",
+      "types": {
+        "windowdidresize": { "dispatch": "async" },
+        "windowdidmove": { "dispatch": "async" },
+        "windowdidbecomekey": { "dispatch": "async" },
+        "windowdidresignkey": { "dispatch": "async" },
+        "windowwillminiaturize": { "dispatch": "async" },
+        "windowdidminiaturize": { "dispatch": "async" },
+        "windowdiddeminiaturize": { "dispatch": "async" },
+        "windowwillenterfullscreen": { "dispatch": "async" },
+        "windowdidenterfullscreen": { "dispatch": "async" },
+        "windowwillexitfullscreen": { "dispatch": "async" },
+        "windowdidexitfullscreen": { "dispatch": "async" },
+        "windowdidchangebackingproperties": { "dispatch": "async" },
+        "windowwillclose": { "dispatch": "async" },
+        "windowshouldclose": { "dispatch": "sync-cancel", "delegate": "windowShouldClose:", "onPrevent": "returnFalse" }
+      }
+    }
+  },
+  "preambleDts": [
+    "type NSModalResponse = 'OK' | 'cancel' | 'continue' | 'stop' | 'abort';"
+  ],
+  "extraDts": {
+    "NSWindow": [
+      "constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });",
+      "readonly firstResponder: NSResponder | null;",
+      "appearance: NSAppearance | null;",
+      "readonly effectiveAppearance: NSAppearance;",
+      "readonly sheets: readonly NSWindow[];",
+      "readonly attachedSheet: NSWindow | null;",
+      "readonly sheetParent: NSWindow | null;",
+      "makeFirstResponder(responder: NSResponder | null): boolean;",
+      "makeKeyAndOrderFront(sender: NSObject | null): void;",
+      "orderFront(sender: NSObject | null): void;",
+      "orderOut(sender: NSObject | null): void;",
+      "miniaturize(sender: NSObject | null): void;",
+      "deminiaturize(sender: NSObject | null): void;",
+      "zoom(sender: NSObject | null): void;",
+      "toggleFullScreen(sender: NSObject | null): void;",
+      "performClose(sender: NSObject | null): void;",
+      "setFrame(frameRect: CGRectLike, options: { display: boolean }): void;",
+      "displayLink(): CADisplayLink;",
+      "animator(): this;",
+      "beginSheet(sheetWindow: NSWindow): Promise<NSModalResponse>;",
+      "endSheet(sheetWindow: NSWindow, options?: { returnCode?: NSModalResponse }): void;"
+    ],
+    "NSPanel": [
+      "constructor(contentRect: CGRectLike, options: { styleMask: readonly NSWindowStyleMask[]; backing: NSBackingStoreType; defer: boolean });"
+    ]
+  }
+}

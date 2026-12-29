@@ -1,5 +1,5 @@
-// Dedicated FileProvider subclass for Nacre runtime sharing and camera capture so it does not
-// collide with any FileProvider registered by the host app or third-party SDKs during Manifest Merger.
+// Dedicated FileProvider subclass for Nacre runtime sharing so it does not collide with host
+// or third-party FileProviders during Android Manifest Merger.
 package nacre.runtime
 
 import android.app.Application

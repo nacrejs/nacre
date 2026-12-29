@@ -57,9 +57,9 @@
 
 | 页面 | 说明 |
 | --- | --- |
-| [显示网页](web-pages.md) | 用 `WebView` 加载和显示网页 |
-| [让网页和 App 互发消息](web-page-messaging.md) | 预加载脚本、网页和 App 之间收发消息 |
-| [管理网页的登录状态](web-login.md) | 存储分区和 cookie |
+| [显示网页](web-pages.md) | 用原生 `WebView` 和 `WebSettings` 加载和显示网页 |
+| [让网页和 App 互发消息](web-page-messaging.md) | 用 `WebMessage` 和 `WebMessagePort` 在网页与 App 之间双向通信 |
+| [管理网页的登录状态](web-login.md) | 用 `CookieManager` 和 `WebStorage` 管理 cookie 与站点存储 |
 
 ## 数据
 

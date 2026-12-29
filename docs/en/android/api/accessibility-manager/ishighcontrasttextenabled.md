@@ -25,18 +25,21 @@ A boolean.
 ## Examples
 
 ```js
-const manager = application.accessibilityManager;
-const caption = new TextView();
-caption.text = 'Night view';
+application.addEventListener('activitycreate', (e) => {
+  const manager = application.accessibilityManager;
+  const caption = new TextView(e.activity);
+  caption.text = 'Night view';
 
-function applyContrast() {
-  const high = 'isHighContrastTextEnabled' in manager && manager.isHighContrastTextEnabled === true;
-  caption.textColor = high ? '#ffffff' : '#ffffffcc';
-  caption.background = high ? new ColorDrawable('#000000') : null;
-}
+  function applyContrast() {
+    const high = 'isHighContrastTextEnabled' in manager && manager.isHighContrastTextEnabled === true;
+    caption.setTextColor(high ? Color.WHITE : Color.argb(0xcc, 0xff, 0xff, 0xff));
+    caption.background = high ? new ColorDrawable(Color.BLACK) : null;
+  }
 
-applyContrast();
-manager.addEventListener('highcontrasttextenabledchange', applyContrast);
+  applyContrast();
+  manager.addEventListener('highcontrasttextenabledchange', applyContrast);
+  e.activity.setContentView(caption);
+});
 ```
 
 **Effect**: Once `caption` is in an activity, when the user turns on high contrast text, the text becomes opaque white on a black background; when they turn it off, it goes back to translucent white text with no background. On Android 11 to 15 it stays translucent white text.

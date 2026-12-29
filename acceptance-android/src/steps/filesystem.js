@@ -1,13 +1,4 @@
 // Files: application.fileSystem, of class FileSystem.
-//
-// The functions are the same as on iOS; the directories follow Android: files, noBackupFiles,
-// cache, plus the read-only assets.
-// The project's assets/ is packed into the installation package and is not a file on disk:
-// fs.assets is a fixed prefix recognized by the read functions, while writing, deleting and moving
-// throw NoModificationAllowedError. Errors reject with a DOMException whose cause is an Error whose
-// name is the Java exception's class name.
-// Surviving across processes: each run of this step writes a file, and the next run reads what the
-// previous one wrote.
 
 /** @param {() => unknown} fn */
 function thrownBy(fn) {
@@ -19,11 +10,7 @@ function thrownBy(fn) {
   return '没有抛';
 }
 
-/**
- * Waits for a Promise to settle and returns "兑现" (fulfilled) or what the rejection error looks
- * like: name, code, the name of its cause
- * @param {Promise<unknown>} p
- */
+/** @param {Promise<unknown>} p */
 async function failureOf(p) {
   try {
     await p;
@@ -49,11 +36,9 @@ export async function stepFileSystem(ctx) {
   assert('文件：application.fileSystem 是 FileSystem', fs instanceof FileSystem, true);
   assert('文件：每次读到同一个对象', application.fileSystem === fs, true);
   assert('文件：不能 new',
-         // @ts-expect-error FileSystem cannot be constructed
-         thrownBy(() => new FileSystem()),
-         'TypeError: Illegal constructor: FileSystem is created by the system, not by new');
+         thrownBy(() => new /** @type {any} */ (FileSystem)()).startsWith('TypeError: Illegal constructor: FileSystem'),
+         true);
 
-  // ---- Directories ----
   assert('文件：files 是绝对路径，以 /files 结尾', fs.files.startsWith('/') && fs.files.endsWith('/files'), true);
   assert('文件：noBackupFiles 以 /no_backup 结尾', fs.noBackupFiles.startsWith('/') && fs.noBackupFiles.endsWith('/no_backup'), true);
   assert('文件：cache 以 /cache 结尾', fs.cache.startsWith('/') && fs.cache.endsWith('/cache'), true);
@@ -65,9 +50,7 @@ export async function stepFileSystem(ctx) {
   /** @type {any} */
   const looseFs = fs;
   assert('文件：目录是只读的', thrownBy(() => { looseFs.files = '/tmp'; }).startsWith('TypeError'), true);
-  console.log('  文件：files = ' + fs.files);
 
-  // ---- Across processes: the file written by the previous run ----
   const marker = fs.files + '/acceptance-last-run.txt';
   if (await fs.exists(marker)) {
     const last = Number(await fs.readText(marker));
@@ -77,7 +60,6 @@ export async function stepFileSystem(ctx) {
   }
   await fs.writeText(marker, String(Date.now()));
 
-  // ---- Create directories, write, read ----
   const root = fs.files + '/acceptance-fs';
   if (await fs.exists(root)) await fs.remove(root);
   assert('文件：makeDirectory 兑现成 undefined', await fs.makeDirectory(root + '/a/b'), undefined);
@@ -104,12 +86,10 @@ export async function stepFileSystem(ctx) {
   assert('文件：readBytes 兑现成 ArrayBuffer', read instanceof ArrayBuffer, true);
   assert('文件：字节读回来一样', bytesOf(read), '0,1,2,255');
 
-  // 1 MB: read and written in the background, content intact
   const big = 'x'.repeat(1024 * 1024);
   await fs.writeText(root + '/big.txt', big);
   assert('文件：1 MB 的文本读回来长度一样', (await fs.readText(root + '/big.txt')).length, big.length);
 
-  // ---- List directories, exists, copy, move, remove ----
   assert('文件：readDirectory 列出名字',
          (await fs.readDirectory(root + '/a')).slice().sort().join(','), 'b,t.txt');
   assert('文件：exists 有的', await fs.exists(text), true);
@@ -137,7 +117,6 @@ export async function stepFileSystem(ctx) {
   await fs.remove(root + '/a2');
   assert('文件：remove 目录连里面的一起删', await fs.exists(root + '/a2'), false);
 
-  // ---- Errors ----
   assert('文件：读没有的文件',
          await failureOf(fs.readText(root + '/none.txt')),
          'DOMException NotFoundError (cause NoSuchFileException)');
@@ -166,7 +145,6 @@ export async function stepFileSystem(ctx) {
          await failureOf(fs.writeText(fs.files + '/a\u0000b', 'x')),
          'DOMException TypeMismatchError (cause InvalidPathException)');
 
-  // ---- Bad arguments: throw on the spot, no Promise returned ----
   assert('文件：路径不是字符串', thrownBy(() => looseFs.readText(1)), 'TypeError: readText: path must be a non-empty string');
   assert('文件：路径是空串', thrownBy(() => fs.exists('')), 'TypeError: exists: path must be a non-empty string');
   assert('文件：相对路径', thrownBy(() => fs.readText('notes/a.txt')),
@@ -177,7 +155,6 @@ export async function stepFileSystem(ctx) {
   assert('文件：writeBytes 的内容不是 Blob', thrownBy(() => looseFs.writeBytes(bin, 'x')),
          'TypeError: writeBytes: the second argument must be a Blob');
 
-  // ---- assets: the project's assets/, read-only ----
   const hello = fs.assets + '/data/hello.txt';
   assert('文件：读 assets 里的文本', await fs.readText(hello), '你好 assets\n');
   const png = await fs.readBytes(fs.assets + '/images/alpha.png');

@@ -29,7 +29,7 @@ Use `'public'` for content that doesn't matter if others see it ("A package arri
 A value in the constructor that isn't one of these three names (including `null`) throws `TypeError`:
 
 ```
-TypeError: Failed to construct 'ANotification': options.visibility has no value "hidden"; expected one of: secret / private / public
+TypeError: Failed to construct 'ANotification': options.visibility: invalid value "hidden"
 ```
 
 ## Examples

@@ -8,21 +8,30 @@
 // "not mine" (null / false / NOT_MINE), and NativeBridge asks the next one.
 package nacre.runtime
 
+import android.app.Activity
 import android.app.Application
 
 // What the runtime provides to domains
 internal class DomainHost(
-    // The App itself (the process-level context: assets, resources, contentResolver, package info).
-    // The runtime lives and dies with the App; activities come and go and there may be several at
-    // once: for activity-level things use the member's own object (target)
     val app: Application,
-    // Settling async calls (callable from any thread; the implementation moves it to the main
-    // thread)
     val settle: Settle,
-    // Where events go out (dispatched on the next turn)
     val emitter: NativeBridge.Emitter,
-    // Called after queuing any JS trimmemory event when the system signals memory pressure
     val onMemoryPressure: () -> Unit = {},
+    val appLifecycle: AppLifecycleService? = null,
+    val biometricManager: Any? = null,
+    val connectivityManager: Any? = null,
+    val storage: StorageBridge? = null,
+    val clipboard: ClipboardBridge? = null,
+    val image: ImageServices? = null,
+    val contentResolver: ContentResolverService? = null,
+    val share: ShareService? = null,
+    val nativeModules: NativeModulesService? = null,
+    val notifications: NotificationServices? = null,
+    val location: LocationServices? = null,
+    val media: MediaServices? = null,
+    val accessibility: AccessibilityServices? = null,
+    val webView: WebViewServices? = null,
+    val lookupActivity: ((Long) -> Activity?)? = null,
 )
 
 internal abstract class Domain(protected val host: DomainHost) {
