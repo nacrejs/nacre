@@ -7,6 +7,7 @@
     "dev": "vitepress dev",
     "dev:ios": "NACRE_SITE=ios vitepress dev",
     "dev:android": "NACRE_SITE=android vitepress dev",
+    "dev:macos": "NACRE_SITE=macos vitepress dev",
     "build": "node build.mjs",
     "preview": "vitepress preview",
     "postinstall": "node patch-vitepress.mjs"
