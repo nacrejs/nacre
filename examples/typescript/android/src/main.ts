@@ -1,10 +1,11 @@
 /// <reference types="@nacrejs/types/android" />
 // TypeScript on Android: typed state, typed view wrappers and literal Android enums checked by tsc.
 import { FILTERS, filterTasks, summaryText, type Filter, type Task } from './model';
-import { ActionButton, Label, Section, TextInput, layoutPage, rounded } from './ui';
+import { ActionButton, Label, Section, TextInput, dp, layoutPage, rounded } from './ui';
 
 application.addEventListener('activitycreate', (e) => {
-  const container = layoutPage(e.activity);
+  const activity = e.activity;
+  const container = layoutPage(activity);
 
   let nextId = 1;
   let filter: Filter = 'all';
@@ -20,50 +21,57 @@ application.addEventListener('activitycreate', (e) => {
     console.log(`added: ${title}`);
     render();
   };
-  const input = TextInput('New task…', 'done', addTask);
-  input.layout = { width: 0, weight: 1, margin: { end: 10 } };
-  const addButton = ActionButton('Add', () => {
+  const input = TextInput(activity, 'New task…', EditorInfo.IME_ACTION_DONE, addTask);
+  const inputLp = new LinearLayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
+  inputLp.rightMargin = dp(activity, 10);
+  inputLp.gravity = Gravity.CENTER_VERTICAL;
+
+  const addButton = ActionButton(activity, 'Add', () => {
     const trimmed = input.text.trim();
     if (trimmed === '') return;
     addTask(trimmed);
     input.text = '';
-    input.blur();
+    input.clearFocus();
+    activity.hideSoftInput(input);
   });
-  const inputRow = new LinearLayout();
-  inputRow.layout = { width: 'matchParent' };
-  inputRow.gravity = ['centerVertical'];
-  inputRow.addView(input);
-  inputRow.addView(addButton);
-  Section(container, '1. New task (typed input)', inputRow);
+  const addLp = new LinearLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+  addLp.gravity = Gravity.CENTER_VERTICAL;
+
+  const inputRow = new LinearLayout(activity);
+  inputRow.orientation = 'horizontal';
+  inputRow.addView(input, inputLp);
+  inputRow.addView(addButton, addLp);
+  Section(activity, container, '1. New task (typed input)', { view: inputRow });
 
   // 2. Typed filter buttons
-  const status = Label('', 14, false, '#6b7280');
-  const filterRow = new LinearLayout();
-  filterRow.layout = { width: 'matchParent' };
+  const status = Label(activity, '', 14, false, 0xff6b7280);
+  const filterRow = new LinearLayout(activity);
+  filterRow.orientation = 'horizontal';
   const filterButtons = new Map<Filter, TextView>();
   FILTERS.forEach((f, idx) => {
-    const btn = ActionButton(f.label, () => {
+    const btn = ActionButton(activity, f.label, () => {
       filter = f.id;
       render();
-    }, '#e5e7eb', '#1b1f2a');
-    btn.layout = { width: 0, weight: 1, margin: idx === 0 ? undefined : { start: 8 } };
+    }, 0xffe5e7eb, 0xff1b1f2a);
+    const lp = new LinearLayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
+    if (idx > 0) lp.leftMargin = dp(activity, 8);
     filterButtons.set(f.id, btn);
-    filterRow.addView(btn);
+    filterRow.addView(btn, lp);
   });
-  Section(container, '2. Filter (Filter union)', filterRow, status);
+  Section(activity, container, '2. Filter (Filter union)', { view: filterRow }, { view: status });
 
   // 3. Task list + clear completed button
-  const listStack = new LinearLayout();
+  const listStack = new LinearLayout(activity);
   listStack.orientation = 'vertical';
-  listStack.layout = { width: 'matchParent' };
-  const clearButton = ActionButton('Clear completed', () => {
+  const clearButton = ActionButton(activity, 'Clear completed', () => {
     for (let i = tasks.length - 1; i >= 0; i--) {
       if (tasks[i].done) tasks.splice(i, 1);
     }
     render();
-  }, '#fee2e2', '#dc2626');
-  clearButton.layout = { width: 'matchParent', margin: { top: 10 } };
-  Section(container, '3. Tasks (tap to toggle)', listStack, clearButton);
+  }, 0xfffee2e2, 0xffdc2626);
+  const clearLp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+  clearLp.topMargin = dp(activity, 10);
+  Section(activity, container, '3. Tasks (tap to toggle)', { view: listStack }, { view: clearButton, layoutParams: clearLp });
 
   function render(): void {
     status.text = summaryText(tasks);
@@ -72,24 +80,34 @@ application.addEventListener('activitycreate', (e) => {
       const btn = filterButtons.get(f.id);
       if (!btn) continue;
       const active = f.id === filter;
-      btn.background = rounded(active ? '#2f6fed' : '#e5e7eb', 8);
-      btn.textColor = active ? '#ffffff' : '#1b1f2a';
+      btn.background = rounded(active ? 0xff2f6fed : 0xffe5e7eb, dp(activity, 8));
+      btn.setTextColor(active ? Color.WHITE : 0xff1b1f2a);
     }
     listStack.removeAllViews();
     const visible = filterTasks(tasks, filter);
     if (visible.length === 0) {
-      listStack.addView(Label('No matching tasks', 15, false, '#9ca3af'));
+      listStack.addView(
+        Label(activity, 'No matching tasks', 15, false, 0xff9ca3af),
+        new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT),
+      );
       return;
     }
     visible.forEach((task, index) => {
-      const row = Label(`${task.done ? '✓' : '○'}  ${task.title}`, 16, false, task.done ? '#6b7280' : '#1b1f2a');
-      Object.assign(row, { paddingTop: 8, paddingBottom: 8, paddingStart: 4, paddingEnd: 4 });
-      if (index > 0) row.layout = { margin: { top: 4 } };
+      const row = Label(
+        activity,
+        `${task.done ? '✓' : '○'}  ${task.title}`,
+        16,
+        false,
+        task.done ? 0xff6b7280 : 0xff1b1f2a,
+      );
+      row.setPadding(dp(activity, 4), dp(activity, 8), dp(activity, 4), dp(activity, 8));
+      const lp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+      if (index > 0) lp.topMargin = dp(activity, 4);
       row.addEventListener('click', () => {
         task.done = !task.done;
         render();
       });
-      listStack.addView(row);
+      listStack.addView(row, lp);
     });
   }
 

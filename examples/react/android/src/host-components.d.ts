@@ -14,21 +14,23 @@ export type ViewChildren = ReactElement | boolean | null | undefined | readonly 
 /** Children of a <textView>: text only. */
 type TextChildren = string | number | boolean | null | undefined | readonly TextChildren[];
 
-/** `layout` is written as a whole `{ width, height, margin, weight, gravity }` (it reads back as a live object). */
 type HostProps<T, Keys extends keyof T, Events, Children = ViewChildren> = Partial<Pick<T, Keys>>
-  & EventProps<T, Events> & RefAttributes<T> & { layout?: ViewLayoutInit | null; children?: Children };
+  & EventProps<T, Events> & RefAttributes<T> & {
+    layoutParams?: LayoutParams | null;
+    padding?: readonly [number, number, number, number];
+    children?: Children;
+  };
 
-type ViewKeys = 'background' | 'alpha' | 'visibility' | 'elevation'
-  | 'paddingTop' | 'paddingBottom' | 'paddingStart' | 'paddingEnd';
+type ViewKeys = 'background' | 'foreground' | 'alpha' | 'visibility' | 'elevation';
 
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      linearLayout: HostProps<LinearLayout, ViewKeys | 'orientation' | 'gravity', ViewEventMap>;
+      linearLayout: HostProps<LinearLayout, ViewKeys | 'orientation', ViewGroupEventMap>;
       textView: HostProps<TextView, ViewKeys | 'textSize' | 'textColor' | 'typeface' | 'gravity' | 'maxLines',
-        ViewEventMap, TextChildren>;
+        TextViewEventMap, TextChildren>;
       editText: HostProps<EditText, ViewKeys | 'text' | 'hint' | 'textSize' | 'textColor' | 'inputType'
-        | 'imeAction' | 'isMultiline' | 'maxLength', EditTextEventMap, never>;
+        | 'imeOptions' | 'maxLength', TextViewEventMap, never> & { singleLine?: boolean };
     }
   }
 }

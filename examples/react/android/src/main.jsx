@@ -12,29 +12,34 @@ const roots = new WeakMap();
 
 application.addEventListener('activitycreate', (e) => {
   const activity = e.activity;
-  // The page scrolls, so nothing is cut off on a small phone. React renders into `root`, a vertical
-  // LinearLayout: each top-level element becomes one of its children
-  const scroller = new ScrollView();
-  scroller.background = new ColorDrawable('#f2f2f7');
-  const root = new LinearLayout();
+  /** @param {number} n */
+  const dp = (n) => Math.round(n * activity.density);
+
+  const scroller = new ScrollView(activity);
+  scroller.background = new ColorDrawable(0xfff2f2f7);
+  const root = new LinearLayout(activity);
   root.orientation = 'vertical';
-  scroller.contentView = root;
-  activity.contentView = scroller;
+  scroller.addView(root, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+  activity.setContentView(scroller);
 
-  // The content fills the window, under the status and navigation bars: pad it by the insets
-  activity.addEventListener('windowinsetschange', () => {
-    const insets = activity.windowInsets;
-    if (insets === null) return;
-    const bars = insets.systemBars;
-    const cutout = insets.displayCutout;
-    const side = Math.max(bars.left, bars.right, cutout.left, cutout.right) + 16;
-    root.paddingStart = side;
-    root.paddingEnd = side;
-    root.paddingTop = Math.max(bars.top, cutout.top) + 16;
-    root.paddingBottom = Math.max(bars.bottom, insets.ime.bottom) + 24;
-  });
+  /** @param {WindowInsets} wi */
+  const applyInsets = (wi) => {
+    const bars = wi.getInsets(WindowInsetsType.systemBars());
+    const cutout = wi.getInsets(WindowInsetsType.displayCutout());
+    const ime = wi.getInsets(WindowInsetsType.ime());
+    const side = Math.max(bars.left, bars.right, cutout.left, cutout.right) + dp(16);
+    root.setPadding(
+      side,
+      Math.max(bars.top, cutout.top) + dp(16),
+      side,
+      Math.max(bars.bottom, ime.bottom) + dp(24),
+    );
+  };
+  scroller.addEventListener('insetschange', (ev) => applyInsets(ev.insets));
+  if (scroller.rootWindowInsets) applyInsets(scroller.rootWindowInsets);
+  scroller.requestApplyInsets();
 
-  render(<App />, root);
+  render(<App density={activity.density} />, root, activity);
   roots.set(activity, root);
   console.log('react example ready');
 });

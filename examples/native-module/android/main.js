@@ -2,13 +2,19 @@
 // Native modules on Android: run `npm run build:module` before `npm start` (see ../README.md).
 // Demonstrates checking module availability, sync calls/throws, async Promises/rejections, and events.
 
-const { status, label, button, show, describe } = layoutPage();
+application.addEventListener('activitycreate', (e) => {
+  const activity = e.activity;
+  /** @param {number} n */
+  const dp = (n) => Math.round(n * activity.density);
+  const { status, label, button, show, describe } = layoutPage(activity, dp);
 
-// 1. Check whether the native module is built into the app before getting it
-if (!application.nativeModules.has('greeter')) {
-  status.text = 'The greeter module is not in this app. Run npm run build:module, then npm start again.';
-  console.warn('the greeter module is missing: run npm run build:module, then npm start again');
-} else {
+  // 1. Check whether the native module is built into the app before getting it
+  if (!application.nativeModules.has('greeter')) {
+    status.text = 'The greeter module is not in this app. Run npm run build:module, then npm start again.';
+    console.warn('the greeter module is missing: run npm run build:module, then npm start again');
+    return;
+  }
+
   const greeter = application.nativeModules.get('greeter');
   status.text = 'Registered modules: ' + application.nativeModules.names.join(', ') +
                 '\nSync: ' + greeter.methods.sync.join(', ') + '\nAsync: ' + greeter.methods.async.join(', ');
@@ -36,7 +42,7 @@ if (!application.nativeModules.has('greeter')) {
   });
 
   // 4. Native events emitted by the module
-  const ticks = label('Ticks: none yet', 17, '#202020');
+  const ticks = label('Ticks: none yet', 17, 0xff202020);
   greeter.addEventListener('tick', (event) => {
     const { count } = /** @type {{ count: number }} */ (event.detail);
     ticks.text = 'Ticks: ' + count;
@@ -48,56 +54,65 @@ if (!application.nativeModules.has('greeter')) {
     toggle.text = ticking ? 'Stop ticking' : 'Start ticking';
     console.log(ticking ? 'ticking started' : 'ticking stopped');
   });
-}
+
+  console.log('native-module example ready');
+});
 
 // ---- Page layout ----
-function layoutPage() {
-  const column = new LinearLayout();
+/** @param {Activity} activity @param {(n: number) => number} dp */
+function layoutPage(activity, dp) {
+  const column = new LinearLayout(activity);
   column.orientation = 'vertical';
-  column.background = new ColorDrawable('#ffffff');
-  column.paddingStart = 20;
-  column.paddingEnd = 20;
+  column.setPadding(dp(20), dp(24), dp(20), dp(24));
 
-  application.addEventListener('activitycreate', (e) => {
-    const activity = e.activity;
-    activity.contentView = column;
-    activity.addEventListener('windowinsetschange', () => {
-      const insets = activity.windowInsets;
-      if (insets === null) return;
-      column.paddingTop = insets.systemBars.top + 24;
-      column.paddingBottom = insets.systemBars.bottom + 24;
-    });
-    if (application.nativeModules.has('greeter')) console.log('native-module example ready');
-  });
+  const scroller = new ScrollView(activity);
+  scroller.background = new ColorDrawable(Color.WHITE);
+  scroller.addView(column, new FrameLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
-  /** @param {string} text @param {number} size @param {string} color */
+  /** @param {WindowInsets} wi */
+  const applyInsets = (wi) => {
+    const bars = wi.getInsets(WindowInsetsType.systemBars());
+    const cutout = wi.getInsets(WindowInsetsType.displayCutout());
+    const side = Math.max(bars.left, bars.right, cutout.left, cutout.right);
+    scroller.setPadding(side, Math.max(bars.top, cutout.top), side, bars.bottom);
+  };
+  scroller.addEventListener('insetschange', (ev) => applyInsets(ev.insets));
+  activity.setContentView(scroller);
+  if (scroller.rootWindowInsets) applyInsets(scroller.rootWindowInsets);
+  scroller.requestApplyInsets();
+
+  const pressedOverlay = new ColorDrawable(0x201a5fb4);
+
+  /** @param {string} text @param {number} size @param {number} color */
   function label(text, size, color) {
-    const view = new TextView();
+    const view = new TextView(activity);
     view.text = text;
-    view.textSize = size;
-    view.textColor = color;
-    view.layout = { width: 'matchParent', margin: { top: 12 } };
-    column.addView(view);
+    view.textSize = dp(size);
+    view.setTextColor(color);
+    const lp = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+    lp.setMargins(0, dp(12), 0, 0);
+    column.addView(view, lp);
     return view;
   }
+
   /** @param {string} title @param {() => void} onClick */
   function button(title, onClick) {
-    const view = new TextView();
+    const view = new TextView(activity);
     view.text = title;
-    view.textSize = 17;
-    view.textColor = '#1a5fb4';
-    view.paddingTop = 10;
-    view.paddingBottom = 10;
-    view.layout = { width: 'matchParent' };
-    view.background = new RippleDrawable('#1a5fb420');
+    view.textSize = dp(17);
+    view.setTextColor(0xff1a5fb4);
+    view.setPadding(0, dp(10), 0, dp(10));
+    view.addEventListener('touchstart', () => { view.foreground = pressedOverlay; });
+    view.addEventListener('touchend', () => { view.foreground = null; });
+    view.addEventListener('touchcancel', () => { view.foreground = null; });
     view.addEventListener('click', onClick);
-    column.addView(view);
+    column.addView(view, new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
     return view;
   }
 
-  label('Native module', 28, '#202020');
-  const status = label('', 14, '#666666');
-  const output = label('Tap a button below.', 17, '#202020');
+  label('Native module', 28, 0xff202020);
+  const status = label('', 14, 0xff666666);
+  const output = label('Tap a button below.', 17, 0xff202020);
   /** @param {string} text */
   const show = (text) => { output.text = text; console.log(text); };
   /** @param {unknown} error */
