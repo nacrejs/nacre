@@ -35,17 +35,24 @@ Creates a new project in `<dir>`, then runs `npm install` in it. `<dir>` must no
 | `--no-install` | Only writes the files, without running `npm install` |
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  nacre create my-app --platform ios --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**Effect**: `my-app/` is created with its dependencies installed, and the terminal shows:
+Because `@nacrejs/*` packages are distributed on GitHub Releases rather than npm, pass `--no-install` and install the `.tgz` packages from the release (`npm install -D ...` also resolves `typescript` from npm via `package.json`).
+
+**Effect**: `my-app/` is created with its dependencies installed; when `nacre create` finishes, the terminal shows:
 
 ```
 Created my-app: iOS app "MyApp", com.example.myapp
-Running npm install...
-…
+
 Next:
-  cd my-app && npm start
+  cd my-app && npm install && npm start
 
 npm start runs nacre run: it builds the app, runs it in the iOS simulator and shows its log here.
 Edit main.js and run it again.
@@ -62,7 +69,7 @@ The new project contains:
 | `icon.png` | The app icon, a 1024×1024-pixel PNG. Replace it with your own image under the same file name |
 | `.gitignore` | Keeps `node_modules/` and the generated `ios/` out of version control |
 
-In `package.json`, `@nacrejs/cli`, `@nacrejs/ios` and `@nacrejs/types` are set to exactly the version of this `@nacrejs/cli`. These packages are always released together at one version, and the command, the runtime and the types of one version are tested together. Upgrade all three together.
+In `package.json`, `@nacrejs/cli`, `@nacrejs/ios` and `@nacrejs/types` are set to exactly the version of this `@nacrejs/cli`. These packages are always released together at one version, and the command, the runtime and the types of one version are tested together. Upgrade all three together by running `npm install -D` with the matching release `.tgz` URLs.
 
 ### Invalid values
 
@@ -109,7 +116,7 @@ Generating ios/ (not generated yet)
 Building for iPhone 17 (iOS 26.0)...
 Booting iPhone 17 (iOS 26.0)...
 Running com.example.myapp on iPhone 17 (iOS 26.0) (Ctrl+C to stop)
-[nacre] Nacre 0.0.4, V8 14.9.207.39 initialized in …
+[nacre] Nacre 0.2.0, V8 14.9.207.39 initialized in …
 [nacre] builtin script ready in … (61 parts)
 [nacre] main.js finished in …
 Hello from Nacre
@@ -192,6 +199,8 @@ Each check is one line: `✓` means it is there; `✗` means it is missing and b
 npx nacre doctor
 ```
 
+Outside a project (when `@nacrejs/cli` is not installed yet), run `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`.
+
 **Effect** (on a Mac with no simulator created yet):
 
 ```
@@ -201,7 +210,7 @@ General
   ✓ Node.js 22.12.0
   ✓ nacre.config.json: iOS app "MyApp"
   ✓ JS entry main.js
-  ✓ @nacrejs/ios 0.0.4
+  ✓ @nacrejs/ios 0.2.0
 
 iOS
   ✓ Apple Silicon Mac

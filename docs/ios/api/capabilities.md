@@ -37,7 +37,7 @@ Nacre 的 API 分成两部分：**核心**和**能力包**。
 **1. 安装这个包。**
 
 ```bash
-npm install @nacrejs/core-location
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-core-location-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，App 里包含定位这项能力。只认项目自己的 `package.json` 里写的包；项目依赖的某个库用到了能力包，不算数，要用就自己装。

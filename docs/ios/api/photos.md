@@ -41,7 +41,7 @@ App 读不到相册里已有的照片。让用户挑照片用选图界面。
 **1. 装包。**
 
 ```bash
-npm install @nacrejs/photos
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-photos-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacrePhotos.framework`。不装的项目，产物里没有它。

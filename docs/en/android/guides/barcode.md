@@ -14,7 +14,13 @@ A few characteristics:
 
 ### 1. Install the package
 
-Install `@nacrejs/android-barcode` in your project and reference its type declarations at the top of your entry file:
+Install `@nacrejs/android-barcode` in your project:
+
+```sh
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-barcode-0.2.0.tgz
+```
+
+Then reference its type declarations at the top of your entry file:
 
 ```js
 /// <reference types="@nacrejs/types/android" />

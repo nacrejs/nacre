@@ -14,7 +14,13 @@
 
 ### 1. 安装包
 
-在项目里安装 `@nacrejs/android-barcode`，然后在入口文件顶部加上类型声明引用：
+在项目里安装 `@nacrejs/android-barcode`：
+
+```sh
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-barcode-0.2.0.tgz
+```
+
+然后在入口文件顶部加上类型声明引用：
 
 ```js
 /// <reference types="@nacrejs/types/android" />

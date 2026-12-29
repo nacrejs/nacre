@@ -24,6 +24,17 @@ nacre create <dir> [--platform macos] [--name <name>] [--id <bundleId>] [--no-in
 | `--id` | `bundleId` (defaults to `com.example.<lowercase>`) |
 | `--no-install` | Write project files without running `npm install` |
 
+Because packages are published on GitHub Releases rather than npm, pass `--no-install` when creating a project and then install the three `.tgz` packages from the release:
+
+```bash
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
+```
+
 ## `nacre run`
 
 ```
@@ -50,4 +61,4 @@ nacre generate [dir] [--no-xcodegen] [--runtime=framework|source] [--runtime-pat
 nacre doctor [dir]
 ```
 
-Verifies Node.js (20+), Apple Silicon (arm64), Xcode (26+), XcodeGen, `nacre.config.json`, the JS entry, and the installed `@nacrejs/macos` package.
+Verifies Node.js (20+), Apple Silicon (arm64), Xcode (26+), XcodeGen, `nacre.config.json`, the JS entry, and the installed `@nacrejs/macos` package. Outside a project directory you can run `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`.

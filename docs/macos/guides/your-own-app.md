@@ -11,15 +11,22 @@
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`。Nacre 生成工程描述，再由它转成 Xcode 工程 |
 | Node | 20 或更新 |
 
-缺了哪样，`npx @nacrejs/cli doctor` 会逐项列出来。
+缺了哪样，`npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` 会逐项列出来。
 
 ## 1. 建项目
 
+因为包发布在 GitHub Releases 而非 npm，这里传 `--no-install` 先生成项目骨架，再从 Release 安装三个 `.tgz` 包：
+
 ```bash
-npx @nacrejs/cli create my-app --platform macos
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**效果**：建出 `my-app/` 目录并装好依赖，终端最后打出下一步提示：
+**效果**：建出 `my-app/` 目录并装好依赖，`nacre create` 写好文件后会提示下一步：
 
 ```
 Next:
@@ -52,7 +59,6 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 ## 2. 跑起来
 
 ```bash
-cd my-app
 npm start
 ```
 

@@ -23,7 +23,7 @@ App 得到的只有两种结果：通过，或者没通过和没通过的原因�
 第一步，在项目里装这个包：
 
 ```bash
-npm install @nacrejs/local-authentication
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-local-authentication-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacreLocalAuthentication.framework`。不装的项目，产物里没有它。

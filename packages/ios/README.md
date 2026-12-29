@@ -4,14 +4,18 @@
 
 Nacre is a JavaScript runtime for iOS apps. Native APIs are exposed to JS, the UI is made of native views, and JS decides everything the app does.
 
-This package is what goes into your project's `ios/` folder: the compiled runtime (`Nacre.xcframework`), the launch shell, and a manifest. It has no commands. The `nacre` command from [`@nacrejs/cli`](https://www.npmjs.com/package/@nacrejs/cli) reads it from `node_modules/@nacrejs/ios` and generates `ios/`.
+This package is what goes into your project's `ios/` folder: the compiled runtime (`Nacre.xcframework`), the launch shell, and a manifest. It has no commands. The `nacre` command from [`@nacrejs/cli`](https://github.com/nacrejs/nacre/tree/main/packages/cli) reads it from `node_modules/@nacrejs/ios` and generates `ios/`.
 
 [Documentation](https://nacrejs.github.io/nacre/) · [中文文档](https://nacrejs.github.io/nacre/zh/)
 
 ## Install
 
 ```bash
-npm install -D @nacrejs/ios @nacrejs/cli @nacrejs/types esbuild typescript
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz \
+  esbuild typescript
 ```
 
 | Package | What it provides |

@@ -37,7 +37,7 @@ Three things, using location as the example.
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/core-location
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-core-location-0.2.0.tgz
 ```
 
 **Effect**: the next time `ios/` is generated, the app includes the location capability. Only packages listed in the project's own `package.json` count; if a library the project depends on uses a capability package, that doesn't count, and you must install it yourself to use it.

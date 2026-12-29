@@ -23,7 +23,7 @@ Capture and live recognition are not in the core; you need to install the `@nacr
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/av-capture
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-av-capture-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an extra `NacreAVCapture.framework`. Projects that do not install it have no such framework in their output.

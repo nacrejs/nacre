@@ -11,19 +11,27 @@
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `brew install xcodegen`。Nacre 生成的是一份工程描述，由它变成 Xcode 工程 |
 | Node | 20 或更新 |
 
-缺了哪样，`npx @nacrejs/cli doctor` 会列出来，并说明怎么装。
+缺了哪样，`npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` 会列出来，并说明怎么装。
 
 ## 1. 建项目
 
 ```bash
-npx @nacrejs/cli create my-app --platform ios
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  nacre create my-app --platform ios --no-install
+cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-ios-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**效果**：建出 `my-app/` 目录，装好依赖，终端最后几行是：
+由于 `@nacrejs/*` 包通过 GitHub Releases 分发而不在 npm 上，这里传 `--no-install` 跳过自动安装，再从 Release 安装对应的 `.tgz` 包（`package.json` 里的 `typescript` 会在执行 `npm install -D …` 时顺带从 npm 装好）。
+
+**效果**：建出 `my-app/` 目录并装好依赖，`nacre create` 结束时输出的提示是：
 
 ```
 Next:
-  cd my-app && npm start
+  cd my-app && npm install && npm start
 
 npm start runs nacre run: it builds the app, runs it in the iOS simulator and shows its log here.
 Edit main.js and run it again.
@@ -60,7 +68,7 @@ npm start
 
 ```
 Running com.example.myapp on iPhone 17 (iOS 26.0) (Ctrl+C to stop)
-[nacre] Nacre 0.0.4, V8 14.9.207.39 initialized in …
+[nacre] Nacre 0.2.0, V8 14.9.207.39 initialized in …
 [nacre] builtin script ready in … (61 parts)
 [nacre] main.js finished in …
 Hello from Nacre
@@ -112,7 +120,7 @@ my-app/
 
 `nacre.config.json` 里写着 App 的名字（`name`）、包名（`bundleId`）和启动屏的底色。显示名、支持的语言、权限文案也写在这里，见[配置 App](project-config.md)。
 
-`package.json` 里 `@nacrejs/cli`、`@nacrejs/ios`、`@nacrejs/types` 是同一个版本号，升级时一起改。
+`package.json` 里 `@nacrejs/cli`、`@nacrejs/ios`、`@nacrejs/types` 是同一个版本号，升级时一起换成新版本的 `.tgz` 地址重新 `npm install -D`。
 
 `icon.png` 是桌面上的 App 图标：一张 1024×1024 像素的 PNG，文件名固定，放在项目根目录。`nacre create` 放了一张默认的，换成自己的图即可。另一种图标文件和各项细节见[配置 App 的「App 图标」](project-config.md#app-图标)。
 
@@ -154,10 +162,10 @@ npm install -D esbuild
 
 有些能力不在核心里，各是一个单独的包，要用就装。全部的包见[核心和能力包](../api/capabilities.md)。下面以 Keychain（`@nacrejs/keychain`）为例；它不需要权限文案，需要的包还要在 `nacre.config.json` 里写一句，见[配置 App](project-config.md)。
 
-装和 `@nacrejs/ios` 同一个版本的（把 `0.0.4` 换成 `package.json` 里 `@nacrejs/ios` 的版本号）。版本对不上时，生成会停下并说明要的是哪个版本：
+装和 `@nacrejs/ios` 同一个版本的（把 `0.2.0` 换成 `package.json` 里 `@nacrejs/ios` 的版本号）。版本对不上时，生成会停下并说明要的是哪个版本：
 
 ```bash
-npm install -D @nacrejs/keychain@0.0.4
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-keychain-0.2.0.tgz
 ```
 
 `main.js` 顶上加一行，让类型进来：

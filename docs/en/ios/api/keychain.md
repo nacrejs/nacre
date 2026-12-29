@@ -23,7 +23,7 @@ Settings and app data don't belong here: settings go in [`application.storage`](
 The keychain is a separate capability package. Install it in your project:
 
 ```bash
-npm install @nacrejs/keychain
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-keychain-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an extra `NacreKeychain.framework`; projects that don't install it have no such framework in their output.

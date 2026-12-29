@@ -38,9 +38,15 @@ application.addEventListener('applicationdidfinishlaunching', () => {
 
 ## CLI 创建与运行
 
+因为包发布在 GitHub Releases 而非 npm，建项目时先传 `--no-install`，再从 Release 安装三个 `.tgz` 包：
+
 ```bash
-npx @nacrejs/cli create my-app --platform macos
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install
 cd my-app
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 npm start
 ```
 

@@ -73,7 +73,7 @@ const push = application.remoteNotifications;
 ## Installing the package and writing the entitlement
 
 ```bash
-npm install @nacrejs/push
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-push-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an extra `NacrePush.framework`, and `application.remoteNotifications` becomes available.
@@ -192,7 +192,7 @@ A silent push:
 Visible pushes arriving and being tapped are reported, like local notifications, by [`UNUserNotificationCenter`](../api/un-user-notification-center.md) from `@nacrejs/user-notifications`. Showing them requires the user to allow this app to send notifications. First install `@nacrejs/user-notifications`:
 
 ```bash
-npm install @nacrejs/user-notifications
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-user-notifications-0.2.0.tgz
 ```
 
 **Effect**: The project embeds an extra `NacreUserNotifications.framework`, and `UNUserNotificationCenter` becomes available.

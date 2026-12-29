@@ -41,7 +41,7 @@ The photo library isn't in the core; it is only available after you install the 
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/photos
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-photos-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an additional `NacrePhotos.framework`. Projects that don't install it don't have it in their build output.

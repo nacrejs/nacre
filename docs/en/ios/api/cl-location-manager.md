@@ -28,7 +28,7 @@ Location isn't in the core; it's available only after you install the `@nacrejs/
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/core-location
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-core-location-0.2.0.tgz
 ```
 
 **Effect**: the next time `ios/` is generated, the project embeds one more framework, `NacreCoreLocation.framework`. Projects that don't install it don't have it in their build output.

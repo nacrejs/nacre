@@ -9,7 +9,9 @@ This package has types only, no runtime code. The runtime puts its APIs on `glob
 ## Install
 
 ```bash
-npm install -D @nacrejs/types typescript
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz \
+  typescript
 ```
 
 Add one line at the top of the entry file:

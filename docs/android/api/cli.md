@@ -25,7 +25,7 @@ type: concept
 nacre create <目录> [--platform ios|android] [--name <名字>] [--id <包名>] [--no-install]
 ```
 
-在 `<目录>` 里建一个新项目，然后在里面跑 `npm install`。`<目录>` 必须是不存在的，或者是空的（只有 `.git` 也算空）；写 `.` 是当前目录。
+在 `<目录>` 里建一个新项目，然后在里面跑 `npm install`（除非传了 `--no-install`）。`<目录>` 必须是不存在的，或者是空的（只有 `.git` 也算空）；写 `.` 是当前目录。
 
 | 选项 | 含义 |
 | --- | --- |
@@ -34,8 +34,15 @@ nacre create <目录> [--platform ios|android] [--name <名字>] [--id <包名>]
 | `--id` | 包名（`applicationId`）。默认是 `com.example.` 加上小写的名字：`com.example.myshop` |
 | `--no-install` | 只写文件，不跑 `npm install` |
 
+因为包发布在 GitHub Releases 而非 npm，这里传 `--no-install` 先生成项目骨架，再从 Release 安装三个 `.tgz` 包：
+
 ```bash
-npx @nacrejs/cli create shop --platform android
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create shop --platform android --no-install
+cd shop
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
 **效果**：建出 `shop/`，装好依赖，终端里打出：
@@ -62,7 +69,7 @@ Edit main.js and run it again.
 | `icon-foreground.png` | App 图标的前景，一张 432×432 像素的 PNG。换成自己的图，文件名不变 |
 | `.gitignore` | 不提交 `node_modules/` 和生成的 `android/` |
 
-`package.json` 里的 `@nacrejs/cli`、`@nacrejs/android`、`@nacrejs/types` 写的是和这个 `@nacrejs/cli` 完全相同的版本号。这几个包总是同一个版本一起发布，同一个版本的命令、运行时和类型是一起测过的。升级时三个一起改。
+`package.json` 里的 `@nacrejs/cli`、`@nacrejs/android`、`@nacrejs/types` 写的是和这个 `@nacrejs/cli` 完全相同的版本号。这几个包总是同一个版本一起发布，同一个版本的命令、运行时和类型是一起测过的。升级时三个一起换成对应版本的 Release `.tgz` 包。
 
 ### 写错时
 
@@ -195,7 +202,7 @@ Next: nacre run, or ./gradlew assembleDebug in android
 nacre doctor [目录] [--runtime=source]
 ```
 
-检查编译和运行这个项目要的东西：Node、项目的配置和 JS 入口、装上的 `@nacrejs/android`、JDK、Android SDK 和里面的 SDK Platform、`adb`、能运行 App 的设备和 AVD。目录里没有 `nacre.config.json` 时，两个平台要的东西都检查。
+检查编译和运行这个项目要的东西：Node、项目的配置和 JS 入口、装上的 `@nacrejs/android`、JDK、Android SDK 和里面的 SDK Platform、`adb`、能运行 App 的设备和 AVD。目录里没有 `nacre.config.json` 时，两个平台要的东西都检查；在项目目录外可以直接运行 `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor`。
 
 每一项一行：`✓` 是齐了，`✗` 是缺了、编译或运行会失败，下面缩进的几行是怎么补；`!` 是值得知道、但不影响运行的，比如连着一台不能运行 App 的设备。有 `✗` 时退出码是 1。
 
@@ -212,7 +219,7 @@ General
   ✓ Node.js 22.12.0
   ✓ nacre.config.json: Android app "Shop"
   ✓ JS entry main.js
-  ✓ @nacrejs/android 0.0.4
+  ✓ @nacrejs/android 0.2.0
 
 Android
   ✓ JDK 21.0.13.1 (JAVA_HOME)

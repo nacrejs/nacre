@@ -31,7 +31,7 @@ status: partial
 通讯录选择器是一个单独的能力包。在项目里装它：
 
 ```bash
-npm install @nacrejs/contacts
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-contacts-0.2.0.tgz
 ```
 
 **效果**：下次生成 `ios/` 时，工程里多嵌一个 `NacreContacts.framework`；不装的项目，产物里没有它。

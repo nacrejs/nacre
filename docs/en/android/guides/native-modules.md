@@ -33,7 +33,7 @@ A project that uses this package runs `npm install` and regenerates `android/`, 
 In the package directory create `library/`, holding a Gradle project with a single library. Compiling needs the runtime's classes, which are in the `@nacrejs/android` package, so install it as a development dependency first:
 
 ```bash
-npm install -D @nacrejs/android
+npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz
 ```
 
 Copy `gradlew`, `gradlew.bat` and the `gradle/` directory from `node_modules/@nacrejs/android/template/` into `library/`, so the Gradle version is the same as the generated app project. The JDK and Android SDK needed to build the library are the same as for building an app; see [Building an Android app](your-own-app.md#what-you-need).
@@ -118,7 +118,7 @@ android {
 
 dependencies {
     // Use the runtime's classes at compile time; the library does not carry the runtime: the app brings it
-    compileOnly("nacre:runtime:0.0.3")
+    compileOnly("nacre:runtime:0.2.0")
     // The third-party SDK (imaginary)
     implementation("com.example.risksdk:risksdk:2.1.0")
 }
@@ -373,7 +373,7 @@ After you change the Kotlin code, run it again.
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.0.3" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "dependency": "com.example:risk:1.0.0",
   "maven": "maven"
 }
@@ -448,7 +448,7 @@ In `package.json`, use `exports` to point to the entry, and `files` to list the 
   },
   "files": ["index.js", "index.d.ts", "nacre-android.json", "maven"],
   "peerDependencies": { "@nacrejs/types": "*" },
-  "devDependencies": { "@nacrejs/android": "0.0.3" }
+  "devDependencies": { "@nacrejs/android": "0.2.0" }
 }
 ```
 
@@ -504,7 +504,7 @@ When the SDK's integration documentation says "add the following repository to t
   ```json
   {
     "capability": "risk",
-    "requires": { "runtimeVersion": "0.0.3" },
+    "requires": { "runtimeVersion": "0.2.0" },
     "dependency": "com.example:risk:1.0.0",
     "maven": "maven",
     "repositories": ["https://maven.example.com/releases"]

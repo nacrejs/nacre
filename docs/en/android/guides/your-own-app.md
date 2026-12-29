@@ -12,15 +12,22 @@ Build an Android app that uses Nacre from scratch: one command creates the proje
 | Android SDK | Install platform-tools and Android SDK Platform 37 (you can install them in the SDK Manager of Android Studio, or on the command line with `sdkmanager "platform-tools" "platforms;android-37.0"`), and set the environment variable `ANDROID_HOME` to the SDK directory |
 | Phone or emulator | An arm64 phone running Android 11 or later, with "USB debugging" turned on in developer options, connected to the computer with a cable; or an arm64 emulator (it runs on a Mac with Apple silicon), created in the Device Manager of Android Studio |
 
-If anything is missing, `npx @nacrejs/cli doctor` lists it and says how to install it.
+If anything is missing, `npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre doctor` lists it and says how to install it.
 
 ## 1. Create the project
 
+Because packages are published on GitHub Releases rather than npm, pass `--no-install` to scaffold the project first and then install the three `.tgz` packages from the release:
+
 ```bash
-npx @nacrejs/cli create shop --platform android
+npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create shop --platform android --no-install
+cd shop
+npm install -D \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz \
+  https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz
 ```
 
-**Effect**: the `shop/` directory is created and its dependencies are installed. The last lines in the terminal are:
+**Effect**: the `shop/` directory is created and its dependencies are installed. After writing the files, `nacre create` prints the next step:
 
 ```
 Next:
@@ -52,7 +59,6 @@ application.addEventListener('activitycreate', (e) => {
 ## 2. Run it
 
 ```bash
-cd shop
 npm start
 ```
 
@@ -118,7 +124,7 @@ shop/
 
 `nacre.config.json` holds the platform (`platform`), the app's name (`name`), the package name (`applicationId`, which Android uses to tell apps apart), the icon's background color and the launch screen's background color. The display name, languages and permissions go here too; see [Configuring the app](project-config.md).
 
-In `package.json`, `@nacrejs/cli`, `@nacrejs/android` and `@nacrejs/types` have the same version number; upgrade them together.
+In `package.json`, `@nacrejs/cli`, `@nacrejs/android` and `@nacrejs/types` have the same version number; when upgrading, replace all three Release `.tgz` packages together.
 
 The images all go in the project root, with fixed file names and size requirements; see [Configuring the app](project-config.md). `nacre create` puts a default `icon-foreground.png` there; replace it with your own image. Without it the app still runs, and the home screen shows the system's default icon.
 

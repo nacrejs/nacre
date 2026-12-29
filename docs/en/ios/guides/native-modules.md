@@ -283,7 +283,7 @@ Put the resulting `RiskModule.xcframework` in the package's root directory.
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework"
 }
 ```
@@ -390,7 +390,7 @@ When the SDK is a dynamic `.xcframework`, the app must contain it: your module l
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework",
   "vendoredFrameworks": ["vendor/RiskSDK.xcframework"]
 }
@@ -419,7 +419,7 @@ What needs declaring is the kind an SDK's integration guide lists under "add the
 ```json
 {
   "capability": "risk",
-  "requires": { "runtimeVersion": "0.1.0" },
+  "requires": { "runtimeVersion": "0.2.0" },
   "xcframework": "RiskModule.xcframework",
   "systemFrameworks": ["CoreTelephony.framework", "libz.tbd"]
 }

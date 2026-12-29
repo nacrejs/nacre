@@ -32,7 +32,7 @@ This package needs no usage description: registering for pushes shows no prompt.
 **1. Install the package.**
 
 ```bash
-npm install @nacrejs/push
+npm install https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-push-0.2.0.tgz
 ```
 
 **Effect**: The next time `ios/` is generated, the project embeds an extra `NacrePush.framework`. Projects that don't install it have no such framework in their output.
