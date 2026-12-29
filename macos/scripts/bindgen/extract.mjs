@@ -309,7 +309,7 @@ function enumDeclText(node) {
   return head + ' ' + tail;
 }
 
-function describeEnum(node) {
+export function describeEnum(node) {
   const underlying = node.fixedUnderlyingType ? node.fixedUnderlyingType.qualType : null;
   const unsigned = /unsigned/.test((node.fixedUnderlyingType || {}).desugaredQualType || underlying || '');
   const env = new Map();
