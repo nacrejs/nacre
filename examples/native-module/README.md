@@ -30,6 +30,15 @@ npm run build:module   # builds greeter/GreeterModule.xcframework
 npm start              # nacre run
 ```
 
+**macOS** (Apple Silicon Mac, Xcode 26 or later, XcodeGen):
+
+```bash
+cd macos
+npm install
+npm run build:module   # builds greeter/GreeterModule.xcframework
+npm start              # nacre run
+```
+
 **Android** (a JDK, 17 or later, and `ANDROID_HOME` pointing at the Android SDK):
 
 ```bash
@@ -43,16 +52,15 @@ If you start the app without building the module, it says so on screen instead o
 
 ## What is in `greeter/`
 
-iOS:
+iOS and macOS:
 
 ```
 greeter/
 ├─ package.json
-├─ nacre-ios.json          the manifest: the framework the app embeds
+├─ nacre-ios.json / nacre-macos.json   the manifest: the framework the app embeds
 ├─ Sources/GreeterModule.swift
 ├─ project.yml             the framework's Xcode project, for XcodeGen
-└─ build.sh                builds GreeterModule.xcframework for devices and the simulator,
-                           against Nacre.xcframework from the app's node_modules/@nacrejs/ios
+└─ build.sh                builds GreeterModule.xcframework against Nacre.xcframework from @nacrejs/ios or @nacrejs/macos
 ```
 
 Android:

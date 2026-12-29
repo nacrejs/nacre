@@ -2,6 +2,17 @@
 
 Nacre macOS 运行时在宿主 App 启动后运行 V8，并通过 AppKit 原生类将窗口、视图、布局、控件与菜单能力直接暴露给 JavaScript。详细成员签名与事件列表见 [API 参考](../api/README.md)。
 
+## 专题指南
+
+- [建一个自己的 App](your-own-app.md) · 从创建项目到首次编译运行
+- [配置 App：图标、语言与权限](project-config.md) · `nacre.config.json`、图标、多语言与 entitlements
+- [生命周期、窗口与状态栏](app-lifecycle-and-windows.md) · 启动时机、`NSWindow` / `NSPanel`、`NSStatusBar`、退出控制
+- [视图、布局与列表](views-layout-and-lists.md) · `NSView`、Auto Layout、`NSSplitView`、`NSTableView`、`NSOutlineView`
+- [控件、输入、面板与拖放](input-dragging-and-menus.md) · 按钮与编辑器、`NSMenu`、文件面板、`NSPasteboard`、拖放接收
+- [显示网页与双向通信](web-pages.md) · 纯原生 `WKWebView`、脚本注入、Cookie 与导航拦截
+- [动画、图层与帧同步](animation-and-graphics.md) · `NSAnimationContext`、`CALayer`、`CAAnimation`、`CADisplayLink`
+- [写自己的 macOS 原生模块](native-modules.md) · Swift `NacreModule` 编译与集成
+
 ## 启动时机与窗口创建
 
 1. Swift 宿主入口绑定 `NSApplication.shared.delegate` 并调用 `NSApplication.shared.run()`。

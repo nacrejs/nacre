@@ -38,7 +38,8 @@ function copyDir(from, to) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b);
+    if (entry.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(a), b);
+    else if (entry.isDirectory()) copyDir(a, b);
     else fs.copyFileSync(a, b);
   }
 }

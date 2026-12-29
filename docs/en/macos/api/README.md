@@ -6,10 +6,11 @@ Nacre macOS exposes shared Web standards alongside the AppKit, Foundation, Quart
 
 | Name | Description |
 | --- | --- |
-| `application` / `Application` | App singleton exposing `info`, `bundleIdentifier`, `version`, `build`, `isActive`, `layoutDirection`, `activationPolicy`, `terminatesAfterLastWindowClosed`, `mainMenu`, `appearance`, `effectiveAppearance`, `windows`, `keyWindow`, `mainWindow`, `fileSystem`, `storage`, `activate()`, `hide()`, `unhide()`, `terminate()`, `openURL(url)`, and `nativeModules`. |
+| `application` / `Application` | App singleton exposing `info`, `bundleIdentifier`, `version`, `build`, `isActive`, `layoutDirection`, `activationPolicy`, `terminatesAfterLastWindowClosed`, `mainMenu`, `appearance`, `effectiveAppearance`, `windows`, `keyWindow`, `mainWindow`, `fileSystem`, `storage`, `activate()`, `hide()`, `unhide()`, `terminate()`, `openURL(url)`, and `nativeModules`; see [`application`](application.md). |
 | `application` events | `applicationdidfinishlaunching`, `applicationshouldterminate` (cancelable via `preventDefault()`), `applicationshouldhandlereopen` (cancelable via `preventDefault()`, `ApplicationReopenEvent`), `openurl` (`OpenURLEvent`), `effectiveappearancechange`, `beforeterminate`, `active`, `inactive`, `localechange`, `error`, `unhandledrejection`, `rejectionhandled`. |
 | `FileSystem` | `documents`, `caches`, `applicationSupport`, `temporary`, and `assets` directory constants plus async file operations. |
 | `NSError` | System error object (not constructible with `new`) carrying `name`, `domain`, and `code`. |
+| Tools & Extensions | [CLI reference](cli.md) · [Native modules (`nativeModules`)](native-modules.md) · [`WKWebView` & WebKit](wk-web-view.md) |
 
 ## Native Classes
 

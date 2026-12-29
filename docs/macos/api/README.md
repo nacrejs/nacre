@@ -6,10 +6,11 @@ Nacre macOS 暴露核心 Web 标准以及以下 AppKit / Foundation / QuartzCore
 
 | 名称 | 说明 |
 | --- | --- |
-| `application` / `Application` | App 单例，提供 `info`、`bundleIdentifier`、`version`、`build`、`isActive`、`layoutDirection`、`activationPolicy`、`terminatesAfterLastWindowClosed`、`mainMenu`、`appearance`、`effectiveAppearance`、`windows`、`keyWindow`、`mainWindow`、`fileSystem`、`storage`、`activate()`、`hide()`、`unhide()`、`terminate()`、`openURL(url)` 与 `nativeModules`。 |
+| `application` / `Application` | App 单例，提供 `info`、`bundleIdentifier`、`version`、`build`、`isActive`、`layoutDirection`、`activationPolicy`、`terminatesAfterLastWindowClosed`、`mainMenu`、`appearance`、`effectiveAppearance`、`windows`、`keyWindow`、`mainWindow`、`fileSystem`、`storage`、`activate()`、`hide()`、`unhide()`、`terminate()`、`openURL(url)` 与 `nativeModules`；详见 [`application`](application.md)。 |
 | `application` 事件 | `applicationdidfinishlaunching`、`applicationshouldterminate`（可 `preventDefault()`）、`applicationshouldhandlereopen`（可 `preventDefault()`，事件类 `ApplicationReopenEvent`）、`openurl`（事件类 `OpenURLEvent`）、`effectiveappearancechange`、`beforeterminate`、`active`、`inactive`、`localechange`、`error`、`unhandledrejection`、`rejectionhandled`。 |
 | `FileSystem` | `documents`、`caches`、`applicationSupport`、`temporary`、`assets` 目录常量及异步文件读写 API。 |
 | `NSError` | 系统错误对象（不可直接 `new`），包含 `name`、`domain`、`code`。 |
+| 工具与扩展 | [CLI 参考](cli.md) · [原生模块接口 (`nativeModules`)](native-modules.md) · [`WKWebView` 与 WebKit](wk-web-view.md) |
 
 ## 原生类清单
 

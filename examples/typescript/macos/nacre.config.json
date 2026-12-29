@@ -1,0 +1,6 @@
+{
+  "platform": "macos",
+  "name": "NacreTypeScript",
+  "bundleId": "com.example.typescriptmacos",
+  "entry": "dist/main.js"
+}

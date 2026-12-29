@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreLayout",
+  "bundleId": "com.example.layoutmacos"
+}

@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreNativeModule",
+  "bundleId": "com.example.nativemodulemacos"
+}

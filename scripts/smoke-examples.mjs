@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { checkPackage, copyExample, findExamples, publishOrder } from './release.mjs';
 
 const SCOPE = '@nacrejs/';
-const PLATFORMS = ['ios', 'android'];
+const PLATFORMS = ['ios', 'android', 'macos'];
 const INSTALLED_SECTIONS = ['dependencies', 'devDependencies', 'optionalDependencies'];
 const ALL_SECTIONS = [...INSTALLED_SECTIONS, 'peerDependencies'];
 /** The example's own build steps, run in this order before nacre run when it has them */
@@ -48,7 +48,7 @@ export function parseArgs(argv) {
     const name = at < 0 ? arg : arg.slice(0, at);
     const value = at < 0 ? null : arg.slice(at + 1);
     if (name === '--platform') {
-      if (!PLATFORMS.includes(value)) throw new Error('--platform must be ios or android');
+      if (!PLATFORMS.includes(value)) throw new Error('--platform must be ios, android, or macos');
       options.platforms = [value];
       platformGiven = true;
     } else if (name === '--only') {
@@ -263,7 +263,7 @@ function uninstall(example, target) {
   try {
     if (example.platform === 'ios') {
       execFileSync('xcrun', ['simctl', 'uninstall', target || 'booted', config.bundleId], quiet);
-    } else {
+    } else if (example.platform === 'android') {
       const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
       const adb = sdk ? path.join(sdk, 'platform-tools', 'adb') : 'adb';
       execFileSync(adb, [...(target ? ['-s', target] : []), 'uninstall', config.applicationId], quiet);
@@ -318,7 +318,7 @@ async function main(argv) {
     examples = selectExamples(findExamples(root), options);
   } catch (error) {
     console.error('smoke-examples: ' + error.message);
-    console.error('usage: smoke-examples.mjs [--platform=ios|android] [--only=topic,…] [--target=…] [--timeout=seconds] [--keep]');
+    console.error('usage: smoke-examples.mjs [--platform=ios|android|macos] [--only=topic,…] [--target=…] [--timeout=seconds] [--keep]');
     process.exit(1);
   }
   if (examples.length === 0) {

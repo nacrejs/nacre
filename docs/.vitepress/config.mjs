@@ -77,6 +77,8 @@ const GROUP_EN = {
   '文字、图片、外观': 'Text, images, and appearance',
   '触摸和输入': 'Touch and input',
   '动画': 'Animation',
+  '窗口与生命周期': 'Windows and lifecycle',
+  '控件、输入与拖放': 'Controls, input, and drag-and-drop',
   '无障碍': 'Accessibility',
   '数据': 'Data',
   'Web 标准': 'Web standards',
@@ -1022,8 +1024,57 @@ function androidSidebar(lang) {
 function macosSidebar(lang) {
   const { api, guide, group, link } = helpers(lang, 'macos/');
   return {
-    [`${link}guides/`]: [{ text: group('开始'), items: [guide('总览', '')] }],
-    [`${link}api/`]: [{ text: group('开始'), items: [api('总览', '')] }],
+    [`${link}guides/`]: [
+      {
+        text: group('开始'),
+        items: [
+          guide('总览', ''),
+          guide('建一个自己的 App', 'your-own-app'),
+          guide('配置 App：图标、语言与权限', 'project-config'),
+        ],
+      },
+      {
+        text: group('窗口与生命周期'),
+        items: [guide('生命周期、窗口与状态栏', 'app-lifecycle-and-windows')],
+      },
+      {
+        text: group('视图和布局'),
+        items: [guide('视图、布局与列表', 'views-layout-and-lists')],
+      },
+      {
+        text: group('控件、输入与拖放'),
+        items: [guide('控件、输入、面板与拖放', 'input-dragging-and-menus')],
+      },
+      {
+        text: group('网页'),
+        items: [guide('显示网页与双向通信', 'web-pages')],
+      },
+      {
+        text: group('图层和动画'),
+        items: [guide('动画、图层与帧同步', 'animation-and-graphics')],
+      },
+      {
+        text: group('原生模块'),
+        items: [guide('写自己的 macOS 原生模块', 'native-modules')],
+      },
+    ],
+    [`${link}api/`]: [
+      {
+        text: group('开始'),
+        items: [
+          api('总览', ''),
+          api('CLI 参考', 'cli'),
+        ],
+      },
+      {
+        text: group('App 和事件'),
+        items: [
+          api('Application / application', 'application'),
+          api('WKWebView 与 WebKit 相关类', 'wk-web-view'),
+          api('nativeModules（原生模块接口）', 'native-modules'),
+        ],
+      },
+    ],
   };
 }
 

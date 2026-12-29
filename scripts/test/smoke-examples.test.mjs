@@ -16,8 +16,8 @@ import {
 
 // ---- Arguments ----
 
-test('args: by default every example on both platforms, ten minutes each, temporary files removed', () => {
-  assert.deepEqual(parseArgs([]), { platforms: ['ios', 'android'], only: [], target: null, timeout: 600, keep: false });
+test('args: by default every example on all platforms, ten minutes each, temporary files removed', () => {
+  assert.deepEqual(parseArgs([]), { platforms: ['ios', 'android', 'macos'], only: [], target: null, timeout: 600, keep: false });
 });
 
 test('args: one platform, some topics, a target, a timeout, keep', () => {
@@ -28,7 +28,7 @@ test('args: one platform, some topics, a target, a timeout, keep', () => {
 });
 
 for (const [args, message] of [
-  [['--platform=web'], /--platform must be ios or android/],
+  [['--platform=web'], /--platform must be ios, android, or macos/],
   [['--timeout=abc'], /--timeout must be a number of seconds/],
   [['--timeout=0'], /--timeout must be a number of seconds/],
   [['--only='], /--only needs at least one topic/],

@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreImage",
+  "bundleId": "com.example.imagemacos"
+}

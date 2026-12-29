@@ -1,0 +1,6 @@
+{
+  "platform": "macos",
+  "name": "NacreReact",
+  "bundleId": "com.example.reactmacos",
+  "entry": "dist/main.js"
+}

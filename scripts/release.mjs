@@ -318,7 +318,7 @@ export function checkAndroidModules(root, version) {
 // which runs there, leaves them out.
 
 const EXAMPLES_DIR = 'examples';
-const PLATFORMS = ['ios', 'android'];
+const PLATFORMS = ['ios', 'android', 'macos'];
 const DEPENDENCY_SECTIONS = ['dependencies', 'devDependencies', 'peerDependencies'];
 
 /** A path relative to the repository, with forward slashes */

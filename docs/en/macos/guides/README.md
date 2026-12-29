@@ -2,6 +2,17 @@
 
 The Nacre macOS runtime initializes V8 inside the host app startup and exposes AppKit native classes for windows, views, Auto Layout, controls, and menus directly to JavaScript. See the [API reference](../api/README.md) for the list of exposed classes, members, and events.
 
+## Guides
+
+- [Build Your Own App](your-own-app.md) · Scaffolding, building, and launching a macOS project
+- [Configuring the App: Icon, Languages, and Entitlements](project-config.md) · `nacre.config.json`, icons, localization, and entitlements
+- [Lifecycle, Windows, and Status Bar](app-lifecycle-and-windows.md) · Launch hooks, `NSWindow` / `NSPanel`, `NSStatusBar`, and close guards
+- [Views, Layout, and Lists](views-layout-and-lists.md) · `NSView`, Auto Layout, `NSSplitView`, `NSTableView`, and `NSOutlineView`
+- [Controls, Input, File Panels, and Drag & Drop](input-dragging-and-menus.md) · Controls, `NSTextView`, menus, file panels, pasteboard, and dragging
+- [Web Pages and Two-Way Messaging](web-pages.md) · Pure-native `WKWebView`, user scripts, cookies, and navigation guards
+- [Animation, Layers, and Display Link](animation-and-graphics.md) · `NSAnimationContext`, `CALayer`, `CAAnimation`, and `CADisplayLink`
+- [Writing a macOS Native Module](native-modules.md) · Building and calling a Swift `NacreModule`
+
 ## Launch Lifecycle and Window Creation
 
 1. The Swift host binds `NSApplication.shared.delegate` and starts `NSApplication.shared.run()`.

@@ -1,0 +1,17 @@
+{
+  "name": "nacre-example-touch-animation-macos",
+  "version": "0.0.0",
+  "private": true,
+  "description": "macOS gestures, animations, requestAnimationFrame, and NSView drag-and-drop",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "start": "nacre run"
+  },
+  "devDependencies": {
+    "@nacrejs/cli": "0.1.0-rc.3",
+    "@nacrejs/macos": "0.1.0-rc.3",
+    "@nacrejs/types": "0.1.0-rc.3",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

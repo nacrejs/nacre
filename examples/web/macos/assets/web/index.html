@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nacre macOS WebView</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --card: #f5f5f7; --fg: #1d1d1f; --muted: #6e6e73; --accent: #0071e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1e; --card: #2c2c2e; --fg: #f5f5f7; --muted: #98989f; --accent: #0a84ff; }
+  }
+  body { margin: 20px; font: 14px/1.5 -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+  section { background: var(--card); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  button {
+    font: inherit; color: #fff; background: var(--accent); border: 0; border-radius: 6px;
+    padding: 6px 12px; margin-right: 8px; cursor: pointer;
+  }
+  code, output { font: 12px ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+  <h2>WKWebView inside AppKit</h2>
+  <p>Origin: <code id="origin"></code></p>
+
+  <section>
+    <strong>1. Page → App (WKScriptMessageHandler)</strong><br><br>
+    <button id="ping">Send message to App</button>
+    <output id="from-app">Waiting for native note…</output>
+  </section>
+
+  <section>
+    <strong>2. Navigation guard (beforenavigate)</strong><br><br>
+    <a href="https://blocked.invalid/">Try blocked navigation (prevented in App)</a>
+  </section>
+
+  <section>
+    <strong>3. Shared cookies</strong><br><br>
+    <button id="refresh-cookie">Read document.cookie</button>
+    <output id="cookies"></output>
+  </section>
+
+  <script>
+    document.getElementById('origin').textContent = location.origin;
+    document.getElementById('ping').addEventListener('click', () => {
+      window.nacreApp.post({ action: 'hello', sentAt: new Date().toLocaleTimeString() });
+    });
+    document.getElementById('refresh-cookie').addEventListener('click', () => {
+      document.getElementById('cookies').textContent = document.cookie || '(none)';
+    });
+    window.onNativeNote = (text) => {
+      document.getElementById('from-app').textContent = text;
+    };
+  </script>
+</body>
+</html>

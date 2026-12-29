@@ -1,0 +1,5 @@
+{
+  "platform": "macos",
+  "name": "NacreHello",
+  "bundleId": "com.example.hellomacos"
+}
