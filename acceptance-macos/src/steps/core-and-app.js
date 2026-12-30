@@ -13,6 +13,23 @@ export async function stepCoreAndApp() {
 
   // Top-level Web standards
   assert('URL parses https://nacrejs.dev/a/../b', new URL('https://nacrejs.dev/a/../b').pathname, '/b');
+  {
+    const u = new URL('https://nacrejs.dev/init?page=2#sec');
+    u.pathname = '/orders?draft#part';
+    assert('URL.pathname encodes ? and #', u.pathname, '/orders%3Fdraft%23part');
+    assert('URL.pathname keeps search intact', u.search, '?page=2');
+    assert('URL.pathname keeps hash intact', u.hash, '#sec');
+    u.port = '99999';
+    assert('URL invalid port ignored', u.port, '');
+    u.password = 'secret';
+    assert('URL password without username', u.href, 'https://:secret@nacrejs.dev/orders%3Fdraft%23part?page=2#sec');
+    assert('URL mailto opaque href', new URL('mailto:user@example.com').href, 'mailto:user@example.com');
+    assert('URL IDN punycode hostname', new URL('https://bücher.example/a').hostname, 'xn--bcher-kva.example');
+    const h = new Headers({ a: '1', b: '2', c: '3' });
+    /** @type {string[]} */ const seen = [];
+    h.forEach((v, k) => { seen.push(k + '=' + v); if (k === 'a') h.delete('b'); });
+    assert('Headers.forEach tolerates mid-iteration delete', seen.join(','), 'a=1,c=3');
+  }
   const encoded = new TextEncoder().encode('Nacre');
   assert('TextDecoder decodes UTF-8', new TextDecoder().decode(encoded), 'Nacre');
   const blob = new Blob(['hello ', 'macos'], { type: 'text/plain' });

@@ -7,36 +7,21 @@
 
   const { define, native } = ctx;
 
-  const kReparse = Symbol('url.reparse');
+  const kSetPart = Symbol('url.setPart');
 
   // ---------- URL ----------
   //
-  // Parsing is native (native.parseURL), and each platform brings its own parser. Where that parser
-  // differs from the WHATWG URL standard (iOS uses NSURLComponents, which follows RFC 3986), the
-  // native side makes up for it: lowercasing the host, removing default ports, normalizing dot
-  // segments. What cannot be made up for (IDN to punycode on iOS) is documented.
-  //
-  // Having no base is not laziness: we do not load JS over HTTP and there is no location, so
-  // relative URLs have nothing to resolve against, and inventing a base would only make the errors
-  // harder to spot.
-
-  // Normalization (lowercasing, default ports, dot segments) is all done in the native layer; this
-  // only decodes. There are two reasons for moving it down: native standardizedURL is faster than a
-  // loop written in JS, and more correct - a hand-written version easily collapses '//double' into
-  // '/double'.
+  // Parsing, normalization, serialization, and component setters all run natively in core/url/
+  // via ada (the WHATWG URL standard implementation). This keeps URL identical across platforms
+  // and avoids reconstructing full URL strings in JS on component writes.
   function parseURLParts(input, base) {
     const json = native.parseURL(String(input), base === undefined ? '' : String(base));
     return json === undefined ? null : JSON.parse(json);
   }
 
-  function serializeURL(p) {
-    let out = p.protocol + '//';
-    if (p.username) {
-      out += p.username;
-      if (p.password) out += ':' + p.password;
-      out += '@';
-    }
-    return out + p.host + p.pathname + p.search + p.hash;
+  function mutateURLPart(href, part, value) {
+    const json = native.setURLPart(href, part, String(value));
+    return json === undefined ? null : JSON.parse(json);
   }
 
   const kParts = Symbol('url.parts');
@@ -56,13 +41,14 @@
       this[kParts] = p;
       this[kParams] = null;   // created on first use, then bound to search in both directions
     }
-    // Changing any part rebuilds and reparses the whole thing, so normalization stays consistent
-    [kReparse](patch) {
-      const p = Object.assign({}, this[kParts], patch);
-      const reparsed = parseURLParts(serializeURL(p));
-      if (reparsed !== null) this[kParts] = reparsed;
+    [kSetPart](part, value, syncSearch = false) {
+      const next = mutateURLPart(this[kParts].href, part, value);
+      if (next !== null) {
+        this[kParts] = next;
+        if (syncSearch && this[kParams]) syncParams(this[kParams], next.search);
+      }
     }
-    get href() { return serializeURL(this[kParts]); }
+    get href() { return this[kParts].href; }
     set href(v) {
       const p = parseURLParts(v);
       if (p === null) throw new TypeError('Invalid URL: ' + JSON.stringify(String(v)));
@@ -71,37 +57,21 @@
     }
     get origin() { return this[kParts].origin; }
     get protocol() { return this[kParts].protocol; }
-    set protocol(v) {
-      const t = String(v);
-      this[kReparse]({ protocol: t.endsWith(':') ? t : t + ':' });
-    }
+    set protocol(v) { this[kSetPart]('protocol', v, true); }
     get username() { return this[kParts].username; }
-    set username(v) { this[kReparse]({ username: String(v) }); }
+    set username(v) { this[kSetPart]('username', v); }
     get password() { return this[kParts].password; }
-    set password(v) { this[kReparse]({ password: String(v) }); }
+    set password(v) { this[kSetPart]('password', v); }
     get host() { return this[kParts].host; }
-    set host(v) { this[kReparse]({ host: String(v) }); }
+    set host(v) { this[kSetPart]('host', v); }
     get hostname() { return this[kParts].hostname; }
-    set hostname(v) {
-      const p = this[kParts];
-      this[kReparse]({ host: p.port ? String(v) + ':' + p.port : String(v) });
-    }
+    set hostname(v) { this[kSetPart]('hostname', v); }
     get port() { return this[kParts].port; }
-    set port(v) {
-      const t = String(v);
-      this[kReparse]({ host: t ? this[kParts].hostname + ':' + t : this[kParts].hostname });
-    }
+    set port(v) { this[kSetPart]('port', v); }
     get pathname() { return this[kParts].pathname; }
-    set pathname(v) {
-      const t = String(v);
-      this[kReparse]({ pathname: t.startsWith('/') ? t : '/' + t });
-    }
+    set pathname(v) { this[kSetPart]('pathname', v); }
     get search() { return this[kParts].search; }
-    set search(v) {
-      const t = String(v);
-      this[kParts].search = t === '' || t === '?' ? '' : (t.startsWith('?') ? t : '?' + t);
-      if (this[kParams]) syncParams(this[kParams], this[kParts].search);
-    }
+    set search(v) { this[kSetPart]('search', v, true); }
     get searchParams() {
       if (!this[kParams]) {
         this[kParams] = new URLSearchParams(this[kParts].search);
@@ -110,10 +80,7 @@
       return this[kParams];
     }
     get hash() { return this[kParts].hash; }
-    set hash(v) {
-      const t = String(v);
-      this[kParts].hash = t === '' || t === '#' ? '' : (t.startsWith('#') ? t : '#' + t);
-    }
+    set hash(v) { this[kSetPart]('hash', v); }
     toString() { return this.href; }
     toJSON() { return this.href; }
     // Parsing that does not throw, saving a try/catch. A later WHATWG addition, very handy
@@ -173,7 +140,8 @@
     const url = params[kOwnerURL];
     if (!url) return;
     const text = params.toString();
-    url[kParts].search = text === '' ? '' : '?' + text;
+    const next = mutateURLPart(url[kParts].href, 'search', text === '' ? '' : '?' + text);
+    if (next !== null) url[kParts] = next;
   }
   function syncParams(params, search) {
     params[kPairs] = parsePairs(search);
@@ -339,7 +307,8 @@
     *entries() {
       for (const k of Array.from(this[kHeaderMap].keys()).sort()) {
         const list = this[kHeaderMap].get(k);
-        if (k === 'set-cookie') { for (const v of list) yield [k, v]; }
+        if (!list) continue;
+        if (k === 'set-cookie') { for (const v of list.slice()) yield [k, v]; }
         else yield [k, list.join(', ')];
       }
     }

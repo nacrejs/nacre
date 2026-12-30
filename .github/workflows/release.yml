@@ -191,6 +191,8 @@ jobs:
           key: macos-v8-${{ hashFiles('macos/scripts/fetch-v8.sh') }}
       - name: Fetch macOS V8
         run: bash macos/scripts/fetch-v8.sh
+      - name: Fetch Ada URL parser
+        run: bash scripts/fetch-ada.sh
       - name: Build the iOS runtime and capability packages from source
         run: bash ios/scripts/build-xcframework.sh
       - name: Build the macOS runtime from source

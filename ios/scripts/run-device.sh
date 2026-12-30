@@ -47,6 +47,7 @@ command -v xcodegen >/dev/null || { echo "Install XcodeGen first: brew install x
 DEVICE=$(node ios/scripts/device.mjs pick)
 
 bash ios/scripts/fetch-v8.sh
+bash scripts/fetch-ada.sh
 if [ "$RUNTIME" = "source" ]; then
   (cd ios && xcodegen generate --quiet)
 elif [ ! -d packages/ios/Nacre.xcframework ]; then

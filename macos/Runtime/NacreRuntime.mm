@@ -358,9 +358,6 @@ nacre::NativeObjectRef CreateBlob(
       return CreateBlob(parts, type, error);
     });
   };
-  host.parse_url = [](const std::string& url, const std::string& base) {
-    return ParseURL(url, base);
-  };
   host.fill_random = [](void* bytes, size_t length) { return FillRandom(bytes, length); };
   host.crypto_op = [weakSelf](nacre::CryptoRequest request, int callId) {
     NacreRuntime* strongSelf = weakSelf;

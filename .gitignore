@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+core/Vendor/
 # Member pages of the Android Build class, not build output
 !docs/android/api/build/
 !docs/en/android/api/build/

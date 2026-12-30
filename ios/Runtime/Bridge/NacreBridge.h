@@ -705,9 +705,4 @@ void InstallOpenURLForwarding(void);
 bool FileSystemCallAsync(id object, const std::string& name, const std::string& argsJSON,
                          const std::vector<void*>& argPtrs, NacreAsyncDone done);
 
-// ---- URL ----
-// Normalization is done entirely in the native layer (NSURLComponents + standardizedURL); the JS
-// side only decodes.
-std::string ParseURL(const std::string& text, const std::string& base);
-
 }  // namespace nacre_bridge

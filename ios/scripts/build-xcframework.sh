@@ -46,6 +46,7 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
 fi
 
 bash ios/scripts/fetch-v8.sh
+bash scripts/fetch-ada.sh
 (cd ios && xcodegen generate --quiet)
 
 
