@@ -40,21 +40,9 @@ void AppendField(const char* name, std::string_view value, std::string* out) {
   AppendJsonString(value, out);
 }
 
-}  // namespace
-
-std::string ParseUrlParts(const std::string& url, const std::string& base) {
-  ada::result<ada::url_aggregator> parsed = base.empty()
-      ? ada::parse<ada::url_aggregator>(url)
-      : [&] {
-          ada::result<ada::url_aggregator> base_url = ada::parse<ada::url_aggregator>(base);
-          if (!base_url) return base_url;
-          const ada::url_aggregator& b = *base_url;
-          return ada::parse<ada::url_aggregator>(url, &b);
-        }();
-  if (!parsed) return std::string();
-
-  const ada::url_aggregator& u = *parsed;
+std::string SerializeUrlParts(const ada::url_aggregator& u) {
   std::string out = "{";
+  AppendField("href", u.get_href(), &out);
   AppendField("protocol", u.get_protocol(), &out);
   AppendField("username", u.get_username(), &out);
   AppendField("password", u.get_password(), &out);
@@ -67,6 +55,52 @@ std::string ParseUrlParts(const std::string& url, const std::string& base) {
   AppendField("origin", u.get_origin(), &out);
   out.push_back('}');
   return out;
+}
+
+}  // namespace
+
+std::string ParseUrlParts(const std::string& url, const std::string& base) {
+  ada::result<ada::url_aggregator> parsed = base.empty()
+      ? ada::parse<ada::url_aggregator>(url)
+      : [&] {
+          ada::result<ada::url_aggregator> base_url = ada::parse<ada::url_aggregator>(base);
+          if (!base_url) return base_url;
+          const ada::url_aggregator& b = *base_url;
+          return ada::parse<ada::url_aggregator>(url, &b);
+        }();
+  if (!parsed) return std::string();
+  return SerializeUrlParts(*parsed);
+}
+
+std::string SetUrlPart(const std::string& href, const std::string& part,
+                       const std::string& value) {
+  ada::result<ada::url_aggregator> parsed = ada::parse<ada::url_aggregator>(href);
+  if (!parsed) return std::string();
+  ada::url_aggregator& u = *parsed;
+  if (part == "href") {
+    if (!u.set_href(value)) return std::string();
+  } else if (part == "protocol") {
+    if (!u.set_protocol(value)) return std::string();
+  } else if (part == "username") {
+    if (!u.set_username(value)) return std::string();
+  } else if (part == "password") {
+    if (!u.set_password(value)) return std::string();
+  } else if (part == "host") {
+    if (!u.set_host(value)) return std::string();
+  } else if (part == "hostname") {
+    if (!u.set_hostname(value)) return std::string();
+  } else if (part == "port") {
+    if (!u.set_port(value)) return std::string();
+  } else if (part == "pathname") {
+    if (!u.set_pathname(value)) return std::string();
+  } else if (part == "search") {
+    u.set_search(value);
+  } else if (part == "hash") {
+    u.set_hash(value);
+  } else {
+    return std::string();
+  }
+  return SerializeUrlParts(u);
 }
 
 }  // namespace nacre

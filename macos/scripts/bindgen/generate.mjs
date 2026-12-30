@@ -378,8 +378,8 @@ export function decideOwnership(cls, m, shape, objectAt, returnsObject, env) {
   const where = '-[' + cls.name + ' ' + m.selector + ']';
   const override = ((env.overrides.methods || {})[cls.name] || {})[m.selector];
   if (override) {
-    if (!['set', 'add', 'remove', 'none'].includes(override.owns)) {
-      throw new Error(where + ': owns in the overrides must be set / add / remove / none');
+    if (!['set', 'add', 'remove', 'clear', 'none'].includes(override.owns)) {
+      throw new Error(where + ': owns in the overrides must be set / add / remove / clear / none');
     }
     if (override.owns === 'none' && !override.why) {
       throw new Error(where + ': the overrides say not to record ownership (owns: none), so they must give the reason in why');
@@ -764,6 +764,7 @@ function methodOf(m) {
     const value = refs[own.index];
     lines.push(invoke + ';');
     if (own.owns === 'set') lines.push('own(this, ' + keyOf(own.base, refs.filter((r, i) => i !== own.index)) + ', ' + value + ');');
+    else if (own.owns === 'clear') lines.push("own(this, '" + own.group + "', null);");
     else lines.push((own.owns === 'add' ? 'ownOne' : 'disown') + "(this, '" + own.group + "', " + value + ');');
   } else {
     lines.push((m.returns ? 'return ' : '') + invoke + ';');

@@ -19,6 +19,7 @@ done
 [ -d "macos/Vendor/v8/lib/macosx" ] || { echo "Missing macos/Vendor/v8/lib/macosx"; exit 1; }
 command -v xcodegen >/dev/null || { echo "xcodegen is required"; exit 1; }
 
+bash scripts/fetch-ada.sh
 (cd macos && xcodegen generate --quiet)
 bash macos/scripts/build-js.sh "$PROJECT"
 

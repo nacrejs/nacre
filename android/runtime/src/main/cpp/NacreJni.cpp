@@ -32,7 +32,6 @@
 #include "NacreMediaHelpers.h"
 #include "NacreAccessibilityHelpers.h"
 #include "NacreWebViewHelpers.h"
-#include "UrlParts.h"
 
 namespace {
 
@@ -326,9 +325,6 @@ Java_nacre_runtime_NacreRuntime_nativeCreate(JNIEnv* env, jclass, jobject self, 
 
   nacre::EngineHost host;
   host.log = WriteLog;
-  host.parse_url = [](const std::string& url, const std::string& base) {
-    return nacre::ParseUrlParts(url, base);
-  };
   // The system's random source (bionic's arc4random draws from the kernel's getrandom):
   // cryptographically strong, never fails
   host.fill_random = [](void* bytes, size_t length) {

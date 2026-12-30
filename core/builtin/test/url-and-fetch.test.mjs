@@ -19,11 +19,42 @@ function loadBuiltins({ fetchTransport } = {}) {
     setHandleSymbol() {},
     setSubscribeSymbol() {},
     setErrorFactory() {},
-    parseURL(input) {
+    parseURL(input, base) {
       try {
-        const u = new URL(input);
+        const u = base ? new URL(input, base) : new URL(input);
         return JSON.stringify({
           href: u.href,
+          origin: u.origin,
+          protocol: u.protocol,
+          username: u.username,
+          password: u.password,
+          host: u.host,
+          hostname: u.hostname,
+          port: u.port,
+          pathname: u.pathname,
+          search: u.search,
+          hash: u.hash,
+        });
+      } catch {
+        return undefined;
+      }
+    },
+    setURLPart(href, part, value) {
+      try {
+        const u = new URL(href);
+        if (part === 'protocol') u.protocol = value;
+        else if (part === 'username') u.username = value;
+        else if (part === 'password') u.password = value;
+        else if (part === 'host') u.host = value;
+        else if (part === 'hostname') u.hostname = value;
+        else if (part === 'port') u.port = value;
+        else if (part === 'pathname') u.pathname = value;
+        else if (part === 'search') u.search = value;
+        else if (part === 'hash') u.hash = value;
+        else return undefined;
+        return JSON.stringify({
+          href: u.href,
+          origin: u.origin,
           protocol: u.protocol,
           username: u.username,
           password: u.password,
@@ -239,4 +270,100 @@ test('fetch removes abort listeners after bodyless responses, rejections, text()
   await assert.rejects(() => readPromise, { name: 'AbortError' });
   void rejectInFlight;
   void pendingReads;
+});
+
+test('URL.pathname encodes ? and # without corrupting search or hash', () => {
+  const { context } = loadBuiltins();
+  const { URL } = context;
+
+  const u = new URL('https://example.com/initial?page=2#sec');
+  u.pathname = '/orders?draft#part';
+  assert.equal(u.pathname, '/orders%3Fdraft%23part');
+  assert.equal(u.search, '?page=2');
+  assert.equal(u.searchParams.get('page'), '2');
+  assert.equal(u.hash, '#sec');
+  assert.equal(u.href, 'https://example.com/orders%3Fdraft%23part?page=2#sec');
+
+  const u2 = new URL('https://example.com/a?x=1');
+  u2.pathname = 'items?foo=1&bar=2#frag';
+  assert.equal(u2.pathname, '/items%3Ffoo=1&bar=2%23frag');
+  assert.equal(u2.search, '?x=1');
+  assert.equal(u2.searchParams.get('x'), '1');
+
+  const u3 = new URL('https://example.com/base');
+  u3.username = 'user:pass@host/x?y#z';
+  u3.password = 'p@s?/#';
+  assert.equal(u3.hostname, 'example.com');
+  assert.equal(u3.pathname, '/base');
+  assert.equal(u3.search, '');
+  assert.equal(u3.hash, '');
+});
+
+test('Headers.prototype.forEach and entries tolerate deletion during iteration', () => {
+  const { context } = loadBuiltins();
+  const { Headers } = context;
+
+  const h = new Headers({ a: '1', b: '2', c: '3' });
+  const visited = [];
+  h.forEach((value, name, self) => {
+    visited.push([name, value]);
+    if (name === 'a') self.delete('b');
+  });
+  assert.deepEqual(visited, [
+    ['a', '1'],
+    ['c', '3'],
+  ]);
+
+  const h2 = new Headers([
+    ['a', '1'],
+    ['set-cookie', 'x=1'],
+    ['z', '9'],
+  ]);
+  const entries = [];
+  for (const [name, value] of h2.entries()) {
+    entries.push([name, value]);
+    if (name === 'a') h2.delete('set-cookie');
+  }
+  assert.deepEqual(entries, [
+    ['a', '1'],
+    ['z', '9'],
+  ]);
+});
+
+test('URL delegates WHATWG parsing and component setters directly without JS serialization drift', () => {
+  const { context } = loadBuiltins();
+  const { URL } = context;
+
+  // Non-special / opaque-path URLs must not gain a bogus //
+  const mail = new URL('mailto:user@example.com');
+  assert.equal(mail.href, 'mailto:user@example.com');
+  assert.equal(mail.pathname, 'user@example.com');
+
+  const data = new URL('data:text/plain,hello');
+  assert.equal(data.href, 'data:text/plain,hello');
+
+  // IDN hostnames normalize to punycode via Ada
+  const idn = new URL('https://bücher.example/a');
+  assert.equal(idn.hostname, 'xn--bcher-kva.example');
+  assert.equal(idn.href, 'https://xn--bcher-kva.example/a');
+
+  // Invalid component mutations leave the URL unchanged instead of corrupting parts
+  const u = new URL('https://example.com:8443/path?k=1#h');
+  u.port = '99999';
+  assert.equal(u.port, '8443');
+  u.protocol = '123';
+  assert.equal(u.protocol, 'https:');
+  u.host = '';
+  assert.equal(u.host, 'example.com:8443');
+
+  // Password without username & bidirectional searchParams sync
+  const auth = new URL('https://example.com/a');
+  auth.password = 'secret';
+  assert.equal(auth.href, 'https://:secret@example.com/a');
+  auth.searchParams.append('q', 'one two');
+  assert.equal(auth.search, '?q=one+two');
+  assert.equal(auth.href, 'https://:secret@example.com/a?q=one+two');
+  auth.search = '?x=9';
+  assert.equal(auth.searchParams.get('x'), '9');
+  assert.equal(auth.searchParams.get('q'), null);
 });

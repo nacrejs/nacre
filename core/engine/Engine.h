@@ -207,12 +207,6 @@ struct EngineHost {
   // was cancelled): the host drops the data and stops anything not yet downloaded
   std::function<void(int request_id)> fetch_release;
 
-  // Parses a URL. An empty base means no base: we have no location, so a relative URL has nothing
-  // to resolve against, and this case returns a parse failure rather than inventing one.
-  // Returns JSON of the parts on success, an empty string on failure.
-  std::function<std::string(const std::string& url, const std::string& base)>
-      parse_url;
-
   // Fills a region of memory with cryptographically strong random bytes. Returns false on failure.
   // The random source is a system capability, so it belongs to the host; the engine only points
   // it at the typed array's bytes

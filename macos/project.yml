@@ -28,6 +28,12 @@ targets:
           - "NativeObjectRef.h"
           - "NativeBinding.h"
         headerVisibility: project
+      - path: ../core/url
+        headerVisibility: project
+      - path: ../core/Vendor/ada/ada.h
+        headerVisibility: project
+      - path: ../core/Vendor/ada/ada.cpp
+        compilerFlags: "-w"
       - path: Runtime/Nacre.h
         headerVisibility: public
       - path: Runtime/NacreRuntime.h
@@ -63,13 +69,13 @@ targets:
         MARKETING_VERSION: "0.2.0"
         CURRENT_PROJECT_VERSION: "1"
         NACRE_VERSION: "0.2.0"
-        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", 'NACRE_VERSION=\"$(NACRE_VERSION)\"']
+        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", 'NACRE_VERSION=\"$(NACRE_VERSION)\"', "ADA_INCLUDE_URL_PATTERN=0"]
         SWIFT_VERSION: "5.0"
         SWIFT_INSTALL_OBJC_HEADER: NO
         CLANG_CXX_LANGUAGE_STANDARD: c++20
         CLANG_CXX_LIBRARY: libc++
         OTHER_CPLUSPLUSFLAGS: ["$(inherited)", "-fno-rtti"]
-        HEADER_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/Vendor/v8/include", "$(SRCROOT)/../core/engine"]
+        HEADER_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/Vendor/v8/include", "$(SRCROOT)/../core/engine", "$(SRCROOT)/../core/url", "$(SRCROOT)/../core/Vendor/ada"]
         LIBRARY_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/Vendor/v8/lib/$(PLATFORM_NAME)"]
         OTHER_LDFLAGS:
           - "$(inherited)"

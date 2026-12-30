@@ -10,7 +10,7 @@ get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../.." AB
 set(CORE_ENGINE "${REPO_ROOT}/core/engine")
 set(CORE_URL "${REPO_ROOT}/core/url")
 set(V8_DIR "${REPO_ROOT}/android/Vendor/v8")
-set(ADA_DIR "${REPO_ROOT}/android/Vendor/ada")
+set(ADA_DIR "${REPO_ROOT}/core/Vendor/ada")
 set(V8_LIB "${V8_DIR}/lib/${ANDROID_ABI}/libv8_monolith.a")
 
 if(NOT EXISTS "${V8_LIB}")
@@ -18,7 +18,7 @@ if(NOT EXISTS "${V8_LIB}")
 endif()
 
 if(NOT EXISTS "${ADA_DIR}/ada.cpp")
-  message(FATAL_ERROR "${ADA_DIR}/ada.cpp not found; run android/scripts/fetch-ada.sh first")
+  message(FATAL_ERROR "${ADA_DIR}/ada.cpp not found; run scripts/fetch-ada.sh first")
 endif()
 
 add_library(v8_monolith STATIC IMPORTED)

@@ -70,6 +70,7 @@ static void StatusBarNSStatusBar_removeStatusItem(nacre::NativeCall& call, void*
   if (!call.AsNative(0, "NSStatusItem", false, "removeStatusItem", &a0_ptr)) return;
   NSStatusItem* a0 = (__bridge NSStatusItem*)a0_ptr;
   [o removeStatusItem:a0];
+  call.Disown("statusItems", call.Arg(0));
   call.ReturnUndefined();
 }
 

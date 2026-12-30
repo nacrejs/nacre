@@ -24,6 +24,7 @@
 #include <utility>
 #include <vector>
 
+#include "UrlParts.h"
 #include "WebGlobals.h"
 
 namespace nacre {
@@ -1441,14 +1442,28 @@ struct Engine::Impl {
     self->host.crypto_op(std::move(request), call_id);
   }
 
-  // URL parsing. A string goes in, JSON of the parts comes out; returns null when it cannot parse.
+  // URL parsing and component setters (WHATWG URL via core/url + ada).
   static void NativeParseURL(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Isolate* isolate = info.GetIsolate();
-    Impl* self = From(isolate);
-    if (!self->host.parse_url || info.Length() < 2) return;
-    const std::string json = self->host.parse_url(SafeToString(isolate, info[0]),
+    if (info.Length() < 2) return;
+    const std::string json = nacre::ParseUrlParts(SafeToString(isolate, info[0]),
                                                   SafeToString(isolate, info[1]));
     if (json.empty()) return;  // The JS side receives undefined and treats it as a parse failure
+    v8::Local<v8::String> text;
+    if (!NativeText(isolate, json, &text)) {
+      isolate->ThrowException(v8::Exception::RangeError(V8Str(isolate, kTextTooLong)));
+      return;
+    }
+    info.GetReturnValue().Set(text);
+  }
+
+  static void NativeSetURLPart(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    v8::Isolate* isolate = info.GetIsolate();
+    if (info.Length() < 3) return;
+    const std::string json = nacre::SetUrlPart(SafeToString(isolate, info[0]),
+                                               SafeToString(isolate, info[1]),
+                                               SafeToString(isolate, info[2]));
+    if (json.empty()) return;
     v8::Local<v8::String> text;
     if (!NativeText(isolate, json, &text)) {
       isolate->ThrowException(v8::Exception::RangeError(V8Str(isolate, kTextTooLong)));
@@ -1706,6 +1721,7 @@ struct Engine::Impl {
         {"classCall", NativeClassCall},
         {"classCallValue", NativeClassCallValue},
         {"parseURL", NativeParseURL},
+        {"setURLPart", NativeSetURLPart},
         {"readObjectAsync", NativeReadObjectAsync},
         {"createBlob", NativeCreateBlob},
         {"fetchStart", NativeFetchStart},

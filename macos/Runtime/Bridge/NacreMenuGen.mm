@@ -119,6 +119,7 @@ static void MenuNSMenu_removeAllItems(nacre::NativeCall& call, void*) {
   if (!raw) { call.ThrowTypeError(call.IsInstance() ? "removeAllItems: no native object is attached" : "removeAllItems: Illegal invocation"); return; }
   NSMenu* o = (__bridge NSMenu*)raw;
   [o removeAllItems];
+  call.Own("item", {nullptr});
   call.ReturnUndefined();
 }
 

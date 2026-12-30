@@ -549,9 +549,6 @@ nacre::NativeObjectRef CreateBlob(
         return CreateBlob(parts, type, error);
       });
     };
-    host.parse_url = [](const std::string& url, const std::string& base) {
-      return ParseURL(url, base);
-    };
     host.fill_random = [](void* bytes, size_t length) { return FillRandom(bytes, length); };
     // crypto.subtle: run on a background queue (PBKDF2 with many iterations takes a while), settle
     // on the main thread. The result is copied into memory V8 takes over

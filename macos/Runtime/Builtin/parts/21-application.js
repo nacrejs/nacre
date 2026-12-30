@@ -31,8 +31,16 @@
     return JSON.parse(native.environmentJSON());
   }
 
+  function rootPlatformSingletons() {
+    const sharedApp = globalThis.NSApplication ? globalThis.NSApplication.sharedApplication : null;
+    if (sharedApp) own(application, 'nsApplication', sharedApp);
+    const statusBar = globalThis.NSStatusBar ? globalThis.NSStatusBar.systemStatusBar : null;
+    if (statusBar) own(application, 'statusBar', statusBar);
+    return sharedApp;
+  }
+
   function nsApp() {
-    return globalThis.NSApplication ? globalThis.NSApplication.sharedApplication : null;
+    return rootPlatformSingletons();
   }
 
   class Application extends EventTarget {
@@ -137,6 +145,7 @@
   allowConstruct = true;
   const application = new Application();
   allowConstruct = false;
+  rootPlatformSingletons();
 
   internalEventHandlers.set('@shouldterminate', function () {
     const event = new Event('applicationshouldterminate', { cancelable: true });

@@ -11,6 +11,7 @@ trap 'rm -rf "$BUILD"; [ "$FINISHED" = 1 ] || exit 1' EXIT
 [ -d "macos/Vendor/v8/lib/macosx" ] || { echo "Missing macos/Vendor/v8/lib/macosx"; exit 1; }
 command -v xcodegen >/dev/null || { echo "Install XcodeGen first: brew install xcodegen"; exit 1; }
 
+bash scripts/fetch-ada.sh
 (cd macos && xcodegen generate --quiet)
 
 scheme="Nacre"

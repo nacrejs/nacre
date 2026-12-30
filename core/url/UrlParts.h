@@ -1,22 +1,25 @@
-// URL parsing: splits a URL into its parts per the web standard (WHATWG URL), using ada
-// underneath.
+// URL parsing and component mutation per WHATWG URL, backed by ada.
 //
-// Only Android compiles this directory for now (android/runtime/src/main/cpp/CMakeLists.txt);
-// the iOS project doesn't include it and iOS still uses NSURLComponents. Whether both platforms
-// should use it is an open question. ada itself isn't in the repository; it is downloaded by
-// android/scripts/fetch-ada.sh.
+// Shared across iOS, macOS, and Android; ada itself is downloaded by scripts/fetch-ada.sh into
+// core/Vendor/ada/.
 #pragma once
 
 #include <string>
 
 namespace nacre {
 
-// Parses url. An empty base means no base: we have no location, so a relative URL has nothing to
-// resolve against, and this case returns a parse failure.
+// Parses url against an optional base. An empty base means no base: we have no location, so a
+// relative URL has nothing to resolve against, and this case returns a parse failure.
 //
-// On success returns JSON of the parts, with the same fields as iOS's ParseURL (core's 22-url.js
-// reads them): protocol, username, password, hostname, host, port, pathname, search, hash, origin.
+// On success returns JSON containing:
+//   href, protocol, username, password, hostname, host, port, pathname, search, hash, origin.
 // Returns an empty string on failure.
 std::string ParseUrlParts(const std::string& url, const std::string& base);
+
+// Applies a WHATWG URL component setter (`href`, `protocol`, `username`, `password`, `host`,
+// `hostname`, `port`, `pathname`, `search`, `hash`) to an existing canonical href.
+// Returns the updated JSON parts on success, or an empty string if the mutation is invalid.
+std::string SetUrlPart(const std::string& href, const std::string& part,
+                       const std::string& value);
 
 }  // namespace nacre

@@ -51,6 +51,7 @@ DEVICE="${NACRE_SIM:-$(xcrun simctl list devices available | awk '/^-- iOS (2[6-
 command -v xcodegen >/dev/null || { echo "Install XcodeGen first: brew install xcodegen"; exit 1; }
 
 bash ios/scripts/fetch-v8.sh
+bash scripts/fetch-ada.sh
 if [ "$RUNTIME" = "source" ]; then
   (cd ios && xcodegen generate --quiet)
 elif [ ! -d packages/ios/Nacre.xcframework ]; then

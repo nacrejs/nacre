@@ -44,6 +44,7 @@ the linked static libraries or is header-only code that V8 marks as shipped.
 | rapidhash | BSD-2-Clause | https://github.com/Nicoshev/rapidhash |
 | SipHash (halfsiphash) | CC0-1.0 | https://github.com/veorq/SipHash |
 | utf8-decoder | MIT | Bjoern Hoehrmann's UTF-8 decoder. http://bjoern.hoehrmann.de/utf-8/decoder/dfa/ |
+| ada | Apache-2.0 OR MIT (used under MIT) | The URL parser. https://github.com/ada-url/ada (v4.1.1) |
 
 ## LGPL-licensed code
 
@@ -1394,6 +1395,31 @@ License: Apache-2.0 OR MIT
 
 `````text
 Copyright 2021 The simdutf authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+`````
+
+### ada
+
+License: Apache-2.0 OR MIT (used under MIT)
+
+`````text
+Copyright 2023 Yagiz Nizipli and Daniel Lemire
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
