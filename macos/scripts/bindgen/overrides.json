@@ -11,7 +11,14 @@
       "viewWillDraw"
     ]
   },
-  "methods": {},
+  "methods": {
+    "NSMenu": {
+      "removeAllItems": { "owns": "clear", "group": "item" }
+    },
+    "NSStatusBar": {
+      "removeStatusItem:": { "owns": "remove", "group": "statusItems" }
+    }
+  },
   "classResolvers": {
     "CALayer": "LayerClassName",
     "CAAnimation": "AnimationClassName",

@@ -199,27 +199,45 @@ static void Window_setFrame(nacre::NativeCall& call, void*) {
   call.ReturnUndefined();
 }
 
-#define NACRE_WINDOW_SENDER_METHOD(MethodName)                                \
-  static void Window_##MethodName(nacre::NativeCall& call, void*) {           \
-    auto* raw = RequireBridgeSelf(call, #MethodName);                         \
-    if (!raw) return;                                                         \
-    NSWindow* win = (__bridge NSWindow*)raw;                                  \
-    void* senderPtr = nullptr;                                                \
-    if (call.ArgCount() > 0 && !call.IsNullOrUndefined(0)) {                  \
+static void RootWindowOnApp(nacre::NativeCall& call, bool own) {
+  nacre::JsValue appVal =
+      call.WrapObject({NacreKeep(NSApplication.sharedApplication), "NSApplication"});
+  if (own) call.OwnOneOn(appVal, "windows", call.Self());
+  else call.DisownOn(appVal, "windows", call.Self());
+}
+
+#define NACRE_WINDOW_SENDER_METHOD(MethodName, WindowRootMode)                  \
+  static void Window_##MethodName(nacre::NativeCall& call, void*) {             \
+    auto* raw = RequireBridgeSelf(call, #MethodName);                           \
+    if (!raw) return;                                                           \
+    NSWindow* win = (__bridge NSWindow*)raw;                                    \
+    void* senderPtr = nullptr;                                                  \
+    if (call.ArgCount() > 0 && !call.IsNullOrUndefined(0)) {                    \
       if (!call.AsNative(0, "NSObject", true, #MethodName, &senderPtr)) return; \
-    }                                                                         \
-    [win MethodName:(__bridge id)senderPtr];                                  \
-    call.ReturnUndefined();                                                   \
+    }                                                                           \
+    [win MethodName:(__bridge id)senderPtr];                                    \
+    if ((WindowRootMode) > 0) RootWindowOnApp(call, true);                      \
+    else if ((WindowRootMode) < 0 && !win.isVisible) RootWindowOnApp(call, false); \
+    call.ReturnUndefined();                                                     \
   }
 
-NACRE_WINDOW_SENDER_METHOD(makeKeyAndOrderFront)
-NACRE_WINDOW_SENDER_METHOD(orderFront)
-NACRE_WINDOW_SENDER_METHOD(orderOut)
-NACRE_WINDOW_SENDER_METHOD(miniaturize)
-NACRE_WINDOW_SENDER_METHOD(deminiaturize)
-NACRE_WINDOW_SENDER_METHOD(zoom)
-NACRE_WINDOW_SENDER_METHOD(toggleFullScreen)
-NACRE_WINDOW_SENDER_METHOD(performClose)
+NACRE_WINDOW_SENDER_METHOD(makeKeyAndOrderFront, 1)
+NACRE_WINDOW_SENDER_METHOD(orderFront, 1)
+NACRE_WINDOW_SENDER_METHOD(orderOut, -1)
+NACRE_WINDOW_SENDER_METHOD(miniaturize, 0)
+NACRE_WINDOW_SENDER_METHOD(deminiaturize, 0)
+NACRE_WINDOW_SENDER_METHOD(zoom, 0)
+NACRE_WINDOW_SENDER_METHOD(toggleFullScreen, 0)
+NACRE_WINDOW_SENDER_METHOD(performClose, -1)
+
+static void Window_close(nacre::NativeCall& call, void*) {
+  auto* raw = RequireBridgeSelf(call, "close");
+  if (!raw) return;
+  NSWindow* win = (__bridge NSWindow*)raw;
+  [win close];
+  RootWindowOnApp(call, false);
+  call.ReturnUndefined();
+}
 
 static NacreSubscribed WindowSubscribe(id object, NSString* type, BOOL on, std::string* error) {
   (void)error;
@@ -509,6 +527,7 @@ static void Window_animator(nacre::NativeCall& call, void*) {
           {"zoom", Window_zoom, nullptr},
           {"toggleFullScreen", Window_toggleFullScreen, nullptr},
           {"performClose", Window_performClose, nullptr},
+          {"close", Window_close, nullptr},
       });
 
   NacreDomain d;

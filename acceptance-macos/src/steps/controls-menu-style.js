@@ -81,6 +81,58 @@ export async function stepControlsMenuStyle() {
     application.mainMenu = rootMenu;
     assert('application.mainMenu === rootMenu', application.mainMenu, rootMenu);
 
+    // Unreferenced NSMenu/NSMenuItem tree rooted ONLY by application.mainMenu must keep listeners across GC
+    const pumpMajorGC = async () => {
+      // Sliding old-gen object slabs force full Major GC in both Debug and Release.
+      /** @type {object[][]} */ const ring = [];
+      for (let round = 0; round < 12; round++) {
+        const slab = [];
+        for (let j = 0; j < 60000; j++) slab.push({ round, j, s: 'm-' + j });
+        ring.push(slab);
+        if (ring.length > 6) ring.shift();
+        for (let i = 0; i < 16; i++) new Uint8Array(4 << 20);
+        await new Promise((r) => setTimeout(r, 10));
+      }
+      ring.length = 0;
+      await new Promise((r) => setTimeout(r, 20));
+    };
+
+    let gcSurvivingActions = 0;
+    const orphanRef = (() => {
+      const gcBar = new NSMenu('Main');
+      const top = new NSMenuItem('File', '');
+      const sub = new NSMenu('File');
+      const loose = new NSMenuItem('New', 'n');
+      loose.addEventListener('action', () => { gcSurvivingActions++; });
+      sub.addItem(loose);
+      top.submenu = sub;
+      gcBar.addItem(top);
+      application.mainMenu = gcBar;
+
+      const orphan = new NSMenuItem('Orphan Control', '');
+      return new WeakRef(orphan);
+    })();
+    await pumpMajorGC();
+    assert('GC control (unowned NSMenuItem) collected', orphanRef.deref() === undefined, true);
+
+    const survivingSub = application.mainMenu?.items[0]?.submenu ?? null;
+    if (survivingSub) survivingSub.performActionForItemAtIndex(0);
+    await new Promise((r) => setTimeout(r, 20));
+    assert('NSMenuItem action listener survives GC when only application.mainMenu roots it', gcSurvivingActions, 1);
+
+    // removeAllItems must drop ownership so removed items become collectable
+    const { clearedRef, clearedControlRef } = (() => {
+      const doomed = new NSMenuItem('Cleared Item', '');
+      appSubmenu.addItem(doomed);
+      const o2 = new NSMenuItem('Orphan Control 2', '');
+      return { clearedRef: new WeakRef(doomed), clearedControlRef: new WeakRef(o2) };
+    })();
+    appSubmenu.removeAllItems();
+    assert('appSubmenu.items.length after removeAllItems', appSubmenu.items.length, 0);
+    await pumpMajorGC();
+    assert('GC control 2 (unowned NSMenuItem) collected', clearedControlRef.deref() === undefined, true);
+    assert('NSMenu.removeAllItems allows removed item wrapper to be collected', clearedRef.deref() === undefined, true);
+
     // NSEvent non-constructable & descriptor contract
     assert('new NSEvent() throws TypeError', caught(() => new /** @type {any} */ (NSEvent)()) instanceof TypeError, true);
     assert('NSEvent.modifierFlags is array', Array.isArray(NSEvent.modifierFlags), true);

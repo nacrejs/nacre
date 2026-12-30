@@ -95,6 +95,43 @@ export async function stepScreenAndWindow() {
     assert('win hidden/closed when performClose not prevented', win.isVisible, false);
     assert('windowwillclose fired after close allowed', willCloseEvents, 1);
     assert('NSWindow custom event works', customEventWorks(win, 'custom:win'), 'once');
+
+    // Unreferenced shown NSWindow + child listener must survive GC until closed
+    let winButtonClicks = 0;
+    const { winWeak, winOrphanWeak } = (() => {
+      const w = new NSWindow(
+        new CGRect(0, 0, 200, 120),
+        { styleMask: ['titled', 'closable'], backing: 'buffered', defer: false }
+      );
+      const b = new NSButton();
+      b.addEventListener('action', () => { winButtonClicks++; });
+      w.contentView?.addSubview(b);
+      w.makeKeyAndOrderFront(null);
+      const unshown = new NSWindow(
+        new CGRect(0, 0, 120, 80),
+        { styleMask: ['titled'], backing: 'buffered', defer: false }
+      );
+      return { winWeak: new WeakRef(w), winOrphanWeak: new WeakRef(unshown) };
+    })();
+    for (let round = 0; round < 6; round++) {
+      await new Promise((r) => setTimeout(r, 20));
+      for (let i = 0; i < 24; i++) new Uint8Array(4 << 20);
+      for (let i = 0; i < 20; i++) {
+        /** @type {object[]} */ const junk = [];
+        for (let j = 0; j < 3000; j++) junk.push({ round, i, j, s: 'win-' + j });
+      }
+    }
+    await new Promise((r) => setTimeout(r, 20));
+    assert('GC control (unshown NSWindow) collected', winOrphanWeak.deref() === undefined, true);
+    const liveWin = winWeak.deref();
+    assert('unreferenced shown NSWindow survives GC', liveWin instanceof NSWindow, true);
+    if (liveWin) {
+      const childBtn = liveWin.contentView?.subviews[0];
+      if (childBtn instanceof NSButton) childBtn.performClick(null);
+      await new Promise((r) => setTimeout(r, 20));
+      assert('button listener inside shown NSWindow survives GC', winButtonClicks, 1);
+      liveWin.close();
+    }
   } catch (err) {
     assert('stepScreenAndWindow unexpected failure: ' + (err instanceof Error ? err.message : String(err)), false, true);
   }

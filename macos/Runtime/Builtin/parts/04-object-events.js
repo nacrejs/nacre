@@ -79,6 +79,10 @@
     if (typeof WebSocket === 'function' && wrapper instanceof WebSocket && type === 'close') {
       disown(ctx.application, 'webSockets', wrapper);
     }
+    if (type === 'windowwillclose' && typeof NSWindow === 'function' && wrapper instanceof NSWindow &&
+        globalThis.NSApplication && globalThis.NSApplication.sharedApplication) {
+      disown(globalThis.NSApplication.sharedApplication, 'windows', wrapper);
+    }
     return event.defaultPrevented;
   });
 

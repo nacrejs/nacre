@@ -1,6 +1,15 @@
 // Handwritten extensions for NSEvent on macOS (static properties, isARepeat, local monitors).
 #import "NacreBridge.h"
 
+@interface NacreEventMonitorToken : NSObject {
+ @public
+  void* rawObserver;
+}
+@end
+
+@implementation NacreEventMonitorToken
+@end
+
 namespace nacre_bridge {
 
 static std::vector<std::string> ModifierFlagsToNames(NSEventModifierFlags flags) {
@@ -161,13 +170,25 @@ static void Event_Static_addLocalMonitor(nacre::NativeCall& call, void*) {
     call.ReturnNull();
     return;
   }
-  call.ReturnNative({NacreKeep(token), "NSObject"});
+  NacreEventMonitorToken* holder = [NacreEventMonitorToken new];
+  holder->rawObserver = (__bridge void*)token;
+  call.ReturnNative({NacreKeep(holder), "NSObject"});
 }
 
 static void Event_Static_removeMonitor(nacre::NativeCall& call, void*) {
   void* ptr = nullptr;
   if (!call.AsNative(0, "NSObject", false, "removeMonitor", &ptr)) return;
-  if (ptr) [NSEvent removeMonitor:(__bridge id)ptr];
+  if (ptr) {
+    id obj = (__bridge id)ptr;
+    if ([obj isKindOfClass:NacreEventMonitorToken.class]) {
+      NacreEventMonitorToken* holder = (NacreEventMonitorToken*)obj;
+      void* obs = holder->rawObserver;
+      holder->rawObserver = nullptr;
+      if (obs) [NSEvent removeMonitor:(__bridge id)obs];
+    } else {
+      [NSEvent removeMonitor:obj];
+    }
+  }
   call.ReturnUndefined();
 }
 

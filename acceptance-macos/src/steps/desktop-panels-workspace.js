@@ -87,6 +87,42 @@ export async function stepDesktopPanelsWorkspace() {
     assert('statusItem.isVisible = false', statusItem.isVisible, false);
     bar.removeStatusItem(statusItem);
 
+    // Unreferenced NSStatusItem + NSMenuItem must survive GC until removeStatusItem
+    let statusItemActionCount = 0;
+    const { statusItemWeak, statusMenuWeak, statusOrphanWeak } = (() => {
+      const sItemRef = bar.statusItemWithLength(NSStatusBar.variableLength);
+      const sMenu = new NSMenu('GC Status');
+      const sItem = new NSMenuItem('Status Action', '');
+      sItem.addEventListener('action', () => { statusItemActionCount++; });
+      sMenu.addItem(sItem);
+      sItemRef.menu = sMenu;
+      const unattached = new NSMenuItem('Unattached Status Control', '');
+      return {
+        statusItemWeak: new WeakRef(sItemRef),
+        statusMenuWeak: new WeakRef(sMenu),
+        statusOrphanWeak: new WeakRef(unattached),
+      };
+    })();
+    for (let round = 0; round < 6; round++) {
+      await new Promise((r) => setTimeout(r, 20));
+      for (let i = 0; i < 24; i++) new Uint8Array(4 << 20);
+      for (let i = 0; i < 20; i++) {
+        /** @type {object[]} */ const junk = [];
+        for (let j = 0; j < 3000; j++) junk.push({ round, i, j, s: 'sb-' + j });
+      }
+    }
+    await new Promise((r) => setTimeout(r, 20));
+    assert('GC control for status bar collected', statusOrphanWeak.deref() === undefined, true);
+    const liveStatusItem = statusItemWeak.deref();
+    const liveStatusMenu = statusMenuWeak.deref();
+    assert('unreferenced NSStatusItem survives GC', liveStatusItem instanceof NSStatusItem, true);
+    if (liveStatusMenu) {
+      liveStatusMenu.performActionForItemAtIndex(0);
+      await new Promise((r) => setTimeout(r, 20));
+    }
+    assert('NSStatusItem menu item listener survives GC', statusItemActionCount, 1);
+    if (liveStatusItem) bar.removeStatusItem(liveStatusItem);
+
     // 4. NSVisualEffectView, NSPanel, NSWindow extras & sheet
     const vfx = new NSVisualEffectView(new CGRect(0, 0, 200, 140));
     assert('vfx instanceof NSVisualEffectView', vfx instanceof NSVisualEffectView, true);

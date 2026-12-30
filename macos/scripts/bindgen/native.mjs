@@ -321,7 +321,8 @@ export function generateNative({
         .map((k, i) => (k === 'object' || k === 'color' || k === 'cgcolor' ? i : -1))
         .filter((i) => i >= 0);
       let ownership = null;
-      if (!m.static && objectAt.length > 0) {
+      const hasOwnershipOverride = Boolean(((overrides.methods || {})[cls.name] || {})[m.selector]);
+      if (!m.static && (objectAt.length > 0 || hasOwnershipOverride)) {
         ownership = decideOwnership(cls, m, shape, objectAt, returnKind === 'object', { ctx, overrides });
         if (ownership === null) { skip('unknown ownership'); continue; }
       }
@@ -946,11 +947,15 @@ function renderNativeMM(domain, lower, plans, usedEnums, usedMasks, availOpts) {
       } else {
         mObjC.push(send + ';');
         if (m.ownership && m.ownership.owns !== 'none') {
-          const argIdx = m.ownership.index;
-          const argRef = argIdx === 0 ? 'call.Arg(0)' : 'call.Field(call.Arg(1), "' + m.params[argIdx].key + '")';
-          if (m.ownership.owns === 'add') mObjC.push('call.OwnOne("' + m.ownership.group + '", ' + argRef + ');');
-          else if (m.ownership.owns === 'remove') mObjC.push('call.Disown("' + m.ownership.group + '", ' + argRef + ');');
-          else if (m.ownership.owns === 'set') mObjC.push('call.Own("' + m.ownership.base + '", ' + argRef + ');');
+          if (m.ownership.owns === 'clear') {
+            mObjC.push('call.Own("' + m.ownership.group + '", {nullptr});');
+          } else {
+            const argIdx = m.ownership.index;
+            const argRef = argIdx === 0 ? 'call.Arg(0)' : 'call.Field(call.Arg(1), "' + m.params[argIdx].key + '")';
+            if (m.ownership.owns === 'add') mObjC.push('call.OwnOne("' + m.ownership.group + '", ' + argRef + ');');
+            else if (m.ownership.owns === 'remove') mObjC.push('call.Disown("' + m.ownership.group + '", ' + argRef + ');');
+            else if (m.ownership.owns === 'set') mObjC.push('call.Own("' + m.ownership.base + '", ' + argRef + ');');
+          }
         }
         mObjC.push('call.ReturnUndefined();');
       }

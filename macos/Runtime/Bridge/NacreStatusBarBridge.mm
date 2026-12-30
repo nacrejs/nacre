@@ -21,7 +21,9 @@ static void StatusBar_statusItemWithLength(nacre::NativeCall& call, void*) {
   double length = 0.0;
   if (!call.AsDouble(0, "length", &length)) return;
   NSStatusItem* item = [(__bridge NSStatusBar*)raw statusItemWithLength:length];
-  call.ReturnNative({NacreKeep(item), "NSStatusItem"});
+  nacre::JsValue itemVal = call.WrapObject({NacreKeep(item), "NSStatusItem"});
+  call.OwnOne("statusItems", itemVal);
+  call.ReturnValue(itemVal);
 }
 
 }  // namespace nacre_bridge
