@@ -6,13 +6,22 @@
 export default {
   en: {
     hero: {
+      badge: 'v0.2.0 · iOS · Android · macOS',
+      motto: 'Node.js for servers · Browsers for the web · ',
+      mottoAccent: 'Nacre for apps',
       title1: 'Write native apps',
       title2: 'in ',
       titleSheen: 'JavaScript',
-      lead: 'Call the native classes of iOS and Android straight from JavaScript. Every view on screen is a real native view.',
-      ios: 'Start with iOS',
-      android: 'Start with Android',
-      play: 'Play the logo animation',
+      lead: 'Call the native classes of iOS, Android, and macOS straight from JavaScript. No wrapper layer, no WebView shell — every view on screen is a real native view.',
+      start: 'Get started',
+      github: 'GitHub',
+      docs: 'Docs',
+      ios: 'iOS docs',
+      android: 'Android docs',
+      macos: 'macOS docs',
+      preview: 'What this code shows',
+      tapHint: 'Click to try',
+      nativeTree: 'Live native views',
     },
     demo: {
       eyebrow: 'How it feels',
@@ -36,6 +45,12 @@ export default {
         { tag: '03 · types', title: 'Typed end to end', text: 'Every class, property, and event comes with TypeScript types. Autocomplete in the editor, typos caught before you run.' },
       ],
     },
+    rule: {
+      tag: '05 · the hard rule',
+      title: 'The native layer orchestrates nothing',
+      text: 'Everything that decides what the app does lives in your JS. The native side is limited to three kinds of code:',
+      items: [['Host shell', 'starts the runtime and forwards system events'], ['Runtime', 'V8, the event loop, memory'], ['Capability bindings', 'expose the platform’s APIs to JS']],
+    },
     runtime: {
       eyebrow: 'Under the hood',
       title: 'One runtime between your code and the platform',
@@ -51,7 +66,7 @@ export default {
     caps: {
       eyebrow: 'What you can build',
       title: 'Everything a real app needs',
-      sub: { ios: 'The core comes with the runtime. Capabilities that need a permission are separate packages: install the ones you use.', android: 'All of it comes with the runtime.' },
+      sub: { ios: 'The core comes with the runtime. Capabilities that need a permission are separate packages: install the ones you use.', android: 'All of it comes with the runtime.', macos: 'AppKit windows, views, controls, and menus, all with the runtime.' },
       core: 'Built in',
       coreNote: 'no extra install',
       pkgs: 'Capability packages',
@@ -70,6 +85,11 @@ export default {
         android: [
           ['Create', 'Scaffolds the project and writes main.js.'],
           ['Install and run', 'Installs the runtime packages from GitHub Releases, then runs nacre run (calling nacre generate when needed) on your phone or emulator.'],
+          ['Check', 'Runs TypeScript over your JavaScript before you build.'],
+        ],
+        macos: [
+          ['Create', 'Scaffolds the project and writes main.js.'],
+          ['Install and run', 'Installs the runtime packages from GitHub Releases, then runs nacre run (calling nacre generate when needed) and opens the app window on your Mac.'],
           ['Check', 'Runs TypeScript over your JavaScript before you build.'],
         ],
       },
@@ -95,12 +115,13 @@ export default {
       ],
       note: 'iPhone 14, iOS 27.2, Release build.',
     },
-    stats: ['native classes with a full reference, on iOS and Android', 'member pages, one per property, method, and event', 'step-by-step guides', 'capability packages, installed only when you need them'],
+    stats: ['native classes with a full reference, across all platforms', 'member pages, one per property, method, and event', 'step-by-step guides', 'capability packages, installed only when you need them'],
     end: { title: 'Build your first app', sub: 'Start with one button.' },
     footer: {
       cols: [
         { title: 'iOS', links: [['Get started', 'ios:guides/your-own-app'], ['Guides', 'ios:guides/'], ['API reference', 'ios:api/'], ['Core and packages', 'ios:api/capabilities']] },
         { title: 'Android', links: [['Get started', 'android:guides/your-own-app'], ['Guides', 'android:guides/'], ['API reference', 'android:api/']] },
+        { title: 'macOS', links: [['Get started', 'macos:guides/your-own-app'], ['Guides', 'macos:guides/'], ['API reference', 'macos:api/']] },
         { title: 'Community', links: [['GitHub', 'https://github.com/nacrejs/nacre'], ['Ask a question or report a bug', 'https://github.com/nacrejs/nacre/issues']] },
         { title: 'Packages', links: [['@nacrejs/ios', 'https://github.com/nacrejs/nacre/tree/main/packages/ios'], ['@nacrejs/android', 'https://github.com/nacrejs/nacre/tree/main/packages/android'], ['@nacrejs/cli', 'https://github.com/nacrejs/nacre/tree/main/packages/cli'], ['@nacrejs/types', 'https://github.com/nacrejs/nacre/tree/main/packages/types']] },
         { title: 'Project', links: [['GitHub Releases', 'https://github.com/nacrejs/nacre/releases'], ['License', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
@@ -111,13 +132,22 @@ export default {
 
   zh: {
     hero: {
+      badge: 'v0.2.0 · iOS · Android · macOS',
+      motto: '服务端有 Node.js · 网页有浏览器 · ',
+      mottoAccent: 'App 有 Nacre',
       title1: '用 JavaScript',
       title2: '写',
       titleSheen: '原生 App',
-      lead: '在 JavaScript 里直接调用 iOS 和 Android 的原生类，屏幕上的每个视图都是真的原生视图。',
-      ios: '从 iOS 开始',
-      android: '从 Android 开始',
-      play: '播放 logo 动画',
+      lead: '在 JavaScript 里直接调用 iOS、Android 和 macOS 的原生类。没有包装层，不是 WebView 壳——屏幕上的每个视图都是真的原生视图。',
+      start: '开始使用',
+      github: 'GitHub',
+      docs: '文档',
+      ios: 'iOS 文档',
+      android: 'Android 文档',
+      macos: 'macOS 文档',
+      preview: '这段代码的运行结果',
+      tapHint: '点一下试试',
+      nativeTree: '真实原生视图树',
     },
     demo: {
       eyebrow: '写起来是什么样',
@@ -141,6 +171,12 @@ export default {
         { tag: '03 · types', title: '从头到尾有类型', text: '每个类、属性、事件都有 TypeScript 类型。编辑器里有补全，写错了运行之前就知道。' },
       ],
     },
+    rule: {
+      tag: '05 · 硬规则',
+      title: '原生层不调度任何业务逻辑',
+      text: '决定 App 做什么的代码，全在你的 JS 里。原生这边只允许三类代码：',
+      items: [['启动壳', '启动运行时，转发系统事件'], ['运行时', 'V8、事件循环、内存管理'], ['能力暴露', '把平台的 API 暴露给 JS']],
+    },
     runtime: {
       eyebrow: '底下是什么',
       title: '你的代码和平台之间，只隔一层运行时',
@@ -156,7 +192,7 @@ export default {
     caps: {
       eyebrow: '能做什么',
       title: '一个真正的 App 需要的，都有',
-      sub: { ios: '核心随运行时提供；要权限的能力做成单独的包，用到哪个装哪个。', android: '全部随运行时提供。' },
+      sub: { ios: '核心随运行时提供；要权限的能力做成单独的包，用到哪个装哪个。', android: '全部随运行时提供。', macos: 'AppKit 的窗口、视图、控件和菜单，全部随运行时提供。' },
       core: '核心',
       coreNote: '不用另装',
       pkgs: '能力包',
@@ -175,6 +211,11 @@ export default {
         android: [
           ['创建', '建出项目目录并写入 main.js。'],
           ['安装并运行', '从 GitHub Releases 装好依赖包，再执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并装到手机或模拟器上。'],
+          ['检查类型', '在运行前用 TypeScript 查一遍你的 JavaScript。'],
+        ],
+        macos: [
+          ['创建', '建出项目目录并写入 main.js。'],
+          ['安装并运行', '从 GitHub Releases 装好依赖包，再执行 nacre run（按需自动调用 nacre generate 生成原生工程），编译并在 Mac 上打开 App 窗口。'],
           ['检查类型', '在运行前用 TypeScript 查一遍你的 JavaScript。'],
         ],
       },
@@ -197,12 +238,13 @@ export default {
       ],
       note: 'iPhone 14，iOS 27.2，Release 包。',
     },
-    stats: ['个原生类有完整的参考，iOS 和 Android 合计', '个成员页，每个属性、方法、事件一页', '篇按步骤写的指南', '个能力包，用到才装'],
+    stats: ['个原生类有完整的参考，各平台合计', '个成员页，每个属性、方法、事件一页', '篇按步骤写的指南', '个能力包，用到才装'],
     end: { title: '做你的第一个 App', sub: '从一个按钮开始。' },
     footer: {
       cols: [
         { title: 'iOS', links: [['开始用', 'ios:guides/your-own-app'], ['指南', 'ios:guides/'], ['API 参考', 'ios:api/'], ['核心和能力包', 'ios:api/capabilities']] },
         { title: 'Android', links: [['开始用', 'android:guides/your-own-app'], ['指南', 'android:guides/'], ['API 参考', 'android:api/']] },
+        { title: 'macOS', links: [['开始用', 'macos:guides/your-own-app'], ['指南', 'macos:guides/'], ['API 参考', 'macos:api/']] },
         { title: '社区', links: [['GitHub', 'https://github.com/nacrejs/nacre'], ['提问和报 bug', 'https://github.com/nacrejs/nacre/issues']] },
         { title: '包', links: [['@nacrejs/ios', 'https://github.com/nacrejs/nacre/tree/main/packages/ios'], ['@nacrejs/android', 'https://github.com/nacrejs/nacre/tree/main/packages/android'], ['@nacrejs/cli', 'https://github.com/nacrejs/nacre/tree/main/packages/cli'], ['@nacrejs/types', 'https://github.com/nacrejs/nacre/tree/main/packages/types']] },
         { title: '项目', links: [['GitHub Releases', 'https://github.com/nacrejs/nacre/releases'], ['许可证', 'https://github.com/nacrejs/nacre/blob/main/LICENSE.md']] },
@@ -260,6 +302,21 @@ export const caps = {
     ],
     pkgs: [],
   },
+  macos: {
+    core: [
+      { en: 'Windows & lifecycle', zh: '窗口和生命周期', api: 'NSWindow · NSPanel · NSStatusBar', link: 'guides/app-lifecycle-and-windows' },
+      { en: 'Views & layout', zh: '视图和布局', api: 'NSView · Auto Layout · NSSplitView', link: 'guides/views-layout-and-lists' },
+      { en: 'Tables & outlines', zh: '表格和树形列表', api: 'NSTableView · NSOutlineView', link: 'guides/views-layout-and-lists' },
+      { en: 'Controls & input', zh: '控件和输入', api: 'NSButton · NSTextField', link: 'guides/input-dragging-and-menus' },
+      { en: 'Menus & panels', zh: '菜单和面板', api: 'NSMenu · NSOpenPanel', link: 'guides/input-dragging-and-menus' },
+      { en: 'Drag & drop', zh: '拖放', api: 'NSPasteboard · drag destinations', zhApi: 'NSPasteboard · 拖放接收', link: 'guides/input-dragging-and-menus' },
+      { en: 'Animation', zh: '动画', api: 'NSAnimationContext · CALayer', link: 'guides/animation-and-graphics' },
+      { en: 'Web views', zh: '网页', api: 'WKWebView · script injection', zhApi: 'WKWebView · 脚本注入', link: 'guides/web-pages' },
+      { en: 'App config', zh: '配置 App', api: 'icons · languages · entitlements', zhApi: '图标 · 多语言 · entitlements', link: 'guides/project-config' },
+      { en: 'Native modules', zh: '原生模块', api: 'bring in third-party SDKs', zhApi: '接入第三方 SDK', link: 'guides/native-modules' },
+    ],
+    pkgs: [],
+  },
 };
 
 export const commands = {
@@ -271,6 +328,11 @@ export const commands = {
   android: [
     'npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform android --no-install',
     'cd my-app && npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-android-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz && npm start',
+    'npm run check',
+  ],
+  macos: [
+    'npx -y --package=https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz nacre create my-app --platform macos --no-install',
+    'cd my-app && npm install -D https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-cli-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-macos-0.2.0.tgz https://github.com/nacrejs/nacre/releases/download/v0.2.0/nacrejs-types-0.2.0.tgz && npm start',
     'npm run check',
   ],
 };

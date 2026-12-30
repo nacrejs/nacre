@@ -55,25 +55,25 @@ function theme(name, type, c) {
 }
 
 export const codeLight = theme('nacre-light', 'light', {
-  bg: '#f5f5f7',
-  plain: '#1d1d1f',
-  comment: '#707f8c',
-  keyword: '#ad3da4',
-  string: '#d12f1b',
-  number: '#272ad8',
-  type: '#3e8087',
-  func: '#326d74',
-  property: '#1d1d1f',
+  bg: '#f3f4f8',
+  plain: '#11131a',
+  comment: '#767c91',
+  keyword: '#7c3aed',
+  string: '#be123c',
+  number: '#b45309',
+  type: '#0369a1',
+  func: '#047857',
+  property: '#11131a',
 });
 
 export const codeDark = theme('nacre-dark', 'dark', {
-  bg: '#1d1d1f',
-  plain: '#f5f5f7',
-  comment: '#7f8c98',
-  keyword: '#ff7ab2',
-  string: '#ff8170',
-  number: '#d9c97c',
-  type: '#6bdfff',
-  func: '#78c2b3',
-  property: '#f5f5f7',
+  bg: '#11131f',
+  plain: '#eceef6',
+  comment: '#6b728e',
+  keyword: '#c4a7ff',
+  string: '#fda4af',
+  number: '#fcd34d',
+  type: '#6ee7f9',
+  func: '#86efac',
+  property: '#eceef6',
 });
