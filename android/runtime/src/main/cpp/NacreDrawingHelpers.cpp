@@ -1226,6 +1226,72 @@ extern "C" void Drawing_BitmapDrawable_Ctor(nacre::NativeCall& call, void*) {
   call.Own("bitmap", call.Arg(1));
 }
 
+extern "C" void Drawing_RippleDrawable_Ctor(nacre::NativeCall& call, void*) {
+  void* color_ptr = nullptr;
+  void* content_ptr = nullptr;
+  void* mask_ptr = nullptr;
+  if (!call.AsNative(0, "ColorStateList", false, "color", &color_ptr) ||
+      !call.AsNative(1, "Drawable", true, "content", &content_ptr) ||
+      !call.AsNative(2, "Drawable", true, "mask", &mask_ptr)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/graphics/drawable/RippleDrawable");
+  static jmethodID mid = env->GetMethodID(
+      cls, "<init>",
+      "(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V");
+  jobject obj = env->NewObject(
+      cls, mid,
+      NacreObject(env, color_ptr),
+      content_ptr ? NacreObject(env, content_ptr) : nullptr,
+      mask_ptr ? NacreObject(env, mask_ptr) : nullptr);
+  if (NacreCheckJavaException(env, call)) return;
+  call.BindSelf({NacreIntern(env, obj), "RippleDrawable"});
+  call.Own("content", call.Arg(1));
+  call.Own("mask", call.Arg(2));
+}
+
+namespace {
+
+void RippleDrawable_RADIUS_AUTO_Get(nacre::NativeCall& call, void*) {
+  call.ReturnInt(-1);
+}
+
+void RippleDrawable_radius_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "radius");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/graphics/drawable/RippleDrawable");
+  static jmethodID mid = env->GetMethodID(cls, "getRadius", "()I");
+  jint res = env->CallIntMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+void RippleDrawable_radius_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "radius");
+  if (!self) return;
+  int64_t r = 0;
+  if (!call.AsInt64(0, "radius", &r)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/graphics/drawable/RippleDrawable");
+  static jmethodID mid = env->GetMethodID(cls, "setRadius", "(I)V");
+  env->CallVoidMethod(self, mid, static_cast<jint>(r));
+  NacreCheckJavaException(env, call);
+}
+
+void RippleDrawable_setColor(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setColor");
+  if (!self) return;
+  void* color_ptr = nullptr;
+  if (!call.AsNative(0, "ColorStateList", false, "color", &color_ptr)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/graphics/drawable/RippleDrawable");
+  static jmethodID mid = env->GetMethodID(cls, "setColor", "(Landroid/content/res/ColorStateList;)V");
+  env->CallVoidMethod(self, mid, NacreObject(env, color_ptr));
+  NacreCheckJavaException(env, call);
+}
+
+}  // namespace
+
 void RegisterDrawingHelpers(nacre::Engine* engine, int sdk_int) {
   g_sdk_int = sdk_int;
   engine->ExtendClass(
@@ -1310,4 +1376,20 @@ void RegisterDrawingHelpers(nacre::Engine* engine, int sdk_int) {
           {"foregroundTintList", View_foregroundTintList_Get, View_foregroundTintList_Set, nullptr},
       },
       {});
+
+  nacre::NativeClassDef ripple;
+  ripple.name = "RippleDrawable";
+  ripple.super_name = "Drawable";
+  ripple.constructable = true;
+  ripple.ctor = Drawing_RippleDrawable_Ctor;
+  ripple.static_properties = {
+      {"RADIUS_AUTO", RippleDrawable_RADIUS_AUTO_Get, nullptr, nullptr},
+  };
+  ripple.properties = {
+      {"radius", RippleDrawable_radius_Get, RippleDrawable_radius_Set, nullptr},
+  };
+  ripple.methods = {
+      {"setColor", RippleDrawable_setColor, nullptr},
+  };
+  engine->RegisterClass(std::move(ripple));
 }

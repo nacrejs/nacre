@@ -182,6 +182,42 @@ void View_findFocus(nacre::NativeCall& call, void*) {
   call.ReturnNative({ptr, ResolveWrapClass(env, ptr, "View")});
 }
 
+void View_parent_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "parent");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass view_cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(view_cls, "getParent", "()Landroid/view/ViewParent;");
+  jobject res = env->CallObjectMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  if (!res || !env->IsInstanceOf(res, view_cls)) {
+    if (res) env->DeleteLocalRef(res);
+    call.ReturnNull();
+    return;
+  }
+  void* ptr = NacreIntern(env, res);
+  call.ReturnNative({ptr, ResolveWrapClass(env, ptr, "View")});
+}
+
+void View_getLocationInWindow(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "getLocationInWindow");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "getLocationInWindow", "([I)V");
+  jintArray coords = env->NewIntArray(2);
+  if (!coords) return;
+  env->CallVoidMethod(self, mid, coords);
+  if (NacreCheckJavaException(env, call)) {
+    env->DeleteLocalRef(coords);
+    return;
+  }
+  jint buf[2] = {0, 0};
+  env->GetIntArrayRegion(coords, 0, 2, buf);
+  env->DeleteLocalRef(coords);
+  call.ReturnDoubleArray({static_cast<double>(buf[0]), static_cast<double>(buf[1])});
+}
+
 void View_layoutParams_Get(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "layoutParams");
   if (!self) return;
@@ -277,11 +313,14 @@ void ImageView_setImageBitmap(nacre::NativeCall& call, void*) {
   call.Own("imageSource", call.Arg(0));
 }
 
-void ImageView_setImageDrawable(nacre::NativeCall& call, void*) {
-  jobject self = NacreRequireSelf(call, "setImageDrawable");
+void SetImageDrawableCommon(nacre::NativeCall& call, bool is_setter) {
+  jobject self = NacreRequireSelf(call, is_setter ? "drawable" : "setImageDrawable");
   if (!self) return;
   void* dr = nullptr;
-  if (!call.AsNative(0, "Drawable", true, "drawable", &dr)) return;
+  bool ok = is_setter
+                ? call.AsNativeSetter(0, "Drawable", true, "drawable", &dr)
+                : call.AsNative(0, "Drawable", true, "drawable", &dr);
+  if (!ok) return;
   JNIEnv* env = NacreCurrentEnv();
   static jclass cls = NacreFindGlobalClass(env, "android/widget/ImageView");
   static jmethodID mid =
@@ -289,6 +328,50 @@ void ImageView_setImageDrawable(nacre::NativeCall& call, void*) {
   env->CallVoidMethod(self, mid, dr ? NacreObject(env, dr) : nullptr);
   if (NacreCheckJavaException(env, call)) return;
   call.Own("imageSource", call.Arg(0));
+}
+
+void ImageView_drawable_Set(nacre::NativeCall& call, void*) {
+  SetImageDrawableCommon(call, true);
+}
+
+void ImageView_setImageDrawable(nacre::NativeCall& call, void*) {
+  SetImageDrawableCommon(call, false);
+}
+
+void TextView_inputType_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "inputType");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID mid = env->GetMethodID(cls, "getInputType", "()I");
+  jint res = env->CallIntMethod(self, mid);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+void TextView_inputType_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "inputType");
+  if (!self) return;
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "inputType", &raw0)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass bridge_cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID suppress_mid = env->GetMethodID(bridge_cls, "setViewInputSuppressed", "(JZ)V");
+  jlong self_id = static_cast<jlong>(reinterpret_cast<intptr_t>(call.SelfPtr()));
+  env->CallVoidMethod(NacreBridge(), suppress_mid, self_id, JNI_TRUE);
+  static jclass tv_cls = NacreFindGlobalClass(env, "android/widget/TextView");
+  static jmethodID set_mid = env->GetMethodID(tv_cls, "setInputType", "(I)V");
+  env->CallVoidMethod(self, set_mid, static_cast<jint>(raw0));
+  jthrowable exc = env->ExceptionOccurred();
+  if (exc) env->ExceptionClear();
+  env->CallVoidMethod(NacreBridge(), suppress_mid, self_id, JNI_FALSE);
+  if (exc) {
+    env->Throw(exc);
+    env->DeleteLocalRef(exc);
+    NacreCheckJavaException(env, call);
+    return;
+  }
+  NacreCheckJavaException(env, call);
 }
 
 }  // namespace
@@ -433,9 +516,11 @@ void RegisterWidgetsHelpers(nacre::Engine* engine, int) {
       "View",
       {
           {"layoutParams", View_layoutParams_Get, View_layoutParams_Set, nullptr},
+          {"parent", View_parent_Get, nullptr, nullptr},
       },
       {
           {"findFocus", View_findFocus, nullptr},
+          {"getLocationInWindow", View_getLocationInWindow, nullptr},
       });
   engine->ExtendClass(
       "ViewGroup",
@@ -444,9 +529,15 @@ void RegisterWidgetsHelpers(nacre::Engine* engine, int) {
           {"addView", ViewGroup_addView, nullptr},
       });
   engine->ExtendClass(
+      "TextView",
+      {
+          {"inputType", TextView_inputType_Get, TextView_inputType_Set, nullptr},
+      },
+      {});
+  engine->ExtendClass(
       "ImageView",
       {
-          {"drawable", ImageView_drawable_Get, nullptr, nullptr},
+          {"drawable", ImageView_drawable_Get, ImageView_drawable_Set, nullptr},
       },
       {
           {"setImageBitmap", ImageView_setImageBitmap, nullptr},

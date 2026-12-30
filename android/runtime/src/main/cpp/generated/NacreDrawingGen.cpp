@@ -4,6 +4,8 @@
 
 namespace nacre_android_gen {
 
+static int g_sdk_int = 30;
+
 static jobject Drawing_BitmapCompressFormat_ToJava(JNIEnv* env, const std::string& name) {
   static jclass enum_cls = NacreFindGlobalClass(env, "android/graphics/Bitmap$CompressFormat");
   if (name == "jpeg") {
@@ -129,8 +131,8 @@ static const std::vector<Drawing_PaintFlags_Entry>& Drawing_PaintFlags_Entries(J
     list.push_back({"linearTextFlag", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "LINEAR_TEXT_FLAG", "I"))});
     list.push_back({"subpixelTextFlag", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "SUBPIXEL_TEXT_FLAG", "I"))});
     list.push_back({"embeddedBitmapTextFlag", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "EMBEDDED_BITMAP_TEXT_FLAG", "I"))});
-    list.push_back({"textRunFlagLeftEdge", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "TEXT_RUN_FLAG_LEFT_EDGE", "I"))});
-    list.push_back({"textRunFlagRightEdge", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "TEXT_RUN_FLAG_RIGHT_EDGE", "I"))});
+    if (g_sdk_int >= 35) list.push_back({"textRunFlagLeftEdge", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "TEXT_RUN_FLAG_LEFT_EDGE", "I"))});
+    if (g_sdk_int >= 35) list.push_back({"textRunFlagRightEdge", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "TEXT_RUN_FLAG_RIGHT_EDGE", "I"))});
     return list;
   }();
   return entries;
@@ -848,7 +850,7 @@ static const std::vector<Drawing_GradientDrawableShape_Entry>& Drawing_GradientD
     list.push_back({"oval", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "OVAL", "I"))});
     list.push_back({"line", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "LINE", "I"))});
     list.push_back({"ring", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "RING", "I"))});
-    list.push_back({"arc", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "ARC", "I"))});
+    if (g_sdk_int >= 36.1) list.push_back({"arc", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "ARC", "I"))});
     return list;
   }();
   return entries;
@@ -5288,6 +5290,7 @@ static void Drawing_BitmapDrawable_setFilterBitmap(nacre::NativeCall& call, void
 
 void RegisterDrawingGen(nacre::Engine* engine, int sdk_int) {
   using namespace nacre_android_gen;
+  g_sdk_int = sdk_int;
   {
   nacre::NativeClassDef d;
   d.name = "Rect";

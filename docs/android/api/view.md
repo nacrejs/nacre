@@ -36,6 +36,7 @@ new View(activity)
 | 属性 | 说明 |
 | --- | --- |
 | `id` | 视图的整数 ID，配合 `View.generateViewId()` 与 `ConstraintLayout.getViewById()` 使用 |
+| `parent` <small>只读</small> | 父视图 [`View`](view.md)，未挂载或父节点不是 `View` 时为 `null` |
 | `layoutParams` | 父容器使用的布局参数 [`LayoutParams`](layout-params.md)（或其子类）实例，或 `null` |
 | `width` <small>只读</small> | 排版后的实际宽度（`px`） |
 | `height` <small>只读</small> | 排版后的实际高度（`px`） |
@@ -131,6 +132,9 @@ new View(activity)
 | 方法 | 说明 |
 | --- | --- |
 | `setPadding(left, top, right, bottom)` | 一次设置四边内边距（`px`） |
+| `setBackgroundColor(color)` | 直接设置 32 位 ARGB 整数背景颜色（等价于设置纯色背景） |
+| `measure(widthMeasureSpec, heightMeasureSpec)` | 按 [`ViewMeasureSpec`](view-measure-spec.md) 测量规格执行一次测量，随后可读 `measuredWidth` / `measuredHeight` |
+| `getLocationInWindow()` | 返回视图左上角相对当前窗口的坐标二元组 `[x, y]`（`px`） |
 | `invalidate()` | 请求重绘当前视图 |
 | `requestLayout()` | 请求重新测量并排版 |
 | `bringToFront()` | 将当前视图移到父容器子视图顺序的最前面（Z 轴最上层） |

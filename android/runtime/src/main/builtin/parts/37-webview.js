@@ -344,4 +344,38 @@
       dispatchEventOn(port, event);
     };
   }
+
+  // ---- WebViewCompat / WebViewFeature wrappers ----
+
+  if (typeof WebViewFeature === 'function') {
+    const rawSupported = WebViewFeature.isFeatureSupported;
+    define(WebViewFeature, 'isFeatureSupported', function isFeatureSupported(feature) {
+      requireArgCount(arguments.length, 1, 'isFeatureSupported', 'WebViewFeature');
+      return rawSupported.call(this, toText(feature));
+    });
+  }
+
+  if (typeof WebViewCompat === 'function') {
+    const rawAddScript = WebViewCompat._addDocumentStartJavaScript;
+    delete WebViewCompat._addDocumentStartJavaScript;
+    define(WebViewCompat, 'addDocumentStartJavaScript', function addDocumentStartJavaScript(webView, script, allowedOriginRules) {
+      requireArgCount(arguments.length, 3, 'addDocumentStartJavaScript', 'WebViewCompat');
+      if (typeof WebView !== 'function' || !(webView instanceof WebView)) {
+        throw new TypeError("Failed to execute 'addDocumentStartJavaScript' on 'WebViewCompat': parameter 1 is not of type 'WebView'");
+      }
+      if (!allowedOriginRules || typeof allowedOriginRules[Symbol.iterator] !== 'function' || typeof allowedOriginRules === 'string') {
+        throw new TypeError("Failed to execute 'addDocumentStartJavaScript' on 'WebViewCompat': allowedOriginRules must be an array of strings");
+      }
+      const list = Array.from(allowedOriginRules).map((r) => {
+        if (typeof r !== 'string' || r.length === 0) {
+          throw new TypeError("Failed to execute 'addDocumentStartJavaScript' on 'WebViewCompat': each allowedOriginRule must be a non-empty string");
+        }
+        return r;
+      });
+      if (list.length === 0) {
+        throw new TypeError("Failed to execute 'addDocumentStartJavaScript' on 'WebViewCompat': allowedOriginRules must not be empty");
+      }
+      return rawAddScript.call(this, webView, toText(script), JSON.stringify(list));
+    });
+  }
 })

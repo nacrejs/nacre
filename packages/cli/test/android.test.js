@@ -422,3 +422,44 @@ test('an invalid screenOrientation: the error lists every Android orientation na
     assert.ok(out.stderr.includes(name), 'not listed: ' + name);
   }
 });
+
+test('gradlePlugins adds root apply-false and app plugin declarations', () => {
+  const out = generate({
+    ...SHOP,
+    gradlePlugins: [
+      { id: 'com.google.gms.google-services', version: '4.4.2' },
+    ],
+  });
+  assertGenerated(out);
+  const rootGradle = out.read('android/build.gradle.kts');
+  const appGradle = out.read(APP_GRADLE);
+  assert.match(rootGradle, /id\("com\.google\.gms\.google-services"\)\s+version\s+"4\.4\.2"\s+apply false/);
+  assert.match(appGradle, /id\("com\.google\.gms\.google-services"\)/);
+});
+
+test('appFiles copies project config files into android/app/', () => {
+  const out = generate(
+    {
+      ...SHOP,
+      appFiles: { 'google-services.json': 'google-services.json' },
+    },
+    {
+      files: { 'google-services.json': '{"project_info":{"project_id":"demo"}}\n' },
+    },
+  );
+  assertGenerated(out);
+  assert.equal(out.exists('android/app/google-services.json'), true);
+  assert.match(out.read('android/app/google-services.json'), /"project_id":"demo"/);
+});
+
+for (const [what, patch, pattern] of [
+  ['gradlePlugins is not an array', { gradlePlugins: 'com.google.gms.google-services' }, /gradlePlugins/],
+  ['gradlePlugins has invalid plugin id', { gradlePlugins: [{ id: 'bad plugin', version: '1.0.0' }] }, /gradlePlugins/],
+  ['gradlePlugins has duplicate id', { gradlePlugins: [{ id: 'a.b', version: '1.0' }, { id: 'a.b', version: '2.0' }] }, /gradlePlugins/],
+  ['appFiles targets outside android/app', { appFiles: { '../escape': 'google-services.json' } }, /appFiles/],
+  ['appFiles source does not exist', { appFiles: { 'google-services.json': 'missing.json' } }, /appFiles/],
+]) {
+  test(what + ': error, nothing is generated', () => {
+    assertRejected(generate({ ...SHOP, ...patch }), pattern);
+  });
+}

@@ -213,6 +213,10 @@ internal class ExtensionDomainAdapter(
 
 private const val EXTENSION_PROVIDER_VALUE = "nacre.extension.provider"
 
+internal object NacreExtensions {
+    fun resolveForRuntime(app: Application): LoadedExtensions = loadExtensions(app)
+}
+
 internal fun loadExtensions(app: Application): LoadedExtensions {
     val registry = NacreExtensionRegistry()
     val info = try {

@@ -3,6 +3,8 @@
 
 namespace nacre_android_gen {
 
+static int g_sdk_int = 30;
+
 struct View_ViewVisibility_Entry { const char* name; jint value; };
 static const std::vector<View_ViewVisibility_Entry>& View_ViewVisibility_Entries(JNIEnv* env) {
   static std::vector<View_ViewVisibility_Entry> entries = [&]() {
@@ -32,6 +34,37 @@ static std::string View_ViewVisibility_ToName(JNIEnv* env, jint val) {
 
 static std::string View_ViewVisibility_Expected() {
   return "visible / invisible / gone";
+}
+
+struct View_ViewMeasureSpecGetMode_Entry { const char* name; jint value; };
+static const std::vector<View_ViewMeasureSpecGetMode_Entry>& View_ViewMeasureSpecGetMode_Entries(JNIEnv* env) {
+  static std::vector<View_ViewMeasureSpecGetMode_Entry> entries = [&]() {
+    std::vector<View_ViewMeasureSpecGetMode_Entry> list;
+    jclass cls_0 = NacreFindGlobalClass(env, "android/view/View$MeasureSpec");
+    list.push_back({"unspecified", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "UNSPECIFIED", "I"))});
+    list.push_back({"exactly", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "EXACTLY", "I"))});
+    list.push_back({"atMost", env->GetStaticIntField(cls_0, env->GetStaticFieldID(cls_0, "AT_MOST", "I"))});
+    return list;
+  }();
+  return entries;
+}
+
+static bool View_ViewMeasureSpecGetMode_FromName(JNIEnv* env, const std::string& name, jint* out) {
+  for (const auto& e : View_ViewMeasureSpecGetMode_Entries(env)) {
+    if (name == e.name) { *out = e.value; return true; }
+  }
+  return false;
+}
+
+static std::string View_ViewMeasureSpecGetMode_ToName(JNIEnv* env, jint val) {
+  for (const auto& e : View_ViewMeasureSpecGetMode_Entries(env)) {
+    if (val == e.value) return e.name;
+  }
+  return "";
+}
+
+static std::string View_ViewMeasureSpecGetMode_Expected() {
+  return "unspecified / exactly / atMost";
 }
 
 struct View_LinearLayoutOrientation_Entry { const char* name; jint value; };
@@ -981,6 +1014,22 @@ static void View_View_invalidate(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_View_measure(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "measure");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "measure", "(II)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "widthMeasureSpec", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  int64_t raw1 = 0;
+  if (!call.AsInt64(1, "heightMeasureSpec", &raw1)) return;
+  jint arg1 = static_cast<jint>(raw1);
+  env->CallVoidMethod(self, mid, arg0, arg1);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_performClick(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "performClick");
   if (!self) return;
@@ -1080,6 +1129,19 @@ static void View_View_setFocusable(nacre::NativeCall& call, void*) {
   if (NacreCheckJavaException(env, call)) return;
 }
 
+static void View_View_setBackgroundColor(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "setBackgroundColor");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View");
+  static jmethodID mid = env->GetMethodID(cls, "setBackgroundColor", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "color", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+}
+
 static void View_View_requestFocus(nacre::NativeCall& call, void*) {
   jobject self = NacreRequireSelf(call, "requestFocus");
   if (!self) return;
@@ -1089,6 +1151,64 @@ static void View_View_requestFocus(nacre::NativeCall& call, void*) {
   jboolean res = env->CallBooleanMethod(self, mid);
   if (NacreCheckJavaException(env, call)) return;
   call.ReturnBool(res == JNI_TRUE);
+}
+
+static void View_ViewMeasureSpec_const_UNSPECIFIED(nacre::NativeCall& call, void*) {
+  call.ReturnNumber(0);
+}
+
+static void View_ViewMeasureSpec_const_EXACTLY(nacre::NativeCall& call, void*) {
+  call.ReturnNumber(1073741824);
+}
+
+static void View_ViewMeasureSpec_const_AT_MOST(nacre::NativeCall& call, void*) {
+  call.ReturnNumber(-2147483648);
+}
+
+static void View_ViewMeasureSpec_static_getMode(nacre::NativeCall& call, void*) {
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View$MeasureSpec");
+  static jmethodID mid = env->GetStaticMethodID(cls, "getMode", "(I)I");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "measureSpec", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  jint res = env->CallStaticIntMethod(cls, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
+  std::string name = View_ViewMeasureSpecGetMode_ToName(env, res);
+  if (name.empty()) call.ReturnNull(); else call.ReturnString(name);
+}
+
+static void View_ViewMeasureSpec_static_getSize(nacre::NativeCall& call, void*) {
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View$MeasureSpec");
+  static jmethodID mid = env->GetStaticMethodID(cls, "getSize", "(I)I");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "measureSpec", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  jint res = static_cast<jint>(env->CallStaticIntMethod(cls, mid, arg0));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_ViewMeasureSpec_static_makeMeasureSpec(nacre::NativeCall& call, void*) {
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/view/View$MeasureSpec");
+  static jmethodID mid = env->GetStaticMethodID(cls, "makeMeasureSpec", "(II)I");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "size", &raw0)) return;
+  if (raw0 < 0) { call.ThrowError("RangeError", "size out of range"); return; }
+  if (raw0 > 1073741823) { call.ThrowError("RangeError", "size out of range"); return; }
+  jint arg0 = static_cast<jint>(raw0);
+  std::string raw1;
+  if (!call.AsString(1, &raw1)) return;
+  jint arg1 = 0;
+  if (!View_ViewMeasureSpecGetMode_FromName(env, raw1, &arg1)) {
+    call.ThrowTypeError("mode has no value \"" + raw1 + "\"; expected one of: " + View_ViewMeasureSpecGetMode_Expected());
+    return;
+  }
+  jint res = static_cast<jint>(env->CallStaticIntMethod(cls, mid, arg0, arg1));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
 }
 
 static void View_ViewGroup_childCount_Get(nacre::NativeCall& call, void*) {
@@ -1227,6 +1347,30 @@ static void View_LinearLayout_Ctor(nacre::NativeCall& call, void*) {
   jobject obj = env->NewObject(cls, mid, NacreObject(env, act_ptr));
   if (NacreCheckJavaException(env, call)) return;
   call.BindSelf({NacreInternOwned(env, obj, act_ptr), "LinearLayout"});
+}
+
+static void View_LinearLayout_gravity_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "gravity");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/LinearLayout");
+  static jmethodID mid = env->GetMethodID(cls, "getGravity", "()I");
+  jint res = static_cast<jint>(env->CallIntMethod(self, mid));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnInt(static_cast<int64_t>(res));
+}
+
+static void View_LinearLayout_gravity_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "gravity");
+  if (!self) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "android/widget/LinearLayout");
+  static jmethodID mid = env->GetMethodID(cls, "setGravity", "(I)V");
+  int64_t raw0 = 0;
+  if (!call.AsInt64(0, "gravity", &raw0)) return;
+  jint arg0 = static_cast<jint>(raw0);
+  env->CallVoidMethod(self, mid, arg0);
+  if (NacreCheckJavaException(env, call)) return;
 }
 
 static void View_LinearLayout_orientation_Get(nacre::NativeCall& call, void*) {
@@ -1623,6 +1767,7 @@ static void View_TextView_setTextSize(nacre::NativeCall& call, void*) {
 
 void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   using namespace nacre_android_gen;
+  g_sdk_int = sdk_int;
   {
   nacre::NativeClassDef d;
   d.name = "Activity";
@@ -1682,6 +1827,7 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.methods.push_back({"hasOnClickListeners", View_View_hasOnClickListeners, nullptr});
   d.methods.push_back({"hasOnLongClickListeners", View_View_hasOnLongClickListeners, nullptr});
   d.methods.push_back({"invalidate", View_View_invalidate, nullptr});
+  d.methods.push_back({"measure", View_View_measure, nullptr});
   d.methods.push_back({"performClick", View_View_performClick, nullptr});
   d.methods.push_back({"requestLayout", View_View_requestLayout, nullptr});
   d.methods.push_back({"scrollBy", View_View_scrollBy, nullptr});
@@ -1689,7 +1835,22 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.methods.push_back({"setPadding", View_View_setPadding, nullptr});
   d.methods.push_back({"performLongClick", View_View_performLongClick, nullptr});
   d.methods.push_back({"setFocusable", View_View_setFocusable, nullptr});
+  d.methods.push_back({"setBackgroundColor", View_View_setBackgroundColor, nullptr});
   d.methods.push_back({"requestFocus", View_View_requestFocus, nullptr});
+  engine->RegisterClass(std::move(d));
+  }
+  {
+  nacre::NativeClassDef d;
+  d.name = "ViewMeasureSpec";
+  d.super_name = nullptr;
+  d.constructable = false;
+  d.unconstructable_hint = "Illegal constructor: ViewMeasureSpec cannot be constructed";
+  d.static_properties.push_back({"UNSPECIFIED", View_ViewMeasureSpec_const_UNSPECIFIED, nullptr, nullptr});
+  d.static_properties.push_back({"EXACTLY", View_ViewMeasureSpec_const_EXACTLY, nullptr, nullptr});
+  d.static_properties.push_back({"AT_MOST", View_ViewMeasureSpec_const_AT_MOST, nullptr, nullptr});
+  d.static_methods.push_back({"getMode", View_ViewMeasureSpec_static_getMode, nullptr});
+  d.static_methods.push_back({"getSize", View_ViewMeasureSpec_static_getSize, nullptr});
+  d.static_methods.push_back({"makeMeasureSpec", View_ViewMeasureSpec_static_makeMeasureSpec, nullptr});
   engine->RegisterClass(std::move(d));
   }
   {
@@ -1713,6 +1874,7 @@ void RegisterViewGen(nacre::Engine* engine, int sdk_int) {
   d.super_name = "ViewGroup";
   d.constructable = true;
   d.ctor = View_LinearLayout_Ctor;
+  d.properties.push_back({"gravity", View_LinearLayout_gravity_Get, View_LinearLayout_gravity_Set, nullptr});
   d.properties.push_back({"orientation", View_LinearLayout_orientation_Get, View_LinearLayout_orientation_Set, nullptr});
   engine->RegisterClass(std::move(d));
   }

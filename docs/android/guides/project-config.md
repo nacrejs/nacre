@@ -44,6 +44,8 @@ App 的名字、包名、版本号、支持哪些语言、哪些链接能打开�
 | `screenOrientation` | 否 | 字符串 | [页面的方向](#固定页面的方向)。不写时跟着手机转 |
 | `permissions` | 否 | 权限全名的数组 | App 要用的权限 |
 | `cleartextDomains` | 否 | 主机名的数组 | 允许用明文 HTTP（`http://`）访问的主机 |
+| `gradlePlugins` | 否 | 对象数组 `{ id, version? }` | 写入 `build.gradle.kts` / `app/build.gradle.kts` 的额外 Gradle 插件 |
+| `appFiles` | 否 | 对象 `{ dest: src }` | 复制到 `android/app/` 下的工程文件（如 `google-services.json`） |
 
 API 级别是 Android 版本的编号：Android 11 是 30，Android 12 是 31，以此类推。
 
@@ -227,6 +229,24 @@ Android 的 App 图标是两层叠起来的：前景和背景。桌面按手机�
 - 只写主机名：不带协议、端口和路径。
 - 只对写的这个主机生效，不包括它的子域名。
 - 没写在这里的主机，明文 HTTP 被系统拒绝。
+
+## 添加 Gradle 插件与工程文件
+
+```json
+{
+  "gradlePlugins": [
+    { "id": "com.google.gms.google-services", "version": "4.4.2" }
+  ],
+  "appFiles": {
+    "google-services.json": "google-services.json"
+  }
+}
+```
+
+**效果**：生成 `android/` 时，带 `version` 的插件写入根 `android/build.gradle.kts`（`apply false`），全部插件写入 `android/app/build.gradle.kts` 的 `plugins {}`，并把 `appFiles` 里的文件复制到 `android/app/` 下。
+
+- 插件包自己的 `nacre-android.json` 也可以声明 `gradlePlugins`。
+- `appFiles` 的目标路径不能覆盖 CLI 管理的 `build.gradle.kts`、`proguard-rules.pro`、`src/main/AndroidManifest.xml`、`src/main/kotlin/` 和 `src/main/res/`。
 
 ## 写错时的报错
 

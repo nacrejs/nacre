@@ -7,6 +7,12 @@ interface View {
   backgroundTintList: ColorStateList | null;
   foregroundTintList: ColorStateList | null;
 }
+declare class RippleDrawable extends Drawable {
+  static readonly RADIUS_AUTO: number;
+  constructor(color: ColorStateList, content: Drawable | null, mask: Drawable | null);
+  radius: number;
+  setColor(color: ColorStateList): void;
+}
 
 type BitmapCompressFormat = 'jpeg' | 'png' | 'webp' | 'webpLossless' | 'webpLossy';
 type BlurMaskFilterBlur = 'inner' | 'normal' | 'outer' | 'solid';

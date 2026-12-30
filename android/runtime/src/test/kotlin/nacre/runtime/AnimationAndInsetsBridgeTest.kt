@@ -65,4 +65,24 @@ class AnimationAndInsetsBridgeTest {
         assertTrue(tracker.update(0.0f))
         assertEquals(listOf(1.0f, 0.0f), seen)
     }
+
+    @Test
+    fun activityAnimatorRegistryCancelsTrackedAnimatorsOnActivityDestroy() {
+        val actA = object : android.app.Activity() {}
+        val actB = object : android.app.Activity() {}
+        var cancelledA = 0
+        var cancelledB = 0
+        val registry = ActivityAnimatorRegistry()
+
+        registry.track(actA) { cancelledA++ }
+        registry.track(actB) { cancelledB++ }
+        registry.cancelAll(actA)
+
+        assertEquals(1, cancelledA)
+        assertEquals(0, cancelledB)
+
+        // Second call for actA is idempotent
+        registry.cancelAll(actA)
+        assertEquals(1, cancelledA)
+    }
 }

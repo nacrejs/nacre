@@ -1,7 +1,11 @@
 {
+  "classNames": {
+    "android.view.View.MeasureSpec": "ViewMeasureSpec"
+  },
   "classes": [
     "android.app.Activity",
     "android.view.View",
+    "android.view.View.MeasureSpec",
     "android.view.ViewGroup",
     "android.widget.LinearLayout",
     "android.widget.TextView"
@@ -9,9 +13,17 @@
   "ctor": {
     "android.app.Activity": "nonConstructable",
     "android.view.View": "context",
+    "android.view.View.MeasureSpec": "nonConstructable",
     "android.view.ViewGroup": "abstract",
     "android.widget.LinearLayout": "context",
     "android.widget.TextView": "context"
+  },
+  "constants": {
+    "android.view.View.MeasureSpec": [
+      "UNSPECIFIED",
+      "EXACTLY",
+      "AT_MOST"
+    ]
   },
   "hostClass": {
     "android.widget.LinearLayout": "nacre/runtime/NacreLinearLayout"
@@ -67,12 +79,19 @@
       "performClick()",
       "performLongClick()",
       "setFocusable(boolean)",
+      "setBackgroundColor(int)",
+      "measure(int,int)",
       "requestFocus()",
       "clearFocus()",
       "findFocus()",
       "invalidate()",
       "requestLayout()",
       "bringToFront()"
+    ],
+    "android.view.View.MeasureSpec": [
+      "makeMeasureSpec(int,int)",
+      "getMode(int)",
+      "getSize(int)"
     ],
     "android.view.ViewGroup": [
       "childCount",
@@ -85,7 +104,8 @@
       "getChildAt(int)"
     ],
     "android.widget.LinearLayout": [
-      "orientation"
+      "orientation",
+      "gravity"
     ],
     "android.widget.TextView": [
       "text",
@@ -164,6 +184,10 @@
   "extraDts": {
     "Activity": [
       "readonly density: number;"
+    ],
+    "View": [
+      "readonly parent: View | null;",
+      "getLocationInWindow(): [number, number];"
     ]
   },
   "ownership": {

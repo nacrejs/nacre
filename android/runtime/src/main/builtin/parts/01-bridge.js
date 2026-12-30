@@ -246,7 +246,10 @@
     }],
     ['TouchInterceptEvent', (init) => {
       if (init.motionEvent && !(init.motionEvent instanceof ctx.MotionEvent) && typeof init.motionEvent === 'object') {
-        return { ...init, motionEvent: new ctx.MotionEvent('touchintercept', init.motionEvent) };
+        const type = typeof init.motionEvent.type === 'string' && init.motionEvent.type !== ''
+          ? init.motionEvent.type
+          : 'touchintercept';
+        return { ...init, motionEvent: new ctx.MotionEvent(type, init.motionEvent) };
       }
       return init;
     }],

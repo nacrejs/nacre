@@ -47,7 +47,7 @@ native: android.graphics.ImageDecoder
 | `targetSize` | 目标像素尺寸 `{ width, height }`（正整数）；与 `targetSampleSize` 互斥，同时传会以 `TypeError` 拒绝 |
 | `targetSampleSize` | 整数采样率（`> 0`，如 `2` 表示解码为原图 1/2 宽高）；`<= 0` 以 `RangeError` 拒绝 |
 | `crop` | 裁剪区域 [`Rect`](rect.md) 或 `{ left, top, right, bottom }`（非负整数 px 且 `right > left`、`bottom > top`） |
-| `allocator` | 像素内存分配器：`'default'`、`'software'`、`'sharedMemory'` 或 `'hardware'` |
+| `allocator` | 像素内存分配器：`'default'`、`'software'`、`'sharedMemory'` 或 `'hardware'`；默认会返回硬件位图（不可直接用于软件 `Canvas.drawBitmap()` 或读取像素，需要时请显式传 `'software'`） |
 | `memorySizePolicy` | 内存策略：`'default'` 或 `'lowRam'` |
 | `mutable` | 是否解码为可变 [`Bitmap`](bitmap.md)（布尔值） |
 | `unpremultiplied` | 是否保留未预乘 alpha 的像素颜色（布尔值） |

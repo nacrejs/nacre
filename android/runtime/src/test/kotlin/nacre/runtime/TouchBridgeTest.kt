@@ -138,5 +138,69 @@ class TouchBridgeTest {
         holder.touchInterceptMode = TouchInterceptMode.DRAG
         holder.touchInterceptHandler = TouchInterceptHandler { _, _, _ -> true }
         assertTrue(evaluateTouchIntercept(holder, false, 0f, 0f, 0f, 0f, 24f))
+
+        // NONE also invokes touchInterceptHandler when present, intercepting when prevented
+        holder.touchInterceptMode = TouchInterceptMode.NONE
+        var handlerCalled = false
+        holder.touchInterceptHandler = TouchInterceptHandler { _, _, _ ->
+            handlerCalled = true
+            true
+        }
+        assertTrue(evaluateTouchIntercept(holder, false, 0f, 0f, 0f, 0f, 24f))
+        assertTrue(handlerCalled)
+
+        // When handler returns false under NONE, defer to superIntercept
+        holder.touchInterceptHandler = TouchInterceptHandler { _, _, _ -> false }
+        assertFalse(evaluateTouchIntercept(holder, false, 0f, 0f, 0f, 0f, 24f))
+        assertTrue(evaluateTouchIntercept(holder, true, 0f, 0f, 0f, 0f, 24f))
+    }
+
+    @Test
+    fun motionPayloadActionIndexAndTouchInterceptPayloadType() {
+        assertEquals(0, MotionPayload.actionIndexForMasked(MotionEvent.ACTION_DOWN, 0))
+        assertEquals(0, MotionPayload.actionIndexForMasked(MotionEvent.ACTION_UP, 0))
+        assertEquals(1, MotionPayload.actionIndexForMasked(MotionEvent.ACTION_POINTER_DOWN, 1))
+        assertEquals(2, MotionPayload.actionIndexForMasked(MotionEvent.ACTION_POINTER_UP, 2))
+        assertNull(MotionPayload.actionIndexForMasked(MotionEvent.ACTION_MOVE, 0))
+        assertNull(MotionPayload.actionIndexForMasked(MotionEvent.ACTION_CANCEL, 0))
+
+        assertEquals("touchstart", ViewEventBridge.touchEventName(MotionEvent.ACTION_DOWN))
+        assertEquals("touchmove", ViewEventBridge.touchEventName(MotionEvent.ACTION_MOVE))
+        assertEquals("touchend", ViewEventBridge.touchEventName(MotionEvent.ACTION_UP))
+        assertEquals("touchcancel", ViewEventBridge.touchEventName(MotionEvent.ACTION_CANCEL))
+    }
+
+    @Test
+    fun touchListenerTakesOverGestureOnDownWhenNotPrevented() {
+        val emitter = RecordingEmitter(preventTypes = emptySet())
+        val bridge = ViewEventBridge(emitter)
+        var onTouchEventCalls = 0
+        val view = FakeTouchView(FakeActivity())
+        val downJson = MotionPayload.encode(
+            actionIndex = 0,
+            downTime = 100L,
+            eventTime = 120L,
+            pointers = listOf(MotionPayload.Pointer(0, 10f, 20f, 10f, 20f, 1f, 0f, 0f, 0f, 0f, 0f, 0f, "finger")),
+            history = emptyList(),
+        )
+
+        assertTrue(bridge.subscribe(view, "touchstart", true))
+        val consumed = bridge.handleTouchEvent(view, MotionEvent.ACTION_DOWN, downJson) {
+            onTouchEventCalls++
+            false
+        }
+        assertTrue(consumed)
+        assertEquals(1, onTouchEventCalls)
+
+        // When prevented, native fallback is skipped
+        val emitterPrevent = RecordingEmitter(preventTypes = setOf("touchstart"))
+        val bridgePrevent = ViewEventBridge(emitterPrevent)
+        var fallbackOnPrevented = 0
+        assertTrue(bridgePrevent.subscribe(view, "touchstart", true))
+        assertTrue(bridgePrevent.handleTouchEvent(view, MotionEvent.ACTION_DOWN, downJson) {
+            fallbackOnPrevented++
+            true
+        })
+        assertEquals(0, fallbackOnPrevented)
     }
 }

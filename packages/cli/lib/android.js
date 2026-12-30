@@ -240,6 +240,78 @@ function readCleartextDomains(config) {
   return list;
 }
 
+const PLUGIN_ID = /^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_-]+)+$/;
+
+function readGradlePluginsList(raw, sourceLabel) {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) {
+    fail(sourceLabel + ': gradlePlugins must be an array of { id, version? } objects');
+  }
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const entry = raw[i];
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      fail(sourceLabel + ': gradlePlugins[' + i + '] must be an object with "id"');
+    }
+    if (typeof entry.id !== 'string' || !PLUGIN_ID.test(entry.id) || entry.id === 'com.android.application') {
+      fail(sourceLabel + ': gradlePlugins[' + i + '].id is not a valid Gradle plugin id: ' + JSON.stringify(entry.id));
+    }
+    let version = null;
+    if (entry.version !== undefined) {
+      if (typeof entry.version !== 'string' || entry.version.trim() === '' || /[\r\n"]/.test(entry.version)) {
+        fail(sourceLabel + ': gradlePlugins[' + i + '].version must be a non-empty string');
+      }
+      version = entry.version;
+    }
+    if (seen.has(entry.id)) {
+      fail(sourceLabel + ': duplicate plugin ' + JSON.stringify(entry.id) + ' in gradlePlugins');
+    }
+    seen.add(entry.id);
+    out.push({ id: entry.id, version });
+  }
+  return out;
+}
+
+function readAppFiles(projectDir, config) {
+  const map = config.appFiles;
+  if (map === undefined) return [];
+  if (map === null || typeof map !== 'object' || Array.isArray(map)) {
+    fail('appFiles must be an object mapping destination paths under android/app/ to project files');
+  }
+  const reserved = new Set(['build.gradle.kts', 'proguard-rules.pro', 'src/main/AndroidManifest.xml']);
+  const rootResolved = path.resolve(projectDir);
+  const out = [];
+  for (const [destRaw, srcRaw] of Object.entries(map)) {
+    if (typeof destRaw !== 'string' || destRaw.trim() === '' || path.isAbsolute(destRaw)) {
+      fail('appFiles: destination ' + JSON.stringify(destRaw) + ' must be a relative path under android/app/');
+    }
+    const dest = path.posix.normalize(destRaw.replace(/\\/g, '/'));
+    if (dest === '.' || dest === '..' || dest.startsWith('../') ||
+        reserved.has(dest) || dest.startsWith('src/main/kotlin/') || dest.startsWith('src/main/res/')) {
+      fail('appFiles: invalid destination path ' + JSON.stringify(destRaw));
+    }
+    if (typeof srcRaw !== 'string' || srcRaw.trim() === '' || path.isAbsolute(srcRaw)) {
+      fail('appFiles: source for ' + JSON.stringify(destRaw) + ' must be a relative path inside the project');
+    }
+    const src = path.resolve(projectDir, srcRaw);
+    if (src !== rootResolved && !src.startsWith(rootResolved + path.sep)) {
+      fail('appFiles: source ' + JSON.stringify(srcRaw) + ' must stay inside the project directory');
+    }
+    let st;
+    try {
+      st = fs.statSync(src);
+    } catch {
+      st = null;
+    }
+    if (!st || !st.isFile()) {
+      fail('appFiles: source file ' + JSON.stringify(srcRaw) + ' does not exist');
+    }
+    out.push({ dest, src });
+  }
+  return out;
+}
+
 function readProjectConfig(projectDir, config, manifest) {
   const name = readName(config);
   const languages = readLanguages(config);
@@ -256,6 +328,8 @@ function readProjectConfig(projectDir, config, manifest) {
     screenOrientation: readScreenOrientation(config),
     permissions: readPermissions(config),
     cleartextDomains: readCleartextDomains(config),
+    gradlePlugins: readGradlePluginsList(config.gradlePlugins, 'nacre.config.json'),
+    appFiles: readAppFiles(projectDir, config),
   };
 }
 
@@ -368,6 +442,7 @@ function findModules(projectDir, manifest, runtime) {
       maven,
       repositories: module.repositories || [],
       project: fromSource ? module.project : null,
+      gradlePlugins: readGradlePluginsList(module.gradlePlugins, name + ' nacre-android.json'),
     });
   }
   // One library, one version: two packages bringing the same library would leave Gradle to pick
@@ -482,11 +557,44 @@ function localeFiltersBlock(project) {
 `;
 }
 
-function appGradle(project, manifest, modules) {
+function mergeGradlePlugins(projectPlugins, modules) {
+  const byId = new Map();
+  for (const p of projectPlugins) byId.set(p.id, { ...p });
+  for (const m of modules) {
+    for (const p of m.gradlePlugins || []) {
+      const existing = byId.get(p.id);
+      if (existing) {
+        if (existing.version !== null && p.version !== null && existing.version !== p.version) {
+          fail('gradlePlugins: conflicting versions for plugin ' + JSON.stringify(p.id) +
+               ' (' + existing.version + ' vs ' + p.version + ')');
+        }
+        if (existing.version === null && p.version !== null) existing.version = p.version;
+      } else {
+        byId.set(p.id, { ...p });
+      }
+    }
+  }
+  return Array.from(byId.values());
+}
+
+function rootBuildGradle(templatePath, plugins) {
+  const base = fs.readFileSync(templatePath, 'utf8');
+  const declarations = plugins
+    .filter((p) => p.version !== null)
+    .map((p) => '    id(' + kotlinString(p.id) + ') version ' + kotlinString(p.version) + ' apply false');
+  if (declarations.length === 0) return base;
+  return base.replace(/plugins\s*\{([\s\S]*?)\}/, (whole, body) => {
+    const trimmed = body.replace(/\s+$/, '');
+    return 'plugins {' + trimmed + '\n' + declarations.join('\n') + '\n}';
+  });
+}
+
+function appGradle(project, manifest, modules, plugins = []) {
   const abis = manifest.abis.map(kotlinString).join(', ');
+  const applied = plugins.map((p) => '    id(' + kotlinString(p.id) + ')').join('\n');
   return `// ${GENERATED}
 plugins {
-    id("com.android.application")
+    id("com.android.application")${applied ? '\n' + applied : ''}
 }
 
 // Release signing comes from Gradle properties (~/.gradle/gradle.properties, or -P on the command
@@ -643,6 +751,7 @@ function generate(projectDir, config, options) {
   const runtime = readRuntime(options, pkgDir, manifest);
   const project = readProjectConfig(projectDir, config, manifest);
   const modules = findModules(projectDir, manifest, runtime);
+  const plugins = mergeGradlePlugins(project.gradlePlugins, modules);
   const entry = findEntry(projectDir, config);
 
   // All config has been checked by now; start writing. Gradle outputs (build/, .gradle/) are left
@@ -669,7 +778,14 @@ function generate(projectDir, config, options) {
 
   fs.writeFileSync(path.join(androidDir, 'settings.gradle.kts'),
                    settingsGradle(project, runtime, androidDir, manifest, modules));
-  fs.writeFileSync(path.join(androidDir, 'app', 'build.gradle.kts'), appGradle(project, manifest, modules));
+  fs.writeFileSync(path.join(androidDir, 'build.gradle.kts'),
+                   rootBuildGradle(path.join(pkgDir, 'template', 'build.gradle.kts'), plugins));
+  fs.writeFileSync(path.join(androidDir, 'app', 'build.gradle.kts'), appGradle(project, manifest, modules, plugins));
+  for (const item of project.appFiles) {
+    const target = path.join(androidDir, 'app', item.dest);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(item.src, target);
+  }
   fs.writeFileSync(path.join(androidDir, 'app', 'proguard-rules.pro'), PROGUARD_RULES);
   fs.writeFileSync(path.join(mainDir, 'AndroidManifest.xml'), androidManifest(project, manifest));
   // The app name: the unqualified copy is the default language's; each language has its own, the

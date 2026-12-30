@@ -32,6 +32,27 @@ internal class ViewEventBridge(
     }
 
     private val states = WeakHashMap<View, ViewState>()
+    private val suppressedInputDepth = WeakHashMap<View, Int>()
+
+    fun beginInputSuppression(view: View) {
+        suppressedInputDepth[view] = (suppressedInputDepth[view] ?: 0) + 1
+    }
+
+    fun endInputSuppression(view: View) {
+        val next = (suppressedInputDepth[view] ?: 0) - 1
+        if (next > 0) suppressedInputDepth[view] = next else suppressedInputDepth.remove(view)
+    }
+
+    fun isInputSuppressed(view: View): Boolean = (suppressedInputDepth[view] ?: 0) > 0
+
+    inline fun <T> runWithInputSuppressed(view: View, block: () -> T): T {
+        beginInputSuppression(view)
+        return try {
+            block()
+        } finally {
+            endInputSuppression(view)
+        }
+    }
 
     fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         if (target !is View) return false
@@ -60,6 +81,17 @@ internal class ViewEventBridge(
         val state = states[view] ?: return false
         if (type !in state.subscribed) return false
         return emitter.jsonNow(view, type, json, "MotionEvent", true)
+    }
+
+    internal fun handleTouchEvent(
+        view: View,
+        actionMasked: Int,
+        payloadJson: String,
+        fallbackTouch: () -> Boolean,
+    ): Boolean {
+        if (dispatchTouchJson(view, actionMasked, payloadJson)) return true
+        val nativeHandled = fallbackTouch()
+        return nativeHandled || actionMasked == MotionEvent.ACTION_DOWN
     }
 
     fun dispatchScrollNow(view: View, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int): Boolean {
@@ -125,9 +157,11 @@ internal class ViewEventBridge(
         val wantTouch = TOUCH_EVENTS.any { it in state.subscribed }
         if (wantTouch && !state.hasTouchSlot) {
             state.hasTouchSlot = true
-            view.setOnTouchListener { _, ev ->
+            view.setOnTouchListener { v, ev ->
                 val target = state.ref.get() ?: return@setOnTouchListener false
-                dispatchTouchJson(target, ev.actionMasked, MotionPayload.fromMotionEvent(ev))
+                handleTouchEvent(target, ev.actionMasked, MotionPayload.fromMotionEvent(ev)) {
+                    v.onTouchEvent(ev)
+                }
             }
         } else if (!wantTouch && state.hasTouchSlot) {
             state.hasTouchSlot = false
@@ -142,7 +176,8 @@ internal class ViewEventBridge(
                     val target = state.ref.get() ?: return@TouchInterceptHandler false
                     if ("touchintercept" !in state.subscribed) return@TouchInterceptHandler false
                     val payload = if (ev != null) {
-                        JSONObject().put("motionEvent", JSONObject(MotionPayload.fromMotionEvent(ev))).toString()
+                        val realType = touchEventName(ev.actionMasked) ?: "touchintercept"
+                        JSONObject().put("motionEvent", JSONObject(MotionPayload.fromMotionEvent(ev, realType))).toString()
                     } else {
                         "{}"
                     }
@@ -222,7 +257,7 @@ internal class ViewEventBridge(
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                     override fun afterTextChanged(s: Editable?) {
                         val target = state.ref.get() ?: return
-                        if ("input" !in state.subscribed) return
+                        if ("input" !in state.subscribed || isInputSuppressed(target)) return
                         val json = JSONObject().put("text", s?.toString() ?: "").toString()
                         emitter.jsonNow(target, "input", json, "InputEvent", false)
                     }
@@ -290,7 +325,7 @@ internal class ViewEventBridge(
             else -> "unspecified"
         }
 
-        private fun touchEventName(actionMasked: Int): String? = when (actionMasked) {
+        internal fun touchEventName(actionMasked: Int): String? = when (actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> "touchstart"
             MotionEvent.ACTION_MOVE -> "touchmove"
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> "touchend"

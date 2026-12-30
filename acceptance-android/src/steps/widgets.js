@@ -39,6 +39,11 @@ export async function stepWidgets(ctx) {
   img.setImageBitmap(bmp);
   assert('widgets: ImageView.scaleType === centerCrop', img.scaleType, 'centerCrop');
   assert('widgets: ImageView.drawable 非空', img.drawable !== null, true);
+  img.drawable = null;
+  assert('widgets: ImageView.drawable = null 清空 drawable', img.drawable, null);
+  const redDrawable = new ColorDrawable(Color.RED);
+  img.drawable = redDrawable;
+  assert('widgets: ImageView.drawable = ColorDrawable 写入生效', img.drawable instanceof ColorDrawable, true);
   img.setImageDrawable(null);
   assert('widgets: ImageView setImageDrawable(null) 清空 drawable', img.drawable, null);
   img.setImageBitmap(bmp);
@@ -66,6 +71,10 @@ export async function stepWidgets(ctx) {
     syncInputCalls += 1;
     lastInputText = e.text;
   });
+
+  // Changing inputType must NOT dispatch a synthetic input event
+  edit.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+  assert('widgets: 设置 EditText.inputType 不触发 input 事件', syncInputCalls, 0);
 
   const actionEvt = new EditorActionEvent('editoraction', { action: 'search', cancelable: true });
   assert('widgets: EditorActionEvent.action === search', actionEvt.action, 'search');

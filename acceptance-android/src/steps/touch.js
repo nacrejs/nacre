@@ -59,6 +59,31 @@ export async function stepTouch(ctx) {
   root.touchIntercept = /** @type {any} */ ('invalidMode');
   assert('touch: touchIntercept 非法值忽略且保持 none', root.touchIntercept, 'none');
 
+  // VelocityTracker & ScaleGestureDetector basics
+  const vt = VelocityTracker.obtain();
+  assert('touch: VelocityTracker.obtain() 返回 VelocityTracker 实例', vt instanceof VelocityTracker, true);
+  vt.addMovement(me);
+  vt.computeCurrentVelocity(1000);
+  assert('touch: VelocityTracker getXVelocity/getYVelocity 返回有限数值', Number.isFinite(vt.getXVelocity()) && Number.isFinite(vt.getYVelocity()), true);
+  vt.recycle();
+  assert('touch: VelocityTracker recycle 后调用抛 TypeError', thrown(() => vt.computeCurrentVelocity(1000)) instanceof TypeError, true);
+
+  const sgd = new ScaleGestureDetector(activity);
+  assert('touch: ScaleGestureDetector 默认 isInProgress === false', sgd.isInProgress, false);
+  sgd.isQuickScaleEnabled = false;
+  assert('touch: ScaleGestureDetector isQuickScaleEnabled 可读写', sgd.isQuickScaleEnabled, false);
+  let sawInterceptNone = false;
+  /** @type {Array<{ type: string, actionIndex: number | null }>} */
+  const interceptEventsSeen = [];
+  const onNoneIntercept = (/** @type {TouchInterceptEvent} */ e) => {
+    sawInterceptNone = true;
+    interceptEventsSeen.push({
+      type: e.motionEvent ? e.motionEvent.type : '',
+      actionIndex: e.motionEvent ? e.motionEvent.actionIndex : null,
+    });
+  };
+  root.addEventListener('touchintercept', onNoneIntercept);
+
   root.addView(btn);
   btn.requestDisallowInterceptTouchEvent(true);
   btn.requestDisallowInterceptTouchEvent(false);
@@ -135,8 +160,30 @@ export async function stepTouch(ctx) {
 
   assert('touch: 未 preventDefault 的真实点击收到 touchstart 和 touchend', sawDownNoCancel && sawUp, true);
   assert('touch: 未 preventDefault 的真实点击正常触发了 click', clickCount, 1);
+  assert('touch: touchIntercept=none 时仍收到 touchintercept 事件且保留真实 motionEvent.type', sawInterceptNone && interceptEventsSeen.some((x) => x.type === 'touchstart'), true);
+  assert('touch: 单指 touchstart motionEvent.actionIndex === 0', interceptEventsSeen.find((x) => x.type === 'touchstart')?.actionIndex ?? null, 0);
 
+  root.removeEventListener('touchintercept', onNoneIntercept);
   btn.removeEventListener('touchstart', passTouchStart);
   btn.removeEventListener('touchend', passTouchEnd);
   btn.removeEventListener('click', onClick);
+
+  // Non-clickable view subscribing touch events takes over the gesture without preventDefault()
+  btn.isClickable = false;
+  let passiveTouchMoveCount = 0;
+  let passiveTouchEnd = false;
+  const onPassiveStart = () => {};
+  const onPassiveMove = () => { passiveTouchMoveCount += 1; };
+  const onPassiveEnd = () => { passiveTouchEnd = true; };
+  btn.addEventListener('touchstart', onPassiveStart);
+  btn.addEventListener('touchmove', onPassiveMove);
+  btn.addEventListener('touchend', onPassiveEnd);
+  // Real tap on non-clickable btn still receives touchend
+  console.log('[acceptance] tap TouchStepTarget');
+  for (let i = 0; i < 60 && !passiveTouchEnd; i += 1) await sleep(100);
+  assert('touch: 非 clickable 视图仅监听触摸事件也能接管并收到 touchend', passiveTouchEnd && passiveTouchMoveCount >= 0, true);
+  btn.removeEventListener('touchstart', onPassiveStart);
+  btn.removeEventListener('touchmove', onPassiveMove);
+  btn.removeEventListener('touchend', onPassiveEnd);
+  btn.isClickable = true;
 }

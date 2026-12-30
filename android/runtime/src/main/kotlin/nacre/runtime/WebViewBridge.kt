@@ -29,6 +29,10 @@ import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.view.ViewGroup
+import androidx.webkit.ScriptHandler
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import org.json.JSONArray
 import org.json.JSONObject
 import java.lang.ref.WeakReference
@@ -113,6 +117,39 @@ internal object WebViewBridge {
             .put("versionName", info.versionName ?: JSONObject.NULL)
             .toString()
     }
+
+    fun allowedOriginRulesFromJson(json: String): Set<String> {
+        val arr = try {
+            JSONArray(json)
+        } catch (_: Exception) {
+            throw NacreTypeError("addDocumentStartJavaScript: allowedOriginRules must be an array of strings")
+        }
+        if (arr.length() == 0) {
+            throw NacreTypeError("addDocumentStartJavaScript: allowedOriginRules must not be empty")
+        }
+        val out = LinkedHashSet<String>(arr.length())
+        for (i in 0 until arr.length()) {
+            val item = arr.opt(i) as? String
+                ?: throw NacreTypeError("addDocumentStartJavaScript: allowedOriginRules[$i] must be a string")
+            if (item.isEmpty()) {
+                throw NacreTypeError("addDocumentStartJavaScript: allowedOriginRules[$i] must not be empty")
+            }
+            out.add(item)
+        }
+        return out
+    }
+}
+
+internal class NacreWebView(context: android.content.Context) : WebView(context) {
+    fun requestLayoutIfWrapContent() {
+        val lp = layoutParams
+        if (lp == null || lp.height == ViewGroup.LayoutParams.WRAP_CONTENT) {
+            post {
+                invalidate()
+                requestLayout()
+            }
+        }
+    }
 }
 
 internal class WebViewServices(
@@ -192,10 +229,12 @@ internal class WebViewServices(
         }
 
         override fun onPageCommitVisible(view: WebView, url: String?) {
+            (view as? NacreWebView)?.requestLayoutIfWrapContent()
             emitIfSubscribed(view, "pagecommitvisible", JSONObject().put("url", url ?: ""))
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
+            (view as? NacreWebView)?.requestLayoutIfWrapContent()
             emitIfSubscribed(view, "pagefinished", JSONObject().put("url", url ?: ""))
         }
 
@@ -282,7 +321,7 @@ internal class WebViewServices(
     }
 
     fun createWebView(activity: Activity): WebView {
-        val wv = WebView(activity)
+        val wv = NacreWebView(activity)
         val st = stateOf(wv)
         val client = createClient()
         val chrome = object : WebChromeClient() {
@@ -292,6 +331,7 @@ internal class WebViewServices(
             }
 
             override fun onProgressChanged(view: WebView, newProgress: Int) {
+                if (newProgress >= 100) (view as? NacreWebView)?.requestLayoutIfWrapContent()
                 if (st.destroyed || "progresschanged" !in st.subscribed) return
                 emitter.json(view, "progresschanged", JSONObject().put("progress", newProgress).toString(), "WebViewProgressEvent")
             }
@@ -378,6 +418,15 @@ internal class WebViewServices(
     fun postPortMessage(port: WebMessagePort, data: String?, ports: Array<WebMessagePort>?) {
         port.postMessage(WebMessage(data, ports))
     }
+
+    fun isFeatureSupported(feature: String): Boolean = WebViewFeature.isFeatureSupported(feature)
+
+    fun addDocumentStartJavaScript(wv: WebView, script: String, allowedOriginRulesJson: String): ScriptHandler =
+        WebViewCompat.addDocumentStartJavaScript(
+            wv,
+            script,
+            WebViewBridge.allowedOriginRulesFromJson(allowedOriginRulesJson),
+        )
 
     fun takeMessagePorts(token: Int): Array<WebMessagePort> = pendingPorts.remove(token) ?: emptyArray()
 

@@ -80,6 +80,7 @@ API 分两类：
 | 页面 | 说明 |
 | --- | --- |
 | [`View`](view.md) | 屏幕上一切东西的基类 |
+| [`ViewMeasureSpec`](view-measure-spec.md) | `View.measure()` 使用的测量规格编解码工具 |
 | [`ViewGroup`](view-group.md) | 能放任意多个子视图的容器的基类 |
 | [`LinearLayout`](linear-layout.md) | 把子视图排成一行或一列 |
 | [`FrameLayout`](frame-layout.md) | 把子视图叠在一起，按对齐方式摆放 |
@@ -143,6 +144,7 @@ API 分两类：
 | [`Drawable`](drawable.md) | 能画在视图上的东西的基类 |
 | [`ColorDrawable`](color-drawable.md) | 用一种颜色填满 |
 | [`GradientDrawable`](gradient-drawable.md) | 纯色或渐变的形状，带圆角和边框 |
+| [`RippleDrawable`](ripple-drawable.md) | 带水波纹按压反馈的遮罩绘制对象 |
 | [`BitmapDrawable`](bitmap-drawable.md) | 画一张位图 |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | 播放动图 |
 | [`Canvas`](canvas.md) | 在可变 `Bitmap` 上做二维矢量与文字绘制 |
@@ -167,6 +169,9 @@ API 分两类：
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | 触摸事件的事件对象 |
 | [`TouchInterceptEvent`](touch-intercept-event.md) | 父视图拦截触摸询问的事件对象 |
+| [`VelocityTracker`](velocity-tracker.md) | 计算触摸手势速度 |
+| [`ScaleGestureDetector`](scale-gesture-detector.md) | 双指捏合缩放手势识别器 |
+| [`ScaleGestureEvent`](scale-gesture-event.md) | 捏合缩放手势的事件对象 |
 | [`EditText`](edit-text.md) | 输入框 |
 | [`InputType`](input-type.md) | 输入框内容与键盘类型位掩码常量 |
 | [`EditorInfo`](editor-info.md) | 软键盘动作与输入法选项常量 |
@@ -199,6 +204,7 @@ API 分两类：
 | 页面 | 说明 |
 | --- | --- |
 | [`WebView`](web-view.md) | Android 原生网页视图 |
+| [`WebViewCompat`](web-view-compat.md) | `WebViewFeature`、文档起点脚本注入与 `ScriptHandler` |
 | [`WebSettings`](web-settings.md) | `WebView` 的脚本、缓存、缩放与 User-Agent 设置 |
 | [`CookieManager`](cookie-manager.md) | 网页 cookie 读写与清理：`CookieManager.getInstance()` |
 | [`WebStorage`](web-storage.md) | 站点离线存储查询与清理：`WebStorage.getInstance()` |

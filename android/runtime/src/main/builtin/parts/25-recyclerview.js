@@ -21,6 +21,8 @@
         onBindView,
         onViewRecycled = null,
         onGetItemViewType = null,
+        hasStableIds = false,
+        onGetItemId = null,
       } = options;
       if (typeof onCreateView !== 'function') {
         throw new TypeError('RecyclerAdapter: options.onCreateView must be a function');
@@ -33,6 +35,9 @@
       }
       if (onGetItemViewType != null && typeof onGetItemViewType !== 'function') {
         throw new TypeError('RecyclerAdapter: options.onGetItemViewType must be a function');
+      }
+      if (onGetItemId != null && typeof onGetItemId !== 'function') {
+        throw new TypeError('RecyclerAdapter: options.onGetItemId must be a function');
       }
 
       super(
@@ -57,6 +62,10 @@
         } : null,
         onGetItemViewType ? (position) => {
           NativeRecyclerAdapter._setViewTypeResult(Math.trunc(Number(onGetItemViewType(position)) || 0));
+        } : null,
+        Boolean(hasStableIds),
+        onGetItemId ? (position) => {
+          NativeRecyclerAdapter._setItemIdResult(Math.trunc(Number(onGetItemId(position)) || -1));
         } : null,
       );
     }

@@ -4,10 +4,10 @@
   'use strict';
 
   const {
+    constructNative,
     define,
     defineEventClass,
     defineNativeClass,
-    defineViewState,
     describeValue,
     enumProperty,
     IGNORE,
@@ -115,17 +115,49 @@
   // ---- BarcodePreviewView ----
 
   class BarcodePreviewView extends View {
+    constructor(activity) {
+      super();
+      constructNative(this, new.target, 'BarcodePreviewView', [activity]);
+    }
+
+    get scaleType() { return nativeGet(this, 'scaleType'); }
+    set scaleType(v) {
+      const val = enumProperty('barcodePreviewScaleType', v, 'scaleType');
+      if (val !== IGNORE) nativeSet(this, 'scaleType', val);
+    }
+
+    get lensFacing() { return nativeGet(this, 'lensFacing'); }
+    set lensFacing(v) {
+      const val = enumProperty('barcodeLensFacing', v, 'lensFacing');
+      if (val !== IGNORE) nativeSet(this, 'lensFacing', val);
+    }
+
+    get formats() { return nativeGet(this, 'formats'); }
+    set formats(v) {
+      const normalized = normalizeFormats(v, 'formats');
+      nativeSet(this, 'formats', normalized === null ? null : Array.from(normalized));
+    }
+
+    get scanning() { return Boolean(nativeGet(this, 'scanning')); }
+    set scanning(v) { nativeSet(this, 'scanning', Boolean(v)); }
+
+    get torch() { return Boolean(nativeGet(this, 'torch')); }
+    set torch(v) { nativeSet(this, 'torch', Boolean(v)); }
+
+    get zoomRatio() { return nativeGet(this, 'zoomRatio'); }
+    set zoomRatio(v) { nativeSet(this, 'zoomRatio', normalizeZoom(v, 'zoomRatio')); }
+
     get running() {
-      return this.activity !== null && nativeGet(this, 'running');
+      return Boolean(nativeGet(this, 'running'));
     }
     get hasTorch() {
-      return this.activity !== null && nativeGet(this, 'hasTorch');
+      return Boolean(nativeGet(this, 'hasTorch'));
     }
     get minZoomRatio() {
-      return this.activity === null ? 1 : nativeGet(this, 'minZoomRatio');
+      return nativeGet(this, 'minZoomRatio');
     }
     get maxZoomRatio() {
-      return this.activity === null ? 1 : nativeGet(this, 'maxZoomRatio');
+      return nativeGet(this, 'maxZoomRatio');
     }
 
     start() {
@@ -133,7 +165,6 @@
     }
 
     stop() {
-      if (this.activity === null) return Promise.resolve();
       return promising(() => nativeCallAsync(this, 'stop', []));
     }
 
@@ -152,47 +183,14 @@
     }
 
     [kSubscribe](type, on) {
-      if (PREVIEW_EVENTS.has(type)) subscribeNative(this, type, on);
+      if (PREVIEW_EVENTS.has(type)) {
+        subscribeNative(this, type, on);
+      } else if (super[kSubscribe]) {
+        super[kSubscribe](type, on);
+      }
     }
   }
   defineNativeClass('BarcodePreviewView', BarcodePreviewView);
-
-  defineViewState(BarcodePreviewView, 'scaleType', {
-    order: 700,
-    initial: 'fillCenter',
-    convert: (v, what) => enumProperty('barcodePreviewScaleType', v, what),
-    apply: (standIn, value) => nativeSet(standIn, 'scaleType', value),
-  });
-  defineViewState(BarcodePreviewView, 'lensFacing', {
-    order: 701,
-    initial: 'back',
-    convert: (v, what) => enumProperty('barcodeLensFacing', v, what),
-    apply: (standIn, value) => nativeSet(standIn, 'lensFacing', value),
-  });
-  defineViewState(BarcodePreviewView, 'formats', {
-    order: 702,
-    initial: null,
-    convert: (v, what) => normalizeFormats(v, what),
-    apply: (standIn, value) => nativeSet(standIn, 'formats', value === null ? null : Array.from(value)),
-  });
-  defineViewState(BarcodePreviewView, 'scanning', {
-    order: 703,
-    initial: true,
-    convert: (v) => Boolean(v),
-    apply: (standIn, value) => nativeSet(standIn, 'scanning', value),
-  });
-  defineViewState(BarcodePreviewView, 'torch', {
-    order: 704,
-    initial: false,
-    convert: (v) => Boolean(v),
-    apply: (standIn, value) => nativeSet(standIn, 'torch', value),
-  });
-  defineViewState(BarcodePreviewView, 'zoomRatio', {
-    order: 705,
-    initial: 1,
-    convert: (v, what) => normalizeZoom(v, what),
-    apply: (standIn, value) => nativeSet(standIn, 'zoomRatio', value),
-  });
 
   // ---- BarcodeScanner ----
 

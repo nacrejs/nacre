@@ -115,3 +115,80 @@ interface View {
 interface ViewGroup {
   touchIntercept: TouchIntercept;
 }
+
+declare class VelocityTracker {
+  private constructor();
+  static obtain(): VelocityTracker;
+  recycle(): void;
+  addMovement(event: MotionEvent): void;
+  computeCurrentVelocity(units: number, maxVelocity?: number): void;
+  getXVelocity(id?: number): number;
+  getYVelocity(id?: number): number;
+}
+
+interface ScaleGestureEventInit extends EventInit {
+  scaleFactor?: number;
+  focusX?: number;
+  focusY?: number;
+  currentSpan?: number;
+  previousSpan?: number;
+  currentSpanX?: number;
+  currentSpanY?: number;
+  previousSpanX?: number;
+  previousSpanY?: number;
+  eventTime?: number;
+  timeDelta?: number;
+  isInProgress?: boolean;
+}
+
+declare class ScaleGestureEvent extends Event {
+  constructor(type: string, init?: ScaleGestureEventInit);
+  readonly scaleFactor: number;
+  readonly focusX: number;
+  readonly focusY: number;
+  readonly currentSpan: number;
+  readonly previousSpan: number;
+  readonly currentSpanX: number;
+  readonly currentSpanY: number;
+  readonly previousSpanX: number;
+  readonly previousSpanY: number;
+  readonly eventTime: number;
+  readonly timeDelta: number;
+  readonly isInProgress: boolean;
+}
+
+interface ScaleGestureDetectorEventMap {
+  scalebegin: ScaleGestureEvent;
+  scale: ScaleGestureEvent;
+  scaleend: ScaleGestureEvent;
+}
+
+declare class ScaleGestureDetector extends EventTarget {
+  constructor(activity: Activity);
+  readonly isInProgress: boolean;
+  isQuickScaleEnabled: boolean;
+  isStylusScaleEnabled: boolean;
+  readonly scaleFactor: number;
+  readonly focusX: number;
+  readonly focusY: number;
+  readonly currentSpan: number;
+  readonly currentSpanX: number;
+  readonly currentSpanY: number;
+  readonly previousSpan: number;
+  readonly previousSpanX: number;
+  readonly previousSpanY: number;
+  readonly eventTime: number;
+  readonly timeDelta: number;
+  onTouchEvent(event: MotionEvent): boolean;
+  addEventListener<K extends keyof ScaleGestureDetectorEventMap>(
+    type: K,
+    callback: ((event: ScaleGestureDetectorEventMap[K]) => void) | null,
+    options?: AddEventListenerOptions,
+  ): void;
+  addEventListener(type: string, callback: EventListener | null, options?: AddEventListenerOptions): void;
+  removeEventListener<K extends keyof ScaleGestureDetectorEventMap>(
+    type: K,
+    callback: ((event: ScaleGestureDetectorEventMap[K]) => void) | null,
+  ): void;
+  removeEventListener(type: string, callback: EventListener | null): void;
+}

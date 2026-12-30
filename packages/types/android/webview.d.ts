@@ -329,3 +329,22 @@ declare class WebView extends ViewGroup {
   ): void;
   removeEventListener(type: string, callback: EventListener | null): void;
 }
+
+declare class ScriptHandler {
+  private constructor();
+  remove(): void;
+}
+
+declare class WebViewFeature {
+  private constructor();
+  static isFeatureSupported(feature: string): boolean;
+}
+
+declare class WebViewCompat {
+  private constructor();
+  static addDocumentStartJavaScript(
+    webView: WebView,
+    script: string,
+    allowedOriginRules: readonly string[],
+  ): ScriptHandler;
+}

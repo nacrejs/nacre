@@ -20,21 +20,25 @@ new RecyclerAdapter(options)
 | Option | Type | Description |
 | --- | --- | --- |
 | `itemCount` | `number` | Optional initial item count, default `0` |
+| `hasStableIds` | `boolean` | Optional stable ID toggle (configure before attaching to `RecyclerView`), default `false` |
 | `onCreateView` | `(viewType: number) => View` | **Required** callback returning a new [`View`](view.md) for `viewType` (throws `TypeError` if not a function) |
 | `onBindView` | `(view: View, position: number) => void` | **Required** callback binding data at `position` onto `view` (throws `TypeError` if not a function) |
 | `onViewRecycled` | `(view: View) => void \| null` | Optional callback invoked when a view is recycled |
 | `onGetItemViewType` | `(position: number) => number \| null` | Optional callback returning an integer view type for `position` |
+| `onGetItemId` | `(position: number) => number \| null` | Optional callback returning a stable integer ID for `position` |
 
 ## Instance properties
 
 | Property | Description |
 | --- | --- |
 | `itemCount` | Total number of items; update this before calling `notifyItemInserted` / `notifyItemRemoved` / etc. |
+| `hasStableIds` | Whether this adapter uses stable item IDs |
 
 ## Instance methods
 
 | Method | Description |
 | --- | --- |
+| `getItemId(position)` | Returns the stable ID for `position` (`-1` if `onGetItemId` is unset) |
 | `notifyDataSetChanged()` | Notifies the list that the entire data set changed |
 | `notifyItemChanged(position)` | Notifies that the item at `position` changed |
 | `notifyItemInserted(position)` | Notifies that an item was inserted at `position` |

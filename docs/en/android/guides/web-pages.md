@@ -6,8 +6,8 @@ For bidirectional messaging via `WebMessage` and `WebMessagePort`, see [Exchangi
 
 ## Recommended practices
 
-- **Create with `new WebView(activity)` and attach via `activity.setContentView(...)` or a parent container.** Call `web.destroy()` when no longer needed or before the activity is destroyed.
-- **Opt in explicitly via `WebSettings`.** JavaScript (`javaScriptEnabled`) and DOM storage (`domStorageEnabled`) default to `false`; enable them on `web.settings` when needed.
+- **Create with `new WebView(activity)` and attach via `activity.setContentView(...)` or a parent container.** Call `web.destroy()` when no longer needed or before the activity is destroyed. When filling remaining space inside a container such as a vertical `LinearLayout`, assign explicit dimensions or `LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1)`; for transparent pages, call `web.setBackgroundColor(0)`.
+- **Opt in explicitly via `WebSettings`.** JavaScript (`javaScriptEnabled`) and DOM storage (`domStorageEnabled`) default to `false`; enable them on `web.settings` when needed. To inject scripts before page scripts run, use [`WebViewCompat`](../api/web-view-compat.md).
 - **Intercept navigation with `overrideurlloading`.** Call `event.preventDefault()` synchronously on `overrideurlloading` to block external links or custom schemes.
 - **Treat data from web content as untrusted input.** Validate URLs in `overrideurlloading` and results passed back to `evaluateJavascript()`.
 

@@ -22,6 +22,7 @@ void Drawing_Canvas_Ctor(nacre::NativeCall& call, void*);
 void Drawing_ColorDrawable_Ctor(nacre::NativeCall& call, void*);
 void Drawing_GradientDrawable_Ctor(nacre::NativeCall& call, void*);
 void Drawing_BitmapDrawable_Ctor(nacre::NativeCall& call, void*);
+void Drawing_RippleDrawable_Ctor(nacre::NativeCall& call, void*);
 }
 
 void RegisterDrawingHelpers(nacre::Engine* engine, int sdk_int);

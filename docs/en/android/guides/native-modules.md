@@ -228,12 +228,13 @@ A few rules:
 
 ### What a module can get
 
-The `NativeModuleContext` that `nativeModules()` receives has two things:
+The `NativeModuleContext` that `nativeModules()` receives exposes:
 
-| Property | What it is |
+| Member | What it is |
 | --- | --- |
 | `application` | The app itself (`android.app.Application`). Give it where the SDK's initialization needs a `Context` |
 | `currentActivity` | The activity (an Activity, the unit of one screen of UI on Android) that last came to the foreground and has not been destroyed. When no activity has come to the foreground yet, it is the one being created, so a module called inside JS's `activitycreate` can get it too; when there is no activity it is `null`. Only activities the runtime hands to JS count; activities that a third-party SDK opens itself do not. Read it on the main thread |
+| `addOnRequestPermissionsResultListener` / `removeOnRequestPermissionsResultListener` | Subscribe or unsubscribe to runtime permission results forwarded from `NacreActivity.onRequestPermissionsResult` |
 
 When an SDK needs to open its own UI from an activity, use `currentActivity`:
 
