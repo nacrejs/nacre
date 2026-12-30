@@ -116,14 +116,20 @@
   --vp-home-hero-name-color: #eceef6;
 }
 
-/* —— Navigation bar: frosted glass with crisp search pill —— */
+/* —— Navigation bar: single full-width frosted glass layer (no double-stacked .content-body) —— */
 
-.VPNavBar,
-.VPNavBar.has-sidebar .content-body,
-.VPNavBar:not(.home.top) .content-body {
+.VPNavBar {
   background-color: var(--vp-nav-bg-color) !important;
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
+}
+
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.home.top) .content-body {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .VPNavBar .divider-line {
