@@ -20,15 +20,15 @@ function createLabel() {
 
 /** @type {Record<string, () => NSView>} */
 const HOST = {
-  nsView: () => new NSView(),
-  nsStackView: () => new NSStackView(),
-  nsLabel: createLabel,
-  nsButton: () => {
+  'ns-view': () => new NSView(),
+  'ns-stack-view': () => new NSStackView(),
+  'ns-label': createLabel,
+  'ns-button': () => {
     const b = new NSButton();
     b.bezelStyle = 'push';
     return b;
   },
-  nsTextField: () => new NSTextField(),
+  'ns-text-field': () => new NSTextField(),
 };
 
 /**
@@ -122,7 +122,7 @@ const hostConfig = {
   getRootHostContext: () => 'root',
   getChildHostContext: (_parentContext, type) => type,
   createInstance(type, props, _root, parentType) {
-    if (parentType === 'nsLabel') throw new Error(`<${type}> cannot be inside <nsLabel>`);
+    if (parentType === 'ns-label') throw new Error(`<${type}> cannot be inside <ns-label>`);
     const create = Object.hasOwn(HOST, type) ? HOST[type] : undefined;
     if (!create) throw new Error(`Unknown host component <${type}>`);
     const view = create();
@@ -130,7 +130,7 @@ const hostConfig = {
     return view;
   },
   createTextInstance(text, _root, parentType) {
-    if (parentType !== 'nsLabel') throw new Error(`Text "${text}" must be inside <nsLabel>`);
+    if (parentType !== 'ns-label') throw new Error(`Text "${text}" must be inside <ns-label>`);
     return { text, hidden: false, label: null };
   },
   appendInitialChild: (parent, child) => attach(parent, child, null),

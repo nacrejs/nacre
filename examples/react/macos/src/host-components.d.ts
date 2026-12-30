@@ -16,13 +16,13 @@ type ViewKeys = 'alphaValue' | 'isHidden' | 'wantsLayer' | 'toolTip';
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      nsView: HostProps<NSView, ViewKeys, NSViewEventMap>;
-      nsStackView: HostProps<NSStackView, ViewKeys | 'orientation' | 'spacing' | 'alignment' | 'distribution'
+      'ns-view': HostProps<NSView, ViewKeys, NSViewEventMap>;
+      'ns-stack-view': HostProps<NSStackView, ViewKeys | 'orientation' | 'spacing' | 'alignment' | 'distribution'
         | 'edgeInsets', NSViewEventMap>;
-      nsLabel: HostProps<NSTextField, ViewKeys | 'font' | 'textColor' | 'alignment',
+      'ns-label': HostProps<NSTextField, ViewKeys | 'font' | 'textColor' | 'alignment',
         NSTextFieldEventMap, TextChildren>;
-      nsButton: HostProps<NSButton, ViewKeys | 'isEnabled' | 'title' | 'bezelStyle', NSControlEventMap, never>;
-      nsTextField: HostProps<NSTextField, ViewKeys | 'stringValue' | 'placeholderString' | 'font',
+      'ns-button': HostProps<NSButton, ViewKeys | 'isEnabled' | 'title' | 'bezelStyle', NSControlEventMap, never>;
+      'ns-text-field': HostProps<NSTextField, ViewKeys | 'stringValue' | 'placeholderString' | 'font',
         NSTextFieldEventMap, never>;
     }
   }

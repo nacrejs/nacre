@@ -41,9 +41,9 @@ A lowercase tag is a native class, and its props are that class's properties:
 
 | iOS | Android |
 | --- | --- |
-| `<uiView>`, `<uiStackView>`, `<uiLabel>`, `<uiButton>`, `<uiTextField>` | `<linearLayout>`, `<textView>`, `<editText>` |
+| `<ui-view>`, `<ui-stack-view>`, `<ui-label>`, `<ui-button>`, `<ui-text-field>` | `<linear-layout>`, `<text-view>`, `<edit-text>` |
 
-- **The tag is the class name with a lowercase first letter**: `<uiLabel>` is a `UILabel`. Shorter
+- **The tag is the class name in kebab-case (matching Web Components in React)**: `<ui-label>` is a `UILabel`. Shorter
   names such as `view`, `text`, `label`, `button` and `input` are already HTML and SVG elements in
   React's JSX types, so their props would mix with HTML's.
 - **A prop is the native property of the same name**: `numberOfLines`, `backgroundColor`,
@@ -53,15 +53,15 @@ A lowercase tag is a native class, and its props are that class's properties:
   and `onInput` for `input`. `event.target` is the native view.
 - **`ref` is the native view itself**, so a property that is not a prop is one line away:
   `ref={(v) => { if (v) v.layer.cornerRadius = 12; }}`.
-- **Raw text only goes inside `<uiLabel>` or `<textView>`.** Text anywhere else, or a view inside
+- **Raw text only goes inside `<ui-label>` or `<text-view>`.** Text anywhere else, or a view inside
   one of them, throws an `Error` that names the tags.
-- On iOS, `<uiButton title="…">` sets the button's title for the normal state. A `<uiStackView>`
+- On iOS, `<ui-button title="…">` sets the button's title for the normal state. A `<ui-stack-view>`
   lays out its children as arranged subviews. Any other view adds them as plain subviews, which
   you position with Auto Layout.
 - On Android, `layout={{ width, height, weight, margin }}` says how a view sits in its parent
   `LinearLayout`, in dp. Android's `Button` widget is not part of Nacre, so the demo's buttons are
-  `<textView>`s with a click listener and a ripple background.
-- `<uiTextField text={…}>` and `<editText text={…}>` are controlled. The renderer writes `text`
+  `<text-view>`s with a click listener and a ripple background.
+- `<ui-text-field text={…}>` and `<edit-text text={…}>` are controlled. The renderer writes `text`
   only when it differs from what the field shows, so typing never moves the caret.
 
 To add a host component, add a line to `HOST` in `reconciler.js` and its props to

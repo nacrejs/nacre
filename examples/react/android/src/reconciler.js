@@ -3,17 +3,17 @@
 // property setters, addView / removeView, addEventListener. There is no DOM and no layout engine.
 //
 // The host components (the lowercase tags):
-// - The tag is the native class with a lowercase first letter: <textView> is a TextView
+// - The tag is the native class with a lowercase first letter: <text-view> is a TextView
 // - A prop is the native property of the same name (`textSize`, `background`, `layoutParams`...)
 // - `onXxx` listens for the native event `xxx`: `onClick` is `click`, `onInput` is `input`
-// - Raw text may only go inside <textView>, which shows its text children joined together
-// - <editText text={...}> is a controlled field
+// - Raw text may only go inside <text-view>, which shows its text children joined together
+// - <edit-text text={...}> is a controlled field
 import createReconciler from 'react-reconciler';
 import { ConcurrentRoot, DefaultEventPriority, DiscreteEventPriority, NoEventPriority } from 'react-reconciler/constants';
 import { createContext } from 'react';
 
 /**
- * A raw text child of a <textView>; not a view. The host context is the parent's tag.
+ * A raw text child of a <text-view>; not a view. The host context is the parent's tag.
  * @typedef {{ text: string, hidden: boolean, label: View | null }} TextNode
  * @typedef {import('react-reconciler').HostConfig<string, Record<string, unknown>, ViewGroup, View,
  *   TextNode, never, never, never, never, View | TextNode, string, never, number, -1, null, null,
@@ -25,9 +25,9 @@ import { createContext } from 'react';
  * @type {Record<string, (activity: Activity) => View>}
  */
 const HOST = {
-  linearLayout: (activity) => new LinearLayout(activity),
-  textView: (activity) => new TextView(activity),
-  editText: (activity) => new EditText(activity),
+  'linear-layout': (activity) => new LinearLayout(activity),
+  'text-view': (activity) => new TextView(activity),
+  'edit-text': (activity) => new EditText(activity),
 };
 
 /**
@@ -140,8 +140,8 @@ const hostConfig = {
   getRootHostContext: () => 'root',
   getChildHostContext: (parentContext, type) => type,
   createInstance(type, props, root, parentType) {
-    if (parentType === 'textView') throw new Error(`<${type}> is inside <textView>, which can only hold text`);
-    if (parentType === 'editText') throw new Error(`<${type}> is inside <editText>, which cannot hold children`);
+    if (parentType === 'text-view') throw new Error(`<${type}> is inside <text-view>, which can only hold text`);
+    if (parentType === 'edit-text') throw new Error(`<${type}> is inside <edit-text>, which cannot hold children`);
     const create = Object.hasOwn(HOST, type) ? HOST[type] : undefined;
     if (!create) throw new Error(`Unknown host component <${type}>; known: ${Object.keys(HOST).join(', ')}`);
     const activity = rootActivities.get(root);
@@ -151,7 +151,7 @@ const hostConfig = {
     return view;
   },
   createTextInstance(text, root, parentType) {
-    if (parentType !== 'textView') throw new Error(`Text "${text}" is outside <textView>, the only tag that holds text`);
+    if (parentType !== 'text-view') throw new Error(`Text "${text}" is outside <text-view>, the only tag that holds text`);
     return { text, hidden: false, label: null };
   },
   appendInitialChild: (parent, child) => attach(parent, child, null),

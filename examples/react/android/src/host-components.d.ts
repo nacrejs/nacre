@@ -11,7 +11,7 @@ type EventProps<T, Events> = {
 
 /** Children of a view: elements only. Raw text is a type error here, as it is an error at run time. */
 export type ViewChildren = ReactElement | boolean | null | undefined | readonly ViewChildren[];
-/** Children of a <textView>: text only. */
+/** Children of a <text-view>: text only. */
 type TextChildren = string | number | boolean | null | undefined | readonly TextChildren[];
 
 type HostProps<T, Keys extends keyof T, Events, Children = ViewChildren> = Partial<Pick<T, Keys>>
@@ -26,10 +26,10 @@ type ViewKeys = 'background' | 'foreground' | 'alpha' | 'visibility' | 'elevatio
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      linearLayout: HostProps<LinearLayout, ViewKeys | 'orientation', ViewGroupEventMap>;
-      textView: HostProps<TextView, ViewKeys | 'textSize' | 'textColor' | 'typeface' | 'gravity' | 'maxLines',
+      'linear-layout': HostProps<LinearLayout, ViewKeys | 'orientation', ViewGroupEventMap>;
+      'text-view': HostProps<TextView, ViewKeys | 'textSize' | 'textColor' | 'typeface' | 'gravity' | 'maxLines',
         TextViewEventMap, TextChildren>;
-      editText: HostProps<EditText, ViewKeys | 'text' | 'hint' | 'textSize' | 'textColor' | 'inputType'
+      'edit-text': HostProps<EditText, ViewKeys | 'text' | 'hint' | 'textSize' | 'textColor' | 'inputType'
         | 'imeOptions' | 'maxLength', TextViewEventMap, never> & { singleLine?: boolean };
     }
   }

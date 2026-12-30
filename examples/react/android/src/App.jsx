@@ -65,12 +65,12 @@ function useTheme() {
 function Section({ title, children }) {
   const { dp, cardBg, cardPadding, layout } = useTheme();
   return (
-    <linearLayout orientation="vertical" background={cardBg} layoutParams={layout.card} padding={cardPadding}>
-      <textView textSize={dp(17)} typeface={BOLD} textColor={0xff1c1c1e} layoutParams={layout.gapBelow}>
+    <linear-layout orientation="vertical" background={cardBg} layoutParams={layout.card} padding={cardPadding}>
+      <text-view textSize={dp(17)} typeface={BOLD} textColor={0xff1c1c1e} layoutParams={layout.gapBelow}>
         {title}
-      </textView>
+      </text-view>
       {children}
-    </linearLayout>
+    </linear-layout>
   );
 }
 
@@ -83,7 +83,7 @@ function Button({ title, onClick, enabled = true, layoutParams }) {
   const { dp, buttonBg, buttonPadding, layout } = useTheme();
   const [pressed, setPressed] = useState(false);
   return (
-    <textView
+    <text-view
       background={buttonBg}
       foreground={pressed && enabled ? PRESSED : null}
       textColor={Color.WHITE}
@@ -98,7 +98,7 @@ function Button({ title, onClick, enabled = true, layoutParams }) {
       onClick={enabled ? onClick : undefined}
     >
       {title}
-    </textView>
+    </text-view>
   );
 }
 
@@ -107,12 +107,12 @@ function Counter() {
   const [count, setCount] = useState(0);
   return (
     <Section title="Counter">
-      <textView textSize={dp(40)} typeface={BOLD} gravity={CENTER} layoutParams={layout.fullWidth}>{count}</textView>
-      <linearLayout orientation="horizontal" layoutParams={layout.fullWidth}>
+      <text-view textSize={dp(40)} typeface={BOLD} gravity={CENTER} layoutParams={layout.fullWidth}>{count}</text-view>
+      <linear-layout orientation="horizontal" layoutParams={layout.fullWidth}>
         <Button title="−1" onClick={() => setCount(count - 1)} />
         <Button title="Reset" enabled={count !== 0} onClick={() => setCount(0)} />
         <Button title="+1" onClick={() => setCount(count + 1)} />
-      </linearLayout>
+      </linear-layout>
     </Section>
   );
 }
@@ -122,7 +122,7 @@ function MirroredInput() {
   const [text, setText] = useState('');
   return (
     <Section title="Controlled text field">
-      <editText
+      <edit-text
         text={text}
         hint="Type something"
         singleLine
@@ -131,9 +131,9 @@ function MirroredInput() {
         layoutParams={layout.fullWidth}
         onInput={(e) => setText(e.text)}
       />
-      <textView textSize={dp(15)} textColor={0xff6e6e73} layoutParams={layout.gapBelow}>
+      <text-view textSize={dp(15)} textColor={0xff6e6e73} layoutParams={layout.gapBelow}>
         {text === '' ? 'Nothing typed yet' : `You typed "${text}" (${text.length} characters)`}
-      </textView>
+      </text-view>
       <Button title="Clear" enabled={text !== ''} onClick={() => setText('')} layoutParams={layout.fullWidth} />
     </Section>
   );
@@ -147,15 +147,15 @@ function DynamicList() {
   return (
     <Section title={`List (${items.length} items)`}>
       {items.map((item) => (
-        <linearLayout key={item.id} orientation="horizontal" layoutParams={layout.row}>
-          <textView textSize={dp(16)} layoutParams={layout.fill}>{item.name}</textView>
+        <linear-layout key={item.id} orientation="horizontal" layoutParams={layout.row}>
+          <text-view textSize={dp(16)} layoutParams={layout.fill}>{item.name}</text-view>
           <Button title="Remove" layoutParams={layout.wrap} onClick={() => setItems(items.filter((other) => other !== item))} />
-        </linearLayout>
+        </linear-layout>
       ))}
-      <linearLayout orientation="horizontal" layoutParams={layout.fullWidth}>
+      <linear-layout orientation="horizontal" layoutParams={layout.fullWidth}>
         <Button title="Add to top" onClick={() => setItems([newItem(), ...items])} />
         <Button title="Add to bottom" onClick={() => setItems([...items, newItem()])} />
-      </linearLayout>
+      </linear-layout>
     </Section>
   );
 }
@@ -172,7 +172,7 @@ function Ticker() {
       console.log('ticker unmounted: timer cleared');
     };
   }, []);
-  return <textView textSize={dp(16)} layoutParams={layout.gapBelow}>Mounted for {seconds} s</textView>;
+  return <text-view textSize={dp(16)} layoutParams={layout.gapBelow}>Mounted for {seconds} s</text-view>;
 }
 
 function EffectToggle() {
@@ -182,7 +182,7 @@ function EffectToggle() {
     <Section title="Effect with cleanup">
       {mounted
         ? <Ticker />
-        : <textView textSize={dp(16)} textColor={0xff6e6e73} layoutParams={layout.gapBelow}>Unmounted: no timer running</textView>}
+        : <text-view textSize={dp(16)} textColor={0xff6e6e73} layoutParams={layout.gapBelow}>Unmounted: no timer running</text-view>}
       <Button title={mounted ? 'Unmount the ticker' : 'Mount the ticker'} layoutParams={layout.fullWidth}
         onClick={() => setMounted(!mounted)} />
     </Section>
@@ -194,9 +194,9 @@ export function App({ density }) {
   const theme = useMemo(() => createTheme(density), [density]);
   return (
     <ThemeContext.Provider value={theme}>
-      <textView textSize={theme.dp(28)} typeface={BOLD} textColor={0xff1c1c1e} layoutParams={theme.layout.card}>
+      <text-view textSize={theme.dp(28)} typeface={BOLD} textColor={0xff1c1c1e} layoutParams={theme.layout.card}>
         React on Android views
-      </textView>
+      </text-view>
       <Counter />
       <MirroredInput />
       <DynamicList />

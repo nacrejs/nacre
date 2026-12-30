@@ -18,10 +18,10 @@ function styleCard(card) {
 /** @param {{ title: string, children: import('./host-components').ViewChildren }} props */
 function Section({ title, children }) {
   return (
-    <nsStackView orientation="vertical" alignment="leading" spacing={8} edgeInsets={CARD_INSETS} ref={styleCard}>
-      <nsLabel font={HEADING_FONT}>{title}</nsLabel>
+    <ns-stack-view orientation="vertical" alignment="leading" spacing={8} edgeInsets={CARD_INSETS} ref={styleCard}>
+      <ns-label font={HEADING_FONT}>{title}</ns-label>
       {children}
-    </nsStackView>
+    </ns-stack-view>
   );
 }
 
@@ -29,12 +29,12 @@ function Counter() {
   const [count, setCount] = useState(0);
   return (
     <Section title="Counter">
-      <nsLabel font={COUNT_FONT}>{count}</nsLabel>
-      <nsStackView orientation="horizontal" spacing={8}>
-        <nsButton title="-1" onAction={() => setCount(count - 1)} />
-        <nsButton title="Reset" isEnabled={count !== 0} onAction={() => setCount(0)} />
-        <nsButton title="+1" onAction={() => setCount(count + 1)} />
-      </nsStackView>
+      <ns-label font={COUNT_FONT}>{count}</ns-label>
+      <ns-stack-view orientation="horizontal" spacing={8}>
+        <ns-button title="-1" onAction={() => setCount(count - 1)} />
+        <ns-button title="Reset" isEnabled={count !== 0} onAction={() => setCount(0)} />
+        <ns-button title="+1" onAction={() => setCount(count + 1)} />
+      </ns-stack-view>
     </Section>
   );
 }
@@ -43,12 +43,12 @@ function MirroredInput() {
   const [text, setText] = useState('');
   return (
     <Section title="Controlled NSTextField">
-      <nsTextField stringValue={text} placeholderString="Type something…"
+      <ns-text-field stringValue={text} placeholderString="Type something…"
         onChange={(e) => setText(e.target.stringValue)} />
-      <nsLabel textColor={NSColor.secondaryLabelColor}>
+      <ns-label textColor={NSColor.secondaryLabelColor}>
         {text === '' ? 'Nothing typed yet' : `Typed "${text}" (${text.length} chars)`}
-      </nsLabel>
-      <nsButton title="Clear" isEnabled={text !== ''} onAction={() => setText('')} />
+      </ns-label>
+      <ns-button title="Clear" isEnabled={text !== ''} onAction={() => setText('')} />
     </Section>
   );
 }
@@ -60,12 +60,12 @@ function DynamicList() {
   return (
     <Section title={`Dynamic List (${items.length})`}>
       {items.map((item) => (
-        <nsStackView key={item.id} orientation="horizontal" spacing={10}>
-          <nsLabel>{item.name}</nsLabel>
-          <nsButton title="Remove" onAction={() => setItems(items.filter((other) => other.id !== item.id))} />
-        </nsStackView>
+        <ns-stack-view key={item.id} orientation="horizontal" spacing={10}>
+          <ns-label>{item.name}</ns-label>
+          <ns-button title="Remove" onAction={() => setItems(items.filter((other) => other.id !== item.id))} />
+        </ns-stack-view>
       ))}
-      <nsButton title="Add Item" onAction={() => setItems([...items, newItem()])} />
+      <ns-button title="Add Item" onAction={() => setItems([...items, newItem()])} />
     </Section>
   );
 }
@@ -76,15 +76,15 @@ function Ticker() {
     const timer = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(timer);
   }, []);
-  return <nsLabel>Mounted for {seconds} s</nsLabel>;
+  return <ns-label>Mounted for {seconds} s</ns-label>;
 }
 
 function EffectToggle() {
   const [mounted, setMounted] = useState(true);
   return (
     <Section title="Effect Cleanup">
-      {mounted ? <Ticker /> : <nsLabel textColor={NSColor.secondaryLabelColor}>Unmounted</nsLabel>}
-      <nsButton title={mounted ? 'Unmount Ticker' : 'Mount Ticker'} onAction={() => setMounted(!mounted)} />
+      {mounted ? <Ticker /> : <ns-label textColor={NSColor.secondaryLabelColor}>Unmounted</ns-label>}
+      <ns-button title={mounted ? 'Unmount Ticker' : 'Mount Ticker'} onAction={() => setMounted(!mounted)} />
     </Section>
   );
 }
@@ -92,7 +92,7 @@ function EffectToggle() {
 export function App() {
   return (
     <>
-      <nsLabel font={TITLE_FONT}>React on AppKit</nsLabel>
+      <ns-label font={TITLE_FONT}>React on AppKit</ns-label>
       <Counter />
       <MirroredInput />
       <DynamicList />
