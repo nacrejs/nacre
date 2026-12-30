@@ -1,51 +1,6 @@
-import { defineConfig } from 'vitepress';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { codeLight, codeDark } from './code-themes.mjs';
-
-// Heading -> anchor. The same rules as docs/check-links.sh; all three (the site, GitHub, the link
-// checker) must agree, or the 300-plus #anchor links in the docs silently break.
-//
-// VitePress's default rule turns punctuation into hyphens ("键盘避让：一条约束" ->
-// "键盘避让-一条约束"), while the docs write the form with the punctuation removed.
-function slugify(title) {
-  return title
-    .replace(/`|\*\*|\*|\[|\]|\(.*?\)/g, '')
-    .replace(/[^\p{L}\p{N}_\s-]/gu, '')
-    .trim()
-    .toLowerCase()
-    .replace(/ /g, '-');
-}
-
-// The docs write [..](README.md) so the link works on GitHub. On the site README.md is rewritten
-// as the directory's index page, so the links must be rewritten too, or they point to a
-// README.html that doesn't exist.
-function readmeLinksToIndex(md) {
-  const fix = (tokens) => {
-    for (const token of tokens) {
-      if (token.type === 'link_open') {
-        const href = token.attrGet('href');
-        if (href && !/^[a-z]+:/i.test(href)) {
-          token.attrSet('href', href.replace(/(^|\/)README\.md(?=$|#)/, '$1index.md'));
-        }
-      }
-      if (token.children) fix(token.children);
-    }
-  };
-  md.core.ruler.push('readme_links_to_index', (state) => fix(state.tokens));
-}
-
-// Each site defaults to English (sources in docs/en/), with Chinese under /zh/ (sources are
-// docs/ios and docs/android themselves). The sidebars for both languages are generated from the
-// same structure; only the directory read, the link prefix and the titles differ.
-//
-// A class page (api/ui-button.md) with a directory of the same name next to it (api/ui-button/)
-// has its member pages in that directory. To keep the /api/ sidebar compact instead of repeating
-// thousands of member links on every page, /api/ lists only the classes while each class's
-// members are mounted under its own /api/<class>/ sidebar prefix, ordered as the links appear on
-// the class page and named after the member pages' titles. So adding a member only takes writing
-// the member page and linking it from the class page.
-const docsDir = fileURLToPath(new URL('../', import.meta.url));
+const docsDir = fileURLToPath(new URL('../../', import.meta.url));
 const LANGS = {
   en: { src: 'en/', link: '/' },
   zh: { src: '', link: '/zh/' },
@@ -1089,201 +1044,60 @@ function macosSidebar(lang) {
 // APIs, so each has its own navigation, sidebar and search, and a relative link never crosses
 // from one site to another (docs/check-links.sh checks this). Links between sites are absolute
 // URLs on ORIGIN; set NACRE_ORIGIN to preview the merged build locally.
-const SITE = process.env.NACRE_SITE ?? 'home';
-if (!['home', 'ios', 'android', 'macos'].includes(SITE)) {
-  throw new Error(`NACRE_SITE must be home, ios, android or macos, not ${SITE}`);
-}
-const ORIGIN = process.env.NACRE_ORIGIN ?? 'https://nacrejs.github.io';
-const ROOT = '/nacre/';
-const siteUrl = (site, lang) => `${ORIGIN}${ROOT}${site === 'home' ? '' : `${site}/`}${lang === 'zh' ? 'zh/' : ''}`;
 
-// Where each site's pages come from, as rewrites from source path to URL path (relative to the
-// site's base). README.md in a directory is that directory's index page
-const REWRITES = {
-  home: {
-    'en/index.md': 'index.md',
-    'index.md': 'zh/index.md',
-  },
-  ios: {
-    'en/ios/api/README.md': 'api/index.md',
-    'en/ios/guides/README.md': 'guides/index.md',
-    'en/ios/:rest*': ':rest*',
-    'ios/api/README.md': 'zh/api/index.md',
-    'ios/guides/README.md': 'zh/guides/index.md',
-    'ios/:rest*': 'zh/:rest*',
-  },
-  android: {
-    'en/android/api/README.md': 'api/index.md',
-    'en/android/guides/README.md': 'guides/index.md',
-    'en/android/:rest*': ':rest*',
-    'android/api/README.md': 'zh/api/index.md',
-    'android/guides/README.md': 'zh/guides/index.md',
-    'android/:rest*': 'zh/:rest*',
-  },
-  macos: {
-    'en/macos/api/README.md': 'api/index.md',
-    'en/macos/guides/README.md': 'guides/index.md',
-    'en/macos/:rest*': ':rest*',
-    'macos/api/README.md': 'zh/api/index.md',
-    'macos/guides/README.md': 'zh/guides/index.md',
-    'macos/:rest*': 'zh/:rest*',
-  },
-};
-// Sources that belong to the other sites. docs/README.md is the in-repository docs index and isn't
-// published on any site
-const EXCLUDE = {
-  home: ['README.md', 'ios/**', 'android/**', 'macos/**', 'en/ios/**', 'en/android/**', 'en/macos/**'],
-  ios: ['README.md', 'index.md', 'en/index.md', 'android/**', 'macos/**', 'en/android/**', 'en/macos/**'],
-  android: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'macos/**', 'en/ios/**', 'en/macos/**'],
-  macos: ['README.md', 'index.md', 'en/index.md', 'ios/**', 'android/**', 'en/ios/**', 'en/android/**'],
-};
+const BUILDERS = { ios: iosSidebar, android: androidSidebar, macos: macosSidebar };
+const cache = new Map();
 
-const SIDEBAR = { home: () => ({}), ios: iosSidebar, android: androidSidebar, macos: macosSidebar };
-
-// The top bar. On a platform site: its guides and API, then a link to the other platform's site.
-// On the home page: the platform sites. Links to another site carry target: '_self', so the
-// browser loads that site instead of the current site's router looking for the page, and noIcon:
-// they are part of the same docs, not external links
-function nav(lang) {
-  const zh = lang === 'zh';
-  const p = zh ? '/zh/' : '/';
-  const other = (site, text) => ({ text, link: siteUrl(site, lang), target: '_self', noIcon: true });
-  if (SITE === 'home') return [other('ios', 'iOS'), other('android', 'Android'), other('macos', 'macOS')];
-  const others = [
-    SITE !== 'ios' ? other('ios', 'iOS') : null,
-    SITE !== 'android' ? other('android', 'Android') : null,
-    SITE !== 'macos' ? other('macos', 'macOS') : null,
-  ].filter(Boolean);
-  return [
-    { text: zh ? '指南' : 'Guides', link: `${p}guides/`, activeMatch: `^${p}guides/` },
-    { text: 'API', link: `${p}api/`, activeMatch: `^${p}api/` },
-    ...others,
-  ];
+function prefixGroups(groups, platform) {
+  const base = '/nacre/' + platform;
+  return groups.map((g) => ({
+    text: g.text,
+    link: g.link ? base + g.link : undefined,
+    items: (g.items || []).map((it) => ({
+      text: it.text,
+      link: base + it.link,
+    })),
+  }));
 }
 
-// The title in the top bar: "Nacre" on the home page, "Nacre iOS" / "Nacre Android" / "Nacre macOS" on a platform
-// site. The logo goes back to the home page
-const TITLE = { home: 'Nacre', ios: 'Nacre iOS', android: 'Nacre Android', macos: 'Nacre macOS' };
-const DESCRIPTION = {
-  home: { en: 'Write native apps in JavaScript', zh: '用 JavaScript 写原生 App' },
-  ios: { en: 'Write native iOS apps in JavaScript', zh: '用 JavaScript 写原生 iOS App' },
-  android: { en: 'Write native Android apps in JavaScript', zh: '用 JavaScript 写原生 Android App' },
-  macos: { en: 'Write native macOS apps in JavaScript', zh: '用 JavaScript 写原生 macOS App' },
-};
+export function getPlatformSidebars(platform, lang) {
+  const key = platform + ':' + lang;
+  if (!cache.has(key)) {
+    const raw = BUILDERS[platform](lang);
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      out['/nacre/' + platform + k] = prefixGroups(v, platform);
+    }
+    cache.set(key, out);
+  }
+  return cache.get(key);
+}
 
-export default defineConfig({
-  title: TITLE[SITE],
-
-  // Extract site metadata and hash map into a shared JS chunk instead of inlining ~700 KB into
-  // every generated HTML file.
-  metaChunk: true,
-
-  // A GitHub Pages project site lives under /<repository name>/; the platform sites live under it
-  base: SITE === 'home' ? ROOT : `${ROOT}${SITE}/`,
-  outDir: SITE === 'home' ? '.vitepress/dist' : `.vitepress/dist/${SITE}`,
-  cacheDir: `.vitepress/cache/${SITE}`,
-
-  // The favicon and logo are under docs/public/, copied into every site; addresses in head don't
-  // get base added automatically, so write it out
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${ROOT}favicon.svg` }]],
-
-  // A few links in the guides point to repository files outside the docs directory (such as the
-  // notes in packages/ios/). They open on GitHub but have no page on the site, so the build doesn't
-  // treat them as dead links.
-  ignoreDeadLinks: [/\/packages\//],
-
-  srcExclude: EXCLUDE[SITE],
-  rewrites: REWRITES[SITE],
-
-  markdown: {
-    anchor: { slugify },
-    toc: { slugify },
-    headers: { slugify },
-    config: readmeLinksToIndex,
-    // Code block colors, one set for light and one for dark
-    theme: { light: codeLight, dark: codeDark },
-  },
-
-  locales: {
-    root: {
-      label: 'English',
-      lang: 'en-US',
-      description: DESCRIPTION[SITE].en,
-      themeConfig: {
-        nav: nav('en'),
-        sidebar: SIDEBAR[SITE]('en'),
-        logoLink: { link: siteUrl('home', 'en'), target: '_self' },
-        // The docs are generally long, so the on-this-page outline on the right goes down to level-3
-        // headings
-        outline: { level: [2, 3], label: 'On this page' },
-      },
-    },
-    zh: {
-      label: '简体中文',
-      lang: 'zh-CN',
-      link: '/zh/',
-      description: DESCRIPTION[SITE].zh,
-      themeConfig: {
-        nav: nav('zh'),
-        sidebar: SIDEBAR[SITE]('zh'),
-        logoLink: { link: siteUrl('home', 'zh'), target: '_self' },
-        outline: { level: [2, 3], label: '本页目录' },
-        docFooter: { prev: '上一篇', next: '下一篇' },
-        returnToTopLabel: '回到顶部',
-        sidebarMenuLabel: '目录',
-        darkModeSwitchLabel: '外观',
-        lightModeSwitchTitle: '切换到浅色',
-        darkModeSwitchTitle: '切换到深色',
-        langMenuLabel: '切换语言',
-      },
-    },
-  },
-
-  themeConfig: {
-    // The logo in the top bar: the brackets and the pearl are cut-out windows showing the color
-    // underneath. The same file for dark and light
-    logo: '/logo.svg',
-    // Each site searches only its own pages; the home page has nothing to search
-    search: SITE === 'home' ? undefined : {
-      provider: 'local',
-      options: {
-        miniSearch: {
-          options: {
-            // Search splits text into words at spaces and punctuation, so a run of Chinese is one
-            // word and only its start can be found. Chinese is split into every two adjacent
-            // characters instead, the same way for the pages and for what's typed in the search
-            // box: 水波纹 becomes 水波 and 波纹, and finds 按下时的水波纹. A single character stays as
-            // it is and, since search matches word starts, finds the pairs that begin with it.
-            // Everything else is split as before.
-            //
-            // VitePress sends this function to the browser as source text, so it can't use
-            // anything from outside its own body
-            tokenize(text) {
-              const out = [];
-              for (const word of text.split(/[\n\r\p{Z}\p{P}]+/u)) {
-                for (const part of word.match(/\p{Script=Han}+|\P{Script=Han}+/gu) ?? []) {
-                  const chars = Array.from(part);
-                  if (chars.length < 2 || !/\p{Script=Han}/u.test(part)) out.push(part);
-                  else for (let i = 0; i < chars.length - 1; i++) out.push(chars[i] + chars[i + 1]);
-                }
-              }
-              return out;
-            },
-          },
-        },
-        locales: {
-          zh: {
-            translations: {
-              button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
-              modal: {
-                noResultsText: '没有找到',
-                resetButtonTitle: '清除',
-                footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
-              },
-            },
-          },
-        },
-      },
-    },
-  },
-});
+export function resolveSidebar(platform, lang, urlPath) {
+  const map = getPlatformSidebars(platform, lang);
+  // Match longest prefix first (so /nacre/ios/api/ui-view/ wins over /nacre/ios/api/)
+  const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+  const norm = urlPath.replace(/\.html$/, '');
+  for (const k of keys) {
+    if (norm === k || norm.startsWith(k) || (k.endsWith('/') && norm + '/' === k)) {
+      const groups = map[k];
+      const flat = [];
+      for (const g of groups) {
+        for (const it of g.items || []) flat.push(it);
+      }
+      const idx = flat.findIndex((it) => {
+        const a = it.link.replace(/\/$/, '');
+        const b = norm.replace(/\/$/, '');
+        return a === b;
+      });
+      return {
+        groups,
+        prev: idx > 0 ? flat[idx - 1] : null,
+        next: idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null,
+        isMemberSidebar: groups.length === 1 && Boolean(groups[0].link),
+        parentClass: groups.length === 1 && groups[0].link ? { text: groups[0].text, link: groups[0].link } : null,
+      };
+    }
+  }
+  return { groups: [], prev: null, next: null, isMemberSidebar: false, parentClass: null };
+}

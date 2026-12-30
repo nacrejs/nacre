@@ -4,17 +4,17 @@
 // UIStackView lays out its arranged subviews, anything else is up to Auto Layout.
 //
 // The host components (the lowercase tags):
-// - The tag is the native class with a lowercase first letter: <uiLabel> is a UILabel
+// - The tag is the native class in kebab-case (like Web Components): <ui-label> is a UILabel
 // - A prop is the native property of the same name (`numberOfLines`, `backgroundColor`...)
 // - `onXxx` listens for the native event `xxx`: `onClick` is `click`, `onInput` is `input`
-// - Raw text may only go inside <uiLabel>, which shows its text children joined together
-// - <uiButton title="..."> sets the button's title; <uiTextField text={...}> is a controlled field
+// - Raw text may only go inside <ui-label>, which shows its text children joined together
+// - <ui-button title="..."> sets the button's title; <ui-text-field text={...}> is a controlled field
 import createReconciler from 'react-reconciler';
 import { ConcurrentRoot, DefaultEventPriority, DiscreteEventPriority, NoEventPriority } from 'react-reconciler/constants';
 import { createContext } from 'react';
 
 /**
- * A raw text child of a <uiLabel>; not a view. The host context is the parent's tag.
+ * A raw text child of a <ui-label>; not a view. The host context is the parent's tag.
  * @typedef {{ text: string, hidden: boolean, label: UIView | null }} TextNode
  * @typedef {import('react-reconciler').HostConfig<string, Record<string, unknown>, UIView, UIView,
  *   TextNode, never, never, never, never, UIView | TextNode, string, never, number, -1, null, null,
@@ -23,11 +23,11 @@ import { createContext } from 'react';
 
 /** The host components: tag -> how to create the native view @type {Record<string, () => UIView>} */
 const HOST = {
-  uiView: () => new UIView(),
-  uiStackView: () => new UIStackView(),
-  uiLabel: () => new UILabel(),
-  uiButton: () => UIButton.buttonWithType('system'),
-  uiTextField: () => new UITextField(),
+  'ui-view': () => new UIView(),
+  'ui-stack-view': () => new UIStackView(),
+  'ui-label': () => new UILabel(),
+  'ui-button': () => UIButton.buttonWithType('system'),
+  'ui-text-field': () => new UITextField(),
 };
 
 /**
@@ -130,7 +130,7 @@ const hostConfig = {
   getRootHostContext: () => 'root',
   getChildHostContext: (parentContext, type) => type,
   createInstance(type, props, root, parentType) {
-    if (parentType === 'uiLabel') throw new Error(`<${type}> is inside <uiLabel>, which can only hold text`);
+    if (parentType === 'ui-label') throw new Error(`<${type}> is inside <ui-label>, which can only hold text`);
     const create = Object.hasOwn(HOST, type) ? HOST[type] : undefined;
     if (!create) throw new Error(`Unknown host component <${type}>; known: ${Object.keys(HOST).join(', ')}`);
     const view = create();
@@ -138,7 +138,7 @@ const hostConfig = {
     return view;
   },
   createTextInstance(text, root, parentType) {
-    if (parentType !== 'uiLabel') throw new Error(`Text "${text}" is outside <uiLabel>, the only tag that holds text`);
+    if (parentType !== 'ui-label') throw new Error(`Text "${text}" is outside <ui-label>, the only tag that holds text`);
     return { text, hidden: false, label: null };
   },
   appendInitialChild: (parent, child) => attach(parent, child, null),

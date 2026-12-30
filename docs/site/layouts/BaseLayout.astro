@@ -1,0 +1,212 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: 'en' | 'zh';
+  isHome?: boolean;
+  platform?: 'ios' | 'android' | 'macos' | null;
+  section?: 'guides' | 'api' | null;
+  altLangHref: string;
+}
+
+const {
+  title,
+  description = lang === 'zh' ? '用 JavaScript 写原生 App' : 'Write native apps in JavaScript',
+  lang,
+  isHome = false,
+  platform = null,
+  section = null,
+  altLangHref,
+} = Astro.props;
+
+const isZh = lang === 'zh';
+const homeHref = isZh ? '/nacre/zh/' : '/nacre/';
+const platLabel = platform === 'ios' ? 'iOS' : platform === 'android' ? 'Android' : platform === 'macos' ? 'macOS' : '';
+const pPrefix = platform ? `/nacre/${platform}${isZh ? '/zh' : ''}` : '';
+---
+<!doctype html>
+<html lang={isZh ? 'zh-CN' : 'en-US'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/nacre/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('nacre-theme');
+        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    {!isHome && (
+      <>
+        <div class="nd-progress" aria-hidden="true"><span id="nd-progress-bar"></span></div>
+        <div class="nd-ambient" aria-hidden="true"></div>
+      </>
+    )}
+
+    <header class="site-nav">
+      <div class="nav-inner">
+        {!isHome && (
+          <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label={isZh ? '打开目录' : 'Open sidebar'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        )}
+
+        <a class="nav-brand" href={homeHref}>
+          <img src="/nacre/logo.svg" alt="" width="26" height="26" />
+          <span>Nacre</span>
+          {platLabel && <span class="plat-pill">{platLabel}</span>}
+        </a>
+
+        <button type="button" class="nav-search" id="open-search" aria-label={isZh ? '搜索文档' : 'Search docs'}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span>{isZh ? '搜索文档、类或成员…' : 'Search docs, classes…'}</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          {isHome ? (
+            <>
+              <a class="nav-link" href={isZh ? '/nacre/ios/zh/guides/' : '/nacre/ios/guides/'}>iOS</a>
+              <a class="nav-link" href={isZh ? '/nacre/android/zh/guides/' : '/nacre/android/guides/'}>Android</a>
+              <a class="nav-link" href={isZh ? '/nacre/macos/zh/guides/' : '/nacre/macos/guides/'}>macOS</a>
+            </>
+          ) : (
+            <>
+              <a class:list={['nav-link', { active: section === 'guides' }]} href={`${pPrefix}/guides/`}>{isZh ? '指南' : 'Guides'}</a>
+              <a class:list={['nav-link', { active: section === 'api' }]} href={`${pPrefix}/api/`}>API</a>
+            </>
+          )}
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a class="nav-icon-btn" href={altLangHref} title={isZh ? 'Switch to English' : '切换到简体中文'}>
+            {isZh ? 'EN' : '中文'}
+          </a>
+          <button type="button" class="nav-icon-btn" id="theme-toggle" aria-label={isZh ? '切换深浅色' : 'Toggle theme'}>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" /></svg>
+          </button>
+          <a class="nav-icon-btn" href="https://github.com/nacrejs/nacre" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <!-- Global Pagefind Command Palette -->
+    <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label={isZh ? '搜索文档' : 'Search docs'}>
+      <div class="cmd-dialog">
+        <div class="cmd-top">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="cmd-input" type="search" autocomplete="off" placeholder={isZh ? '搜索原生类、属性、事件或指南…' : 'Search native classes, members, or guides…'} />
+          <button type="button" class="cmd-esc" id="cmd-close">ESC</button>
+        </div>
+        <div class="cmd-results" id="cmd-results">
+          <div class="cmd-empty">{isZh ? '输入关键词开始搜索（支持中英文与原生类名）' : 'Type to search across iOS, Android, and macOS docs'}</div>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ isZh }}>
+      // Theme toggle
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('nacre-theme', dark ? 'dark' : 'light');
+      });
+
+      // Mobile sidebar drawer
+      document.getElementById('nav-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('doc-sidebar')?.classList.toggle('open');
+      });
+
+      // Reading progress bar
+      const bar = document.getElementById('nd-progress-bar');
+      if (bar) {
+        const update = () => {
+          const el = document.documentElement;
+          const max = el.scrollHeight - el.clientHeight;
+          bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0})`;
+        };
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+      }
+
+      // Pagefind Command Palette (⌘K / Ctrl+K)
+      const backdrop = document.getElementById('cmd-backdrop');
+      const input = document.getElementById('cmd-input');
+      const resultsEl = document.getElementById('cmd-results');
+      let pf = null;
+
+      async function loadPagefind() {
+        if (pf) return pf;
+        try {
+          pf = await import('/nacre/pagefind/pagefind.js');
+          await pf.init();
+          return pf;
+        } catch {
+          return null;
+        }
+      }
+
+      function openSearch() {
+        backdrop?.classList.add('open');
+        input?.focus();
+        loadPagefind();
+      }
+      function closeSearch() {
+        backdrop?.classList.remove('open');
+      }
+
+      document.getElementById('open-search')?.addEventListener('click', openSearch);
+      document.getElementById('cmd-close')?.addEventListener('click', closeSearch);
+      backdrop?.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSearch();
+      });
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          backdrop?.classList.contains('open') ? closeSearch() : openSearch();
+        } else if (e.key === 'Escape' && backdrop?.classList.contains('open')) {
+          closeSearch();
+        }
+      });
+
+      let searchSeq = 0;
+      input?.addEventListener('input', async () => {
+        const q = input.value.trim();
+        const id = ++searchSeq;
+        if (!q) {
+          resultsEl.innerHTML = `<div class="cmd-empty">${isZh ? '输入关键词开始搜索（支持中英文与原生类名）' : 'Type to search across iOS, Android, and macOS docs'}</div>`;
+          return;
+        }
+        const api = await loadPagefind();
+        if (id !== searchSeq) return;
+        if (!api) {
+          resultsEl.innerHTML = `<div class="cmd-empty">${isZh ? '搜索索引在生产构建后可用（npm run build）' : 'Search index is generated on production build (npm run build)'}</div>`;
+          return;
+        }
+        const search = await api.search(q);
+        if (id !== searchSeq) return;
+        const hits = await Promise.all(search.results.slice(0, 12).map((r) => r.data()));
+        if (id !== searchSeq) return;
+        if (!hits.length) {
+          resultsEl.innerHTML = `<div class="cmd-empty">${isZh ? '没有找到匹配结果' : 'No matching results'}</div>`;
+          return;
+        }
+        resultsEl.innerHTML = hits
+          .map((h) => {
+            const title = (h.meta?.title || h.url).replace(/</g, '&lt;');
+            const shortUrl = h.url.replace(/^\/nacre\//, '').replace(/\.html$/, '');
+            return `<a class="cmd-hit" href="${h.url}"><div class="cmd-hit-head"><span class="cmd-hit-title">${title}</span><span class="cmd-hit-url">${shortUrl}</span></div><div class="cmd-hit-excerpt">${h.excerpt || ''}</div></a>`;
+          })
+          .join('');
+      });
+    </script>
+  </body>
+</html>

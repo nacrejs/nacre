@@ -1,0 +1,46 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import DocLayout from '../layouts/DocLayout.astro';
+import { DOCS_ROOT, getAllDocEntries, readDocSource } from '../lib/docs.mjs';
+import { renderMarkdown } from '../lib/markdown.mjs';
+import { resolveSidebar } from '../lib/sidebar.mjs';
+
+export function getStaticPaths() {
+  return getAllDocEntries().map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const doc = readDocSource(entry.file);
+const { html, headings } = await renderMarkdown(doc.content);
+const sidebar = resolveSidebar(entry.platform, entry.lang, entry.urlPath);
+
+// Compute counterpart language link if the translated file exists
+const altLang = entry.lang === 'zh' ? 'en' : 'zh';
+const altFile =
+  altLang === 'en'
+    ? path.join(DOCS_ROOT, 'en', entry.platform, `${entry.rel}.md`)
+    : path.join(DOCS_ROOT, entry.platform, `${entry.rel}.md`);
+const altPrefix = altLang === 'zh' ? `/nacre/${entry.platform}/zh/` : `/nacre/${entry.platform}/`;
+const altIsReadme = entry.rel.endsWith('/README') || entry.rel === 'guides/README' || entry.rel === 'api/README';
+const altClean = altIsReadme ? entry.rel.slice(0, -'README'.length) : `${entry.rel}.html`;
+const altLangHref = fs.existsSync(altFile) ? `${altPrefix}${altClean}` : `${altPrefix}${entry.section}/`;
+---
+<DocLayout
+  title={doc.title}
+  description={doc.description}
+  lang={entry.lang}
+  platform={entry.platform}
+  section={entry.section}
+  urlPath={entry.urlPath}
+  altLangHref={altLangHref}
+  nativeClass={doc.frontmatter.native}
+  isClassPage={entry.isClassPage}
+  sidebar={sidebar}
+  headings={headings}
+  html={html}
+  rawMarkdown={doc.raw}
+/>

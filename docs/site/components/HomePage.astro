@@ -1,0 +1,960 @@
+---
+import copy, { caps, commands } from '../lib/copy.mjs';
+import { getRepoStats } from '../lib/docs.mjs';
+
+interface Props {
+  lang: 'en' | 'zh';
+}
+
+const { lang } = Astro.props;
+const t = copy[lang] ?? copy.en;
+const stats = getRepoStats();
+const PLATFORMS = [
+  ['ios', 'iOS'],
+  ['android', 'Android'],
+  ['macos', 'macOS'],
+] as const;
+
+const site = (platform: string, rel: string) => {
+  const prefix = lang === 'zh' ? `/nacre/${platform}/zh/` : `/nacre/${platform}/`;
+  const clean = rel.endsWith('/') || !rel ? rel : `${rel}.html`;
+  return `${prefix}${clean}`;
+};
+
+const footLink = (p: string) => {
+  const m = /^(ios|android|macos):(.*)$/.exec(p);
+  return m ? site(m[1], m[2]) : p;
+};
+
+const statList = [
+  { n: stats.classes, label: t.stats[0] },
+  { n: stats.members, label: t.stats[1] },
+  { n: stats.guides, label: t.stats[2] },
+  { n: stats.capabilities, label: t.stats[3] },
+];
+
+// Real JS & React snippets aligned with packages/cli/templates and examples/react/{ios,android,macos}
+const HERO_SNIPPETS = {
+  js: {
+    ios: {
+      file: 'main.js',
+      lines: [
+        "application.addEventListener('sceneconnect', (e) => {",
+        "  const win = new UIWindow(e.scene);",
+        "  const page = new UIViewController();",
+        "  page.view.backgroundColor = UIColor.systemBackgroundColor;",
+        "  win.rootViewController = page;",
+        "  win.makeKeyAndVisible();",
+        "  const title = new UILabel();",
+        "  title.text = 'Hello, Nacre';",
+        "  title.font = UIFont.systemFontOfSize(28, { weight: 'semibold' });",
+        "  page.view.addSubview(title);",
+        "  const btn = UIButton.buttonWithType('system');",
+        "  btn.setTitle('Tap me', { forState: ['normal'] });",
+        "  let taps = 0;",
+        "  btn.addEventListener('click', () => {",
+        "    title.text = `Taps: ${++taps}`;",
+        "  });",
+        "});",
+      ],
+      listener: [13, 14, 15],
+      tree: ['UIWindow', 'UILabel', 'UIButton'],
+    },
+    android: {
+      file: 'main.js',
+      lines: [
+        "application.addEventListener('activitycreate', (e) => {",
+        "  const activity = e.activity;",
+        "  const column = new LinearLayout(activity);",
+        "  column.orientation = 'vertical';",
+        "  const title = new TextView(activity);",
+        "  title.text = 'Hello, Nacre';",
+        "  title.setTextSize(2, 28);",
+        "  const btn = new TextView(activity);",
+        "  btn.text = 'Tap me';",
+        "  btn.setTextColor(Color.WHITE);",
+        "  let taps = 0;",
+        "  btn.addEventListener('click', () => {",
+        "    title.text = `Taps: ${++taps}`;",
+        "  });",
+        "  column.addView(title); column.addView(btn);",
+        "  activity.setContentView(column);",
+        "});",
+      ],
+      listener: [11, 12, 13],
+      tree: ['Activity', 'LinearLayout', 'TextView'],
+    },
+    macos: {
+      file: 'main.js',
+      lines: [
+        "application.addEventListener('applicationdidfinishlaunching', () => {",
+        "  const win = new NSWindow(new CGRect(0, 0, 480, 320), {",
+        "    styleMask: ['titled', 'closable', 'resizable'],",
+        "    backing: 'buffered', defer: false,",
+        "  });",
+        "  const title = new NSTextField();",
+        "  title.isEditable = false; title.isBordered = false;",
+        "  title.stringValue = 'Hello, Nacre';",
+        "  const btn = new NSButton();",
+        "  btn.title = 'Click me';",
+        "  let clicks = 0;",
+        "  btn.addEventListener('action', () => {",
+        "    title.stringValue = `Clicks: ${++clicks}`;",
+        "  });",
+        "  win.contentView?.addSubview(title);",
+        "  win.contentView?.addSubview(btn);",
+        "  win.makeKeyAndOrderFront(null);",
+        "});",
+      ],
+      listener: [11, 12, 13],
+      tree: ['NSWindow', 'NSTextField', 'NSButton'],
+    },
+  },
+  react: {
+    ios: {
+      file: 'App.jsx',
+      lines: [
+        "import { useState } from 'react';",
+        "",
+        "export function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "",
+        "  return (",
+        "    <ui-stack-view axis=\"vertical\" spacing={12}>",
+        "      <ui-label font={COUNT_FONT} textAlignment=\"center\">",
+        "        {count}",
+        "      </ui-label>",
+        "      <ui-stack-view axis=\"horizontal\" distribution=\"fillEqually\">",
+        "        <ui-button title=\"−1\" onClick={() => setCount(count - 1)} />",
+        "        <ui-button title=\"Reset\" isEnabled={count !== 0}",
+        "          onClick={() => setCount(0)} />",
+        "        <ui-button title=\"+1\" onClick={() => setCount(count + 1)} />",
+        "      </ui-stack-view>",
+        "    </ui-stack-view>",
+        "  );",
+        "}",
+      ],
+      listener: [11, 12, 13, 14],
+      tree: ['UIStackView', 'UILabel', 'UIButton'],
+    },
+    android: {
+      file: 'App.jsx',
+      lines: [
+        "import { useState } from 'react';",
+        "",
+        "export function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "",
+        "  return (",
+        "    <linear-layout orientation=\"vertical\" background={cardBg}>",
+        "      <text-view textSize={dp(40)} typeface={BOLD} gravity={CENTER}>",
+        "        {count}",
+        "      </text-view>",
+        "      <linear-layout orientation=\"horizontal\">",
+        "        <Button title=\"−1\" onClick={() => setCount(count - 1)} />",
+        "        <Button title=\"Reset\" enabled={count !== 0}",
+        "          onClick={() => setCount(0)} />",
+        "        <Button title=\"+1\" onClick={() => setCount(count + 1)} />",
+        "      </linear-layout>",
+        "    </linear-layout>",
+        "  );",
+        "}",
+      ],
+      listener: [11, 12, 13, 14],
+      tree: ['LinearLayout', 'TextView', 'TextView'],
+    },
+    macos: {
+      file: 'App.jsx',
+      lines: [
+        "import { useState } from 'react';",
+        "",
+        "export function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "",
+        "  return (",
+        "    <ns-stack-view orientation=\"vertical\" spacing={10}>",
+        "      <ns-label font={COUNT_FONT}>",
+        "        {count}",
+        "      </ns-label>",
+        "      <ns-stack-view orientation=\"horizontal\" spacing={8}>",
+        "        <ns-button title=\"−1\" onAction={() => setCount(count - 1)} />",
+        "        <ns-button title=\"Reset\" isEnabled={count !== 0}",
+        "          onAction={() => setCount(0)} />",
+        "        <ns-button title=\"+1\" onAction={() => setCount(count + 1)} />",
+        "      </ns-stack-view>",
+        "    </ns-stack-view>",
+        "  );",
+        "}",
+      ],
+      listener: [11, 12, 13, 14],
+      tree: ['NSStackView', 'NSTextField', 'NSButton'],
+    },
+  },
+};
+
+const KW = /^(import|from|export|function|return|const|let|new|null|false|true)$/;
+const TY = /^(UI[A-Za-z]+|NS[A-Za-z]+|CGRect|FrameLayout|LinearLayout|TextView|Color|Button|Counter|ui-stack-view|ui-label|ui-button|linear-layout|text-view|ns-stack-view|ns-label|ns-button)$/;
+function esc(s: string) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function hlLine(line: string) {
+  const re = /(`[^`]*`|'[^']*'|"[^"]*"|\d+|[a-z]+(?:-[a-z]+)+|[A-Za-z_][A-Za-z0-9_]*|\s+|.)/g;
+  let out = '';
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(line))) {
+    const s = m[0];
+    const nextCh = line[m.index + s.length];
+    let c = '';
+    if (s[0] === "'" || s[0] === '"' || s[0] === '`') c = 's';
+    else if (/^\d/.test(s)) c = 'n';
+    else if (KW.test(s)) c = 'k';
+    else if (TY.test(s)) c = 'ty';
+    else if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(s) && nextCh === '=') c = 'attr';
+    else if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(s) && nextCh === '(') c = 'f';
+    out += c ? `<span class="${c}">${esc(s)}</span>` : esc(s);
+  }
+  return out;
+}
+
+const CX = 280;
+const HW = 200;
+const HH = 62;
+const LAYERS = [110, 220, 330].map((cy, i) => ({ cy, fill: `nh-lay${i + 1}`, idx: i }));
+const poly = (cy: number) => `${CX - HW},${cy} ${CX},${cy - HH} ${CX + HW},${cy} ${CX},${cy + HH}`;
+const edge = (cy: number) => `${CX - HW},${cy} ${CX},${cy + HH} ${CX + HW},${cy} ${CX + HW},${cy + 8} ${CX},${cy + HH + 8} ${CX - HW},${cy + 8}`;
+---
+<div class="nh" data-platform="ios" data-mode="react" id="nh-root">
+  <!-- 1 Hero: Editorial pitch + Dual-Mode (React / JS) × 3-Platform Interactive Demo -->
+  <header class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i />{t.hero.badge}</span>
+        <p class="motto">{t.hero.motto}<strong>{t.hero.mottoAccent}</strong></p>
+        <h1>{t.hero.title1}<br />{t.hero.title2}<span class="iris-text">{t.hero.titleSheen}</span></h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">{t.hero.start}<span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://github.com/nacrejs/nacre" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+            {t.hero.github}
+          </a>
+        </div>
+        <p class="docs-links">
+          <span>{t.hero.docs}</span>
+          {PLATFORMS.map(([id, name]) => (
+            <a href={site(id, 'guides/')}>{name}</a>
+          ))}
+        </p>
+      </div>
+
+      <!-- Interactive Demo: React + Vanilla JS across iOS, Android, macOS -->
+      <div class="hc">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="editor">
+          <div class="bar">
+            <i /><i /><i />
+            <div class="tabs" role="tablist">
+              {PLATFORMS.map(([id, name]) => (
+                <button type="button" role="tab" data-set-plat={id} aria-selected={id === 'ios' ? 'true' : 'false'} class:list={[{ on: id === 'ios' }]}>{name}</button>
+              ))}
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Code style">
+              <button type="button" role="tab" data-set-mode="react" aria-selected="true" class="on">React</button>
+              <button type="button" role="tab" data-set-mode="js" aria-selected="false">JS</button>
+            </div>
+          </div>
+
+          {(['react', 'js'] as const).map((mode) =>
+            PLATFORMS.map(([id]) => {
+              const s = HERO_SNIPPETS[mode][id];
+              const visible = mode === 'react' && id === 'ios';
+              return (
+                <div class="hero-pane" data-hero-pane={`${mode}:${id}`} hidden={!visible}>
+                  <pre>{s.lines.map((line, i) => (
+                    <span class="ln" data-listener={s.listener.includes(i) ? '1' : undefined} set:html={`${hlLine(line)}\n`} />
+                  ))}</pre>
+                  <div class="tree-bar">
+                    <span class="tree-k">{t.hero.nativeTree}</span>
+                    <div class="tree-nodes">
+                      {s.tree.map((node, idx) => (
+                        <>
+                          {idx > 0 && <span class="tree-sep" aria-hidden="true">→</span>}
+                          <code data-tree-active={idx === 2 ? '1' : undefined}>{node}</code>
+                        </>
+                      ))}
+                    </div>
+                    <em class="file-tag">{s.file}</em>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <!-- Interactive Native Device Preview -->
+        <div class="device" aria-label={t.hero.preview}>
+          <!-- iOS Device -->
+          <div class="phone iphone" data-plat-panel="ios">
+            <div class="island"></div>
+            <div class="status"><span>12:00</span><span>●●● ▮</span></div>
+            <div class="dev-body" data-mode-panel="react">
+              <span class="dev-pill">React · UIKit</span>
+              <div class="counter-num" data-react-count="ios">0</div>
+              <div class="counter-row">
+                <button type="button" class="c-btn" data-react-act="ios:-1">−1</button>
+                <button type="button" class="c-btn ghost-c" data-react-act="ios:0">Reset</button>
+                <button type="button" class="c-btn primary-c" data-react-act="ios:+1">+1</button>
+              </div>
+              <span class="tap-hint" data-dev-hint="react:ios">{t.hero.tapHint}</span>
+            </div>
+            <div class="dev-body" data-mode-panel="js" hidden>
+              <span class="dev-pill">JS · UIKit</span>
+              <div class="title" data-dev-title="ios">Hello, Nacre</div>
+              <button type="button" class="dev-btn ios-btn" data-dev-tap="ios">Tap me</button>
+              <span class="tap-hint" data-dev-hint="js:ios">{t.hero.tapHint}</span>
+            </div>
+            <div class="bar-home"></div>
+          </div>
+
+          <!-- Android Device -->
+          <div class="phone pixel" data-plat-panel="android" hidden>
+            <div class="punch"></div>
+            <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+            <div class="dev-body" data-mode-panel="react">
+              <span class="dev-pill">React · View</span>
+              <div class="counter-num" data-react-count="android">0</div>
+              <div class="counter-row">
+                <button type="button" class="c-btn" data-react-act="android:-1">−1</button>
+                <button type="button" class="c-btn ghost-c" data-react-act="android:0">Reset</button>
+                <button type="button" class="c-btn primary-c" data-react-act="android:+1">+1</button>
+              </div>
+              <span class="tap-hint" data-dev-hint="react:android">{t.hero.tapHint}</span>
+            </div>
+            <div class="dev-body" data-mode-panel="js" hidden>
+              <span class="dev-pill">JS · View</span>
+              <div class="title" data-dev-title="android">Hello, Nacre</div>
+              <button type="button" class="dev-btn and-btn" data-dev-tap="android">
+                Tap me
+                <span class="ripple" data-dev-ripple></span>
+              </button>
+              <span class="tap-hint" data-dev-hint="js:android">{t.hero.tapHint}</span>
+            </div>
+            <div class="bar-home"></div>
+          </div>
+
+          <!-- macOS Window -->
+          <div class="mac" data-plat-panel="macos" hidden>
+            <div class="mac-bar"><i /><i /><i /><em>Nacre · AppKit</em></div>
+            <div class="dev-body mac-body" data-mode-panel="react">
+              <div class="counter-num" data-react-count="macos">0</div>
+              <div class="counter-row">
+                <button type="button" class="mac-btn" data-react-act="macos:-1">−1</button>
+                <button type="button" class="mac-btn" data-react-act="macos:0">Reset</button>
+                <button type="button" class="mac-btn" data-react-act="macos:+1">+1</button>
+              </div>
+              <span class="tap-hint" data-dev-hint="react:macos">{t.hero.tapHint}</span>
+            </div>
+            <div class="dev-body mac-body" data-mode-panel="js" hidden>
+              <div class="title" data-dev-title="macos">Hello, Nacre</div>
+              <button type="button" class="dev-btn mac-btn" data-dev-tap="macos">Click me</button>
+              <span class="tap-hint" data-dev-hint="js:macos">{t.hero.tapHint}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2 Architecture & Pillars (Calm tonal surface — no harsh dark/light whiplash) -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">{t.pillars.eyebrow}</div>
+        <h2>{t.pillars.title}</h2>
+        <p class="sub">{t.pillars.sub}</p>
+      </div>
+      <div class="bento">
+        <article class="card c-native">
+          <span class="tag">{t.pillars.items[0].tag}</span>
+          <h3>{t.pillars.items[0].title}</h3>
+          <p>{t.pillars.items[0].text}</p>
+          <div class="code-rows">
+            <div class="code-row"><span class="plat-tag">iOS</span><code><span class="k">const</span> view = <span class="k">new</span> <span class="ty">UIView</span>(); view.backgroundColor = <span class="ty">UIColor</span>.systemTealColor;</code></div>
+            <div class="code-row"><span class="plat-tag">Android</span><code><span class="k">const</span> text = <span class="k">new</span> <span class="ty">TextView</span>(activity); text.setTextSize(<span class="n">2</span>, <span class="n">17</span>);</code></div>
+            <div class="code-row"><span class="plat-tag">macOS</span><code><span class="k">const</span> button = <span class="k">new</span> <span class="ty">NSButton</span>(); button.title = <span class="s">'Save'</span>;</code></div>
+          </div>
+        </article>
+
+        <article class="card c-web">
+          <span class="tag">{t.pillars.items[1].tag}</span>
+          <h3>{t.pillars.items[1].title}</h3>
+          <p>{t.pillars.items[1].text}</p>
+          <div class="chips">
+            {['fetch', 'URL', 'WebSocket', 'TextEncoder', 'Intl', 'crypto', 'performance', 'AbortController'].map((w) => (
+              <code>{w}</code>
+            ))}
+          </div>
+          <pre class="mini-code"><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">'https://api.example.com/me'</span>);
+label.text = (<span class="k">await</span> res.json()).name;</pre>
+        </article>
+
+        <article class="card c-types">
+          <span class="tag">{t.pillars.items[2].tag}</span>
+          <h3>{t.pillars.items[2].title}</h3>
+          <p>{t.pillars.items[2].text}</p>
+          <pre class="ts">button.<span class="err">titel</span> = <span class="s">'Save'</span>;<span class="hint">Property 'titel' does not exist on type 'UIButton'.</span></pre>
+          <div class="ac-pop" aria-hidden="true">
+            <div class="ac-item on"><b>title</b><span>string</span></div>
+            <div class="ac-item"><b>tintColor</b><span>UIColor</span></div>
+            <div class="ac-item"><b>isEnabled</b><span>boolean</span></div>
+          </div>
+        </article>
+
+        <article class="card c-arch">
+          <div class="arch-left">
+            <span class="tag">04 · {t.runtime.eyebrow}</span>
+            <h3>{t.rule.title}</h3>
+            <p>{t.rule.text}</p>
+            <ol class="rule-list">
+              {t.rule.items.map((r) => (
+                <li><b>{r[0]}</b><span>{r[1]}</span></li>
+              ))}
+            </ol>
+          </div>
+          <div class="arch-right">
+            <svg viewBox="0 0 560 420" role="img" aria-label={t.runtime.title} class="rt-svg">
+              <defs>
+                <linearGradient id="nh-lay1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1e2240" /><stop offset="1" stop-color="#152840" /></linearGradient>
+                <linearGradient id="nh-lay2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#162942" /><stop offset="1" stop-color="#123036" /></linearGradient>
+                <linearGradient id="nh-lay3" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#142d36" /><stop offset="1" stop-color="#2e1934" /></linearGradient>
+                <linearGradient id="nh-lay-stroke" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#818cf8" /><stop offset=".5" stop-color="#38bdf8" /><stop offset="1" stop-color="#f472b6" /></linearGradient>
+              </defs>
+              {LAYERS.slice().reverse().map((l) => (
+                <g>
+                  <polygon points={edge(l.cy)} fill="#6366f1" opacity=".25" />
+                  <polygon points={poly(l.cy)} fill={`url(#${l.fill})`} stroke="url(#nh-lay-stroke)" stroke-width="1.25" stroke-opacity="0.7" />
+                  <text x={CX} y={l.cy - 4} text-anchor="middle" class="l1">{t.runtime.layers[l.idx][0]}</text>
+                  <text x={CX} y={l.cy + 15} text-anchor="middle" class="l2">{t.runtime.layers[l.idx][1]}</text>
+                </g>
+              ))}
+            </svg>
+            <ol class="rt-steps">
+              {t.runtime.steps.map((s) => (
+                <li><b>{s[0]}</b>{s[1]}</li>
+              ))}
+            </ol>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Capability map -->
+  <section class="band">
+    <div class="wrap">
+      <div class="head row">
+        <div>
+          <div class="eyebrow">{t.caps.eyebrow}</div>
+          <h2>{t.caps.title}</h2>
+          {PLATFORMS.map(([id]) => (
+            <p class="sub" data-plat-panel={id} hidden={id !== 'ios'}>{t.caps.sub[id]}</p>
+          ))}
+        </div>
+        <div class="switch" role="tablist">
+          {PLATFORMS.map(([id, name]) => (
+            <button type="button" role="tab" data-set-plat={id} aria-selected={id === 'ios' ? 'true' : 'false'} class:list={[{ on: id === 'ios' }]}>{name}</button>
+          ))}
+        </div>
+      </div>
+
+      {PLATFORMS.map(([id]) => (
+        <div data-plat-panel={id} hidden={id !== 'ios'}>
+          <div class="cap-group">
+            <div class="cap-head"><h3>{t.caps.core}</h3><span>{t.caps.coreNote}</span></div>
+            <div class="caps">
+              {caps[id].core.map((c) => (
+                <a class="cap" href={site(id, c.link)}>
+                  <b>{c[lang] ?? c.en}</b>
+                  <code>{lang === 'zh' && c.zhApi ? c.zhApi : c.api}</code>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          {caps[id].pkgs.length > 0 && (
+            <div class="cap-group">
+              <div class="cap-head"><h3>{t.caps.pkgs}</h3><span>{t.caps.pkgsNote}</span></div>
+              <div class="caps">
+                {caps[id].pkgs.map((c) => (
+                  <a class="cap pkg" href={site(id, c.link)}>
+                    <b>{c[lang] ?? c.en}</b>
+                    <code>{c.api}</code>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4 Real-Device Proof & Performance (Clean architectural hairline strip) -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">{t.proof.eyebrow}</div>
+        <h2>{t.proof.title}</h2>
+        <p class="sub">{t.proof.sub}</p>
+      </div>
+      <div class="stats">
+        {statList.map((s) => (
+          <div class="stat"><b>{s.n.toLocaleString('en-US')}</b><span>{s.label}</span></div>
+        ))}
+      </div>
+      <div class="perf-head"><span class="eyebrow">{t.perf.eyebrow}</span><h3>{t.perf.title}</h3></div>
+      <div class="perf">
+        {t.perf.items.map((p) => (
+          <div class="perf-item"><b>{p[0]}</b><span>{p[1]}</span></div>
+        ))}
+      </div>
+      <p class="perf-note">{t.perf.note}</p>
+    </div>
+  </section>
+
+  <!-- 5 Get started: Single terminal + Closing CTA -->
+  <section id="start" class="band">
+    <div class="wrap">
+      <div class="head row">
+        <div>
+          <div class="eyebrow">{t.start.eyebrow}</div>
+          <h2>{t.start.title}</h2>
+          <p class="sub">{t.start.sub}</p>
+        </div>
+        <div class="switch" role="tablist">
+          {PLATFORMS.map(([id, name]) => (
+            <button type="button" role="tab" data-set-plat={id} aria-selected={id === 'ios' ? 'true' : 'false'} class:list={[{ on: id === 'ios' }]}>{name}</button>
+          ))}
+        </div>
+      </div>
+
+      {PLATFORMS.map(([id]) => (
+        <div data-plat-panel={id} hidden={id !== 'ios'}>
+          <div class="term">
+            <div class="term-bar"><i /><i /><i /><em>~/projects</em></div>
+            {t.start.steps[id].map((s, i) => (
+              <div class="term-step">
+                <div class="term-note"><span class="no">{i + 1}</span><b>{s[0]}</b><span>{s[1]}</span></div>
+                <div class="term-line">
+                  <code>{commands[id][i]}</code>
+                  <button type="button" class="copy" data-copy-cmd={commands[id][i]}>{t.start.copy}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="more"><a href={site(id, 'guides/your-own-app')}>{t.start.guide} →</a></p>
+        </div>
+      ))}
+
+      <div class="end">
+        <img src="/nacre/logo.svg" alt="" width="52" height="52" />
+        <div class="end-text">
+          <h2>{t.end.title}</h2>
+          <p>{t.end.sub}</p>
+        </div>
+        <div class="end-cta">
+          {PLATFORMS.map(([id]) => (
+            <a class:list={['btn', id === 'ios' ? 'primary' : 'ghost']} href={site(id, 'guides/your-own-app')}>{t.hero[id]}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-brand">
+          <img src="/nacre/logo.svg" alt="" width="26" height="26" />
+          <b>Nacre</b>
+        </div>
+        {t.footer.cols.map((c) => (
+          <div class="foot-col">
+            <h4>{c.title}</h4>
+            {c.links.map((l) => (
+              <a href={footLink(l[1])} target={l[1].startsWith('http') ? '_blank' : undefined} rel={l[1].startsWith('http') ? 'noopener noreferrer' : undefined}>{l[0]}</a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="foot-note">{t.footer.note}</p>
+    </div>
+  </footer>
+</div>
+
+<script is:inline define:vars={{ copyLabel: t.start.copy, copiedLabel: t.start.copied }}>
+  const root = document.getElementById('nh-root');
+  let curPlat = 'ios';
+  let curMode = 'react';
+  const jsCounts = { ios: 0, android: 0, macos: 0 };
+  const reactCounts = { ios: 0, android: 0, macos: 0 };
+
+  function syncUI() {
+    root?.setAttribute('data-platform', curPlat);
+    root?.setAttribute('data-mode', curMode);
+    document.querySelectorAll('[data-set-plat]').forEach((btn) => {
+      const on = btn.getAttribute('data-set-plat') === curPlat;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+      const on = btn.getAttribute('data-set-mode') === curMode;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-plat-panel]').forEach((el) => {
+      el.hidden = el.getAttribute('data-plat-panel') !== curPlat;
+    });
+    document.querySelectorAll('[data-mode-panel]').forEach((el) => {
+      el.hidden = el.getAttribute('data-mode-panel') !== curMode;
+    });
+    document.querySelectorAll('[data-hero-pane]').forEach((el) => {
+      el.hidden = el.getAttribute('data-hero-pane') !== `${curMode}:${curPlat}`;
+    });
+  }
+
+  document.querySelectorAll('[data-set-plat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curPlat = btn.getAttribute('data-set-plat') || 'ios';
+      syncUI();
+    });
+  });
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curMode = btn.getAttribute('data-set-mode') || 'react';
+      syncUI();
+    });
+  });
+
+  function flashHero(mode, plat) {
+    const pane = document.querySelector(`[data-hero-pane="${mode}:${plat}"]`);
+    if (!pane) return;
+    const lines = pane.querySelectorAll('[data-listener]');
+    const node = pane.querySelector('[data-tree-active]');
+    lines.forEach((l) => l.classList.add('ran'));
+    node?.classList.add('lit');
+    setTimeout(() => {
+      lines.forEach((l) => l.classList.remove('ran'));
+      node?.classList.remove('lit');
+    }, 520);
+  }
+
+  // React Counter interactive buttons
+  document.querySelectorAll('[data-react-act]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [plat, act] = (btn.getAttribute('data-react-act') || '').split(':');
+      if (act === '+1') reactCounts[plat] += 1;
+      else if (act === '-1') reactCounts[plat] -= 1;
+      else reactCounts[plat] = 0;
+      const el = document.querySelector(`[data-react-count="${plat}"]`);
+      if (el) el.textContent = String(reactCounts[plat]);
+      const hint = document.querySelector(`[data-dev-hint="react:${plat}"]`);
+      if (hint) {
+        hint.classList.add('done');
+        hint.textContent = `setCount(${reactCounts[plat]}) → native`;
+      }
+      flashHero('react', plat);
+    });
+  });
+
+  // Vanilla JS interactive button
+  document.querySelectorAll('[data-dev-tap]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const plat = btn.getAttribute('data-dev-tap');
+      jsCounts[plat] = (jsCounts[plat] || 0) + 1;
+      const titleEl = document.querySelector(`[data-dev-title="${plat}"]`);
+      if (titleEl) titleEl.textContent = plat === 'macos' ? `Clicks: ${jsCounts[plat]}` : `Taps: ${jsCounts[plat]}`;
+      const hintEl = document.querySelector(`[data-dev-hint="js:${plat}"]`);
+      if (hintEl) {
+        hintEl.classList.add('done');
+        hintEl.textContent = plat === 'ios' ? 'click → UILabel' : plat === 'android' ? 'click → TextView' : 'action → NSTextField';
+      }
+      const ripple = btn.querySelector('[data-dev-ripple]');
+      if (ripple) {
+        ripple.classList.remove('go');
+        void ripple.offsetWidth;
+        ripple.classList.add('go');
+      }
+      flashHero('js', plat);
+    });
+  });
+
+  // Copy terminal commands
+  document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(btn.getAttribute('data-copy-cmd') || '').catch(() => {});
+      btn.textContent = copiedLabel;
+      setTimeout(() => (btn.textContent = copyLabel), 1200);
+    });
+  });
+</script>
+
+<style>
+  .nh { --iris: linear-gradient(100deg, #6366f1, #0ea5e9 35%, #10b981 65%, #ec4899); color: var(--c-text-1); overflow-x: clip; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .iris-text { background: var(--iris); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: nh-slide 10s linear infinite; }
+  @keyframes nh-slide { to { background-position: -200% 0; } }
+
+  /* Monochrome high-contrast editorial buttons (like Vercel / Linear) */
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 11px; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: transform .18s, box-shadow .18s, border-color .18s, opacity .18s; }
+  .btn.primary { color: #ffffff; background: #0d0f17; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+  .btn.primary:hover { transform: translateY(-1px); opacity: .9; }
+  :global(.dark) .btn.primary { color: #0a0b10; background: #ffffff; }
+  .btn.ghost { color: var(--c-text-1); background: var(--c-bg); border: 1px solid var(--c-divider); }
+  .btn.ghost:hover { border-color: var(--c-text-3); }
+
+  .band { position: relative; padding: 104px 0; border-top: 1px solid var(--c-gutter); }
+  .band.alt { background: var(--c-bg-alt); }
+  .head { max-width: 720px; margin-bottom: 44px; }
+  .head.row { max-width: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .head.row > div:first-child { max-width: 720px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--c-brand); }
+  .eyebrow::before { content: ''; width: 16px; height: 2px; border-radius: 2px; background: var(--iris); }
+  .nh h2 { font-size: 42px; line-height: 1.1; letter-spacing: -0.035em; margin: 12px 0 0; font-weight: 750; }
+  .sub { color: var(--c-text-2); font-size: 17.5px; margin: 14px 0 0; line-height: 1.6; }
+
+  /* 1 Hero */
+  .hero { position: relative; padding: 64px 0 96px; }
+  .hero-grid-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(var(--c-gutter) 1px, transparent 1px), linear-gradient(90deg, var(--c-gutter) 1px, transparent 1px);
+    background-size: 64px 64px; mask-image: radial-gradient(65% 58% at 72% 30%, #000 15%, transparent 75%); -webkit-mask-image: radial-gradient(65% 58% at 72% 30%, #000 15%, transparent 75%); opacity: .65; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 52px; align-items: center; }
+  .hero-copy { min-width: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 99px; font: 500 12px var(--font-mono); color: var(--c-text-2); background: var(--c-bg); border: 1px solid var(--c-divider); }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--iris); }
+  .motto { margin: 18px 0 0; font: 500 13px var(--font-mono); color: var(--c-text-2); }
+  .motto strong { color: var(--c-brand); font-weight: 700; }
+  .nh h1 { font-size: 64px; line-height: 1.04; letter-spacing: -0.045em; margin: 14px 0 0; font-weight: 800; }
+  .lead { font-size: 18.5px; color: var(--c-text-2); max-width: 500px; margin: 22px 0 0; line-height: 1.62; }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .docs-links { display: flex; align-items: center; gap: 6px; margin: 24px 0 0; font-size: 13.5px; color: var(--c-text-3); }
+  .docs-links span { margin-right: 6px; }
+  .docs-links a { padding: 3px 10px; border-radius: 8px; color: var(--c-text-1); text-decoration: none; background: var(--c-bg-soft); border: 1px solid var(--c-gutter); transition: border-color .18s, color .18s; }
+  .docs-links a:hover { border-color: var(--c-brand); color: var(--c-brand); }
+
+  /* Hero Interactive Editor + Device */
+  .hc { position: relative; min-width: 0; padding-top: 4px; min-height: 610px; }
+  .glow { position: absolute; inset: -10% -6% -4% -6%; z-index: 0; pointer-events: none; filter: blur(56px); opacity: .45;
+    background: radial-gradient(40% 45% at 22% 24%, rgba(99, 102, 241, .5), transparent 70%), radial-gradient(38% 40% at 85% 22%, rgba(14, 165, 233, .4), transparent 70%), radial-gradient(40% 45% at 32% 88%, rgba(16, 185, 129, .3), transparent 70%), radial-gradient(35% 40% at 90% 85%, rgba(236, 72, 153, .35), transparent 70%); }
+  .editor { position: relative; z-index: 1; min-width: 0; max-width: 100%; margin-right: 92px; background: #0e1018; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 28px 72px -24px rgba(10, 12, 28, .48); }
+  .bar { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; background: #151825; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .bar > i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .bar > i:nth-child(2) { background: #febc2e; }
+  .bar > i:nth-child(3) { background: #28c840; }
+  .tabs { display: flex; gap: 2px; margin-left: 12px; }
+  .tabs button { padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 500; color: #8b90a6; cursor: pointer; }
+  .tabs button:hover { color: #e2e5f0; }
+  .tabs button.on { background: rgba(255, 255, 255, .1); color: #fff; }
+  .mode-switch { margin-left: auto; display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(255, 255, 255, .06); }
+  .mode-switch button { padding: 3px 9px; border-radius: 6px; font: 600 11px var(--font-mono); color: #8b90a6; cursor: pointer; }
+  .mode-switch button.on { background: #4f46e5; color: #fff; }
+  .hero-pane pre { margin: 0; padding: 14px 0 16px; min-height: calc(19 * 19px + 30px); font: 11.75px/19px var(--font-mono); color: #e6e8f2; overflow-x: auto; counter-reset: ln; }
+  .ln { display: block; padding-right: 18px; white-space: pre; transition: background .35s; }
+  .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 34px; padding-right: 14px; text-align: right; color: #3d425c; }
+  .ln.ran { background: rgba(125, 211, 252, .18); }
+  .nh :global(.k) { color: #c4a7ff; }
+  .nh :global(.ty) { color: #6ee7f9; }
+  .nh :global(.s) { color: #fda4af; }
+  .nh :global(.n) { color: #fcd34d; }
+  .nh :global(.f) { color: #86efac; }
+  .nh :global(.attr) { color: #93c5fd; }
+  .tree-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background: #131623; border-top: 1px solid rgba(255, 255, 255, .06); font: 11px var(--font-mono); }
+  .tree-k { color: #6f7591; }
+  .tree-nodes { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tree-sep { color: #474d68; }
+  .tree-nodes code { padding: 2px 7px; border-radius: 6px; background: rgba(255, 255, 255, .06); color: #c8cde0; font-size: 11px; transition: background .25s, color .25s; }
+  .tree-nodes code.lit { background: rgba(14, 165, 233, .24); color: #7dd3fc; box-shadow: 0 0 0 1px rgba(125, 211, 252, .45); }
+  .file-tag { margin-left: auto; font-style: normal; color: #5f6480; }
+
+  .device { position: absolute; z-index: 2; right: 0; top: 298px; }
+  .phone { position: relative; width: 178px; background: #ffffff; overflow: hidden; color: #11131a; box-shadow: 0 0 0 7px #0d0d10, 0 0 0 8px #3a3a3e, 0 32px 64px -10px rgba(0, 0, 0, .45); }
+  .iphone { height: 316px; border-radius: 28px; }
+  .pixel { height: 322px; border-radius: 18px; }
+  .island { position: absolute; top: 9px; left: 50%; width: 52px; height: 15px; transform: translateX(-50%); background: #000; border-radius: 99px; }
+  .punch { position: absolute; top: 7px; left: 50%; width: 8px; height: 8px; transform: translateX(-50%); background: #000; border-radius: 50%; }
+  .status { position: absolute; top: 10px; left: 16px; right: 14px; display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 600; }
+  .pixel .status { top: 5px; left: 14px; right: 14px; font-weight: 500; }
+  .dev-body { position: absolute; inset: 44px 12px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .dev-body[hidden] { display: none; }
+  .dev-pill { font: 600 9.5px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: #f2f3f8; color: #5b6075; }
+  .counter-num { font: 700 38px/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; color: #0d0f17; }
+  .counter-row { display: flex; gap: 5px; }
+  .c-btn { padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 600; background: #eef0f6; color: #11131a; cursor: pointer; }
+  .c-btn.primary-c { background: #007aff; color: #fff; }
+  .c-btn.ghost-c { background: transparent; border: 1px solid #d9dce8; color: #52576b; }
+  .title { font-size: 18px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .dev-btn { cursor: pointer; user-select: none; }
+  .ios-btn { padding: 7px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; color: #fff; background: #007aff; }
+  .and-btn { position: relative; overflow: hidden; padding: 8px 18px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #fff; background: #4f46e5; }
+  .ripple { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: rgba(255, 255, 255, .38); transform: scale(0); opacity: 0; pointer-events: none; }
+  .ripple.go { animation: ripple .55s ease-out; }
+  @keyframes ripple { 0% { transform: scale(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+  .tap-hint { font: 500 9.5px var(--font-mono); color: #767c91; }
+  .tap-hint.done { color: #4f46e5; }
+  .bar-home { position: absolute; bottom: 6px; left: 50%; width: 54px; height: 3px; transform: translateX(-50%); border-radius: 2px; background: #111; opacity: .75; }
+  .mac { position: relative; width: 290px; height: 204px; border-radius: 12px; overflow: hidden; background: #f6f6f7; color: #1d1d1f; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18), 0 32px 64px -10px rgba(0, 0, 0, .45); }
+  .mac-bar { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 11px; background: #ececef; border-bottom: 1px solid #dadce0; }
+  .mac-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .mac-bar i:nth-child(2) { background: #febc2e; }
+  .mac-bar i:nth-child(3) { background: #28c840; }
+  .mac-bar em { margin-left: auto; font: 10.5px var(--font-sans); font-style: normal; color: #6e6e73; }
+  .mac-body { inset: 28px 16px 12px; }
+  .mac-btn { padding: 5px 13px; border-radius: 7px; font-size: 12px; font-weight: 500; color: #1d1d1f; background: #fff; border: 1px solid #c7c7cc; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); cursor: pointer; }
+
+  /* 2 Bento (Calm light/dark adaptive cards) */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .card { min-width: 0; padding: 28px; border-radius: 18px; background: var(--c-bg-elv); border: 1px solid var(--c-gutter); display: flex; flex-direction: column; }
+  .c-native { grid-column: span 6; }
+  .c-web { grid-column: span 3; }
+  .c-types { grid-column: span 3; }
+  .c-arch { grid-column: span 6; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 36px; align-items: center;
+    background: #0e1018; color: #eceef6; border: 1px solid rgba(255, 255, 255, .08); }
+  .c-arch p { color: #9ea4b8; }
+  .c-arch .tag { color: #7e8499; }
+  .tag { font: 500 12px var(--font-mono); color: var(--c-text-3); }
+  .card h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; margin: 10px 0 8px; font-weight: 700; }
+  .card p { margin: 0; color: var(--c-text-2); font-size: 15px; line-height: 1.6; }
+  .code-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+  .code-row { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 10px; background: #0e1018; overflow-x: auto; }
+  .plat-tag { flex: none; width: 64px; text-align: center; padding: 3px 0; border-radius: 6px; font: 600 11px var(--font-mono); color: #a5b4fc; background: rgba(99, 102, 241, .18); }
+  .code-row code { font: 12.75px/1.6 var(--font-mono); color: #e6e8f2; white-space: nowrap; }
+  .card pre { margin: 0; background: #0e1018; border-radius: 10px; padding: 14px 16px; font: 12.5px/1.7 var(--font-mono); color: #e6e8f2; overflow-x: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .chips code { font: 12px var(--font-mono); padding: 4px 9px; border-radius: 7px; background: var(--c-bg-soft); border: 1px solid var(--c-gutter); color: var(--c-text-1); }
+  .mini-code { margin-top: 16px !important; }
+  .ts { margin-top: 18px !important; white-space: pre-wrap !important; }
+  .err { text-decoration: underline wavy #fb7185; text-underline-offset: 4px; }
+  .hint { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, .14); font-size: 11.5px; color: #fb7185; }
+  .ac-pop { margin-top: 10px; border-radius: 10px; background: #151826; border: 1px solid rgba(129, 140, 248, .28); overflow: hidden; font: 12px var(--font-mono); }
+  .ac-item { display: flex; justify-content: space-between; padding: 7px 12px; color: #9ba1b8; }
+  .ac-item b { font-weight: 600; color: #d6d9e8; }
+  .ac-item.on { background: rgba(99, 102, 241, .22); color: #c7d2fe; }
+  .ac-item.on b { color: #fff; }
+  .rule-list { display: grid; gap: 10px; list-style: none; margin: 22px 0 0; padding: 0; counter-reset: r; }
+  .rule-list li { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; padding: 12px 14px; border-radius: 11px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+  .rule-list li::before { counter-increment: r; content: '0' counter(r); grid-row: span 2; font: 600 12px var(--font-mono); color: #a5b4fc; padding-top: 2px; }
+  .rule-list b { font-size: 14.5px; color: #fff; }
+  .rule-list span { margin-top: 2px; font-size: 13px; line-height: 1.5; color: #9ea4b8; }
+  .rt-svg { width: 100%; height: auto; display: block; }
+  .rt-svg .l1 { font-size: 15px; font-weight: 600; fill: #eceef6; }
+  .rt-svg .l2 { font-size: 12px; fill: #9ba1b8; }
+  .rt-steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; counter-reset: rs; }
+  .rt-steps li { position: relative; padding-left: 30px; font-size: 13px; line-height: 1.5; color: #9ea4b8; }
+  .rt-steps li::before { counter-increment: rs; content: counter(rs); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); font-size: 11px; display: grid; place-items: center; color: #7e8499; }
+  .rt-steps li b { display: block; color: #fff; font-size: 13.5px; margin-bottom: 2px; }
+
+  /* Platform switch */
+  .switch { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--c-bg-soft); border: 1px solid var(--c-divider); }
+  .switch button { padding: 6px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--c-text-2); cursor: pointer; }
+  .switch button.on { background: var(--c-text-1); color: var(--c-bg); }
+
+  /* 3 Capabilities */
+  .cap-group + .cap-group { margin-top: 44px; }
+  .cap-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--c-divider); }
+  .cap-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
+  .cap-head span { color: var(--c-text-3); font-size: 13.5px; }
+  .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  .cap { position: relative; display: block; padding: 15px 28px 15px 0; border-bottom: 1px solid var(--c-gutter); text-decoration: none; }
+  .cap b { display: block; font-size: 15px; font-weight: 600; transition: color .16s; }
+  .cap code { display: block; margin-top: 4px; font: 12.25px var(--font-mono); color: var(--c-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap .arrow { position: absolute; right: 4px; top: 50%; transform: translate(-6px, -50%); opacity: 0; color: var(--c-brand); transition: opacity .16s, transform .16s; }
+  .cap:hover b { color: var(--c-brand); }
+  .cap:hover .arrow { opacity: 1; transform: translate(0, -50%); }
+  .cap.pkg code { color: var(--c-brand); }
+
+  /* 4 Stats (Architectural hairline grid) */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--c-divider); border-bottom: 1px solid var(--c-divider); }
+  .stat { padding: 30px 24px 30px 0; }
+  .stat + .stat { padding-left: 24px; border-left: 1px solid var(--c-divider); }
+  .stat b { display: block; font-size: 52px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c-text-1); }
+  .stat:first-child b { background: var(--iris); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { display: block; margin-top: 10px; color: var(--c-text-2); font-size: 14px; line-height: 1.5; }
+  .perf-head { margin-top: 56px; }
+  .perf-head h3 { margin: 8px 0 0; font-size: 24px; font-weight: 700; }
+  .perf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .perf-item { padding: 24px; border-radius: 16px; background: var(--c-bg-elv); border: 1px solid var(--c-gutter); }
+  .perf-item b { display: block; font-size: 40px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c-text-1); }
+  .perf-item span { display: block; margin-top: 10px; color: var(--c-text-2); font-size: 14px; line-height: 1.55; }
+  .perf-note { margin: 14px 0 0; font: 12px var(--font-mono); color: var(--c-text-3); }
+
+  /* 5 Terminal & CTA */
+  .term { border-radius: 16px; overflow: hidden; background: #0e1018; color: #e6e8f2; box-shadow: 0 24px 60px -28px rgba(10, 12, 28, .45); }
+  .term-bar { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; background: #151825; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .term-bar i:nth-child(2) { background: #febc2e; }
+  .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar em { margin-left: auto; font: 11.5px var(--font-mono); font-style: normal; color: #5f6480; }
+  .term-step { padding: 18px 22px; }
+  .term-step + .term-step { border-top: 1px solid rgba(255, 255, 255, .06); }
+  .term-note { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: #8b90a6; }
+  .term-note .no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, .08); font: 600 11px var(--font-mono); color: #c7d2fe; }
+  .term-note b { color: #fff; font-weight: 600; }
+  .term-line { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+  .term-line code { flex: 1; min-width: 0; font: 13px/1.6 var(--font-mono); color: #e6e8f2; white-space: nowrap; overflow-x: auto; }
+  .term-line code::before { content: '$ '; color: #6ee7b7; }
+  .copy { flex: none; font-size: 12px; font-weight: 500; color: #c7cbe0; background: rgba(255, 255, 255, .08); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+  .more { margin-top: 18px; font-size: 15px; }
+  .more a { color: var(--c-brand); text-decoration: none; font-weight: 500; }
+
+  .end { display: flex; align-items: center; gap: 24px; margin-top: 80px; padding: 32px 36px; border-radius: 20px; background: var(--c-bg-alt); border: 1px solid var(--c-divider); }
+  .end-text { flex: 1; min-width: 0; }
+  .end h2 { font-size: 30px; margin: 0; }
+  .end p { margin: 6px 0 0; color: var(--c-text-2); font-size: 15.5px; }
+  .end-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--c-gutter); padding: 52px 0 36px; }
+  .foot-cols { display: grid; grid-template-columns: 1.3fr repeat(6, minmax(0, 1fr)); gap: 24px; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; align-self: start; }
+  .foot-brand b { font-size: 17px; }
+  .foot-col h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+  .foot-col a { display: block; margin: 0 0 8px; font-size: 13.5px; color: var(--c-text-2); text-decoration: none; }
+  .foot-col a:hover { color: var(--c-brand); }
+  .foot-note { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--c-gutter); font-size: 12.5px; color: var(--c-text-3); }
+
+  @media (max-width: 1080px) {
+    .foot-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 32px; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .hero { padding: 44px 0 68px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .editor { margin-right: 0; }
+    .device { position: relative; top: auto; display: flex; justify-content: center; margin-top: 20px; }
+    .hc { min-height: 0; }
+    .nh h1 { font-size: 48px; }
+    .bento { grid-template-columns: 1fr; }
+    .card, .c-native, .c-web, .c-types, .c-arch { grid-column: auto; }
+    .c-arch { grid-template-columns: 1fr; gap: 24px; }
+    .rt-steps { grid-template-columns: 1fr; }
+    .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .head.row { flex-direction: column; align-items: flex-start; }
+    .end { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .nh h1 { font-size: 38px; }
+    .nh h2 { font-size: 30px; }
+    .band { padding: 68px 0; }
+    .caps { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--c-divider); }
+    .stat b { font-size: 38px; }
+    .perf { grid-template-columns: 1fr; }
+    .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

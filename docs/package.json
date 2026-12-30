@@ -2,17 +2,17 @@
   "name": "nacre-docs",
   "private": true,
   "type": "module",
-  "description": "Builds the Markdown under docs/ into a website. The docs themselves don't depend on this project and read fine on GitHub.",
+  "description": "Builds the Markdown under docs/ into a single unified Astro + Pagefind website. The Markdown files themselves read fine directly on GitHub.",
   "scripts": {
-    "dev": "vitepress dev",
-    "dev:ios": "NACRE_SITE=ios vitepress dev",
-    "dev:android": "NACRE_SITE=android vitepress dev",
-    "dev:macos": "NACRE_SITE=macos vitepress dev",
-    "build": "node build.mjs",
-    "preview": "vitepress preview",
-    "postinstall": "node patch-vitepress.mjs"
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node site/scripts/postbuild.mjs && npx pagefind --site dist",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
-  "devDependencies": {
-    "vitepress": "1.6.4"
+  "dependencies": {
+    "astro": "^5.7.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "pagefind": "^1.3.0",
+    "shiki": "^3.2.0"
   }
 }

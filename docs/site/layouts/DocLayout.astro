@@ -1,0 +1,259 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface SidebarItem {
+  text: string;
+  link: string;
+}
+interface SidebarGroup {
+  text: string;
+  link?: string;
+  items: SidebarItem[];
+}
+interface Heading {
+  level: number;
+  text: string;
+  slug: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'en' | 'zh';
+  platform: 'ios' | 'android' | 'macos';
+  section: 'guides' | 'api';
+  urlPath: string;
+  altLangHref: string;
+  nativeClass?: string;
+  isClassPage: boolean;
+  sidebar: {
+    groups: SidebarGroup[];
+    prev: SidebarItem | null;
+    next: SidebarItem | null;
+    isMemberSidebar: boolean;
+    parentClass: { text: string; link: string } | null;
+  };
+  headings: Heading[];
+  html: string;
+  rawMarkdown: string;
+}
+
+const {
+  title,
+  description,
+  lang,
+  platform,
+  section,
+  urlPath,
+  altLangHref,
+  nativeClass,
+  isClassPage,
+  sidebar,
+  headings,
+  html,
+  rawMarkdown,
+} = Astro.props;
+
+const isZh = lang === 'zh';
+const PLATFORMS = [
+  { id: 'ios', label: 'iOS' },
+  { id: 'android', label: 'Android' },
+  { id: 'macos', label: 'macOS' },
+] as const;
+
+const platLabel = PLATFORMS.find((p) => p.id === platform)?.label ?? platform;
+const sectionLabel = section === 'api' ? (isZh ? 'API 参考' : 'API Reference') : (isZh ? '开发指南' : 'Guides');
+const sectionHref = `/nacre/${platform}${isZh ? '/zh' : ''}/${section}/`;
+const normCurrent = urlPath.replace(/\.html$/, '').replace(/\/$/, '');
+
+function platHref(id: string) {
+  return `/nacre/${id}${isZh ? '/zh' : ''}/${section}/`;
+}
+function isItemActive(link: string) {
+  return link.replace(/\.html$/, '').replace(/\/$/, '') === normCurrent;
+}
+function withHtml(link: string) {
+  return link.endsWith('/') ? link : `${link}.html`;
+}
+---
+<BaseLayout
+  title={`${title} · Nacre ${platLabel}`}
+  description={description}
+  lang={lang}
+  platform={platform}
+  section={section}
+  altLangHref={altLangHref}
+>
+  <div class="doc-shell">
+    <!-- Left Sidebar -->
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label={isZh ? '文档目录' : 'Documentation sidebar'}>
+      <div class="plat-box">
+        <div class="plat-label">{isZh ? '平台' : 'Platform'}</div>
+        <div class="plat-switch">
+          {PLATFORMS.map((p) => (
+            <a
+              href={platHref(p.id)}
+              class:list={['plat-item', { active: p.id === platform }]}
+              aria-current={p.id === platform ? 'page' : undefined}
+            >
+              {p.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {sidebar.isMemberSidebar && (
+        <a class="sb-back" href={sectionHref}>
+          ← {isZh ? '所有类与全局 API' : 'All classes & APIs'}
+        </a>
+      )}
+
+      {sidebar.groups.map((group) => (
+        <div class="sb-group">
+          {group.link ? (
+            <a class="sb-group-title" href={withHtml(group.link)}>{group.text}</a>
+          ) : (
+            <div class="sb-group-title">{group.text}</div>
+          )}
+          <ul class="sb-list">
+            {group.items.map((item) => (
+              <li>
+                <a
+                  href={withHtml(item.link)}
+                  class:list={['sb-link', { active: isItemActive(item.link) }]}
+                  aria-current={isItemActive(item.link) ? 'page' : undefined}
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </aside>
+
+    <!-- Main Reading Canvas -->
+    <main class="doc-main" data-pagefind-body data-pagefind-filter={`platform:${platform},lang:${lang}`}>
+      <div class="doc-topbar">
+        <div class="doc-meta">
+          <a class="doc-crumb" href={sectionHref}>
+            <i class="doc-crumb-dot" aria-hidden="true"></i>
+            <span>{platLabel}</span>
+            <span class="doc-crumb-sep" aria-hidden="true">/</span>
+            <span>{sectionLabel}</span>
+          </a>
+          {nativeClass && (
+            <span class="native-pill">
+              <span>{isZh ? '原生类' : 'Native'}</span>
+              <code>{nativeClass}</code>
+            </span>
+          )}
+        </div>
+
+        <button type="button" class="copy-md-btn" id="copy-md-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+          <span id="copy-md-label">{isZh ? '复制 Markdown' : 'Copy Markdown'}</span>
+        </button>
+      </div>
+
+      {isClassPage && (
+        <div class="api-filter" id="api-filter-box" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input
+            type="search"
+            id="api-filter-input"
+            placeholder={isZh ? '按成员名或说明快速筛选本页 API…' : 'Filter members on this page…'}
+          />
+          <span class="api-filter-count" id="api-filter-count"></span>
+        </div>
+      )}
+
+      <article class="prose" id="doc-prose" set:html={html} />
+
+      {(sidebar.prev || sidebar.next) && (
+        <nav class="doc-pager" aria-label={isZh ? '上下篇' : 'Pagination'}>
+          {sidebar.prev ? (
+            <a class="pager-card prev" href={withHtml(sidebar.prev.link)}>
+              <span class="pager-desc">← {isZh ? '上一篇' : 'Previous'}</span>
+              <span class="pager-title">{sidebar.prev.text}</span>
+            </a>
+          ) : <div />}
+          {sidebar.next ? (
+            <a class="pager-card next" href={withHtml(sidebar.next.link)}>
+              <span class="pager-desc">{isZh ? '下一篇' : 'Next'} →</span>
+              <span class="pager-title">{sidebar.next.text}</span>
+            </a>
+          ) : <div />}
+        </nav>
+      )}
+    </main>
+
+    <!-- Right On-This-Page Outline -->
+    <aside class="doc-aside" aria-label={isZh ? '本页目录' : 'On this page'}>
+      {headings.length > 0 && (
+        <div class="outline-box">
+          <div class="outline-title">{isZh ? '本页目录' : 'On this page'}</div>
+          <ul class="outline-list">
+            {headings.map((h) => (
+              <li>
+                <a class:list={['outline-link', { l3: h.level === 3 }]} href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+
+  <!-- Clean raw Markdown payload for one-click AI copy -->
+  <script type="text/plain" id="nacre-raw-md" set:html={rawMarkdown.replace(/<\/script>/gi, '<\\/script>')} />
+
+  <script is:inline define:vars={{ isZh }}>
+    // Copy raw Markdown for LLM / sharing
+    const copyMdBtn = document.getElementById('copy-md-btn');
+    const copyMdLabel = document.getElementById('copy-md-label');
+    const rawMdEl = document.getElementById('nacre-raw-md');
+    copyMdBtn?.addEventListener('click', () => {
+      const text = rawMdEl?.textContent || '';
+      navigator.clipboard?.writeText(text).catch(() => {});
+      if (copyMdLabel) {
+        const orig = copyMdLabel.textContent;
+        copyMdLabel.textContent = isZh ? '已复制' : 'Copied';
+        setTimeout(() => (copyMdLabel.textContent = orig), 1400);
+      }
+    });
+
+    // Code block copy buttons
+    document.querySelectorAll('.prose .code-copy').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.parentElement?.querySelector('pre')?.textContent || '';
+        navigator.clipboard?.writeText(code).catch(() => {});
+        btn.textContent = isZh ? '已复制' : 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 1200);
+      });
+    });
+
+    // In-page API member filter (activates automatically on class pages with member tables)
+    const filterBox = document.getElementById('api-filter-box');
+    const filterInput = document.getElementById('api-filter-input');
+    const filterCount = document.getElementById('api-filter-count');
+    const rows = [...document.querySelectorAll('#doc-prose tbody tr')];
+    if (filterBox && filterInput && rows.length >= 6) {
+      filterBox.hidden = false;
+      const update = () => {
+        const q = filterInput.value.trim().toLowerCase();
+        let shown = 0;
+        for (const tr of rows) {
+          const ok = !q || (tr.textContent || '').toLowerCase().includes(q);
+          tr.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        }
+        if (filterCount) filterCount.textContent = q ? `${shown} / ${rows.length}` : `${rows.length}`;
+      };
+      update();
+      filterInput.addEventListener('input', update);
+    }
+  </script>
+</BaseLayout>

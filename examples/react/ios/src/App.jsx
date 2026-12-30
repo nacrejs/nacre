@@ -21,11 +21,11 @@ function roundCorners(card) {
  */
 function Section({ title, children }) {
   return (
-    <uiStackView axis="vertical" spacing={10} backgroundColor={UIColor.secondarySystemGroupedBackgroundColor}
+    <ui-stack-view axis="vertical" spacing={10} backgroundColor={UIColor.secondarySystemGroupedBackgroundColor}
       isLayoutMarginsRelativeArrangement directionalLayoutMargins={CARD_MARGINS} ref={roundCorners}>
-      <uiLabel font={HEADING_FONT}>{title}</uiLabel>
+      <ui-label font={HEADING_FONT}>{title}</ui-label>
       {children}
-    </uiStackView>
+    </ui-stack-view>
   );
 }
 
@@ -35,12 +35,12 @@ function Counter() {
   // every update, so a tap never sees an old value
   return (
     <Section title="Counter">
-      <uiLabel font={COUNT_FONT} textAlignment="center">{count}</uiLabel>
-      <uiStackView axis="horizontal" distribution="fillEqually">
-        <uiButton title="−1" onClick={() => setCount(count - 1)} />
-        <uiButton title="Reset" isEnabled={count !== 0} onClick={() => setCount(0)} />
-        <uiButton title="+1" onClick={() => setCount(count + 1)} />
-      </uiStackView>
+      <ui-label font={COUNT_FONT} textAlignment="center">{count}</ui-label>
+      <ui-stack-view axis="horizontal" distribution="fillEqually">
+        <ui-button title="−1" onClick={() => setCount(count - 1)} />
+        <ui-button title="Reset" isEnabled={count !== 0} onClick={() => setCount(0)} />
+        <ui-button title="+1" onClick={() => setCount(count + 1)} />
+      </ui-stack-view>
     </Section>
   );
 }
@@ -49,13 +49,13 @@ function MirroredInput() {
   const [text, setText] = useState('');
   return (
     <Section title="Controlled text field">
-      <uiTextField text={text} placeholder="Type something" borderStyle="roundedRect"
+      <ui-text-field text={text} placeholder="Type something" borderStyle="roundedRect"
         clearButtonMode="whileEditing" returnKeyType="done"
         onInput={(e) => setText(e.target.text)} onReturn={(e) => e.target.resignFirstResponder()} />
-      <uiLabel numberOfLines={0} textColor={UIColor.secondaryLabelColor}>
+      <ui-label numberOfLines={0} textColor={UIColor.secondaryLabelColor}>
         {text === '' ? 'Nothing typed yet' : `You typed "${text}" (${text.length} characters)`}
-      </uiLabel>
-      <uiButton title="Clear" isEnabled={text !== ''} onClick={() => setText('')} />
+      </ui-label>
+      <ui-button title="Clear" isEnabled={text !== ''} onClick={() => setText('')} />
     </Section>
   );
 }
@@ -68,15 +68,15 @@ function DynamicList() {
     <Section title={`List (${items.length} items)`}>
       {items.map((item) => (
         // The key keeps each row's native views when rows are added above it
-        <uiStackView key={item.id} axis="horizontal" distribution="equalSpacing">
-          <uiLabel>{item.name}</uiLabel>
-          <uiButton title="Remove" onClick={() => setItems(items.filter((other) => other !== item))} />
-        </uiStackView>
+        <ui-stack-view key={item.id} axis="horizontal" distribution="equalSpacing">
+          <ui-label>{item.name}</ui-label>
+          <ui-button title="Remove" onClick={() => setItems(items.filter((other) => other !== item))} />
+        </ui-stack-view>
       ))}
-      <uiStackView axis="horizontal" distribution="fillEqually">
-        <uiButton title="Add to top" onClick={() => setItems([newItem(), ...items])} />
-        <uiButton title="Add to bottom" onClick={() => setItems([...items, newItem()])} />
-      </uiStackView>
+      <ui-stack-view axis="horizontal" distribution="fillEqually">
+        <ui-button title="Add to top" onClick={() => setItems([newItem(), ...items])} />
+        <ui-button title="Add to bottom" onClick={() => setItems([...items, newItem()])} />
+      </ui-stack-view>
     </Section>
   );
 }
@@ -92,15 +92,15 @@ function Ticker() {
       console.log('ticker unmounted: timer cleared');
     };
   }, []);
-  return <uiLabel>Mounted for {seconds} s</uiLabel>;
+  return <ui-label>Mounted for {seconds} s</ui-label>;
 }
 
 function EffectToggle() {
   const [mounted, setMounted] = useState(true);
   return (
     <Section title="Effect with cleanup">
-      {mounted ? <Ticker /> : <uiLabel textColor={UIColor.secondaryLabelColor}>Unmounted: no timer running</uiLabel>}
-      <uiButton title={mounted ? 'Unmount the ticker' : 'Mount the ticker'} onClick={() => setMounted(!mounted)} />
+      {mounted ? <Ticker /> : <ui-label textColor={UIColor.secondaryLabelColor}>Unmounted: no timer running</ui-label>}
+      <ui-button title={mounted ? 'Unmount the ticker' : 'Mount the ticker'} onClick={() => setMounted(!mounted)} />
     </Section>
   );
 }
@@ -108,7 +108,7 @@ function EffectToggle() {
 export function App() {
   return (
     <>
-      <uiLabel font={TITLE_FONT}>React on UIKit</uiLabel>
+      <ui-label font={TITLE_FONT}>React on UIKit</ui-label>
       <Counter />
       <MirroredInput />
       <DynamicList />

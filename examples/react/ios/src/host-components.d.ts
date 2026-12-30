@@ -11,7 +11,7 @@ type EventProps<T, Events> = {
 
 /** Children of a view: elements only. Raw text is a type error here, as it is an error at run time. */
 export type ViewChildren = ReactElement | boolean | null | undefined | readonly ViewChildren[];
-/** Children of a <uiLabel>: text only. */
+/** Children of a <ui-label>: text only. */
 type TextChildren = string | number | boolean | null | undefined | readonly TextChildren[];
 
 type HostProps<T, Keys extends keyof T, Events, Children = ViewChildren> =
@@ -22,13 +22,13 @@ type ViewKeys = 'backgroundColor' | 'alpha' | 'isHidden' | 'directionalLayoutMar
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      uiView: HostProps<UIView, ViewKeys, UIViewEventMap>;
-      uiStackView: HostProps<UIStackView, ViewKeys | 'axis' | 'spacing' | 'alignment' | 'distribution'
+      'ui-view': HostProps<UIView, ViewKeys, UIViewEventMap>;
+      'ui-stack-view': HostProps<UIStackView, ViewKeys | 'axis' | 'spacing' | 'alignment' | 'distribution'
         | 'isLayoutMarginsRelativeArrangement', UIViewEventMap>;
-      uiLabel: HostProps<UILabel, ViewKeys | 'font' | 'textColor' | 'textAlignment' | 'numberOfLines',
+      'ui-label': HostProps<UILabel, ViewKeys | 'font' | 'textColor' | 'textAlignment' | 'numberOfLines',
         UIViewEventMap, TextChildren>;
-      uiButton: HostProps<UIButton, ViewKeys | 'isEnabled', UIControlEventMap, never> & { title?: string };
-      uiTextField: HostProps<UITextField, ViewKeys | 'text' | 'placeholder' | 'borderStyle' | 'font'
+      'ui-button': HostProps<UIButton, ViewKeys | 'isEnabled', UIControlEventMap, never> & { title?: string };
+      'ui-text-field': HostProps<UITextField, ViewKeys | 'text' | 'placeholder' | 'borderStyle' | 'font'
         | 'returnKeyType' | 'clearButtonMode' | 'autocorrectionType', UITextFieldEventMap, never>;
     }
   }

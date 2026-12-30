@@ -36,7 +36,7 @@ jobs:
         working-directory: docs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/.vitepress/dist
+          path: docs/dist
 
   deploy:
     needs: build
@@ -47,8 +47,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # This step waits until Pages has published the whole site. The site is several GB
-          # (every page carries the whole sidebar), which takes close to the default limit of 10
-          # minutes, so allow 30
-          timeout: 1800000
