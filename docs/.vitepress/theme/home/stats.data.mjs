@@ -37,12 +37,12 @@ function capabilityPackages(packages) {
 export default {
   // Only watch the docs directories: a change in the number of capability packages shows up only
   // after restarting the dev server (the build counts as usual)
-  watch: ['ios/api/**/*.md', 'ios/guides/*.md', 'android/api/**/*.md', 'android/guides/*.md'],
+  watch: ['ios/api/**/*.md', 'ios/guides/*.md', 'android/api/**/*.md', 'android/guides/*.md', 'macos/api/**/*.md', 'macos/guides/*.md'],
   load() {
     const src = globalThis.VITEPRESS_CONFIG?.srcDir ?? process.cwd();
-    // The iOS and Android docs together (docs/ios, docs/android)
+    // The iOS, Android, and macOS docs together (docs/ios, docs/android, docs/macos)
     let classes = 0, members = 0, guides = 0;
-    for (const platform of ['ios', 'android']) {
+    for (const platform of ['ios', 'android', 'macos']) {
       const api = path.join(src, platform, 'api');
       classes += fs.readdirSync(api).filter((f) => f.endsWith('.md'))
         .filter((f) => isNativeClassPage(path.join(api, f))).length;
