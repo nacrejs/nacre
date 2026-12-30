@@ -1,4 +1,6 @@
 # Site build output and cache
+dist/
+.astro/
 .vitepress/dist/
 .vitepress/cache/
 .vitepress/.temp/

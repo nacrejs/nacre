@@ -22,6 +22,7 @@ export default {
       preview: 'What this code shows',
       tapHint: 'Click to try',
       nativeTree: 'Live native views',
+      reactNote: 'Plain React + custom reconciler → real native views',
     },
     demo: {
       eyebrow: 'How it feels',
@@ -148,6 +149,7 @@ export default {
       preview: '这段代码的运行结果',
       tapHint: '点一下试试',
       nativeTree: '真实原生视图树',
+      reactNote: '标准 React + 自定义渲染器 → 真实原生视图',
     },
     demo: {
       eyebrow: '写起来是什么样',

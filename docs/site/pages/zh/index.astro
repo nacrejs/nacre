@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../components/HomePage.astro';
+---
+<BaseLayout
+  title="Nacre — 用 JavaScript 写原生 App"
+  description="服务端有 Node.js，网页有浏览器，App 有 Nacre。在 JavaScript 里直接调用 iOS、Android 和 macOS 的原生类。"
+  lang="zh"
+  isHome={true}
+  altLangHref="/nacre/"
+>
+  <HomePage lang="zh" />
+</BaseLayout>
