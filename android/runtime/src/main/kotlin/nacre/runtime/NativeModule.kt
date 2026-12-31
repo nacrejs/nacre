@@ -63,11 +63,23 @@ fun interface NativeModuleProvider {
     fun nativeModules(context: NativeModuleContext): List<NativeModule>
 }
 
+/** Callback for `Activity.onRequestPermissionsResult` forwarded to native modules. */
+fun interface NativeModuleRequestPermissionsResultListener {
+    fun onRequestPermissionsResult(
+        activity: Activity,
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray,
+    ): Boolean
+}
+
 /** What a module is given to work with. */
 class NativeModuleContext internal constructor(
     /** The app itself. */
     val application: Application,
     private val activity: () -> Activity?,
+    private val addPermissionsListener: (NativeModuleRequestPermissionsResultListener) -> Unit = {},
+    private val removePermissionsListener: (NativeModuleRequestPermissionsResultListener) -> Unit = {},
 ) {
     /**
      * The app's activity that was last in front and has not been destroyed. While there is none, the
@@ -77,6 +89,12 @@ class NativeModuleContext internal constructor(
      */
     val currentActivity: Activity?
         get() = activity()
+
+    fun addOnRequestPermissionsResultListener(listener: NativeModuleRequestPermissionsResultListener) =
+        addPermissionsListener(listener)
+
+    fun removeOnRequestPermissionsResultListener(listener: NativeModuleRequestPermissionsResultListener) =
+        removePermissionsListener(listener)
 }
 
 /**

@@ -18,7 +18,62 @@ import java.lang.reflect.Modifier
 import java.util.Base64
 import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicBoolean
+
+internal class PermissionResultHub {
+    private val listeners = CopyOnWriteArrayList<NativeModuleRequestPermissionsResultListener>()
+
+    fun add(listener: NativeModuleRequestPermissionsResultListener) {
+        if (listener !in listeners) listeners.add(listener)
+    }
+
+    fun remove(listener: NativeModuleRequestPermissionsResultListener) {
+        listeners.remove(listener)
+    }
+
+    fun dispatch(
+        activity: Activity,
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray,
+    ): Boolean {
+        var handled = false
+        for (listener in listeners) {
+            if (listener.onRequestPermissionsResult(activity, requestCode, permissions, grantResults)) {
+                handled = true
+            }
+        }
+        return handled
+    }
+
+    fun clear() = listeners.clear()
+
+    companion object {
+        private val activeHubs = CopyOnWriteArrayList<PermissionResultHub>()
+
+        fun register(hub: PermissionResultHub) {
+            if (hub !in activeHubs) activeHubs.add(hub)
+        }
+
+        fun unregister(hub: PermissionResultHub) {
+            activeHubs.remove(hub)
+        }
+
+        fun dispatchActive(
+            activity: Activity,
+            requestCode: Int,
+            permissions: Array<String>,
+            grantResults: IntArray,
+        ): Boolean {
+            var handled = false
+            for (hub in activeHubs) {
+                if (hub.dispatch(activity, requestCode, permissions, grantResults)) handled = true
+            }
+            return handled
+        }
+    }
+}
 
 internal object AutofillBridge {
     fun importantForAutofillCode(name: String): Int = when (name) {
@@ -324,7 +379,13 @@ internal class NativeModulesService(
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
     }
 
-    private val context = NativeModuleContext(app) { current?.get() }
+    private val permissionHub = PermissionResultHub()
+    private val context = NativeModuleContext(
+        application = app,
+        activity = { current?.get() },
+        addPermissionsListener = { permissionHub.add(it) },
+        removePermissionsListener = { permissionHub.remove(it) },
+    )
     private val dropped = ReferenceQueue<NativeModulePromise>()
     private val pending: MutableSet<PromiseReference> = ConcurrentHashMap.newKeySet()
 
@@ -348,6 +409,7 @@ internal class NativeModulesService(
     }
 
     init {
+        PermissionResultHub.register(permissionHub)
         try {
             app.registerActivityLifecycleCallbacks(activityCallbacks)
         } catch (_: RuntimeException) {
@@ -356,6 +418,8 @@ internal class NativeModulesService(
     }
 
     fun close() {
+        PermissionResultHub.unregister(permissionHub)
+        permissionHub.clear()
         try {
             app.unregisterActivityLifecycleCallbacks(activityCallbacks)
         } catch (_: RuntimeException) {

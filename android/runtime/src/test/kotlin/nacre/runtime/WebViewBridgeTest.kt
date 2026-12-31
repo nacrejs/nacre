@@ -87,4 +87,20 @@ class WebViewBridgeTest {
         services.close()
         assertEquals(0, app.registered.size)
     }
+
+    @Test
+    fun allowedOriginRulesParsingValidatesNonEmptyStringArray() {
+        val rules = WebViewBridge.allowedOriginRulesFromJson("""["https://app.example.com","*"]""")
+        assertEquals(setOf("https://app.example.com", "*"), rules)
+
+        assertThrows(NacreTypeError::class.java) {
+            WebViewBridge.allowedOriginRulesFromJson("[]")
+        }
+        assertThrows(NacreTypeError::class.java) {
+            WebViewBridge.allowedOriginRulesFromJson("""[123]""")
+        }
+        assertThrows(NacreTypeError::class.java) {
+            WebViewBridge.allowedOriginRulesFromJson("""[""]""")
+        }
+    }
 }

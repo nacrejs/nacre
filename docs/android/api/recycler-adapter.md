@@ -20,21 +20,25 @@ new RecyclerAdapter(options)
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `itemCount` | `number` | 可选，初始条目总数，默认 `0` |
+| `hasStableIds` | `boolean` | 可选，是否启用稳定条目 ID（需在绑定到 `RecyclerView` 前设置，或与 `hasStableIds` 属性配合），默认 `false` |
 | `onCreateView` | `(viewType: number) => View` | **必传**，按 `viewType` 创建并返回一个新的 [`View`](view.md)（非函数抛 `TypeError`） |
 | `onBindView` | `(view: View, position: number) => void` | **必传**，将第 `position` 项数据绑定到复用视图 `view` 上（非函数抛 `TypeError`） |
 | `onViewRecycled` | `(view: View) => void \| null` | 可选，视图被回收到池中时调用 |
 | `onGetItemViewType` | `(position: number) => number \| null` | 可选，返回第 `position` 项的整数视图类型编号 |
+| `onGetItemId` | `(position: number) => number \| null` | 可选，返回第 `position` 项的稳定整数 ID |
 
 ## 实例属性
 
 | 属性 | 说明 |
 | --- | --- |
 | `itemCount` | 当前列表项总数；增删条目时需在调用 `notifyItemInserted` / `notifyItemRemoved` 等通知方法前更新该值 |
+| `hasStableIds` | 是否启用稳定条目 ID |
 
 ## 实例方法
 
 | 方法 | 说明 |
 | --- | --- |
+| `getItemId(position)` | 返回第 `position` 项的稳定 ID（未提供 `onGetItemId` 时为 `-1`） |
 | `notifyDataSetChanged()` | 通知列表整体数据已变更，重新绑定所有可见项 |
 | `notifyItemChanged(position)` | 通知第 `position` 项内容已变更 |
 | `notifyItemInserted(position)` | 通知在 `position` 处插入了一项 |

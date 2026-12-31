@@ -39,6 +39,11 @@ export async function stepWidgets(ctx) {
   img.setImageBitmap(bmp);
   assert('widgets: ImageView.scaleType === centerCrop', img.scaleType, 'centerCrop');
   assert('widgets: ImageView.drawable 非空', img.drawable !== null, true);
+  img.drawable = null;
+  assert('widgets: ImageView.drawable = null 清空 drawable', img.drawable, null);
+  const redDrawable = new ColorDrawable(Color.RED);
+  img.drawable = redDrawable;
+  assert('widgets: ImageView.drawable = ColorDrawable 写入生效', img.drawable instanceof ColorDrawable, true);
   img.setImageDrawable(null);
   assert('widgets: ImageView setImageDrawable(null) 清空 drawable', img.drawable, null);
   img.setImageBitmap(bmp);
@@ -59,6 +64,9 @@ export async function stepWidgets(ctx) {
   edit.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS;
   edit.imeOptions = EditorInfo.IME_ACTION_SEARCH;
   edit.setSingleLine(true);
+
+  edit.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+  assert('widgets: EditText.inputType 读写生效', edit.inputType, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
 
   let syncInputCalls = 0;
   let lastInputText = '';

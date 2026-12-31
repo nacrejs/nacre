@@ -12,4 +12,19 @@ package nacre.runtime
 
 import androidx.activity.ComponentActivity
 
-open class NacreActivity : ComponentActivity()
+open class NacreActivity : ComponentActivity() {
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        PermissionResultHub.dispatchActive(
+            this,
+            requestCode,
+            permissions,
+            grantResults,
+        )
+    }
+}

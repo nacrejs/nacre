@@ -69,7 +69,7 @@ When empty, `field.text` is `''`.
 
 ## Reading, writing, `input` events, and selection
 
-[`InputEvent`](../api/input-event.md) fires synchronously on every text change (including programmatic `field.text = ...`):
+`input` delegates directly to Android's `TextWatcher`: typing, assigning `field.text`, or modifying `field.inputType` (which natively resets the text buffer) synchronously dispatches [`InputEvent`](../api/input-event.md). If you do not want to react while configuring `inputType`, set `inputType` before attaching the `input` listener or ignore unchanged text in your handler:
 
 ```js
 field.addEventListener('input', (e) => {

@@ -188,6 +188,19 @@ internal class InsetsAnimationSubscriptionTracker(
     }
 }
 
+internal class ActivityAnimatorRegistry {
+    private val tracked = WeakHashMap<Activity, MutableList<() -> Unit>>()
+
+    fun track(activity: Activity, cancel: () -> Unit) {
+        tracked.getOrPut(activity) { mutableListOf() }.add(cancel)
+    }
+
+    fun cancelAll(activity: Activity) {
+        val callbacks = tracked.remove(activity) ?: return
+        for (cancel in callbacks) cancel()
+    }
+}
+
 internal class AnimatorBridge(
     private val app: Application,
     private val emitter: NativeBridge.Emitter,
@@ -203,6 +216,7 @@ internal class AnimatorBridge(
 
     private val attachedObjectAnimators = WeakHashMap<View, MutableSet<ObjectAnimator>>()
     private val viewAttachListeners = WeakHashMap<View, View.OnAttachStateChangeListener>()
+    private val activityAnimators = ActivityAnimatorRegistry()
 
     private data class ViewAnimation(
         val id: Int,
@@ -328,7 +342,17 @@ internal class AnimatorBridge(
 
     private fun trackObjectAnimatorForView(view: View, oa: ObjectAnimator) {
         attachedObjectAnimators.getOrPut(view) { Collections.newSetFromMap(IdentityHashMap()) }.add(oa)
+        (view.context as? Activity)?.let { act ->
+            activityAnimators.track(act) {
+                oa.cancel()
+                oa.target = null
+            }
+        }
         ensureAttachListener(view)
+    }
+
+    fun cancelForActivity(activity: Activity) {
+        activityAnimators.cancelAll(activity)
     }
 
     private fun ensureAttachListener(view: View) {
@@ -396,6 +420,9 @@ internal class AnimatorBridge(
             callbackId = callbackId,
         )
         activeViewAnimations[id] = entry
+        (view.context as? Activity)?.let { act ->
+            activityAnimators.track(act) { va.cancel() }
+        }
 
         fun readViewProp(name: String): Float {
             floatProps[name]?.let { return it.get(view) }

@@ -116,6 +116,7 @@ reproduced below, under "Apache License 2.0 (libraries in maven/)".
 | `androidx.vectordrawable:vectordrawable:1.1.0` | Apache-2.0 | https://developer.android.com/jetpack/androidx |
 | `androidx.vectordrawable:vectordrawable-animated:1.1.0` | Apache-2.0 | https://developer.android.com/jetpack/androidx |
 | `androidx.versionedparcelable:versionedparcelable:1.1.1` | Apache-2.0 | http://developer.android.com/tools/extras/support-library.html |
+| `androidx.webkit:webkit:1.18.0` | Apache-2.0 | https://developer.android.com/jetpack/androidx/releases/webkit#1.18.0 |
 | `com.google.guava:guava-parent:26.0-android` | Apache-2.0 (POM only, no code) | https://github.com/google/guava |
 | `com.google.guava:listenablefuture:1.0` | Apache-2.0 (stated in its parent POM, guava-parent) | — |
 | `com.squareup.okhttp3:okhttp:5.5.1` | Apache-2.0 (POM only, no code) | https://lysine.dev/okhttp/ |

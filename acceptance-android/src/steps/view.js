@@ -50,11 +50,21 @@ export async function stepView(ctx) {
   // 3. Enums (IntDef), native px properties, UTF-16 text
   root.orientation = 'vertical';
   assert('view: LinearLayout.orientation 读写 vertical', root.orientation, 'vertical');
+  root.gravity = Gravity.CENTER;
+  assert('view: LinearLayout.gravity 读写 Gravity.CENTER', root.gravity, Gravity.CENTER);
   root.orientation = 'horizontal';
   assert('view: LinearLayout.orientation 读写 horizontal', root.orientation, 'horizontal');
   // Invalid enum property write warns and leaves value unchanged
   root.orientation = /** @type {any} */ ('diagonal');
   assert('view: 非法枚举写忽略且原值不变', root.orientation, 'horizontal');
+
+  plain.setBackgroundColor(0xff224466 | 0);
+  const specW = ViewMeasureSpec.makeMeasureSpec(320, 'exactly');
+  const specH = ViewMeasureSpec.makeMeasureSpec(160, 'atMost');
+  assert('view: ViewMeasureSpec 解析 mode/size', ViewMeasureSpec.getMode(specW) === 'exactly' && ViewMeasureSpec.getSize(specW) === 320 && typeof ViewMeasureSpec.EXACTLY === 'number', true);
+  plain.minimumHeight = 80;
+  plain.measure(specW, specH);
+  assert('view: View.measure() 后 measuredWidth/measuredHeight 有效', plain.measuredWidth === 320 && plain.measuredHeight >= 80, true);
 
   tv.text = 'Hello 🚀 Nacre 中文';
   assert('view: TextView.text UTF-16 读写一致', tv.text, 'Hello 🚀 Nacre 中文');
@@ -86,9 +96,12 @@ export async function stepView(ctx) {
   assert('view: ViewGroup.childCount 为 2', root.childCount, 2);
   assert('view: getChildAt(0) === tv', root.getChildAt(0), tv);
   assert('view: getChildAt(1) === plain', root.getChildAt(1), plain);
+  assert('view: View.parent 返回父容器 root', plain.parent, root);
+  assert('view: 未挂载根视图 parent 为 null', root.parent, null);
 
   root.removeView(plain);
   assert('view: removeView 后 childCount 为 1', root.childCount, 1);
+  assert('view: removeView 后 plain.parent 为 null', plain.parent, null);
   assert('view: getChildAt(0) 仍为 tv', root.getChildAt(0), tv);
 
   // 5. Attach to Activity & test synchronous layout + asynchronous click events
@@ -109,6 +122,8 @@ export async function stepView(ctx) {
   const gotLayout = await layoutPromise;
   assert('view: 挂载后触发了同步 layout 事件', gotLayout, true);
   assert('view: 挂载布局后 tv.width > 0 (原生 px)', tv.width > 0 && tv.height > 0, true);
+  const winLoc = tv.getLocationInWindow();
+  assert('view: View.getLocationInWindow 返回 [x, y] 数值数组', Array.isArray(winLoc) && winLoc.length === 2 && Number.isFinite(winLoc[0]) && Number.isFinite(winLoc[1]), true);
 
   let clickCount = 0;
   const clickPromise = new Promise((resolve) => {

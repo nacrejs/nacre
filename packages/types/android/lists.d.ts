@@ -119,15 +119,19 @@ declare class StaggeredGridLayoutManager extends RecyclerLayoutManager {
 
 interface RecyclerAdapterOptions {
   itemCount?: number;
+  hasStableIds?: boolean;
   onCreateView: (viewType: number) => View;
   onBindView: (view: View, position: number) => void;
   onViewRecycled?: ((view: View) => void) | null;
   onGetItemViewType?: ((position: number) => number) | null;
+  onGetItemId?: ((position: number) => number) | null;
 }
 
 declare class RecyclerAdapter {
   constructor(options: RecyclerAdapterOptions);
   itemCount: number;
+  hasStableIds: boolean;
+  getItemId(position: number): number;
   notifyDataSetChanged(): void;
   notifyItemChanged(position: number): void;
   notifyItemInserted(position: number): void;

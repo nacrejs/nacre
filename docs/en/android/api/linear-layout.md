@@ -26,6 +26,7 @@ Also inherits all properties from [`ViewGroup`](view-group.md) and [`View`](view
 | Property | Description |
 | --- | --- |
 | `orientation` | Arrangement direction: `'horizontal'` (default) or `'vertical'`; writing an invalid string warns and leaves the value unchanged |
+| `gravity` | Container gravity bitmask controlling how children are aligned within this layout; see [`Gravity`](gravity.md) |
 
 ## Instance methods
 

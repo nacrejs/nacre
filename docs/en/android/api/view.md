@@ -36,6 +36,7 @@ Identity, geometry, and layout:
 | Property | Description |
 | --- | --- |
 | `id` | Integer view ID used with `View.generateViewId()` and `ConstraintLayout.getViewById()` |
+| `parent` <small>read-only</small> | Parent [`View`](view.md), or `null` when detached or when the parent is not a `View` |
 | `layoutParams` | [`LayoutParams`](layout-params.md) (or subclass) instance used by the parent container, or `null` |
 | `width` <small>read-only</small> | Laid-out width in `px` |
 | `height` <small>read-only</small> | Laid-out height in `px` |
@@ -131,6 +132,9 @@ Layout, drawing, and padding:
 | Method | Description |
 | --- | --- |
 | `setPadding(left, top, right, bottom)` | Sets all four padding values in `px` |
+| `setBackgroundColor(color)` | Sets the background color from a 32-bit ARGB integer |
+| `measure(widthMeasureSpec, heightMeasureSpec)` | Measures the view using [`ViewMeasureSpec`](view-measure-spec.md) specs and updates `measuredWidth` / `measuredHeight` |
+| `getLocationInWindow()` | Returns `[x, y]` window-relative coordinates in `px` |
 | `invalidate()` | Schedules a redraw of this view |
 | `requestLayout()` | Schedules a measure and layout pass |
 | `bringToFront()` | Moves this view to the front of its parent's drawing order |

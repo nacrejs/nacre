@@ -175,6 +175,11 @@ export async function stepDrawing(ctx) {
   const bd = new BitmapDrawable(activity, bmp);
   assert('drawing: BitmapDrawable.bitmap === bmp', bd.bitmap, bmp);
 
+  const ripple = new RippleDrawable(ColorStateList.valueOf(Color.RED), new ColorDrawable(Color.WHITE), null);
+  ripple.radius = 24;
+  assert('drawing: RippleDrawable instanceof Drawable 且 radius 可读写', ripple instanceof Drawable && ripple.radius === 24, true);
+  ripple.setColor(ColorStateList.valueOf(Color.BLUE));
+
   const box = new LinearLayout(activity);
   box.clipToOutline = true;
   box.background = grad;

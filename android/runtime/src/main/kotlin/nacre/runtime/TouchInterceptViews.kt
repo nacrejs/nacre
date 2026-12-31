@@ -42,6 +42,10 @@ internal fun evaluateTouchIntercept(
     slop: Float,
     ev: MotionEvent? = null,
 ): Boolean {
+    val handler = holder.touchInterceptHandler
+    if (handler != null && handler.shouldIntercept(ev, superIntercept, ev?.actionMasked ?: MotionEvent.ACTION_MOVE)) {
+        return true
+    }
     return when (holder.touchInterceptMode) {
         TouchInterceptMode.NONE -> superIntercept
         TouchInterceptMode.ALWAYS -> true
@@ -55,14 +59,7 @@ internal fun evaluateTouchIntercept(
             val dy = abs(y - downY)
             superIntercept || (dx > slop && dx > dy)
         }
-        TouchInterceptMode.DRAG -> {
-            val handler = holder.touchInterceptHandler
-            if (handler != null) {
-                handler.shouldIntercept(ev, superIntercept, ev?.actionMasked ?: MotionEvent.ACTION_MOVE)
-            } else {
-                superIntercept
-            }
-        }
+        TouchInterceptMode.DRAG -> superIntercept
     }
 }
 

@@ -508,6 +508,18 @@ function projectState(projectDir, platform, assetsDir, { runtimeMode = 'framewor
   const files = {};
   for (const name of ICON_LAUNCH_FILES) fileStates(projectDir, name, files);
   fileStates(projectDir, assetsDir, files);
+  if (platform === 'android') {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(path.join(projectDir, 'nacre.config.json'), 'utf8'));
+      if (isPlainObject(parsed) && isPlainObject(parsed.appFiles)) {
+        for (const srcRel of Object.values(parsed.appFiles)) {
+          if (typeof srcRel === 'string' && srcRel.trim() !== '') fileStates(projectDir, srcRel, files);
+        }
+      }
+    } catch {
+      // Malformed config will fail readConfig shortly
+    }
+  }
   return { config: sha256(fs.readFileSync(path.join(projectDir, 'nacre.config.json'))), packages, files };
 }
 

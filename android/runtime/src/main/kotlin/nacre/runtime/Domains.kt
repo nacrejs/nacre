@@ -16,6 +16,7 @@ import android.webkit.WebMessagePort
 import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
+import androidx.webkit.ScriptHandler
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AnticipateInterpolator
@@ -47,6 +48,8 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.view.VelocityTracker
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.view.Choreographer
@@ -122,6 +125,9 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         ColorDrawable::class.java to "ColorDrawable",
         GradientDrawable::class.java to "GradientDrawable",
         BitmapDrawable::class.java to "BitmapDrawable",
+        RippleDrawable::class.java to "RippleDrawable",
+        VelocityTracker::class.java to "VelocityTracker",
+        NacreScaleGestureDetector::class.java to "ScaleGestureDetector",
         NacreBiometricManager::class.java to "BiometricManager",
         NacreConnectivityManager::class.java to "ConnectivityManager",
         Network::class.java to "Network",
@@ -166,6 +172,7 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         LocationManager::class.java to "LocationManager",
         AccessibilityManager::class.java to "AccessibilityManager",
         WebView::class.java to "WebView",
+        ScriptHandler::class.java to "ScriptHandler",
         WebSettings::class.java to "WebSettings",
         CookieManager::class.java to "CookieManager",
         WebStorage::class.java to "WebStorage",

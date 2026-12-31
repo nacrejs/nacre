@@ -37,3 +37,4 @@ void RegisterNotificationLocationHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterMediaHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterAccessibilityHelpers(nacre::Engine* engine, int sdk_int);
 void RegisterWebViewHelpers(nacre::Engine* engine, int sdk_int);
+void RegisterGestureHelpers(nacre::Engine* engine, int sdk_int);

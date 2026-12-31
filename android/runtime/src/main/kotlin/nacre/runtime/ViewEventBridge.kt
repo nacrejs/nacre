@@ -142,7 +142,8 @@ internal class ViewEventBridge(
                     val target = state.ref.get() ?: return@TouchInterceptHandler false
                     if ("touchintercept" !in state.subscribed) return@TouchInterceptHandler false
                     val payload = if (ev != null) {
-                        JSONObject().put("motionEvent", JSONObject(MotionPayload.fromMotionEvent(ev))).toString()
+                        val realType = touchEventName(ev.actionMasked) ?: "touchintercept"
+                        JSONObject().put("motionEvent", JSONObject(MotionPayload.fromMotionEvent(ev, realType))).toString()
                     } else {
                         "{}"
                     }
@@ -290,7 +291,7 @@ internal class ViewEventBridge(
             else -> "unspecified"
         }
 
-        private fun touchEventName(actionMasked: Int): String? = when (actionMasked) {
+        internal fun touchEventName(actionMasked: Int): String? = when (actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> "touchstart"
             MotionEvent.ACTION_MOVE -> "touchmove"
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> "touchend"

@@ -12,6 +12,12 @@
     "  foreground: Drawable | null;",
     "  backgroundTintList: ColorStateList | null;",
     "  foregroundTintList: ColorStateList | null;",
+    "}",
+    "declare class RippleDrawable extends Drawable {",
+    "  static readonly RADIUS_AUTO: number;",
+    "  constructor(color: ColorStateList, content: Drawable | null, mask: Drawable | null);",
+    "  radius: number;",
+    "  setColor(color: ColorStateList): void;",
     "}"
   ],
   "knownTypes": [

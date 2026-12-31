@@ -475,7 +475,8 @@ void Sglm_scrollToPositionWithOffset(nacre::NativeCall& call, void*) {
 
 void RecyclerAdapter_Ctor(nacre::NativeCall& call, void*) {
   int64_t count = 0;
-  int create_cb = 0, bind_cb = 0, recycle_cb = 0, view_type_cb = 0;
+  int create_cb = 0, bind_cb = 0, recycle_cb = 0, view_type_cb = 0, item_id_cb = 0;
+  bool has_stable_ids = false;
   if (!call.AsInt64(0, "itemCount", &count) ||
       !call.AsCallback(1, false, &create_cb) ||
       !call.AsCallback(2, false, &bind_cb)) return;
@@ -485,20 +486,29 @@ void RecyclerAdapter_Ctor(nacre::NativeCall& call, void*) {
   if (call.ArgCount() >= 5 && !call.IsNullOrUndefined(4)) {
     if (!call.AsCallback(4, false, &view_type_cb)) return;
   }
+  if (call.ArgCount() >= 6 && !call.IsNullOrUndefined(5)) {
+    if (!call.AsBool(5, &has_stable_ids)) return;
+  }
+  if (call.ArgCount() >= 7 && !call.IsNullOrUndefined(6)) {
+    if (!call.AsCallback(6, false, &item_id_cb)) return;
+  }
   jobject bridge = NacreBridge();
   if (!bridge) return;
   JNIEnv* env = NacreCurrentEnv();
   static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
   static jmethodID mid = env->GetMethodID(
-      cls, "createRecyclerAdapter", "(IIIII)Lnacre/runtime/NacreRecyclerAdapter;");
+      cls, "createRecyclerAdapter", "(IIIIIZI)Lnacre/runtime/NacreRecyclerAdapter;");
   jobject obj = env->CallObjectMethod(
       bridge, mid, static_cast<jint>(create_cb), static_cast<jint>(bind_cb),
-      static_cast<jint>(recycle_cb), static_cast<jint>(view_type_cb), static_cast<jint>(count));
+      static_cast<jint>(recycle_cb), static_cast<jint>(view_type_cb),
+      static_cast<jint>(item_id_cb), has_stable_ids ? JNI_TRUE : JNI_FALSE,
+      static_cast<jint>(count));
   if (NacreCheckJavaException(env, call) || !obj) {
     NacreReleaseCallback(create_cb);
     NacreReleaseCallback(bind_cb);
     if (recycle_cb > 0) NacreReleaseCallback(recycle_cb);
     if (view_type_cb > 0) NacreReleaseCallback(view_type_cb);
+    if (item_id_cb > 0) NacreReleaseCallback(item_id_cb);
     return;
   }
   call.BindSelf({NacreIntern(env, obj), "RecyclerAdapter"});
@@ -533,6 +543,58 @@ void RecyclerAdapter_setViewTypeResult(nacre::NativeCall& call, void*) {
   static jmethodID mid = env->GetMethodID(cls, "recyclerSetPendingViewType", "(I)V");
   env->CallVoidMethod(bridge, mid, static_cast<jint>(vt));
   NacreCheckJavaException(env, call);
+}
+
+void RecyclerAdapter_setItemIdResult(nacre::NativeCall& call, void*) {
+  jobject bridge = NacreBridge();
+  if (!bridge) return;
+  int64_t item_id = -1;
+  if (!call.AsInt64(0, "itemId", &item_id)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "recyclerSetPendingItemId", "(J)V");
+  env->CallVoidMethod(bridge, mid, static_cast<jlong>(item_id));
+  NacreCheckJavaException(env, call);
+}
+
+void RecyclerAdapter_hasStableIds_Get(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "hasStableIds");
+  jobject bridge = NacreBridge();
+  if (!self || !bridge) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "recyclerHasStableIds", "(J)Z");
+  jlong id = reinterpret_cast<jlong>(reinterpret_cast<intptr_t>(call.SelfPtr()));
+  call.ReturnBool(env->CallBooleanMethod(bridge, mid, id) == JNI_TRUE);
+}
+
+void RecyclerAdapter_hasStableIds_Set(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "hasStableIds");
+  jobject bridge = NacreBridge();
+  if (!self || !bridge) return;
+  bool has = false;
+  if (!call.AsBool(0, &has)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "recyclerSetHasStableIds", "(JZ)V");
+  jlong id = reinterpret_cast<jlong>(reinterpret_cast<intptr_t>(call.SelfPtr()));
+  env->CallVoidMethod(bridge, mid, id, has ? JNI_TRUE : JNI_FALSE);
+  NacreCheckJavaException(env, call);
+}
+
+void RecyclerAdapter_getItemId(nacre::NativeCall& call, void*) {
+  jobject self = NacreRequireSelf(call, "getItemId");
+  jobject bridge = NacreBridge();
+  if (!self || !bridge) return;
+  int64_t pos = 0;
+  if (!call.AsInt64(0, "position", &pos)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  static jclass cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
+  static jmethodID mid = env->GetMethodID(cls, "recyclerGetItemId", "(JI)J");
+  jlong id = reinterpret_cast<jlong>(reinterpret_cast<intptr_t>(call.SelfPtr()));
+  jlong res = env->CallLongMethod(bridge, mid, id, static_cast<jint>(pos));
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnNumber(static_cast<double>(res));
 }
 
 void RecyclerAdapter_itemCount_Get(nacre::NativeCall& call, void*) {
@@ -840,9 +902,13 @@ void RegisterListsLayoutHelpers(nacre::Engine* engine, int) {
   ad.super_name = nullptr;
   ad.constructable = true;
   ad.ctor = RecyclerAdapter_Ctor;
-  ad.properties = {{"itemCount", RecyclerAdapter_itemCount_Get, RecyclerAdapter_itemCount_Set, nullptr}};
+  ad.properties = {
+      {"itemCount", RecyclerAdapter_itemCount_Get, RecyclerAdapter_itemCount_Set, nullptr},
+      {"hasStableIds", RecyclerAdapter_hasStableIds_Get, RecyclerAdapter_hasStableIds_Set, nullptr},
+  };
   ad.methods = {
       {"_deliverCreatedView", RecyclerAdapter_deliverCreatedView, nullptr},
+      {"getItemId", RecyclerAdapter_getItemId, nullptr},
       {"notifyDataSetChanged", RecyclerAdapter_Notify, const_cast<char*>("dataSetChanged")},
       {"notifyItemChanged", RecyclerAdapter_Notify, const_cast<char*>("itemChanged")},
       {"notifyItemInserted", RecyclerAdapter_Notify, const_cast<char*>("itemInserted")},
@@ -853,7 +919,10 @@ void RegisterListsLayoutHelpers(nacre::Engine* engine, int) {
       {"notifyItemRangeRemoved", RecyclerAdapter_Notify, const_cast<char*>("itemRangeRemoved")},
       {"_disposeNative", RecyclerAdapter_Notify, const_cast<char*>("dispose")},
   };
-  ad.static_methods = {{"_setViewTypeResult", RecyclerAdapter_setViewTypeResult, nullptr}};
+  ad.static_methods = {
+      {"_setViewTypeResult", RecyclerAdapter_setViewTypeResult, nullptr},
+      {"_setItemIdResult", RecyclerAdapter_setItemIdResult, nullptr},
+  };
   engine->RegisterClass(std::move(ad));
 
   // RecyclerView

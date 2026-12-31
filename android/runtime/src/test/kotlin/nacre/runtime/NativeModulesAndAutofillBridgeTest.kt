@@ -67,4 +67,30 @@ class NativeModulesAndAutofillBridgeTest {
         assertEquals("boom", err.getString("message"))
         assertEquals(42, err.getInt("code"))
     }
+
+    @Test
+    fun permissionsResultHubForwardsAndRemovesListeners() {
+        val hub = PermissionResultHub()
+        val act = object : android.app.Activity() {}
+        val received = mutableListOf<Triple<Int, List<String>, List<Int>>>()
+        val listener = NativeModuleRequestPermissionsResultListener { activity, requestCode, permissions, grantResults ->
+            if (activity === act) {
+                received += Triple(requestCode, permissions.toList(), grantResults.toList())
+                true
+            } else {
+                false
+            }
+        }
+
+        hub.add(listener)
+        assertTrue(hub.dispatch(act, 101, arrayOf("android.permission.CAMERA"), intArrayOf(0)))
+        assertEquals(1, received.size)
+        assertEquals(101, received[0].first)
+        assertEquals(listOf("android.permission.CAMERA"), received[0].second)
+        assertEquals(listOf(0), received[0].third)
+
+        hub.remove(listener)
+        assertFalse(hub.dispatch(act, 102, arrayOf("android.permission.CAMERA"), intArrayOf(-1)))
+        assertEquals(1, received.size)
+    }
 }

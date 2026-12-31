@@ -129,6 +129,7 @@ class NacreRuntime private constructor(
         override fun onActivityDestroyed(activity: Activity) {
             if (activity !is NacreActivity) return
             emitActivityEvent("activitydestroy", activity)
+            bridge.cancelAnimationsForActivity(activity)
             onMain { bridge.forgetActivity(activity) }
         }
         override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
@@ -208,9 +209,7 @@ class NacreRuntime private constructor(
         fun create(app: Application): NacreRuntime {
             checkThread()
             val assets = app.assets
-            // Legacy capability extensions (e.g. barcode) depend on removed JS helpers like
-            // defineViewState; skip loading them until extensions are migrated to the new runtime.
-            val extensions = LoadedExtensions(emptyList(), emptyList())
+            val extensions = NacreExtensions.resolveForRuntime(app)
             val runtime = NacreRuntime(app, extensions.domainFactories)
             runtime.handle = nativeCreate(runtime, runtime.bridge)
             val names = assets.list(PARTS_DIR).orEmpty().filter { it.endsWith(".js") }.sorted()
@@ -232,11 +231,18 @@ class NacreRuntime private constructor(
                 nativeRegisterBindings(runtime.handle, Build.VERSION.SDK_INT)
             }
             for (assetPath in extensions.builtinParts) {
-                val source = assets.open(assetPath).use { it.readBytes() }
-                val scriptName = "nacre:extension/$assetPath"
-                check(nativeRunBuiltinPart(runtime.handle, scriptName.toByteArray(Charsets.UTF_8), source)) {
-                    "Nacre extension builtin script failed: $scriptName"
+                val source = try {
+                    assets.open(assetPath).use { it.readBytes() }
+                } catch (e: Throwable) {
+                    android.util.Log.e("Nacre", "extension error: could not read $assetPath", e)
+                    throw IllegalStateException("Nacre extension builtin script missing: $assetPath", e)
                 }
+                val scriptName = "nacre:extension/$assetPath"
+                val ok = nativeRunBuiltinPart(runtime.handle, scriptName.toByteArray(Charsets.UTF_8), source)
+                if (!ok) {
+                    android.util.Log.e("Nacre", "extension error: builtin script failed: $scriptName")
+                }
+                check(ok) { "Nacre extension builtin script failed: $scriptName" }
             }
             nativeFinishBuiltinParts(runtime.handle)
             Looper.myQueue().addIdleHandler(runtime.idleHandler)

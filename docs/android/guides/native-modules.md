@@ -228,12 +228,13 @@ object RiskModules : NativeModuleProvider {
 
 ### 模块拿得到的东西
 
-`nativeModules()` 收到的 `NativeModuleContext` 有两样：
+`nativeModules()` 收到的 `NativeModuleContext` 有下面这些能力：
 
-| 属性 | 是什么 |
+| 成员 | 是什么 |
 | --- | --- |
 | `application` | App 本身（`android.app.Application`）。SDK 初始化要的 `Context` 给它 |
 | `currentActivity` | 最后到前台、还没有被销毁的页面（Activity，Android 上一屏界面的单位）。还没有页面到过前台时，是正在建的那个，所以在 JS 的 `activitycreate` 里调的模块也拿得到；没有页面时是 `null`。只算运行时交给 JS 的页面，第三方 SDK 自己打开的页面不算。在主线程上读 |
+| `addOnRequestPermissionsResultListener` / `removeOnRequestPermissionsResultListener` | 监听并移除运行时权限申请结果回调（由 `NacreActivity.onRequestPermissionsResult` 转发） |
 
 SDK 要从一个页面打开自己的界面时，用 `currentActivity`：
 

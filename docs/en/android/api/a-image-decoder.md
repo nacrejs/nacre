@@ -47,7 +47,7 @@ All fields on `options` (`ImageDecoderOptions`) are optional:
 | `targetSize` | Target pixel dimensions `{ width, height }` (positive integers); mutually exclusive with `targetSampleSize` (rejects with `TypeError`) |
 | `targetSampleSize` | Integer subsampling factor (`> 0`, e.g. `2` for half width/height); `<= 0` rejects with `RangeError` |
 | `crop` | Crop [`Rect`](rect.md) or `{ left, top, right, bottom }` in px (`right > left`, `bottom > top`) |
-| `allocator` | Pixel memory allocator: `'default'`, `'software'`, `'sharedMemory'`, or `'hardware'` |
+| `allocator` | Pixel memory allocator: `'default'`, `'software'`, `'sharedMemory'`, or `'hardware'`; defaults to hardware-backed bitmaps (not directly readable on CPU or usable in software `Canvas.drawBitmap()`, pass `'software'` when needed) |
 | `memorySizePolicy` | Memory policy: `'default'` or `'lowRam'` |
 | `mutable` | Whether to decode a mutable [`Bitmap`](bitmap.md) |
 | `unpremultiplied` | Whether to leave RGB channels unpremultiplied by alpha |

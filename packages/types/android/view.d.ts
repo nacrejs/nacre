@@ -2,6 +2,7 @@
 // Domain: view
 
 type ViewVisibility = 'visible' | 'invisible' | 'gone';
+type ViewMeasureSpecGetMode = 'unspecified' | 'exactly' | 'atMost';
 type LinearLayoutOrientation = 'horizontal' | 'vertical';
 type TextUtilsTruncateAt = 'end' | 'marquee' | 'middle' | 'start';
 
@@ -121,6 +122,7 @@ declare class View extends EventTarget {
   hasOnClickListeners(): boolean;
   hasOnLongClickListeners(): boolean;
   invalidate(): void;
+  measure(widthMeasureSpec: number, heightMeasureSpec: number): void;
   performClick(): boolean;
   requestLayout(): void;
   scrollBy(x: number, y: number): void;
@@ -128,7 +130,10 @@ declare class View extends EventTarget {
   setPadding(left: number, top: number, right: number, bottom: number): void;
   performLongClick(): boolean;
   setFocusable(focusable: boolean): void;
+  setBackgroundColor(color: number): void;
   requestFocus(): boolean;
+  readonly parent: View | null;
+  getLocationInWindow(): [number, number];
   addEventListener<K extends keyof ViewEventMap>(
     type: K,
     callback: ((event: ViewEventMap[K]) => void) | null,
@@ -140,6 +145,16 @@ declare class View extends EventTarget {
     callback: ((event: ViewEventMap[K]) => void) | null,
   ): void;
   removeEventListener(type: string, callback: ((event: Event) => void) | null): void;
+}
+
+declare class ViewMeasureSpec {
+  private constructor();
+  static readonly UNSPECIFIED: number;
+  static readonly EXACTLY: number;
+  static readonly AT_MOST: number;
+  static getMode(measureSpec: number): ViewMeasureSpecGetMode;
+  static getSize(measureSpec: number): number;
+  static makeMeasureSpec(size: number, mode: ViewMeasureSpecGetMode): number;
 }
 
 declare class ViewGroup extends View {
@@ -167,6 +182,7 @@ declare class ViewGroup extends View {
 
 declare class LinearLayout extends ViewGroup {
   constructor(activity: Activity);
+  gravity: number;
   orientation: LinearLayoutOrientation;
 }
 

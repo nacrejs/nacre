@@ -50,6 +50,7 @@ internal class NacreRecyclerAdapter(
     private val onBindRequest: (viewKey: Int, position: Int) -> Unit,
     private val onRecycleRequest: ((viewKey: Int) -> Unit)? = null,
     private val onViewTypeRequest: ((position: Int) -> Int)? = null,
+    private val onItemIdRequest: ((position: Int) -> Long)? = null,
     private val onDispose: () -> Unit = {},
 ) : RecyclerView.Adapter<NacreRecyclerAdapter.Holder>() {
 
@@ -73,6 +74,11 @@ internal class NacreRecyclerAdapter(
     override fun getItemViewType(position: Int): Int {
         if (disposed) return 0
         return onViewTypeRequest?.invoke(position) ?: 0
+    }
+
+    override fun getItemId(position: Int): Long {
+        if (disposed) return RecyclerView.NO_ID
+        return onItemIdRequest?.invoke(position) ?: RecyclerView.NO_ID
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =

@@ -63,4 +63,23 @@ class ListsAndLayoutBridgeTest {
         assertFalse(ViewEventBridge.scrollStateName(99) == "dragging")
         assertTrue(ViewEventBridge.scrollStateName(99) == "idle")
     }
+
+    @Test
+    fun recyclerAdapterBridgeSupportsStableIdsAndGetItemId() {
+        val act = FakeActivity()
+        lateinit var adapter: NacreRecyclerAdapter
+        adapter = NacreRecyclerAdapter(
+            onCreateRequest = { slotId, _ ->
+                adapter.deliverCreatedView(slotId, View(act), viewKey = slotId)
+            },
+            onBindRequest = { _, _ -> },
+            onItemIdRequest = { pos -> 10_000L + pos * 7L },
+        )
+
+        adapter.updateItemCount(4)
+        assertEquals(10_014L, adapter.getItemId(2))
+
+        adapter.dispose()
+        assertEquals(-1L, adapter.getItemId(2))
+    }
 }

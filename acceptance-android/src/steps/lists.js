@@ -80,6 +80,10 @@ export async function stepLists(ctx) {
 
   const adapter = new RecyclerAdapter({
     itemCount: 30,
+    hasStableIds: true,
+    onGetItemId(pos) {
+      return 1000 + pos;
+    },
     onGetItemViewType(pos) {
       return pos % 2;
     },
@@ -101,6 +105,8 @@ export async function stepLists(ctx) {
     },
   });
 
+  assert('lists: RecyclerAdapter.hasStableIds === true', adapter.hasStableIds, true);
+  assert('lists: RecyclerAdapter.getItemId(3) === 1003', adapter.getItemId(3), 1003);
   assert('lists: RecyclerAdapter.itemCount === 30', adapter.itemCount, 30);
   rv.adapter = adapter;
   assert('lists: rv.adapter === adapter', rv.adapter, adapter);

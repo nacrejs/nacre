@@ -43,6 +43,7 @@ add_library(nacre SHARED
   NacreMediaHelpers.cpp
   NacreAccessibilityHelpers.cpp
   NacreWebViewHelpers.cpp
+  NacreGestureHelpers.cpp
   generated/NacreViewGen.cpp
   generated/NacreDrawingGen.cpp
   generated/NacreWidgetsGen.cpp

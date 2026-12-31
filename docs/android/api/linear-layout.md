@@ -26,6 +26,7 @@ new LinearLayout(activity)
 | 属性 | 说明 |
 | --- | --- |
 | `orientation` | 排列方向：`'horizontal'`（水平，默认）或 `'vertical'`（竖直）；写入非法枚举值会记录警告并保持原值不变 |
+| `gravity` | 容器内子视图的整体对齐方式位掩码，见 [`Gravity`](gravity.md) |
 
 ## 实例方法
 

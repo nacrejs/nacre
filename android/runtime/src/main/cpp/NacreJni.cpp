@@ -32,6 +32,7 @@
 #include "NacreMediaHelpers.h"
 #include "NacreAccessibilityHelpers.h"
 #include "NacreWebViewHelpers.h"
+#include "NacreGestureHelpers.h"
 
 namespace {
 
@@ -975,6 +976,7 @@ Java_nacre_runtime_NacreRuntime_nativeRegisterBindings(JNIEnv*, jclass, jlong ha
   RegisterMediaHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterAccessibilityHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   RegisterWebViewHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
+  RegisterGestureHelpers(runtime->engine.get(), static_cast<int>(sdk_int));
   runtime->engine->ExtendClass(
       "Activity",
       {

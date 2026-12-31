@@ -48,7 +48,16 @@ internal object MotionPayload {
         else -> "unknown"
     }
 
-    fun fromMotionEvent(ev: MotionEvent): String {
+    fun actionIndexForMasked(masked: Int, rawActionIndex: Int): Int? = when (masked) {
+        MotionEvent.ACTION_DOWN,
+        MotionEvent.ACTION_POINTER_DOWN,
+        MotionEvent.ACTION_UP,
+        MotionEvent.ACTION_POINTER_UP,
+        -> rawActionIndex
+        else -> null
+    }
+
+    fun fromMotionEvent(ev: MotionEvent, type: String? = null): String {
         val count = ev.pointerCount
         val pointers = ArrayList<Pointer>(count)
         for (i in 0 until count) {
@@ -88,12 +97,8 @@ internal object MotionPayload {
             history += HistoricalSample(ev.getHistoricalEventTime(h), coords)
         }
         val masked = ev.actionMasked
-        val actionIndex = if (masked == MotionEvent.ACTION_POINTER_DOWN || masked == MotionEvent.ACTION_POINTER_UP) {
-            ev.actionIndex
-        } else {
-            null
-        }
-        return encode(actionIndex, ev.downTime, ev.eventTime, pointers, history)
+        val actionIndex = actionIndexForMasked(masked, ev.actionIndex)
+        return encode(actionIndex, ev.downTime, ev.eventTime, pointers, history, type)
     }
 
     fun encode(
@@ -102,6 +107,7 @@ internal object MotionPayload {
         eventTime: Long,
         pointers: List<Pointer>,
         history: List<HistoricalSample>,
+        type: String? = null,
     ): String {
         val ptrArray = JSONArray()
         for (p in pointers) {
@@ -145,13 +151,14 @@ internal object MotionPayload {
                     .put("pointers", hPtrs),
             )
         }
-        return JSONObject()
+        val out = JSONObject()
             .put("pointers", ptrArray)
             .put("actionIndex", actionIndex ?: JSONObject.NULL)
             .put("downTime", downTime.toDouble())
             .put("eventTime", eventTime.toDouble())
             .put("history", histArray)
-            .toString()
+        if (type != null) out.put("type", type)
+        return out.toString()
     }
 
     private fun finite(v: Float): Double = if (v.isFinite()) v.toDouble() else 0.0

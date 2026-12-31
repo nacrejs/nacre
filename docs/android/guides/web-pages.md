@@ -6,8 +6,8 @@
 
 ## 推荐的做法
 
-- **用 `new WebView(activity)` 创建并通过 `activity.setContentView(...)` 或容器挂载。** 在 `activitydestroy` 或不再使用时调用 `web.destroy()` 释放底层 WebView 资源。
-- **按需要显式打开 `WebSettings`。** JavaScript（`javaScriptEnabled`）和 `localStorage`（`domStorageEnabled`）默认关闭，需要时在 `web.settings` 上打开。
+- **用 `new WebView(activity)` 创建并通过 `activity.setContentView(...)` 或容器挂载。** 在 `activitydestroy` 或不再使用时调用 `web.destroy()` 释放底层 WebView 资源。放在需要占满剩余空间的布局（如竖直 `LinearLayout`）中时，请给它设置明确的宽高或 `LinearLayoutParams(LayoutParams.MATCH_PARENT, 0, 1)`；如果使用 `WRAP_CONTENT` 高度，原生 `WebView` 在网页排版后不会自动重测，需在 `pagefinished` 后手动调用 `web.requestLayout()`；做透明网页时可调用 `web.setBackgroundColor(0)`。
+- **按需要显式打开 `WebSettings`。** JavaScript（`javaScriptEnabled`）和 `localStorage`（`domStorageEnabled`）默认关闭，需要时在 `web.settings` 上打开。要在文档脚本执行前注入初始化代码，见 [`WebViewCompat`](../api/web-view-compat.md)。
 - **用 `overrideurlloading` 拦截跳转。** 需要阻止打开外链或自定义协议时，在同步派发的 `overrideurlloading` 事件里调用 `event.preventDefault()`。
 - **把从网页回传的数据视为不可信输入。** 无论是 `overrideurlloading` 的地址还是 `evaluateJavascript()` 的回调结果，使用前都要做校验。
 

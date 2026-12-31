@@ -26,6 +26,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.view.HapticFeedbackConstants
+import android.view.VelocityTracker
 import android.view.View
 import android.view.WindowInsets
 import android.view.accessibility.AccessibilityManager
@@ -36,6 +37,7 @@ import android.webkit.WebMessagePort
 import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
+import androidx.webkit.ScriptHandler
 import android.widget.Toast
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -168,7 +170,12 @@ internal class NativeBridge(
         objects.remove(id)?.let { ids.remove(it) }
     }
 
+    fun cancelAnimationsForActivity(activity: Activity) {
+        animatorBridge.cancelForActivity(activity)
+    }
+
     fun forgetActivity(activity: Activity) {
+        cancelAnimationsForActivity(activity)
         gone.add(activity)
         val pageId = ids[activity] ?: return
         val owned = ownerOf.filterValues { it == pageId }.keys.toList()
@@ -250,6 +257,7 @@ internal class NativeBridge(
         invokeCallback = { cbId, json -> invokeCallback(cbId, json) },
         releaseCallback = releaseCallback,
     )
+    private val gestureCoordinator = GestureCoordinator(emitter)
 
     private val domainHost = DomainHost(
         app = app,
@@ -549,6 +557,7 @@ internal class NativeBridge(
         if (target is AccessibilityManager && accessibilityService.subscribe(type, on)) return
         if (target is WebView && webViewService.subscribeWebView(target, type, on)) return
         if (target is WebMessagePort && webViewService.subscribePort(target, type, on)) return
+        if (target is NacreScaleGestureDetector && gestureCoordinator.subscribe(target, type, on)) return
         if (target is View && accessibilityDelegateService.subscribe(target, type, on)) return
         viewEvents.subscribe(target, type, on)
     }
@@ -656,12 +665,15 @@ internal class NativeBridge(
     fun removeFrameCallback(token: Int) = frameCallbacks.remove(token)
 
     private var pendingRecyclerViewType: Int = 0
+    private var pendingRecyclerItemId: Long = RecyclerView.NO_ID
 
     fun createRecyclerAdapter(
         createCbId: Int,
         bindCbId: Int,
         recycleCbId: Int,
         viewTypeCbId: Int,
+        itemIdCbId: Int,
+        hasStableIds: Boolean,
         itemCount: Int,
     ): NacreRecyclerAdapter {
         lateinit var adapter: NacreRecyclerAdapter
@@ -678,13 +690,22 @@ internal class NativeBridge(
                     pendingRecyclerViewType
                 }
             } else null,
+            onItemIdRequest = if (itemIdCbId > 0) {
+                { position ->
+                    pendingRecyclerItemId = RecyclerView.NO_ID
+                    invokeCallbackNow(itemIdCbId, "[$position]")
+                    pendingRecyclerItemId
+                }
+            } else null,
             onDispose = {
                 releaseCallback(createCbId)
                 releaseCallback(bindCbId)
                 if (recycleCbId > 0) releaseCallback(recycleCbId)
                 if (viewTypeCbId > 0) releaseCallback(viewTypeCbId)
+                if (itemIdCbId > 0) releaseCallback(itemIdCbId)
             },
         )
+        adapter.setHasStableIds(hasStableIds)
         adapter.updateItemCount(itemCount)
         return adapter
     }
@@ -700,6 +721,22 @@ internal class NativeBridge(
     fun recyclerSetPendingViewType(viewType: Int) {
         pendingRecyclerViewType = viewType
     }
+
+    fun recyclerSetPendingItemId(itemId: Long) {
+        pendingRecyclerItemId = itemId
+    }
+
+    fun recyclerHasStableIds(adapterId: Long): Boolean =
+        (obj(adapterId) as? NacreRecyclerAdapter)?.hasStableIds() ?: false
+
+    fun recyclerSetHasStableIds(adapterId: Long, has: Boolean) {
+        val adapter = obj(adapterId) as? NacreRecyclerAdapter
+            ?: throw NacreTypeError("RecyclerAdapter: invalid adapter")
+        adapter.setHasStableIds(has)
+    }
+
+    fun recyclerGetItemId(adapterId: Long, position: Int): Long =
+        (obj(adapterId) as? NacreRecyclerAdapter)?.getItemId(position) ?: RecyclerView.NO_ID
 
     fun recyclerItemCount(adapterId: Long): Int =
         (obj(adapterId) as? NacreRecyclerAdapter)?.itemCount ?: 0
@@ -1840,6 +1877,105 @@ internal class NativeBridge(
     fun webMessagePortClose(id: Long) = requireWebMessagePort(id, "close").close()
 
     fun webMessagePortTakePorts(token: Int): Array<WebMessagePort> = webViewService.takeMessagePorts(token)
+
+    fun webViewFeatureIsSupported(feature: String): Boolean =
+        webViewService.isFeatureSupported(feature)
+
+    fun webViewCompatAddDocumentStartJavaScript(wvId: Long, script: String, rulesJson: String): ScriptHandler =
+        webViewService.addDocumentStartJavaScript(
+            requireWebView(wvId, "addDocumentStartJavaScript"),
+            script,
+            rulesJson,
+        )
+
+    // ---- VelocityTracker & ScaleGestureDetector ----
+
+    private fun requireVelocityTracker(id: Long, what: String): VelocityTracker =
+        obj(id) as? VelocityTracker ?: throw NacreTypeError("$what: target is not a VelocityTracker")
+
+    private fun requireScaleDetector(id: Long, what: String): NacreScaleGestureDetector =
+        obj(id) as? NacreScaleGestureDetector ?: throw NacreTypeError("$what: target is not a ScaleGestureDetector")
+
+    fun velocityTrackerObtain(): VelocityTracker = gestureCoordinator.obtainVelocityTracker()
+
+    fun velocityTrackerRecycle(id: Long) =
+        gestureCoordinator.recycleVelocityTracker(requireVelocityTracker(id, "recycle"))
+
+    fun velocityTrackerAddMovementJson(id: Long, type: String, json: String) =
+        gestureCoordinator.addMovementFromJson(requireVelocityTracker(id, "addMovement"), type, json)
+
+    fun velocityTrackerComputeCurrentVelocity(id: Long, units: Int, maxVelocity: Float) =
+        gestureCoordinator.computeCurrentVelocity(requireVelocityTracker(id, "computeCurrentVelocity"), units, maxVelocity)
+
+    fun velocityTrackerGetXVelocity(id: Long, pointerId: Int): Float =
+        gestureCoordinator.getXVelocity(requireVelocityTracker(id, "getXVelocity"), pointerId)
+
+    fun velocityTrackerGetYVelocity(id: Long, pointerId: Int): Float =
+        gestureCoordinator.getYVelocity(requireVelocityTracker(id, "getYVelocity"), pointerId)
+
+    fun scaleGestureDetectorCreate(actId: Long): NacreScaleGestureDetector {
+        val act = obj(actId) as? Activity
+            ?: throw NacreTypeError("ScaleGestureDetector: parameter 1 is not of type 'Activity'")
+        return gestureCoordinator.createScaleGestureDetector(act)
+    }
+
+    fun scaleGestureDetectorOnTouchEventJson(id: Long, type: String, json: String): Boolean =
+        gestureCoordinator.onTouchEventFromJson(requireScaleDetector(id, "onTouchEvent"), type, json)
+
+    fun scaleGestureDetectorIsInProgress(id: Long): Boolean =
+        requireScaleDetector(id, "isInProgress").detector.isInProgress
+
+    fun scaleGestureDetectorIsQuickScaleEnabled(id: Long): Boolean =
+        requireScaleDetector(id, "isQuickScaleEnabled").detector.isQuickScaleEnabled
+
+    fun setScaleGestureDetectorIsQuickScaleEnabled(id: Long, on: Boolean) {
+        requireScaleDetector(id, "isQuickScaleEnabled").detector.isQuickScaleEnabled = on
+    }
+
+    fun scaleGestureDetectorIsStylusScaleEnabled(id: Long): Boolean =
+        requireScaleDetector(id, "isStylusScaleEnabled").detector.isStylusScaleEnabled
+
+    fun setScaleGestureDetectorIsStylusScaleEnabled(id: Long, on: Boolean) {
+        requireScaleDetector(id, "isStylusScaleEnabled").detector.isStylusScaleEnabled = on
+    }
+
+    fun scaleGestureDetectorScaleFactor(id: Long): Float =
+        requireScaleDetector(id, "scaleFactor").detector.scaleFactor
+
+    fun scaleGestureDetectorFocusX(id: Long): Float =
+        requireScaleDetector(id, "focusX").detector.focusX
+
+    fun scaleGestureDetectorFocusY(id: Long): Float =
+        requireScaleDetector(id, "focusY").detector.focusY
+
+    fun scaleGestureDetectorCurrentSpan(id: Long): Float =
+        requireScaleDetector(id, "currentSpan").detector.currentSpan
+
+    fun scaleGestureDetectorCurrentSpanX(id: Long): Float =
+        requireScaleDetector(id, "currentSpanX").detector.currentSpanX
+
+    fun scaleGestureDetectorCurrentSpanY(id: Long): Float =
+        requireScaleDetector(id, "currentSpanY").detector.currentSpanY
+
+    fun scaleGestureDetectorPreviousSpan(id: Long): Float =
+        requireScaleDetector(id, "previousSpan").detector.previousSpan
+
+    fun scaleGestureDetectorPreviousSpanX(id: Long): Float =
+        requireScaleDetector(id, "previousSpanX").detector.previousSpanX
+
+    fun scaleGestureDetectorPreviousSpanY(id: Long): Float =
+        requireScaleDetector(id, "previousSpanY").detector.previousSpanY
+
+    fun scaleGestureDetectorEventTime(id: Long): Long =
+        requireScaleDetector(id, "eventTime").detector.eventTime
+
+    fun scaleGestureDetectorTimeDelta(id: Long): Long =
+        requireScaleDetector(id, "timeDelta").detector.timeDelta
+
+    fun scriptHandlerRemove(id: Long) {
+        val sh = obj(id) as? ScriptHandler ?: throw NacreTypeError("remove: target is not a ScriptHandler")
+        sh.remove()
+    }
 
     fun close() {
         biometricCoordinator.close()

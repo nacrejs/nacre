@@ -135,7 +135,45 @@ export async function stepWebView(ctx) {
   assert('WebView 继承 View', wv instanceof View, true);
 
   wv.layoutParams = new LayoutParams(-1, 600);
+  wv.setBackgroundColor(0);
+  wv.settings.javaScriptEnabled = true;
   container.addView(wv);
+  activity.setContentView(container);
+
+  if (WebViewFeature.isFeatureSupported('DOCUMENT_START_SCRIPT')) {
+    const scriptHandle = WebViewCompat.addDocumentStartJavaScript(
+      wv,
+      'window.__nacreDocStart = "ok";',
+      ['*'],
+    );
+    await waitPageFinished(wv, () => {
+      wv.loadDataWithBaseURL('https://example.nacre.local/', '<html><body>docstart</body></html>', 'text/html', 'utf-8', null);
+    });
+    let docStartVal = '';
+    let docStartDone = false;
+    wv.evaluateJavascript('window.__nacreDocStart', (res) => {
+      docStartVal = res;
+      docStartDone = true;
+    });
+    assert('webview: DOCUMENT_START_SCRIPT 在文档起点生效', await waitFor(() => docStartDone, 3000) && docStartVal === '"ok"', true);
+    scriptHandle.remove();
+  }
+
+  // Native WRAP_CONTENT WebView requires explicit requestLayout() after page load
+  const wrapBox = new LinearLayout(activity);
+  wrapBox.orientation = 'vertical';
+  const wrapWv = new WebView(activity);
+  wrapWv.settings.javaScriptEnabled = true;
+  wrapWv.layoutParams = new LinearLayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+  wrapBox.addView(wrapWv);
+  activity.setContentView(wrapBox);
+  await waitPageFinished(wrapWv, () => {
+    wrapWv.loadData('<html><body style="margin:0"><div style="height:220px">wrap</div></body></html>', 'text/html', 'utf-8');
+  });
+  wrapWv.requestLayout();
+  await waitFor(() => wrapWv.height > 0, 3000);
+  assert('webview: WRAP_CONTENT 容器内 WebView 显式 requestLayout() 后高度大于 0', wrapWv.height > 0, true);
+  wrapWv.destroy();
   activity.setContentView(container);
 
   const settings = wv.settings;

@@ -856,6 +856,45 @@ void WebMessagePort_takePortsRaw(nacre::NativeCall& call, void*) {
   ReturnPortArray(env, call, arr);
 }
 
+void WebViewFeature_isFeatureSupported(nacre::NativeCall& call, void*) {
+  if (!RequireArgCount(call, 1, "isFeatureSupported", "WebViewFeature")) return;
+  std::u16string feat;
+  if (!call.AsUtf16(0, &feat)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  jstring jfeat = NacreToJString(env, feat);
+  jmethodID mid = env->GetMethodID(BridgeClass(env), "webViewFeatureIsSupported", "(Ljava/lang/String;)Z");
+  jboolean ok = env->CallBooleanMethod(NacreBridge(), mid, jfeat);
+  env->DeleteLocalRef(jfeat);
+  if (NacreCheckJavaException(env, call)) return;
+  call.ReturnBool(ok == JNI_TRUE);
+}
+
+void WebViewCompat_addDocumentStartJavaScriptRaw(nacre::NativeCall& call, void*) {
+  if (!RequireArgCount(call, 3, "addDocumentStartJavaScript", "WebViewCompat")) return;
+  void* wv = nullptr;
+  std::u16string script;
+  std::u16string rules;
+  if (!call.AsNative(0, "WebView", false, "webView", &wv)) return;
+  if (!call.AsUtf16(1, &script) || !call.AsUtf16(2, &rules)) return;
+  JNIEnv* env = NacreCurrentEnv();
+  jstring jscript = NacreToJString(env, script);
+  jstring jrules = NacreToJString(env, rules);
+  jmethodID mid = env->GetMethodID(
+      BridgeClass(env),
+      "webViewCompatAddDocumentStartJavaScript",
+      "(JLjava/lang/String;Ljava/lang/String;)Landroidx/webkit/ScriptHandler;");
+  jobject res = env->CallObjectMethod(NacreBridge(), mid, ObjId(wv), jscript, jrules);
+  env->DeleteLocalRef(jscript);
+  env->DeleteLocalRef(jrules);
+  if (NacreCheckJavaException(env, call)) return;
+  if (!res) {
+    call.ReturnNull();
+    return;
+  }
+  call.ReturnNative({NacreIntern(env, res), "ScriptHandler"});
+  env->DeleteLocalRef(res);
+}
+
 }  // namespace
 
 void RegisterWebViewHelpers(nacre::Engine* engine, int sdk_int) {
@@ -1037,4 +1076,31 @@ void RegisterWebViewHelpers(nacre::Engine* engine, int sdk_int) {
       {"close", VoidMethod, const_cast<char*>("webMessagePortClose")},
   };
   engine->RegisterClass(std::move(mp));
+
+  nacre::NativeClassDef sh;
+  sh.name = "ScriptHandler";
+  sh.constructable = false;
+  sh.unconstructable_hint = "Illegal constructor: obtained from WebViewCompat.addDocumentStartJavaScript()";
+  sh.methods = {
+      {"remove", VoidMethod, const_cast<char*>("scriptHandlerRemove")},
+  };
+  engine->RegisterClass(std::move(sh));
+
+  nacre::NativeClassDef wvf;
+  wvf.name = "WebViewFeature";
+  wvf.constructable = false;
+  wvf.unconstructable_hint = "Illegal constructor: WebViewFeature has only static methods";
+  wvf.static_methods = {
+      {"isFeatureSupported", WebViewFeature_isFeatureSupported, nullptr},
+  };
+  engine->RegisterClass(std::move(wvf));
+
+  nacre::NativeClassDef wvc;
+  wvc.name = "WebViewCompat";
+  wvc.constructable = false;
+  wvc.unconstructable_hint = "Illegal constructor: WebViewCompat has only static methods";
+  wvc.static_methods = {
+      {"_addDocumentStartJavaScript", WebViewCompat_addDocumentStartJavaScriptRaw, nullptr},
+  };
+  engine->RegisterClass(std::move(wvc));
 }

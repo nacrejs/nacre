@@ -80,6 +80,7 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | Page | Description |
 | --- | --- |
 | [`View`](view.md) | The base class of everything on the screen |
+| [`ViewMeasureSpec`](view-measure-spec.md) | Measure specification encoder/decoder for `View.measure()` |
 | [`ViewGroup`](view-group.md) | The base class of containers that can hold any number of child views |
 | [`LinearLayout`](linear-layout.md) | Arranges child views in a row or a column |
 | [`FrameLayout`](frame-layout.md) | Stacks child views on top of each other and positions them by alignment |
@@ -143,6 +144,7 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | [`Drawable`](drawable.md) | The base class of things that can be drawn on a view |
 | [`ColorDrawable`](color-drawable.md) | Fills the area with one color |
 | [`GradientDrawable`](gradient-drawable.md) | A solid or gradient shape, with rounded corners and a border |
+| [`RippleDrawable`](ripple-drawable.md) | Ripple touch feedback drawable |
 | [`BitmapDrawable`](bitmap-drawable.md) | Draws a bitmap |
 | [`AnimatedImageDrawable`](animated-image-drawable.md) | Plays an animated image |
 | [`Canvas`](canvas.md) | 2D vector, bitmap, and text drawing onto a mutable `Bitmap` |
@@ -167,6 +169,9 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | --- | --- |
 | [`MotionEvent`](motion-event.md) | The event object of touch events |
 | [`TouchInterceptEvent`](touch-intercept-event.md) | The event object of parent touch interception queries |
+| [`VelocityTracker`](velocity-tracker.md) | Tracks velocity of touch gestures |
+| [`ScaleGestureDetector`](scale-gesture-detector.md) | Detects pinch scaling gestures |
+| [`ScaleGestureEvent`](scale-gesture-event.md) | Event object for pinch scaling gestures |
 | [`EditText`](edit-text.md) | A text input |
 | [`InputType`](input-type.md) | Input content and keyboard type bitmask constants |
 | [`EditorInfo`](editor-info.md) | IME action and editor option constants |
@@ -199,6 +204,7 @@ Grouped by purpose, in the same order as the sidebar on the left.
 | Page | Description |
 | --- | --- |
 | [`WebView`](web-view.md) | Android native web view |
+| [`WebViewCompat`](web-view-compat.md) | `WebViewFeature`, document-start JavaScript injection, and `ScriptHandler` |
 | [`WebSettings`](web-settings.md) | Scripting, cache, zoom, and User-Agent settings for `WebView` |
 | [`CookieManager`](cookie-manager.md) | Reading, writing, and clearing cookies: `CookieManager.getInstance()` |
 | [`WebStorage`](web-storage.md) | Querying and clearing origin storage: `WebStorage.getInstance()` |

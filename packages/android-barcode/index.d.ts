@@ -109,7 +109,7 @@ interface BarcodePreviewViewEventMap extends ViewEventMap {
  * Detaching from the activity or destroying the activity automatically stops the camera.
  */
 declare class BarcodePreviewView extends View {
-  constructor();
+  constructor(activity: Activity);
 
   /** How the preview image fills this view. Defaults to `'fillCenter'`. */
   scaleType: BarcodePreviewScaleType;

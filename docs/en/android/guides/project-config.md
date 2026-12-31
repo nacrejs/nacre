@@ -44,6 +44,8 @@ After you change `nacre.config.json` or replace an image, generate `android/` ag
 | `screenOrientation` | No | string | The [orientation of the activity](#lock-the-orientation-of-the-activity). If omitted, it follows the phone's rotation |
 | `permissions` | No | array of full permission names | The permissions the app uses |
 | `cleartextDomains` | No | array of host names | Hosts that may be reached over plain-text HTTP (`http://`) |
+| `gradlePlugins` | No | array of `{ id, version? }` | Extra Gradle plugins added to `build.gradle.kts` and `app/build.gradle.kts` |
+| `appFiles` | No | object `{ dest: src }` | Project files copied into `android/app/` (such as `google-services.json`) |
 
 An API level is the number of an Android version: Android 11 is 30, Android 12 is 31, and so on.
 
@@ -227,6 +229,24 @@ The value is one of these Android names: `unspecified`, `behind`, `landscape`, `
 - Write only the host name: no scheme, port or path.
 - It applies only to the host written, not its subdomains.
 - For a host not written here, plain-text HTTP is rejected by the system.
+
+## Adding Gradle plugins and app files
+
+```json
+{
+  "gradlePlugins": [
+    { "id": "com.google.gms.google-services", "version": "4.4.2" }
+  ],
+  "appFiles": {
+    "google-services.json": "google-services.json"
+  }
+}
+```
+
+**Effect**: during `nacre generate`, plugins with `version` are added to the root `android/build.gradle.kts` (`apply false`), all plugins are applied in `android/app/build.gradle.kts`, and entries in `appFiles` are copied into `android/app/`.
+
+- Native module packages can also declare `gradlePlugins` in `nacre-android.json`.
+- `appFiles` destinations cannot overwrite CLI-managed files (`build.gradle.kts`, `proguard-rules.pro`, `src/main/AndroidManifest.xml`, `src/main/kotlin/`, or `src/main/res/`).
 
 ## Errors for invalid configuration
 

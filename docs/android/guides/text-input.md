@@ -69,7 +69,7 @@ field.hintTextColor = Color.parseColor('#999999');
 
 ## 读写内容、监听 `input` 与选区
 
-赋值 `field.text` 或用户打字后，[`InputEvent`](../api/input-event.md) 会立即同步派发：
+`input` 事件底层绑定的是 Android 的 `TextWatcher`：用户打字、代码赋值 `field.text` 或修改 `field.inputType` 等原生会重建文本缓冲区的操作，都会立即同步派发 [`InputEvent`](../api/input-event.md)。如果初始化或切换 `inputType` 时不希望处理回调，请在添加 `input` 监听之前设置好 `inputType`，或在回调里自行判断文本是否真的发生变化：
 
 ```js
 field.addEventListener('input', (e) => {
