@@ -32,27 +32,6 @@ internal class ViewEventBridge(
     }
 
     private val states = WeakHashMap<View, ViewState>()
-    private val suppressedInputDepth = WeakHashMap<View, Int>()
-
-    fun beginInputSuppression(view: View) {
-        suppressedInputDepth[view] = (suppressedInputDepth[view] ?: 0) + 1
-    }
-
-    fun endInputSuppression(view: View) {
-        val next = (suppressedInputDepth[view] ?: 0) - 1
-        if (next > 0) suppressedInputDepth[view] = next else suppressedInputDepth.remove(view)
-    }
-
-    fun isInputSuppressed(view: View): Boolean = (suppressedInputDepth[view] ?: 0) > 0
-
-    inline fun <T> runWithInputSuppressed(view: View, block: () -> T): T {
-        beginInputSuppression(view)
-        return try {
-            block()
-        } finally {
-            endInputSuppression(view)
-        }
-    }
 
     fun subscribe(target: Any, type: String, on: Boolean): Boolean {
         if (target !is View) return false
@@ -81,17 +60,6 @@ internal class ViewEventBridge(
         val state = states[view] ?: return false
         if (type !in state.subscribed) return false
         return emitter.jsonNow(view, type, json, "MotionEvent", true)
-    }
-
-    internal fun handleTouchEvent(
-        view: View,
-        actionMasked: Int,
-        payloadJson: String,
-        fallbackTouch: () -> Boolean,
-    ): Boolean {
-        if (dispatchTouchJson(view, actionMasked, payloadJson)) return true
-        val nativeHandled = fallbackTouch()
-        return nativeHandled || actionMasked == MotionEvent.ACTION_DOWN
     }
 
     fun dispatchScrollNow(view: View, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int): Boolean {
@@ -157,11 +125,9 @@ internal class ViewEventBridge(
         val wantTouch = TOUCH_EVENTS.any { it in state.subscribed }
         if (wantTouch && !state.hasTouchSlot) {
             state.hasTouchSlot = true
-            view.setOnTouchListener { v, ev ->
+            view.setOnTouchListener { _, ev ->
                 val target = state.ref.get() ?: return@setOnTouchListener false
-                handleTouchEvent(target, ev.actionMasked, MotionPayload.fromMotionEvent(ev)) {
-                    v.onTouchEvent(ev)
-                }
+                dispatchTouchJson(target, ev.actionMasked, MotionPayload.fromMotionEvent(ev))
             }
         } else if (!wantTouch && state.hasTouchSlot) {
             state.hasTouchSlot = false
@@ -257,7 +223,7 @@ internal class ViewEventBridge(
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                     override fun afterTextChanged(s: Editable?) {
                         val target = state.ref.get() ?: return
-                        if ("input" !in state.subscribed || isInputSuppressed(target)) return
+                        if ("input" !in state.subscribed) return
                         val json = JSONObject().put("text", s?.toString() ?: "").toString()
                         emitter.jsonNow(target, "input", json, "InputEvent", false)
                     }

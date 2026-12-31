@@ -168,22 +168,17 @@ export async function stepTouch(ctx) {
   btn.removeEventListener('touchend', passTouchEnd);
   btn.removeEventListener('click', onClick);
 
-  // Non-clickable view subscribing touch events takes over the gesture without preventDefault()
+  // Non-clickable view keeps gesture when touchstart calls preventDefault()
   btn.isClickable = false;
-  let passiveTouchMoveCount = 0;
-  let passiveTouchEnd = false;
-  const onPassiveStart = () => {};
-  const onPassiveMove = () => { passiveTouchMoveCount += 1; };
-  const onPassiveEnd = () => { passiveTouchEnd = true; };
-  btn.addEventListener('touchstart', onPassiveStart);
-  btn.addEventListener('touchmove', onPassiveMove);
-  btn.addEventListener('touchend', onPassiveEnd);
-  // Real tap on non-clickable btn still receives touchend
+  let preventedTouchEnd = false;
+  const onPreventStart = (/** @type {MotionEvent} */ e) => { e.preventDefault(); };
+  const onPreventEnd = () => { preventedTouchEnd = true; };
+  btn.addEventListener('touchstart', onPreventStart);
+  btn.addEventListener('touchend', onPreventEnd);
   console.log('[acceptance] tap TouchStepTarget');
-  for (let i = 0; i < 60 && !passiveTouchEnd; i += 1) await sleep(100);
-  assert('touch: 非 clickable 视图仅监听触摸事件也能接管并收到 touchend', passiveTouchEnd && passiveTouchMoveCount >= 0, true);
-  btn.removeEventListener('touchstart', onPassiveStart);
-  btn.removeEventListener('touchmove', onPassiveMove);
-  btn.removeEventListener('touchend', onPassiveEnd);
+  for (let i = 0; i < 60 && !preventedTouchEnd; i += 1) await sleep(100);
+  assert('touch: 非 clickable 视图在 touchstart 调用 preventDefault() 后能收到 touchend', preventedTouchEnd, true);
+  btn.removeEventListener('touchstart', onPreventStart);
+  btn.removeEventListener('touchend', onPreventEnd);
   btn.isClickable = true;
 }

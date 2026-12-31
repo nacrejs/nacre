@@ -145,17 +145,18 @@ card.addEventListener('touchstart', (e) => {
 
 ### 触摸交给哪个视图
 
-视图上有任何一种触摸事件的监听器，手指按下时它就拿下这一次手势：之后的 `touchmove`、`touchend` 都给它，它的父视图收不到。触摸事件不往上传。
+手指按下时，如果视图在 `touchstart` 中调用了 `e.preventDefault()`，或者视图自身按原生规则处理触摸（例如设了 `isClickable = true`、`isLongClickable = true`，或本身是 `Button` 等可点击控件），它会拿下这一次手势：之后的 `touchmove`、`touchend` 都派发给它，父视图收不到。
 
 ```js
 page.addEventListener('touchstart', () => console.log('外层'));
+card.isClickable = true;
 const onInner = () => console.log('里层');
 card.addEventListener('touchstart', onInner);
 ```
 
-**效果**：点 `card`，只输出 `里层`。执行 `card.removeEventListener('touchstart', onInner)` 之后再点 `card`，输出 `外层`：`card` 不听了，手势交给父视图。
+**效果**：点 `card`，只输出 `里层`。执行 `card.removeEventListener('touchstart', onInner)` 之后再点 `card`，因为 `card` 仍消费点击事件，依然不会传给外层；把 `card.isClickable = false` 且不在 `touchstart` 调 `e.preventDefault()` 时，手势才会沿原生视图树继续向上传递。
 
-- 视图不必能点：只听触摸事件的视图也拿下整段手势。
+- 非可点击视图如果只监听触摸事件而不设 `isClickable = true`、也不在 `touchstart` 调用 `e.preventDefault()`，Android 在 `ACTION_DOWN` 后不会继续把后续 `touchmove` / `touchend` 发给它。
 - 父容器可以通过 `touchIntercept` 或 `touchintercept` 在中途拿走手势，见[父容器拦截触摸](#父容器拦截触摸)。
 
 ## 跟着手指移动视图

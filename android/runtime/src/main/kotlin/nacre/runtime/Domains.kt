@@ -172,7 +172,6 @@ private class CoreSystemDomain(host: DomainHost) : Domain(host) {
         LocationManager::class.java to "LocationManager",
         AccessibilityManager::class.java to "AccessibilityManager",
         WebView::class.java to "WebView",
-        NacreWebView::class.java to "WebView",
         ScriptHandler::class.java to "ScriptHandler",
         WebSettings::class.java to "WebSettings",
         CookieManager::class.java to "CookieManager",

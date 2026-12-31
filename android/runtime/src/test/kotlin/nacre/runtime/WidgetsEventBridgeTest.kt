@@ -98,17 +98,4 @@ class WidgetsEventBridgeTest {
         assertTrue(emitter.log.last().contains("\"action\":\"search\""))
         assertTrue(emitter.log.last().contains("syncNow:editoraction:EditorActionEvent:true:"))
     }
-
-    @Test
-    fun programmaticInputSuppressionBlocksSynchronousTextWatcherDispatch() {
-        val emitter = RecordingEmitter()
-        val bridge = ViewEventBridge(emitter)
-        val view = FakeScrollView(FakeActivity())
-
-        assertFalse(bridge.isInputSuppressed(view))
-        bridge.runWithInputSuppressed(view) {
-            assertTrue(bridge.isInputSuppressed(view))
-        }
-        assertFalse(bridge.isInputSuppressed(view))
-    }
 }

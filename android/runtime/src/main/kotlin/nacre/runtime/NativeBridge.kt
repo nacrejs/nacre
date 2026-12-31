@@ -174,11 +174,6 @@ internal class NativeBridge(
         animatorBridge.cancelForActivity(activity)
     }
 
-    fun setViewInputSuppressed(viewId: Long, on: Boolean) {
-        val view = obj(viewId) as? View ?: return
-        if (on) viewEvents.beginInputSuppression(view) else viewEvents.endInputSuppression(view)
-    }
-
     fun forgetActivity(activity: Activity) {
         cancelAnimationsForActivity(activity)
         gone.add(activity)

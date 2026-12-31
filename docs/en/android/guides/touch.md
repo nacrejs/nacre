@@ -145,17 +145,18 @@ There are four touch events, and the event object of each is a [`MotionEvent`](.
 
 ### Which view the touch goes to
 
-When a view has a listener for any touch event, it takes this gesture when a finger is pressed down: the later `touchmove` and `touchend` events all go to it, and its parent views don't receive them. Touch events don't propagate upward.
+When a finger presses down, a view claims the gesture if its `touchstart` listener calls `e.preventDefault()` or if the view handles touch natively (for example `isClickable = true`, `isLongClickable = true`, or a clickable control such as `Button`): later `touchmove` and `touchend` events stay on that view and do not reach its parent.
 
 ```js
 page.addEventListener('touchstart', () => console.log('Outer'));
+card.isClickable = true;
 const onInner = () => console.log('Inner');
 card.addEventListener('touchstart', onInner);
 ```
 
-**Effect**: Tapping `card` prints only `Inner`. After running `card.removeEventListener('touchstart', onInner)`, tapping `card` again prints `Outer`: `card` no longer listens, so the gesture goes to the parent view.
+**Effect**: Tapping `card` prints only `Inner`. Setting `card.isClickable = false` without calling `e.preventDefault()` in `touchstart` lets Android pass the press up to the parent view instead.
 
-- The view doesn't have to be tappable: a view that only listens to touch events also takes the whole gesture.
+- If a non-clickable view only listens to touch events without `isClickable = true` or calling `e.preventDefault()` in `touchstart`, Android does not deliver subsequent `touchmove` or `touchend` events to it.
 - A parent container can take the gesture away midway via `touchIntercept` or `touchintercept`, see [Intercepting touches in a parent container](#intercepting-touches-in-a-parent-container).
 
 ## Moving a view with the finger

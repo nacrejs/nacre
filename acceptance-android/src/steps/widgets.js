@@ -65,16 +65,15 @@ export async function stepWidgets(ctx) {
   edit.imeOptions = EditorInfo.IME_ACTION_SEARCH;
   edit.setSingleLine(true);
 
+  edit.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+  assert('widgets: EditText.inputType 读写生效', edit.inputType, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+
   let syncInputCalls = 0;
   let lastInputText = '';
   edit.addEventListener('input', (e) => {
     syncInputCalls += 1;
     lastInputText = e.text;
   });
-
-  // Changing inputType must NOT dispatch a synthetic input event
-  edit.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
-  assert('widgets: 设置 EditText.inputType 不触发 input 事件', syncInputCalls, 0);
 
   const actionEvt = new EditorActionEvent('editoraction', { action: 'search', cancelable: true });
   assert('widgets: EditorActionEvent.action === search', actionEvt.action, 'search');

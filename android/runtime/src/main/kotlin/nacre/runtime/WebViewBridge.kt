@@ -29,7 +29,6 @@ import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.view.ViewGroup
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
@@ -140,18 +139,6 @@ internal object WebViewBridge {
     }
 }
 
-internal class NacreWebView(context: android.content.Context) : WebView(context) {
-    fun requestLayoutIfWrapContent() {
-        val lp = layoutParams
-        if (lp == null || lp.height == ViewGroup.LayoutParams.WRAP_CONTENT) {
-            post {
-                invalidate()
-                requestLayout()
-            }
-        }
-    }
-}
-
 internal class WebViewServices(
     private val app: Application,
     private val emitter: NativeBridge.Emitter,
@@ -229,12 +216,10 @@ internal class WebViewServices(
         }
 
         override fun onPageCommitVisible(view: WebView, url: String?) {
-            (view as? NacreWebView)?.requestLayoutIfWrapContent()
             emitIfSubscribed(view, "pagecommitvisible", JSONObject().put("url", url ?: ""))
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
-            (view as? NacreWebView)?.requestLayoutIfWrapContent()
             emitIfSubscribed(view, "pagefinished", JSONObject().put("url", url ?: ""))
         }
 
@@ -321,7 +306,7 @@ internal class WebViewServices(
     }
 
     fun createWebView(activity: Activity): WebView {
-        val wv = NacreWebView(activity)
+        val wv = WebView(activity)
         val st = stateOf(wv)
         val client = createClient()
         val chrome = object : WebChromeClient() {
@@ -331,7 +316,6 @@ internal class WebViewServices(
             }
 
             override fun onProgressChanged(view: WebView, newProgress: Int) {
-                if (newProgress >= 100) (view as? NacreWebView)?.requestLayoutIfWrapContent()
                 if (st.destroyed || "progresschanged" !in st.subscribed) return
                 emitter.json(view, "progresschanged", JSONObject().put("progress", newProgress).toString(), "WebViewProgressEvent")
             }

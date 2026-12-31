@@ -338,42 +338,6 @@ void ImageView_setImageDrawable(nacre::NativeCall& call, void*) {
   SetImageDrawableCommon(call, false);
 }
 
-void TextView_inputType_Get(nacre::NativeCall& call, void*) {
-  jobject self = NacreRequireSelf(call, "inputType");
-  if (!self) return;
-  JNIEnv* env = NacreCurrentEnv();
-  static jclass cls = NacreFindGlobalClass(env, "android/widget/TextView");
-  static jmethodID mid = env->GetMethodID(cls, "getInputType", "()I");
-  jint res = env->CallIntMethod(self, mid);
-  if (NacreCheckJavaException(env, call)) return;
-  call.ReturnInt(static_cast<int64_t>(res));
-}
-
-void TextView_inputType_Set(nacre::NativeCall& call, void*) {
-  jobject self = NacreRequireSelf(call, "inputType");
-  if (!self) return;
-  int64_t raw0 = 0;
-  if (!call.AsInt64(0, "inputType", &raw0)) return;
-  JNIEnv* env = NacreCurrentEnv();
-  static jclass bridge_cls = NacreFindGlobalClass(env, "nacre/runtime/NativeBridge");
-  static jmethodID suppress_mid = env->GetMethodID(bridge_cls, "setViewInputSuppressed", "(JZ)V");
-  jlong self_id = static_cast<jlong>(reinterpret_cast<intptr_t>(call.SelfPtr()));
-  env->CallVoidMethod(NacreBridge(), suppress_mid, self_id, JNI_TRUE);
-  static jclass tv_cls = NacreFindGlobalClass(env, "android/widget/TextView");
-  static jmethodID set_mid = env->GetMethodID(tv_cls, "setInputType", "(I)V");
-  env->CallVoidMethod(self, set_mid, static_cast<jint>(raw0));
-  jthrowable exc = env->ExceptionOccurred();
-  if (exc) env->ExceptionClear();
-  env->CallVoidMethod(NacreBridge(), suppress_mid, self_id, JNI_FALSE);
-  if (exc) {
-    env->Throw(exc);
-    env->DeleteLocalRef(exc);
-    NacreCheckJavaException(env, call);
-    return;
-  }
-  NacreCheckJavaException(env, call);
-}
-
 }  // namespace
 
 // ---- LayoutParams Constructors ----
@@ -528,12 +492,6 @@ void RegisterWidgetsHelpers(nacre::Engine* engine, int) {
       {
           {"addView", ViewGroup_addView, nullptr},
       });
-  engine->ExtendClass(
-      "TextView",
-      {
-          {"inputType", TextView_inputType_Get, TextView_inputType_Set, nullptr},
-      },
-      {});
   engine->ExtendClass(
       "ImageView",
       {

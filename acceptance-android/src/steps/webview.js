@@ -159,7 +159,7 @@ export async function stepWebView(ctx) {
     scriptHandle.remove();
   }
 
-  // Adaptive-height WRAP_CONTENT container expands WebView height > 0
+  // Native WRAP_CONTENT WebView requires explicit requestLayout() after page load
   const wrapBox = new LinearLayout(activity);
   wrapBox.orientation = 'vertical';
   const wrapWv = new WebView(activity);
@@ -170,8 +170,9 @@ export async function stepWebView(ctx) {
   await waitPageFinished(wrapWv, () => {
     wrapWv.loadData('<html><body style="margin:0"><div style="height:220px">wrap</div></body></html>', 'text/html', 'utf-8');
   });
+  wrapWv.requestLayout();
   await waitFor(() => wrapWv.height > 0, 3000);
-  assert('webview: WRAP_CONTENT 容器内 WebView 高度大于 0', wrapWv.height > 0, true);
+  assert('webview: WRAP_CONTENT 容器内 WebView 显式 requestLayout() 后高度大于 0', wrapWv.height > 0, true);
   wrapWv.destroy();
   activity.setContentView(container);
 

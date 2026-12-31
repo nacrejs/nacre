@@ -171,11 +171,7 @@ class TouchBridgeTest {
     }
 
     @Test
-    fun touchListenerTakesOverGestureOnDownWhenNotPrevented() {
-        val emitter = RecordingEmitter(preventTypes = emptySet())
-        val bridge = ViewEventBridge(emitter)
-        var onTouchEventCalls = 0
-        val view = FakeTouchView(FakeActivity())
+    fun touchDispatchConsumesOnlyWhenPreventDefaultCalled() {
         val downJson = MotionPayload.encode(
             actionIndex = 0,
             downTime = 100L,
@@ -184,23 +180,15 @@ class TouchBridgeTest {
             history = emptyList(),
         )
 
+        val emitter = RecordingEmitter(preventTypes = emptySet())
+        val bridge = ViewEventBridge(emitter)
+        val view = FakeTouchView(FakeActivity())
         assertTrue(bridge.subscribe(view, "touchstart", true))
-        val consumed = bridge.handleTouchEvent(view, MotionEvent.ACTION_DOWN, downJson) {
-            onTouchEventCalls++
-            false
-        }
-        assertTrue(consumed)
-        assertEquals(1, onTouchEventCalls)
+        assertFalse(bridge.dispatchTouchJson(view, MotionEvent.ACTION_DOWN, downJson))
 
-        // When prevented, native fallback is skipped
         val emitterPrevent = RecordingEmitter(preventTypes = setOf("touchstart"))
         val bridgePrevent = ViewEventBridge(emitterPrevent)
-        var fallbackOnPrevented = 0
         assertTrue(bridgePrevent.subscribe(view, "touchstart", true))
-        assertTrue(bridgePrevent.handleTouchEvent(view, MotionEvent.ACTION_DOWN, downJson) {
-            fallbackOnPrevented++
-            true
-        })
-        assertEquals(0, fallbackOnPrevented)
+        assertTrue(bridgePrevent.dispatchTouchJson(view, MotionEvent.ACTION_DOWN, downJson))
     }
 }
